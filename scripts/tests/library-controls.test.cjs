@@ -439,7 +439,7 @@ const patiosMocks = {
   '@/lib/place-groups': pureModule('lib/place-groups.ts'),
   '@/lib/profile-privacy': { getFollowingActivity: async () => [] },
   '@/lib/share-patio': { sharePatio: async () => {} },
-  '@/lib/use-now': { useNow: () => new Date(2026, 10, 28, 13, 5) },
+  '@/lib/use-now': { useNow: () => new Date('2026-11-28T13:05:00-06:00') }, // hora de la Ciudad de México, corra donde corra
 };
 const rowMenu = (tree) => nodes(tree).find((node) => node.type === 'ActionSheet' && node.props.visible)?.props;
 

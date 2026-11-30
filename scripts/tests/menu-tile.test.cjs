@@ -101,7 +101,7 @@ test('places are open now, then closed, then without hours; each A to Z', () => 
   const closed = (name) => ({ name, weeklyHours: week({ abre: '08:00', cierra: '09:00' }) });
   const closedDay = (name) => ({ name, weeklyHours: week({ cerrado: true }) });
   const noHours = (name) => ({ name, weeklyHours: null });
-  const groups = groupByOpen([noHours('Elotes'), open('Zafrán'), closed('Café'), open('Árbol'), closedDay('Lunes cerrado')], today);
+  const groups = groupByOpen([noHours('Elotes'), open('Zafrán'), closed('Café'), open('Árbol'), closedDay('Lunes cerrado')], new Date('2026-11-28T13:05:00-06:00')); // las 13:05 de la Ciudad de México, corra donde corra
   assert.deepEqual(groups.map((g) => [g.key, g.label, g.items.map((p) => p.name)]), [
     ['open', 'Abiertos ahora', ['Árbol', 'Zafrán']],
     ['closed', 'Cerrados ahora', ['Café', 'Lunes cerrado']],

@@ -39,10 +39,20 @@
   29 nov: «sí, genial»), en toda la app ([qué quedó](BOTONES_Y_ESQUINAS_2026-11-29.md)).
 - [x] **Sin excepciones de medida** (Parco, 29 nov): editor, ficha, mapa, entrada y
   bienvenida en la escala; 82 espacios sueltos corregidos y vigilados por la prueba.
-- [ ] **Póster con las medidas del sistema:** espera el sí de Parco
+- [ ] **Para la siguiente sesión (Parco, 29 nov): comprobar con medidas** la ficha, el
+  editor, el mapa y buscador, la entrada y la bienvenida («sí creo que lo hiciste bien,
+  pero no sé si con medidas»). Los números salen del código y la prueba los cuida; falta
+  leerlos ya dibujados, como se hizo con las filas:
+  - dibujar las pantallas reales y anotar dónde empieza cada texto y cuánto aire queda
+    arriba, abajo y a los lados, en claro, oscuro y letra grande; la ficha y el mapa no se
+    han dibujado completos y el editor solo en web (sus campos miden distinto que en iOS);
+  - comparar contra el brandbook, páginas 25 a 27, y corregir lo que no cuadre;
+  - decidir si editor y ficha llevan el mismo aire: hoy el editor deja 32 entre secciones
+    y 24 del título al primer platillo, y la ficha 24 y 12.
+- [ ] **Póster con las medidas del sistema, para la siguiente sesión:** A o B
   ([propuesta](POSTER_2026-11-29.md)).
-- [ ] **Resultados del Mapa:** al buscar un platillo, la fila dice el lugar y no el
-  platillo (VoiceOver sí). Parco decide si se agrega.
+- [ ] **Resultados del Mapa, para la siguiente sesión:** al buscar un platillo, la fila
+  dice el lugar y no el platillo (VoiceOver sí). Parco decide si se agrega.
 - [ ] **QA de Parco en iPhone:** una pasada por toda la app (los dos roles, claro,
   oscuro y letra grande): filas que se iluminan, hojas, gestos, botones, formularios,
   editor del menú, barra de abajo y vacíos.

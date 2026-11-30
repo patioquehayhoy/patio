@@ -20,8 +20,8 @@ const files = [];
 })(path.join(root, 'app'));
 for (const name of fs.readdirSync(path.join(root, 'components'))) if (name.endsWith('.tsx')) files.push(path.join(root, 'components', name));
 
-// El póster que se comparte: propuesto con las medidas del sistema, falta el sí de Parco
-// (docs/POSTER_2026-11-29.md). La entrada y la bienvenida entran a todas las reglas; su
+// El póster que se comparte: propuesto con las medidas del sistema, Parco lo ve en la
+// siguiente sesión (docs/POSTER_2026-11-29.md). La entrada y la bienvenida entran a todas las reglas; su
 // margen es `Layout.brand`.
 const POSTER = /^components\/menu-poster-card\.tsx$/;
 

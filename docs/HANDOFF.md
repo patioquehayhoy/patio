@@ -4,9 +4,13 @@
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: un solo sistema de
 interfaz con lo oficial de Apple, sin excepciones de medida, y el brandbook con mapa y
-buscador, editor y ficha, entrada y póster. Producción al día. Falta: QA de Parco en
-iPhone, su sí al póster, si el resultado del Mapa dice el platillo, y la licencia de las
-fuentes.
+buscador, editor y ficha, entrada y póster. Producción al día.
+
+**Empezar por aquí (Parco lo dejó para la siguiente):** comprobar con medidas, ya
+dibujadas, la ficha, el editor, el mapa y buscador, la entrada y la bienvenida; póster A o
+B; y si el resultado del Mapa dice el platillo. Detalle en
+[pendientes](PENDING_LAUNCH_2026-10-12.md). Falta también su QA en iPhone y la licencia de
+las fuentes.
 
 ## 29 nov, noche — botones, esquinas, contorno y aire, como Apple (Claude)
 

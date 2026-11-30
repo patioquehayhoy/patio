@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 
 import { AgentSpinner } from '@/components/agent-spinner';
+import { Button } from '@/components/button';
 import { signedInDestination } from '@/lib/auth-destination';
 import { resolveLoginSession } from '@/lib/auth-callback';
 import { getUserRole } from '@/lib/entry-flow';
@@ -54,16 +55,12 @@ export default function LoginCallback() {
     <Text style={[s.message, { color: theme.textSecondary }]} accessibilityLiveRegion="polite">
       {noWidow(error ?? 'Abriendo tu cuenta…')}
     </Text>
-    {error && <TouchableOpacity style={[s.button, { backgroundColor: theme.accent }]}
-      onPress={() => router.replace(accessRoute)} accessibilityRole="button" accessibilityLabel="Solicitar otro enlace">
-      <Text style={s.buttonText}>{noWidow('Solicitar otro enlace')}</Text>
-    </TouchableOpacity>}
+    {error && <Button label="Solicitar otro enlace" onPress={() => router.replace(accessRoute)} style={s.button} />}
   </View>;
 }
 
 const s = StyleSheet.create({
   root: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
-  message: { marginTop: 24, fontSize: 15, textAlign: 'center', lineHeight: 22 },
-  button: { minHeight: 54, borderRadius: 27, borderCurve: 'continuous', marginTop: 24, paddingHorizontal: 24, justifyContent: 'center' },
-  buttonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  message: { marginTop: 24, fontSize: 15, textAlign: 'center', lineHeight: 20 },
+  button: { marginTop: 24, paddingHorizontal: 24 },
 });

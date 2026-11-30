@@ -1,9 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { LoadError } from '@/components/load-error';
+import { Segmented } from '@/components/choice';
+import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
+import { Button } from '@/components/button';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { NavBar } from '@/components/nav-bar';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { getFonditaName } from '@/lib/menu-store';
@@ -11,7 +17,7 @@ import {
   cancelInvite, getMyRole, getTeam, inviteMessage, inviteToTeam, isValidEmail, removeFromTeam,
   ROLE_HELP, ROLE_LABEL, teamErrorMessage, type MyRole, type TeamEntry, type TeamRole,
 } from '@/lib/team';
-import { Type, useTheme, type Theme } from '@/lib/theme';
+import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { supabase } from '@/lib/supabase';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
@@ -126,67 +132,70 @@ export default function EquipoScreen() {
   return (
     <KeyboardAvoidingView style={[s.root, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.navButton} onPress={() => router.canGoBack() ? router.back() : router.replace('/perfil')} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={21} color={theme.text} />
-        </TouchableOpacity>
-        <Text accessibilityRole="header" style={s.navTitle}>Equipo</Text>
-        <View style={s.navButton} />
-      </View>
+      <NavBar title="Equipo" onBack={() => router.canGoBack() ? router.back() : router.replace('/perfil')} />
       <ScrollView
         keyboardShouldPersistTaps="handled"
+        onScrollBeginDrag={() => closeOpenSwipeRow()}
+        onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: insets.bottom + 32 }}
+        contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: insets.bottom + Layout.end }}
         showsVerticalScrollIndicator={false}>
         <Text style={s.lead}>{noWidow('Cada persona entra con su propio correo. Nadie comparte su cuenta.')}</Text>
 
         {loading ? <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando el equipo" /> : failed ? (
-          <TouchableOpacity onPress={() => { setLoading(true); void load(); }} accessibilityRole="button" style={s.retry}>
-            <Text style={{ color: theme.accent, fontSize: 15 }}>{noWidow('No pudimos cargar tu equipo. Reintentar.')}</Text>
-          </TouchableOpacity>
+          <LoadError title="No pudimos cargar tu equipo" onRetry={() => { setLoading(true); void load(); }} minHeight={320} />
         ) : (
           <>
-            <Text style={s.groupLabel}>Personas</Text>
-            <View style={s.list}>
-              {people.map((entry, index) => {
+            <GroupLabel first>Personas</GroupLabel>
+            <Group>
+              {people.map((entry) => {
                 const removable = canManage && !entry.principal && (entry.role === 'administrador' || me?.principal);
                 const sub = entry.principal ? 'Propietario principal' : ROLE_LABEL[entry.role];
-                return (
-                  <View key={entry.id} style={[s.row, index > 0 && s.rowDivider]}>
-                    <AvatarCircle name={entry.name} backgroundColor={theme.surface2} textColor={theme.textSecondary} />
-                    <View style={s.rowBody}>
-                      <Text style={s.rowTitle}>{entry.name}</Text>
-                      <Text style={s.rowSub}>{noWidow(entry.email && entry.email !== entry.name ? `${sub} · ${entry.email}` : sub)}</Text>
-                    </View>
-                    {removable && (
-                      <TouchableOpacity onPress={() => remove(entry, false)} disabled={busy !== null} hitSlop={8}
+                const row = (
+                  <Row
+                    key={entry.id}
+                    lead={<AvatarCircle name={entry.name} backgroundColor={theme.surface2} textColor={theme.textSecondary} />}
+                    title={entry.name}
+                    strong
+                    sub={sub}
+                    detail={entry.email && entry.email !== entry.name ? entry.email : undefined}
+                    right={removable ? (
+                      <TouchableOpacity activeOpacity={0.7} onPress={() => remove(entry, false)} disabled={busy !== null} hitSlop={8}
                         accessibilityRole="button" accessibilityLabel={`Quitar a ${entry.name} del equipo`} style={s.rowAction}>
                         {busy === entry.id ? <ActivityIndicator color={theme.danger} /> : <Text style={[s.rowActionText, { color: theme.danger }]}>Quitar</Text>}
                       </TouchableOpacity>
-                    )}
-                  </View>
+                    ) : undefined}
+                  />
                 );
+                return removable ? (
+                  <SwipeRow key={entry.id} enabled={busy === null} background={[theme.surface]} actions={[{ label: 'Quitar', color: theme.danger, accessibilityLabel: `Quitar a ${entry.name} del equipo`, onPress: () => remove(entry, false) }]}>
+                    {row}
+                  </SwipeRow>
+                ) : row;
               })}
               {invites.map((entry) => {
                 const days = Math.max(1, Math.ceil((new Date(entry.expiresAt).getTime() - Date.now()) / 86_400_000));
                 return (
-                  <TouchableOpacity key={entry.id} style={[s.row, s.rowDivider]} onPress={() => inviteActions(entry)} disabled={busy !== null}
-                    accessibilityRole="button" accessibilityLabel={`Invitación pendiente para ${entry.email}`}>
-                    <View style={s.inviteIcon}><Ionicons name="mail-outline" size={18} color={theme.textSecondary} /></View>
-                    <View style={s.rowBody}>
-                      <Text style={s.rowTitle}>{entry.email}</Text>
-                      <Text style={s.rowSub}>{noWidow(`${ROLE_LABEL[entry.role]} · invitación pendiente · vence en ${days} ${days === 1 ? 'día' : 'días'}`)}</Text>
-                    </View>
-                    {busy === entry.id ? <ActivityIndicator color={theme.textSecondary} /> : <Ionicons name="ellipsis-horizontal" size={18} color={theme.textMute} />}
-                  </TouchableOpacity>
+                  <Row
+                    key={entry.id}
+                    lead={<IconTile icon="mail-outline" />}
+                    title={entry.email}
+                    strong
+                    sub={`${ROLE_LABEL[entry.role]} · invitación pendiente`}
+                    detail={`Vence en ${days} ${days === 1 ? 'día' : 'días'}`}
+                    right={busy === entry.id ? <ActivityIndicator color={theme.textSecondary} /> : <Ionicons name="ellipsis-horizontal" size={20} color={theme.textMute} />}
+                    onPress={() => inviteActions(entry)}
+                    disabled={busy !== null}
+                    accessibilityLabel={`Invitación pendiente para ${entry.email}`}
+                  />
                 );
               })}
-            </View>
+            </Group>
 
             {canManage && (
               <>
-                <Text style={[s.groupLabel, { marginTop: 32 }]}>Invitar</Text>
-                <View style={s.form}>
+                <GroupLabel>Invitar</GroupLabel>
+                <Group padded>
                   <Text style={s.fieldLabel}>Correo</Text>
                   <TextInput
                     style={s.input}
@@ -205,38 +214,21 @@ export default function EquipoScreen() {
                   />
                   {!!inviteError && <Text style={s.error}>{noWidow(inviteError)}</Text>}
                   <Text style={[s.fieldLabel, { marginTop: 16 }]}>Rol</Text>
-                  <View style={s.segmented} accessibilityRole="radiogroup">
-                    {(['administrador', 'propietario'] as TeamRole[]).map((value, index) => {
-                      const selected = role === value;
-                      return (
-                        <TouchableOpacity key={value} onPress={() => setRole(value)}
-                          style={[s.segment, index > 0 && s.segmentDivider, selected && s.segmentOn]}
-                          accessibilityRole="radio" accessibilityState={{ selected }} accessibilityLabel={ROLE_LABEL[value]}>
-                          <Text style={[s.segmentText, selected && s.segmentTextOn]}>{ROLE_LABEL[value]}</Text>
-                        </TouchableOpacity>
-                      );
-                    })}
-                  </View>
+                  <Segmented role="radio" value={role} onChange={setRole} options={[{ key: 'administrador', label: ROLE_LABEL.administrador }, { key: 'propietario', label: ROLE_LABEL.propietario }]} />
                   <Text style={s.help}>{noWidow(ROLE_HELP[role])}</Text>
-                </View>
-                <TouchableOpacity style={[s.cta, (!email.trim() || inviting) && s.ctaOff]} disabled={!email.trim() || inviting}
-                  onPress={() => { void invite(); }} accessibilityRole="button" accessibilityLabel="Invitar"
-                  accessibilityState={{ disabled: !email.trim() || inviting, busy: inviting }}>
-                  {inviting ? <ActivityIndicator color="#FFFFFF" /> : <Text style={s.ctaText}>Invitar</Text>}
-                </TouchableOpacity>
+                </Group>
+                <Button label="Invitar" disabled={!email.trim()} busy={inviting} onPress={() => { void invite(); }} style={s.cta} />
                 <Text style={s.help}>{noWidow('Después le mandas un mensaje con qué hacer. La invitación dura 7 días.')}</Text>
 
-                <View style={{ marginTop: 24 }}>
-                  <SettingsGroup c={sc}>
-                    <SettingsRow c={sc} icon="time-outline" title="Registro de actividad" sub="Quién publicó o cambió algo, y a qué hora"
-                      onPress={() => router.push('/registro-actividad')} />
-                  </SettingsGroup>
-                </View>
+                <SettingsGroup c={sc}>
+                  <SettingsRow c={sc} icon="time-outline" title="Registro de actividad" sub="Quién publicó o cambió algo, y a qué hora"
+                    onPress={() => router.push('/registro-actividad')} />
+                </SettingsGroup>
               </>
             )}
 
             {mySelf && (
-              <TouchableOpacity style={s.leave} onPress={() => remove(mySelf, true)} accessibilityRole="button" accessibilityLabel="Salir del equipo">
+              <TouchableOpacity activeOpacity={0.7} style={s.leave} onPress={() => remove(mySelf, true)} accessibilityRole="button" accessibilityLabel="Salir del equipo">
                 <Text style={[s.rowActionText, { color: theme.danger }]}>Salir del equipo</Text>
               </TouchableOpacity>
             )}
@@ -250,35 +242,14 @@ export default function EquipoScreen() {
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    navTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text },
-    lead: { fontSize: 14, lineHeight: 20, color: t.textSecondary, marginBottom: 24 },
-    retry: { minHeight: 44, justifyContent: 'center', marginTop: 16 },
-    groupLabel: { ...Type.label, color: t.textSecondary, marginBottom: 8 },
-    list: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, overflow: 'hidden', backgroundColor: t.surface },
-    row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12, minHeight: 64 },
-    rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
-    rowBody: { flex: 1, minWidth: 0, gap: 2 },
-    rowTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
-    rowSub: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
+    lead: { ...Type.body, color: t.textSecondary, marginBottom: 8 },
     rowAction: { minHeight: 44, minWidth: 44, alignItems: 'flex-end', justifyContent: 'center' },
-    rowActionText: { fontSize: 15, fontWeight: '500' },
-    inviteIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: t.iconBg, alignItems: 'center', justifyContent: 'center' },
-    form: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, backgroundColor: t.surface, padding: 16 },
+    rowActionText: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
     fieldLabel: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text, marginBottom: 6 },
-    input: { minHeight: 44, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, paddingHorizontal: 12, fontSize: 16, color: t.text, backgroundColor: t.bg },
+    input: { minHeight: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', paddingHorizontal: 16, fontSize: 16, color: t.text, backgroundColor: t.fill },
     error: { marginTop: 6, fontSize: 13, lineHeight: 18, color: t.danger },
-    segmented: { flexDirection: 'row', borderRadius: 14, borderCurve: 'continuous', borderWidth: 1, borderColor: t.border, overflow: 'hidden' },
-    segment: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8 },
-    segmentDivider: { borderLeftWidth: 1, borderLeftColor: t.border },
-    segmentOn: { backgroundColor: t.surface2 },
-    segmentText: { fontSize: 14, fontWeight: '500', color: t.textSecondary },
-    segmentTextOn: { color: t.text, fontWeight: '700' },
     help: { marginTop: 8, fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    cta: { marginTop: 16, height: 50, borderRadius: 25, backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
-    ctaOff: { opacity: 0.4 },
-    ctaText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF' },
+    cta: { marginTop: 16 },
     leave: { marginTop: 32, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   });
 }

@@ -1,0 +1,153 @@
+import type { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
+import { Alert, type AccessibilityActionEvent, type LayoutChangeEvent, type View } from 'react-native';
+
+import { ActionSheet } from '@/components/action-sheet';
+import { Row } from '@/components/group';
+import { PatioCardInfo } from '@/components/patio-card-info';
+import { PatioIdentityIcon } from '@/components/patio-identity-icon';
+import { SaveToListSheet } from '@/components/save-to-list-sheet';
+import { SwipeRow } from '@/components/swipe-row';
+import { syncSavedPatioNotificationSubscriptions } from '@/lib/community-notifications';
+import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
+import { patioCardAccessibilityLabel } from '@/lib/patio-card-info';
+import type { Patio } from '@/lib/patios';
+import { sharePatio } from '@/lib/share-patio';
+import { useTheme } from '@/lib/theme';
+import { noWidow } from '@/lib/typography';
+
+// Los mismos gestos en toda lista de lugares (28 nov 2026): tocar abre; mantener
+// presionado abre el menú del lugar; deslizar muestra «Más» y lo que quita, donde
+// hay algo que quitar. Con VoiceOver son acciones de la fila.
+
+export type PlaceRemoval = {
+  /** En el menú y en la confirmación: «Quitar de la lista». */
+  label: string;
+  /** En el botón de deslizar: «Quitar». */
+  swipe: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  /** «Se quitará de …». */
+  message: (patio: Patio) => string;
+  onConfirm: (patio: Patio) => Promise<void> | void;
+};
+
+export type PlaceActions = ReturnType<typeof usePlaceActions>;
+
+export function usePlaceActions(removal?: PlaceRemoval) {
+  const anchor = useRef<View | null>(null);
+  const rows = useRef<Map<string, View | null>>(new Map());
+  const [target, setTarget] = useState<Patio | null>(null);
+  const [listFor, setListFor] = useState<Patio | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [following, setFollowing] = useState<string[]>(() => peekFavoritePatioIds() ?? []);
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    getFavoritePatioIds().then((ids) => { if (active) setFollowing(ids); }).catch(() => {});
+    return () => { active = false; };
+  }, []));
+
+  const open = (patio: Patio, haptic = false) => {
+    if (haptic) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+    anchor.current = rows.current.get(patio.id) ?? null;
+    setTarget(patio);
+  };
+  const toggleFollow = async (patio: Patio) => {
+    try {
+      const next = await toggleFavoritePatio(patio.id);
+      setFollowing(next);
+      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+      syncSavedPatioNotificationSubscriptions(next).catch(() => {});
+    } catch {
+      Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Inténtalo otra vez.'));
+    }
+  };
+  const confirmRemove = (patio: Patio) => {
+    if (!removal) return;
+    Alert.alert(noWidow(removal.label), noWidow(removal.message(patio)), [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: removal.swipe, style: 'destructive', onPress: () => {
+        void Promise.resolve(removal.onConfirm(patio))
+          .then(() => { Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); })
+          .catch(() => Alert.alert(noWidow('No pudimos quitar el lugar'), noWidow('Inténtalo otra vez.')));
+      } },
+    ]);
+  };
+  const follows = !!target && following.includes(target.id);
+  // Dejar de seguir se confirma en toda lista, como en Patios (no tiene «Deshacer»).
+  const follow = (patio: Patio) => {
+    if (!following.includes(patio.id)) { void toggleFollow(patio); return; }
+    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir ${patio.name}.`), [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Dejar de seguir', style: 'destructive', onPress: () => { void toggleFollow(patio); } },
+    ]);
+  };
+
+  const element = (
+    <>
+      <ActionSheet
+        visible={!!target}
+        anchorRef={anchor}
+        title={target?.name}
+        onDismiss={() => setTarget(null)}
+        options={target ? [
+          { label: follows ? 'Dejar de seguir' : 'Seguir', icon: follows ? 'person-remove-outline' : 'person-add-outline', destructive: follows, afterDismiss: follows, onPress: () => follow(target) },
+          { label: 'Añadir a lista', icon: 'folder-outline', afterDismiss: true, onPress: () => { setListFor(target); setSaving(true); } },
+          { label: 'Compartir', icon: 'share-outline', afterDismiss: true, onPress: () => { void sharePatio(target); } },
+          ...(removal ? [{ label: removal.label, icon: removal.icon, destructive: true, afterDismiss: true, onPress: () => confirmRemove(target) }] : []),
+        ] : []}
+      />
+      <SaveToListSheet visible={saving} patioIds={listFor ? [listFor.id] : []} patioName={listFor?.name ?? ''} onDismiss={() => setSaving(false)} />
+    </>
+  );
+  return { open, confirmRemove, removal, element, rowRef: (id: string) => (view: View | null) => { rows.current.set(id, view); } };
+}
+
+/** Una fila de lugar, igual en Mapa, Vistos y listas. */
+export function PlaceRow({ patio, actions, distanceLabel, accessibilityLabel, onPress, onPressIn, onPressOut, onLayout }: {
+  patio: Patio;
+  actions: PlaceActions;
+  distanceLabel?: string | null;
+  accessibilityLabel?: string;
+  onPress: () => void;
+  onPressIn?: () => void;
+  onPressOut?: () => void;
+  onLayout?: (event: LayoutChangeEvent) => void;
+}) {
+  const { theme } = useTheme();
+  const { removal } = actions;
+  const row = (
+    <Row
+      top
+      rowRef={removal ? undefined : actions.rowRef(patio.id)}
+      lead={<PatioIdentityIcon patio={patio} />}
+      accessibilityLabel={accessibilityLabel ?? patioCardAccessibilityLabel(patio, { distanceLabel })}
+      accessibilityActions={[{ name: 'more', label: 'Más acciones' }, ...(removal ? [{ name: 'remove', label: removal.label }] : [])]}
+      onAccessibilityAction={(event: AccessibilityActionEvent) => {
+        if (event.nativeEvent.actionName === 'more') actions.open(patio);
+        if (event.nativeEvent.actionName === 'remove') actions.confirmRemove(patio);
+      }}
+      onPress={onPress}
+      onLongPress={() => actions.open(patio, true)}
+      onPressIn={onPressIn}
+      onPressOut={onPressOut}
+      onLayout={removal ? undefined : onLayout}>
+      <PatioCardInfo patio={patio} distanceLabel={distanceLabel} />
+    </Row>
+  );
+  if (!removal) return row;
+  return (
+    <SwipeRow
+      enabled
+      background={[theme.surface]}
+      rowRef={actions.rowRef(patio.id)}
+      onLayout={onLayout}
+      actions={[
+        { label: 'Más', color: theme.textMute, accessibilityLabel: `Más acciones de ${patio.name}`, onPress: () => actions.open(patio) },
+        { label: removal.swipe, color: theme.danger, accessibilityLabel: `${removal.label}: ${patio.name}`, onPress: () => actions.confirmRemove(patio) },
+      ]}>
+      {row}
+    </SwipeRow>
+  );
+}

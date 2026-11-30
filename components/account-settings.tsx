@@ -11,7 +11,7 @@ import { getBlockedUsers } from '@/lib/content-safety';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ONBOARDING_DONE_KEY, saveUserRole } from '@/lib/entry-flow';
 import { supabase } from '@/lib/supabase';
-import { useTheme } from '@/lib/theme';
+import { Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Ajustes en un solo nivel, al final de Perfil, como Claude y la mayoría de
@@ -61,18 +61,18 @@ export function AccountSettings({ role }: { role: 'foodie' | 'fondero' }) {
           sub={fondero ? 'Reseñas, respuestas y recordatorio' : 'Menú de hoy, comentarios y recordatorio'}
           onPress={() => router.push({ pathname: '/avisos', params: { role } })}
         />
-        <SettingsRow c={sc} icon={theme.isDark ? 'moon' : 'sunny-outline'} title="Apariencia" sub={theme.isDark ? 'Oscura' : 'Clara'} divider trailing={<ToggleSwitch value={theme.isDark} onValueChange={toggleTheme} accessibilityLabel="Modo oscuro" />} />
+        <SettingsRow c={sc} icon={theme.isDark ? 'moon' : 'sunny-outline'} title="Apariencia" sub={theme.isDark ? 'Oscura' : 'Clara'} trailing={<ToggleSwitch value={theme.isDark} onValueChange={toggleTheme} accessibilityLabel="Modo oscuro" />} />
       </SettingsGroup>
 
       <SettingsGroup c={sc} label="Ayuda">
         <SettingsRow c={sc} icon="chatbubble-outline" title="Ayuda y soporte" onPress={() => router.push({ pathname: '/soporte', params: { role } })} />
-        <SettingsRow c={sc} icon="sparkles-outline" title="Nuestro manifiesto" divider onPress={() => router.push('/manifiesto')} />
+        <SettingsRow c={sc} icon="sparkles-outline" title="Nuestro manifiesto" onPress={() => router.push('/manifiesto')} />
       </SettingsGroup>
 
       {(fondero || hasSession) && <SettingsGroup c={sc} label="Cuenta">
         {fondero && <SettingsRow c={sc} icon="repeat-outline" title="Cambiar a modo Foodie" onPress={switchToFoodie} />}
-        {blockedCount > 0 && <SettingsRow c={sc} icon="ban-outline" title="Cuentas bloqueadas" sub={`${blockedCount}`} divider={fondero} onPress={() => router.push('/privacidad')} />}
-        {(hasSession || fondero) && <SettingsRow c={sc} icon="log-out-outline" title="Cerrar sesión" divider={fondero || blockedCount > 0} onPress={signOut} />}
+        {blockedCount > 0 && <SettingsRow c={sc} icon="ban-outline" title="Cuentas bloqueadas" sub={`${blockedCount}`} onPress={() => router.push('/privacidad')} />}
+        {(hasSession || fondero) && <SettingsRow c={sc} icon="log-out-outline" title="Cerrar sesión" onPress={signOut} />}
         {hasSession && <AccountDeletionRow c={sc} />}
       </SettingsGroup>}
 
@@ -81,7 +81,7 @@ export function AccountSettings({ role }: { role: 'foodie' | 'fondero' }) {
         <SettingsRow c={sc} icon="play-circle-outline" title="Ver bienvenida otra vez" onPress={() => {
           void AsyncStorage.removeItem(ONBOARDING_DONE_KEY).catch(() => {}).then(() => router.replace('/entrada'));
         }} />
-        {fondero && <SettingsRow c={sc} icon="storefront-outline" title="Ver alta del negocio" sub="Sin guardar cambios" divider onPress={() => router.push({ pathname: '/patio-smart', params: { preview: '1' } })} />}
+        {fondero && <SettingsRow c={sc} icon="storefront-outline" title="Ver alta del negocio" sub="Sin guardar cambios" onPress={() => router.push({ pathname: '/patio-smart', params: { preview: '1' } })} />}
       </SettingsGroup>}
 
       <Text style={[s.footer, { color: theme.textMute }]} allowFontScaling={true}>
@@ -92,5 +92,5 @@ export function AccountSettings({ role }: { role: 'foodie' | 'fondero' }) {
 }
 
 const s = StyleSheet.create({
-  footer: { marginTop: 24, textAlign: 'center', fontSize: 11, fontWeight: '400', letterSpacing: 0.5, textTransform: 'uppercase' },
+  footer: { ...Type.caption, marginTop: 24, textAlign: 'center' },
 });

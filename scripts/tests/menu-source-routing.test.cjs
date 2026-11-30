@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const ts = require('typescript');
+const { tokens, pieces } = require('./interface-mocks.cjs');
 
 // Run the real route handlers and components; UIKit dismissal is an explicit
 // boundary so a picker cannot be presented over a still-visible native modal.
@@ -60,7 +61,8 @@ function fixture(file, overrides = {}) {
       Gesture: { Pinch: () => { const g = { runOnJS: () => g, onStart: () => g, onUpdate: () => g }; return g; } },
     },
     'react-native-safe-area-context': { useSafeAreaInsets: () => ({ bottom: 34 }), SafeAreaView: 'SafeAreaView' },
-    '@/lib/theme': { Radius: { card: 18 }, Type: new Proxy({}, { get: () => ({}) }), useTheme: () => ({ theme: { isDark: false } }) },
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false } }) },
+    ...pieces,
     '@/lib/fondero-palette': { fonderoPalette: () => ({ text: '#111', textSecondary: '#555' }) },
     '@/lib/sheet-motion': { SHEET_DISMISS_MS: 190, SHEET_SPRING: {} },
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => ({ hide: () => { tabBar.push('hide'); }, reveal: () => { tabBar.push('reveal'); } }) },

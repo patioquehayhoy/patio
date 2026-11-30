@@ -121,7 +121,6 @@ function RootStack() {
         <Stack.Screen name="coleccion-publica/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="privacidad" options={{ headerShown: false }} />
         <Stack.Screen name="plan" options={{ headerShown: false }} />
-        <Stack.Screen name="racha" options={{ headerShown: false }} />
         <Stack.Screen name="avisar" options={{ headerShown: false }} />
         <Stack.Screen name="hoy" options={{ headerShown: false }} />
         <Stack.Screen name="favoritos" options={{ headerShown: false }} />

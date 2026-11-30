@@ -2,7 +2,7 @@ import { noWidow } from '@/lib/typography';
 import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
 
-import { useTheme, type Theme } from '@/lib/theme';
+import { Type, useTheme, type Theme } from '@/lib/theme';
 
 // Loading del mapa Foodie — sobrio y editorial: un arco que gira (no la "peca"
 // naranja con ondas) + label fino. Consistente con el resto de la app.
@@ -38,6 +38,6 @@ function makeStyles(t: Theme) {
       borderColor: t.isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)',
       borderTopColor: t.accent,
     },
-    label: { marginTop: 20, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', color: t.textSecondary },
+    label: { marginTop: 16, ...Type.label, color: t.textSecondary },
   });
 }

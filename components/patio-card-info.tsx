@@ -6,6 +6,9 @@ import type { Patio } from '@/lib/patios';
 import { useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
+/** Columna del precio: 84, para que el nombre quepa junto al recuadro de 44 (28 nov; antes 112). */
+export const PRICE_COLUMN = 84;
+
 export type PatioCardInfoProps = {
   patio: Patio;
   variant?: 'list' | 'grid';
@@ -41,7 +44,7 @@ export function PatioCardInfo({
             {info.verified && <Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" />}
           </View>
         </View>
-        {showPrice && <PatioCardPrice patio={patio} style={stackPrice ? s.stackedPrice : [s.trailingPrice, { width: 112 * fontScale }]} />}
+        {showPrice && <PatioCardPrice patio={patio} style={stackPrice ? s.stackedPrice : [s.trailingPrice, { width: PRICE_COLUMN * fontScale }]} />}
       </View>
       <PatioCardLocation area={info.area} distanceLabel={distanceLabel} reserveLine />
       <View style={[s.facts, stackPrice && s.stackedFacts, { minHeight: 18 * fontScale }]}>
@@ -102,7 +105,7 @@ function makeStyles(t: Theme) {
   return StyleSheet.create({
     content: { flex: 1, minWidth: 0 },
     heading: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-    stackedHeading: { flexDirection: 'column', gap: 3 },
+    stackedHeading: { flexDirection: 'column', gap: 4 },
     stackedIdentity: { flex: 0, width: '100%' },
     identity: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
     // Como Instagram/X: el sello va pegado al nombre; un nombre largo baja de renglón (nunca «…») y el sello conserva su columna.
@@ -112,7 +115,7 @@ function makeStyles(t: Theme) {
     location: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, minWidth: 0 },
     locationSeparator: { flexShrink: 0 },
     distance: { flexShrink: 0 },
-    detailLocation: { fontSize: 14, lineHeight: 20 },
+    detailLocation: { fontSize: 15, lineHeight: 20 },
     facts: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 2, minWidth: 0 },
     // Con letra grande el cierre baja a su propia línea (como ViewThatFits).
     stackedFacts: { flexDirection: 'column', alignItems: 'flex-start', gap: 2 },
@@ -122,12 +125,12 @@ function makeStyles(t: Theme) {
     closing: { flex: 1, minWidth: 0, textAlign: 'right' },
     stackedClosing: { flex: 0, textAlign: 'left' },
     icon: { width: 16, height: 18, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-    meta: { flexShrink: 1, fontSize: 12, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
+    meta: { flexShrink: 1, fontSize: 12, lineHeight: 16, fontWeight: '400', color: t.textSecondary },
     numeric: { fontVariant: ['tabular-nums'] },
     priceSlot: { minWidth: 0, alignItems: 'flex-end' },
     trailingPrice: { flexShrink: 0 },
     stackedPrice: { alignSelf: 'flex-end', maxWidth: '100%' },
-    price: { fontSize: 14, lineHeight: 20, fontWeight: '700', textAlign: 'right', color: t.text, fontVariant: ['tabular-nums'] },
-    missingPrice: { fontSize: 12, fontWeight: '400', color: t.textSecondary },
+    price: { fontSize: 15, lineHeight: 20, fontWeight: '700', textAlign: 'right', color: t.text, fontVariant: ['tabular-nums'] },
+    missingPrice: { fontSize: 12, lineHeight: 16, fontWeight: '400', color: t.textSecondary },
   });
 }

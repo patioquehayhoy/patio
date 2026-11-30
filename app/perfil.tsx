@@ -107,15 +107,14 @@ export default function PerfilScreen() {
             acción. */}
         <SettingsGroup c={sc} label="Negocio">
           <SettingsRow c={sc} icon="stats-chart-outline" title="Hoy" sub="Resumen, vistas y lo que más gustó" onPress={() => router.push('/hoy')} />
-          <SettingsRow c={sc} icon="book-outline" title="Mis menús y listas" divider onPress={() => router.push('/historial')} />
-          <SettingsRow c={sc} icon="create-outline" title="Editar mi negocio" divider sub={address || undefined} onPress={() => router.push('/perfil-editar')} />
-          <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" divider onPress={() => router.push('/equipo')} />
+          <SettingsRow c={sc} icon="book-outline" title="Mis menús" onPress={() => router.push('/historial')} />
+          <SettingsRow c={sc} icon="create-outline" title="Editar mi negocio" sub={address || undefined} onPress={() => router.push('/perfil-editar')} />
+          <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
           {principal && <SettingsRow
             c={sc}
             icon="rocket-outline"
             title="Plan"
             sub="Patio Gratis para negocios"
-            divider
             onPress={() => router.push('/plan')}
           />}
         </SettingsGroup>
@@ -131,7 +130,7 @@ const s = StyleSheet.create({
   root: { flex: 1 },
   identity: { marginBottom: 8 },
   demoLabel: { fontSize: 13, lineHeight: 18, marginTop: 4, marginBottom: 12 },
-  followers: { marginTop: 6, fontSize: 14, lineHeight: 19, fontWeight: '400' },
+  followers: { marginTop: 6, fontSize: 15, lineHeight: 20, fontWeight: '400' },
   followersValue: { fontWeight: '700' },
   fonditaName: { ...Type.screen },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, minHeight: 20 },

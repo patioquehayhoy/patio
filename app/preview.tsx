@@ -7,8 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useMenuPreviewController } from '@/lib/controllers/useMenuPreviewController';
-import { useTheme, Type } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
+import { Button } from '@/components/button';
 import { GlassIconButton } from '@/components/glass-button';
 import { PosterCard } from '@/components/menu-poster-card';
 import { noWidow } from '@/lib/typography';
@@ -54,9 +55,7 @@ export default function PreviewScreen() {
         </View>
         <Text style={s.emptyTitle}>{noWidow('Primero publica lo de hoy')}</Text>
         <Text style={s.emptyBody}>{noWidow('Cuando tu menú esté listo, aquí aparecerá para compartirlo.')}</Text>
-        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Crear menú" style={s.emptyButton} onPress={() => router.replace('/crear')} activeOpacity={0.85}>
-          <Text style={s.emptyButtonText}>{noWidow('Crear menú')}</Text>
-        </TouchableOpacity>
+        <Button label="Crear menú" onPress={() => router.replace('/crear')} style={s.emptyButton} />
       </View>
     );
   }
@@ -77,17 +76,7 @@ export default function PreviewScreen() {
       {/* El póster es un objeto compartible real: la acción principal genera
           un JPG y abre la hoja nativa de iOS. */}
       <View style={[s.ctaWrap, { paddingBottom: (insets.bottom || 10) + 24 }]}>
-        <TouchableOpacity
-          style={s.cta}
-          onPress={sharePoster}
-          disabled={sharing || refreshing}
-          activeOpacity={0.85}
-          accessibilityRole="button"
-          accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'}
-          accessibilityState={{ disabled: sharing || refreshing, busy: sharing || refreshing }}>
-          <Ionicons name="share-outline" size={18} color="#FFFFFF" />
-          <Text style={s.ctaText} allowFontScaling={true}>{refreshing ? 'Actualizando…' : sharing ? 'Preparando…' : 'Compartir como imagen'}</Text>
-        </TouchableOpacity>
+        <Button label="Compartir como imagen" icon="share-outline" busy={sharing || refreshing} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'} />
         <TouchableOpacity
           style={s.shareLink}
           onPress={handleOpenProfile}
@@ -106,23 +95,20 @@ export default function PreviewScreen() {
 function makeStyles(c: FonderoColors) {
   return StyleSheet.create({
   root: { flex: 1, backgroundColor: c.bg },
-  emptyRoot: { paddingHorizontal: 28, alignItems: 'center', justifyContent: 'center' },
-  emptyIcon: { width: 68, height: 68, borderRadius: 20, borderCurve: 'continuous', backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center' },
-  emptyTitle: { ...Type.section, marginTop: 18, color: c.text, textAlign: 'center' },
-  emptyBody: { maxWidth: 310, marginTop: 9, fontSize: 15, lineHeight: 21, fontWeight: '400', color: c.textSecondary, textAlign: 'center' },
-  emptyButton: { width: '100%', maxWidth: 330, minHeight: 54, marginTop: 24, borderRadius: 27, borderCurve: 'continuous', backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' },
-  emptyButtonText: { color: '#fff', fontSize: 16, fontWeight: '700' },
-  top: { position: 'absolute', left: 16, right: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
+  emptyRoot: { paddingHorizontal: 32, alignItems: 'center', justifyContent: 'center' },
+  emptyIcon: { width: 68, height: 68, borderRadius: 17, borderCurve: 'continuous', backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center' },
+  emptyTitle: { ...Type.section, marginTop: 16, color: c.text, textAlign: 'center' },
+  emptyBody: { maxWidth: 310, marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: c.textSecondary, textAlign: 'center' },
+  emptyButton: { width: '100%', maxWidth: 330, marginTop: 24 },
+  top: { position: 'absolute', left: Layout.navSide, right: Layout.navSide, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
   // Espaciador de la top bar: mismo ancho que el botón de volver, SIN fondo —
   // solo existe para centrar el título.
   navBtn: { width: 44, height: 44 },
   topTitle: { fontSize: 17, fontWeight: '700', color: c.text, lineHeight: 22 },
 
-  posterWrap: { alignItems: 'center', paddingHorizontal: 22 },
-  ctaWrap: { paddingHorizontal: 22, paddingTop: 12 },
-  cta: { height: 54, borderRadius: 27, borderCurve: 'continuous', backgroundColor: c.accent, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  ctaText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF' },
+  posterWrap: { alignItems: 'center', paddingHorizontal: Layout.screen },
+  ctaWrap: { paddingHorizontal: Layout.screen, paddingTop: 12 },
   shareLink: { minHeight: 44, marginTop: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  shareLinkText: { fontSize: 14, fontWeight: '500' },
+  shareLinkText: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
   });
 }

@@ -4,22 +4,23 @@ import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Modal, PanResponder, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { useHideTabBarWhile } from '@/lib/tab-bar-visibility';
-import { isVerticalSheetDrag, SHEET_DISMISS_MS, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
+import { isVerticalSheetDrag, SHEET_DISMISS_MS, SHEET_SCRIM, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
-import { type Theme, useTheme } from '@/lib/theme';
+import { Edge } from '@/components/edge';
+import { Radius, type Theme, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { libraryFooterMaxHeight, librarySheetHeight } from '@/lib/layout-metrics';
 import { sheetSurfaceTint } from '@/lib/surface-styles';
 
 function sheetStyles(t: Theme) {
-  const border = t.border;
   return StyleSheet.create({
     kav: { flex: 1 },
-    backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.16)' },
-    sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 28, borderTopRightRadius: 28, overflow: 'hidden', borderTopWidth: StyleSheet.hairlineWidth, borderColor: border },
+    backdrop: { flex: 1, backgroundColor: SHEET_SCRIM },
+    sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden' },
     sheetTint: { ...StyleSheet.absoluteFillObject, backgroundColor: sheetSurfaceTint(t.isDark) },
     grabberTouch: { alignItems: 'center', flexShrink: 0 },
     grabber: { width: 36, height: 4, borderRadius: 2, marginTop: 8, marginBottom: 12, backgroundColor: t.isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.10)' },
@@ -28,11 +29,11 @@ function sheetStyles(t: Theme) {
     titleSlot: { position: 'absolute', top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
     titleRow: { paddingHorizontal: 16, paddingTop: 4, paddingBottom: 8, alignItems: 'center' },
     backButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    panelTitle: { textAlign: 'center', flexShrink: 1, fontSize: 17, lineHeight: 23, fontWeight: '700', color: t.text },
+    panelTitle: { textAlign: 'center', flexShrink: 1, fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text },
     panelActions: { minWidth: 44, maxWidth: '100%', minHeight: 44, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4, flexShrink: 0 },
     headerIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    headerTextAction: { minWidth: 44, minHeight: 44, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-    panelClear: { fontSize: 16, lineHeight: 20, fontWeight: '700', color: t.text },
+    headerTextAction: { minWidth: 44, minHeight: 44, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+    panelClear: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
   });
 }
 
@@ -156,7 +157,7 @@ export function LibrarySheet({ visible, onClose, title, viewKey: viewKeyProp, on
     <Modal transparent visible animationType="none" onRequestClose={overlay && onOverlayClose ? onOverlayClose : onBack ?? (() => dismissRef.current())} statusBarTranslucent>
       {/* The absolute sheet follows the keyboard frame; adding padding to a
           KeyboardAvoidingView cannot reposition an absolute bottom child. */}
-      <View style={s.kav}>
+      <GestureHandlerRootView style={s.kav}>
         <Animated.View style={[s.backdrop, { opacity: backdropOpacity }]}>
           <TouchableOpacity activeOpacity={1} style={StyleSheet.absoluteFillObject} onPress={() => dismissRef.current()} accessibilityRole="button" accessibilityLabel="Cerrar" />
         </Animated.View>
@@ -180,17 +181,17 @@ export function LibrarySheet({ visible, onClose, title, viewKey: viewKeyProp, on
                   setLeadingMeasures((current) => current[viewKey] === width ? current : { ...current, [viewKey]: width });
                 }}>
                   {leadingAction ?? (onBack
-                    ? <TouchableOpacity onPress={onBack} style={s.backButton} accessibilityRole="button" accessibilityLabel="Volver"><Ionicons name="chevron-back" size={21} color={theme.text} /></TouchableOpacity>
-                    : !hideClose && <TouchableOpacity style={s.headerIcon} accessibilityRole="button" accessibilityLabel="Cerrar" accessibilityState={{ disabled: !!dismissDisabled }} disabled={dismissDisabled} onPress={() => dismissRef.current()}><Ionicons name="close" size={21} color={theme.textSecondary} /></TouchableOpacity>)}
+                    ? <TouchableOpacity activeOpacity={0.7} onPress={onBack} style={s.backButton} accessibilityRole="button" accessibilityLabel="Volver"><Ionicons name="chevron-back" size={20} color={theme.text} /></TouchableOpacity>
+                    : !hideClose && <TouchableOpacity activeOpacity={0.7} style={s.headerIcon} accessibilityRole="button" accessibilityLabel="Cerrar" accessibilityState={{ disabled: !!dismissDisabled }} disabled={dismissDisabled} onPress={() => dismissRef.current()}><Ionicons name="close" size={20} color={theme.textSecondary} /></TouchableOpacity>)}
                 </View>
                 {!separateTitle && <View pointerEvents="none" accessibilityElementsHidden={!controlsMeasured} style={[s.titleSlot, { left: sideWidth, right: sideWidth }, !controlsMeasured && { opacity: 0 }]}>{!hideTitle && <Text accessibilityRole="header" accessibilityLiveRegion="polite" style={s.panelTitle}>{noWidow(title)}</Text>}</View>}
                 <View style={[s.panelActions, { marginLeft: 'auto', justifyContent: 'flex-end' }]} onLayout={(event) => {
                   const width = event.nativeEvent.layout.width;
                   setTrailingMeasures((current) => current[viewKey] === width ? current : { ...current, [viewKey]: width });
                 }}>
-                  {!!onClear && <TouchableOpacity style={s.headerTextAction} accessibilityRole="button" accessibilityLabel={`Limpiar ${title.toLowerCase()}`} onPress={onClear}><Text numberOfLines={1} style={s.panelClear}>Limpiar</Text></TouchableOpacity>}
+                  {!!onClear && <TouchableOpacity activeOpacity={0.7} style={s.headerTextAction} accessibilityRole="button" accessibilityLabel={`Limpiar ${title.toLowerCase()}`} onPress={onClear}><Text numberOfLines={1} style={s.panelClear}>Limpiar</Text></TouchableOpacity>}
                   {headerActions}
-                  {onCreate && <TouchableOpacity style={s.headerIcon} disabled={dismissDisabled} accessibilityState={{ disabled: !!dismissDisabled }} onPress={onCreate} accessibilityRole="button" accessibilityLabel="Nueva lista"><Ionicons name="add" size={22} color={theme.text} /></TouchableOpacity>}
+                  {onCreate && <TouchableOpacity activeOpacity={0.7} style={s.headerIcon} disabled={dismissDisabled} accessibilityState={{ disabled: !!dismissDisabled }} onPress={onCreate} accessibilityRole="button" accessibilityLabel="Nueva lista"><Ionicons name="add" size={22} color={theme.text} /></TouchableOpacity>}
                 </View>
               </View>
               {separateTitle && !hideTitle && <View style={s.titleRow}><Text accessibilityRole="header" accessibilityLiveRegion="polite" style={s.panelTitle}>{noWidow(title)}</Text></View>}
@@ -210,6 +211,7 @@ export function LibrarySheet({ visible, onClose, title, viewKey: viewKeyProp, on
               keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}
               onContentSizeChange={(_width, height) => setFooterHeight(height)}>{footer}</ScrollView>
           </View>}
+          <Edge sheet />
         </Animated.View>
         {/* El menú de acciones por lista vive AQUÍ — dentro del mismo Modal
             (evita el bug real de dos <Modal> de RN anidados en iOS, ver
@@ -221,7 +223,7 @@ export function LibrarySheet({ visible, onClose, title, viewKey: viewKeyProp, on
             el panel de abajo). Como hermano del sheet, cubre toda la pantalla
             igual que el ActionSheet real. */}
         {overlay}
-      </View>
+      </GestureHandlerRootView>
     </Modal>
   );
 }

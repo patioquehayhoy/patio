@@ -1,3 +1,7 @@
+import { Button } from '@/components/button';
+import { Field } from '@/components/field';
+import { GlassIconButton } from '@/components/glass-button';
+import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
 import { BusinessCategoryIcon } from '@/components/business-category-icon';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -13,7 +17,6 @@ import {
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -22,7 +25,6 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BusinessPaymentSelector } from '@/components/business-payment-selector';
 import { BusinessScheduleEditor } from '@/components/business-schedule-editor';
 import { saveUserRole } from '@/lib/entry-flow';
-import { Colors } from '@/lib/colors';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { sanitizeNombreInput } from '@/lib/fondita-name';
 import {
@@ -36,7 +38,7 @@ import {
 } from '@/lib/menu-store';
 import { BUSINESS_TYPE_LABELS, confirmedSchedule, saveSmartSetup, type BusinessType, type SmartSetupResult } from '@/lib/smart-setup';
 import { checkReservedName, CONTENT_REJECTED_MESSAGE, isContentRejected, isReservedName, RESERVED_NAME_MESSAGE } from '@/lib/content-safety';
-import { useTheme, Type } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { TEXT_LIMITS } from '@/lib/text-limits';
 import { PlacePhotoPicker } from '@/components/place-photo-picker';
@@ -123,32 +125,14 @@ function StepHeader({ colors, title, subtitle }: {
   );
 }
 
-// Estados homologados (2026-11-01): si falta algo, superficie con borde fino
-// y el texto dice qué falta; listo, naranja; en curso, naranja con indicador.
-function ContinueButton({ colors, missing, label: readyLabel, loading, onPress }: {
-  colors: FonderoColors;
+// Si falta algo, el botón se apaga y dice qué falta.
+function ContinueButton({ missing, label, loading, onPress }: {
   missing?: string;
   label?: string;
   loading?: boolean;
   onPress: () => void;
 }) {
-  const label = missing ?? readyLabel ?? 'Continuar';
-  return (
-    <TouchableOpacity
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: !!missing || loading, busy: loading }}
-      disabled={!!missing || loading}
-      onPress={onPress}
-      activeOpacity={0.85}
-      style={[s.continueButton, missing
-        ? { backgroundColor: colors.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border }
-        : { backgroundColor: colors.accent }]}>
-      {loading
-        ? <ActivityIndicator size="small" color="#FFFFFF" />
-        : <Text style={[s.continueText, { color: missing ? colors.textSecondary : '#FFFFFF' }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>{noWidow(label)}</Text>}
-    </TouchableOpacity>
-  );
+  return <Button label={missing ?? label ?? 'Continuar'} disabled={!!missing} busy={loading} onPress={onPress} maxFontSizeMultiplier={1.3} style={s.continueButton} />;
 }
 
 export default function PatioSmartScreen() {
@@ -348,7 +332,7 @@ export default function PatioSmartScreen() {
           onPress={() => setStage('photo')}
           activeOpacity={0.7}
           style={[s.finishBack, { top: insets.top + 8 }]}>
-          <Ionicons name="chevron-back" size={21} color={colors.accent} />
+          <Ionicons name="chevron-back" size={20} color={colors.accent} />
         </TouchableOpacity>
 
         <View style={s.finishIdentity} pointerEvents="none">
@@ -370,16 +354,7 @@ export default function PatioSmartScreen() {
           <Text style={s.finishBody} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.6}>
             {noWidow('Patio lo lee y lo acomoda por ti. Tú solo revisas y publicas.')}
           </Text>
-          <TouchableOpacity
-            onPress={() => router.replace({ pathname: '/foto-menu', params: { source: 'camera' } })}
-            activeOpacity={0.85}
-            style={s.finishButton}
-            accessibilityRole="button"
-            accessibilityLabel="Tomar foto del menú">
-            <Text style={s.finishButtonText} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.3}>
-              {noWidow('Tomar foto del menú')}
-            </Text>
-          </TouchableOpacity>
+          <Button label="Tomar foto del menú" maxFontSizeMultiplier={1.3} onPress={() => router.replace({ pathname: '/foto-menu', params: { source: 'camera' } })} style={s.finishButton} />
           {/* La cámara ya trae Fotos y «A mano»; aquí solo la salida. */}
           <TouchableOpacity
             onPress={() => router.replace('/historial')}
@@ -400,14 +375,7 @@ export default function PatioSmartScreen() {
     <View style={[s.root, { backgroundColor: colors.bg }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={[s.nav, { paddingTop: insets.top + 8 }]}>
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel={stage === 'name' ? 'Cerrar' : 'Volver'}
-          onPress={goBack}
-          activeOpacity={0.7}
-          style={[s.close, { backgroundColor: colors.surface }]}>
-          <Ionicons name={stage === 'name' ? 'close' : 'chevron-back'} size={21} color={colors.accent} />
-        </TouchableOpacity>
+        <GlassIconButton icon={stage === 'name' ? 'close' : 'chevron-back'} accessibilityLabel={stage === 'name' ? 'Cerrar' : 'Volver'} onPress={goBack} />
         <View style={s.progress} accessibilityLabel={`Paso ${stepIndex + 1} de ${STEP_COUNT}`}>
           {Array.from({ length: STEP_COUNT }, (_, step) => step).map((step) => (
             <View
@@ -427,7 +395,7 @@ export default function PatioSmartScreen() {
       </View>
 
       <ScrollView
-        contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 32 }]}
+        contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         automaticallyAdjustKeyboardInsets
@@ -435,13 +403,13 @@ export default function PatioSmartScreen() {
         {stage === 'name' && (
           <>
             <StepHeader colors={colors} title="Nombre de tu negocio" subtitle="Así lo encontrará la gente en Patio." />
-            <View style={[s.field, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <Text style={[s.fieldLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>NOMBRE</Text>
-              <TextInput
+            <Group padded style={s.field}>
+              <Field
+                first
+                label="Nombre"
                 accessibilityLabel="Nombre del negocio"
                 value={result.nombre}
                 onChangeText={(nombre) => { update({ nombre: sanitizeNombreInput(nombre) }); if (nameError) setNameError(''); }}
-                selectionColor={colors.accent}
                 returnKeyType="next"
                 clearButtonMode="while-editing"
                 autoCorrect={false}
@@ -451,12 +419,10 @@ export default function PatioSmartScreen() {
                   void continueFromName();
                 }}
                 maxFontSizeMultiplier={1.4}
-                style={[s.fieldInput, { color: colors.text }]}
               />
-            </View>
+            </Group>
             {!!nameError && <Text style={[s.nameError, { color: colors.danger }]} maxFontSizeMultiplier={1.4}>{noWidow(nameError)}</Text>}
             <ContinueButton
-              colors={colors}
               missing={result.nombre.trim() ? undefined : 'Falta el nombre'}
               onPress={() => { Keyboard.dismiss(); void continueFromName(); }}
             />
@@ -470,18 +436,23 @@ export default function PatioSmartScreen() {
               title="¿Qué tipo de lugar es?"
               subtitle="Así te encuentran por lo que preparas."
             />
-            <View style={s.typeGrid}>
+            <Group style={s.typeGrid}>
               {BUSINESS_TYPES.map((item) => {
                 const selected = result.tipos.includes(item.id);
                 const atMax = result.tipos.length >= MAX_CATEGORIES;
                 const locked = atMax && !selected;
                 return (
-                  <TouchableOpacity
+                  <Row
                     key={item.id}
+                    lead={<Tile background={colors.iconBg}><BusinessCategoryIcon category={item.id} size={22} color={selected ? colors.accent : colors.textSecondary} /></Tile>}
+                    title={item.label}
+                    selected={selected}
+                    right={<Ionicons name={selected ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={selected ? colors.accent : locked ? colors.border : colors.textMute} />}
+                    color={locked ? colors.textMute : undefined}
+                    disabled={locked}
                     accessibilityRole="checkbox"
                     accessibilityLabel={item.label}
                     accessibilityState={{ checked: selected, disabled: locked }}
-                    disabled={locked}
                     onPress={() => {
                       if (selected) {
                         const next = result.tipos.filter((id) => id !== item.id);
@@ -495,37 +466,26 @@ export default function PatioSmartScreen() {
                         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
                       }
                     }}
-                    style={[
-                      s.typeOption,
-                      { backgroundColor: colors.surface, borderColor: selected ? colors.accent : colors.border },
-                      locked && s.typeOptionLocked,
-                    ]}>
-                    <BusinessCategoryIcon category={item.id} size={19} color={selected ? colors.accent : colors.textSecondary} />
-                    <Text style={[s.typeLabel, { color: colors.text }]}>{item.label}</Text>
-                    {selected ? <Ionicons name="checkmark-circle" size={18} color={colors.accent} /> : null}
-                  </TouchableOpacity>
+                  />
                 );
               })}
-            </View>
+            </Group>
             {result.tipos.includes('otro') ? (
-              <View style={[s.field, s.otroField, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-                <Text style={[s.fieldLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>¿DE QUÉ ES TU NEGOCIO?</Text>
-                <TextInput
+              <Group padded style={[s.field, s.otroField]}>
+                <Field
+                  first
+                  label="¿De qué es tu negocio?"
                   accessibilityLabel="De qué es tu negocio"
                   value={result.otroGiro ?? ''}
                   onChangeText={(otroGiro) => update({ otroGiro: otroGiro.slice(0, 40) })}
                   placeholder="Tamales, crepas, pozole…"
-                  placeholderTextColor={colors.textMute}
-                  selectionColor={colors.accent}
                   returnKeyType="done"
                   autoCapitalize="sentences"
                   maxFontSizeMultiplier={1.4}
-                  style={[s.fieldInput, { color: colors.text }]}
                 />
-              </View>
+              </Group>
             ) : null}
             <ContinueButton
-              colors={colors}
               missing={!result.tipos.length ? 'Elige el tipo de lugar' : result.tipos.includes('otro') && !result.otroGiro?.trim() ? 'Escribe de qué es' : undefined}
               onPress={() => { Keyboard.dismiss(); setStage('location'); }}
             />
@@ -540,33 +500,23 @@ export default function PatioSmartScreen() {
               subtitle="Esto coloca tu negocio en el mapa de Patio."
             />
 
-            <TouchableOpacity
-              accessibilityRole="button"
-              onPress={useCurrentLocation}
-              accessibilityLabel={hasCoordinates ? 'Actualizar ubicación del negocio' : 'Usar mi ubicación actual'}
-              accessibilityState={{ disabled: locating, busy: locating }}
-              disabled={locating}
-              activeOpacity={0.7}
-              style={[s.locationAction, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <View style={[s.locationIcon, { backgroundColor: colors.iconBg }]}>
-                {locating
-                  ? <ActivityIndicator size="small" color={colors.text} />
-                  : <Ionicons name={hasCoordinates ? 'checkmark' : 'navigate-outline'} size={18} color={colors.text} />}
-              </View>
-              <View style={s.locationCopy}>
-                <Text style={[s.locationTitle, { color: colors.text }]} maxFontSizeMultiplier={1.4}>
-                  {hasCoordinates ? noWidow('Ubicación guardada') : noWidow('Usar mi ubicación actual')}
-                </Text>
-                <Text style={[s.locationHint, { color: colors.textSecondary }]} maxFontSizeMultiplier={1.5}>
-                  {noWidow(hasCoordinates ? 'Puedes ajustar la dirección abajo.' : 'La forma más rápida de aparecer en el mapa.')}
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={16} color={colors.textMute} />
-            </TouchableOpacity>
+            <Group style={s.locationAction}>
+              <Row
+                lead={locating ? <Tile background={colors.iconBg}><ActivityIndicator size="small" color={colors.text} /></Tile> : <IconTile icon={hasCoordinates ? 'checkmark' : 'navigate-outline'} color={colors.text} />}
+                title={hasCoordinates ? 'Ubicación guardada' : 'Usar mi ubicación actual'}
+                sub={hasCoordinates ? 'Puedes ajustar la dirección abajo.' : 'La forma más rápida de aparecer en el mapa.'}
+                chevron
+                onPress={useCurrentLocation}
+                disabled={locating}
+                accessibilityLabel={hasCoordinates ? 'Actualizar ubicación del negocio' : 'Usar mi ubicación actual'}
+                accessibilityState={{ disabled: locating, busy: locating }}
+              />
+            </Group>
 
-            <View style={[s.field, s.addressField, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <Text style={[s.fieldLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>DIRECCIÓN</Text>
-              <TextInput
+            <Group padded style={[s.field, s.addressField]}>
+              <Field
+                first
+                label="Dirección"
                 accessibilityLabel="Dirección del negocio"
                 value={result.direccion}
                 onChangeText={(direccion) => { setAddressCheck({ status: 'idle' }); update({ direccion: direccion.slice(0, TEXT_LIMITS.address), latitude: null, longitude: null }); }}
@@ -574,16 +524,13 @@ export default function PatioSmartScreen() {
                 textContentType="fullStreetAddress"
                 autoComplete="street-address"
                 placeholder="Calle, número y colonia"
-                placeholderTextColor={colors.textMute}
-                selectionColor={colors.accent}
                 returnKeyType="done"
                 clearButtonMode="while-editing"
                 autoCapitalize="words"
                 onSubmitEditing={continueFromLocation}
                 maxFontSizeMultiplier={1.4}
-                style={[s.fieldInput, { color: colors.text }]}
               />
-            </View>
+            </Group>
 
             {result.tipos.includes('casa') && addressCheck.status === 'idle' && (
               // Vender desde casa no obliga a publicar el departamento.
@@ -593,7 +540,7 @@ export default function PatioSmartScreen() {
             )}
             {addressCheck.status === 'found' && (
               <View style={s.addressCheck} accessibilityLiveRegion="polite">
-                <Ionicons name="location" size={15} color={colors.accent} />
+                <Ionicons name="location" size={16} color={colors.accent} />
                 <Text style={[s.addressCheckText, { color: colors.text }]} maxFontSizeMultiplier={1.5}>{noWidow(`Te ubicamos en ${addressCheck.label}. ¿Es aquí?`)}</Text>
               </View>
             )}
@@ -603,7 +550,6 @@ export default function PatioSmartScreen() {
               </Text>
             )}
             <ContinueButton
-              colors={colors}
               missing={!hasLocation ? 'Falta la dirección' : undefined}
               label={addressCheck.status === 'found' ? 'Sí, es aquí' : addressCheck.status === 'notFound' ? 'Continuar así' : undefined}
               loading={locating}
@@ -626,7 +572,6 @@ export default function PatioSmartScreen() {
             </View>
 
             <ContinueButton
-              colors={colors}
               missing={selectedDays.length ? undefined : 'Elige los días que abres'}
               onPress={confirmSchedule}
             />
@@ -650,7 +595,7 @@ export default function PatioSmartScreen() {
             {/* Número del negocio, opcional, en el mismo paso: si tiene
                 WhatsApp, la gente puede escribirle desde la ficha. */}
             <View style={s.contactEditor}>
-              <Text style={[s.contactLabel, { color: colors.textMute }]} allowFontScaling={true}>{noWidow('NÚMERO DEL NEGOCIO · OPCIONAL')}</Text>
+              <GroupLabel>Número del negocio · opcional</GroupLabel>
               <BusinessContactEditor
                 colors={colors}
                 telefono={telefono}
@@ -660,7 +605,6 @@ export default function PatioSmartScreen() {
               />
             </View>
             <ContinueButton
-              colors={colors}
               missing={Object.values(result.pagos).some(Boolean) ? undefined : 'Elige cómo te pagan'}
               loading={loading}
               onPress={confirmPayments}
@@ -675,7 +619,7 @@ export default function PatioSmartScreen() {
             <StepHeader
               colors={colors}
               title="La foto de tu lugar"
-              subtitle="Es lo primero que ve la gente en tu ficha: tu fachada o lo que mejor te sale."
+              subtitle="Es lo primero que ve la gente en tu ficha: lo que mejor te sale o tu fachada."
             />
             <View style={s.photoEditor}>
               <PlacePhotoPicker
@@ -689,7 +633,6 @@ export default function PatioSmartScreen() {
               </Text>
             </View>
             <ContinueButton
-              colors={colors}
               missing={placePhoto ? undefined : 'Elige una foto'}
               onPress={() => setStage('finish')}
             />
@@ -710,52 +653,38 @@ export default function PatioSmartScreen() {
 const s = StyleSheet.create({
   nameError: { marginTop: 8, fontSize: 13, lineHeight: 18 },
   root: { flex: 1 },
-  nav: { minHeight: 58, paddingHorizontal: 16, paddingBottom: 10, flexDirection: 'row', alignItems: 'center' },
-  close: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  progress: { position: 'absolute', left: 0, right: 0, bottom: 26, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+  nav: { minHeight: Layout.nav, paddingHorizontal: Layout.navSide, paddingBottom: 4, flexDirection: 'row', alignItems: 'center' },
+  progress: { position: 'absolute', left: 0, right: 0, bottom: 21, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
   progressDot: { width: 6, height: 6, borderRadius: 3 },
   progressDotCurrent: { width: 18 },
-  content: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 24 },
-  headerBlock: { alignItems: 'center', paddingHorizontal: 10 },
+  content: { flexGrow: 1, paddingHorizontal: Layout.screen, paddingTop: 24 },
+  headerBlock: { alignItems: 'center', paddingHorizontal: Layout.inset },
   title: { ...Type.screen, maxWidth: 340, textAlign: 'center' },
-  subtitle: { maxWidth: 330, marginTop: 10, fontSize: 16, lineHeight: 22, fontWeight: '400', textAlign: 'center' },
-  field: { marginTop: 30, minHeight: 76, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingTop: 11, paddingBottom: 10 },
-  fieldLabel: { fontSize: 11, lineHeight: 14, fontWeight: '700', letterSpacing: 0.8 },
-  fieldInput: { flex: 1, minHeight: 36, padding: 0, fontSize: 19, lineHeight: 25, fontWeight: '500' },
+  subtitle: { ...Type.body, maxWidth: 330, marginTop: 8, textAlign: 'center' },
+  field: { marginTop: 24 },
   addressField: { marginTop: 12 },
-  addressCheck: { marginTop: 12, paddingHorizontal: 4, flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
-  addressCheckText: { flex: 1, fontSize: 14, lineHeight: 19, fontWeight: '400' },
-  addressError: { marginTop: 10, paddingHorizontal: 4, fontSize: 13, lineHeight: 18, fontWeight: '400' },
+  addressCheck: { marginTop: 12, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  addressCheckText: { flex: 1, fontSize: 15, lineHeight: 20, fontWeight: '400' },
+  addressError: { marginTop: 8, paddingHorizontal: Layout.inset, fontSize: 13, lineHeight: 18, fontWeight: '400' },
   otroField: { marginTop: 12 },
-  continueButton: { minWidth: 154, minHeight: 54, alignSelf: 'center', marginTop: 26, paddingHorizontal: 26, borderRadius: 27, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
-  continueText: { fontSize: 16, fontWeight: '700' },
-  photoEditor: { marginTop: 30, gap: 10 },
+  continueButton: { marginTop: 24 },
+  photoEditor: { marginTop: 24, gap: 8 },
   photoHint: { fontSize: 13, lineHeight: 18, fontWeight: '400', textAlign: 'center', paddingHorizontal: 8 },
   laterButton: { minHeight: 44, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 16, marginTop: 6 },
-  laterText: { fontSize: 16, fontWeight: '400' },
-  locationAction: { minHeight: 76, marginTop: 28, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  locationIcon: { width: 38, height: 38, borderRadius: 12, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
-  locationCopy: { flex: 1, minWidth: 0 },
-  typeGrid: { marginTop: 26, gap: 8 },
-  typeOption: { minHeight: 52, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  typeOptionLocked: { opacity: 0.4 },
-  typeLabel: { flex: 1, fontSize: 14, fontWeight: '700' },
-  locationTitle: { fontSize: 15, lineHeight: 19, fontWeight: '700' },
-  locationHint: { marginTop: 3, fontSize: 12, lineHeight: 16, fontWeight: '400' },
+  laterText: { fontSize: 16, lineHeight: 21, fontWeight: '400' },
+  locationAction: { marginTop: 24 },
+  typeGrid: { marginTop: 24 },
   scheduleEditor: { marginTop: 24 },
-  paymentEditor: { marginTop: 30 },
-  contactEditor: { marginTop: 24, gap: 6 },
-  contactLabel: { fontSize: 11, lineHeight: 14, fontWeight: '700', letterSpacing: 0.8 },
+  paymentEditor: { marginTop: 24 },
+  contactEditor: {},
   finishRoot: { flex: 1, backgroundColor: '#0B0B0C' },
-  finishBack: { position: 'absolute', left: 16, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.28)', alignItems: 'center', justifyContent: 'center', zIndex: 2 },
-  finishIdentity: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
+  finishBack: { position: 'absolute', left: Layout.navSide, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.28)', alignItems: 'center', justifyContent: 'center', zIndex: 2 },
+  finishIdentity: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
   finishName: { ...Type.celebration, maxWidth: 350, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.28)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 16 },
-  finishContent: { position: 'absolute', left: 26, right: 26, bottom: 0, alignItems: 'center' },
+  finishContent: { position: 'absolute', left: Layout.screen, right: Layout.screen, bottom: 0, alignItems: 'center' },
   finishTitle: { color: '#fff', ...Type.section, textAlign: 'center' },
-  finishBody: { maxWidth: 340, color: 'rgba(255,255,255,0.74)', marginTop: 8, fontSize: 15, lineHeight: 21, fontWeight: '400', textAlign: 'center' },
-  // La única acción destacada de la pantalla va en naranja (CLAUDE.md).
-  finishButton: { minHeight: 54, marginTop: 22, paddingHorizontal: 24, borderRadius: 27, borderCurve: 'continuous', backgroundColor: Colors.accent, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  finishButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
-  finishEdit: { minHeight: 44, marginTop: 4, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center' },
-  finishEditText: { color: 'rgba(255,255,255,0.82)', fontSize: 15, fontWeight: '700' },
+  finishBody: { maxWidth: 340, color: 'rgba(255,255,255,0.74)', marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', textAlign: 'center' },
+  finishButton: { alignSelf: 'stretch', marginTop: 24 },
+  finishEdit: { minHeight: 44, marginTop: 4, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+  finishEditText: { color: 'rgba(255,255,255,0.82)', fontSize: 15, lineHeight: 20, fontWeight: '700' },
 });

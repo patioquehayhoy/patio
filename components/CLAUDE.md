@@ -1,3 +1,74 @@
+## Un solo sistema: las piezas (Parco, 2026-11-28 y 29)
+
+Decisión, medidas y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial
+de Apple (aire, esquinas, contorno, botones, sin líneas),
+`docs/BOTONES_Y_ESQUINAS_2026-11-29.md`. Se ve en el brandbook
+(`artifacts/patio-sistema.html`, parte 2). Reglas al usarlas:
+
+- `Group` dibuja el fondo y el contorno (encima, sin mover nada): `padded` si adentro no
+  van filas, `outline={null}` si la caja va en color. Una caja que se toca entera es
+  `BoxButton`; una que se arma por pedazos (Patios A–Z), `Contour` con `first` y `last`.
+- `Row` no lleva línea: se ilumina al tocarla (`Lit`, a los 70 ms para que no parpadee al
+  desplazar). `selected` = la opción elegida (iluminada y en acento); `lit` = seleccionada
+  con su círculo (solo iluminada). Nunca `activeOpacity` para una fila: se ilumina.
+  Lo que no es `Row` y también se ilumina usa `usePressed` + `Lit` (`MenuRow`).
+- `Button` es el único botón de 50: `accent`, `ink`, `neutral` (gris), `danger`, `glass`
+  (solo entrada y bienvenida); `disabled` con el texto de lo que falta; `dark` sobre foto.
+- `Field` (adentro de `Group padded`): etiqueta, a 6 lo que se escribe, `first` el
+  primero. El toque es de 44 con relleno y margen negativo (`fieldTouch`): no abre aire.
+- `Edge` va al final y encima, en todo lo que flota (hoja: `sheet`); `floatingEdge(theme)`
+  si el borde puede ir en el mismo estilo.
+- Esquinas solo de `Radius` y con `borderCurve: 'continuous'`; un gris, `theme.fill`.
+- Viven con margen de 16: en un contenedor con `paddingHorizontal: Layout.screen`
+  o con `marginHorizontal` propio (Menús y Patios, por la barra de letras).
+- `Row`: `strong` si el título es el nombre de algo; `detail` para un dato en su
+  renglón (correo, cuándo vence); `top` si puede pasar de dos renglones; `right`
+  es un valor o control que no se toca aparte; `accessory` se toca aparte («···»)
+  y VoiceOver lo lee aparte.
+- `GroupLabel`: `right` con texto es una cuenta; con un control, va a la orilla de
+  la caja (Menús).
+- Todo lo que abre una fila mide `tileSize(fontScale)`: `Tile`, `IconTile`,
+  `CheckTile`, `DateTile`, `PatioIdentityIcon`, `AvatarCircle` sin `size`. La
+  inicial de una persona no escala aparte: el círculo ya creció.
+- `PlaceRow` + `usePlaceActions(removal?)`: la fila de lugar y sus gestos. «Dejar
+  de seguir» confirma en toda lista.
+- `Chip` (uno: `radio`; varios: `checkbox`; una sugerencia: `button`), `DayDots`
+  (LU…DO, igual en el alta y en un día de tianguis), `Segmented` (`tab` para secciones, `radio` en un
+  formulario), `CompactButton` (`accent`, `ink`, `neutral`).
+- `LoadError` si la pantalla quedó vacía; `RetryLine` si ya hay contenido.
+- El alto de una hoja sale de sus filas (`SHEET_CHROME` + filas en
+  `foodie-filter-bar`): con un número fijo, Filtros escondía su tercera fila.
+- Prueba: `scripts/tests/interface-system.test.cjs`. En pruebas de pantallas, las
+  piezas salen de `scripts/tests/interface-mocks.cjs`.
+- Para verlas sin teléfono: dibujarlas con react-native-web (como
+  `scripts/design/card-preview.cjs`) en claro, oscuro y letra grande.
+
+## Menús y Patios en cajas, recuadro de 44 y logo (Parco, 2026-11-28)
+
+Decisiones, Jev y fuentes: `docs/MENUS_Y_PATIOS_2026-11-28.md`. Medidas:
+`docs/DESIGN_SYSTEM.md`, «Bibliotecas en cajas».
+
+- `DateTile` (Menús) y `PatioIdentityIcon` (lugares) comparten ancho
+  (`tileSize`, `lib/menu-tile.ts`): 44, hasta 57 con letra grande. Nunca meter
+  otro ícono en esa columna.
+- `lib/place-tile.ts` decide qué va adentro (logo → foto chica → foto → dibujo)
+  y `lib/place-groups.ts` los grupos de Patios. Reglas puras, con prueba en
+  `scripts/tests/menu-tile.test.cjs`.
+- La foto del lugar se sube con una chica de 264 px (`…-mini.jpg`) para el
+  recuadro; las de antes usan la grande.
+- `BusinessLogoPicker` («Editar mi negocio», nunca en el alta): recorte
+  cuadrado, aviso si mide menos de 250 px, vista previa a 44 y se guarda aparte.
+  Solo se muestran logos de `business-logos` (`isBusinessLogoUrl`); el servidor
+  exige que sea de la carpeta de alguien del equipo.
+- El menú de una fila se ancla con un `ref` fijo (`rowAnchor`), nunca con un
+  objeto nuevo en cada render: el menú volvería a animarse al redibujarse.
+- Una acción de dos palabras o más al deslizar lleva su salto en el texto
+  («Dejar\nde seguir»): nunca una palabra sola abajo.
+- `useNow`: la hora de lo que dice «ahora» u «hoy». Sin eso, al regresar a la
+  app al día siguiente el menú de ayer seguía como «Lo que ven hoy».
+- Dejar de seguir desde Patios también lo quita en el servidor, solo ese lugar
+  (`removePatioFollows`); antes seguían llegando sus avisos.
+
 ## Seleccionar varios platillos (Parco, 2026-11-28)
 
 Arrastrar sirve con pocos; acomodar diez (cinco sopas, dos bebidas, dos
@@ -204,7 +275,7 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
 - **Arriba, como una barra de iOS** (HIG, Toolbars; segunda vuelta del 16
   nov, docs/EDITOR_MENU_INVESTIGACION_2026-11-16.md §9): a la izquierda «‹»
   (vidrio, sin texto) y el nombre del menú; a la derecha la única acción
-  destacada, la cápsula naranja «Publicar». Sin un platillo de
+  destacada, «Publicar» en naranja. Sin un platillo de
   hoy, «Publicar» se ve apagado. Ya no hay «Publicar menú» al final de la
   lista ni «Listo» que guarda.
 - **Guardar no es un botón** (como Notas): el borrador se guarda solo al
@@ -240,8 +311,8 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   quietos detrás de la fila y ella los destapa (cortina): las palabras no se
   mueven ni se estiran, y cada botón mide lo que su palabra (mínimo 76; así
   «Eliminar» no se corta). Más allá de los botones solo crece el color. En
-  Menús la fila cruza la orilla de la lista (`outerStyle`) para que los
-  botones lleguen al borde de la pantalla; el texto y la línea no se mueven.
+  Menús y Patios los botones llegan a la orilla de su caja, que recorta las
+  esquinas (28 nov; antes, a la orilla de la pantalla).
   Al soltar se abre o se cierra, nunca a medias.
   **Rapidez:** los gestos se crean una vez por renglón (`useMemo` en
   `SwipeRow`, caché por renglón en `board-drag`) y llaman a lo de ese momento
@@ -252,11 +323,11 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   otra fila, tocar fuera, desplazar o arrastrar la cierra, y tocar la fila
   abierta solo la cierra. Hasta el fondo (`fullSwipe`, solo donde hay
   «Deshacer») hace «Eliminar» con un golpecito al pasar el punto; si la
-  acción no se pudo, la fila regresa. En Menús no hay «···»: deslizar
-  muestra «Más» (lo demás, en el mismo menú anclado) y «Eliminar» (pide
-  confirmar: no tiene «Deshacer»); mantener presionado sigue seleccionando
-  varios, igual que en Guardados. Con VoiceOver, «Más acciones» y
-  «Eliminar» son acciones de la fila. Si la app se va al fondo a medio
+  acción no se pudo, la fila regresa. En Menús y en Patios: deslizar
+  muestra «Más» (lo demás, en el mismo menú anclado) y «Eliminar» o «Dejar de
+  seguir» (piden confirmar: no tienen «Deshacer»); mantener presionado abre ese
+  mismo menú (28 nov; antes seleccionaba). Con VoiceOver, las dos son acciones
+  de la fila. Si la app se va al fondo a medio
   arrastre, todo regresa a su lugar. Con el teclado abierto no
   hay gestos (se selecciona texto; «Eliminar» está en la barra). No apagar
   los gestos a medio arrastre: apagar un gesto activo lo cancela.
@@ -269,9 +340,8 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   levantar (`slots`), así el hueco no brinca. Al soltar, la copia se asienta
   y el menú cambia en el mismo instante que se cierran los huecos (sin
   animación de por medio).
-  Levantar y soltar (16 nov): la copia es idéntica al renglón (mismas líneas,
-  «Descripción» y «$» en gris, misma columna de precio, mismo fondo de la
-  tarjeta) y no crece: al levantar solo aparece la sombra (`LIFT_MS`) y al
+  Levantar y soltar (16 nov): la copia es idéntica al renglón («Descripción» y «$»
+  en gris, misma columna de precio, mismo fondo de la tarjeta) y no crece: al levantar solo aparece la sombra (`LIFT_MS`) y al
   soltar la copia se desliza a su lugar mientras la sombra se apaga
   (`SETTLE_MS`); ninguna letra brinca. Si lo sueltas donde estaba o el toque
   se cancela, su lugar se vuelve a abrir mientras regresa. Las fotos del
@@ -500,7 +570,7 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
     platillo», Reportar). Dos toques: me gusta. Mantenerla presionada abre
     lo mismo.
   - El corazón va en la MISMA columna que el de cada platillo del menú: caja
-    de 21 pegada al borde derecho, ícono de 17, y el número a su izquierda
+    de 21 pegada al borde derecho, ícono de 16, y el número a su izquierda
     («10 ♡»). Igual en la vista del negocio («3 ♥»). Un corazón fuera de esa
     columna se nota de inmediato (Parco, 2026-11-15).
   - Lo tuyo lleva tu nombre, nunca «Tú» (como Facebook o Instagram): en tus
@@ -595,7 +665,7 @@ El precio por platillo es el mismo chip; si se cambia uno, se cambia el otro.
 
 ## Retícula del editor (2026-11-03)
 
-- Un solo borde izquierdo (20): nombre de sección, platillo, descripción,
+- Un solo borde izquierdo (16): nombre de sección, platillo, descripción,
   «Agregar platillo» y «Agregar sección».
 - Sin ocultar secciones (2026-11-08, decisión de Parco): todas abiertas, como
   la ficha; para moverse en menús largos está la barra de secciones. (Se
@@ -606,6 +676,7 @@ El precio por platillo es el mismo chip; si se cambia uno, se cambia el otro.
   sección en pantalla marcada, tocar lleva a ella; se esconde con el teclado.
 - Un solo borde derecho: «×» y los chips de precio en su columna.
 - Toda acción «agregar»: ícono `add` 18 + texto 15/700 en acento.
-- «Publicar» / «Actualizar» vive arriba a la derecha: cápsula naranja de 36
-  (radio 18, texto 15/700). Ya no va al final del contenido (con el teclado
-  arriba no se veía).
+- «Publicar» / «Actualizar» vive arriba a la derecha: `CompactButton` naranja de 36.
+  Ya no va al final del contenido (con el teclado arriba no se veía).
+- Sin líneas entre platillos (29 nov): el cuadro de la foto y el aire los separan. La
+  copia que se arrastra tampoco lleva.

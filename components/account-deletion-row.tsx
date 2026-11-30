@@ -38,7 +38,7 @@ export function AccountDeletionRow({ c }: { c: SettingsColors }) {
       [{ text: 'Cancelar', style: 'cancel' }, { text: 'Eliminar cuenta', style: 'destructive', onPress: () => { void remove(userId); } }],
     );
   };
-  return <SettingsRow c={c} icon="trash-outline" divider
+  return <SettingsRow c={c} icon="trash-outline"
     title={busy ? 'Eliminando cuenta…' : 'Eliminar cuenta'}
     trailing={busy ? <ActivityIndicator color={c.textSecondary} /> : undefined}
     onPress={busy ? undefined : () => { void confirm().catch(() => Alert.alert(noWidow('No pudimos verificar tu cuenta'), noWidow('Inténtalo de nuevo.'))); }} />;

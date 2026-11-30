@@ -1,0 +1,240 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Children, useState, type ReactNode, type Ref } from 'react';
+import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type AccessibilityActionEvent, type AccessibilityActionInfo, type AccessibilityRole, type AccessibilityState, type AccessibilityValue, type LayoutChangeEvent, type StyleProp, type TextStyle, type TouchableOpacityProps, type ViewProps, type ViewStyle } from 'react-native';
+
+import { tileSize } from '@/lib/menu-tile';
+import { IconSize, Layout, Radius, Type, useTheme } from '@/lib/theme';
+import { noWidow } from '@/lib/typography';
+
+// Un solo sistema (28 y 29 nov 2026, docs/HOMOLOGACION_2026-11-28.md y
+// docs/BOTONES_Y_ESQUINAS_2026-11-29.md): la etiqueta, la caja, la fila y el recuadro
+// de toda lista de Patio, en los dos roles. Viven en un contenedor con margen de 16
+// (`Layout.screen`); el recuadro lleva 12 por los cuatro lados y el texto de toda fila
+// empieza en 84. Ninguna pantalla arma su propia caja ni su propia fila.
+
+/**
+ * Etiqueta del grupo, en minúsculas y en la columna de lo que va adentro (28). `right`: una cuenta, en la
+ * columna de la derecha de las filas, o un control, a la orilla de la caja.
+ */
+export function GroupLabel({ children, right, first = false, style, accessibilityLabel }: { children: string; right?: ReactNode; first?: boolean; style?: StyleProp<ViewStyle>; accessibilityLabel?: string }) {
+  const { theme } = useTheme();
+  const control = right !== undefined && typeof right !== 'string';
+  return (
+    <View
+      style={[s.labelRow, first && s.labelFirst, control && s.labelControl, style]}
+      {...(accessibilityLabel ? { accessible: true, accessibilityRole: 'header' as const, accessibilityLabel } : null)}>
+      <Text style={[s.label, { color: theme.textSecondary }]} accessibilityRole={accessibilityLabel ? undefined : 'header'} allowFontScaling={true}>{noWidow(children)}</Text>
+      {typeof right === 'string' ? <Text style={[s.labelCount, { color: theme.textSecondary }]}>{right}</Text> : right}
+    </View>
+  );
+}
+
+/** El contorno de lo que contiene: 1 punto con la línea de Apple, por dentro y sin mover nada. */
+export function Contour({ first = true, last = true, radius = Radius.card, color }: {
+  /** Para una caja que se arma fila por fila (listas largas): dónde empieza y dónde acaba. */
+  first?: boolean;
+  last?: boolean;
+  radius?: number;
+  color?: string;
+}) {
+  const { theme } = useTheme();
+  return (
+    <View
+      pointerEvents="none"
+      style={[
+        s.contour,
+        { borderColor: color ?? theme.line },
+        first ? { borderTopWidth: 1, borderTopLeftRadius: radius, borderTopRightRadius: radius } : null,
+        last ? { borderBottomWidth: 1, borderBottomLeftRadius: radius, borderBottomRightRadius: radius } : null,
+      ]}
+    />
+  );
+}
+
+/**
+ * La caja: superficie, radio 18 y contorno. `padded`, si adentro no van filas: 12 por los
+ * cuatro lados. `outline`: otro color de contorno, o `null` si la caja va en color.
+ */
+export function Group({ children, padded = false, outline, style, ...view }: ViewProps & { padded?: boolean; outline?: string | null }) {
+  const { theme } = useTheme();
+  return (
+    <View {...view} style={[s.group, { backgroundColor: theme.surface }, padded && s.padded, style]}>
+      {Children.toArray(children)}
+      {outline !== null && <Contour color={outline} />}
+    </View>
+  );
+}
+
+/** Lo iluminado dentro de una caja: la fila que se toca y la elegida. A 6 de la caja y del recuadro. */
+export function Lit({ on, style }: { on: boolean; style?: StyleProp<ViewStyle> }) {
+  const { theme } = useTheme();
+  return on ? <View pointerEvents="none" style={[s.lit, { backgroundColor: theme.fill }, style]} /> : null;
+}
+
+/** Para iluminar al tocar lo que no es `Row` (un menú, un renglón de la ficha). */
+export function usePressed(): [boolean, { onPressIn: () => void; onPressOut: () => void }] {
+  const [pressed, setPressed] = useState(false);
+  return [pressed, { onPressIn: () => setPressed(true), onPressOut: () => setPressed(false) }];
+}
+
+/** Una caja que se toca entera (una opción grande, un lugar en cuadrícula): se ilumina por dentro, como la fila. */
+export function BoxButton({ children, padded = true, lit = false, style, boxRef, onPressIn, onPressOut, ...touch }: TouchableOpacityProps & { padded?: boolean; lit?: boolean; boxRef?: Ref<View> }) {
+  const { theme } = useTheme();
+  const [pressed, setPressed] = useState(false);
+  return (
+    <TouchableOpacity
+      ref={boxRef}
+      accessibilityRole="button"
+      {...touch}
+      activeOpacity={1}
+      delayPressIn={PRESS_DELAY}
+      onPressIn={(event) => { setPressed(true); onPressIn?.(event); }}
+      onPressOut={(event) => { setPressed(false); onPressOut?.(event); }}
+      style={[s.group, { backgroundColor: theme.surface }, padded && s.padded, style]}>
+      <Lit on={pressed || lit} />
+      {children}
+      <Contour />
+    </TouchableOpacity>
+  );
+}
+
+/** El recuadro: 44, y crece con la letra como los de fecha y lugar. */
+export function Tile({ children, background }: { children: ReactNode; background?: string }) {
+  const { theme } = useTheme();
+  const { fontScale } = useWindowDimensions();
+  const size = tileSize(fontScale);
+  return <View style={[s.tile, { width: size, height: size, borderRadius: size / 4, backgroundColor: background ?? theme.iconBg }]}>{children}</View>;
+}
+
+/** Recuadro con un ícono: ajustes y acciones. */
+export function IconTile({ icon, color, background }: { icon: keyof typeof Ionicons.glyphMap; color?: string; background?: string }) {
+  const { theme } = useTheme();
+  const { fontScale } = useWindowDimensions();
+  return <Tile background={background}><Ionicons name={icon} size={Math.round(tileSize(fontScale) / 2)} color={color ?? theme.textSecondary} /></Tile>;
+}
+
+/** El círculo de elegir, en la columna del recuadro. */
+export function CheckTile({ checked }: { checked: boolean | 'mixed' }) {
+  const { theme } = useTheme();
+  const { fontScale } = useWindowDimensions();
+  const size = tileSize(fontScale);
+  return (
+    <View style={[s.tile, { width: size, height: size }]}>
+      <Ionicons name={checked === 'mixed' ? 'remove-circle-outline' : checked ? 'checkmark-circle' : 'ellipse-outline'} size={IconSize.tile} color={checked ? theme.accent : theme.textMute} />
+    </View>
+  );
+}
+
+export type RowProps = {
+  /** Recuadro de 44: foto, logo, fecha, inicial o ícono. */
+  lead?: ReactNode;
+  title?: string;
+  sub?: string;
+  /** Dato en su propio renglón (un correo, cuándo vence): nunca se junta con `sub` para luego partirse. */
+  detail?: string;
+  /** Negritas si es el nombre de algo (menú, lugar, persona); normal si es una opción. */
+  strong?: boolean;
+  color?: string;
+  titleStyle?: StyleProp<TextStyle>;
+  /** Cuerpo propio en lugar de título y segundo renglón. */
+  children?: ReactNode;
+  right?: ReactNode;
+  /** Control propio a la derecha («···»): se toca y lo lee VoiceOver aparte de la fila. */
+  accessory?: ReactNode;
+  chevron?: boolean;
+  /** La opción elegida: se ilumina y su texto va en acento. */
+  selected?: boolean;
+  /** Seleccionada en una lista (con su círculo): solo se ilumina. */
+  lit?: boolean;
+  /** El recuadro arriba: lo que pueda pasar de dos renglones (lugares, menús, reseñas). */
+  top?: boolean;
+  disabled?: boolean;
+  onPress?: () => void;
+  onLongPress?: () => void;
+  onPressIn?: () => void;
+  onPressOut?: () => void;
+  onLayout?: (event: LayoutChangeEvent) => void;
+  rowRef?: Ref<View>;
+  accessibilityLabel?: string;
+  accessibilityHint?: string;
+  accessibilityRole?: AccessibilityRole;
+  accessibilityState?: AccessibilityState;
+  accessibilityValue?: AccessibilityValue;
+  accessibilityActions?: readonly AccessibilityActionInfo[];
+  onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
+};
+
+/** La fila: 12, recuadro de 44, 12 y el texto en 84; 12 arriba y 12 abajo. Sin líneas: se ilumina al tocarla. */
+export function Row({ lead, title, sub, detail, strong = false, color, titleStyle, children, right, accessory, chevron = false, selected = false, lit = false, top = false, disabled, onPress, onLongPress, onPressIn, onPressOut, rowRef, ...a11y }: RowProps) {
+  const { theme } = useTheme();
+  const { fontScale } = useWindowDimensions();
+  const size = tileSize(fontScale);
+  const [pressed, setPressed] = useState(false);
+  const content = (
+    <View style={s.row}>
+      <Lit on={pressed || selected || lit} />
+      {lead !== undefined && <View style={[s.lead, { width: size }, !top && s.leadCenter]}>{lead}</View>}
+      <View style={[s.body, { minHeight: lead !== undefined ? size + Layout.row * 2 : Layout.plainRow }, top && s.bodyTop]}>
+        <View style={[s.copy, top && lead !== undefined && { minHeight: size, justifyContent: 'center' }]}>
+          {children ?? (
+            <>
+              <Text style={[s.title, !strong && s.regular, { color: color ?? (selected ? theme.accent : theme.text) }, titleStyle]} allowFontScaling={true}>{noWidow(title ?? '')}</Text>
+              {!!sub && <Text style={[s.sub, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(sub)}</Text>}
+              {!!detail && <Text style={[s.sub, s.detail, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(detail)}</Text>}
+            </>
+          )}
+        </View>
+        {right}
+        {!!accessory && <View style={s.accessorySpace} />}
+        {chevron && <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} />}
+      </View>
+    </View>
+  );
+  if (!onPress && !onLongPress) return rowRef ? <View ref={rowRef} {...a11y} accessible={!!a11y.accessibilityLabel}>{content}</View> : a11y.accessibilityLabel ? <View accessible {...a11y}>{content}</View> : content;
+  const row = (
+    <TouchableOpacity
+      ref={rowRef}
+      activeOpacity={1}
+      delayPressIn={PRESS_DELAY}
+      disabled={disabled}
+      onPress={onPress}
+      onLongPress={onLongPress}
+      onPressIn={() => { setPressed(true); onPressIn?.(); }}
+      onPressOut={() => { setPressed(false); onPressOut?.(); }}
+      {...a11y}
+      accessibilityRole={a11y.accessibilityRole ?? 'button'}
+      accessibilityLabel={a11y.accessibilityLabel ?? [title, sub, detail].filter(Boolean).join(', ')}
+      accessibilityState={{ disabled: !!disabled, ...a11y.accessibilityState }}>
+      {content}
+    </TouchableOpacity>
+  );
+  return accessory ? <View>{row}<View style={s.accessory} pointerEvents="box-none">{accessory}</View></View> : row;
+}
+
+// Un respiro antes de iluminar: al desplazar la lista, las filas no parpadean (como en iOS).
+const PRESS_DELAY = 70;
+
+const s = StyleSheet.create({
+  labelRow: { paddingHorizontal: Layout.inset, paddingTop: Layout.section, paddingBottom: Layout.labelGap, flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
+  labelFirst: { paddingTop: 8 },
+  labelControl: { alignItems: 'center', paddingRight: 0 },
+  label: { ...Type.label, flex: 1, minWidth: 0 },
+  labelCount: { ...Type.label, flexShrink: 0, fontVariant: ['tabular-nums'] },
+  group: { borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden' },
+  padded: { padding: Layout.inset },
+  contour: { ...StyleSheet.absoluteFillObject, borderCurve: 'continuous', borderLeftWidth: 1, borderRightWidth: 1 },
+  lit: { position: 'absolute', top: Layout.lit, right: Layout.lit, bottom: Layout.lit, left: Layout.lit, borderRadius: Radius.row, borderCurve: 'continuous' },
+  tile: { flexShrink: 0, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  row: { flexDirection: 'row', alignItems: 'stretch', gap: Layout.gap, paddingLeft: Layout.inset },
+  lead: { paddingTop: Layout.row, alignItems: 'center' },
+  leadCenter: { paddingBottom: Layout.row, justifyContent: 'center' },
+  body: { flex: 1, minWidth: 0, paddingVertical: Layout.row, paddingRight: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  bodyTop: { alignItems: 'flex-start' },
+  copy: { flex: 1, minWidth: 0 },
+  accessorySpace: { width: 36 },
+  accessory: { position: 'absolute', top: 0, bottom: 0, right: 0, justifyContent: 'center' },
+  title: { ...Type.row },
+  regular: { fontWeight: '400' },
+  sub: { ...Type.note, marginTop: 2 },
+  detail: { marginTop: 0 },
+});

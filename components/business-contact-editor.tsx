@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Field } from '@/components/field';
+import { Group, IconTile, Row } from '@/components/group';
+import { IconSize, Layout } from '@/lib/theme';
 import type { ScheduleEditorColors } from '@/components/business-schedule-editor';
 import { cleanPhoneInput, formatPhone } from '@/lib/business-contact';
-import { noWidow } from '@/lib/typography';
 
 type Props = {
   colors: ScheduleEditorColors;
@@ -18,11 +20,13 @@ type Props = {
 // sirve para el alta y para «Editar mi negocio».
 export function BusinessContactEditor({ colors, telefono, whatsapp, editable = true, onChangeTelefono, onChangeWhatsapp }: Props) {
   const hasNumber = telefono.length > 0;
+  const on = hasNumber && whatsapp;
   return (
-    <View style={[s.card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-      <Text style={[s.label, { color: colors.textMute }]}>Número</Text>
-      <TextInput
-        style={[s.value, { color: colors.text }]}
+    <Group>
+      <View style={s.field}>
+      <Field
+        first
+        label="Número"
         value={formatPhone(telefono)}
         onChangeText={(value) => {
           const next = cleanPhoneInput(value);
@@ -31,8 +35,6 @@ export function BusinessContactEditor({ colors, telefono, whatsapp, editable = t
           onChangeTelefono(next === telefono && value.length < formatPhone(telefono).length ? telefono.slice(0, -1) : next);
         }}
         placeholder="55 1234 5678"
-        placeholderTextColor={colors.textSecondary}
-        selectionColor={colors.accent}
         keyboardType="phone-pad"
         textContentType="telephoneNumber"
         autoComplete="tel"
@@ -40,28 +42,23 @@ export function BusinessContactEditor({ colors, telefono, whatsapp, editable = t
         accessibilityLabel="Número del negocio"
         accessibilityHint="Diez dígitos. La gente podrá llamarte desde tu ficha."
       />
-      <View style={[s.divider, { backgroundColor: colors.border }]} />
-      <TouchableOpacity
-        style={s.row}
-        onPress={() => onChangeWhatsapp(!whatsapp)}
+      </View>
+      {/* La misma fila que las formas de pago. */}
+      <Row
+        lead={<IconTile icon="logo-whatsapp" color={on ? colors.accent : colors.textSecondary} />}
+        title="Este número tiene WhatsApp"
+        selected={on}
+        color={hasNumber ? undefined : colors.textSecondary}
+        right={<Ionicons name={on ? 'checkmark-circle' : 'ellipse-outline'} size={IconSize.tile} color={on ? colors.accent : colors.textMute} />}
         disabled={!editable || !hasNumber}
-        activeOpacity={0.7}
+        onPress={() => onChangeWhatsapp(!whatsapp)}
         accessibilityRole="checkbox"
-        accessibilityState={{ checked: hasNumber && whatsapp, disabled: !editable || !hasNumber }}
-        accessibilityLabel="Este número tiene WhatsApp">
-        <Ionicons name="logo-whatsapp" size={20} color={hasNumber && whatsapp ? colors.accent : colors.textSecondary} />
-        <Text style={[s.rowText, { color: hasNumber ? colors.text : colors.textSecondary }]}>{noWidow('Este número tiene WhatsApp')}</Text>
-        <Ionicons name={hasNumber && whatsapp ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={hasNumber && whatsapp ? colors.accent : colors.textMute} />
-      </TouchableOpacity>
-    </View>
+        accessibilityState={{ checked: on, disabled: !editable || !hasNumber }}
+      />
+    </Group>
   );
 }
 
 const s = StyleSheet.create({
-  card: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 14 },
-  label: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', marginBottom: 4 },
-  value: { fontSize: 16, fontWeight: '400', paddingVertical: 0, paddingHorizontal: 0 },
-  divider: { height: StyleSheet.hairlineWidth, marginVertical: 12 },
-  row: { minHeight: 32, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  rowText: { flex: 1, fontSize: 16, lineHeight: 20, fontWeight: '400' },
+  field: { padding: Layout.inset },
 });

@@ -3,7 +3,7 @@ import { BlurView } from 'expo-blur';
 import type { ReactNode, Ref } from 'react';
 import { StyleSheet, TextInput, TouchableOpacity, View, useWindowDimensions, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 
-import { useTheme } from '@/lib/theme';
+import { Layout, Radius, useTheme } from '@/lib/theme';
 
 type Props = Omit<TextInputProps, 'style' | 'ref'> & {
   inputRef?: Ref<TextInput>;
@@ -17,12 +17,12 @@ type Props = Omit<TextInputProps, 'style' | 'ref'> & {
 export function SearchField({ inputRef, style, onClear, onCancel, trailingAction, ...input }: Props) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const height = Math.max(50, Math.ceil(20 * fontScale + 20));
-  return <View style={[s.field, { height, backgroundColor: theme.glass, borderColor: theme.border }, style]}>
+  const height = Math.max(Layout.field, Math.ceil(20 * fontScale + 20));
+  return <View style={[s.field, { height, backgroundColor: theme.glass, borderColor: theme.line }, style]}>
     <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} pointerEvents="none" />
-    {onCancel ? <TouchableOpacity style={s.control} onPress={onCancel} accessibilityRole="button" accessibilityLabel="Cerrar búsqueda">
-      <Ionicons name="chevron-back" size={21} color={theme.text} />
-    </TouchableOpacity> : <View style={s.control} pointerEvents="none"><Ionicons name="search-outline" size={21} color={theme.textSecondary} /></View>}
+    {onCancel ? <TouchableOpacity activeOpacity={0.7} style={s.control} onPress={onCancel} accessibilityRole="button" accessibilityLabel="Cerrar búsqueda">
+      <Ionicons name="chevron-back" size={20} color={theme.text} />
+    </TouchableOpacity> : <View style={s.control} pointerEvents="none"><Ionicons name="search-outline" size={20} color={theme.textSecondary} /></View>}
     <TextInput
       ref={inputRef}
       autoCorrect={false}
@@ -33,7 +33,7 @@ export function SearchField({ inputRef, style, onClear, onCancel, trailingAction
       {...input}
       style={[s.input, { height, color: theme.text }]}
     />
-    {!!input.value?.length && <TouchableOpacity style={s.control} onPress={() => { if (onClear) onClear(); else input.onChangeText?.(''); }} accessibilityRole="button" accessibilityLabel="Borrar búsqueda">
+    {!!input.value?.length && <TouchableOpacity activeOpacity={0.7} style={s.control} onPress={() => { if (onClear) onClear(); else input.onChangeText?.(''); }} accessibilityRole="button" accessibilityLabel="Borrar búsqueda">
       <Ionicons name="close-circle" size={20} color={theme.textSecondary} />
     </TouchableOpacity>}
     {trailingAction}
@@ -41,7 +41,7 @@ export function SearchField({ inputRef, style, onClear, onCancel, trailingAction
 }
 
 const s = StyleSheet.create({
-  field: { height: 50, borderRadius: 18, borderCurve: 'continuous', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 3 },
+  field: { height: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 3 },
   control: { width: 44, height: 48, alignItems: 'center', justifyContent: 'center' },
-  input: { flex: 1, minWidth: 0, height: 50, paddingVertical: 0, fontSize: 16, fontWeight: '400' },
+  input: { flex: 1, minWidth: 0, height: Layout.field, paddingVertical: 0, fontSize: 16, fontWeight: '400' },
 });

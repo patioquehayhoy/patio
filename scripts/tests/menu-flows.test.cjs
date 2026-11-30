@@ -202,19 +202,6 @@ test('concurrent favorite actions retain every selected place', async () => {
   assert.deepEqual(await favorites.getFavoritePatioIds(), ['four', 'three', 'one']);
 });
 
-test('concurrent menu-list edits and deletion cleanup retain unrelated dates', async () => {
-  const collections = fixture().load('lib/menu-collections.ts');
-  const list = await collections.createMenuCollection('Para la semana');
-  await Promise.all([
-    collections.setMenusInCollection(list.id, ['2026-09-08'], true),
-    collections.setMenusInCollection(list.id, ['2026-09-09'], true),
-  ]);
-  await collections.removeFechasFromAllCollections(['2026-09-08']);
-  const [saved] = await collections.getMenuCollections();
-  assert.equal(saved.title, 'Para la semana');
-  assert.deepEqual(saved.fechas, ['2026-09-09']);
-});
-
 function publicationFixture({ fonditaId = 'business-id', remoteError, storageFail = false, correctionError = false } = {}) {
   const calls = [];
   const f = fixture({ overrides: {
@@ -484,15 +471,6 @@ test('after publishing, «Editar» reopens that same menu to update it in place'
   const [entry] = await f.load('lib/menu-history.ts').getLocalMenus();
   assert.equal(entry.id, 'draft:abc');
   assert.equal(entry.published, true);
-});
-
-test('publication streak ignores future/invalid dates and stops at a missed day', () => {
-  const f = fixture({ overrides: { '@/lib/supabase': { supabase: {} } } });
-  const { computeStreak } = f.load('lib/controllers/useMenuHistoryController.ts');
-  assert.equal(computeStreak(['2026-09-09', '2026-09-08', '2026-09-08', '2026-09-07', '2099-01-01', 'invalid']), 3);
-  assert.equal(computeStreak(['2026-09-08', '2026-09-07']), 2);
-  assert.equal(computeStreak(['2026-09-07']), 0);
-  assert.equal(computeStreak(['2099-01-01']), 0);
 });
 
 const patio = {

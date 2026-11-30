@@ -1,0 +1,406 @@
+{
+ "opciones": {
+  "menus": {
+   "con_etiqueta": "Los menús van en grupos, cada uno dentro de su caja blanca. Arriba de cada caja dice en letra chica qué es: «Lo que ven hoy», «Esta semana», «Este mes», «Anteriores». A la izquierda de cada menú va un cuadrito con su fecha: «SÁB 28».",
+   "sin_etiqueta": "Los menús van en grupos, cada uno dentro de su caja blanca, sin nada escrito arriba. A la izquierda de cada menú va un cuadrito con su fecha: «SÁB 28», y lo de antes «OCT 9». El de hoy se ve en naranja y dice «Lo ven hoy»."
+  },
+  "patios": {
+   "con_etiqueta": "Los lugares van en grupos, cada uno dentro de su caja blanca. Arriba de cada caja dice en letra chica qué es: «Abiertos ahora», «Cerrados ahora». Además, un puntito verde, amarillo o gris antes del nombre dice cómo está cada uno.",
+   "sin_etiqueta": "Los lugares van en grupos, cada uno dentro de su caja blanca, sin nada escrito arriba: primero los abiertos y después los cerrados. Un puntito verde, amarillo o gris antes del nombre dice cómo está cada uno."
+  },
+  "sigues": {
+   "tarjetas": "Arriba de tus lugares hay una fila de tarjetas con lo reciente de las personas que sigues («Caro armó la lista Tacos de canasta»); ocupa como una séptima parte de la pantalla antes de tu primer lugar. Si no sigues a nadie, no sale.",
+   "linea": "Arriba de tus lugares hay una sola línea con lo más reciente de las personas que sigues: «Caro armó la lista Tacos de canasta · y 3 más». Al tocarla se ve todo. Ocupa lo que una fila delgada. Si no sigues a nadie, no sale.",
+   "campanita": "Lo reciente de las personas que sigues está en otra pantalla, en la campanita de novedades; tus lugares empiezan de una vez."
+  }
+ },
+ "vueltas": 2,
+ "negocios": {
+  "fonda": {
+   "etiqueta_rapidez": {
+    "probabilidades": {
+     "con_etiqueta": 0.96,
+     "sin_etiqueta": 0.04
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.435,
+     "sin_etiqueta": 0.565
+    },
+    "elige": "sin_etiqueta"
+   }
+  },
+  "callejon": {
+   "etiqueta_rapidez": {
+    "probabilidades": {
+     "con_etiqueta": 0.955,
+     "sin_etiqueta": 0.045
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.28500000000000003,
+     "sin_etiqueta": 0.715
+    },
+    "elige": "sin_etiqueta"
+   }
+  },
+  "cocina": {
+   "etiqueta_rapidez": {
+    "probabilidades": {
+     "con_etiqueta": 0.955,
+     "sin_etiqueta": 0.045
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.3,
+     "sin_etiqueta": 0.7
+    },
+    "elige": "sin_etiqueta"
+   }
+  },
+  "casa": {
+   "etiqueta_rapidez": {
+    "probabilidades": {
+     "con_etiqueta": 0.96,
+     "sin_etiqueta": 0.04
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.255,
+     "sin_etiqueta": 0.745
+    },
+    "elige": "sin_etiqueta"
+   }
+  },
+  "taquero": {
+   "etiqueta_rapidez": {
+    "probabilidades": {
+     "con_etiqueta": 0.965,
+     "sin_etiqueta": 0.035
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.32,
+     "sin_etiqueta": 0.6799999999999999
+    },
+    "elige": "sin_etiqueta"
+   }
+  },
+  "restaurantera": {
+   "etiqueta_rapidez": {
+    "probabilidades": {
+     "con_etiqueta": 0.955,
+     "sin_etiqueta": 0.045
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.445,
+     "sin_etiqueta": 0.5549999999999999
+    },
+    "elige": "sin_etiqueta"
+   }
+  }
+ },
+ "comensales": {
+  "oficina": {
+   "etiqueta_abiertos": {
+    "probabilidades": {
+     "con_etiqueta": 0.99,
+     "sin_etiqueta": 0.01
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.69,
+     "sin_etiqueta": 0.31
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sin_explicacion": {
+    "probabilidades": {
+     "con_etiqueta": 0.99,
+     "sin_etiqueta": 0.01
+    },
+    "elige": "con_etiqueta"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "tarjetas": 0.45499999999999996,
+     "linea": 0.52,
+     "campanita": 0.025
+    },
+    "elige": "linea"
+   },
+   "sigues_sencillez": {
+    "probabilidades": {
+     "tarjetas": 0.0,
+     "linea": 0.945,
+     "campanita": 0.055
+    },
+    "elige": "linea"
+   },
+   "sigues_enterarte": {
+    "probabilidades": {
+     "tarjetas": 0.01,
+     "linea": 0.585,
+     "campanita": 0.405
+    },
+    "elige": "linea"
+   },
+   "interes": 2.66
+  },
+  "senor": {
+   "etiqueta_abiertos": {
+    "probabilidades": {
+     "con_etiqueta": 0.98,
+     "sin_etiqueta": 0.02
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.76,
+     "sin_etiqueta": 0.24
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sin_explicacion": {
+    "probabilidades": {
+     "con_etiqueta": 1.0,
+     "sin_etiqueta": 0.0
+    },
+    "elige": "con_etiqueta"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "tarjetas": 0.18,
+     "linea": 0.525,
+     "campanita": 0.29500000000000004
+    },
+    "elige": "linea"
+   },
+   "sigues_sencillez": {
+    "probabilidades": {
+     "tarjetas": 0.005,
+     "linea": 0.635,
+     "campanita": 0.36
+    },
+    "elige": "linea"
+   },
+   "sigues_enterarte": {
+    "probabilidades": {
+     "tarjetas": 0.0,
+     "linea": 0.12,
+     "campanita": 0.88
+    },
+    "elige": "campanita"
+   },
+   "interes": 1.7
+  },
+  "estudiante": {
+   "etiqueta_abiertos": {
+    "probabilidades": {
+     "con_etiqueta": 0.98,
+     "sin_etiqueta": 0.02
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.54,
+     "sin_etiqueta": 0.45999999999999996
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sin_explicacion": {
+    "probabilidades": {
+     "con_etiqueta": 1.0,
+     "sin_etiqueta": 0.0
+    },
+    "elige": "con_etiqueta"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "tarjetas": 0.48,
+     "linea": 0.5,
+     "campanita": 0.02
+    },
+    "elige": "linea"
+   },
+   "sigues_sencillez": {
+    "probabilidades": {
+     "tarjetas": 0.005,
+     "linea": 0.88,
+     "campanita": 0.115
+    },
+    "elige": "linea"
+   },
+   "sigues_enterarte": {
+    "probabilidades": {
+     "tarjetas": 0.01,
+     "linea": 0.3,
+     "campanita": 0.69
+    },
+    "elige": "campanita"
+   },
+   "interes": 2.96
+  },
+  "mama": {
+   "etiqueta_abiertos": {
+    "probabilidades": {
+     "con_etiqueta": 0.99,
+     "sin_etiqueta": 0.01
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.785,
+     "sin_etiqueta": 0.215
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sin_explicacion": {
+    "probabilidades": {
+     "con_etiqueta": 1.0,
+     "sin_etiqueta": 0.0
+    },
+    "elige": "con_etiqueta"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "tarjetas": 0.665,
+     "linea": 0.31,
+     "campanita": 0.025
+    },
+    "elige": "tarjetas"
+   },
+   "sigues_sencillez": {
+    "probabilidades": {
+     "tarjetas": 0.005,
+     "linea": 0.795,
+     "campanita": 0.2
+    },
+    "elige": "linea"
+   },
+   "sigues_enterarte": {
+    "probabilidades": {
+     "tarjetas": 0.01,
+     "linea": 0.365,
+     "campanita": 0.625
+    },
+    "elige": "campanita"
+   },
+   "interes": 2.54
+  },
+  "foraneo": {
+   "etiqueta_abiertos": {
+    "probabilidades": {
+     "con_etiqueta": 0.98,
+     "sin_etiqueta": 0.02
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.6699999999999999,
+     "sin_etiqueta": 0.33
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sin_explicacion": {
+    "probabilidades": {
+     "con_etiqueta": 0.99,
+     "sin_etiqueta": 0.01
+    },
+    "elige": "con_etiqueta"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "tarjetas": 0.55,
+     "linea": 0.4,
+     "campanita": 0.05
+    },
+    "elige": "tarjetas"
+   },
+   "sigues_sencillez": {
+    "probabilidades": {
+     "tarjetas": 0.02,
+     "linea": 0.8200000000000001,
+     "campanita": 0.16
+    },
+    "elige": "linea"
+   },
+   "sigues_enterarte": {
+    "probabilidades": {
+     "tarjetas": 0.01,
+     "linea": 0.55,
+     "campanita": 0.44
+    },
+    "elige": "linea"
+   },
+   "interes": 2.8
+  },
+  "jubilada": {
+   "etiqueta_abiertos": {
+    "probabilidades": {
+     "con_etiqueta": 0.97,
+     "sin_etiqueta": 0.03
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sencillez": {
+    "probabilidades": {
+     "con_etiqueta": 0.735,
+     "sin_etiqueta": 0.265
+    },
+    "elige": "con_etiqueta"
+   },
+   "etiqueta_sin_explicacion": {
+    "probabilidades": {
+     "con_etiqueta": 1.0,
+     "sin_etiqueta": 0.0
+    },
+    "elige": "con_etiqueta"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "tarjetas": 0.29500000000000004,
+     "linea": 0.62,
+     "campanita": 0.08499999999999999
+    },
+    "elige": "linea"
+   },
+   "sigues_sencillez": {
+    "probabilidades": {
+     "tarjetas": 0.02,
+     "linea": 0.695,
+     "campanita": 0.28500000000000003
+    },
+    "elige": "linea"
+   },
+   "sigues_enterarte": {
+    "probabilidades": {
+     "tarjetas": 0.005,
+     "linea": 0.32,
+     "campanita": 0.675
+    },
+    "elige": "campanita"
+   },
+   "interes": 1.76
+  }
+ }
+}

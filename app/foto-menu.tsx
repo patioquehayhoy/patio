@@ -10,7 +10,7 @@ import { AgentSpinner } from '@/components/agent-spinner';
 import { MenuComposer } from '@/components/menu-composer';
 import { MAX_PAGES, useFotoMenuController } from '@/lib/controllers/useFotoMenuController';
 import { fonderoPalette } from '@/lib/fondero-palette';
-import { Type, useTheme, type Theme } from '@/lib/theme';
+import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Cámara mínima de Patio: conserva captura nativa mediante expo-camera, pero
@@ -156,10 +156,10 @@ export default function FotoMenuScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <Ionicons name="images-outline" size={32} color={c.textSecondary} />
       <Text style={s.processingTitle}>{noWidow('Elige una foto de tu menú')}</Text>
-      <TouchableOpacity style={s.cancelBtn} onPress={() => { void choosePhoto(); }} accessibilityRole="button" accessibilityLabel="Elegir de Fotos">
+      <TouchableOpacity activeOpacity={0.7} style={s.cancelBtn} onPress={() => { void choosePhoto(); }} accessibilityRole="button" accessibilityLabel="Elegir de Fotos">
         <Text style={s.cancelText}>{noWidow('Elegir de Fotos')}</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={s.cancelBtn} onPress={cancelRead} accessibilityRole="button" accessibilityLabel="Cancelar selección de foto">
+      <TouchableOpacity activeOpacity={0.7} style={s.cancelBtn} onPress={cancelRead} accessibilityRole="button" accessibilityLabel="Cancelar selección de foto">
         <Text style={s.cancelText}>Cancelar</Text>
       </TouchableOpacity>
     </SafeAreaView>;
@@ -198,11 +198,11 @@ export default function FotoMenuScreen() {
 
       <SafeAreaView style={s.cameraOverlay} pointerEvents="box-none">
         <View style={s.cameraTop}>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Cerrar" style={s.cameraControl} onPress={exit}>
-            <Ionicons name="close" size={23} color="#fff" />
+          <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cerrar" style={s.cameraControl} onPress={exit}>
+            <Ionicons name="close" size={20} color="#fff" />
           </TouchableOpacity>
           <View style={s.cameraCopy} />
-          <TouchableOpacity
+          <TouchableOpacity activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel={flashOn ? 'Apagar flash' : 'Encender flash'}
             accessibilityState={{ selected: flashOn }}
@@ -222,7 +222,7 @@ export default function FotoMenuScreen() {
         {/* Hojas tomadas, en orden. Tocar una la quita. */}
         <View style={s.pagesRow}>
           {pages.map((page, index) => (
-            <TouchableOpacity key={page.uri} onPress={() => removePage(index)} accessibilityRole="button" accessibilityLabel={`Hoja ${index + 1}. Quitar`}>
+            <TouchableOpacity activeOpacity={0.7} key={page.uri} onPress={() => removePage(index)} accessibilityRole="button" accessibilityLabel={`Hoja ${index + 1}. Quitar`}>
               <Image source={{ uri: page.uri }} style={s.pageThumb} />
             </TouchableOpacity>
           ))}
@@ -235,11 +235,11 @@ export default function FotoMenuScreen() {
             «Leer» cuando ya hay hojas (como el escáner de Notas). Escribir a
             mano y los avisos viven en Crear, un paso antes. */}
         <View style={s.cameraBottom}>
-          <TouchableOpacity style={s.sideControl} onPress={() => { void choosePhoto(); }} accessibilityRole="button" accessibilityLabel="Elegir de Fotos">
+          <TouchableOpacity activeOpacity={0.7} style={s.sideControl} onPress={() => { void choosePhoto(); }} accessibilityRole="button" accessibilityLabel="Elegir de Fotos">
             <View style={s.sideIcon}><Ionicons name="images-outline" size={22} color="#fff" /></View>
             <Text style={s.sideText} maxFontSizeMultiplier={1.2}>Fotos</Text>
           </TouchableOpacity>
-          <TouchableOpacity
+          <TouchableOpacity activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel={pages.length ? `Tomar la hoja ${pages.length + 1}` : 'Tomar foto'}
             accessibilityState={{ disabled: shutterDisabled }}
@@ -249,7 +249,7 @@ export default function FotoMenuScreen() {
             <View style={s.shutterInner} />
           </TouchableOpacity>
           {pages.length ? (
-            <TouchableOpacity style={s.readButton} onPress={read} accessibilityRole="button" accessibilityLabel={pages.length === 1 ? 'Leer la hoja' : `Leer ${pages.length} hojas`}>
+            <TouchableOpacity activeOpacity={0.85} style={s.readButton} onPress={read} accessibilityRole="button" accessibilityLabel={pages.length === 1 ? 'Leer la hoja' : `Leer ${pages.length} hojas`}>
               <Text style={s.readText} maxFontSizeMultiplier={1.2}>{pages.length === 1 ? 'Leer' : `Leer ${pages.length}`}</Text>
             </TouchableOpacity>
           ) : <View style={s.sideControl} />}
@@ -267,31 +267,31 @@ function makeStyles(theme: Theme) {
   const c = fonderoPalette(theme.isDark);
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: c.bg },
-    center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
-    processingTitle: { marginTop: 18, ...Type.section, color: c.text },
-    processingBody: { maxWidth: 280, marginTop: 7, textAlign: 'center', fontSize: 13, lineHeight: 19, fontWeight: '400', color: c.textSecondary },
-    cancelBtn: { marginTop: 28, minHeight: 44, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
-    cancelText: { fontSize: 15, fontWeight: '400', color: c.textSecondary },
+    center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
+    processingTitle: { marginTop: 16, ...Type.section, color: c.text },
+    processingBody: { maxWidth: 280, marginTop: 8, textAlign: 'center', fontSize: 15, lineHeight: 20, fontWeight: '400', color: c.textSecondary },
+    cancelBtn: { marginTop: 24, minHeight: 44, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+    cancelText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: c.textSecondary },
     cameraRoot: { flex: 1, backgroundColor: '#000' },
     cameraLoading: { alignItems: 'center', justifyContent: 'center', backgroundColor: '#090909' },
-    cameraOverlay: { flex: 1, justifyContent: 'space-between', paddingHorizontal: 18 },
+    cameraOverlay: { flex: 1, justifyContent: 'space-between', paddingHorizontal: Layout.screen },
     cameraTop: { minHeight: 76, flexDirection: 'row', alignItems: 'center', gap: 8 },
     cameraControl: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.42)', alignItems: 'center', justifyContent: 'center' },
     cameraCopy: { flex: 1, alignItems: 'center' },
-    guide: { alignSelf: 'center', width: '88%', flex: 1, maxHeight: '68%', marginVertical: 18 },
+    guide: { alignSelf: 'center', width: '88%', flex: 1, maxHeight: '68%', marginVertical: 16 },
     corner: { position: 'absolute', width: 28, height: 28, borderColor: 'rgba(255,255,255,0.86)' },
-    cornerTL: { top: 0, left: 0, borderTopWidth: 2, borderLeftWidth: 2, borderTopLeftRadius: 8 },
-    cornerTR: { top: 0, right: 0, borderTopWidth: 2, borderRightWidth: 2, borderTopRightRadius: 8 },
-    cornerBL: { bottom: 0, left: 0, borderBottomWidth: 2, borderLeftWidth: 2, borderBottomLeftRadius: 8 },
-    cornerBR: { bottom: 0, right: 0, borderBottomWidth: 2, borderRightWidth: 2, borderBottomRightRadius: 8 },
-    cameraBottom: { minHeight: 112, paddingBottom: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8 },
+    cornerTL: { top: 0, left: 0, borderTopWidth: 2, borderLeftWidth: 2, borderTopLeftRadius: 8, borderCurve: 'continuous' },
+    cornerTR: { top: 0, right: 0, borderTopWidth: 2, borderRightWidth: 2, borderTopRightRadius: 8, borderCurve: 'continuous' },
+    cornerBL: { bottom: 0, left: 0, borderBottomWidth: 2, borderLeftWidth: 2, borderBottomLeftRadius: 8, borderCurve: 'continuous' },
+    cornerBR: { bottom: 0, right: 0, borderBottomWidth: 2, borderRightWidth: 2, borderBottomRightRadius: 8, borderCurve: 'continuous' },
+    cameraBottom: { minHeight: 112, paddingBottom: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 8 },
     sideControl: { width: 76, minHeight: 64, alignItems: 'center', justifyContent: 'center', gap: 4 },
     sideIcon: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.42)', alignItems: 'center', justifyContent: 'center' },
     sideText: { fontSize: 12, lineHeight: 16, fontWeight: '500', color: '#fff' },
-    readButton: { width: 76, height: 44, borderRadius: 22, backgroundColor: theme.accent, alignItems: 'center', justifyContent: 'center' },
-    readText: { fontSize: 15, fontWeight: '700', color: '#fff' },
+    readButton: { width: 76, height: 44, borderRadius: Radius.option, borderCurve: 'continuous', backgroundColor: theme.accent, alignItems: 'center', justifyContent: 'center' },
+    readText: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: '#fff' },
     pagesRow: { minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 8 },
-    pageThumb: { width: 42, height: 56, borderRadius: 6, borderWidth: 1.5, borderColor: '#fff' },
+    pageThumb: { width: 42, height: 56, borderRadius: Radius.tag, borderCurve: 'continuous', borderWidth: 1.5, borderColor: '#fff' },
     pagesHint: { flexShrink: 1, fontSize: 13, lineHeight: 18, color: '#fff' },
     shutterOuter: { width: 76, height: 76, borderRadius: 38, borderWidth: 3, borderColor: '#fff', alignItems: 'center', justifyContent: 'center' },
     shutterInner: { width: 62, height: 62, borderRadius: 31, backgroundColor: '#fff' },

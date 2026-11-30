@@ -363,6 +363,20 @@ await check('foto del lugar: solo de la carpeta del dueño y cualquiera la lee',
   if (rows[0]?.foto_url !== own) throw new Error(`public read ${JSON.stringify(rows)}`);
   await as(ids.owner, `update public.${table} set foto_url = null where id = $1`, [business]);
 });
+await check('logo del negocio: solo de la carpeta del dueño, con su tope, y cualquiera lo lee', async () => {
+  const own = `https://x.supabase.co/storage/v1/object/public/business-logos/${ids.owner}/${business}.png?v=1`;
+  await as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, own]);
+  await rejects(as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, `https://x.supabase.co/storage/v1/object/public/business-logos/${ids.ana}/robado.png`]), /El logo se sube desde Patio/);
+  await rejects(as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, `https://x.supabase.co/storage/v1/object/public/place-photos/${ids.owner}/${business}.png`]), /El logo se sube desde Patio/);
+  await rejects(as(ids.owner, `update public.${table} set logo_url = 'https://otro.sitio/logo.png' where id = $1`, [business]), /El logo se sube desde Patio/);
+  await rejects(as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, `${own}${'a'.repeat(700)}`]), /violates check constraint|El logo se sube/);
+  await as(ids.ana, `update public.${table} set logo_url = null where id = $1`, [business]).catch(() => {});
+  const { rows } = await as(null, `select logo_url from public.${table} where id = $1`, [business]);
+  if (rows[0]?.logo_url !== own) throw new Error(`public read ${JSON.stringify(rows)}`);
+  const { rows: bucket } = await admin(`select file_size_limit, allowed_mime_types from storage.buckets where id = 'business-logos'`);
+  if (Number(bucket[0]?.file_size_limit) !== 2097152) throw new Error(JSON.stringify(bucket));
+  await as(ids.owner, `update public.${table} set logo_url = null where id = $1`, [business]);
+});
 await check('eliminar la cuenta del dueño borra su negocio (trigger reescrito)', async () => {
   await admin(`delete from auth.users where id = $1`, [ids.owner]);
   const { rows } = await admin(`select count(*)::int as n from public.${table}`);

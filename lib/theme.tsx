@@ -18,6 +18,11 @@ export type Theme = {
   accentLight: string;    // acento con baja opacidad (fondos sutiles)
   textSecondary: string;  // texto secundario
   border: string;         // bordes y separadores
+  // ── Como Apple (29 nov 2026, docs/BOTONES_Y_ESQUINAS_2026-11-29.md) ──
+  line: string;           // contorno de lo que contiene: caja, campo suelto, opción sin elegir (12 %)
+  edge: string;           // contorno de lo que flota: hoja, menú, barra, avisos (20 %)
+  fill: string;           // el único gris: segundo botón, riel, fila tocada o elegida
+  raised: string;         // lo elegido sobre el riel
   // ── Tokens v02 (Figma Make) ──
   textMute: string;       // ink-mute — captions/metadata
   accentSoft: string;     // fondos tibios, chip "elige uno"
@@ -40,6 +45,10 @@ export const lightTheme: Theme = {
   accentLight:   Colors.accentSoft,
   textSecondary: Colors.textSecondary,
   border:        Colors.border,
+  line:          Colors.line,
+  edge:          Colors.edge,
+  fill:          Colors.fill,
+  raised:        Colors.surface,
   textMute:      Colors.textMute,
   accentSoft:    Colors.accentSoft,
   danger:        Colors.danger,
@@ -61,6 +70,10 @@ export const darkTheme: Theme = {
   accentLight:   Colors.accentSoftDark,
   textSecondary: Colors.textSecondaryDark,
   border:        Colors.borderDark,
+  line:          Colors.lineDark,
+  edge:          Colors.edgeDark,
+  fill:          Colors.fillDark,
+  raised:        Colors.raisedDark,
   textMute:      Colors.textMuteDark,
   accentSoft:    Colors.accentSoftDark,
   danger:        Colors.dangerDark,
@@ -95,19 +108,30 @@ export const Type = {
   title:       { fontFamily: Fonts.brand, fontSize: 26, lineHeight: 32, letterSpacing: 0 },
   section:     { fontFamily: Fonts.brand, fontSize: 21, lineHeight: 26, letterSpacing: 0 },
   // Neue Montreal: el peso lo resuelve components/app-text (600+ → Semibold).
+  // Un interlineado por tamaño (28 nov 2026, docs/HOMOLOGACION_2026-11-28.md).
   headline:    { fontSize: 17, lineHeight: 22, fontWeight: '700' },
+  row:         { fontSize: 16, lineHeight: 21, fontWeight: '700' },
   body:        { fontSize: 15, lineHeight: 20, fontWeight: '400' },
-  subhead:     { fontSize: 13, lineHeight: 17, fontWeight: '400' },
+  note:        { fontSize: 13, lineHeight: 18, fontWeight: '400' },
   caption:     { fontSize: 12, lineHeight: 16, fontWeight: '400' },
-  label:       { fontSize: 11, lineHeight: 14, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' },
+  label:       { fontSize: 13, lineHeight: 18, fontWeight: '700' },
 } as const;
 
-// ─── Escalas de diseño (Figma Make v02) ─────────────────────────────────────────
-// Radios: chip 14 · card 18 · sheet 28 · phone 44
+// ─── Esquinas (29 nov 2026) ─────────────────────────────────────────────────────
+// Lo que se toca: su alto entre cuatro, como los controles de Apple. Lo que contiene:
+// hoja 26, caja 18 y lo iluminado 12 (la de afuera menos el hueco). Siempre con
+// `borderCurve: 'continuous'`. Redondos quedan las personas, el círculo de elegir, el
+// interruptor, los puntos, el mapa, el vidrio y lo que flota.
 export const Radius = {
-  chip: 14,
+  tag: 6,        // etiqueta de 24
+  section: 8,    // sección de 32
+  compact: 9,    // botón compacto de 36
+  filter: 10,    // filtro de 40
+  option: 11,    // elegir, días, opciones y recuadro de 44
+  control: 12.5, // botón grande y campo de 50
+  row: 12,       // fila tocada o elegida, a 6 de su caja; y toda foto
   card: 18,
-  sheet: 28,
+  sheet: 26,
   phone: 44,
 } as const;
 
@@ -122,24 +146,42 @@ export const Spacing = {
   hero: 56, // hero
 } as const;
 
-// Espaciado semántico: evita elegir números distintos para la misma función.
+// Un solo sistema: toda lista, tarjeta y formulario usa esto. El recuadro lleva 12 por
+// los cuatro lados (29 nov 2026), así que el texto de toda fila empieza en 84: margen
+// 16, adentro 12, recuadro 44 y aire 12. Lo vigila scripts/tests/interface-system.test.cjs.
 export const Layout = {
-  screen: 20,
-  editorial: 22,
-  modal: 24,
-  card: 16,
-  compact: 12,
+  screen: 16,      // margen de pantalla y de toda caja
+  inset: 12,       // aire adentro de la caja
+  label: 28,       // donde empieza la etiqueta del grupo
+  tile: 44,        // recuadro de la fila
+  gap: 12,         // recuadro → texto
+  text: 84,        // donde empieza el texto de toda fila
+  row: 12,         // aire arriba y abajo de la fila
+  lit: 6,          // de lo iluminado a su caja, y al recuadro
+  plainRow: 52,    // alto mínimo de una fila sin recuadro (con recuadro: 68)
+  section: 24,     // entre grupos
+  labelGap: 8,     // etiqueta → su caja
+  end: 32,         // fin de pantalla, además del área segura
+  floor: 120,      // fin de pantalla donde algo flota encima
+  brand: 28,       // margen de la entrada y la bienvenida
+  nav: 52,         // alto de la barra de arriba
+  navSide: 14,     // sus lados (el botón de volver mide 44)
+  button: 50,      // botón principal y su compañero
+  field: 50,       // campo de texto
+  compact: 36,     // botón compacto (con área de 44)
   touchTarget: 44,
-  row: 56,
 } as const;
 
-// Motion — spring iOS, sin distracciones
-export const Motion = {
-  sheetSpring:  { stiffness: 380, damping: 32 },
-  pressScale:   { scale: 0.96, durationMs: 120 },
-  enterEditorial: { translateY: 12, durationMs: 320 },
-  pinPulse:     { from: 1, to: 1.08, durationMs: 1800 },
-} as const;
+// Seis tamaños de ícono.
+export const IconSize = { tile: 22, control: 20, inline: 16, small: 14, tiny: 12, empty: 32 } as const;
+
+// Al tocar: la fila se ilumina (`components/group`, `Lit`); los controles bajan a 0.7 y
+// los botones con fondo a 0.85.
+export const Press = { control: 0.7, filled: 0.85 } as const;
+
+// Movimiento: 200 ms y el resorte de las hojas (lib/sheet-motion.ts). Lo que sigue al
+// dedo (deslizar, arrastrar) va con los tiempos de iOS (components/swipe-row.tsx).
+export const Motion = { ms: 200 } as const;
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 type ThemeCtx = {

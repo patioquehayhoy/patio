@@ -35,7 +35,7 @@ export function ToggleSwitch({ value, onValueChange, activeColor, disabled = fal
         void Haptics.selectionAsync();
         onValueChange(!value);
       }}
-      activeOpacity={0.85}>
+      activeOpacity={0.7}>
       <Animated.View style={[s.track, disabled && s.disabled, { backgroundColor: trackBg }]}>
         <Animated.View style={[s.thumb, { transform: [{ translateX }] }]} />
       </Animated.View>

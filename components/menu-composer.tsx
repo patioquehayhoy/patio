@@ -33,8 +33,11 @@ import { splitCarta } from '@/lib/menu-carta';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { canonicalSeccion, cartaSugerencias, getFonditaHorarioSemanal, getFonditaName, getTipoNegocio, seccionSugerencias, type MenuData, type Platillo, type Seccion } from '@/lib/menu-store';
 import { nextPublishSlots, scheduledLabel } from '@/lib/publish-timing';
-import { Type, useTheme } from '@/lib/theme';
+import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { ActionSheet } from '@/components/action-sheet';
+import { Button } from '@/components/button';
+import { CompactButton } from '@/components/compact-button';
+import { Edge } from '@/components/edge';
 import { GlassIconButton } from '@/components/glass-button';
 import { PosterCard, posterFromMenu } from '@/components/menu-poster-card';
 import { SectionBar } from '@/components/section-bar';
@@ -75,7 +78,7 @@ import { getFonditaId } from '@/lib/user-store';
 const BAR_TEXT = 'menu-bar-text';
 const BAR_PRICE = 'menu-bar-price';
 const BAR_TITLE = 'menu-bar-title';
-const NAV_HEIGHT = 54;
+const NAV_HEIGHT = Layout.nav;
 // «Deshacer» se va solo, como el aviso de Mail o Fotos: tiempo para leerlo y
 // tocarlo sin que se quede pegado (Parco, 16 nov). Con VoiceOver no se va
 // solo (WCAG 2.2.1: quien necesita más tiempo, lo tiene).
@@ -649,8 +652,8 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   // ─── Barra sobre el teclado ──────────────────────────────────────────────
   // Solo un ícono en la barra (la hojita de vegetariano).
   const barIcon = (icon: keyof typeof Ionicons.glyphMap, onPress: () => void, a11y: string) => (
-    <TouchableOpacity key={icon} style={s.barButton} onPress={onPress} activeOpacity={0.6} accessibilityRole="button" accessibilityLabel={a11y}>
-      <Ionicons name={icon} size={19} color={c.text} />
+    <TouchableOpacity key={icon} style={s.barButton} onPress={onPress} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={a11y}>
+      <Ionicons name={icon} size={20} color={c.text} />
     </TouchableOpacity>
   );
   const barButton = (label: string, onPress: () => void, options: { strong?: boolean; icon?: keyof typeof Ionicons.glyphMap; a11y?: string } = {}) => (
@@ -658,11 +661,11 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
       key={label}
       style={s.barButton}
       onPress={onPress}
-      activeOpacity={0.6}
+      activeOpacity={0.7}
       accessibilityRole="button"
       accessibilityLabel={options.a11y ?? label}>
       <Text style={options.strong ? s.barDone : s.barText} maxFontSizeMultiplier={1.2}>{label}</Text>
-      {options.icon && <Ionicons name={options.icon} size={15} color={c.text} />}
+      {options.icon && <Ionicons name={options.icon} size={16} color={c.text} />}
     </TouchableOpacity>
   );
   const renderBar = (): ReactNode => {
@@ -683,7 +686,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                   key={name}
                   style={s.barChip}
                   onPress={() => pickTitle(section, name)}
-                  activeOpacity={0.6}
+                  activeOpacity={0.7}
                   accessibilityRole="button"
                   accessibilityLabel={`Llamar a la sección ${name}`}>
                   <Text style={s.barChipText} maxFontSizeMultiplier={1.2}>{name}</Text>
@@ -772,7 +775,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                 key={name}
                 style={s.barChip}
                 onPress={() => barActions.current.pickTitle(name)}
-                activeOpacity={0.6}
+                activeOpacity={0.7}
                 accessibilityRole="button"
                 accessibilityLabel={`Llamar a la sección ${name}`}>
                 <Text style={s.barChipText} maxFontSizeMultiplier={1.2}>{name}</Text>
@@ -793,16 +796,15 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   };
 
   // ─── Render ──────────────────────────────────────────────────────────────
-  // La copia de lo que arrastras, encima de la lista: igual al renglón (mismas
-  // líneas, «Descripción» y «$» en gris, misma columna de precio), así al
+  // La copia de lo que arrastras, encima de la lista: igual al renglón
+  // («Descripción» y «$» en gris, misma columna de precio), así al
   // levantar y al soltar ninguna letra se mueve. Solo cambia la sombra.
-  const ghostDishRow = (dish: Platillo, divider: boolean) => (
+  const ghostDishRow = (dish: Platillo) => (
     <View key={dish.id} style={s.dish}>
-      {divider && <View style={s.dishDivider} />}
       <View style={s.slot}>
         {dish.foto
           ? <Image source={{ uri: dish.foto }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
-          : <Ionicons name="camera-outline" size={19} color={c.textMute} />}
+          : <Ionicons name="camera-outline" size={22} color={c.textMute} />}
       </View>
       <View style={s.body}>
         {/* Los mismos campos que el renglón (sin editar): cada letra cae en el mismo pixel. */}
@@ -827,7 +829,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   const renderGhost = (item: BoardDragItem) => {
     if (item.kind === 'dish') {
       const dish = data.secciones.find((section) => section.id === item.sectionId)?.platillos.find((entry) => entry.id === item.dishId);
-      return dish ? ghostDishRow(dish, false) : null;
+      return dish ? ghostDishRow(dish) : null;
     }
     const section = data.secciones.find((entry) => entry.id === item.sectionId);
     if (!section) return null;
@@ -839,13 +841,13 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             <View style={s.body}>
               <TextInput editable={false} style={s.title} value={section.nombre} placeholder={todayIndex === 0 ? firstSectionHint : 'SECCIÓN'} placeholderTextColor={c.textMute} multiline scrollEnabled={false} />
             </View>
-            <View style={s.price}>
-              <Text style={[s.currency, !!section.precio && s.currencyOn]}>$</Text>
-              <TextInput editable={false} style={s.priceInput} value={section.precio} />
+            <View style={[s.price, s.headPrice]}>
+              <Text style={[s.currency, s.headCurrency, !!section.precio && s.currencyOn]}>$</Text>
+              <TextInput editable={false} style={[s.priceInput, s.headPriceInput]} value={section.precio} />
             </View>
           </View>
-          {section.platillos.map((dish, index) => ghostDishRow(dish, index > 0))}
-          <View style={[s.addDish, !!section.platillos.length && s.addDishDivider]}>
+          {section.platillos.map((dish) => ghostDishRow(dish))}
+          <View style={s.addDish}>
             <View style={s.addSlot}><Ionicons name="add" size={20} color={c.accent} /></View>
             <Text style={s.addText}>Platillo</Text>
           </View>
@@ -859,11 +861,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   const sectionTarget = board.drag?.kind === 'section' && board.target?.kind === 'section' && !board.atOrigin ? board.target : null;
   const draggedSectionId = board.drag?.kind === 'section' ? board.drag.sectionId : null;
   // Un hueco: siempre montado, solo cambia de alto (así nada se desmonta mientras arrastras).
-  const gap = (open: boolean, line: boolean) => (
-    <View pointerEvents="none" style={{ height: open ? board.gapHeight : 0 }}>
-      {open && line && <View style={s.dishDivider} />}
-    </View>
-  );
+  const gap = (open: boolean) => <View pointerEvents="none" style={{ height: open ? board.gapHeight : 0 }} />;
   // Sin modo aparte (2026-11-16, como Recordatorios): en el panel mismo,
   // mantener presionado un platillo o un título lo levanta para moverlo y
   // deslizarlo a la izquierda abre «Eliminar». Escribiendo no hay gestos: el
@@ -890,10 +888,9 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     const lifted = draggedDishId === dish.id;
     const before = section.platillos.slice(0, index).filter((item) => item.id !== draggedDishId).length;
     const gapAbove = !lifted && !!dishTarget && dishTarget.sectionId === section.id && dishTarget.index === before;
-    const belowLifted = board.atOrigin && index > 0 && section.platillos[index - 1].id === draggedDishId;
     return (
       <View key={dish.id} collapsable={false} onLayout={board.onDishLayout(dish.id)} style={lifted && !board.atOrigin && s.collapsed}>
-        {!lifted && gap(gapAbove, before > 0)}
+        {!lifted && gap(gapAbove)}
         <SwipeRow
           drag={board.rowFor({ kind: 'dish', dishId: dish.id, sectionId: section.id }, HOLD_IN_PLACE_MS).enabled(gesturesOn)}
           enabled={gesturesOn}
@@ -912,7 +909,6 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           background={[c.bg]}
           scrollRef={scrollRef}
           style={[s.dish, lifted && s.away]}>
-        {(before > 0 || gapAbove || belowLifted) && <View pointerEvents="none" style={s.dishDivider} />}
         {/* La foto: el cuadro de la izquierda. Tocarlo abre ahí mismo
             Tomar foto, Elegir de Fotos y Quitar foto. */}
         <Pressable
@@ -924,12 +920,12 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           accessibilityLabel={busy ? 'Subiendo foto' : dish.foto ? `Foto de ${dish.nombre || 'platillo'}. Cambiar o quitar` : `Agregar foto a ${dish.nombre || 'platillo'}`}
           accessibilityState={{ busy }}>
           {selecting
-            ? <Ionicons name={selectedIds.has(dish.id) ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={selectedIds.has(dish.id) ? c.accent : c.textMute} />
+            ? <Ionicons name={selectedIds.has(dish.id) ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={selectedIds.has(dish.id) ? c.accent : c.textMute} />
             : busy
             ? <ActivityIndicator size="small" color={c.textSecondary} />
             : dish.foto
               ? <Image source={{ uri: dish.foto }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
-              : <Ionicons name="camera-outline" size={19} color={c.textMute} />}
+              : <Ionicons name="camera-outline" size={22} color={c.textMute} />}
         </Pressable>
         <View style={s.body} accessibilityElementsHidden={selecting} importantForAccessibility={selecting ? 'no-hide-descendants' : 'auto'}>
           <View style={s.nameRow}>
@@ -1030,7 +1026,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
               activeOpacity={0.7}
               accessibilityRole="button"
               accessibilityLabel={`Mover «${split.description}» a la descripción`}>
-              <Ionicons name="arrow-down" size={13} color={c.accent} />
+              <Ionicons name="arrow-down" size={14} color={c.accent} />
               <Text style={s.hintAction}>{noWidow(`Mover «${split.description.charAt(0).toLocaleLowerCase('es-MX') + split.description.slice(1)}» a la descripción`)}</Text>
             </TouchableOpacity>
           )}
@@ -1140,7 +1136,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           sectionY.current[section.id] = event.nativeEvent.layout.y;
           board.onSectionLayout(section.id)(event);
         }}>
-        {!lifted && gap(sectionGapAbove, false)}
+        {!lifted && gap(sectionGapAbove)}
         <View collapsable={false} style={[s.card, lifted && s.away]}>
           {/* El título también: mantenerlo presionado mueve la sección
               completa; deslizarlo, la elimina (con «Deshacer»). */}
@@ -1198,17 +1194,17 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             </View>
             {/* «MENÚ DEL DÍA $100», «GUISADOS $85», «CARTA $110». */}
             <Pressable
-              style={s.price}
+              style={[s.price, s.headPrice]}
               hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
               onPress={() => focusKey(`sp-${section.id}`)}
               disabled={selecting}
               accessibilityRole="button"
               accessibilityLabel={section.precio ? `Precio de ${section.nombre || 'la sección'}, ${section.precio} pesos` : `Agregar precio a ${section.nombre || 'la sección'}`}
               accessibilityHint="El precio del menú completo o el de cada platillo de la sección.">
-              <Text style={[s.currency, !!section.precio && s.currencyOn]}>$</Text>
+              <Text style={[s.currency, s.headCurrency, !!section.precio && s.currencyOn]}>$</Text>
               <TextInput
                 ref={registerInput(`sp-${section.id}`)}
-                style={s.priceInput}
+                style={[s.priceInput, s.headPriceInput]}
                 value={section.precio}
                 onChangeText={(precio) => patchSection(section.id, { precio: precio.replace(/[^0-9.]/g, '').slice(0, TEXT_LIMITS.dishPrice) })}
                 onFocus={onFieldFocus(`sp-${section.id}`)}
@@ -1229,11 +1225,11 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           </SwipeRow>
           {section.platillos.map((dish, dishIndex) => renderDish(section, dish, dishIndex))}
           {/* Al arrastrar: el hueco al final de la tarjeta (también en una vacía). */}
-          {gap(!!dishTarget && dishTarget.sectionId === section.id && dishTarget.index === remaining, remaining > 0)}
+          {gap(!!dishTarget && dishTarget.sectionId === section.id && dishTarget.index === remaining)}
           {!selecting && <TouchableOpacity
-            style={[s.addDish, !!section.platillos.length && s.addDishDivider]}
+            style={s.addDish}
             onPress={() => addDishTo(section)}
-            activeOpacity={0.6}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel={`Agregar platillo a ${section.nombre || 'la sección'}`}>
             <View style={s.addSlot}><Ionicons name="add" size={20} color={c.accent} /></View>
@@ -1244,7 +1240,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           <TouchableOpacity
             style={s.addSection}
             onPress={() => addSectionFocused(!!section.carta)}
-            activeOpacity={0.6}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel={section.carta ? 'Agregar sección a la carta' : 'Agregar sección'}>
             <Ionicons name="add" size={20} color={c.accent} />
@@ -1275,10 +1271,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           </View>
           <View style={s.navActions}>
           {!live && <View ref={scheduleRef} collapsable={false}>
-            <TouchableOpacity style={s.scheduleButton} disabled={menuEmpty || publishing} onPress={() => { Keyboard.dismiss(); setScheduleMenu('hold'); }} accessibilityRole="button" accessibilityLabel="Programar menú" accessibilityState={{ disabled: menuEmpty || publishing }}>
-              <Ionicons name="time-outline" size={16} color={c.textSecondary} />
-              <Text style={s.scheduleText}>Programar</Text>
-            </TouchableOpacity>
+            <CompactButton tone="neutral" icon="time-outline" label="Programar" disabled={menuEmpty || publishing} maxFontSizeMultiplier={1.2} onPress={() => { Keyboard.dismiss(); setScheduleMenu('hold'); }} accessibilityLabel="Programar menú" />
           </View>}
           {(() => {
             // Apagado únicamente si no hay un platillo de hoy.
@@ -1287,21 +1280,15 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             const label = live ? 'Actualizar' : 'Publicar';
             return (
               <View collapsable={false}>
-              <TouchableOpacity
-                style={[s.primary, idle && s.primaryIdle]}
+              <CompactButton
+                label={label}
+                busy={publishing}
+                disabled={idle}
+                maxFontSizeMultiplier={1.2}
                 onPress={onPublishPress}
-                disabled={idle || publishing}
-                hitSlop={{ top: 4, bottom: 4, left: 4, right: 8 }}
-                activeOpacity={0.85}
-                accessibilityRole="button"
                 accessibilityLabel={publishing ? (live ? 'Actualizando menú' : 'Publicando menú') : `${label} menú`}
                 accessibilityHint={menuEmpty ? 'Escribe al menos un platillo de hoy.' : live ? 'Guarda este menú en tu ficha.' : undefined}
-                accessibilityState={{ disabled: idle || publishing, busy: publishing }}
-                >
-                {/* Mientras publica, el indicador ocupa el lugar del texto: el botón no cambia de tamaño. */}
-                <Text style={[s.primaryText, idle && s.primaryTextIdle, publishing && s.invisible]} maxFontSizeMultiplier={1.2}>{label}</Text>
-                {publishing && <ActivityIndicator style={StyleSheet.absoluteFill} size="small" color="#fff" />}
-              </TouchableOpacity>
+              />
               </View>
             );
           })()}
@@ -1329,14 +1316,14 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                 : draftSaveState === 'saving' || changed ? 'Guardando…' : draftSaveState === 'saved' ? 'Guardado' : 'Sin publicar')}
           </Text>
           {!menuEmpty && (
-            <TouchableOpacity onPress={() => { Keyboard.dismiss(); setPreviewOpen(true); }} hitSlop={8} accessibilityRole="button" accessibilityLabel="Vista previa del menú" style={s.previewLink}>
+            <TouchableOpacity activeOpacity={0.7} onPress={() => { Keyboard.dismiss(); setPreviewOpen(true); }} hitSlop={8} accessibilityRole="button" accessibilityLabel="Vista previa del menú" style={s.previewLink}>
               <Ionicons name="eye-outline" size={16} color={c.textSecondary} />
               <Text style={s.previewLinkText}>Vista previa</Text>
             </TouchableOpacity>
           )}
           {/* Acomodar varios a la vez: aparece cuando hay al menos dos platillos. */}
           {allDishes().length >= 2 && (
-            <TouchableOpacity onPress={startSelecting} hitSlop={8} accessibilityRole="button" accessibilityLabel="Seleccionar platillos" accessibilityHint="Para moverlos juntos a una sección o eliminarlos." style={s.previewLink}>
+            <TouchableOpacity activeOpacity={0.7} onPress={startSelecting} hitSlop={8} accessibilityRole="button" accessibilityLabel="Seleccionar platillos" accessibilityHint="Para moverlos juntos a una sección o eliminarlos." style={s.previewLink}>
               <Ionicons name="checkmark-circle-outline" size={16} color={c.textSecondary} />
               <Text style={s.previewLinkText}>Seleccionar</Text>
             </TouchableOpacity>
@@ -1349,7 +1336,6 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             names={data.secciones.map((section) => section.nombre)}
             active={activeSection}
             onSelect={jumpToSection}
-            colors={{ text: c.text, textSecondary: c.textSecondary, bg: c.bg, border: c.border, glass: theme.glass, isDark: theme.isDark }}
           />
         )}
         {/* La lista y, encima, la copia de lo que arrastras (recortada a la
@@ -1371,7 +1357,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             scrollEventThrottle={16}
             scrollEnabled={!board.drag}
             automaticallyAdjustKeyboardInsets
-            contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 32 + (selecting ? selectionBarHeight + 20 : lastRemoved ? 64 : 0) }}
+            contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingTop: 12, paddingBottom: insets.bottom + 32 + (selecting ? selectionBarHeight + 20 : lastRemoved ? 64 : 0) }}
             keyboardDismissMode="interactive"
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
@@ -1404,14 +1390,14 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             )}
             {/* Menú leído de una foto: si salió mal, otra foto. */}
             {source === 'foto' && onRetake && (
-              <TouchableOpacity style={s.retake} onPress={onRetake} activeOpacity={0.6} accessibilityRole="button" accessibilityLabel="Tomar otra foto">
+              <TouchableOpacity style={s.retake} onPress={onRetake} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Tomar otra foto">
                 <Ionicons name="camera-outline" size={16} color={c.textSecondary} />
                 <Text style={s.retakeText}>Tomar otra foto</Text>
               </TouchableOpacity>
             )}
             {data.secciones.map((section, index) => renderSection(section, index))}
             {/* Al arrastrar: el hueco al final del menú, para una sección que va al último. */}
-            {gap(!!sectionTarget && sectionTarget.index === data.secciones.filter((item) => item.id !== draggedSectionId).length, false)}
+            {gap(!!sectionTarget && sectionTarget.index === data.secciones.filter((item) => item.id !== draggedSectionId).length)}
           </GestureScrollView>
           {board.drag && (
             <ReAnimated.View
@@ -1444,12 +1430,8 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                 <PosterCard fecha={fecha} businessName={getFonditaName() || 'Tu negocio'} {...poster} />
               </ScrollView>
               <View style={[s.previewBottom, { paddingBottom: (insets.bottom || 10) + 16 }]}>
-                <TouchableOpacity style={s.previewPublish} disabled={publishing}
-                  onPress={() => { setPreviewOpen(false); void publish(); }}
-                  accessibilityRole="button" accessibilityLabel={live ? 'Actualizar menú' : 'Publicar menú'}>
-                  <Text style={s.previewPublishText}>{live ? 'Actualizar' : 'Publicar'}</Text>
-                </TouchableOpacity>
-                <TouchableOpacity style={s.previewBack} onPress={() => setPreviewOpen(false)} accessibilityRole="button" accessibilityLabel="Seguir editando">
+                <Button label={live ? 'Actualizar' : 'Publicar'} disabled={publishing} onPress={() => { setPreviewOpen(false); void publish(); }} accessibilityLabel={live ? 'Actualizar menú' : 'Publicar menú'} />
+                <TouchableOpacity activeOpacity={0.7} style={s.previewBack} onPress={() => setPreviewOpen(false)} accessibilityRole="button" accessibilityLabel="Seguir editando">
                   <Text style={s.previewBackText}>Seguir editando</Text>
                 </TouchableOpacity>
               </View>
@@ -1500,12 +1482,13 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                 : `Se eliminaron ${lastRemoved.items.length.toLocaleString('es-MX')} platillos`
               : `Se eliminó «${lastRemoved.kind === 'section' ? lastRemoved.section.nombre || 'la sección' : lastRemoved.dish.nombre || 'el platillo'}»`}
           </Text>
-          <TouchableOpacity onPress={() => { smoothly(); undoRemove(); Haptics.selectionAsync().catch(() => {}); }} hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Deshacer">
+          <TouchableOpacity activeOpacity={0.7} onPress={() => { smoothly(); undoRemove(); Haptics.selectionAsync().catch(() => {}); }} hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Deshacer">
             <Text style={s.undoAction}>Deshacer</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={dismissUndo} hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Cerrar">
+          <TouchableOpacity activeOpacity={0.7} onPress={dismissUndo} hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Cerrar">
             <Ionicons name="close" size={16} color={c.textMute} />
           </TouchableOpacity>
+          <Edge radius={24} />
         </View>
       )}
       {/* Seleccionando: abajo, la misma barra que Menús y Guardados. */}
@@ -1570,9 +1553,6 @@ const flat = Platform.select({
   android: { paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0, includeFontPadding: false, textAlignVertical: 'top' as const },
   default: { paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 },
 });
-// Cuadro de la foto (44) + su espacio (12) + la orilla de la tarjeta (16):
-// las líneas entre platillos empiezan donde empieza el texto.
-const TEXT_INSET = 44 + 12;
 
 // Con el teclado cerrado, los campos del editor no reciben el toque: lo
 // recibe esta capa. Así mantener presionado mueve el platillo o la sección
@@ -1596,46 +1576,35 @@ function makeStyles(c: FonderoColors) {
     root: { flex: 1, backgroundColor: c.bg },
     // Barra de arriba (HIG, Toolbars): «‹» y el nombre a la izquierda;
     // El nombre del menú y, a la derecha, la acción destacada.
-    nav: { minHeight: NAV_HEIGHT, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    nav: { minHeight: NAV_HEIGHT, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center', gap: 12 },
     navLead: { width: 40, minHeight: 44, justifyContent: 'center' },
     navActions: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 8, paddingVertical: 4 },
-    menuIdentity: { marginBottom: 20 },
+    menuIdentity: { marginBottom: 16 },
     menuNameLabel: { ...Type.label, color: c.textSecondary, marginBottom: 6 },
     menuName: { ...Type.section, ...flat, color: c.text, paddingVertical: 0 },
     // Con letra grande, «Vista previa» y «Seleccionar» bajan a su renglón.
-    statusRow: { paddingHorizontal: 20, minHeight: 44, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16 },
+    statusRow: { paddingHorizontal: Layout.screen, minHeight: 44, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16 },
     statusText: { flexGrow: 1, flexShrink: 1, flexBasis: 120, fontSize: 13, lineHeight: 18, color: c.textSecondary, paddingVertical: 8 },
     statusLive: { fontWeight: '700', color: c.text },
     previewLink: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6 },
-    selectionHeader: { paddingHorizontal: 20 },
+    selectionHeader: { paddingHorizontal: Layout.screen },
     selectionBar: { position: 'absolute', left: 16, right: 16 },
     previewLinkText: { fontSize: 13, lineHeight: 18, fontWeight: '500', color: c.textSecondary },
     previewRoot: { flex: 1, backgroundColor: c.bg },
-    previewNav: { height: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    previewNav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     previewTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: c.text },
-    previewScroll: { alignItems: 'center', paddingHorizontal: 22, paddingTop: 12, paddingBottom: 32 },
-    previewBottom: { paddingHorizontal: 22, paddingTop: 12 },
-    previewPublish: { height: 54, borderRadius: 27, borderCurve: 'continuous', backgroundColor: c.accent, alignItems: 'center', justifyContent: 'center' },
-    previewPublishText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF' },
+    previewScroll: { alignItems: 'center', paddingHorizontal: Layout.screen, paddingTop: 12, paddingBottom: 32 },
+    previewBottom: { paddingHorizontal: Layout.screen, paddingTop: 12 },
     previewBack: { minHeight: 44, marginTop: 4, alignItems: 'center', justifyContent: 'center' },
-    previewBackText: { fontSize: 14, fontWeight: '500', color: c.textSecondary },
-    scheduleButton: { minHeight: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, flexDirection: 'row', alignItems: 'center', gap: 5 },
-    // Mismo tamaño que «Publicar» en el mismo renglón; la diferencia es el fondo.
-    scheduleText: { fontSize: 15, fontWeight: '500', color: c.textSecondary },
-    // «Publicar» / «Actualizar»: cápsula naranja, la única con color.
-    primary: { minHeight: 36, paddingHorizontal: 14, borderRadius: 18, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: c.accent },
-    primaryIdle: { backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border },
-    primaryText: { fontSize: 15, fontWeight: '700', color: '#fff' },
-    primaryTextIdle: { color: c.textMute },
-    invisible: { opacity: 0 },
+    previewBackText: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: c.textSecondary },
     listArea: { flex: 1, overflow: 'hidden' },
     retake: { minHeight: 36, marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' },
     // Igual que «Vista previa» y «Seleccionar»: los vínculos secundarios del editor.
     retakeText: { fontSize: 13, lineHeight: 18, fontWeight: '500', color: c.textSecondary },
-    soldOutTag: { marginTop: 3, fontSize: 12, lineHeight: 16, fontWeight: '600', color: c.textSecondary },
+    soldOutTag: { marginTop: 2, fontSize: 12, lineHeight: 16, fontWeight: '600', color: c.textSecondary },
     nameRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 6 },
     nameField: { flex: 1 },
-    nameLeaf: { marginTop: 3 },
+    nameLeaf: { marginTop: 2 },
     // Tarjeta de sección: recorta sus esquinas, así lo que se desliza (la fila
     // y su «Eliminar») queda dentro, como en una lista agrupada de iOS. Lo que
     // se arrastra va en una copia encima de la lista, no dentro.
@@ -1643,36 +1612,38 @@ function makeStyles(c: FonderoColors) {
     head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingTop: 8, paddingBottom: 12 },
     title: { ...Type.section, ...flat, margin: 0, color: c.text },
     body: { flex: 1, minWidth: 0 },
-    dish: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 10 },
-    dishDivider: { position: 'absolute', top: 0, left: TEXT_INSET, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.border },
-    slot: { width: 44, height: 44, borderRadius: 10, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: c.iconBg },
+    dish: { flexDirection: 'row', alignItems: 'flex-start', gap: Layout.gap, paddingVertical: Layout.row },
+    slot: { width: Layout.tile, height: Layout.tile, borderRadius: Radius.option, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center', backgroundColor: c.iconBg },
     dishName: { ...flat, margin: 0, fontSize: 16, fontWeight: '700', color: c.text },
     // Nombre y descripción, una sola unidad.
     description: { ...flat, margin: 0, marginTop: 2, fontSize: 13, fontWeight: '400', color: c.textSecondary },
-    price: { minHeight: 20, flexDirection: 'row', alignItems: 'center' },
-    currency: { fontSize: 15, fontWeight: '400', color: c.textMute },
+    // Los precios miden lo mismo que en la ficha: 16 el platillo, 17 la sección.
+    price: { minHeight: 21, flexDirection: 'row', alignItems: 'center' },
+    headPrice: { minHeight: 26 },
+    headCurrency: { fontSize: 17, lineHeight: 22 },
+    headPriceInput: { fontSize: 17 },
+    currency: { fontSize: 16, lineHeight: 21, fontWeight: '400', color: c.textMute },
     currencyOn: { fontWeight: '700', color: c.text },
-    priceInput: { ...flat, margin: 0, minWidth: 4, fontSize: 15, fontWeight: '700', color: c.text, textAlign: 'right' },
+    priceInput: { ...flat, margin: 0, minWidth: 4, fontSize: 16, fontWeight: '700', color: c.text, textAlign: 'right' },
     // Igual que las demás notas del platillo (linkHintText): gris, solo el ícono en acento.
     reviewNote: { marginTop: 4, flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
     reviewNoteIcon: { marginTop: 2 },
     reviewNoteText: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '400', color: c.textSecondary },
     hint: { minHeight: 28, marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' },
-    hintAction: { flexShrink: 1, fontSize: 13, lineHeight: 17, fontWeight: '700', color: c.accent },
+    hintAction: { flexShrink: 1, fontSize: 13, lineHeight: 18, fontWeight: '700', color: c.accent },
     linkHint: { marginTop: 6, gap: 4 },
     linkHintText: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: c.textSecondary },
-    linkActions: { minHeight: 28, flexDirection: 'row', alignItems: 'center', gap: 20 },
-    linkNo: { fontSize: 13, lineHeight: 17, fontWeight: '400', color: c.textSecondary },
+    linkActions: { minHeight: 28, flexDirection: 'row', alignItems: 'center', gap: 16 },
+    linkNo: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: c.textSecondary },
     // «Platillo» al final de cada tarjeta; «Sección» debajo de la última.
     // «+ Platillo» repite la retícula del renglón: el «+» centrado en la
     // columna de la foto y el texto donde empiezan los nombres. Gris y sin
     // negritas: se repite en cada sección y no compite con «Publicar».
-    addDish: { minHeight: 46, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    addDish: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12 },
     addSlot: { width: 44, alignItems: 'center' },
-    addDishDivider: {},
     // «+ Sección» a la orilla de los títulos de sección.
-    addSection: { minHeight: 44, marginTop: -4, marginBottom: 14, flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' },
-    addText: { fontSize: 15, fontWeight: '500', color: c.textSecondary },
+    addSection: { minHeight: 44, marginTop: -4, marginBottom: 16, flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' },
+    addText: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: c.textSecondary },
     // Al arrastrar: lo levantado deja su lugar (invisible) y, si el hueco está
     // en otro lado, se encoge; la copia que sigue al dedo va encima de la lista.
     collapsed: { height: 0, overflow: 'hidden' },
@@ -1681,24 +1652,24 @@ function makeStyles(c: FonderoColors) {
     // también en oscuro) y una sombra que aparece al levantar
     // (`ghostStyle` anima su opacidad).
     ghost: {
-      position: 'absolute', top: 0, left: 20, right: 20, backgroundColor: c.bg,
+      position: 'absolute', top: 0, left: Layout.screen, right: Layout.screen, backgroundColor: c.bg,
       shadowColor: '#000', shadowOffset: { width: 0, height: 8 }, shadowRadius: 18, elevation: 8,
     },
     ghostTint: { backgroundColor: c.bg },
-    ghostRow: { borderRadius: 12, borderCurve: 'continuous' },
+    ghostRow: { borderRadius: Radius.row, borderCurve: 'continuous' },
     ghostCard: {},
     ghostCardTint: {},
     // Barra sobre el teclado: lo del campo donde estás y «Listo».
-    bar: { minHeight: 44, paddingHorizontal: 6, flexDirection: 'row', alignItems: 'center', backgroundColor: c.surface2, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
-    barButton: { minHeight: 44, paddingHorizontal: 10, flexDirection: 'row', alignItems: 'center', gap: 4 },
-    barText: { fontSize: 16, fontWeight: '400', color: c.text },
-    barDone: { fontSize: 16, fontWeight: '700', color: c.accent },
+    bar: { minHeight: 44, paddingHorizontal: 4, flexDirection: 'row', alignItems: 'center', backgroundColor: c.surface2, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
+    barButton: { minHeight: 44, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', gap: 4 },
+    barText: { fontSize: 16, lineHeight: 21, fontWeight: '400', color: c.text },
+    barDone: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: c.accent },
     barSpacer: { flex: 1 },
     barChips: { alignItems: 'center', gap: 8, paddingHorizontal: 6 },
-    barChip: { minHeight: 32, paddingHorizontal: 12, borderRadius: 100, justifyContent: 'center', backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border },
-    barChipText: { fontSize: 12, fontWeight: '700', letterSpacing: 0.6, color: c.text },
-    undoBar: { position: 'absolute', left: 16, right: 16, minHeight: 48, paddingHorizontal: 16, borderRadius: 24, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: c.surface2, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
-    undoText: { flex: 1, fontSize: 15, fontWeight: '400', color: c.text },
-    undoAction: { fontSize: 15, fontWeight: '700', color: c.accent },
+    barChip: { minHeight: 32, paddingHorizontal: 12, borderRadius: Radius.section, borderCurve: 'continuous', justifyContent: 'center', backgroundColor: c.fill },
+    barChipText: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: c.text },
+    undoBar: { position: 'absolute', left: 16, right: 16, minHeight: 48, paddingHorizontal: 14, borderRadius: 24, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 16, backgroundColor: c.surface2, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 4 }, elevation: 4 },
+    undoText: { flex: 1, fontSize: 15, lineHeight: 20, fontWeight: '400', color: c.text },
+    undoAction: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: c.accent },
   });
 }

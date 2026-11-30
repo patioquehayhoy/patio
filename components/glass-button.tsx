@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
+import { floatingEdge } from '@/lib/surface-styles';
 import { useTheme } from '@/lib/theme';
 
 // Objetivo táctil ≥44×44pt (Apple HIG) sin agrandar el círculo visual: el
@@ -43,7 +44,8 @@ export function GlassIconButton({
         style={[
           StyleSheet.absoluteFill,
           styles.ring,
-          { borderRadius: size / 2, borderColor: theme.isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.07)' },
+          floatingEdge(theme),
+          { borderRadius: size / 2 },
         ]}>
         <Ionicons name={icon} size={iconSize} color={theme.text} />
       </View>
@@ -53,7 +55,6 @@ export function GlassIconButton({
 
 const styles = StyleSheet.create({
   ring: {
-    borderWidth: StyleSheet.hairlineWidth,
     alignItems: 'center',
     justifyContent: 'center',
   },

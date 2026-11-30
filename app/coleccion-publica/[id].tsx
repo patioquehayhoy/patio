@@ -1,3 +1,9 @@
+import { EmptyState } from '@/components/empty-state';
+import { LoadError } from '@/components/load-error';
+import { CompactButton } from '@/components/compact-button';
+import { AvatarCircle } from '@/components/avatar-circle';
+import { Group, GroupLabel, Row, Tile } from '@/components/group';
+import { NavBar } from '@/components/nav-bar';
 import { PlaceIcon } from '@/components/place-icon';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -8,7 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { followProfile, getFollowStatus, unfollowProfile, type FollowStatus } from '@/lib/profile-privacy';
 import { supabase } from '@/lib/supabase';
-import { useTheme, Type } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Collection = { id: string; title: string; description: string; owner_id: string };
@@ -119,31 +125,31 @@ export default function PublicCollection() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={back}><Ionicons name="chevron-back" size={21} color={theme.text} /></TouchableOpacity>
-        {item && <View style={s.navActions}>
-          <TouchableOpacity style={s.navButton} accessibilityRole="button" accessibilityLabel="Compartir lista" onPress={share}><Ionicons name="share-outline" size={21} color={theme.text} /></TouchableOpacity>
+      <NavBar onBack={back} style={s.nav} right={item ? (
+        <View style={s.navActions}>
+          <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Compartir lista" onPress={share}><Ionicons name="share-outline" size={20} color={theme.text} /></TouchableOpacity>
           {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.owner_id} onBlocked={blocked} />}
-        </View>}
-      </View>
-      {state === 'loading' ? <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando lista" /> : state !== 'ready' ? (
-        <View style={s.feedback}>
-          <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow(state === 'error' ? 'No pudimos cargar esta lista.' : 'Esta lista no está disponible.')}</Text>
-          {state === 'error' && <TouchableOpacity style={s.retry} accessibilityRole="button" accessibilityLabel="Reintentar carga de lista" onPress={() => { void load(); }}><Text style={{ color: theme.text }}>{noWidow('Intentar de nuevo')}</Text></TouchableOpacity>}
         </View>
+      ) : undefined} />
+      {state === 'loading' ? <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando lista" /> : state !== 'ready' ? (
+        state === 'error'
+          ? <LoadError title="No pudimos cargar esta lista" onRetry={() => { void load(); }} />
+          : <EmptyState icon="list-outline" title="Esta lista no está disponible" />
       ) : item && (
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
           {!!item.description && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow(item.description)}</Text>}
-          {!own && <TouchableOpacity accessibilityRole="button" accessibilityLabel={follow === 'accepted' ? `Dejar de seguir a ${ownerName || 'esta persona'}` : follow === 'pending' ? 'Retirar solicitud para seguir' : `Seguir a ${ownerName || 'esta persona'}`} accessibilityState={{ disabled: saving, busy: saving, selected: follow !== 'none' }} disabled={saving} style={[s.button, follow === 'none' ? { backgroundColor: theme.accent } : { backgroundColor: theme.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border }, saving && { opacity: 0.6 }]} onPress={toggleFollow}>
-            <Text style={{ color: follow === 'none' ? '#FFFFFF' : theme.text, fontWeight: '700' }}>{noWidow(followLabel)}</Text>
-          </TouchableOpacity>}
-          <TouchableOpacity accessibilityRole="button" style={[s.row, { borderColor: theme.border }]} onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id } })}><Text style={{ color: theme.textSecondary }}>{noWidow(ownerName ? `Ver perfil de ${ownerName}` : 'Ver perfil de quien la armó')}</Text><Ionicons name="chevron-forward" size={16} color={theme.textMute} /></TouchableOpacity>
-          {places.map((place) => <TouchableOpacity key={place.id} accessibilityRole="button" accessibilityLabel={`Abrir ${place.nombre}`} style={[s.row, { borderColor: theme.border }]} onPress={() => router.push(`/patio/${place.id}`)}>
-            <View style={s.placeIcon}><PlaceIcon size={18} color={theme.textSecondary} /></View>
-            <Text style={[s.placeName, { color: theme.text }]}>{noWidow(place.nombre)}</Text>
-            <Ionicons name="chevron-forward" size={16} color={theme.textMute} />
-          </TouchableOpacity>)}
+          {!own && <CompactButton style={s.button} tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} busy={saving} selected={follow !== 'none'} onPress={toggleFollow}
+            accessibilityLabel={follow === 'accepted' ? `Dejar de seguir a ${ownerName || 'esta persona'}` : follow === 'pending' ? 'Retirar solicitud para seguir' : `Seguir a ${ownerName || 'esta persona'}`} />}
+          <GroupLabel>De</GroupLabel>
+          <Group>
+            <Row lead={<AvatarCircle name={ownerName || '?'} backgroundColor={theme.surface2} textColor={theme.textSecondary} />} title={ownerName ? ownerName : 'Quien la armó'} strong sub="Ver perfil" chevron
+              accessibilityLabel={ownerName ? `Ver perfil de ${ownerName}` : 'Ver perfil de quien la armó'} onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id } })} />
+          </Group>
+          {!!places.length && <GroupLabel right={String(places.length)}>En esta lista</GroupLabel>}
+          <Group>
+            {places.map((place) => <Row key={place.id} lead={<Tile><PlaceIcon size={22} color={theme.textSecondary} /></Tile>} title={place.nombre} strong chevron accessibilityLabel={`Abrir ${place.nombre}`} onPress={() => router.push(`/patio/${place.id}`)} />)}
+          </Group>
           {!places.length && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
         </ScrollView>
       )}
@@ -152,16 +158,12 @@ export default function PublicCollection() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: 20 },
-  nav: { height: 52, marginHorizontal: -6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  root: { flex: 1, paddingHorizontal: Layout.screen },
+  nav: { marginHorizontal: -Layout.screen },
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  feedback: { alignItems: 'center', marginTop: 40 },
-  retry: { minHeight: 44, justifyContent: 'center', marginTop: 16 },
-  title: { ...Type.screen, marginTop: 24 },
-  desc: { fontSize: 15, lineHeight: 22, marginTop: 10 },
-  button: { minHeight: 54, paddingVertical: 12, borderRadius: 27, borderCurve: 'continuous', alignSelf: 'flex-start', paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 26 },
-  placeIcon: { width: 36, height: 36, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-  placeName: { flex: 1, minWidth: 0, fontSize: 16, lineHeight: 21, fontWeight: '700' },
-  row: { gap: 12, paddingVertical: 12, minHeight: 60, borderBottomWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  feedback: { alignItems: 'center', marginTop: 48 },
+  title: { ...Type.screen, marginTop: 4 },
+  desc: { ...Type.body, marginTop: 8 },
+  button: { alignSelf: 'flex-start', marginTop: 16 },
 });

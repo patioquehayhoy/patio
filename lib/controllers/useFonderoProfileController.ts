@@ -11,6 +11,7 @@ import { noWidow } from '@/lib/typography';
 import { isNameChangeLimited, isReservedName, NAME_CHANGE_LIMIT_MESSAGE, RESERVED_NAME_MESSAGE, writeErrorMessage } from '@/lib/content-safety';
 import { myBusinessId } from '@/lib/team';
 import { nameLockEnd } from '@/lib/name-changes';
+import { isBusinessLogoUrl } from '@/lib/business-logo-url';
 import { isCompletePhone } from '@/lib/business-contact';
 import {
   deserialize,
@@ -94,6 +95,7 @@ export function useFonderoProfileController() {
   const [tipoNegocio, setTipoNegocioState] = useState(getTipoNegocio() ?? 'otro');
   const [email, setEmail] = useState('');
   const [fotoUrl, setFotoUrl] = useState<string | null>(null);
+  const [logoUrl, setLogoUrl] = useState<string | null>(null);
   // Número del negocio: opcional; vacío o diez dígitos.
   const [telefono, setTelefono] = useState('');
   const [whatsapp, setWhatsapp] = useState(false);
@@ -238,6 +240,12 @@ export function useFonderoProfileController() {
         // columna (migración 20261109090000), lo demás carga igual.
         const photo = await supabase.from('negocios').select('foto_url').eq('id', fondita.id).maybeSingle();
         if (!photo.error && active) setFotoUrl((photo.data as { foto_url?: string | null } | null)?.foto_url ?? null);
+        // El logo también (28 nov): solo sale en el recuadro de las listas.
+        const logo = await supabase.from('negocios').select('logo_url').eq('id', fondita.id).maybeSingle();
+        if (!logo.error && active) {
+          const url = (logo.data as { logo_url?: string | null } | null)?.logo_url;
+          setLogoUrl(isBusinessLogoUrl(url) ? url : null);
+        }
         // El número también va aparte (migración 20261114090000).
         const contact = await supabase.from('negocios').select('contacto_telefono, contacto_whatsapp').eq('id', fondita.id).maybeSingle();
         const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null } | null;
@@ -471,6 +479,8 @@ export function useFonderoProfileController() {
   return {
     fotoUrl,
     setFotoUrl,
+    logoUrl,
+    setLogoUrl,
     telefono,
     setTelefono,
     whatsapp,

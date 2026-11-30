@@ -197,3 +197,53 @@ La luz resalta la forma real del maíz sin alterar su color verdadero.
 
 Estética de anuncio de perfume de alta gama, atmósfera sobria, fría y elegante, enfoque nítido, mucho espacio negativo, ultra detallado, formato vertical 9:16.
 ```
+
+## CACAO (chocolate / ocre), postres — 2026-11-28
+
+```
+Fotografía editorial macro de estudio de mazorcas de cacao mexicano, una de ellas abierta mostrando los granos, sobre ramas largas y curvas con hojas finas, con sus colores naturales y realistas, marrón chocolate, ocre y dorado profundo.
+
+El conjunto está colocado de forma equilibrada en el encuadre, abriéndose hacia arriba con elegancia.
+
+El fondo es un degradado vertical perfectamente liso y horizontal de borde a borde, distribuido así: las dos terceras partes superiores del encuadre son negro absoluto y plano, el negro rebasa claramente la mitad y baja más allá del centro; después, en el tercio inferior, viene una transición larga y muy gradual que pasa lentamente del negro a un tono medio; y solo en el último quinto inferior el fondo llega a su punto más claro, un tono suave, apagado y desaturado derivado del color dominante del propio cacao.
+
+El negro domina claramente la parte de arriba y el color claro se asienta abajo, sin formar una franja dura.
+
+La transición es continua, uniforme y completamente horizontal, sin foco circular y sin esquinas oscuras.
+
+Iluminación de contorno dramática (rim light) que delinea con un brillo fino blanco-plateado los bordes de cada mazorca, hoja y grano, separándolos del fondo oscuro de arriba.
+
+La luz resbala sobre la piel de la mazorca y la pulpa de los granos revelando su textura natural.
+
+La luz resalta la forma real del cacao sin alterar su color verdadero.
+
+Estética de anuncio de perfume de alta gama, atmósfera sobria, fría y elegante, enfoque nítido, mucho espacio negativo, ultra detallado, formato vertical 9:16.
+```
+
+## FLOR DE CAFÉ (crema / rojo cereza), cafeterías — 2026-11-28
+
+```
+Fotografía editorial macro de estudio de flores blancas de café junto a frutos rojos de café sobre ramas largas, finas y curvas con hojas, con sus colores naturales y realistas, blanco crema y rojo cereza.
+
+El conjunto de flores y frutos está colocado de forma equilibrada en el encuadre, abriéndose hacia arriba con elegancia.
+
+El fondo es un degradado vertical perfectamente liso y horizontal de borde a borde, distribuido así: las dos terceras partes superiores del encuadre son negro absoluto y plano, el negro rebasa claramente la mitad y baja más allá del centro; después, en el tercio inferior, viene una transición larga y muy gradual que pasa lentamente del negro a un tono medio; y solo en el último quinto inferior el fondo llega a su punto más claro, un tono suave, apagado y desaturado derivado del color dominante de los frutos de café.
+
+El negro domina claramente la parte de arriba y el color claro se asienta abajo, sin formar una franja dura.
+
+La transición es continua, uniforme y completamente horizontal, sin foco circular y sin esquinas oscuras.
+
+Iluminación de contorno dramática (rim light) que delinea con un brillo fino blanco-plateado los bordes de cada pétalo, hoja, fruto y tallo, separándolos del fondo oscuro de arriba.
+
+La luz atraviesa suavemente los pétalos volviéndolos un poco translúcidos, revelando las venas y la textura natural.
+
+La luz resalta la forma real de las flores y los frutos sin alterar su color verdadero.
+
+Estética de anuncio de perfume de alta gama, atmósfera sobria, fría y elegante, enfoque nítido, mucho espacio negativo, ultra detallado, formato vertical 9:16.
+```
+
+Muestras de portada por tipo de lugar (tacos, fonda, postres y cafetería), hechas
+con esta fórmula: `design-source/portadas-2026-11-28/`. Modelo `gpt_image_2_6`,
+9:16, 2k, calidad alta, 2 créditos cada una según la cotización. **Estilo
+aprobado por Parco (28 nov 2026).** Faltan muchas más, por giro; se hacen cuando
+montemos la app.

@@ -3,13 +3,13 @@ import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useCallback, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { NavBar } from '@/components/nav-bar';
 import { AccountSettings } from '@/components/account-settings';
-import { GlassIconButton } from '@/components/glass-button';
 import { getFollowRequests, getMyProfilePrivacy, setProfilePrivate } from '@/lib/profile-privacy';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { useFoodieAccountController } from '@/lib/controllers/useFoodieAccountController';
-import { Type, useTheme, type Theme } from '@/lib/theme';
+import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Ajustes del Foodie (2026-11-16): lo que antes era la pestaña Perfil. La
@@ -17,9 +17,8 @@ import { noWidow } from '@/lib/typography';
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    nav: { minHeight: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center' },
-    title: { ...Type.screen, color: t.text, paddingHorizontal: 20, marginBottom: 12 },
-    body: { paddingHorizontal: 20 },
+    title: { ...Type.screen, color: t.text, paddingHorizontal: Layout.screen, marginTop: 4 },
+    body: { paddingHorizontal: Layout.screen },
   });
 }
 
@@ -69,10 +68,8 @@ export default function AjustesScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <GlassIconButton icon="chevron-back" accessibilityLabel="Volver" onPress={() => { if (router.canGoBack()) router.back(); else router.replace('/cuenta'); }} />
-      </View>
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 40 }} showsVerticalScrollIndicator={false}>
+      <NavBar onBack={() => { if (router.canGoBack()) router.back(); else router.replace('/cuenta'); }} />
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Text style={s.title} accessibilityRole="header">Ajustes</Text>
         <View style={s.body}>
           <SettingsGroup c={sc} label="Perfil">
@@ -82,7 +79,6 @@ export default function AjustesScreen() {
               icon={isPrivate ? 'lock-closed-outline' : 'lock-open-outline'}
               title="Perfil privado"
               sub={isPrivate ? 'Solo tus seguidores aprobados ven tus listas' : 'Cualquiera ve tus listas públicas'}
-              divider
               trailing={<ToggleSwitch value={isPrivate} disabled={savingPrivacy} onValueChange={(value) => { void changePrivacy(value); }} accessibilityLabel="Perfil privado" />}
             />}
           </SettingsGroup>

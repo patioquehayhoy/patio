@@ -12,6 +12,9 @@ export const Colors = {
   accentSoft:    '#FBE7DD',  // Fondos tibios, chip "elige uno"
   danger:        '#FF3B30',  // Lo que borra (rojo de iOS, systemRed)
   border:        'rgba(17,18,20,0.08)',  // Línea translúcida fina (Figma v02)
+  line:          'rgba(0,0,0,0.12)',        // Contorno de lo que contiene (separador de Apple)
+  edge:          'rgba(0,0,0,0.20)',        // Contorno de lo que flota (menú de Apple)
+  fill:          'rgba(118,118,128,0.12)',  // El único gris («3 Tertiary» de Apple)
   glass:         'rgba(255,255,255,0.62)', // Capas glass sobre claro
   button:        '#111214',
 
@@ -26,6 +29,10 @@ export const Colors = {
   accentSoftDark:    'rgba(255,106,61,0.18)',
   dangerDark:        '#FF453A',  // systemRed en oscuro
   borderDark:        'rgba(255,255,255,0.10)',
+  lineDark:          'rgba(255,255,255,0.12)',
+  edgeDark:          'rgba(255,255,255,0.20)',
+  fillDark:          'rgba(118,118,128,0.24)',
+  raisedDark:        '#636366',
   glassDark:         'rgba(20,20,22,0.55)',
   buttonDark:        '#F8F8F5',
 };

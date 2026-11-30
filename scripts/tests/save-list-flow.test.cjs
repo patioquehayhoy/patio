@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const ts = require('typescript');
+const { tokens, pieces, drawnButton } = require('./interface-mocks.cjs');
 
 const root = path.resolve(__dirname, '../..');
 const COLLECTIONS_KEY = 'patio:collections:v1';
@@ -70,7 +71,9 @@ function fixture({ patioIds = ['shared'], sourceCollectionIds = [] } = {}) {
   let failNextWrite = false;
   let writeGate = null;
   const animate = () => ({ start: (done) => done?.({ finished: true }) });
-  const jsx = (type, props) => ({ type, props: props ?? {} });
+  // La fila de lista compartida, con lo que dice a VoiceOver (components/library-list-row).
+  const listRow = (props) => ({ type: 'TouchableOpacity', props: { ...props, accessibilityRole: props.role ?? 'checkbox', accessibilityLabel: `${props.title}, ${props.count} ${props.count === 1 ? 'lugar' : 'lugares'}`, accessibilityState: { checked: props.checked, disabled: !!props.disabled } } });
+  const jsx = (type, props) => (type === listRow || type === drawnButton ? type(props) : { type, props: props ?? {} });
   const mocks = {
     react,
     'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'Fragment' },
@@ -91,6 +94,9 @@ function fixture({ patioIds = ['shared'], sourceCollectionIds = [] } = {}) {
     '@expo/vector-icons': { Ionicons: 'Icon' },
     'expo-blur': { BlurView: 'BlurView' },
     '@/components/bottom-content-fade': { BottomContentFade: 'BottomContentFade' },
+    ...pieces,
+    '@/components/button': { Button: drawnButton },
+    '@/components/library-list-row': { LibraryListRow: listRow },
     'expo-haptics': {
       selectionAsync: async () => {}, impactAsync: async () => {}, notificationAsync: async () => {},
       ImpactFeedbackStyle: { Light: 'light' }, NotificationFeedbackType: { Success: 'success' },
@@ -110,7 +116,7 @@ function fixture({ patioIds = ['shared'], sourceCollectionIds = [] } = {}) {
     '@/lib/recent-patios': {},
     '@/lib/content-safety': { isContentRejected: () => false, CONTENT_REJECTED_MESSAGE: '' },
     '@/lib/use-sheet-keyboard': { useSheetKeyboard: () => ({ viewportHeight: 844, keyboardInset: 0, keyboardVisible: false }) },
-    '@/lib/theme': { useTheme: () => ({ theme: { isDark: false, text: '#111', accent: '#f60', border: '#eee' } }) },
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, text: '#111', accent: '#f60', border: '#eee' } }) },
     '@/lib/typography': { noWidow: (value) => value },
     '@/components/scroll-edge-fade': { ScrollEdgeFade: 'ScrollEdgeFade' },
     '@/lib/use-scroll-edges': { useScrollEdges: () => ({ top: false, bottom: false, onScroll() {}, onLayout() {}, onContentSizeChange() {} }) },

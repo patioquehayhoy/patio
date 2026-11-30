@@ -16,6 +16,9 @@ export type FonderoColors = {
   surface: string;
   surface2: string;      // capa elevada opaca (modales) — surface normal es casi transparente en oscuro
   border: string;
+  line: string;          // contorno de lo que contiene
+  edge: string;          // contorno de lo que flota
+  fill: string;          // el único gris: segundo botón y lo iluminado
   text: string;
   textSecondary: string;
   textMute: string;
@@ -33,6 +36,9 @@ export function fonderoPalette(isDark: boolean): FonderoColors {
     surface: theme.surface,
     surface2: theme.surface2,
     border: theme.border,
+    line: theme.line,
+    edge: theme.edge,
+    fill: theme.fill,
     text: theme.text,
     textSecondary: theme.textSecondary,
     textMute: theme.textMute,

@@ -39,7 +39,7 @@ export function ContentSafetyMenu({ targetType, targetId, authorId, onBlocked }:
   );
   if (!/^[0-9a-f-]{36}$/i.test(targetId)) return null;
   return <View ref={anchor} collapsable={false}>
-    <TouchableOpacity style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+    <TouchableOpacity activeOpacity={0.7} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
       accessibilityState={{ disabled: busy, busy }} disabled={busy} onPress={() => setMenu('actions')} accessibilityRole="button" accessibilityLabel="Reportar o bloquear contenido">
       {busy ? <ActivityIndicator color={theme.textSecondary} /> : <Ionicons name="ellipsis-horizontal" size={20} color={theme.textSecondary} />}
     </TouchableOpacity>

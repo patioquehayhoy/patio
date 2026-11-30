@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import { AgentSpinner } from './agent-spinner';
+import { Button } from './button';
 import { EMAIL_CODE_LENGTH, verifyEmailCode } from '@/lib/auth-email-code';
 import { signedInDestination } from '@/lib/auth-destination';
-import { Colors } from '@/lib/colors';
 import { withSessionLock } from '@/lib/session-queue';
+import { Radius } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 export function EmailCodeForm({ email, role, onResend }: {
@@ -68,11 +68,8 @@ export function EmailCodeForm({ email, role, onResend }: {
       style={s.input} keyboardType="number-pad" textContentType="oneTimeCode" autoComplete="one-time-code"
       maxLength={EMAIL_CODE_LENGTH} editable={!busy} accessibilityLabel={`Código de ${EMAIL_CODE_LENGTH} dígitos`} onSubmitEditing={verify} />
     {error ? <Text accessibilityRole="alert" style={s.error}>{noWidow(error)}</Text> : null}
-    <TouchableOpacity onPress={verify} disabled={busy || code.length !== EMAIL_CODE_LENGTH} accessibilityRole="button"
-      accessibilityState={{ disabled: busy || code.length !== EMAIL_CODE_LENGTH, busy }} style={[s.button, (busy || code.length !== EMAIL_CODE_LENGTH) && s.disabled]}>
-      {busy ? <AgentSpinner variant="dots" size={18} color="#fff" /> : <Text style={s.buttonText}>Entrar</Text>}
-    </TouchableOpacity>
-    <TouchableOpacity onPress={resend} disabled={busy || remaining > 0} accessibilityRole="button"
+    <Button label="Entrar" dark busy={busy} disabled={code.length !== EMAIL_CODE_LENGTH} onPress={verify} style={s.button} />
+    <TouchableOpacity activeOpacity={0.7} onPress={resend} disabled={busy || remaining > 0} accessibilityRole="button"
       accessibilityState={{ disabled: busy || remaining > 0 }} style={s.resend}>
       <Text style={s.hint}>{noWidow(remaining ? `Reenviar en ${remaining} s` : 'Reenviar código')}</Text>
     </TouchableOpacity>
@@ -80,12 +77,10 @@ export function EmailCodeForm({ email, role, onResend }: {
 }
 const s = StyleSheet.create({
   form: { alignSelf: 'stretch', marginTop: 16 },
-  label: { fontSize: 13, color: '#fff', marginBottom: 6 },
-  input: { minHeight: 54, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.3)', paddingHorizontal: 16, fontSize: 22, color: '#fff', backgroundColor: 'rgba(0,0,0,0.28)' },
-  button: { minHeight: 54, borderRadius: 27, borderCurve: 'continuous', marginTop: 10, backgroundColor: Colors.accent, alignItems: 'center', justifyContent: 'center' },
-  buttonText: { color: '#fff', fontWeight: '700', fontSize: 16 },
-  disabled: { opacity: 0.4 },
-  error: { color: '#FF8A8E', marginTop: 8, fontSize: 13 },
+  label: { fontSize: 13, lineHeight: 18, color: '#fff', marginBottom: 6 },
+  input: { minHeight: 50, borderRadius: Radius.control, borderCurve: 'continuous', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)', paddingHorizontal: 16, fontSize: 22, color: '#fff', backgroundColor: 'rgba(0,0,0,0.28)' },
+  button: { marginTop: 8 },
+  error: { color: '#FF8A8E', marginTop: 8, fontSize: 13, lineHeight: 18 },
   resend: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  hint: { color: 'rgba(255,255,255,0.76)', fontSize: 13 },
+  hint: { color: 'rgba(255,255,255,0.76)', fontSize: 13, lineHeight: 18 },
 });

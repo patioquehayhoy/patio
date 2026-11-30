@@ -1,3 +1,6 @@
+import { Chip, DayDots } from '@/components/choice';
+import { Edge } from '@/components/edge';
+import { Group, GroupLabel } from '@/components/group';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
@@ -6,12 +9,13 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import type { HorarioSemanal } from '@/lib/horario';
-import { noWidow } from '@/lib/typography';
+import { Layout, Radius, Type } from '@/lib/theme';
 
 export type ScheduleEditorColors = {
   accent: string;
   border: string;
   bg: string;
+  fill: string;
   surface: string;
   text: string;
   textSecondary: string;
@@ -150,57 +154,15 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
   return (
     <>
       <View style={s.presets}>
-        {PRESETS.map((preset) => {
-          const active = isPresetActive(preset.days);
-          return (
-            <TouchableOpacity
-              key={preset.label}
-              onPress={() => applyPreset(preset.days)}
-              activeOpacity={0.7}
-              accessibilityRole="button"
-              accessibilityLabel={preset.label}
-              accessibilityState={{ selected: active }}
-              style={[s.preset, { borderColor: active ? colors.accent : colors.border, backgroundColor: active ? `${colors.accent}18` : colors.surface }]}>
-              <Text style={[s.presetText, { color: active ? colors.accent : colors.text }]} numberOfLines={1} maxFontSizeMultiplier={1.25}>
-                {preset.label}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
+        {PRESETS.map((preset) => <Chip key={preset.label} label={preset.label} selected={isPresetActive(preset.days)} onPress={() => applyPreset(preset.days)} />)}
       </View>
 
-      <View style={s.sectionHeading}>
-        <Text style={[s.sectionLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>
-          {noWidow('DÍAS QUE ABRES')}
-        </Text>
-        <Text style={[s.selectionStatus, { color: colors.textSecondary }]} maxFontSizeMultiplier={1.3}>
-          {selectedDays.length === 1 ? '1 abierto' : `${selectedDays.length} abiertos`}
-        </Text>
-      </View>
-      <View style={s.dayDots}>
-        {DAYS.map((item) => {
-          const day = value.find((entry) => entry.dia === item.id)!;
-          const open = !day.cerrado;
-          return (
-            <TouchableOpacity
-              key={item.id}
-              accessibilityLabel={`${item.label}: ${open ? 'abierto' : 'cerrado'}`}
-              accessibilityRole="checkbox"
-              accessibilityState={{ checked: open }}
-              onPress={() => toggleDay(item.id)}
-              activeOpacity={0.7}
-              style={[s.dayDot, { backgroundColor: open ? colors.accent : colors.surface, borderColor: open ? colors.accent : colors.border }]}>
-              <Text style={[s.dayDotText, { color: open ? '#fff' : colors.textSecondary }]} maxFontSizeMultiplier={1.2}>
-                {item.short}
-              </Text>
-            </TouchableOpacity>
-          );
-        })}
-      </View>
+      <GroupLabel right={selectedDays.length === 1 ? '1 abierto' : `${selectedDays.length} abiertos`}>Días que abres</GroupLabel>
+      <DayDots days={selectedDays.map((item) => item.id)} onToggle={toggleDay} words={{ on: 'abierto', off: 'cerrado' }} />
 
       {selectedDays.length > 0 && (
-        <View style={[s.scheduleCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          {selectedDays.map((item, index) => {
+        <Group style={s.scheduleCard}>
+          {selectedDays.map((item) => {
             const day = value.find((entry) => entry.dia === item.id)!;
             const renderPicker = (field: TimeField) => {
               const pickerKey = `${item.id}-${field}`;
@@ -219,7 +181,7 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
                       void Haptics.selectionAsync();
                       setActivePicker({ dia: item.id, field });
                     }}
-                    style={[s.compactTime, { backgroundColor: colors.bg }]}>
+                    style={[s.compactTime, { backgroundColor: colors.fill }]}>
                     <Text style={[s.compactTimeText, { color: colors.text }]} maxFontSizeMultiplier={1.2}>
                       {displayTime(day[field], field === 'abre' ? '08:00' : '16:00')}
                     </Text>
@@ -230,30 +192,30 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
             return (
               <View
                 key={item.id}
-                style={[s.scheduleRow, index < selectedDays.length - 1 && { borderBottomColor: colors.border, borderBottomWidth: StyleSheet.hairlineWidth }]}>
+                style={s.scheduleRow}>
                 <Text style={[s.scheduleDay, { color: colors.text }]} numberOfLines={1} maxFontSizeMultiplier={1.35}>
                   {item.label}
                 </Text>
                 <View style={s.timeLabels}>
                   <View style={s.timeSide}>
-                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>ABRE</Text>
+                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>Abre</Text>
                   </View>
                   <View style={s.rangeConnector} />
                   <View style={s.timeSide}>
-                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>CIERRA</Text>
+                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>Cierra</Text>
                   </View>
                 </View>
                 <View style={s.timeRange}>
                   <View style={s.timeSide}>{renderPicker('abre')}</View>
                   <View style={s.rangeConnector}>
-                    <Ionicons name="arrow-forward" size={13} color={colors.textMute} />
+                    <Ionicons name="arrow-forward" size={14} color={colors.textMute} />
                   </View>
                   <View style={s.timeSide}>{renderPicker('cierra')}</View>
                 </View>
               </View>
             );
           })}
-        </View>
+        </Group>
       )}
 
       <Modal
@@ -274,10 +236,10 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
             const day = value.find((entry) => entry.dia === activePicker.dia)!;
             const field = activePicker.field;
             return (
-              <View style={[s.pickerSurface, { borderColor: colors.border }]}>
+              <View style={s.pickerSurface}>
                 <BlurView intensity={92} tint={isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
                 <Text style={[s.pickerTitle, { color: colors.textSecondary }]} maxFontSizeMultiplier={1.2}>
-                  {item.label.toUpperCase()} · {field === 'abre' ? 'APERTURA' : 'CIERRE'}
+                  {`${item.label} · ${field === 'abre' ? 'apertura' : 'cierre'}`}
                 </Text>
                 <DateTimePicker
                   key={`${activePicker.dia}-${field}`}
@@ -292,6 +254,7 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
                   style={s.pickerWheel}
                   onChange={(_, next) => next && updateTime(item.id, field, next)}
                 />
+                <Edge radius={Radius.sheet} />
               </View>
             );
           })()}
@@ -303,27 +266,19 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
 
 const s = StyleSheet.create({
   presets: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
-  preset: { minHeight: 44, paddingHorizontal: 18, borderRadius: 22, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
-  presetText: { fontSize: 13, lineHeight: 18, fontWeight: '700', textAlign: 'center' },
-  sectionHeading: { marginTop: 22, marginBottom: 8, minHeight: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  sectionLabel: { fontSize: 10, lineHeight: 13, fontWeight: '700', letterSpacing: 0.9 },
-  selectionStatus: { fontSize: 12, lineHeight: 16, fontWeight: '700' },
-  dayDots: { flexDirection: 'row', justifyContent: 'space-between' },
-  dayDot: { width: 44, height: 44, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
-  dayDotText: { fontSize: 12, fontWeight: '700', letterSpacing: 0.2 },
-  scheduleCard: { marginTop: 20, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, overflow: 'hidden' },
-  columnLabel: { fontSize: 10, lineHeight: 12, fontWeight: '700', letterSpacing: 0.8 },
-  scheduleRow: { minHeight: 112, paddingVertical: 14 },
+  scheduleCard: { marginTop: 16 },
+  columnLabel: { ...Type.label },
+  scheduleRow: { minHeight: 112, padding: Layout.inset },
   scheduleDay: { fontSize: 15, lineHeight: 20, fontWeight: '700', textAlign: 'center' },
-  timeLabels: { marginTop: 9, flexDirection: 'row', alignItems: 'center' },
+  timeLabels: { marginTop: 8, flexDirection: 'row', alignItems: 'center' },
   timeRange: { marginTop: 2, flexDirection: 'row', alignItems: 'center' },
   timeSide: { flex: 1, alignItems: 'center' },
   timeColumn: { width: 104, alignItems: 'center' },
   rangeConnector: { width: 24, alignItems: 'center', justifyContent: 'center' },
-  compactTime: { width: 104, minHeight: 44, borderRadius: 12, borderCurve: 'continuous', alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
+  compactTime: { width: 104, minHeight: 44, borderRadius: Radius.option, borderCurve: 'continuous', alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
   compactTimeText: { fontSize: 17, lineHeight: 22, fontWeight: '500', textAlign: 'center' },
   pickerOverlay: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  pickerSurface: { width: 320, minHeight: 236, borderRadius: 34, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 28, shadowOffset: { width: 0, height: 14 }, elevation: 18 },
-  pickerTitle: { position: 'absolute', top: 18, left: 24, right: 24, zIndex: 1, fontSize: 11, lineHeight: 14, fontWeight: '700', letterSpacing: 0.8, textAlign: 'center' },
+  pickerSurface: { width: 320, minHeight: 236, borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 28, shadowOffset: { width: 0, height: 14 }, elevation: 18 },
+  pickerTitle: { position: 'absolute', top: 18, left: 24, right: 24, zIndex: 1, ...Type.label, textAlign: 'center' },
   pickerWheel: { width: 288, height: 190, marginTop: 24, alignSelf: 'center' },
 });

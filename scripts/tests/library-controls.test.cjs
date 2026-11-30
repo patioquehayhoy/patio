@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const ts = require('typescript');
+const { tokens, pieces, drawnButton } = require('./interface-mocks.cjs');
 
 function pureModule(file) {
   const filename = path.resolve(__dirname, '../..', file);
@@ -11,7 +12,7 @@ function pureModule(file) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   const module = { exports: {} };
-  new Function('require', 'module', 'exports', output)((id) => pureModule(path.resolve(path.dirname(filename), `${id}.ts`)), module, module.exports);
+  new Function('require', 'module', 'exports', output)((id) => (id === 'react-native' ? { StyleSheet: { hairlineWidth: 0.5 } } : pureModule(path.resolve(path.dirname(filename), `${id}.ts`))), module, module.exports);
   return module.exports;
 }
 const layoutMetrics = pureModule('lib/layout-metrics.ts');
@@ -49,7 +50,8 @@ function fixture(file, overrides = {}) {
       }
     },
   };
-  const jsx = (type, props) => type?.name === 'LibraryListRow' ? type(props) : ({ type, props: props ?? {} });
+  // Se dibujan la fila de lista, el renglón de menú y el botón: lo que se toca.
+  const jsx = (type, props) => type?.name === 'LibraryListRow' || type?.name === 'MenuRow' || type === drawnButton ? type(props) : ({ type, props: props ?? {} });
   const animate = () => ({ start: (callback) => callback?.({ finished: true }) });
   const native = Object.fromEntries(['ActivityIndicator', 'Modal', 'View', 'Text', 'TextInput', 'ScrollView', 'TouchableOpacity', 'TouchableWithoutFeedback', 'KeyboardAvoidingView', 'Pressable'].map((name) => [name, name]));
   const mockNow = { dia: 2, minutos: 600 };
@@ -102,7 +104,10 @@ function fixture(file, overrides = {}) {
     '@/lib/use-sheet-keyboard': { useSheetKeyboard: () => ({ keyboardInset: 0, keyboardVisible: false, viewportHeight: 568 }) },
     '@/lib/layout-metrics': layoutMetrics,
     '@/lib/surface-styles': surfaceStyles,
-    '@/lib/theme': { Radius: { card: 18 }, useTheme: () => ({ theme: { isDark: false, text: '#111', bg: '#fff', border: '#eee', accent: '#f60', danger: '#FF3B30' } }) },
+    ...pieces,
+    '@/components/button': { Button: drawnButton },
+    'react-native-gesture-handler': { GestureHandlerRootView: 'GestureHandlerRootView' },
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, text: '#111', bg: '#fff', border: '#eee', accent: '#f60', danger: '#FF3B30' } }) },
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => ({ onScroll() {}, reveal() {} }), useHideTabBarWhile: () => {} },
     '@/lib/recent-patios': { recordRecentPatio: async () => {} },
     '@/lib/patio-sort': { patioDistance: () => null, patioTypicalPrice: () => null, sortPatiosByMetric: (items) => [...items] },
@@ -115,7 +120,7 @@ function fixture(file, overrides = {}) {
     '@/lib/typography': { noWidow: (value) => value },
     '@/components/foodie-loading': { FoodieLoading: 'FoodieLoading' },
     '@/components/search-field': { SearchField: 'SearchField' },
-    '@/components/action-sheet': { ACTION_SHEET_MENU_WIDTH: 240, ActionSheet: 'ActionSheet' },
+    '@/components/action-sheet': { menuWidthFor: () => 240, ActionSheet: 'ActionSheet', MenuRow: 'MenuRow' },
     '@/components/library-sheet': { LibrarySheet: function LibrarySheet() {} },
     '@/components/library-list-row': { LibraryListRow: (props) => ({ type: 'TouchableOpacity', props: { ...props, accessibilityRole: 'checkbox', accessibilityLabel: `${props.title}, ${props.count} ${props.count === 1 ? props.unit : props.unit === 'lugar' ? 'lugares' : 'menús'}`, accessibilityState: { checked: props.checked }, children: [] } }) },
     '@/components/rename-dialog': { RenameDialog: 'RenameDialog' },
@@ -370,13 +375,13 @@ test('map location uses the shared trailing control slot and exposes pending fee
 // dejaba un hueco a la derecha.)
 test('menu labels lead and symbols trail like iOS, and selection marks keep a leading slot', () => {
   const source = fs.readFileSync(path.resolve(__dirname, '../..', 'components/action-sheet.tsx'), 'utf8');
-  const icon = source.indexOf('<Ionicons name={option.icon}');
-  const label = source.indexOf('<Text style={[s.rowText');
+  const icon = source.indexOf('<Ionicons name={icon}');
+  const label = source.indexOf('<Text style={[rowStyles.text');
   assert.ok(label > 0 && icon > label);
-  assert.match(source, /selectionMark.*option\.selected/);
+  assert.match(source, /\{mark && <View style=\{rowStyles\.mark\}>\{selected && /);
   // Lo que borra va en rojo (texto y símbolo) con el token del tema, el mismo
   // para Foodie y Fondero; nunca el naranja de marca.
-  assert.match(source, /const danger = theme\.danger/);
+  assert.match(source, /destructive \? theme\.danger/);
   assert.doesNotMatch(source, /fonderoPalette/);
   assert.doesNotMatch(source, /destructive \? theme\.accent/);
 });
@@ -425,6 +430,79 @@ test('index dragging clamps to real sections even beyond rail edges', () => {
   assert.equal(indexAtPosition(0, 0, 0), 0);
 });
 
+// Lo que Patios comparte con Menús: filas que se deslizan, grupos y el menú de la fila.
+const patiosMocks = {
+  '@/components/swipe-row': { SwipeRow: 'SwipeRow', closeOpenSwipeRow() {}, closeSwipeRowOnTouch() {} },
+  '@/components/business-category-icon': { PatioGiros: 'PatioGiros' },
+  '@/lib/community-notifications': { removePatioFollows: async () => {} },
+  '@/lib/menu-tile': { tileSize: () => 44 },
+  '@/lib/place-groups': pureModule('lib/place-groups.ts'),
+  '@/lib/profile-privacy': { getFollowingActivity: async () => [] },
+  '@/lib/share-patio': { sharePatio: async () => {} },
+  '@/lib/use-now': { useNow: () => new Date(2026, 10, 28, 13, 5) },
+};
+const rowMenu = (tree) => nodes(tree).find((node) => node.type === 'ActionSheet' && node.props.visible)?.props;
+
+test('Patios groups what is open first, and a row swipes, opens its menu and stops following in both places', async () => {
+  const week = (over) => Array.from({ length: 7 }, (_, dia) => ({ dia, abre: '08:00', cierra: '18:00', cerrado: false, ...over }));
+  const place = (id, name, weeklyHours) => ({ id, name, weeklyHours, categories: [], payments: [], area: 'Centro', rating: 'Nuevo', latitude: 0, longitude: 0 });
+  const places = [place('elotes', 'Elotes', null), place('zafran', 'Zafrán', week({})), place('cafe', 'Café', week({ cerrado: true })), place('arbol', 'Árbol', week({}))];
+  const alerts = []; const removed = []; const unfollowed = []; const shared = []; const routes = [];
+  const f = fixture('app/favoritos.tsx', {
+    '@react-native-async-storage/async-storage': { getItem: async () => null, setItem: async () => {} },
+    'expo-router': { Stack: { Screen: 'Screen' }, router: { push: (route) => routes.push(route), replace() {} }, useFocusEffect: () => {} },
+    '@/components/alphabet-index': { AlphabetIndex: 'AlphabetIndex' },
+    '@/components/bottom-tab-bar': { BottomTabBar: 'BottomTabBar' },
+    '@/components/save-to-list-sheet': { SaveToListSheet: 'SaveToListSheet' },
+    '@/components/foodie-filter-bar': { FoodieFilterBar: 'FoodieFilterBar', matchesFoodieFilters: () => true },
+    '@/components/following-rows': { FollowingActivityRow: 'FollowingActivityRow' },
+    ...patiosMocks,
+    '@/lib/community-notifications': { removePatioFollows: async (ids) => { unfollowed.push(ids); } },
+    '@/lib/share-patio': { sharePatio: async (patio) => { shared.push(patio.id); } },
+    '@/lib/controllers/useFavoritePatiosController': { useFavoritePatiosController: () => ({ patios: places, metaById: {}, removeLocally(ids) { removed.push(ids); } }) },
+    '@/lib/foodie-filters-context': { useFoodieFilters: () => ({ filters: { collectionIds: [] }, setFilters() {} }) },
+    '@/lib/collections': { getCollections: async () => [] },
+    '@/lib/favorites': { removeFavoritePatios: async () => [] },
+    '@/lib/horario': {}, '@/lib/library-index': fixture('lib/library-index.ts').exports,
+    '@/lib/library-selection': fixture('lib/library-selection.ts').exports,
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: {} }) },
+  });
+  f.native.Alert.alert = (...args) => alerts.push(args);
+  let tree = f.render(f.exports.default);
+  const labels = () => nodes(tree).filter((node) => node.type === 'GroupLabel').map((node) => node.props.accessibilityLabel);
+  assert.deepEqual(labels(), ['Abiertos ahora, 2 lugares', 'Cerrados ahora, 1 lugar', 'Sin horario, 1 lugar']);
+  const rows = () => nodes(tree).filter((node) => node.type === 'SwipeRow');
+  const names = () => rows().map((row) => nodes(row).find((node) => node.props?.onLongPress).props.accessibilityLabel);
+  assert.deepEqual(names(), ['Abrir Árbol', 'Abrir Zafrán', 'Abrir Café', 'Abrir Elotes']);
+  // Swiping a row: the same two actions as Menús, and the last one is said whole.
+  const actions = rows()[0].props.actions;
+  assert.deepEqual(actions.map((action) => action.accessibilityLabel), ['Más acciones de Árbol', 'Dejar de seguir Árbol']);
+  actions[0].onPress();
+  tree = f.render(f.exports.default);
+  assert.deepEqual(rowMenu(tree).options.map((option) => option.label), ['Añadir a lista', 'Compartir', 'Seleccionar varios', 'Dejar de seguir']);
+  assert.equal(rowMenu(tree).options.at(-1).destructive, true, 'what removes goes last and in red');
+  rowMenu(tree).options[1].onPress();
+  assert.deepEqual(shared, ['arbol']);
+  rowMenu(tree).options[0].onPress();
+  tree = f.render(f.exports.default);
+  const sheet = nodes(tree).find((node) => node.type === 'SaveToListSheet').props;
+  assert.deepEqual([sheet.visible, sheet.patioIds, sheet.patioName], [true, ['arbol'], 'Árbol']);
+  // Nothing is removed until the person confirms; then it also stops its notifications.
+  actions[1].onPress();
+  assert.equal(alerts.at(-1)[1], 'Dejarás de seguir Árbol.');
+  assert.deepEqual(removed, []);
+  await alerts.at(-1)[2].find((button) => button.style === 'destructive').onPress();
+  assert.deepEqual(removed, [['arbol']]);
+  assert.deepEqual(unfollowed, [['arbol']], 'only that place, on the server too');
+  // With VoiceOver, the same two actions.
+  const cell = nodes(rows()[1]).find((node) => node.props?.onLongPress).props;
+  assert.deepEqual(cell.accessibilityActions.map((action) => action.label), ['Más acciones', 'Dejar de seguir']);
+  cell.onAccessibilityAction({ nativeEvent: { actionName: 'unfollow' } });
+  assert.equal(alerts.at(-1)[1], 'Dejarás de seguir Zafrán.');
+  cell.onPress();
+  assert.deepEqual(routes, ['/patio/zafran']);
+});
+
 test('Patios index scrolls without filtering and hides for search, grid and selection', async () => {
   const indexing = fixture('lib/library-index.ts').exports;
   const places = Array.from({ length: 24 }, (_, i) => ({ id: String(i), name: `${['Árbol', 'Ñoño', 'Tacos', 'Órale'][i % 4]} ${i}`, categories: [], payments: [], weeklyHours: null, area: 'Centro', rating: 'Nuevo' }));
@@ -441,17 +519,17 @@ test('Patios index scrolls without filtering and hides for search, grid and sele
     '@/components/selection-header': { SelectionHeader: 'SelectionHeader' },
     '@/components/foodie-filter-bar': { FoodieFilterBar: 'FoodieFilterBar', matchesFoodieFilters: () => true },
     '@/components/following-rows': { FollowingActivityRow: 'FollowingActivityRow' },
-    '@/components/business-category-icon': { PatioGiros: 'PatioGiros' },
-    '@/lib/profile-privacy': { getFollowingActivity: async () => [] },
+    ...patiosMocks,
     '@/lib/controllers/useFavoritePatiosController': { useFavoritePatiosController: () => ({ patios: places, metaById: {}, removeLocally() {} }), todayDish: () => null },
     '@/lib/foodie-filters-context': { useFoodieFilters: () => ({ filters: { collectionIds: [] }, setFilters() { throw new Error('Index must never change filters'); } }) },
     '@/lib/collections': { getCollections: async () => [] },
     '@/lib/favorites': {}, '@/lib/horario': {}, '@/lib/library-index': indexing,
     '@/lib/library-selection': fixture('lib/library-selection.ts').exports,
-    '@/lib/theme': { Radius: { card: 18 }, Fonts: { brand: 'brand' }, Type: new Proxy({}, { get: () => ({}) }), useTheme: () => ({ theme: {} }) },
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: {} }) },
   });
   let tree = f.render(f.exports.default);
   const bar = () => nodes(tree).find((node) => node.type === 'FoodieFilterBar');
+  assert.equal(bar().props.organizationOptions.find((option) => option.selected).label, 'Abiertos primero', 'open places come first by default');
   bar().props.organizationOptions.find((option) => option.label === 'Alfabético A–Z').onPress();
   tree = f.render(f.exports.default);
   // A late disk read must not override a choice made since opening the screen.
@@ -480,16 +558,22 @@ test('Patios index scrolls without filtering and hides for search, grid and sele
   bar().props.onViewModeChange('list');
   tree = f.render(f.exports.default);
   assert.ok(nodes(tree).some((node) => node.type === 'AlphabetIndex'));
+  // Holding a row opens its menu, like iOS and like Menús; choosing several is in it.
   nodes(tree).find((node) => node.props?.onLongPress).props.onLongPress();
+  tree = f.render(f.exports.default);
+  assert.equal(nodes(tree).some((node) => node.type === 'SelectionActions'), false);
+  rowMenu(tree).options.find((option) => option.label === 'Seleccionar varios').onPress();
   tree = f.render(f.exports.default);
   assert.equal(nodes(tree).some((node) => node.type === 'AlphabetIndex'), false);
   assert.ok(nodes(tree).some((node) => node.type === 'SelectionActions'));
+  assert.equal(nodes(tree).filter((node) => node.props?.accessibilityState?.checked).length, 1, 'the held row is already chosen');
+  assert.ok(nodes(tree).filter((node) => node.type === 'SwipeRow').every((node) => node.props.enabled === false), 'rows do not swipe while choosing');
   // The last row must clear the measured action bar, including large text.
   const actionContainer = nodes(tree).find((node) => node.type === 'View' && node.props.onLayout
     && nodes(node.props.children).some((child) => child.type === 'SelectionActions'));
   actionContainer.props.onLayout({ nativeEvent: { layout: { height: 152 } } });
   tree = f.render(f.exports.default);
-  const contentPadding = nodes(tree).find((node) => node.type === 'ScrollView').props.contentContainerStyle.at(-1).paddingBottom;
+  const contentPadding = nodes(tree).find((node) => node.type === 'ScrollView').props.contentContainerStyle.paddingBottom;
   assert.ok(contentPadding >= 34 + 8 + 152 + 16);
   await new Promise(setImmediate);
   assert.equal(persisted.find(([key]) => key === '@patio_favorites_sort')[1], 'az');

@@ -1,7 +1,11 @@
+import { SHEET_SPRING } from '@/lib/sheet-motion';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PlaceIcon } from '@/components/place-icon';
 import { PaymentIcon } from '@/components/payment-icon';
+import { Button } from '@/components/button';
+import { Edge } from '@/components/edge';
+import { CheckTile, Group, IconTile, Row, Tile } from '@/components/group';
 import { LibraryListRow } from '@/components/library-list-row';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
@@ -10,11 +14,11 @@ import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Animated, Keyboard, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
-import { ACTION_SHEET_MENU_WIDTH, ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
+import { ActionSheet, MenuRow, menuWidthFor, type ActionSheetOption } from '@/components/action-sheet';
 import { createCollection, deleteCollection, movePatiosToCollection, normalizeCollectionTitle, publishCollection, renameCollection, setCollectionsPinned, type PatioCollection } from '@/lib/collections';
 import { ahoraCDMX, DIA_CORTO, DIAS_ORDEN_LUNES, estaAbiertoAhora, formatHHMM12Fixed, hhmmToDate, minutosAHHMM, type HorarioSemanal } from '@/lib/horario';
 import { LibrarySheet } from '@/components/library-sheet';
-import { useTheme, type Theme } from '@/lib/theme';
+import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { SelectionActions } from '@/components/selection-actions';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
@@ -91,7 +95,6 @@ type OpenPanel = 'filters' | 'lists' | null;
 type FilterDetail = 'categories' | 'payments' | null;
 
 function styles(t: Theme) {
-  const border = t.isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.06)';
   return StyleSheet.create({
     root: { minHeight: 44, paddingVertical: 6, flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, paddingHorizontal: 16 },
     scopeControl: { flex: 1, minWidth: 0, justifyContent: 'center' },
@@ -99,24 +102,20 @@ function styles(t: Theme) {
     openChip: {},
     scopeScroll: { flex: 1, minWidth: 0 },
     scopeGroup: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    organizer: { minHeight: 40, paddingHorizontal: 6, paddingVertical: 4, borderRadius: 16, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, backgroundColor: t.glass },
+    organizer: { minHeight: 40, paddingHorizontal: 6, paddingVertical: 4, borderRadius: Radius.filter, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: t.line, backgroundColor: t.glass },
     organizerCompact: { flexShrink: 0, width: 40, paddingHorizontal: 0, justifyContent: 'center' },
     headerTextAction: { minWidth: 44, minHeight: 44, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-    headerActionText: { fontSize: 16, lineHeight: 20, fontWeight: '700', color: t.text },
-    organizerText: { flexShrink: 1, minWidth: 0, fontSize: 13, fontWeight: '700', color: t.text },
+    headerActionText: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
+    organizerText: { flexShrink: 1, minWidth: 0, fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text },
     controlIcon: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
     activeCount: { position: 'absolute', top: -5, right: -3, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, overflow: 'hidden', backgroundColor: t.text, color: t.bg, textAlign: 'center', fontSize: 10, lineHeight: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
-    choiceRow: { minHeight: 48 },
-    disclosureLabel: { flex: 1, minWidth: 0, fontSize: 15, fontWeight: '500', color: t.text },
-    disclosureValue: { flexShrink: 1, minWidth: 0, maxWidth: '45%', fontSize: 14, color: t.textSecondary, textAlign: 'right' },
-    availabilityRow: { minHeight: 52, paddingHorizontal: 16, paddingVertical: 6, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    disclosureValue: { flexShrink: 1, minWidth: 0, maxWidth: '45%', fontSize: 13, lineHeight: 18, color: t.textSecondary, textAlign: 'right' },
     checkSlot: { width: 22, flexShrink: 0, alignItems: 'center' },
-    disclosureChevron: { width: 16, height: 24, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
     // Recorta el BlurView a la cápsula sin recortar también el badge — el
     // badge vive fuera de los bordes del pill (top/right negativos) y con
     // `overflow: hidden` en el propio TouchableOpacity se cercenaba a una
     // astilla en vez de mostrarse como círculo completo.
-    pillBlurClip: { ...StyleSheet.absoluteFillObject, borderRadius: 16, borderCurve: 'continuous', overflow: 'hidden' },
+    pillBlurClip: { ...StyleSheet.absoluteFillObject, borderRadius: Radius.filter, borderCurve: 'continuous', overflow: 'hidden' },
     // Sheet real (no popover) — en iPhone Apple usa sheets para esto, los
     // popovers son de iPad/Mac. Edge-to-edge (sin margen lateral ni inferior,
     // solo esquinas superiores redondeadas) — el tratamiento flotante con
@@ -126,34 +125,25 @@ function styles(t: Theme) {
     // panel flotante usa BlurView, nunca fondo sólido) — antes era
     // `backgroundColor: t.surface` opaco, violación real detectada en
     // auditoría 2026-08-23. intensity 20/16 y tinte según la tabla.
-    sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 28, borderTopRightRadius: 28, overflow: 'hidden', borderTopWidth: StyleSheet.hairlineWidth, borderColor: border },
     section: { paddingTop: 12 },
-    group: { marginHorizontal: 16, borderRadius: 14, borderCurve: 'continuous', backgroundColor: t.surface, overflow: 'hidden' },
-    rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
+    group: { marginHorizontal: Layout.screen },
+    nameRow: { minHeight: 68, paddingVertical: Layout.row, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: Layout.gap },
     rowCopy: { flex: 1, minWidth: 0 },
-    emptyLists: { paddingHorizontal: 24, paddingVertical: 24, gap: 8, alignItems: 'center' },
-    emptyTitle: { fontSize: 17, fontWeight: '700', color: t.text },
-    emptyDetail: { fontSize: 14, lineHeight: 20, color: t.textSecondary, textAlign: 'center' },
-    sectionLabel: { paddingHorizontal: 20, paddingBottom: 8, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', color: t.textMute },
-    option: { minHeight: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
-    optionText: { flex: 1, fontSize: 15, fontWeight: '500', color: t.text },
-    listCount: { minWidth: 64, fontSize: 13, lineHeight: 18, color: t.textSecondary, textAlign: 'right', fontVariant: ['tabular-nums'] },
+    emptyLists: { paddingHorizontal: 32, paddingVertical: 24, gap: 8, alignItems: 'center' },
+    emptyTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text },
+    emptyDetail: { fontSize: 15, lineHeight: 20, color: t.textSecondary, textAlign: 'center' },
     createInput: { flex: 1, fontSize: 16, fontWeight: '400', color: t.text, padding: 0 },
     createBtn: { minWidth: 44, minHeight: 44, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center' },
     createBtnDisabled: { opacity: 0.4 },
-    createBtnText: { fontSize: 16, fontWeight: '700', color: t.accent },
-    confirmMoveButton: { minHeight: 54, borderRadius: 27, borderCurve: 'continuous', backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20, paddingVertical: 12 },
-    confirmMoveText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF', textAlign: 'center' },
+    createBtnText: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.accent },
     // Menú de acciones por lista — anclado junto al botón "···" (mismo
     // componente visual que components/action-sheet.tsx), dentro del MISMO
     // Modal del panel (ver comentario en LibrarySheet), no un Modal propio.
-    inlineMenu: { position: 'absolute', borderRadius: 18, borderCurve: 'continuous', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, ...floatingSurfaceShadow(t.isDark) },
+    inlineMenu: { position: 'absolute', borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden', ...floatingSurfaceShadow(t.isDark) },
+    inlineContent: { paddingVertical: 5 },
     inlineMenuTint: { ...StyleSheet.absoluteFillObject, backgroundColor: t.isDark ? 'rgba(28,29,32,0.78)' : 'rgba(255,255,255,0.78)' },
-    inlineTitleRow: { minHeight: 34, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
-    inlineTitleText: { fontSize: 12, fontWeight: '700', color: t.textSecondary, textAlign: 'center' },
-    inlineRow: { minHeight: 46, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
-    inlineRowText: { flex: 1, fontSize: 15, fontWeight: '500', paddingVertical: 8 },
+    inlineTitleRow: { minHeight: 34, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+    inlineTitleText: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.textSecondary, textAlign: 'center' },
     // Ruleta de hora del filtro "Abierto" — misma receta visual que el
     // picker compacto de components/business-schedule-editor.tsx.
     pickerOverlay: { flex: 1, alignItems: 'center', justifyContent: 'center' },
@@ -162,14 +152,14 @@ function styles(t: Theme) {
     // filas, solo más compacta) y los márgenes de aire se ajustan parejo.
     // 190 (antes 300→230): el odómetro de una línea mide una fracción de lo
     // que medía la ruleta nativa de varias filas — recortado 2026-09-16.
-    pickerSurface: { width: 320, minHeight: 252, paddingTop: 24, paddingBottom: 16, borderRadius: 32, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: border, overflow: 'hidden', alignItems: 'center', justifyContent: 'flex-start', ...floatingSurfaceShadow(t.isDark) },
+    pickerSurface: { width: 320, minHeight: 252, paddingTop: 24, paddingBottom: 16, borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'flex-start', ...floatingSurfaceShadow(t.isDark) },
     // Antes vivía "position: absolute" mientras el resto del contenido se
     // centraba con justifyContent:'center' — dos sistemas de coordenadas
     // distintos que casi nunca coinciden, así que subir el `top` a mano no
     // separaba nada de verdad (bug real reportado 2026-09-16, se veía
     // pegado a los chips de día sin importar cuánto se subiera). Ahora es
     // un hijo normal del flujo, con su propio marginBottom real.
-    pickerTitle: { fontSize: 11, lineHeight: 14, fontWeight: '700', letterSpacing: 0.8, textAlign: 'center', color: t.textSecondary, marginBottom: 16 },
+    pickerTitle: { ...Type.label, textAlign: 'center', color: t.textSecondary, marginBottom: 16 },
     // Fila de 7 días, orden fijo Lun–Dom (mismo que el editor de horario del
     // Fondero) — las 7 abreviaturas miden casi lo mismo entre sí, así que
     // caben parejas en una sola línea sin recortarse ni descuadrarse.
@@ -177,8 +167,8 @@ function styles(t: Theme) {
     // 36×36 queda bajo el mínimo táctil de 44pt — se compensa con hitSlop
     // en el JSX (mismo truco que ya usan las demás cápsulas de 32pt de este
     // archivo), no agrandando el chip de nuevo.
-    pickerDayChip: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', gap: 3, borderWidth: StyleSheet.hairlineWidth, borderColor: border },
-    pickerDayChipText: { fontSize: 11, fontWeight: '700' },
+    pickerDayChip: { width: 36, height: 36, borderRadius: Radius.compact, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', gap: 2, borderWidth: 1, borderColor: t.line },
+    pickerDayChipText: { fontSize: 11, lineHeight: 14, fontWeight: '700' },
     pickerDayDot: { width: 4, height: 4, borderRadius: 2 },
     // Odómetro de una línea: fondo sólido (nunca BlurView) — memoria real:
     // el blur produjo artefactos (puntos negros) en dispositivo sobre
@@ -190,6 +180,9 @@ function styles(t: Theme) {
   });
 }
 
+// Alto de la hoja: agarradera, cabecera y aire (100) más sus filas.
+const SHEET_CHROME = 100;
+const ROW_HEIGHT = Layout.tile + Layout.row * 2;
 // Compact toolbar capsules keep a 44 pt effective touch target.
 // Content options have full-height rows and need no expanded hit regions.
 const CONTROL_HIT_SLOP = { top: 6, bottom: 6, left: 6, right: 6 };
@@ -243,13 +236,13 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       openPickerScale.setValue(0.92);
       openPickerOpacity.setValue(0);
       Animated.parallel([
-        Animated.spring(openPickerScale, { toValue: 1, stiffness: 420, damping: 28, mass: 0.7, useNativeDriver: true }),
-        Animated.timing(openPickerOpacity, { toValue: 1, duration: 130, useNativeDriver: true }),
+        Animated.spring(openPickerScale, { toValue: 1, ...SHEET_SPRING }),
+        Animated.timing(openPickerOpacity, { toValue: 1, duration: 200, useNativeDriver: true }),
       ]).start();
     } else if (openPickerRendered) {
       Animated.parallel([
-        Animated.timing(openPickerScale, { toValue: 0.94, duration: 140, useNativeDriver: true }),
-        Animated.timing(openPickerOpacity, { toValue: 0, duration: 140, useNativeDriver: true }),
+        Animated.timing(openPickerScale, { toValue: 0.94, duration: 200, useNativeDriver: true }),
+        Animated.timing(openPickerOpacity, { toValue: 0, duration: 200, useNativeDriver: true }),
       ]).start(({ finished }) => { if (finished) setOpenPickerRendered(false); });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -503,13 +496,13 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
     anchor.measureInWindow((x, y, width, height) => {
       const topEdge = insets.top + 8;
       const bottomEdge = viewport.height - insets.bottom - 8;
-      const menuWidth = Math.min(ACTION_SHEET_MENU_WIDTH, viewport.width - insets.left - insets.right - 16);
+      const menuWidth = Math.min(menuWidthFor(viewport.fontScale), viewport.width - insets.left - insets.right - 16);
       const below = Math.max(topEdge, Math.min(bottomEdge - 44, y + height + 8));
       const above = Math.max(topEdge + 44, Math.min(bottomEdge, y - 8));
       const spaceBelow = bottomEdge - below;
       const spaceAbove = above - topEdge;
       const left = Math.min(Math.max(insets.left + 8, x + width - menuWidth), viewport.width - insets.right - menuWidth - 8);
-      const estimatedHeight = 34 * viewport.fontScale + 3 * Math.max(46, 23 * viewport.fontScale + 16);
+      const estimatedHeight = 34 * viewport.fontScale + 4 * Math.max(46, 23 * viewport.fontScale + 16);
       setActionsLayout(spaceBelow >= estimatedHeight || spaceBelow >= spaceAbove
         ? { top: below, left, width: menuWidth, maxHeight: spaceBelow }
         : { bottom: viewport.height - above, left, width: menuWidth, maxHeight: spaceAbove });
@@ -526,6 +519,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   const listMenuOptions: ActionSheetOption[] = actionsTarget ? [
     { label: 'Compartir', icon: 'share-outline', onPress: () => shareCollection(actionsTarget) },
     { label: 'Renombrar', icon: 'pencil', onPress: () => startRename(actionsTarget) },
+    { label: 'Seleccionar varias', icon: 'checkmark-circle-outline', onPress: () => beginListSelection(actionsTarget.id) },
     { label: 'Eliminar', icon: 'trash-outline', destructive: true, onPress: () => removeCollection(actionsTarget) },
   ] : [];
 
@@ -578,9 +572,8 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         hitSlop={SCOPE_HIT_SLOP}
         onPress={() => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, openAt: filters.openAt ? null : { ahora: true } }); }}
         onLongPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {}); setOpenPickerVisible(true); }}
-        delayLongPress={350}
-        style={[s.organizer, s.scopeControl, s.openChip, { backgroundColor: filters.openAt ? theme.accent : pillBg, borderColor: filters.openAt ? theme.accent : theme.border }]}
-        activeOpacity={0.7}
+        style={[s.organizer, s.scopeControl, s.openChip, { backgroundColor: filters.openAt ? theme.accent : pillBg, borderColor: filters.openAt ? theme.accent : theme.line }]}
+        activeOpacity={0.85}
         accessibilityRole="button"
         accessibilityLabel={`Abierto${!openMoment ? (filters.openAt ? ' ahora' : '') : otroDiaActivo ? ` el ${DIA_CORTO[openMoment.dia]}, ${openLabel}` : `, hasta ${openLabel}`}`}
         accessibilityHint={filters.openAt ? 'Toca para quitar el filtro. Mantén presionado para elegir día y hora' : 'Toca para ver lo abierto ahora. Mantén presionado para elegir día y hora'}
@@ -693,21 +686,18 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       preserveBrowsingHeight={namingList}
       stabilizeEditor={namingList}
       dismissDisabled={creatingPending || deletingLists || listActionBusy}
-      headerActions={openPanel === 'lists' && !movingLists && !namingList ? selectingLists ? <TouchableOpacity disabled={deletingLists || listActionBusy} style={s.headerTextAction} accessibilityRole="button" accessibilityLabel="Terminar de organizar listas" onPress={() => { setSelectingLists(false); setSelectedListIds([]); }}><Text numberOfLines={1} style={s.headerActionText}>Listo</Text></TouchableOpacity> : collections.length > 0 ? <TouchableOpacity style={s.headerTextAction} accessibilityRole="button" accessibilityLabel="Organizar listas" onPress={() => beginListSelection()}><Text numberOfLines={1} style={s.headerActionText}>Organizar</Text></TouchableOpacity> : undefined : undefined}
-      editor={openPanel === 'lists' && namingList ? <View style={s.section}><View style={s.group}>
-          <View style={[s.option, { paddingVertical: 12 }]}>
+      headerActions={openPanel === 'lists' && !movingLists && !namingList ? selectingLists ? <TouchableOpacity activeOpacity={0.7} disabled={deletingLists || listActionBusy} style={s.headerTextAction} accessibilityRole="button" accessibilityLabel="Terminar de organizar listas" onPress={() => { setSelectingLists(false); setSelectedListIds([]); }}><Text numberOfLines={1} style={s.headerActionText}>Listo</Text></TouchableOpacity> : collections.length > 0 ? <TouchableOpacity activeOpacity={0.7} style={s.headerTextAction} accessibilityRole="button" accessibilityLabel="Organizar listas" onPress={() => beginListSelection()}><Text numberOfLines={1} style={s.headerActionText}>Organizar</Text></TouchableOpacity> : undefined : undefined}
+      editor={openPanel === 'lists' && namingList ? <View style={s.section}><Group style={s.group}>
+          <View style={s.nameRow}>
             <View style={s.rowCopy}>
               <TextInput autoFocus keyboardAppearance={theme.isDark ? 'dark' : 'light'} value={namingValue} editable={!namingBusy} onChangeText={renameTarget ? setRenameValue : setNewListTitle} maxLength={60} onSubmitEditing={saveListName} placeholder="Nombre de la lista" accessibilityLabel="Nombre de la lista" placeholderTextColor={theme.textMute} returnKeyType="done" autoCapitalize="sentences" style={[s.createInput, { minHeight: 44 }]} />
             </View>
-            <TouchableOpacity disabled={!namingValue.trim() || namingBusy} hitSlop={CREATE_BTN_HIT_SLOP} onPress={saveListName} accessibilityRole="button" accessibilityLabel={renameTarget ? 'Guardar nombre de la lista' : 'Crear lista'} accessibilityState={{ disabled: !namingValue.trim() || namingBusy, busy: namingBusy }} style={[s.createBtn, (!namingValue.trim() || namingBusy) && s.createBtnDisabled]}><Text style={s.createBtnText}>{namingBusy ? renameTarget ? 'Guardando…' : 'Creando…' : renameTarget ? 'Guardar' : 'Crear'}</Text></TouchableOpacity>
+            <TouchableOpacity activeOpacity={0.7} disabled={!namingValue.trim() || namingBusy} hitSlop={CREATE_BTN_HIT_SLOP} onPress={saveListName} accessibilityRole="button" accessibilityLabel={renameTarget ? 'Guardar nombre de la lista' : 'Crear lista'} accessibilityState={{ disabled: !namingValue.trim() || namingBusy, busy: namingBusy }} style={[s.createBtn, (!namingValue.trim() || namingBusy) && s.createBtnDisabled]}><Text style={s.createBtnText}>{namingBusy ? renameTarget ? 'Guardando…' : 'Creando…' : renameTarget ? 'Guardar' : 'Crear'}</Text></TouchableOpacity>
           </View>
-        </View></View> : undefined}
+        </Group></View> : undefined}
       footer={!namingList && openPanel === 'lists' && movingLists ? <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
-        <TouchableOpacity style={[s.confirmMoveButton, (!moveDestinationId || listActionBusy) && s.createBtnDisabled]}
-          accessibilityRole="button" accessibilityLabel="Mover lugares" accessibilityState={{ disabled: !moveDestinationId || listActionBusy, busy: listActionBusy }}
-          disabled={!moveDestinationId || listActionBusy} onPress={() => { const destination = collections.find((item) => item.id === moveDestinationId); if (destination) moveSelectedTo(destination); }}>
-          <Text style={s.confirmMoveText}>{noWidow(listActionBusy ? 'Moviendo…' : `Mover ${selectedPatioIds.length} ${selectedPatioIds.length === 1 ? 'lugar' : 'lugares'}`)}</Text>
-        </TouchableOpacity>
+        <Button label={`Mover ${selectedPatioIds.length} ${selectedPatioIds.length === 1 ? 'lugar' : 'lugares'}`} accessibilityLabel="Mover lugares" busy={listActionBusy}
+          disabled={!moveDestinationId} onPress={() => { const destination = collections.find((item) => item.id === moveDestinationId); if (destination) moveSelectedTo(destination); }} />
       </View> : !namingList && openPanel === 'lists' && selectingLists ? <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
         <SelectionActions busy={deletingLists || listActionBusy} actions={[
           { label: allPinned ? 'Desfijar' : 'Fijar', icon: allPinned ? 'pin-off-outline' : 'pin-outline', disabled: !selectedLists.length, onPress: pinSelectedLists },
@@ -718,9 +708,9 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         ]} />
       </View> : undefined}
       preferredHeight={namingList ? 180 : openPanel === 'filters'
-        ? filterDetail === 'categories' ? Math.min(560, 96 + categoryOptions.length * 48)
-          : filterDetail === 'payments' ? 244 : 216 + (additionalFilter ? 56 : 0)
-        : Math.min(514, 152 + Math.max(1, collections.length) * 56 + (creatingList ? 96 : 0) + (selectingLists ? 44 : 0))}
+        ? filterDetail === 'categories' ? Math.min(560, SHEET_CHROME + categoryOptions.length * Layout.plainRow)
+          : filterDetail === 'payments' ? SHEET_CHROME + PAYMENT_METHODS.length * Layout.plainRow : SHEET_CHROME + 3 * ROW_HEIGHT + (additionalFilter ? Layout.row + Layout.plainRow : 0)
+        : Math.min(560, SHEET_CHROME + (1 + Math.max(1, collections.length)) * ROW_HEIGHT + (selectingLists ? 44 : 0))}
       onBack={renameTarget ? () => { if (!listActionBusy) { setRenameTarget(null); Keyboard.dismiss(); } } : creatingList ? () => { if (!creatingPending) { setCreatingList(false); setNewListTitle(''); Keyboard.dismiss(); } } : movingLists ? () => { if (!listActionBusy) { setMovingLists(false); setMoveDestinationId(null); } } : openPanel === 'filters' && filterDetail ? () => { Haptics.selectionAsync().catch(() => {}); setFilterDetail(null); } : undefined}
       onClear={openPanel === 'filters'
         ? filterDetail
@@ -741,86 +731,73 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
           <View accessibilityViewIsModal onAccessibilityEscape={closeListMenu} style={[s.inlineMenu, { width: actionsLayout.width, maxHeight: actionsLayout.maxHeight, left: actionsLayout.left, top: actionsLayout.top, bottom: actionsLayout.bottom }]}>
             <BlurView intensity={theme.isDark ? 26 : 30} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
             <View pointerEvents="none" style={s.inlineMenuTint} />
-            <ScrollView bounces={false} keyboardShouldPersistTaps="handled" accessibilityViewIsModal>
+            <ScrollView bounces={false} keyboardShouldPersistTaps="handled" accessibilityViewIsModal contentContainerStyle={s.inlineContent}>
             {actionsTarget && <View style={s.inlineTitleRow}><Text style={s.inlineTitleText}>{noWidow(actionsTarget.title)}</Text></View>}
-            {listMenuOptions.map((option, index) => (
-              <TouchableOpacity
-                key={option.label}
-                onPress={() => { closeListMenu(); option.onPress(); }}
-                style={[s.inlineRow, (index > 0 || !!actionsTarget?.title) && s.divider]}
-                accessibilityRole="button"
-                accessibilityLabel={option.label}>
-                <Ionicons name={option.icon} size={20} color={option.destructive ? theme.accent : theme.text} />
-                <Text style={[s.inlineRowText, { color: theme.text }]}>{noWidow(option.label)}</Text>
-              </TouchableOpacity>
+            {listMenuOptions.map((option) => (
+              <MenuRow key={option.label} label={option.label} icon={option.icon} destructive={option.destructive} onPress={() => { closeListMenu(); option.onPress(); }} />
             ))}
             </ScrollView>
+            <Edge />
           </View>
         </>
       )}
       theme={theme}>
       {namingList ? null : openPanel === 'filters' ? <>
         {filterDetail ? (
-          <View style={s.section}><View style={s.group}>
-            {(filterDetail === 'categories' ? categoryOptions : PAYMENT_METHODS).map((value, index) => {
+          <View style={s.section}><Group style={s.group}>
+            {(filterDetail === 'categories' ? categoryOptions : PAYMENT_METHODS).map((value) => {
               const active = filters[filterDetail].includes(value);
-              return <TouchableOpacity key={value}
+              return <Row key={value} title={value} selected={active}
                 onPress={() => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, [filterDetail]: toggleValue(filters[filterDetail], value) }); }}
-                style={[s.availabilityRow, s.choiceRow, index > 0 && s.rowDivider]}
-                accessibilityRole="checkbox" accessibilityLabel={value} accessibilityState={{ checked: active }}>
-                <Text style={s.optionText}>{noWidow(value)}</Text>
-                <View style={s.checkSlot}>{active && <Ionicons name="checkmark" size={20} color={theme.accent} />}</View>
-              </TouchableOpacity>;
+                right={<View style={s.checkSlot}>{active && <Ionicons name="checkmark" size={20} color={theme.accent} />}</View>}
+                accessibilityRole="checkbox" accessibilityLabel={value} accessibilityState={{ checked: active }} />;
             })}
-          </View></View>
+          </Group></View>
         ) : <>
-          <View style={s.section}><View style={s.group}>
-            {([{ title: 'Tipo de lugar', field: 'categories', icon: 'location-outline' }, { title: 'Pago', field: 'payments', icon: 'card-outline' }] as const).map((group, index) => {
+          <View style={s.section}><Group style={s.group}>
+            {([{ title: 'Tipo de lugar', field: 'categories', icon: 'location-outline' }, { title: 'Pago', field: 'payments', icon: 'card-outline' }] as const).map((group) => {
               const selected = filters[group.field];
               const summary = selected.length ? selected.join(' · ') : group.field === 'categories' ? 'Todos' : 'Cualquiera';
               const disabled = group.field === 'categories' && !categoryOptions.length;
-              return <TouchableOpacity key={group.field} style={[s.availabilityRow, index > 0 && s.rowDivider]} disabled={disabled}
+              return <Row key={group.field} title={group.title} chevron disabled={disabled}
+                lead={<Tile>{group.field === 'payments' ? <PaymentIcon method="Tarjeta" size={22} color={theme.textSecondary} /> : <PlaceIcon name={group.icon} size={22} color={theme.textSecondary} />}</Tile>}
+                right={<Text style={s.disclosureValue}>{noWidow(summary)}</Text>}
                 accessibilityRole="button" accessibilityLabel={group.title} accessibilityValue={{ text: summary }} accessibilityState={{ disabled }}
-                onPress={() => { Haptics.selectionAsync().catch(() => {}); setFilterDetail(group.field); }}>
-                <View style={s.checkSlot}>{group.field === 'payments' ? <PaymentIcon method="Tarjeta" size={20} color={theme.textSecondary} /> : <PlaceIcon name={group.icon} size={20} color={theme.textSecondary} />}</View>
-                <Text style={s.disclosureLabel}>{noWidow(group.title)}</Text>
-                <Text style={s.disclosureValue}>{noWidow(summary)}</Text>
-                <View style={s.disclosureChevron}><Ionicons name="chevron-forward" size={16} color={theme.textMute} /></View>
-              </TouchableOpacity>;
+                onPress={() => { Haptics.selectionAsync().catch(() => {}); setFilterDetail(group.field); }} />;
             })}
             {/* Vegetariano: lugares con algún platillo que quien cocina marcó así. */}
-            <View style={[s.availabilityRow, s.rowDivider]}>
-              <View style={s.checkSlot}><Ionicons name="leaf-outline" size={20} color={theme.textSecondary} /></View>
-              <Text style={s.disclosureLabel}>Vegetariano</Text>
-              <ToggleSwitch value={!!filters.vegetarian} accessibilityLabel="Vegetariano" onValueChange={(on) => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, vegetarian: on }); }} />
-            </View>
-          </View></View>
-          {additionalFilter && <TouchableOpacity style={s.option} onPress={additionalFilter.onClear} accessibilityRole="button" accessibilityLabel={`Quitar filtro ${additionalFilter.label}`}><Text style={s.optionText}>{noWidow(additionalFilter.label)}</Text><Ionicons name="close-circle" size={20} color={theme.textSecondary} /></TouchableOpacity>}
+            <Row title="Vegetariano" lead={<IconTile icon="leaf-outline" />}
+              right={<ToggleSwitch value={!!filters.vegetarian} accessibilityLabel="Vegetariano" onValueChange={(on) => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, vegetarian: on }); }} />} />
+          </Group></View>
+          {additionalFilter && <View style={s.section}><Group style={s.group}>
+            <Row title={additionalFilter.label} onPress={additionalFilter.onClear} right={<Ionicons name="close-circle" size={20} color={theme.textSecondary} />} accessibilityRole="button" accessibilityLabel={`Quitar filtro ${additionalFilter.label}`} />
+          </Group></View>}
         </>}
-      </> : movingLists ? <View style={s.section}><View style={s.group}>
-        {visibleCollections.filter((item) => !selectedListIds.includes(item.id)).map((item, index) => <TouchableOpacity key={item.id} disabled={listActionBusy} style={[s.option, index > 0 && s.rowDivider]} accessibilityRole="radio" accessibilityState={{ checked: item.id === moveDestinationId, disabled: listActionBusy }} accessibilityLabel={`Destino ${item.title}`} onPress={() => { setMoveDestinationId(item.id); Haptics.selectionAsync().catch(() => {}); }}>
-          <View style={s.checkSlot}><Ionicons name={item.id === moveDestinationId ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={item.id === moveDestinationId ? theme.accent : theme.textMute} /></View><Text style={s.optionText}>{noWidow(item.title)}</Text><Text style={s.listCount}>{item.patioIds.length} {item.patioIds.length === 1 ? 'lugar' : 'lugares'}</Text>
-        </TouchableOpacity>)}
+      </> : movingLists ? <View style={s.section}><Group style={s.group}>
+        {visibleCollections.filter((item) => !selectedListIds.includes(item.id)).map((item) => <Row key={item.id} title={item.title} strong sub={`${item.patioIds.length} ${item.patioIds.length === 1 ? 'lugar' : 'lugares'}`}
+          lead={<CheckTile checked={item.id === moveDestinationId} />} lit={item.id === moveDestinationId} disabled={listActionBusy}
+          accessibilityRole="radio" accessibilityState={{ checked: item.id === moveDestinationId, disabled: listActionBusy }} accessibilityLabel={`Destino ${item.title}`}
+          onPress={() => { setMoveDestinationId(item.id); Haptics.selectionAsync().catch(() => {}); }} />)}
         {!visibleCollections.some((item) => !selectedListIds.includes(item.id)) && <View style={s.emptyLists}><Text style={s.emptyDetail}>{noWidow('Sin listas de destino')}</Text></View>}
-      </View></View> : <>
-        <View style={s.section}><View style={s.group}>
-          {selectingLists ? <TouchableOpacity disabled={deletingLists || listActionBusy} style={s.option} accessibilityRole="checkbox" accessibilityLabel="Seleccionar todas las listas" accessibilityState={{ checked: selectedListIds.length === collections.length ? true : selectedListIds.length ? 'mixed' : false, disabled: deletingLists || listActionBusy }}
-            onPress={() => { Haptics.selectionAsync().catch(() => {}); setSelectedListIds(selectedListIds.length === collections.length ? [] : collections.map((item) => item.id)); }}>
-            <View style={s.checkSlot}><Ionicons name={selectedListIds.length === collections.length ? 'checkmark-circle' : selectedListIds.length ? 'remove-circle' : 'ellipse-outline'} size={22} color={selectedListIds.length ? theme.accent : theme.textMute} /></View>
-            <Text style={s.optionText}>{noWidow('Seleccionar todas')}</Text>
-          </TouchableOpacity> : <TouchableOpacity onPress={() => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, collectionIds: [] }); }} style={s.option} accessibilityRole="checkbox" accessibilityState={{ checked: !listCount }} accessibilityLabel="Todos los lugares">
-            <View style={s.checkSlot}><Ionicons name={!listCount ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={!listCount ? theme.accent : theme.textMute} /></View>
-            <Text style={s.optionText}>{noWidow('Todos los lugares')}</Text>
-          </TouchableOpacity>}
+      </Group></View> : <>
+        <View style={s.section}><Group style={s.group}>
+          {selectingLists ? <Row title="Seleccionar todas" disabled={deletingLists || listActionBusy}
+            lead={<CheckTile checked={selectedListIds.length === collections.length ? true : selectedListIds.length ? 'mixed' : false} />}
+            accessibilityRole="checkbox" accessibilityLabel="Seleccionar todas las listas" accessibilityState={{ checked: selectedListIds.length === collections.length ? true : selectedListIds.length ? 'mixed' : false, disabled: deletingLists || listActionBusy }}
+            onPress={() => { Haptics.selectionAsync().catch(() => {}); setSelectedListIds(selectedListIds.length === collections.length ? [] : collections.map((item) => item.id)); }} />
+          : <Row title="Todos los lugares" lead={<CheckTile checked={!listCount} />}
+            accessibilityRole="checkbox" accessibilityState={{ checked: !listCount }} accessibilityLabel="Todos los lugares"
+            onPress={() => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, collectionIds: [] }); }} />}
           {visibleCollections.map((collection) => {
             const active = selectingLists ? selectedListIds.includes(collection.id) : filters.collectionIds.includes(collection.id);
-            return <LibraryListRow key={collection.id} title={collection.title} count={collection.patioIds.length} unit="lugar" checked={active} pinned={collection.pinned} divider disabled={deletingLists || listActionBusy}
+            return <LibraryListRow key={collection.id} title={collection.title} count={collection.patioIds.length} checked={active} pinned={collection.pinned} disabled={deletingLists || listActionBusy}
               onPress={() => { Haptics.selectionAsync().catch(() => {}); if (selectingLists) setSelectedListIds((current) => toggleValue(current, collection.id)); else onChange({ ...filters, collectionIds: toggleValue(filters.collectionIds, collection.id) }); }}
-              onLongPress={() => { if (!selectingLists) { Haptics.selectionAsync().catch(() => {}); beginListSelection(collection.id); } }}
+              onLongPress={() => { if (!selectingLists) { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {}); openListActions(collection); } }}
+              onRemove={selectingLists ? undefined : () => removeCollection(collection)}
               moreRef={(el) => { moreRefs.current.set(collection.id, el); }} onMore={selectingLists ? undefined : () => openListActions(collection)} />;
           })}
-        </View></View>
-        {!collections.length && <View style={s.emptyLists}><Ionicons name="list-outline" size={28} color={theme.textSecondary} /><Text style={s.emptyTitle}>{noWidow('Sin listas')}</Text></View>}
+        </Group></View>
+        {!collections.length && <View style={s.emptyLists}><Ionicons name="list-outline" size={32} color={theme.textSecondary} /><Text style={s.emptyTitle}>{noWidow('Sin listas')}</Text></View>}
 
       </>}
 
@@ -842,12 +819,12 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
           <Pressable accessibilityLabel="Cerrar selector de horario" style={StyleSheet.absoluteFillObject} onPress={closeOpenPicker} />
           <Animated.View style={[s.pickerSurface, { opacity: openPickerOpacity, transform: [{ scale: openPickerScale }] }]}>
             <BlurView intensity={theme.isDark ? 30 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
-            <Text style={s.pickerTitle}>ABIERTO</Text>
+            <Text style={s.pickerTitle}>Abierto</Text>
             <View style={s.pickerDayRow}>
               {openPickerDias.map((dia) => {
                 const active = effectivePickerDia === dia;
                 const esHoy = dia === hoyDia;
-                return <TouchableOpacity key={dia} hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }} onPress={() => { Haptics.selectionAsync().catch(() => {}); setOpenPickerDia(dia); }}
+                return <TouchableOpacity activeOpacity={0.85} key={dia} hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }} onPress={() => { Haptics.selectionAsync().catch(() => {}); setOpenPickerDia(dia); }}
                   style={[s.pickerDayChip, active && { backgroundColor: theme.accent, borderColor: theme.accent }]}
                   accessibilityRole="button" accessibilityLabel={`${DIA_CORTO[dia]}${esHoy ? ', hoy' : ''}`} accessibilityState={{ selected: active }}>
                   <Text style={[s.pickerDayChipText, { color: active ? '#FFFFFF' : theme.text }]}>{DIA_CORTO[dia]}</Text>
@@ -869,6 +846,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
               style={s.pickerScrubber}
               onChange={(_, next) => { if (next) setOpenPickerDraftMin(next.getHours() * 60 + next.getMinutes()); }}
             />
+            <Edge radius={Radius.sheet} />
           </Animated.View>
         </View>
       </Modal>

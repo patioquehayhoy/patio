@@ -1,14 +1,15 @@
-import type { Theme } from '@/lib/theme';
 import { Ionicons } from '@expo/vector-icons';
-import { noWidow } from '@/lib/typography';
-import type { ReactNode } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import type { ReactNode, Ref } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { IconSize, Layout, type Theme } from '@/lib/theme';
 
 // Fila/grupo de ajustes compartido entre Cuenta (Foodie) y Mi Patio (Fondero).
 // Antes cada pantalla tenía su propia Row con look distinto (una sin iconBox,
 // otra con) y sin labels de sección — dos secciones "espejo" que en código no
 // se veían igual. Este componente es la única fuente de ese patrón: grupo con
-// label opcional (mayúsculas, HIG grouped list) + filas con icono en caja,
+// label opcional (en minúsculas, como los de Apple) + filas con icono en caja,
 // título/subtítulo y trailing (chevron o control).
 
 export type SettingsColors = {
@@ -41,65 +42,42 @@ type SettingsRowProps = {
   title: string;
   sub?: string;
   accent?: boolean;
-  divider?: boolean;
+  /** Una opción de varias: la elegida se ilumina y lleva su palomita. */
+  selected?: boolean;
   onPress?: () => void;
   trailing?: ReactNode;
+  rowRef?: Ref<View>;
 };
 
-export function SettingsRow({ c, icon, title, sub, accent, divider, onPress, trailing }: SettingsRowProps) {
-  const iconColor = accent ? c.accent : c.textSecondary;
-  const iconBg = accent ? c.accentBg : c.iconBg;
-  const content = (
-    <View style={[styles.row, divider && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border }]}>
-      <View style={[styles.iconBox, { backgroundColor: iconBg }]}>
-        <Ionicons name={icon} size={17} color={iconColor} />
-      </View>
-      <View style={styles.body}>
-        <Text style={[styles.title, { color: accent ? c.accent : c.text }]} allowFontScaling={true}>
-          {noWidow(title)}
-        </Text>
-        {sub ? (
-          <Text style={[styles.sub, { color: c.textSecondary }]} allowFontScaling={true}>
-            {noWidow(sub)}
-          </Text>
-        ) : null}
-      </View>
-      {trailing ?? (onPress ? <Ionicons name="chevron-forward" size={16} color={c.textMute} /> : null)}
-    </View>
-  );
-  if (!onPress) return content;
+export function SettingsRow({ c, icon, title, sub, accent, selected, onPress, trailing, rowRef }: SettingsRowProps) {
   return (
-    <TouchableOpacity
-      activeOpacity={0.7}
+    <Row
+      lead={<IconTile icon={icon} color={accent || selected ? c.accent : c.textSecondary} background={accent ? c.accentBg : c.iconBg} />}
+      title={title}
+      sub={sub}
+      color={accent ? c.accent : undefined}
+      selected={selected}
+      right={selected === undefined ? trailing : <View style={styles.mark}>{selected && <Ionicons name="checkmark" size={IconSize.control} color={c.accent} />}</View>}
+      chevron={!trailing && selected === undefined && !!onPress}
+      accessibilityRole={selected === undefined ? undefined : 'radio'}
+      accessibilityState={selected === undefined ? undefined : { checked: selected }}
       onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={sub ? `${title}, ${sub}` : title}>
-      {content}
-    </TouchableOpacity>
+      rowRef={rowRef}
+    />
   );
 }
 
-export function SettingsGroup({ c, label, children }: { c: SettingsColors; label?: string; children: ReactNode }) {
+/** `flush`: dentro de un formulario, donde el bloque ya trae su etiqueta y su aire. */
+export function SettingsGroup({ label, children, flush = false }: { c: SettingsColors; label?: string; children: ReactNode; flush?: boolean }) {
   return (
-    <View style={styles.group}>
-      {label ? (
-        <Text style={[styles.groupLabel, { color: c.textMute }]} allowFontScaling={true}>
-          {noWidow(label)}
-        </Text>
-      ) : null}
-      <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>{children}</View>
+    <View style={!label && !flush && styles.unlabeled}>
+      {label ? <GroupLabel>{label}</GroupLabel> : null}
+      <Group>{children}</Group>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  group: { marginTop: 16 },
-  groupLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', paddingHorizontal: 6, paddingBottom: 8 },
-  card: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  // minHeight 56: altura estándar de fila tocable en toda la app.
-  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, paddingHorizontal: 16 },
-  iconBox: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-  body: { flex: 1, minWidth: 0 },
-  title: { fontSize: 16, fontWeight: '300', lineHeight: 21 },
-  sub: { marginTop: 2, fontSize: 13, fontWeight: '300', lineHeight: 17 },
+  unlabeled: { marginTop: Layout.section },
+  mark: { width: IconSize.control },
 });

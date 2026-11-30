@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { AvatarCircle } from '@/components/avatar-circle';
+import { BoxButton, GroupLabel } from '@/components/group';
 import type { FollowingActivity } from '@/lib/profile-privacy';
-import { Radius, Type, useTheme, type Theme } from '@/lib/theme';
+import { Layout, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // «De quienes sigues»: fila que se desliza de lado arriba de Patios con lo
@@ -31,13 +32,13 @@ export function FollowingActivityRow({ events, onOpen }: { events: FollowingActi
   if (!events.length) return null;
   return (
     <View style={s.block}>
-      <Text style={s.label} allowFontScaling>DE QUIENES SIGUES</Text>
+      <GroupLabel first style={s.label}>De quienes sigues</GroupLabel>
       <ScrollView horizontal scrollsToTop={false} showsHorizontalScrollIndicator={false} contentContainerStyle={s.row} decelerationRate="fast" snapToInterval={CARD_WIDTH + 8} snapToAlignment="start">
         {events.map((event) => {
           const text = activityText(event);
           return (
-            <TouchableOpacity key={event.key} style={[s.card, s.activityCard]} activeOpacity={0.7} onPress={() => onOpen(event)}
-              accessibilityRole="button" accessibilityLabel={`${event.actorName} ${text}, ${timeAgo(event.at)}`}>
+            <BoxButton key={event.key} style={s.card} onPress={() => onOpen(event)}
+              accessibilityLabel={`${event.actorName} ${text}, ${timeAgo(event.at)}`}>
               <AvatarCircle name={event.actorName} avatarUrl={event.avatarUrl} backgroundColor={theme.iconBg} textColor={theme.textSecondary} size={36} />
               <View style={s.activityBody}>
                 <Text style={s.activityText} allowFontScaling>
@@ -48,7 +49,7 @@ export function FollowingActivityRow({ events, onOpen }: { events: FollowingActi
                   <Text style={s.metaText} allowFontScaling>{timeAgo(event.at)}</Text>
                 </View>
               </View>
-            </TouchableOpacity>
+            </BoxButton>
           );
         })}
       </ScrollView>
@@ -59,15 +60,13 @@ export function FollowingActivityRow({ events, onOpen }: { events: FollowingActi
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     block: { paddingBottom: 16 },
-    // Etiqueta de grupo del sistema (Type.label), como en Actividad.
-    label: { ...Type.label, color: t.textSecondary, paddingHorizontal: 16, paddingTop: 8, marginBottom: 8 },
-    row: { paddingHorizontal: 16, gap: 8 },
-    card: { width: CARD_WIDTH, padding: 12, borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border },
-    activityCard: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    label: { marginHorizontal: Layout.screen },
+    row: { paddingHorizontal: Layout.screen, gap: 8 },
+    card: { width: CARD_WIDTH, flexDirection: 'row', alignItems: 'center', gap: 8 },
     activityBody: { flex: 1, minWidth: 0, gap: 2 },
-    activityText: { fontSize: 13, fontWeight: '400', lineHeight: 17, color: t.text },
+    activityText: { fontSize: 13, fontWeight: '400', lineHeight: 18, color: t.text },
     actor: { fontWeight: '700' },
     activityMeta: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-    metaText: { fontSize: 12, fontWeight: '400', color: t.textSecondary },
+    metaText: { fontSize: 12, lineHeight: 16, fontWeight: '400', color: t.textSecondary },
   });
 }

@@ -1,0 +1,1510 @@
+{
+ "modelo": "jev-latest",
+ "vueltas": 2,
+ "negocios": {
+  "fonda": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.35,
+     "cuadro": 0.27,
+     "medio": 0.38
+    },
+    "elige": "medio"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.505,
+     "cuadro": 0.275,
+     "medio": 0.22
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.025,
+     "cuadro": 0.7150000000000001,
+     "medio": 0.26
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.04,
+     "cuadro": 0.425,
+     "medio": 0.5349999999999999
+    },
+    "elige": "medio"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.435,
+     "cuadro": 0.36,
+     "medio": 0.20500000000000002
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.575,
+     "gris": 0.31,
+     "texto": 0.115
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.44,
+     "riel": 0.48,
+     "naranja": 0.08
+    },
+    "elige": "riel"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.175,
+     "bajas": 0.7949999999999999,
+     "rectas": 0.030000000000000002
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.01,
+     "linea": 0.5900000000000001,
+     "sombra": 0.33999999999999997,
+     "fondo": 0.060000000000000005
+    },
+    "elige": "linea"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.755,
+     "linea": 0.015,
+     "sombra": 0.2,
+     "fondo": 0.03
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.04,
+     "normal": 0.96
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.9099999999999999,
+     "media": 0.08,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.935,
+     "media": 0.05500000000000001,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.78,
+    "importa_parejo": 2.68
+   }
+  },
+  "callejon": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.47,
+     "cuadro": 0.23,
+     "medio": 0.3
+    },
+    "elige": "capsula"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.41500000000000004,
+     "cuadro": 0.4,
+     "medio": 0.185
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.035,
+     "cuadro": 0.7,
+     "medio": 0.265
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.055,
+     "cuadro": 0.535,
+     "medio": 0.41
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.37,
+     "cuadro": 0.355,
+     "medio": 0.275
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.355,
+     "gris": 0.59,
+     "texto": 0.055
+    },
+    "elige": "gris"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.49,
+     "riel": 0.44500000000000006,
+     "naranja": 0.065
+    },
+    "elige": "negro"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.22,
+     "bajas": 0.735,
+     "rectas": 0.045
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.005,
+     "linea": 0.53,
+     "sombra": 0.32999999999999996,
+     "fondo": 0.135
+    },
+    "elige": "linea"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.88,
+     "linea": 0.005,
+     "sombra": 0.095,
+     "fondo": 0.02
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.06,
+     "normal": 0.94
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.89,
+     "media": 0.1,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.8200000000000001,
+     "media": 0.17,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.76,
+    "importa_parejo": 2.8
+   }
+  },
+  "cocina": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.29500000000000004,
+     "cuadro": 0.28,
+     "medio": 0.425
+    },
+    "elige": "medio"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.42500000000000004,
+     "cuadro": 0.37,
+     "medio": 0.20500000000000002
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.015,
+     "cuadro": 0.605,
+     "medio": 0.38
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.045,
+     "cuadro": 0.575,
+     "medio": 0.38
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.45999999999999996,
+     "cuadro": 0.31,
+     "medio": 0.22999999999999998
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.52,
+     "gris": 0.42500000000000004,
+     "texto": 0.05500000000000001
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.55,
+     "riel": 0.395,
+     "naranja": 0.055
+    },
+    "elige": "negro"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.11,
+     "bajas": 0.86,
+     "rectas": 0.03
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.0,
+     "linea": 0.575,
+     "sombra": 0.32,
+     "fondo": 0.105
+    },
+    "elige": "linea"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.73,
+     "linea": 0.025,
+     "sombra": 0.20500000000000002,
+     "fondo": 0.04
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.03,
+     "normal": 0.97
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.925,
+     "media": 0.07,
+     "telefono": 0.005
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.95,
+     "media": 0.05,
+     "telefono": 0.0
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.58,
+    "importa_parejo": 2.65
+   }
+  },
+  "casa": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.485,
+     "cuadro": 0.16499999999999998,
+     "medio": 0.35
+    },
+    "elige": "capsula"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.45999999999999996,
+     "cuadro": 0.305,
+     "medio": 0.235
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.035,
+     "cuadro": 0.6499999999999999,
+     "medio": 0.315
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.045,
+     "cuadro": 0.505,
+     "medio": 0.45
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.5,
+     "cuadro": 0.245,
+     "medio": 0.255
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.58,
+     "gris": 0.31999999999999995,
+     "texto": 0.1
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.43500000000000005,
+     "riel": 0.535,
+     "naranja": 0.03
+    },
+    "elige": "riel"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.19,
+     "bajas": 0.79,
+     "rectas": 0.02
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.005,
+     "linea": 0.505,
+     "sombra": 0.36,
+     "fondo": 0.13
+    },
+    "elige": "linea"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.895,
+     "linea": 0.005,
+     "sombra": 0.08499999999999999,
+     "fondo": 0.015
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.045,
+     "normal": 0.955
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.96,
+     "media": 0.03,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.765,
+     "media": 0.21500000000000002,
+     "telefono": 0.02
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.66,
+    "importa_parejo": 2.76
+   }
+  },
+  "taquero": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.41500000000000004,
+     "cuadro": 0.28500000000000003,
+     "medio": 0.3
+    },
+    "elige": "capsula"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.47,
+     "cuadro": 0.365,
+     "medio": 0.165
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.03,
+     "cuadro": 0.735,
+     "medio": 0.23500000000000001
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.025,
+     "cuadro": 0.595,
+     "medio": 0.38
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.36,
+     "cuadro": 0.445,
+     "medio": 0.195
+    },
+    "elige": "cuadro"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.49,
+     "gris": 0.45499999999999996,
+     "texto": 0.055
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.495,
+     "riel": 0.45,
+     "naranja": 0.055
+    },
+    "elige": "negro"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.155,
+     "bajas": 0.815,
+     "rectas": 0.03
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.005,
+     "linea": 0.555,
+     "sombra": 0.33499999999999996,
+     "fondo": 0.105
+    },
+    "elige": "linea"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.8049999999999999,
+     "linea": 0.01,
+     "sombra": 0.15,
+     "fondo": 0.035
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.045,
+     "normal": 0.955
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.94,
+     "media": 0.05500000000000001,
+     "telefono": 0.005
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.96,
+     "media": 0.03,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.62,
+    "importa_parejo": 2.71
+   }
+  },
+  "restaurantera": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.345,
+     "cuadro": 0.28,
+     "medio": 0.375
+    },
+    "elige": "medio"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.36,
+     "cuadro": 0.43999999999999995,
+     "medio": 0.2
+    },
+    "elige": "cuadro"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.025,
+     "cuadro": 0.685,
+     "medio": 0.29000000000000004
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.045,
+     "cuadro": 0.6100000000000001,
+     "medio": 0.345
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.44,
+     "cuadro": 0.31,
+     "medio": 0.25
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.49,
+     "gris": 0.425,
+     "texto": 0.08499999999999999
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.45499999999999996,
+     "riel": 0.49,
+     "naranja": 0.055
+    },
+    "elige": "riel"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.11,
+     "bajas": 0.875,
+     "rectas": 0.015
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.01,
+     "linea": 0.395,
+     "sombra": 0.45999999999999996,
+     "fondo": 0.135
+    },
+    "elige": "sombra"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.8,
+     "linea": 0.02,
+     "sombra": 0.155,
+     "fondo": 0.025
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.01,
+     "normal": 0.99
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.88,
+     "media": 0.115,
+     "telefono": 0.005
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.8200000000000001,
+     "media": 0.16999999999999998,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.62,
+    "importa_parejo": 2.51
+   }
+  }
+ },
+ "comensales": {
+  "oficina": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.28,
+     "cuadro": 0.20500000000000002,
+     "medio": 0.515
+    },
+    "elige": "medio"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.405,
+     "cuadro": 0.38,
+     "medio": 0.21500000000000002
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.02,
+     "cuadro": 0.4,
+     "medio": 0.58
+    },
+    "elige": "medio"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.055,
+     "cuadro": 0.44,
+     "medio": 0.505
+    },
+    "elige": "medio"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.48,
+     "cuadro": 0.255,
+     "medio": 0.265
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.485,
+     "gris": 0.43000000000000005,
+     "texto": 0.08499999999999999
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.575,
+     "riel": 0.365,
+     "naranja": 0.06
+    },
+    "elige": "negro"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.135,
+     "bajas": 0.855,
+     "rectas": 0.01
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.01,
+     "linea": 0.32999999999999996,
+     "sombra": 0.55,
+     "fondo": 0.11
+    },
+    "elige": "sombra"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.825,
+     "linea": 0.01,
+     "sombra": 0.14,
+     "fondo": 0.025
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.045000000000000005,
+     "normal": 0.9550000000000001
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.78,
+     "media": 0.21500000000000002,
+     "telefono": 0.005
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.875,
+     "media": 0.115,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.68,
+    "importa_parejo": 2.7
+   }
+  },
+  "senor": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.29000000000000004,
+     "cuadro": 0.385,
+     "medio": 0.325
+    },
+    "elige": "cuadro"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.33499999999999996,
+     "cuadro": 0.5,
+     "medio": 0.165
+    },
+    "elige": "cuadro"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.035,
+     "cuadro": 0.73,
+     "medio": 0.235
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.035,
+     "cuadro": 0.5700000000000001,
+     "medio": 0.395
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.345,
+     "cuadro": 0.44,
+     "medio": 0.215
+    },
+    "elige": "cuadro"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.42500000000000004,
+     "gris": 0.5,
+     "texto": 0.075
+    },
+    "elige": "gris"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.545,
+     "riel": 0.395,
+     "naranja": 0.06
+    },
+    "elige": "negro"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.155,
+     "bajas": 0.825,
+     "rectas": 0.02
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.005,
+     "linea": 0.53,
+     "sombra": 0.355,
+     "fondo": 0.11
+    },
+    "elige": "linea"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.795,
+     "linea": 0.01,
+     "sombra": 0.16999999999999998,
+     "fondo": 0.025
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.045,
+     "normal": 0.955
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.8600000000000001,
+     "media": 0.125,
+     "telefono": 0.015
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.865,
+     "media": 0.12,
+     "telefono": 0.015
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.69,
+    "importa_parejo": 2.97
+   }
+  },
+  "estudiante": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.43,
+     "cuadro": 0.20500000000000002,
+     "medio": 0.365
+    },
+    "elige": "capsula"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.49,
+     "cuadro": 0.285,
+     "medio": 0.225
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.04,
+     "cuadro": 0.5800000000000001,
+     "medio": 0.38
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.05,
+     "cuadro": 0.485,
+     "medio": 0.46499999999999997
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.585,
+     "cuadro": 0.175,
+     "medio": 0.24
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.55,
+     "gris": 0.385,
+     "texto": 0.065
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.5549999999999999,
+     "riel": 0.42500000000000004,
+     "naranja": 0.02
+    },
+    "elige": "negro"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.30500000000000005,
+     "bajas": 0.685,
+     "rectas": 0.01
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.005,
+     "linea": 0.415,
+     "sombra": 0.485,
+     "fondo": 0.095
+    },
+    "elige": "sombra"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.795,
+     "linea": 0.005,
+     "sombra": 0.16999999999999998,
+     "fondo": 0.030000000000000002
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.01,
+     "normal": 0.99
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.935,
+     "media": 0.065,
+     "telefono": 0.0
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.8400000000000001,
+     "media": 0.15,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.69,
+    "importa_parejo": 2.77
+   }
+  },
+  "mama": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.385,
+     "cuadro": 0.175,
+     "medio": 0.44
+    },
+    "elige": "medio"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.46,
+     "cuadro": 0.33999999999999997,
+     "medio": 0.2
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.04,
+     "cuadro": 0.6799999999999999,
+     "medio": 0.28
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.03,
+     "cuadro": 0.645,
+     "medio": 0.325
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.54,
+     "cuadro": 0.21,
+     "medio": 0.25
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.4,
+     "gris": 0.53,
+     "texto": 0.07
+    },
+    "elige": "gris"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.61,
+     "riel": 0.35,
+     "naranja": 0.04
+    },
+    "elige": "negro"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.24,
+     "bajas": 0.75,
+     "rectas": 0.01
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.01,
+     "linea": 0.355,
+     "sombra": 0.51,
+     "fondo": 0.125
+    },
+    "elige": "sombra"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.87,
+     "linea": 0.005,
+     "sombra": 0.115,
+     "fondo": 0.01
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.05,
+     "normal": 0.95
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.91,
+     "media": 0.09,
+     "telefono": 0.0
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.9299999999999999,
+     "media": 0.06,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.63,
+    "importa_parejo": 2.72
+   }
+  },
+  "foraneo": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.395,
+     "cuadro": 0.175,
+     "medio": 0.43000000000000005
+    },
+    "elige": "medio"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.345,
+     "cuadro": 0.4,
+     "medio": 0.255
+    },
+    "elige": "cuadro"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.065,
+     "cuadro": 0.5549999999999999,
+     "medio": 0.38
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.04,
+     "cuadro": 0.505,
+     "medio": 0.45499999999999996
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.5249999999999999,
+     "cuadro": 0.255,
+     "medio": 0.22
+    },
+    "elige": "capsula"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.655,
+     "gris": 0.24,
+     "texto": 0.10500000000000001
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.5700000000000001,
+     "riel": 0.385,
+     "naranja": 0.045
+    },
+    "elige": "negro"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.165,
+     "bajas": 0.825,
+     "rectas": 0.01
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.01,
+     "linea": 0.325,
+     "sombra": 0.56,
+     "fondo": 0.10500000000000001
+    },
+    "elige": "sombra"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.775,
+     "linea": 0.005,
+     "sombra": 0.195,
+     "fondo": 0.025
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.025,
+     "normal": 0.975
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.91,
+     "media": 0.085,
+     "telefono": 0.005
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.9199999999999999,
+     "media": 0.07,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 0.93,
+    "importa_parejo": 2.89
+   }
+  },
+  "jubilada": {
+   "boton_gusto": {
+    "probabilidades": {
+     "capsula": 0.45999999999999996,
+     "cuadro": 0.20500000000000002,
+     "medio": 0.335
+    },
+    "elige": "capsula"
+   },
+   "boton_rapido": {
+    "probabilidades": {
+     "capsula": 0.43,
+     "cuadro": 0.43,
+     "medio": 0.14
+    },
+    "elige": "capsula"
+   },
+   "boton_serio": {
+    "probabilidades": {
+     "capsula": 0.045,
+     "cuadro": 0.705,
+     "medio": 0.25
+    },
+    "elige": "cuadro"
+   },
+   "boton_junto": {
+    "probabilidades": {
+     "capsula": 0.03,
+     "cuadro": 0.5700000000000001,
+     "medio": 0.4
+    },
+    "elige": "cuadro"
+   },
+   "boton_dedo": {
+    "probabilidades": {
+     "capsula": 0.29500000000000004,
+     "cuadro": 0.505,
+     "medio": 0.2
+    },
+    "elige": "cuadro"
+   },
+   "segundo": {
+    "probabilidades": {
+     "contorno": 0.49,
+     "gris": 0.44999999999999996,
+     "texto": 0.06
+    },
+    "elige": "contorno"
+   },
+   "opciones": {
+    "probabilidades": {
+     "negro": 0.42000000000000004,
+     "riel": 0.51,
+     "naranja": 0.07
+    },
+    "elige": "riel"
+   },
+   "cajas": {
+    "probabilidades": {
+     "altas": 0.28,
+     "bajas": 0.685,
+     "rectas": 0.035
+    },
+    "elige": "bajas"
+   },
+   "canto": {
+    "probabilidades": {
+     "sin": 0.005,
+     "linea": 0.575,
+     "sombra": 0.31,
+     "fondo": 0.11
+    },
+    "elige": "linea"
+   },
+   "canto_limpio": {
+    "probabilidades": {
+     "sin": 0.7,
+     "linea": 0.035,
+     "sombra": 0.225,
+     "fondo": 0.04
+    },
+    "elige": "sin"
+   },
+   "etiqueta": {
+    "probabilidades": {
+     "mayusculas": 0.035,
+     "normal": 0.965
+    },
+    "elige": "normal"
+   },
+   "letra_lugar": {
+    "probabilidades": {
+     "gruesa": 0.865,
+     "media": 0.125,
+     "telefono": 0.01
+    },
+    "elige": "gruesa"
+   },
+   "letra_caracter": {
+    "probabilidades": {
+     "gruesa": 0.9099999999999999,
+     "media": 0.075,
+     "telefono": 0.015
+    },
+    "elige": "gruesa"
+   },
+   "escalas": {
+    "importa_forma": 1.08,
+    "importa_parejo": 2.85
+   }
+  }
+ },
+ "promedios": {
+  "boton_gusto": {
+   "negocios": {
+    "capsula": 0.393,
+    "cuadro": 0.252,
+    "medio": 0.355
+   },
+   "comensales": {
+    "capsula": 0.373,
+    "cuadro": 0.225,
+    "medio": 0.402
+   }
+  },
+  "boton_rapido": {
+   "negocios": {
+    "capsula": 0.439,
+    "cuadro": 0.359,
+    "medio": 0.202
+   },
+   "comensales": {
+    "capsula": 0.411,
+    "cuadro": 0.389,
+    "medio": 0.2
+   }
+  },
+  "boton_serio": {
+   "negocios": {
+    "capsula": 0.028,
+    "cuadro": 0.682,
+    "medio": 0.291
+   },
+   "comensales": {
+    "capsula": 0.041,
+    "cuadro": 0.608,
+    "medio": 0.351
+   }
+  },
+  "boton_junto": {
+   "negocios": {
+    "capsula": 0.043,
+    "cuadro": 0.541,
+    "medio": 0.417
+   },
+   "comensales": {
+    "capsula": 0.04,
+    "cuadro": 0.536,
+    "medio": 0.424
+   }
+  },
+  "boton_dedo": {
+   "negocios": {
+    "capsula": 0.427,
+    "cuadro": 0.337,
+    "medio": 0.235
+   },
+   "comensales": {
+    "capsula": 0.462,
+    "cuadro": 0.307,
+    "medio": 0.232
+   }
+  },
+  "segundo": {
+   "negocios": {
+    "contorno": 0.502,
+    "gris": 0.421,
+    "texto": 0.078
+   },
+   "comensales": {
+    "contorno": 0.501,
+    "gris": 0.423,
+    "texto": 0.077
+   }
+  },
+  "opciones": {
+   "negocios": {
+    "negro": 0.478,
+    "riel": 0.466,
+    "naranja": 0.057
+   },
+   "comensales": {
+    "negro": 0.546,
+    "riel": 0.405,
+    "naranja": 0.049
+   }
+  },
+  "cajas": {
+   "negocios": {
+    "altas": 0.16,
+    "bajas": 0.812,
+    "rectas": 0.028
+   },
+   "comensales": {
+    "altas": 0.213,
+    "bajas": 0.771,
+    "rectas": 0.016
+   }
+  },
+  "canto": {
+   "negocios": {
+    "sin": 0.006,
+    "linea": 0.525,
+    "sombra": 0.357,
+    "fondo": 0.112
+   },
+   "comensales": {
+    "sin": 0.007,
+    "linea": 0.422,
+    "sombra": 0.462,
+    "fondo": 0.109
+   }
+  },
+  "canto_limpio": {
+   "negocios": {
+    "sin": 0.811,
+    "linea": 0.013,
+    "sombra": 0.148,
+    "fondo": 0.028
+   },
+   "comensales": {
+    "sin": 0.793,
+    "linea": 0.012,
+    "sombra": 0.169,
+    "fondo": 0.026
+   }
+  },
+  "etiqueta": {
+   "negocios": {
+    "mayusculas": 0.038,
+    "normal": 0.962
+   },
+   "comensales": {
+    "mayusculas": 0.035,
+    "normal": 0.965
+   }
+  },
+  "letra_lugar": {
+   "negocios": {
+    "gruesa": 0.917,
+    "media": 0.075,
+    "telefono": 0.007
+   },
+   "comensales": {
+    "gruesa": 0.877,
+    "media": 0.117,
+    "telefono": 0.006
+   }
+  },
+  "letra_caracter": {
+   "negocios": {
+    "gruesa": 0.875,
+    "media": 0.115,
+    "telefono": 0.01
+   },
+   "comensales": {
+    "gruesa": 0.89,
+    "media": 0.098,
+    "telefono": 0.012
+   }
+  }
+ },
+ "escalas": {
+  "negocios": {
+   "importa_forma": 0.67,
+   "importa_parejo": 2.69
+  },
+  "comensales": {
+   "importa_forma": 0.78,
+   "importa_parejo": 2.82
+  }
+ }
+}

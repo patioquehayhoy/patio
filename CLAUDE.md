@@ -53,23 +53,49 @@ Antes de cualquier cambio de UI, copy o flujo, leer los siguientes documentos en
 
 ## Tipografía
 
-- **`Fonts.brand`** (Plus Jakarta Sans 800 ExtraBold, `lib/theme.tsx`) para
-  identidad ≥ 20pt: títulos de pantalla, nombre de fondita, hero text, precios
-  destacados. Es el sistema real — no SF Pro Display.
-- **Fuente del sistema** (SF Pro en iOS y la fuente nativa en Android, sin `fontFamily` explícito) para
-  textos ≤ 19pt: labels, inputs, botones, descripciones, metadata.
+- **`Fonts.brand`** (Monument) para identidad ≥ 20pt y siempre por `Type`:
+  títulos de pantalla, nombre de fondita, hero text, precios destacados.
+- **Neue Montreal** para textos ≤ 19pt (`components/app-text` elige el corte: 600
+  o más se dibuja Semibold): labels, inputs, botones, descripciones, metadata.
 - **Pesos por rol**: `'900'` en títulos de marca; `'700'` en nombres de
   tarjetas, etiquetas y botones; `'400'` en cuerpo y metadata legibles;
   `'500'` en controles compactos y precios. `'300'` se conserva en patrones
   existentes de voz ligera; no imponerlo a todo el cuerpo pequeño. Evitar
   usar peso, tamaño, color e interletraje como cuatro énfasis simultáneos.
 
-## Espaciado
+## Un solo sistema (Parco, 2026-11-28 y 29)
 
-- Múltiplos de 8px: `8 | 16 | 24 | 32 | 40 | 48`
-- `gap` entre elementos: `4` (compacto) o `8` (normal)
-- Radio según rol: `18` en cards, `28–32` en sheets, cápsula redonda en
-  confirmaciones. `14` se conserva en controles compactos existentes.
+Toda pantalla y toda hoja, en los dos roles, se arma con las mismas piezas y
+medidas. Manda sobre cualquier otra medida de este archivo. Números en
+`lib/theme.tsx` (`Layout`, `Radius`, `Type`, `IconSize`, `Press`, `Motion`); piezas en
+`components/` (`group`, `button`, `compact-button`, `choice`, `field`, `edge`,
+`nav-bar`, `empty-state`, `load-error`, `place-list`, `sheet-grabber`); lo cuida
+`scripts/tests/interface-system.test.cjs`, que falla si una pantalla usa otra
+medida. Se ve en el brandbook (`artifacts/patio-sistema.html`, parte 2).
+Decisiones y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial de
+Apple, `docs/BOTONES_Y_ESQUINAS_2026-11-29.md`.
+
+- Margen 16, adentro 12, recuadro 44, aire 12 por los cuatro lados: el texto de
+  toda fila empieza en 84 y la etiqueta del grupo en 28. Fila 12 y 12 (68; sin
+  recuadro, 52).
+- Todo espacio sale de 0, 1, 2, 4, 6, 8, 12, 16, 24, 32 y 48. Ninguna pantalla es
+  excepción: editor y ficha usan lo mismo, sin cajas (texto en 72 y en 16); la
+  entrada y la bienvenida, con margen 28 (`Layout.brand`).
+- Etiqueta a 8 de su caja y a 24 de lo de arriba; fin de pantalla, 32. Títulos de
+  grupo en minúsculas, 13/18 seminegrita. Nunca mayúsculas en la interfaz.
+- Esquinas: lo que se toca, su alto ÷ 4 (50 → 12.5, 44 → 11, 40 → 10, 36 → 9,
+  32 → 8, 24 → 6); hoja 26, caja y menú 18, lo iluminado y toda foto 12. Siempre
+  `borderCurve: 'continuous'`. Redondo: personas, círculo de elegir, interruptor,
+  puntos, mapa, vidrio flotante, barra de abajo, avisos que flotan y cámara.
+- Contorno de 1 pt (`theme.line`) en caja, campo suelto, buscador, filtros y opción
+  sin elegir; lo que flota, `Edge` o `floatingEdge`. Botones y recuadros, ninguno.
+- Sin líneas entre filas: la fila se ilumina al tocarla (`theme.fill`, a 6 de la
+  caja) y lo elegido se queda iluminado con texto e ícono en acento.
+- Un solo gris, `theme.fill`: segundo botón, riel, lo iluminado, la sección y la
+  pestaña elegidas, el campo adentro de una caja y el botón apagado.
+- Ninguna pantalla dibuja su propia caja, fila, línea, opción, botón, campo, vacío
+  ni «Reintentar»: se usa la pieza o se le agrega a la pieza.
+- Una excepción nueva se escribe en la prueba con su motivo y se le dice a Parco.
 
 ## Campos de texto agrupados
 Cuando nombre y descripción se presentan como una identidad editorial,
@@ -86,17 +112,8 @@ En cualquier lista de contenido (menú, póster, historial, resultados):
 - Separación entre secciones: `10-14` — el doble que entre filas, nunca más
 - El aire vive ENTRE grupos, no dentro de ellos (ley dictada 2026-07-13)
 
-**Excepción documentada (2026-09-27):** `patioRow` en `app/explorar.tsx` y
-`card` en `app/favoritos.tsx` usan `paddingVertical: 12`, no 5-7. Motivo: con
-la tarjeta compartida `PatioCardInfo` agrupa nombre/precio, colonia/distancia
-  y calificaciones; el precio se compara a la derecha (contrato 2026-10-10).
-  Abierto usa un punto en la caja del icono; no hay fila de menú de hoy.
-  El 5-7 original asumía contenido de 1-2 líneas y con
-la densidad nueva se ve apretado. El principio "el aire vive ENTRE grupos, no
-dentro" se mantiene: el padding de 12 actúa como el separador ENTRE una
-tarjeta de lugar y la siguiente, no como aire dentro de una misma tarjeta
-(eso lo siguen dando los `gap: 2` internos de `PatioCardInfo`). No generalizar
-este valor a listas de 1-2 líneas — ahí sigue aplicando 5-7.
+Esto es para los platillos (póster y ficha). Las filas de lista son de 12 y 12 en
+toda la app: ver «Un solo sistema».
 
 ## Paleta
 
@@ -135,18 +152,13 @@ Lo que borra (Eliminar, Quitar) usa `t.danger` (rojo de iOS), nunca el naranja d
 > rompería como pareja. No uses esta excepción como precedente para otras
 > pantallas — es específica a esas dos.
 
-- **Botón de confirmación prominente** (la única acción destacada de la pantalla, sea cual sea su verbo — guardar/publicar/continuar/enviar/comenzar): **cápsula completa** — `borderRadius` = altura del botón / 2 (nunca 14). Fondo `ACCENT` (naranja), texto blanco `fontWeight '700'`.
-- **Botones primarios compactos genéricos** (cuando no hay una única acción prominente que destacar): `borderRadius 14`, fondo `BLACK (#292929)`, texto blanco `fontWeight '700'`.
-- **Botones de contorno**: `borderWidth 1.5`, fondo transparente.
-  El borde siempre sale del token de paleta `border`/`t.border`/`c.border`
-  (`rgba(17,18,20,0.08)` claro · `rgba(255,255,255,0.10)` oscuro, mismo valor que
-  "Líneas y separadores" abajo), nunca un negro sólido. Un botón de contorno sin ese
-  color explícito no "hereda" nada razonable — sale con el borde por defecto de RN, que
-  no es ninguno de los dos tonos de la paleta.
-- **Segmented control**: `borderRadius 14`, `borderWidth 1`, `overflow hidden`
-- **Separadores**: `StyleSheet.hairlineWidth`, color `t.sep`
+- **Botón de confirmación prominente** (la única acción destacada de la pantalla, sea cual sea su verbo — guardar/publicar/continuar/enviar/comenzar): `Button`, 50 de alto y esquina 12.5, fondo `ACCENT` (naranja), texto blanco `fontWeight '700'`. Apagado, gris con el texto tenue.
+- **Segundo botón:** `Button tone="neutral"`, en el gris y sin línea.
+- **Compactos** (`CompactButton`): 36 de alto, esquina 9, área de 44; acento solo si es la acción que destaca, tinta entre varias del mismo peso, neutro (gris) para la secundaria.
+- **Elegir** (`components/choice`): `Chip` y `DayDots` de 44 y 11, lo elegido en acento; `Segmented` de 44 sobre riel gris. El peso no cambia al elegir.
+- **Separadores**: no hay entre filas. Solo entre grupos de un menú, en la tabla de planes y donde empieza la carta en la ficha.
 - **Placeholders**: `BLACK60`
-- **Cards / inputs**: fondo `WHITE`, `borderRadius 14`
+- **Cajas**: superficie, radio 18 y contorno de 1 pt (`Group`). **Campos** sueltos: 50 de alto, esquina 12.5, contorno de 1 pt, etiqueta 13/18 a 6; adentro de una caja, `Field` o el gris, sin línea.
 
 ### Qué significa cada tratamiento de botón — auditoría 2026-09-06
 
@@ -160,14 +172,13 @@ rol específico y no debe usarse fuera de él:
 - **Negro (`BLACK #292929`) de fondo** = acción primaria genérica cuando NO hay una sola
   acción que destaque — sigue siendo "la más importante de las disponibles", pero sin el
   peso narrativo del naranja.
-- **Contorno (borde de paleta, fondo transparente)** = acción secundaria o de igual peso
-  entre varias — el caso típico es una barra de acciones en lote (seleccionar → "Lista" /
-  "Eliminar" / "Compartir" en `favoritos.tsx` y `historial.tsx`): ninguna domina sobre
-  las demás, así que ninguna lleva fondo de color.
+- **Gris (`theme.fill`)** = acción secundaria (29 nov 2026; antes era contorno). Entre
+  varias del mismo peso en una barra (seleccionar → "Compartir" / "Mover" / "Eliminar"),
+  íconos sin fondo. Lo apagado también va en gris, con el texto tenue.
 - **Vidrio (`BlurView`/`GlassIconButton`)** = capa de NAVEGACIÓN/control flotante sobre
   contenido, nunca la capa de contenido en sí (ver "Materials" de Apple: *"Don't use
   Liquid Glass in the content layer"*). En Patio esto son íconos circulares de nav bar
-  (cerrar, cámara, retroceder) — 38-44pt, `BlurView` + anillo `hairlineWidth`. **Regla
+  (cerrar, cámara, retroceder) — 38-44pt, `BlurView` + anillo (`floatingEdge`). **Regla
   añadida 2026-09-06 tras encontrar un botón zombi real:** todo `GlassIconButton` se ve
   tocable (círculo, blur, sombra) — por lo tanto DEBE reaccionar de verdad al toque.
   Un ícono con `onPress={() => {}}` (sin efecto) es un control roto disfrazado de
@@ -177,10 +188,9 @@ rol específico y no debe usarse fuera de él:
   un `setTimeout` arbitrario, porque si la persona no está mirando el nav en ese
   instante preciso, la confirmación desaparece sin que nadie la haya visto.
 - **Ambas versiones, clara y oscura:** ningún tratamiento de botón cambia de ROL entre
-  temas — el naranja sigue siendo naranja, el contorno sigue siendo contorno — solo
-  cambian los valores de opacidad/rgba del borde y el blur (`intensity` 20 claro / 16
-  oscuro para `BlurView`; `border` `rgba(17,18,20,0.08)` claro / `rgba(255,255,255,0.10)`
-  oscuro). Si un botón se ve distinto por tema más allá de esos dos valores, es una
+  temas — el naranja sigue siendo naranja, el gris sigue siendo gris — solo
+  cambian los valores de opacidad/rgba de `line`, `edge` y `fill` y el blur (`intensity` 20
+  claro / 16 oscuro para `BlurView`). Si un botón se ve distinto por tema más allá de esos dos valores, es una
   desviación, no una variante válida.
 
 ## Ley visual — altas y formularios
@@ -208,7 +218,7 @@ rol específico y no debe usarse fuera de él:
 Panels flotantes (sheets, bottom bars, overlays, controles sobre mapa) deben usar `BlurView` de `expo-blur`, nunca fondo sólido:
 - `intensity`: `20` (claro) / `16` (oscuro)
 - `tint`: `"light"` o `"dark"` según tema
-- Borde encima del blur: `borderWidth StyleSheet.hairlineWidth`, `borderColor rgba(255,255,255,0.18)` en claro — `rgba(255,255,255,0.10)` en oscuro
+- Borde encima del blur: `Edge` o `floatingEdge` (blanco 20 % de 1 pt en oscuro; negro 20 %, un filo, en claro)
 - Sombra vigente (2026-10-10): solo controles/menús separados del fondo usan
   `floatingSurfaceShadow` (opacidad 0.08 claro / 0.14 oscuro, radio 12,
   offset 0/4, elevación 4). Sheets apoyados abajo y cards de contenido sin sombra.
@@ -223,32 +233,30 @@ Usar `LinearGradient` de `expo-linear-gradient` para:
 
 ## Líneas y separadores
 
-- **Todos** los bordes internos: `StyleSheet.hairlineWidth` sin excepción
-- Color de borde en claro: `rgba(0,0,0,0.08)` — en oscuro: `rgba(255,255,255,0.10)`
-- `borderWidth 1` solo en botones de contorno primarios
-- Separadores de lista: `StyleSheet.hairlineWidth`, nunca `height 1`
+- Sin líneas entre filas. El contorno de lo que contiene es de 1 pt, `theme.line`
+  (negro o blanco al 12 %, el separador de Apple); el de lo que flota, `theme.edge` (20 %).
+- La orilla de una barra fija (secciones, guardar, teclado) sí lleva un filo:
+  `StyleSheet.hairlineWidth`, `t.border`.
 
 ## Tipografía — jerarquía visual
 
-- Títulos: usar los roles de `Type` en `lib/theme.tsx` (`screen` 34/38, `title` 28/32, `section` 22/26, `hero` 40/44). Espaciado de la fuente de marca −1% del tamaño (corregido 2026-10-25: el −3% anterior apretaba de más; Pangram usa 0 en Monument y Apple abre SF en grande). La fuente de marca no lleva `fontWeight`.
-- Labels de sección: `Type.label` — `fontSize 11`, `fontWeight '700'`, `letterSpacing 0.8`, `UPPERCASE` (corregido 2026-10-25: +7% del tamaño, como Pangram; el 1.6–1.8 anterior abría de más). Texto del sistema sin `letterSpacing` propio: iOS ya ajusta SF por tamaño.
-- Metadata/subtítulo: `fontSize 12–14`, peso `'400'` y token secundario;
-  mantener `'300'` solo en patrones de voz ligera existentes.
+- Todo tamaño sale de `Type`: marca 32/39, 26/32, 21/26; 17/22, 16/21, 15/20, 13/18, 12/16, 11/14. El 14 no existe y ningún texto va sin tamaño. La fuente de marca va sin `letterSpacing` ni `fontWeight`; interlineado mínimo 1.22.
+- Títulos de grupo y etiquetas de campo: `Type.label` — 13/18, `fontWeight '700'`, en minúsculas y sin `letterSpacing` (29 nov 2026, como Apple). Ningún texto de interfaz lleva `letterSpacing` propio.
+- En negritas, el nombre de algo; en normal, una opción. Segundo renglón 13/18 con token secundario.
 - La jerarquía combina posición, proximidad, tamaño y peso por rol. No
   imponer tres pesos únicos ni agregar opacidad a un texto ya atenuado.
 
 ## Radios y geometría
 
-- Sheets y panels grandes: `borderRadius 28-32` (solo esquinas superiores cuando están pegados al borde)
-- Botones de acción flotantes (cuadrados): `borderRadius 16`
-- Pills y cápsulas de estado: `borderRadius 100`
-- Cards de contenido: `borderRadius 18`
+- Salen de `Radius` (`lib/theme.tsx`), ver «Un solo sistema»: hoja 26 (solo esquinas
+  superiores cuando está pegada al borde), caja 18, lo iluminado y fotos 12, lo que se
+  toca su alto ÷ 4. Cápsula solo en lo que flota.
 
 ## Convenciones de código
 
 - Estilos en `makeStyles(t: Theme)` que recibe el tema — nunca hardcodear colores fuera de paleta
-- Nombres de sección en `UPPERCASE` con `letterSpacing`
-- Animaciones con `Animated` de React Native, duración estándar `200ms`.
+- Títulos de grupo con `GroupLabel`, en minúsculas. En mayúsculas solo los del menú, como los escribe el negocio
+- Animaciones con `Animated` de React Native, 200 ms (`Motion.ms`) y un resorte (`SHEET_SPRING`).
   Excepción: deslizar filas, arrastrar y mantener presionado en el editor y
   en Menús siguen los tiempos de iOS (0.5 s, resortes sin rebote, 0.25 s;
   ver `components/CLAUDE.md`, «Tiempos de Apple»).

@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useTheme, type Theme, Type } from '@/lib/theme';
+import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 function makeStyles(t: Theme) {
@@ -15,7 +15,7 @@ function makeStyles(t: Theme) {
     content: {
       flex: 1,
       justifyContent: 'center',
-      paddingHorizontal: 24,
+      paddingHorizontal: Layout.screen,
     },
     logo: {
       width: 220,
@@ -26,8 +26,8 @@ function makeStyles(t: Theme) {
     // Par de marca: mismas dos líneas, mismo rol; la segunda en el acento.
     closing: { alignItems: 'center', marginTop: 16 },
     // 20 pt: el mínimo de la fuente de marca; remate, no titular.
-    intro: { ...Type.section, fontSize: 20, lineHeight: 25, color: t.text, textAlign: 'center' },
-    introSub: { ...Type.section, fontSize: 20, lineHeight: 25, color: t.accent, textAlign: 'center' },
+    intro: { ...Type.section, color: t.text, textAlign: 'center' },
+    introSub: { ...Type.section, color: t.accent, textAlign: 'center' },
     block: {
       marginBottom: 12,
     },
@@ -38,7 +38,7 @@ function makeStyles(t: Theme) {
       backgroundColor: t.sep,
       marginTop: 2,
     },
-    nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center' },
+    nav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center' },
     back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   });
 }
@@ -57,8 +57,8 @@ export default function ManifiestoScreen() {
     <View style={[s.container, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={s.nav}>
-        <TouchableOpacity style={s.back} onPress={handleBack} accessibilityRole="button" accessibilityLabel="Regresar">
-          <Ionicons name="chevron-back" size={21} color={theme.text} />
+        <TouchableOpacity activeOpacity={0.7} style={s.back} onPress={handleBack} accessibilityRole="button" accessibilityLabel="Regresar">
+          <Ionicons name="chevron-back" size={20} color={theme.text} />
         </TouchableOpacity>
       </View>
       {/* Logo, bloques y par de marca son una sola pieza centrada en la

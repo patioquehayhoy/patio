@@ -2,17 +2,21 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import * as Haptics from 'expo-haptics';
-import { Alert, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, RefreshControl, ScrollView, Share, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { usePullRefresh } from '@/lib/use-pull-refresh';
+import { LoadError } from '@/components/load-error';
+import { Button } from '@/components/button';
+import { EmptyState } from '@/components/empty-state';
+import { Group, GroupLabel } from '@/components/group';
+import { PlaceRow, usePlaceActions } from '@/components/place-list';
+import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row';
 import { ActionSheet } from '@/components/action-sheet';
-import { deleteCollection, getCollection, publishCollection, updateCollection, type PatioCollection } from '@/lib/collections';
-import { PatioCardInfo } from '@/components/patio-card-info';
-import { PatioIdentityIcon } from '@/components/patio-identity-icon';
-import { patioCardAccessibilityLabel } from '@/lib/patio-card-info';
+import { deleteCollection, getCollection, publishCollection, setPatiosInCollection, updateCollection, type PatioCollection } from '@/lib/collections';
 import { FoodieLoading } from '@/components/foodie-loading';
 import { fetchPublicFonditas, type Patio } from '@/lib/patios';
-import { useTheme, Type } from '@/lib/theme';
+import { Layout, Press, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 
@@ -31,7 +35,8 @@ export default function CollectionDetail() {
   const [patios, setPatios] = useState<Patio[]>([]);
   const load = useCallback(async () => {
     const request = ++loadRequest.current;
-    setLoadState('loading');
+    // Al volver o al jalar, la lista se queda a la vista mientras se actualiza.
+    if (!itemRef.current) setLoadState('loading');
     try {
       const [collection, all] = await Promise.all([getCollection(String(id)), fetchPublicFonditas({ throwOnError: true })]);
       if (request !== loadRequest.current) return;
@@ -85,6 +90,18 @@ export default function CollectionDetail() {
     }
   };
 
+  const pull = usePullRefresh(load);
+  const actions = usePlaceActions({
+    label: 'Quitar de la lista',
+    swipe: 'Quitar',
+    icon: 'remove-circle-outline',
+    message: (patio) => `Se quitará ${patio.name} de esta lista. Lo sigues igual.`,
+    onConfirm: async (patio) => {
+      const next = await setPatiosInCollection(String(id), [patio.id], false);
+      if (next) { setItem(next); itemRef.current = next; confirmedItem.current = next; }
+      setPatios((current) => current.filter((entry) => entry.id !== patio.id));
+    },
+  });
   const [actionsOpen, setActionsOpen] = useState(false);
   const moreRef = useRef<View | null>(null);
 
@@ -120,19 +137,18 @@ export default function CollectionDetail() {
 
   if (!item || loadState !== 'ready') return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
     <Stack.Screen options={{ headerShown: false }} />
-    <View style={s.nav}><TouchableOpacity style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={() => router.canGoBack() ? router.back() : router.replace('/favoritos')}><Ionicons name="chevron-back" size={21} color={theme.text} /></TouchableOpacity></View>
-    {loadState === 'loading' ? <FoodieLoading label="Cargando lista" /> : <View style={s.empty}>
-      <Text style={[s.emptyTitle, { color: theme.text }]}>{noWidow(loadState === 'error' ? 'No pudimos cargar la lista' : 'Esta lista no está disponible')}</Text>
-      {loadState === 'error' && <TouchableOpacity style={s.explore} accessibilityRole="button" accessibilityLabel="Reintentar" onPress={() => { void load(); }}><Text style={{ color: theme.text }}>Reintentar</Text></TouchableOpacity>}
-    </View>}
+    <View style={s.nav}><TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={() => router.canGoBack() ? router.back() : router.replace('/favoritos')}><Ionicons name="chevron-back" size={20} color={theme.text} /></TouchableOpacity></View>
+    {loadState === 'loading' ? <FoodieLoading label="Cargando lista" /> : loadState === 'error'
+      ? <LoadError title="No pudimos cargar la lista" onRetry={() => { void load(); }} />
+      : <EmptyState icon="list-outline" title="Esta lista no está disponible" />}
   </View>;
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + 42 }}>
+      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} showsVerticalScrollIndicator={false} onScrollBeginDrag={() => closeOpenSwipeRow()} onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
         <View style={s.nav}>
-          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Volver" style={s.navButton} onPress={() => router.back()}><Ionicons name="chevron-back" size={21} color={theme.text} /></TouchableOpacity>
-          <TouchableOpacity ref={moreRef} accessibilityRole="button" accessibilityLabel="Acciones de la lista" style={s.navButton} onPress={() => { Haptics.selectionAsync().catch(() => {}); setActionsOpen(true); }}><Ionicons name="ellipsis-horizontal" size={21} color={theme.text} /></TouchableOpacity>
+          <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Volver" style={s.navButton} onPress={() => router.back()}><Ionicons name="chevron-back" size={20} color={theme.text} /></TouchableOpacity>
+          <TouchableOpacity activeOpacity={0.7} ref={moreRef} accessibilityRole="button" accessibilityLabel="Acciones de la lista" style={s.navButton} onPress={() => { Haptics.selectionAsync().catch(() => {}); setActionsOpen(true); }}><Ionicons name="ellipsis-horizontal" size={20} color={theme.text} /></TouchableOpacity>
         </View>
 
         <TextInput accessibilityLabel="Nombre de la lista" maxLength={60} value={item.title} editable={!busy} onChangeText={(title) => patch({ title })} multiline style={[s.title, { color: theme.text }]} />
@@ -147,38 +163,30 @@ export default function CollectionDetail() {
           multiline
           style={[s.description, { color: theme.textSecondary }]}
         />
-        <Text style={[s.count, { color: theme.textSecondary }]}>{patios.length} {patios.length === 1 ? 'lugar' : 'lugares'}</Text>
 
         {!!patios.length && (
           <View style={s.actions}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Ver esta lista en el mapa" style={[s.primaryAction, { backgroundColor: theme.accent }]} onPress={() => router.replace({ pathname: '/explorar', params: { collection: item.id } })}>
-              <Ionicons name="map-outline" size={18} color="#FFFFFF" />
-              <Text style={[s.primaryText, { color: '#FFFFFF' }]}>{noWidow('Ver en el mapa')}</Text>
-            </TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Compartir" disabled={busy} accessibilityState={{ disabled: busy, busy }} style={[s.shareButton, { borderColor: theme.border }]} onPress={share}>
-              <Ionicons name="share-outline" size={19} color={theme.text} />
+            <Button label="Ver en el mapa" icon="map-outline" accessibilityLabel="Ver esta lista en el mapa" style={s.primaryAction} onPress={() => router.replace({ pathname: '/explorar', params: { collection: item.id } })} />
+            <TouchableOpacity activeOpacity={Press.control} accessibilityRole="button" accessibilityLabel="Compartir" disabled={busy} accessibilityState={{ disabled: busy, busy }} style={[s.shareButton, { backgroundColor: theme.fill }]} onPress={share}>
+              <Ionicons name="share-outline" size={20} color={theme.text} />
             </TouchableOpacity>
           </View>
         )}
 
-        {!!patios.length && <Text style={[s.section, { color: theme.textSecondary }]}>{noWidow('EN ESTA LISTA')}</Text>}
-        <View style={[s.list, patios.length > 0 && { borderTopColor: theme.border, borderTopWidth: StyleSheet.hairlineWidth }]}>
-          {patios.map((patio) => <TouchableOpacity key={patio.id} accessibilityRole="button" accessibilityLabel={patioCardAccessibilityLabel(patio)} style={[s.row, { borderBottomColor: theme.border }]} activeOpacity={0.7} onPress={() => router.push(`/patio/${patio.id}`)}>
-            <PatioIdentityIcon patio={patio} />
-            <PatioCardInfo patio={patio} />
-            <Ionicons name="chevron-forward" size={16} color={theme.textMute} />
-          </TouchableOpacity>)}
-        </View>
+        {!!patios.length && <GroupLabel right={String(patios.length)}>En esta lista</GroupLabel>}
+        {!!patios.length && (
+          <Group>
+            {patios.map((patio) => (
+              <PlaceRow key={patio.id} patio={patio} actions={actions} onPress={() => router.push(`/patio/${patio.id}`)} />
+            ))}
+          </Group>
+        )}
 
         {!patios.length && (
-          <View style={s.empty}>
-            <View style={[s.emptyIcon, { backgroundColor: theme.surface }]}><Ionicons name="bookmark-outline" size={32} color={theme.textSecondary} /></View>
-            <Text style={[s.emptyTitle, { color: theme.text }]}>{noWidow('Esta lista está esperando')}</Text>
-            <Text style={[s.emptyText, { color: theme.textSecondary }]}>{noWidow('Cuando guardes un lugar, podrás añadirlo aquí.')}</Text>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Explorar lugares" style={[s.explore, { borderColor: theme.border }]} onPress={() => router.replace('/explorar')}><Text style={[s.exploreText, { color: theme.text }]}>{noWidow('Explorar lugares')}</Text></TouchableOpacity>
-          </View>
+          <EmptyState icon="bookmark-outline" title="Esta lista está esperando" body="Cuando guardes un lugar, podrás añadirlo aquí." action="Explorar lugares" onAction={() => router.replace('/explorar')} minHeight={320} />
         )}
       </ScrollView>
+      {actions.element}
       <ActionSheet
         visible={actionsOpen}
         anchorRef={moreRef}
@@ -194,15 +202,12 @@ export default function CollectionDetail() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: 20 }, nav: { height: 52, marginHorizontal: -6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  navButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  root: { flex: 1, paddingHorizontal: Layout.screen },
+  nav: { height: Layout.nav, marginHorizontal: -2, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   title: { ...Type.screen, padding: 0 },
-  description: { fontSize: 15, lineHeight: 20, marginTop: 8, padding: 0, minHeight: 24 }, count: { fontSize: 13, marginTop: 12 },
-  actions: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 24 }, primaryAction: { minHeight: 50, paddingVertical: 12, paddingHorizontal: 16, flex: 1, borderRadius: 25, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  primaryText: { flexShrink: 1, fontSize: 15, fontWeight: '700' }, shareButton: { width: 50, height: 50, borderRadius: 16, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
-  section: { marginTop: 32, marginBottom: 9, fontSize: 11, fontWeight: '700', letterSpacing: 0.8 }, list: {},
-  row: { paddingVertical: 12, minHeight: 94, borderBottomWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 8 }, 
-  empty: { alignItems: 'center', paddingTop: 76, paddingHorizontal: 28 }, emptyIcon: { width: 68, height: 68, borderRadius: 20, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
-  emptyTitle: { ...Type.section, marginTop: 18 }, emptyText: { marginTop: 8, fontSize: 15, lineHeight: 21, textAlign: 'center' },
-  explore: { minHeight: 48, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', marginTop: 22 }, exploreText: { fontSize: 15, fontWeight: '700' },
+  description: { fontSize: 15, lineHeight: 20, marginTop: 8, padding: 0, minHeight: 24 },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 16 },
+  primaryAction: { flex: 1 },
+  shareButton: { width: Layout.button, height: Layout.button, borderRadius: Radius.control, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
 });

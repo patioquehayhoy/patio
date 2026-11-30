@@ -1,0 +1,134 @@
+import { forwardRef } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+
+import { isCartaName } from '@/lib/menu-carta';
+import type { PosterData } from '@/lib/poster-data';
+import { Type, Radius } from '@/lib/theme';
+import { sectionDisplayName } from '@/lib/section-names';
+import { noWidow } from '@/lib/typography';
+
+// El póster del menú: lo mismo en la vista previa del editor (antes de
+// publicar) y en la imagen para compartir. Siempre claro, como el pizarrón.
+export const LIGHT = { bg: '#F8F8F5', card: '#FFFFFF', ink: '#111214', inkSoft: '#4A4A47', mute: '#8A8A85', sep: 'rgba(17,18,20,0.06)', accent: '#F2612F' };
+
+export { posterFromMenu, type PosterData } from '@/lib/poster-data';
+
+export const PosterCard = forwardRef<View, PosterData & { fecha: string; businessName: string }>(function PosterCard(
+  { fecha, businessName, priceLabel, priceName, menuPrices, sections, carta },
+  ref,
+) {
+  return (
+    <View ref={ref} collapsable={false} style={s.poster}>
+      {/* Header editorial: identidad primero. El precio único es un dato
+          secundario y nunca compite con el nombre o los platillos. */}
+      <View style={s.posterHead}>
+        <Text style={s.posterDate} allowFontScaling={true}>{fecha}</Text>
+        <Text style={[s.posterName, businessName.length > 34 ? s.nameLong : businessName.length > 20 ? s.nameMedium : null]} allowFontScaling={true}>{noWidow(businessName)}</Text>
+        {!!priceLabel && (
+          <View style={s.posterPrice} accessible accessibilityLabel={`${priceName}, ${priceLabel}`}>
+            <Text style={s.posterPriceLabel} allowFontScaling={true}>{sectionDisplayName(priceName)}</Text>
+            <Text style={s.posterPriceValue} allowFontScaling={true}>{priceLabel}</Text>
+          </View>
+        )}
+      </View>
+
+      {/* Card de menú: las secciones hablan solas, sin label redundante. */}
+      <View style={s.menuCard}>
+        <View pointerEvents="none" style={s.contour} />
+        {/* Con varios precios del menú, la lista completa va primero; el
+            de arriba a la derecha es el principal. */}
+        {menuPrices.length > 1 && (
+          <View>
+            <Text style={s.menuSectionTitle}>Precios</Text>
+            {menuPrices.map((item, index) => (
+              <View key={`${index}-${item.label}`} style={s.menuRow}>
+                <Text style={[s.menuRowName, { flex: 1 }]} allowFontScaling={true}>{noWidow(item.label || 'Menú')}</Text>
+                <Text style={s.menuRowPrice} allowFontScaling={true}>{item.price}</Text>
+              </View>
+            ))}
+          </View>
+        )}
+        {sections.map((section, sectionIndex) => (
+          <View key={section.id} style={(sectionIndex > 0 || menuPrices.length > 1) && s.menuSection}>
+            <View style={s.menuSectionHead}>
+              <Text style={[s.menuSectionTitle, { flex: 1 }]}>{sectionDisplayName(section.nombre)}</Text>
+              {!!section.precio.trim() && <Text style={s.menuSectionTitle}>${section.precio.trim()}</Text>}
+            </View>
+            {section.platillos.map((dish) => (
+              <View key={dish.id} style={s.menuRow}>
+                <View style={{ flex: 1 }}>
+                  <Text style={[s.menuRowName, dish.agotado && s.unavailableName]} allowFontScaling={true}>{dish.nombre}</Text>
+                  {dish.descripcion ? <Text style={s.menuRowDescription}>{noWidow(dish.descripcion)}</Text> : null}
+                </View>
+                {dish.agotado ? <Text style={s.unavailableLabel}>{noWidow('Se acabó')}</Text> : dish.precio ? <Text style={s.menuRowPrice} allowFontScaling={true}>${dish.precio}</Text> : null}
+              </View>
+            ))}
+          </View>
+        ))}
+        {/* La carta, debajo de lo de hoy, como en el pizarrón: «CARTA
+            $110» en su encabezado; solo las excepciones llevan precio. */}
+        {carta.map((section, sectionIndex) => {
+          const first = sectionIndex === 0;
+          const merged = first && isCartaName(section.nombre);
+          const price = section.precio.trim() ? `$${section.precio.trim()}` : '';
+          return (
+            <View key={`carta-${section.id}`} style={[s.menuSection, first && s.cartaStart]}>
+              {first && (
+                <View style={s.menuSectionHead}>
+                  <Text style={[s.menuSectionTitle, { flex: 1 }]}>La carta</Text>
+                  {merged && !!price && <Text style={s.menuSectionTitle}>{price}</Text>}
+                </View>
+              )}
+              {!merged && (
+                <View style={s.menuSectionHead}>
+                  <Text style={[s.menuSectionTitle, { flex: 1 }]}>{sectionDisplayName(section.nombre)}</Text>
+                  {!!price && <Text style={s.menuSectionTitle}>{price}</Text>}
+                </View>
+              )}
+              {section.platillos.map((dish) => (
+                <View key={dish.id} style={s.menuRow}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={s.menuRowName} allowFontScaling={true}>{dish.nombre}</Text>
+                    {dish.descripcion ? <Text style={s.menuRowDescription}>{noWidow(dish.descripcion)}</Text> : null}
+                  </View>
+                  {dish.precio ? <Text style={s.menuRowPrice} allowFontScaling={true}>${dish.precio}</Text> : null}
+                </View>
+              ))}
+            </View>
+          );
+        })}
+      </View>
+
+      {/* Firma de marca: minimalista — una línea sutil en light, nada más. */}
+      <View style={s.posterFoot}>
+        <Text style={s.posterSign} allowFontScaling={true}>{noWidow('¿Qué hay hoy? Saaaaaaabes.')}</Text>
+      </View>
+    </View>
+  );
+});
+
+const s = StyleSheet.create({
+  poster: { width: 360, borderRadius: 26, borderCurve: 'continuous', backgroundColor: LIGHT.bg, overflow: 'hidden', shadowColor: '#000', shadowOffset: { width: 0, height: 24 }, shadowOpacity: 0.24, shadowRadius: 34, elevation: 12 },
+  posterHead: { paddingHorizontal: 28, paddingTop: 24, paddingBottom: 16 },
+  posterPrice: { marginTop: 8, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 16 },
+  menuSectionHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 4 },
+  posterPriceLabel: { flexShrink: 1, fontSize: 15, lineHeight: 20, color: LIGHT.inkSoft },
+  posterPriceValue: { ...Type.section, color: LIGHT.ink, fontVariant: ['tabular-nums'] },
+  posterDate: { ...Type.label, color: LIGHT.accent, marginBottom: 4 },
+  posterName: { ...Type.screen, color: LIGHT.ink },
+  nameMedium: { ...Type.title },
+  nameLong: { ...Type.title },
+  menuCard: { marginHorizontal: 16, padding: 12, borderRadius: 18, borderCurve: 'continuous', backgroundColor: LIGHT.card },
+  contour: { ...StyleSheet.absoluteFillObject, borderRadius: 18, borderCurve: 'continuous', borderWidth: 1, borderColor: 'rgba(0,0,0,0.12)' },
+  menuSection: { marginTop: 16 },
+  cartaStart: { marginTop: 16, paddingTop: 16, borderTopWidth: 1, borderTopColor: 'rgba(0,0,0,0.12)' },
+  menuSectionTitle: { ...Type.label, color: LIGHT.accent },
+  menuRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, paddingVertical: 4 },
+  menuRowName: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: LIGHT.ink },
+  menuRowDescription: { fontSize: 13, lineHeight: 18, color: LIGHT.inkSoft },
+  menuRowPrice: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: LIGHT.ink, fontVariant: ['tabular-nums'] },
+  unavailableName: { color: LIGHT.inkSoft, textDecorationLine: 'line-through' },
+  unavailableLabel: { fontSize: 13, lineHeight: 20, fontWeight: '500', color: LIGHT.inkSoft },
+  posterFoot: { paddingHorizontal: 28, paddingVertical: 16 },
+  posterSign: { textAlign: 'center', fontSize: 12, lineHeight: 16, fontWeight: '400', color: LIGHT.mute },
+});

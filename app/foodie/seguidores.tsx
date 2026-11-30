@@ -1,14 +1,21 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useEffect, useState, type ReactElement } from 'react';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Segmented } from '@/components/choice';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { AvatarCircle } from '@/components/avatar-circle';
+import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
 import { getPatioFollowers } from '@/lib/business-stats';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
-import { getFollowedPlaces, getFollowList, type FollowedPlace, type FollowListPerson } from '@/lib/profile-privacy';
-import { Type, useTheme } from '@/lib/theme';
+import { removePatioFollows } from '@/lib/community-notifications';
+import { removeFavoritePatios } from '@/lib/favorites';
+import { getFollowedPlaces, getFollowList, unfollowProfile, type FollowedPlace, type FollowListPerson } from '@/lib/profile-privacy';
+import { supabase } from '@/lib/supabase';
+import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Tab = 'seguidores' | 'siguiendo';
@@ -27,6 +34,12 @@ export default function FollowListScreen() {
   const [people, setPeople] = useState<FollowListPerson[] | null>(null);
   const [places, setPlaces] = useState<FollowedPlace[]>([]);
   const [failed, setFailed] = useState(false);
+  const [mine, setMine] = useState(false);
+  useEffect(() => {
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => { if (active) setMine(!!id && data.session?.user.id === id); }).catch(() => {});
+    return () => { active = false; };
+  }, [id]);
 
   useEffect(() => {
     let active = true;
@@ -43,68 +56,68 @@ export default function FollowListScreen() {
     return () => { active = false; };
   }, [id, patioId, tab]);
 
+  // Lo que tú sigues se quita deslizando, como en Patios; pide confirmar.
+  const unfollow = (key: string, name: string, kind: 'person' | 'place') => {
+    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir ${kind === 'person' ? 'a ' : ''}${name}.`), [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Dejar de seguir', style: 'destructive', onPress: () => {
+        const work = kind === 'person' ? unfollowProfile(key) : removeFavoritePatios([key]).then(() => removePatioFollows([key]));
+        work.then(() => {
+          if (kind === 'person') setPeople((current) => (current ?? []).filter((person) => person.userId !== key));
+          else setPlaces((current) => current.filter((place) => place.id !== key));
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+        }).catch(() => Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
+      } },
+    ]);
+  };
+  const unfollowable = (key: string, name: string, kind: 'person' | 'place', row: ReactElement) => (mine && tab === 'siguiendo' && !patioId ? (
+    <SwipeRow key={key} enabled background={[theme.surface]} actions={[{ label: 'Dejar\nde seguir', color: theme.danger, accessibilityLabel: `Dejar de seguir ${name}`, onPress: () => unfollow(key, name, kind) }]}>
+      {row}
+    </SwipeRow>
+  ) : row);
+
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={s.nav}>
-        <TouchableOpacity style={s.navButton} onPress={() => router.canGoBack() ? router.back() : router.replace('/explorar')} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={21} color={theme.text} />
+        <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => router.canGoBack() ? router.back() : router.replace('/explorar')} accessibilityRole="button" accessibilityLabel="Volver">
+          <Ionicons name="chevron-back" size={20} color={theme.text} />
         </TouchableOpacity>
-        {patioId ? <Text accessibilityRole="header" style={[s.navTitle, { color: theme.text }]}>Seguidores</Text> : <View style={[s.segmented, { borderColor: theme.border }]} accessibilityRole="tablist">
-          {(['seguidores', 'siguiendo'] as const).map((item) => (
-            <TouchableOpacity
-              key={item}
-              style={[s.segment, tab === item && { backgroundColor: theme.text }]}
-              onPress={() => setTab(item)}
-              accessibilityRole="tab"
-              accessibilityState={{ selected: tab === item }}
-              accessibilityLabel={item === 'seguidores' ? 'Seguidores' : 'Siguiendo'}>
-              <Text style={[s.segmentText, { color: tab === item ? theme.bg : theme.textSecondary }]}>{item === 'seguidores' ? 'Seguidores' : 'Siguiendo'}</Text>
-            </TouchableOpacity>
-          ))}
-        </View>}
+        {patioId ? <Text accessibilityRole="header" style={[s.navTitle, { color: theme.text }]}>Seguidores</Text> : <Segmented value={tab} onChange={setTab} minWidth={104} options={[{ key: 'seguidores', label: 'Seguidores' }, { key: 'siguiendo', label: 'Siguiendo' }]} />}
         <View style={s.navButton} />
       </View>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: insets.bottom + 32 }}>
+      <ScrollView onScrollBeginDrag={() => closeOpenSwipeRow()} onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
         {__DEV__ && patioId === DEMO_BUSINESS_ID && <Text style={[s.empty, { color: theme.textSecondary, marginTop: 0, marginBottom: 16 }]}>{noWidow('Seguidores de ejemplo')}</Text>}
         {people === null && !failed ? (
-          <ActivityIndicator style={{ marginTop: 40 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
+          <ActivityIndicator style={{ marginTop: 48 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
         ) : failed ? (
           <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('No pudimos cargar la lista. Revisa tu conexión.')}</Text>
         ) : !people?.length && !places.length ? (
           <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow(patioId ? 'Todavía nadie sigue este lugar.' : tab === 'seguidores' ? 'Todavía nadie sigue este perfil, o es privado.' : 'Este perfil todavía no sigue a nadie, o es privado.')}</Text>
         ) : (<>
-          {!!places.length && !!people?.length && <Text style={[s.section, { color: theme.textSecondary }]}>Personas</Text>}
-          {(people ?? []).map((person, index) => (
-            <TouchableOpacity
-              key={person.userId}
-              style={[s.row, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.border }]}
-              onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: person.userId, name: person.name } })}
-              accessibilityRole="button"
-              accessibilityLabel={`Ver perfil de ${person.name}`}>
-              <AvatarCircle name={person.name} avatarUrl={person.avatarUrl} backgroundColor={theme.surface2} textColor={theme.textSecondary} />
-              <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={[s.name, { color: theme.text }]}>{person.name}</Text>
-                {!!person.handle && <Text style={[s.handle, { color: theme.textSecondary }]}>@{person.handle}</Text>}
-              </View>
-              <Ionicons name="chevron-forward" size={16} color={theme.textMute} />
-            </TouchableOpacity>
-          ))}
-          {!!places.length && <Text style={[s.section, { color: theme.textSecondary }]}>Lugares</Text>}
-          {places.map((place, index) => (
-            <TouchableOpacity
-              key={place.id}
-              style={[s.row, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.border }]}
-              onPress={() => router.push({ pathname: '/patio/[id]', params: { id: place.id } })}
-              accessibilityRole="button"
-              accessibilityLabel={`Ver ${place.name}`}>
-              <View style={[s.placeIcon, { backgroundColor: theme.surface2 }]}>
-                <Ionicons name="storefront-outline" size={18} color={theme.textSecondary} />
-              </View>
-              <Text style={[s.name, { flex: 1, minWidth: 0, color: theme.text }]}>{noWidow(place.name)}</Text>
-              <Ionicons name="chevron-forward" size={16} color={theme.textMute} />
-            </TouchableOpacity>
-          ))}
+          {!!people?.length && (
+            <>
+              {places.length ? <GroupLabel first>Personas</GroupLabel> : <View style={s.unlabeled} />}
+              <Group>
+                {people.map((person) => unfollowable(person.userId, person.name, 'person', (
+                  <Row key={person.userId} lead={<AvatarCircle name={person.name} avatarUrl={person.avatarUrl} backgroundColor={theme.surface2} textColor={theme.textSecondary} />}
+                    title={person.name} strong sub={person.handle ? `@${person.handle}` : undefined} chevron accessibilityLabel={`Ver perfil de ${person.name}`}
+                    onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: person.userId, name: person.name } })} />
+                )))}
+              </Group>
+            </>
+          )}
+          {!!places.length && (
+            <>
+              <GroupLabel first={!people?.length}>Lugares</GroupLabel>
+              <Group>
+                {places.map((place) => unfollowable(place.id, place.name, 'place', (
+                  <Row key={place.id} lead={<IconTile icon="storefront-outline" />} title={place.name} strong chevron accessibilityLabel={`Ver ${place.name}`}
+                    onPress={() => router.push({ pathname: '/patio/[id]', params: { id: place.id } })} />
+                )))}
+              </Group>
+            </>
+          )}
         </>)}
       </ScrollView>
     </View>
@@ -113,16 +126,9 @@ export default function FollowListScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  nav: { minHeight: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  segmented: { flexDirection: 'row', borderRadius: 14, borderCurve: 'continuous', borderWidth: 1, overflow: 'hidden' },
-  segment: { minWidth: 104, minHeight: 34, paddingHorizontal: 12, alignItems: 'center', justifyContent: 'center' },
-  segmentText: { fontSize: 13, fontWeight: '700' },
-  row: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  name: { fontSize: 15, fontWeight: '700' },
-  handle: { marginTop: 2, fontSize: 13, fontWeight: '400' },
   navTitle: { flex: 1, textAlign: 'center', fontSize: 17, lineHeight: 22, fontWeight: '700' },
-  section: { ...Type.label, marginTop: 16, marginBottom: 4 },
-  placeIcon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  empty: { marginTop: 40, textAlign: 'center', fontSize: 14, lineHeight: 20 },
+  unlabeled: { height: 8 },
+  empty: { marginTop: 48, textAlign: 'center', fontSize: 15, lineHeight: 20 },
 });

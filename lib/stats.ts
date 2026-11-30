@@ -39,6 +39,14 @@ export async function registerPatioView(patioId: string): Promise<void> {
   });
 }
 
+/** Quita un lugar de «Lo que viste». */
+export async function removeViewedPatio(patioId: string): Promise<void> {
+  return withStorageLock(VIEWED_KEY, async () => {
+    const current = await getViewedIds();
+    await AsyncStorage.setItem(VIEWED_KEY, JSON.stringify(current.filter((id) => id !== patioId)));
+  });
+}
+
 export type FoodieStats = {
   viewed: number;
   saved: number;

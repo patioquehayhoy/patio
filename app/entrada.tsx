@@ -1,11 +1,11 @@
-import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/button';
 import { saveUserRole } from '@/lib/entry-flow';
-import { Fonts } from '@/lib/theme';
+import { Fonts, Layout } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Se calcula al cargar el módulo (cada cierre/apertura de la app vuelve a
@@ -71,14 +71,10 @@ export default function EntradaScreen() {
         </View>
       </View>
 
-      <View style={[s.content, { paddingBottom: insets.bottom + 18 }]}>
+      <View style={[s.content, { paddingBottom: insets.bottom + 16 }]}>
         {/* Acciones abajo */}
         <View style={s.actions}>
-          <TouchableOpacity style={s.ctaGlass} onPress={handleStart} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Entrar a Patio">
-            <BlurView intensity={16} tint="dark" style={s.ctaGlassInner}>
-              <Text style={s.ctaGlassText} allowFontScaling={true}>{noWidow('Entrar a Patio')}</Text>
-            </BlurView>
-          </TouchableOpacity>
+          <Button tone="glass" label="Entrar a Patio" onPress={handleStart} style={s.cta} />
 
           {__DEV__ && (
             <>
@@ -105,19 +101,16 @@ export default function EntradaScreen() {
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#0B0B0C' },
   bg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
-  content: { flex: 1, paddingHorizontal: 28, justifyContent: 'flex-end' },
+  content: { flex: 1, paddingHorizontal: Layout.brand, justifyContent: 'flex-end' },
   brandOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   logo: { width: 230, height: 86 },
-  pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 14 },
+  pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 16 },
   claim: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: '#F8F8F5' },
   tagline: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: 'rgba(248,248,245,0.7)' },
   actions: { alignItems: 'center', gap: 4 },
-  // Escala homologada: cápsula de 54, radio 27 (igual que el onboarding).
-  ctaGlass: { alignSelf: 'stretch', height: 54, borderRadius: 27, borderCurve: 'continuous', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.10)' },
-  ctaGlassInner: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.10)' },
-  ctaGlassText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF' },
-  devVersion: { marginTop: 6, fontSize: 10, fontWeight: '700', letterSpacing: 0.8, color: 'rgba(248,248,245,0.35)' },
+  cta: { alignSelf: 'stretch' },
+  devVersion: { marginTop: 6, fontSize: 11, lineHeight: 14, fontWeight: '700', color: 'rgba(248,248,245,0.35)' },
   devBar: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  devBtn: { paddingHorizontal: 14, height: 32, borderRadius: 100, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center' },
-  devBtnText: { fontSize: 12, fontWeight: '400', color: 'rgba(248,248,245,0.7)' },
+  devBtn: { paddingHorizontal: 16, height: 32, borderRadius: 100, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center' },
+  devBtnText: { fontSize: 12, lineHeight: 16, fontWeight: '400', color: 'rgba(248,248,245,0.7)' },
 });

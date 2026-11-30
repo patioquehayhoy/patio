@@ -10,6 +10,9 @@ import { ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable,
 import MapView, { Circle, Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { EmptyState } from '@/components/empty-state';
+import { CompactButton } from '@/components/compact-button';
+import { Contour, Group, GroupLabel, Row } from '@/components/group';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
@@ -33,14 +36,14 @@ import { businessStatsLabel, getBusinessStats, getDishLikeCounts, type BusinessS
 import { diasLabel, isToday } from '@/lib/puntos';
 import { atHour } from '@/lib/publish-timing';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
-import { floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
+import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { getPatioHighlights, getProStatus, setFeaturedDish, type PatioHighlights } from '@/lib/business-pro';
 import { axisHour, getPlaceBusyness, liveLabel, peakLabel, type Busyness } from '@/lib/busyness';
 import { formatHHMM12 } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
-import { Fonts, Radius, useTheme, type Theme, Type } from '@/lib/theme';
+import { Fonts, IconSize, Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { noWidow } from '@/lib/typography';
 import { menuPricesAccessibilityLabel } from '@/lib/menu-prices';
@@ -157,70 +160,66 @@ function heroPhotoFor(id: string) {
 
 function makeStyles(t: Theme) {
   return StyleSheet.create({
-    container: { flex: 1, backgroundColor: t.bg, borderTopLeftRadius: 30, borderTopRightRadius: 30, overflow: 'hidden' },
+    container: { flex: 1, backgroundColor: t.bg, borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden' },
     heroBackdrop: { position: 'absolute', left: 0, right: 0, top: 0, width: '100%' },
-    scrollContent: { paddingBottom: 120 },
+    scrollContent: { paddingBottom: Layout.floor },
     // ── Hero ──
     hero: { height: HERO_HEIGHT, backgroundColor: 'transparent', overflow: 'hidden' },
     heroImgMuted: { opacity: 0.55 },
     heroGradient: { ...StyleSheet.absoluteFillObject },
-    heroNav: { position: 'absolute', left: 20, right: 20, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
-    glassIcon: { width: 44, height: 44, borderRadius: 22, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', borderWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.85)', shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.2, shadowRadius: 16, elevation: 4 },
+    heroNav: { position: 'absolute', left: Layout.screen, right: Layout.screen, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
+    glassIcon: { width: 44, height: 44, borderRadius: 22, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', ...floatingEdge(t), shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.2, shadowRadius: 16, elevation: 4 },
     // ── Card traslapada ──
-    card: { marginTop: -28, backgroundColor: t.bg, borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, paddingHorizontal: 20, paddingTop: 24 },
-    schedule: { marginBottom: 16, borderRadius: 18, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: t.surface },
-    scheduleRow: { minHeight: 38, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    scheduleDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
-    scheduleDay: { fontSize: 13, fontWeight: '700', color: t.text },
-    scheduleHours: { fontSize: 13, color: t.textSecondary },
-    heroIdentity: { position: 'absolute', left: 20, right: 20, bottom: 44 },
+    card: { marginTop: -Radius.sheet, backgroundColor: t.bg, borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, borderCurve: 'continuous', paddingHorizontal: Layout.screen, paddingTop: 24 },
+    // 4 y el aire del renglón: 12 arriba y abajo, como a los lados.
+    schedule: { marginBottom: 16, paddingVertical: 4 },
+    scheduleRow: { minHeight: 36, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    scheduleDay: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text },
+    scheduleHours: { fontSize: 13, lineHeight: 18, color: t.textSecondary },
+    heroIdentity: { position: 'absolute', left: Layout.screen, right: Layout.screen, bottom: 44 },
     // A 4 del nombre: la cápsula nunca toca los rasgos descendentes del nombre.
     followersLink: { flexShrink: 1 },
     // Entre grupos 16 (identidad → seguidores y Seguir); dentro del grupo 2.
-    heroMeta: { height: 32, marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
+    heroMeta: { height: Layout.compact, marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
     title: { color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 8 },
     verifiedInline: { paddingLeft: 2 },
     heroBio: { marginTop: 2 },
-    heroFacts: { marginTop: 8, fontSize: 14, lineHeight: 19, fontWeight: '400', color: 'rgba(255,255,255,0.86)', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
+    heroFacts: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
     heroFactsUnderName: { marginTop: 4 },
     addressRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 },
-    placesList: { marginTop: 16 },
-    placesLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, color: t.textSecondary, marginBottom: 4 },
-    placeRow: { minHeight: 48, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 10 },
-    placeRowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.sep },
-    placeName: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
-    placeToday: { fontSize: 13, fontWeight: '700', color: t.accent },
-    address: { flex: 1, fontSize: 13, lineHeight: 17, fontWeight: '400', color: t.textSecondary },
+    placeToday: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.accent },
+    address: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     contactIcons: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    contactIcon: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border },
+    contactIcon: { width: 32, height: 32, borderRadius: Radius.section, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.fill },
     // Sin descripción, el nombre ya trae su propio aire abajo (los rasgos
     // descendentes de Monument): 4 se ve igual de separado que 16 tras texto.
     heroMetaUnderName: { marginTop: 4 },
     heroBioText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
-    followersText: { fontSize: 14, lineHeight: 19, fontWeight: '400', color: 'rgba(255,255,255,0.86)' },
+    followersText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)' },
     followersValue: { fontWeight: '700', color: '#FFFFFF' },
     followToast: { position: 'absolute', left: 16, right: 16, borderRadius: 28, borderCurve: 'continuous' },
-    followToastInner: { minHeight: 56, paddingLeft: 16, paddingRight: 4, borderRadius: 28, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 8 },
-    followToastText: { flex: 1, minWidth: 0, fontSize: 14, lineHeight: 19, fontWeight: '400', color: t.text },
+    followToastInner: { minHeight: 56, paddingLeft: 16, paddingRight: 4, borderRadius: 28, borderCurve: 'continuous', ...floatingEdge(t), overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 8 },
+    followToastText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
     followToastAction: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
-    followToastActionText: { fontSize: 14, fontWeight: '700', color: t.accent },
+    followToastActionText: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.accent },
     followToastClose: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     // Ancho fijo en sus dos estados, como el botón de Instagram: al seguir no
     // cambia de tamaño ni mueve el nombre.
-    followPill: { width: 112, height: 32, borderRadius: 16, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
-    followPillGlass: { borderWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.85)' },
-    followPillText: { fontSize: 15, fontWeight: '700' },
-    notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 24, padding: 12, borderRadius: 14, borderCurve: 'continuous', backgroundColor: t.accentSoft },
+    followPill: { width: 112, height: Layout.compact, borderRadius: Radius.compact, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+    followPillGlass: floatingEdge(t),
+    followPillText: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
+    // En color no hace falta contorno.
+    notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 24, backgroundColor: t.accentSoft },
     noticeText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
     featuredLabel: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
-    featuredLabelText: { fontSize: 11, lineHeight: 14, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', color: t.accent },
+    featuredLabelText: { ...Type.label, color: t.accent },
     payments: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     paymentIconBox: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
     // ── Menú agrupado ──
-    mananaCard: { padding: 16, borderRadius: 18, borderCurve: 'continuous', backgroundColor: t.accentSoft, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(242,97,47,0.2)', marginBottom: 24 },
+    mananaCard: { backgroundColor: t.accentSoft, marginBottom: 24 },
     mananaHead: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 8 },
-    mananaEyebrow: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', color: t.accent },
-    mananaBody: { fontSize: 14, fontWeight: '400', lineHeight: 20, color: t.text },
+    mananaEyebrow: { ...Type.label, color: t.accent },
+    mananaBody: { fontSize: 15, fontWeight: '400', lineHeight: 20, color: t.text },
     // Jerarquía del menú (2026-11-08): la sección manda (marca, 21), el
     // platillo después (16 Semibold) y la descripción al final (13, gris).
     // Entre secciones, el doble que entre platillos (24 contra 12).
@@ -238,13 +237,13 @@ function makeStyles(t: Theme) {
     dishBlock: { marginBottom: 12 },
     dishRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 },
     groupItemName: { flex: 1, fontSize: 16, fontWeight: '700', color: t.text, lineHeight: 21 },
-    dishPhotoMark: { fontSize: 14 },
+    dishPhotoMark: { fontSize: 15, lineHeight: 20 },
     groupItemDescription: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
-    groupItemPrice: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: t.text },
+    groupItemPrice: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
     soldOutName: { color: t.textSecondary, textDecorationLine: 'line-through' },
     soldOutPrice: { fontWeight: '500', color: t.textSecondary },
-    dishLikeCount: { minWidth: 21, height: 21, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3 },
-    dishLikeCountText: { fontSize: 12, fontWeight: '500', color: t.textSecondary, fontVariant: ['tabular-nums'] },
+    dishLikeCount: { minWidth: 21, height: 21, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+    dishLikeCountText: { fontSize: 12, lineHeight: 16, fontWeight: '500', color: t.textSecondary, fontVariant: ['tabular-nums'] },
     dishHeartBox: { width: 21, height: 21, alignItems: 'center', justifyContent: 'center' },
     reviewSection: { paddingTop: 32, marginBottom: 24 },
     reviewsSummary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
@@ -252,54 +251,52 @@ function makeStyles(t: Theme) {
     ratingOverview: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16, paddingVertical: 4 },
     ratingScore: { width: 84, minHeight: 88, alignItems: 'center', justifyContent: 'center' },
     ratingAverage: { ...Type.number, color: t.text },
-    ratingStars: { flexDirection: 'row', gap: 1, marginTop: 3 },
-    ratingAll: { marginTop: 5, fontSize: 12, fontWeight: '700', color: t.textSecondary },
+    ratingStars: { flexDirection: 'row', gap: 1, marginTop: 4 },
+    ratingAll: { marginTop: 4, fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.textSecondary },
     ratingBars: { flex: 1, gap: 4 },
     ratingBarRow: { minHeight: 17, flexDirection: 'row', alignItems: 'center', gap: 4, opacity: 0.62 },
     ratingBarRowActive: { opacity: 1 },
-    ratingBarLabel: { width: 10, fontSize: 11, fontWeight: '700', color: t.textSecondary, textAlign: 'right' },
+    ratingBarLabel: { width: 10, fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary, textAlign: 'right' },
     ratingTrack: { flex: 1, height: 4, borderRadius: 2, overflow: 'hidden', backgroundColor: t.border },
     ratingFill: { height: 4, borderRadius: 2, backgroundColor: t.accent },
-    ratingCount: { width: 15, fontSize: 11, color: t.textMute, textAlign: 'right' },
-    reviewCard: { paddingHorizontal: 16, paddingTop: 11, paddingBottom: 4, borderRadius: 18, borderCurve: 'continuous', backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border },
-    reviewCardGap: { marginTop: 10 },
-    moreReviews: { marginTop: 10, minHeight: 44, borderRadius: 22, borderCurve: 'continuous', borderWidth: 1.5, borderColor: t.border, alignItems: 'center', justifyContent: 'center' },
-    moreReviewsText: { fontSize: 14, fontWeight: '700', color: t.text },
+    ratingCount: { width: 15, fontSize: 11, lineHeight: 14, color: t.textMute, textAlign: 'right' },
+    reviewCard: { paddingBottom: 4 },
+    reviewCardGap: { marginTop: 8 },
+    moreReviews: { marginTop: 8, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+    moreReviewsText: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: t.accent },
     reviewAuthorRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginBottom: 8 },
-    reviewAuthor: { flex: 1, fontSize: 14, fontWeight: '700', color: t.text },
-    reviewDate: { fontSize: 12, color: t.textMute },
-    reviewStars: { flexDirection: 'row', gap: 4, marginBottom: 10 },
-    reviewReasons: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 10 },
-    reviewReason: { paddingHorizontal: 9, paddingVertical: 5, borderRadius: 100, backgroundColor: t.accentSoft },
-    reviewReasonText: { fontSize: 11, fontWeight: '700', color: t.textSecondary },
-    reviewNote: { fontSize: 14, lineHeight: 20, color: t.text },
-    businessReply: { marginTop: 14, paddingTop: 12, paddingLeft: 12, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, borderLeftWidth: 2, borderLeftColor: t.accent },
-    reviewActions: { height: 36, marginTop: 9, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    reviewAuthor: { flex: 1, fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
+    reviewDate: { fontSize: 12, lineHeight: 16, color: t.textMute },
+    reviewStars: { flexDirection: 'row', gap: 4, marginBottom: 8 },
+    reviewReasons: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginBottom: 8 },
+    reviewReason: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: Radius.tag, borderCurve: 'continuous', backgroundColor: t.accentSoft },
+    reviewReasonText: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary },
+    reviewNote: { fontSize: 15, lineHeight: 20, color: t.text },
+    businessReply: { marginTop: 12, paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: t.accent },
+    reviewActions: { height: 36, marginTop: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     reviewAction: { minWidth: 44, height: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
-    reviewActionText: { fontSize: 13, fontWeight: '700', color: t.textSecondary },
-    reviewThread: { marginTop: 6, gap: 4, paddingLeft: 10, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border },
+    reviewActionText: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.textSecondary },
+    reviewThread: { marginTop: 8, gap: 4, paddingLeft: 8, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border },
     reviewThreadItem: { alignItems: 'flex-start' },
-    reviewThreadChildren: { marginLeft: 18, paddingLeft: 9, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border, gap: 4 },
-    reviewThreadBubble: { maxWidth: '94%', paddingHorizontal: 11, paddingVertical: 8, borderRadius: 15, borderCurve: 'continuous', backgroundColor: t.bg },
+    reviewThreadChildren: { marginLeft: 16, paddingLeft: 8, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border, gap: 4 },
+    reviewThreadBubble: { maxWidth: '94%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.bg },
     reviewThreadHead: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 4 },
     reviewThreadAuthor: { flex: 1, minWidth: 0, fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.text },
     reviewThreadAuthorLink: { flexShrink: 1, minWidth: 0 },
     reviewThreadSeal: { width: 16, height: 16, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
     reviewThreadText: { marginTop: 2, fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    reviewThreadActions: { height: 29, paddingLeft: 7, flexDirection: 'row', alignItems: 'center', gap: 4 },
-    reviewThreadTime: { paddingHorizontal: 4, fontSize: 11, color: t.textMute },
-    reviewThreadTextAction: { height: 28, paddingHorizontal: 5, justifyContent: 'center' },
-    reviewThreadTextActionLabel: { fontSize: 11, fontWeight: '700', color: t.textSecondary },
-    reviewReplyRow: { marginTop: 8, paddingTop: 9, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, flexDirection: 'row', alignItems: 'center', gap: 8 },
-    reviewInlineReplyRow: { marginLeft: 18, marginTop: 3, paddingTop: 7 },
-    reviewReplyInput: { flex: 1, minHeight: 38, borderRadius: 12, borderCurve: 'continuous', paddingHorizontal: 11, color: t.text, backgroundColor: t.bg },
-    reviewReplySend: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', backgroundColor: t.accent },
-    reviewPrompt: { minHeight: 44, borderRadius: 22, borderCurve: 'continuous', paddingHorizontal: 13, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, backgroundColor: t.surface },
-    reviewPromptText: { fontSize: 13, fontWeight: '700', color: t.text },
+    reviewThreadActions: { height: 28, paddingLeft: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
+    reviewThreadTime: { paddingHorizontal: 4, fontSize: 11, lineHeight: 14, color: t.textMute },
+    reviewThreadTextAction: { height: 28, paddingHorizontal: 4, justifyContent: 'center' },
+    reviewThreadTextActionLabel: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary },
+    reviewReplyRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },
+    reviewInlineReplyRow: { marginLeft: 16, marginTop: 8 },
+    reviewReplyInput: { flex: 1, minHeight: 36, borderRadius: Radius.compact, borderCurve: 'continuous', paddingHorizontal: 12, color: t.text, backgroundColor: t.fill },
+    reviewReplySend: { width: Layout.compact, height: Layout.compact, borderRadius: Radius.compact, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.accent },
     // ── Detalles + mapa ──
     section: { paddingTop: 8 },
     earnedBadges: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
-    earnedBadge: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border },
+    earnedBadge: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: t.surface, borderWidth: 1, borderColor: t.line },
     earnedBadgeActive: { backgroundColor: t.accentSoft, borderColor: t.accent },
     facts: { marginBottom: 8 },
     // Alto mínimo, nunca fijo: con letra grande o un dato largo la franja
@@ -313,10 +310,10 @@ function makeStyles(t: Theme) {
     factColumnRight: { justifyContent: 'flex-end' },
     historyMetaText: { fontSize: 12, lineHeight: 16, color: t.textMute, flexShrink: 1 },
     factRight: { textAlign: 'right' },
-    badgeInline: { minHeight: 48, alignItems: 'flex-start', justifyContent: 'flex-start', paddingHorizontal: 0, paddingVertical: 7 },
+    badgeInline: { minHeight: 48, alignItems: 'flex-start', justifyContent: 'flex-start', paddingHorizontal: 0, paddingVertical: 8 },
     badgeOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 1 },
     badgeMeasure: { position: 'absolute', top: 0, left: 0, right: 0, opacity: 0 },
-    badgeInlineTitle: { fontSize: 13, fontWeight: '700', color: t.text, textAlign: 'left' },
+    badgeInlineTitle: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text, textAlign: 'left' },
     badgeInlineText: { marginTop: 1, fontSize: 12, lineHeight: 16, color: t.textSecondary, textAlign: 'left' },
     // «Qué tan lleno»: tarjeta como el horario; barras del color de las
     // líneas y la hora actual en naranja, como las calificaciones.
@@ -328,20 +325,19 @@ function makeStyles(t: Theme) {
     returnPillShadow: { borderRadius: 100 },
     returnPill: {
       minHeight: 40, paddingHorizontal: 16, borderRadius: 100, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 6,
-      borderWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.18)',
+      ...floatingEdge(t),
     },
-    returnPillText: { fontSize: 15, fontWeight: '600', color: t.text },
-    busyCard: { borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, padding: 16 },
+    returnPillText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: t.text },
     busyLive: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     busyDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: t.accent },
     busyLead: { flexShrink: 1, fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
-    busyNote: { marginTop: 2, fontSize: 13, lineHeight: 17, fontWeight: '400', color: t.textSecondary },
+    busyNote: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     busyBars: { height: 72, marginTop: 16, flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
     busyBar: { flex: 1, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderBottomLeftRadius: 1, borderBottomRightRadius: 1, backgroundColor: t.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(17,18,20,0.09)' },
     busyBarNow: { backgroundColor: t.accent },
     busyAxis: { flexDirection: 'row', gap: 4, marginTop: 6 },
     busyAxisText: { flex: 1, fontSize: 11, lineHeight: 14, fontWeight: '400', color: t.textMute },
-    mapPanel: { height: 92, borderRadius: 18, borderCurve: 'continuous', backgroundColor: t.isDark ? '#191A1B' : '#D8D6D0', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border },
+    mapPanel: { height: 92, borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: t.isDark ? '#191A1B' : '#D8D6D0', overflow: 'hidden' },
     mapView: { ...StyleSheet.absoluteFillObject },
     mapMarker: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#111214', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.82)', alignItems: 'center', justifyContent: 'center', shadowColor: '#FFFFFF', shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.24, shadowRadius: 6, elevation: 4 },
   });
@@ -891,7 +887,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
       // como la barra de una app de comida; antes solo se desvanecía.
       Animated.timing(barOpacity, {
         toValue: visible ? 1 : 0,
-        duration: visible ? 280 : 180,
+        duration: 200,
         easing: visible ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic),
         useNativeDriver: true,
       }).start(() => {
@@ -1193,7 +1189,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
     router.push(target === 'edit' ? { pathname: '/menu-editar', params: { reuse: '1' } } : '/preview');
   };
 
-  const GlassIcon = ({ name, size = 17, onPress, color, label, selected }: { name: keyof typeof Ionicons.glyphMap; size?: number; onPress: () => void; color?: string; label: string; selected?: boolean }) => (
+  const GlassIcon = ({ name, onPress, color, label, selected }: { name: keyof typeof Ionicons.glyphMap; onPress: () => void; color?: string; label: string; selected?: boolean }) => (
     <TouchableOpacity
       style={s.glassIcon}
       onPress={onPress}
@@ -1203,7 +1199,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
       accessibilityState={selected !== undefined ? { selected } : undefined}>
       <BlurView intensity={theme.isDark ? 24 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
       <View style={[StyleSheet.absoluteFillObject, { backgroundColor: theme.glass }]} />
-      <Ionicons name={name} size={size} color={color ?? theme.text} />
+      <Ionicons name={name} size={IconSize.control} color={color ?? theme.text} />
     </TouchableOpacity>
   );
 
@@ -1212,11 +1208,11 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
       <View style={[s.container, { paddingTop: insets.top + 8 }]}>
         <Stack.Screen options={{ headerShown: false }} />
         {!own && (
-          <View style={{ paddingHorizontal: 20 }}>
-            <GlassIcon name="chevron-back" size={21} onPress={handleBack} label="Volver" />
+          <View style={{ paddingHorizontal: Layout.screen }}>
+            <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />
           </View>
         )}
-        <AgentSpinner color={theme.text} size={22} style={{ alignSelf: 'center', marginTop: 80 }} />
+        <AgentSpinner color={theme.text} size={22} style={{ alignSelf: 'center', marginTop: 48 }} />
         {own && <BottomTabBar variant="fondero" />}
       </View>
     );
@@ -1226,10 +1222,10 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
     return (
       <View style={[s.container, { paddingTop: insets.top + 8 }]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <View style={{ paddingHorizontal: 20 }}>
-          {!own && <GlassIcon name="chevron-back" size={21} onPress={handleBack} label="Volver" />}
-          <Text style={[s.title, { marginTop: 24 }]}>{noWidow(own ? 'Tu Patio aparecerá aquí' : 'No encontrado')}</Text>
+        <View style={{ paddingHorizontal: Layout.screen }}>
+          {!own && <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />}
         </View>
+        <EmptyState icon="storefront-outline" title={own ? 'Tu Patio aparecerá aquí' : 'Este lugar no está disponible'} />
         {own && <BottomTabBar variant="fondero" />}
       </View>
     );
@@ -1348,7 +1344,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
             locations={[0, 0.62, 1]}
             style={s.heroGradient}
           />
-          {/* Identidad sobre la foto, en la misma retícula de 20 que volver y
+          {/* Identidad sobre la foto, en la misma retícula de 16 que volver y
               compartir: el nombre a todo lo ancho (baja de tamaño si es largo)
               con el sello pegado a la última palabra y, debajo, una línea con
               «N seguidores» a la izquierda y «Seguir» a la derecha, como el
@@ -1437,11 +1433,11 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
             </View>
           </View>
           <View style={[s.heroNav, { top: insets.top + 8 }]}>
-            {own ? <View /> : <GlassIcon name="chevron-back" size={21} onPress={handleBack} label="Volver" />}
+            {own ? <View /> : <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />}
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {!own && patioId && <ContentSafetyMenu targetType="patio" targetId={patioId} />}
               <View ref={shareAnchor} collapsable={false}>
-                <GlassIcon name="share-outline" size={17} onPress={own && patio.hasTodayMenu ? () => setOwnShareMenu(true) : handleShare} label="Compartir" />
+                <GlassIcon name="share-outline" onPress={own && patio.hasTodayMenu ? () => setOwnShareMenu(true) : handleShare} label="Compartir" />
               </View>
             </View>
           </View>
@@ -1450,19 +1446,19 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
         {/* Card traslapada */}
         <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; }}>
           {!!highlights.notice && (
-            <View style={s.notice} accessible accessibilityLabel={`Aviso de ${patio.name}: ${highlights.notice.body}`}>
-              <Ionicons name={highlights.notice.kind === 'operation' ? 'time-outline' : highlights.notice.kind === 'fresh' ? 'flame-outline' : 'megaphone-outline'} size={18} color={theme.accent} />
+            <Group padded outline={null} style={s.notice} accessible accessibilityLabel={`Aviso de ${patio.name}: ${highlights.notice.body}`}>
+              <Ionicons name={highlights.notice.kind === 'operation' ? 'time-outline' : highlights.notice.kind === 'fresh' ? 'flame-outline' : 'megaphone-outline'} size={20} color={theme.accent} />
               <Text style={s.noticeText} allowFontScaling={true}>{noWidow(highlights.notice.body)}</Text>
-            </View>
+            </Group>
           )}
           {soldOut && (
-            <View style={s.mananaCard}>
+            <Group padded outline={null} style={s.mananaCard}>
               <View style={s.mananaHead}>
                 <Ionicons name="time-outline" size={12} color={theme.accent} />
                 <Text style={s.mananaEyebrow} allowFontScaling={true}>Se acabó por hoy</Text>
               </View>
               <Text style={s.mananaBody} allowFontScaling={true}>{noWidow(`${proxTexto ?? `Mañana abre a las ${patio.open.split(/[-–]/)[0]}`}. ${isSaved ? 'Te avisamos cuando publique.' : 'Síguelo y te avisamos cuando publique.'}`)}</Text>
-            </View>
+            </Group>
           )}
           {/* Menú del día — agrupado por sección. Si ya se acabó, solo se
               atenúa: el aviso de arriba ya lo dice, sin caja ni etiqueta extra. */}
@@ -1533,14 +1529,13 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                         disabled={!photos.length}
                         onPressIn={() => prefetchPhotos(photos.slice(0, 2).map((photo) => photo.url))}
                         onPress={() => toggleDish(dishKey)}
-                        delayLongPress={280}
                         onLongPress={(event) => openDishPeek(item, false, event.nativeEvent.pageY)}
                         onPressOut={() => peekStore.set((current) => (current && !current.sticky ? null : current))}
                         accessible={false}>
                         <View style={{ flex: 1 }}>
                           {featured && (
                             <View style={s.featuredLabel}>
-                              <Ionicons name="star" size={11} color={theme.accent} />
+                              <Ionicons name="star" size={12} color={theme.accent} />
                               <Text style={s.featuredLabelText} allowFontScaling={true}>Recomendado</Text>
                             </View>
                           )}
@@ -1584,7 +1579,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                             accessibilityLabel={featured ? `Quitar ${item.name} como recomendado` : `Recomendar ${item.name}`}
                             accessibilityState={{ selected: featured }}
                             style={s.dishLikeCount}>
-                            <Ionicons name={featured ? 'star' : 'star-outline'} size={17} color={featured ? theme.accent : theme.textMute} />
+                            <Ionicons name={featured ? 'star' : 'star-outline'} size={16} color={featured ? theme.accent : theme.textMute} />
                           </TouchableOpacity>
                         )}
                         {own ? (
@@ -1592,7 +1587,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                             <View style={s.dishLikeCount} accessible accessibilityLabel={`${dishLikes} me gusta`}>
                               {/* El número a la izquierda: el corazón queda en la columna de todos. */}
                               <Text style={s.dishLikeCountText}>{dishLikes}</Text>
-                              <View style={s.dishHeartBox}><Ionicons name="heart" size={13} color={theme.accent} /></View>
+                              <View style={s.dishHeartBox}><Ionicons name="heart" size={14} color={theme.accent} /></View>
                             </View>
                           )
                         ) : (
@@ -1605,7 +1600,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                             accessibilityState={{ selected: dishLiked }}
                             style={s.dishLikeCount}>
                             {dishLikes > 0 && <Text style={s.dishLikeCountText}>{dishLikes}</Text>}
-                            <Ionicons name={dishLiked ? 'heart' : 'heart-outline'} size={17} color={dishLiked ? theme.accent : theme.textMute} />
+                            <Ionicons name={dishLiked ? 'heart' : 'heart-outline'} size={16} color={dishLiked ? theme.accent : theme.textMute} />
                           </TouchableOpacity>
                         )}
                       </Pressable>
@@ -1614,7 +1609,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                         <DishGallery
                           dishName={item.name}
                           photos={photos}
-                          initialWidth={windowWidth - 40}
+                          initialWidth={windowWidth - Layout.screen * 2}
                           authorFor={(photo) => (photo.by
                             ? {
                               name: shownName(photo.by, photo.mine) ?? photo.by,
@@ -1642,14 +1637,14 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
             {!!earnedBadges.length && (
               <View style={s.earnedBadges} accessibilityRole="toolbar" accessibilityLabel="Reconocimientos del Patio">
                 {earnedBadges.map((badge) => (
-                  <TouchableOpacity
+                  <TouchableOpacity activeOpacity={0.7}
                     key={badge.id}
                     style={[s.earnedBadge, activeBadgeId === badge.id && s.earnedBadgeActive]}
                     onPress={() => setActiveBadgeId((current) => current === badge.id ? null : badge.id)}
                     accessibilityRole="button"
                     accessibilityLabel={badge.title}
                     accessibilityState={{ expanded: activeBadgeId === badge.id }}>
-                    <Ionicons name={badge.icon} size={19} color={activeBadgeId === badge.id ? theme.accent : theme.textSecondary} />
+                    <Ionicons name={badge.icon} size={20} color={activeBadgeId === badge.id ? theme.accent : theme.textSecondary} />
                   </TouchableOpacity>
                 ))}
               </View>
@@ -1678,7 +1673,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                   ))}
                 </View>
                 {activeBadge && (
-                  <TouchableOpacity style={[s.badgeInline, s.badgeOverlay]} onPress={() => setActiveBadgeId(null)} accessibilityRole="button" accessible accessibilityLabel={`${activeBadge.title}. ${activeBadge.detail}. Toca para cerrar`}>
+                  <TouchableOpacity activeOpacity={0.7} style={[s.badgeInline, s.badgeOverlay]} onPress={() => setActiveBadgeId(null)} accessibilityRole="button" accessible accessibilityLabel={`${activeBadge.title}. ${activeBadge.detail}. Toca para cerrar`}>
                     <Text style={s.badgeInlineTitle}>{activeBadge.title}</Text>
                     <Text style={s.badgeInlineText}>{noWidow(activeBadge.detail)}</Text>
                   </TouchableOpacity>
@@ -1692,7 +1687,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                     dato, su hueco se queda y los demás no se recorren. */}
                 {businessOpeningLabel ? (
                   <View style={s.factColumn} accessible accessibilityLabel={businessOpeningLabel}>
-                    <Ionicons name="calendar-outline" size={13} color={theme.textMute} />
+                    <Ionicons name="calendar-outline" size={14} color={theme.textMute} />
                     <Text style={s.historyMetaText}>{noWidow(businessOpeningLabel)}</Text>
                   </View>
                 ) : <View style={s.factColumn} />}
@@ -1701,28 +1696,28 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                   <View style={s.payments}>
                     {PAYMENT_ORDER.filter((payment) => patio.payments.includes(payment)).map((payment) => (
                       <View key={payment} style={s.paymentIconBox}>
-                        <PaymentIcon method={payment} size={18} color={theme.textMute} />
+                        <PaymentIcon method={payment} size={20} color={theme.textMute} />
                       </View>
                     ))}
                   </View>
                   </View>
                 )}
-                <TouchableOpacity accessibilityRole="button" accessibilityLabel={patio.weeklyHours?.length ? 'Ver horario semanal' : 'Horario no disponible'} accessibilityState={{ expanded: showSchedule, disabled: !patio.weeklyHours?.length }} disabled={!patio.weeklyHours?.length} style={[s.factColumn, s.factColumnRight]} onPress={() => setShowSchedule((value) => !value)}>
+                <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={patio.weeklyHours?.length ? 'Ver horario semanal' : 'Horario no disponible'} accessibilityState={{ expanded: showSchedule, disabled: !patio.weeklyHours?.length }} disabled={!patio.weeklyHours?.length} style={[s.factColumn, s.factColumnRight]} onPress={() => setShowSchedule((value) => !value)}>
                   <Ionicons name="time-outline" size={14} color={theme.textMute} />
                   <Text style={[s.historyMetaText, s.factRight]}>{rangoHoy}</Text>
-                  {!!patio.weeklyHours?.length && <Ionicons name={showSchedule ? 'chevron-up' : 'chevron-down'} size={11} color={theme.textMute} />}
+                  {!!patio.weeklyHours?.length && <Ionicons name={showSchedule ? 'chevron-up' : 'chevron-down'} size={12} color={theme.textMute} />}
                   </TouchableOpacity>
                 </View>
               </View>
               {showSchedule && !!patio.weeklyHours?.length && (
-                <View style={s.schedule}>
-                  {patio.weeklyHours.map((day, index) => (
-                    <View key={day.dia} style={[s.scheduleRow, index > 0 && s.scheduleDivider]}>
+                <Group style={s.schedule}>
+                  {patio.weeklyHours.map((day) => (
+                    <View key={day.dia} style={s.scheduleRow}>
                       <Text style={s.scheduleDay}>{DAYS[day.dia]}</Text>
                       <Text style={s.scheduleHours}>{day.cerrado ? 'Cerrado' : !day.abre || !day.cierra ? 'Sin horario' : `${formatHHMM12(day.abre)}–${formatHHMM12(day.cierra)}`}</Text>
                     </View>
                   ))}
-                </View>
+                </Group>
               )}
             </View>
             {!!busyness && (() => {
@@ -1733,7 +1728,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                   {/* Sin título (8 nov): la primera línea ya dice de qué se
                       trata y los detalles no llevan encabezados; un título
                       del tamaño de las secciones del menú competía con él. */}
-                  <View style={s.busyCard} accessible accessibilityLabel={[live, peak].filter(Boolean).join('. ') || 'Qué tan lleno suele estar'}>
+                  <Group padded accessible accessibilityLabel={[live, peak].filter(Boolean).join('. ') || 'Qué tan lleno suele estar'}>
                     {!!live && (
                       <View style={s.busyLive}>
                         <View style={s.busyDot} />
@@ -1752,7 +1747,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                         <Text key={item.hour} style={s.busyAxisText} allowFontScaling={false}>{index % 2 === 0 ? axisHour(item.hour) : ''}</Text>
                       ))}
                     </View>
-                  </View>
+                  </Group>
                 </View>
               );
             })()}
@@ -1776,6 +1771,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                   zoomEnabled={false}>
                   <Circle center={{ latitude: patio.latitude, longitude: patio.longitude }} radius={600} fillColor={theme.isDark ? 'rgba(255,106,61,0.18)' : 'rgba(242,97,47,0.16)'} strokeColor={theme.accent} strokeWidth={1} />
                 </MapView>
+                <Contour />
               </View>
             )}
             {patio.latitude > 0 && modalidad !== 'domicilio' && (
@@ -1784,7 +1780,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                 accessibilityRole="button"
                 style={s.mapPanel}
                 onPress={() => handleComoLlegar()}
-                activeOpacity={0.85}>
+                activeOpacity={0.7}>
                 <MapView
                   customMapStyle={theme.isDark ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
                   initialRegion={{ latitude: patio.latitude, longitude: patio.longitude, latitudeDelta: 0.006, longitudeDelta: 0.006 }}
@@ -1808,6 +1804,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                     </View>
                   </Marker>
                 </MapView>
+                <Contour />
               </TouchableOpacity>
             )}
             {/* Dirección completa bajo el mapa (nunca se corta) y, a su derecha,
@@ -1826,10 +1823,10 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                         style={s.contactIcon}
                         onPress={handleWhatsapp}
                         hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-                        activeOpacity={0.6}
+                        activeOpacity={0.7}
                         accessibilityRole="button"
                         accessibilityLabel={`Escribir por WhatsApp a ${patio.name}`}>
-                        <Ionicons name="logo-whatsapp" size={17} color={theme.textSecondary} />
+                        <Ionicons name="logo-whatsapp" size={16} color={theme.textSecondary} />
                       </TouchableOpacity>
                     )}
                   </View>
@@ -1839,28 +1836,28 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
             {/* Sus otros lugares: otras sucursales, o dónde está cada día.
                 Tocar uno abre las indicaciones a ese lugar. */}
             {modalidad !== 'domicilio' && puntos.length > 0 && (
-              <View style={s.placesList}>
-                <Text style={s.placesLabel} allowFontScaling={true}>{modalidad === 'itinerante' ? 'DÓNDE ESTÁ CADA DÍA' : 'OTRAS SUCURSALES'}</Text>
-                {puntos.map((punto, index) => {
+              <View>
+                <GroupLabel>{modalidad === 'itinerante' ? 'Dónde está cada día' : 'Otras sucursales'}</GroupLabel>
+                <Group>
+                {puntos.map((punto) => {
                   const today = modalidad === 'itinerante' && isToday(punto, weekday);
                   const detail = [modalidad === 'itinerante' ? diasLabel(punto.dias) : null, punto.direccion?.trim()].filter(Boolean).join(' · ');
                   return (
-                    <TouchableOpacity
+                    <Row
                       key={punto.id}
-                      style={[s.placeRow, index > 0 && s.placeRowDivider]}
+                      title={punto.nombre}
+                      strong
+                      sub={detail || undefined}
+                      right={<>
+                        {today && <Text style={s.placeToday} allowFontScaling={true}>Hoy</Text>}
+                        <Ionicons name="navigate-outline" size={16} color={theme.textMute} />
+                      </>}
                       onPress={() => handleComoLlegar(punto)}
-                      activeOpacity={0.7}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${punto.nombre}${today ? ', hoy' : ''}${detail ? `, ${detail}` : ''}. Abrir indicaciones`}>
-                      <View style={{ flex: 1, minWidth: 0 }}>
-                        <Text style={s.placeName} allowFontScaling={true}>{punto.nombre}</Text>
-                        {!!detail && <Text style={s.address} allowFontScaling={true}>{noWidow(detail)}</Text>}
-                      </View>
-                      {today && <Text style={s.placeToday} allowFontScaling={true}>Hoy</Text>}
-                      <Ionicons name="navigate-outline" size={15} color={theme.textMute} />
-                    </TouchableOpacity>
+                      accessibilityLabel={`${punto.nombre}${today ? ', hoy' : ''}${detail ? `, ${detail}` : ''}. Abrir indicaciones`}
+                    />
                   );
                 })}
+                </Group>
               </View>
             )}
           </View>
@@ -1876,27 +1873,25 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
               <View>
                 <Text style={s.reviewsTitle}>Reseñas</Text>
               </View>
-              {!own && <TouchableOpacity style={[s.reviewPrompt, reviewedToday && { opacity: 0.55 }]} onPress={reviewedToday ? undefined : () => handleStarPress(0)} disabled={reviewedToday} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel={reviewedToday ? 'Ya reseñaste hoy' : userReview ? 'Registrar otra visita' : 'Reseñar este Patio'}>
-                <Ionicons name={reviewedToday ? 'checkmark-circle-outline' : userReview ? 'add-circle-outline' : 'star-outline'} size={16} color={theme.accent} />
-                <Text style={s.reviewPromptText}>{reviewedToday ? 'Reseña de hoy' : userReview ? 'Otra visita' : 'Reseñar'}</Text>
-              </TouchableOpacity>}
+              {!own && <CompactButton tone="neutral" icon={reviewedToday ? 'checkmark-circle-outline' : userReview ? 'add-circle-outline' : 'star-outline'} label={reviewedToday ? 'Reseña de hoy' : userReview ? 'Otra visita' : 'Reseñar'}
+                disabled={reviewedToday} onPress={() => handleStarPress(0)} accessibilityLabel={reviewedToday ? 'Ya reseñaste hoy' : userReview ? 'Registrar otra visita' : 'Reseñar este Patio'} />}
             </View>
             {!!reviewTotal && (
               <View style={s.ratingOverview}>
-                <TouchableOpacity
+                <TouchableOpacity activeOpacity={0.7}
                   style={s.ratingScore}
                   onPress={() => setRatingFilter(null)}
                   accessibilityRole="button"
                   accessibilityLabel={`${ratingAverage.toFixed(1)} de 5, ${reviewTotal} reseñas. Mostrar todas`}>
                   <Text style={s.ratingAverage}>{ratingAverage.toFixed(1)}</Text>
                   <View style={s.ratingStars}>
-                    {[1, 2, 3, 4, 5].map((star) => <Ionicons key={star} name={star <= Math.round(ratingAverage) ? 'star' : 'star-outline'} size={9} color={theme.accent} />)}
+                    {[1, 2, 3, 4, 5].map((star) => <Ionicons key={star} name={star <= Math.round(ratingAverage) ? 'star' : 'star-outline'} size={12} color={theme.accent} />)}
                   </View>
                   <Text style={[s.ratingAll, ratingFilter === null && { color: theme.accent }]}>({reviewTotal.toLocaleString('es-MX')})</Text>
                 </TouchableOpacity>
                 <View style={s.ratingBars}>
                   {ratingDistribution.map(({ stars, count }) => (
-                    <TouchableOpacity
+                    <TouchableOpacity activeOpacity={0.7}
                       key={stars}
                       style={[s.ratingBarRow, (ratingFilter === null || ratingFilter === stars) && s.ratingBarRowActive]}
                       onPress={() => setRatingFilter(ratingFilter === stars ? null : stars)}
@@ -1915,13 +1910,14 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
               </View>
             )}
             {visibleReviews.map((review, index) => (
-              <View
+              <Group
+                padded
                 key={`${review.userId}-${review.timestamp}`}
                 style={[s.reviewCard, index > 0 && s.reviewCardGap]}
                 onLayout={(event) => { reviewCardY.current[`${review.userId}-${review.timestamp}`] = event.nativeEvent.layout.y; }}>
                 <View style={s.reviewAuthorRow}>
                   {!review.isMine && canOpenProfile(review.userId) ? (
-                    <TouchableOpacity style={{ flex: 1 }} onPress={() => openProfile(review.userId, review.author)} accessibilityRole="link" accessibilityLabel={`Ver perfil de ${review.author}`} hitSlop={{ top: 6, bottom: 6 }}>
+                    <TouchableOpacity activeOpacity={0.7} style={{ flex: 1 }} onPress={() => openProfile(review.userId, review.author)} accessibilityRole="link" accessibilityLabel={`Ver perfil de ${review.author}`} hitSlop={{ top: 6, bottom: 6 }}>
                       <Text style={s.reviewAuthor}>{review.author}</Text>
                     </TouchableOpacity>
                   ) : <Text style={s.reviewAuthor}>{review.isMine ? shownName(review.author, true) ?? 'Tu reseña' : review.author}</Text>}
@@ -1934,7 +1930,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                 </View>
                 <View style={s.reviewStars}>
                   {Array.from({ length: 5 }, (_, star) => (
-                    <Ionicons key={star} name={star < review.stars ? 'star' : 'star-outline'} size={15} color={theme.accent} />
+                    <Ionicons key={star} name={star < review.stars ? 'star' : 'star-outline'} size={16} color={theme.accent} />
                   ))}
                 </View>
                 {!!review.reasons?.length && (
@@ -1968,7 +1964,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                   return (
                     <>
                       <View style={s.reviewActions}>
-                        <TouchableOpacity
+                        <TouchableOpacity activeOpacity={0.7}
                           style={s.reviewAction}
                           hitSlop={4}
                           onPress={() => {
@@ -1986,7 +1982,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                           <Ionicons name="chatbubble-outline" size={16} color={theme.textSecondary} />
                           {!!replyCount && <Text style={s.reviewActionText}>{replyCount}</Text>}
                         </TouchableOpacity>
-                        <TouchableOpacity
+                        <TouchableOpacity activeOpacity={0.7}
                           style={s.reviewAction}
                           hitSlop={4}
                           onPress={() => {
@@ -1997,16 +1993,16 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                           accessibilityRole="button"
                           accessibilityLabel="Me gusta"
                           accessibilityState={{ selected: like.mine }}>
-                          <Ionicons name={like.mine ? 'heart' : 'heart-outline'} size={17} color={like.mine ? theme.accent : theme.textSecondary} />
+                          <Ionicons name={like.mine ? 'heart' : 'heart-outline'} size={16} color={like.mine ? theme.accent : theme.textSecondary} />
                           {!!like.count && <Text style={[s.reviewActionText, like.mine && { color: theme.accent }]}>{like.count}</Text>}
                         </TouchableOpacity>
-                        <TouchableOpacity
+                        <TouchableOpacity activeOpacity={0.7}
                           style={s.reviewAction}
                           hitSlop={4}
                           onPress={shareReview}
                           accessibilityRole="button"
                           accessibilityLabel="Compartir reseña">
-                          <Ionicons name="share-outline" size={17} color={theme.textSecondary} />
+                          <Ionicons name="share-outline" size={16} color={theme.textSecondary} />
                         </TouchableOpacity>
                       </View>
                       {!!reviewReplies[reviewKey]?.length && (() => {
@@ -2021,7 +2017,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                               <View style={s.reviewThreadBubble}>
                                 <View style={s.reviewThreadHead}>
                                   {reply.real && !reply.mine && !reply.patio && isAccountId(reply.userId) ? (
-                                    <TouchableOpacity onPress={() => openProfile(reply.userId!)} accessibilityRole="link" accessibilityLabel={`Ver perfil de ${reply.author}`} hitSlop={{ top: 6, bottom: 6 }} style={s.reviewThreadAuthorLink}>
+                                    <TouchableOpacity activeOpacity={0.7} onPress={() => openProfile(reply.userId!)} accessibilityRole="link" accessibilityLabel={`Ver perfil de ${reply.author}`} hitSlop={{ top: 6, bottom: 6 }} style={s.reviewThreadAuthorLink}>
                                       <Text style={s.reviewThreadAuthor}>{reply.author}</Text>
                                     </TouchableOpacity>
                                   ) : <Text style={s.reviewThreadAuthor}>{reply.mine && !reply.patio ? shownName(reply.author, true) ?? 'Tú' : reply.author}</Text>}
@@ -2035,7 +2031,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                               </View>
                               <View style={s.reviewThreadActions}>
                                 {!!reply.timeLabel && <Text style={s.reviewThreadTime}>{reply.timeLabel}</Text>}
-                                <TouchableOpacity
+                                <TouchableOpacity activeOpacity={0.7}
                                   style={s.reviewThreadTextAction}
                                   hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
                                   onPress={() => toggleCommentReaction(reply, reaction)}
@@ -2044,7 +2040,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                                   accessibilityState={{ selected: reaction.mine }}>
                                   <Text style={[s.reviewThreadTextActionLabel, reaction.mine && { color: theme.accent }]}>Me gusta{reaction.count ? ` · ${reaction.count}` : ''}</Text>
                                 </TouchableOpacity>
-                                {(reply.real || !isRealReviewId(review.reviewId)) && <TouchableOpacity
+                                {(reply.real || !isRealReviewId(review.reviewId)) && <TouchableOpacity activeOpacity={0.7}
                                   style={s.reviewThreadTextAction}
                                   hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
                                   onPress={() => {
@@ -2056,7 +2052,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                                   accessibilityLabel={`Responder a ${reply.mine ? 'tu comentario' : reply.author}`}>
                                   <Text style={s.reviewThreadTextActionLabel}>Responder</Text>
                                 </TouchableOpacity>}
-                                {reply.real && (reply.mine || review.isMine) && <TouchableOpacity
+                                {reply.real && (reply.mine || review.isMine) && <TouchableOpacity activeOpacity={0.7}
                                   style={s.reviewThreadTextAction}
                                   hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
                                   onPress={() => removeComment(reviewKey, reply)}
@@ -2064,7 +2060,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                                   accessibilityLabel={reply.mine ? 'Eliminar tu comentario' : `Eliminar el comentario de ${reply.author}`}>
                                   <Text style={s.reviewThreadTextActionLabel}>Eliminar</Text>
                                 </TouchableOpacity>}
-                                {reply.real && !reply.mine && <TouchableOpacity
+                                {reply.real && !reply.mine && <TouchableOpacity activeOpacity={0.7}
                                   style={s.reviewThreadTextAction}
                                   hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
                                   onPress={() => reportComment(reply)}
@@ -2092,7 +2088,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                                   {inlineReplying && (
                                     <View style={[s.reviewReplyRow, s.reviewInlineReplyRow]}>
                                       <TextInput value={replyDraft} onChangeText={setReplyDraft} placeholder={`Responder a ${replyingToComment.author}`} placeholderTextColor={theme.textMute} style={s.reviewReplyInput} maxLength={280} autoFocus />
-                                      <TouchableOpacity
+                                      <TouchableOpacity activeOpacity={0.85}
                                         style={[s.reviewReplySend, (!replyDraft.trim() || sendingComment) && { opacity: 0.35 }]}
                                         hitSlop={3}
                                         disabled={!replyDraft.trim() || sendingComment}
@@ -2113,7 +2109,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                       {((expandedThreads[reviewKey] ?? false) || replyingTo === reviewKey) && replyingToComment?.reviewKey !== reviewKey && (
                         <View style={s.reviewReplyRow}>
                           <TextInput value={replyDraft} onChangeText={setReplyDraft} placeholder="Escribe un comentario" placeholderTextColor={theme.textMute} style={s.reviewReplyInput} maxLength={280} />
-                          <TouchableOpacity
+                          <TouchableOpacity activeOpacity={0.85}
                             style={[s.reviewReplySend, (!replyDraft.trim() || sendingComment) && { opacity: 0.35 }]}
                             hitSlop={3}
                             disabled={!replyDraft.trim() || sendingComment}
@@ -2128,7 +2124,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                     </>
                   );
                 })()}
-              </View>
+              </Group>
             ))}
             {reviewsPaged.hasMore && (
               <TouchableOpacity
@@ -2156,7 +2152,6 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
             names={menuGroups.map((section) => section.section)}
             active={activeSection}
             onSelect={jumpToSection}
-            colors={{ text: theme.text, textSecondary: theme.textSecondary, bg: theme.bg, border: theme.border, glass: theme.glass, isDark: theme.isDark }}
             style={{ paddingTop: insets.top }}
           />
         </Animated.View>
@@ -2166,7 +2161,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
       {!!returnTo && !followToast && (
         <View style={[s.backToTopDock, { bottom: backToTopBottom }]} pointerEvents="box-none">
           <View style={[s.returnPillShadow, floatingSurfaceShadow(theme.isDark)]}>
-            <TouchableOpacity style={s.returnPill} onPress={goBackFromJump} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel={returnTo.label}>
+            <TouchableOpacity style={s.returnPill} onPress={goBackFromJump} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={returnTo.label}>
               <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
               <Ionicons name={returnTo.icon} size={16} color={theme.text} />
               <Text style={s.returnPillText} allowFontScaling={true}>{returnTo.label}</Text>
@@ -2211,15 +2206,15 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
       />
       {followToast && (
         <View style={[s.followToast, { bottom: insets.bottom + 16 }, floatingSurfaceShadow(theme.isDark)]} accessibilityLiveRegion="polite">
-          <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={[s.followToastInner, { backgroundColor: sheetSurfaceTint(theme.isDark), borderColor: theme.isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.18)' }]}>
-            <Ionicons name="notifications-outline" size={18} color={theme.text} />
+          <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={[s.followToastInner, { backgroundColor: sheetSurfaceTint(theme.isDark) }]}>
+            <Ionicons name="notifications-outline" size={20} color={theme.text} />
             <Text style={s.followToastText} allowFontScaling={true}>{noWidow(notifyMode === 'every' ? 'Te avisaremos cuando publique' : 'Saldrá en tu resumen del día')}</Text>
             <TouchableOpacity style={s.followToastAction} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cambiar avisos de este lugar"
               onPress={() => { setFollowToast(false); setFollowMenu(true); }}>
               <Text style={s.followToastActionText}>Cambiar</Text>
             </TouchableOpacity>
             <TouchableOpacity style={s.followToastClose} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cerrar" onPress={() => setFollowToast(false)}>
-              <Ionicons name="close" size={17} color={theme.textSecondary} />
+              <Ionicons name="close" size={16} color={theme.textSecondary} />
             </TouchableOpacity>
           </BlurView>
         </View>

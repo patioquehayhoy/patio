@@ -1,0 +1,329 @@
+/* global __dirname */
+// Un solo sistema (28 y 29 nov 2026, docs/HOMOLOGACION_2026-11-28.md y
+// docs/BOTONES_Y_ESQUINAS_2026-11-29.md). Lee los estilos de todas las pantallas y falla
+// si alguna usa otra medida, otra esquina u otro contorno. Si un caso de verdad lo
+// necesita, se agrega aquí con su motivo; nunca se afloja la regla.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+const ts = require('typescript');
+
+const root = path.resolve(__dirname, '../..');
+const files = [];
+(function walk(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walk(full);
+    else if (entry.name.endsWith('.tsx')) files.push(full);
+  }
+})(path.join(root, 'app'));
+for (const name of fs.readdirSync(path.join(root, 'components'))) if (name.endsWith('.tsx')) files.push(path.join(root, 'components', name));
+
+// El póster que se comparte: propuesto con las medidas del sistema, falta el sí de Parco
+// (docs/POSTER_2026-11-29.md). La entrada y la bienvenida entran a todas las reglas; su
+// margen es `Layout.brand`.
+const POSTER = /^components\/menu-poster-card\.tsx$/;
+
+const sources = files.map((file) => {
+  const rel = path.relative(root, file);
+  return { rel, sf: ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX) };
+});
+
+function visit(callback) {
+  for (const { rel, sf } of sources) {
+    const at = (node) => `${rel}:${sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1}`;
+    (function walk(node) { callback({ node, sf, rel, at }); ts.forEachChild(node, walk); })(sf);
+  }
+}
+function styleOf({ node, sf }) {
+  if (!ts.isObjectLiteralExpression(node)) return null;
+  const props = {};
+  for (const prop of node.properties) if (ts.isPropertyAssignment(prop)) props[prop.name.getText(sf)] = prop.initializer.getText(sf);
+  const name = ts.isPropertyAssignment(node.parent) ? node.parent.name.getText(sf) : '';
+  const num = (key) => (props[key] !== undefined && /^-?[\d.]+$/.test(props[key]) ? Number(props[key]) : null);
+  return { props, name, num };
+}
+function jsxOf({ node, sf }) {
+  if (!ts.isJsxSelfClosingElement(node) && !ts.isJsxOpeningElement(node)) return null;
+  const attrs = {}; let spread = false;
+  for (const attr of node.attributes.properties) {
+    if (ts.isJsxSpreadAttribute(attr)) spread = true;
+    else attrs[attr.name.getText(sf)] = attr.initializer ? attr.initializer.getText(sf) : 'true';
+  }
+  return { tag: node.tagName.getText(sf), attrs, spread };
+}
+const theme = fs.readFileSync(path.join(root, 'lib/theme.tsx'), 'utf8');
+const tokensOf = (name) => Object.fromEntries([...theme.slice(theme.indexOf(`export const ${name} `)).split('} as const')[0].matchAll(/^ {2}(\w+): ([\d.]+),/gm)].map((match) => [match[1], Number(match[2])]));
+
+test('screen margin is 16 and a label starts at 28: no other side margins', () => {
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || POSTER.test(context.rel)) return;
+    // El aire adentro de un botón, de una ruleta o de una barra que se desliza no es margen.
+    if (/cta|button|btn|enter|explore|follow|continue|finish|picker|^items$/i.test(style.name)) return;
+    for (const key of ['paddingHorizontal', 'marginHorizontal', 'left', 'right', 'paddingLeft', 'paddingRight', 'marginLeft', 'marginRight']) {
+      const value = style.num(key);
+      // 32, un texto centrado; 28 sale de Layout.label.
+      if (value !== null && value > 16 && value < 41 && value !== 32) wrong.push(`${context.at(context.node)} ${style.name} ${key} ${value}`);
+    }
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('space comes from the scale', () => {
+  const SCALE = new Set([0, 1, 2, 4, 6, 8, 12, 16, 24, 32, 48]);
+  const OK = new Set([
+    'app/patio/[id].tsx reviewReason paddingVertical 5', 'app/resenas.tsx tag paddingVertical 5', // la etiqueta de 24, con letra de 14 de alto
+    'components/action-sheet.tsx content paddingVertical 5', 'components/action-sheet.tsx divider marginTop 5', 'components/foodie-filter-bar.tsx inlineContent paddingVertical 5', // el menú: 6 con el punto de su renglón
+    'components/menu-composer.tsx undoBar paddingHorizontal 14', // el aviso que flota
+    'components/search-field.tsx field paddingHorizontal 3', // para que la lupa empiece en 16
+  ]);
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || POSTER.test(context.rel)) return;
+    for (const key of Object.keys(style.props)) {
+      const value = /^(margin|padding)|^(gap|rowGap|columnGap)$/.test(key) ? style.num(key) : null;
+      if (value !== null && !SCALE.has(Math.abs(value)) && !OK.has(`${context.rel} ${style.name} ${key} ${value}`)) wrong.push(`${context.at(context.node)} ${style.name} ${key} ${value}`);
+    }
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('type uses the scale, one line height per size, no letter spacing of its own', () => {
+  const LINE = { 10: 12, 11: 14, 12: 16, 13: 18, 15: 20, 16: 21, 17: 22 };
+  // 10 en la barra de pestañas y en la cuenta de una insignia; 22, el código del correo.
+  const SIZE_OK = { 'components/bottom-tab-bar.tsx label': 10, 'components/foodie-filter-bar.tsx activeCount': 10, 'components/email-code-form.tsx input': 22 };
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || POSTER.test(context.rel)) return;
+    // El mes del cuadrito de fecha, como la hoja de un calendario.
+    const spacing = style.num('letterSpacing');
+    if (spacing !== null && spacing !== 0 && context.rel !== 'components/date-tile.tsx') wrong.push(`${context.at(context.node)} ${style.name} espaciado ${spacing}`);
+    if (style.props.textTransform) wrong.push(`${context.at(context.node)} ${style.name} ${style.props.textTransform}`);
+    const size = style.num('fontSize');
+    if (size === null) return;
+    const key = `${context.rel} ${style.name}`;
+    if (SIZE_OK[key] === size) return;
+    if (size === 10 || !LINE[size]) wrong.push(`${context.at(context.node)} ${style.name} ${size}`);
+    else if (style.num('lineHeight') !== null && style.num('lineHeight') !== LINE[size]) wrong.push(`${context.at(context.node)} ${style.name} ${size}/${style.num('lineHeight')}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('a group title is written in lower case, like Apple', () => {
+  const wrong = [];
+  visit(({ node, sf, at }) => {
+    if (!ts.isJsxElement(node) || node.openingElement.tagName.getText(sf) !== 'GroupLabel') return;
+    const written = node.children.map((child) => (ts.isJsxText(child) ? child.getText(sf) : [...child.getText(sf).matchAll(/['`]([^'`]*)['`]/g)].map((match) => match[1]).join(' '))).join(' ');
+    for (const text of written.match(/[A-ZÁÉÍÓÚÑ]{4,}/g) ?? []) wrong.push(`${at(node)} ${text}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('icons come in six sizes', () => {
+  const SIZES = new Set([12, 14, 16, 20, 22, 32]);
+  const wrong = [];
+  visit((context) => {
+    const jsx = jsxOf(context);
+    if (!jsx || POSTER.test(context.rel) || !/^(Ionicons|MaterialCommunityIcons|PatioGiros|PlaceIcon|BusinessCategoryIcon|PaymentIcon)$/.test(jsx.tag)) return;
+    const size = /^\{([\d.]+)\}$/.exec(jsx.attrs.size ?? '');
+    // El corazón grande que salta al dar me gusta a una foto.
+    if (size && !SIZES.has(Number(size[1])) && !(context.rel === 'components/dish-gallery.tsx' && size[1] === '72')) wrong.push(`${context.at(context.node)} ${size[1]}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('pressing answers the same everywhere: a row lights up, 0.7 on controls, 0.85 on filled buttons', () => {
+  // Sin bajar de opacidad: lo que se ilumina (fila, caja y renglón de menú) y el fondo que cierra una hoja.
+  const LIGHTS = new Set(['components/group.tsx', 'components/action-sheet.tsx', 'components/library-sheet.tsx', 'components/foodie-filter-bar.tsx']);
+  const wrong = [];
+  visit((context) => {
+    const jsx = jsxOf(context);
+    if (!jsx || jsx.tag !== 'TouchableOpacity') return;
+    const value = jsx.attrs.activeOpacity;
+    if (!value && !jsx.spread) wrong.push(`${context.at(context.node)} sin activeOpacity`);
+    else if (value && /^\{[\d.]+\}$/.test(value) && !['{0.7}', '{0.85}'].includes(value) && !(value === '{1}' && LIGHTS.has(context.rel))) wrong.push(`${context.at(context.node)} ${value}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('every corner comes from the scale and has the curve of Apple', () => {
+  // Redondo: personas, puntos, círculo de elegir, interruptor, cámara, mapa, vidrio y lo
+  // que flota como cápsula. Lo demás sale de Radius (lib/theme).
+  const CAPSULE = new Set([
+    'components/bottom-tab-bar.tsx pill', 'components/bottom-tab-bar.tsx tab', // la barra de abajo y su pestaña elegida
+    'components/selection-actions.tsx bar', 'components/menu-composer.tsx undoBar', // barra de selección y «Deshacer»
+    'app/patio/[id].tsx followToast', 'app/patio/[id].tsx followToastInner', 'app/patio/[id].tsx returnPill', 'app/patio/[id].tsx returnPillShadow', // avisos que flotan
+    'components/toggle-switch.tsx track', // el interruptor
+    'components/foodie-filter-bar.tsx activeCount', // la cuenta de una insignia
+    'app/entrada.tsx devBtn', // solo en desarrollo
+  ]);
+  // La cámara dibuja las cuatro esquinas de la hoja.
+  const CAMERA = /^corner(TL|TR|BL|BR)$/;
+  // El póster que se comparte y la caja de Patios que se arma por pedazos (la curva va en `cardSection`).
+  const CURVE_ELSEWHERE = new Set(['app/favoritos.tsx cardTop', 'app/favoritos.tsx cardBottom', 'components/edge.tsx ', 'components/group.tsx ', 'components/date-tile.tsx ', 'components/patio-identity-icon.tsx ', 'components/business-logo-picker.tsx ']);
+  const RADII = ['borderRadius', 'borderTopLeftRadius', 'borderTopRightRadius', 'borderBottomLeftRadius', 'borderBottomRightRadius'];
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || POSTER.test(context.rel)) return;
+    const key = `${context.rel} ${style.name}`;
+    const radii = RADII.filter((name) => style.props[name] !== undefined);
+    if (!radii.length || CAPSULE.has(key)) return;
+    for (const name of radii) {
+      const value = style.props[name];
+      const size = style.num('width') ?? style.num('minWidth');
+      const height = style.num('height') ?? style.num('minHeight');
+      const radius = style.num(name);
+      const circle = /^\(?(size|ringSize|badgeSize|slot\.circle)\b.*\/ 2$/.test(value) || (radius !== null && size !== null && size === height && Math.abs(radius * 2 - size) <= 1);
+      const bar = radius !== null && radius <= 4; // agarre, barras de una gráfica, puntos
+      if (circle || bar) continue;
+      if (CAMERA.test(style.name) && radius === 8) continue;
+      const scale = /^Radius\.\w+( - RAIL)?$/.test(value) || /^(size|radius)( \/ 4)?$/.test(value) || radius === 17; // 17, el recuadro de 68 de una pantalla vacía
+      if (!scale) wrong.push(`${context.at(context.node)} ${style.name} ${name} ${value}`);
+      else if (style.props.borderCurve !== "'continuous'" && !CURVE_ELSEWHERE.has(key)) wrong.push(`${context.at(context.node)} ${style.name} sin curva`);
+    }
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('the box, its outline and the big button are drawn only by their pieces', () => {
+  // Cada excepción con su motivo. Lo demás: Group, BoxButton, Contour y Button.
+  const BOX = new Set([
+    'components/action-sheet.tsx menu', 'components/foodie-filter-bar.tsx inlineMenu', // menús anclados
+    'components/rename-dialog.tsx card', 'components/dish-peek.tsx card', // flotan
+    'components/place-photo-picker.tsx frame', 'app/patio/[id].tsx mapPanel', // foto y mapa, con Contour
+    'app/favoritos.tsx cardTop', 'app/favoritos.tsx cardBottom', // la caja de A–Z, por pedazos, con Contour
+    'app/onboarding.tsx role', 'app/onboarding.tsx artCardWrap', // en vidrio, sobre foto
+  ]);
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || POSTER.test(context.rel)) return;
+    const key = `${context.rel} ${style.name}`;
+    const radius = style.props.borderRadius ?? style.props.borderTopLeftRadius ?? style.props.borderBottomLeftRadius;
+    if (radius === 'Radius.card' && context.rel !== 'components/group.tsx' && !BOX.has(key)) wrong.push(`${context.at(context.node)} ${style.name}: usa Group o BoxButton`);
+    const height = style.props.minHeight ?? style.props.height;
+    if (radius === 'Radius.control' && context.rel !== 'components/button.tsx' && /button|btn|cta/i.test(style.name) && key !== 'app/coleccion/[id].tsx shareButton') wrong.push(`${context.at(context.node)} ${style.name}: usa Button`);
+    if ((height === '50' || height === '54' || height === 'Layout.button') && style.props.backgroundColor && context.rel !== 'components/button.tsx' && /button|btn|cta|publish|save|send/i.test(style.name) && key !== 'app/coleccion/[id].tsx shareButton') wrong.push(`${context.at(context.node)} ${style.name}: usa Button`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('an outline is 1 point, in the line of Apple, and only on what it belongs to', () => {
+  // Caja (group), campo suelto, buscador, filtro y opción sin elegir. Lo que flota usa
+  // Edge o floatingEdge. Cada otro borde, con su motivo.
+  const OK = new Set([
+    'components/choice.tsx chip', 'components/choice.tsx day', 'components/foodie-filter-bar.tsx pickerDayChip', // opciones
+    'components/search-field.tsx field', 'app/perfil-comunidad.tsx input', // campos sueltos
+    'components/foodie-filter-bar.tsx organizer', 'app/historial.tsx control', // filtros de 40
+    'app/comunidad-acceso.tsx input', 'app/fondero-acceso.tsx field', 'app/fondero-acceso.tsx backBtn', 'components/email-code-form.tsx input', 'components/button.tsx glass', // en vidrio, sobre foto
+    'app/onboarding.tsx role', 'app/onboarding.tsx artCardWrap', // en vidrio, sobre foto
+    'app/patio/[id].tsx earnedBadge', // insignia redonda
+    'app/explorar.tsx clusterPin', 'app/patio/[id].tsx mapMarker', // mapa
+    'app/perfil-comunidad.tsx avatar', 'components/bottom-tab-bar.tsx dot', // persona y punto
+    'components/patio-identity-icon.tsx frame', 'components/business-logo-picker.tsx tile', // el filo de un logo o una foto
+    'app/foto-menu.tsx pageThumb', 'app/foto-menu.tsx shutterOuter', 'app/onboarding.tsx shutter', // cámara
+    'components/foodie-loading.tsx arc', // el arco que gira
+  ]);
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || POSTER.test(context.rel) || !style.props.borderWidth) return;
+    if (!OK.has(`${context.rel} ${style.name}`)) wrong.push(`${context.at(context.node)} ${style.name} ${style.props.borderWidth}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('there are no lines between rows', () => {
+  const OK = new Set([
+    'components/group.tsx ', 'components/edge.tsx ', // el contorno de la caja y de lo que flota
+    'components/action-sheet.tsx divider', // entre grupos de un menú, como iOS; nunca entre renglones
+    'app/plan.tsx tableHead', 'app/plan.tsx tableRow', // tabla de precios
+    'app/patio/[id].tsx cartaHead', // dónde acaba lo de hoy y empieza la carta
+    'components/section-bar.tsx wrap', 'components/menu-composer.tsx bar', // orilla de una barra fija
+    'app/explorar.tsx pinPointer', // la punta de un pin
+  ]);
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || POSTER.test(context.rel) || OK.has(`${context.rel} ${style.name}`) || /^corner(TL|TR|BL|BR)$/.test(style.name)) return;
+    if (style.props.borderTopWidth || style.props.borderBottomWidth) wrong.push(`${context.at(context.node)} ${style.name}`);
+    // Una línea dibujada como vista: solo la orilla de una barra y los apartados del manifiesto.
+    if (style.props.height === 'StyleSheet.hairlineWidth' && !/^app\/(manifiesto|perfil-editar)\.tsx$|^components\/collapsing-header\.tsx$/.test(context.rel)) wrong.push(`${context.at(context.node)} ${style.name}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('every text says its size: nothing falls back to 14', () => {
+  const wrong = [];
+  for (const { rel, sf } of sources) {
+    const sized = {};
+    (function walk(node) {
+      if (ts.isPropertyAssignment(node) && ts.isObjectLiteralExpression(node.initializer)) {
+        const name = node.name.getText(sf);
+        sized[name] ||= node.initializer.properties.some((prop) => (ts.isSpreadAssignment(prop) ? /\.\.\.(Type\.|[a-z])/.test(prop.getText(sf)) : ts.isPropertyAssignment(prop) && prop.name.getText(sf) === 'fontSize'));
+      }
+      ts.forEachChild(node, walk);
+    })(sf);
+    (function walk(node, inside) {
+      if (ts.isJsxElement(node) && node.openingElement.tagName.getText(sf) === 'Text') {
+        const attrs = node.openingElement.attributes.properties;
+        const style = attrs.find((attr) => attr.name?.getText(sf) === 'style')?.initializer?.getText(sf) ?? '';
+        // Un enlace dentro de otro texto toma su tamaño.
+        const nested = inside || attrs.some((attr) => attr.name?.getText(sf) === 'suppressHighlighting');
+        if (!nested && !/fontSize|Type\./.test(style) && ![...style.matchAll(/\b(?:s|styles|sh|rowStyles)\.(\w+)/g)].some((match) => sized[match[1]]) && !/\bstyle\b.*\bstyle\b/.test(style)) {
+          wrong.push(`${rel}:${sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1}`);
+        }
+        ts.forEachChild(node, (child) => walk(child, true));
+        return;
+      }
+      ts.forEachChild(node, (child) => walk(child, inside));
+    })(sf, false);
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test('choosing and small buttons come from the shared pieces', () => {
+  // Los días de la ruleta de «Abierto» son de esa ruleta; la hora en Android hace las veces del picker compacto de iOS.
+  const OK = new Set(['components/foodie-filter-bar.tsx pickerDayChip', 'app/avisar.tsx timeChip', 'components/business-where-editor.tsx timeChip']);
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || POSTER.test(context.rel) || /^components\/(choice|compact-button)\.tsx$/.test(context.rel) || OK.has(`${context.rel} ${style.name}`)) return;
+    const height = style.num('minHeight') ?? style.num('height');
+    if (/chip$|chipOn|segment|preset|^tag$|dayDot/i.test(style.name) && (height === 44 || height === 36) && style.props.borderRadius) wrong.push(`${context.at(context.node)} ${style.name}`);
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('the row tokens add up to one text column, with the same air on every side of the tile', () => {
+  const layout = tokensOf('Layout');
+  assert.equal(layout.inset, layout.row);
+  assert.equal(layout.inset, layout.gap);
+  assert.equal(layout.screen + layout.inset, layout.label);
+  assert.equal(layout.label + layout.tile + layout.gap, layout.text);
+  assert.equal(layout.text, 84);
+  assert.equal(layout.tile + layout.row * 2, 68);
+  // Lo iluminado: a la mitad, de la caja al recuadro.
+  assert.equal(layout.lit * 2, layout.inset);
+});
+
+test('what you touch takes a quarter of its height; what contains, one inside the other', () => {
+  const radius = tokensOf('Radius');
+  const layout = tokensOf('Layout');
+  assert.equal(radius.control, layout.button / 4);
+  assert.equal(radius.control, layout.field / 4);
+  assert.equal(radius.option, layout.touchTarget / 4);
+  assert.equal(radius.option, layout.tile / 4);
+  assert.equal(radius.compact, layout.compact / 4);
+  assert.equal(radius.filter, 40 / 4);
+  assert.equal(radius.section, 32 / 4);
+  assert.equal(radius.tag, 24 / 4);
+  // La de afuera menos el hueco.
+  assert.equal(radius.row, radius.card - layout.lit);
+});

@@ -1,3 +1,4 @@
+import { isBusinessLogoUrl } from './business-logo-url';
 import { isDishPhotoUrl } from './dish-photo-url';
 import { isPhotoHash } from './photo-hash';
 import { cleanAliases } from './dish-identity';
@@ -76,6 +77,8 @@ export type Patio = {
   // Foto del lugar que subió el negocio (alta o «Editar mi negocio»); sin ella
   // la ficha usa su foto botánica de siempre.
   photoUrl?: string;
+  // Logo opcional del negocio; solo sale en el recuadro de las listas (28 nov).
+  logoUrl?: string;
   // Número del negocio (opcional): llamar y, si lo marca, WhatsApp.
   phone?: string;
   whatsapp?: boolean;
@@ -131,6 +134,31 @@ async function fetchWhereTheySell(ids: string[]): Promise<Map<string, WhereTheyS
         ...(Array.isArray(row.dias) && row.dias.length ? { dias: row.dias.map(Number) } : {}),
       });
     }
+  }
+  return result;
+}
+
+type PlaceImages = { photoUrl?: string; logoUrl?: string };
+type PlaceImageRow = { id: string; foto_url?: string | null; logo_url?: string | null };
+
+// Foto y logo del lugar, en una lectura aparte: si el servidor aún no deja leer
+// el logo (o la foto), las listas y la ficha salen igual.
+async function fetchPlaceImages(ids: string[]): Promise<Map<string, PlaceImages>> {
+  const result = new Map<string, PlaceImages>();
+  const realIds = ids.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+  if (!realIds.length) return result;
+  let rows: PlaceImageRow[] = [];
+  const both = await supabase.from('negocios').select('id, foto_url, logo_url').in('id', realIds);
+  if (!both.error) rows = both.data as PlaceImageRow[];
+  else {
+    const photo = await supabase.from('negocios').select('id, foto_url').in('id', realIds);
+    if (!photo.error) rows = photo.data as PlaceImageRow[];
+  }
+  for (const row of rows) {
+    result.set(row.id, {
+      ...(row.foto_url ? { photoUrl: row.foto_url } : {}),
+      ...(isBusinessLogoUrl(row.logo_url) ? { logoUrl: row.logo_url } : {}),
+    });
   }
   return result;
 }
@@ -470,12 +498,13 @@ export async function fetchPublicFonditas(options: { throwOnError?: boolean } = 
 
   if (!data) return withDevPatios([]);
   const ids = data.map((row) => row.id as string);
-  const [menus, where] = await Promise.all([fetchPublicMenus(ids), fetchWhereTheySell(ids)]);
+  const [menus, where, images] = await Promise.all([fetchPublicMenus(ids), fetchWhereTheySell(ids), fetchPlaceImages(ids)]);
 
   return withDevPatios(data.map((row: any): Patio => {
     const weekly = weeklyFromRow(row.horario_semanal, row.horario);
     return withWhereTheySell({
       id: row.id,
+      ...images.get(row.id),
       name: row.nombre ?? 'Sin nombre',
       categories: categoriasFromRow(row.categorias, row.tipo_negocio),
       area: '',
@@ -530,19 +559,18 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
   }
 
   const weekly = weeklyFromRow(row.horario_semanal, (row.horario as string | null) ?? null);
-  // La foto va aparte: si el servidor aún no tiene la columna, la ficha sale igual.
-  const [menus, photo, contact, where] = await Promise.all([
+  // Las imágenes van aparte: si el servidor aún no tiene las columnas, la ficha sale igual.
+  const [menus, images, contact, where] = await Promise.all([
     fetchPublicMenus([id]),
-    supabase.from('negocios').select('foto_url').eq('id', id).maybeSingle(),
+    fetchPlaceImages([id]),
     supabase.from('negocios').select('contacto_telefono, contacto_whatsapp').eq('id', id).maybeSingle(),
     fetchWhereTheySell([id]),
   ]);
   const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null } | null;
   const menu = menus.get(id);
-  const photoUrl = photo.error ? undefined : (photo.data as { foto_url?: string | null } | null)?.foto_url ?? undefined;
   return withWhereTheySell({
     id: row.id as string,
-    photoUrl,
+    ...images.get(id),
     phone: contactRow?.contacto_telefono ?? undefined,
     whatsapp: !!contactRow?.contacto_telefono && !!contactRow?.contacto_whatsapp,
     name: (row.nombre as string | null) ?? 'Sin nombre',

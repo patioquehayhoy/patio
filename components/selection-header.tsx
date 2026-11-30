@@ -46,8 +46,8 @@ export function SelectionHeader({ label, allSelected, canSelectAll = true, onTog
 
 const s = StyleSheet.create({
   row: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  label: { flex: 1, fontSize: 13, lineHeight: 17, fontWeight: '400' },
+  label: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '400' },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   button: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  buttonText: { fontSize: 14, lineHeight: 18, fontWeight: '700' },
+  buttonText: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
 });

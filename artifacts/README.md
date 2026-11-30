@@ -1,9 +1,11 @@
 # Artifacts
 
-- `patio-sistema.html`: el documento único de Patio. Tres partes: Marca
-  (brand book), Producto (pantallas y flujos) y Piezas (inventario con
-  estado). Ábrelo en Chrome; se navega con las flechas del teclado y la
-  vista de todas las páginas.
+- `patio-sistema.html`: el documento único de Patio. Cuatro partes: Marca
+  (brand book), Interfaz (el sistema de la app, 28 y 29 nov 2026), Producto
+  (pantallas y flujos) y Piezas (inventario con estado). Ábrelo en Chrome;
+  se navega con las flechas del teclado y la vista de todas las páginas.
+  Los teléfonos usan las medidas de `lib/theme.tsx`: si cambian ahí, cambian
+  aquí. El número de página se pone solo.
 - `img/`: la P en negro, en blanco y como ícono, que usa el documento.
 
 Las fuentes de prueba (Monument y Neue Montreal) se cargan desde

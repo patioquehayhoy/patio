@@ -1,5 +1,43 @@
 # HANDOFF
 
+## Cierre 2026-11-29 — retomar aquí (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: un solo sistema de
+interfaz con lo oficial de Apple, sin excepciones de medida, y el brandbook con mapa y
+buscador, editor y ficha, entrada y póster. Producción al día. Falta: QA de Parco en
+iPhone, su sí al póster, si el resultado del Mapa dice el platillo, y la licencia de las
+fuentes.
+
+## 29 nov, noche — botones, esquinas, contorno y aire, como Apple (Claude)
+
+Parco validó con los archivos oficiales de Apple y eligió la opción B del
+aire («sí, genial»). Construido en toda la app: 12 por los cuatro lados del recuadro
+(etiqueta 28, texto 84), esquinas de un cuarto del alto, contorno de 1 pt, sin líneas
+entre filas, todo se ilumina al tocarlo, un solo gris, títulos en minúsculas, botón de 50
+y pestaña elegida sobre gris. Piezas nuevas: `button`, `field`, `edge`, `BoxButton`. La
+prueba cuida esquinas, contornos, líneas y espacios; 392 pruebas y 31 verificaciones en verde.
+Qué quedó y por qué: [BOTONES_Y_ESQUINAS](BOTONES_Y_ESQUINAS_2026-11-29.md). Se ve en el
+brandbook, parte 2. Falta: QA de Parco en iPhone y la licencia de las fuentes.
+
+## 29 nov — un solo sistema de interfaz (Claude)
+
+Parco aprobó el sistema («sí me late») y pidió meterlo al brandbook y
+quitar Racha y Listas de Menús. Hecho: toda la app usa las mismas piezas y
+medidas, la prueba `interface-system.test.cjs` lo cuida y el brandbook tiene la
+parte 2 «Interfaz» (`artifacts/patio-sistema.html`). Qué quedó, excepciones y lo
+que se corrigió de paso: [HOMOLOGACION](HOMOLOGACION_2026-11-28.md) §6. Falta: QA
+de Parco en iPhone por toda la app.
+
+## 28 nov, noche — Menús y Patios (Claude)
+
+Construido: cajas con etiqueta, cuadrito de fecha, recuadro de 44
+(logo, foto o dibujo), abiertos primero, deslizar y mantener presionado iguales
+en los dos, logo opcional. Migración 20261128090000 en producción. Qué quedó:
+[MENUS_Y_PATIOS](MENUS_Y_PATIOS_2026-11-28.md) §6. **Visto bueno de Parco** a
+Menús, Patios, gestos, recuadro y logo opcional, y al estilo de las portadas
+(se hacen cuando montemos la app). «Seguir» desde el mapa, Racha y Listas de
+Menús: resueltos el 28–29 nov, ver arriba.
+
 ## Cierre 2026-11-28 — retomar aquí (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md): ya solo trae el cierre del 28 nov

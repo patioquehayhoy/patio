@@ -2,6 +2,7 @@ import { router, usePathname } from 'expo-router';
 import { BlurView } from 'expo-blur';
 import { BottomContentFade } from '@/components/bottom-content-fade';
 import { PatioGiros } from '@/components/business-category-icon';
+import { Edge } from '@/components/edge';
 import type { PatioGiroGlyph } from '@/lib/business-category-icons';
 import { Animated, Keyboard, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -115,7 +116,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
               accessibilityLabel={path === '+' ? 'Crear: menú de hoy o un aviso' : label}
               accessibilityState={path === '+' ? undefined : { selected: active }}
               accessibilityValue={hasNews ? { text: 'Novedades' } : undefined}
-              style={styles.tab}
+              style={[styles.tab, active && styles.tabOn]}
               activeOpacity={0.7}
               hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }}
               onPress={onTabPress}>
@@ -129,6 +130,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
             </TouchableOpacity>
           );
         })}
+        <Edge radius={BOTTOM_TAB_HEIGHT / 2} />
       </View>
     </Animated.View>
   );
@@ -139,24 +141,24 @@ const makeStyles = (t: Theme) => StyleSheet.create({
   pill: {
     flexDirection: 'row',
     gap: 4,
-    paddingVertical: 4,
-    paddingHorizontal: 6,
-    borderRadius: 28, borderCurve: 'continuous',
+    padding: 4,
+    borderRadius: BOTTOM_TAB_HEIGHT / 2, borderCurve: 'continuous',
     height: BOTTOM_TAB_HEIGHT,
     backgroundColor: t.glass,
-    borderColor: t.isDark ? t.border : 'rgba(255,255,255,0.18)',
-    borderWidth: StyleSheet.hairlineWidth,
     overflow: 'hidden',
     ...floatingSurfaceShadow(t.isDark),
   },
+  // La pestaña elegida va sobre una cápsula gris, a 4 de la barra por los cuatro lados
+  // y con su misma curva, como en iOS.
   tab: {
     width: 58,
-    height: 48,
-    borderRadius: 20, borderCurve: 'continuous',
+    height: BOTTOM_TAB_HEIGHT - 8,
+    borderRadius: (BOTTOM_TAB_HEIGHT - 8) / 2, borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 1,
   },
+  tabOn: { backgroundColor: t.fill },
   icon: { width: 28, height: 24, alignItems: 'center', justifyContent: 'center' },
   label: { fontSize: 10, lineHeight: 12, fontWeight: '700' },
   dot: { position: 'absolute', top: -1, right: -2, width: 7, height: 7, borderRadius: 4, backgroundColor: t.accent, borderColor: t.surface, borderWidth: StyleSheet.hairlineWidth },

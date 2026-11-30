@@ -195,6 +195,18 @@ export async function syncSavedPatioNotificationSubscriptions(savedPatioIds: str
   }
 }
 
+/** Deja de seguir en el servidor solo estos lugares; los demás no se tocan. */
+export async function removePatioFollows(patioIds: string[]): Promise<void> {
+  const ids = [...new Set(patioIds.filter(isUuid))];
+  if (!ids.length) return;
+  const { error } = await supabase
+    .from('patio_follows')
+    .delete()
+    .eq('user_id', await currentUserId())
+    .in('negocio_id', ids);
+  if (error) throw error;
+}
+
 /**
  * Notificaciones de cada lugar que sigues (2026-11-21): la campana de YouTube
  * tal cual, con sus palabras y su valor por defecto (Ayuda de YouTube,

@@ -2,14 +2,14 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 
+import { Row } from '@/components/group';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { loadWhereTheySell, saveModalidad, savePedidosHasta, type WhereTheySell } from '@/lib/business-places';
 import { dateFromTime, operationHourLabel, timeFromDate } from '@/lib/operation-notice';
 import { diasLabel, type Modalidad } from '@/lib/puntos';
-import type { Theme } from '@/lib/theme';
+import { Radius, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // «Dónde vendes» (2026-11-21, lib/puntos.ts): en tu local (y otras
@@ -83,17 +83,16 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
   const itinerante = where.modalidad === 'itinerante';
   return (
     <View style={s.root}>
-      <SettingsGroup c={sc}>
-        {MODES.map((mode, index) => (
+      <SettingsGroup c={sc} flush>
+        {MODES.map((mode) => (
           <SettingsRow
             key={mode.value}
             c={sc}
             icon={mode.icon}
             title={mode.title}
             sub={mode.sub}
-            divider={index > 0}
             onPress={() => { void chooseMode(mode.value); }}
-            trailing={where.modalidad === mode.value ? <Ionicons name="checkmark" size={18} color={colors.accent} /> : <View style={s.markSlot} />}
+            selected={where.modalidad === mode.value}
           />
         ))}
       </SettingsGroup>
@@ -109,14 +108,13 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
           ? 'Agrega dónde te pones y qué días vas. El mapa muestra el lugar de hoy.'
           : 'Las sucursales comparten este perfil y este menú. Cada una tiene su punto en el mapa.')}</Text>
         <SettingsGroup c={sc} label={itinerante ? 'Días y lugares' : 'Otras sucursales'}>
-          {where.puntos.map((punto, index) => (
+          {where.puntos.map((punto) => (
             <SettingsRow
               key={punto.id}
               c={sc}
               icon={itinerante ? 'calendar-outline' : 'storefront-outline'}
               title={punto.nombre}
               sub={[itinerante ? diasLabel(punto.dias) : null, punto.direccion].filter(Boolean).join(' · ') || undefined}
-              divider={index > 0}
               onPress={() => openPunto(punto.id)}
             />
           ))}
@@ -125,7 +123,6 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
             icon="add"
             accent
             title={itinerante ? 'Agregar lugar' : 'Agregar sucursal'}
-            divider={where.puntos.length > 0}
             onPress={() => openPunto()}
             trailing={<View />}
           />
@@ -133,7 +130,7 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
         </View>
       )}
 
-      <SettingsGroup c={sc}>
+      <SettingsGroup c={sc} flush>
         <SettingsRow
           c={sc}
           icon="time-outline"
@@ -142,9 +139,10 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
           trailing={<ToggleSwitch value={!!where.pedidosHasta} accessibilityLabel="Hora límite para pedir" onValueChange={(on) => { void setCutoff(on ? DEFAULT_CUTOFF : null); }} />}
         />
         {!!where.pedidosHasta && (
-          <View style={[s.timeRow, s.divider]}>
-            <Text style={s.timeLabel}>Pedidos hasta</Text>
-            {Platform.OS === 'ios' ? (
+          <Row
+            lead={<View />}
+            title="Pedidos hasta"
+            right={Platform.OS === 'ios' ? (
               <DateTimePicker
                 value={dateFromTime(where.pedidosHasta)}
                 mode="time"
@@ -157,16 +155,16 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
                 accessibilityLabel="Pedidos hasta"
               />
             ) : (
-              <TouchableOpacity style={s.timeChip} onPress={() => setAndroidPicker(true)} accessibilityRole="button" accessibilityLabel={`Pedidos hasta, ${operationHourLabel(where.pedidosHasta)}`}>
+              <TouchableOpacity activeOpacity={0.7} style={s.timeChip} onPress={() => setAndroidPicker(true)} accessibilityRole="button" accessibilityLabel={`Pedidos hasta, ${operationHourLabel(where.pedidosHasta)}`}>
                 <Text style={s.timeChipText}>{operationHourLabel(where.pedidosHasta)}</Text>
               </TouchableOpacity>
             )}
-            {androidPicker && (
-              <DateTimePicker value={dateFromTime(where.pedidosHasta)} mode="time" minuteInterval={15} onChange={(_, date) => { setAndroidPicker(false); if (date) void setCutoff(timeFromDate(date)); }} />
-            )}
-          </View>
+          />
         )}
       </SettingsGroup>
+      {androidPicker && !!where.pedidosHasta && (
+        <DateTimePicker value={dateFromTime(where.pedidosHasta)} mode="time" minuteInterval={15} onChange={(_, date) => { setAndroidPicker(false); if (date) void setCutoff(timeFromDate(date)); }} />
+      )}
     </View>
   );
 }
@@ -175,11 +173,7 @@ function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { gap: 16 },
     help: { fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    markSlot: { width: 18 },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
-    timeRow: { minHeight: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    timeLabel: { fontSize: 15, fontWeight: '400', color: t.text },
-    timeChip: { minHeight: 36, paddingHorizontal: 12, borderRadius: 10, borderCurve: 'continuous', backgroundColor: t.iconBg, alignItems: 'center', justifyContent: 'center' },
-    timeChipText: { fontSize: 16, fontWeight: '600', color: t.text, fontVariant: ['tabular-nums'] },
+    timeChip: { minHeight: 36, paddingHorizontal: 12, borderRadius: Radius.compact, borderCurve: 'continuous', backgroundColor: t.fill, alignItems: 'center', justifyContent: 'center' },
+    timeChipText: { fontSize: 16, lineHeight: 21, fontWeight: '600', color: t.text, fontVariant: ['tabular-nums'] },
   });
 }

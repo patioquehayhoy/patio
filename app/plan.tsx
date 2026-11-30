@@ -4,10 +4,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/button';
+import { Group } from '@/components/group';
+import { NavBar } from '@/components/nav-bar';
 import { getMyPlan, type MyPlan } from '@/lib/business-pro';
 import { billingAvailable, loadPlanPackages, purchasePlan, restorePlan, subscriptionLegalUrls, type StorePackage } from '@/lib/billing';
 import { PLANS, type BillingPeriod } from '@/lib/plans';
-import { useTheme, Type, type Theme } from '@/lib/theme';
+import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 const SUPPORT_EMAIL = 'quehayhoy.patio@gmail.com';
@@ -19,7 +22,7 @@ const mxn = (value: number) => `$${value.toLocaleString('es-MX')}`;
 // Ahorro real del anual frente a 12 meses.
 const ANNUAL_SAVING = Math.round((1 - PLANS.pro.annual / (PLANS.pro.monthly * 12)) * 100);
 
-type Action = { label: string; onPress: () => void; tone: 'accent' | 'ink' | 'outline'; disabled?: boolean };
+type Action = { label: string; onPress: () => void; tone: 'accent' | 'ink' | 'neutral'; disabled?: boolean };
 type CardProps = {
   t: Theme; name: string; tagline: string; price: string; was?: string; unit: string; badge?: string;
   highlight?: boolean; action?: Action; benefits: readonly string[];
@@ -30,7 +33,7 @@ type CardProps = {
 function PlanCard({ t, name, tagline, price, was, unit, badge, highlight, action, benefits }: CardProps) {
   const [open, setOpen] = useState(false);
   const shown = open ? benefits : benefits.slice(0, PREVIEW);
-  return <View style={[s.card, { backgroundColor: t.surface, borderColor: highlight ? t.accent : t.border, borderWidth: highlight ? 1 : StyleSheet.hairlineWidth }]}>
+  return <Group padded outline={highlight ? t.accent : undefined} style={s.card}>
     <View style={s.cardHead}>
       <Text accessibilityRole="header" style={[s.planName, { color: t.text }]}>{name}</Text>
       {badge && <View style={[s.badge, { backgroundColor: t.accentLight }]}><Text style={[s.badgeText, { color: t.accent }]}>{badge}</Text></View>}
@@ -41,21 +44,16 @@ function PlanCard({ t, name, tagline, price, was, unit, badge, highlight, action
       <Text style={[s.price, { color: t.text }]}>{price}</Text>
       <Text style={[s.unit, { color: t.textSecondary }]}>{unit}</Text>
     </View>
-    {action && <TouchableOpacity disabled={action.disabled} onPress={action.onPress} accessibilityRole="button"
-      accessibilityState={{ disabled: !!action.disabled }}
-      style={[s.cta, action.tone === 'accent' && { backgroundColor: t.accent }, action.tone === 'ink' && { backgroundColor: t.text },
-        action.tone === 'outline' && { borderWidth: 1.5, borderColor: t.border }, action.disabled && { opacity: 0.4 }]}>
-      <Text style={[s.ctaText, { color: action.tone === 'accent' ? '#fff' : action.tone === 'ink' ? t.bg : t.text }]}>{noWidow(action.label)}</Text>
-    </TouchableOpacity>}
+    {action && <Button label={action.label} tone={action.tone} disabled={action.disabled} onPress={action.onPress} style={s.cta} />}
     <View style={s.benefits}>{shown.map((benefit) => <View key={benefit} style={s.benefit}>
-      <Ionicons name="checkmark" size={18} color={t.accent} />
+      <Ionicons name="checkmark" size={20} color={t.accent} />
       <Text style={[s.benefitText, { color: t.text }]}>{noWidow(benefit)}</Text>
     </View>)}</View>
-    {benefits.length > PREVIEW && <TouchableOpacity onPress={() => setOpen((value) => !value)} accessibilityRole="button" style={s.more}>
+    {benefits.length > PREVIEW && <TouchableOpacity activeOpacity={0.7} onPress={() => setOpen((value) => !value)} accessibilityRole="button" style={s.more}>
       <Text style={[s.moreText, { color: t.textSecondary }]}>{open ? 'Mostrar menos' : 'Mostrar más'}</Text>
-      <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={15} color={t.textSecondary} />
+      <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={t.textSecondary} />
     </TouchableOpacity>}
-  </View>;
+  </Group>;
 }
 
 export default function Plan() {
@@ -118,13 +116,13 @@ export default function Plan() {
   ];
   const cell = (value: Cell, strong: boolean) => typeof value === 'string'
     ? <Text style={[s.cell, { color: theme.text }]}>{value}</Text>
-    : value ? <Ionicons name="checkmark" size={18} color={strong ? theme.accent : theme.text} />
+    : value ? <Ionicons name="checkmark" size={20} color={strong ? theme.accent : theme.text} />
       : <Text style={[s.cell, { color: theme.textMute }]}>—</Text>;
 
   return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
     <Stack.Screen options={{ headerShown: false }} />
-    <View style={s.nav}><TouchableOpacity style={s.back} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver"><Ionicons name="chevron-back" size={21} color={theme.text} /></TouchableOpacity></View>
-    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 40 }]}>
+    <NavBar onBack={() => router.back()} />
+    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
       {/* Pro se ofrece solo con el cobro encendido; con Pro activo se muestra
           como tu plan. */}
       <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(available ? 'Elige tu plan' : 'Tu plan')}</Text>
@@ -141,20 +139,18 @@ export default function Plan() {
         action={subscribe('annual', 'accent')} benefits={paidBenefits} />
       <PlanCard t={theme} name={`${paid.name} mensual`} tagline={tagline}
         price={packages.monthly?.priceString ?? mxn(paid.monthly)} unit="/mes"
-        action={subscribe('monthly', 'outline')} benefits={paidBenefits} /></>}
+        action={subscribe('monthly', 'neutral')} benefits={paidBenefits} /></>}
 
       {/* Quien ya es Fundador no ve la invitación. */}
-      {!founder && <View style={[s.special, { backgroundColor: theme.accentLight }]}>
+      {!founder && <Group padded outline={null} style={[s.card, { backgroundColor: theme.accentLight }]}>
         <View style={s.cardHead}>
           <Text accessibilityRole="header" style={[s.planName, { color: theme.text }]}>Fundadores</Text>
           <View style={[s.badge, { backgroundColor: theme.surface }]}><Text style={[s.badgeText, { color: theme.accent }]}>Por invitación</Text></View>
         </View>
         <Text style={[s.specialBody, { color: theme.text }]}>{noWidow(FOUNDER_BENEFITS.join(' · '))}</Text>
         {/* Sin Pro a la vista, la invitación es la única acción: va en naranja. */}
-        <TouchableOpacity accessibilityRole="button" style={[s.cta, { backgroundColor: available ? theme.text : theme.accent }]} onPress={() => openMail('Patio · Fundadores')}>
-          <Text style={[s.ctaText, { color: available ? theme.bg : '#fff' }]}>Pedir invitación</Text>
-        </TouchableOpacity>
-      </View>}
+        <Button label="Pedir invitación" tone={available ? 'ink' : 'accent'} style={s.cta} onPress={() => openMail('Patio · Fundadores')} />
+      </Group>}
 
       {showPro && <><Text style={[s.compareTitle, { color: theme.text }]}>{noWidow('Comparar planes')}</Text>
       <View style={[s.tableHead, { borderBottomColor: theme.sep }]}>
@@ -169,11 +165,11 @@ export default function Plan() {
       </View>)}</>}
 
       {available && <View style={s.footer}>
-        <TouchableOpacity disabled={busy !== null} onPress={() => act('restore')} accessibilityRole="button" style={s.link}>
+        <TouchableOpacity activeOpacity={0.7} disabled={busy !== null} onPress={() => act('restore')} accessibilityRole="button" style={s.link}>
           <Text style={[s.linkText, { color: theme.textSecondary }]}>Restaurar compras</Text>
         </TouchableOpacity>
         <Text style={[s.legal, { color: theme.textSecondary }]}>{noWidow('La suscripción se renueva automáticamente. Puedes cancelarla desde tu tienda.')}</Text>
-        {(['privacy', 'terms'] as const).map((kind) => <TouchableOpacity key={kind} onPress={() => {
+        {(['privacy', 'terms'] as const).map((kind) => <TouchableOpacity activeOpacity={0.7} key={kind} onPress={() => {
           const url = subscriptionLegalUrls()?.[kind];
           if (url) void Linking.openURL(url).catch(() => Alert.alert(noWidow('No pudimos abrir el enlace'), noWidow('Inténtalo de nuevo.')));
         }} accessibilityRole="link" style={s.link}><Text style={[s.linkText, { color: theme.textSecondary }]}>{noWidow(kind === 'privacy' ? 'Aviso de privacidad' : 'Condiciones de suscripción')}</Text></TouchableOpacity>)}
@@ -184,38 +180,35 @@ export default function Plan() {
 }
 const s = StyleSheet.create({
   root: { flex: 1 },
-  nav: { minHeight: 52, paddingHorizontal: 14 },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  content: { paddingHorizontal: 20, paddingTop: 0 },
+  content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
   title: { ...Type.title },
-  card: { marginTop: 16, padding: 20, borderRadius: 18, borderCurve: 'continuous' },
+  card: { marginTop: 16 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   planName: { fontSize: 17, lineHeight: 22, fontWeight: '700' },
-  badge: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 100 },
+  badge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: Radius.tag, borderCurve: 'continuous' },
   badgeText: { fontSize: 12, lineHeight: 16, fontWeight: '700' },
-  tagline: { marginTop: 2, fontSize: 14, lineHeight: 19 },
+  tagline: { marginTop: 2, fontSize: 15, lineHeight: 20 },
   priceRow: { flexDirection: 'row', alignItems: 'baseline', flexWrap: 'wrap', gap: 4, marginTop: 16 },
-  was: { fontSize: 17, textDecorationLine: 'line-through' },
+  was: { fontSize: 17, lineHeight: 22, textDecorationLine: 'line-through' },
   price: { ...Type.number },
-  unit: { fontSize: 14 },
-  cta: { minHeight: 54, borderRadius: 27, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', marginTop: 16 },
-  ctaText: { fontSize: 16, fontWeight: '700' },
+  unit: { fontSize: 15, lineHeight: 20 },
+  cta: { marginTop: 16 },
   benefits: { marginTop: 16, gap: 8 },
   benefit: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   benefitText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20 },
-  more: { minHeight: 40, marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  moreText: { fontSize: 14 },
-  special: { marginTop: 16, padding: 20, borderRadius: 18, borderCurve: 'continuous' },
+  // Se toca en 44 y deja 12 hasta la orilla de la caja, como arriba.
+  more: { minHeight: 44, marginBottom: -Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  moreText: { fontSize: 15, lineHeight: 20 },
   specialBody: { marginTop: 8, fontSize: 15, lineHeight: 20 },
-  compareTitle: { ...Type.section, marginTop: 40, marginBottom: 8 },
+  compareTitle: { ...Type.section, marginTop: 32, marginBottom: 8 },
   tableHead: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth },
-  colHead: { fontSize: 13, fontWeight: '700', textAlign: 'center' },
+  colHead: { fontSize: 13, lineHeight: 18, fontWeight: '700', textAlign: 'center' },
   col: { width: 72, alignItems: 'center' },
   tableRow: { flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingVertical: 8, borderBottomWidth: StyleSheet.hairlineWidth },
-  rowText: { flex: 1, minWidth: 0, fontSize: 14, lineHeight: 19, paddingRight: 8 },
-  cell: { fontSize: 14, fontWeight: '500' },
+  rowText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, paddingRight: 8 },
+  cell: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
   footer: { marginTop: 24, alignItems: 'flex-start' },
   link: { minHeight: 44, justifyContent: 'center' },
-  linkText: { fontSize: 14 },
+  linkText: { fontSize: 15, lineHeight: 20 },
   legal: { marginTop: 8, fontSize: 13, lineHeight: 18 },
 });

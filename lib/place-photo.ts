@@ -2,6 +2,7 @@ import { File } from 'expo-file-system';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 
+import { centerSquare } from './place-photo-url';
 import { supabase } from './supabase';
 
 export type PlacePhotoSource = 'camera' | 'library';
@@ -10,16 +11,18 @@ export type PlacePhotoSource = 'camera' | 'library';
 // ficha. Se guarda tal cual la tomó la persona, a 1600 px por el lado largo;
 // cada pantalla la acomoda a su marco.
 const LONG_SIDE = 1600;
+// La chica, para el recuadro de 44 de las listas (tres píxeles por punto y un poco más).
+const MINI_SIDE = 264;
 
 export class PlacePhotoPermissionError extends Error {}
 
 /** Abre la cámara o Fotos. Regresa null si la persona cancela. */
-export async function pickPlacePhoto(source: PlacePhotoSource): Promise<ImagePicker.ImagePickerAsset | null> {
+export async function pickPlacePhoto(source: PlacePhotoSource, extra: ImagePicker.ImagePickerOptions = {}): Promise<ImagePicker.ImagePickerAsset | null> {
   const permission = source === 'camera'
     ? await ImagePicker.requestCameraPermissionsAsync()
     : await ImagePicker.requestMediaLibraryPermissionsAsync();
   if (!permission.granted) throw new PlacePhotoPermissionError(source);
-  const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1, exif: false };
+  const options: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1, exif: false, ...extra };
   const result = source === 'camera'
     ? await ImagePicker.launchCameraAsync(options)
     : await ImagePicker.launchImageLibraryAsync(options);
@@ -61,6 +64,12 @@ export async function uploadPlacePhoto(negocioId: string, asset: Pick<ImagePicke
   const bucket = supabase.storage.from('place-photos');
   const upload = await bucket.upload(path, bytes, { contentType: 'image/jpeg', upsert: true });
   if (upload.error) throw upload.error;
+  // La chica va aparte: si falla, el recuadro usa la grande.
+  try {
+    const square = centerSquare(image.width, image.height);
+    const mini = await manipulateAsync(image.uri, [{ crop: square }, { resize: { width: MINI_SIDE, height: MINI_SIDE } }], { compress: 0.8, format: SaveFormat.JPEG });
+    await bucket.upload(`${auth.user.id}/${negocioId}-mini.jpg`, await new File(mini.uri).arrayBuffer(), { contentType: 'image/jpeg', upsert: true });
+  } catch { /* se usa la grande */ }
   // `?v=` evita que el teléfono siga mostrando la foto anterior.
   const url = `${bucket.getPublicUrl(path).data.publicUrl}?v=${Date.now()}`;
   const { error } = await supabase.from('negocios').update({ foto_url: url }).eq('id', negocioId);

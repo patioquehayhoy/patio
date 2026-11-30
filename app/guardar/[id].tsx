@@ -1,10 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
-import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { RetryLine } from '@/components/load-error';
+import { Chip } from '@/components/choice';
+import { NavBar } from '@/components/nav-bar';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { noWidow } from '@/lib/typography';
 import { LibraryListRow } from '@/components/library-list-row';
 import { FoodieLoading } from '@/components/foodie-loading';
@@ -19,7 +22,7 @@ import {
   type SavedPatioMeta,
 } from '@/lib/collections';
 import { getFavoritePatioIds, setFavoritePatioIds } from '@/lib/favorites';
-import { useTheme } from '@/lib/theme';
+import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 
 export default function SavePlaceScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -91,31 +94,25 @@ export default function SavePlaceScreen() {
   return (
     <KeyboardAvoidingView style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.navButton} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Cerrar">
-          <Ionicons name="close" size={21} color={theme.text} />
-        </TouchableOpacity>
-        <Text style={[s.navTitle, { color: theme.text }]}>{noWidow('Agregar a lista')}</Text>
-        <TouchableOpacity style={s.navButton} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Listo">
+      <NavBar title="Agregar a lista" icon="close" backLabel="Cerrar" onBack={() => router.back()} style={s.nav} right={(
+        <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Listo">
           <Text style={[s.done, { color: theme.accent }]}>Listo</Text>
         </TouchableOpacity>
-      </View>
+      )} />
 
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 36 }}>
+      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
         <Text style={[s.heroBody, { color: theme.textSecondary }]}>{noWidow('Elige una o varias. Sigues el lugar aunque no elijas ninguna.')}</Text>
 
-        {loading ? <FoodieLoading label="Cargando listas" /> : loadError ? <TouchableOpacity accessibilityRole="button" accessibilityLabel="Reintentar carga de listas" style={s.retry} onPress={reload}><Text style={{ color: theme.text }}>{noWidow('No pudimos cargar tus listas. Reintentar.')}</Text></TouchableOpacity> : <View style={[s.listCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-          {[...collections].sort((a, b) => a.title.localeCompare(b.title, 'es')).map((collection, index) => {
+        {loading ? <FoodieLoading label="Cargando listas" /> : loadError ? <RetryLine text="No pudimos cargar tus listas" onRetry={reload} /> : <Group style={s.listCard}>
+          {[...collections].sort((a, b) => a.title.localeCompare(b.title, 'es')).map((collection) => {
             const selected = collection.patioIds.includes(patioId);
             return (
-              <LibraryListRow key={collection.id} title={collection.title} count={collection.patioIds.length} unit="lugar" checked={selected} disabled={busy} divider={index > 0}
+              <LibraryListRow key={collection.id} title={collection.title} count={collection.patioIds.length} checked={selected} disabled={busy}
                 onPress={() => { void mutate(async () => { await togglePatioInCollection(collection.id, patioId); }); }} />
             );
           })}
-          <View style={[s.newRow, collections.length > 0 && { borderTopColor: theme.border, borderTopWidth: StyleSheet.hairlineWidth }]}>
-            <View style={[s.listGlyph, { backgroundColor: theme.bg }]}>
-              <Ionicons name="add" size={18} color={theme.textSecondary} />
-            </View>
+          <View style={s.newRow}>
+            <IconTile icon="add" />
             <TextInput
               value={newTitle}
               maxLength={60}
@@ -128,32 +125,19 @@ export default function SavePlaceScreen() {
               returnKeyType="done"
               onSubmitEditing={create}
             />
-            {!!newTitle.trim() && <TouchableOpacity disabled={busy} accessibilityState={{ disabled: busy, busy }} style={s.createButton} onPress={create} accessibilityRole="button" accessibilityLabel="Crear lista"><Text style={[s.create, { color: theme.accent }]}>{busy ? 'Guardando…' : 'Crear'}</Text></TouchableOpacity>}
+            {!!newTitle.trim() && <TouchableOpacity activeOpacity={0.7} disabled={busy} accessibilityState={{ disabled: busy, busy }} style={s.createButton} onPress={create} accessibilityRole="button" accessibilityLabel="Crear lista"><Text style={[s.create, { color: theme.accent }]}>{busy ? 'Guardando…' : 'Crear'}</Text></TouchableOpacity>}
           </View>
-        </View>}
+        </Group>}
 
-        <Text style={[s.sectionLabel, { color: theme.textMute }]}>{noWidow('SOLO PARA TI')}</Text>
-        <View style={[s.privateCard, { borderColor: theme.border }]}>
-          <BlurView intensity={theme.isDark ? 26 : 44} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
+        <GroupLabel>Solo para ti</GroupLabel>
+        <Group padded>
           <View style={s.statusRow}>
             {([
               ['want_to_go', 'Quiero ir', 'sparkles-outline'],
               ['visited', 'Ya fui', 'checkmark-outline'],
-            ] as const).map(([key, label, icon]) => {
-              const selected = meta.status === key;
-              return (
-                <TouchableOpacity
-                  key={key}
-                  onPress={() => updateMeta({ status: selected ? undefined : key })}
-                  style={[s.statusChip, { backgroundColor: selected ? theme.text : theme.surface }]}
-                  hitSlop={{ top: 3, bottom: 3, left: 3, right: 3 }}
-                  accessibilityRole="button"
-                  accessibilityState={{ selected }}>
-                  <Ionicons name={icon} size={15} color={selected ? theme.bg : theme.textSecondary} />
-                  <Text style={[s.statusText, { color: selected ? theme.bg : theme.text }]}>{label}</Text>
-                </TouchableOpacity>
-              );
-            })}
+            ] as const).map(([key, label, icon]) => (
+              <Chip key={key} label={label} icon={icon} selected={meta.status === key} onPress={() => updateMeta({ status: meta.status === key ? undefined : key })} />
+            ))}
           </View>
           <TextInput
             multiline
@@ -163,70 +147,50 @@ export default function SavePlaceScreen() {
             onChangeText={(note) => updateMeta({ note })}
             placeholder="Qué pedir, quién te lo recomendó, cuándo volver…"
             placeholderTextColor={theme.textMute}
-            style={[s.note, { color: theme.text, borderColor: theme.border }]}
+            style={[s.note, { color: theme.text, backgroundColor: theme.fill }]}
           />
-          {writeError && <TouchableOpacity style={s.retry} accessibilityRole="button" accessibilityLabel="Reintentar guardado de tus datos privados" onPress={() => { void updateMeta({}); }}><Text style={{ color: theme.textSecondary }}>{noWidow('No pudimos guardar tus cambios. Reintentar.')}</Text></TouchableOpacity>}
+          {writeError && <RetryLine text="No pudimos guardar tus cambios" onRetry={() => { void updateMeta({}); }} />}
           <View style={s.ratingRow}>
             <Text style={[s.ratingLabel, { color: theme.textSecondary }]}>{noWidow('Tu calificación')}</Text>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {[1, 2, 3, 4, 5].map((value) => (
-                <TouchableOpacity
+                <TouchableOpacity activeOpacity={0.7}
                   key={value}
                   onPress={() => updateMeta({ rating: meta.rating === value ? undefined : value })}
                   hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                   accessibilityRole="button"
                   accessibilityLabel={`${value} ${value === 1 ? 'estrella' : 'estrellas'}`}
                   accessibilityState={{ selected: value <= (meta.rating ?? 0) }}>
-                  <Ionicons name={value <= (meta.rating ?? 0) ? 'star' : 'star-outline'} size={21} color={value <= (meta.rating ?? 0) ? theme.accent : theme.textMute} />
+                  <Ionicons name={value <= (meta.rating ?? 0) ? 'star' : 'star-outline'} size={20} color={value <= (meta.rating ?? 0) ? theme.accent : theme.textMute} />
                 </TouchableOpacity>
               ))}
             </View>
           </View>
-        </View>
+        </Group>
 
-        <Text style={[s.sectionLabel, { color: theme.textMute }]}>PÚBLICO</Text>
-        <TouchableOpacity
-          style={[s.publicRow, { backgroundColor: theme.surface, borderColor: theme.border }]}
-          accessibilityRole="button"
-          accessibilityLabel="Escribir una reseña"
-          onPress={() => router.push({ pathname: '/resena/[id]', params: { id: patioId } })}>
-          <View style={[s.listGlyph, { backgroundColor: theme.accentSoft }]}>
-            <Ionicons name="chatbubble-outline" size={18} color={theme.accent} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={[s.listTitle, { color: theme.text }]}>{noWidow('Escribir una reseña')}</Text>
-            <Text style={[s.listMeta, { color: theme.textSecondary }]}>{noWidow('Se publicará con tu perfil.')}</Text>
-          </View>
-          <Ionicons name="chevron-forward" size={16} color={theme.textMute} />
-        </TouchableOpacity>
+        <GroupLabel>Público</GroupLabel>
+        <Group>
+          <Row lead={<IconTile icon="chatbubble-outline" color={theme.accent} background={theme.accentSoft} />} title="Escribir una reseña" sub="Se publicará con tu perfil." chevron
+            onPress={() => router.push({ pathname: '/resena/[id]', params: { id: patioId } })} accessibilityLabel="Escribir una reseña" />
+        </Group>
       </ScrollView>
     </KeyboardAvoidingView>
   );
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: 20 },
-  nav: { height: 52, marginHorizontal: -6, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  root: { flex: 1, paddingHorizontal: Layout.screen },
+  nav: { marginHorizontal: -Layout.screen },
   navButton: { minWidth: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  navTitle: { fontSize: 17, fontWeight: '700' },
-  done: { fontSize: 16, fontWeight: '700' },
-  heroBody: { marginTop: 7, maxWidth: 340, fontSize: 14, lineHeight: 20 },
-  listCard: { marginTop: 22, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  listGlyph: { width: 38, height: 38, borderRadius: 12, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
-  listTitle: { fontSize: 15, lineHeight: 19, fontWeight: '700' },
-  listMeta: { marginTop: 2, fontSize: 13, lineHeight: 18 },
-  newRow: { minHeight: 60, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  newInput: { flex: 1, minWidth: 0, minHeight: 52, paddingVertical: 12, fontSize: 15 },
+  done: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
+  heroBody: { ...Type.body, marginTop: 8 },
+  listCard: { marginTop: 16 },
+  newRow: { minHeight: 68, paddingHorizontal: Layout.inset, paddingVertical: Layout.row, flexDirection: 'row', alignItems: 'center', gap: Layout.gap },
+  newInput: { flex: 1, minWidth: 0, minHeight: 44, padding: 0, fontSize: 16 },
   createButton: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 4 },
-  retry: { minHeight: 44, paddingVertical: 12, justifyContent: 'center' },
-  create: { fontSize: 14, fontWeight: '700' },
-  sectionLabel: { marginTop: 28, marginBottom: 9, paddingHorizontal: 5, fontSize: 11, fontWeight: '700', letterSpacing: 0.8 },
-  privateCard: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', padding: 15 },
+  create: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
   statusRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  statusChip: { minHeight: 44, paddingVertical: 10, paddingHorizontal: 13, borderRadius: 22, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4 },
-  statusText: { fontSize: 13, fontWeight: '700' },
-  note: { minHeight: 88, marginTop: 13, padding: 13, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, fontSize: 14, lineHeight: 20, textAlignVertical: 'top' },
+  note: { minHeight: 88, marginTop: 12, paddingHorizontal: 16, paddingVertical: 12, borderRadius: Radius.control, borderCurve: 'continuous', fontSize: 15, lineHeight: 20, textAlignVertical: 'top' },
   ratingRow: { minHeight: 48, marginTop: 6, flexDirection: 'row', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' },
-  ratingLabel: { fontSize: 14 },
-  publicRow: { minHeight: 68, paddingHorizontal: 14, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  ratingLabel: { fontSize: 15, lineHeight: 20 },
 });

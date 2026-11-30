@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { photoPlaceholder } from '@/lib/photo-hash';
-import { useTheme, type Theme } from '@/lib/theme';
+import { Radius, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 export type ReviewPhotoData = { url: string; hash?: string; dish?: string; note?: string };
@@ -46,7 +46,7 @@ export function ReviewPhoto({ photo, load, onOpenInMenu }: {
       <TouchableOpacity
         style={s.row}
         onPress={toggle}
-        activeOpacity={0.85}
+        activeOpacity={0.7}
         accessibilityRole="imagebutton"
         accessibilityLabel={photo.dish ? `Foto de ${photo.dish}. Tócala para verla grande` : 'Foto de la visita. Tócala para verla grande'}>
         {image(s.thumb)}
@@ -69,7 +69,7 @@ export function ReviewPhoto({ photo, load, onOpenInMenu }: {
         <View style={s.openHead}>
           {!!photo.dish && <Text style={[s.dish, s.openDish]} allowFontScaling={true}>{photo.dish}</Text>}
           {!!onOpenInMenu && (
-            <TouchableOpacity style={s.menuLink} onPress={onOpenInMenu} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Ver ${photo.dish ?? 'el platillo'} en el menú`}>
+            <TouchableOpacity activeOpacity={0.7} style={s.menuLink} onPress={onOpenInMenu} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Ver ${photo.dish ?? 'el platillo'} en el menú`}>
               <Text style={s.menuLinkText} allowFontScaling={true}>Ver en el menú</Text>
               <Ionicons name="chevron-forward" size={14} color={theme.accent} />
             </TouchableOpacity>
@@ -125,7 +125,7 @@ export function ReviewPhotos({ photos, load, inMenu, onOpenInMenu }: {
             key={`${photo.url}-${index}`}
             style={s.stripCell}
             onPress={() => toggle(index)}
-            activeOpacity={0.85}
+            activeOpacity={0.7}
             accessibilityRole="imagebutton"
             accessibilityState={{ expanded: open === index }}
             accessibilityLabel={`Foto ${index + 1} de ${photos.length}${photo.dish ? `, ${photo.dish}` : ''}. ${open === index ? 'Toca para cerrarla' : 'Tócala para verla grande'}`}>
@@ -142,7 +142,7 @@ export function ReviewPhotos({ photos, load, inMenu, onOpenInMenu }: {
             <View style={s.openHead}>
               {!!shown.dish && <Text style={[s.dish, s.openDish]} allowFontScaling={true}>{shown.dish}</Text>}
               {!!linkFor(shown) && (
-                <TouchableOpacity style={s.menuLink} onPress={linkFor(shown)} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Ver ${shown.dish ?? 'el platillo'} en el menú`}>
+                <TouchableOpacity activeOpacity={0.7} style={s.menuLink} onPress={linkFor(shown)} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Ver ${shown.dish ?? 'el platillo'} en el menú`}>
                   <Text style={s.menuLinkText} allowFontScaling={true}>Ver en el menú</Text>
                   <Ionicons name="chevron-forward" size={14} color={theme.accent} />
                 </TouchableOpacity>
@@ -158,22 +158,22 @@ export function ReviewPhotos({ photos, load, inMenu, onOpenInMenu }: {
 
 function makeStyles(t: Theme) {
   return StyleSheet.create({
-    row: { marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    row: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 },
     // Varias: hasta 5 del mismo alto (72 como máximo) que se reparten el ancho.
-    strip: { marginTop: 10, flexDirection: 'row', gap: 8 },
+    strip: { marginTop: 8, flexDirection: 'row', gap: 8 },
     stripCell: { flex: 1, maxWidth: 72 },
-    stripThumb: { width: '100%', aspectRatio: 1, borderRadius: 14, borderCurve: 'continuous', backgroundColor: t.border },
+    stripThumb: { width: '100%', aspectRatio: 1, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.border },
     stripDim: { opacity: 0.5 },
-    thumb: { width: 72, height: 72, borderRadius: 14, borderCurve: 'continuous', backgroundColor: t.border },
+    thumb: { width: 72, height: 72, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.border },
     text: { flex: 1 },
     dish: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
     note: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
-    open: { marginTop: 10 },
-    large: { width: '100%', aspectRatio: 4 / 3, borderRadius: 14, borderCurve: 'continuous', backgroundColor: t.border },
+    open: { marginTop: 8 },
+    large: { width: '100%', aspectRatio: 4 / 3, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.border },
     openHead: { marginTop: 8, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     openDish: { flex: 1 },
     menuLink: { minHeight: 20, flexDirection: 'row', alignItems: 'center', gap: 2 },
     menuLinkText: { fontSize: 13, lineHeight: 18, fontWeight: '600', color: t.accent },
-    openNote: { marginTop: 4, fontSize: 15, lineHeight: 21, color: t.text },
+    openNote: { marginTop: 4, fontSize: 15, lineHeight: 20, color: t.text },
   });
 }

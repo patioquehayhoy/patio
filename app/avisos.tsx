@@ -1,9 +1,9 @@
+import { NavBar } from '@/components/nav-bar';
 import { defaultRitmo, getCachedRitmo } from '@/lib/ritmo';
 import { getTipoNegocio } from '@/lib/menu-store';
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
@@ -18,7 +18,7 @@ import {
 } from '@/lib/community-notifications';
 import { getFavoritePatioIds } from '@/lib/favorites';
 import { getReminder, setReminder } from '@/lib/local-reminders';
-import { useTheme } from '@/lib/theme';
+import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { disableVisits, enableVisits, visitsAvailable, visitsEnabled } from '@/lib/visits';
 
@@ -175,15 +175,9 @@ export default function AvisosScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.back} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={21} color={theme.text} />
-        </TouchableOpacity>
-        <Text accessibilityRole="header" style={[s.navTitle, { color: theme.text }]}>Notificaciones</Text>
-        <View style={s.back} />
-      </View>
+      <NavBar title="Notificaciones" onBack={() => router.back()} />
 
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 34 }]} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
         {system === 'denied' && <SettingsGroup c={sc}>
           <SettingsRow c={sc} icon="settings-outline" title="Activar en Ajustes" sub={systemLabel} onPress={() => Linking.openSettings()} />
         </SettingsGroup>}
@@ -207,8 +201,8 @@ export default function AvisosScreen() {
         ) : fondero ? (
           <SettingsGroup c={sc} label="Tu negocio">
             <SettingsRow c={sc} icon="star-outline" title="Reseñas nuevas" sub="Cuando alguien opina sobre tu Patio" trailing={toggle('businessActivity', 'Reseñas nuevas')} />
-            <SettingsRow c={sc} icon="chatbubble-ellipses-outline" title="Respuestas" sub="Cuando alguien responde lo que comentaste" divider trailing={toggle('socialActivity', 'Respuestas')} />
-            <SettingsRow c={sc} icon="stats-chart-outline" title="Resumen de ayer" sub="En la mañana: cuántas personas vieron tu menú ayer" divider trailing={toggle('dailySummary', 'Resumen de ayer')} />
+            <SettingsRow c={sc} icon="chatbubble-ellipses-outline" title="Respuestas" sub="Cuando alguien responde lo que comentaste" trailing={toggle('socialActivity', 'Respuestas')} />
+            <SettingsRow c={sc} icon="stats-chart-outline" title="Resumen de ayer" sub="En la mañana: cuántas personas vieron tu menú ayer" trailing={toggle('dailySummary', 'Resumen de ayer')} />
           </SettingsGroup>
         ) : (
           // Solo se ofrece lo que de verdad se envía. Lugares nuevos
@@ -217,8 +211,8 @@ export default function AvisosScreen() {
           <>
             <SettingsGroup c={sc} label="Tus lugares">
               <SettingsRow c={sc} icon="document-text-outline" title="Menú de hoy" sub="Cuando los lugares que sigues publican" trailing={toggle('patioPublications', 'Menú de hoy')} />
-              {remote.patioPublications && <SettingsRow c={sc} icon="options-outline" title="Elegir lugares" sub="Todas, Personalizadas o Ninguna, lugar por lugar" divider onPress={() => router.push('/avisos-lugares')} />}
-              <SettingsRow c={sc} icon="megaphone-outline" title="Promociones" sub="Avisos especiales de lugares que sigues" divider trailing={toggle('specialNotices', 'Promociones')} />
+              {remote.patioPublications && <SettingsRow c={sc} icon="options-outline" title="Elegir lugares" sub="Todas, Personalizadas o Ninguna, lugar por lugar" onPress={() => router.push('/avisos-lugares')} />}
+              <SettingsRow c={sc} icon="megaphone-outline" title="Promociones" sub="Avisos especiales de lugares que sigues" trailing={toggle('specialNotices', 'Promociones')} />
             </SettingsGroup>
             <SettingsGroup c={sc} label="Tu comunidad">
               <SettingsRow c={sc} icon="chatbubble-ellipses-outline" title="Comentarios y seguidores" sub="Cuando comentan tus reseñas, te responden o te quieren seguir" trailing={toggle('socialActivity', 'Comentarios y seguidores')} />
@@ -241,7 +235,6 @@ export default function AvisosScreen() {
               icon="location-outline"
               title="Tus visitas"
               sub="Al salir de un lugar, te preguntamos qué te pareció. Tu visita cuenta, sin tu nombre, para «Qué tan lleno»."
-              divider
               trailing={<ToggleSwitch value={visits} disabled={updating === 'visits'} accessibilityLabel="Tus visitas" onValueChange={updateVisits} />}
             />
           )}
@@ -253,8 +246,5 @@ export default function AvisosScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  navTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700' },
-  content: { paddingHorizontal: 20, paddingTop: 16 },
+  content: { paddingHorizontal: Layout.screen },
 });

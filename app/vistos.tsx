@@ -1,34 +1,25 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import { useRef } from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, RefreshControl, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { usePullRefresh } from '@/lib/use-pull-refresh';
+import { LoadError } from '@/components/load-error';
+import { EmptyState } from '@/components/empty-state';
+import { Group } from '@/components/group';
+import { PlaceRow, usePlaceActions } from '@/components/place-list';
+import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row';
 import { CollapsingHeader, CollapsingTitle } from '@/components/collapsing-header';
-import { PatioCardInfo } from '@/components/patio-card-info';
-import { PatioIdentityIcon } from '@/components/patio-identity-icon';
-import { patioCardAccessibilityLabel } from '@/lib/patio-card-info';
 import { FoodieLoading } from '@/components/foodie-loading';
 import { useViewedPatiosController } from '@/lib/controllers/useViewedPatiosController';
-import { useTheme, type Theme, Type } from '@/lib/theme';
+import { Layout, type Theme, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: t.bg },
-    content: { paddingBottom: 40 },
-    // Header editorial
-
-    // Lista
-    list: { paddingHorizontal: 20, gap: 8, marginTop: 16 },
-    card: { flexDirection: 'row', gap: 8, backgroundColor: t.surface, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, padding: 12 },
-    // Empty
-    empty: { minHeight: 520, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
-    emptyIcon: { width: 68, height: 68, borderRadius: 20, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
-    emptyTitle: { ...Type.section, color: t.text, textAlign: 'center' },
-    emptyText: { marginTop: 10, fontSize: 15, lineHeight: 21, fontWeight: '400', color: t.textSecondary, textAlign: 'center' },
-    cta: { marginTop: 26, minHeight: 54, paddingVertical: 12, paddingHorizontal: 24, borderRadius: 27, borderCurve: 'continuous', backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center' },
-    ctaText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF' },
+    content: { paddingBottom: Layout.end },
+    list: { marginHorizontal: Layout.screen, marginTop: 16 },
   });
 }
 
@@ -36,7 +27,15 @@ export default function VistosScreen() {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
-  const { patios, loading, loadError, reload } = useViewedPatiosController();
+  const { patios, loading, loadError, reload, remove } = useViewedPatiosController();
+  const pull = usePullRefresh(reload);
+  const actions = usePlaceActions({
+    label: 'Quitar de lo que viste',
+    swipe: 'Quitar',
+    icon: 'eye-off-outline',
+    message: (patio) => `Se quitará ${patio.name} de lo que viste.`,
+    onConfirm: (patio) => remove(patio.id),
+  });
   const scrollY = useRef(new Animated.Value(0)).current;
 
   return (
@@ -52,7 +51,10 @@ export default function VistosScreen() {
 
       <Animated.ScrollView
         contentContainerStyle={[s.content, { paddingTop: insets.top + 48 }]}
+        refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} progressViewOffset={insets.top + 48} />}
         showsVerticalScrollIndicator={false}
+        onScrollBeginDrag={() => closeOpenSwipeRow()}
+        onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)}
         scrollEventThrottle={16}
         onScroll={Animated.event([{ nativeEvent: { contentOffset: { y: scrollY } } }], { useNativeDriver: true })}>
 
@@ -64,31 +66,17 @@ export default function VistosScreen() {
           subtitle={noWidow('Las cocinas que abriste, lo más reciente primero')}
         />
 
-        {loading && !patios.length ? <FoodieLoading label="Cargando lugares" /> : loadError ? <View style={s.empty}>
-          <Text style={s.emptyTitle}>{noWidow('No pudimos cargar los lugares')}</Text>
-          <TouchableOpacity style={s.cta} accessibilityRole="button" accessibilityLabel="Reintentar" onPress={reload}><Text style={s.ctaText}>Reintentar</Text></TouchableOpacity>
-        </View> : patios.length === 0 ? (
-          <View style={s.empty}>
-            <View style={s.emptyIcon}>
-              <Ionicons name="eye-outline" size={32} color={theme.textSecondary} />
-            </View>
-            <Text style={s.emptyTitle} allowFontScaling={true}>{noWidow('Aún no has visto nada')}</Text>
-            <Text style={s.emptyText} allowFontScaling={true}>{noWidow('Cuando abras una cocina en el mapa, aparece aquí para volver rápido.')}</Text>
-            <TouchableOpacity style={s.cta} onPress={() => router.replace('/explorar')} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Ver qué hay hoy">
-              <Text style={s.ctaText} allowFontScaling={true}>{noWidow('Ver qué hay hoy')}</Text>
-            </TouchableOpacity>
-          </View>
+        {loading && !patios.length ? <FoodieLoading label="Cargando lugares" /> : loadError ? <LoadError title="No pudimos cargar los lugares" onRetry={reload} /> : patios.length === 0 ? (
+          <EmptyState icon="eye-outline" title="Aún no has visto nada" body="Cuando abras una cocina en el mapa, aparece aquí para volver rápido." action="Ver qué hay hoy" onAction={() => router.replace('/explorar')} />
         ) : (
-          <View style={s.list}>
-            {patios.map((patio) => <TouchableOpacity key={patio.id} style={s.card}
-              onPress={() => router.push(`/patio/${patio.id}`)} activeOpacity={0.85}
-              accessibilityRole="button" accessibilityLabel={patioCardAccessibilityLabel(patio)}>
-              <PatioIdentityIcon patio={patio} />
-              <PatioCardInfo patio={patio} />
-            </TouchableOpacity>)}
-          </View>
+          <Group style={s.list}>
+            {patios.map((patio, index) => (
+              <PlaceRow key={patio.id} patio={patio} actions={actions} onPress={() => router.push(`/patio/${patio.id}`)} />
+            ))}
+          </Group>
         )}
       </Animated.ScrollView>
+      {actions.element}
     </View>
   );
 }

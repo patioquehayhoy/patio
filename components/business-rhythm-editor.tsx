@@ -1,7 +1,6 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text } from 'react-native';
 
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { loadRitmo, saveRitmo } from '@/lib/business-places';
@@ -57,17 +56,16 @@ export function BusinessRhythmEditor({ colors, negocioId }: { colors: Theme; neg
 
   if (!negocioId) return <Text style={s.help}>{noWidow('Guarda tu negocio primero para elegir cómo es tu menú.')}</Text>;
   return (
-    <SettingsGroup c={sc}>
-      {OPTIONS.map((option, index) => (
+    <SettingsGroup c={sc} flush>
+      {OPTIONS.map((option) => (
         <SettingsRow
           key={option.value}
           c={sc}
           icon={option.icon}
           title={option.title}
           sub={option.sub}
-          divider={index > 0}
           onPress={() => { void choose(option.value); }}
-          trailing={(ritmo ?? fallback) === option.value ? <Ionicons name="checkmark" size={18} color={colors.accent} /> : <View style={s.markSlot} />}
+          selected={(ritmo ?? fallback) === option.value}
         />
       ))}
     </SettingsGroup>
@@ -77,6 +75,5 @@ export function BusinessRhythmEditor({ colors, negocioId }: { colors: Theme; neg
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     help: { fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    markSlot: { width: 18 },
   });
 }

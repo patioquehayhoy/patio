@@ -2,13 +2,16 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { GlassIconButton } from '@/components/glass-button';
+import { Button } from '@/components/button';
+import { DayDots } from '@/components/choice';
+import { Field } from '@/components/field';
+import { NavBar } from '@/components/nav-bar';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { deletePunto, loadWhereTheySell, savePunto } from '@/lib/business-places';
-import { dayName, dayShort, WEEK_ORDER } from '@/lib/puntos';
-import { Type, useTheme, type Theme } from '@/lib/theme';
+import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { getFonditaId } from '@/lib/user-store';
 
@@ -120,82 +123,49 @@ export default function PuntoEditarScreen() {
   return (
     <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={[s.nav, { paddingTop: insets.top + 8 }]}>
-        <GlassIconButton icon="chevron-back" accessibilityLabel="Volver" onPress={() => router.back()} />
-      </View>
+      <NavBar style={{ marginTop: insets.top }} onBack={() => router.back()} />
       {loading ? (
         <ActivityIndicator style={{ marginTop: 48 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
       ) : (
-        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 120 }]} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.floor }]} keyboardShouldPersistTaps="handled">
           <Text style={s.title} accessibilityRole="header">{noWidow(id ? (dia ? 'Lugar' : 'Sucursal') : dia ? 'Agregar lugar' : 'Agregar sucursal')}</Text>
           <Text style={s.help}>{noWidow(dia ? 'Dónde te encuentran esos días. Ese día, tu pin del mapa se pone aquí.' : 'Otro lugar donde vendes lo mismo. Sale en el mapa y en tu ficha.')}</Text>
 
-          <View style={s.card}>
-            <Text style={s.label}>Nombre</Text>
-            <TextInput
-              style={s.input}
+          <Group padded>
+            <Field
+              first
+              label="Nombre"
               value={nombre}
               onChangeText={(value) => setNombre(value.slice(0, 60))}
               placeholder={dia ? 'Tianguis de la Portales' : 'Sucursal Roma'}
-              placeholderTextColor={theme.textMute}
-              selectionColor={theme.accent}
               autoCapitalize="sentences"
               returnKeyType="next"
-              accessibilityLabel="Nombre"
             />
-            <View style={s.divider} />
-            <Text style={s.label}>Dirección</Text>
-            <TextInput
-              style={s.input}
+            <Field
+              label="Dirección"
               value={direccion}
               onChangeText={(value) => setDireccion(value.slice(0, 200))}
               placeholder="Calle y colonia"
-              placeholderTextColor={theme.textMute}
-              selectionColor={theme.accent}
               autoCapitalize="sentences"
               returnKeyType="search"
               onSubmitEditing={() => { void searchAddress(); }}
-              accessibilityLabel="Dirección"
             />
-          </View>
+          </Group>
 
           {dia && (
             <>
-              <Text style={s.sectionLabel}>Días</Text>
-              <View style={s.days}>
-                {WEEK_ORDER.map((day) => {
-                  const on = dias.includes(day);
-                  return (
-                    <TouchableOpacity
-                      key={day}
-                      style={[s.day, on && s.dayOn]}
-                      onPress={() => toggleDay(day)}
-                      activeOpacity={0.8}
-                      accessibilityRole="button"
-                      accessibilityLabel={dayName(day)}
-                      accessibilityState={{ selected: on }}>
-                      <Text style={[s.dayText, on && s.dayTextOn]}>{dayShort(day)}</Text>
-                    </TouchableOpacity>
-                  );
-                })}
-              </View>
+              <GroupLabel>Días</GroupLabel>
+              <DayDots days={dias} onToggle={toggleDay} />
             </>
           )}
 
-          <Text style={s.sectionLabel}>En el mapa</Text>
-          <View style={s.card}>
-            <TouchableOpacity style={s.action} onPress={() => { void markHere(); }} disabled={!!locating} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Marcar donde estoy">
-              <Ionicons name="navigate-outline" size={18} color={theme.accent} />
-              <Text style={s.actionText}>{locating === 'gps' ? 'Ubicando…' : 'Marcar donde estoy'}</Text>
-            </TouchableOpacity>
-            <View style={s.divider} />
-            <TouchableOpacity style={s.action} onPress={() => { void searchAddress(); }} disabled={!!locating} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Buscar la dirección">
-              <Ionicons name="search-outline" size={18} color={theme.accent} />
-              <Text style={s.actionText}>{locating === 'search' ? 'Buscando…' : 'Buscar la dirección'}</Text>
-            </TouchableOpacity>
-          </View>
+          <GroupLabel>En el mapa</GroupLabel>
+          <Group>
+            <Row lead={<IconTile icon="navigate-outline" color={theme.accent} />} title={locating === 'gps' ? 'Ubicando…' : 'Marcar donde estoy'} onPress={() => { void markHere(); }} disabled={!!locating} accessibilityLabel="Marcar donde estoy" />
+            <Row lead={<IconTile icon="search-outline" color={theme.accent} />} title={locating === 'search' ? 'Buscando…' : 'Buscar la dirección'} onPress={() => { void searchAddress(); }} disabled={!!locating} accessibilityLabel="Buscar la dirección" />
+          </Group>
           <View style={s.status} accessibilityLiveRegion="polite">
-            <Ionicons name={coords ? 'checkmark-circle' : 'ellipse-outline'} size={15} color={coords ? theme.accent : theme.textMute} />
+            <Ionicons name={coords ? 'checkmark-circle' : 'ellipse-outline'} size={16} color={coords ? theme.accent : theme.textMute} />
             <Text style={s.statusText}>{noWidow(coords ? 'Marcado en el mapa' : 'Todavía no está en el mapa')}</Text>
           </View>
 
@@ -207,15 +177,7 @@ export default function PuntoEditarScreen() {
         </ScrollView>
       )}
       <View style={[s.ctaWrap, { paddingBottom: insets.bottom + 16 }]}>
-        <TouchableOpacity
-          style={[s.cta, (!!blockedBy || saving) && s.ctaIdle]}
-          onPress={() => { void save(); }}
-          disabled={!!blockedBy || saving}
-          activeOpacity={0.85}
-          accessibilityRole="button"
-          accessibilityState={{ disabled: !!blockedBy || saving, busy: saving }}>
-          <Text style={[s.ctaText, !!blockedBy && s.ctaTextIdle]}>{noWidow(saving ? 'Guardando…' : blockedBy ?? 'Guardar')}</Text>
-        </TouchableOpacity>
+        <Button label={blockedBy ?? 'Guardar'} busy={saving} disabled={!!blockedBy} onPress={() => { void save(); }} />
       </View>
     </KeyboardAvoidingView>
   );
@@ -224,30 +186,13 @@ export default function PuntoEditarScreen() {
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    nav: { paddingHorizontal: 14, paddingBottom: 4 },
-    content: { paddingHorizontal: 20, paddingTop: 8 },
+    content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
     title: { ...Type.title, color: t.text },
-    help: { marginTop: 6, marginBottom: 20, fontSize: 14, lineHeight: 19, color: t.textSecondary },
-    card: { borderRadius: 18, borderCurve: 'continuous', backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, paddingHorizontal: 16 },
-    label: { marginTop: 12, fontSize: 13, fontWeight: '700', color: t.textSecondary },
-    input: { minHeight: 44, paddingVertical: 8, fontSize: 16, color: t.text },
-    divider: { height: StyleSheet.hairlineWidth, backgroundColor: t.border },
-    sectionLabel: { marginTop: 24, marginBottom: 8, fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', color: t.textSecondary },
-    days: { flexDirection: 'row', gap: 8 },
-    day: { flex: 1, maxWidth: 44, aspectRatio: 1, borderRadius: 100, alignItems: 'center', justifyContent: 'center', backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border },
-    dayOn: { backgroundColor: t.text, borderColor: t.text },
-    dayText: { fontSize: 15, fontWeight: '700', color: t.text },
-    dayTextOn: { color: t.bg },
-    action: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 10 },
-    actionText: { fontSize: 15, fontWeight: '700', color: t.accent },
-    status: { marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 6 },
-    statusText: { fontSize: 13, color: t.textSecondary },
+    help: { ...Type.body, marginTop: 8, marginBottom: 16, color: t.textSecondary },
+    status: { marginTop: 8, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },
+    statusText: { fontSize: 13, lineHeight: 18, color: t.textSecondary },
     delete: { marginTop: 32, minHeight: 44, justifyContent: 'center' },
-    deleteText: { fontSize: 15, fontWeight: '600', color: t.danger },
-    ctaWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 12, backgroundColor: t.bg },
-    cta: { minHeight: 54, borderRadius: 27, borderCurve: 'continuous', backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
-    ctaIdle: { backgroundColor: t.iconBg },
-    ctaText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF' },
-    ctaTextIdle: { color: t.textSecondary },
+    deleteText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: t.danger },
+    ctaWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: Layout.screen, paddingTop: 12, backgroundColor: t.bg },
   });
 }

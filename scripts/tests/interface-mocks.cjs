@@ -1,0 +1,29 @@
+// Piezas y números del sistema (components/group, button, edge, nav-bar… y lib/theme)
+// para probar pantallas sin vistas nativas. Los números reales los revisa
+// interface-system.test.cjs.
+const proxy = (value) => new Proxy({}, { get: () => value });
+const tokens = {
+  Layout: proxy(16), Radius: { tag: 6, section: 8, compact: 9, filter: 10, option: 11, control: 12.5, row: 12, card: 18, sheet: 26, phone: 44 }, IconSize: proxy(20), Press: { control: 0.7, filled: 0.85 },
+  Type: proxy({}), Fonts: { brand: 'brand' }, Spacing: proxy(16),
+};
+const pieces = {
+  '@/components/group': {
+    Group: 'Group', GroupLabel: 'GroupLabel', BoxButton: 'BoxButton', IconTile: 'IconTile', Tile: 'Tile', CheckTile: 'CheckTile', Row: 'Row',
+    Contour: 'Contour', Lit: 'Lit', usePressed: () => [false, { onPressIn() {}, onPressOut() {} }],
+  },
+  '@/components/button': { Button: 'Button' },
+  '@/components/edge': { Edge: 'Edge' },
+  '@/components/nav-bar': { NavBar: 'NavBar' },
+  '@/components/empty-state': { EmptyState: 'EmptyState' },
+  '@/components/load-error': { LoadError: 'LoadError', RetryLine: 'RetryLine' },
+  '@/components/choice': { Chip: 'Chip', DayDots: 'DayDots', Segmented: 'Segmented' },
+  '@/components/compact-button': { CompactButton: 'CompactButton' },
+  '@/components/sheet-grabber': { SheetGrabber: 'SheetGrabber' },
+  '@/components/avatar-circle': { AvatarCircle: 'AvatarCircle' },
+  '@/components/place-list': { PlaceRow: 'PlaceRow', usePlaceActions: () => ({ element: null }) },
+};
+/** El botón dibujado, para tocarlo en la prueba: `{ ...pieces, '@/components/button': { Button: drawnButton } }`. */
+const drawnButton = (props) => ({ type: 'TouchableOpacity', props: { ...props, accessibilityRole: 'button', accessibilityLabel: props.accessibilityLabel ?? props.label, disabled: !!(props.disabled || props.busy), accessibilityState: { disabled: !!(props.disabled || props.busy), busy: !!props.busy } } });
+/** Recorre también lo que las piezas reciben por propiedad (a la izquierda y a la derecha). */
+const slots = (node) => [node.props?.children, node.props?.lead, node.props?.right, node.props?.accessory];
+module.exports = { tokens, pieces, slots, drawnButton };

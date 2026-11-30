@@ -1,0 +1,657 @@
+{
+ "vueltas": 2,
+ "negocios": {
+  "fonda": {
+   "tiene_logo": {
+    "probabilidades": {
+     "listo": 0.015,
+     "letrero": 0.73,
+     "no": 0.255
+    },
+    "elige": "letrero"
+   },
+   "cuadrito": {
+    "probabilidades": {
+     "logo": 0.01,
+     "fachada": 0.215,
+     "platillo": 0.6100000000000001,
+     "persona": 0.105,
+     "dibujo": 0.060000000000000005
+    },
+    "elige": "platillo"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.015,
+     "platillo": 0.365,
+     "pizarron": 0.61,
+     "persona": 0.01,
+     "logo": 0.0
+    },
+    "elige": "pizarron"
+   },
+   "sin_logo": {
+    "probabilidades": {
+     "dibujo": 0.225,
+     "iniciales": 0.05,
+     "foto": 0.72,
+     "vacio": 0.005
+    },
+    "elige": "foto"
+   },
+   "escalas": {
+    "importa_logo": 1.89,
+    "importa_portada": 2.67,
+    "ganas": 2.73,
+    "pena": 2.27,
+    "obligatorio": 2.32,
+    "dificil_foto": 1.78
+   }
+  },
+  "callejon": {
+   "tiene_logo": {
+    "probabilidades": {
+     "listo": 0.01,
+     "letrero": 0.735,
+     "no": 0.255
+    },
+    "elige": "letrero"
+   },
+   "cuadrito": {
+    "probabilidades": {
+     "logo": 0.02,
+     "fachada": 0.14500000000000002,
+     "platillo": 0.525,
+     "persona": 0.105,
+     "dibujo": 0.20500000000000002
+    },
+    "elige": "platillo"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.015,
+     "platillo": 0.6799999999999999,
+     "pizarron": 0.275,
+     "persona": 0.03,
+     "logo": 0.0
+    },
+    "elige": "platillo"
+   },
+   "sin_logo": {
+    "probabilidades": {
+     "dibujo": 0.30000000000000004,
+     "iniciales": 0.17500000000000002,
+     "foto": 0.515,
+     "vacio": 0.01
+    },
+    "elige": "foto"
+   },
+   "escalas": {
+    "importa_logo": 1.98,
+    "importa_portada": 2.3,
+    "ganas": 2.45,
+    "pena": 2.13,
+    "obligatorio": 2.58,
+    "dificil_foto": 1.98
+   }
+  },
+  "cocina": {
+   "tiene_logo": {
+    "probabilidades": {
+     "listo": 0.07500000000000001,
+     "letrero": 0.7,
+     "no": 0.22499999999999998
+    },
+    "elige": "letrero"
+   },
+   "cuadrito": {
+    "probabilidades": {
+     "logo": 0.07,
+     "fachada": 0.14500000000000002,
+     "platillo": 0.6950000000000001,
+     "persona": 0.035,
+     "dibujo": 0.055
+    },
+    "elige": "platillo"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.025,
+     "platillo": 0.78,
+     "pizarron": 0.185,
+     "persona": 0.01,
+     "logo": 0.0
+    },
+    "elige": "platillo"
+   },
+   "sin_logo": {
+    "probabilidades": {
+     "dibujo": 0.16,
+     "iniciales": 0.115,
+     "foto": 0.72,
+     "vacio": 0.005
+    },
+    "elige": "foto"
+   },
+   "escalas": {
+    "importa_logo": 2.43,
+    "importa_portada": 2.32,
+    "ganas": 2.57,
+    "pena": 2.21,
+    "obligatorio": 1.87,
+    "dificil_foto": 1.43
+   }
+  },
+  "casa": {
+   "tiene_logo": {
+    "probabilidades": {
+     "listo": 0.03,
+     "letrero": 0.04,
+     "no": 0.93
+    },
+    "elige": "no"
+   },
+   "cuadrito": {
+    "probabilidades": {
+     "logo": 0.025,
+     "fachada": 0.01,
+     "platillo": 0.7649999999999999,
+     "persona": 0.17,
+     "dibujo": 0.03
+    },
+    "elige": "platillo"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.0,
+     "platillo": 0.845,
+     "pizarron": 0.11,
+     "persona": 0.045,
+     "logo": 0.0
+    },
+    "elige": "platillo"
+   },
+   "sin_logo": {
+    "probabilidades": {
+     "dibujo": 0.115,
+     "iniciales": 0.12,
+     "foto": 0.755,
+     "vacio": 0.01
+    },
+    "elige": "foto"
+   },
+   "escalas": {
+    "importa_logo": 1.76,
+    "importa_portada": 2.72,
+    "ganas": 2.38,
+    "pena": 2.21,
+    "obligatorio": 2.04,
+    "dificil_foto": 1.0
+   }
+  },
+  "taquero": {
+   "tiene_logo": {
+    "probabilidades": {
+     "listo": 0.015,
+     "letrero": 0.91,
+     "no": 0.07500000000000001
+    },
+    "elige": "letrero"
+   },
+   "cuadrito": {
+    "probabilidades": {
+     "logo": 0.05,
+     "fachada": 0.16,
+     "platillo": 0.6950000000000001,
+     "persona": 0.04,
+     "dibujo": 0.055
+    },
+    "elige": "platillo"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.015,
+     "platillo": 0.84,
+     "pizarron": 0.135,
+     "persona": 0.01,
+     "logo": 0.0
+    },
+    "elige": "platillo"
+   },
+   "sin_logo": {
+    "probabilidades": {
+     "dibujo": 0.485,
+     "iniciales": 0.08499999999999999,
+     "foto": 0.42,
+     "vacio": 0.01
+    },
+    "elige": "dibujo"
+   },
+   "escalas": {
+    "importa_logo": 2.28,
+    "importa_portada": 2.62,
+    "ganas": 2.56,
+    "pena": 1.97,
+    "obligatorio": 2.12,
+    "dificil_foto": 1.16
+   }
+  },
+  "restaurantera": {
+   "tiene_logo": {
+    "probabilidades": {
+     "listo": 0.10500000000000001,
+     "letrero": 0.7,
+     "no": 0.195
+    },
+    "elige": "letrero"
+   },
+   "cuadrito": {
+    "probabilidades": {
+     "logo": 0.13,
+     "fachada": 0.20500000000000002,
+     "platillo": 0.555,
+     "persona": 0.03,
+     "dibujo": 0.08
+    },
+    "elige": "platillo"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.06,
+     "platillo": 0.65,
+     "pizarron": 0.26,
+     "persona": 0.03,
+     "logo": 0.0
+    },
+    "elige": "platillo"
+   },
+   "sin_logo": {
+    "probabilidades": {
+     "dibujo": 0.17,
+     "iniciales": 0.095,
+     "foto": 0.7250000000000001,
+     "vacio": 0.01
+    },
+    "elige": "foto"
+   },
+   "escalas": {
+    "importa_logo": 2.17,
+    "importa_portada": 2.65,
+    "ganas": 2.32,
+    "pena": 2.17,
+    "obligatorio": 1.99,
+    "dificil_foto": 1.32
+   }
+  }
+ },
+ "comensales": {
+  "oficina": {
+   "reconocer": {
+    "probabilidades": {
+     "logo": 0.62,
+     "fachada": 0.23500000000000001,
+     "platillo": 0.10500000000000001,
+     "dibujo": 0.0,
+     "iniciales": 0.04
+    },
+    "elige": "logo"
+   },
+   "confianza": {
+    "probabilidades": {
+     "logo": 0.09,
+     "fachada": 0.18,
+     "platillo": 0.72,
+     "dibujo": 0.01
+    },
+    "elige": "platillo"
+   },
+   "mezcla_orden": {
+    "probabilidades": {
+     "todos_igual": 0.615,
+     "cada_quien": 0.265,
+     "solo_foto": 0.12
+    },
+    "elige": "todos_igual"
+   },
+   "mezcla_encontrar": {
+    "probabilidades": {
+     "todos_igual": 0.005,
+     "cada_quien": 0.885,
+     "solo_foto": 0.11
+    },
+    "elige": "cada_quien"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.005,
+     "platillo": 0.89,
+     "pizarron": 0.10500000000000001,
+     "logo": 0.0,
+     "generica": 0.0
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "importa_logo": 2.11,
+    "importa_foto_real": 1.44,
+    "generica_molesta": 2.84,
+    "logo_borroso": 2.81
+   }
+  },
+  "senor": {
+   "reconocer": {
+    "probabilidades": {
+     "logo": 0.31,
+     "fachada": 0.535,
+     "platillo": 0.115,
+     "dibujo": 0.01,
+     "iniciales": 0.03
+    },
+    "elige": "fachada"
+   },
+   "confianza": {
+    "probabilidades": {
+     "logo": 0.03,
+     "fachada": 0.585,
+     "platillo": 0.375,
+     "dibujo": 0.01
+    },
+    "elige": "fachada"
+   },
+   "mezcla_orden": {
+    "probabilidades": {
+     "todos_igual": 0.8200000000000001,
+     "cada_quien": 0.09,
+     "solo_foto": 0.09
+    },
+    "elige": "todos_igual"
+   },
+   "mezcla_encontrar": {
+    "probabilidades": {
+     "todos_igual": 0.035,
+     "cada_quien": 0.865,
+     "solo_foto": 0.1
+    },
+    "elige": "cada_quien"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.035,
+     "platillo": 0.78,
+     "pizarron": 0.185,
+     "logo": 0.0,
+     "generica": 0.0
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "importa_logo": 1.92,
+    "importa_foto_real": 1.46,
+    "generica_molesta": 2.98,
+    "logo_borroso": 3.05
+   }
+  },
+  "estudiante": {
+   "reconocer": {
+    "probabilidades": {
+     "logo": 0.225,
+     "fachada": 0.38,
+     "platillo": 0.355,
+     "dibujo": 0.015,
+     "iniciales": 0.025
+    },
+    "elige": "fachada"
+   },
+   "confianza": {
+    "probabilidades": {
+     "logo": 0.01,
+     "fachada": 0.09,
+     "platillo": 0.9,
+     "dibujo": 0.0
+    },
+    "elige": "platillo"
+   },
+   "mezcla_orden": {
+    "probabilidades": {
+     "todos_igual": 0.615,
+     "cada_quien": 0.225,
+     "solo_foto": 0.16
+    },
+    "elige": "todos_igual"
+   },
+   "mezcla_encontrar": {
+    "probabilidades": {
+     "todos_igual": 0.015,
+     "cada_quien": 0.6599999999999999,
+     "solo_foto": 0.325
+    },
+    "elige": "cada_quien"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.0,
+     "platillo": 0.92,
+     "pizarron": 0.08,
+     "logo": 0.0,
+     "generica": 0.0
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "importa_logo": 1.63,
+    "importa_foto_real": 1.14,
+    "generica_molesta": 2.87,
+    "logo_borroso": 2.74
+   }
+  },
+  "mama": {
+   "reconocer": {
+    "probabilidades": {
+     "logo": 0.375,
+     "fachada": 0.37,
+     "platillo": 0.235,
+     "dibujo": 0.01,
+     "iniciales": 0.01
+    },
+    "elige": "logo"
+   },
+   "confianza": {
+    "probabilidades": {
+     "logo": 0.06,
+     "fachada": 0.475,
+     "platillo": 0.455,
+     "dibujo": 0.01
+    },
+    "elige": "fachada"
+   },
+   "mezcla_orden": {
+    "probabilidades": {
+     "todos_igual": 0.585,
+     "cada_quien": 0.34,
+     "solo_foto": 0.075
+    },
+    "elige": "todos_igual"
+   },
+   "mezcla_encontrar": {
+    "probabilidades": {
+     "todos_igual": 0.005,
+     "cada_quien": 0.84,
+     "solo_foto": 0.155
+    },
+    "elige": "cada_quien"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.015,
+     "platillo": 0.745,
+     "pizarron": 0.24,
+     "logo": 0.0,
+     "generica": 0.0
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "importa_logo": 1.54,
+    "importa_foto_real": 1.52,
+    "generica_molesta": 2.88,
+    "logo_borroso": 2.96
+   }
+  },
+  "foraneo": {
+   "reconocer": {
+    "probabilidades": {
+     "logo": 0.375,
+     "fachada": 0.31,
+     "platillo": 0.29000000000000004,
+     "dibujo": 0.01,
+     "iniciales": 0.015
+    },
+    "elige": "logo"
+   },
+   "confianza": {
+    "probabilidades": {
+     "logo": 0.10500000000000001,
+     "fachada": 0.16,
+     "platillo": 0.725,
+     "dibujo": 0.01
+    },
+    "elige": "platillo"
+   },
+   "mezcla_orden": {
+    "probabilidades": {
+     "todos_igual": 0.7150000000000001,
+     "cada_quien": 0.16999999999999998,
+     "solo_foto": 0.115
+    },
+    "elige": "todos_igual"
+   },
+   "mezcla_encontrar": {
+    "probabilidades": {
+     "todos_igual": 0.0,
+     "cada_quien": 0.89,
+     "solo_foto": 0.11000000000000001
+    },
+    "elige": "cada_quien"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.015,
+     "platillo": 0.87,
+     "pizarron": 0.115,
+     "logo": 0.0,
+     "generica": 0.0
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "importa_logo": 1.84,
+    "importa_foto_real": 1.82,
+    "generica_molesta": 2.82,
+    "logo_borroso": 2.79
+   }
+  },
+  "jubilada": {
+   "reconocer": {
+    "probabilidades": {
+     "logo": 0.060000000000000005,
+     "fachada": 0.745,
+     "platillo": 0.16499999999999998,
+     "dibujo": 0.015,
+     "iniciales": 0.015
+    },
+    "elige": "fachada"
+   },
+   "confianza": {
+    "probabilidades": {
+     "logo": 0.015,
+     "fachada": 0.495,
+     "platillo": 0.45999999999999996,
+     "dibujo": 0.03
+    },
+    "elige": "fachada"
+   },
+   "mezcla_orden": {
+    "probabilidades": {
+     "todos_igual": 0.74,
+     "cada_quien": 0.175,
+     "solo_foto": 0.08499999999999999
+    },
+    "elige": "todos_igual"
+   },
+   "mezcla_encontrar": {
+    "probabilidades": {
+     "todos_igual": 0.05,
+     "cada_quien": 0.45,
+     "solo_foto": 0.5
+    },
+    "elige": "solo_foto"
+   },
+   "portada": {
+    "probabilidades": {
+     "fachada": 0.04,
+     "platillo": 0.685,
+     "pizarron": 0.275,
+     "logo": 0.0,
+     "generica": 0.0
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "importa_logo": 1.57,
+    "importa_foto_real": 1.35,
+    "generica_molesta": 2.99,
+    "logo_borroso": 3.16
+   }
+  }
+ },
+ "opciones": {
+  "negocio": {
+   "tiene": {
+    "listo": "Sí tengo logo y está en mi celular o computadora, listo para subir.",
+    "letrero": "Tengo un letrero, lona o cartel pintado con mi nombre, pero no un logo para subir.",
+    "no": "No tengo logo."
+   },
+   "cuadrito": {
+    "logo": "El logo de mi negocio.",
+    "fachada": "Una foto de mi fachada o de mi puesto.",
+    "platillo": "Una foto de mi mejor platillo.",
+    "persona": "Una foto mía o de mi equipo.",
+    "dibujo": "Nada; que la app ponga un dibujo del tipo de negocio (una olla, un taco, una taza)."
+   },
+   "portada": {
+    "fachada": "Una foto de mi fachada o de mi puesto.",
+    "platillo": "Una foto de mi mejor platillo.",
+    "pizarron": "Una foto de mi pizarrón o de mi menú de hoy.",
+    "persona": "Una foto mía o de mi equipo.",
+    "logo": "Mi logo grande."
+   },
+   "sin_logo": {
+    "dibujo": "Un dibujo del tipo de negocio: una olla, un taco, una taza.",
+    "iniciales": "Las iniciales de mi negocio.",
+    "foto": "La foto que ya subí de mi fachada o de mi platillo, recortada en cuadrito.",
+    "vacio": "El cuadrito vacío."
+   }
+  },
+  "comensal": {
+   "reconocer": {
+    "logo": "El logo del lugar.",
+    "fachada": "Una foto de la fachada o del puesto.",
+    "platillo": "Una foto de un platillo del lugar.",
+    "dibujo": "Un dibujo del tipo de lugar: una olla, un taco, una taza.",
+    "iniciales": "Las iniciales del lugar."
+   },
+   "mezcla": {
+    "todos_igual": "Todos los lugares llevan el mismo tipo de dibujo en su cuadrito: una olla, un taco, una taza, según el tipo.",
+    "cada_quien": "Cada lugar lleva su logo o su foto en el cuadrito; el que no tiene, lleva el dibujo de su tipo.",
+    "solo_foto": "Cada lugar lleva una foto suya (fachada o platillo) en el cuadrito; el que no tiene, lleva el dibujo de su tipo. No hay logos."
+   },
+   "portada": {
+    "fachada": "Una foto de la fachada o del puesto.",
+    "platillo": "Una foto de un platillo del lugar.",
+    "pizarron": "Una foto del pizarrón o del menú de hoy.",
+    "logo": "El logo del lugar, grande.",
+    "generica": "Una foto bonita de plantas e ingredientes, que no es del lugar."
+   }
+  }
+ }
+}

@@ -1,18 +1,59 @@
-import { PlaceIcon } from '@/components/place-icon';
-import type { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { useState } from 'react';
+import { StyleSheet, View, useWindowDimensions } from 'react-native';
+
+import { PatioGiros } from '@/components/business-category-icon';
 import { PatioStatusIndicator } from '@/components/patio-status-indicator';
+import type { PatioGiroGlyph } from '@/lib/business-category-icons';
+import { tileSize } from '@/lib/menu-tile';
+import { placeTileCandidates } from '@/lib/place-tile';
 import type { Patio } from '@/lib/patios';
 import { useTheme } from '@/lib/theme';
 
-/** Fixed identity slot; availability belongs to its corner, never to the glyph. */
-export function PatioIdentityIcon({ patio, icon = 'location-outline' }: { patio: Patio; icon?: keyof typeof Ionicons.glyphMap }) {
+/**
+ * El recuadro del lugar (28 nov 2026): 44, del mismo ancho que el cuadrito de
+ * fecha de Menús. Adentro va el logo si lo subieron; si no, su foto; si no, el
+ * dibujo de su tipo. El punto de abierto vive en su esquina, sobre la tarjeta
+ * y nunca sobre el glifo (contrato del 10–12 oct). Es decorativo: el estado y
+ * el nombre los dice la fila completa.
+ */
+export function PatioIdentityIcon({ patio }: { patio: Patio }) {
   const { theme } = useTheme();
-  return <View style={s.box}>
-    <PlaceIcon name={icon} size={18} color={theme.textSecondary} />
-    <PatioStatusIndicator patio={patio} />
-  </View>;
+  const { fontScale } = useWindowDimensions();
+  const candidates = placeTileCandidates(patio);
+  // Cuenta las imágenes que no abrieron; si cambian las direcciones, empieza de nuevo.
+  const key = `${patio.logoUrl ?? ''}|${patio.photoUrl ?? ''}`;
+  const [failure, setFailure] = useState({ key, count: 0 });
+  const failures = failure.key === key ? failure.count : 0;
+  const tile = candidates[Math.min(failures, candidates.length - 1)];
+  const size = tileSize(fontScale);
+  return (
+    <View style={{ width: size, height: size, flexShrink: 0 }}>
+      <View style={[s.frame, { borderRadius: size / 4, borderColor: theme.border, backgroundColor: tile.kind === 'logo' ? '#FFFFFF' : theme.iconBg }]} accessible={false}>
+        {tile.kind === 'icon' ? (
+          tile.icon.startsWith('patio-')
+            ? <PatioGiros name={tile.icon as PatioGiroGlyph} size={Math.round(size / 2)} color={theme.textSecondary} />
+            : <Ionicons name={tile.icon as keyof typeof Ionicons.glyphMap} size={Math.round(size / 2)} color={theme.textSecondary} />
+        ) : (
+          <Image
+            key={tile.uri}
+            source={{ uri: tile.uri }}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            cachePolicy="memory-disk"
+            transition={0}
+            recyclingKey={patio.id}
+            onError={() => setFailure({ key, count: failures + 1 })}
+            accessible={false}
+          />
+        )}
+      </View>
+      <PatioStatusIndicator patio={patio} />
+    </View>
+  );
 }
+
 const s = StyleSheet.create({
-  box: { width: 36, height: 36, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+  frame: { ...StyleSheet.absoluteFillObject, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
 });

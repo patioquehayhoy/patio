@@ -13,6 +13,57 @@ Estrella única, colonia/distancia y comparación de nombres en cuadrícula:
 Contrato posterior de columnas y elipsis, tras auditar Uber Base/Material:
 [columnas estables](CARD_COLUMNS_AUDIT_2026-10-12.md).
 
+## Un solo sistema (28 y 29 nov 2026)
+
+Manda sobre cualquier otra medida de este archivo. Se ve en el brandbook
+(`artifacts/patio-sistema.html`, parte 2 «Interfaz»); decisión y excepciones en
+[HOMOLOGACION](HOMOLOGACION_2026-11-28.md) y, para botones, esquinas, contorno y aire,
+[BOTONES_Y_ESQUINAS](BOTONES_Y_ESQUINAS_2026-11-29.md); números en `lib/theme.tsx`; lo
+cuida `scripts/tests/interface-system.test.cjs`.
+
+- **Columna:** margen 16, adentro 12, recuadro 44, aire 12: el recuadro lleva 12 por los
+  cuatro lados. El texto de toda fila empieza en 84; la etiqueta del grupo, en 28. Con
+  letra grande el recuadro crece hasta 57 y la columna con él.
+- **Vertical:** fila 12 y 12 (68; sin recuadro, 52 y el texto en 28). Etiqueta a 8
+  de su caja y a 24 de lo de arriba. Fin de pantalla, 32.
+- **Espacio:** 0, 1, 2, 4, 6, 8, 12, 16, 24, 32 y 48, en toda la app.
+- **Mapa y buscador:** buscar de 50 a 16 de los lados y a 8 de la barra de estado; filtros
+  de 40 a 6, donde mismo que en Patios. Pin 26 (toque de 40), grupo 32 (48). Hoja de
+  esquina 26 con la misma caja y la misma fila; tres resultados a la vista.
+- **Editor:** las mismas medidas, sin cajas: foto en 16, texto en 72, renglón de 68, 32
+  entre secciones y 24 a su primer platillo; título 21, platillo y precio 16, precio de la
+  sección 17, descripción 13.
+- **Ficha:** portada de 320 con la hoja 26 encima; 24 entre secciones y 12 entre platillos;
+  misma letra que el editor; cajas de 18 con 12 adentro; mapa de 92; reseñas a 32.
+- **Entrada y bienvenida:** margen 28 (`Layout.brand`), botón de 50 en vidrio, foto de
+  esquina 26 con su tarjeta de 18 a 8.
+- **Caja:** superficie, radio 18 y contorno de 1 pt (`line`, 12 %), sin sombra; también
+  en hojas y en los resultados del Mapa. Sin líneas entre filas. Se arma con `Group`; si
+  se toca entera, `BoxButton`; si va en color, sin contorno.
+- **Fila:** se ilumina al tocarla (`fill`, a 6 de la caja y del recuadro, esquina 12). Lo
+  elegido se queda iluminado con texto e ícono en acento; el peso no cambia.
+- **Esquinas:** lo que se toca, su alto ÷ 4 (50 → 12.5, 44 → 11, 40 → 10, 36 → 9, 32 → 8,
+  24 → 6); lo que contiene, hoja 26, caja y menú 18, lo iluminado y toda foto 12. Siempre
+  `borderCurve: 'continuous'`. Redondos: personas, círculo de elegir, interruptor, puntos
+  e insignias, mapa, vidrio flotante, barra de abajo, avisos que flotan y cámara.
+- **Contorno:** 1 pt en caja, campo suelto, buscador, filtros y opción sin elegir. Lo que
+  flota (`Edge`, `floatingEdge`): blanco 20 % de 1 pt en oscuro, negro 20 % y un filo en
+  claro. Botones y recuadros, sin contorno.
+- **Un gris** (`fill`): segundo botón, riel, fila tocada o elegida, sección actual,
+  pestaña elegida, campo adentro de una caja y botón apagado.
+- **Letra:** marca 32/39, 26/32, 21/26; 17/22, 16/21, 15/20, 13/18, 12/16, 11/14. El
+  14 desapareció. En negritas, el nombre de algo; en normal, una opción. Un dato
+  largo (correo, cuándo vence) va en su renglón (`detail`).
+- **Íconos:** 22 recuadro, 20 barras y controles, 16, 14, 12 y 32 en vacíos.
+- **Botones:** `Button` de 50 y 12.5 (los dos de una pantalla, igual); `CompactButton`
+  de 36 y 9 con área de 44. Elegir: `Chip` y `DayDots` de 44 y 11, `Segmented` en riel.
+  Campo suelto 50 y 12.5 con etiqueta 13/18 a 6; adentro de una caja, `Field`.
+- **Hojas:** radio 26, agarradera 36 × 4, cabecera de 44, velo 25 %, se arrastran.
+- **Gestos en toda lista:** tocar abre; deslizar, «Más» y lo que quita (confirma);
+  mantener 0.5 s, el menú de la fila; jalar actualiza. Con VoiceOver son acciones.
+- **Al tocar:** la fila se ilumina; controles 0.7 y botones con fondo 0.85. **Movimiento** 200 ms y un resorte. Un vacío
+  (`EmptyState`) y un «Reintentar» (`LoadError`, `RetryLine`).
+
 ## Identidad y agrupación
 
 Patio conserva su identidad local, editorial, botánica y sobria. El par
@@ -47,19 +98,10 @@ No usar verde para «tiene menú». Accesibilidad comunica el significado.
 
 ## Tipografía y texto
 
-Fonts.brand es Plus Jakarta Sans ExtraBold para identidad y títulos.
-Cuerpo y controles usan la fuente del sistema de cada plataforma.
-No declarar SF Pro Display como fuente cargada de Patio.
-
-| Rol | Tamaño base | Tratamiento |
-| --- | --- | --- |
-| Título de pantalla | 30–38 pt | Marca, 900, interletraje moderado negativo |
-| Nombre en tarjeta | 16 pt / 21 de línea | Sistema, 700 |
-| Cuerpo, campo y control | 14–16 pt | 400–500; botones y etiquetas principales 700 |
-| Colonia | 13 pt / 18 de línea | 400 |
-| Precio publicado | 14 pt / 20 de línea | 700, cifras tabulares, alineado a la derecha |
-| Métrica compacta | 12 pt / 18 de línea | 400, cifras tabulares |
-| Etiqueta de sección | 11–13 pt | 700; mayúsculas cuando aportan jerarquía |
+Monument (`Fonts.brand`) en títulos, nombres y números grandes, desde 20 pt; Neue
+Montreal en lo demás (600 o más se dibuja Semibold). Los tamaños son los de «Un
+solo sistema» y salen de `Type`. Precio: 16/21, negritas, cifras tabulares, a la
+derecha.
 
 300 se conserva donde se necesita una voz ligera; no se impone a todo el
 cuerpo pequeño. No reducir texto para forzarlo dentro de un botón. Usar
@@ -96,14 +138,14 @@ La colección pública no inventa métricas que su consulta no obtiene.
 - Calificación y cierre: la calificación («4.5 (1.3k)») nunca se encoge; el
   cierre ocupa el resto y baja de renglón. Con letra grande el cierre pasa
   a su propia línea.
-- El precio reserva 112 pt × fontScale en lista. La verificación tiene una
+- El precio reserva 84 pt × fontScale en lista (28 nov; antes 112, para que el
+  nombre quepa junto al recuadro de 44). La verificación tiene una
   columna independiente de 16 pt al final del bloque de nombre, reservada
   también cuando no hay sello. El nombre ocupa el ancho restante; nombre
   corto, largo o precio distinto no desplazan el sello.
-- Grid: precio arriba a la derecha, junto a la caja del icono. Esa fila
-  reserva 40 pt; debajo hay tres líneas de texto: nombre, ubicación y
-  calificación/cierre. Las reservas escalan con la letra. La zona superior
-  podrá incorporar una foto real del local en una iteración futura.
+- Grid: precio arriba a la derecha, junto al recuadro. Esa fila
+  reserva el alto del recuadro; debajo hay tres líneas de texto: nombre,
+  ubicación y calificación/cierre. Las reservas escalan con la letra.
 - Ficha: nombre completo; la línea de datos del encabezado lleva calificación, distancia y precio junto a seguidores (si no cabe, baja a su línea). Dirección y colonia completas van bajo el mapa.
 - Guardados pasa a una columna con fontScale > 1.4 o si las dos columnas no
   dejan 140 pt × fontScale de contenido y 24 pt de padding por card.
@@ -129,10 +171,16 @@ La colección pública no inventa métricas que su consulta no obtiene.
   grande. Cerrado/sin horario: omitir la hora.
 - Sin «Menú de hoy» ni «Sin horario» como líneas de metadata. Horario,
   publicación e inventario son conceptos independientes.
-- Icono neutral en caja **transparente de 36 pt**. Un punto sólido de 7 pt en
-  su esquina superior derecha indica disponibilidad, sin placa, anillo ni
-  contorno. Cierre próximo: faltan 30 minutos o menos. Sin horario fiable:
-  sin punto. Nunca sobre el glifo, junto al nombre ni en los pines del mapa.
+- **Recuadro de 44 pt** (28 nov; antes pin en caja transparente de 36), radio
+  11 (un cuarto), igual en Patios, Mapa, Vistos y colecciones (`PatioIdentityIcon`) y del
+  mismo ancho que el cuadrito de fecha de Menús. Adentro va el **logo** si lo
+  subieron; si no, su **foto**; si no, el **dibujo de su tipo** (nunca vacío:
+  una imagen que no abre cede a la siguiente). El logo va sobre blanco en los
+  dos temas. Crece con la letra hasta 1.3. La portada de la ficha va sin logo.
+- Un punto sólido de 7 pt en la esquina superior derecha del recuadro indica
+  disponibilidad, sin placa, anillo ni contorno. Cierre próximo: faltan 30
+  minutos o menos. Sin horario fiable: sin punto. Nunca sobre el glifo, junto
+  al nombre ni en los pines del mapa.
 - Horarios semanales en la ficha mantienen texto explícito por día.
 
 En Mapa, deslizar los resultados hacia abajo conserva búsqueda y pines,
@@ -140,6 +188,28 @@ recupera la navegación cuando no hay teclado y permite reabrir con foco o
 confirmar el término. El panel saliente no captura toques ni accesibilidad;
 solo la transición actual puede retirarlo. Evidencia y límite de diagnóstico
 nativo: [SEARCH_SWIPE_FIX](SEARCH_SWIPE_FIX_2026-10-10.md).
+
+## Bibliotecas en cajas: Menús y Patios (28 nov 2026)
+
+Una sola forma para las dos (decisiones y datos:
+[MENUS_Y_PATIOS](MENUS_Y_PATIOS_2026-11-28.md)). Sin título de pantalla.
+
+- Margen 16 para las cajas (superficie, radio 18 y contorno) y 28 para
+  etiquetas y contenido. Etiqueta `Type.label`, 24 arriba y 8 abajo; a la
+  derecha, la cuenta (Patios) o los controles (la primera de Menús).
+- Fila: recuadro de 44 a la izquierda, 12 de aire por los cuatro lados, texto en 84.
+  Sin líneas entre filas: se ilumina al tocarla.
+- Menús: cuadrito de fecha (`DateTile`), como hoja de calendario: día de la
+  semana en lo de esta semana y este mes, mes en lo anterior; el de hoy en
+  acento. Grupos «Lo que ven hoy», «Esta semana», «Este mes» y «Anteriores» con
+  la misma regla (`menuPeriod`): «Este mes» nunca lleva un cuadrito de octubre.
+  Sin nombre, «Menú del día». Segundo renglón: solo lo que el cuadrito no dice.
+- Patios: «Abiertos ahora», «Cerrados ahora» y «Sin horario», A–Z adentro. Los
+  demás órdenes, una sola caja con el nombre del orden y la cuenta. La hora se
+  actualiza cada minuto y al regresar a la app (`useNow`).
+- Deslizar: «Más» y «Eliminar» / «Dejar de seguir» (confirman). Mantener
+  presionado: el mismo menú de la fila. Seleccionar varios: en «···» y en ese
+  menú. Con VoiceOver, las dos son acciones de la fila.
 
 ## Barra de Mapa y Guardados
 
@@ -185,7 +255,7 @@ distancia; negar conserva el orden previo. No suponer ticket promedio.
 ## Geometría y superficies
 
 Márgenes 16–24 pt, separación interna 2–8 y entre grupos 16–32 según contenido.
-Cards normales: radio 18; sheets: 28–32; cápsulas: radio redondo.
+Cards normales: radio 18; sheets: 26. Lo demás, en «Un solo sistema».
 Controles: área efectiva mínima de 44 pt; ajustes mínimo 56 y listas 52,
 permitiendo crecimiento. Iconos de navegación 18–22 pt, compactos 12–18.
 Acciones de selección se reorganizan con letra grande; pills mantienen sus
@@ -237,9 +307,10 @@ La posición concreta del precio y la elección de sheets son decisiones de Pati
 
 ## Homologación Menús/editor — 2026-10-18
 
-- Menús: crear y Listas en círculos de 40 pt, iconos de 20–22 y área
-  táctil de 44; Listas usa carpeta como Guardados. Filas continuas con
-  separador fino, padding vertical 12 y sin cajas blancas separadas.
+- Menús: «···» en un control de 40 pt, ícono de 20 y área táctil de 44, a la
+  derecha de la primera etiqueta (Racha y Listas se quitaron, Parco 28 nov).
+  **Grupos en cajas** con su etiqueta chica (28 nov, Parco; reemplaza las filas
+  continuas sin cajas del 18 oct y del 22 nov): ver «Bibliotecas en cajas».
 - GlassIconButton: superficie temática bajo el vidrio para distinguirse
   sobre fondos claros; intensidad 20 claro / 16 oscuro.
 - Editor: navegación 40 pt, títulos de sección 14/20 y peso 700;
@@ -279,8 +350,7 @@ redibujado puntual en lugar de desmontarlos o dejarlos redibujando sin límite.
 Theme es la fuente de fondo, superficie, borde, texto, acento e iconBg para
 ambos roles. fonderoPalette adapta esos mismos tokens; no mantiene una paleta
 independiente. Perfil, Cuenta, Editar negocio y Avisos usan settingsColors
-compartido. Se elimina el beige exclusivo de iconos del negocio. El botón
-Listas de Menús usa la misma superficie neutra de los controles de Guardados.
+compartido. Se elimina el beige exclusivo de iconos del negocio. 
 El mapa conserva vidrio por su contexto flotante. Verificación visual móvil
 pendiente.
 
@@ -446,7 +516,7 @@ Rollback puntual: design/experiments/natural-header-actions-2026-10-18.patch.
 El combinado final-filter-lists-polish incluye este ajuste; los cortes anteriores
 se conservan como historial. Siempre comprobar --reverse --check antes de aplicar.
 
-### Escala tipográfica `Type` — 2026-10-25
+### Escala tipográfica `Type` — 2026-10-25, valores del 29 nov 2026
 
 `lib/theme.tsx` exporta `Type`: un rol por uso, con tamaño, interlineado y
 espaciado. Todos los estilos que usaban la fuente de marca ya la usan
@@ -455,20 +525,22 @@ en `Fonts`/`Type`.
 
 | Rol | Uso | Tamaño / interlineado / espaciado |
 |---|---|---|
-| `celebration` | nombre al terminar el alta | 46 / 50 / −0.46 |
-| `hero` | onboarding | 40 / 44 / −0.4 |
-| `screen` | título de pantalla, nombre del lugar, póster | 34 / 38 / −0.34 |
-| `number` | calificación grande | 34 / 38 / −0.34 |
-| `title` | vacíos grandes, sheets, perfil de foodie | 28 / 32 / −0.28 |
-| `section` | títulos de sección, vacíos chicos, nombre de plan | 22 / 26 / −0.22 |
-| `headline`, `body`, `subhead`, `caption`, `label` | texto del sistema | 17/22 · 15/22 · 13/18 · 12/16 · 11/14 (+0.8, mayúsculas) |
+| `celebration` | nombre al terminar el alta | 44 / 54 / 0 |
+| `hero` | entrada y bienvenida | 38 / 46 / 0 |
+| `screen`, `number` | título de pantalla, nombre del lugar, calificación grande | 32 / 39 / 0 |
+| `title` | título de documento, perfil | 26 / 32 / 0 |
+| `section` | sección, vacío, plan | 21 / 26 / 0 |
+| `headline` | barra y hoja | 17 / 22, negritas |
+| `row` | nombre de una fila (una opción, en normal) | 16 / 21 |
+| `body`, `note`, `caption` | lectura · segundo renglón · dato | 15/20 · 13/18 · 12/16 |
+| `label` | título de grupo, etiqueta de campo | 13 / 18, seminegrita, en minúsculas |
 
 La fuente de marca no lleva `fontWeight` (solo se carga el peso 800). Texto menor
 de 20 pt nunca en la fuente de marca. Mapa: puntos naranjas sin contorno con
 sombra leve, iguales en claro y oscuro. Sello de verificado pegado al final del
 nombre (el nombre largo se corta antes del sello).
 
-Auditoría 2026-10-25 (Pangram + Apple): interlineado de la app ya entre 1.3 y 1.4 en texto; el problema era el espaciado. Marca a −1% del tamaño, etiquetas a +7%, texto del sistema sin espaciado manual.
+Auditoría 2026-10-25 (Pangram + Apple): interlineado de la app ya entre 1.3 y 1.4 en texto; el problema era el espaciado. Marca a −1% del tamaño, texto del sistema sin espaciado manual (las etiquetas a +7 % salieron el 29 nov, con las mayúsculas).
 
 **Regla de no corte (2026-10-25):** ningún texto puede quedar recortado. Monument
 sube 1.04 y baja 0.32 del tamaño, así que su interlineado mínimo es 1.22; en Neue

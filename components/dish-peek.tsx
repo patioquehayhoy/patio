@@ -5,8 +5,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Edge } from '@/components/edge';
+import { SHEET_SPRING } from '@/lib/sheet-motion';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
-import { useTheme } from '@/lib/theme';
+import { Layout, Radius, useTheme } from '@/lib/theme';
 import { photoPlaceholder } from '@/lib/photo-hash';
 import { noWidow } from '@/lib/typography';
 
@@ -46,8 +48,8 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
     if (item) { setShown(item); setShownY(touchY); }
     // Entra con resorte suave (crece desde donde está el dedo); sale rápido.
     const animation = item
-      ? Animated.spring(progress, { toValue: 1, damping: 18, stiffness: 260, mass: 0.8, useNativeDriver: true })
-      : Animated.timing(progress, { toValue: 0, duration: 140, easing: Easing.in(Easing.cubic), useNativeDriver: true });
+      ? Animated.spring(progress, { toValue: 1, ...SHEET_SPRING })
+      : Animated.timing(progress, { toValue: 0, duration: 200, easing: Easing.in(Easing.cubic), useNativeDriver: true });
     animation.start(({ finished }) => { if (finished && !item) setShown(null); });
   }, [item, touchY, progress]);
 
@@ -82,7 +84,7 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
               ],
             },
           ]}>
-          <View style={[s.card, { width: cardWidth, backgroundColor: theme.surface, borderColor: theme.border }]}>
+          <View style={[s.card, { width: cardWidth, backgroundColor: theme.surface }]}>
           <View style={{ width: cardWidth, height: cardWidth * 0.75, backgroundColor: theme.border }}>
             <Image
               source={{ uri: shown.photo }}
@@ -116,6 +118,7 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
               <Text style={[s.description, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(shown.description)}</Text>
             )}
           </View>
+          <Edge />
           </View>
         </Animated.View>
       </Pressable>
@@ -125,16 +128,16 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
 
 const s = StyleSheet.create({
   layer: { zIndex: 60 },
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 24 },
-  card: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  body: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, gap: 2 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
+  card: { borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden' },
+  body: { padding: Layout.inset, gap: 2 },
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   name: { flex: 1, fontSize: 17, lineHeight: 22, fontWeight: '700' },
   price: { fontSize: 17, lineHeight: 22, fontWeight: '500', fontVariant: ['tabular-nums'] },
-  description: { fontSize: 14, lineHeight: 19, fontWeight: '400' },
+  description: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
   // Velo abajo de la foto, como en el carrusel: quién a la izquierda, cuántas a la derecha.
-  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 28, paddingBottom: 10, paddingHorizontal: 12, gap: 4 },
+  fade: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 32, paddingBottom: 12, paddingHorizontal: 12, gap: 4 },
   fadeFoot: { flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
-  fadeAuthor: { flex: 1, color: '#FFFFFF', fontSize: 13, lineHeight: 17, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
-  fadeCount: { color: '#FFFFFF', fontSize: 13, lineHeight: 17, fontWeight: '500', fontVariant: ['tabular-nums'], textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
+  fadeAuthor: { flex: 1, color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
+  fadeCount: { color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '500', fontVariant: ['tabular-nums'], textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
 });

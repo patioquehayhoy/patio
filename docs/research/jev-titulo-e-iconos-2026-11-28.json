@@ -1,0 +1,544 @@
+{
+ "app_negocio": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías y personas que venden comida publican su menú del día. El negocio tiene una pantalla con todos los menús que ha hecho. Abajo hay una barra fija con las partes de la app y la que está abierta se ve en naranja y con su nombre escrito: Menús, Actividad, Crear, Mi negocio, Ajustes.",
+ "app_comensal": "Una app mexicana de celular para saber qué hay hoy en lugares de comida cercanos. La persona tiene una pantalla con los lugares que sigue (entre 10 y 70). Abajo hay una barra fija con las partes de la app y la que está abierta se ve en naranja y con su nombre escrito: Mapa, Lugares, Perfil.",
+ "vueltas": 2,
+ "opciones": {
+  "titulo_negocio": {
+   "grande": "Arriba, en letras muy grandes, dice «Menús»; por ese espacio se ve un menú menos en la pantalla. Debajo empieza la lista.",
+   "chico": "Arriba, centrado y en letra normal, dice «Menús»; ocupa poco. Debajo empieza la lista.",
+   "sin_titulo": "Arriba no dice nada y la lista empieza más arriba. Que estás en «Menús» se ve abajo, en la barra."
+  },
+  "titulo_comensal": {
+   "grande": "Arriba, en letras muy grandes, dice «Lugares»; por ese espacio se ve un lugar menos en la pantalla. Debajo empieza la lista.",
+   "chico": "Arriba, centrado y en letra normal, dice «Lugares»; ocupa poco. Debajo empieza la lista.",
+   "sin_titulo": "Arriba no dice nada y la lista empieza más arriba. Que estás en «Lugares» se ve abajo, en la barra."
+  },
+  "icono": {
+   "pin_y_punto": "A la izquierda de cada lugar hay siempre el mismo dibujo de ubicación con un puntito verde, amarillo o gris según si está abierto. El nombre empieza un poco más a la derecha.",
+   "tipo_y_punto": "A la izquierda de cada lugar hay un dibujo distinto según el tipo (olla, taco, taza, pescado) con el mismo puntito. El nombre empieza un poco más a la derecha.",
+   "solo_punto": "No hay dibujo: solo el puntito antes del nombre.",
+   "sin_nada": "No hay dibujo ni puntito. Los abiertos y los cerrados se separan con un título: «Abiertos ahora» y «Cerrados ahora»."
+  },
+  "fila": {
+   "tres_renglones": "Cada lugar tiene tres renglones: nombre y precio; colonia y distancia; calificación y a qué hora cierra. Caben menos lugares en la pantalla.",
+   "dos_renglones": "Cada lugar tiene dos renglones: nombre y precio; colonia y distancia con la hora a la que cierra. La calificación se ve al abrir el lugar. Caben más lugares en la pantalla."
+  },
+  "sigues": {
+   "arriba": "Arriba de tus lugares hay una fila de tarjetas con lo reciente de las personas que sigues; ocupa como una quinta parte de la pantalla antes de tu primer lugar.",
+   "aparte": "Lo reciente de las personas que sigues está en otra pantalla, en la campanita de novedades; tus lugares empiezan de una vez."
+  }
+ },
+ "criterios_titulo": {
+  "rapidez": "¿Con cuál de las `opciones` llegas más rápido a lo que buscas?",
+  "sencillez": "¿Cuál de las `opciones` se ve más sencilla y con lo justo, sin repetir información?",
+  "no_equivocarse": "A veces tocas con prisa y te equivocas de pantalla. ¿Con cuál de las `opciones` te das cuenta antes de que estás en otra?"
+ },
+ "negocios": {
+  "fonda": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.05,
+     "chico": 0.32,
+     "sin_titulo": 0.63
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.01,
+     "chico": 0.675,
+     "sin_titulo": 0.315
+    },
+    "elige": "chico"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.88,
+     "chico": 0.095,
+     "sin_titulo": 0.025
+    },
+    "elige": "grande"
+   }
+  },
+  "callejon": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.035,
+     "chico": 0.30000000000000004,
+     "sin_titulo": 0.665
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.01,
+     "chico": 0.405,
+     "sin_titulo": 0.585
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.855,
+     "chico": 0.11000000000000001,
+     "sin_titulo": 0.035
+    },
+    "elige": "grande"
+   }
+  },
+  "cocina": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.025,
+     "chico": 0.26,
+     "sin_titulo": 0.7150000000000001
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.01,
+     "chico": 0.645,
+     "sin_titulo": 0.345
+    },
+    "elige": "chico"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.86,
+     "chico": 0.1,
+     "sin_titulo": 0.04
+    },
+    "elige": "grande"
+   }
+  },
+  "casa": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.015,
+     "chico": 0.265,
+     "sin_titulo": 0.72
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.01,
+     "chico": 0.49,
+     "sin_titulo": 0.5
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.755,
+     "chico": 0.175,
+     "sin_titulo": 0.07
+    },
+    "elige": "grande"
+   }
+  },
+  "taquero": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.01,
+     "chico": 0.22,
+     "sin_titulo": 0.77
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.005,
+     "chico": 0.5349999999999999,
+     "sin_titulo": 0.45999999999999996
+    },
+    "elige": "chico"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.8200000000000001,
+     "chico": 0.11499999999999999,
+     "sin_titulo": 0.065
+    },
+    "elige": "grande"
+   }
+  },
+  "restaurantera": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.035,
+     "chico": 0.345,
+     "sin_titulo": 0.62
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.005,
+     "chico": 0.6599999999999999,
+     "sin_titulo": 0.335
+    },
+    "elige": "chico"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.835,
+     "chico": 0.12,
+     "sin_titulo": 0.045
+    },
+    "elige": "grande"
+   }
+  }
+ },
+ "comensales": {
+  "oficina": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.015,
+     "chico": 0.20500000000000002,
+     "sin_titulo": 0.78
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.0,
+     "chico": 0.355,
+     "sin_titulo": 0.645
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.77,
+     "chico": 0.195,
+     "sin_titulo": 0.035
+    },
+    "elige": "grande"
+   },
+   "icono_encontrar_abiertos": {
+    "probabilidades": {
+     "pin_y_punto": 0.37,
+     "tipo_y_punto": 0.01,
+     "solo_punto": 0.125,
+     "sin_nada": 0.495
+    },
+    "elige": "sin_nada"
+   },
+   "icono_sencilla": {
+    "probabilidades": {
+     "pin_y_punto": 0.085,
+     "tipo_y_punto": 0.01,
+     "solo_punto": 0.69,
+     "sin_nada": 0.21500000000000002
+    },
+    "elige": "solo_punto"
+   },
+   "fila_decidir": {
+    "probabilidades": {
+     "tres_renglones": 0.885,
+     "dos_renglones": 0.115
+    },
+    "elige": "tres_renglones"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "arriba": 0.655,
+     "aparte": 0.345
+    },
+    "elige": "arriba"
+   }
+  },
+  "senor": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.08499999999999999,
+     "chico": 0.395,
+     "sin_titulo": 0.52
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.01,
+     "chico": 0.325,
+     "sin_titulo": 0.665
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.86,
+     "chico": 0.1,
+     "sin_titulo": 0.04
+    },
+    "elige": "grande"
+   },
+   "icono_encontrar_abiertos": {
+    "probabilidades": {
+     "pin_y_punto": 0.25,
+     "tipo_y_punto": 0.02,
+     "solo_punto": 0.11,
+     "sin_nada": 0.62
+    },
+    "elige": "sin_nada"
+   },
+   "icono_sencilla": {
+    "probabilidades": {
+     "pin_y_punto": 0.185,
+     "tipo_y_punto": 0.01,
+     "solo_punto": 0.615,
+     "sin_nada": 0.19
+    },
+    "elige": "solo_punto"
+   },
+   "fila_decidir": {
+    "probabilidades": {
+     "tres_renglones": 0.8300000000000001,
+     "dos_renglones": 0.16999999999999998
+    },
+    "elige": "tres_renglones"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "arriba": 0.225,
+     "aparte": 0.7749999999999999
+    },
+    "elige": "aparte"
+   }
+  },
+  "estudiante": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.005,
+     "chico": 0.13,
+     "sin_titulo": 0.865
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.005,
+     "chico": 0.265,
+     "sin_titulo": 0.73
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.85,
+     "chico": 0.12000000000000001,
+     "sin_titulo": 0.03
+    },
+    "elige": "grande"
+   },
+   "icono_encontrar_abiertos": {
+    "probabilidades": {
+     "pin_y_punto": 0.28500000000000003,
+     "tipo_y_punto": 0.055,
+     "solo_punto": 0.08,
+     "sin_nada": 0.58
+    },
+    "elige": "sin_nada"
+   },
+   "icono_sencilla": {
+    "probabilidades": {
+     "pin_y_punto": 0.05500000000000001,
+     "tipo_y_punto": 0.02,
+     "solo_punto": 0.8,
+     "sin_nada": 0.125
+    },
+    "elige": "solo_punto"
+   },
+   "fila_decidir": {
+    "probabilidades": {
+     "tres_renglones": 0.79,
+     "dos_renglones": 0.21
+    },
+    "elige": "tres_renglones"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "arriba": 0.375,
+     "aparte": 0.625
+    },
+    "elige": "aparte"
+   }
+  },
+  "mama": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.025,
+     "chico": 0.255,
+     "sin_titulo": 0.72
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.01,
+     "chico": 0.45499999999999996,
+     "sin_titulo": 0.5349999999999999
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.815,
+     "chico": 0.16,
+     "sin_titulo": 0.025
+    },
+    "elige": "grande"
+   },
+   "icono_encontrar_abiertos": {
+    "probabilidades": {
+     "pin_y_punto": 0.375,
+     "tipo_y_punto": 0.025,
+     "solo_punto": 0.055,
+     "sin_nada": 0.5449999999999999
+    },
+    "elige": "sin_nada"
+   },
+   "icono_sencilla": {
+    "probabilidades": {
+     "pin_y_punto": 0.15000000000000002,
+     "tipo_y_punto": 0.02,
+     "solo_punto": 0.615,
+     "sin_nada": 0.21500000000000002
+    },
+    "elige": "solo_punto"
+   },
+   "fila_decidir": {
+    "probabilidades": {
+     "tres_renglones": 0.86,
+     "dos_renglones": 0.14
+    },
+    "elige": "tres_renglones"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "arriba": 0.42,
+     "aparte": 0.58
+    },
+    "elige": "aparte"
+   }
+  },
+  "foraneo": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.01,
+     "chico": 0.175,
+     "sin_titulo": 0.815
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.005,
+     "chico": 0.27,
+     "sin_titulo": 0.7250000000000001
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.745,
+     "chico": 0.215,
+     "sin_titulo": 0.04
+    },
+    "elige": "grande"
+   },
+   "icono_encontrar_abiertos": {
+    "probabilidades": {
+     "pin_y_punto": 0.265,
+     "tipo_y_punto": 0.025,
+     "solo_punto": 0.10500000000000001,
+     "sin_nada": 0.605
+    },
+    "elige": "sin_nada"
+   },
+   "icono_sencilla": {
+    "probabilidades": {
+     "pin_y_punto": 0.28500000000000003,
+     "tipo_y_punto": 0.01,
+     "solo_punto": 0.595,
+     "sin_nada": 0.11
+    },
+    "elige": "solo_punto"
+   },
+   "fila_decidir": {
+    "probabilidades": {
+     "tres_renglones": 0.8200000000000001,
+     "dos_renglones": 0.18
+    },
+    "elige": "tres_renglones"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "arriba": 0.335,
+     "aparte": 0.665
+    },
+    "elige": "aparte"
+   }
+  },
+  "jubilada": {
+   "titulo_rapidez": {
+    "probabilidades": {
+     "grande": 0.095,
+     "chico": 0.28,
+     "sin_titulo": 0.625
+    },
+    "elige": "sin_titulo"
+   },
+   "titulo_sencillez": {
+    "probabilidades": {
+     "grande": 0.015,
+     "chico": 0.595,
+     "sin_titulo": 0.39
+    },
+    "elige": "chico"
+   },
+   "titulo_no_equivocarse": {
+    "probabilidades": {
+     "grande": 0.89,
+     "chico": 0.085,
+     "sin_titulo": 0.025
+    },
+    "elige": "grande"
+   },
+   "icono_encontrar_abiertos": {
+    "probabilidades": {
+     "pin_y_punto": 0.155,
+     "tipo_y_punto": 0.125,
+     "solo_punto": 0.14500000000000002,
+     "sin_nada": 0.575
+    },
+    "elige": "sin_nada"
+   },
+   "icono_sencilla": {
+    "probabilidades": {
+     "pin_y_punto": 0.24000000000000002,
+     "tipo_y_punto": 0.03,
+     "solo_punto": 0.51,
+     "sin_nada": 0.22
+    },
+    "elige": "solo_punto"
+   },
+   "fila_decidir": {
+    "probabilidades": {
+     "tres_renglones": 0.7849999999999999,
+     "dos_renglones": 0.21500000000000002
+    },
+    "elige": "tres_renglones"
+   },
+   "sigues_decidir": {
+    "probabilidades": {
+     "arriba": 0.255,
+     "aparte": 0.7450000000000001
+    },
+    "elige": "aparte"
+   }
+  }
+ }
+}

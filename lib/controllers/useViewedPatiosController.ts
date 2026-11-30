@@ -2,7 +2,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useRef, useState } from 'react';
 
 import { fetchFonditaById, type Patio } from '@/lib/patios';
-import { getViewedPatioIds } from '@/lib/stats';
+import { getViewedPatioIds, removeViewedPatio } from '@/lib/stats';
 
 export function useViewedPatiosController() {
   const [patios, setPatios] = useState<Patio[]>([]);
@@ -27,5 +27,9 @@ export function useViewedPatiosController() {
     void reload();
     return () => { requestRef.current += 1; };
   }, [reload]));
-  return { patios, loading, loadError, reload };
+  const remove = useCallback(async (id: string) => {
+    await removeViewedPatio(id);
+    setPatios((current) => current.filter((patio) => patio.id !== id));
+  }, []);
+  return { patios, loading, loadError, reload, remove };
 }

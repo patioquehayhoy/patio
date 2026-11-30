@@ -90,7 +90,7 @@
 
   /* Sumario */
   .toc{position:absolute;left:120px;right:120px;top:200px}
-  .toc .r{display:grid;grid-template-columns:96px 300px 1fr;align-items:start;padding:28px 0 32px;border-top:.5px solid rgba(17,18,20,.18)}
+  .toc .r{display:grid;grid-template-columns:96px 300px 1fr;align-items:start;padding:24px 0 26px;border-top:.5px solid rgba(17,18,20,.18)}
   .toc .no{font:400 15px/20px var(--ui);color:var(--accent);padding-top:10px}
   .toc .cx{font:800 40px/48px var(--brand);cursor:pointer}
   .toc .cx small{display:block;font:400 14px/20px var(--ui);color:var(--mute);margin-top:6px}
@@ -164,7 +164,7 @@
   .roles .s{font-size:34px;line-height:42px;margin-top:6px}
   .roles .d{font:400 14px/21px var(--ui);color:var(--soft);margin-top:8px}
   .scale2{position:absolute;left:120px;right:120px;top:236px}
-  .scale2 .r{display:grid;grid-template-columns:180px 1fr 220px;align-items:baseline;border-top:.5px solid rgba(17,18,20,.14);padding:13px 0 11px}
+  .scale2 .r{display:grid;grid-template-columns:180px 1fr 260px;align-items:baseline;border-top:.5px solid rgba(17,18,20,.14);padding:12px 0 10px}
   .scale2 .r:last-child{border-bottom:.5px solid rgba(17,18,20,.14)}
   .scale2 .m{font:400 13px/18px var(--ui);color:var(--mute);text-align:right}
   .generic{--brand:var(--sys);--ui:var(--sys)}
@@ -189,7 +189,7 @@
   .arr:before{content:"";width:12px;height:1px;background:rgba(17,18,20,.3)}
 
   /* Inventario */
-  .inv2{position:absolute;left:120px;right:120px;top:276px;columns:3;column-gap:56px}
+  .inv2{position:absolute;left:120px;right:120px;top:276px;columns:4;column-gap:40px}
   .inv2 h4{font:600 11px/14px var(--ui);letter-spacing:1px;text-transform:uppercase;color:var(--mute);margin:0 0 4px;break-after:avoid}
   .inv2 .g{break-inside:avoid;margin-bottom:20px}
   .inv2 .i{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:5px 0;border-top:.5px solid rgba(17,18,20,.12);font:400 14px/19px var(--ui)}
@@ -208,30 +208,31 @@
   .sb{height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 42px;font:600 17px/22px var(--ui)}
   .sb .ion{font-size:15px;margin-left:5px}
   .nav{height:52px;display:flex;align-items:center;padding:0 14px}
-  .nav .bx{width:44px;height:44px;display:grid;place-items:center;font-size:21px;color:var(--ink);flex:none}
+  .nav .bx{width:44px;height:44px;display:grid;place-items:center;font-size:20px;color:var(--ink);flex:none}
   .nav .tt{flex:1;text-align:center;font:600 17px/22px var(--ui)}
   .nav .act{width:44px;flex:none;text-align:right;font:600 16px/20px var(--ui);color:var(--accent)}
-  .ct{padding:8px 20px 40px}
-  .btn{height:54px;border-radius:27px;display:flex;align-items:center;justify-content:center;font:600 16px/20px var(--ui)}
+  .ct{padding:8px 16px 40px}
+  .btn{height:50px;border-radius:12.5px;display:flex;align-items:center;justify-content:center;font:600 16px/20px var(--ui)}
   .btn.or{background:var(--accent);color:#fff}
-  .btn.gl{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18);color:#fff}
+  .btn.gl{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);color:#fff}
   .btn.tx{height:44px;font-weight:400;color:var(--ink)}
   .dark .btn.tx{color:rgba(255,255,255,.78)}
-  .glabel{font:600 11px/14px var(--ui);letter-spacing:.8px;text-transform:uppercase;color:var(--mute);padding:0 6px 8px;margin-top:24px}
-  .card{background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 .5px var(--border);overflow:hidden}
-  .srow{min-height:56px;display:flex;align-items:center;gap:8px;padding:10px 16px}
-  .srow+.srow{border-top:.5px solid var(--border)}
-  .ibox{width:32px;height:32px;border-radius:10px;background:var(--iconBg);display:grid;place-items:center;color:var(--soft);font-size:17px;flex:none}
+  .glabel{font:600 13px/18px var(--ui);color:var(--soft);padding:0 12px 8px;margin-top:24px}
+  .card{background:var(--surface);border-radius:18px;overflow:hidden;position:relative}
+  .card:after{content:"";position:absolute;inset:0;border-radius:18px;border:1px solid var(--line);pointer-events:none}
+  .srow{min-height:68px;display:flex;align-items:center;gap:12px;padding:12px;position:relative}
+  .ibox{width:44px;height:44px;border-radius:11px;background:var(--iconBg);display:grid;place-items:center;color:var(--soft);font-size:22px;flex:none}
+  .ibox.n{font:600 17px/22px var(--ui)}
   .ibox.acc{background:var(--accentSoft);color:var(--accent)}
   .sbody{flex:1;min-width:0}
   .stitle{font:400 16px/21px var(--ui)}
-  .ssub{font:400 13px/17px var(--ui);color:var(--soft);margin-top:2px}
+  .ssub{font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
   .trail{display:flex;align-items:center;gap:6px;font:400 16px/21px var(--ui);color:var(--soft);flex:none}
   .trail .ion{font-size:16px;color:var(--mute)}
   .tg{width:44px;height:26px;border-radius:13px;background:var(--accent);position:relative;flex:none}
   .tg:after{content:"";position:absolute;top:2px;right:2px;width:22px;height:22px;border-radius:11px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.15)}
   .tg.off{background:var(--off)} .tg.off:after{right:auto;left:2px}
-  .tp{background:rgba(120,120,128,.12);border-radius:8px;padding:6px 11px;font:400 16px/20px var(--ui);color:var(--ink);flex:none}
+  .tp{background:var(--fill);border-radius:9px;padding:6px 11px;font:400 16px/20px var(--ui);color:var(--ink);flex:none}
   .lock{background:linear-gradient(175deg,#4a3c43 0%,#241d21 55%,#141113 100%);color:#fff}
   .ldate{text-align:center;font:600 20px/24px var(--ui);margin-top:14px;opacity:.9}
   .ltime{text-align:center;font:600 96px/100px var(--ui);letter-spacing:-2px;margin-bottom:150px}
@@ -243,14 +244,14 @@
   .nt .hd small{font:400 13px/18px var(--ui);color:#6e6e73;flex:none}
   .nt p{font:400 15px/20px var(--ui)}
   .kpi{padding:16px}
-  .kh{display:flex;align-items:center;gap:6px;font:600 13px/17px var(--ui);color:var(--soft)}
+  .kh{display:flex;align-items:center;gap:6px;font:600 13px/18px var(--ui);color:var(--soft)}
   .kh .ion{font-size:15px;color:var(--accent)}
   .kh .r{margin-left:auto;font-weight:400;color:var(--mute)}
   .kv{display:flex;align-items:baseline;gap:8px;margin-top:10px}
   .kv b{font:800 32px/39px var(--brand)}
   .kv span{font:400 15px/20px var(--ui);color:var(--soft)}
-  .kc{display:flex;align-items:center;gap:4px;font:400 13px/17px var(--ui);color:var(--soft);margin-top:2px}
-  .kc .ion{font-size:13px;color:var(--green)}
+  .kc{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:600 15px/20px var(--ui);margin-top:2px}
+  .kc span{font:400 13px/18px var(--ui);color:var(--soft)}
   .chart{position:relative;height:108px;display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;margin-top:20px}
   .chart i{display:block;background:rgba(17,18,20,.09);border-radius:6px 6px 2px 2px}
   .chart i.on{background:var(--accent)}
@@ -264,24 +265,24 @@
   .rk .nm{font:400 16px/21px var(--ui)}
   .rk .ct2{display:flex;align-items:center;gap:3px;font:600 13px/21px var(--ui);color:var(--soft)}
   .rk .ct2 .ion{font-size:13px;color:var(--accent)}
-  .ups{display:grid;grid-template-columns:32px 1fr 44px;column-gap:12px;align-items:start;padding:16px 0 12px 16px}
+  .ups{display:grid;grid-template-columns:44px 1fr 44px;column-gap:12px;align-items:start;padding:12px 0 12px 12px}
   .ups b{display:block;font:600 16px/21px var(--ui)}
-  .ups p{font:400 13px/17px var(--ui);color:var(--soft);margin-top:2px}
-  .ups .go{display:inline-flex;align-items:center;gap:4px;height:36px;font:600 14px/18px var(--ui);color:var(--accent)}
+  .ups p{font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
+  .ups .go{display:inline-flex;align-items:center;gap:4px;height:36px;font:600 15px/20px var(--ui);color:var(--accent)}
   .ups .x{width:44px;height:44px;margin-top:-10px;display:grid;place-items:center;font-size:20px;color:var(--mute)}
-  .dim{position:absolute;inset:0;background:rgba(17,18,20,.32)}
-  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:28px 28px 0 0;padding:8px 24px 34px}
-  .grab{width:36px;height:5px;border-radius:3px;background:rgba(17,18,20,.16);margin:0 auto 18px}
+  .dim{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+  .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:26px 26px 0 0;padding:8px 16px 34px}
+  .grab{width:36px;height:4px;border-radius:2px;background:rgba(17,18,20,.16);margin:0 auto 12px}
   .t-section{font:800 21px/26px var(--brand)}
   .t-title{font:800 26px/32px var(--brand)}
   .t-hero{font:800 38px/46px var(--brand)}
   .body15{font:400 15px/20px var(--ui);color:var(--soft)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-  .chip{min-height:40px;padding:0 16px;border-radius:20px;box-shadow:inset 0 0 0 .5px rgba(17,18,20,.16);display:inline-flex;align-items:center;font:400 14px/18px var(--ui)}
-  .chip.on{background:var(--ink);color:var(--bg);box-shadow:none}
-  .flabel{font:400 13px/17px var(--ui);color:var(--soft);margin:16px 0 6px}
-  .field{min-height:52px;border-radius:14px;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 14px;font:400 16px/21px var(--ui)}
-  .cnt{font:400 13px/17px var(--ui);color:var(--mute);padding-right:6px;flex:none}
+  .chip{min-height:44px;padding:0 16px;border-radius:11px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;font:600 15px/20px var(--ui)}
+  .chip.on{background:var(--accentSoft);color:var(--accent);box-shadow:none}
+  .flabel{font:600 13px/18px var(--ui);color:var(--ink);margin:16px 0 6px}
+  .field{min-height:50px;border-radius:12.5px;background:var(--fill);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 16px;font:400 16px/21px var(--ui)}
+  .cnt{font:400 13px/18px var(--ui);color:var(--mute);padding-right:6px;flex:none}
   .tchips{display:flex;gap:8px;overflow:hidden;margin-top:16px}
   .tchips .chip{flex:none}
   .swr{display:flex;gap:22px;margin-top:2px}
@@ -318,56 +319,56 @@
   .ob .txt{font:400 15px/21px var(--ui);color:rgba(255,255,255,.7);margin-top:8px}
   .ob .txt b{color:#fff;font-weight:600}
   .collage{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;flex:1;margin:28px 0}
-  .collage div{border-radius:14px;background-size:cover;background-position:center}
+  .collage div{border-radius:12px;background-size:cover;background-position:center}
   .perm{text-align:left;margin-top:28px;flex:1}
-  .prow{display:grid;grid-template-columns:40px 1fr;column-gap:14px;align-items:center;min-height:64px}
-  .pic{width:40px;height:40px;border-radius:20px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);display:grid;place-items:center;font-size:19px;color:#fff}
-  .pic.ok{background:#fff;color:var(--ink);box-shadow:none}
+  .prow{display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:center;min-height:68px}
+  .pic{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:19px;color:#fff}
+  .pic.ok{background:#fff;color:var(--ink)}
   .prow b{display:block;font:600 16px/21px var(--ui)}
-  .prow span{font:400 13px/17px var(--ui);color:rgba(255,255,255,.62)}
-  .drop{height:194px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 .5px rgba(17,18,20,.16);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--soft);font:400 15px/20px var(--ui)}
+  .prow span{font:400 13px/18px var(--ui);color:rgba(255,255,255,.62)}
+  .drop{height:194px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--soft);font:400 15px/20px var(--ui)}
   .drop .ion{font-size:28px;color:var(--soft)}
 
   /* Ficha */
   .fhero{position:relative;height:320px;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 46%,rgba(0,0,0,.66) 100%),url('../assets/hero/botanica-5.jpg') center/cover;color:#fff}
   .gc{position:absolute;top:62px;width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.85);display:grid;place-items:center;font-size:21px;color:#fff}
-  .fid{position:absolute;left:20px;right:20px;bottom:44px}
+  .fid{position:absolute;left:16px;right:16px;bottom:44px}
   .fid .nm{font:800 32px/39px var(--brand)}
   .fid .ds{font:400 15px/20px var(--ui);margin-top:2px}
-  .fmeta{height:32px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-  .fmeta span{font:400 14px/19px var(--ui);color:rgba(255,255,255,.86)} .fmeta span b{color:#fff;font-weight:600}
-  .follow{width:112px;height:32px;border-radius:16px;background:var(--accent);display:grid;place-items:center;font:600 15px/20px var(--ui);color:#fff}
-  .fsheet{position:relative;margin-top:-28px;background:var(--bg);border-radius:28px 28px 0 0;padding:24px 20px 0}
-  .fsum{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:24px;font:400 14px/20px var(--ui);color:var(--soft)}
+  .fmeta{height:36px;margin-top:16px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .fmeta span{font:400 15px/20px var(--ui);color:rgba(255,255,255,.86)} .fmeta span b{color:#fff;font-weight:600}
+  .fmeta .follow{width:112px;height:36px;border-radius:9px;background:var(--accent);display:grid;place-items:center;font:600 15px/20px var(--ui);color:#fff}
+  .fsheet{position:relative;margin-top:-26px;background:var(--bg);border-radius:26px 26px 0 0;padding:24px 16px 0}
+  .fsum{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:24px;font:400 15px/20px var(--ui);color:var(--soft)}
   .fsum b{font-weight:600;color:var(--ink)}
-  .fnot{display:flex;gap:8px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--accentSoft);margin-bottom:24px}
-  .fnot .ion{font-size:18px;color:var(--accent);margin-top:1px}
+  .fnot{display:flex;gap:8px;align-items:flex-start;padding:12px;border-radius:18px;background:var(--accentSoft);margin-bottom:24px}
+  .fnot .ion{font-size:20px;color:var(--accent)}
   .fnot p{font:400 15px/20px var(--ui)}
-  .fnot .go{display:inline-flex;align-items:center;gap:5px;height:32px;margin-top:4px;font:600 14px/18px var(--ui);color:var(--accent)}
-  .ml{font:600 11px/14px var(--ui);letter-spacing:.8px;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
-  .mg{margin-bottom:12px}
+  .fnot .go{display:inline-flex;align-items:center;gap:5px;height:32px;margin-top:4px;font:600 15px/20px var(--ui);color:var(--accent)}
+  .ml{font:800 21px/26px var(--brand);color:var(--ink);margin-bottom:8px}
+  .mg{margin-bottom:24px}
   .mi{display:flex;align-items:flex-start;gap:8px;margin-bottom:12px}
   .mi .nmb{flex:1;min-width:0}
   .mi .nmb b{display:block;font:600 16px/21px var(--ui)}
   .mi .nmb small{display:block;font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
-  .mi .pr{font:600 15px/21px var(--ui)}
-  .mi .hb{width:21px;height:21px;display:grid;place-items:center;font-size:17px;color:var(--mute);flex:none}
-  .feat{display:flex;align-items:center;gap:4px;font:600 11px/14px var(--ui);letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  .mi .pr{font:600 16px/21px var(--ui)}
+  .mi .hb{width:21px;height:21px;display:grid;place-items:center;font-size:16px;color:var(--mute);flex:none}
+  .feat{display:flex;align-items:center;gap:4px;font:600 13px/18px var(--ui);color:var(--accent);margin-bottom:2px}
   .feat .ion{font-size:11px}
   .facts{height:48px;display:flex;align-items:center;margin-bottom:8px}
   .fc{flex:1;min-width:0;display:flex;align-items:center;gap:4px;font:400 12px/16px var(--ui);color:var(--mute)}
-  .fc .ion{font-size:13px}
-  .fc.c{justify-content:center;gap:8px} .fc.c .ion{font-size:18px}
+  .fc .ion{font-size:14px}
+  .fc.c{justify-content:center;gap:8px} .fc.c .ion{font-size:16px}
   .fc.r{justify-content:flex-end}
   .busy{padding:16px;margin-bottom:16px}
   .bl{display:flex;align-items:center;gap:8px;font:600 15px/20px var(--ui)}
   .bl i{width:8px;height:8px;border-radius:4px;background:var(--accent);flex:none}
-  .bt{font:400 13px/17px var(--ui);color:var(--soft);margin-top:2px}
+  .bt{font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
   .bz{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end;height:72px;margin-top:16px}
   .bz i{display:block;background:rgba(17,18,20,.09);border-radius:4px 4px 1px 1px}
   .bz i.on{background:var(--accent)}
   .bzl{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:6px;font:400 11px/14px var(--ui);color:var(--mute)}
-  .map{height:92px;border-radius:18px;background:#D8D6D0;position:relative;overflow:hidden;box-shadow:inset 0 0 0 .5px var(--border)}
+  .map{height:92px;border-radius:18px;background:#D8D6D0;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
   .map:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 47%,rgba(255,255,255,.7) 47%,rgba(255,255,255,.7) 51%,transparent 51%),linear-gradient(0deg,transparent 40%,rgba(255,255,255,.7) 40%,rgba(255,255,255,.7) 46%,transparent 46%)}
   .map .mk{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:13px;background:var(--ink);display:grid;place-items:center;color:#fff;font-size:12px;box-shadow:0 0 0 .5px rgba(255,255,255,.82)}
 
@@ -376,22 +377,22 @@
   .ph{display:flex;align-items:center;gap:8px}
   .ph img{height:12px}
   .ph b{font:600 15px/20px var(--ui)}
-  .ph .lb{margin-left:auto;font:600 11px/14px var(--ui);letter-spacing:.8px;text-transform:uppercase;color:var(--mute)}
-  .pmeta{display:flex;align-items:center;gap:4px;font:400 13px/17px var(--ui);color:var(--soft);margin-top:6px}
+  .ph .lb{margin-left:auto;font:400 13px/18px var(--ui);color:var(--soft)}
+  .pmeta{display:flex;align-items:center;gap:4px;font:400 13px/18px var(--ui);color:var(--soft);margin-top:6px}
   .pmeta .ion{font-size:13px}
   .hair{height:.5px;background:var(--border);margin:18px 0}
   .ms{display:flex;align-items:center;gap:6px;margin-top:12px}
   .ms i{display:block;width:22px;height:22px;background:rgba(17,18,20,.08)}
   .ms i.on{background:var(--accent)}
-  .ms span{margin-left:6px;font:400 13px/17px var(--ui);color:var(--soft)}
+  .ms span{margin-left:6px;font:400 13px/18px var(--ui);color:var(--soft)}
   .redeem{margin-top:4px;padding:18px;border-radius:14px;background:var(--bg);text-align:center}
-  .redeem p{font:400 13px/17px var(--ui);color:var(--soft);margin-bottom:12px}
+  .redeem p{font:400 13px/18px var(--ui);color:var(--soft);margin-bottom:12px}
   .stamp{padding:16px}
   .slots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
   .slot{aspect-ratio:1/1;position:relative;background:rgba(17,18,20,.05);display:grid;place-items:center}
   .slot.on{background:var(--accent)}
   .slot img{width:46%}
-  .reward{display:flex;align-items:center;gap:6px;margin-top:14px;font:400 13px/17px var(--ui);color:var(--soft)}
+  .reward{display:flex;align-items:center;gap:6px;margin-top:14px;font:400 13px/18px var(--ui);color:var(--soft)}
   .reward .ion{font-size:15px;color:var(--accent)}
 
   /* Calle, a escala: 1 cm = 20 px */
@@ -442,6 +443,156 @@
   .plt .h small{display:block;font-weight:400;color:var(--mute)}
   .plt .k{color:var(--ink)}
   .plt .v{font-variant-numeric:tabular-nums;color:var(--ink)}
+
+  /* ── Interfaz: piezas a 1 pt = 1 px, con las medidas de lib/theme.tsx (2026-11-29) ── */
+  @font-face{font-family:"Giros";src:url("../assets/fonts/PatioGiros.ttf") format("truetype")}
+  .gir{font-family:"Giros";font-style:normal;font-weight:400;line-height:1;display:inline-block}
+  :root{--line:rgba(0,0,0,.12);--edge:rgba(0,0,0,.2);--fill:rgba(118,118,128,.12);--raised:#fff}
+  .z8{zoom:.8}.z72{zoom:.72}
+  .uiv{background:var(--bg);color:var(--ink);font:400 16px/21px var(--ui);position:relative}
+  .dkm{--bg:#0A0B0D;--surface:#1B1C20;--surface2:#24262C;--ink:#F8F8F5;--soft:rgba(248,248,245,.7);--mute:rgba(248,248,245,.5);--accent:#FF6A3D;--accentSoft:rgba(255,106,61,.18);--border:rgba(255,255,255,.1);--iconBg:rgba(255,255,255,.06);--red:#FF453A;--line:rgba(255,255,255,.12);--edge:rgba(255,255,255,.2);--fill:rgba(118,118,128,.24);--raised:#636366}
+  .uiv,.sp,.vp{--red:#FF3B30}
+  .ul{display:flex;align-items:flex-end;gap:8px;margin:0 16px;padding:24px 12px 8px;font:600 13px/18px var(--ui);color:var(--soft)}
+  .ul.f{padding-top:8px}
+  .ul.k{align-items:center;padding:4px 0 8px 12px}
+  .ul span:first-child{flex:1}
+  .ug{margin:0 16px;background:var(--surface);border-radius:18px;overflow:hidden;position:relative}
+  .ug:after{content:"";position:absolute;inset:0;border-radius:18px;border:1px solid var(--line);pointer-events:none}
+  .ur.lit{position:relative} .ur.lit:before{content:"";position:absolute;inset:6px;border-radius:12px;background:var(--fill)} .ur.lit>*{position:relative}
+  .ur{display:flex;gap:12px;padding-left:12px}
+  .ut{width:44px;height:44px;margin:12px 0;border-radius:11px;background:var(--iconBg);color:var(--soft);display:grid;place-content:center;text-align:center;flex:none;overflow:hidden;font-size:22px;align-self:center}
+  .ur.t .ut{align-self:flex-start}
+  .ut.p{border-radius:50%;font:600 17px/22px var(--ui)}
+  .ut.n{background:none;color:var(--mute)} .ut.n.on{color:var(--accent)}
+  .ut.ac{background:var(--accentSoft);color:var(--accent)}
+  .ut.lg{background:#fff;box-shadow:inset 0 0 0 .5px rgba(17,18,20,.12);font:800 17px/22px var(--brand);color:#111214}
+  .ut.fo{background-size:cover;background-position:center}
+  .ut.d i{font:600 11px/14px var(--ui);font-style:normal;letter-spacing:.4px;color:var(--soft)}
+  .ut.d b{font:600 17px/22px var(--ui);color:var(--ink)}
+  .ut.d.on i{color:var(--accent)}
+  .ub{flex:1;min-width:0;min-height:68px;padding:12px 12px 12px 0;display:flex;align-items:center;gap:8px}
+  .ur.t .ub{align-items:flex-start}
+  .ur.s .ub{min-height:52px}
+  .uc{flex:1;min-width:0}
+  .ur.t .uc{min-height:44px;display:flex;flex-direction:column;justify-content:center}
+  .uc b{display:block;font:600 16px/21px var(--ui)}
+  .uc span{display:block;font:400 16px/21px var(--ui)}
+  .uc small{display:block;font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
+  .uc small+small{margin-top:0}
+  .uc small .ion{font-size:14px;margin-right:4px;vertical-align:-2px}
+  .un{display:flex;justify-content:space-between;gap:12px}
+  .uc .act{font:400 15px/20px var(--ui)} .uc .act b{display:inline;font:600 15px/20px var(--ui)}
+  .uv{font:600 16px/21px var(--ui);flex:none}
+  .ue{font:400 13px/18px var(--ui);color:var(--soft);flex:none}
+  .uh{font-size:16px;color:var(--mute);flex:none}
+  .um{font-size:20px;color:var(--mute);flex:none;width:36px;text-align:center;margin-right:-8px}
+  .sp{background:var(--bg);border-radius:20px;padding:16px;overflow:hidden}
+  .sp .ug{margin:0}
+  .cellg{position:absolute;left:120px;width:1360px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 24px}
+  .cellg>div{display:flex;flex-direction:column}
+  .cellg .sp{flex:1;display:grid;align-content:center}
+  .spc{font:400 13px/18px var(--ui);color:var(--mute);margin-top:10px}
+  .spc b{color:var(--ink);font-weight:600}
+  .utab{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);height:56px;padding:4px;border-radius:28px;display:flex;gap:4px;background:rgba(255,255,255,.86);box-shadow:0 0 0 .5px var(--edge),0 4px 12px rgba(0,0,0,.08)}
+  .dkm .utab{background:rgba(36,38,44,.86);box-shadow:inset 0 0 0 1px var(--edge)}
+  .utab span{width:58px;height:48px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:600 10px/12px var(--ui);color:var(--soft)}
+  .utab span i{font-size:24px}
+  .utab .on{color:var(--accent);background:var(--fill)}
+  .g84{position:absolute;left:81.5px;top:54px;bottom:0;width:2px;background:#F2612F;z-index:5}
+  .usearch{height:50px;margin:8px 16px 0;border-radius:12.5px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;gap:12px;padding:0 14px;color:var(--soft)}
+  .usearch .ion{font-size:20px}
+  .upills{display:flex;gap:8px;padding:8px 16px 0}
+  .upills span{flex:1;height:40px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;gap:4px;font:600 13px/18px var(--ui)}
+  .upills span .ion{font-size:20px} .upills span.sq2{flex:none;width:40px}
+  .prow .pic{font:400 20px/1 "Ionicons";color:#fff} .prow .pic.ok{color:#111214}
+  .t-screen{font:800 32px/39px var(--brand)}
+
+  /* Retícula acotada */
+  .rul{border-radius:14px;overflow:hidden}
+  .gln{position:absolute;top:0;bottom:0;width:.5px;margin-left:-.5px;background:rgba(17,18,20,.22)}
+  .gln.on{background:var(--accent);width:1px;margin-left:-1px}
+  .hd2{position:absolute;display:flex;font:400 13px/16px var(--ui);color:var(--soft)}
+  .hd2 span{text-align:center;border-left:1px solid rgba(17,18,20,.28);height:16px}
+  .hd2 span.on{border-color:var(--accent);color:var(--accent);font-weight:600;text-align:left;padding-left:6px}
+  .vd{position:absolute;width:8px;border:1px solid rgba(17,18,20,.3);border-left:0}
+  .vd em{position:absolute;left:16px;top:50%;transform:translateY(-50%);font:400 13px/16px var(--ui);color:var(--soft);font-style:normal;white-space:nowrap}
+
+  /* Recuadros, íconos, botones */
+  .tl{display:grid;grid-template-columns:repeat(8,1fr);gap:24px}
+  .tl .ut{margin:0;zoom:2.4}
+  .tl p{margin-top:14px;font:400 13px/18px var(--ui);color:var(--soft)} .tl p b{display:block;color:var(--ink);font:600 15px/20px var(--ui)}
+  .ic{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;border-top:.5px solid rgba(17,18,20,.18);padding-top:24px}
+  .ic p{font:400 13px/18px var(--ui);color:var(--soft)}
+  .ic p.n{font:800 38px/46px var(--brand);color:var(--ink)}
+  .ic .g{height:72px;display:flex;align-items:center;gap:18px;color:var(--ink)}
+    .bt2{height:50px;border-radius:12.5px;display:flex;align-items:center;justify-content:center;font:600 16px/21px var(--ui);padding:0 24px}
+  .bt2.or{background:var(--accent);color:#fff} .bt2.ot{background:var(--fill)} .bt2.bk{background:var(--ink);color:#fff} .bt2.off{background:var(--fill);color:var(--mute)} .bt2.rd{background:var(--fill);color:var(--red,#FF3B30)}
+  .b36{display:inline-flex;height:36px;min-width:112px;border-radius:9px;align-items:center;justify-content:center;gap:4px;padding:0 16px;font:600 15px/20px var(--ui)}
+  .b36.or{background:var(--accent);color:#fff} .b36.ot{background:var(--fill)} .b36.ot .ion{color:var(--accent)}
+  .b36.bk{background:var(--ink);color:#fff}
+  .dts{display:flex;justify-content:space-between} .dts span{width:44px;height:44px;border-radius:11px;background:var(--surface);display:grid;place-items:center;font:600 12px/16px var(--ui);color:var(--soft);box-shadow:inset 0 0 0 1px var(--line)} .dts .on{background:var(--accent);color:#fff;box-shadow:none}
+  .hit{display:inline-flex;padding:4px 0;box-shadow:inset 0 0 0 1px rgba(242,97,47,.5);border-radius:6px}
+  .fl2{font:600 13px/18px var(--ui);margin-bottom:6px}
+  .fd2{height:50px;border-radius:12.5px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;padding:0 16px;font:400 16px/21px var(--ui)}
+  .fd2.pl{color:var(--mute)} .ug .fd2{background:var(--fill);box-shadow:none}
+  .sg2{height:44px;padding:2px;border-radius:11px;background:var(--fill);display:grid;grid-template-columns:1fr 1fr;font:600 13px/18px var(--ui);color:var(--soft)}
+  .sg2 span{display:grid;place-items:center;border-radius:9px} .sg2 .on{background:var(--raised);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .col{position:absolute;width:400px}
+  .col>.lbl{display:block;margin-bottom:16px}
+  .col>.lbl:not(:first-child){margin-top:36px}
+  .cap3{font:400 13px/19px var(--ui);color:var(--soft);margin-top:10px} .cap3 b{color:var(--ink);font-weight:600}
+  .sc25{position:absolute;inset:0;background:rgba(0,0,0,.25)}
+  .sh28{position:absolute;left:0;right:0;bottom:0;background:#F4F3EF;border-radius:26px 26px 0 0;box-shadow:0 0 0 .5px var(--edge);padding:8px 0 50px}
+  .sh28 .gb{width:36px;height:4px;border-radius:2px;background:rgba(0,0,0,.14);margin:0 auto 12px}
+  .sh28 .hh{height:44px;display:flex;align-items:center;padding:0 16px;font:600 17px/22px var(--ui)}
+  .sh28 .hh span{width:66px;font:600 16px/21px var(--ui)} .sh28 .hh b{flex:1;text-align:center;font-weight:600}
+  .mn{position:absolute;width:240px;border-radius:18px;background:rgba(255,255,255,.94);box-shadow:0 0 0 .5px var(--edge),0 4px 12px rgba(0,0,0,.08);overflow:hidden;color:#111214;padding:5px 0}
+  .mn p{min-height:34px;display:grid;place-items:center;font:600 12px/16px var(--ui);color:#4A4A47}
+  .mn div{min-height:46px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;font:400 15px/20px var(--ui);position:relative}
+  .mn div.lit{color:var(--accent)} .mn div.lit:before{content:"";position:absolute;inset:1px 6px;border-radius:12px;background:var(--fill)} .mn div>*{position:relative}
+  .mn div i{font-size:20px} .mn .rd{color:var(--red)}
+  .swb{position:absolute;right:0;top:0;bottom:0;display:flex}
+  .swb span{width:76px;display:grid;place-items:center;text-align:center;font:600 15px/20px var(--ui);color:#fff;background:#8A8A85} .swb .rd{background:#FF3B30;width:104px}
+  .gt{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  .gt h4{font:600 17px/22px var(--ui);margin-top:16px} .gt>div>p{font:400 14px/20px var(--ui);color:var(--soft);margin-top:4px}
+  .gt .sp{height:124px;padding:0;position:relative;display:grid;align-items:center}
+  .gt .ug{zoom:.82}
+  .tb{display:grid;grid-template-columns:220px 1fr 1fr 220px;column-gap:24px}
+  .tb>*{padding:7px 0;border-top:.5px solid rgba(17,18,20,.14);font:400 14px/19px var(--ui);color:var(--soft)}
+  .tb .h{font:600 11px/14px var(--ui);letter-spacing:1px;text-transform:uppercase;color:var(--mute);border-top:0}
+  .tb .k{color:var(--ink);font-weight:600}
+  .ev{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 32px}
+  .ev i.bx2{width:68px;height:68px;border-radius:17px;background:var(--surface);display:grid;place-items:center;font-size:32px;color:var(--soft);margin-bottom:16px}
+  .ev p:last-child{font:400 15px/20px var(--ui);color:var(--soft);margin-top:8px}
+  .sbar{position:absolute;left:16px;right:16px;bottom:26px;min-height:52px;border-radius:26px;background:rgba(255,255,255,.9);box-shadow:0 0 0 .5px var(--edge);display:flex;padding:2px 4px}
+  .sbar span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:400 11px/14px var(--ui)}
+  .sbar i{font-size:20px}
+  .ed h5{font:800 21px/26px var(--brand);margin:20px 16px 4px}
+  .ed .dr{display:flex;gap:12px;padding:12px 16px}
+  .ed .dr i{width:44px;height:44px;border-radius:11px;background:var(--iconBg);display:grid;place-items:center;color:var(--mute);font-size:20px;flex:none}
+  .ed .dr p{flex:1;font:600 16px/21px var(--ui)} .ed .dr p small{display:block;font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
+  .ed .dr b{font:600 16px/21px var(--ui)}
+  .pst{margin:18px 22px;border-radius:18px;background:#fff;box-shadow:0 0 0 .5px rgba(17,18,20,.1);padding:22px;color:#111214}
+  .pst .r{display:flex;justify-content:space-between;padding:6px 0;border-top:.5px solid rgba(17,18,20,.1);font:400 14px/19px var(--ui)}
+  /* Esquinas y contorno */
+  .esq{display:flex;align-items:flex-end;gap:28px}
+  .esq>div{flex:none} .esq .eb{width:176px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;font:800 26px/32px var(--brand)}
+  .esq p{margin-top:12px;font:400 13px/18px var(--ui);color:var(--soft)} .esq p b{display:block;color:var(--ink);font:600 15px/20px var(--ui)}
+  .ns{position:relative;background:#F4F3EF;border-radius:52px 52px 0 0;box-shadow:0 0 0 1px var(--edge);overflow:hidden}
+  .air{position:relative} .air .m{position:absolute;background:rgba(242,97,47,.2);display:grid;place-items:center;font:600 5.6px/7px var(--ui);color:#C2410C}
+  .air .m.s{background:rgba(242,97,47,.34);font-size:4.4px}
+  .ctr{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 24px} .ctr .t{height:96px;border-radius:18px;display:grid;place-items:center;font:400 13px/18px var(--ui);color:var(--soft)}
+  .ctr p{margin-top:8px;font:400 13px/18px var(--ui);color:var(--soft)} .ctr p b{color:var(--ink);font-weight:600}
+  @media (prefers-reduced-motion:reduce){.pg.on{animation:none}.prog{transition:none}}
+  /* Mapa y guías */
+  .mapbg{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,transparent 30%,#F3F2EE 30%,#F3F2EE 32.6%,transparent 32.6%,transparent 70%,#F3F2EE 70%,#F3F2EE 71.6%,transparent 71.6%),linear-gradient(0deg,transparent 24%,#F3F2EE 24%,#F3F2EE 25.4%,transparent 25.4%,transparent 58%,#F3F2EE 58%,#F3F2EE 60%,transparent 60%),linear-gradient(32deg,transparent 44%,#F3F2EE 44%,#F3F2EE 45.4%,transparent 45.4%),#DEDCD5}
+  .usearch.fl{background:rgba(255,255,255,.86);box-shadow:0 0 0 .5px var(--edge),0 4px 12px rgba(0,0,0,.08)}
+  .upills.m{padding-top:6px}
+  .pn2{position:absolute;width:26px;height:26px;border-radius:13px 13px 13px 0;transform:rotate(-45deg);background:#fff;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.16);color:var(--ink)}
+  .pn2 .gir{font-size:14px;transform:rotate(45deg)} .pn2.on{color:var(--accent)}
+  .cl2{position:absolute;width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font:600 13px/18px var(--ui);box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.14)}
+  .gl2{position:absolute;top:54px;bottom:0;width:1px;background:rgba(17,18,20,.22);z-index:5} .gl2.on{background:#F2612F;width:2px}
+  .fsheet .gl2{top:0;bottom:-400px}
 </style>
 </head>
 <body>
@@ -463,17 +614,18 @@
   <div class="photo" style="background-image:url('../assets/hero/botanica-1.jpg')"></div>
   <img class="a" src="../assets/images/logo-blanco.png" alt="Patio" style="left:120px;top:96px;height:40px">
   <p class="a" style="left:116px;top:420px;font:800 200px/200px var(--brand)">Sistema</p>
-  <p class="a" style="left:124px;top:650px;font:400 17px/26px var(--ui);color:rgba(255,255,255,.78)">Marca, producto y piezas · Noviembre 2026 · Versión 1.0</p>
+  <p class="a" style="left:124px;top:650px;font:400 17px/26px var(--ui);color:rgba(255,255,255,.78)">Marca, interfaz, producto y piezas · Noviembre 2026 · Versión 1.2</p>
   <div class="a" style="left:1080px;top:744px"><p style="font:800 30px/38px var(--brand)">¿Qué hay hoy?</p><p style="font:800 20px/26px var(--brand);color:var(--accent);margin-top:2px">Saaaaaaabes.</p></div>
 </section>
 
 <section class="pg" id="p-sumario" data-part="0">
   <span class="rt r1">Sumario</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Sumario</p><h2 class="hl"><b>Tres partes.</b> La marca, el producto y las piezas que salen de los dos.</h2></div>
+  <div class="head"><p class="ey">Sumario</p><h2 class="hl"><b>Cuatro partes.</b> La marca, la interfaz, el producto y sus piezas.</h2></div>
   <div class="toc">
     <div class="r"><p class="no">1</p><p class="cx" data-go="p-m">Marca<small>Brand book</small></p><div class="subs"><a data-go="p-m01"><b>01</b>Logotipo</a><a data-go="p-m02"><b>02</b>La P</a><a data-go="p-m03"><b>03</b>Usos no permitidos</a><a data-go="p-m04"><b>04</b>Color</a><a data-go="p-m05"><b>05</b>Paleta</a><a data-go="p-m06"><b>06</b>Tipografía</a><a data-go="p-m07"><b>07</b>Escala</a><a data-go="p-m08"><b>08</b>En pantalla</a><a data-go="p-m09"><b>09</b>Voz</a><a data-go="p-m10"><b>10</b>Flyers</a><a data-go="p-m11"><b>11</b>Calle</a></div></div>
-    <div class="r"><p class="no">2</p><p class="cx" data-go="p-p">Producto<small>Pantallas y flujos</small></p><div class="subs"><a data-go="p-p01"><b>01</b>Recorridos</a><a data-go="p-p02"><b>02</b>Quien busca</a><a data-go="p-p03"><b>03</b>El negocio</a><a data-go="p-p04"><b>04</b>Avisos</a><a data-go="p-p05"><b>05</b>Aviso y promo</a><a data-go="p-p06"><b>06</b>Prueba Pro</a><a data-go="p-p07"><b>07</b>Mostrar en caja</a><a data-go="p-p08"><b>08</b>Planes</a></div></div>
-    <div class="r"><p class="no">3</p><p class="cx" data-go="p-i">Piezas<small>Inventario con estado</small></p><div class="subs"><a data-go="p-i01"><b>01</b>Inventario</a></div></div>
+    <div class="r"><p class="no">2</p><p class="cx" data-go="p-f">Interfaz<small>Un solo sistema</small></p><div class="subs"><a data-go="p-f01"><b>01</b>Retícula</a><a data-go="p-f02"><b>02</b>Filas</a><a data-go="p-f03"><b>03</b>Recuadros e íconos</a><a data-go="p-f04"><b>04</b>Esquinas y contorno</a><a data-go="p-f05"><b>05</b>Botones y campos</a><a data-go="p-f06"><b>06</b>Barra, hoja y menú</a><a data-go="p-f07"><b>07</b>Gestos</a><a data-go="p-f08"><b>08</b>Estados y movimiento</a><a data-go="p-f09"><b>09</b>En pantalla</a><a data-go="p-f10"><b>10</b>Mapa y buscador</a><a data-go="p-f11"><b>11</b>Editor y ficha</a><a data-go="p-f12"><b>12</b>Entrada y póster</a></div></div>
+    <div class="r"><p class="no">3</p><p class="cx" data-go="p-p">Producto<small>Pantallas y flujos</small></p><div class="subs"><a data-go="p-p01"><b>01</b>Recorridos</a><a data-go="p-p02"><b>02</b>Quien busca</a><a data-go="p-p03"><b>03</b>El negocio</a><a data-go="p-p04"><b>04</b>Avisos</a><a data-go="p-p05"><b>05</b>Aviso y promo</a><a data-go="p-p06"><b>06</b>Prueba Pro</a><a data-go="p-p07"><b>07</b>Mostrar en caja</a><a data-go="p-p08"><b>08</b>Planes</a></div></div>
+    <div class="r"><p class="no">4</p><p class="cx" data-go="p-i">Piezas<small>Inventario con estado</small></p><div class="subs"><a data-go="p-i01"><b>01</b>Inventario</a></div></div>
   </div>
   <span class="pn">2</span>
 </section>
@@ -577,7 +729,7 @@
   </div>
   <div class="roles">
     <div><p class="n">Monument</p><p class="s" style="font-family:var(--brand);font-weight:800">Fonda Poblana</p><p class="d">Títulos, nombres de lugar, precios grandes y el par de marca. Desde 20 pt.</p></div>
-    <div><p class="n">Neue Montreal</p><p class="s" style="font-family:var(--ui)">Comida corrida</p><p class="d">Botones, etiquetas, menús y datos. Regular y Semibold.</p></div>
+    <div><p class="n">Neue Montreal</p><p class="s" style="font-family:var(--ui)">Comida corrida</p><p class="d">Botones, etiquetas, menús y datos. Semibold en el nombre de algo; Regular en una opción.</p></div>
     <div><p class="n">Sistema</p><p class="s" style="font-family:var(--sys)">SF Pro</p><p class="d">Cuando las dos anteriores no están disponibles.</p></div>
   </div>
   <span class="pn">9</span>
@@ -585,19 +737,21 @@
 
 <section class="pg" id="p-m07" data-part="1">
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Marca<em>07</em></p><h2 class="hl"><b>Escala.</b> Un tamaño por rol, del título a la etiqueta.</h2></div>
+  <div class="head"><p class="ey">Marca<em>07</em></p><h2 class="hl"><b>Escala.</b> Nueve tamaños en la app y dos para la bienvenida.</h2></div>
   <div class="scale2">
     <div class="r"><span class="lbl">Celebración</span><span style="font:800 44px/54px var(--brand)">Fonda Poblana</span><span class="m">Monument 44 / 54</span></div>
-    <div class="r"><span class="lbl">Hero</span><span style="font:800 38px/46px var(--brand)">¿Qué hay hoy? Saaaaaaabes.</span><span class="m">Monument 38 / 46</span></div>
+    <div class="r"><span class="lbl">Entrada</span><span style="font:800 38px/46px var(--brand)">¿Qué hay hoy? Saaaaaaabes.</span><span class="m">Monument 38 / 46</span></div>
     <div class="r"><span class="lbl">Pantalla</span><span style="font:800 32px/39px var(--brand)">Mi Patio</span><span class="m">Monument 32 / 39</span></div>
     <div class="r"><span class="lbl">Título</span><span style="font:800 26px/32px var(--brand)">La foto de tu lugar</span><span class="m">Monument 26 / 32</span></div>
     <div class="r"><span class="lbl">Sección</span><span style="font:800 21px/26px var(--brand)">Reseñas</span><span class="m">Monument 21 / 26</span></div>
-    <div class="r"><span class="lbl">Encabezado</span><span style="font:600 17px/22px var(--ui)">Milanesa de res empanizada</span><span class="m">Neue Montreal 17 / 22</span></div>
-    <div class="r"><span class="lbl">Cuerpo</span><span style="font:400 15px/20px var(--ui)">Con ensalada de la casa y agua del día.</span><span class="m">Neue Montreal 15 / 20</span></div>
-    <div class="r"><span class="lbl">Subtítulo</span><span style="font:400 13px/17px var(--ui);color:var(--soft)">Narvarte · 450 m</span><span class="m">Neue Montreal 13 / 17</span></div>
-    <div class="r"><span class="lbl">Etiqueta</span><span style="font:600 11px/14px var(--ui);letter-spacing:.8px;text-transform:uppercase;color:var(--mute)">Platos fuertes</span><span class="m">Neue Montreal 11 / 14 · +0.8</span></div>
+    <div class="r"><span class="lbl">Barra</span><span style="font:600 17px/22px var(--ui)">Registro de actividad</span><span class="m">Neue Montreal 17 / 22</span></div>
+    <div class="r"><span class="lbl">Fila</span><span style="font:600 16px/21px var(--ui)">Milanesa de res empanizada <span style="font-weight:400">· Notificaciones</span></span><span class="m">16 / 21 · nombre u opción</span></div>
+    <div class="r"><span class="lbl">Lectura</span><span style="font:400 15px/20px var(--ui)">Con ensalada de la casa y agua del día.</span><span class="m">Neue Montreal 15 / 20</span></div>
+    <div class="r"><span class="lbl">Segundo renglón</span><span style="font:400 13px/18px var(--ui);color:var(--soft)">Narvarte · 450 m <span style="font-weight:600">· Abiertos ahora</span></span><span class="m">13 / 18 · dato o título de grupo</span></div>
+    <div class="r"><span class="lbl">Dato</span><span style="font:400 12px/16px var(--ui);color:var(--soft)">vie 7 nov</span><span class="m">Neue Montreal 12 / 16</span></div>
+    <div class="r"><span class="lbl">Etiqueta</span><span style="font:400 11px/14px var(--ui);color:var(--soft)">Rapidito</span><span class="m">Neue Montreal 11 / 14</span></div>
   </div>
-  <span class="pn">10</span>
+  <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-m08" data-part="1">
@@ -608,7 +762,7 @@
     <div class="z9"><div class="phone"><div class="screen"><div class="vp">
         <div class="fhero">
           <div class="sb" style="color:#fff"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-          <span class="gc ion" style="left:20px">&#xf229;</span>
+          <span class="gc ion" style="left:16px">&#xf229;</span>
           <div class="fid"><p class="nm">Fonda Poblana</p><p class="ds">Comida corrida casera desde 1998</p>
             <div class="fmeta"><span><b>240</b> seguidores</span><span class="follow">Seguir</span></div></div>
         </div>
@@ -623,7 +777,7 @@
     <div class="z9 generic"><div class="phone"><div class="screen"><div class="vp">
         <div class="fhero">
           <div class="sb" style="color:#fff"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-          <span class="gc ion" style="left:20px">&#xf229;</span>
+          <span class="gc ion" style="left:16px">&#xf229;</span>
           <div class="fid"><p class="nm">Fonda Poblana</p><p class="ds">Comida corrida casera desde 1998</p>
             <div class="fmeta"><span><b>240</b> seguidores</span><span class="follow">Seguir</span></div></div>
         </div>
@@ -706,16 +860,163 @@
   <span class="pn">14</span>
 </section>
 
-<!-- ═════════ PARTE 2 · PRODUCTO ═════════ -->
-<section class="pg dk" id="p-p" data-part="2">
-  <div class="photo" style="background-image:url('../assets/hero/botanica-5.jpg')"></div>
+<!-- ═════════ PARTE 2 · INTERFAZ ═════════ -->
+<section class="pg dk" id="p-f" data-part="2">
+  <div class="photo" style="background-image:url('../assets/hero/botanica-4.jpg')"></div>
   <span class="rt r1">Parte 2</span><span class="rt r2">Patio · Sistema</span>
-  <p class="ch-num">2</p><p class="ch-t">Producto</p>
+  <p class="ch-num">2</p><p class="ch-t">Interfaz</p>
+  <p class="ch-l">Una retícula, una letra y las mismas piezas en toda la app, para quien busca y para el negocio.</p>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f01" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>01</em></p><h2 class="hl"><b>Retícula.</b> El texto de toda fila empieza en 84.</h2></div>
+  <div class="hd2" style="left:120px;top:244px"><span class="" style="width:25.6px">16</span><span class="" style="width:19.2px">12</span><span class="" style="width:70.4px">44</span><span class="" style="width:19.2px">12</span><span class="on" style="width:449.6px">84</span><span class="" style="width:19.2px">12</span><span class="" style="width:25.6px">16</span></div>
+  <div class="a" style="left:120px;top:268px"><div class="uiv rul" style="zoom:1.6;width:393px;height:352px">
+    <div class="ul f"><span>Lo que ven hoy</span></div>
+    <div class="ug"><div class="ur"><span class="ut d on"><i>SÁB</i><b>28</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><i class="ion um">&#xf2ce;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas, respuestas y recordatorio</small></div><i class="ion uh">&#xf23b;</i></div></div></div>
+    <div class="ul"><span>Motivo</span></div>
+    <div class="ug"><div class="ur s"><div class="ub"><div class="uc"><span>No puedo publicar</span></div><i class="ion uh">&#xf23b;</i></div></div></div>
+    <i class="gln" style="left:16px"></i><i class="gln" style="left:28px"></i><i class="gln" style="left:72px"></i><i class="gln on" style="left:84px"></i><i class="gln" style="left:365px"></i><i class="gln" style="left:377px"></i>
+  </div></div>
+  <div class="a" style="left:762.8px;top:268px"><i class="vd" style="left:0px;top:41.6px;height:12.8px"><em>8</em></i><i class="vd" style="left:0px;top:54.4px;height:19.2px"><em>12</em></i><i class="vd" style="left:0px;top:73.6px;height:70.4px"><em>44</em></i><i class="vd" style="left:0px;top:144.0px;height:19.2px"><em>12</em></i><i class="vd" style="left:0px;top:163.2px;height:108.8px"><em>68</em></i><i class="vd" style="left:0px;top:272.0px;height:108.8px"><em>68</em></i><i class="vd" style="left:0px;top:380.8px;height:38.4px"><em>24</em></i><i class="vd" style="left:0px;top:448.0px;height:12.8px"><em>8</em></i><i class="vd" style="left:0px;top:460.8px;height:83.2px"><em>52 sin recuadro</em></i></div>
+  <ul class="a rl" style="left:1010px;top:254px;width:470px">
+    <li><b>Margen 16</b>De la orilla a la caja, en pantallas y en hojas.</li>
+    <li><b>Adentro 12</b>El título del grupo y el recuadro empiezan en 28.</li>
+    <li><b>Recuadro 44</b>Con 12 de aire por los cuatro lados: caja, texto y renglones.</li>
+    <li><b>Fila</b>68 de alto. Sin recuadro, 52 y el texto en 28.</li>
+    <li><b>Grupos</b>Título en minúsculas, a 8 de su caja y a 24 de lo de arriba. Al final de la pantalla, 32.</li>
+    <li><b>Caja</b>Superficie, radio 18 y contorno de un punto. Entre filas, solo aire.</li>
+    <li><b>Letra grande</b>El recuadro crece hasta 57 y la columna crece con él.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f02" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>02</em></p><h2 class="hl"><b>Filas.</b> Una sola pieza, que se ilumina al tocarla.</h2></div>
+  <div class="cellg" style="top:236px"><div><div class="sp"><div class="ug"><div class="ur"><span class="ut d on"><i>SÁB</i><b>28</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div></div></div><p class="spc"><b>Menú</b> · la fecha en el recuadro</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><i class="ion um">&#xf2ce;</i></div></div></div></div><p class="spc"><b>Persona</b> · nombre en negritas</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas, respuestas y recordatorio</small></div><i class="ion uh">&#xf23b;</i></div></div></div></div><p class="spc"><b>Ajuste</b> · una opción, en normal</p></div><div><div class="sp"><div class="ug"><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><div class="un"><b>Cocina Económica Doña Mary</b><b>$95</b></div><small>San Pedro de los Pinos · 1.1 km</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div></div></div><p class="spc"><b>Lugar</b> · logo, foto o dibujo</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut p">M</span><div class="ub"><div class="uc"><b>María Guadalupe del Socorro</b><small>Propietario principal</small><small>maria.guadalupe.hernandez@correo.com</small></div></div></div></div></div><p class="spc"><b>Caso largo</b> · cada dato en su renglón</p></div><div><div class="sp"><div class="ug"><div class="ur t"><span class="ut p">S</span><div class="ub"><div class="uc"><span class="act"><b>Sofía R. y 2 más</b> le dieron like a tu <b>Mole poblano</b></span><small>Hoy</small></div></div></div></div></div><p class="spc"><b>Actividad</b> · quién, en negritas</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf5ae;</i></span><div class="ub"><div class="uc"><span>Apariencia</span><small>Clara</small></div><span class="tg"></span></div></div></div></div><p class="spc"><b>Interruptor</b></p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf377;</i></span><div class="ub"><div class="uc"><span>Me gusta en platillos</span></div><span class="uv">1,240</span></div></div></div></div><p class="spc"><b>Valor</b> · una sola columna a la derecha</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut n on"><i class="ion">&#xf21e;</i></span><div class="ub"><div class="uc"><b>Tacos de canasta</b><small>4 lugares</small></div><i class="ion um">&#xf2ce;</i></div></div></div></div><p class="spc"><b>Elegir</b> · el círculo ocupa el recuadro</p></div><div><div class="sp"><div class="ug"><div class="ur s"><div class="ub"><div class="uc"><span>No puedo publicar</span></div><i class="ion uh">&#xf23b;</i></div></div></div></div><p class="spc"><b>Sin recuadro</b> · 52 de alto, texto en 28</p></div><div><div class="sp"><div class="ug"><div class="ur lit"><span class="ut" style="color:var(--accent)"><i class="ion">&#xf1d6;</i></span><div class="ub"><div class="uc"><span style="color:var(--accent)">En tianguis o sobre ruedas</span><small>Un lugar distinto según el día</small></div><i class="ion" style="font-size:20px;color:var(--accent);">&#xf21d;</i></div></div></div></div><p class="spc"><b>Elegida</b> · en gris, con texto e ícono en acento</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf5f6;</i></span><div class="ub"><div class="uc"><span style="color:var(--red)">Eliminar mi cuenta</span></div></div></div></div></div><p class="spc"><b>Lo que borra</b> · en rojo, al final</p></div></div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f03" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>03</em></p><h2 class="hl"><b>Recuadros e íconos.</b> Un recuadro de 44 y seis tamaños de ícono.</h2></div>
+  <div class="a tl" style="left:120px;top:250px;width:1360px"><div><span class="ut d on"><i>SÁB</i><b>28</b></span><p><b>Fecha de hoy</b>En acento</p></div><div><span class="ut d"><i>OCT</i><b>9</b></span><p><b>Fecha</b>Día en lo reciente, mes en lo anterior</p></div><div><span class="ut lg">DM</span><p><b>Logo</b>Opcional, con fondo blanco</p></div><div><span class="ut fo" style="background-image:url('../assets/hero/botanica-6.jpg')"></span><p><b>Foto</b>Del lugar, si no hay logo</p></div><div><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><p><b>Dibujo</b>Del giro, si no hay foto</p></div><div><span class="ut p">A</span><p><b>Persona</b>Foto o inicial</p></div><div><span class="ut"><i class="ion">&#xf47f;</i></span><p><b>Ícono</b>Ajustes y acciones</p></div><div><span class="ut n on"><i class="ion">&#xf21e;</i></span><p><b>Elegir</b>Sin fondo</p></div></div>
+  <div class="a ic" style="left:120px;top:508px;width:1360px"><div><p class="n">22</p><div class="g"><i class="ion" style="font-size:44px;">&#xf47f;</i><i class="ion" style="font-size:44px;">&#xf5a8;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Recuadro</b>El ícono de una fila</p></div><div><p class="n">20</p><div class="g"><i class="ion" style="font-size:40px;">&#xf229;</i><i class="ion" style="font-size:40px;">&#xf2ce;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Barra y controles</b>Volver, cerrar, «···», buscar</p></div><div><p class="n">16</p><div class="g"><i class="ion" style="font-size:32px;">&#xf23b;</i><i class="ion" style="font-size:32px;">&#xf36a;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Flecha</b>Al final de la fila y junto a 15</p></div><div><p class="n">14</p><div class="g"><i class="ion" style="font-size:28px;">&#xf595;</i><i class="ion" style="font-size:28px;">&#xf5de;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Dato</b>Junto a texto de 13</p></div><div><p class="n">12</p><div class="g"><i class="ion" style="font-size:24px;">&#xf595;</i><i class="ion" style="font-size:24px;">&#xf232;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Detalle</b>Estrellas chicas y flecha de abrir</p></div><div><p class="n">32</p><div class="g"><i class="ion" style="font-size:64px;">&#xf377;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Vacío</b>En su caja de 68</p></div></div>
+  <p class="a note" style="left:120px;top:790px;width:900px">El lugar muestra su logo; si no, su foto; si no, el dibujo de su giro. La esquina del recuadro: 11, un cuarto de su alto.</p>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f04" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>04</em></p><h2 class="hl"><b>Esquinas y contorno.</b> La cuarta parte del alto.</h2></div>
+  <div class="a esq" style="left:120px;top:224px"><div><div class="eb" style="height:100px;border-radius:25.0px">12.5</div><p><b>50</b>Botón y campo</p></div><div><div class="eb" style="height:88px;border-radius:22px">11</div><p><b>44</b>Elegir, días y recuadro</p></div><div><div class="eb" style="height:80px;border-radius:20px">10</div><p><b>40</b>Filtros</p></div><div><div class="eb" style="height:72px;border-radius:18px">9</div><p><b>36</b>Compacto</p></div><div><div class="eb" style="height:64px;border-radius:16px">8</div><p><b>32</b>Sección</p></div><div><div class="eb" style="height:48px;border-radius:12px">6</div><p><b>24</b>Etiqueta</p></div></div>
+  <div class="a" style="left:120px;top:452px"><div class="uiv" style="zoom:2.1;width:250px;padding:10px 0;border-radius:10px"><div class="ug air" style="margin:0 10px"><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas y respuestas</small></div></div></div><div class="ur lit"><span class="ut"><i class="ion">&#xf1a6;</i></span><div class="ub"><div class="uc"><span>Mis menús</span></div></div></div><i class="m" style="left:0px;top:12px;width:12px;height:44px;font-style:normal">12</i><i class="m" style="left:12px;top:0px;width:44px;height:12px;font-style:normal">12</i><i class="m" style="left:12px;top:56px;width:44px;height:12px;font-style:normal">12</i><i class="m" style="left:56px;top:12px;width:12px;height:44px;font-style:normal">12</i><i class="m s" style="left:0px;top:74px;width:6px;height:56px;font-style:normal">6</i><i class="m s" style="left:6px;top:68px;width:40px;height:6px;font-style:normal">6</i><i class="m s" style="left:6px;top:130px;width:40px;height:6px;font-style:normal">6</i></div></div><p class="spc" style="margin-top:14px"><b>El aire</b> · 12 por los cuatro lados; lo iluminado, 6 y 6</p></div>
+  <div class="a" style="left:700px;top:452px;width:340px"><div class="ctr"><div><div class="t" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)">18</div><p><b>Caja y menú</b></p></div><div><div class="t" style="background:var(--surface);border-radius:12.5px;box-shadow:inset 0 0 0 1px var(--line);height:50px;margin-top:46px">12.5</div><p><b>Campo suelto</b></p></div><div><div class="t" style="background:#1C1D20;color:rgba(255,255,255,.7);border-radius:26px 26px 0 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)">26</div><p><b>Lo que flota</b> · luz de 20 %</p></div><div><div class="t" style="background:var(--fill);border-radius:12px">12</div><p><b>Lo iluminado</b> y las fotos</p></div></div></div>
+  <ul class="a rl" style="left:1110px;top:446px;width:370px"><li><b>Contorno</b>Un punto con la línea de Apple: 12 % de negro o de blanco.</li><li><b>Lo que flota</b>Luz de 20 % en oscuro; un filo de 20 % en claro.</li><li><b>Un gris</b>Segundo botón, riel, fila tocada o elegida, pestaña y botón apagado.</li><li><b>Curva</b>Continua en todo, la de Apple.</li><li><b>Redondo</b>Personas, círculo de elegir, interruptor, mapa, vidrio, pestañas y avisos.</li></ul>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f05" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>05</em></p><h2 class="hl"><b>Botones y campos.</b> Un alto para cada papel.</h2></div>
+  <div class="col" style="left:120px;top:250px">
+    <span class="lbl">Principal · 50 de alto, esquina 12.5</span>
+    <div class="bt2 or">Publicar menú</div>
+    <p class="cap3"><b>Uno por pantalla.</b> El naranja de fondo marca lo que se espera que hagas ahí.</p>
+    <span class="lbl">Dos en la misma pantalla</span>
+    <div class="bt2 or" style="margin-bottom:8px">Continuar</div><div class="bt2 ot">Después</div>
+    <p class="cap3">Miden igual; el segundo va en gris.</p>
+    <span class="lbl">Sin una acción que destaque</span>
+    <div class="bt2 bk" style="margin-bottom:8px">Ya quedó, gracias</div><div class="bt2 ot">Necesito más ayuda</div>
+    <p class="cap3">Tinta y gris.</p>
+  </div>
+  <div class="col" style="left:600px;top:250px">
+    <span class="lbl">Compacto · 36 de alto, esquina 9</span>
+    <div style="display:flex;gap:12px"><span class="hit"><span class="b36 or">Seguir</span></span><span class="hit"><span class="b36 ot"><i class="ion" style="font-size:16px;">&#xf47f;</i>Siguiendo</span></span><span class="hit"><span class="b36 bk">Confirmar</span></span></div>
+    <p class="cap3">La caja naranja es el área que responde al dedo.</p>
+    <span class="lbl">Elegir · 44, esquina 11</span>
+    <div style="display:flex;gap:8px"><span class="chip on">Abrimos tarde</span><span class="chip">Hoy no abrimos</span></div>
+    <p class="cap3">Lo elegido, en acento. El peso no cambia: nada se mueve al elegir.</p>
+    <span class="lbl">Días · 44, esquina 11</span>
+    <div class="dts"><span class="on">LU</span><span class="on">MA</span><span class="on">MI</span><span class="on">JU</span><span class="on">VI</span><span class="">SÁ</span><span class="">DO</span></div>
+    <span class="lbl">Dos o tres opciones · riel gris de 44</span>
+    <div class="sg2"><span class="on">Seguidores</span><span>Siguiendo</span></div>
+    <span class="lbl">Falta algo</span>
+    <div class="bt2 off">Falta el nombre</div>
+    <p class="cap3">Se apaga en gris y dice qué falta.</p>
+  </div>
+  <div class="col" style="left:1080px;top:250px">
+    <span class="lbl">Campo · 50 de alto, esquina 12.5</span>
+    <p class="fl2">Nombre de tu negocio</p><div class="fd2">Fonda Poblana</div>
+    <p class="cap3">La etiqueta siempre a la vista: 13 / 18, a 6 del campo. 16 entre campos.</p>
+    <span class="lbl">Adentro de una caja</span>
+    <div class="ug" style="margin:0;padding:12px"><p class="fl2" style="color:var(--soft)">Nombre</p><p style="font:400 16px/21px var(--ui)">Sucursal Roma</p><p class="fl2" style="color:var(--soft);margin-top:16px">Dirección</p><p style="font:400 16px/21px var(--ui);color:var(--mute)">Calle y colonia</p></div>
+    <p class="cap3">La caja es el campo. 16 entre uno y otro.</p>
+    <span class="lbl">Al tocar</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div><div class="ug" style="margin:0"><div class="ur s lit"><div class="ub"><div class="uc"><span>Equipo</span></div><i class="ion uh">&#xf23b;</i></div></div></div><p class="cap3"><b>Se ilumina</b> · fila y caja</p></div><div><div class="bt2 or" style="opacity:.85">Publicar</div><p class="cap3"><b>0.85</b> · botones; controles, 0.7</p></div></div>
+  </div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f06" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>06</em></p><h2 class="hl"><b>Barra, hoja y menú.</b> Lo que flota mide lo mismo en todas partes.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Equipo</span><span class="bx ion" style="">&#xf2ce;</span></div><p class="body15" style="padding:8px 16px 8px">Cada persona entra con su propio correo. Nadie comparte su cuenta.</p><div class="ul f"><span>Personas</span></div><div class="ug"><div class="ur"><span class="ut p">M</span><div class="ub"><div class="uc"><b>María Hernández</b><small>Propietario principal</small><small>maria@correo.com</small></div></div></div><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><span class="ue" style="color:var(--red);font-size:15px">Quitar</span></div></div><div class="ur"><span class="ut"><i class="ion">&#xf434;</i></span><div class="ub"><div class="uc"><b>luis@correo.com</b><small>Administrador · invitación pendiente</small><small>Vence en 6 días</small></div><i class="ion um">&#xf2ce;</i></div></div></div></div></div></div><p class="cap2"><b>Barra</b> · 52 de alto, 14 a los lados</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="usearch"><i class="ion">&#xf563;</i><span>Buscar lugares o platillos</span></div><div style="position:absolute;inset:130px 0 0;background:#E3E1DA"></div><div class="sc25"></div><div class="sh28"><div class="gb"></div><div class="hh"><span><i class="ion" style="font-size:20px;">&#xf24a;</i></span><b>Filtros</b><span style="text-align:right">Limpiar</span></div><div style="height:12px"></div><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf3c5;</i></span><div class="ub"><div class="uc"><span>Tipo de lugar</span></div><span class="ue">Todos</span><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf1e8;</i></span><div class="ub"><div class="uc"><span>Pago</span></div><span class="ue">Tarjeta</span><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf3b3;</i></span><div class="ub"><div class="uc"><span>Vegetariano</span></div><span class="tg off"></span></div></div></div></div></div></div></div><p class="cap2"><b>Hoja</b> · radio 26, velo de 25 %</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="usearch"><i class="ion">&#xf563;</i><span>Buscar en Patios</span></div><div class="upills"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf2ce;</i></span></div><div class="ul"><span>Abiertos ahora</span><span>2</span></div><div class="ug"><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><div class="un"><b>Fonda Poblana</b><b>$95</b></div><small>Narvarte · 450 m</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe002;</i></span><div class="ub"><div class="uc"><div class="un"><b>Tacos El Güero</b><b>$20</b></div><small>Del Valle · 1.1 km</small><small><i class="ion">&#xf595;</i>4.8 (210)</small></div></div></div></div><div class="mn" style="right:16px;top:332px"><p>Fonda Poblana</p><div class="lit" style="color:inherit">Añadir a lista<i class="ion">&#xf329;</i></div><div>Compartir<i class="ion">&#xf572;</i></div><div>Seleccionar varios<i class="ion">&#xf21f;</i></div><div class="rd">Dejar de seguir<i class="ion">&#xf4ae;</i></div></div></div></div></div><p class="cap2"><b>Menú</b> · 240 de ancho, junto a su fila</p></div></div>
+  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Barra</b>Volver de 20 en su área de 44, título 17 / 22 al centro y una acción a la derecha.</li><li><b>Hoja</b>Agarradera de 36 × 4, cabecera de 44 y la misma caja con margen de 16. Se arrastra para cerrar.</li><li><b>Vidrio</b>En lo que flota: hojas, menús, buscar y pestañas. Las cajas son lisas.</li><li><b>Menú</b>Texto a la izquierda, ícono a la derecha. Se ilumina a 6; lo que quita, al final y en rojo.</li><li><b>Pestañas</b>56 de alto. La elegida, sobre gris a 4 por los cuatro lados.</li><li><b>Buscar</b>50 de alto, esquina 12.5 y contorno.</li></ul>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f07" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>07</em></p><h2 class="hl"><b>Gestos.</b> Los mismos cuatro en toda lista.</h2></div>
+  <div class="a gt" style="left:120px;top:236px;width:1360px"><div><div class="sp"><div class="ug" style="width:361px;zoom:.82;margin:0 auto"><div style="background:var(--surface);position:relative;"><div class="ur lit"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div></div></div></div></div></div><h4>Tocar</h4><p>Abre. La fila se ilumina.</p></div><div><div class="sp"><div class="ug" style="width:361px;zoom:.82;margin:0 auto"><div class="swb"><span>Más</span><span class="rd">Dejar<br>de seguir</span></div><div style="background:var(--surface);position:relative;transform:translateX(-180px);white-space:nowrap"><div class="ur"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><b>Cocina Económica Doña Mary</b><small>San Pedro de los Pinos · 1.1 km</small></div></div></div></div></div></div><h4>Deslizar</h4><p>«Más» y lo que quita. Quitar pide confirmar; un platillo se deshace.</p></div><div><div class="sp"><div style="position:relative;height:124px;overflow:hidden"><div style="padding-top:12px"><div class="ug" style="width:361px;zoom:.82;margin:0 auto"><div style="background:var(--surface);position:relative;"><div class="ur"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div></div></div></div></div></div><div class="mn" style="right:20px;top:70px;zoom:.82"><p>Fonda Poblana</p><div>Añadir a lista<i class="ion">&#xf329;</i></div></div></div></div><h4>Mantener presionado</h4><p>Medio segundo, como iOS: el menú de la fila, junto a ella.</p></div><div><div class="sp"><div style="text-align:center;color:var(--mute);height:124px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:36px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 2v4M11 16v4M2 11h4M16 11h4M4.6 4.6l2.9 2.9M14.5 14.5l2.9 2.9M4.6 17.4l2.9-2.9M14.5 7.5l2.9-2.9"/></svg></div><div style="height:56px;overflow:hidden;text-align:left;color:var(--ink)"><div class="ug" style="width:361px;zoom:.82;margin:0 auto"><div style="background:var(--surface);position:relative;"><div class="ur"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div></div></div></div></div></div></div></div><h4>Jalar</h4><p>Actualiza la lista.</p></div></div>
+  <div class="a tb" style="left:120px;top:488px;width:1360px"><p class="h">Lista</p><p class="h">Deslizar</p><p class="h">Mantener presionado</p><p class="h">Jalar</p><p class="k">Menús</p><p>Más · Eliminar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Lo que ven hoy</p><p>Ficha · Imagen · Eliminar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Patios</p><p>Más · Dejar de seguir</p><p>El menú de la fila</p><p>Sí</p><p class="k">Resultados del Mapa</p><p>—</p><p>El menú de la fila</p><p>—</p><p class="k">Listas</p><p>Más · Eliminar</p><p>El menú de la fila</p><p>—</p><p class="k">Una lista y Vistos</p><p>Más · Quitar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Siguiendo y Equipo</p><p>Dejar de seguir · Quitar</p><p>—</p><p>Equipo</p><p class="k">Actividad, Hoy y Registro</p><p>—</p><p>—</p><p>Sí</p><p class="k">Editor</p><p>Se acabó · Eliminar, con «Deshacer»</p><p>Mover el platillo o la sección</p><p>—</p></div>
+  <p class="a cap3" style="left:120px;top:822px">Con VoiceOver, deslizar y mantener presionado son acciones de la fila. Una sola fila abierta a la vez.</p>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f08" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>08</em></p><h2 class="hl"><b>Estados y movimiento.</b> Un vacío, una selección y un ritmo.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Actividad</span><span class="bx ion" style="visibility:hidden">&nbsp;</span></div><div style="height:560px;display:grid;place-items:center"><div class="ev"><i class="ion bx2">&#xf377;</i><p class="t-section" style="color:var(--ink);margin:0">Aún no hay nada<br>que mostrar</p><p>Cuando alguien deje una reseña en tu perfil, aparecerá aquí.</p></div></div></div></div></div><p class="cap2"><b>Vacío</b> · uno para toda la app</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="height:44px;margin:4px 16px 0;display:flex;align-items:center;gap:16px"><span style="flex:1;font:400 13px/18px var(--ui);color:var(--soft)">2 menús seleccionados</span><b style="font:600 15px/20px var(--ui);color:var(--soft)">Todos</b><b style="font:600 15px/20px var(--ui);color:var(--soft)">Cancelar</b></div><div class="ul f"><span>Esta semana</span></div><div class="ug"><div class="ur lit"><span class="ut n on"><i class="ion">&#xf21e;</i></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div><div class="ur lit"><span class="ut n on"><i class="ion">&#xf21e;</i></span><div class="ub"><div class="uc"><b>Comida corrida</b><small>12 platillos</small></div></div></div><div class="ur"><span class="ut n"><i class="ion">&#xf2cc;</i></span><div class="ub"><div class="uc"><b>Menú del día</b><small>Borrador · 2 platillos</small></div></div></div></div><div class="ul"><span>Este mes</span></div><div class="ug"><div class="ur"><span class="ut n"><i class="ion">&#xf2cc;</i></span><div class="ub"><div class="uc"><b>Menú del día</b><small>11 platillos</small></div></div></div></div><div class="sbar"><span><i class="ion">&#xf5f6;</i>Eliminar</span></div></div></div></div><p class="cap2"><b>Selección</b> · Menús y Patios</p></div><div class="z84"><div class="phone"><div class="screen dkm"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt"></span><span class="bx ion" style="visibility:hidden">&nbsp;</span></div><p class="t-screen" style="margin:4px 16px 0">Hoy</p><div class="ul"><span>Hoy también</span></div><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf4a7;</i></span><div class="ub"><div class="uc"><span>Seguidores nuevos</span></div><span class="uv">5</span></div></div><div class="ur"><span class="ut"><i class="ion">&#xf377;</i></span><div class="ub"><div class="uc"><span>Me gusta en platillos</span></div><span class="uv">11</span></div></div><div class="ur"><span class="ut"><i class="ion">&#xf599;</i></span><div class="ub"><div class="uc"><span>Reseñas nuevas</span></div><span class="uv">1</span><i class="ion uh">&#xf23b;</i></div></div></div><div class="ul"><span>Lo que más gustó</span></div><div class="ug"><div class="ur"><span class="ut" style="font:600 17px/22px var(--ui)">1</span><div class="ub"><div class="uc"><b>Milanesa de res empanizada con papas a la francesa</b></div><span class="uv" style="display:flex;gap:4px;align-items:center;color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent);">&#xf36a;</i>6</span></div></div><div class="ur"><span class="ut" style="font:600 17px/22px var(--ui)">2</span><div class="ub"><div class="uc"><b>Mole</b></div><span class="uv" style="display:flex;gap:4px;align-items:center;color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent);">&#xf36a;</i>4</span></div></div></div></div></div></div><p class="cap2"><b>Oscuro</b> · mismos papeles, otros valores</p></div></div>
+  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Movimiento</b>200 ms. Lo que sigue al dedo lleva un solo resorte.</li><li><b>Editor y listas</b>Tiempos de iOS: 0.5 s para levantar y 350 ms para asentarse, sin rebote.</li><li><b>Reducir movimiento</b>Todo cambia de una vez.</li><li><b>Cargar</b>Lo que ya se ve se queda.</li><li><b>Si algo falla</b>Se dice qué pasó y se ofrece «Reintentar»: en el vacío o en un renglón.</li><li><b>Si falta algo</b>El botón se apaga en gris y dice qué falta.</li><li><b>Confirmaciones</b>Se quedan hasta que la persona las cierra; «Deshacer» dura 6 s.</li></ul>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f09" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>09</em></p><h2 class="hl"><b>En pantalla.</b> Cinco pantallas, una columna.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:28px"><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="ul k"><span>Lo que ven hoy</span><span style="width:40px;height:40px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center"><i class="ion" style="font-size:20px;">&#xf2ce;</i></span></div><div class="ug"><div class="ur t"><span class="ut d on"><i>SÁB</i><b>28</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div></div><div class="ul"><span>Esta semana</span></div><div class="ug"><div class="ur t"><span class="ut d"><i>VIE</i><b>27</b></span><div class="ub"><div class="uc"><b>Menú del día con guisados de la casa</b><small>12 platillos</small></div></div></div><div class="ur t"><span class="ut d"><i>JUE</i><b>26</b></span><div class="ub"><div class="uc"><b>Comida corrida</b><small>Borrador · 2 platillos</small></div></div></div></div><div class="ul"><span>Este mes</span></div><div class="ug"><div class="ur t"><span class="ut d"><i>MAR</i><b>17</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div><div class="ur t"><span class="ut d"><i>LUN</i><b>16</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>11 platillos</small></div></div></div></div><div class="utab"><span class="on"><i class="ion">&#xf1a6;</i>Menús</span><span class=""><i class="ion">&#xf377;</i>Actividad</span><span class=""><i class="ion">&#xf105;</i>Crear</span><span class=""><i class="gir">&#xe007;</i>Mi Patio</span><span class=""><i class="ion">&#xf56c;</i>Ajustes</span></div><i class=g84></i></div></div></div><p class="cap2"><b>Menús</b></p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="usearch"><i class="ion">&#xf563;</i><span>Buscar en Patios</span></div><div class="upills"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf2ce;</i></span></div><div class="ul"><span>Abiertos ahora</span><span>2</span></div><div class="ug"><div class="ur t"><span class="ut lg">DM</span><div class="ub"><div class="uc"><div class="un"><b>Cocina Económica Doña Mary</b><b>$95</b></div><small>San Pedro de los Pinos · 1.1 km</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe002;</i></span><div class="ub"><div class="uc"><div class="un"><b>Tacos El Güero</b><b>$20</b></div><small>Del Valle · 450 m</small><small><i class="ion">&#xf595;</i>4.8 (210)</small></div></div></div></div><div class="ul"><span>Cerrados ahora</span><span>1</span></div><div class="ug"><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe004;</i></span><div class="ub"><div class="uc"><div class="un"><b>Nieves Tepoz</b><b>$35</b></div><small>Narvarte · 2 km</small><small><i class="ion">&#xf595;</i>4.7 (88)</small></div></div></div></div><div class="utab"><span class=""><i class="ion">&#xf443;</i>Mapa</span><span class="on"><i class="gir">&#xe007;</i>Patios</span><span class=""><i class="ion">&#xf4ac;</i>Perfil</span></div><i class=g84></i></div></div></div><p class="cap2"><b>Patios</b></p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="padding:16px 16px 0"><p class="t-screen">Fonda Poblana</p><p style="font:400 15px/20px var(--ui);margin-top:6px"><b style="font-weight:600">240</b> seguidores</p><p style="font:400 13px/18px var(--ui);color:var(--accent);margin-top:8px">● Menú publicado hoy</p></div><div class="ul"><span>Negocio</span></div><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf59c;</i></span><div class="ub"><div class="uc"><span>Hoy</span><small>Resumen, vistas y lo que más gustó</small></div><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf1a6;</i></span><div class="ub"><div class="uc"><span>Mis menús</span></div><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf293;</i></span><div class="ub"><div class="uc"><span>Editar mi negocio</span><small>Av. Universidad 1200, Narvarte</small></div><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf4a3;</i></span><div class="ub"><div class="uc"><span>Equipo</span><small>Quién más publica en tu negocio</small></div><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf548;</i></span><div class="ub"><div class="uc"><span>Plan</span><small>Patio Gratis para negocios</small></div><i class="ion uh">&#xf23b;</i></div></div></div><div class="utab"><span class=""><i class="ion">&#xf1a6;</i>Menús</span><span class=""><i class="ion">&#xf377;</i>Actividad</span><span class=""><i class="ion">&#xf105;</i>Crear</span><span class=""><i class="gir">&#xe007;</i>Mi Patio</span><span class="on"><i class="ion">&#xf56c;</i>Ajustes</span></div><i class=g84></i></div></div></div><p class="cap2"><b>Ajustes</b> · el negocio</p></div><div class="z8"><div class="phone"><div class="screen dkm"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="height:16px"></div><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf59c;</i></span><div class="ub"><div class="uc"><span>Hoy</span><small>Cuántas personas vieron tu menú y qué les gustó</small></div><i class="ion uh">&#xf23b;</i></div></div></div><div class="ul"><span>Esta semana</span></div><div class="ug"><div class="ur t"><span class="ut p">S</span><div class="ub"><div class="uc"><span class="act"><b>Sofía R. y 2 más</b> le dieron like a tu <b>Mole poblano</b></span><small>Hoy</small></div></div></div><div class="ur t"><span class="ut p">J</span><div class="ub"><div class="uc"><span class="act"><b>Jorge L.</b> calificó tu menú</span><small style="color:var(--accent)">★★★★★</small><small>La milanesa, enorme. Vuelvo por el mole.</small></div></div></div></div><div class="ul"><span>Este mes</span></div><div class="ug"><div class="ur t"><span class="ut p">A</span><div class="ub"><div class="uc"><span class="act"><b>Ana P.</b> le dio like a tu <b>Agua de horchata</b></span><small>12d</small></div></div></div></div><div class="utab"><span class=""><i class="ion">&#xf1a6;</i>Menús</span><span class="on"><i class="ion">&#xf377;</i>Actividad</span><span class=""><i class="ion">&#xf105;</i>Crear</span><span class=""><i class="gir">&#xe007;</i>Mi Patio</span><span class=""><i class="ion">&#xf56c;</i>Ajustes</span></div><i class=g84></i></div></div></div><p class="cap2"><b>Actividad</b> · en oscuro</p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Equipo</span><span class="bx ion" style="visibility:hidden">&nbsp;</span></div><p class="body15" style="padding:8px 16px 8px">Cada persona entra con su propio correo. Nadie comparte su cuenta.</p><div class="ul f"><span>Personas</span></div><div class="ug"><div class="ur"><span class="ut p">M</span><div class="ub"><div class="uc"><b>María Hernández</b><small>Propietario principal</small><small>maria@correo.com</small></div></div></div><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><span class="ue" style="color:var(--red);font-size:15px">Quitar</span></div></div></div><div class="ul"><span>Invitar</span></div><div class="ug" style="padding:12px"><p class="fl2">Correo</p><div class="fd2 pl">nombre@correo.com</div><p class="fl2" style="margin-top:16px">Rol</p><div class="sg2"><span class="on">Administrador</span><span>Propietario</span></div></div><div class="bt2 or" style="margin:16px 16px 0">Invitar</div><i class=g84></i></div></div></div><p class="cap2"><b>Equipo</b></p></div></div>
+  <p class="a cap3" style="left:120px;top:806px">La línea naranja marca el 84: ahí empieza el texto de toda fila, en los dos roles.</p>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f10" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>10</em></p><h2 class="hl"><b>Mapa y buscador.</b> Donde mismo que en Patios.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><i class="mapbg"></i><div class="usearch fl"><i class="ion">&#xf563;</i><span>¿Qué se te antoja?</span></div><div class="upills m"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf470;</i></span></div><i class="pn2 on" style="left:118px;top:300px"><i class="gir">&#xe006;</i></i><i class="pn2" style="left:246px;top:250px"><i class="gir">&#xe002;</i></i><i class="pn2 on" style="left:300px;top:392px"><i class="gir">&#xe004;</i></i><i class="pn2" style="left:70px;top:470px"><i class="gir">&#xe003;</i></i><i class="pn2" style="left:196px;top:520px"><i class="gir">&#xe006;</i></i><i class="cl2" style="left:252px;top:600px">12</i><div class="utab"><span class="on"><i class="ion">&#xf443;</i>Mapa</span><span class=""><i class="gir">&#xe007;</i>Patios</span><span class=""><i class="ion">&#xf4ac;</i>Perfil</span></div></div></div></div><p class="cap2"><b>Mapa</b> · en naranja, lo que sigues</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><i class="mapbg"></i><div class="usearch fl"><i class="ion">&#xf229;</i><span style="color:var(--ink);flex:1">pozole</span><i class="ion">&#xf24a;</i></div><div class="upills m"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf470;</i></span></div><div class="sh28" style="top:168px;padding-top:8px"><div class="gb" style="margin-bottom:8px"></div><div class="ul f" style="padding-top:4px"><span>3 resultados</span></div><div class="ug"><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><div class="un"><b>Fonda Poblana</b><b>$95</b></div><small>Narvarte · 450 m</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div><div class="ur t"><span class="ut lg">DM</span><div class="ub"><div class="uc"><div class="un"><b>Cocina Económica Doña Mary</b><b>$110</b></div><small>San Pedro de los Pinos · 1.1 km</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><div class="un"><b>Pozolería La Güera de la Portales</b><b>$140</b></div><small>Portales Norte · 2 km</small><small><i class="ion">&#xf595;</i>4.8 (210)</small></div></div></div></div></div></div></div></div><p class="cap2"><b>Resultados</b> · la misma caja y la misma fila</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><i class="mapbg"></i><div class="usearch fl"><i class="ion">&#xf229;</i><span style="color:var(--ink);flex:1">ramen</span><i class="ion">&#xf24a;</i></div><div class="upills m"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf470;</i></span></div><div class="sh28" style="top:168px;padding-top:8px"><div class="gb" style="margin-bottom:8px"></div><div class="ul f" style="padding-top:4px"><span>Sin resultados</span></div><div class="ev" style="padding-top:32px"><i class="ion bx2">&#xf563;</i><p class="t-section" style="color:var(--ink);margin:0">No hay coincidencias cerca</p><p>Mueve el mapa o cambia tu búsqueda.</p></div><p style="text-align:center;font:600 13px/18px var(--ui);color:var(--soft);margin:24px 0 12px">Cerca de ti</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 32px"><span class="chip">Pozole</span><span class="chip">Tacos</span><span class="chip">Comida corrida</span></div></div></div></div></div><p class="cap2"><b>Sin resultados</b> · qué hacer y qué hay cerca</p></div></div>
+  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Buscar</b>50 de alto, a 16 de los lados y a 8 de la barra de estado.</li><li><b>Filtros</b>40 de alto, a 6 del buscador.</li><li><b>Pines</b>26, con 40 de toque. Varios juntos, 32 con 48 de toque.</li><li><b>Hoja</b>Esquina 26, agarradera de 36 × 4 a 8 y el título en 28.</li><li><b>Resultados</b>Tres a la vista; se estira hasta los filtros.</li><li><b>Sin resultados</b>Recuadro de 68 y sugerencias de 44.</li></ul>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f11" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>11</em></p><h2 class="hl"><b>Editor y ficha.</b> Las mismas medidas, sin cajas.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Menú del día</span><span class="bx ion" style="visibility:hidden"></span></div><i class="gl2" style="left:16px"></i><i class="gl2 on" style="left:72px"></i><i class="gl2" style="left:377px"></i><div class="ed"><h5>Sopas</h5><div class="dr"><i class="ion">&#xf1dc;</i><p>Sopa de fideo<small>Descripción</small></p><b>$35</b></div><h5>Guisados</h5><div class="dr"><i class="ion">&#xf1dc;</i><p>Milanesa de res empanizada con papas<small>Con ensalada de la casa</small></p><b>$120</b></div><div class="dr"><i class="ion">&#xf1dc;</i><p>Mole<small>Descripción</small></p><b>$95</b></div></div></div></div></div><p class="cap2"><b>Editor</b> · el texto, en 72</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp"><div class="fhero"><div class="sb" style="color:#fff"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><span class="gc ion" style="left:16px">&#xf229;</span><div class="fid"><p class="nm">Fonda Poblana</p><p class="ds">Comida corrida casera desde 1998</p><div class="fmeta"><span><b>240</b> seguidores</span><span class="follow">Seguir</span></div></div></div><div class="fsheet"><i class="gl2 on" style="left:16px"></i><i class="gl2" style="left:374px"></i><div class="fsum"><span>Narvarte · 450 m</span><b>$95</b></div><div class="mg"><p class="ml">Platos fuertes</p><div class="mi"><div class="nmb"><b>Milanesa de res empanizada con papas a la francesa</b><small>Con ensalada de la casa</small></div><span class="pr">$120</span><span class="hb ion">&#xf377;</span></div><div class="mi"><div class="nmb"><b>Mole</b></div><span class="pr">$95</span><span class="hb ion">&#xf377;</span></div></div></div></div></div></div><p class="cap2"><b>Ficha</b> · el texto, en 16</p></div></div>
+  <div class="a" style="left:780px;top:236px;width:330px"><span class="lbl">Editor</span><ul class="rl" style="margin-top:16px"><li><b>Columna</b>Margen 16, foto de 44 y 12 de aire.</li><li><b>Renglón</b>12 arriba y 12 abajo: 68.</li><li><b>Sección</b>A 32 de la anterior y a 24 de su primer platillo.</li><li><b>Letra</b>Título 21, platillo 16, descripción 13.</li><li><b>Precio</b>Platillo 16, sección 17.</li><li><b>Arriba</b>Barra de 52 y botones de 36.</li></ul></div>
+  <div class="a" style="left:1150px;top:236px;width:330px"><span class="lbl">Ficha</span><ul class="rl" style="margin-top:16px"><li><b>Portada</b>320 de alto; la hoja sube 26.</li><li><b>Identidad</b>Nombre 32 y, a 16, seguidores y «Seguir».</li><li><b>Menú</b>24 entre secciones, 12 entre platillos.</li><li><b>Letra</b>La del editor: 21, 16 y 13.</li><li><b>Detalles</b>Cajas de 18 con 12 adentro; mapa de 92.</li><li><b>Reseñas</b>A 32 del mapa y a 8 entre sí.</li></ul></div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f12" data-part="2">
+  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Interfaz<em>12</em></p><h2 class="hl"><b>Entrada y póster.</b> Piezas de marca, con su margen.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z72"><div class="phone"><div class="screen" style="background:#0E0D0C"><div class="vp dark"><div class="photo" style="background-image:url('../assets/hero/botanica-2.jpg')"></div><div class="sb" style="color:#fff;position:relative"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="position:absolute;left:28px;right:28px;bottom:40px;text-align:center"><p class="t-hero" style="color:#fff">¿Qué hay hoy?</p><p class="t-section" style="color:#fff;margin:4px 0 32px">Saaaaaaabes.</p><div class="btn gl">Entrar a Patio</div></div></div></div></div><p class="cap2"><b>Entrada</b> · margen 28</p></div><div class="z72"><div class="phone"><div class="screen" style="background:#0E0D0C"><div class="vp dark" style="background:#0B0B0C"><div class="sb" style="color:#fff"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="position:absolute;left:28px;right:28px;top:70px;bottom:40px;display:flex;flex-direction:column;text-align:center"><p class="t-title" style="color:#fff;font:800 26px/32px var(--brand)">Guarda lo que te late</p><p style="margin-top:8px;font:400 15px/20px var(--ui);color:rgba(255,255,255,.72)">Haz listas y compártelas.</p><div style="flex:1;margin:24px 0;border-radius:26px;position:relative;background:url('../assets/hero/botanica-6.jpg') center/cover"><div style="position:absolute;left:8px;right:8px;bottom:8px;border-radius:18px;padding:12px;background:rgba(20,20,22,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-align:left;color:#fff"><b style="font:600 15px/20px var(--ui);display:block">Para el viernes</b><span style="font:400 13px/18px var(--ui);color:rgba(255,255,255,.72)">4 lugares</span></div></div><div class="btn gl">Continuar</div></div></div></div></div><p class="cap2"><b>Bienvenida</b> · margen 28</p></div><div class="z72"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="pst"><div style="display:flex;justify-content:space-between;align-items:center"><img src="img/p-negro.png" alt="" style="height:18px"><span style="font:400 13px/18px var(--ui);color:#4A4A47">sáb 28 nov</span></div><p style="font:800 26px/32px var(--brand);margin:16px 0 14px">Fonda Poblana</p><div class="r"><span>Sopa de fideo</span><b>$35</b></div><div class="r"><span>Milanesa con papas</span><b>$120</b></div><div class="r"><span>Mole poblano</span><b>$95</b></div><div class="r"><span>Agua de horchata</span><b>$25</b></div></div></div></div></div><p class="cap2"><b>Póster</b> · por renovar</p></div></div>
+  <ul class="a rl" style="left:900px;top:236px;width:580px"><li><b>Entrada</b>Logo al centro exacto, par de marca a 16 y botón de 50 en vidrio.</li><li><b>Bienvenida</b>Foto con esquina 26 y, a 8, su tarjeta con esquina 18. Permisos en filas de 68.</li><li><b>Letra</b>La de la app: 26 / 32, 16 / 21, 15 / 20 y 13 / 18. La entrada, 38 / 46.</li><li><b>Póster</b>Propuesta con las medidas del sistema: 16, 12 y 28.</li><li><b>La prueba</b>Lee todas las pantallas, también estas, y falla si alguna usa otro margen, espacio, letra, ícono, esquina, contorno o línea.</li></ul>
+  <span class="pn"></span>
+</section>
+
+<!-- ═════════ PARTE 3 · PRODUCTO ═════════ -->
+<section class="pg dk" id="p-p" data-part="3">
+  <div class="photo" style="background-image:url('../assets/hero/botanica-5.jpg')"></div>
+  <span class="rt r1">Parte 3</span><span class="rt r2">Patio · Sistema</span>
+  <p class="ch-num">3</p><p class="ch-t">Producto</p>
   <p class="ch-l">Recorridos y pantallas de la app: quien busca qué comer y el negocio que publica.</p>
   <span class="pn">15</span>
 </section>
 
-<section class="pg" id="p-p01" data-part="2">
+<section class="pg" id="p-p01" data-part="3">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey">Producto<em>01</em></p><h2 class="hl"><b>Recorridos.</b> Quien busca qué comer y el negocio que publica.</h2></div>
   <div class="track" style="top:250px">
@@ -730,13 +1031,13 @@
     </div>
   </div>
   <div class="track" style="top:560px">
-    <div class="hd"><h3>El negocio</h3><span class="pills"><span>Menús</span><span>Actividad</span><span class="plus">+</span><span class="on">Mi Patio</span><span>Perfil</span></span></div>
+    <div class="hd"><h3>El negocio</h3><span class="pills"><span>Menús</span><span>Actividad</span><span class="plus">+</span><span class="on">Mi Patio</span><span>Ajustes</span></span></div>
     <div class="nodes">
       <div class="node"><i>1</i><b>Acceso</b><p>Correo y código de 8 dígitos.</p><code>fondero-acceso</code></div><span class="arr"></span>
       <div class="node"><i>2</i><b>Alta</b><p>Giro, dirección, foto, horario y pagos.</p><code>patio-smart</code></div><span class="arr"></span>
-      <div class="node key"><i>3</i><b>Nuevo menú</b><p>Foto, Fotos o escribir.</p><code>menu</code></div><span class="arr"></span>
+      <div class="node key"><i>3</i><b>Crear</b><p>Foto, Fotos o a mano.</p><code>crear</code></div><span class="arr"></span>
       <div class="node"><i>4</i><b>Revisar</b><p>Platillos, precios y secciones.</p><code>menu-editar</code></div><span class="arr"></span>
-      <div class="node key"><i>5</i><b>Publicar</b><p>Aviso a seguidores y póster.</p><code>preview</code></div><span class="arr"></span>
+      <div class="node key"><i>5</i><b>Publicar</b><p>Sale al instante y regresa a Menús.</p><code>historial</code></div><span class="arr"></span>
       <div class="node"><i>6</i><b>Hoy</b><p>Vistas y lo que más gustó.</p><code>hoy</code></div><span class="arr"></span>
       <div class="node"><i>7</i><b>Avisar</b><p>Aviso gratis o promo Pro.</p><code>avisar</code></div>
     </div>
@@ -744,7 +1045,7 @@
   <span class="pn">16</span>
 </section>
 
-<section class="pg" id="p-p02" data-part="2">
+<section class="pg" id="p-p02" data-part="3">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey">Producto<em>02</em></p><h2 class="hl"><b>Quien busca.</b> De la portada a la ficha del lugar.</h2></div>
   <div class="prow2" style="left:120px;top:236px;gap:36px">
@@ -775,7 +1076,7 @@
     <div class="z84"><div class="phone"><div class="screen"><div class="vp">
         <div class="fhero">
           <div class="sb" style="color:#fff"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-          <span class="gc ion" style="left:20px">&#xf229;</span><span class="gc ion" style="right:20px;font-size:17px">&#xf572;</span>
+          <span class="gc ion" style="left:16px">&#xf229;</span><span class="gc ion" style="right:16px;font-size:20px">&#xf572;</span>
           <div class="fid"><p class="nm">Fonda Poblana</p><p class="ds">Comida corrida casera desde 1998</p>
             <div class="fmeta"><span><b>240</b> seguidores</span><span class="follow">Seguir</span></div></div>
         </div>
@@ -811,18 +1112,18 @@
   <span class="pn">17</span>
 </section>
 
-<section class="pg" id="p-p03" data-part="2">
+<section class="pg" id="p-p03" data-part="3">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey">Producto<em>03</em></p><h2 class="hl"><b>El negocio.</b> Del alta a sus números del día.</h2></div>
   <div class="prow2" style="left:120px;top:236px;gap:40px">
     <div class="z84"><div class="phone"><div class="screen"><div class="vp">
         <div class="sb"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Tu negocio</span><span class="bx" style="font:400 13px/17px var(--ui);color:var(--mute);width:auto">3 de 4</span></div>
-        <div style="position:absolute;left:24px;right:24px;top:122px;bottom:34px;display:flex;flex-direction:column">
+        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Tu negocio</span><span class="bx" style="font:400 13px/18px var(--ui);color:var(--mute);width:auto">3 de 4</span></div>
+        <div style="position:absolute;left:16px;right:16px;top:122px;bottom:34px;display:flex;flex-direction:column">
           <p class="t-title">La foto de tu lugar</p>
           <p class="body15" style="margin:8px 0 20px">Es lo primero que ve la gente en el mapa: tu fachada o lo que mejor te sale.</p>
           <div class="drop"><i class="ion">&#xf1dc;</i>Tomar foto o elegir de Fotos</div>
-          <p style="font:400 13px/17px var(--ui);color:var(--mute);margin-top:10px">Horizontal, con luz de día y sin texto encima.</p>
+          <p style="font:400 13px/18px var(--ui);color:var(--mute);margin-top:10px">Horizontal, con luz de día y sin texto encima.</p>
           <div style="flex:1"></div>
           <div class="btn or">Continuar</div>
           <div class="btn tx">Después</div>
@@ -830,27 +1131,23 @@
       </div></div></div><p class="cap2"><b>Alta</b> · foto del lugar en 16:9</p></div>
     <div class="z84"><div class="phone"><div class="screen"><div class="vp">
         <div class="sb"><span>18:04</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Hoy</span><span class="bx"></span></div>
+        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt"></span><span class="bx"></span></div>
         <div class="ct">
+          <p class="t-screen" style="margin:-8px 0 16px">Hoy</p>
           <div class="card kpi">
-            <div class="kh"><i class="ion">&#xf2ea;</i>Vistas de tu menú<span class="r">vie 7 nov</span></div>
+            <div class="kh">Vistas de tu menú<span class="r">vie 7 nov</span></div>
             <div class="kv"><b>34</b><span>personas</span></div>
-            <div class="kc"><i class="ion">&#xf149;</i>8 más que un viernes normal</div>
+            <div class="kc">8 más que un viernes normal</div>
             <div class="chart">
-              <div class="avg" style="bottom:56%"><span>prom. 26</span></div>
               <i style="height:44%"></i><i style="height:60%"></i><i style="height:38%"></i><i style="height:68%"></i><i class="on" style="height:88%"></i><i style="height:0"></i><i style="height:0"></i>
             </div>
             <div class="xl"><span>L</span><span>M</span><span>M</span><span>J</span><span class="on">V</span><span>S</span><span>D</span></div>
           </div>
           <p class="glabel">Hoy también</p>
           <div class="card">
-            <div class="srow"><span class="ibox acc"><i class="ion">&#xf313;</i></span><div class="sbody"><p class="stitle">Racha</p></div><span class="trail">12 días<i class="ion">&#xf23b;</i></span></div>
-            <div class="srow"><span class="ibox"><i class="ion">&#xf4a7;</i></span><div class="sbody"><p class="stitle">Seguidores nuevos</p></div><span class="trail">5<i class="ion">&#xf23b;</i></span></div>
-            <div class="srow"><span class="ibox"><i class="ion">&#xf377;</i></span><div class="sbody"><p class="stitle">Me gusta en platillos</p></div><span class="trail">11<i class="ion">&#xf23b;</i></span></div>
-          </div>
-          <p class="glabel">Lo que más gustó</p>
-          <div class="card">
-            <div class="rk"><span class="n">1</span><span class="nm">Milanesa de res empanizada con papas a la francesa</span><span class="ct2"><i class="ion">&#xf36a;</i>6</span></div>
+            <div class="srow"><span class="ibox"><i class="ion">&#xf4a7;</i></span><div class="sbody"><p class="stitle">Seguidores nuevos</p></div><span class="trail" style="font-weight:600;color:var(--ink)">5</span></div>
+            <div class="srow"><span class="ibox"><i class="ion">&#xf377;</i></span><div class="sbody"><p class="stitle">Me gusta en platillos</p></div><span class="trail" style="font-weight:600;color:var(--ink)">11</span></div>
+            <div class="srow"><span class="ibox"><i class="ion">&#xf599;</i></span><div class="sbody"><p class="stitle">Reseñas nuevas</p></div><span class="trail" style="font-weight:600;color:var(--ink)">1<i class="ion">&#xf23b;</i></span></div>
           </div>
         </div>
       </div></div></div><p class="cap2"><b>Hoy</b> · el número, su comparación y la semana</p></div>
@@ -873,7 +1170,7 @@
   <span class="pn">18</span>
 </section>
 
-<section class="pg" id="p-p04" data-part="2">
+<section class="pg" id="p-p04" data-part="3">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head n"><p class="ey">Producto<em>04</em></p><h2 class="hl"><b>Avisos.</b> Título: quién. Cuerpo: el hecho, en una línea.</h2></div>
   <div class="a" style="left:120px;top:380px;width:400px"><p class="note">El aviso ya es el aviso: nunca repite «Aviso», «Patio» ni «notificación».</p></div>
@@ -900,7 +1197,7 @@
   <span class="pn">19</span>
 </section>
 
-<section class="pg" id="p-p05" data-part="2">
+<section class="pg" id="p-p05" data-part="3">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head n"><p class="ey">Producto<em>05</em></p><h2 class="hl"><b>Aviso y promo.</b> Avisar es gratis. Promocionar con imagen es Pro.</h2></div>
   <div class="a" style="left:120px;top:380px;width:400px"><p class="note"><b>Aviso</b><br>Texto, uno al día: «abrimos tarde» o «se acabó».</p><p class="note"><b>Promo</b><br>Plantilla con imagen, poco texto y un fondo.</p></div>
@@ -915,7 +1212,7 @@
           <div class="chips"><span class="chip on">Abrimos tarde</span><span class="chip">Cerramos temprano</span><span class="chip">Hoy no abrimos</span><span class="chip">Se acabó</span></div>
           <p class="flabel">Hora</p>
           <div class="field"><span>Abrimos a las</span><span class="tp">8:00 p.m.</span></div>
-          <p class="glabel" style="margin-top:20px;padding-left:0">Así les llega</p>
+          <p class="glabel">Así les llega</p>
           <div class="nt" style="margin:0;background:var(--surface2)"><img src="img/p-app.png" alt=""><div class="tx"><div class="hd"><b>Doña Mary</b><small>ahora</small></div><p>Hoy abrimos a las 8 pm.</p></div></div>
           <div class="btn or" style="margin-top:24px">Avisar a 48 personas</div>
         </div>
@@ -924,12 +1221,12 @@
         <div class="sb"><span>12:31</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
         <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Nueva promo</span><span class="bx"></span></div>
         <div style="padding:0 20px">
-          <div style="display:flex;justify-content:center"><div class="fly negro" style="width:200px;height:250px"><div class="fvp" style="transform:scale(.185185)"><div class="fk"><span>Promoción</span></div><div class="fbody"><p class="ftt fit">2×1 en aguas frescas de la casa</p><p class="fs">Solo hoy, de 2 a 4 pm</p></div><div class="ff"><b>Fonda Poblana</b><img src="img/p-blanco.png" alt="Patio"></div></div></div></div>
+          <div style="display:flex;justify-content:center"><div class="fly negro" style="width:176px;height:220px"><div class="fvp" style="transform:scale(.162963)"><div class="fk"><span>Promoción</span></div><div class="fbody"><p class="ftt fit">2×1 en aguas frescas de la casa</p><p class="fs">Solo hoy, de 2 a 4 pm</p></div><div class="ff"><b>Fonda Poblana</b><img src="img/p-blanco.png" alt="Patio"></div></div></div></div>
           <div class="tchips"><span class="chip">Platillo especial</span><span class="chip on">Promoción</span><span class="chip">Evento</span><span class="chip">Nuevo en el menú</span></div>
           <p class="flabel">Título</p>
-          <div class="field"><span>2×1 en aguas frescas de la casa</span><span class="cnt">31/32</span></div>
+          <div class="field" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)"><span>2×1 en aguas frescas de la casa</span><span class="cnt">31/32</span></div>
           <p class="flabel">Detalle</p>
-          <div class="field"><span>Solo hoy, de 2 a 4 pm</span><span class="cnt">21/40</span></div>
+          <div class="field" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)"><span>Solo hoy, de 2 a 4 pm</span><span class="cnt">21/40</span></div>
           <p class="flabel">Fondo</p>
           <div class="swr">
             <span class="swi"><i class="sq s-blanco" data-r=".2237" data-stroke="rgba(17,18,20,.16)"></i>Blanco</span>
@@ -947,7 +1244,7 @@
   <span class="pn">20</span>
 </section>
 
-<section class="pg" id="p-p06" data-part="2">
+<section class="pg" id="p-p06" data-part="3">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head n"><p class="ey">Producto<em>06</em></p><h2 class="hl"><b>Prueba Pro.</b> Dentro de «Hoy», junto al dato que la justifica.</h2></div>
   <div class="prow2" style="left:640px;top:110px"><div class="z9"><div class="phone"><div class="screen"><div class="vp">
@@ -958,16 +1255,16 @@
             <div class="srow"><span class="ibox"><i class="ion">&#xf377;</i></span><div class="sbody"><p class="stitle">Me gusta en platillos</p></div><span class="trail">11<i class="ion">&#xf23b;</i></span></div>
             <div class="srow"><span class="ibox"><i class="ion">&#xf215;</i></span><div class="sbody"><p class="stitle">Reseñas nuevas</p></div><span class="trail">1<i class="ion">&#xf23b;</i></span></div>
           </div>
-          <div class="card ups" style="margin-top:16px">
+          <div class="card ups" style="margin-top:24px">
             <span class="ibox acc"><i class="ion">&#xf44f;</i></span>
             <div><b>Anuncia tu promo de mañana</b><p>Con Pro les llega a tus 48 seguidores. Los primeros 30 días son gratis.</p><span class="go">Prueba Pro</span></div>
             <span class="x ion">&#xf24a;</span>
           </div>
           <p class="glabel">Lo que más gustó</p>
           <div class="card">
-            <div class="rk"><span class="n">1</span><span class="nm">Milanesa de res empanizada con papas a la francesa</span><span class="ct2"><i class="ion">&#xf36a;</i>6</span></div>
-            <div class="rk"><span class="n">2</span><span class="nm">Agua de horchata</span><span class="ct2"><i class="ion">&#xf36a;</i>4</span></div>
-            <div class="rk"><span class="n">3</span><span class="nm">Pastel de tres leches</span><span class="ct2"><i class="ion">&#xf36a;</i>3</span></div>
+            <div class="srow"><span class="ibox n">1</span><div class="sbody"><p class="stitle" style="font-weight:600">Milanesa de res empanizada con papas a la francesa</p></div><span class="ct2" style="display:flex;gap:4px;align-items:center;font:600 16px/21px var(--ui);color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent)">&#xf36a;</i>6</span></div>
+            <div class="srow"><span class="ibox n">2</span><div class="sbody"><p class="stitle" style="font-weight:600">Agua de horchata</p></div><span class="ct2" style="display:flex;gap:4px;align-items:center;font:600 16px/21px var(--ui);color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent)">&#xf36a;</i>4</span></div>
+            <div class="srow"><span class="ibox n">3</span><div class="sbody"><p class="stitle" style="font-weight:600">Pastel de tres leches</p></div><span class="ct2" style="display:flex;gap:4px;align-items:center;font:600 16px/21px var(--ui);color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent)">&#xf36a;</i>3</span></div>
           </div>
         </div>
       </div></div></div></div></div>
@@ -982,7 +1279,7 @@
   <span class="pn">21</span>
 </section>
 
-<section class="pg" id="p-p07" data-part="2">
+<section class="pg" id="p-p07" data-part="3">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head n"><p class="ey">Producto<em>07</em></p><h2 class="hl"><b>Mostrar en caja.</b> Quien atiende toca «Canjear».</h2></div>
   <div class="a" style="left:120px;top:380px;width:400px"><p class="note">El sello se gana al escanear el cartel del lugar. Un canje por persona y promoción.</p></div>
@@ -1028,8 +1325,7 @@
   <span class="pn">22</span>
 </section>
 
-<!-- ═════════ PARTE 3 · PIEZAS ═════════ -->
-<section class="pg" id="p-p08" data-part="2">
+<section class="pg" id="p-p08" data-part="3">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head n" style="width:560px"><p class="ey">Producto<em>08</em></p><h2 class="hl"><b>Planes.</b> Cada plan cubre lugares.</h2></div>
   <ul class="a rl" style="left:760px;top:84px;width:712px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:24px">
@@ -1061,15 +1357,16 @@
   <span class="pn">23</span>
 </section>
 
-<section class="pg dk" id="p-i" data-part="3">
+<!-- ═════════ PARTE 4 · PIEZAS ═════════ -->
+<section class="pg dk" id="p-i" data-part="4">
   <div class="photo" style="background-image:url('../assets/hero/botanica-8.jpg')"></div>
-  <span class="rt r1">Parte 3</span><span class="rt r2">Patio · Sistema</span>
-  <p class="ch-num">3</p><p class="ch-t">Piezas</p>
+  <span class="rt r1">Parte 4</span><span class="rt r2">Patio · Sistema</span>
+  <p class="ch-num">4</p><p class="ch-t">Piezas</p>
   <p class="ch-l">Todo lo que Patio muestra o imprime, con su estado.</p>
   <span class="pn">24</span>
 </section>
 
-<section class="pg" id="p-i01" data-part="3">
+<section class="pg" id="p-i01" data-part="4">
   <span class="rt r1">Piezas</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey">Piezas<em>01</em></p><h2 class="hl"><b>Inventario.</b> Lo que ya corre, lo diseñado y lo que falta.</h2></div>
   <div class="legend" id="legend"></div>
@@ -1082,11 +1379,12 @@
 <script>
   const STATUS = { app: ['En la app', 's-app'], dis: ['Diseñado', 's-dis'], falta: ['Falta', 's-falta'], ren: ['Renovar', 's-ren'] };
   const ITEMS = [
+    ['Interfaz', 'Caja, fila y recuadro', 'app'], ['Interfaz', 'Barra, hoja y menú', 'app'], ['Interfaz', 'Gestos de lista', 'app'], ['Interfaz', 'Elegir: opciones y días', 'app'], ['Interfaz', 'Botones y campos', 'app'], ['Interfaz', 'Esquinas y contorno', 'app'], ['Interfaz', 'Vacío y «Reintentar»', 'app'], ['Interfaz', 'Prueba de medidas', 'app'],
     ['Marca', 'Logotipo y la P', 'app'], ['Marca', 'Ícono de la app', 'app'], ['Marca', 'Pantalla de arranque', 'app'], ['Marca', 'Tipografía con licencia', 'ren'], ['Marca', 'Iconos de giros', 'app'], ['Marca', 'Ícono de Mi Patio', 'app'],
-    ['Entrada', 'Fotos botánicas', 'app'], ['Entrada', 'Onboarding', 'app'],
+    ['Entrada', 'Fotos botánicas', 'app'], ['Entrada', 'Onboarding', 'app'], ['Entrada', 'Portadas de artistas', 'falta'],
     ['Mapa', 'Pines', 'app'], ['Mapa', 'Tianguis', 'falta'],
-    ['Menú', 'Póster del menú', 'app'], ['Menú', 'Página web del lugar', 'falta'],
-    ['Ficha', 'Foto del lugar', 'app'], ['Ficha', 'Línea de datos', 'app'], ['Ficha', 'Logros', 'falta'], ['Ficha', 'Sello de verificación', 'dis'], ['Ficha', 'Sello Fundador', 'dis'], ['Ficha', 'Número del lugar', 'falta'],
+    ['Menú', 'Cuadrito de fecha', 'app'], ['Menú', 'Póster del menú', 'ren'], ['Menú', 'Página web del lugar', 'falta'],
+    ['Ficha', 'Foto del lugar', 'app'], ['Ficha', 'Logo del negocio', 'app'], ['Ficha', 'Portadas por giro', 'dis'], ['Ficha', 'Línea de datos', 'app'], ['Ficha', 'Logros', 'falta'], ['Ficha', 'Sello de verificación', 'dis'], ['Ficha', 'Sello Fundador', 'dis'], ['Ficha', 'Número del lugar', 'falta'],
     ['Avisos', 'Aviso de operación', 'app'], ['Avisos', 'Flyers', 'dis'], ['Avisos', 'Notificaciones', 'app'],
     ['Negocio', 'Hoy', 'app'], ['Negocio', 'Prueba Pro', 'dis'], ['Negocio', 'Resumen de las 18:00', 'app'],
     ['Caja', 'Pase «Canjear»', 'dis'], ['Caja', 'Tarjeta de sellos', 'dis'],
@@ -1098,8 +1396,9 @@
   document.getElementById('legend').innerHTML = Object.entries(STATUS).map(([k, [l, c]]) => `<span><i class="dot ${c}"></i>${l} <b>${ITEMS.filter((i) => i[2] === k).length}</b></span>`).join('');
   document.getElementById('inv').innerHTML = [...new Set(ITEMS.map((i) => i[0]))].map((g) => `<div class="g"><h4>${g}</h4>${ITEMS.filter((i) => i[0] === g).map(([, n, s]) => `<div class="i"><span>${n}</span><i class="dot ${STATUS[s][1]}" title="${STATUS[s][0]}"></i></div>`).join('')}</div>`).join('');
 
-  const PARTS = [['p-sumario', 'Sumario'], ['p-m', 'Marca'], ['p-p', 'Producto'], ['p-i', 'Piezas']];
+  const PARTS = [['p-sumario', 'Sumario'], ['p-m', 'Marca'], ['p-f', 'Interfaz'], ['p-p', 'Producto'], ['p-i', 'Piezas']];
   const pages = [...document.querySelectorAll('.pg')];
+  pages.forEach((p, k) => { const n = p.querySelector('.pn'); if (n) n.textContent = k + 1; });
   const book = document.getElementById('book'), stage = document.getElementById('stage');
   const caps = document.getElementById('caps');
   caps.innerHTML = PARTS.map(([id, n], k) => `<button data-go="${id}" data-part-n="${k}">${n}</button>`).join('');

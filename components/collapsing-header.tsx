@@ -3,7 +3,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Fonts, Type } from '@/lib/theme';
+import { floatingEdge } from '@/lib/surface-styles';
+import { Fonts, Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // ── Sistema de header unificado de Patio ───────────────────────────────────────
@@ -79,7 +80,7 @@ export function CollapsingHeader({
             {onBack ? (
               <TouchableOpacity onPress={onBack} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Volver">
                 <CircleBtn c={c}>
-                  <Ionicons name="chevron-back" size={21} color={c.text} />
+                  <Ionicons name="chevron-back" size={20} color={c.text} />
                 </CircleBtn>
               </TouchableOpacity>
             ) : null}
@@ -104,7 +105,7 @@ export function CollapsingHeader({
                 hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
                 activeOpacity={0.7}>
                 <CircleBtn c={c}>
-                  <Ionicons name={a.icon} size={19} color={c.text} />
+                  <Ionicons name={a.icon} size={20} color={c.text} />
                 </CircleBtn>
               </TouchableOpacity>
             ))}
@@ -152,8 +153,9 @@ export function CollapsingTitle({
 }
 
 function CircleBtn({ c, children }: { c: HeaderColors; children: React.ReactNode }) {
+  const { theme } = useTheme();
   return (
-    <View style={[styles.circleBtn, { backgroundColor: c.surface, borderColor: c.border }]}>
+    <View style={[styles.circleBtn, { backgroundColor: c.surface }, floatingEdge(theme)]}>
       {children}
     </View>
   );
@@ -162,15 +164,15 @@ function CircleBtn({ c, children }: { c: HeaderColors; children: React.ReactNode
 const styles = StyleSheet.create({
   compactBar: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 30 },
   compactHairline: { position: 'absolute', bottom: 0, left: 0, right: 0, height: StyleSheet.hairlineWidth },
-  compactRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14 },
+  compactRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: Layout.navSide },
   sideLeft: { minWidth: 60, alignItems: 'flex-start', justifyContent: 'center' },
   sideRight: { minWidth: 60, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'flex-end' },
   // Animated.Text no pasa por app-text: lleva la familia explícita.
-  compactTitle: { flex: 1, textAlign: 'center', fontSize: 17, fontFamily: Fonts.textSemibold },
-  circleBtn: { width: 44, height: 44, borderRadius: 22, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
+  compactTitle: { flex: 1, textAlign: 'center', fontSize: 17, lineHeight: 22, fontFamily: Fonts.textSemibold },
+  circleBtn: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 
-  bigWrap: { paddingHorizontal: 20 },
-  eyebrow: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', marginBottom: 8 },
+  bigWrap: { paddingHorizontal: Layout.screen },
+  eyebrow: { ...Type.label, marginBottom: 8 },
   bigTitle: { ...Type.screen },
-  subtitle: { fontSize: 14, fontWeight: '400', lineHeight: 20, marginTop: 6 },
+  subtitle: { fontSize: 15, fontWeight: '400', lineHeight: 20, marginTop: 8 },
 });

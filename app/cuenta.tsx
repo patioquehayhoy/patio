@@ -6,9 +6,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { hasUnseenFoodieActivity } from '@/lib/activity-feed';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
+import { Button } from '@/components/button';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
-import { Type, useTheme, type Theme } from '@/lib/theme';
+import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { supabase } from '@/lib/supabase';
 import { noWidow } from '@/lib/typography';
 import { ProfileView } from './foodie/[id]';
@@ -41,17 +42,15 @@ export default function CuentaScreen() {
       ) : userId === null ? (
         <View style={[s.signedOut, { paddingTop: insets.top }]}>
           <View style={s.nav}>
-            <TouchableOpacity style={s.navButton} onPress={() => router.push('/ajustes')} accessibilityRole="button" accessibilityLabel="Ajustes">
-              <Ionicons name="settings-outline" size={22} color={theme.text} />
+            <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => router.push('/ajustes')} accessibilityRole="button" accessibilityLabel="Ajustes">
+              <Ionicons name="settings-outline" size={20} color={theme.text} />
             </TouchableOpacity>
           </View>
           <View style={s.head}>
-            <View style={s.avatar}><Ionicons name="person" size={30} color={theme.textMute} /></View>
+            <View style={s.avatar}><Ionicons name="person" size={32} color={theme.textMute} /></View>
             <Text style={s.name}>{noWidow('Tu perfil')}</Text>
             <Text style={s.body}>{noWidow('Entra para reseñar, armar tus listas y seguir a quien recomienda.')}</Text>
-            <TouchableOpacity style={s.enter} onPress={() => router.push('/comunidad-acceso')} accessibilityRole="button" accessibilityLabel="Entrar">
-              <Text style={s.enterText}>Entrar</Text>
-            </TouchableOpacity>
+            <Button label="Entrar" onPress={() => router.push('/comunidad-acceso')} style={s.enter} />
           </View>
         </View>
       ) : (
@@ -65,14 +64,13 @@ export default function CuentaScreen() {
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    signedOut: { flex: 1, paddingHorizontal: 20 },
-    nav: { height: 52, marginHorizontal: -6, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' },
+    signedOut: { flex: 1, paddingHorizontal: Layout.screen },
+    nav: { height: Layout.nav, marginHorizontal: -2, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' },
     navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    head: { alignItems: 'center', paddingVertical: 20 },
+    head: { alignItems: 'center', paddingVertical: 24 },
     avatar: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', backgroundColor: t.surface },
     name: { ...Type.title, color: t.text, marginTop: 12, textAlign: 'center' },
-    body: { fontSize: 14, lineHeight: 20, color: t.textSecondary, textAlign: 'center', marginTop: 10, maxWidth: 300 },
-    enter: { minHeight: 50, marginTop: 20, paddingHorizontal: 40, borderRadius: 25, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.accent },
-    enterText: { fontSize: 16, fontWeight: '700', color: '#fff' },
+    body: { fontSize: 15, lineHeight: 20, color: t.textSecondary, textAlign: 'center', marginTop: 8, maxWidth: 300 },
+    enter: { marginTop: 24, paddingHorizontal: 32 },
   });
 }

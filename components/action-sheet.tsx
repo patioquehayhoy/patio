@@ -4,7 +4,10 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Modal, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, TouchableWithoutFeedback, useWindowDimensions, View, type View as RNView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Radius, useTheme, type Theme } from '@/lib/theme';
+import { Edge } from '@/components/edge';
+import { Lit, usePressed } from '@/components/group';
+import { SHEET_SPRING } from '@/lib/sheet-motion';
+import { Radius, Type, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
 
@@ -37,22 +40,66 @@ type ActionSheetProps = {
   onDismiss: () => void;
 };
 
-export const ACTION_SHEET_MENU_WIDTH = 240;
-const MENU_WIDTH = ACTION_SHEET_MENU_WIDTH;
+/** Un renglón de menú: texto a la izquierda, ícono a la derecha; se ilumina al tocarlo, a 6 del menú. */
+export function MenuRow({ label, icon, description, destructive = false, mark, selected, accessibilityHint, onPress }: {
+  label: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  description?: string;
+  destructive?: boolean;
+  /** El menú elige algo: deja la columna de la palomita. */
+  mark?: boolean;
+  selected?: boolean;
+  accessibilityHint?: string;
+  onPress: () => void;
+}) {
+  const { theme } = useTheme();
+  const [pressed, press] = usePressed();
+  const color = destructive ? theme.danger : selected ? theme.accent : theme.text;
+  return (
+    <TouchableOpacity
+      activeOpacity={1}
+      {...press}
+      onPress={onPress}
+      style={rowStyles.row}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityHint={accessibilityHint}
+      accessibilityState={selected === undefined ? undefined : { selected }}>
+      <Lit on={pressed || !!selected} style={rowStyles.lit} />
+      {mark && <View style={rowStyles.mark}>{selected && <Ionicons name="checkmark" size={20} color={color} />}</View>}
+      <View style={rowStyles.body}>
+        <Text style={[rowStyles.text, { color }]}>{noWidow(label)}</Text>
+        {!!description && <Text style={[rowStyles.description, { color: theme.textSecondary }]}>{noWidow(description)}</Text>}
+      </View>
+      <Ionicons name={icon} size={20} color={color} />
+    </TouchableOpacity>
+  );
+}
+
+const rowStyles = StyleSheet.create({
+  row: { minHeight: 46, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  // Filas chicas: lo iluminado llena el renglón y deja 6 a los lados.
+  lit: { top: 1, bottom: 1 },
+  mark: { width: 20, alignItems: 'center' },
+  body: { flex: 1, paddingVertical: 8 },
+  text: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
+  description: { marginTop: 2, fontSize: 13, lineHeight: 18 },
+});
+
+/** 240, y crece con la letra como los menús de iOS: ninguna palabra se parte. */
+export const menuWidthFor = (fontScale: number) => Math.round(240 * Math.min(Math.max(fontScale, 1), 1.45));
 const GAP = 8;
 
 export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: ActionSheetProps) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
-  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
+  const { width: screenWidth, height: screenHeight, fontScale } = useWindowDimensions();
   const insets = useSafeAreaInsets();
-  const menuWidth = Math.min(MENU_WIDTH, screenWidth - insets.left - insets.right - GAP * 2);
-  const grouped = options.some((option) => option.sectionLabel);
+  const menuWidth = Math.min(menuWidthFor(fontScale), screenWidth - insets.left - insets.right - GAP * 2);
   // Como los menús de iOS: la palomita (si el menú elige algo) a la izquierda,
   // el texto y el ícono a la derecha; lo que borra va en rojo, texto e ícono.
   const marks = options.some((option) => option.selected !== undefined);
-  const danger = theme.danger;
-  const estimatedHeight = options.length * 46 + options.filter((option) => option.description).length * 40 + options.filter((option) => option.sectionLabel).length * 28 + (title ? 34 : 0);
+  const estimatedHeight = options.length * 46 + options.filter((option) => option.description).length * 40 + options.filter((option) => option.sectionLabel).length * 32 + (title ? 34 : 0) + 12;
   const scale = useRef(new Animated.Value(0.9)).current;
   const opacity = useRef(new Animated.Value(0)).current;
   const [layout, setLayout] = useState<{ top?: number; bottom?: number; left: number; maxHeight: number } | null>(null);
@@ -92,8 +139,8 @@ export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: A
     scale.setValue(0.9);
     opacity.setValue(0);
     Animated.parallel([
-      Animated.spring(scale, { toValue: 1, stiffness: 420, damping: 28, mass: 0.7, useNativeDriver: true }),
-      Animated.timing(opacity, { toValue: 1, duration: 130, useNativeDriver: true }),
+      Animated.spring(scale, { toValue: 1, ...SHEET_SPRING }),
+      Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
     ]).start();
     return () => { cancelled = true; };
   }, [visible, anchorRef, scale, opacity, screenWidth, screenHeight, insets.top, insets.bottom, insets.left, insets.right, menuWidth, estimatedHeight]);
@@ -120,34 +167,22 @@ export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: A
         ]}>
         <BlurView intensity={theme.isDark ? 26 : 30} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
         <View pointerEvents="none" style={s.tint} />
-        <ScrollView bounces={false} keyboardShouldPersistTaps="handled" accessibilityViewIsModal>
+        <ScrollView bounces={false} keyboardShouldPersistTaps="handled" accessibilityViewIsModal contentContainerStyle={s.content}>
         {!!title && (
           <View style={s.titleRow}><Text style={s.titleText}>{noWidow(title)}</Text></View>
         )}
         {options.map((option, index) => (
           <View key={option.label}>
             {!!option.sectionLabel && (
-              <View style={[s.sectionLabelRow, (index > 0 || !!title) && s.divider]}>
+              <View style={[s.sectionLabelRow, index > 0 && s.divider]}>
                 <Text style={s.sectionLabelText}>{noWidow(option.sectionLabel)}</Text>
               </View>
             )}
-            <TouchableOpacity
-              onPress={() => runOption(option)}
-              style={[s.row, !grouped && (index > 0 || !!title) && s.divider]}
-              accessibilityRole="button"
-              accessibilityLabel={option.label}
-              accessibilityHint={option.accessibilityHint}
-              accessibilityState={option.selected === undefined ? undefined : { selected: option.selected }}>
-              {marks && <View style={s.selectionMark}>{option.selected && <Ionicons name="checkmark" size={18} color={theme.text} />}</View>}
-              <View style={s.rowBody}>
-                <Text style={[s.rowText, option.destructive && { color: danger }]}>{noWidow(option.label)}</Text>
-                {!!option.description && <Text style={s.rowDescription}>{noWidow(option.description)}</Text>}
-              </View>
-              <Ionicons name={option.icon} size={20} color={option.destructive ? danger : theme.text} />
-            </TouchableOpacity>
+            <MenuRow label={option.label} icon={option.icon} description={option.description} destructive={option.destructive} mark={marks} selected={option.selected} accessibilityHint={option.accessibilityHint} onPress={() => runOption(option)} />
           </View>
         ))}
         </ScrollView>
+        <Edge />
       </Animated.View>
     </Modal>
   );
@@ -155,18 +190,15 @@ export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: A
 
 function makeStyles(t: Theme) {
   return StyleSheet.create({
-    menu: { position: 'absolute', borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, ...floatingSurfaceShadow(t.isDark) },
+    menu: { position: 'absolute', borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden', ...floatingSurfaceShadow(t.isDark) },
+    // 6 arriba y abajo, como a los lados de lo iluminado.
+    content: { paddingVertical: 5 },
     tint: { ...StyleSheet.absoluteFillObject, backgroundColor: t.isDark ? 'rgba(28,29,32,0.78)' : 'rgba(255,255,255,0.78)' },
-    titleRow: { minHeight: 34, paddingHorizontal: 14, alignItems: 'center', justifyContent: 'center' },
-    titleText: { fontSize: 12, fontWeight: '700', color: t.textSecondary, textAlign: 'center' },
-    sectionLabelRow: { minHeight: 28, paddingHorizontal: 14, justifyContent: 'flex-end', paddingBottom: 5 },
-    sectionLabelText: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', color: t.textSecondary },
-    // Texto a la izquierda, ícono a la derecha en su columna (iOS).
-    row: { minHeight: 46, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
-    divider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
-    rowBody: { flex: 1, paddingVertical: 10 },
-    rowText: { fontSize: 15, fontWeight: '500', color: t.text },
-    rowDescription: { marginTop: 3, fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    selectionMark: { width: 18, alignItems: 'center' },
+    titleRow: { minHeight: 34, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
+    titleText: { fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.textSecondary, textAlign: 'center' },
+    sectionLabelRow: { minHeight: 32, paddingHorizontal: 16, justifyContent: 'flex-end', paddingBottom: 4 },
+    sectionLabelText: { ...Type.label, color: t.textSecondary },
+    // Entre grupos del menú sí va una línea (como iOS); entre renglones, no.
+    divider: { marginTop: 5, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.line },
   });
 }

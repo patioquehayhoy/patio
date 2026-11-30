@@ -27,8 +27,9 @@ import ReAnimated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSha
 
 export type SwipeAction = { label: string; color: string; onPress: () => void; accessibilityLabel?: string };
 
-// Ancho de cada botón: su palabra y aire a los lados (mínimo el de iOS).
-const actionWidth = (label: string) => Math.max(76, Math.round(label.length * 9.5 + 32));
+// Ancho de cada botón: su palabra y aire a los lados (mínimo el de iOS). Una
+// frase lleva su salto («Dejar\nde seguir»): mide lo que su renglón más largo.
+const actionWidth = (label: string) => Math.max(76, Math.round(Math.max(...label.split('\n').map((line) => line.length)) * 9.5 + 32));
 const FULL_SWIPE = 0.55;
 // Abrir y cerrar como iOS: un resorte sin rebote que sigue con la velocidad
 // del dedo (WWDC23, «Animate with springs»). Con Reducir movimiento, un
@@ -215,10 +216,10 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
             key={action.label}
             style={[styles.action, { width: widths[index], backgroundColor: action.color }]}
             onPress={() => (fullSwipe && index === last ? slideOutAndRun(index) : run(index, false))}
-            activeOpacity={0.8}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel={action.accessibilityLabel ?? action.label}>
-            <Text style={styles.actionText} numberOfLines={1} maxFontSizeMultiplier={1.2}>{action.label}</Text>
+            <Text style={styles.actionText} numberOfLines={action.label.includes('\n') ? 2 : 1} maxFontSizeMultiplier={1.2}>{action.label}</Text>
           </TouchableOpacity>
         ))}
       </ReAnimated.View>
@@ -241,5 +242,5 @@ const styles = StyleSheet.create({
   reveal: { position: 'absolute', top: 0, bottom: 0, right: 0, flexDirection: 'row', justifyContent: 'flex-end' },
   // A todo lo alto de la fila, la palabra al centro.
   action: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
-  actionText: { fontSize: 15, fontWeight: '600', color: '#fff' },
+  actionText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: '#fff', textAlign: 'center' },
 });

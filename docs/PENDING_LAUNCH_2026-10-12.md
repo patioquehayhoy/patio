@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-11-28
+# Pendientes y roadmap de lanzamiento — actualizado 2026-11-29
 
 ## Corte 2026-11-28 (Claude)
 
@@ -14,6 +14,41 @@
 - [ ] **QA de Parco:** Seleccionar → Se acabó, Vegetariano, Mover, Deshacer;
   «+ Platillo» en gris todavía se ve tocable.
 
+- [ ] **Opción B, después del lanzamiento (idea de Parco, 28 nov):** artistas de
+  todos lados intervienen la portada y el splash de Patio, con su firma, por
+  temporada (como los doodles de Google); el espacio se da o se vende a artistas
+  y galerías. Se sale con la identidad de Patio. Falta: derechos, selección,
+  temporadas, firma y si es venta.
+- [ ] **Portadas por giro para fichas sin foto, cuando montemos la app:** Parco
+  aprobó el estilo de las cuatro muestras (28 nov: «sí es ese estilo») y hay que
+  hacer muchas. Fórmula en
+  [FLORES_ENDEMICAS](design/references/FLORES_ENDEMICAS_PROMPT.md). Mientras, la
+  ficha sigue con sus ocho botánicas.
+- [ ] **«De quienes sigues»:** aplazado hasta ver la imagen de las personas, el
+  perfil y las listas de influencers.
+- [x] **Menús y Patios en cajas, recuadro de 44 y logo opcional:** construido,
+  con la migración del logo en producción
+  ([qué quedó](MENUS_Y_PATIOS_2026-11-28.md)).
+- [x] **QA de Parco (28 nov):** Menús, Patios, gestos, recuadro y logo opcional.
+- [x] **Homologar la interfaz** en toda la app, con piezas compartidas y una
+  prueba que lo cuida ([qué quedó](HOMOLOGACION_2026-11-28.md) §6). Vive en el
+  brandbook: `artifacts/patio-sistema.html`, parte 2 «Interfaz».
+- [x] **Racha y Listas de Menús** se quitaron (Parco, 28 nov).
+- [x] **Seguir desde el mapa** ya llega al servidor.
+- [x] **Botones, esquinas, contorno y aire** con lo oficial de Apple, opción B (Parco,
+  29 nov: «sí, genial»), en toda la app ([qué quedó](BOTONES_Y_ESQUINAS_2026-11-29.md)).
+- [x] **Sin excepciones de medida** (Parco, 29 nov): editor, ficha, mapa, entrada y
+  bienvenida en la escala; 82 espacios sueltos corregidos y vigilados por la prueba.
+- [ ] **Póster con las medidas del sistema:** espera el sí de Parco
+  ([propuesta](POSTER_2026-11-29.md)).
+- [ ] **Resultados del Mapa:** al buscar un platillo, la fila dice el lugar y no el
+  platillo (VoiceOver sí). Parco decide si se agrega.
+- [ ] **QA de Parco en iPhone:** una pasada por toda la app (los dos roles, claro,
+  oscuro y letra grande): filas que se iluminan, hojas, gestos, botones, formularios,
+  editor del menú, barra de abajo y vacíos.
+- [ ] **Licencia de Monument Black y Neue Montreal** (≈ USD 240, sin confirmar) antes de
+  la versión para tiendas.
+
 ## Corte 2026-11-27 (Claude)
 
 - [x] **Lectura con foto:** el servidor contesta siempre (antes se colgaba al
@@ -22,7 +57,7 @@
 - [x] **Parco:** entrar con su correo en la app de desarrollo y leer el
   pizarrón (28 nov: funciona, 22.8 s y 13.7 s).
 
-- [ ] **Parco decide la Racha:** quedarse, contando solo los días que abre,
+- [x] **Racha: se quitó** (Parco, 28 nov). Antes: quedarse, contando solo los días que abre,
   con pausa y con «Hoy te vieron N» al frente. Lo respaldan Apple, Microsoft,
   GitHub y Google, y Jev la elige en 78 %; la actual, 3 %
   ([decisión](RACHA_2026-11-27.md)).
@@ -52,7 +87,7 @@
 - [x] Cuenta de revisión de Apple (Consolas §7).
 - [ ] **QA de Parco:** Crear → foto → Leer → Publicar; vista previa; editar
   «Lo que ven hoy»; arrastrar platillos y secciones; carta de 2 hojas.
-- [ ] **Parco decide:** quitar Racha y «Tus visitas»
+- [ ] **Parco decide:** quitar «Tus visitas» (Racha ya se quitó)
   ([auditoría](AUDITORIA_JEV_APP_2026-11-24.md)).
 - [ ] Build nuevo y «Resubmit to App Review» cuando la app esté terminada.
 - [x] Punto 5 del encargo: lo hizo Claude (27 nov).
@@ -501,7 +536,7 @@ Decisiones y aterrizaje completos en [DECISIONES_2026-11-07](DECISIONES_2026-11-
 - [ ] Parco: comprar dominio (`quehayhoy.mx`).
 - [ ] Concurrencia real con visitas (plan en DECISIONES §17), primera
   actualización tras el lanzamiento.
-- [x] Listas de Menús se quedan por ahora.
+- [x] Listas de Menús: se quitaron el 28 nov.
 - [ ] Al final: revocar la clave antigua de Anthropic (una sola vez).
 
 ## Siguiente (2026-11-02 noche)
@@ -583,7 +618,7 @@ Propuesta completa en [PLANES_CREADORES_Y_RED](PLANES_CREADORES_Y_RED_2026-11-02
 - [ ] Validar visualmente el cambio con Alejandro. La
   [comparación entregada](../artifacts/patio-paneles-antes-despues.png) es
   ilustrativa y todavía no tiene aprobación explícita.
-- [ ] Decidir si se conservan las listas de Menús antes de crear una biblioteca
+- [x] Listas de Menús quitadas (28 nov). Antes: decidir si se conservan antes de crear una biblioteca
   dedicada. La propuesta de migración queda condicionada a esa decisión.
 - [ ] Si se conservan: comparar administración en pantalla y selección en panel
   corto, protegiendo selección, errores y cambios sin guardar.

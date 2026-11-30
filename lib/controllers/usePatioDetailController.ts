@@ -1,7 +1,7 @@
 import { patioCardOpenState } from '@/lib/patio-card-info';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, Linking, Platform, Share } from 'react-native';
+import { Alert, Linking, Platform } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
 import { syncSavedPatioNotificationSubscriptions } from '@/lib/community-notifications';
@@ -13,12 +13,12 @@ import {
   horarioDeHoy,
   minutosParaCerrar,
   proximaApertura,
-  resumenHorario,
 } from '@/lib/horario';
 import { cleanMenuDescription, cleanMenuText, fetchMenuForFondita, type FonditaPublicMenu } from '@/lib/menu';
 import { fetchFonditaById, getPatioById, type Patio, type PatioMenuSection } from '@/lib/patios';
 import { publicCurrency, publicPrice } from '@/lib/prices';
 import { getPatioRating, type AuthorReview, type PatioRating, type PublicPatioReview } from '@/lib/ratings';
+import { sharePatio } from '@/lib/share-patio';
 import { registerPatioView } from '@/lib/stats';
 import { usePatioReviews } from '@/lib/controllers/usePatioReviews';
 import { demoPhotoHash } from '@/lib/demo-photo-hashes';
@@ -355,15 +355,7 @@ export function usePatioDetailController(id: PatioParam) {
   }, [patio]);
 
   const handleShare = useCallback(() => {
-    if (!patio) return;
-    const patioUrl = `patio://patio/${patio.id}`;
-    const mapsUrl = `https://maps.apple.com/?q=${patio.latitude},${patio.longitude}`;
-    const horarioTexto = resumenHorario(patio.weeklyHours) || patio.open;
-    Share.share({
-      title: `${patio.name} en Patio`,
-      message: `${patio.name}\n${patio.categories[0] ?? 'Fondita'} · ${patio.area}\n${horarioTexto}\n\nVer menú en Patio:\n${patioUrl}\n\nCómo llegar:\n${mapsUrl}`,
-      url: patioUrl,
-    }).catch(() => {});
+    if (patio) void sharePatio(patio);
   }, [patio]);
 
   const handleStarPress = useCallback((stars: number) => {

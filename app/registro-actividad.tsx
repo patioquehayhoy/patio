@@ -1,13 +1,16 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { LoadError } from '@/components/load-error';
+import { EmptyState } from '@/components/empty-state';
+import { Group, GroupLabel, Row } from '@/components/group';
+import { NavBar } from '@/components/nav-bar';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { localMenuDate } from '@/lib/menu-date';
 import { activityDay, activityTime, describeActivity, getActivity, type ActivityEntry } from '@/lib/team';
-import { Type, useTheme, type Theme } from '@/lib/theme';
+import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { getFonditaId } from '@/lib/user-store';
@@ -75,52 +78,37 @@ export default function RegistroActividadScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.navButton} onPress={() => router.canGoBack() ? router.back() : router.replace('/equipo')} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={21} color={theme.text} />
-        </TouchableOpacity>
-        <Text accessibilityRole="header" style={s.navTitle}>Registro de actividad</Text>
-        <View style={s.navButton} />
-      </View>
+      <NavBar title="Registro de actividad" onBack={() => router.canGoBack() ? router.back() : router.replace('/equipo')} />
       <ScrollView
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
-        contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 8, paddingBottom: insets.bottom + 32 }}
+        contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}
         showsVerticalScrollIndicator={false}>
         {loading ? <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando el registro" /> : failed ? (
-          <TouchableOpacity onPress={() => { setLoading(true); void load(); }} accessibilityRole="button" style={s.retry}>
-            <Text style={{ color: theme.accent, fontSize: 15 }}>{noWidow('No pudimos cargar el registro. Reintentar.')}</Text>
-          </TouchableOpacity>
+          <LoadError title="No pudimos cargar el registro" onRetry={() => { setLoading(true); void load(); }} />
         ) : groups.length === 0 ? (
-          <View style={s.empty}>
-            <Ionicons name="time-outline" size={28} color={theme.textMute} />
-            <Text style={s.emptyTitle}>{noWidow('Todavía no hay cambios')}</Text>
-            <Text style={s.emptyBody}>{noWidow('Cuando alguien del equipo publique, marque lo que se acabó o cambie algo, aparecerá aquí con su nombre y la hora.')}</Text>
-          </View>
+          <EmptyState icon="time-outline" title="Todavía no hay cambios" body="Cuando alguien del equipo publique, marque lo que se acabó o cambie algo, aparecerá aquí con su nombre y la hora." />
         ) : (
           <>
             {groups.map((group, groupIndex) => (
-              <View key={group.day} style={{ marginTop: groupIndex === 0 ? 0 : 24 }}>
-                <Text style={s.groupLabel}>{group.label}</Text>
-                <View style={s.list}>
-                  {group.items.map((entry, index) => {
+              <View key={group.day}>
+                <GroupLabel first={groupIndex === 0}>{group.label}</GroupLabel>
+                <Group>
+                  {group.items.map((entry) => {
                     const what = describeActivity(entry);
                     const time = activityTime(entry.at);
                     return (
-                      <View key={entry.id} style={[s.row, index > 0 && s.rowDivider]} accessible accessibilityLabel={`${entry.name} ${what}, ${time}`}>
-                        <AvatarCircle name={entry.name} backgroundColor={theme.surface2} textColor={theme.textSecondary} size={32} />
-                        <View style={s.rowBody}>
-                          <Text style={s.rowText}><Text style={s.rowAuthor}>{entry.name}</Text> {what}</Text>
-                          <Text style={s.rowTime}>{time}</Text>
-                        </View>
-                      </View>
+                      <Row key={entry.id} lead={<AvatarCircle name={entry.name} backgroundColor={theme.surface2} textColor={theme.textSecondary} />} accessibilityLabel={`${entry.name} ${what}, ${time}`}>
+                        <Text style={s.rowText}><Text style={s.rowAuthor}>{entry.name}</Text> {what}</Text>
+                        <Text style={s.rowTime}>{time}</Text>
+                      </Row>
                     );
                   })}
-                </View>
+                </Group>
               </View>
             ))}
             {more && (
-              <TouchableOpacity style={s.more} onPress={() => { void loadMore(); }} disabled={loadingMore} accessibilityRole="button" accessibilityLabel="Ver anteriores">
-                {loadingMore ? <ActivityIndicator color={theme.textSecondary} /> : <Text style={{ color: theme.accent, fontSize: 15, fontWeight: '500' }}>Ver anteriores</Text>}
+              <TouchableOpacity activeOpacity={0.7} style={s.more} onPress={() => { void loadMore(); }} disabled={loadingMore} accessibilityRole="button" accessibilityLabel="Ver anteriores">
+                {loadingMore ? <ActivityIndicator color={theme.textSecondary} /> : <Text style={{ color: theme.accent, fontSize: 15, lineHeight: 20, fontWeight: '500' }}>Ver anteriores</Text>}
               </TouchableOpacity>
             )}
             <Text style={s.footnote}>{noWidow('Se guardan los últimos 180 días.')}</Text>
@@ -134,22 +122,10 @@ export default function RegistroActividadScreen() {
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    navTitle: { flexShrink: 1, fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text, textAlign: 'center' },
-    retry: { minHeight: 44, justifyContent: 'center', marginTop: 16 },
-    groupLabel: { ...Type.label, color: t.textSecondary, marginBottom: 8 },
-    list: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, overflow: 'hidden', backgroundColor: t.surface },
-    row: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingHorizontal: 16, paddingVertical: 12 },
-    rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
-    rowBody: { flex: 1, minWidth: 0 },
-    rowText: { fontSize: 14, lineHeight: 20, fontWeight: '400', color: t.text },
+    rowText: { ...Type.body, color: t.text },
     rowAuthor: { fontWeight: '700' },
-    rowTime: { marginTop: 2, fontSize: 12, lineHeight: 16, color: t.textSecondary },
+    rowTime: { ...Type.caption, marginTop: 2, color: t.textSecondary },
     more: { marginTop: 16, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
     footnote: { marginTop: 16, fontSize: 12, lineHeight: 16, color: t.textSecondary, textAlign: 'center' },
-    empty: { marginTop: 24, padding: 24, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: t.border, alignItems: 'center' },
-    emptyTitle: { marginTop: 14, ...Type.section, color: t.text, textAlign: 'center' },
-    emptyBody: { maxWidth: 280, marginTop: 7, textAlign: 'center', fontSize: 14, lineHeight: 20, color: t.textSecondary },
   });
 }

@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { test } = require('node:test');
 const ts = require('typescript');
+const { tokens, pieces, slots: inner } = require('./interface-mocks.cjs');
 
 // Run the screen's real event handlers with isolated native and network APIs.
 // Assertions inspect user-visible state, returned routes and failed mutations.
@@ -66,7 +67,8 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/components/place-icon': { PlaceIcon: 'Icon' },
     'expo-router': { useLocalSearchParams: () => ({ id }), useFocusEffect: (callback) => { focus = callback; }, Stack: { Screen: 'Screen' }, router: { push: (route) => routes.push(route), canGoBack: () => false, replace: (route) => routes.push(route) } },
     '@/lib/supabase': { supabase },
-    '@/lib/theme': { Fonts: {}, Type: new Proxy({}, { get: () => ({}) }), useTheme: () => ({ theme }) },
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme }) },
+    ...pieces,
     '@/lib/typography': { noWidow: (value) => value },
     '@/components/content-safety-menu': { ContentSafetyMenu: 'ContentSafetyMenu' },
     // Seguir pasa por lib/profile-privacy (perfil privado y solicitudes).
@@ -91,17 +93,18 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
   const nodes = (node = subject) => {
     if (Array.isArray(node)) return node.flatMap((child) => nodes(child));
     if (!node || typeof node !== 'object') return [];
-    return [node, ...nodes(node.props?.children ?? null)];
+    return [node, ...inner(node).flatMap((child) => nodes(child ?? null))];
   };
   const text = (node = subject) => {
     if (Array.isArray(node)) return node.map((child) => text(child)).join(' ');
     if (typeof node === 'string' || typeof node === 'number') return String(node);
-    return node?.props ? text(node.props.children ?? null) : '';
+    return node?.props ? [node.props.title, node.props.sub, ...inner(node).map((child) => text(child ?? null))].filter(Boolean).join(' ') : '';
   };
   return {
     alerts, routes, writes, render, nodes, text,
     async mount() { render(); focus(); await new Promise(setImmediate); render(); },
-    action() { return nodes().find((node) => node.type === 'TouchableOpacity' && node.props.accessibilityState?.selected !== undefined); },
+    // «Seguir» es el botón compacto de todos (components/compact-button).
+    action() { return nodes().find((node) => node.type === 'CompactButton' && node.props.selected !== undefined); },
   };
 }
 
@@ -110,7 +113,8 @@ for (const kind of ['profile', 'collection']) {
     const screen = screenFixture(kind, { failRead: true });
     await screen.mount();
     assert.match(screen.text(), /No pudimos cargar/);
-    assert.match(screen.text(), /Intentar de nuevo/);
+    const failure = screen.nodes().find((node) => node.type === 'LoadError');
+    assert.equal(typeof failure.props.onRetry, 'function', 'the failure offers «Reintentar»');
     assert.equal(screen.action(), undefined);
   });
 
@@ -128,7 +132,7 @@ for (const kind of ['profile', 'collection']) {
     await screen.action().props.onPress();
     screen.render();
     assert.equal(screen.writes.length, 1);
-    assert.equal(screen.action().props.accessibilityState.selected, false);
+    assert.equal(screen.action().props.selected, false);
     assert.equal(screen.alerts.length, 1);
   });
 

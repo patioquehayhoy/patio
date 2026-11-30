@@ -1,9 +1,12 @@
 import { useIsFocused } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from 'react-native';
+import { RetryLine } from '@/components/load-error';
+import { AvatarCircle } from '@/components/avatar-circle';
+import { Group, Row } from '@/components/group';
 import { getBlockedUsers, unblockUser, type BlockedProfile } from '@/lib/content-safety';
 import { supabase } from '@/lib/supabase';
-import { useTheme } from '@/lib/theme';
+import { Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 export function BlockedAccounts() {
@@ -40,19 +43,19 @@ export function BlockedAccounts() {
     } finally { setBusy(null); }
   };
   if (!signedIn && !__DEV__) return null;
-  return <View style={{ marginTop: 16, gap: 8 }}>
+  return <View style={{ marginTop: 8, gap: 8 }}>
     {loading ? <ActivityIndicator color={theme.textSecondary} accessibilityLabel="Cargando cuentas bloqueadas" /> : error ?
-      <TouchableOpacity onPress={() => setRetry((value) => value + 1)} accessibilityRole="button" accessibilityLabel="Reintentar carga de cuentas bloqueadas" style={{ minHeight: 44, justifyContent: 'center' }}>
-        <Text style={{ color: theme.accent }}>{noWidow('No pudimos cargar las cuentas. Reintentar.')}</Text>
-      </TouchableOpacity> : profiles.length ? profiles.map((profile) =>
-        <View key={profile.user_id} style={{ flexDirection: 'row', alignItems: 'center', minHeight: 52, gap: 16 }}>
-          <Text style={{ flex: 1, color: theme.text }}>{profile.display_name || noWidow('Cuenta bloqueada')}</Text>
-          <TouchableOpacity disabled={busy !== null} onPress={() => void unblock(profile.user_id)} accessibilityRole="button"
-            accessibilityState={{ disabled: busy !== null, busy: busy === profile.user_id }}
-            accessibilityLabel={`Desbloquear ${profile.display_name || 'cuenta'}`} style={{ minHeight: 44, justifyContent: 'center' }}>
-            {busy === profile.user_id ? <ActivityIndicator color={theme.accent} /> : <Text style={{ color: theme.accent }}>Desbloquear</Text>}
-          </TouchableOpacity>
-        </View>
-      ) : <Text style={{ color: theme.textSecondary }}>{noWidow('No tienes cuentas bloqueadas.')}</Text>}
+      <RetryLine text="No pudimos cargar las cuentas" onRetry={() => setRetry((value) => value + 1)} /> : profiles.length ? (
+        <Group>
+          {profiles.map((profile) => (
+            <Row key={profile.user_id} lead={<AvatarCircle name={profile.display_name || '?'} backgroundColor={theme.surface2} textColor={theme.textSecondary} />} title={profile.display_name || 'Cuenta bloqueada'} strong
+              right={<TouchableOpacity activeOpacity={0.7} disabled={busy !== null} onPress={() => void unblock(profile.user_id)} accessibilityRole="button"
+                accessibilityState={{ disabled: busy !== null, busy: busy === profile.user_id }}
+                accessibilityLabel={`Desbloquear ${profile.display_name || 'cuenta'}`} style={{ minHeight: 44, justifyContent: 'center' }}>
+                {busy === profile.user_id ? <ActivityIndicator color={theme.accent} /> : <Text style={{ ...Type.body, color: theme.accent, fontWeight: '700' }}>Desbloquear</Text>}
+              </TouchableOpacity>} />
+          ))}
+        </Group>
+      ) : <Text style={{ ...Type.body, color: theme.textSecondary }}>{noWidow('No tienes cuentas bloqueadas.')}</Text>}
   </View>;
 }

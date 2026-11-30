@@ -1,15 +1,15 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { createRef, useCallback, useRef, useState, type RefObject } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { NavBar } from '@/components/nav-bar';
 import { ActionSheet } from '@/components/action-sheet';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { getPatioNotificationModes, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
 import { getFavoritePatioIds } from '@/lib/favorites';
 import { supabase } from '@/lib/supabase';
-import { useTheme } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Place = { id: string; name: string };
@@ -71,14 +71,8 @@ export default function AvisosLugaresScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.back} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={21} color={theme.text} />
-        </TouchableOpacity>
-        <Text accessibilityRole="header" numberOfLines={1} style={[s.navTitle, { color: theme.text }]}>Elegir lugares</Text>
-        <View style={s.back} />
-      </View>
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 32 }]}>
+      <NavBar title="Elegir lugares" onBack={() => router.back()} />
+      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
         <Text style={[s.help, { color: theme.textSecondary }]}>
           {noWidow('«Todas»: te avisamos al momento en que publica. «Personalizadas»: va en tu resumen del día, un solo aviso con tus lugares (8:00 para desayunos, 11:30 para la comida y 17:30 si hay algo nuevo). «Ninguna»: no te avisamos.')}
         </Text>
@@ -90,17 +84,16 @@ export default function AvisosLugaresScreen() {
           <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('Todavía no sigues ningún lugar.')}</Text>
         ) : (
           <SettingsGroup c={sc} label="Lugares que sigues">
-            {places.map((place, index) => (
-              <View key={place.id} ref={refFor(place.id)} collapsable={false}>
-                <SettingsRow
-                  c={sc}
-                  icon={MODE_ICON[modeOf(place.id)]}
-                  title={place.name}
-                  sub={PATIO_NOTIFY_LABELS[modeOf(place.id)]}
-                  divider={index > 0}
-                  onPress={() => setMenuFor(place.id)}
-                />
-              </View>
+            {places.map((place) => (
+              <SettingsRow
+                key={place.id}
+                rowRef={refFor(place.id)}
+                c={sc}
+                icon={MODE_ICON[modeOf(place.id)]}
+                title={place.name}
+                sub={PATIO_NOTIFY_LABELS[modeOf(place.id)]}
+                onPress={() => setMenuFor(place.id)}
+              />
             ))}
           </SettingsGroup>
         )}
@@ -125,9 +118,6 @@ export default function AvisosLugaresScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  navTitle: { flex: 1, textAlign: 'center', fontSize: 17, lineHeight: 22, fontWeight: '700' },
-  content: { paddingHorizontal: 20, paddingTop: 8 },
-  help: { fontSize: 14, lineHeight: 19, marginBottom: 16 },
+  content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
+  help: { ...Type.body },
 });

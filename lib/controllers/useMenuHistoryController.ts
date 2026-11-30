@@ -1,9 +1,8 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Alert } from 'react-native';
 
 import { deleteLocalMenus, getLocalMenus, renameLocalMenu, seedDemoHistory, type LocalMenuEntry } from '@/lib/menu-history';
-import { removeFechasFromAllCollections } from '@/lib/menu-collections';
 import { normalizeMenuData, setMenuData, type MenuData } from '@/lib/menu-store';
 import { localMenuDate } from '@/lib/menu-date';
 import { noWidow } from '@/lib/typography';
@@ -36,29 +35,6 @@ export function mergeMenuHistory(local: LocalMenuEntry[], remote: RemoteMenu[], 
 
 export function dateLabel(fecha: string): string {
   return new Date(`${fecha}T12:00:00`).toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
-}
-
-// Racha real de publicación, contada desde el último menú publicado hacia
-// atrás — no desde "hoy" a fuerza, para no reventar la racha solo porque
-// todavía no publicas hoy. Se rompe si hay más de un día de hueco entre el
-// último menú y hoy. Base para el mecanismo de compromiso mutuo Fondero/
-// Foodie (The Cold Start Problem, Andrew Chen): el lado difícil de la red
-// (Fondero) necesita una razón propia para volver a diario, independiente
-// del tamaño de la red — la racha es esa razón, calculada 100% de menús
-// reales, nunca de datos sintéticos.
-export function computeStreak(fechas: string[]): number {
-  const today = localMenuDate();
-  const valid = fechas.filter((fecha) => /^\d{4}-\d{2}-\d{2}$/.test(fecha) && fecha <= today && Number.isFinite(Date.parse(`${fecha}T00:00:00Z`)));
-  const uniqueSorted = Array.from(new Set(valid)).sort().reverse();
-  if (!uniqueSorted.length) return 0;
-  const dayNumber = (fecha: string) => Date.parse(`${fecha}T00:00:00Z`) / 86400000;
-  if (dayNumber(today) - dayNumber(uniqueSorted[0]) > 1) return 0;
-  let streak = 1;
-  for (let i = 1; i < uniqueSorted.length; i++) {
-    if (dayNumber(uniqueSorted[i - 1]) - dayNumber(uniqueSorted[i]) !== 1) break;
-    streak++;
-  }
-  return streak;
 }
 
 /** «Se acabó» es solo de ese día: una copia para otro día empieza con todo disponible. */
@@ -197,7 +173,6 @@ export function useMenuHistoryController() {
         if (error) throw error;
       }
       await deleteLocalMenus(ids);
-      await removeFechasFromAllCollections(ids);
       if (__DEV__ && !id && menus.some((menu) => ids.includes(menu.id) && menuPublicationState(menu) === 'live')) {
         // Dejar un menú vacío evita que el inicializador DEV lo vuelva a
         // sembrar al abrir la app, y conserva el perfil del negocio.
@@ -236,8 +211,6 @@ export function useMenuHistoryController() {
     );
   }, [removeMenus]);
 
-  const streak = useMemo(() => computeStreak(menus.filter((menu) => menu.published).map((menu) => menu.fecha)), [menus]);
-
   return {
     refresh: () => load(),
     closeRename,
@@ -251,6 +224,5 @@ export function useMenuHistoryController() {
     reuse,
     saveName,
     setDraftName,
-    streak,
   };
 }

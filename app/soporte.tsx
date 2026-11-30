@@ -4,7 +4,11 @@ import { useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Linking, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Radius, Type, useTheme } from '@/lib/theme';
+import { Button } from '@/components/button';
+import { Chip } from '@/components/choice';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { NavBar } from '@/components/nav-bar';
+import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 const SUPPORT_EMAIL = 'quehayhoy.patio@gmail.com';
@@ -88,88 +92,48 @@ export default function SoporteScreen() {
     else router.back();
   };
   const navTitle = contact ? 'Escríbenos' : reason ? topic?.title : topic ? topic.title : 'Ayuda';
-  const iconBg = theme.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(17,18,20,0.04)';
-  const optionRow = (key: string, title: string, onPress: () => void, index: number, hint?: string, icon?: keyof typeof Ionicons.glyphMap) => (
-    <TouchableOpacity key={key} style={[s.row, index > 0 && { borderTopColor: theme.border, borderTopWidth: StyleSheet.hairlineWidth }]} onPress={onPress} accessibilityRole="button" accessibilityLabel={hint ? `${title}, ${hint}` : title}>
-      {icon && <View style={[s.icon, { backgroundColor: iconBg }]}>
-        <Ionicons name={icon} size={18} color={theme.textSecondary} />
-      </View>}
-      <View style={{ flex: 1 }}>
-        <Text style={[s.rowTitle, { color: theme.text }]}>{noWidow(title)}</Text>
-        {hint && <Text style={[s.rowHint, { color: theme.textSecondary }]}>{noWidow(hint)}</Text>}
-      </View>
-      <Ionicons name="chevron-forward" size={16} color={theme.textMute} />
-    </TouchableOpacity>
+  const optionRow = (key: string, title: string, onPress: () => void, hint?: string, icon?: keyof typeof Ionicons.glyphMap) => (
+    <Row key={key} lead={icon ? <IconTile icon={icon} /> : undefined} title={title} sub={hint} chevron onPress={onPress} />
   );
 
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.back} onPress={goBack} accessibilityRole="button" accessibilityLabel={topic ? 'Volver' : 'Regresar'}>
-          <Ionicons name="chevron-back" size={21} color={theme.text} />
-        </TouchableOpacity>
-        <Text accessibilityRole="header" numberOfLines={1} style={[s.navTitle, { color: theme.text }]}>{navTitle}</Text>
-        <View style={s.back} />
-      </View>
+      <NavBar title={navTitle} onBack={goBack} />
 
       {!topic ? (
-        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 32 }]}>
-          <Text style={[s.groupLabel, { color: theme.textSecondary, marginTop: 0 }]}>Algo no funciona</Text>
-          <View style={[s.list, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-            {topics.map((item, index) => optionRow(item.id, item.title, () => setTopic(item), index, item.hint, item.icon))}
-          </View>
-          <Text style={[s.groupLabel, { color: theme.textSecondary }]}>Ideas</Text>
-          <View style={[s.list, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-            {optionRow(IDEAS.id, IDEAS.title, () => setTopic(IDEAS), 0, IDEAS.hint, IDEAS.icon)}
-          </View>
+        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+          <GroupLabel first>Algo no funciona</GroupLabel>
+          <Group>{topics.map((item) => optionRow(item.id, item.title, () => setTopic(item), item.hint, item.icon))}</Group>
+          <GroupLabel>Ideas</GroupLabel>
+          <Group>{optionRow(IDEAS.id, IDEAS.title, () => setTopic(IDEAS), IDEAS.hint, IDEAS.icon)}</Group>
           <Text style={[s.credits, { color: theme.textMute }]}>{noWidow('Icono de tacos: Freepik en Flaticon.')}</Text>
         </ScrollView>
       ) : !reason ? (
-        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 32 }]}>
-          <View style={[s.list, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-            {(topic.id === IDEAS.id ? [...topic.reasons, { title: 'Otra idea' }] : [...topic.reasons, OTHER]).map((item, index) => optionRow(item.title, item.title, () => pickReason(item), index))}
-          </View>
+        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+          <Group style={s.firstGroup}>{(topic.id === IDEAS.id ? [...topic.reasons, { title: 'Otra idea' }] : [...topic.reasons, OTHER]).map((item) => optionRow(item.title, item.title, () => pickReason(item)))}</Group>
         </ScrollView>
       ) : !contact ? (
-        <View style={[s.content, { flex: 1, paddingBottom: insets.bottom + 24 }]}>
-          <View style={[s.answer, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+        <View style={[s.content, { flex: 1, paddingBottom: insets.bottom + 16 }]}>
+          <Group padded style={s.firstGroup}>
             <Text style={[s.answerTitle, { color: theme.text }]}>{noWidow(reason.title)}</Text>
             <Text style={[s.answerBody, { color: theme.textSecondary }]}>{noWidow(reason.answer ?? '')}</Text>
-          </View>
+          </Group>
           <View style={{ flex: 1 }} />
-          <TouchableOpacity style={[s.send, { backgroundColor: theme.text }]} onPress={() => router.back()} accessibilityRole="button">
-            <Text style={[s.sendText, { color: theme.bg }]}>{noWidow('Ya quedó, gracias')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={[s.send, s.outline, { borderColor: theme.border }]} onPress={() => setWriting(true)} accessibilityRole="button">
-            <Text style={[s.sendText, { color: theme.text }]}>{noWidow('Necesito más ayuda')}</Text>
-          </TouchableOpacity>
+          <Button label="Ya quedó, gracias" tone="ink" onPress={() => router.back()} style={s.send} />
+          <Button label="Necesito más ayuda" tone="neutral" onPress={() => setWriting(true)} style={s.send} />
         </View>
       ) : (
-        <View style={[s.content, { flex: 1, paddingBottom: insets.bottom + 24 }]}>
-          <View style={[s.list, { backgroundColor: theme.surface, borderColor: theme.border }]}>
-            <View style={s.row}>
-              <View style={[s.icon, { backgroundColor: iconBg }]}>
-                <Ionicons name={topic.icon} size={18} color={theme.textSecondary} />
-              </View>
-              <View style={{ flex: 1 }}>
-                <Text style={[s.rowTitle, { color: theme.text }]}>{noWidow(reason.title)}</Text>
-                <Text style={[s.rowHint, { color: theme.textSecondary }]}>{noWidow(topic.title)}</Text>
-              </View>
-            </View>
-          </View>
+        <View style={[s.content, { flex: 1, paddingBottom: insets.bottom + 16 }]}>
+          <Group style={s.firstGroup}><Row lead={<IconTile icon={topic.icon} />} title={reason.title} strong sub={topic.title} /></Group>
           {topic.askFrequency && <>
-            <Text style={[s.groupLabel, { color: theme.textSecondary }]}>¿Cada cuánto pasa?</Text>
-            <View style={s.chips}>{FREQUENCY.map((item) => {
-              const on = frequency === item;
-              return <TouchableOpacity key={item} onPress={() => setFrequency(on ? null : item)} accessibilityRole="button" accessibilityState={{ selected: on }}
-                style={[s.chip, { borderColor: on ? theme.text : theme.border, backgroundColor: on ? theme.text : 'transparent' }]}>
-                <Text style={[s.chipText, { color: on ? theme.bg : theme.text }]}>{item}</Text>
-              </TouchableOpacity>;
-            })}</View>
+            <GroupLabel>¿Cada cuánto pasa?</GroupLabel>
+            <View style={s.chips}>{FREQUENCY.map((item) => (
+              <Chip key={item} label={item} selected={frequency === item} onPress={() => setFrequency(frequency === item ? null : item)} />
+            ))}</View>
           </>}
           {required || commentOpen ? (
-            <View style={[s.field, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+            <Group padded style={s.field}>
               <TextInput
                 accessibilityLabel={required ? 'Qué pasó' : 'Comentario opcional'}
                 value={detail}
@@ -181,22 +145,16 @@ export default function SoporteScreen() {
                 style={[s.input, { color: theme.text }]}
               />
               <Text style={[s.counter, { color: theme.textMute }]}>{detail.length}/300</Text>
-            </View>
+            </Group>
           ) : (
-            <TouchableOpacity style={s.addComment} onPress={() => setCommentOpen(true)} accessibilityRole="button">
-              <Ionicons name="add" size={18} color={theme.textSecondary} />
+            <TouchableOpacity activeOpacity={0.7} style={s.addComment} onPress={() => setCommentOpen(true)} accessibilityRole="button">
+              <Ionicons name="add" size={20} color={theme.textSecondary} />
               <Text style={[s.addCommentText, { color: theme.textSecondary }]}>{noWidow('Agregar un comentario')}</Text>
             </TouchableOpacity>
           )}
           <View style={{ flex: 1 }} />
-          <TouchableOpacity
-            style={[s.send, { backgroundColor: theme.accent }, !canSend && { opacity: 0.4 }]}
-            disabled={!canSend}
-            accessibilityRole="button"
-            accessibilityState={{ disabled: !canSend }}
-            onPress={() => { void Linking.openURL(encodedMail).catch(() => Alert.alert(noWidow('No pudimos abrir el correo'), noWidow(`Puedes escribirnos a ${SUPPORT_EMAIL}.`))); }}>
-            <Text style={[s.sendText, { color: '#FFFFFF' }]}>{noWidow('Enviar por correo')}</Text>
-          </TouchableOpacity>
+          <Button label="Enviar por correo" disabled={!canSend} style={s.send}
+            onPress={() => { void Linking.openURL(encodedMail).catch(() => Alert.alert(noWidow('No pudimos abrir el correo'), noWidow(`Puedes escribirnos a ${SUPPORT_EMAIL}.`))); }} />
         </View>
       )}
     </KeyboardAvoidingView>
@@ -205,29 +163,16 @@ export default function SoporteScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  navTitle: { flex: 1, textAlign: 'center', fontSize: 17, lineHeight: 22, fontWeight: '700' },
-  content: { paddingHorizontal: 20, paddingTop: 16 },
-  groupLabel: { ...Type.label, marginTop: 24, marginBottom: 8, marginLeft: 4 },
+  content: { paddingHorizontal: Layout.screen },
+  firstGroup: { marginTop: 8 },
   chips: { flexDirection: 'row', gap: 8 },
-  chip: { minHeight: 40, paddingHorizontal: 16, borderRadius: 100, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center' },
-  chipText: { fontSize: 14, fontWeight: '500' },
-  list: { borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  row: { minHeight: 64, paddingHorizontal: 14, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  icon: { width: 38, height: 38, borderRadius: 12, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
-  rowTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
-  rowHint: { marginTop: 2, fontSize: 13, lineHeight: 17, fontWeight: '400' },
-  credits: { marginTop: 24, fontSize: 12, fontWeight: '400', textAlign: 'center' },
-  answer: { padding: 16, borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth },
+  credits: { marginTop: 24, fontSize: 12, lineHeight: 16, fontWeight: '400', textAlign: 'center' },
   answerTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700' },
   answerBody: { marginTop: 4, fontSize: 15, lineHeight: 20, fontWeight: '400' },
   addComment: { minHeight: 48, marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  addCommentText: { fontSize: 15, fontWeight: '400' },
-  field: { minHeight: 160, marginTop: 16, padding: 16, borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth },
+  addCommentText: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
+  field: { minHeight: 160, marginTop: 16 },
   input: { minHeight: 110, fontSize: 15, lineHeight: 20, textAlignVertical: 'top' },
-  counter: { alignSelf: 'flex-end', fontSize: 11 },
-  send: { minHeight: 54, marginTop: 8, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 27, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
-  outline: { borderWidth: 1.5 },
-  sendText: { fontSize: 16, fontWeight: '700' },
+  counter: { alignSelf: 'flex-end', fontSize: 11, lineHeight: 14 },
+  send: { marginTop: 8 },
 });

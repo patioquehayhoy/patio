@@ -27,7 +27,7 @@ import { isValidEmail } from '@/lib/auth-links';
 import { completeOnboarding, saveUserRole } from '@/lib/entry-flow';
 import { supabase } from '@/lib/supabase';
 import { Colors } from '@/lib/colors';
-import { Fonts, Type } from '@/lib/theme';
+import { Fonts, Layout, Radius, Type } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Acceso de quien publica — decisión 2026-07-18 (Alejandro): mix A+B.
@@ -145,7 +145,7 @@ export default function FonderoAccesoScreen() {
         activeOpacity={0.7}
         accessibilityRole="button"
         accessibilityLabel="Volver">
-        <Ionicons name="chevron-back" size={21} color={DARK.text} />
+        <Ionicons name="chevron-back" size={20} color={DARK.text} />
       </TouchableOpacity>
 
       {/* Logo en el centro EXACTO de la pantalla (overlay fuera del teclado);
@@ -163,7 +163,7 @@ export default function FonderoAccesoScreen() {
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={{ flex: 1 }}>
-        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 28 }]}>
+        <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
 
           <View style={{ flex: 1 }} />
 
@@ -191,6 +191,7 @@ export default function FonderoAccesoScreen() {
                   />
                   <TouchableOpacity
                     style={[s.sendBtn, loading && s.sendBtnOff]}
+                    hitSlop={4}
                     onPress={handleSend}
                     disabled={loading}
                     accessibilityRole="button"
@@ -199,7 +200,7 @@ export default function FonderoAccesoScreen() {
                     activeOpacity={0.85}>
                     {loading
                       ? <AgentSpinner variant="dots" size={18} color="#FFFFFF" />
-                      : <Ionicons name="arrow-forward" size={18} color="#FFFFFF" />}
+                      : <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />}
                   </TouchableOpacity>
                 </BlurView>
               </View>
@@ -247,39 +248,39 @@ const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#0B0B0C' },
   bg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
 
-  backBtn: { position: 'absolute', left: 16, zIndex: 20, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.08)', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center' },
+  backBtn: { position: 'absolute', left: Layout.navSide, zIndex: 20, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.08)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)', alignItems: 'center', justifyContent: 'center' },
 
-  content: { flexGrow: 1, paddingHorizontal: 28 },
+  content: { flexGrow: 1, paddingHorizontal: Layout.screen },
 
   // flex 1 arriba y abajo del bloque de marca lo dejan al centro óptico;
   // el bloque de acción vive abajo (ley: todo accionable abajo).
   brandOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   // Idéntico a la entrada (index.tsx): mismo tamaño y misma ancla de centro.
   logo: { width: 230, height: 86 },
-  pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 14 },
-  claim: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: '#F8F8F5' },
-  tagline: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: 'rgba(248,248,245,0.7)' },
+  pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 12 },
+  claim: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: '#F8F8F5' },
+  tagline: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: 'rgba(248,248,245,0.7)' },
 
   actionArea: { alignItems: 'center' },
   title: { ...Type.title, color: '#F8F8F5', textAlign: 'center', marginBottom: 8 },
-  sub: { fontSize: 14, fontWeight: '400', lineHeight: 20, color: 'rgba(248,248,245,0.7)', textAlign: 'center', marginBottom: 18, maxWidth: 320 },
+  sub: { fontSize: 15, fontWeight: '400', lineHeight: 20, color: 'rgba(248,248,245,0.7)', textAlign: 'center', marginBottom: 16, maxWidth: 320 },
   sentLead: { marginBottom: 4 },
-  emailHi: { maxWidth: 320, fontSize: 14, fontWeight: '700', color: '#F8F8F5', textAlign: 'center' },
-  sentHint: { marginTop: 8, maxWidth: 320, fontSize: 14, fontWeight: '400', lineHeight: 20, color: 'rgba(248,248,245,0.7)', textAlign: 'center' },
+  emailHi: { maxWidth: 320, fontSize: 15, lineHeight: 20, fontWeight: '700', color: '#F8F8F5', textAlign: 'center' },
+  sentHint: { marginTop: 8, maxWidth: 320, fontSize: 15, fontWeight: '400', lineHeight: 20, color: 'rgba(248,248,245,0.7)', textAlign: 'center' },
 
-  field: { alignSelf: 'stretch', borderRadius: 14, borderCurve: 'continuous', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.18)' },
-  fieldInner: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 18, paddingRight: 5, paddingVertical: 5 },
-  input: { flex: 1, minHeight: 46, fontSize: 16, fontWeight: '400', color: '#F8F8F5', paddingVertical: 0 },
+  field: { alignSelf: 'stretch', borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)' },
+  fieldInner: { minHeight: Layout.field, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 16, paddingRight: 4 },
+  input: { flex: 1, minHeight: 40, fontSize: 16, fontWeight: '400', color: '#F8F8F5', paddingVertical: 0 },
   // Única acción prominente de esta pantalla (regla homologada 2026-08-16
   // en CLAUDE.md) — mismo tratamiento que su gemela Foodie en comunidad-acceso.tsx.
-  sendBtn: { width: 44, height: 44, borderRadius: 12, borderCurve: 'continuous', backgroundColor: Colors.accent, alignItems: 'center', justifyContent: 'center' },
+  sendBtn: { width: 40, height: 40, borderRadius: Radius.filter, borderCurve: 'continuous', backgroundColor: Colors.accent, alignItems: 'center', justifyContent: 'center' },
   sendBtnOff: { opacity: 0.4 },
-  errorText: { marginTop: 10, fontSize: 13, fontWeight: '400', color: '#FF8A8E', textAlign: 'center' },
+  errorText: { marginTop: 8, fontSize: 13, lineHeight: 18, fontWeight: '400', color: '#FF8A8E', textAlign: 'center' },
 
   changeLink: { marginTop: 6 },
-  changeText: { fontSize: 14, fontWeight: '400', color: '#F8F8F5', textDecorationLine: 'underline' },
+  changeText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: '#F8F8F5', textDecorationLine: 'underline' },
 
-  footer: { alignItems: 'center', paddingTop: 22 },
-  footerText: { fontSize: 13, fontWeight: '400', color: 'rgba(248,248,245,0.45)' },
+  footer: { alignItems: 'center', paddingTop: 24 },
+  footerText: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(248,248,245,0.45)' },
   footerAccent: { fontWeight: '700', color: 'rgba(248,248,245,0.7)' },
 });

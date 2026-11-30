@@ -49,5 +49,5 @@ const s = StyleSheet.create({
   rail: { width: 44 },
   letters: { flex: 1 },
   letterSlot: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  letter: { fontSize: 11, fontWeight: '700' },
+  letter: { fontSize: 11, lineHeight: 14, fontWeight: '700' },
 });

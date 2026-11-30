@@ -1,6 +1,6 @@
+import { EmptyState } from '@/components/empty-state';
 import { BottomContentFade } from '@/components/bottom-content-fade';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
-import { resolveLibraryMoveSelection } from '@/lib/library-selection';
 import { RenameDialog } from '@/components/rename-dialog';
 import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,25 +15,27 @@ import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { bottomActionClearance, bottomTabClearance } from '@/lib/layout-metrics';
 import { SelectionActions } from '@/components/selection-actions';
 import { SelectionHeader } from '@/components/selection-header';
+import { DateTile } from '@/components/date-tile';
+import { CheckTile, Group, GroupLabel, Row } from '@/components/group';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
 import { FoodieLoading } from '@/components/foodie-loading';
-import { MenuListsSheet } from '@/components/menu-lists-sheet';
 import { cleanMenu, publishMenuNow } from '@/lib/controllers/useFonderoMenuDraftController';
 import { dateLabel, defaultHistoryTitle, editorSeed, menuPublicationState, useMenuHistoryController, withoutSoldOut, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { setMenuData } from '@/lib/menu-store';
 import { fonderoPalette } from '@/lib/fondero-palette';
-import { getMenuCollections, type MenuCollection } from '@/lib/menu-collections';
+import { menuMeta, menuPeriod, menuTile, PERIOD_LABELS } from '@/lib/menu-tile';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
-import { Radius, useTheme, Type } from '@/lib/theme';
+import { useNow } from '@/lib/use-now';
+import { Layout, Radius, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { syncPublishReminder } from '@/lib/local-reminders';
 import { localMenuDate } from '@/lib/menu-date';
 import { scheduledLabel } from '@/lib/publish-timing';
 
-// Menús es, a propósito, la misma pantalla que Guardados (app/favoritos.tsx)
+// Menús es, a propósito, la misma pantalla que Patios (app/favoritos.tsx)
 // — decisión de Alejandro 2026-08-24: "organizar tus cosas" (lugares
 // guardados o menús propios) es el MISMO problema, así que comparten
-// tarjeta, header (crear + Listas), selección y estados vacíos, en vez de
+// tarjeta, selección, gestos y estados vacíos, en vez de
 // reinventarse por separado como pasaba antes (causa real de 3 bugs en la
 // sesión anterior: checkmark, estilos de action bar, normalización de
 // texto). Ver CLAUDE.md — la prohibición de mezclar Fondero/Foodie se
@@ -45,22 +47,18 @@ export default function HistorialScreen() {
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
   const { onScroll } = useTabBarScroll();
-  const { refresh, closeRename, deleteMenu, deleteMenus, draftName, editing, loading, menus, openRename, reuse, saveName, setDraftName, streak } = useMenuHistoryController();
+  const { refresh, closeRename, deleteMenu, deleteMenus, draftName, editing, loading, menus, openRename, reuse, saveName, setDraftName } = useMenuHistoryController();
   const [actionsFor, setActionsFor] = useState<PublishedMenu | null>(null);
   const pull = usePullRefresh(refresh);
-  const moreRefs = useRef<Map<string, View | null>>(new Map());
+  // Al regresar a la app al día siguiente, el menú de ayer deja de ser «Lo que ven hoy».
+  const now = useNow();
+  const rowRefs = useRef<Map<string, View | null>>(new Map());
+  const rowAnchor = useRef<View | null>(null);
+  const headerMore = useRef<View>(null);
+  const [headerMenu, setHeaderMenu] = useState(false);
   const [selecting, setSelecting] = useState(false);
   const [selectionBarHeight, setSelectionBarHeight] = useState(60);
   const [selectedFechas, setSelectedFechas] = useState<Set<string>>(new Set());
-  const [collections, setCollections] = useState<MenuCollection[]>([]);
-  const [activeListIds, setActiveListIds] = useState<string[]>([]);
-  const [sheetMode, setSheetMode] = useState<'filter' | 'assign' | 'move' | null>(null);
-  const [assignFechas, setAssignFechas] = useState<string[]>([]);
-
-  useFocusEffect(useCallback(() => {
-    getMenuCollections().then(setCollections).catch(() => Alert.alert(noWidow('No pudimos cargar las listas'), noWidow('Inténtalo de nuevo.')));
-  }, []));
-
   // El recordatorio de las 10 se salta hoy en cuanto el menú de hoy existe.
   const publishedToday = menus.some((menu) => menu.published && menu.fecha === localMenuDate());
   const liveMenu = menus.find((menu) => menuPublicationState(menu) === 'live');
@@ -88,12 +86,7 @@ export default function HistorialScreen() {
     if (!loading) syncPublishReminder(publishedToday).catch(() => {});
   }, [loading, publishedToday]);
 
-  const filteredMenus = activeListIds.length === 0 ? menus : menus.filter((menu) => (
-    activeListIds.some((id) => collections.find((collection) => collection.id === id)?.fechas.includes(menu.id))
-  ));
-  const visibleMenus = selecting ? filteredMenus : filteredMenus.filter((menu) => menu.id !== liveMenu?.id);
-
-  const moveSelection = resolveLibraryMoveSelection({ collections: collections.map((item) => ({ ...item, patioIds: item.fechas })), activeCollectionIds: activeListIds, selectedPatioIds: [...selectedFechas] });
+  const visibleMenus = selecting ? menus : menus.filter((menu) => menu.id !== liveMenu?.id);
 
   const exitSelecting = () => {
     setSelecting(false);
@@ -136,130 +129,111 @@ export default function HistorialScreen() {
     }
   };
 
-  // Agrupado por periodo cuando hay suficiente historial para que ayude a
-  // ubicarse — con poco historial (todo cae en un solo periodo) se queda
-  // como una sola pila de tarjetas plana, sin etiquetas de sección.
-  const groups = (() => {
-    if (visibleMenus.length === 0) return [];
-    const now = new Date();
-    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    const buckets = [
-      { key: 'week', label: 'Esta semana', menus: [] as typeof menus },
-      { key: 'month', label: 'Este mes', menus: [] as typeof menus },
-      { key: 'older', label: 'Anteriores', menus: [] as typeof menus },
-    ];
-    for (const menu of visibleMenus) {
-      const days = Math.floor((startOfToday.getTime() - new Date(`${menu.fecha}T12:00:00`).getTime()) / 86400000);
-      const bucket = days < 7 ? buckets[0] : days < 31 ? buckets[1] : buckets[2];
-      bucket.menus.push(menu);
-    }
-    return buckets.filter((bucket) => bucket.menus.length > 0);
-  })();
-  const showGroupLabels = groups.length > 1;
+  // Por periodo, con la misma regla que el cuadrito de fecha (lib/menu-tile.ts).
+  const groups = (['week', 'month', 'older'] as const)
+    .map((key) => ({ key, label: PERIOD_LABELS[key], menus: visibleMenus.filter((menu) => menuPeriod(menu.fecha, now) === key) }))
+    .filter((group) => group.menus.length > 0);
 
-  // Filas continuas como Guardados; toda la fila abre el menú. Sin «···»
-  // (2026-11-16, como Mail y Recordatorios): deslizar a la izquierda muestra
-  // «Más» (las demás acciones, ahí mismo) y «Eliminar»; mantener presionado
-  // selecciona varios, igual que en Guardados.
-  const renderMenuRow = (menu: (typeof menus)[number]) => {
+  // Grupos en cajas, con su etiqueta chica y el cuadrito de fecha (28 nov,
+  // Parco: «me gusta la agrupación y el día del mes como ícono»; Jev 78 % las
+  // cajas y 96 % la etiqueta). Deslizar: «Más» y «Eliminar»; mantener presionado
+  // abre el mismo menú de la fila, como iOS (antes entraba a seleccionar).
+  const menuName = (menu: PublishedMenu) => menu.nombre || 'Menú del día';
+  const dishCount = (menu: PublishedMenu) => menu.secciones.secciones.reduce((sum, section) => sum + section.platillos.filter((dish) => dish.nombre.trim()).length, 0);
+  const openRowMenu = (menu: PublishedMenu) => {
+    rowAnchor.current = rowRefs.current.get(menu.id) ?? null;
+    setActionsFor(menu);
+  };
+  const renderRow = (menu: PublishedMenu, live = false) => {
     const key = menu.id;
     const isSelected = selectedFechas.has(key);
     const state = menuPublicationState(menu);
-    const status = state === 'live' ? 'Lo ven hoy' : state === 'scheduled' ? 'Programado' : state === 'previous' ? 'Publicado' : 'Borrador';
-    const dishes = menu.secciones.secciones.reduce((sum, section) => sum + section.platillos.filter((dish) => dish.nombre.trim()).length, 0);
+    const tile = menuTile(menu.fecha, now);
+    const meta = menuMeta({ state, dishes: dishCount(menu), publishAt: menu.publishAt, year: tile.year, showLive: selecting || !live });
+    const name = menuName(menu);
+    const openActions = () => openRowMenu(menu);
     return (
       <SwipeRow
         key={key}
         enabled={!selecting}
-        background={[c.bg]}
-        // A todo lo ancho: los botones llegan a la orilla de la pantalla (como
-        // iOS) y el texto y la línea se quedan donde estaban.
-        outerStyle={s.swipeOuter}
-        style={s.swipeContent}
-        rowRef={(el) => { moreRefs.current.set(key, el); }}
-        actions={[
-          { label: 'Más', color: c.textMute, accessibilityLabel: 'Más acciones del menú', onPress: () => setActionsFor(menu) },
+        // La fila se desliza con el fondo de su caja; las esquinas las recorta la caja.
+        background={[c.surface]}
+        rowRef={(el) => { rowRefs.current.set(key, el); }}
+        actions={live ? [
+          { label: 'Ficha', color: c.textMute, accessibilityLabel: 'Ver en tu ficha', onPress: viewPublished },
+          { label: 'Imagen', color: c.textMute, accessibilityLabel: 'Ver imagen para compartir', onPress: () => shareImage(menu) },
+          { label: 'Eliminar', color: c.danger, accessibilityLabel: 'Eliminar el menú publicado', onPress: () => deleteMenu(menu) },
+        ] : [
+          { label: 'Más', color: c.textMute, accessibilityLabel: 'Más acciones del menú', onPress: openActions },
           { label: 'Eliminar', color: c.danger, accessibilityLabel: 'Eliminar el menú', onPress: () => deleteMenu(menu) },
         ]}>
-      <TouchableOpacity
-        style={[s.card, { borderColor: c.border }]}
-        onPress={() => (selecting ? toggleSelect(key) : reuse(menu))}
-        onLongPress={() => { if (!selecting) { Haptics.selectionAsync().catch(() => {}); setSelecting(true); toggleSelect(key); } }}
-        activeOpacity={0.85}
-        accessibilityRole="button"
-        accessibilityLabel={selecting ? `${isSelected ? 'Quitar de la selección' : 'Seleccionar'} menú de ${dateLabel(menu.fecha)}` : `Editar menú de ${dateLabel(menu.fecha)}`}
-        // Con VoiceOver, lo mismo que deslizar.
-        accessibilityActions={selecting ? undefined : [{ name: 'more', label: 'Más acciones' }, { name: 'delete', label: 'Eliminar' }]}
-        onAccessibilityAction={(event) => {
-          if (event.nativeEvent.actionName === 'more') setActionsFor(menu);
-          if (event.nativeEvent.actionName === 'delete') deleteMenu(menu);
-        }}>
-        {selecting && (
-          <Ionicons name={isSelected ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={isSelected ? c.accent : c.textMute} />
-        )}
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={[s.summary, { color: c.text }]}>{noWidow(menu.nombre || defaultHistoryTitle(menu))}</Text>
-          <Text style={[s.date, { color: c.textMute }]}>{noWidow(`${status} · ${dateLabel(menu.fecha)}`)}</Text>
-          <Text style={[s.date, { color: c.textMute }]}>{`${dishes} ${dishes === 1 ? 'platillo' : 'platillos'}`}</Text>
-        </View>
-      </TouchableOpacity>
+        <Row
+          top
+          lit={selecting && isSelected}
+          lead={selecting ? <CheckTile checked={isSelected} /> : <DateTile tile={tile} today={live} />}
+          title={name}
+          strong
+          sub={meta}
+          onPress={() => (selecting ? toggleSelect(key) : reuse(menu))}
+          onLongPress={() => {
+            if (selecting) return;
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+            openActions();
+          }}
+          accessibilityRole={selecting ? 'checkbox' : 'button'}
+          accessibilityState={selecting ? { checked: isSelected } : undefined}
+          accessibilityLabel={selecting
+            ? `${isSelected ? 'Quitar de la selección' : 'Seleccionar'} ${name}, ${dateLabel(menu.fecha)}`
+            : `${live ? 'Editar el menú que ven hoy' : 'Editar'}: ${name}, ${dateLabel(menu.fecha)}, ${meta}`}
+          // Con VoiceOver, lo mismo que deslizar y que mantener presionado.
+          accessibilityActions={selecting ? undefined : live
+            ? [{ name: 'profile', label: 'Ver en tu ficha' }, { name: 'image', label: 'Ver imagen para compartir' }, { name: 'more', label: 'Más acciones' }, { name: 'delete', label: 'Eliminar' }]
+            : [{ name: 'more', label: 'Más acciones' }, { name: 'delete', label: 'Eliminar' }]}
+          onAccessibilityAction={(event) => {
+            const action = event.nativeEvent.actionName;
+            if (action === 'more') openActions();
+            if (action === 'delete') deleteMenu(menu);
+            if (action === 'image') shareImage(menu);
+            if (action === 'profile') viewPublished();
+          }}
+        />
       </SwipeRow>
     );
   };
+  // A la derecha de la primera etiqueta (Racha y Listas se quitaron, Parco 28 nov).
+  const headerControls = (
+    <TouchableOpacity
+      ref={headerMore}
+      style={[s.control, { borderColor: c.line, backgroundColor: c.surface }]}
+      hitSlop={2}
+      onPress={() => { Haptics.selectionAsync().catch(() => {}); setHeaderMenu(true); }}
+      accessibilityRole="button"
+      accessibilityLabel="Organizar menús"
+      accessibilityHint="Seleccionar menús y lo que ven hoy"
+      activeOpacity={0.7}>
+      <Ionicons name="ellipsis-horizontal" size={20} color={c.text} />
+    </TouchableOpacity>
+  );
 
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      {/* Header oculto cuando no hay NINGÚN menú — igual que favoritos.tsx
-          oculta su filterWrap/selectRow cuando patios.length===0: el CTA
-          del estado vacío ya cubre "crear el primero", un header aparte
-          sería redundante. */}
-      {menus.length > 0 && (
-        selecting ? (
-          <SelectionHeader
-            style={s.selectRow}
-            label={selectedFechas.size ? `${selectedFechas.size} ${selectedFechas.size === 1 ? 'menú seleccionado' : 'menús seleccionados'}` : 'Seleccionar menús'}
-            allSelected={visibleMenus.length > 0 && visibleMenus.every((menu) => selectedFechas.has(menu.id))}
-            canSelectAll={visibleMenus.length > 0}
-            onToggleAll={() => setSelectedFechas((current) => { const next = new Set(current); const all = visibleMenus.every((menu) => current.has(menu.id)); visibleMenus.forEach((menu) => all ? next.delete(menu.id) : next.add(menu.id)); return next; })}
-            onCancel={exitSelecting}
-          />
-        ) : (
-          <View style={s.headerRow}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              {streak > 0 && (
-                <TouchableOpacity
-                  style={[s.streakPill, { borderColor: c.border, backgroundColor: c.surface }]}
-                  activeOpacity={0.7}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Racha de ${streak} ${streak === 1 ? 'día' : 'días'} seguidos publicando menú. Toca para ver cómo va tu negocio hoy`}
-                  onPress={() => router.push('/hoy')}>
-                  <Ionicons name="flame" size={14} color={c.text} />
-                  <Text style={[s.streakText, { color: c.text }]}>{streak}</Text>
-                </TouchableOpacity>
-              )}
-              <TouchableOpacity
-                style={[s.listsBtn, { borderColor: c.border, backgroundColor: c.surface }]}
-                hitSlop={2}
-                onPress={() => setSheetMode('filter')}
-                accessibilityRole="button"
-                accessibilityLabel={activeListIds.length ? `Listas, ${activeListIds.length} activas` : 'Listas'}
-                activeOpacity={0.7}>
-                <Ionicons name="folder-outline" size={20} color={c.text} />
-                {activeListIds.length > 0 && (
-                  <View style={[s.listsBadge, { backgroundColor: c.accent }]}>
-                    <Text style={s.listsBadgeText}>{activeListIds.length}</Text>
-                  </View>
-                )}
-              </TouchableOpacity>
-            </View>
-          </View>
-        )
+      {/* Sin título de pantalla (14 ago): la pestaña ya lo dice. En selección,
+          la cabecera va fija arriba de la lista. */}
+      {menus.length > 0 && selecting && (
+        <SelectionHeader
+          style={s.selectRow}
+          label={selectedFechas.size ? `${selectedFechas.size} ${selectedFechas.size === 1 ? 'menú seleccionado' : 'menús seleccionados'}` : 'Seleccionar menús'}
+          allSelected={visibleMenus.length > 0 && visibleMenus.every((menu) => selectedFechas.has(menu.id))}
+          canSelectAll={visibleMenus.length > 0}
+          onToggleAll={() => setSelectedFechas((current) => { const next = new Set(current); const all = visibleMenus.every((menu) => current.has(menu.id)); visibleMenus.forEach((menu) => all ? next.delete(menu.id) : next.add(menu.id)); return next; })}
+          onCancel={exitSelecting}
+        />
       )}
       <View style={{ flex: 1 }}>
-      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onLayout={edges.onLayout} onContentSizeChange={edges.onContentSizeChange} onScroll={(event) => { edges.onScroll?.(event); onScroll?.(event); }} onScrollBeginDrag={() => closeOpenSwipeRow()} onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)} scrollEventThrottle={16} contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: selecting ? bottomActionClearance(insets.bottom, selectionBarHeight) : bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}>
+      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onLayout={edges.onLayout} onContentSizeChange={edges.onContentSizeChange} onScroll={(event) => { edges.onScroll?.(event); onScroll?.(event); }} onScrollBeginDrag={() => closeOpenSwipeRow()} onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)} scrollEventThrottle={16} contentContainerStyle={{ paddingTop: 4, paddingBottom: selecting ? bottomActionClearance(insets.bottom, selectionBarHeight) : bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}>
         {!!notice && !selecting && (
-          <View style={[s.notice, { backgroundColor: c.surface, borderColor: c.border }]} accessibilityLiveRegion="polite">
+          <Group padded style={s.notice} accessibilityLiveRegion="polite">
             <View style={[s.noticeCheck, { backgroundColor: c.accent }]}><Ionicons name="checkmark" size={14} color="#FFFFFF" /></View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={[s.noticeTitle, { color: c.text }]} accessibilityRole="header">
@@ -272,88 +246,49 @@ export default function HistorialScreen() {
               </Text>
               {notice.kind !== 'programado' && liveMenu && (
                 <View style={s.noticeActions}>
-                  <TouchableOpacity onPress={() => shareImage(liveMenu)} accessibilityRole="button" accessibilityLabel="Compartir como imagen" hitSlop={8}>
+                  <TouchableOpacity activeOpacity={0.7} onPress={() => shareImage(liveMenu)} accessibilityRole="button" accessibilityLabel="Compartir como imagen" hitSlop={8}>
                     <Text style={[s.noticeAction, { color: c.accent }]}>Compartir imagen</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity onPress={viewPublished} accessibilityRole="button" accessibilityLabel="Ver en tu ficha" hitSlop={8}>
+                  <TouchableOpacity activeOpacity={0.7} onPress={viewPublished} accessibilityRole="button" accessibilityLabel="Ver en tu ficha" hitSlop={8}>
                     <Text style={[s.noticeAction, { color: c.accent }]}>Ver en tu ficha</Text>
                   </TouchableOpacity>
                 </View>
               )}
             </View>
-            <TouchableOpacity onPress={() => setNotice(null)} accessibilityRole="button" accessibilityLabel="Cerrar aviso" style={s.noticeClose}>
-              <Ionicons name="close" size={18} color={c.textMute} />
+            <TouchableOpacity activeOpacity={0.7} onPress={() => setNotice(null)} accessibilityRole="button" accessibilityLabel="Cerrar aviso" style={s.noticeClose}>
+              <Ionicons name="close" size={20} color={c.textMute} />
             </TouchableOpacity>
-          </View>
-        )}
-        {!loading && !selecting && menus.length > 0 && (
-          <View style={[s.published, { borderBottomColor: c.border }]}>
-            {/* «Lo que ven hoy» (Jev 24 nov: 43 %), en negritas como etiqueta de sección. */}
-            <View style={s.publishedHead}>
-              <Text style={[s.publishedLabel, { color: c.text }]} accessibilityRole="header">{liveMenu ? 'Lo que ven hoy' : 'Hoy'}</Text>
-            </View>
-            {liveMenu ? (
-              // Tocarlo lo abre para cambiarlo, como cualquier menú de la lista
-              // (Parco, 24 nov; Jev 53 %). Deslizar: tu ficha, la imagen y eliminar.
-              <SwipeRow enabled background={[c.bg]} outerStyle={s.swipeOuter} style={s.swipeContent}
-                actions={[
-                  { label: 'Ficha', color: c.textMute, accessibilityLabel: 'Ver en tu ficha', onPress: viewPublished },
-                  { label: 'Imagen', color: c.textMute, accessibilityLabel: 'Ver imagen para compartir', onPress: () => shareImage(liveMenu) },
-                  { label: 'Eliminar', color: c.danger, accessibilityLabel: 'Eliminar el menú publicado', onPress: () => deleteMenu(liveMenu) },
-                ]}>
-              <TouchableOpacity style={s.publishedMenu} onPress={() => reuse(liveMenu)} accessibilityRole="button" accessibilityLabel={`Editar el menú que ven hoy: ${liveMenu.nombre || defaultHistoryTitle(liveMenu)}`} activeOpacity={0.7}
-                accessibilityActions={[{ name: 'profile', label: 'Ver en tu ficha' }, { name: 'image', label: 'Ver imagen para compartir' }, { name: 'delete', label: 'Eliminar el menú publicado' }]}
-                onAccessibilityAction={(event) => {
-                  if (event.nativeEvent.actionName === 'delete') deleteMenu(liveMenu);
-                  if (event.nativeEvent.actionName === 'image') shareImage(liveMenu);
-                  if (event.nativeEvent.actionName === 'profile') viewPublished();
-                }}>
-                <Text style={[s.publishedName, { color: c.text }]}>{noWidow(liveMenu.nombre || defaultHistoryTitle(liveMenu))}</Text>
-                <Ionicons name="chevron-forward" size={18} color={c.textMute} />
-              </TouchableOpacity>
-              </SwipeRow>
-            ) : <Text style={[s.summary, { color: c.text, paddingVertical: 8 }]}>{noWidow('Todavía no publicas el menú de hoy')}</Text>}
-          </View>
+          </Group>
         )}
         {loading ? <View style={{ minHeight: 240 }}><FoodieLoading label="Cargando menús" /></View> : menus.length === 0 ? (
-          <View style={s.empty}>
-            <View style={[s.emptyIcon, { borderColor: c.border, backgroundColor: c.surface }]}>
-              <Ionicons name="book-outline" size={32} color={c.textSecondary} />
-            </View>
-            <Text style={[s.emptyTitle, { color: c.text }]}>{noWidow('Publica tu primer menú')}</Text>
-            <Text style={[s.emptyBody, { color: c.textSecondary }]}>{noWidow('Toma una foto o escríbelo a mano. Tus menús quedarán aquí para volver a usarlos.')}</Text>
-            <TouchableOpacity style={[s.cta, { backgroundColor: c.accent }]} onPress={() => router.push('/crear')} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Nuevo menú">
-              <Text style={s.ctaText}>{noWidow('Nuevo menú')}</Text>
-            </TouchableOpacity>
-          </View>
-        ) : visibleMenus.length === 0 && activeListIds.length > 0 ? (
-          <View style={[s.filterEmptyCard, { backgroundColor: c.surface, borderColor: c.border }]}>
-            <Ionicons name="filter-outline" size={20} color={c.textSecondary} />
-            <Text style={[s.filterEmptyText, { color: c.textSecondary }]}>{noWidow('Ningún menú entra en esta lista todavía.')}</Text>
-          </View>
-        ) : showGroupLabels ? (
-          groups.map((group, groupIndex) => (
-            <View key={group.key}>
-              <Text style={[s.groupLabel, { color: c.textSecondary, marginTop: groupIndex === 0 ? 20 : 24 }]}>{noWidow(group.label)}</Text>
-              <View style={[s.list, { marginTop: 10 }]}>
-                {group.menus.map((menu) => renderMenuRow(menu))}
-              </View>
-            </View>
-          ))
+          <EmptyState icon="book-outline" title="Publica tu primer menú" body="Toma una foto o escríbelo a mano. Tus menús quedarán aquí para volver a usarlos." action="Nuevo menú" onAction={() => router.push('/crear')} />
         ) : (
-          <View style={[s.list, { marginTop: 16 }]}>
-            {visibleMenus.map((menu) => renderMenuRow(menu))}
-          </View>
+          <>
+            {/* «Lo que ven hoy» (Jev 24 nov: 43 %). Tocarlo lo abre para cambiarlo,
+                como cualquier menú; deslizar: tu ficha, la imagen y eliminar. */}
+            {!selecting && (
+              <>
+                <GroupLabel style={[s.side, s.firstLabel]} right={headerControls}>{liveMenu ? 'Lo que ven hoy' : 'Hoy'}</GroupLabel>
+                <Group style={s.side}>
+                  {liveMenu ? renderRow(liveMenu, true) : <Row title="Todavía no publicas el menú de hoy" strong />}
+                </Group>
+              </>
+            )}
+            {groups.map((group, groupIndex) => (
+              <View key={group.key}>
+                <GroupLabel style={s.side} first={selecting && groupIndex === 0}>{group.label}</GroupLabel>
+                <Group style={s.side}>{group.menus.map((menu) => renderRow(menu))}</Group>
+              </View>
+            ))}
+          </>
         )}
       </ScrollView>
       </View>
       <RenameDialog visible={!!editing} title="Renombrar menú" value={draftName} onChangeText={setDraftName} maxLength={48} onClose={closeRename} onSave={saveName} />
       {selecting ? (
-        sheetMode === null && <View onLayout={(event) => setSelectionBarHeight(event.nativeEvent.layout.height)} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 8 }}>
+        <View onLayout={(event) => setSelectionBarHeight(event.nativeEvent.layout.height)} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 8 }}>
           <BottomContentFade height={Math.max(52, selectionBarHeight) + insets.bottom + 8 + 16} bottom={-(insets.bottom + 8)} inset={16} />
           <SelectionActions actions={[
-            { label: 'Añadir', icon: 'folder-outline', disabled: !selectedFechas.size, onPress: () => { setAssignFechas(Array.from(selectedFechas)); setSheetMode('assign'); } },
-            { label: 'Mover', icon: 'folder-open-outline', disabled: !moveSelection.canMove, onPress: () => { setAssignFechas([...selectedFechas]); setSheetMode('move'); } },
             { label: 'Eliminar', icon: 'trash-outline', disabled: !selectedFechas.size, onPress: () => deleteMenus(Array.from(selectedFechas), exitSelecting) },
           ]} />
         </View>
@@ -361,32 +296,37 @@ export default function HistorialScreen() {
         <BottomTabBar variant="fondero" />
       )}
       <ActionSheet
+        visible={headerMenu}
+        anchorRef={headerMore}
+        onDismiss={() => setHeaderMenu(false)}
+        options={[
+          { label: 'Seleccionar menús', icon: 'checkmark-circle-outline', onPress: () => { Haptics.selectionAsync().catch(() => {}); setSelecting(true); } },
+          ...(liveMenu ? [
+            { label: 'Ver en tu ficha', icon: 'storefront-outline' as const, afterDismiss: true, onPress: viewPublished },
+            { label: 'Compartir imagen', icon: 'image-outline' as const, afterDismiss: true, onPress: () => shareImage(liveMenu) },
+          ] : []),
+        ]}
+      />
+      <ActionSheet
         visible={!!actionsFor}
-        anchorRef={{ current: actionsFor ? moreRefs.current.get(actionsFor.id) ?? null : null }}
+        anchorRef={rowAnchor}
         title={actionsFor ? (actionsFor.nombre || defaultHistoryTitle(actionsFor)) : undefined}
         onDismiss={() => setActionsFor(null)}
         options={actionsFor ? [
-          { label: 'Publicar hoy así', icon: 'checkmark-done-outline', onPress: () => publishReused(actionsFor) },
-          { label: menuPublicationState(actionsFor) === 'live' ? 'Editar publicado' : 'Editar menú', icon: 'create-outline', onPress: () => reuse(actionsFor) },
+          ...(menuPublicationState(actionsFor) === 'live'
+            ? [
+              { label: 'Editar publicado', icon: 'create-outline' as const, onPress: () => reuse(actionsFor) },
+              { label: 'Ver en tu ficha', icon: 'storefront-outline' as const, afterDismiss: true, onPress: viewPublished },
+              { label: 'Compartir imagen', icon: 'image-outline' as const, afterDismiss: true, onPress: () => shareImage(actionsFor) },
+            ]
+            : [
+              { label: 'Publicar hoy así', icon: 'checkmark-done-outline' as const, onPress: () => publishReused(actionsFor) },
+              { label: 'Editar menú', icon: 'create-outline' as const, onPress: () => reuse(actionsFor) },
+            ]),
           { label: 'Renombrar', icon: 'pencil', sectionLabel: 'Organizar', onPress: () => openRename(actionsFor) },
-          { label: 'Añadir a lista', icon: 'folder-outline', onPress: () => { setAssignFechas([actionsFor.id]); setSheetMode('assign'); } },
           { label: 'Seleccionar varios', icon: 'checkmark-circle-outline', onPress: () => { setSelecting(true); toggleSelect(actionsFor.id); } },
+          { label: 'Eliminar', icon: 'trash-outline', destructive: true, afterDismiss: true, onPress: () => deleteMenu(actionsFor) },
         ] : []}
-      />
-      <MenuListsSheet
-        visible={sheetMode !== null}
-        mode={sheetMode ?? 'filter'}
-        onClose={() => setSheetMode(null)}
-        collections={collections}
-        onCollectionCreated={(collection) => setCollections((prev) => [collection, ...prev])}
-        onCollectionUpdated={(collection) => setCollections((prev) => prev.map((item) => (item.id === collection.id ? collection : item)))}
-        onCollectionRemoved={(id) => { setCollections((prev) => prev.filter((item) => item.id !== id)); setActiveListIds((prev) => prev.filter((activeId) => activeId !== id)); }}
-        selectedIds={activeListIds}
-        onToggleFilter={(id) => setActiveListIds((prev) => (prev.includes(id) ? prev.filter((activeId) => activeId !== id) : [...prev, id]))}
-        onClearFilter={() => setActiveListIds([])}
-        targetFechas={assignFechas}
-        sourceCollectionIds={moveSelection.sourceCollectionIds}
-        onMoved={exitSelecting}
       />
     </View>
   );
@@ -394,76 +334,16 @@ export default function HistorialScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  // Mismos ejes de 20 pt que la biblioteca: la jerarquía la da la sección.
-  published: { marginTop: 8, paddingBottom: 16, borderBottomWidth: StyleSheet.hairlineWidth },
-  publishedHead: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 16 },
-  publishedLabel: { flex: 1, ...Type.label },
-  publishedMenu: { minHeight: 52, paddingVertical: 8, flexDirection: 'row', alignItems: 'center', gap: 16 },
-  publishedName: { ...Type.headline, flex: 1, minWidth: 0 },
-  publishedActionText: { fontSize: 15, fontWeight: '600' },
-  notice: { marginTop: 8, flexDirection: 'row', alignItems: 'flex-start', gap: 12, padding: 16, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth },
+  side: { marginHorizontal: Layout.screen },
+  firstLabel: { paddingTop: 4 },
+  control: { width: 40, height: 40, borderRadius: Radius.filter, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  notice: { marginHorizontal: 16, marginTop: 8, marginBottom: 8, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   noticeCheck: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
-  noticeTitle: { fontSize: 16, lineHeight: 22, fontWeight: '700' },
-  noticeBody: { marginTop: 2, fontSize: 14, lineHeight: 20 },
-  noticeActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 20, rowGap: 8, marginTop: 10 },
-  noticeAction: { fontSize: 15, fontWeight: '600' },
+  noticeTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
+  noticeBody: { marginTop: 2, fontSize: 15, lineHeight: 20 },
+  noticeActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 8, marginTop: 8 },
+  noticeAction: { fontSize: 15, lineHeight: 20, fontWeight: '600' },
   noticeClose: { width: 32, height: 32, marginTop: -6, marginRight: -8, alignItems: 'center', justifyContent: 'center' },
-  headerRow: { paddingHorizontal: 20, paddingTop: 8, paddingBottom: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' },
-  streakPill: { minHeight: 40, borderRadius: 20, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12 },
-  streakText: { fontSize: 13, fontWeight: '700' },
-  listsBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: StyleSheet.hairlineWidth, overflow: 'visible' },
-  listsBadge: { position: 'absolute', top: -4, right: -4, minWidth: 16, height: 16, borderRadius: 8, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
-  listsBadgeText: { fontSize: 10, fontWeight: '700', color: '#fff' },
-  // Empty state — copiado 1:1 de favoritos.tsx (icono en caja + título +
-  // cuerpo + CTA), no la versión sin CTA que se había inventado antes.
-  empty: { minHeight: 460, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 28 },
-  emptyIcon: { width: 68, height: 68, borderRadius: 20, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', marginBottom: 18 },
-  emptyTitle: { ...Type.section, textAlign: 'center' },
-  emptyBody: { marginTop: 10, fontSize: 15, lineHeight: 21, fontWeight: '400', textAlign: 'center' },
-  cta: { marginTop: 26, height: 54, paddingHorizontal: 24, borderRadius: 27, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
-  ctaText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF' },
-  filterEmptyCard: { alignItems: 'center', paddingVertical: 28, paddingHorizontal: 20, borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, marginTop: 16 },
-  filterEmptyText: { marginTop: 10, fontSize: 14, lineHeight: 20, fontWeight: '400', textAlign: 'center' },
-  // Filas separadas por una línea fina, con espacio entre grupos.
-  list: { gap: 0 },
-  // La lista tiene 20 de orilla; la fila deslizable la cruza para llegar al borde.
-  swipeOuter: { marginHorizontal: -20 },
-  swipeContent: { paddingHorizontal: 20 },
-  card: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: 12, borderBottomWidth: StyleSheet.hairlineWidth, paddingVertical: 12 },
-  groupLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' },
-  // Nombre = identidad del menú, lidera la fila (antes iba abajo, más chico
-  // y menos peso que la fecha — jerarquía invertida). Fecha = contexto,
-  // va después, muda y sin el acento de marca (el naranja es para acciones,
-  // no para decorar metadata — regla homologada de paleta). Mismo criterio
-  // tipográfico que "Labels de sección" (mayúsculas+bold) quedaba mal
-  // prestado a la fecha de cada fila, compitiendo visualmente con el label
-  // real de sección ("Esta semana") unos px arriba (pedido Alejandro
-  // 2026-08-30, fundamentos HIG de grouping/jerarquía).
-  summary: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
-  date: { marginTop: 2, fontSize: 13, fontWeight: '400' },
-  // Homologado con navButton de coleccion/[id].tsx: ícono suelto, sin caja
-  // de fondo, círculo completo — mismo botón "···" en toda la app.
-  // Misma altura que la cabecera normal (8 + 44 = 8 + 40 + 4): entrar o salir
-  // de la selección no mueve la lista.
-  selectRow: { paddingHorizontal: 20, paddingTop: 8 },
-  // Barra de acciones en lote — copiada 1:1 de favoritos.tsx (Guardados).
-  actionBar: {
-    position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 14, overflow: 'hidden',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    shadowColor: '#000', shadowOffset: { width: 0, height: -8 }, shadowRadius: 32,
-  },
-  actionCount: { fontSize: 12, fontWeight: '600', textAlign: 'center', marginBottom: 10 },
-  actionButtons: { flexDirection: 'row', gap: 8 },
-  actionBtn: { flex: 1, minHeight: 48, borderRadius: 14, borderCurve: 'continuous', borderWidth: 1.5, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5 },
-  actionBtnDisabled: { opacity: 0.35 },
-  actionBtnText: { fontSize: 13, fontWeight: '700' },
-  modalBackdrop: { flex: 1, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.42)' },
-  modalCard: { width: '100%', maxWidth: 360, borderRadius: 20, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, padding: 18 },
-  modalTitle: { ...Type.section },
-  nameInput: { marginTop: 16, minHeight: 48, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 14, fontSize: 16, fontWeight: '500' },
-  modalActions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 16 },
-  modalBtn: { minHeight: 44, minWidth: 104, borderRadius: 14, borderCurve: 'continuous', borderWidth: 1.5, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
-  modalPrimary: { borderWidth: 0 },
-  modalBtnText: { fontSize: 15, fontWeight: '700' },
-  modalPrimaryText: { color: '#fff', fontSize: 15, fontWeight: '700' },
+  // Misma altura que la primera etiqueta: entrar o salir de la selección no mueve la lista.
+  selectRow: { paddingHorizontal: 16, paddingTop: 4 },
 });

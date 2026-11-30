@@ -24,11 +24,12 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/button';
 import { PatioGiros } from '@/components/business-category-icon';
 import { getSystemNotificationStatus, requestSystemNotificationPermission } from '@/lib/community-notifications';
 import { completeOnboarding, saveUserRole, type UserRole } from '@/lib/entry-flow';
 import { Colors } from '@/lib/colors';
-import { Type } from '@/lib/theme';
+import { Layout, Radius, Type } from '@/lib/theme';
 import { noWidow, noWidowSegments, type RichSegment } from '@/lib/typography';
 
 // Recorrido con la calma de Leica LUX (decisión de Parco, 2026-11-08): una
@@ -212,7 +213,7 @@ export default function OnboardingScreen() {
             <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow('¿Cómo vas a usar Patio?')}</Text>
             <Collage photos={[PHOTO.b5, PHOTO.b1, PHOTO.b4, PHOTO.b7, PHOTO.b8]} />
             <RoleOption
-              icon={<Ionicons name="map-outline" size={19} color={Colors.accentDark} />}
+              icon={<Ionicons name="map-outline" size={22} color={Colors.accentDark} />}
               title="Ver qué hay hoy"
               hint="Lugares cerca de ti y lo que tienen hoy"
               disabled={routing}
@@ -286,7 +287,7 @@ export default function OnboardingScreen() {
                     accessibilityLabel={`${row.title}. ${row.sub}`}
                     accessibilityState={{ checked: state === 'granted' }}>
                     <View style={[s.permIcon, state === 'granted' && s.permIconOn]}>
-                      <Ionicons name={state === 'granted' ? 'checkmark' : row.icon} size={19} color={state === 'granted' ? Colors.text : '#FFFFFF'} />
+                      <Ionicons name={state === 'granted' ? 'checkmark' : row.icon} size={22} color={state === 'granted' ? Colors.text : '#FFFFFF'} />
                     </View>
                     <View style={s.permCopy}>
                       <Text style={s.permTitle} allowFontScaling={true}>{row.title}</Text>
@@ -364,7 +365,7 @@ function Collage({ photos, grid = false }: { photos: ImageSourcePropType[]; grid
 
 function RoleOption({ icon, title, hint, disabled, onPress }: { icon: ReactNode; title: string; hint: string; disabled: boolean; onPress: () => void }) {
   return (
-    <TouchableOpacity style={s.role} onPress={onPress} disabled={disabled} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel={`${title}. ${hint}`} accessibilityState={{ disabled }}>
+    <TouchableOpacity style={s.role} onPress={onPress} disabled={disabled} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={`${title}. ${hint}`} accessibilityState={{ disabled }}>
       <BlurView intensity={16} tint="dark" style={s.roleInner}>
         <View style={s.roleIcon}>{icon}</View>
         <View style={s.roleCopy}>
@@ -379,11 +380,7 @@ function RoleOption({ icon, title, hint, disabled, onPress }: { icon: ReactNode;
 
 function GlassButton({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) {
   return (
-    <TouchableOpacity style={[s.cta, disabled && s.disabled]} onPress={onPress} disabled={disabled} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{ disabled }}>
-      <BlurView intensity={16} tint="dark" style={s.ctaInner}>
-        <Text style={s.ctaText} allowFontScaling={true}>{noWidow(label)}</Text>
-      </BlurView>
-    </TouchableOpacity>
+    <Button tone="glass" label={label} onPress={onPress} disabled={disabled} style={s.cta} />
   );
 }
 
@@ -467,68 +464,67 @@ function ArtCard({ children }: { children: ReactNode }) {
   );
 }
 
-const GUTTER = 28;
+const GUTTER = Layout.brand;
 
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#0B0B0C' },
   fill: { flex: 1 },
   page: { flex: 1, paddingHorizontal: GUTTER },
   slide: { paddingHorizontal: GUTTER, paddingBottom: 8 },
-  mark: { width: 53, height: 24, alignSelf: 'center', marginBottom: 20 },
+  mark: { width: 53, height: 24, alignSelf: 'center', marginBottom: 24 },
   title: { ...Type.title, color: '#FFFFFF', textAlign: 'center' },
-  lead: { marginTop: 8, fontSize: 15, lineHeight: 21, fontWeight: '400', color: 'rgba(255,255,255,0.72)', textAlign: 'center' },
-  body: { fontSize: 15, lineHeight: 21, fontWeight: '400', color: 'rgba(255,255,255,0.72)', textAlign: 'center' },
+  lead: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.72)', textAlign: 'center' },
+  body: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.72)', textAlign: 'center' },
   bold: { fontWeight: '700', color: '#FFFFFF' },
-  frame: { flex: 1, marginVertical: 24, borderRadius: 28, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: '#161618' },
+  frame: { flex: 1, marginVertical: 24, borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: '#161618' },
   footer: { paddingHorizontal: GUTTER },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: 18 },
+  dots: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: 16 },
   dot: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: 'rgba(255,255,255,0.28)' },
   dotOn: { backgroundColor: '#FFFFFF' },
-  // Escala homologada: cápsula de 54, radio 27, texto 16/700. Vidrio solo en
-  // entrada y onboarding (excepción de marca de CLAUDE.md).
-  cta: { alignSelf: 'stretch', height: 54, borderRadius: 27, borderCurve: 'continuous', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.10)' },
-  ctaInner: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.10)' },
-  ctaText: { fontSize: 16, fontWeight: '700', color: '#FFFFFF' },
+  // Vidrio solo en entrada y bienvenida (excepción de marca de CLAUDE.md).
+  cta: { alignSelf: 'stretch' },
   textButton: { height: 44, alignItems: 'center', justifyContent: 'center' },
-  textButtonText: { fontSize: 16, fontWeight: '400', color: 'rgba(255,255,255,0.78)' },
+  textButtonText: { fontSize: 16, lineHeight: 21, fontWeight: '400', color: 'rgba(255,255,255,0.78)' },
   disabled: { opacity: 0.4 },
-  collage: { flex: 1, flexDirection: 'row', gap: 8, marginVertical: 28 },
-  collageGrid: { flexDirection: 'column', marginTop: 0, marginBottom: 28 },
+  collage: { flex: 1, flexDirection: 'row', gap: 8, marginVertical: 24 },
+  collageGrid: { flexDirection: 'column', marginTop: 0, marginBottom: 24 },
   collageRow: { flex: 1, flexDirection: 'row', gap: 8 },
   collageCol: { flex: 1, gap: 8 },
-  collageCell: { flex: 1, width: '100%', borderRadius: 14, borderCurve: 'continuous' },
-  role: { minHeight: 72, borderRadius: 18, borderCurve: 'continuous', overflow: 'hidden', marginBottom: 10, borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.10)' },
-  roleInner: { minHeight: 72, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: 'rgba(255,255,255,0.06)' },
-  roleIcon: { width: 40, height: 40, borderRadius: 20, backgroundColor: 'rgba(255,106,61,0.16)', alignItems: 'center', justifyContent: 'center' },
+  collageCell: { flex: 1, width: '100%', borderRadius: Radius.row, borderCurve: 'continuous' },
+  // La fila y el recuadro de toda la app, en vidrio.
+  role: { minHeight: 68, borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden', marginBottom: 8, borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)' },
+  roleInner: { minHeight: 68, padding: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: 'rgba(255,255,255,0.06)' },
+  roleIcon: { width: Layout.tile, height: Layout.tile, borderRadius: Radius.option, borderCurve: 'continuous', backgroundColor: 'rgba(255,106,61,0.16)', alignItems: 'center', justifyContent: 'center' },
   roleCopy: { flex: 1, minWidth: 0 },
   roleTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: '#FFFFFF' },
-  roleHint: { marginTop: 2, fontSize: 13, lineHeight: 17, fontWeight: '400', color: 'rgba(255,255,255,0.62)' },
-  perms: { marginTop: 28 },
-  permRow: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 14 },
-  permIcon: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, borderColor: 'rgba(255,255,255,0.3)', alignItems: 'center', justifyContent: 'center' },
-  permIconOn: { backgroundColor: '#FFFFFF', borderColor: '#FFFFFF' },
+  roleHint: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(255,255,255,0.62)' },
+  perms: { marginTop: 24 },
+  permRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: Layout.gap },
+  permIcon: { width: Layout.tile, height: Layout.tile, borderRadius: Radius.option, borderCurve: 'continuous', backgroundColor: 'rgba(255,255,255,0.14)', alignItems: 'center', justifyContent: 'center' },
+  permIconOn: { backgroundColor: '#FFFFFF' },
   permCopy: { flex: 1, minWidth: 0 },
   permTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: '#FFFFFF' },
-  permSub: { marginTop: 1, fontSize: 13, lineHeight: 17, fontWeight: '400', color: 'rgba(255,255,255,0.62)' },
-  cuentaActions: { marginTop: 28 },
+  permSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(255,255,255,0.62)' },
+  cuentaActions: { marginTop: 24 },
   artCenter: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   guide: { width: '62%', aspectRatio: 1, maxHeight: '64%' },
   corner: { position: 'absolute', width: 28, height: 28, borderColor: 'rgba(255,255,255,0.86)' },
-  cornerTL: { top: 0, left: 0, borderTopWidth: 2, borderLeftWidth: 2, borderTopLeftRadius: 8 },
-  cornerTR: { top: 0, right: 0, borderTopWidth: 2, borderRightWidth: 2, borderTopRightRadius: 8 },
-  cornerBL: { bottom: 0, left: 0, borderBottomWidth: 2, borderLeftWidth: 2, borderBottomLeftRadius: 8 },
-  cornerBR: { bottom: 0, right: 0, borderBottomWidth: 2, borderRightWidth: 2, borderBottomRightRadius: 8 },
+  cornerTL: { top: 0, left: 0, borderTopWidth: 2, borderLeftWidth: 2, borderTopLeftRadius: 8, borderCurve: 'continuous' },
+  cornerTR: { top: 0, right: 0, borderTopWidth: 2, borderRightWidth: 2, borderTopRightRadius: 8, borderCurve: 'continuous' },
+  cornerBL: { bottom: 0, left: 0, borderBottomWidth: 2, borderLeftWidth: 2, borderBottomLeftRadius: 8, borderCurve: 'continuous' },
+  cornerBR: { bottom: 0, right: 0, borderBottomWidth: 2, borderRightWidth: 2, borderBottomRightRadius: 8, borderCurve: 'continuous' },
   shutter: { position: 'absolute', bottom: 20, width: 56, height: 56, borderRadius: 28, borderWidth: 3, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
   shutterInner: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF' },
   pinHalo: { position: 'absolute', width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(242,97,47,0.28)', alignItems: 'center', justifyContent: 'center' },
   pin: { width: 12, height: 12, borderRadius: 6, backgroundColor: Colors.accent },
-  artCardWrap: { position: 'absolute', left: 14, right: 14, bottom: 14, borderRadius: 18, borderCurve: 'continuous', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.18)' },
-  artCard: { padding: 14, backgroundColor: 'rgba(20,20,22,0.35)' },
+  // La tarjeta va a 8 de la foto: 26 − 8 = 18, una adentro de la otra.
+  artCardWrap: { position: 'absolute', left: 8, right: 8, bottom: 8, borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)' },
+  artCard: { padding: Layout.inset, backgroundColor: 'rgba(20,20,22,0.35)' },
   artTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: '#FFFFFF' },
-  artSub: { marginTop: 1, fontSize: 13, lineHeight: 17, fontWeight: '400', color: 'rgba(255,255,255,0.72)' },
-  noticeRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  noticeIcon: { width: 34, height: 34, borderRadius: 8 },
-  listLines: { marginTop: 10, gap: 8 },
+  artSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(255,255,255,0.72)' },
+  noticeRow: { flexDirection: 'row', alignItems: 'center', gap: Layout.gap },
+  noticeIcon: { width: 34, height: 34, borderRadius: Radius.section, borderCurve: 'continuous' },
+  listLines: { marginTop: 8, gap: 8 },
   listLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   listDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: Colors.accent },
   listBar: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.32)' },

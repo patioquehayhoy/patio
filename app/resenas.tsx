@@ -4,6 +4,8 @@ import { useCallback, useState } from 'react';
 import { Alert, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { EmptyState } from '@/components/empty-state';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
@@ -15,6 +17,7 @@ import { getDishLikeDetail, getDishLikeEvents, type DishLikeEvent } from '@/lib/
 import { fonderoPalette } from '@/lib/fondero-palette';
 import { dateLabel, defaultHistoryTitle, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
 import { getFonditaId } from '@/lib/menu-store';
+import { PERIOD_LABELS, periodFromDaysAgo } from '@/lib/menu-tile';
 import { getPublicPatioReviews, replyToReview, type PublicPatioReview } from '@/lib/ratings';
 import { writeErrorMessage } from '@/lib/content-safety';
 import { getBusinessInsights, getDishLikeCounts, type BusinessInsights, type DishLikeCount } from '@/lib/business-stats';
@@ -22,7 +25,7 @@ import { getPeakTime, getProStatus } from '@/lib/business-pro';
 import { getDemoPatioStats, type PatioStatsSnapshot } from '@/lib/patio-stats';
 import { DEMO_BUSINESS_ID, getDemoBusinessSnapshot } from '@/lib/business-demo';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
-import { Type, useTheme } from '@/lib/theme';
+import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Una reseña trae texto y calificación propios — a diferencia de un "like"
@@ -196,38 +199,23 @@ export default function ResenasScreen() {
       ].sort((a, b) => a.daysAgo - b.daysAgo)
     : [];
 
-  // Mismo agrupado por periodo que ya usa Menús (app/historial.tsx) — misma
-  // etiqueta, mismos cortes de días, misma regla de ocultar el label si todo
-  // cae en un solo periodo. Screens que resuelven el mismo problema
-  // (ubicarse en el tiempo dentro de una lista) comparten el lenguaje.
-  const groups = (() => {
-    if (items.length === 0) return [];
-    const buckets = [
-      { key: 'week', label: 'Esta semana', items: [] as ActivityItem[] },
-      { key: 'month', label: 'Este mes', items: [] as ActivityItem[] },
-      { key: 'older', label: 'Anteriores', items: [] as ActivityItem[] },
-    ];
-    for (const item of items) {
-      const bucket = item.daysAgo < 7 ? buckets[0] : item.daysAgo < 31 ? buckets[1] : buckets[2];
-      bucket.items.push(item);
-    }
-    return buckets.filter((bucket) => bucket.items.length > 0);
-  })();
+  // Mismo agrupado por periodo que Menús y con su misma regla (lib/menu-tile.ts):
+  // «Este mes» es el mes del calendario. Sin etiqueta si todo cae en un periodo.
+  const groups = (['week', 'month', 'older'] as const)
+    .map((key) => ({ key, label: PERIOD_LABELS[key], items: items.filter((item) => periodFromDaysAgo(item.daysAgo) === key) }))
+    .filter((group) => group.items.length > 0);
   const showGroupLabels = groups.length > 1;
 
-  const renderItem = (item: ActivityItem, index: number) => (
-    <TouchableOpacity
+  const renderItem = (item: ActivityItem) => (
+    <Row
       key={item.key}
-      activeOpacity={item.kind === 'like' ? 0.7 : 1}
-      disabled={item.kind !== 'like'}
-      onPress={() => { if (item.dishName) openDishLikeDetail(item.dishName); }}
-      style={[s.row, index > 0 && { borderTopColor: c.border, borderTopWidth: StyleSheet.hairlineWidth }]}>
-      {item.kind === 'like' ? (
-        <LikeAvatarStack authors={item.likeAuthors ?? []} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.bg} accent={c.accent} />
+      top
+      onPress={item.kind === 'like' ? () => { if (item.dishName) openDishLikeDetail(item.dishName); } : undefined}
+      lead={item.kind === 'like' ? (
+        <LikeAvatarStack authors={item.likeAuthors ?? []} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} accent={c.accent} />
       ) : (
         <AvatarCircle name={item.author} avatarUrl={item.avatarUrl} backgroundColor={c.iconBg} textColor={c.textSecondary} />
-      )}
-      <View style={s.rowBody}>
+      )}>
         <View style={s.rowHead}>
           <Text style={[s.rowText, { color: c.text }]}>
             <Text style={s.rowAuthor}>{item.author}</Text>{item.kind === 'like'
@@ -256,32 +244,31 @@ export default function ResenasScreen() {
         {item.canReply && (
           !!item.businessReply ? (
             <View style={[s.replyBox, { borderLeftColor: c.accent }]}>
-              <Text style={[s.replyLabel, { color: c.accent }]}>{noWidow('TU RESPUESTA')}</Text>
+              <Text style={[s.replyLabel, { color: c.accent }]}>{noWidow('Tu respuesta')}</Text>
               <Text style={[s.reviewNote, { color: c.textSecondary }]}>{item.businessReply}</Text>
             </View>
           ) : replyingTo === item.userId ? (
-            <View style={[s.replyComposer, { borderColor: c.border }]}>
+            <View style={[s.replyComposer, { backgroundColor: c.fill }]}>
               <TextInput autoFocus multiline maxLength={600} value={reply} onChangeText={setReply} placeholder="Responde con claridad y respeto…" placeholderTextColor={c.textMute} style={[s.replyInput, { color: c.text }]} />
-              <TouchableOpacity accessibilityRole="button" accessibilityLabel="Publicar respuesta" accessibilityState={{ disabled: !reply.trim() }} style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => sendReply(item)} disabled={!reply.trim()}><Text style={[s.replyAction, { color: reply.trim() ? c.accent : c.textMute }]}>{noWidow('Publicar respuesta')}</Text></TouchableOpacity>
+              <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Publicar respuesta" accessibilityState={{ disabled: !reply.trim() }} style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => sendReply(item)} disabled={!reply.trim()}><Text style={[s.replyAction, { color: reply.trim() ? c.accent : c.textMute }]}>{noWidow('Publicar respuesta')}</Text></TouchableOpacity>
             </View>
           ) : (
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Responder reseña" style={s.replyButton} onPress={() => { setReplyingTo(item.userId ?? null); setReply(''); }}>
-              <Ionicons name="return-down-forward-outline" size={15} color={c.accent} />
+            <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Responder reseña" style={s.replyButton} onPress={() => { setReplyingTo(item.userId ?? null); setReply(''); }}>
+              <Ionicons name="return-down-forward-outline" size={16} color={c.accent} />
               <Text style={[s.replyAction, { color: c.accent }]}>Responder</Text>
             </TouchableOpacity>
           )
         )}
-      </View>
-    </TouchableOpacity>
+    </Row>
   );
 
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingHorizontal: 20, paddingTop: 24, paddingBottom: bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator={false}>
+      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator={false}>
         {__DEV__ && !getFonditaId() && <Text style={[s.proSub, { color: c.textSecondary, marginBottom: 16 }]}>{noWidow('Datos de ejemplo · actividad del negocio sin registro')}</Text>}
         {insights && (
-          <View style={[s.insights, { backgroundColor: c.surface, borderColor: c.border }]}>
+          <Group padded>
             <View style={s.insightRow}>
               {([
                 [insights.saves, insights.saves === 1 ? 'seguidor' : 'seguidores', insights.savesWeek],
@@ -299,54 +286,39 @@ export default function ResenasScreen() {
               ))}
             </View>
             {!!topDishes.length && (
-              <View style={[s.topDishes, { borderTopColor: c.border }]}>
+              <View style={s.topDishes}>
                 <Text style={[s.groupLabel, { color: c.textSecondary }]}>{noWidow('Lo que más gusta')}</Text>
                 {topDishes.map((dish) => (
                   <View key={dish.dishName} style={s.topDish} accessible accessibilityLabel={`${dish.displayName}, ${dish.likes} me gusta`}>
                     <Text style={[s.topDishName, { color: c.text }]}>{noWidow(dish.displayName)}</Text>
-                    <Ionicons name="heart" size={13} color={c.accent} />
+                    <Ionicons name="heart" size={14} color={c.accent} />
                     <Text style={[s.topDishCount, { color: c.textSecondary }]}>{dish.likes}</Text>
                   </View>
                 ))}
               </View>
             )}
             {!!peak && (
-              <View style={[s.topDishes, { borderTopColor: c.border }]}>
+              <View style={s.topDishes}>
                 <Text style={[s.groupLabel, { color: c.textSecondary }]}>{noWidow('Cuándo hay más interés')}</Text>
                 <Text style={[s.topDishName, { color: c.text }]}>{noWidow(`Los ${peak.day} de ${peak.hour} a ${peak.hour + 1} h`)}</Text>
               </View>
             )}
-          </View>
+          </Group>
         )}
         {/* «Hoy» (v4 §3): cuántos vieron tu menú y qué les gustó. Crear avisos
             vive en «Crear» (el «＋» de abajo): aquí solo está lo que pasó. */}
-        <View style={[s.list, { borderColor: c.border, marginBottom: 24 }]}>
-          <TouchableOpacity style={s.proRow} activeOpacity={0.7} onPress={() => router.push('/hoy')} accessibilityRole="button">
-            <Ionicons name="stats-chart-outline" size={21} color={c.text} />
-            <View style={s.rowBody}>
-              <Text style={[s.proTitle, { color: c.text }]}>Hoy</Text>
-              <Text style={[s.proSub, { color: c.textSecondary }]}>{noWidow('Cuántas personas vieron tu menú y qué les gustó')}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={16} color={c.textMute} />
-          </TouchableOpacity>
-        </View>
+        <Group style={s.today}>
+          <Row lead={<IconTile icon="stats-chart-outline" />} title="Hoy" sub="Cuántas personas vieron tu menú y qué les gustó" chevron onPress={() => router.push('/hoy')} />
+        </Group>
         {groups.length ? (
-          groups.map((group, groupIndex) => (
-            <View key={group.key} style={{ marginTop: groupIndex === 0 ? 0 : 24 }}>
-              {showGroupLabels && <Text style={[s.groupLabel, { color: c.textSecondary }]}>{noWidow(group.label)}</Text>}
-              <View style={[s.list, { borderColor: c.border, marginTop: showGroupLabels ? 10 : 0 }]}>
-                {group.items.map((item, index) => renderItem(item, index))}
-              </View>
+          groups.map((group) => (
+            <View key={group.key}>
+              {showGroupLabels ? <GroupLabel>{group.label}</GroupLabel> : <View style={s.today} />}
+              <Group>{group.items.map(renderItem)}</Group>
             </View>
           ))
         ) : (
-          <View style={[s.empty, { borderColor: c.border }]}>
-            <Ionicons name="heart-outline" size={28} color={c.textMute} />
-            <Text style={[s.emptyTitle, { color: c.text }]}>{noWidow('Aún no hay nada que mostrar')}</Text>
-            <Text style={[s.emptyBody, { color: c.textSecondary }]}>
-              {noWidow('Cuando alguien deje una reseña en tu perfil, aparecerá aquí.')}
-            </Text>
-          </View>
+          <EmptyState icon="heart-outline" title="Aún no hay nada que mostrar" body="Cuando alguien deje una reseña en tu perfil, aparecerá aquí." minHeight={280} />
         )}
       </ScrollView>
       <BottomTabBar variant="fondero" />
@@ -362,43 +334,33 @@ export default function ResenasScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  groupLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' },
 
-  list: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  insights: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, padding: 16, marginBottom: 24 },
+  today: { marginTop: 16 },
+  groupLabel: { ...Type.label },
   insightRow: { flexDirection: 'row', gap: 16 },
   insight: { flex: 1, minWidth: 0 },
   insightValue: { ...Type.section, fontVariant: ['tabular-nums'] },
   insightLabel: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400' },
-  insightWeek: { marginTop: 4, fontSize: 12, fontWeight: '700' },
-  topDishes: { marginTop: 16, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth, gap: 8 },
-  topDish: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  topDishName: { flex: 1, minWidth: 0, fontSize: 14, fontWeight: '700' },
-  topDishCount: { fontSize: 13, fontWeight: '500', fontVariant: ['tabular-nums'] },
-  proRow: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12 },
-  proTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
+  insightWeek: { marginTop: 4, fontSize: 12, lineHeight: 16, fontWeight: '700' },
+  topDishes: { marginTop: 24, gap: 8 },
+  topDish: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  topDishName: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '700' },
+  topDishCount: { fontSize: 13, lineHeight: 18, fontWeight: '500', fontVariant: ['tabular-nums'] },
   proSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400' },
-  // Fila estilo actividad de Instagram: avatar circular al frente, texto a
-  // la derecha — nombre en bold seguido de la acción, hora a la derecha.
-  row: { flexDirection: 'row', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
-  rowBody: { flex: 1, minWidth: 0 },
   rowHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  rowText: { flex: 1, fontSize: 14, lineHeight: 20, fontWeight: '400' },
+  rowText: { flex: 1, fontSize: 15, lineHeight: 20, fontWeight: '400' },
   rowAuthor: { fontWeight: '700' },
-  rowTime: { fontSize: 12, fontWeight: '400' },
+  rowTime: { fontSize: 12, lineHeight: 16, fontWeight: '400' },
   starsRow: { flexDirection: 'row', gap: 4, marginTop: 6 },
   tagsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 8 },
-  tag: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 100 },
-  tagText: { fontSize: 11, fontWeight: '500' },
-  reviewNote: { marginTop: 8, fontSize: 14, lineHeight: 20, fontWeight: '400' },
-  replyButton: { minHeight: 44, marginTop: 7, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  replyAction: { fontSize: 13, fontWeight: '700' },
+  tag: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: Radius.tag, borderCurve: 'continuous' },
+  tagText: { fontSize: 11, lineHeight: 14, fontWeight: '500' },
+  reviewNote: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400' },
+  replyButton: { minHeight: 44, marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  replyAction: { fontSize: 13, lineHeight: 18, fontWeight: '700' },
   replyBox: { marginTop: 12, paddingLeft: 12, borderLeftWidth: 2 },
-  replyLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, lineHeight: 14 },
-  replyComposer: { marginTop: 12, padding: 12, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth },
-  replyInput: { minHeight: 70, fontSize: 14, lineHeight: 19, textAlignVertical: 'top' },
+  replyLabel: { ...Type.label },
+  replyComposer: { marginTop: 12, paddingHorizontal: 12, paddingTop: 12, borderRadius: Radius.control, borderCurve: 'continuous' },
+  replyInput: { minHeight: 70, fontSize: 15, lineHeight: 20, textAlignVertical: 'top' },
 
-  empty: { marginTop: 34, padding: 24, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, alignItems: 'center' },
-  emptyTitle: { marginTop: 14, ...Type.section, textAlign: 'center' },
-  emptyBody: { maxWidth: 270, marginTop: 7, textAlign: 'center', fontSize: 14, lineHeight: 20 },
 });

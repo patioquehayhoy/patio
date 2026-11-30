@@ -1,11 +1,13 @@
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/button';
+import { Chip } from '@/components/choice';
 import { GlassIconButton } from '@/components/glass-button';
 import type { DishPhoto } from '@/lib/dish-photos-order';
-import { useTheme, Type, type Theme } from '@/lib/theme';
+import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Corregir platillo (2026-11-15): subiste la de lengua y dijiste suadero. Es
@@ -54,20 +56,11 @@ export function DishPhotoFix({ photo, dish, dishOptions, onClose, onSave }: {
           {!!photo && <Image source={{ uri: photo.url }} style={s.thumb} contentFit="cover" accessibilityIgnoresInvertColors />}
           <Text style={s.label} allowFontScaling={true}>{noWidow('¿De qué platillo es?')}</Text>
           <View style={s.chips}>
-            {dishOptions.map((name) => {
-              const on = picked === name;
-              return (
-                <TouchableOpacity key={name} style={[s.chip, on ? s.chipOn : s.chipOff]} onPress={() => setPicked(name)} activeOpacity={0.85} accessibilityRole="button" accessibilityState={{ selected: on }}>
-                  <Text style={[s.chipText, on && s.chipTextOn]} allowFontScaling={true}>{name}</Text>
-                </TouchableOpacity>
-              );
-            })}
+            {dishOptions.map((name) => <Chip key={name} label={name} selected={picked === name} onPress={() => setPicked(name)} />)}
           </View>
         </ScrollView>
         <View style={[s.ctaWrap, { paddingBottom: insets.bottom + 20 }]}>
-          <TouchableOpacity style={[s.cta, (busy || !picked) && s.ctaDisabled]} onPress={save} disabled={busy || !picked} activeOpacity={0.85} accessibilityRole="button" accessibilityState={{ busy, disabled: busy || !picked }}>
-            <Text style={s.ctaText} allowFontScaling={true}>{busy ? 'Guardando…' : 'Guardar'}</Text>
-          </TouchableOpacity>
+          <Button label="Guardar" busy={busy} disabled={!picked} onPress={save} />
         </View>
       </KeyboardAvoidingView>
     </Modal>
@@ -77,21 +70,13 @@ export function DishPhotoFix({ photo, dish, dishOptions, onClose, onSave }: {
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 16, paddingTop: 16, paddingBottom: 8 },
+    nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Layout.navSide, paddingTop: 16, paddingBottom: 8 },
     navSpacer: { width: 40, height: 40 },
-    content: { paddingHorizontal: 20, paddingTop: 8 },
+    content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
     title: { ...Type.section, color: t.text },
-    thumb: { width: 96, height: 96, borderRadius: 14, borderCurve: 'continuous', marginTop: 16, backgroundColor: t.border },
-    label: { marginTop: 24, marginBottom: 6, fontSize: 13, fontWeight: '400', color: t.textSecondary },
+    thumb: { width: 96, height: 96, borderRadius: Radius.row, borderCurve: 'continuous', marginTop: 16, backgroundColor: t.border },
+    label: { marginTop: 24, marginBottom: 6, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    chip: { minHeight: 44, maxWidth: '100%', justifyContent: 'center', paddingHorizontal: 13, paddingVertical: 9, borderRadius: 100, borderWidth: StyleSheet.hairlineWidth },
-    chipOff: { backgroundColor: t.surface, borderColor: t.border },
-    chipOn: { backgroundColor: t.text, borderColor: t.text },
-    chipText: { fontSize: 13, fontWeight: '500', color: t.text },
-    chipTextOn: { color: t.bg },
-    ctaWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 20, paddingTop: 12, backgroundColor: t.bg },
-    cta: { minHeight: 54, borderRadius: 27, borderCurve: 'continuous', backgroundColor: t.accent, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 20 },
-    ctaDisabled: { opacity: 0.4 },
-    ctaText: { fontSize: 16, fontWeight: '700', color: '#fff' },
+    ctaWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: Layout.screen, paddingTop: 12, backgroundColor: t.bg },
   });
 }

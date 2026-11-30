@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { AvatarCircle } from '@/components/avatar-circle';
+import { tileSize } from '@/lib/menu-tile';
 
 const MAX_VISIBLE = 3;
 
@@ -9,13 +10,13 @@ const MAX_VISIBLE = 3;
 // Alejandro: la primera versión apilaba los círculos en una fila horizontal
 // (3 círculos overlapeados = un rectángulo ancho), lo que rompía el
 // "cuadrado" que ocupa un avatar normal en cualquier otra fila de la lista
-// (AvatarCircle, 40×40) y hacía que el corazón se desplazara según la
+// (AvatarCircle) y hacía que el corazón se desplazara según la
 // cantidad. Ahora el contenedor es SIEMPRE un cuadrado de `size`×`size` —
 // igual de ancho que un avatar solo, aunque haya 1, 2 o 3 — y los círculos
 // se acomodan en clúster (esquinas), como el ícono de un grupo, no en tira.
 // El corazón vive fijo en la esquina inferior derecha del cuadrado, nunca
 // de un círculo individual, así que nunca se mueve.
-export function LikeAvatarStack({ authors, backgroundColor, textColor, ringColor, accent, size = 40 }: {
+export function LikeAvatarStack({ authors, backgroundColor, textColor, ringColor, accent, size: fixedSize }: {
   authors: { name: string; avatarUrl?: string }[];
   backgroundColor: string;
   textColor: string;
@@ -23,6 +24,8 @@ export function LikeAvatarStack({ authors, backgroundColor, textColor, ringColor
   accent: string;
   size?: number;
 }) {
+  const { fontScale } = useWindowDimensions();
+  const size = fixedSize ?? tileSize(fontScale);
   if (authors.length === 0) return null;
 
   const hasOverflow = authors.length > MAX_VISIBLE;
@@ -63,7 +66,7 @@ export function LikeAvatarStack({ authors, backgroundColor, textColor, ringColor
         return (
           <View style={[s.ring, { left: slot.left - 2, top: slot.top - 2, width: ringSize, height: ringSize, borderRadius: ringSize / 2, backgroundColor: ringColor, zIndex: avatarCount }]}>
             <View style={[s.overflowFill, { width: slot.circle, height: slot.circle, borderRadius: slot.circle / 2, backgroundColor }]}>
-              <Text style={[s.overflowText, { color: textColor, fontSize: slot.circle * 0.34 }]}>{`+${overflowCount}`}</Text>
+              <Text style={[s.overflowText, { color: textColor, fontSize: Math.max(11, slot.circle * 0.34) }]} allowFontScaling={false}>{`+${overflowCount}`}</Text>
             </View>
           </View>
         );

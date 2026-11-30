@@ -5,6 +5,7 @@ import type { Region } from 'react-native-maps';
 
 import { noWidow } from '@/lib/typography';
 import { fetchAiSearchIntent } from '@/lib/aiSearch';
+import { syncSavedPatioNotificationSubscriptions } from '@/lib/community-notifications';
 import { getFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
 import { offerLunchReminderOnce } from '@/lib/first-save-offer';
 import { estaAbiertoAhora } from '@/lib/horario';
@@ -325,6 +326,8 @@ export function useFoodieExploreController() {
       const next = await toggleFavoritePatio(selectedId);
       setSavedIds(next);
       if (next.includes(selectedId)) void offerLunchReminderOnce();
+      // Seguir hace lo mismo aquí que en la ficha: también en el servidor (28 nov).
+      syncSavedPatioNotificationSubscriptions(next).catch(() => {});
     } catch {
       Alert.alert(noWidow('No se pudo guardar el lugar'), noWidow('Inténtalo otra vez.'));
     }

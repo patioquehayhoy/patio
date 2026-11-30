@@ -4,6 +4,7 @@ import { useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Image, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
+import { Contour } from '@/components/group';
 import { PlacePhotoPermissionError, pickPlacePhoto, removePlacePhoto, uploadPlacePhoto, type PlacePhotoSource } from '@/lib/place-photo';
 import { Radius } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -77,18 +78,18 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
     <>
       <TouchableOpacity
         ref={frame}
-        activeOpacity={0.85}
+        activeOpacity={0.7}
         disabled={busy}
         onPress={() => setMenu(true)}
         accessibilityRole="button"
         accessibilityLabel={photoUrl ? 'Cambiar la foto de tu lugar' : 'Tomar foto o elegir de Fotos'}
         accessibilityState={{ busy }}
-        style={[s.frame, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        style={[s.frame, { backgroundColor: colors.surface }]}>
         {photoUrl ? (
           <Image source={{ uri: photoUrl }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
         ) : (
           <View style={s.empty}>
-            <Ionicons name="camera-outline" size={26} color={colors.textSecondary} />
+            <Ionicons name="camera-outline" size={32} color={colors.textSecondary} />
             <Text style={[s.emptyText, { color: colors.text }]} allowFontScaling={true}>{noWidow('Tomar foto o elegir de Fotos')}</Text>
           </View>
         )}
@@ -97,6 +98,7 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
             <ActivityIndicator color="#FFFFFF" />
           </View>
         )}
+        <Contour />
       </TouchableOpacity>
       <ActionSheet visible={menu} anchorRef={frame} title="Foto de tu lugar" options={options} onDismiss={() => setMenu(false)} />
     </>
@@ -104,8 +106,8 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
 }
 
 const s = StyleSheet.create({
-  frame: { width: '100%', aspectRatio: 16 / 9, borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 24 },
+  frame: { width: '100%', aspectRatio: 16 / 9, borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden' },
+  empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 16 },
   emptyText: { fontSize: 15, lineHeight: 20, fontWeight: '600', textAlign: 'center' },
   busy: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.32)' },
 });

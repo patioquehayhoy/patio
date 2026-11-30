@@ -1,8 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 
+import { Group, Row, Tile } from '@/components/group';
 import { PaymentIcon, type PaymentMethod } from '@/components/payment-icon';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-
 import type { ScheduleEditorColors } from '@/components/business-schedule-editor';
 
 export type BusinessPayments = {
@@ -26,33 +25,23 @@ const OPTIONS: { key: keyof BusinessPayments; label: PaymentMethod }[] = [
 
 export function BusinessPaymentSelector({ colors, value, onChange }: Props) {
   return (
-    <View style={s.list}>
+    <Group>
       {OPTIONS.map((option) => {
         const active = value[option.key];
         return (
-          <TouchableOpacity
+          <Row
             key={option.key}
+            lead={<Tile><PaymentIcon method={option.label} size={22} color={active ? colors.accent : colors.textSecondary} /></Tile>}
+            title={option.label}
+            selected={active}
+            right={<Ionicons name={active ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={active ? colors.accent : colors.textMute} />}
+            onPress={() => onChange({ ...value, [option.key]: !active })}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: active }}
             accessibilityLabel={`${option.label}: ${active ? 'aceptado' : 'no aceptado'}`}
-            onPress={() => onChange({ ...value, [option.key]: !active })}
-            activeOpacity={0.7}
-            style={[s.row, { backgroundColor: colors.surface, borderColor: active ? colors.accent : colors.border }]}>
-            <View style={[s.icon, { backgroundColor: colors.bg }]}>
-              <PaymentIcon method={option.label} size={20} color={active ? colors.accent : colors.textSecondary} />
-            </View>
-            <Text style={[s.label, { color: colors.text }]} maxFontSizeMultiplier={1.4}>{option.label}</Text>
-            <Ionicons name={active ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={active ? colors.accent : colors.textMute} />
-          </TouchableOpacity>
+          />
         );
       })}
-    </View>
+    </Group>
   );
 }
-
-const s = StyleSheet.create({
-  list: { gap: 8 },
-  row: { minHeight: 62, borderRadius: 14, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  icon: { width: 38, height: 38, borderRadius: 12, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
-  label: { flex: 1, fontSize: 16, lineHeight: 20, fontWeight: '700' },
-});

@@ -1,16 +1,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { usePullRefresh } from '@/lib/use-pull-refresh';
+import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
+import { NavBar } from '@/components/nav-bar';
 import { getBusinessToday, viewsComparison, type BusinessToday } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
-import { useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
 import { fonderoPalette } from '@/lib/fondero-palette';
 import { localMenuDate } from '@/lib/menu-date';
 import { getFonditaId } from '@/lib/menu-store';
-import { Fonts, Radius, Type, useTheme } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 const INITIALS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
@@ -24,16 +26,14 @@ export default function HoyScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
-  const { streak } = useMenuHistoryController();
   const [today, setToday] = useState<BusinessToday | null>(null);
 
-  useFocusEffect(useCallback(() => {
+  const load = useCallback(async () => {
     const id = getFonditaId() || (__DEV__ ? DEMO_BUSINESS_ID : null);
-    if (!id) return;
-    let alive = true;
-    getBusinessToday(id).then((value) => { if (alive) setToday(value); }).catch(() => {});
-    return () => { alive = false; };
-  }, []));
+    if (id) setToday(await getBusinessToday(id));
+  }, []);
+  useFocusEffect(useCallback(() => { load().catch(() => {}); }, [load]));
+  const pull = usePullRefresh(load);
 
   const day = localMenuDate();
   const weekday = dateOf(day).getDay();
@@ -43,7 +43,6 @@ export default function HoyScreen() {
   const top = Math.max(1, ...week.map((entry) => entry.views));
   const dateLabel = dateOf(day).toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
   const rows: { icon: keyof typeof Ionicons.glyphMap; label: string; value: string; onPress?: () => void }[] = [
-    { icon: 'flame', label: 'Racha', value: `${streak} ${streak === 1 ? 'día' : 'días'}`, onPress: () => router.push('/racha') },
     { icon: 'person-add-outline', label: 'Seguidores nuevos', value: (today?.followersToday ?? 0).toLocaleString('es-MX') },
     { icon: 'heart-outline', label: 'Me gusta en platillos', value: (today?.dishLikesToday ?? 0).toLocaleString('es-MX') },
     { icon: 'star-outline', label: 'Reseñas nuevas', value: (today?.reviewsToday ?? 0).toLocaleString('es-MX'), onPress: () => router.push('/resenas') },
@@ -52,17 +51,13 @@ export default function HoyScreen() {
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.back} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={21} color={c.text} />
-        </TouchableOpacity>
-      </View>
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 32 }]} showsVerticalScrollIndicator={false}>
+      <NavBar onBack={() => router.back()} />
+      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
         <Text style={[s.title, { color: c.text }]} accessibilityRole="header">Hoy</Text>
         {__DEV__ && !getFonditaId() && <Text style={[s.demoLabel, { color: c.textSecondary }]}>{noWidow('Datos de ejemplo · puedes recorrer tu negocio sin registrarte')}</Text>}
 
-        <View
-          style={[s.card, { backgroundColor: c.surface, borderColor: c.border }]}
+        <Group
+          padded
           accessible
           accessibilityLabel={[`Vistas de tu menú hoy: ${views} ${views === 1 ? 'persona' : 'personas'}`, comparison].filter(Boolean).join('. ')}>
           <View style={s.cardHead}>
@@ -95,39 +90,26 @@ export default function HoyScreen() {
             </View>
           )}
           {!today && <Text style={[s.empty, { color: c.textSecondary }]}>{noWidow('Cuando la gente vea tu menú, aquí verás cuántas personas fueron.')}</Text>}
-        </View>
+        </Group>
 
-        <Text style={[s.groupLabel, { color: c.textSecondary }]}>HOY TAMBIÉN</Text>
-        <View style={[s.list, { backgroundColor: c.surface, borderColor: c.border }]}>
-          {rows.map((row, index) => {
-            const content = (
-              <>
-                <Ionicons name={row.icon} size={18} color={row.icon === 'flame' ? c.accent : c.textSecondary} />
-                <Text style={[s.rowLabel, { color: c.text }]}>{noWidow(row.label)}</Text>
-                <Text style={[s.rowValue, { color: c.text }]}>{row.value}</Text>
-                {row.onPress && <Ionicons name="chevron-forward" size={15} color={c.textMute} />}
-              </>
-            );
-            const style = [s.row, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border }];
-            return row.onPress
-              ? <TouchableOpacity key={row.label} style={style} onPress={row.onPress} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={`${row.label}, ${row.value}`}>{content}</TouchableOpacity>
-              : <View key={row.label} style={style} accessible accessibilityLabel={`${row.label}, ${row.value}`}>{content}</View>;
-          })}
-        </View>
+        <GroupLabel>Hoy también</GroupLabel>
+        <Group>
+          {rows.map((row) => (
+            <Row key={row.label} lead={<IconTile icon={row.icon} />} title={row.label} chevron={!!row.onPress} onPress={row.onPress} accessibilityLabel={`${row.label}, ${row.value}`}
+              right={<Text style={[s.rowValue, { color: c.text }]}>{row.value}</Text>} />
+          ))}
+        </Group>
 
         {!!today?.topDishes.length && (
           <>
-            <Text style={[s.groupLabel, { color: c.textSecondary }]}>LO QUE MÁS GUSTÓ</Text>
-            <View style={[s.list, { backgroundColor: c.surface, borderColor: c.border }]}>
+            <GroupLabel>Lo que más gustó</GroupLabel>
+            <Group>
               {today.topDishes.map((dish, index) => (
-                <View key={dish.name} style={[s.dishRow, index > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border }]} accessible accessibilityLabel={`${index + 1}. ${dish.name}, ${dish.likes} me gusta`}>
-                  <Text style={[s.rank, { color: c.textMute }]}>{index + 1}</Text>
-                  <Text style={[s.dishName, { color: c.text }]}>{noWidow(dish.name)}</Text>
-                  <Ionicons name="heart" size={13} color={c.accent} style={s.dishHeart} />
-                  <Text style={[s.dishLikes, { color: c.textSecondary }]}>{dish.likes.toLocaleString('es-MX')}</Text>
-                </View>
+                <Row key={dish.name} title={dish.name} strong accessibilityLabel={`${index + 1}. ${dish.name}, ${dish.likes} me gusta`}
+                  lead={<Tile><Text style={[s.rankText, { color: c.textSecondary }]} maxFontSizeMultiplier={1.3}>{index + 1}</Text></Tile>}
+                  right={<View style={s.likes}><Ionicons name="heart" size={14} color={c.accent} /><Text style={[s.rowValue, { color: c.textSecondary }]}>{dish.likes.toLocaleString('es-MX')}</Text></View>} />
               ))}
-            </View>
+            </Group>
           </>
         )}
       </ScrollView>
@@ -137,35 +119,25 @@ export default function HoyScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center' },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  content: { paddingHorizontal: 20, paddingTop: 4 },
+  content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
   title: { ...Type.screen, marginBottom: 16 },
   demoLabel: { fontSize: 13, lineHeight: 18, marginBottom: 16 },
-  card: { padding: 16, borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth },
   cardHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },
   cardLabel: { flexShrink: 1, fontSize: 13, lineHeight: 18, fontWeight: '600' },
   cardDate: { fontSize: 13, lineHeight: 18 },
   bigRow: { marginTop: 6, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
-  big: { fontFamily: Fonts.brand, fontSize: 40, lineHeight: 46, letterSpacing: -0.4, fontVariant: ['tabular-nums'] },
+  big: { ...Type.number, fontVariant: ['tabular-nums'] },
   bigUnit: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
   compareRow: { marginTop: 2, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },
   compare: { flexShrink: 1, fontSize: 15, lineHeight: 20, fontWeight: '600' },
   usual: { fontSize: 13, lineHeight: 18, fontVariant: ['tabular-nums'] },
   bars: { marginTop: 16, height: 92, flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
-  barColumn: { flex: 1, height: '100%', alignItems: 'center', gap: 6 },
+  barColumn: { flex: 1, height: '100%', alignItems: 'center', gap: 8 },
   barTrack: { flex: 1, width: '100%', justifyContent: 'flex-end' },
   bar: { width: '100%', borderRadius: 4, borderCurve: 'continuous' },
   barDay: { fontSize: 11, lineHeight: 14, fontWeight: '600' },
   empty: { marginTop: 8, fontSize: 13, lineHeight: 18 },
-  groupLabel: { ...Type.label, marginTop: 28, marginBottom: 8, marginLeft: 4 },
-  list: { borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
-  row: { minHeight: 52, paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rowLabel: { flex: 1, minWidth: 0, fontSize: 16, lineHeight: 21, fontWeight: '400' },
-  rowValue: { fontSize: 16, lineHeight: 21, fontWeight: '600', fontVariant: ['tabular-nums'], textAlign: 'right' },
-  dishRow: { paddingHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  rank: { width: 18, fontSize: 15, lineHeight: 20, fontWeight: '600', fontVariant: ['tabular-nums'] },
-  dishName: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400' },
-  dishHeart: { marginTop: 4 },
-  dishLikes: { minWidth: 22, fontSize: 15, lineHeight: 20, fontWeight: '600', fontVariant: ['tabular-nums'], textAlign: 'right' },
+  rowValue: { ...Type.row, fontVariant: ['tabular-nums'], textAlign: 'right' },
+  rankText: { ...Type.headline, fontVariant: ['tabular-nums'] },
+  likes: { flexDirection: 'row', alignItems: 'center', gap: 4 },
 });

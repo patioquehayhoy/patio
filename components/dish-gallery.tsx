@@ -8,7 +8,7 @@ import { Animated, FlatList, Pressable, StyleSheet, Text, TouchableOpacity, View
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { photoDate, type DishPhoto } from '@/lib/dish-photos-order';
 import { photoPlaceholder } from '@/lib/photo-hash';
-import { useTheme, type Theme } from '@/lib/theme';
+import { Radius, useTheme, type Theme } from '@/lib/theme';
 
 export type DishGalleryLike = { count: number; mine: boolean };
 export type DishGalleryAuthor = { name: string; onPress?: () => void };
@@ -133,7 +133,7 @@ export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor
       <View style={s.metaRow}>
         <Text style={s.meta} allowFontScaling={true}>{age ?? ''}</Text>
         {!!state && (
-          <TouchableOpacity
+          <TouchableOpacity activeOpacity={0.7}
             style={s.like}
             hitSlop={10}
             onPress={() => {
@@ -148,7 +148,7 @@ export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor
               <Text style={[s.heartCount, state.mine && { color: theme.accent }]} allowFontScaling={true}>{state.count.toLocaleString('es-MX')}</Text>
             )}
             <View style={s.heartBox}>
-              <Ionicons name={state.mine ? 'heart' : 'heart-outline'} size={17} color={state.mine ? theme.accent : theme.textMute} />
+              <Ionicons name={state.mine ? 'heart' : 'heart-outline'} size={16} color={state.mine ? theme.accent : theme.textMute} />
             </View>
           </TouchableOpacity>
         )}
@@ -197,7 +197,6 @@ export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor
                     ref={(ref) => { pageRefs.current.set(item.url, ref); }}
                     onPress={() => tap(item)}
                     onLongPress={options.length ? () => openMenu(item) : undefined}
-                    delayLongPress={320}
                     accessibilityRole="image"
                     accessibilityLabel={`Foto de ${dishName}, de ${author.name}${many ? `. ${i + 1} de ${photos.length}` : ''}`}
                     accessibilityActions={[
@@ -272,25 +271,25 @@ export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor
 
 function makeStyles(t: Theme) {
   return StyleSheet.create({
-    root: { marginTop: 10 },
-    photo: { borderRadius: 14, borderCurve: 'continuous', backgroundColor: t.border },
+    root: { marginTop: 8 },
+    photo: { borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.border },
     // Velo abajo de la foto: el nombre y «3/12» se leen sobre cualquier foto.
     fade: {
       position: 'absolute', left: 0, right: 0, bottom: 0,
-      paddingTop: 28, paddingBottom: 10, paddingHorizontal: 12, gap: 4,
-      borderBottomLeftRadius: 14, borderBottomRightRadius: 14,
+      paddingTop: 32, paddingBottom: 12, paddingHorizontal: 12, gap: 4,
+      borderBottomLeftRadius: Radius.row, borderBottomRightRadius: Radius.row, borderCurve: 'continuous',
     },
     overlayFoot: { flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
-    author: { flex: 1, color: '#FFFFFF', fontSize: 13, lineHeight: 17, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
-    counter: { color: '#FFFFFF', fontSize: 13, lineHeight: 17, fontWeight: '500', fontVariant: ['tabular-nums'], textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
+    author: { flex: 1, color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
+    counter: { color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '500', fontVariant: ['tabular-nums'], textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
     burst: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
     // Renglón fijo bajo la foto, igual en todas: hace cuánto y el corazón.
     metaRow: { marginTop: 8, minHeight: 21, flexDirection: 'row', alignItems: 'center', gap: 12 },
     meta: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     // El corazón va en la misma columna que el de cada platillo del menú (caja
     // de 21 pegada al borde derecho, ícono de 17); el número, a su izquierda.
-    like: { minHeight: 21, flexDirection: 'row', alignItems: 'center', gap: 3 },
+    like: { minHeight: 21, flexDirection: 'row', alignItems: 'center', gap: 4 },
     heartBox: { width: 21, height: 21, alignItems: 'center', justifyContent: 'center' },
-    heartCount: { fontSize: 12, fontWeight: '500', color: t.textSecondary, fontVariant: ['tabular-nums'] },
+    heartCount: { fontSize: 12, lineHeight: 16, fontWeight: '500', color: t.textSecondary, fontVariant: ['tabular-nums'] },
   });
 }

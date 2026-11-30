@@ -8,8 +8,10 @@ import { useEffect, useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/button';
+import { NavBar } from '@/components/nav-bar';
 import { supabase } from '@/lib/supabase';
-import { useTheme, Type } from '@/lib/theme';
+import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { safeReturnTo } from '@/lib/auth-links';
 import { writeErrorMessage } from '@/lib/content-safety';
@@ -107,9 +109,9 @@ export default function CommunityProfileScreen() {
   return (
     <KeyboardAvoidingView style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <TouchableOpacity style={s.back} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver"><Ionicons name="chevron-back" size={21} color={theme.text} /></TouchableOpacity>
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 24 }]}>
-        <TouchableOpacity
+      <NavBar onBack={() => router.back()} />
+      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+        <TouchableOpacity activeOpacity={0.7}
           style={[s.avatar, { backgroundColor: theme.surface, borderColor: theme.border }]}
           accessibilityRole="button"
           accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'}
@@ -121,24 +123,22 @@ export default function CommunityProfileScreen() {
               Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow('Revisa los permisos de Patio en Ajustes e inténtalo de nuevo.'));
             }
           }}>
-          {avatarUri ? <Image source={{ uri: avatarUri }} style={s.avatarImage} /> : <Ionicons name="camera-outline" size={27} color={theme.textMute} />}
+          {avatarUri ? <Image source={{ uri: avatarUri }} style={s.avatarImage} /> : <Ionicons name="camera-outline" size={22} color={theme.textMute} />}
         </TouchableOpacity>
         <Text style={[s.title, { color: theme.text }]}>{noWidow('Tu perfil de Foodie.')}</Text>
         <Text style={[s.body, { color: theme.textSecondary }]}>{noWidow('Ayuda a que reseñas y recomendaciones tengan una persona real detrás. Tu correo nunca se muestra.')}</Text>
         <Text style={[s.label, { color: theme.textSecondary }]}>Nombre</Text>
-        <TextInput value={firstName} onChangeText={setFirstName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Nombre" autoComplete="given-name" autoCapitalize="words" placeholder="Tu nombre" placeholderTextColor={theme.textMute} style={[s.input, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.border }]} />
+        <TextInput value={firstName} onChangeText={setFirstName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Nombre" autoComplete="given-name" autoCapitalize="words" placeholder="Tu nombre" placeholderTextColor={theme.textMute} style={[s.input, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />
         <Text style={[s.label, { color: theme.textSecondary }]}>Primer apellido</Text>
-        <TextInput value={lastName} onChangeText={setLastName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Primer apellido" autoComplete="family-name" autoCapitalize="words" placeholder="Tu apellido" placeholderTextColor={theme.textMute} style={[s.input, s.lastInput, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.border }]} />
+        <TextInput value={lastName} onChangeText={setLastName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Primer apellido" autoComplete="family-name" autoCapitalize="words" placeholder="Tu apellido" placeholderTextColor={theme.textMute} style={[s.input, s.lastInput, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />
         {hasName && <Text style={[s.note, { color: theme.textSecondary }]}>{noWidow(nameLockedUntil
           ? `Podrás cambiar tu nombre a partir del ${nameLockedUntil.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.`
           : 'Puedes cambiar tu nombre dos veces cada 14 días.')}</Text>}
         <Text style={[s.label, { color: theme.textSecondary }]}>Usuario · opcional</Text>
-        <TextInput value={handle} onChangeText={setHandle} maxLength={24} accessibilityLabel="Usuario, opcional" autoCorrect={false} autoCapitalize="none" placeholder="sin espacios ni arroba" placeholderTextColor={theme.textMute} style={[s.input, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.border }]} />
+        <TextInput value={handle} onChangeText={setHandle} maxLength={24} accessibilityLabel="Usuario, opcional" autoCorrect={false} autoCapitalize="none" placeholder="sin espacios ni arroba" placeholderTextColor={theme.textMute} style={[s.input, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />
         <Text style={[s.label, { color: theme.textSecondary }]}>Sobre ti · opcional</Text>
-        <TextInput value={bio} onChangeText={setBio} multiline maxLength={160} accessibilityLabel="Sobre ti, opcional" placeholder="Algo sobre ti" placeholderTextColor={theme.textMute} style={[s.input, s.bio, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.border }]} />
-        <TouchableOpacity style={[s.button, { backgroundColor: theme.accent, opacity: busy ? 0.55 : 1 }]} disabled={busy} onPress={save} accessibilityRole="button" accessibilityState={{ disabled: busy, busy }} accessibilityLabel={busy ? 'Guardando perfil' : 'Continuar'}>
-          <Text style={[s.buttonText, { color: '#FFFFFF' }]}>{noWidow(busy ? 'Guardando…' : 'Continuar')}</Text>
-        </TouchableOpacity>
+        <TextInput value={bio} onChangeText={setBio} multiline maxLength={160} accessibilityLabel="Sobre ti, opcional" placeholder="Algo sobre ti" placeholderTextColor={theme.textMute} style={[s.input, s.bio, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />
+        <Button label="Continuar" busy={busy} onPress={save} accessibilityLabel={busy ? 'Guardando perfil' : 'Continuar'} style={s.button} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -146,17 +146,15 @@ export default function CommunityProfileScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  back: { width: 44, height: 44, marginLeft: 14, marginVertical: 4, alignItems: 'center', justifyContent: 'center' },
-  content: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 24, paddingTop: 16 },
+  content: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: Layout.screen, paddingTop: 16 },
   avatar: { width: 68, height: 68, borderRadius: 34, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
   avatarImage: { width: 68, height: 68, borderRadius: 34 },
   title: { ...Type.screen, maxWidth: 340 },
-  body: { maxWidth: 350, marginTop: 12, marginBottom: 26, fontSize: 14, lineHeight: 21 },
+  body: { ...Type.body, marginTop: 8, marginBottom: 24 },
   label: { fontSize: 13, lineHeight: 18, fontWeight: '700', marginBottom: 6 },
-  input: { minHeight: 54, borderRadius: 15, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 16, paddingVertical: 14, marginBottom: 16, fontSize: 16 },
+  input: { minHeight: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', borderWidth: 1, paddingHorizontal: 16, paddingVertical: 12, marginBottom: 16, fontSize: 16 },
   bio: { minHeight: 96, textAlignVertical: 'top' },
   lastInput: { marginBottom: 6 },
   note: { fontSize: 13, lineHeight: 18, marginBottom: 16 },
-  button: { minHeight: 54, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 27, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', marginTop: 6 },
-  buttonText: { fontSize: 16, fontWeight: '700' },
+  button: { marginTop: 8 },
 });

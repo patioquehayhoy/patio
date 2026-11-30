@@ -2,9 +2,10 @@ import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { router, Stack } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BoxButton, Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { GlassIconButton } from '@/components/glass-button';
 import { getProStatus } from '@/lib/business-pro';
 import { MAX_PAGES } from '@/lib/controllers/useFotoMenuController';
@@ -12,7 +13,7 @@ import { latestMenuSeed, loadMenuHistory } from '@/lib/controllers/useMenuHistor
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { getFonditaId } from '@/lib/menu-store';
 import { PLANS } from '@/lib/plans';
-import { Type, useTheme } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // «Crear» del negocio (2026-11-24). Parco: la hoja que subía desde abajo
@@ -69,67 +70,46 @@ export default function CrearScreen() {
       <View style={s.nav}>
         <GlassIconButton icon="close" accessibilityLabel="Cerrar" onPress={close} />
       </View>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: insets.bottom + 32 }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Text style={s.title} accessibilityRole="header">Crear</Text>
 
-        <Text style={s.label}>Menú de hoy</Text>
-        <TouchableOpacity style={s.hero} activeOpacity={0.8} onPress={() => router.replace({ pathname: '/foto-menu', params: { source: 'camera' } })}
-          accessibilityRole="button" accessibilityLabel="Tomar foto del menú" accessibilityHint="Abre la cámara. Patio escribe el menú solo.">
-          <View style={s.heroIcon}><Ionicons name="camera-outline" size={28} color={c.accent} /></View>
+        <GroupLabel style={s.firstLabel}>Menú de hoy</GroupLabel>
+        <BoxButton style={s.hero} onPress={() => router.replace({ pathname: '/foto-menu', params: { source: 'camera' } })}
+          accessibilityLabel="Tomar foto del menú" accessibilityHint="Abre la cámara. Patio escribe el menú solo.">
+          <IconTile icon="camera-outline" color={c.accent} />
           <Text style={s.heroTitle}>{noWidow('Tomar foto del menú')}</Text>
           <Text style={s.heroSub}>{noWidow('El pizarrón, una hoja o la carta completa. Patio lo escribe solo.')}</Text>
-        </TouchableOpacity>
+        </BoxButton>
         <View style={s.pair}>
-          <TouchableOpacity style={s.tile} activeOpacity={0.8} onPress={() => { void pickFromLibrary(); }} disabled={picking}
-            accessibilityRole="button" accessibilityLabel="Elegir de Fotos" accessibilityState={{ busy: picking }}>
-            <Ionicons name="images-outline" size={22} color={c.text} />
+          <BoxButton style={s.tile} onPress={() => { void pickFromLibrary(); }} disabled={picking}
+            accessibilityLabel="Elegir de Fotos" accessibilityState={{ busy: picking }}>
+            <Ionicons name="images-outline" size={20} color={c.text} />
             <Text style={s.tileTitle}>{noWidow('Elegir de Fotos')}</Text>
             <Text style={s.tileSub}>{noWidow('Una o varias hojas')}</Text>
-          </TouchableOpacity>
-          <TouchableOpacity style={s.tile} activeOpacity={0.8} onPress={() => router.replace('/menu-editar')}
-            accessibilityRole="button" accessibilityLabel="Escribir a mano">
-            <Ionicons name="create-outline" size={22} color={c.text} />
+          </BoxButton>
+          <BoxButton style={s.tile} onPress={() => router.replace('/menu-editar')}
+            accessibilityLabel="Escribir a mano">
+            <Ionicons name="create-outline" size={20} color={c.text} />
             <Text style={s.tileTitle}>{noWidow('Escribir a mano')}</Text>
             <Text style={s.tileSub}>{noWidow('Siempre gratis')}</Text>
-          </TouchableOpacity>
+          </BoxButton>
         </View>
         {!!lastMenu && (
-          <View style={s.list}>
-            <TouchableOpacity style={s.row} activeOpacity={0.7} onPress={() => router.replace({ pathname: '/menu-editar', params: { desde: 'ultimo' } })}
-              accessibilityRole="button" accessibilityLabel={`Partir del último menú, ${lastMenu}`}>
-              <View style={s.rowIcon}><Ionicons name="copy-outline" size={18} color={c.textSecondary} /></View>
-              <View style={s.rowBody}>
-                <Text style={s.rowTitle}>{noWidow('Partir del último menú')}</Text>
-                <Text style={s.rowSub}>{noWidow(lastMenu)}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={16} color={c.textMute} />
-            </TouchableOpacity>
-          </View>
+          <Group style={s.after}>
+            <Row lead={<IconTile icon="copy-outline" />} title="Partir del último menú" sub={lastMenu} chevron
+              onPress={() => router.replace({ pathname: '/menu-editar', params: { desde: 'ultimo' } })} accessibilityLabel={`Partir del último menú, ${lastMenu}`} />
+          </Group>
         )}
 
-        <Text style={[s.label, { marginTop: 32 }]}>Avisos</Text>
-        <View style={s.list}>
-          <TouchableOpacity style={s.row} activeOpacity={0.7} onPress={() => router.replace('/avisar')}
-            accessibilityRole="button" accessibilityLabel="Avisar a quienes te siguen. Abrimos tarde, hoy no abrimos, se acabó">
-            <View style={s.rowIcon}><Ionicons name="notifications-outline" size={18} color={c.textSecondary} /></View>
-            <View style={s.rowBody}>
-              <Text style={s.rowTitle}>{noWidow('Avisar a quienes te siguen')}</Text>
-              <Text style={s.rowSub}>{noWidow('Abrimos tarde, hoy no abrimos, se acabó')}</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={16} color={c.textMute} />
-          </TouchableOpacity>
+        <GroupLabel>Avisos</GroupLabel>
+        <Group>
+          <Row lead={<IconTile icon="notifications-outline" />} title="Avisar a quienes te siguen" sub="Abrimos tarde, hoy no abrimos, se acabó" chevron
+            onPress={() => router.replace('/avisar')} accessibilityLabel="Avisar a quienes te siguen. Abrimos tarde, hoy no abrimos, se acabó" />
           {promoLeft !== null && (
-            <TouchableOpacity style={[s.row, s.rowDivider]} activeOpacity={0.7} onPress={() => router.replace('/aviso-especial')}
-              accessibilityRole="button" accessibilityLabel={`Aviso especial. Te quedan ${promoLeft} de ${PLANS.pro.specialNotices} este mes`}>
-              <View style={s.rowIcon}><Ionicons name="megaphone-outline" size={18} color={c.textSecondary} /></View>
-              <View style={s.rowBody}>
-                <Text style={s.rowTitle}>{noWidow('Aviso especial')}</Text>
-                <Text style={s.rowSub}>{noWidow(`Promoción de 24 horas · te quedan ${promoLeft} de ${PLANS.pro.specialNotices}`)}</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={16} color={c.textMute} />
-            </TouchableOpacity>
+            <Row lead={<IconTile icon="megaphone-outline" />} title="Aviso especial" sub={`Promoción de 24 horas · te quedan ${promoLeft} de ${PLANS.pro.specialNotices}`} chevron
+              onPress={() => router.replace('/aviso-especial')} accessibilityLabel={`Aviso especial. Te quedan ${promoLeft} de ${PLANS.pro.specialNotices} este mes`} />
           )}
-        </View>
+        </Group>
       </ScrollView>
     </View>
   );
@@ -138,23 +118,16 @@ export default function CrearScreen() {
 function makeStyles(c: FonderoColors) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: c.bg },
-    nav: { height: 52, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center' },
-    title: { ...Type.screen, color: c.text, marginTop: 4, marginBottom: 24 },
-    label: { ...Type.label, color: c.textSecondary, marginBottom: 8 },
-    hero: { borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, backgroundColor: c.surface, padding: 20, minHeight: 168, justifyContent: 'flex-end' },
-    heroIcon: { width: 52, height: 52, borderRadius: 26, backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
-    heroTitle: { ...Type.section, color: c.text },
-    heroSub: { marginTop: 4, fontSize: 14, lineHeight: 20, color: c.textSecondary },
+    nav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center' },
+    title: { ...Type.screen, color: c.text, marginTop: 4 },
+    firstLabel: { paddingTop: 16 },
+    after: { marginTop: 12 },
+    hero: { minHeight: 160, justifyContent: 'flex-end' },
+    heroTitle: { ...Type.section, color: c.text, marginTop: 16 },
+    heroSub: { ...Type.note, marginTop: 4, color: c.textSecondary },
     pair: { flexDirection: 'row', gap: 12, marginTop: 12 },
-    tile: { flex: 1, minHeight: 112, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, backgroundColor: c.surface, padding: 16, justifyContent: 'flex-end', gap: 2 },
-    tileTitle: { marginTop: 10, fontSize: 15, lineHeight: 20, fontWeight: '700', color: c.text },
-    tileSub: { fontSize: 13, lineHeight: 18, color: c.textSecondary },
-    list: { marginTop: 12, borderRadius: 18, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, backgroundColor: c.surface, overflow: 'hidden' },
-    row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 12, minHeight: 60 },
-    rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
-    rowIcon: { width: 34, height: 34, borderRadius: 17, backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center' },
-    rowBody: { flex: 1, minWidth: 0, gap: 2 },
-    rowTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: c.text },
-    rowSub: { fontSize: 13, lineHeight: 18, color: c.textSecondary },
+    tile: { flex: 1, minHeight: 112, justifyContent: 'flex-end', gap: 2 },
+    tileTitle: { ...Type.row, marginTop: 8, color: c.text },
+    tileSub: { ...Type.note, color: c.textSecondary },
   });
 }

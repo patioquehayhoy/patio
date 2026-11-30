@@ -1,13 +1,15 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Button } from '@/components/button';
+import { Group, GroupLabel } from '@/components/group';
+import { NavBar } from '@/components/nav-bar';
 import { getProStatus, sendSpecialNotice } from '@/lib/business-pro';
 import { getFonditaId } from '@/lib/menu-store';
 import { PLANS } from '@/lib/plans';
-import { Radius, Type, useTheme } from '@/lib/theme';
+import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 const MAX = 140;
@@ -49,19 +51,13 @@ export default function AvisoEspecialScreen() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity style={s.back} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={21} color={theme.text} />
-        </TouchableOpacity>
-        <Text accessibilityRole="header" numberOfLines={1} style={[s.navTitle, { color: theme.text }]}>Aviso especial</Text>
-        <View style={s.back} />
-      </View>
-      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 24 }]}>
+      <NavBar title="Aviso especial" onBack={() => router.back()} />
+      <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
         <Text style={[s.help, { color: theme.textSecondary }]}>
           {noWidow('Llega a tus seguidores que activaron Promociones y se ve en tu ficha durante 24 horas.')}
         </Text>
-        <Text style={[s.label, { color: theme.textSecondary }]}>Tu aviso</Text>
-        <View style={[s.field, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+        <GroupLabel>Tu aviso</GroupLabel>
+        <Group padded style={s.field}>
           <TextInput
             accessibilityLabel="Tu aviso"
             value={text}
@@ -73,20 +69,10 @@ export default function AvisoEspecialScreen() {
             style={[s.input, { color: theme.text }]}
           />
           <Text style={[s.counter, { color: theme.textMute }]}>{text.length}/{MAX}</Text>
-        </View>
+        </Group>
         {!!error && <Text accessibilityLiveRegion="polite" style={[s.error, { color: theme.accent }]}>{noWidow(error)}</Text>}
         {left !== null && <Text style={[s.left, { color: theme.textSecondary }]}>{noWidow(`Te quedan ${left} de ${PLANS.pro.specialNotices} este mes`)}</Text>}
-        <TouchableOpacity
-          style={[s.send, ready ? { backgroundColor: theme.accent } : { backgroundColor: theme.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: theme.border }]}
-          disabled={!ready || state === 'sending'}
-          activeOpacity={0.85}
-          onPress={() => { void send(); }}
-          accessibilityRole="button"
-          accessibilityState={{ disabled: !ready, busy: state === 'sending' }}>
-          {state === 'sending' && <ActivityIndicator color="#FFFFFF" />}
-          {state === 'sent' && <Ionicons name="checkmark" size={18} color={theme.textSecondary} />}
-          <Text style={[s.sendText, { color: ready ? '#FFFFFF' : theme.textSecondary }]}>{noWidow(label)}</Text>
-        </TouchableOpacity>
+        <Button label={label} icon={state === 'sent' ? 'checkmark' : undefined} busy={state === 'sending'} disabled={!ready} onPress={() => { void send(); }} style={s.send} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -94,17 +80,12 @@ export default function AvisoEspecialScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  nav: { height: 52, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  navTitle: { flex: 1, textAlign: 'center', fontSize: 17, lineHeight: 22, fontWeight: '700' },
-  content: { paddingHorizontal: 20, paddingTop: 16 },
+  content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
   help: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
-  label: { ...Type.label, marginTop: 24, marginBottom: 6, marginLeft: 4 },
-  field: { minHeight: 140, padding: 16, borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth },
+  field: { minHeight: 140 },
   input: { minHeight: 90, fontSize: 15, lineHeight: 20, textAlignVertical: 'top' },
-  counter: { alignSelf: 'flex-end', fontSize: 11 },
+  counter: { alignSelf: 'flex-end', fontSize: 11, lineHeight: 14 },
   error: { marginTop: 8, fontSize: 13, lineHeight: 18 },
   left: { marginTop: 16, fontSize: 13, lineHeight: 18 },
-  send: { minHeight: 54, marginTop: 16, paddingHorizontal: 16, borderRadius: 27, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  sendText: { fontSize: 16, fontWeight: '700' },
+  send: { marginTop: 16 },
 });

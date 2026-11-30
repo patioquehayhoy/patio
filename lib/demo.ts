@@ -123,6 +123,8 @@ export async function getDevPublishedPatio(): Promise<Patio | null> {
 //   Café Dev 3             menú corto, sin reseñas y sin visitas suficientes (no hay gráfica)
 //   Pastelería Dev 4       «Se acabó por hoy», como de costumbre, aviso especial
 //   Mariscos y Cocteles Dev 5  nombre de 29 letras, platillos larguísimos, solo precio del menú
+// Recuadro de las listas (2026-11-28): Fondita Dev y Pastelería La Nube traen
+// logo; Taquería Dev 2 y Cocina Carmelita, foto; los demás, el dibujo de su tipo.
 // Número del negocio (2026-11-14): Fondita Dev, Pastelería Dev 4 y Cocina
 // Grande Dev 6 con llamar y WhatsApp; Taquería Dev 2 y Mariscos Dev 5 solo
 // llamar; Café Dev 3 sin número. Fondita Dev además trae tres precios del
@@ -137,6 +139,9 @@ const item = (name: string, price?: string, description?: string, photo?: string
 });
 // Fotos de muestra (Unsplash, uso libre) para ver «mantén presionado» en DEV.
 const demoPhoto = (id: string) => `https://images.unsplash.com/photo-${id}?w=900&q=75`;
+// Logos de muestra (uno con fondo y uno transparente) para ver el recuadro de las listas en DEV.
+const DEMO_LOGO_LETTERS = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAACEBAMAAACjap6UAAAAJFBMVEX////8/f34+vvs8PTV3ebL1uC5yNWkt8mAm7NfgJ88ZYofTnnXqk1bAAABMklEQVR42u3WsWvCQBgF8K/EVGIXKXRyEZ3ERehQSpeOhc5FoXuHujgICi6Oikv3LN2zWduk3j9XuJOYSIS7PEEo703vEvhB7i7ciYIjJEiQIEGCBAkSJEiQOC+RvGXzruK0T0NLYiPZ+Gq9H1wMYEKkgxPyihMeTsgzTlzihIQ48VCWuG7Vd08CW+JpYbLcEaHajg1RsSVm6XidzsDcGAiRGGIFEOpR1yFCfBQviQvxpWsDIX50vbIkbl50Bjki1rXmtrX8HJEU7y0X4ve/EAk+nbHTohYSG5z41LVrSbRvde5zxKj4HHDZ4M2DV+6E+cskKk9se0cOI0uiPxmbz5BqWWKfBk7MYMJTMBHgRAgTgUIJL0IJb2V11/o+SrTvIt7BSZAgQYIECRIkSJAgcTriD2PrZBorPLdTAAAAAElFTkSuQmCC';
+const DEMO_LOGO_CLOUD = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIQAAACEBAMAAACjap6UAAAAHlBMVEWLSS6LSC2KSCqLSS6IGxH/AAAAAACLSS4AAAAAAACORaa3AAAACHRSTlOjXh/QBAEA/k8fzUgAAAGWSURBVHja7djBbsIwDAZga5PolY2pvTIhtWd6WN+A52gD264Nk+bXHxOIrjRO7ZohbfL/AJ9Sx3EC8KYOGGGEEUYY8T8JNweAh3w64RZ4zDqfSCzxnPZxEvFDOORpAtH0BPxIxYSr+gS2uZDYZXiZUkjUOEwqIlwSILyIWCGyl0EQSZDwAqLBcHI+URBEySZ2hIAtm6gpIlhQkHwH4p5LJCThOcTzfYWRbMaJOcaTjhHnMUXmZYxYjQmhegKnKeOdAbyd6IZXnKiRkfUmRmQcYtgaIKrEcR00UTCJy94AUTGDu9IRDnHaMjpiyyc8QRR8oj8AQV6KQ2ZBYicQ+l8C0q4YtjmIuju4JxOJWYjYioh9iHi/NeH1RKuvxW8RtZ5o9ITTE6/6TRUd9nBriUYOfmoHH3HMZFuSKy8BauSIiuEJwmnHL/tajlwCgoJ6+omSKS9E/jJ87Lm2VD4OvrNgCKXy6Rp/KJ0e0FCJnkn2F4gRf42Indc7HpEoflidEj1mNyOu8CFXKKd1pxFGGGGEEUYYoSG+AJg5DpiZvaoaAAAAAElFTkSuQmCC';
 const section = (title: string, items: PatioMenuSection['items'], price?: string): PatioMenuSection => ({ section: title, price, items });
 const week = (abre: string, cierra: string, closedDays: number[] = []) => Array.from({ length: 7 }, (_, dia) => (
   closedDays.includes(dia) ? { dia, cerrado: true, abre: null, cierra: null } : { dia, cerrado: false, abre, cierra }
@@ -165,6 +170,7 @@ const DEV_QA: DevQa[] = [
     featured: 'Mole poblano con pollo',
     patio: devPatio('demo-dev-1', {
       name: 'Fondita Dev',
+      logoUrl: DEMO_LOGO_LETTERS,
       categories: ['Fondita', 'Tacos', 'Café', 'Postres'],
       phone: '5512345678',
       whatsapp: true,
@@ -225,6 +231,7 @@ const DEV_QA: DevQa[] = [
     busy: 'quiet',
     patio: devPatio('demo-dev-2', {
       name: 'Taquería Dev 2',
+      photoUrl: demoPhoto('1551504734-5ee1c4a1479b'),
       categories: ['Tacos', 'Antojitos'],
       phone: '5587654321',
       area: 'San Pedro de los Pinos',
@@ -642,6 +649,7 @@ export const DEMO_PATIOS: Patio[] = [
   {
     id: 'demo-cocina-carmelita',
     name: 'Cocina Carmelita',
+    photoUrl: demoPhoto('1624300629298-e9de39c13be5'),
     categories: ['Fondita'],
     area: 'Irrigación',
     price: '$',
@@ -699,6 +707,7 @@ export const DEMO_PATIOS: Patio[] = [
   {
     id: 'demo-pasteles-nube',
     name: 'Pastelería La Nube',
+    logoUrl: DEMO_LOGO_CLOUD,
     categories: ['Postres'],
     area: 'Irrigación',
     price: '$$',

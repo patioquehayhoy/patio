@@ -1,3 +1,7 @@
+import { Edge } from '@/components/edge';
+import { Chip } from '@/components/choice';
+import { Group } from '@/components/group';
+import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { hasVegetarian } from '@/lib/dish-diet';
 import { BusinessCategoryIcon, PatioGiros } from '@/components/business-category-icon';
 import { mapMarkerDetail } from '@/lib/business-category-icons';
@@ -13,9 +17,6 @@ import MapView, { Marker, type Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
-import { PatioIdentityIcon } from '@/components/patio-identity-icon';
-import { patioCardAccessibilityLabel } from '@/lib/patio-card-info';
-import { PatioCardInfo } from '@/components/patio-card-info';
 import { FoodieLoading } from '@/components/foodie-loading';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { SearchField } from '@/components/search-field';
@@ -26,12 +27,12 @@ import { recordRecentPatio } from '@/lib/recent-patios';
 import { useExploreSheet } from '@/lib/use-explore-sheet';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { noWidow } from '@/lib/typography';
-import { Radius, useTheme, type Theme, Type } from '@/lib/theme';
+import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { createCollection, getCollections, type PatioCollection } from '@/lib/collections';
 import { PATIO_CATEGORIES } from '@/lib/patio-categories';
 import type { Patio } from '@/lib/patios';
 import { bottomTabClearance } from '@/lib/layout-metrics';
-import { floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
+import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 import { useMapLocation } from '@/lib/use-map-location';
 
@@ -69,17 +70,10 @@ function accentToTransparentRgba(hex: string): string {
   const b = parseInt(clean.slice(4, 6), 16);
   return `rgba(${r}, ${g}, ${b}, 0)`;
 }
-// Dos buscadores con alturas REALES distintas comparten esta barra de
-// filtros — bug encontrado tras varias rondas de "sigue sin pegarse":
-// - Inactivo (pill "¿Qué se te antoja?", sin escribir): 10 de margen + ~50
-//   de alto de la pill — termina en insets.top+60. Sin padding extra debajo
-//   (`bottomControls` no tiene padding propio).
-// - Activo (ya escribiendo, con flecha atrás + IA): 10 + 50 + 12 de
-//   padding inferior del contenedor — termina en insets.top+72.
-// El estado inactivo termina en top+60; sumamos 8pt de separación real.
-// El activo ya incorpora 12pt debajo del campo. Cada estado usa su medida.
-const IDLE_FILTER_BAR_TOP_OFFSET = 64;
-const FILTER_BAR_TOP_OFFSET = IDLE_FILTER_BAR_TOP_OFFSET;
+// El buscador y los filtros van en el mismo lugar que en Patios (8, el campo y 4):
+// al cambiar de pestaña nada brinca, y escribiendo o sin escribir es igual.
+const SEARCH_TOP = 8;
+const FILTER_BAR_TOP_OFFSET = SEARCH_TOP + Layout.field + 4;
 // `FILTER_BAR_TOP_OFFSET` (borde inferior del buscador) + 44 (barra de
 // filtros) + 8 (aire entre la barra y el sheet) — es el `top` real del
 // sheet de resultados en modo filtrado y también define el marco del que
@@ -100,8 +94,6 @@ const SHEET_LIST_BOTTOM_PADDING = 12;
 // driver.
 
 function makeStyles(t: Theme) {
-  const btnBorder = t.isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.06)';
-
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: t.bg },
     loadingOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: t.bg, zIndex: 50 },
@@ -154,24 +146,24 @@ function makeStyles(t: Theme) {
     // simple para cuando hay muchos agrupados lejos; a propósito distinto
     // de la gota delicada de los pines individuales de cerca.
     clusterPin: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: t.isDark ? 'rgba(18,19,22,0.94)' : 'rgba(255,255,255,0.96)', borderWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.12)', shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: t.isDark ? 0.28 : 0.15, shadowRadius: 7, elevation: 4 },
-    searchPill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, height: 50, borderRadius: 18, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: t.isDark ? 'rgba(20,21,24,0.55)' : 'rgba(255,255,255,0.78)', borderWidth: StyleSheet.hairlineWidth, borderColor: btnBorder, ...floatingSurfaceShadow(t.isDark) },
+    searchPill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, height: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: t.isDark ? 'rgba(20,21,24,0.55)' : 'rgba(255,255,255,0.78)', ...floatingEdge(t), ...floatingSurfaceShadow(t.isDark) },
     bottomControls: { flexDirection: 'row', alignItems: 'stretch', gap: 8 },
-    aiProButton: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: 16, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.accentSoft },
-    aiProText: { fontSize: 11, fontWeight: '700', color: t.accent, letterSpacing: 0.3 },
+    aiProButton: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: Radius.option, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.accentSoft },
+    aiProText: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.accent },
     // Edge-to-edge (sin margen lateral): mismo criterio que el sheet de
     // Filtros/Listas de FoodieFilterBar — ancho completo, borde solo arriba
     // (decisión 2026-08-20). Las esquinas inferiores siguen redondeándose en
     // modo idle (flota sobre la tab bar, con aire debajo) y se aplanan en
     // modo filtrado (llega hasta abajo del todo) — eso ya lo maneja el JSX.
-    sheet: { position: 'absolute', left: 0, right: 0, maxHeight: '48%', borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden', borderTopWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.18)' },
+    sheet: { position: 'absolute', left: 0, right: 0, maxHeight: '48%', borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden' },
     sheetTint: { ...StyleSheet.absoluteFillObject, backgroundColor: sheetSurfaceTint(t.isDark) },
-    grabber: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: t.isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.10)', marginTop: 7 },
+    grabber: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: t.isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.10)', marginTop: 8 },
     sheetHeader: { minHeight: 44 },
     grabberTouch: { height: 20, alignItems: 'center', justifyContent: 'flex-start' },
-    listHeader: { paddingHorizontal: 20, paddingTop: 4, paddingBottom: 6, flexDirection: 'row', alignItems: 'center' },
-    listTitle: { fontSize: 13, fontWeight: '700', color: t.textSecondary },
-    aiNoteRow: { paddingHorizontal: 20, paddingBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
-    aiNoteText: { fontSize: 13, fontWeight: '300', color: t.textSecondary, flexShrink: 1 },
+    listHeader: { paddingHorizontal: Layout.label, paddingTop: 4, paddingBottom: Layout.labelGap, flexDirection: 'row', alignItems: 'center' },
+    listTitle: { ...Type.label, color: t.textSecondary },
+    aiNoteRow: { paddingHorizontal: Layout.label, paddingBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
+    aiNoteText: { fontSize: 13, lineHeight: 18, fontWeight: '300', color: t.textSecondary, flexShrink: 1 },
     listContent: { paddingBottom: SHEET_LIST_BOTTOM_PADDING },
     // Solo en modo filtrado el sheet tiene una altura acotada de verdad
     // (`top`/`bottom` explícitos, ver JSX) — ahí SÍ hace falta `flex: 1`
@@ -182,20 +174,15 @@ function makeStyles(t: Theme) {
     // auto-alto hasta `maxHeight: 48%` — y forzar `flex: 1` ahí colapsaría
     // el ScrollView a 0 por no tener un alto de referencia.
     listFiltering: { flex: 1 },
-    // El sheet ya es la superficie que agrupa los resultados. Cada resultado
-    // es una fila continua (patrón Maps/Music), no otra card dentro del panel.
-    patioRow: { minHeight: 60, marginHorizontal: 16, paddingVertical: 12, flexDirection: 'row', alignItems: 'flex-start', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: t.border },
-    resultIcon: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-    patioInfo: { flex: 1, minWidth: 0 },
-    emptyResults: { paddingHorizontal: 28, paddingVertical: 36, alignItems: 'center' },
-    emptyIconCircle: { width: 88, height: 88, borderRadius: 44, backgroundColor: t.accentSoft, alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
-    emptyEyebrow: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', color: t.accent, marginBottom: 10 },
-    emptyTitle: { ...Type.title, color: t.text, textAlign: 'center', marginBottom: 12 },
-    emptySub: { fontSize: 15, fontWeight: '400', lineHeight: 21, color: t.textSecondary, textAlign: 'center', marginBottom: 28, maxWidth: 300 },
-    emptyPruebaLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase', color: t.textSecondary, marginBottom: 14 },
+    // Los resultados van en la misma caja que Patios (28 nov; antes, filas sueltas).
+    results: { marginHorizontal: Layout.screen },
+    emptyResults: { paddingHorizontal: 32, paddingVertical: 32, alignItems: 'center' },
+    emptyIconCircle: { width: 68, height: 68, borderRadius: 17, borderCurve: 'continuous', backgroundColor: t.surface, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
+    emptyEyebrow: { ...Type.label, color: t.accent, marginBottom: 8 },
+    emptyTitle: { ...Type.section, color: t.text, textAlign: 'center', marginBottom: 8 },
+    emptySub: { fontSize: 15, fontWeight: '400', lineHeight: 20, color: t.textSecondary, textAlign: 'center', marginBottom: 24, maxWidth: 300 },
+    emptyPruebaLabel: { ...Type.label, color: t.textSecondary, marginBottom: 12 },
     emptyPills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'center' },
-    emptyPill: { paddingHorizontal: 16, paddingVertical: 9, borderRadius: 100, backgroundColor: t.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: t.border },
-    emptyPillText: { fontSize: 14, fontWeight: '400', color: t.text },
     mapFilters: { position: 'absolute', left: 0, right: 0 },
   });
 }
@@ -278,7 +265,7 @@ export default function ExplorarScreen() {
         // correcta es lineal: con ease-in casi todo el cambio queda
         // comprimido en el último instante y se lee como "no pasa nada,
         // luego desaparece de golpe" en vez de un apagado perceptible.
-        duration: toValue === 1 ? 120 : 280,
+        duration: 200,
         easing: toValue === 1 ? Easing.out(Easing.quad) : Easing.linear,
         useNativeDriver: false,
       }).start(() => {
@@ -588,6 +575,7 @@ export default function ExplorarScreen() {
     emptyResults: isFiltering && !searchPending && filteredMatches.length === 0,
     closeSheet, revealNavigation,
   });
+  const placeActions = usePlaceActions();
   const scrollViewKey = `${sheetView.mounted}:${sheetView.filtering}`;
   const edges = useScrollEdges(scrollViewKey);
   const { centerOnLocation, locating, location, cancelLocation } = useMapLocation((point) => {
@@ -624,7 +612,7 @@ export default function ExplorarScreen() {
   // propio mapa y los demás puntos bajan de intensidad.
   useEffect(() => {
     const searching = searchActive || isFiltering;
-    Animated.timing(idleLayerOpacity, { toValue: searching ? 0 : 1, duration: 240, useNativeDriver: true }).start();
+    Animated.timing(idleLayerOpacity, { toValue: searching ? 0 : 1, duration: 200, useNativeDriver: true }).start();
   }, [searchActive, isFiltering, idleLayerOpacity]);
 
   const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
@@ -703,7 +691,7 @@ export default function ExplorarScreen() {
             </View>
           )}
           <View style={[s.pinCategory, (showSelectedOverlay || showMatch) && s.pinCategoryOpaque]}>
-            <View style={{ transform: [{ rotate: '45deg' }] }}><BusinessCategoryIcon context="map" category={patio.categories[0] ?? 'Fondita'} size={15} color={followed ? theme.accent : theme.text} /></View>
+            <View style={{ transform: [{ rotate: '45deg' }] }}><BusinessCategoryIcon context="map" category={patio.categories[0] ?? 'Fondita'} size={16} color={followed ? theme.accent : theme.text} /></View>
           </View>
           </> : <View style={s.mapDotWrap}><View style={[s.mapDot, !followed && { backgroundColor: theme.text }, showMatch && { backgroundColor: theme.accent, borderColor: theme.accent }]} /></View>}
         </View>
@@ -735,7 +723,7 @@ export default function ExplorarScreen() {
         <View style={s.pinHitArea}>
           {showCategoryIcons ? (
             <View style={s.pinCategory}>
-              <View style={{ transform: [{ rotate: '45deg' }] }}><BusinessCategoryIcon context="map" category={patio.categories[0] ?? 'Fondita'} size={15} color={followed ? theme.accent : theme.text} /></View>
+              <View style={{ transform: [{ rotate: '45deg' }] }}><BusinessCategoryIcon context="map" category={patio.categories[0] ?? 'Fondita'} size={16} color={followed ? theme.accent : theme.text} /></View>
             </View>
           ) : <View style={s.mapDotWrap}><View style={[s.mapDot, !followed && { backgroundColor: theme.text }]} /></View>}
         </View>
@@ -884,7 +872,7 @@ export default function ExplorarScreen() {
               }}>
               <View style={s.clusterHitArea}>
                 <View style={s.clusterPin}>
-                  <BusinessCategoryIcon context="map" category={cluster.category} size={15} color={theme.text} />
+                  <BusinessCategoryIcon context="map" category={cluster.category} size={16} color={theme.text} />
                   <View style={[s.pinPointer, { borderTopColor: theme.isDark ? 'rgba(18,19,22,0.94)' : 'rgba(255,255,255,0.96)' }]} />
                 </View>
               </View>
@@ -902,7 +890,7 @@ export default function ExplorarScreen() {
       {/* One instance preserves the filter panel while the keyboard/search
           changes state. No second row of quick toggles beside this control. */}
       {(!showSheet || (sheetView.mounted && sheetView.filtering)) && (
-        <View pointerEvents="box-none" style={[s.mapFilters, { top: insets.top + (searchActive ? FILTER_BAR_TOP_OFFSET : IDLE_FILTER_BAR_TOP_OFFSET) }]}>
+        <View pointerEvents="box-none" style={[s.mapFilters, { top: insets.top + FILTER_BAR_TOP_OFFSET }]}>
           <FoodieFilterBar
             filters={filters}
             onChange={setFilters}
@@ -924,14 +912,14 @@ export default function ExplorarScreen() {
         <Animated.View
           pointerEvents={idleMode ? 'box-none' : 'none'}
           style={[
-            { position: 'absolute', left: 16, right: 16, top: insets.top + 10 },
+            { position: 'absolute', left: Layout.screen, right: Layout.screen, top: insets.top + SEARCH_TOP },
             { opacity: idleLayerOpacity },
           ]}>
           <View style={s.bottomControls}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Buscar comida o un lugar" activeOpacity={0.85} onPress={openSearch} style={[s.searchPill, { flex: 1 }]}>
+            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Buscar comida o un lugar" activeOpacity={0.7} onPress={openSearch} style={[s.searchPill, { flex: 1 }]}>
               <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
-              <Ionicons name="search-outline" size={21} color={theme.textSecondary} />
-              <Text style={{ fontSize: 16, fontWeight: '400', color: theme.textSecondary }}>
+              <Ionicons name="search-outline" size={20} color={theme.textSecondary} />
+              <Text style={{ fontSize: 16, lineHeight: 21, fontWeight: '400', color: theme.textSecondary }}>
                 {noWidow('¿Qué se te antoja?')}
               </Text>
             </TouchableOpacity>
@@ -943,7 +931,7 @@ export default function ExplorarScreen() {
           debajo, como en las superficies de mapa nativas. */}
       {searchActive && (
         <View
-          style={{ position: 'absolute', left: 0, right: 0, top: insets.top + 10 }}
+          style={{ position: 'absolute', left: 0, right: 0, top: insets.top + SEARCH_TOP }}
           pointerEvents="box-none">
           <View style={{ paddingHorizontal: 16, paddingBottom: 4 }}>
             <SearchField
@@ -959,7 +947,7 @@ export default function ExplorarScreen() {
               onCancel={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); closeSearch(); }}
               // La búsqueda con IA sigue en prueba: solo existe en desarrollo.
               trailingAction={__DEV__ ? (
-              <TouchableOpacity
+              <TouchableOpacity activeOpacity={0.85}
                 style={[s.aiProButton, aiMode && { backgroundColor: theme.accent }]}
                 onPress={() => {
                   setAiMode((active) => !active);
@@ -969,7 +957,7 @@ export default function ExplorarScreen() {
                 accessibilityRole="button"
                 accessibilityState={{ selected: aiMode }}
                 accessibilityLabel="Búsqueda con inteligencia artificial">
-                <Ionicons name="sparkles" size={13} color={aiMode ? theme.bg : theme.accent} />
+                <Ionicons name="sparkles" size={14} color={aiMode ? theme.bg : theme.accent} />
                 <Text style={[s.aiProText, aiMode && { color: theme.bg }]}>IA</Text>
               </TouchableOpacity>
               ) : undefined}
@@ -1046,7 +1034,7 @@ export default function ExplorarScreen() {
                     : 'Sin resultados'}
                 </Text>
               ) : (
-                <Text style={s.listTitle} allowFontScaling={true}>{sheetMode === 'saved' ? 'PATIOS' : 'CERCA DE TI'}</Text>
+                <Text style={s.listTitle} allowFontScaling={true}>{sheetMode === 'saved' ? 'Patios' : 'Cerca de ti'}</Text>
               )}
             </View>
 
@@ -1080,19 +1068,17 @@ export default function ExplorarScreen() {
                 searchPending ? null : (
                 <View style={s.emptyResults}>
                   <View style={s.emptyIconCircle}>
-                    <Ionicons name="search" size={32} color={theme.accent} />
+                    <Ionicons name="search" size={32} color={theme.textSecondary} />
                   </View>
                   <Text style={s.emptyEyebrow} allowFontScaling={true}>{noWidow('Sin resultados')}</Text>
                   <Text style={s.emptyTitle} allowFontScaling={true}>{noWidow('No hay coincidencias cerca')}</Text>
                   <Text style={s.emptySub} allowFontScaling={true}>{noWidow('Mueve el mapa o cambia tu búsqueda.')}</Text>
                   {!!emptyResultsSuggestions.length && (
                     <>
-                      <Text style={s.emptyPruebaLabel} allowFontScaling={true}>{noWidow('CERCA DE TI')}</Text>
+                      <Text style={s.emptyPruebaLabel} allowFontScaling={true}>{noWidow('Cerca de ti')}</Text>
                       <View style={s.emptyPills}>
                         {emptyResultsSuggestions.map((q) => (
-                          <TouchableOpacity key={q} onPress={() => { cancelLocation(); manualMapPosition.current = false; reopenSheet(); searchFor(q); }} activeOpacity={0.85} style={s.emptyPill} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }} accessibilityRole="button" accessibilityLabel={`Buscar ${q}`}>
-                            <Text style={s.emptyPillText} allowFontScaling={true}>{q}</Text>
-                          </TouchableOpacity>
+                          <Chip key={q} role="button" label={q} onPress={() => { cancelLocation(); manualMapPosition.current = false; reopenSheet(); searchFor(q); }} accessibilityLabel={`Buscar ${q}`} />
                         ))}
                       </View>
                     </>
@@ -1100,14 +1086,14 @@ export default function ExplorarScreen() {
                 </View>
                 )
               ) : (
-                filteredMatches.map((match, index) => {
-                  const distance = distanceLabelForPatio(match.patio);
-                  return (
-                    <TouchableOpacity
-                      accessibilityRole="button"
-                      accessibilityLabel={`Abrir resultado ${match.item.name} en ${match.patio.name}`}
+                <Group style={s.results}>
+                  {filteredMatches.map((match, index) => (
+                    <PlaceRow
                       key={`${match.patio.id}-${match.item.name}`}
-                      style={s.patioRow}
+                      patio={match.patio}
+                      actions={placeActions}
+                      distanceLabel={distanceLabelForPatio(match.patio)}
+                      accessibilityLabel={`Abrir resultado ${match.item.name} en ${match.patio.name}`}
                       onLayout={index < SHEET_MEDIUM_ROWS ? (event) => {
                         const height = Math.max(60, Math.ceil(event.nativeEvent.layout.height));
                         setSheetRowHeights((current) => current[index] === height ? current : current.map((value, row) => row === index ? height : value));
@@ -1124,49 +1110,29 @@ export default function ExplorarScreen() {
                         setPressedPinId(match.patio.id);
                       }}
                       onPressOut={() => setPressedPinId((id) => (id === match.patio.id ? null : id))}
-                      activeOpacity={0.7}>
-                      <View style={s.resultIcon}>
-                        <PatioIdentityIcon patio={match.patio} />
-                      </View>
-                      <View style={s.patioInfo}>
-                        <PatioCardInfo patio={match.patio} distanceLabel={distance} />
-                      </View>
-                    </TouchableOpacity>
-                  );
-                })
+                    />
+                  ))}
+                </Group>
               )
             ) : listPatios.length === 0 ? (
               <View style={s.emptyResults}>
                 <View style={s.emptyIconCircle}>
-                  <PatioGiros name="patio-mipatio" size={32} color={theme.accent} />
+                  <PatioGiros name="patio-mipatio" size={32} color={theme.textSecondary} />
                 </View>
                 <Text style={s.emptyEyebrow} allowFontScaling={true}>Patios</Text>
                 <Text style={s.emptyTitle} allowFontScaling={true}>{noWidow('Todavía no sigues ningún lugar.')}</Text>
                 <Text style={s.emptySub} allowFontScaling={true}>{noWidow('Abre un lugar y toca Seguir para verlo aquí.')}</Text>
               </View>
             ) : (
-              listPatios.map((patio) => {
-                const distance = distanceLabelForPatio(patio);
-                return (
-                  <TouchableOpacity
-                    accessibilityRole="button"
-                    accessibilityLabel={patioCardAccessibilityLabel(patio, { distanceLabel: distance })}
-                    key={patio.id}
-                    style={s.patioRow}
-                    onPress={() => router.push(`/patio/${patio.id}`)}
-                    activeOpacity={0.7}>
-                    <View style={s.resultIcon}>
-                      <PatioIdentityIcon patio={patio} />
-                    </View>
-                    <View style={s.patioInfo}>
-                      <PatioCardInfo patio={patio} distanceLabel={distance} />
-                    </View>
-                  </TouchableOpacity>
-                );
-              })
+              <Group style={s.results}>
+                {listPatios.map((patio) => (
+                  <PlaceRow key={patio.id} patio={patio} actions={placeActions} distanceLabel={distanceLabelForPatio(patio)} onPress={() => router.push(`/patio/${patio.id}`)} />
+                ))}
+              </Group>
             )}
           </ScrollView>
           </View>
+          <Edge radius={Radius.sheet} sheet={sheetView.filtering} />
         </Animated.View>
         </Animated.View>
       )}
@@ -1175,6 +1141,7 @@ export default function ExplorarScreen() {
           <FoodieLoading />
         </View>
       )}
+      {placeActions.element}
       {showNavigation && <BottomTabBar variant="foodie" fade={false} />}
     </View>
   );

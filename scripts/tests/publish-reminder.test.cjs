@@ -129,3 +129,13 @@ test('carta fija: one price check a month, on the first day it opens, never in t
   const march = planPriceChecks(new Date(2026, 1, 20, 9, 0), openWeek, 1);
   assert.deepEqual(march.map((d) => [d.getMonth(), d.getDate()]), [[2, 2]]);
 });
+
+// Encaje lenguaje/mercado (1 dic 2026): el aviso dice quién se pierde el menú, con casos de largo.
+test('the publish reminder says who is missing today\'s menu, for 0, 1, many and thousands', () => {
+  const { publishReminderBody } = load();
+  assert.equal(publishReminderBody(null), 'Quien busca comer cerca todavía no ve tu menú de hoy.');
+  assert.equal(publishReminderBody(0), 'Quien busca comer cerca todavía no ve tu menú de hoy.');
+  assert.equal(publishReminderBody(1), 'Tu seguidor todavía no ve el menú de hoy.');
+  assert.equal(publishReminderBody(186), 'Tus 186 seguidores todavía no ven el menú de hoy.');
+  assert.equal(publishReminderBody(12480), 'Tus 12,480 seguidores todavía no ven el menú de hoy.');
+});

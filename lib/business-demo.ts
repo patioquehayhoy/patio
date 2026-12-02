@@ -11,13 +11,20 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
   dishes: DishLikeCount[]; followers: FollowListPerson[];
 } | null {
   if (!__DEV__ || id !== DEMO_BUSINESS_ID) return null;
+  // Seguidores con historia (1 dic): primero la gente de las reseñas de ejemplo (sus
+  // perfiles se abren con lo suyo) y luego más vecinos, hasta 48.
+  const known = [
+    ['demo-review-sofia', 'Sofía R.'], ['demo-review-diego', 'Diego M.'], ['demo-review-mariana', 'Mariana L.'],
+    ['demo-dev1-1', 'Caro M.'], ['demo-dev1-2', 'Iván R.'], ['demo-dev1-5', 'Sofía P.'], ['demo-dev1-7', 'Daniela F.'],
+    ['demo-dev1-11', 'Arturo V.'], ['demo-established-1', 'Fernanda T.'], ['demo-established-3', 'Pilar N.'],
+    ['demo-longtime-1', 'Elena C.'], ['demo-critical-4', 'Raúl V.'], ['demo-dev6-3', 'Carmen R.'], ['demo-dev6-7', 'Gaby T.'],
+    ['demo-dev1-me', 'Valeria M.'],
+  ];
+  const NAMES = ['Adriana', 'Beto', 'Claudia', 'Emilio', 'Fabiola', 'Gerardo', 'Hilda', 'Ignacio', 'Jazmín', 'Kevin', 'Lourdes', 'Mauricio', 'Nayeli', 'Óscar', 'Paola', 'Quique', 'Rocío', 'Samuel', 'Tania', 'Ulises', 'Vanesa', 'Wendy', 'Ximena', 'Yahir', 'Zaira', 'Alonso', 'Brenda', 'César', 'Dulce', 'Esteban', 'Frida', 'Gael', 'Itzel'];
+  const INITIALS = 'ABCDGHLMNPRST';
   const followers = [
-    { userId: 'demo-review-sofia', name: 'Sofía R.' },
-    { userId: 'demo-review-diego', name: 'Diego M.' },
-    { userId: 'demo-review-mariana', name: 'Mariana L.' },
-    { userId: 'demo-dev1-1', name: 'Caro M.' },
-    { userId: 'demo-dev1-2', name: 'Iván R.' },
-    { userId: 'demo-dev1-5', name: 'Sofía P.' },
+    ...known.map(([userId, name]) => ({ userId, name })),
+    ...NAMES.map((first, index) => ({ userId: `demo-vecino-${index + 1}`, name: `${first} ${INITIALS[(index * 5) % INITIALS.length]}.` })),
   ];
   const dishes = [
     { dishName: 'MOLE CON POLLO', displayName: 'Mole con pollo', likes: 34 },
@@ -31,8 +38,8 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
     return { day: date.toISOString().slice(0, 10), views: value };
   });
   return {
-    stats: { saves: followers.length, dishLikes: 74, reviews: 12 },
-    insights: { saves: followers.length, savesWeek: 2, dishLikes: 74, dishLikesWeek: 26 },
+    stats: { saves: followers.length, dishLikes: 74, reviews: 11 },
+    insights: { saves: followers.length, savesWeek: 5, dishLikes: 74, dishLikesWeek: 26 },
     followers, dishes,
     today: { viewsToday: 86, viewsUsual: 64, week, followersToday: 2, dishLikesToday: 8, reviewsToday: 1,
       topDishes: dishes.map((dish) => ({ name: dish.displayName, likes: dish.likes })) },

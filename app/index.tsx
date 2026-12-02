@@ -51,10 +51,10 @@ export default function BootScreen() {
           const setup = await initializeSignedInUser(data.session);
           if (!active) return;
           // Un Fondero recurrente (ya dado de alta) aterriza en su base real
-          // (Menús/historial), no en el chooser de "cómo quieres empezar" —
+          // (Hoy, 1 dic 2026), no en el chooser de "cómo quieres empezar" —
           // ese chooser es primera vez / recién dado de alta, no el arranque
           // diario de alguien que ya publicó antes (auditado 2026-08-24).
-          goVia({ pathname: setup?.needsSetup ? '/patio-smart' : '/historial' });
+          goVia({ pathname: setup?.needsSetup ? '/patio-smart' : '/hoy' });
           return;
         }
         if (__DEV__) {

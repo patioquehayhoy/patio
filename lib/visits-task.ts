@@ -1,20 +1,16 @@
 import { requireOptionalNativeModule } from 'expo-modules-core';
 
-import { handleVisitTaskEvent, VISITS_TASK } from './visits';
+import { disableVisits, visitsEnabled, VISITS_TASK } from './visits';
 
-// La tarea de geocercas se define al cargar la app (también cuando el sistema
-// la despierta en segundo plano por una geocerca). Solo existe en los builds
-// que ya traen `expo-task-manager`; en los anteriores no hace nada.
+// «Tus visitas» se quitó (Parco, 1 dic 2026). Quien la tenía activa en una
+// versión anterior todavía puede tener geocercas: la tarea sigue definida
+// para que el sistema no despierte una tarea que no existe, y al primer aviso
+// (o al abrir la app) se apagan. Nada se manda al servidor.
 if (requireOptionalNativeModule('ExpoTaskManager')) {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const TaskManager = require('expo-task-manager') as typeof import('expo-task-manager');
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const Location = require('expo-location') as typeof import('expo-location');
-  TaskManager.defineTask<{ eventType: number; region: { identifier?: string } }>(VISITS_TASK, async ({ data, error }) => {
-    if (error || !data?.region?.identifier) return;
-    const type = data.eventType === Location.GeofencingEventType.Enter ? 'enter'
-      : data.eventType === Location.GeofencingEventType.Exit ? 'exit' : null;
-    if (!type) return;
-    await handleVisitTaskEvent({ type, id: data.region.identifier }).catch(() => {});
+  TaskManager.defineTask(VISITS_TASK, async () => {
+    await disableVisits().catch(() => {});
   });
+  visitsEnabled().then((on) => (on ? disableVisits() : undefined)).catch(() => {});
 }

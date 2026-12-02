@@ -20,6 +20,7 @@ import { acceptFollowRequest, declineFollowRequest, getFollowRequests, type Foll
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+import { answerDemoFollowRequest, demoCommentEvents, demoFollowRequests, isDemoProfileId } from '@/lib/demo-community';
 
 // Espejo de app/resenas.tsx (Actividad, Fondero) del lado Foodie: la misma
 // reciprocidad, aplicada a quien escribe una reseña en vez de a quien
@@ -46,8 +47,13 @@ export default function NotificacionesScreen() {
       getMyReviewLikeEvents().catch(() => [] as MyReviewLikeEvent[]),
       getMyCommentEvents().catch(() => [] as MyCommentEvent[]),
       getFollowRequests().catch(() => [] as FollowRequest[]),
-    ]).then(([likes, comments, pending]) => {
-      const likeEvents = (likes.length || comments.length ? likes : getDemoReviewLikeEvents('foodie-demo'))
+    ]).then(([likes, realComments, realPending]) => {
+      // En desarrollo, sin cuenta: comentarios, respuestas y solicitudes de ejemplo
+      // (lib/demo-community), para ver la actividad completa.
+      const demo = __DEV__ && !likes.length && !realComments.length && !realPending.length;
+      const comments = demo ? demoCommentEvents(now) : realComments;
+      const pending = demo ? demoFollowRequests(now) : realPending;
+      const likeEvents = (likes.length || realComments.length ? likes : getDemoReviewLikeEvents('foodie-demo'))
         .map((event): ActivityEvent => ({ type: 'like', ...event }));
       const commentEvents = comments.map((event): ActivityEvent => ({
         type: 'comment', ...event, daysAgo: Math.max(0, Math.floor((now - new Date(event.createdAt).getTime()) / 86400000)),
@@ -59,6 +65,12 @@ export default function NotificacionesScreen() {
 
   const answer = async (request: FollowRequest, accept: boolean) => {
     if (answering) return;
+    // Solicitud de ejemplo: se contesta solo en el teléfono.
+    if (isDemoProfileId(request.followerId)) {
+      answerDemoFollowRequest(request, accept);
+      setRequests((current) => current.filter((item) => item.followerId !== request.followerId));
+      return;
+    }
     setAnswering(request.followerId);
     try {
       if (accept) await acceptFollowRequest(request.followerId);

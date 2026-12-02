@@ -5,26 +5,23 @@ import { Alert, RefreshControl, ScrollView, StyleSheet, Text, TextInput, Touchab
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
-import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { Group, GroupLabel, Row } from '@/components/group';
 import { AvatarCircle } from '@/components/avatar-circle';
-import { BottomTabBar } from '@/components/bottom-tab-bar';
+import { NavBar } from '@/components/nav-bar';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
-import { bottomTabClearance } from '@/lib/layout-metrics';
 import { DishLikeDetailSheet, type DishLikeAuthor } from '@/components/dish-like-detail-sheet';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { formatLikeAuthors, markActivitySeen } from '@/lib/activity-feed';
 import { getDishLikeDetail, getDishLikeEvents, type DishLikeEvent } from '@/lib/dish-likes';
 import { fonderoPalette } from '@/lib/fondero-palette';
 import { dateLabel, defaultHistoryTitle, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
+import { demoPatioReviews } from '@/lib/controllers/usePatioDetailController';
 import { getFonditaId } from '@/lib/menu-store';
 import { PERIOD_LABELS, periodFromDaysAgo } from '@/lib/menu-tile';
 import { getPublicPatioReviews, replyToReview, type PublicPatioReview } from '@/lib/ratings';
 import { writeErrorMessage } from '@/lib/content-safety';
-import { getBusinessInsights, getDishLikeCounts, type BusinessInsights, type DishLikeCount } from '@/lib/business-stats';
-import { getPeakTime, getProStatus } from '@/lib/business-pro';
 import { getDemoPatioStats, type PatioStatsSnapshot } from '@/lib/patio-stats';
-import { DEMO_BUSINESS_ID, getDemoBusinessSnapshot } from '@/lib/business-demo';
-import { useTabBarScroll } from '@/lib/tab-bar-visibility';
+import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
@@ -53,50 +50,45 @@ type ActivityItem = {
   likeAuthors?: { name: string; avatarUrl?: string }[];
 };
 
+// Actividad del negocio (1 dic 2026): la abre la campana de Mi Patio, como la del
+// perfil del comensal. Solo lo que pasó (reseñas y me gusta), cada renglón con lo suyo;
+// los números del día viven en Hoy. Sin pestañas encima ni vueltas a otra pantalla.
 export default function ResenasScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
-  const { onScroll } = useTabBarScroll();
   const { menus } = useMenuHistoryController();
   const [reviews, setReviews] = useState<PublicPatioReview[]>([]);
   const [dishLikes, setDishLikes] = useState<DishLikeEvent[]>([]);
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [reply, setReply] = useState('');
   const [demo, setDemo] = useState<PatioStatsSnapshot | null>(null);
-  // Tablero arriba de la actividad: seguidores (tocar abre quién te sigue), «me
-  // gusta» en platillos y lo que más gusta. Solo el dueño lo ve.
-  const [insights, setInsights] = useState<BusinessInsights | null>(null);
-  const [topDishes, setTopDishes] = useState<DishLikeCount[]>([]);
-  // Pro: cuándo hay más interés (los avisos especiales se crean en «Crear»).
-  const [peak, setPeak] = useState<{ day: string; hour: number } | null>(null);
   const load = useCallback(() => {
     const fonditaId = getFonditaId();
     const demoSeed = fonditaId || DEMO_BUSINESS_ID;
     setDemo(getDemoPatioStats(demoSeed));
     markActivitySeen().catch(() => {});
     if (!fonditaId) {
-      const snapshot = getDemoBusinessSnapshot(DEMO_BUSINESS_ID);
       setReviews([]);
       setDishLikes([]);
-      setInsights(snapshot?.insights ?? null);
-      setTopDishes(snapshot?.dishes ?? []);
-      setPeak(null);
       return Promise.resolve();
     }
     return Promise.all([
       getPublicPatioReviews(fonditaId).then(setReviews).catch(() => setReviews([])),
       getDishLikeEvents(fonditaId).then(setDishLikes).catch(() => setDishLikes([])),
-      getBusinessInsights(fonditaId).then(setInsights).catch(() => setInsights(null)),
-      getDishLikeCounts(fonditaId).then((counts) => setTopDishes(counts.slice(0, 3))).catch(() => setTopDishes([])),
-      getProStatus(fonditaId).then(async (status) => {
-        setPeak(status?.proUntil ? await getPeakTime(fonditaId).catch(() => null) : null);
-      }).catch(() => { setPeak(null); }),
     ]);
   }, []);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   const pull = usePullRefresh(load);
+  // Negocio de ejemplo: la respuesta se queda en el teléfono (no hay servidor).
+  const [demoReplies, setDemoReplies] = useState<Record<string, string>>({});
   const sendReply = async (item: ActivityItem) => {
+    if (!getFonditaId() && item.userId && reply.trim()) {
+      setDemoReplies((current) => ({ ...current, [item.userId!]: reply.trim() }));
+      setReply('');
+      setReplyingTo(null);
+      return;
+    }
     if (!item.reviewId || !reply.trim()) return;
     try {
       await replyToReview(item.reviewId, reply);
@@ -174,15 +166,18 @@ export default function ResenasScreen() {
       ].sort((a, b) => a.daysAgo - b.daysAgo)
     : demo
     ? [
-        ...demo.reviews.map((review, index): ActivityItem => ({
-          key: `review-${review.author}-${index}`,
+        // Las mismas reseñas que se ven en la ficha del negocio de ejemplo (1 dic).
+        ...demoPatioReviews(DEMO_BUSINESS_ID).map((review, index): ActivityItem => ({
+          key: `review-${review.userId}-${index}`,
           kind: 'review',
           author: review.author,
           stars: review.stars,
           note: review.note,
-          tags: review.tags,
-          daysAgo: review.daysAgo,
-          canReply: false,
+          tags: review.reasons ?? [],
+          daysAgo: Math.max(0, Math.floor((Date.now() - review.timestamp) / 86400000)),
+          userId: review.userId,
+          businessReply: review.businessReply ?? demoReplies[review.userId],
+          canReply: true,
         })),
         ...demo.dishLikes.map((event, index): ActivityItem => ({
           key: `like-${event.dishName}-${index}`,
@@ -265,55 +260,13 @@ export default function ResenasScreen() {
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onScroll={onScroll} scrollEventThrottle={16} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator={false}>
-        {__DEV__ && !getFonditaId() && <Text style={[s.proSub, { color: c.textSecondary, marginBottom: 16 }]}>{noWidow('Datos de ejemplo · actividad del negocio sin registro')}</Text>}
-        {insights && (
-          <Group padded>
-            <View style={s.insightRow}>
-              {([
-                [insights.saves, insights.saves === 1 ? 'seguidor' : 'seguidores', insights.savesWeek],
-                [insights.dishLikes, 'me gusta en platillos', insights.dishLikesWeek],
-              ] as const).map(([value, label, week]) => (
-                <TouchableOpacity key={label} style={s.insight} activeOpacity={0.7}
-                  disabled={label === 'me gusta en platillos' || (!getFonditaId() && !__DEV__)}
-                  onPress={() => router.push({ pathname: '/foodie/seguidores', params: { patio: getFonditaId() || (__DEV__ ? DEMO_BUSINESS_ID : null) } })}
-                  accessibilityRole={label === 'me gusta en platillos' ? undefined : 'button'}
-                  accessibilityLabel={`${value} ${label}${week ? `, ${week} esta semana` : ''}`}>
-                  <Text style={[s.insightValue, { color: c.text }]}>{value}</Text>
-                  <Text style={[s.insightLabel, { color: c.textSecondary }]}>{noWidow(label)}</Text>
-                  {!!week && <Text style={[s.insightWeek, { color: c.accent }]}>{noWidow(`+${week} esta semana`)}</Text>}
-                </TouchableOpacity>
-              ))}
-            </View>
-            {!!topDishes.length && (
-              <View style={s.topDishes}>
-                <Text style={[s.groupLabel, { color: c.textSecondary }]}>{noWidow('Lo que más gusta')}</Text>
-                {topDishes.map((dish) => (
-                  <View key={dish.dishName} style={s.topDish} accessible accessibilityLabel={`${dish.displayName}, ${dish.likes} me gusta`}>
-                    <Text style={[s.topDishName, { color: c.text }]}>{noWidow(dish.displayName)}</Text>
-                    <Ionicons name="heart" size={14} color={c.accent} />
-                    <Text style={[s.topDishCount, { color: c.textSecondary }]}>{dish.likes}</Text>
-                  </View>
-                ))}
-              </View>
-            )}
-            {!!peak && (
-              <View style={s.topDishes}>
-                <Text style={[s.groupLabel, { color: c.textSecondary }]}>{noWidow('Cuándo hay más interés')}</Text>
-                <Text style={[s.topDishName, { color: c.text }]}>{noWidow(`Los ${peak.day} de ${peak.hour} a ${peak.hour + 1} h`)}</Text>
-              </View>
-            )}
-          </Group>
-        )}
-        {/* «Hoy» (v4 §3): cuántos vieron tu menú y qué les gustó. Crear avisos
-            vive en «Crear» (el «＋» de abajo): aquí solo está lo que pasó. */}
-        <Group style={s.today}>
-          <Row lead={<IconTile icon="stats-chart-outline" />} title="Hoy" sub="Cuántas personas vieron tu menú y qué les gustó" chevron onPress={() => router.push('/hoy')} />
-        </Group>
+      <NavBar title="Actividad" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
+      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+        {__DEV__ && !getFonditaId() && <Text style={[s.proSub, { color: c.textSecondary, marginBottom: 8 }]}>{noWidow('Datos de ejemplo · actividad del negocio sin registro')}</Text>}
         {groups.length ? (
           groups.map((group) => (
             <View key={group.key}>
-              {showGroupLabels ? <GroupLabel>{group.label}</GroupLabel> : <View style={s.today} />}
+              {showGroupLabels ? <GroupLabel first={group === groups[0]}>{group.label}</GroupLabel> : null}
               <Group>{group.items.map(renderItem)}</Group>
             </View>
           ))
@@ -321,7 +274,6 @@ export default function ResenasScreen() {
           <EmptyState icon="heart-outline" title="Aún no hay nada que mostrar" body="Cuando alguien deje una reseña en tu perfil, aparecerá aquí." minHeight={280} />
         )}
       </ScrollView>
-      <BottomTabBar variant="fondero" />
       <DishLikeDetailSheet
         visible={!!detailDish}
         onClose={() => setDetailDish(null)}
@@ -335,17 +287,6 @@ export default function ResenasScreen() {
 const s = StyleSheet.create({
   root: { flex: 1 },
 
-  today: { marginTop: 16 },
-  groupLabel: { ...Type.label },
-  insightRow: { flexDirection: 'row', gap: 16 },
-  insight: { flex: 1, minWidth: 0 },
-  insightValue: { ...Type.section, fontVariant: ['tabular-nums'] },
-  insightLabel: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400' },
-  insightWeek: { marginTop: 4, fontSize: 12, lineHeight: 16, fontWeight: '700' },
-  topDishes: { marginTop: 24, gap: 8 },
-  topDish: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  topDishName: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '700' },
-  topDishCount: { fontSize: 13, lineHeight: 18, fontWeight: '500', fontVariant: ['tabular-nums'] },
   proSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400' },
   rowHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   rowText: { flex: 1, fontSize: 15, lineHeight: 20, fontWeight: '400' },

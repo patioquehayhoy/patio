@@ -6,7 +6,7 @@ import type { HorarioSemanal } from '@/lib/horario';
 import { localMenuDate } from '@/lib/menu-date';
 import { publishReminderMinute } from '@/lib/publish-timing';
 import { getLocalMenus } from '@/lib/menu-history';
-import { getFonditaHorarioSemanal, getTipoNegocio } from '@/lib/menu-store';
+import { getFonditaHorarioSemanal, getFonditaId, getTipoNegocio } from '@/lib/menu-store';
 import { defaultRitmo, getCachedRitmo } from '@/lib/ritmo';
 import { getClosedDays } from '@/lib/closed-days';
 import { cancelScheduledReminders, REMINDER_STORAGE_KEYS } from '@/lib/reminder-cleanup';
@@ -193,11 +193,22 @@ async function syncLunchReminder() {
   });
 }
 
-const REMINDER_COPY: Record<PlannedReminder['kind'], { title: string; body: string; categoryIdentifier: string }> = {
-  // Abre el editor con tu último menú: cambias lo que no hay y publicas.
-  daily: { title: '¿Ya publicaste lo de hoy?', body: 'Tu último menú ya está listo: cambia lo que no hay y publica.', categoryIdentifier: PUBLISH_CATEGORY },
+/**
+ * El aviso de publicar dice quién se lo pierde (encaje lenguaje/mercado; Jev, 24 negocios,
+ * 1 dic 2026: «Tus 186 seguidores todavía no ven el menú de hoy» 52 % publica antes de
+ * abrir, frente a 25 % de «¿Ya publicaste lo de hoy?»). Sin seguidores, quien busca cerca.
+ * Abre el editor con tu último menú: cambias lo que no hay y publicas.
+ */
+export function publishReminderBody(followers: number | null): string {
+  if (!followers) return 'Quien busca comer cerca todavía no ve tu menú de hoy.';
+  if (followers === 1) return 'Tu seguidor todavía no ve el menú de hoy.';
+  return `Tus ${followers.toLocaleString('es-MX')} seguidores todavía no ven el menú de hoy.`;
+}
+
+const REMINDER_COPY: Record<PlannedReminder['kind'], { title: string; body?: string; categoryIdentifier: string }> = {
+  daily: { title: 'Menú de hoy', categoryIdentifier: PUBLISH_CATEGORY },
   ask: { title: '¿Te seguimos avisando a diario?', body: 'Llevas unos días sin publicar. Desde hoy te avisamos una vez por semana.', categoryIdentifier: PUBLISH_ASK_CATEGORY },
-  weekly: { title: '¿Ya publicaste lo de hoy?', body: 'Tu último menú ya está listo: cambia lo que no hay y publica.', categoryIdentifier: PUBLISH_ASK_CATEGORY },
+  weekly: { title: 'Menú de hoy', categoryIdentifier: PUBLISH_ASK_CATEGORY },
 };
 
 /**
@@ -231,11 +242,17 @@ export async function syncPublishReminder(publishedToday: boolean) {
     since: await publishSince(),
     closed: await getClosedDays().catch(() => new Set<string>()),
   });
+  // Cuántos te siguen, para decir quién se pierde el menú (sin red, el aviso habla de quien busca cerca).
+  const businessId = getFonditaId();
+  const followers = businessId ? await import('@/lib/business-stats')
+    .then(({ getBusinessStats }) => getBusinessStats(businessId))
+    .then((stats) => stats?.saves ?? null)
+    .catch(() => null) : null;
   for (const [index, item] of plan.entries()) {
     const copy = REMINDER_COPY[item.kind];
     await N.scheduleNotificationAsync({
       identifier: `publish-reminder-${index}`,
-      content: { title: copy.title, body: copy.body, categoryIdentifier: copy.categoryIdentifier, data: { type: 'publish_reminder' } },
+      content: { title: copy.title, body: copy.body ?? publishReminderBody(followers), categoryIdentifier: copy.categoryIdentifier, data: { type: 'publish_reminder' } },
       trigger: { type: N.SchedulableTriggerInputTypes.DATE, date: item.date, channelId: 'default' },
     });
   }

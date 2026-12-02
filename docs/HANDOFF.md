@@ -1,5 +1,12 @@
 # HANDOFF
 
+## Cierre 2026-12-01 — retomar aquí (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: modo negocio Hoy ·
+Menús · Mi Patio con «+» aparte, editor con todo arriba, medidas dibujadas, lenguaje con
+encaje lenguaje/mercado y datos de ejemplo llenos. Producción sin cambios. Siguiente: QA
+de Parco, «Qué tan lleno» con visitas en primer plano y la búsqueda de personas.
+
 ## Cierre 2026-11-29 — retomar aquí (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: un solo sistema de

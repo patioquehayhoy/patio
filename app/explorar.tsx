@@ -2,6 +2,8 @@ import { Edge } from '@/components/edge';
 import { Chip } from '@/components/choice';
 import { Group } from '@/components/group';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
+import { DishPeek, type DishPeekItem } from '@/components/dish-peek';
+import { publicCurrency } from '@/lib/prices';
 import { hasVegetarian } from '@/lib/dish-diet';
 import { BusinessCategoryIcon, PatioGiros } from '@/components/business-category-icon';
 import { mapMarkerDetail } from '@/lib/business-category-icons';
@@ -19,7 +21,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { FoodieLoading } from '@/components/foodie-loading';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
-import { SearchField } from '@/components/search-field';
+import { SearchField, INSET } from '@/components/search-field';
 import { FoodieFilterBar, matchesFoodieFilters } from '@/components/foodie-filter-bar';
 import { FOODIE_INITIAL_REGION, useFoodieExploreController } from '@/lib/controllers/useFoodieExploreController';
 import { useFoodieFilters } from '@/lib/foodie-filters-context';
@@ -148,7 +150,7 @@ function makeStyles(t: Theme) {
     clusterPin: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: t.isDark ? 'rgba(18,19,22,0.94)' : 'rgba(255,255,255,0.96)', borderWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.12)', shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: t.isDark ? 0.28 : 0.15, shadowRadius: 7, elevation: 4 },
     searchPill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, height: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: t.isDark ? 'rgba(20,21,24,0.55)' : 'rgba(255,255,255,0.78)', ...floatingEdge(t), ...floatingSurfaceShadow(t.isDark) },
     bottomControls: { flexDirection: 'row', alignItems: 'stretch', gap: 8 },
-    aiProButton: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: Radius.option, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.accentSoft },
+    aiProButton: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: Radius.control - INSET, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.accentSoft },
     aiProText: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.accent },
     // Edge-to-edge (sin margen lateral): mismo criterio que el sheet de
     // Filtros/Listas de FoodieFilterBar — ancho completo, borde solo arriba
@@ -363,6 +365,8 @@ export default function ExplorarScreen() {
   // (no solo en el mapa idle) — así lo hace Apple Maps: los chips de filtro
   // siguen vivos y afectan los resultados de la búsqueda, no desaparecen en
   // cuanto escribes.
+  // Vistazo de la foto de un platillo en los resultados (como en la ficha).
+  const [resultPeek, setResultPeek] = useState<{ item: DishPeekItem; touchY: number } | null>(null);
   const filteredMatches = useMemo(() => topMatchPerPatio.filter((match) =>
     (!activeSavedCategories.length || (savedIds.includes(match.patio.id) && match.patio.categories.some((category) => activeSavedCategories.includes(category)))) && matchesFoodieFilters(filters, {
     patioId: match.patio.id,
@@ -1091,9 +1095,22 @@ export default function ExplorarScreen() {
                     <PlaceRow
                       key={`${match.patio.id}-${match.item.name}`}
                       patio={match.patio}
+                      // Platillo primero cuando lo que coincidió es un platillo;
+                      // si coincidió el lugar (nombre, giro, colonia), su fila de siempre.
+                      dish={match.section === 'LUGAR' ? undefined : match.item}
+                      // Platillo con foto: mantenerlo presionado la muestra, como en la ficha.
+                      peek={match.section !== 'LUGAR' && match.item.photo ? {
+                        open: (pageY) => {
+                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                          setResultPeek({ item: { name: match.item.name, description: match.item.description, price: publicCurrency(match.item.price) || undefined, photo: match.item.photo!, hash: match.item.photoHash, by: match.patio.name, count: 1 }, touchY: pageY });
+                        },
+                        close: () => setResultPeek(null),
+                      } : undefined}
                       actions={placeActions}
                       distanceLabel={distanceLabelForPatio(match.patio)}
-                      accessibilityLabel={`Abrir resultado ${match.item.name} en ${match.patio.name}`}
+                      accessibilityLabel={match.section === 'LUGAR'
+                        ? undefined
+                        : [`${match.item.name}${publicCurrency(match.item.price) ? `, ${publicCurrency(match.item.price)}` : ''}`, `en ${match.patio.name}`, match.patio.area, distanceLabelForPatio(match.patio)].filter(Boolean).join(', ')}
                       onLayout={index < SHEET_MEDIUM_ROWS ? (event) => {
                         const height = Math.max(60, Math.ceil(event.nativeEvent.layout.height));
                         setSheetRowHeights((current) => current[index] === height ? current : current.map((value, row) => row === index ? height : value));
@@ -1101,7 +1118,10 @@ export default function ExplorarScreen() {
                       onPress={() => {
                         Keyboard.dismiss();
                         void recordRecentPatio(match.patio, 'searched').catch(() => {});
-                        router.push(`/patio/${match.patio.id}`);
+                        // Al platillo: la ficha baja hasta él y lo abre (Jev, 86 %).
+                        router.push(match.section === 'LUGAR'
+                          ? `/patio/${match.patio.id}`
+                          : { pathname: '/patio/[id]', params: { id: match.patio.id, platillo: match.item.name } });
                       }}
                       onPressIn={() => {
                         // El toque resalta el pin; desplazar la lista no
@@ -1143,6 +1163,7 @@ export default function ExplorarScreen() {
       )}
       {placeActions.element}
       {showNavigation && <BottomTabBar variant="foodie" fade={false} />}
+      <DishPeek item={resultPeek?.item ?? null} sticky={false} touchY={resultPeek?.touchY} onClose={() => setResultPeek(null)} />
     </View>
   );
 }

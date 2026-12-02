@@ -33,7 +33,7 @@ export function useFoodieAccountController() {
 
   const handleDevFondero = useCallback(async () => {
     await saveUserRole('fondero').catch(() => {});
-    router.replace('/historial');
+    router.replace('/hoy');
   }, []);
 
   // Con sesión abierta no se pide el correo otra vez: la misma cuenta pasa

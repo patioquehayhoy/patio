@@ -22,6 +22,7 @@ import { sharePatio } from '@/lib/share-patio';
 import { registerPatioView } from '@/lib/stats';
 import { usePatioReviews } from '@/lib/controllers/usePatioReviews';
 import { demoPhotoHash } from '@/lib/demo-photo-hashes';
+import { DEMO_ME } from '@/lib/demo-community';
 import { noWidow } from '@/lib/typography';
 import { phoneCallUrl, whatsappUrl } from '@/lib/business-contact';
 
@@ -56,6 +57,16 @@ const DEMO_PROFILE_REVIEWS: PublicPatioReview[] = [
     timestamp: Date.now() - 1000 * 60 * 60 * 80,
     isMine: false,
   },
+  // Fonda Doña Rosa con historia (Parco, 1 dic: «como si ya tuviera seguidores, reseñas…»):
+  // corta, típica, larga, crítica, solo estrellas y con respuesta del negocio.
+  { userId: 'demo-dev1-5', author: 'Sofía P.', stars: 5, reasons: ['Sabor casero'], note: 'Las enchiladas verdes pican lo justo. Doña Rosa se acuerda de cómo te gusta el café.', timestamp: Date.now() - 1000 * 60 * 60 * 98, businessReply: 'Gracias, Sofía. El café de olla va por la casa la próxima.', isMine: false },
+  { userId: 'demo-established-1', author: 'Fernanda T.', stars: 4, reasons: ['Buena porción'], note: 'La sopa de tortilla viene con todo: aguacate, queso y chile pasilla.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 5, isMine: false },
+  { userId: 'demo-critical-4', author: 'Raúl V.', stars: 3, reasons: ['Tardaron'], note: 'Rico, pero a las dos de la tarde tardaron casi veinte minutos.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 7, businessReply: 'Tienes razón, Raúl. Ya pusimos a alguien más en la barra a esa hora.', isMine: false },
+  { userId: 'demo-longtime-1', author: 'Elena C.', stars: 5, reasons: ['Sabor casero', 'Precio justo'], note: 'Llevo años comiendo aquí entre semana. El mole rojo de los jueves es el mejor de Irrigación y la comida corrida sigue a buen precio aunque todo ha subido. Las tortillas salen del comal y el agua del día nunca está demasiado dulce.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 9, isMine: false },
+  { userId: DEMO_ME.id, author: DEMO_ME.name, stars: 5, reasons: ['Sabor casero'], note: 'Las albóndigas en chipotle, como las de mi abuela.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 12, isMine: true },
+  { userId: 'demo-dev6-3', author: 'Carmen R.', stars: 5, reasons: ['Servicio amable'], timestamp: Date.now() - 1000 * 60 * 60 * 24 * 15, isMine: false },
+  { userId: 'demo-dev1-7', author: 'Daniela F.', stars: 4, reasons: ['Rápido'], note: 'Pedí para llevar y estuvo listo en diez minutos.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 21, isMine: false },
+  { userId: 'demo-dev6-7', author: 'Gaby T.', stars: 5, reasons: ['Menú variado'], note: '¡Rico!', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 34, businessReply: 'Gracias, Gaby. Aquí te esperamos.', isMine: false },
 ];
 
 const DEMO_CRITICAL_REVIEWS: PublicPatioReview[] = [
@@ -69,6 +80,7 @@ const DEMO_ESTABLISHED_REVIEWS: PublicPatioReview[] = [
   { userId: 'demo-established-1', author: 'Fernanda T.', stars: 5, reasons: ['Sabor casero'], note: 'Venimos desde hace años. El chamorro sigue siendo el plato que siempre pedimos.', timestamp: Date.now() - 1000 * 60 * 60 * 30, isMine: false },
   { userId: 'demo-established-2', author: 'Jorge A.', stars: 4, reasons: ['Servicio amable'], note: 'Porciones generosas y servicio atento. Los domingos suele llenarse.', timestamp: Date.now() - 1000 * 60 * 60 * 70, isMine: false },
   { userId: 'demo-established-3', author: 'Pilar N.', stars: 5, reasons: ['Buena porción', 'Sabor casero'], note: 'Las enmoladas y el chile relleno valen mucho la visita.', timestamp: Date.now() - 1000 * 60 * 60 * 118, isMine: false },
+  { userId: DEMO_ME.id, author: DEMO_ME.name, stars: 5, reasons: ['Sabor casero'], note: 'El chamorro se deshace. Pedí tortillas extra y llegaron calientitas.', timestamp: Date.now() - 1000 * 60 * 60 * 140, isMine: true },
 ];
 
 const DEMO_LONGTIME_PATIO_REVIEWS: PublicPatioReview[] = [
@@ -98,7 +110,7 @@ const DEMO_DEV1_REVIEWS: PublicPatioReview[] = [
   { userId: 'demo-dev1-2', author: 'Iván R.', stars: 4, reasons: ['Rápido'], note: 'Otra vez bien.', timestamp: Date.now() - DAY * 9, photos: [{ url: `${devCustomerPhoto('1624300629298-e9de39c13be5')}&v=4`, dish: 'Al pastor' }], isMine: false },
   { userId: 'demo-dev1-4', author: 'Leo', stars: 3, reasons: ['Precio justo'], note: 'Bien, sin más.', timestamp: Date.now() - DAY * 200, photos: [{ url: `${devCustomerPhoto('1565299585323-38d6b0865b47')}&v=5`, dish: 'Al pastor' }], isMine: false },
   { userId: 'demo-dev1-5', author: 'Sofía P.', stars: 5, reasons: ['Sabor casero', 'Buena porción'], note: 'Llegué a la una y media, justo cuando salía la primera tanda de suadero. Doña Mary me reconoció de la semana pasada y me guardó lugar en la barra. Pedí tres de suadero y uno de pastor para comparar: el suadero gana, doradito de las orillas y suave por dentro. La salsa verde es de molcajete y se nota. El agua de horchata no está empalagosa. Pagué con tarjeta sin problema. Lo único: a las dos ya no cabe nadie, así que lleguen temprano o pidan para llevar. Volví el jueves con mi hermano y también salimos felices. Ya es mi lugar de los martes y, desde hoy, también de los jueves, sin duda.', timestamp: Date.now() - DAY * 2, photos: [{ url: `${devCustomerPhoto('1599974579688-8dbdd335c77f')}&v=6`, dish: 'Suadero' }], isMine: false },
-  { userId: 'demo-dev1-me', author: 'Tú', stars: 4, reasons: ['Rápido'], note: 'Rico y rápido.', timestamp: Date.now() - DAY, photos: [{ url: `${devCustomerPhoto('1551504734-5ee1c4a1479b')}&v=7`, dish: 'Campechanos' }], isMine: true },
+  { userId: DEMO_ME.id, author: DEMO_ME.name, stars: 4, reasons: ['Rápido'], note: 'Rico y rápido.', timestamp: Date.now() - DAY, photos: [{ url: `${devCustomerPhoto('1551504734-5ee1c4a1479b')}&v=7`, dish: 'Campechanos' }], isMine: true },
   // Identidad del platillo: foto de cuando el menú decía «Tacos de suadero»
   // (sale en «Suadero», que guarda ese otro nombre) y la de arriba escrita en
   // plural, «Gringas…» (se junta sola con «Gringa…»).
@@ -135,7 +147,26 @@ const withDemoPhotoHashes = (reviews: PublicPatioReview[]) => reviews.map((revie
 } : review));
 
 // Reseñas de prueba de cada lugar «Dev» (solo en desarrollo).
+// Más lugares con reseñas (1 dic): así los perfiles de ejemplo tienen historia y Valeria
+// reseñó varios lugares, no uno.
+const DEMO_MORE_REVIEWS: Record<string, PublicPatioReview[]> = {
+  'demo-pozoleria-jalisco': [
+    { userId: DEMO_ME.id, author: DEMO_ME.name, stars: 5, reasons: ['Buena porción'], note: 'Pozole rojo de los que ya casi no hay: maciza y cabeza, con su tostada.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 3, isMine: true },
+    { userId: 'demo-dev1-11', author: 'Arturo V.', stars: 4, reasons: ['Sabor casero'], note: 'El verde también vale la pena los jueves.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 6, isMine: false },
+    { userId: 'demo-review-diego', author: 'Diego M.', stars: 5, reasons: ['Precio justo'], timestamp: Date.now() - 1000 * 60 * 60 * 24 * 18, isMine: false },
+  ],
+  'demo-elotes-lupita': [
+    { userId: DEMO_ME.id, author: DEMO_ME.name, stars: 4, reasons: ['Rápido'], note: 'Esquite con tuétano, pídelo con poquito chile.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 8, isMine: true },
+    { userId: 'demo-dev1-1', author: 'Caro M.', stars: 5, reasons: ['Sabor casero'], note: 'Los mejores elotes de la colonia, sin exagerar.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 2, isMine: false },
+  ],
+  'demo-cocina-carmelita': [
+    { userId: DEMO_ME.id, author: DEMO_ME.name, stars: 4, reasons: ['Precio justo'], note: 'Comida corrida completa por 90 pesos y te sirven doble arroz si pides.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 14, isMine: true },
+    { userId: 'demo-established-3', author: 'Pilar N.', stars: 5, reasons: ['Buena porción'], note: 'Las tortitas de papa de los viernes.', timestamp: Date.now() - 1000 * 60 * 60 * 24 * 4, isMine: false },
+  ],
+};
+
 const DEMO_REVIEWS_BY_PATIO: Record<string, () => PublicPatioReview[]> = {
+  ...Object.fromEntries(Object.entries(DEMO_MORE_REVIEWS).map(([id, reviews]) => [id, () => reviews])),
   'demo-dev-1': () => withDemoPhotoHashes(DEMO_DEV1_REVIEWS),
   'demo-dev-6': () => withDemoPhotoHashes(DEMO_DEV6_REVIEWS),
   'demo-mi-patio': () => DEMO_PROFILE_REVIEWS,
@@ -148,6 +179,22 @@ function withDemoProfileReviews(patioId: string, reviews: PublicPatioReview[]) {
   if (!__DEV__) return reviews;
   const demo = DEMO_REVIEWS_BY_PATIO[patioId];
   return demo ? [...reviews, ...demo()] : reviews;
+}
+
+/** Las reseñas de ejemplo de un lugar (Actividad del negocio de ejemplo: las mismas de su ficha). */
+export function demoPatioReviews(patioId: string): PublicPatioReview[] {
+  if (!__DEV__) return [];
+  return DEMO_REVIEWS_BY_PATIO[patioId]?.() ?? [];
+}
+
+/** La gente de las reseñas «Dev», para seguir y para las listas de seguidores de prueba. */
+export function demoPeople(): { userId: string; name: string }[] {
+  if (!__DEV__) return [];
+  const people = new Map<string, string>();
+  for (const reviews of Object.values(DEMO_REVIEWS_BY_PATIO)) {
+    for (const review of reviews()) if (!review.isMine && !people.has(review.userId)) people.set(review.userId, review.author);
+  }
+  return [...people].map(([userId, name]) => ({ userId, name }));
 }
 
 /** Perfil de prueba: lo que una persona «Dev» reseñó, como lo daría el servidor. */

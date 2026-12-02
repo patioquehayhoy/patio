@@ -1,0 +1,626 @@
+{
+ "app": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías, cocinas económicas y cafés cercanos. Arriba hay un mapa con puntos de los lugares y abajo una hoja con una lista. En la hoja hay un buscador: puedes escribir un platillo («pozole») o un lugar. Al buscar, el mapa deja solo los puntos que coinciden y la lista muestra los resultados. Tocar un resultado abre la página del lugar.",
+ "vueltas": 2,
+ "opciones": {
+  "fila": {
+   "lugar": "Cada resultado es la fila del lugar, igual que sin buscar: nombre del lugar, colonia y distancia, y si está abierto. No dice el platillo. Si un lugar tiene dos platillos que coinciden, sale una sola vez. Caben 5 resultados en la hoja.",
+   "renglon": "Cada resultado es la fila del lugar con un renglón más abajo con el platillo que coincidió y su precio: «Pozole rojo · $120». Si coinciden dos, «Pozole rojo · $120 y 1 más». Cada fila es un renglón más alta: caben 4 resultados en la hoja.",
+   "platillo_primero": "Cada resultado empieza por el platillo en negritas y su precio («Pozole rojo   $120») y abajo el lugar, colonia y distancia. Un lugar con dos pozoles sale dos veces, una por platillo. Caben 4 resultados en la hoja.",
+   "dos_listas": "Arriba de la lista hay dos pestañas, «Platillos» y «Lugares». En Platillos, cada resultado empieza por el platillo; en Lugares, la fila del lugar sin platillo. Hay que elegir la pestaña; caben 4 resultados en la hoja."
+  },
+  "toque": {
+   "ficha": "Al tocar el resultado se abre la página del lugar desde arriba, y buscas el platillo en su menú.",
+   "platillo": "Al tocar el resultado se abre la página del lugar ya bajada hasta ese platillo, que se ve resaltado un momento."
+  }
+ },
+ "comensales": {
+  "oficina": {
+   "rapidez": {
+    "probabilidades": {
+     "lugar": 0.030000000000000002,
+     "renglon": 0.245,
+     "platillo_primero": 0.7250000000000001,
+     "dos_listas": 0.0
+    },
+    "elige": "platillo_primero"
+   },
+   "no_equivocarse": {
+    "probabilidades": {
+     "lugar": 0.0,
+     "renglon": 0.1,
+     "platillo_primero": 0.885,
+     "dos_listas": 0.015
+    },
+    "elige": "platillo_primero"
+   },
+   "sencillez": {
+    "probabilidades": {
+     "lugar": 0.09,
+     "renglon": 0.32999999999999996,
+     "platillo_primero": 0.5700000000000001,
+     "dos_listas": 0.01
+    },
+    "elige": "platillo_primero"
+   },
+   "lugar_por_nombre": {
+    "probabilidades": {
+     "lugar": 0.9299999999999999,
+     "renglon": 0.015,
+     "platillo_primero": 0.0,
+     "dos_listas": 0.055
+    },
+    "elige": "lugar"
+   },
+   "toque": {
+    "probabilidades": {
+     "ficha": 0.10500000000000001,
+     "platillo": 0.895
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "necesita_platillo": {
+     "type": "score",
+     "score": 2.68,
+     "confidence": 0.48,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.14,
+      "2": 0.13,
+      "3": 0.56,
+      "4": 0.15
+     }
+    },
+    "duda_lugar": {
+     "type": "score",
+     "score": 3.35,
+     "confidence": 0.52,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.02,
+      "2": 0.04,
+      "3": 0.47,
+      "4": 0.46
+     }
+    }
+   }
+  },
+  "senor": {
+   "rapidez": {
+    "probabilidades": {
+     "lugar": 0.060000000000000005,
+     "renglon": 0.16,
+     "platillo_primero": 0.78,
+     "dos_listas": 0.0
+    },
+    "elige": "platillo_primero"
+   },
+   "no_equivocarse": {
+    "probabilidades": {
+     "lugar": 0.0,
+     "renglon": 0.11000000000000001,
+     "platillo_primero": 0.8700000000000001,
+     "dos_listas": 0.02
+    },
+    "elige": "platillo_primero"
+   },
+   "sencillez": {
+    "probabilidades": {
+     "lugar": 0.4,
+     "renglon": 0.16,
+     "platillo_primero": 0.41500000000000004,
+     "dos_listas": 0.025
+    },
+    "elige": "platillo_primero"
+   },
+   "lugar_por_nombre": {
+    "probabilidades": {
+     "lugar": 0.96,
+     "renglon": 0.01,
+     "platillo_primero": 0.0,
+     "dos_listas": 0.030000000000000002
+    },
+    "elige": "lugar"
+   },
+   "toque": {
+    "probabilidades": {
+     "ficha": 0.31999999999999995,
+     "platillo": 0.6799999999999999
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "necesita_platillo": {
+     "type": "score",
+     "score": 2.74,
+     "confidence": 0.39,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.16,
+      "2": 0.1,
+      "3": 0.49,
+      "4": 0.22
+     }
+    },
+    "duda_lugar": {
+     "type": "score",
+     "score": 3.29,
+     "confidence": 0.62,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.0,
+      "1": 0.02,
+      "2": 0.04,
+      "3": 0.56,
+      "4": 0.38
+     }
+    }
+   }
+  },
+  "estudiante": {
+   "rapidez": {
+    "probabilidades": {
+     "lugar": 0.02,
+     "renglon": 0.15000000000000002,
+     "platillo_primero": 0.825,
+     "dos_listas": 0.005
+    },
+    "elige": "platillo_primero"
+   },
+   "no_equivocarse": {
+    "probabilidades": {
+     "lugar": 0.0,
+     "renglon": 0.08,
+     "platillo_primero": 0.91,
+     "dos_listas": 0.01
+    },
+    "elige": "platillo_primero"
+   },
+   "sencillez": {
+    "probabilidades": {
+     "lugar": 0.045,
+     "renglon": 0.265,
+     "platillo_primero": 0.6599999999999999,
+     "dos_listas": 0.03
+    },
+    "elige": "platillo_primero"
+   },
+   "lugar_por_nombre": {
+    "probabilidades": {
+     "lugar": 0.92,
+     "renglon": 0.02,
+     "platillo_primero": 0.0,
+     "dos_listas": 0.060000000000000005
+    },
+    "elige": "lugar"
+   },
+   "toque": {
+    "probabilidades": {
+     "ficha": 0.07,
+     "platillo": 0.93
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "necesita_platillo": {
+     "type": "score",
+     "score": 2.85,
+     "confidence": 0.44,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.11,
+      "2": 0.1,
+      "3": 0.5,
+      "4": 0.26
+     }
+    },
+    "duda_lugar": {
+     "type": "score",
+     "score": 3.31,
+     "confidence": 0.56,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.02,
+      "2": 0.05,
+      "3": 0.51,
+      "4": 0.41
+     }
+    }
+   }
+  },
+  "mama": {
+   "rapidez": {
+    "probabilidades": {
+     "lugar": 0.02,
+     "renglon": 0.105,
+     "platillo_primero": 0.865,
+     "dos_listas": 0.01
+    },
+    "elige": "platillo_primero"
+   },
+   "no_equivocarse": {
+    "probabilidades": {
+     "lugar": 0.0,
+     "renglon": 0.13,
+     "platillo_primero": 0.85,
+     "dos_listas": 0.02
+    },
+    "elige": "platillo_primero"
+   },
+   "sencillez": {
+    "probabilidades": {
+     "lugar": 0.175,
+     "renglon": 0.28500000000000003,
+     "platillo_primero": 0.525,
+     "dos_listas": 0.015
+    },
+    "elige": "platillo_primero"
+   },
+   "lugar_por_nombre": {
+    "probabilidades": {
+     "lugar": 0.935,
+     "renglon": 0.01,
+     "platillo_primero": 0.0,
+     "dos_listas": 0.055
+    },
+    "elige": "lugar"
+   },
+   "toque": {
+    "probabilidades": {
+     "ficha": 0.07500000000000001,
+     "platillo": 0.925
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "necesita_platillo": {
+     "type": "score",
+     "score": 3.1,
+     "confidence": 0.54,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.06,
+      "2": 0.08,
+      "3": 0.53,
+      "4": 0.32
+     }
+    },
+    "duda_lugar": {
+     "type": "score",
+     "score": 3.35,
+     "confidence": 0.56,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.01,
+      "2": 0.04,
+      "3": 0.5,
+      "4": 0.44
+     }
+    }
+   }
+  },
+  "foraneo": {
+   "rapidez": {
+    "probabilidades": {
+     "lugar": 0.09,
+     "renglon": 0.26,
+     "platillo_primero": 0.64,
+     "dos_listas": 0.01
+    },
+    "elige": "platillo_primero"
+   },
+   "no_equivocarse": {
+    "probabilidades": {
+     "lugar": 0.0,
+     "renglon": 0.095,
+     "platillo_primero": 0.895,
+     "dos_listas": 0.01
+    },
+    "elige": "platillo_primero"
+   },
+   "sencillez": {
+    "probabilidades": {
+     "lugar": 0.19,
+     "renglon": 0.25,
+     "platillo_primero": 0.53,
+     "dos_listas": 0.03
+    },
+    "elige": "platillo_primero"
+   },
+   "lugar_por_nombre": {
+    "probabilidades": {
+     "lugar": 0.9550000000000001,
+     "renglon": 0.01,
+     "platillo_primero": 0.0,
+     "dos_listas": 0.034999999999999996
+    },
+    "elige": "lugar"
+   },
+   "toque": {
+    "probabilidades": {
+     "ficha": 0.085,
+     "platillo": 0.915
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "necesita_platillo": {
+     "type": "score",
+     "score": 2.84,
+     "confidence": 0.54,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.1,
+      "2": 0.13,
+      "3": 0.57,
+      "4": 0.19
+     }
+    },
+    "duda_lugar": {
+     "type": "score",
+     "score": 3.28,
+     "confidence": 0.57,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.02,
+      "2": 0.05,
+      "3": 0.53,
+      "4": 0.39
+     }
+    }
+   }
+  },
+  "jubilada": {
+   "rapidez": {
+    "probabilidades": {
+     "lugar": 0.105,
+     "renglon": 0.22,
+     "platillo_primero": 0.6599999999999999,
+     "dos_listas": 0.015
+    },
+    "elige": "platillo_primero"
+   },
+   "no_equivocarse": {
+    "probabilidades": {
+     "lugar": 0.0,
+     "renglon": 0.115,
+     "platillo_primero": 0.865,
+     "dos_listas": 0.02
+    },
+    "elige": "platillo_primero"
+   },
+   "sencillez": {
+    "probabilidades": {
+     "lugar": 0.31,
+     "renglon": 0.28,
+     "platillo_primero": 0.385,
+     "dos_listas": 0.025
+    },
+    "elige": "platillo_primero"
+   },
+   "lugar_por_nombre": {
+    "probabilidades": {
+     "lugar": 0.97,
+     "renglon": 0.01,
+     "platillo_primero": 0.0,
+     "dos_listas": 0.02
+    },
+    "elige": "lugar"
+   },
+   "toque": {
+    "probabilidades": {
+     "ficha": 0.16,
+     "platillo": 0.8400000000000001
+    },
+    "elige": "platillo"
+   },
+   "escalas": {
+    "necesita_platillo": {
+     "type": "score",
+     "score": 3.05,
+     "confidence": 0.46,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.09,
+      "2": 0.08,
+      "3": 0.46,
+      "4": 0.36
+     }
+    },
+    "duda_lugar": {
+     "type": "score",
+     "score": 3.24,
+     "confidence": 0.59,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.02,
+      "2": 0.05,
+      "3": 0.55,
+      "4": 0.37
+     }
+    }
+   }
+  }
+ },
+ "negocios": {
+  "fonda": {
+   "te_conviene": {
+    "probabilidades": {
+     "lugar": 0.01,
+     "renglon": 0.08,
+     "platillo_primero": 0.895,
+     "dos_listas": 0.015
+    },
+    "elige": "platillo_primero"
+   },
+   "escalas": {
+    "precio_visible": {
+     "type": "score",
+     "score": 2.31,
+     "confidence": 0.17,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.09,
+      "1": 0.2,
+      "2": 0.17,
+      "3": 0.39,
+      "4": 0.15
+     }
+    }
+   }
+  },
+  "taquero": {
+   "te_conviene": {
+    "probabilidades": {
+     "lugar": 0.005,
+     "renglon": 0.09,
+     "platillo_primero": 0.895,
+     "dos_listas": 0.01
+    },
+    "elige": "platillo_primero"
+   },
+   "escalas": {
+    "precio_visible": {
+     "type": "score",
+     "score": 2.23,
+     "confidence": 0.17,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.09,
+      "1": 0.22,
+      "2": 0.17,
+      "3": 0.41,
+      "4": 0.11
+     }
+    }
+   }
+  },
+  "restaurantera": {
+   "te_conviene": {
+    "probabilidades": {
+     "lugar": 0.015,
+     "renglon": 0.07500000000000001,
+     "platillo_primero": 0.9,
+     "dos_listas": 0.01
+    },
+    "elige": "platillo_primero"
+   },
+   "escalas": {
+    "precio_visible": {
+     "type": "score",
+     "score": 2.1,
+     "confidence": 0.09,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.12,
+      "1": 0.22,
+      "2": 0.2,
+      "3": 0.37,
+      "4": 0.09
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,8508 @@
+{
+ "explorar-light": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "",
+    "left": 33.5,
+    "right": 343.5,
+    "top": 79.5,
+    "bottom": 95.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Abierto",
+    "left": 53.5,
+    "right": 295.5,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 142,
+    "right": 231,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Filtros",
+    "left": 166,
+    "right": 190,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 250,
+    "right": 123,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Listas",
+    "left": 274,
+    "right": 84,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 347,
+    "right": 26,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 33,
+    "right": 340,
+    "top": 22.5,
+    "bottom": 43.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "¿Qué se te antoja?",
+    "left": 61,
+    "right": 206,
+    "top": 23.5,
+    "bottom": 42.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Buscando alrededor",
+    "left": 137,
+    "right": 137,
+    "top": 443,
+    "bottom": 458,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 123.5,
+    "right": 247.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Mapa",
+    "left": 122,
+    "right": 246,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 185.5,
+    "right": 185.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Patios",
+    "left": 182.5,
+    "right": 182.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 247.5,
+    "right": 123.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Perfil",
+    "left": 246.5,
+    "right": 122.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 179,
+    "top": 391.5,
+    "width": 34.5,
+    "height": 34.5,
+    "radius": 17,
+    "border": "2px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "0px"
+   },
+   {
+    "left": 105.5,
+    "top": 786,
+    "width": 58,
+    "height": 48,
+    "radius": 24,
+    "border": "0px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "1px"
+   }
+  ],
+  "nested": [
+   {
+    "outer": 28,
+    "gap": 4,
+    "inner": 24,
+    "concentric": 24,
+    "at": [
+     105.5,
+     786
+    ]
+   },
+   {
+    "outer": 28,
+    "gap": 4,
+    "inner": 24,
+    "concentric": 24,
+    "at": [
+     105.5,
+     786
+    ]
+   }
+  ]
+ },
+ "historial-light": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "Hoy",
+    "left": 28,
+    "right": 341.5,
+    "top": 31,
+    "bottom": 46,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 347,
+    "right": 26,
+    "top": 17.5,
+    "bottom": 38.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Todavía no publicas el menú de hoy",
+    "left": 28,
+    "right": 112,
+    "top": 72.5,
+    "bottom": 91.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Esta semana",
+    "left": 28,
+    "right": 289.5,
+    "top": 133,
+    "bottom": 148,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 217,
+    "right": 148,
+    "top": 183,
+    "bottom": 201,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 183,
+    "bottom": 201,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "LUN",
+    "left": 38.5,
+    "right": 331.5,
+    "top": 174,
+    "bottom": 188,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "30",
+    "left": 40,
+    "right": 333,
+    "top": 189,
+    "bottom": 209,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Menú del día",
+    "left": 84,
+    "right": 218,
+    "top": 172.5,
+    "bottom": 191.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "5 platillos",
+    "left": 84,
+    "right": 257.5,
+    "top": 195.5,
+    "bottom": 210.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 217,
+    "right": 148,
+    "top": 251,
+    "bottom": 269,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 251,
+    "bottom": 269,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "DOM",
+    "left": 36.5,
+    "right": 329.5,
+    "top": 242,
+    "bottom": 256,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "29",
+    "left": 40,
+    "right": 333,
+    "top": 257,
+    "bottom": 277,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Menú del día",
+    "left": 84,
+    "right": 218,
+    "top": 240.5,
+    "bottom": 259.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "4 platillos",
+    "left": 84,
+    "right": 257,
+    "top": 263.5,
+    "bottom": 278.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 217,
+    "right": 148,
+    "top": 319,
+    "bottom": 337,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 319,
+    "bottom": 337,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "VIE",
+    "left": 41,
+    "right": 334,
+    "top": 310,
+    "bottom": 324,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "27",
+    "left": 40,
+    "right": 333,
+    "top": 325,
+    "bottom": 345,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Menú del día",
+    "left": 84,
+    "right": 218,
+    "top": 308.5,
+    "bottom": 327.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "5 platillos",
+    "left": 84,
+    "right": 257.5,
+    "top": 331.5,
+    "bottom": 346.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 61.5,
+    "right": 309.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Menús",
+    "left": 57.5,
+    "right": 305.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 123.5,
+    "right": 247.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Actividad",
+    "left": 113,
+    "right": 237,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 184.5,
+    "right": 184.5,
+    "top": 791.5,
+    "bottom": 815.5,
+    "size": "24px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Crear",
+    "left": 184,
+    "right": 184,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 247.5,
+    "right": 123.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Mi Patio",
+    "left": 240.5,
+    "right": 116.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 309.5,
+    "right": 61.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Ajustes",
+    "left": 303.5,
+    "right": 55.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 16,
+    "top": 56,
+    "width": 361,
+    "height": 52,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 56,
+    "width": 361,
+    "height": 52,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 158,
+    "width": 361,
+    "height": 204,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 170,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 238,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 306,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 158,
+    "width": 361,
+    "height": 204,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 39.5,
+    "top": 782,
+    "width": 314,
+    "height": 56,
+    "radius": 28,
+    "border": "0px"
+   },
+   {
+    "left": 43.5,
+    "top": 786,
+    "width": 58,
+    "height": 48,
+    "radius": 24,
+    "border": "0px"
+   },
+   {
+    "left": 39.5,
+    "top": 782,
+    "width": 314,
+    "height": 56,
+    "radius": 28,
+    "border": "1px"
+   }
+  ],
+  "nested": [
+   {
+    "outer": 18,
+    "gap": 12,
+    "inner": 11,
+    "concentric": 6,
+    "at": [
+     28,
+     170
+    ]
+   },
+   {
+    "outer": 18,
+    "gap": 12,
+    "inner": 11,
+    "concentric": 6,
+    "at": [
+     28,
+     170
+    ]
+   },
+   {
+    "outer": 28,
+    "gap": 4,
+    "inner": 24,
+    "concentric": 24,
+    "at": [
+     43.5,
+     786
+    ]
+   },
+   {
+    "outer": 28,
+    "gap": 4,
+    "inner": 24,
+    "concentric": 24,
+    "at": [
+     43.5,
+     786
+    ]
+   }
+  ]
+ },
+ "favoritos-light": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "",
+    "left": 32,
+    "right": 341,
+    "top": 22.5,
+    "bottom": 43.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 33.5,
+    "right": 343.5,
+    "top": 79.5,
+    "bottom": 95.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Abierto",
+    "left": 53.5,
+    "right": 295.5,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 142,
+    "right": 231,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Filtros",
+    "left": 166,
+    "right": 190,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 250,
+    "right": 123,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Listas",
+    "left": 274,
+    "right": 84,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 347,
+    "right": 26,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Sin horario",
+    "left": 28,
+    "right": 301.5,
+    "top": 127,
+    "bottom": 142,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "6",
+    "left": 357,
+    "right": 28,
+    "top": 127,
+    "bottom": 142,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 185.5,
+    "bottom": 203.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 175.5,
+    "bottom": 213.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 39,
+    "right": 332,
+    "top": 174.5,
+    "bottom": 197.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Cochitacos",
+    "left": 84,
+    "right": 226.5,
+    "top": 165,
+    "bottom": 184,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$38",
+    "left": 337.5,
+    "right": 28,
+    "top": 165,
+    "bottom": 183,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 188,
+    "bottom": 203,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 209,
+    "bottom": 222,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 209,
+    "bottom": 223,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 270.5,
+    "bottom": 288.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 260.5,
+    "bottom": 298.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Cocina Carmelita",
+    "left": 84,
+    "right": 184.5,
+    "top": 250,
+    "bottom": 269,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$90",
+    "left": 337.5,
+    "right": 28,
+    "top": 250,
+    "bottom": 268,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 273,
+    "bottom": 288,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 294,
+    "bottom": 307,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 294,
+    "bottom": 308,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 355.5,
+    "bottom": 373.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 345.5,
+    "bottom": 383.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 39,
+    "right": 332,
+    "top": 344.5,
+    "bottom": 367.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Don Bonachón",
+    "left": 84,
+    "right": 202,
+    "top": 335,
+    "bottom": 354,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$95",
+    "left": 337.5,
+    "right": 28,
+    "top": 335,
+    "bottom": 353,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 358,
+    "bottom": 373,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 379,
+    "bottom": 392,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 379,
+    "bottom": 393,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 440.5,
+    "bottom": 458.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 430.5,
+    "bottom": 468.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 39,
+    "right": 332,
+    "top": 429.5,
+    "bottom": 452.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Elotes Doña Lupita",
+    "left": 84,
+    "right": 173,
+    "top": 420,
+    "bottom": 439,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$45",
+    "left": 337.5,
+    "right": 28,
+    "top": 420,
+    "bottom": 438,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 443,
+    "bottom": 458,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 464,
+    "bottom": 477,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 464,
+    "bottom": 478,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 525.5,
+    "bottom": 543.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 515.5,
+    "bottom": 553.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Pastelería La Nube",
+    "left": 84,
+    "right": 173.5,
+    "top": 505,
+    "bottom": 524,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$40",
+    "left": 337.5,
+    "right": 28,
+    "top": 505,
+    "bottom": 523,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 528,
+    "bottom": 543,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 549,
+    "bottom": 562,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 549,
+    "bottom": 563,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 610.5,
+    "bottom": 628.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 600.5,
+    "bottom": 638.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 39,
+    "right": 332,
+    "top": 599.5,
+    "bottom": 622.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Pozolería Jalisco",
+    "left": 84,
+    "right": 188,
+    "top": 590,
+    "bottom": 609,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$110",
+    "left": 328.5,
+    "right": 28,
+    "top": 590,
+    "bottom": 608,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Legaria",
+    "left": 84,
+    "right": 267.5,
+    "top": 613,
+    "bottom": 628,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 634,
+    "bottom": 647,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 634,
+    "bottom": 648,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 123.5,
+    "right": 247.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Mapa",
+    "left": 122,
+    "right": 246,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 185.5,
+    "right": 185.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Patios",
+    "left": 182.5,
+    "right": 182.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 247.5,
+    "right": 123.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Perfil",
+    "left": 246.5,
+    "right": 122.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 16,
+    "top": 8,
+    "width": 361,
+    "height": 50,
+    "radius": 12.5,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 152,
+    "width": 361,
+    "height": 510,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 164,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 249,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 334,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 419,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 504,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 589,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 152,
+    "width": 361,
+    "height": 510,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "0px"
+   },
+   {
+    "left": 167.5,
+    "top": 786,
+    "width": 58,
+    "height": 48,
+    "radius": 24,
+    "border": "0px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "1px"
+   }
+  ],
+  "nested": [
+   {
+    "outer": 18,
+    "gap": 12,
+    "inner": 11,
+    "concentric": 6,
+    "at": [
+     28,
+     164
+    ]
+   },
+   {
+    "outer": 18,
+    "gap": 12,
+    "inner": 11,
+    "concentric": 6,
+    "at": [
+     28,
+     164
+    ]
+   }
+  ]
+ },
+ "patio-demo-dev-1-light": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "Fondita Dev",
+    "left": 14.5,
+    "right": 180,
+    "top": 161,
+    "bottom": 204,
+    "size": "32px",
+    "line": "39px",
+    "weight": "400"
+   },
+   {
+    "text": "Cocina de barrio de la mañana a la noche",
+    "left": 15.5,
+    "right": 114.5,
+    "top": 205,
+    "bottom": 223,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "203",
+    "left": 15.5,
+    "right": 349.5,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "seguidores",
+    "left": 43.5,
+    "right": 274.5,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "·",
+    "left": 118.5,
+    "right": 265,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "★ 4.3 (13)",
+    "left": 128,
+    "right": 203,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "· $95",
+    "left": 190.5,
+    "right": 167,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Seguir",
+    "left": 299,
+    "right": 50,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 28,
+    "right": 345,
+    "top": 19.5,
+    "bottom": 40.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 345,
+    "right": 28,
+    "top": 19.5,
+    "bottom": 40.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 28,
+    "right": 345,
+    "top": 331,
+    "bottom": 352,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "2×1 en aguas frescas, hoy de 2 a 4 pm.",
+    "left": 56,
+    "right": 93.5,
+    "top": 331,
+    "bottom": 349,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Comida corrida",
+    "left": 16,
+    "right": 266,
+    "top": 390,
+    "bottom": 409,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$95",
+    "left": 347.5,
+    "right": 16,
+    "top": 390,
+    "bottom": 409,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Solo guisado",
+    "left": 16,
+    "right": 283.5,
+    "top": 423,
+    "bottom": 442,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$70",
+    "left": 348.5,
+    "right": 16,
+    "top": 423,
+    "bottom": 442,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Ejecutivo",
+    "left": 16,
+    "right": 310,
+    "top": 456,
+    "bottom": 475,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$1,250",
+    "left": 328,
+    "right": 16,
+    "top": 456,
+    "bottom": 475,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Desayunos",
+    "left": 16,
+    "right": 256,
+    "top": 498,
+    "bottom": 527,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "$95",
+    "left": 346,
+    "right": 16,
+    "top": 503,
+    "bottom": 523,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Chilaquiles verdes con pollo y crema",
+    "left": 16,
+    "right": 116,
+    "top": 539,
+    "bottom": 558,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con frijoles refritos y un huevo estrell",
+    "left": 16,
+    "right": 153.5,
+    "top": 562,
+    "bottom": 577,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$95",
+    "left": 318.5,
+    "right": 45,
+    "top": 539,
+    "bottom": 558,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 540,
+    "bottom": 556,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Molletes con pico de gallo",
+    "left": 16,
+    "right": 191,
+    "top": 592,
+    "bottom": 611,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$65",
+    "left": 318.5,
+    "right": 45,
+    "top": 592,
+    "bottom": 611,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 593,
+    "bottom": 609,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Huevos a la mexicana",
+    "left": 16,
+    "right": 222,
+    "top": 625,
+    "bottom": 644,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con tortillas recién hechas",
+    "left": 16,
+    "right": 230,
+    "top": 648,
+    "bottom": 663,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$70",
+    "left": 319.5,
+    "right": 45,
+    "top": 625,
+    "bottom": 644,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 626,
+    "bottom": 642,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Entradas",
+    "left": 16,
+    "right": 278,
+    "top": 687,
+    "bottom": 716,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Guacamole con totopos",
+    "left": 16,
+    "right": 204.5,
+    "top": 728,
+    "bottom": 747,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$75",
+    "left": 320,
+    "right": 45,
+    "top": 728,
+    "bottom": 747,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 729,
+    "bottom": 745,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Queso fundido con chorizo",
+    "left": 16,
+    "right": 183.5,
+    "top": 761,
+    "bottom": 780,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Para compartir, con tortillas de harina",
+    "left": 16,
+    "right": 173,
+    "top": 784,
+    "bottom": 799,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$85",
+    "left": 318.5,
+    "right": 45,
+    "top": 761,
+    "bottom": 780,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 762,
+    "bottom": 778,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Sopas",
+    "left": 16,
+    "right": 309,
+    "top": 823,
+    "bottom": 852,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Sopa de fideo",
+    "left": 16,
+    "right": 277.5,
+    "top": 864,
+    "bottom": 883,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 865,
+    "bottom": 881,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Consomé de pollo con arroz y garbanzo",
+    "left": 16,
+    "right": 94,
+    "top": 897,
+    "bottom": 916,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con limón, cebolla y chile serrano",
+    "left": 16,
+    "right": 193,
+    "top": 920,
+    "bottom": 935,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 898,
+    "bottom": 914,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Crema de elote",
+    "left": 16,
+    "right": 267.5,
+    "top": 950,
+    "bottom": 969,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 951,
+    "bottom": 967,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Platos fuertes",
+    "left": 16,
+    "right": 218.5,
+    "top": 992,
+    "bottom": 1021,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Milanesa de res empanizada con papas a l",
+    "left": 16,
+    "right": 92,
+    "top": 1033,
+    "bottom": 1073,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con ensalada de la casa",
+    "left": 16,
+    "right": 242,
+    "top": 1077,
+    "bottom": 1092,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$120",
+    "left": 312,
+    "right": 45,
+    "top": 1033,
+    "bottom": 1052,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1034,
+    "bottom": 1050,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 16,
+    "right": 365,
+    "top": 1108,
+    "bottom": 1121,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Recomendado",
+    "left": 32,
+    "right": 274.5,
+    "top": 1107,
+    "bottom": 1122,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Mole poblano con pollo",
+    "left": 16,
+    "right": 210.5,
+    "top": 1127,
+    "bottom": 1146,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$110",
+    "left": 315.5,
+    "right": 45,
+    "top": 1107,
+    "bottom": 1126,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1108,
+    "bottom": 1124,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Pechuga a la plancha",
+    "left": 16,
+    "right": 224.5,
+    "top": 1160,
+    "bottom": 1179,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$105",
+    "left": 312,
+    "right": 45,
+    "top": 1160,
+    "bottom": 1179,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1161,
+    "bottom": 1177,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Chile relleno de queso en caldillo de ji",
+    "left": 16,
+    "right": 117,
+    "top": 1193,
+    "bottom": 1233,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$115",
+    "left": 316.5,
+    "right": 45,
+    "top": 1193,
+    "bottom": 1212,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1194,
+    "bottom": 1210,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Tacos",
+    "left": 16,
+    "right": 311,
+    "top": 1256,
+    "bottom": 1285,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Al pastor",
+    "left": 16,
+    "right": 312,
+    "top": 1297,
+    "bottom": 1316,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 87.5,
+    "right": 291.5,
+    "top": 1300,
+    "bottom": 1314,
+    "size": "14px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Orden de cuatro, con piña",
+    "left": 16,
+    "right": 234,
+    "top": 1320,
+    "bottom": 1335,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$60",
+    "left": 317.5,
+    "right": 45,
+    "top": 1297,
+    "bottom": 1316,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1298,
+    "bottom": 1314,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Suadero",
+    "left": 16,
+    "right": 315.5,
+    "top": 1350,
+    "bottom": 1369,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 84,
+    "right": 295,
+    "top": 1353,
+    "bottom": 1367,
+    "size": "14px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Con cebolla y cilantro",
+    "left": 16,
+    "right": 258.5,
+    "top": 1373,
+    "bottom": 1388,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$60",
+    "left": 317.5,
+    "right": 45,
+    "top": 1350,
+    "bottom": 1369,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1351,
+    "bottom": 1367,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Campechanos",
+    "left": 16,
+    "right": 271.5,
+    "top": 1403,
+    "bottom": 1422,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 127.5,
+    "right": 251.5,
+    "top": 1406,
+    "bottom": 1420,
+    "size": "14px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "$65",
+    "left": 318.5,
+    "right": 45,
+    "top": 1403,
+    "bottom": 1422,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1404,
+    "bottom": 1420,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Gringa de pastor con queso",
+    "left": 16,
+    "right": 178.5,
+    "top": 1436,
+    "bottom": 1455,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 221,
+    "right": 158,
+    "top": 1439,
+    "bottom": 1453,
+    "size": "14px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "$70",
+    "left": 319.5,
+    "right": 45,
+    "top": 1436,
+    "bottom": 1455,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1437,
+    "bottom": 1453,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Antojitos",
+    "left": 16,
+    "right": 276.5,
+    "top": 1478,
+    "bottom": 1507,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Quesadilla de huitlacoche",
+    "left": 16,
+    "right": 191,
+    "top": 1519,
+    "bottom": 1538,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$45",
+    "left": 318.5,
+    "right": 45,
+    "top": 1519,
+    "bottom": 1538,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1520,
+    "bottom": 1536,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Sope de tinga",
+    "left": 16,
+    "right": 278,
+    "top": 1552,
+    "bottom": 1571,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$40",
+    "left": 317.5,
+    "right": 45,
+    "top": 1552,
+    "bottom": 1571,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1553,
+    "bottom": 1569,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Tlacoyo de frijol con nopales y queso fr",
+    "left": 16,
+    "right": 110,
+    "top": 1585,
+    "bottom": 1625,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$40",
+    "left": 317.5,
+    "right": 45,
+    "top": 1585,
+    "bottom": 1604,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1586,
+    "bottom": 1602,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Vegetariano",
+    "left": 16,
+    "right": 241.5,
+    "top": 1648,
+    "bottom": 1677,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Bowl de quinoa con verduras asadas y hum",
+    "left": 16,
+    "right": 100.5,
+    "top": 1689,
+    "bottom": 1729,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$110",
+    "left": 315.5,
+    "right": 45,
+    "top": 1689,
+    "bottom": 1708,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1690,
+    "bottom": 1706,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Tacos de coliflor al pastor",
+    "left": 16,
+    "right": 194,
+    "top": 1743,
+    "bottom": 1762,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$75",
+    "left": 320,
+    "right": 45,
+    "top": 1743,
+    "bottom": 1762,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1744,
+    "bottom": 1760,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Bebidas",
+    "left": 16,
+    "right": 289.5,
+    "top": 1785,
+    "bottom": 1814,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Agua de horchata",
+    "left": 16,
+    "right": 249.5,
+    "top": 1826,
+    "bottom": 1845,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$25",
+    "left": 319,
+    "right": 45,
+    "top": 1826,
+    "bottom": 1845,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1827,
+    "bottom": 1843,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Agua de jamaica",
+    "left": 16,
+    "right": 258,
+    "top": 1859,
+    "bottom": 1878,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Sin azúcar si la pides",
+    "left": 16,
+    "right": 262.5,
+    "top": 1882,
+    "bottom": 1897,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$25",
+    "left": 319,
+    "right": 45,
+    "top": 1859,
+    "bottom": 1878,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1860,
+    "bottom": 1876,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Limonada mineral",
+    "left": 16,
+    "right": 248.5,
+    "top": 1912,
+    "bottom": 1931,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$35",
+    "left": 318.5,
+    "right": 45,
+    "top": 1912,
+    "bottom": 1931,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1913,
+    "bottom": 1929,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Refresco",
+    "left": 16,
+    "right": 311.5,
+    "top": 1945,
+    "bottom": 1964,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$25",
+    "left": 319,
+    "right": 45,
+    "top": 1945,
+    "bottom": 1964,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1946,
+    "bottom": 1962,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Café",
+    "left": 16,
+    "right": 325.5,
+    "top": 1987,
+    "bottom": 2016,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Café de olla",
+    "left": 16,
+    "right": 292.5,
+    "top": 2028,
+    "bottom": 2047,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$30",
+    "left": 317.5,
+    "right": 45,
+    "top": 2028,
+    "bottom": 2047,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2029,
+    "bottom": 2045,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Americano",
+    "left": 16,
+    "right": 297.5,
+    "top": 2061,
+    "bottom": 2080,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$35",
+    "left": 318.5,
+    "right": 45,
+    "top": 2061,
+    "bottom": 2080,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2062,
+    "bottom": 2078,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Capuchino con leche de avena",
+    "left": 16,
+    "right": 157.5,
+    "top": 2094,
+    "bottom": 2113,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$55",
+    "left": 319,
+    "right": 45,
+    "top": 2094,
+    "bottom": 2113,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2095,
+    "bottom": 2111,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Postres",
+    "left": 16,
+    "right": 290.5,
+    "top": 2136,
+    "bottom": 2165,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Pastel de tres leches",
+    "left": 16,
+    "right": 228,
+    "top": 2177,
+    "bottom": 2196,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$45",
+    "left": 318.5,
+    "right": 45,
+    "top": 2177,
+    "bottom": 2196,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2178,
+    "bottom": 2194,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Flan napolitano",
+    "left": 16,
+    "right": 266,
+    "top": 2210,
+    "bottom": 2229,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$40",
+    "left": 317.5,
+    "right": 45,
+    "top": 2210,
+    "bottom": 2229,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2211,
+    "bottom": 2227,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Arroz con leche",
+    "left": 16,
+    "right": 264.5,
+    "top": 2243,
+    "bottom": 2262,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$35",
+    "left": 318.5,
+    "right": 45,
+    "top": 2243,
+    "bottom": 2262,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2244,
+    "bottom": 2260,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Pay de queso con zarzamora",
+    "left": 16,
+    "right": 171,
+    "top": 2276,
+    "bottom": 2295,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$50",
+    "left": 318,
+    "right": 45,
+    "top": 2276,
+    "bottom": 2295,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2277,
+    "bottom": 2293,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "La carta",
+    "left": 16,
+    "right": 263.5,
+    "top": 2335,
+    "bottom": 2370,
+    "size": "26px",
+    "line": "32px",
+    "weight": "400"
+   },
+   {
+    "text": "Lo que hay todos los días.",
+    "left": 16,
+    "right": 235,
+    "top": 2372,
+    "bottom": 2387,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "De siempre",
+    "left": 16,
+    "right": 252.5,
+    "top": 2403,
+    "bottom": 2432,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Milanesa de pollo con arroz y ensalada",
+    "left": 16,
+    "right": 101.5,
+    "top": 2444,
+    "bottom": 2463,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$110",
+    "left": 315.5,
+    "right": 45,
+    "top": 2444,
+    "bottom": 2463,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2445,
+    "bottom": 2461,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Enchiladas suizas",
+    "left": 16,
+    "right": 249,
+    "top": 2477,
+    "bottom": 2496,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con crema, queso gratinado y frijoles",
+    "left": 16,
+    "right": 173,
+    "top": 2500,
+    "bottom": 2515,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$85",
+    "left": 318.5,
+    "right": 45,
+    "top": 2477,
+    "bottom": 2496,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2478,
+    "bottom": 2494,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Para llevar",
+    "left": 16,
+    "right": 258.5,
+    "top": 2539,
+    "bottom": 2568,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 187.5,
+    "right": 187.5,
+    "top": 871,
+    "bottom": 889,
+    "size": "18px",
+    "line": "normal",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 0,
+    "top": 0,
+    "width": 393,
+    "height": 852,
+    "radius": 26,
+    "border": "0px"
+   },
+   {
+    "left": 0,
+    "top": 294,
+    "width": 393,
+    "height": 6424,
+    "radius": 26,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 318,
+    "width": 361,
+    "height": 47,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 2776,
+    "width": 361,
+    "height": 172,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 2776,
+    "width": 361,
+    "height": 172,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 2964,
+    "width": 361,
+    "height": 92,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 3301,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3366,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3426,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 108,
+    "top": 3426,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 188,
+    "top": 3426,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 3301,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 3562,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3627,
+    "width": 88.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3687,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 3562,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 3823,
+    "width": 361,
+    "height": 273,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3908,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3968,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 3823,
+    "width": 361,
+    "height": 273,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 4104,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4169,
+    "width": 51.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4229,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 4104,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 4365,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4430,
+    "width": 74.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4490,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 4365,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 4626,
+    "width": 361,
+    "height": 473,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4691,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 114,
+    "top": 4691,
+    "width": 88.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4971,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 4626,
+    "width": 361,
+    "height": 473,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5107,
+    "width": 361,
+    "height": 201,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5172,
+    "width": 51.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5232,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5107,
+    "width": 361,
+    "height": 201,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5316,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5381,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5441,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5316,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5577,
+    "width": 361,
+    "height": 173,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5642,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5577,
+    "width": 361,
+    "height": 173,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5758,
+    "width": 361,
+    "height": 213,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5823,
+    "width": 88.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 120.5,
+    "top": 5823,
+    "width": 51.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5758,
+    "width": 361,
+    "height": 213,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5979,
+    "width": 361,
+    "height": 353,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 6044,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 114,
+    "top": 6044,
+    "width": 74.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5979,
+    "width": 361,
+    "height": 353,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 6340,
+    "width": 361,
+    "height": 193,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 6405,
+    "width": 60.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 6340,
+    "width": 361,
+    "height": 193,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 6541,
+    "width": 361,
+    "height": 153,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 6606,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 6541,
+    "width": 361,
+    "height": 153,
+    "radius": 18,
+    "border": "1px"
+   }
+  ],
+  "nested": []
+ },
+ "menu-editar-desde-ultimo-light": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "",
+    "left": 24,
+    "right": 349,
+    "top": 18.5,
+    "bottom": 39.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 150.5,
+    "right": 226.5,
+    "top": 20.5,
+    "bottom": 36.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Programar",
+    "left": 170.5,
+    "right": 150,
+    "top": 20,
+    "bottom": 38,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Publicar",
+    "left": 295,
+    "right": 42,
+    "top": 20,
+    "bottom": 38,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Sin publicar",
+    "left": 16,
+    "right": 312,
+    "top": 66,
+    "bottom": 81,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 186.5,
+    "right": 190.5,
+    "top": 65.5,
+    "bottom": 81.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Vista previa",
+    "left": 208.5,
+    "right": 120.5,
+    "top": 66,
+    "bottom": 81,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 288.5,
+    "right": 88.5,
+    "top": 65.5,
+    "bottom": 81.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Seleccionar",
+    "left": 310.5,
+    "right": 16,
+    "top": 66,
+    "bottom": 81,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Nombre del menú (opcional)",
+    "left": 16,
+    "right": 213,
+    "top": 109,
+    "bottom": 124,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 223,
+    "bottom": 241,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 180,
+    "right": 203,
+    "top": 215,
+    "bottom": 235,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 302,
+    "bottom": 320,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 286.5,
+    "bottom": 309.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 277,
+    "bottom": 296,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 451,
+    "bottom": 469,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 380.5,
+    "bottom": 403.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "¿Es vegetariano? Así lo encuentra quien ",
+    "left": 72,
+    "right": 224,
+    "top": 447,
+    "bottom": 516,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Sí",
+    "left": 72,
+    "right": 309.5,
+    "top": 528,
+    "bottom": 543,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "No",
+    "left": 99.5,
+    "right": 277,
+    "top": 528,
+    "bottom": 543,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 371,
+    "bottom": 390,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 600,
+    "bottom": 618,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 584.5,
+    "bottom": 607.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 575,
+    "bottom": 594,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 28,
+    "right": 345,
+    "top": 667.5,
+    "bottom": 688.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Platillo",
+    "left": 72,
+    "right": 279.5,
+    "top": 669,
+    "bottom": 687,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 723,
+    "bottom": 741,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 180,
+    "right": 203,
+    "top": 715,
+    "bottom": 735,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 802,
+    "bottom": 820,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 786.5,
+    "bottom": 809.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 777,
+    "bottom": 796,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 896,
+    "bottom": 914,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 880.5,
+    "bottom": 903.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 871,
+    "bottom": 890,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 28,
+    "right": 345,
+    "top": 963.5,
+    "bottom": 984.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Platillo",
+    "left": 72,
+    "right": 279.5,
+    "top": 965,
+    "bottom": 983,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 16,
+    "right": 357,
+    "top": 1007.5,
+    "bottom": 1028.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Sección",
+    "left": 40,
+    "right": 300.5,
+    "top": 1009,
+    "bottom": 1027,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [],
+  "nested": []
+ },
+ "cuenta-light": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "",
+    "left": 302,
+    "right": 69,
+    "top": 14.5,
+    "bottom": 37.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 346,
+    "right": 25,
+    "top": 14.5,
+    "bottom": 37.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 180.5,
+    "right": 180.5,
+    "top": 95.5,
+    "bottom": 127.5,
+    "size": "32px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Valeria M.",
+    "left": 129.5,
+    "right": 129.5,
+    "top": 158,
+    "bottom": 193,
+    "size": "26px",
+    "line": "32px",
+    "weight": "400"
+   },
+   {
+    "text": "@",
+    "left": 163,
+    "right": 219,
+    "top": 195,
+    "bottom": 210,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "vale.come",
+    "left": 174,
+    "right": 163,
+    "top": 195,
+    "bottom": 210,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "2",
+    "left": 110.5,
+    "right": 272,
+    "top": 229,
+    "bottom": 249,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "reseñas",
+    "left": 95.5,
+    "right": 256.5,
+    "top": 253,
+    "bottom": 267,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "7",
+    "left": 191.5,
+    "right": 191.5,
+    "top": 229,
+    "bottom": 249,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "seguidores",
+    "left": 168,
+    "right": 168,
+    "top": 253,
+    "bottom": 267,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "0",
+    "left": 272,
+    "right": 110.5,
+    "top": 229,
+    "bottom": 249,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "siguiendo",
+    "left": 252,
+    "right": 91,
+    "top": 253,
+    "bottom": 267,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Fondas, mercados y tacos de la Narvarte.",
+    "left": 65.5,
+    "right": 65.5,
+    "top": 277,
+    "bottom": 295,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Editar perfil",
+    "left": 157.5,
+    "right": 157.5,
+    "top": 321,
+    "bottom": 339,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Datos de ejemplo · acceso sin registro",
+    "left": 99.5,
+    "right": 99.5,
+    "top": 361,
+    "bottom": 375,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Fotos",
+    "left": 61,
+    "right": 299,
+    "top": 414,
+    "bottom": 429,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Reseñas",
+    "left": 171,
+    "right": 171,
+    "top": 414,
+    "bottom": 429,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Listas",
+    "left": 298,
+    "right": 60,
+    "top": 414,
+    "bottom": 429,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 123.5,
+    "right": 247.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Mapa",
+    "left": 122,
+    "right": 246,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 185.5,
+    "right": 185.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Patios",
+    "left": 182.5,
+    "right": 182.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 247.5,
+    "right": 123.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Perfil",
+    "left": 246.5,
+    "right": 122.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 16,
+    "top": 400,
+    "width": 361,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 18,
+    "top": 402,
+    "width": 119,
+    "height": 40,
+    "radius": 9,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 456,
+    "width": 115,
+    "height": 115,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "0px"
+   },
+   {
+    "left": 229.5,
+    "top": 786,
+    "width": 58,
+    "height": 48,
+    "radius": 24,
+    "border": "0px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "1px"
+   }
+  ],
+  "nested": [
+   {
+    "outer": 11,
+    "gap": 2,
+    "inner": 9,
+    "concentric": 9,
+    "at": [
+     18,
+     402
+    ]
+   }
+  ]
+ },
+ "onboarding-light": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "¿Cómo vas a usar Patio?",
+    "left": 109,
+    "right": 101.5,
+    "top": 70,
+    "bottom": 137,
+    "size": "26px",
+    "line": "32px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 52,
+    "right": 319,
+    "top": 699.5,
+    "bottom": 722.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Ver qué hay hoy",
+    "left": 97,
+    "right": 182.5,
+    "top": 691.5,
+    "bottom": 710.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Lugares cerca de ti y lo que tienen hoy",
+    "left": 97,
+    "right": 84,
+    "top": 714.5,
+    "bottom": 729.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 336,
+    "right": 41,
+    "top": 702.5,
+    "bottom": 718.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 53,
+    "right": 320,
+    "top": 778.5,
+    "bottom": 799.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Publicar lo que preparo",
+    "left": 97,
+    "right": 129,
+    "top": 769.5,
+    "bottom": 788.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Crea el perfil de tu negocio",
+    "left": 97,
+    "right": 147.5,
+    "top": 792.5,
+    "bottom": 807.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 336,
+    "right": 41,
+    "top": 780.5,
+    "bottom": 796.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 41,
+    "top": 689,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 41,
+    "top": 767,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   }
+  ],
+  "nested": []
+ },
+ "entrada-light": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "¿Qué hay hoy?",
+    "left": 138.5,
+    "right": 138.5,
+    "top": 486,
+    "bottom": 507,
+    "size": "15px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Saaaaaaabes.",
+    "left": 142,
+    "right": 142,
+    "top": 509,
+    "bottom": 530,
+    "size": "15px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Entrar a Patio",
+    "left": 148,
+    "right": 148,
+    "top": 733.5,
+    "bottom": 752.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "DEV ·",
+    "left": 153,
+    "right": 211.5,
+    "top": 778,
+    "bottom": 792,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "01/12 20:54",
+    "left": 181.5,
+    "right": 153,
+    "top": 778,
+    "bottom": 792,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "Foodie",
+    "left": 86.5,
+    "right": 271,
+    "top": 813,
+    "bottom": 827,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Fondero",
+    "left": 162,
+    "right": 188,
+    "top": 813,
+    "bottom": 827,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Onboarding",
+    "left": 245,
+    "right": 86.5,
+    "top": 813,
+    "bottom": 827,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [],
+  "nested": []
+ },
+ "explorar-dark": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "",
+    "left": 33.5,
+    "right": 343.5,
+    "top": 79.5,
+    "bottom": 95.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Abierto",
+    "left": 53.5,
+    "right": 295.5,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 142,
+    "right": 231,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Filtros",
+    "left": 166,
+    "right": 190,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 250,
+    "right": 123,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Listas",
+    "left": 274,
+    "right": 84,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 347,
+    "right": 26,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 33,
+    "right": 340,
+    "top": 22.5,
+    "bottom": 43.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "¿Qué se te antoja?",
+    "left": 61,
+    "right": 206,
+    "top": 23.5,
+    "bottom": 42.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 123.5,
+    "right": 247.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Mapa",
+    "left": 122,
+    "right": 246,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 185.5,
+    "right": 185.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Patios",
+    "left": 182.5,
+    "right": 182.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 247.5,
+    "right": 123.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Perfil",
+    "left": 246.5,
+    "right": 122.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "0px"
+   },
+   {
+    "left": 105.5,
+    "top": 786,
+    "width": 58,
+    "height": 48,
+    "radius": 24,
+    "border": "0px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "1px"
+   }
+  ],
+  "nested": [
+   {
+    "outer": 28,
+    "gap": 4,
+    "inner": 24,
+    "concentric": 24,
+    "at": [
+     105.5,
+     786
+    ]
+   },
+   {
+    "outer": 28,
+    "gap": 4,
+    "inner": 24,
+    "concentric": 24,
+    "at": [
+     105.5,
+     786
+    ]
+   }
+  ]
+ },
+ "historial-dark": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "Hoy",
+    "left": 28,
+    "right": 341.5,
+    "top": 31,
+    "bottom": 46,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 347,
+    "right": 26,
+    "top": 17.5,
+    "bottom": 38.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Todavía no publicas el menú de hoy",
+    "left": 28,
+    "right": 112,
+    "top": 72.5,
+    "bottom": 91.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Esta semana",
+    "left": 28,
+    "right": 289.5,
+    "top": 133,
+    "bottom": 148,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 217,
+    "right": 148,
+    "top": 183,
+    "bottom": 201,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 183,
+    "bottom": 201,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "LUN",
+    "left": 38.5,
+    "right": 331.5,
+    "top": 174,
+    "bottom": 188,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "30",
+    "left": 40,
+    "right": 333,
+    "top": 189,
+    "bottom": 209,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Menú del día",
+    "left": 84,
+    "right": 218,
+    "top": 172.5,
+    "bottom": 191.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "5 platillos",
+    "left": 84,
+    "right": 257.5,
+    "top": 195.5,
+    "bottom": 210.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 217,
+    "right": 148,
+    "top": 251,
+    "bottom": 269,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 251,
+    "bottom": 269,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "DOM",
+    "left": 36.5,
+    "right": 329.5,
+    "top": 242,
+    "bottom": 256,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "29",
+    "left": 40,
+    "right": 333,
+    "top": 257,
+    "bottom": 277,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Menú del día",
+    "left": 84,
+    "right": 218,
+    "top": 240.5,
+    "bottom": 259.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "4 platillos",
+    "left": 84,
+    "right": 257,
+    "top": 263.5,
+    "bottom": 278.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 217,
+    "right": 148,
+    "top": 319,
+    "bottom": 337,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 319,
+    "bottom": 337,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "VIE",
+    "left": 41,
+    "right": 334,
+    "top": 310,
+    "bottom": 324,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "27",
+    "left": 40,
+    "right": 333,
+    "top": 325,
+    "bottom": 345,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Menú del día",
+    "left": 84,
+    "right": 218,
+    "top": 308.5,
+    "bottom": 327.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "5 platillos",
+    "left": 84,
+    "right": 257.5,
+    "top": 331.5,
+    "bottom": 346.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 61.5,
+    "right": 309.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Menús",
+    "left": 57.5,
+    "right": 305.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 123.5,
+    "right": 247.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Actividad",
+    "left": 113,
+    "right": 237,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 184.5,
+    "right": 184.5,
+    "top": 791.5,
+    "bottom": 815.5,
+    "size": "24px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Crear",
+    "left": 184,
+    "right": 184,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 247.5,
+    "right": 123.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Mi Patio",
+    "left": 240.5,
+    "right": 116.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 309.5,
+    "right": 61.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Ajustes",
+    "left": 303.5,
+    "right": 55.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 16,
+    "top": 56,
+    "width": 361,
+    "height": 52,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 56,
+    "width": 361,
+    "height": 52,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 158,
+    "width": 361,
+    "height": 204,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 170,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 238,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 306,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 158,
+    "width": 361,
+    "height": 204,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 39.5,
+    "top": 782,
+    "width": 314,
+    "height": 56,
+    "radius": 28,
+    "border": "0px"
+   },
+   {
+    "left": 43.5,
+    "top": 786,
+    "width": 58,
+    "height": 48,
+    "radius": 24,
+    "border": "0px"
+   },
+   {
+    "left": 39.5,
+    "top": 782,
+    "width": 314,
+    "height": 56,
+    "radius": 28,
+    "border": "1px"
+   }
+  ],
+  "nested": [
+   {
+    "outer": 18,
+    "gap": 12,
+    "inner": 11,
+    "concentric": 6,
+    "at": [
+     28,
+     170
+    ]
+   },
+   {
+    "outer": 18,
+    "gap": 12,
+    "inner": 11,
+    "concentric": 6,
+    "at": [
+     28,
+     170
+    ]
+   },
+   {
+    "outer": 28,
+    "gap": 4,
+    "inner": 24,
+    "concentric": 24,
+    "at": [
+     43.5,
+     786
+    ]
+   },
+   {
+    "outer": 28,
+    "gap": 4,
+    "inner": 24,
+    "concentric": 24,
+    "at": [
+     43.5,
+     786
+    ]
+   }
+  ]
+ },
+ "favoritos-dark": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "",
+    "left": 32,
+    "right": 341,
+    "top": 22.5,
+    "bottom": 43.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 33.5,
+    "right": 343.5,
+    "top": 79.5,
+    "bottom": 95.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Abierto",
+    "left": 53.5,
+    "right": 295.5,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 142,
+    "right": 231,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Filtros",
+    "left": 166,
+    "right": 190,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 250,
+    "right": 123,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Listas",
+    "left": 274,
+    "right": 84,
+    "top": 80,
+    "bottom": 95,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 347,
+    "right": 26,
+    "top": 77.5,
+    "bottom": 98.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Sin horario",
+    "left": 28,
+    "right": 301.5,
+    "top": 127,
+    "bottom": 142,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "6",
+    "left": 357,
+    "right": 28,
+    "top": 127,
+    "bottom": 142,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 185.5,
+    "bottom": 203.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 175.5,
+    "bottom": 213.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 39,
+    "right": 332,
+    "top": 174.5,
+    "bottom": 197.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Cochitacos",
+    "left": 84,
+    "right": 226.5,
+    "top": 165,
+    "bottom": 184,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$38",
+    "left": 337.5,
+    "right": 28,
+    "top": 165,
+    "bottom": 183,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 188,
+    "bottom": 203,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 209,
+    "bottom": 222,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 209,
+    "bottom": 223,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 270.5,
+    "bottom": 288.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 260.5,
+    "bottom": 298.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Cocina Carmelita",
+    "left": 84,
+    "right": 184.5,
+    "top": 250,
+    "bottom": 269,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$90",
+    "left": 337.5,
+    "right": 28,
+    "top": 250,
+    "bottom": 268,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 273,
+    "bottom": 288,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 294,
+    "bottom": 307,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 294,
+    "bottom": 308,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 355.5,
+    "bottom": 373.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 345.5,
+    "bottom": 383.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 39,
+    "right": 332,
+    "top": 344.5,
+    "bottom": 367.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Don Bonachón",
+    "left": 84,
+    "right": 202,
+    "top": 335,
+    "bottom": 354,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$95",
+    "left": 337.5,
+    "right": 28,
+    "top": 335,
+    "bottom": 353,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 358,
+    "bottom": 373,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 379,
+    "bottom": 392,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 379,
+    "bottom": 393,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 440.5,
+    "bottom": 458.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 430.5,
+    "bottom": 468.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 39,
+    "right": 332,
+    "top": 429.5,
+    "bottom": 452.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Elotes Doña Lupita",
+    "left": 84,
+    "right": 173,
+    "top": 420,
+    "bottom": 439,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$45",
+    "left": 337.5,
+    "right": 28,
+    "top": 420,
+    "bottom": 438,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 443,
+    "bottom": 458,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 464,
+    "bottom": 477,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 464,
+    "bottom": 478,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 525.5,
+    "bottom": 543.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 515.5,
+    "bottom": 553.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Pastelería La Nube",
+    "left": 84,
+    "right": 173.5,
+    "top": 505,
+    "bottom": 524,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$40",
+    "left": 337.5,
+    "right": 28,
+    "top": 505,
+    "bottom": 523,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Irrigación",
+    "left": 84,
+    "right": 257,
+    "top": 528,
+    "bottom": 543,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 549,
+    "bottom": 562,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 549,
+    "bottom": 563,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Más",
+    "left": 207,
+    "right": 158,
+    "top": 610.5,
+    "bottom": 628.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Dejar\nde seguir",
+    "left": 286.5,
+    "right": 43.5,
+    "top": 600.5,
+    "bottom": 638.5,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 39,
+    "right": 332,
+    "top": 599.5,
+    "bottom": 622.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Pozolería Jalisco",
+    "left": 84,
+    "right": 188,
+    "top": 590,
+    "bottom": 609,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$110",
+    "left": 328.5,
+    "right": 28,
+    "top": 590,
+    "bottom": 608,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Legaria",
+    "left": 84,
+    "right": 267.5,
+    "top": 613,
+    "bottom": 628,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 86,
+    "right": 295,
+    "top": 634,
+    "bottom": 647,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "5.0",
+    "left": 104,
+    "right": 272.5,
+    "top": 634,
+    "bottom": 648,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 123.5,
+    "right": 247.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Mapa",
+    "left": 122,
+    "right": 246,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 185.5,
+    "right": 185.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Patios",
+    "left": 182.5,
+    "right": 182.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 247.5,
+    "right": 123.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Perfil",
+    "left": 246.5,
+    "right": 122.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 16,
+    "top": 8,
+    "width": 361,
+    "height": 50,
+    "radius": 12.5,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 152,
+    "width": 361,
+    "height": 510,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 164,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 249,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 334,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 419,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 504,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 28,
+    "top": 589,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 152,
+    "width": 361,
+    "height": 510,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "0px"
+   },
+   {
+    "left": 167.5,
+    "top": 786,
+    "width": 58,
+    "height": 48,
+    "radius": 24,
+    "border": "0px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "1px"
+   }
+  ],
+  "nested": [
+   {
+    "outer": 18,
+    "gap": 12,
+    "inner": 11,
+    "concentric": 6,
+    "at": [
+     28,
+     164
+    ]
+   },
+   {
+    "outer": 18,
+    "gap": 12,
+    "inner": 11,
+    "concentric": 6,
+    "at": [
+     28,
+     164
+    ]
+   }
+  ]
+ },
+ "patio-demo-dev-1-dark": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "Fondita Dev",
+    "left": 14.5,
+    "right": 180,
+    "top": 161,
+    "bottom": 204,
+    "size": "32px",
+    "line": "39px",
+    "weight": "400"
+   },
+   {
+    "text": "Cocina de barrio de la mañana a la noche",
+    "left": 15.5,
+    "right": 114.5,
+    "top": 205,
+    "bottom": 223,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "203",
+    "left": 15.5,
+    "right": 349.5,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "seguidores",
+    "left": 43.5,
+    "right": 274.5,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "·",
+    "left": 118.5,
+    "right": 265,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "★ 4.3 (13)",
+    "left": 128,
+    "right": 203,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "· $95",
+    "left": 190.5,
+    "right": 167,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Seguir",
+    "left": 299,
+    "right": 50,
+    "top": 249,
+    "bottom": 267,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 28,
+    "right": 345,
+    "top": 19.5,
+    "bottom": 40.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 345,
+    "right": 28,
+    "top": 19.5,
+    "bottom": 40.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 28,
+    "right": 345,
+    "top": 331,
+    "bottom": 352,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "2×1 en aguas frescas, hoy de 2 a 4 pm.",
+    "left": 56,
+    "right": 93.5,
+    "top": 331,
+    "bottom": 349,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Comida corrida",
+    "left": 16,
+    "right": 266,
+    "top": 390,
+    "bottom": 409,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$95",
+    "left": 347.5,
+    "right": 16,
+    "top": 390,
+    "bottom": 409,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Solo guisado",
+    "left": 16,
+    "right": 283.5,
+    "top": 423,
+    "bottom": 442,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$70",
+    "left": 348.5,
+    "right": 16,
+    "top": 423,
+    "bottom": 442,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Ejecutivo",
+    "left": 16,
+    "right": 310,
+    "top": 456,
+    "bottom": 475,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$1,250",
+    "left": 328,
+    "right": 16,
+    "top": 456,
+    "bottom": 475,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Desayunos",
+    "left": 16,
+    "right": 256,
+    "top": 498,
+    "bottom": 527,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "$95",
+    "left": 346,
+    "right": 16,
+    "top": 503,
+    "bottom": 523,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Chilaquiles verdes con pollo y crema",
+    "left": 16,
+    "right": 116,
+    "top": 539,
+    "bottom": 558,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con frijoles refritos y un huevo estrell",
+    "left": 16,
+    "right": 153.5,
+    "top": 562,
+    "bottom": 577,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$95",
+    "left": 318.5,
+    "right": 45,
+    "top": 539,
+    "bottom": 558,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 540,
+    "bottom": 556,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Molletes con pico de gallo",
+    "left": 16,
+    "right": 191,
+    "top": 592,
+    "bottom": 611,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$65",
+    "left": 318.5,
+    "right": 45,
+    "top": 592,
+    "bottom": 611,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 593,
+    "bottom": 609,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Huevos a la mexicana",
+    "left": 16,
+    "right": 222,
+    "top": 625,
+    "bottom": 644,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con tortillas recién hechas",
+    "left": 16,
+    "right": 230,
+    "top": 648,
+    "bottom": 663,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$70",
+    "left": 319.5,
+    "right": 45,
+    "top": 625,
+    "bottom": 644,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 626,
+    "bottom": 642,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Entradas",
+    "left": 16,
+    "right": 278,
+    "top": 687,
+    "bottom": 716,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Guacamole con totopos",
+    "left": 16,
+    "right": 204.5,
+    "top": 728,
+    "bottom": 747,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$75",
+    "left": 320,
+    "right": 45,
+    "top": 728,
+    "bottom": 747,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 729,
+    "bottom": 745,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Queso fundido con chorizo",
+    "left": 16,
+    "right": 183.5,
+    "top": 761,
+    "bottom": 780,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Para compartir, con tortillas de harina",
+    "left": 16,
+    "right": 173,
+    "top": 784,
+    "bottom": 799,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$85",
+    "left": 318.5,
+    "right": 45,
+    "top": 761,
+    "bottom": 780,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 762,
+    "bottom": 778,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Sopas",
+    "left": 16,
+    "right": 309,
+    "top": 823,
+    "bottom": 852,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Sopa de fideo",
+    "left": 16,
+    "right": 277.5,
+    "top": 864,
+    "bottom": 883,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 865,
+    "bottom": 881,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Consomé de pollo con arroz y garbanzo",
+    "left": 16,
+    "right": 94,
+    "top": 897,
+    "bottom": 916,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con limón, cebolla y chile serrano",
+    "left": 16,
+    "right": 193,
+    "top": 920,
+    "bottom": 935,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 898,
+    "bottom": 914,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Crema de elote",
+    "left": 16,
+    "right": 267.5,
+    "top": 950,
+    "bottom": 969,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 951,
+    "bottom": 967,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Platos fuertes",
+    "left": 16,
+    "right": 218.5,
+    "top": 992,
+    "bottom": 1021,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Milanesa de res empanizada con papas a l",
+    "left": 16,
+    "right": 92,
+    "top": 1033,
+    "bottom": 1073,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con ensalada de la casa",
+    "left": 16,
+    "right": 242,
+    "top": 1077,
+    "bottom": 1092,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$120",
+    "left": 312,
+    "right": 45,
+    "top": 1033,
+    "bottom": 1052,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1034,
+    "bottom": 1050,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 16,
+    "right": 365,
+    "top": 1108,
+    "bottom": 1121,
+    "size": "12px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Recomendado",
+    "left": 32,
+    "right": 274.5,
+    "top": 1107,
+    "bottom": 1122,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Mole poblano con pollo",
+    "left": 16,
+    "right": 210.5,
+    "top": 1127,
+    "bottom": 1146,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$110",
+    "left": 315.5,
+    "right": 45,
+    "top": 1107,
+    "bottom": 1126,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1108,
+    "bottom": 1124,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Pechuga a la plancha",
+    "left": 16,
+    "right": 224.5,
+    "top": 1160,
+    "bottom": 1179,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$105",
+    "left": 312,
+    "right": 45,
+    "top": 1160,
+    "bottom": 1179,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1161,
+    "bottom": 1177,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Chile relleno de queso en caldillo de ji",
+    "left": 16,
+    "right": 117,
+    "top": 1193,
+    "bottom": 1233,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$115",
+    "left": 316.5,
+    "right": 45,
+    "top": 1193,
+    "bottom": 1212,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1194,
+    "bottom": 1210,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Tacos",
+    "left": 16,
+    "right": 311,
+    "top": 1256,
+    "bottom": 1285,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Al pastor",
+    "left": 16,
+    "right": 312,
+    "top": 1297,
+    "bottom": 1316,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 87.5,
+    "right": 291.5,
+    "top": 1300,
+    "bottom": 1314,
+    "size": "14px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Orden de cuatro, con piña",
+    "left": 16,
+    "right": 234,
+    "top": 1320,
+    "bottom": 1335,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$60",
+    "left": 317.5,
+    "right": 45,
+    "top": 1297,
+    "bottom": 1316,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1298,
+    "bottom": 1314,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Suadero",
+    "left": 16,
+    "right": 315.5,
+    "top": 1350,
+    "bottom": 1369,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 84,
+    "right": 295,
+    "top": 1353,
+    "bottom": 1367,
+    "size": "14px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Con cebolla y cilantro",
+    "left": 16,
+    "right": 258.5,
+    "top": 1373,
+    "bottom": 1388,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$60",
+    "left": 317.5,
+    "right": 45,
+    "top": 1350,
+    "bottom": 1369,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1351,
+    "bottom": 1367,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Campechanos",
+    "left": 16,
+    "right": 271.5,
+    "top": 1403,
+    "bottom": 1422,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 127.5,
+    "right": 251.5,
+    "top": 1406,
+    "bottom": 1420,
+    "size": "14px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "$65",
+    "left": 318.5,
+    "right": 45,
+    "top": 1403,
+    "bottom": 1422,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1404,
+    "bottom": 1420,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Gringa de pastor con queso",
+    "left": 16,
+    "right": 178.5,
+    "top": 1436,
+    "bottom": 1455,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 221,
+    "right": 158,
+    "top": 1439,
+    "bottom": 1453,
+    "size": "14px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "$70",
+    "left": 319.5,
+    "right": 45,
+    "top": 1436,
+    "bottom": 1455,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1437,
+    "bottom": 1453,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Antojitos",
+    "left": 16,
+    "right": 276.5,
+    "top": 1478,
+    "bottom": 1507,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Quesadilla de huitlacoche",
+    "left": 16,
+    "right": 191,
+    "top": 1519,
+    "bottom": 1538,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$45",
+    "left": 318.5,
+    "right": 45,
+    "top": 1519,
+    "bottom": 1538,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1520,
+    "bottom": 1536,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Sope de tinga",
+    "left": 16,
+    "right": 278,
+    "top": 1552,
+    "bottom": 1571,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$40",
+    "left": 317.5,
+    "right": 45,
+    "top": 1552,
+    "bottom": 1571,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1553,
+    "bottom": 1569,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Tlacoyo de frijol con nopales y queso fr",
+    "left": 16,
+    "right": 110,
+    "top": 1585,
+    "bottom": 1625,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$40",
+    "left": 317.5,
+    "right": 45,
+    "top": 1585,
+    "bottom": 1604,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1586,
+    "bottom": 1602,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Vegetariano",
+    "left": 16,
+    "right": 241.5,
+    "top": 1648,
+    "bottom": 1677,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Bowl de quinoa con verduras asadas y hum",
+    "left": 16,
+    "right": 100.5,
+    "top": 1689,
+    "bottom": 1729,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$110",
+    "left": 315.5,
+    "right": 45,
+    "top": 1689,
+    "bottom": 1708,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1690,
+    "bottom": 1706,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Tacos de coliflor al pastor",
+    "left": 16,
+    "right": 194,
+    "top": 1743,
+    "bottom": 1762,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$75",
+    "left": 320,
+    "right": 45,
+    "top": 1743,
+    "bottom": 1762,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1744,
+    "bottom": 1760,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Bebidas",
+    "left": 16,
+    "right": 289.5,
+    "top": 1785,
+    "bottom": 1814,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Agua de horchata",
+    "left": 16,
+    "right": 249.5,
+    "top": 1826,
+    "bottom": 1845,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$25",
+    "left": 319,
+    "right": 45,
+    "top": 1826,
+    "bottom": 1845,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1827,
+    "bottom": 1843,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Agua de jamaica",
+    "left": 16,
+    "right": 258,
+    "top": 1859,
+    "bottom": 1878,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Sin azúcar si la pides",
+    "left": 16,
+    "right": 262.5,
+    "top": 1882,
+    "bottom": 1897,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$25",
+    "left": 319,
+    "right": 45,
+    "top": 1859,
+    "bottom": 1878,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1860,
+    "bottom": 1876,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Limonada mineral",
+    "left": 16,
+    "right": 248.5,
+    "top": 1912,
+    "bottom": 1931,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$35",
+    "left": 318.5,
+    "right": 45,
+    "top": 1912,
+    "bottom": 1931,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1913,
+    "bottom": 1929,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Refresco",
+    "left": 16,
+    "right": 311.5,
+    "top": 1945,
+    "bottom": 1964,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$25",
+    "left": 319,
+    "right": 45,
+    "top": 1945,
+    "bottom": 1964,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 1946,
+    "bottom": 1962,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Café",
+    "left": 16,
+    "right": 325.5,
+    "top": 1987,
+    "bottom": 2016,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Café de olla",
+    "left": 16,
+    "right": 292.5,
+    "top": 2028,
+    "bottom": 2047,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$30",
+    "left": 317.5,
+    "right": 45,
+    "top": 2028,
+    "bottom": 2047,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2029,
+    "bottom": 2045,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Americano",
+    "left": 16,
+    "right": 297.5,
+    "top": 2061,
+    "bottom": 2080,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$35",
+    "left": 318.5,
+    "right": 45,
+    "top": 2061,
+    "bottom": 2080,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2062,
+    "bottom": 2078,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Capuchino con leche de avena",
+    "left": 16,
+    "right": 157.5,
+    "top": 2094,
+    "bottom": 2113,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$55",
+    "left": 319,
+    "right": 45,
+    "top": 2094,
+    "bottom": 2113,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2095,
+    "bottom": 2111,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Postres",
+    "left": 16,
+    "right": 290.5,
+    "top": 2136,
+    "bottom": 2165,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Pastel de tres leches",
+    "left": 16,
+    "right": 228,
+    "top": 2177,
+    "bottom": 2196,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$45",
+    "left": 318.5,
+    "right": 45,
+    "top": 2177,
+    "bottom": 2196,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2178,
+    "bottom": 2194,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Flan napolitano",
+    "left": 16,
+    "right": 266,
+    "top": 2210,
+    "bottom": 2229,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$40",
+    "left": 317.5,
+    "right": 45,
+    "top": 2210,
+    "bottom": 2229,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2211,
+    "bottom": 2227,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Arroz con leche",
+    "left": 16,
+    "right": 264.5,
+    "top": 2243,
+    "bottom": 2262,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$35",
+    "left": 318.5,
+    "right": 45,
+    "top": 2243,
+    "bottom": 2262,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2244,
+    "bottom": 2260,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Pay de queso con zarzamora",
+    "left": 16,
+    "right": 171,
+    "top": 2276,
+    "bottom": 2295,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$50",
+    "left": 318,
+    "right": 45,
+    "top": 2276,
+    "bottom": 2295,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2277,
+    "bottom": 2293,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "La carta",
+    "left": 16,
+    "right": 263.5,
+    "top": 2335,
+    "bottom": 2370,
+    "size": "26px",
+    "line": "32px",
+    "weight": "400"
+   },
+   {
+    "text": "Lo que hay todos los días.",
+    "left": 16,
+    "right": 235,
+    "top": 2372,
+    "bottom": 2387,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "De siempre",
+    "left": 16,
+    "right": 252.5,
+    "top": 2403,
+    "bottom": 2432,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "Milanesa de pollo con arroz y ensalada",
+    "left": 16,
+    "right": 101.5,
+    "top": 2444,
+    "bottom": 2463,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "$110",
+    "left": 315.5,
+    "right": 45,
+    "top": 2444,
+    "bottom": 2463,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2445,
+    "bottom": 2461,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Enchiladas suizas",
+    "left": 16,
+    "right": 249,
+    "top": 2477,
+    "bottom": 2496,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Con crema, queso gratinado y frijoles",
+    "left": 16,
+    "right": 173,
+    "top": 2500,
+    "bottom": 2515,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$85",
+    "left": 318.5,
+    "right": 45,
+    "top": 2477,
+    "bottom": 2496,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 358.5,
+    "right": 18.5,
+    "top": 2478,
+    "bottom": 2494,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Para llevar",
+    "left": 16,
+    "right": 258.5,
+    "top": 2539,
+    "bottom": 2568,
+    "size": "21px",
+    "line": "26px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 187.5,
+    "right": 187.5,
+    "top": 871,
+    "bottom": 889,
+    "size": "18px",
+    "line": "normal",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 0,
+    "top": 0,
+    "width": 393,
+    "height": 852,
+    "radius": 26,
+    "border": "0px"
+   },
+   {
+    "left": 0,
+    "top": 294,
+    "width": 393,
+    "height": 6424,
+    "radius": 26,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 318,
+    "width": 361,
+    "height": 47,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 2776,
+    "width": 361,
+    "height": 172,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 2776,
+    "width": 361,
+    "height": 172,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 2964,
+    "width": 361,
+    "height": 92,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 3301,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3366,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3426,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 108,
+    "top": 3426,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 188,
+    "top": 3426,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 3301,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 3562,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3627,
+    "width": 88.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3687,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 3562,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 3823,
+    "width": 361,
+    "height": 273,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3908,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 3968,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 3823,
+    "width": 361,
+    "height": 273,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 4104,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4169,
+    "width": 51.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4229,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 4104,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 4365,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4430,
+    "width": 74.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4490,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 4365,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 4626,
+    "width": 361,
+    "height": 473,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4691,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 114,
+    "top": 4691,
+    "width": 88.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 4971,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 4626,
+    "width": 361,
+    "height": 473,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5107,
+    "width": 361,
+    "height": 201,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5172,
+    "width": 51.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5232,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5107,
+    "width": 361,
+    "height": 201,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5316,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5381,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5441,
+    "width": 72,
+    "height": 72,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5316,
+    "width": 361,
+    "height": 253,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5577,
+    "width": 361,
+    "height": 173,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5642,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5577,
+    "width": 361,
+    "height": 173,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5758,
+    "width": 361,
+    "height": 213,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 5823,
+    "width": 88.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 120.5,
+    "top": 5823,
+    "width": 51.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5758,
+    "width": 361,
+    "height": 213,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 5979,
+    "width": 361,
+    "height": 353,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 6044,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 114,
+    "top": 6044,
+    "width": 74.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 5979,
+    "width": 361,
+    "height": 353,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 6340,
+    "width": 361,
+    "height": 193,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 6405,
+    "width": 60.5,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 6340,
+    "width": 361,
+    "height": 193,
+    "radius": 18,
+    "border": "1px"
+   },
+   {
+    "left": 16,
+    "top": 6541,
+    "width": 361,
+    "height": 153,
+    "radius": 18,
+    "border": "0px"
+   },
+   {
+    "left": 28,
+    "top": 6606,
+    "width": 82,
+    "height": 24,
+    "radius": 6,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 6541,
+    "width": 361,
+    "height": 153,
+    "radius": 18,
+    "border": "1px"
+   }
+  ],
+  "nested": []
+ },
+ "menu-editar-desde-ultimo-dark": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "",
+    "left": 24,
+    "right": 349,
+    "top": 18.5,
+    "bottom": 39.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 150.5,
+    "right": 226.5,
+    "top": 20.5,
+    "bottom": 36.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Programar",
+    "left": 170.5,
+    "right": 150,
+    "top": 20,
+    "bottom": 38,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Publicar",
+    "left": 295,
+    "right": 42,
+    "top": 20,
+    "bottom": 38,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Sin publicar",
+    "left": 16,
+    "right": 312,
+    "top": 66,
+    "bottom": 81,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 186.5,
+    "right": 190.5,
+    "top": 65.5,
+    "bottom": 81.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Vista previa",
+    "left": 208.5,
+    "right": 120.5,
+    "top": 66,
+    "bottom": 81,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 288.5,
+    "right": 88.5,
+    "top": 65.5,
+    "bottom": 81.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Seleccionar",
+    "left": 310.5,
+    "right": 16,
+    "top": 66,
+    "bottom": 81,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Nombre del menú (opcional)",
+    "left": 16,
+    "right": 213,
+    "top": 109,
+    "bottom": 124,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 223,
+    "bottom": 241,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 180,
+    "right": 203,
+    "top": 215,
+    "bottom": 235,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 302,
+    "bottom": 320,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 286.5,
+    "bottom": 309.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 277,
+    "bottom": 296,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 451,
+    "bottom": 469,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 380.5,
+    "bottom": 403.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "¿Es vegetariano? Así lo encuentra quien ",
+    "left": 72,
+    "right": 224,
+    "top": 447,
+    "bottom": 516,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Sí",
+    "left": 72,
+    "right": 309.5,
+    "top": 528,
+    "bottom": 543,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "No",
+    "left": 99.5,
+    "right": 277,
+    "top": 528,
+    "bottom": 543,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 371,
+    "bottom": 390,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 600,
+    "bottom": 618,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 584.5,
+    "bottom": 607.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 575,
+    "bottom": 594,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 28,
+    "right": 345,
+    "top": 667.5,
+    "bottom": 688.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Platillo",
+    "left": 72,
+    "right": 279.5,
+    "top": 669,
+    "bottom": 687,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 723,
+    "bottom": 741,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 180,
+    "right": 203,
+    "top": 715,
+    "bottom": 735,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 802,
+    "bottom": 820,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 786.5,
+    "bottom": 809.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 777,
+    "bottom": 796,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Eliminar",
+    "left": 295.5,
+    "right": 42.5,
+    "top": 896,
+    "bottom": 914,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 27,
+    "right": 344,
+    "top": 880.5,
+    "bottom": 903.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "$",
+    "left": 197.5,
+    "right": 186,
+    "top": 871,
+    "bottom": 890,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 28,
+    "right": 345,
+    "top": 963.5,
+    "bottom": 984.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Platillo",
+    "left": 72,
+    "right": 279.5,
+    "top": 965,
+    "bottom": 983,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 16,
+    "right": 357,
+    "top": 1007.5,
+    "bottom": 1028.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Sección",
+    "left": 40,
+    "right": 300.5,
+    "top": 1009,
+    "bottom": 1027,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [],
+  "nested": []
+ },
+ "cuenta-dark": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "",
+    "left": 302,
+    "right": 69,
+    "top": 14.5,
+    "bottom": 37.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 346,
+    "right": 25,
+    "top": 14.5,
+    "bottom": 37.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 180.5,
+    "right": 180.5,
+    "top": 95.5,
+    "bottom": 127.5,
+    "size": "32px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Valeria M.",
+    "left": 129.5,
+    "right": 129.5,
+    "top": 158,
+    "bottom": 193,
+    "size": "26px",
+    "line": "32px",
+    "weight": "400"
+   },
+   {
+    "text": "@",
+    "left": 163,
+    "right": 219,
+    "top": 195,
+    "bottom": 210,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "vale.come",
+    "left": 174,
+    "right": 163,
+    "top": 195,
+    "bottom": 210,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "2",
+    "left": 110.5,
+    "right": 272,
+    "top": 229,
+    "bottom": 249,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "reseñas",
+    "left": 95.5,
+    "right": 256.5,
+    "top": 253,
+    "bottom": 267,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "7",
+    "left": 191.5,
+    "right": 191.5,
+    "top": 229,
+    "bottom": 249,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "seguidores",
+    "left": 168,
+    "right": 168,
+    "top": 253,
+    "bottom": 267,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "0",
+    "left": 272,
+    "right": 110.5,
+    "top": 229,
+    "bottom": 249,
+    "size": "17px",
+    "line": "22px",
+    "weight": "400"
+   },
+   {
+    "text": "siguiendo",
+    "left": 252,
+    "right": 91,
+    "top": 253,
+    "bottom": 267,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Fondas, mercados y tacos de la Narvarte.",
+    "left": 65.5,
+    "right": 65.5,
+    "top": 277,
+    "bottom": 295,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Editar perfil",
+    "left": 157.5,
+    "right": 157.5,
+    "top": 321,
+    "bottom": 339,
+    "size": "15px",
+    "line": "20px",
+    "weight": "400"
+   },
+   {
+    "text": "Datos de ejemplo · acceso sin registro",
+    "left": 99.5,
+    "right": 99.5,
+    "top": 361,
+    "bottom": 375,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Fotos",
+    "left": 61,
+    "right": 299,
+    "top": 414,
+    "bottom": 429,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Reseñas",
+    "left": 171,
+    "right": 171,
+    "top": 414,
+    "bottom": 429,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "Listas",
+    "left": 298,
+    "right": 60,
+    "top": 414,
+    "bottom": 429,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 123.5,
+    "right": 247.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Mapa",
+    "left": 122,
+    "right": 246,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 185.5,
+    "right": 185.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Patios",
+    "left": 182.5,
+    "right": 182.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 247.5,
+    "right": 123.5,
+    "top": 792,
+    "bottom": 815,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Perfil",
+    "left": 246.5,
+    "right": 122.5,
+    "top": 816.5,
+    "bottom": 828.5,
+    "size": "10px",
+    "line": "12px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 16,
+    "top": 400,
+    "width": 361,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 18,
+    "top": 402,
+    "width": 119,
+    "height": 40,
+    "radius": 9,
+    "border": "0px"
+   },
+   {
+    "left": 16,
+    "top": 456,
+    "width": 115,
+    "height": 115,
+    "radius": 12,
+    "border": "0px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "0px"
+   },
+   {
+    "left": 229.5,
+    "top": 786,
+    "width": 58,
+    "height": 48,
+    "radius": 24,
+    "border": "0px"
+   },
+   {
+    "left": 101.5,
+    "top": 782,
+    "width": 190,
+    "height": 56,
+    "radius": 28,
+    "border": "1px"
+   }
+  ],
+  "nested": [
+   {
+    "outer": 11,
+    "gap": 2,
+    "inner": 9,
+    "concentric": 9,
+    "at": [
+     18,
+     402
+    ]
+   }
+  ]
+ },
+ "onboarding-dark": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "¿Cómo vas a usar Patio?",
+    "left": 109,
+    "right": 101.5,
+    "top": 70,
+    "bottom": 137,
+    "size": "26px",
+    "line": "32px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 52,
+    "right": 319,
+    "top": 699.5,
+    "bottom": 722.5,
+    "size": "22px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Ver qué hay hoy",
+    "left": 97,
+    "right": 182.5,
+    "top": 691.5,
+    "bottom": 710.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Lugares cerca de ti y lo que tienen hoy",
+    "left": 97,
+    "right": 84,
+    "top": 714.5,
+    "bottom": 729.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 336,
+    "right": 41,
+    "top": 702.5,
+    "bottom": 718.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 53,
+    "right": 320,
+    "top": 778.5,
+    "bottom": 799.5,
+    "size": "20px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Publicar lo que preparo",
+    "left": 97,
+    "right": 129,
+    "top": 769.5,
+    "bottom": 788.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "Crea el perfil de tu negocio",
+    "left": 97,
+    "right": 147.5,
+    "top": 792.5,
+    "bottom": 807.5,
+    "size": "13px",
+    "line": "18px",
+    "weight": "400"
+   },
+   {
+    "text": "",
+    "left": 336,
+    "right": 41,
+    "top": 780.5,
+    "bottom": 796.5,
+    "size": "16px",
+    "line": "normal",
+    "weight": "400"
+   }
+  ],
+  "boxes": [
+   {
+    "left": 41,
+    "top": 689,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   },
+   {
+    "left": 41,
+    "top": 767,
+    "width": 44,
+    "height": 44,
+    "radius": 11,
+    "border": "0px"
+   }
+  ],
+  "nested": []
+ },
+ "entrada-dark": {
+  "width": 393,
+  "texts": [
+   {
+    "text": "¿Qué hay hoy?",
+    "left": 138.5,
+    "right": 138.5,
+    "top": 486,
+    "bottom": 507,
+    "size": "15px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Saaaaaaabes.",
+    "left": 142,
+    "right": 142,
+    "top": 509,
+    "bottom": 530,
+    "size": "15px",
+    "line": "normal",
+    "weight": "400"
+   },
+   {
+    "text": "Entrar a Patio",
+    "left": 148,
+    "right": 148,
+    "top": 733.5,
+    "bottom": 752.5,
+    "size": "16px",
+    "line": "21px",
+    "weight": "400"
+   },
+   {
+    "text": "DEV ·",
+    "left": 153.5,
+    "right": 211.5,
+    "top": 778,
+    "bottom": 792,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "01/12 20:55",
+    "left": 181.5,
+    "right": 153.5,
+    "top": 778,
+    "bottom": 792,
+    "size": "11px",
+    "line": "14px",
+    "weight": "400"
+   },
+   {
+    "text": "Foodie",
+    "left": 86.5,
+    "right": 271,
+    "top": 813,
+    "bottom": 827,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Fondero",
+    "left": 162,
+    "right": 188,
+    "top": 813,
+    "bottom": 827,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   },
+   {
+    "text": "Onboarding",
+    "left": 245,
+    "right": 86.5,
+    "top": 813,
+    "bottom": 827,
+    "size": "12px",
+    "line": "16px",
+    "weight": "400"
+   }
+  ],
+  "boxes": [],
+  "nested": []
+ }
+}

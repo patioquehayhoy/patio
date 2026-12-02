@@ -1,3 +1,33 @@
+## Modo negocio: Hoy · Menús · Mi Patio y «+» aparte (Parco, 2026-12-01)
+
+Decisión y datos: `docs/NAVEGACION_NEGOCIO_2026-12-01.md` (Jev, 24 negocios; Airbnb
+anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin vueltas:
+- **Hoy** (`app/hoy.tsx`, primera pestaña y donde aterriza el negocio): «Lo que ven hoy»
+  (tocar edita) o, sin publicar, el estado + el beneficio en gris («Al publicarlo, lo ven
+  quienes te siguen y quien busca comer cerca») + «Publicar el menú» (encaje
+  lenguaje/mercado, `docs/LENGUAJE_NEGOCIO_2026-12-01.md`); vistas del día con la semana; «Hoy también»
+  (Seguidores, Me gusta en platillos, Reseñas: el número de hoy, sin «nuevos»); lo que más
+  gustó y, con Pro, cuándo hay más interés. Cada renglón abre lo suyo (la lista de
+  seguidores, Actividad), nunca otra pestaña encima.
+- **Menús**: solo la colección. El de hoy va en su grupo con «Lo ven hoy»; el «···» de
+  organizar va en la etiqueta del primer grupo.
+- **Mi Patio**: la ficha como la ve la gente. Arriba: compartir a la izquierda; campana
+  (Actividad, con su punto) y engrane (Ajustes) a la derecha, como el perfil del comensal.
+  El botón del héroe es «Editar perfil» (`/perfil-editar`).
+- **Actividad** (`/resenas`) y **Ajustes** (`/perfil`) se abren encima, con «‹»; ya no son
+  pestañas ni llevan la barra. Ajustes solo trae ajustes (Equipo, Plan y los de la cuenta).
+- **Crear** no es pestaña (Apple: las pestañas navegan): círculo de vidrio del alto de la
+  barra, a 8 a su derecha, con sombra (relieve) y el «+» en acento (Parco: «el + abajo»).
+  El par barra + «+» va centrado. El punto de novedades va en la pestaña Mi Patio.
+
+## Editor: todo arriba, en una sola barra (Parco, 2026-12-01)
+
+«‹» · «···» · Programar · Publicar. «···» trae Vista previa y Seleccionar platillos (con
+dos o más). Ya no hay renglón «Guardando… / Guardado / Sin publicar»: el borrador se
+guarda solo y no se anuncia (Parco: «que no exista guardar»). Solo se dice lo que importa:
+«Lo ven hoy», «Cambios sin publicar», «Programado · …» o «No se pudo guardar el borrador».
+La etiqueta «Nombre del menú (opcional)» se queda por ahora (Parco: «déjalo»).
+
 ## Un solo sistema: las piezas (Parco, 2026-11-28 y 29)
 
 Decisión, medidas y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial
@@ -72,8 +102,8 @@ Decisiones, Jev y fuentes: `docs/MENUS_Y_PATIOS_2026-11-28.md`. Medidas:
 ## Seleccionar varios platillos (Parco, 2026-11-28)
 
 Arrastrar sirve con pocos; acomodar diez (cinco sopas, dos bebidas, dos
-postres, uno sin saber) uno por uno se complica. «Seleccionar» (junto a
-«Vista previa», con 2 o más platillos) cambia la fila de estado por la
+postres, uno sin saber) uno por uno se complica. «Seleccionar» (en «···» de la
+barra de arriba desde el 1 dic, con 2 o más platillos) cambia la fila de estado por la
 `SelectionHeader` de Menús y Guardados («3 platillos seleccionados»,
 Todos/Cancelar) y abajo pone la misma `SelectionActions`, ordenada como
 Mail (marcar, mover, eliminar): **Se acabó** (solo en el menú que ya ven),
@@ -430,7 +460,8 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
 ## Avisos del negocio: a dónde llevan (lib/notification-routes.ts, 2026-11-21)
 
 - Cada aviso abre donde se hace lo que pide, sin pasos de más:
-  «¿Ya publicaste lo de hoy?» → el editor con tu último menú ya listo
+  «Menú de hoy · Tus N seguidores todavía no ven el menú de hoy» (antes «¿Ya publicaste
+  lo de hoy?»; 1 dic 2026, `publishReminderBody`) → el editor con tu último menú ya listo
   (`/menu-editar?desde=ultimo`, `latestMenuSeed`): cambias lo que no hay y
   «Publicar». «Nueva reseña · Toca para responder» → Actividad (`/resenas`).
   «Hoy: N personas vieron tu menú» → Hoy.

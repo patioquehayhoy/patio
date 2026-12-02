@@ -4,7 +4,7 @@ import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable, Share, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions, type ScrollView } from 'react-native';
 import MapView, { Circle, Marker } from 'react-native-maps';
@@ -16,6 +16,7 @@ import { Contour, Group, GroupLabel, Row } from '@/components/group';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
+import { hasUnseenActivity } from '@/lib/activity-feed';
 import { recordPatioView } from '@/lib/patio-views';
 import { AgentSpinner } from '@/components/agent-spinner';
 import { PAYMENT_ORDER, PaymentIcon } from '@/components/payment-icon';
@@ -26,7 +27,7 @@ import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { patioCardPrice } from '@/lib/patio-card-info';
 import { usePatioDetailController } from '@/lib/controllers/usePatioDetailController';
 import { getLikedDishNames, toggleDishLike } from '@/lib/dish-likes';
-import { canonicalDishName, setMenuData } from '@/lib/menu-store';
+import { getFonditaId, canonicalDishName, setMenuData } from '@/lib/menu-store';
 import { editorSeed, loadMenuHistory, menuPublicationState } from '@/lib/controllers/useMenuHistoryController';
 import { dishKey, dishKeysOf } from '@/lib/dish-identity';
 import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/review-likes';
@@ -167,6 +168,8 @@ function makeStyles(t: Theme) {
     hero: { height: HERO_HEIGHT, backgroundColor: 'transparent', overflow: 'hidden' },
     heroImgMuted: { opacity: 0.55 },
     heroGradient: { ...StyleSheet.absoluteFillObject },
+    ownEmptyNav: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8 },
+    ownNewsDot: { position: 'absolute', top: 8, right: 8, width: 8, height: 8, borderRadius: 4 },
     heroNav: { position: 'absolute', left: Layout.screen, right: Layout.screen, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
     glassIcon: { width: 44, height: 44, borderRadius: 22, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', ...floatingEdge(t), shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.2, shadowRadius: 16, elevation: 4 },
     // ── Card traslapada ──
@@ -209,7 +212,9 @@ function makeStyles(t: Theme) {
     followPillGlass: floatingEdge(t),
     followPillText: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
     // En color no hace falta contorno.
-    notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 24, backgroundColor: t.accentSoft },
+    // El aviso queda en la esquina de la hoja: a 16 de arriba y del lado, y su esquina
+    // es la de la hoja menos esos 16 (concéntrica, WWDC25 356; Parco, 1 dic 2026).
+    notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: Layout.screen - 24, marginBottom: 24, borderRadius: Radius.sheet - Layout.screen, borderCurve: 'continuous', backgroundColor: t.accentSoft },
     noticeText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
     featuredLabel: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
     featuredLabelText: { ...Type.label, color: t.accent },
@@ -222,8 +227,10 @@ function makeStyles(t: Theme) {
     mananaBody: { fontSize: 15, fontWeight: '400', lineHeight: 20, color: t.text },
     // Jerarquía del menú (2026-11-08): la sección manda (marca, 21), el
     // platillo después (16 Semibold) y la descripción al final (13, gris).
-    // Entre secciones, el doble que entre platillos (24 contra 12).
-    group: { marginBottom: 24 },
+    // Entre secciones, el doble que entre platillos (24 contra 12): el último
+    // platillo ya deja 12, la sección suma otros 12 (antes 24: quedaban 36).
+    // Igual que el editor: título a 24 de lo de arriba y a 12 del primero.
+    group: { marginBottom: 12 },
     groupHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
     groupTitle: { ...Type.section, color: t.text },
     groupPrice: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text, fontVariant: ['tabular-nums'] },
@@ -289,10 +296,12 @@ function makeStyles(t: Theme) {
     reviewThreadTime: { paddingHorizontal: 4, fontSize: 11, lineHeight: 14, color: t.textMute },
     reviewThreadTextAction: { height: 28, paddingHorizontal: 4, justifyContent: 'center' },
     reviewThreadTextActionLabel: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary },
-    reviewReplyRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },
+    // El campo de comentario cierra la tarjeta: 12 abajo, como a los lados (la tarjeta
+    // deja 4 y el renglón 8), y en la esquina su curva es la de la caja menos 12.
+    reviewReplyRow: { marginTop: 8, marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },
     reviewInlineReplyRow: { marginLeft: 16, marginTop: 8 },
-    reviewReplyInput: { flex: 1, minHeight: 36, borderRadius: Radius.compact, borderCurve: 'continuous', paddingHorizontal: 12, color: t.text, backgroundColor: t.fill },
-    reviewReplySend: { width: Layout.compact, height: Layout.compact, borderRadius: Radius.compact, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.accent },
+    reviewReplyInput: { flex: 1, minHeight: 36, borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', paddingHorizontal: 12, color: t.text, backgroundColor: t.fill },
+    reviewReplySend: { width: Layout.compact, height: Layout.compact, borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.accent },
     // ── Detalles + mapa ──
     section: { paddingTop: 8 },
     earnedBadges: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
@@ -1180,6 +1189,14 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
   // «Compartir» viven en la ficha. Compartir ofrece la imagen del menú de hoy
   // (la misma de Menús, ya con lo que se acabó) o el enlace, sin publicar otra vez.
   const shareAnchor = useRef<View>(null);
+  // Punto de la campana de Mi Patio: algo nuevo en Actividad desde la última visita.
+  const [ownNews, setOwnNews] = useState(false);
+  useFocusEffect(useCallback(() => {
+    if (!own) return;
+    let active = true;
+    hasUnseenActivity(getFonditaId()).then((value) => { if (active) setOwnNews(value); }).catch(() => {});
+    return () => { active = false; };
+  }, [own]));
   const [ownShareMenu, setOwnShareMenu] = useState(false);
   const openOwnMenu = async (target: 'edit' | 'image') => {
     const menus = await loadMenuHistory().catch(() => []);
@@ -1224,6 +1241,13 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
         <Stack.Screen options={{ headerShown: false }} />
         <View style={{ paddingHorizontal: Layout.screen }}>
           {!own && <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />}
+          {/* Aunque tu ficha no cargue, Actividad y Ajustes siguen a la mano. */}
+          {own && (
+            <View style={s.ownEmptyNav}>
+              <GlassIcon name="notifications-outline" onPress={() => router.push('/resenas')} label="Actividad" />
+              <GlassIcon name="settings-outline" onPress={() => router.push('/perfil')} label="Ajustes" />
+            </View>
+          )}
         </View>
         <EmptyState icon="storefront-outline" title={own ? 'Tu Patio aparecerá aquí' : 'Este lugar no está disponible'} />
         {own && <BottomTabBar variant="fondero" />}
@@ -1404,12 +1428,12 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                   style={[s.followPill, s.followPillGlass]}
                   activeOpacity={0.7}
                   hitSlop={{ top: 6, bottom: 6 }}
-                  onPress={() => { void openOwnMenu('edit'); }}
+                  onPress={() => router.push('/perfil-editar')}
                   accessibilityRole="button"
-                  accessibilityLabel={patio.hasTodayMenu ? 'Editar el menú de hoy' : 'Crear el menú de hoy'}>
+                  accessibilityLabel="Editar perfil">
                   <BlurView intensity={theme.isDark ? 24 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
                   <View style={[StyleSheet.absoluteFillObject, { backgroundColor: theme.glass }]} />
-                  <Text style={[s.followPillText, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit allowFontScaling={true}>{patio.hasTodayMenu ? 'Editar menú' : 'Crear menú'}</Text>
+                  <Text style={[s.followPillText, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit allowFontScaling={true}>Editar perfil</Text>
                 </TouchableOpacity>
               )}
               {!own && (
@@ -1432,13 +1456,27 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
               )}
             </View>
           </View>
+          {/* Mi Patio (1 dic 2026): como el perfil del comensal, arriba a la derecha la
+              campana (Actividad, con su punto) y el engrane (Ajustes); compartir a la izquierda. */}
           <View style={[s.heroNav, { top: insets.top + 8 }]}>
-            {own ? <View /> : <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />}
+            {own ? (
+              <View ref={shareAnchor} collapsable={false}>
+                <GlassIcon name="share-outline" onPress={patio.hasTodayMenu ? () => setOwnShareMenu(true) : handleShare} label="Compartir" />
+              </View>
+            ) : <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />}
             <View style={{ flexDirection: 'row', gap: 8 }}>
               {!own && patioId && <ContentSafetyMenu targetType="patio" targetId={patioId} />}
-              <View ref={shareAnchor} collapsable={false}>
-                <GlassIcon name="share-outline" onPress={own && patio.hasTodayMenu ? () => setOwnShareMenu(true) : handleShare} label="Compartir" />
-              </View>
+              {own ? <>
+                <View>
+                  <GlassIcon name="notifications-outline" onPress={() => router.push('/resenas')} label={ownNews ? 'Actividad, tienes novedades' : 'Actividad'} />
+                  {ownNews && <View pointerEvents="none" style={[s.ownNewsDot, { backgroundColor: theme.accent }]} />}
+                </View>
+                <GlassIcon name="settings-outline" onPress={() => router.push('/perfil')} label="Ajustes" />
+              </> : (
+                <View ref={shareAnchor} collapsable={false}>
+                  <GlassIcon name="share-outline" onPress={handleShare} label="Compartir" />
+                </View>
+              )}
             </View>
           </View>
         </View>

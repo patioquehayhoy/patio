@@ -11,8 +11,11 @@ import { AvatarCircle } from '@/components/avatar-circle';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
 import { getPatioFollowers } from '@/lib/business-stats';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
+import { demoPeople } from '@/lib/controllers/usePatioDetailController';
+import { DEMO_ME, demoFollowList, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
+import { getPatioById } from '@/lib/patios';
 import { removePatioFollows } from '@/lib/community-notifications';
-import { removeFavoritePatios } from '@/lib/favorites';
+import { getFavoritePatioIds, removeFavoritePatios } from '@/lib/favorites';
 import { getFollowedPlaces, getFollowList, unfollowProfile, type FollowedPlace, type FollowListPerson } from '@/lib/profile-privacy';
 import { supabase } from '@/lib/supabase';
 import { Layout, useTheme } from '@/lib/theme';
@@ -35,18 +38,28 @@ export default function FollowListScreen() {
   const [places, setPlaces] = useState<FollowedPlace[]>([]);
   const [failed, setFailed] = useState(false);
   const [mine, setMine] = useState(false);
+  // Perfiles de ejemplo (solo en desarrollo): listas de lib/demo-community; lo
+  // que tú sigues incluye los lugares que guardaste en este teléfono.
+  const demo = !patioId && isDemoProfileId(id);
   useEffect(() => {
     let active = true;
+    if (demo) { setMine(id === DEMO_ME.id); return; }
     supabase.auth.getSession().then(({ data }) => { if (active) setMine(!!id && data.session?.user.id === id); }).catch(() => {});
     return () => { active = false; };
-  }, [id]);
+  }, [id, demo]);
 
   useEffect(() => {
     let active = true;
     setPeople(null);
     setPlaces([]);
     setFailed(false);
-    const load = patioId
+    const load = demo
+      ? (id === DEMO_ME.id && tab === 'siguiendo' ? getFavoritePatioIds() : Promise.resolve([] as string[]))
+        .then((ids) => ({
+          list: demoFollowList(id, tab, demoPeople()),
+          placesList: ids.map((placeId) => ({ id: placeId, name: getPatioById(placeId)?.name ?? '' })).filter((place) => place.name),
+        }))
+      : patioId
       ? getPatioFollowers(patioId).then((list) => ({ list, placesList: [] as FollowedPlace[] }))
       : Promise.all([getFollowList(id, tab), tab === 'siguiendo' ? getFollowedPlaces(id) : Promise.resolve([])])
         .then(([list, placesList]) => ({ list, placesList }));
@@ -54,14 +67,15 @@ export default function FollowListScreen() {
       .then(({ list, placesList }) => { if (active) { setPeople(list); setPlaces(placesList); } })
       .catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, [id, patioId, tab]);
+  }, [id, patioId, tab, demo]);
 
   // Lo que tú sigues se quita deslizando, como en Patios; pide confirmar.
   const unfollow = (key: string, name: string, kind: 'person' | 'place') => {
     Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir ${kind === 'person' ? 'a ' : ''}${name}.`), [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Dejar de seguir', style: 'destructive', onPress: () => {
-        const work = kind === 'person' ? unfollowProfile(key) : removeFavoritePatios([key]).then(() => removePatioFollows([key]));
+        const work = kind === 'person'
+          ? (demo ? Promise.resolve(setDemoFollow({ userId: key, name }, false)) : unfollowProfile(key)) : removeFavoritePatios([key]).then(() => removePatioFollows([key]));
         work.then(() => {
           if (kind === 'person') setPeople((current) => (current ?? []).filter((person) => person.userId !== key));
           else setPlaces((current) => current.filter((place) => place.id !== key));

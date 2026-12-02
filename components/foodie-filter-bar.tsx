@@ -581,7 +581,10 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         {!filters.openAt && floating && <View style={s.pillBlurClip}>
           <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
         </View>}
-        <Ionicons name={otroDiaActivo ? 'calendar-outline' : 'time-outline'} size={16} color={filters.openAt ? '#FFFFFF' : theme.text} />
+        {/* Mismo tamaño y misma caja de 20 que los íconos de Filtros y Listas (1 dic 2026). */}
+        <View style={s.controlIcon}>
+          <Ionicons name={otroDiaActivo ? 'calendar-outline' : 'time-outline'} size={20} color={filters.openAt ? '#FFFFFF' : theme.text} />
+        </View>
         <Text numberOfLines={1} adjustsFontSizeToFit style={[s.organizerText, filters.openAt && { color: '#FFFFFF' }]}>Abierto</Text>
       </TouchableOpacity>
 

@@ -116,6 +116,7 @@ function fixture(file, overrides = {}) {
     '@/components/patio-status-indicator': { PatioStatusIndicator: 'PatioStatusIndicator' },
     '@/components/patio-identity-icon': { PatioIdentityIcon: 'PatioIdentityIcon' },
     '@/lib/patio-card-info': { patioCardAccessibilityLabel: (patio) => `Abrir ${patio.name}` },
+    '@/lib/prices': { publicCurrency: (price) => (price ? (String(price).startsWith('$') ? price : `$${price}`) : '') },
     '@/lib/geo': { distanceKm: () => 0, formatDistance: () => '0 m' },
     '@/lib/typography': { noWidow: (value) => value },
     '@/components/foodie-loading': { FoodieLoading: 'FoodieLoading' },

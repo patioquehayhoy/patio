@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Children, useState, type ReactNode, type Ref } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type AccessibilityActionEvent, type AccessibilityActionInfo, type AccessibilityRole, type AccessibilityState, type AccessibilityValue, type LayoutChangeEvent, type StyleProp, type TextStyle, type TouchableOpacityProps, type ViewProps, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type AccessibilityActionEvent, type AccessibilityActionInfo, type AccessibilityRole, type AccessibilityState, type AccessibilityValue, type LayoutChangeEvent, type StyleProp, type TextStyle, type TouchableOpacityProps, type ViewProps, type ViewStyle, type GestureResponderEvent } from 'react-native';
 
 import { tileSize } from '@/lib/menu-tile';
 import { IconSize, Layout, Radius, Type, useTheme } from '@/lib/theme';
@@ -150,7 +150,8 @@ export type RowProps = {
   top?: boolean;
   disabled?: boolean;
   onPress?: () => void;
-  onLongPress?: () => void;
+  /** Recibe el toque: con él, una foto de vistazo sale lejos del dedo (`DishPeek`). */
+  onLongPress?: (event: GestureResponderEvent) => void;
   onPressIn?: () => void;
   onPressOut?: () => void;
   onLayout?: (event: LayoutChangeEvent) => void;
@@ -217,7 +218,9 @@ const PRESS_DELAY = 70;
 const s = StyleSheet.create({
   labelRow: { paddingHorizontal: Layout.inset, paddingTop: Layout.section, paddingBottom: Layout.labelGap, flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   labelFirst: { paddingTop: 8 },
-  labelControl: { alignItems: 'center', paddingRight: 0 },
+  // Con un control (Menús, «···»), etiqueta y control asientan a 8 de su caja, como
+  // toda etiqueta (medido el 1 dic: centrada, la etiqueta quedaba a 21).
+  labelControl: { alignItems: 'flex-end', paddingRight: 0 },
   label: { ...Type.label, flex: 1, minWidth: 0 },
   labelCount: { ...Type.label, flexShrink: 0, fontVariant: ['tabular-nums'] },
   group: { borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden' },

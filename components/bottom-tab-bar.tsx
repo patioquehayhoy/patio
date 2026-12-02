@@ -17,11 +17,15 @@ import { BOTTOM_TAB_HEIGHT, bottomTabOffset } from '@/lib/layout-metrics';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
 
 // Destinos raíz por tarea, con la Ley de Jakob (Nielsen): inicio a la
-// izquierda, Perfil a la derecha y la acción de crear al centro, como en las
-// apps que la gente ya usa. «+» es «Crear» (menú de hoy y avisos); no es una ruta.
+// izquierda y Perfil (o Mi Patio) a la derecha, como en las apps que la gente ya usa.
+// Modo negocio (1 dic 2026, docs/NAVEGACION_NEGOCIO_2026-12-01.md): el mismo
+// esqueleto que el comensal, Hoy · Menús · Mi Patio; Actividad y Ajustes van
+// arriba en Mi Patio (campana y engrane). «Crear» no es pestaña (Apple: las
+// pestañas navegan, no hacen): es un botón aparte, a la derecha de la barra,
+// de vidrio y con relieve, como la búsqueda aparte de iOS 26 (Parco: «el + abajo»).
 
 type Tab = {
-  path: string; // '+' = crear menú
+  path: string;
   label: string;
   icon: keyof typeof Ionicons.glyphMap;
   selectedIcon: keyof typeof Ionicons.glyphMap;
@@ -43,14 +47,10 @@ const FOODIE_TABS: Tab[] = [
 ];
 
 const FONDERO_TABS: Tab[] = [
-  { path: '/historial', label: 'Menús',     icon: 'book-outline', selectedIcon: 'book' },
-  { path: '/resenas',   label: 'Actividad', icon: 'heart-outline',      selectedIcon: 'heart' },
-  { path: '+',          label: 'Crear', icon: 'add-circle-outline', selectedIcon: 'add-circle' },
+  // «Hoy» (Jev, 24 negocios, 1 dic: 45–60 % en claridad, ganas y cómo hablan; «Mi día» segundo).
+  { path: '/hoy',       label: 'Hoy',       icon: 'today-outline',  selectedIcon: 'today' },
+  { path: '/historial', label: 'Menús',     icon: 'book-outline',   selectedIcon: 'book' },
   { path: '/mi-patio',  label: 'Mi Patio',  icon: 'storefront-outline', selectedIcon: 'storefront', image: MI_PATIO_IMAGE },
-  // Para el negocio la última pestaña es «Ajustes» (Jev, 16 nov: 41 % frente a
-  // «Perfil» con ajustes, 31 %): su cara pública ya es «Mi Patio», y así
-  // «Perfil» significa lo mismo que en el lado Foodie, tu perfil público.
-  { path: '/perfil',    label: 'Ajustes',   icon: 'settings-outline',   selectedIcon: 'settings' },
 ];
 
 export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: 'foodie' | 'fondero'; fade?: boolean } = {}) {
@@ -85,6 +85,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
       {/* Desvanece listas que pasan bajo la barra. Sobre el mapa no va: el mapa
           llega hasta el borde, como en Apple Maps. */}
       {fade && <BottomContentFade height={BOTTOM_TAB_HEIGHT + bottomTabOffset(insets.bottom) + 16} bottom={-bottomTabOffset(insets.bottom)} />}
+      <View style={styles.row}>
       <View style={styles.pill} accessibilityRole="tablist">
         <BlurView
           intensity={isDark ? 16 : 20}
@@ -94,14 +95,13 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
         />
         {tabs.map(({ path, label, icon, selectedIcon, image }) => {
           const active = pathname === path || (variant === 'foodie' && path === '/cuenta' && pathname === '/notificaciones');
+          // El punto de novedades va en la pestaña que trae la campana: Perfil o Mi Patio.
           const hasNews = hasUnseen && !active && (
-            (variant === 'fondero' && path === '/resenas') ||
+            (variant === 'fondero' && path === '/mi-patio') ||
             (variant === 'foodie' && path === '/cuenta')
           );
           const onTabPress = () => {
             Keyboard.dismiss();
-            // «Crear» abre su pantalla completa (foto del menú, Fotos, a mano, avisos).
-            if (path === '+') { router.push('/crear'); return; }
             // Reemplazar la ruta activa puede remontar la pantalla en Expo Router
             // y reiniciar scroll, búsqueda y controles locales. Un segundo toque
             // sobre el tab seleccionado conserva exactamente el estado visible.
@@ -112,9 +112,9 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
           return (
             <TouchableOpacity
               key={path}
-              accessibilityRole={path === '+' ? 'button' : 'tab'}
-              accessibilityLabel={path === '+' ? 'Crear: menú de hoy o un aviso' : label}
-              accessibilityState={path === '+' ? undefined : { selected: active }}
+              accessibilityRole="tab"
+              accessibilityLabel={label}
+              accessibilityState={{ selected: active }}
               accessibilityValue={hasNews ? { text: 'Novedades' } : undefined}
               style={[styles.tab, active && styles.tabOn]}
               activeOpacity={0.7}
@@ -123,7 +123,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
               <View style={styles.icon} pointerEvents="none">
                 {image
                   ? <PatioGiros name={active ? image.on : image.off} size={22} color={active ? theme.accent : theme.textSecondary} />
-                  : <Ionicons name={active ? selectedIcon : icon} size={path === '+' ? 24 : 22} color={active ? theme.accent : theme.textSecondary} />}
+                  : <Ionicons name={active ? selectedIcon : icon} size={22} color={active ? theme.accent : theme.textSecondary} />}
                 {hasNews && <View style={styles.dot} />}
               </View>
               <Text style={[styles.label, { color: active ? theme.accent : theme.textSecondary }]} numberOfLines={1} maxFontSizeMultiplier={1.15}>{label}</Text>
@@ -132,12 +132,31 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
         })}
         <Edge radius={BOTTOM_TAB_HEIGHT / 2} />
       </View>
+      {variant === 'fondero' && (
+        // «Crear» abre su pantalla completa (foto del menú, Fotos, a mano, avisos).
+        <TouchableOpacity
+          style={styles.create}
+          activeOpacity={0.7}
+          onPress={() => { Keyboard.dismiss(); router.push('/crear'); }}
+          accessibilityRole="button"
+          accessibilityLabel="Crear: menú de hoy o un aviso">
+          {/* El vidrio se recorta adentro; la sombra queda afuera para que se vea el relieve. */}
+          <View style={styles.createGlass} pointerEvents="none">
+            <BlurView intensity={isDark ? 16 : 20} tint={isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
+          </View>
+          <Ionicons name="add" size={32} color={theme.accent} />
+          <Edge radius={BOTTOM_TAB_HEIGHT / 2} />
+        </TouchableOpacity>
+      )}
+      </View>
     </Animated.View>
   );
 }
 
 const makeStyles = (t: Theme) => StyleSheet.create({
   wrap: { position: 'absolute', left: 0, right: 0, alignItems: 'center', zIndex: 100 },
+  // La barra y, en el negocio, «Crear» a su lado: el par queda centrado, a 8 uno del otro.
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   pill: {
     flexDirection: 'row',
     gap: 4,
@@ -148,10 +167,25 @@ const makeStyles = (t: Theme) => StyleSheet.create({
     overflow: 'hidden',
     ...floatingSurfaceShadow(t.isDark),
   },
+  // «Crear»: un círculo del alto de la barra, del mismo vidrio y con la misma sombra
+  // (relieve), con el «+» en acento: lo que se toca para hacer algo nuevo.
+  create: {
+    width: BOTTOM_TAB_HEIGHT,
+    height: BOTTOM_TAB_HEIGHT,
+    borderRadius: BOTTOM_TAB_HEIGHT / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: t.glass,
+    ...floatingSurfaceShadow(t.isDark),
+  },
+  createGlass: { ...StyleSheet.absoluteFillObject, borderRadius: BOTTOM_TAB_HEIGHT / 2, overflow: 'hidden' },
   // La pestaña elegida va sobre una cápsula gris, a 4 de la barra por los cuatro lados
   // y con su misma curva, como en iOS.
+  // Mínimo 58; una palabra larga («Actividad», letra más grande) ensancha la cápsula
+  // con 6 de aire a cada lado: el texto nunca se sale de ella (Parco, 1 dic 2026).
   tab: {
-    width: 58,
+    minWidth: 58,
+    paddingHorizontal: 6,
     height: BOTTOM_TAB_HEIGHT - 8,
     borderRadius: (BOTTOM_TAB_HEIGHT - 8) / 2, borderCurve: 'continuous',
     alignItems: 'center',

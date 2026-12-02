@@ -20,9 +20,10 @@ const files = [];
 })(path.join(root, 'app'));
 for (const name of fs.readdirSync(path.join(root, 'components'))) if (name.endsWith('.tsx')) files.push(path.join(root, 'components', name));
 
-// El póster que se comparte: propuesto con las medidas del sistema, Parco lo ve en la
-// siguiente sesión (docs/POSTER_2026-11-29.md). La entrada y la bienvenida entran a todas las reglas; su
-// margen es `Layout.brand`.
+// El póster que se comparte (opción B, 1 dic 2026, docs/POSTER_2026-11-29.md): usa la
+// escala del sistema, pero es una imagen siempre clara que va fuera de la app, con su
+// propio margen de 28 (como `Layout.brand`) y su caja dibujada aparte. La entrada y la
+// bienvenida entran a todas las reglas; su margen es `Layout.brand`.
 const POSTER = /^components\/menu-poster-card\.tsx$/;
 
 const sources = files.map((file) => {
@@ -155,7 +156,7 @@ test('every corner comes from the scale and has the curve of Apple', () => {
   // Redondo: personas, puntos, círculo de elegir, interruptor, cámara, mapa, vidrio y lo
   // que flota como cápsula. Lo demás sale de Radius (lib/theme).
   const CAPSULE = new Set([
-    'components/bottom-tab-bar.tsx pill', 'components/bottom-tab-bar.tsx tab', // la barra de abajo y su pestaña elegida
+    'components/bottom-tab-bar.tsx pill', 'components/bottom-tab-bar.tsx tab', 'components/bottom-tab-bar.tsx create', 'components/bottom-tab-bar.tsx createGlass', // la barra de abajo, su pestaña elegida y «Crear» a su lado
     'components/selection-actions.tsx bar', 'components/menu-composer.tsx undoBar', // barra de selección y «Deshacer»
     'app/patio/[id].tsx followToast', 'app/patio/[id].tsx followToastInner', 'app/patio/[id].tsx returnPill', 'app/patio/[id].tsx returnPillShadow', // avisos que flotan
     'components/toggle-switch.tsx track', // el interruptor
@@ -183,7 +184,7 @@ test('every corner comes from the scale and has the curve of Apple', () => {
       const bar = radius !== null && radius <= 4; // agarre, barras de una gráfica, puntos
       if (circle || bar) continue;
       if (CAMERA.test(style.name) && radius === 8) continue;
-      const scale = /^Radius\.\w+( - RAIL)?$/.test(value) || /^(size|radius)( \/ 4)?$/.test(value) || radius === 17; // 17, el recuadro de 68 de una pantalla vacía
+      const scale = /^Radius\.\w+( - (RAIL|INSET|Layout\.screen|Layout\.inset))?$/.test(value) || /^(size|radius)( \/ 4)?$/.test(value) || radius === 17; // 17, el recuadro de 68 de una pantalla vacía
       if (!scale) wrong.push(`${context.at(context.node)} ${style.name} ${name} ${value}`);
       else if (style.props.borderCurve !== "'continuous'" && !CURVE_ELSEWHERE.has(key)) wrong.push(`${context.at(context.node)} ${style.name} sin curva`);
     }
@@ -324,6 +325,12 @@ test('what you touch takes a quarter of its height; what contains, one inside th
   assert.equal(radius.filter, 40 / 4);
   assert.equal(radius.section, 32 / 4);
   assert.equal(radius.tag, 24 / 4);
-  // La de afuera menos el hueco.
+  // La de afuera menos el hueco (concéntricas, WWDC25 356): lo iluminado en
+  // su caja, el botón de adentro del buscador y la pestaña elegida en su riel.
   assert.equal(radius.row, radius.card - layout.lit);
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.match(read('app/explorar.tsx'), /aiProButton: \{[^}]*borderRadius: Radius\.control - INSET/);
+  assert.match(read('app/patio/[id].tsx'), /notice: \{[^}]*marginTop: Layout\.screen - 24[^}]*borderRadius: Radius\.sheet - Layout\.screen/);
+  assert.match(read('components/choice.tsx'), /segment: \{[^}]*borderRadius: Radius\.option - RAIL/);
+  assert.match(read('components/bottom-tab-bar.tsx'), /borderRadius: \(BOTTOM_TAB_HEIGHT - 8\) \/ 2/);
 });

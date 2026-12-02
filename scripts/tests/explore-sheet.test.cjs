@@ -238,6 +238,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     '@/lib/map-style': { MAP_STYLE_DARK: [], MAP_STYLE_LIGHT: [] },
     '@/components/patio-identity-icon': components, '@/components/patio-card-info': components, '@/components/foodie-loading': components,
     '@/components/bottom-tab-bar': components, '@/components/search-field': components,
+    '@/components/dish-peek': { DishPeek: 'DishPeek' },
     '@/components/foodie-filter-bar': { FoodieFilterBar: 'FoodieFilterBar', matchesFoodieFilters: () => true },
     '@/lib/foodie-filters-context': { useFoodieFilters: () => filterContext },
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => tabScroll, useHideTabBarWhile: () => {} },

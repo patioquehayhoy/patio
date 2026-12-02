@@ -86,7 +86,9 @@ export default function HistorialScreen() {
     if (!loading) syncPublishReminder(publishedToday).catch(() => {});
   }, [loading, publishedToday]);
 
-  const visibleMenus = selecting ? menus : menus.filter((menu) => menu.id !== liveMenu?.id);
+  // «Lo que ven hoy» vive en Hoy (1 dic 2026): aquí el de hoy va en su grupo, como los demás,
+  // con su cuadrito en acento y sus acciones (Ficha, Imagen, Eliminar).
+  const visibleMenus = menus;
 
   const exitSelecting = () => {
     setSelecting(false);
@@ -149,7 +151,7 @@ export default function HistorialScreen() {
     const isSelected = selectedFechas.has(key);
     const state = menuPublicationState(menu);
     const tile = menuTile(menu.fecha, now);
-    const meta = menuMeta({ state, dishes: dishCount(menu), publishAt: menu.publishAt, year: tile.year, showLive: selecting || !live });
+    const meta = menuMeta({ state, dishes: dishCount(menu), publishAt: menu.publishAt, year: tile.year, showLive: true });
     const name = menuName(menu);
     const openActions = () => openRowMenu(menu);
     return (
@@ -264,20 +266,10 @@ export default function HistorialScreen() {
           <EmptyState icon="book-outline" title="Publica tu primer menú" body="Toma una foto o escríbelo a mano. Tus menús quedarán aquí para volver a usarlos." action="Nuevo menú" onAction={() => router.push('/crear')} />
         ) : (
           <>
-            {/* «Lo que ven hoy» (Jev 24 nov: 43 %). Tocarlo lo abre para cambiarlo,
-                como cualquier menú; deslizar: tu ficha, la imagen y eliminar. */}
-            {!selecting && (
-              <>
-                <GroupLabel style={[s.side, s.firstLabel]} right={headerControls}>{liveMenu ? 'Lo que ven hoy' : 'Hoy'}</GroupLabel>
-                <Group style={s.side}>
-                  {liveMenu ? renderRow(liveMenu, true) : <Row title="Todavía no publicas el menú de hoy" strong />}
-                </Group>
-              </>
-            )}
             {groups.map((group, groupIndex) => (
               <View key={group.key}>
-                <GroupLabel style={s.side} first={selecting && groupIndex === 0}>{group.label}</GroupLabel>
-                <Group style={s.side}>{group.menus.map((menu) => renderRow(menu))}</Group>
+                <GroupLabel style={[s.side, groupIndex === 0 && !selecting && s.firstLabel]} first={selecting && groupIndex === 0} right={groupIndex === 0 && !selecting ? headerControls : undefined}>{group.label}</GroupLabel>
+                <Group style={s.side}>{group.menus.map((menu) => renderRow(menu, menu.id === liveMenu?.id))}</Group>
               </View>
             ))}
           </>

@@ -20,7 +20,6 @@ import { getFavoritePatioIds } from '@/lib/favorites';
 import { getReminder, setReminder } from '@/lib/local-reminders';
 import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
-import { disableVisits, enableVisits, visitsAvailable, visitsEnabled } from '@/lib/visits';
 
 
 export default function AvisosScreen() {
@@ -39,18 +38,8 @@ export default function AvisosScreen() {
   const [system, setSystem] = useState<'granted' | 'denied' | 'undetermined' | 'unavailable'>('undetermined');
   const [signedIn, setSignedIn] = useState(true);
   const [preview, setPreview] = useState(false);
-  const [updating, setUpdating] = useState<keyof NotificationPreferences | 'reminder' | 'visits' | null>(null);
+  const [updating, setUpdating] = useState<keyof NotificationPreferences | 'reminder' | null>(null);
   const [reminder, setReminderOn] = useState(false);
-  const [visits, setVisits] = useState(false);
-  // Solo en los builds que ya traen las geocercas (expo-task-manager y
-  // ubicación en segundo plano en el Info.plist / manifiesto).
-  const [canAskOpinion, setCanAskOpinion] = useState(false);
-  useEffect(() => {
-    if (fondero) return;
-    let active = true;
-    visitsAvailable().then((ok) => { if (active) setCanAskOpinion(ok); }).catch(() => {});
-    return () => { active = false; };
-  }, [fondero]);
   const reminderKind = fondero ? 'publish' : 'lunch';
   const [remote, setRemote] = useState<NotificationPreferences>({
     patioPublications: false,
@@ -66,7 +55,6 @@ export default function AvisosScreen() {
   useFocusEffect(useCallback(() => {
     let active = true;
     getReminder(reminderKind).then((on) => { if (active) setReminderOn(on); }).catch(() => {});
-    visitsEnabled().then((on) => { if (active) setVisits(on); }).catch(() => {});
     getSystemNotificationStatus().then((status) => {
       if (!active) return;
       setSystem(status);
@@ -123,44 +111,6 @@ export default function AvisosScreen() {
       setSystem(await getSystemNotificationStatus());
     } catch {
       setReminderOn(!value);
-      Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Inténtalo otra vez.'));
-    } finally {
-      setUpdating(null);
-    }
-  };
-
-  // Google exige un aviso propio antes del permiso en segundo plano: qué se usa,
-  // que sigue con la app cerrada y para qué, con una aceptación explícita.
-  // El mismo aviso corre en iOS para que las dos plataformas digan lo mismo.
-  const confirmVisits = () => new Promise<boolean>((resolve) => {
-    Alert.alert(
-      noWidow('Tus visitas'),
-      noWidow('Patio usa tu ubicación, también con la app cerrada, para notar cuándo visitas un lugar del mapa. Así te preguntamos qué te pareció y contamos la visita, sin tu nombre, para «Qué tan lleno». Puedes apagarlo cuando quieras.'),
-      [{ text: 'Ahora no', style: 'cancel', onPress: () => resolve(false) }, { text: 'Continuar', onPress: () => resolve(true) }],
-      { cancelable: true, onDismiss: () => resolve(false) },
-    );
-  });
-
-  // «Tus visitas»: necesita ubicación «Siempre» para notar visitas reales.
-  const updateVisits = async (value: boolean) => {
-    if (value && !(await confirmVisits())) return;
-    setVisits(value);
-    setUpdating('visits');
-    try {
-      if (!value) {
-        await disableVisits();
-        return;
-      }
-      const result = await enableVisits();
-      if (result === 'enabled') return;
-      setVisits(false);
-      Alert.alert(
-        noWidow('Falta el permiso de ubicación'),
-        noWidow('Elige «Siempre» en Ajustes para que Patio note tus visitas.'),
-        [{ text: 'Ahora no', style: 'cancel' }, { text: 'Abrir Ajustes', onPress: () => { Linking.openSettings().catch(() => {}); } }],
-      );
-    } catch {
-      setVisits(!value);
       Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Inténtalo otra vez.'));
     } finally {
       setUpdating(null);
@@ -229,15 +179,6 @@ export default function AvisosScreen() {
             sub={fondero ? (cartaFija ? 'Una vez al mes, si tu carta sigue igual' : 'Una hora antes de abrir, si aún no publicas') : 'A la 1 de la tarde, para ver qué hay hoy'}
             trailing={<ToggleSwitch value={reminder} disabled={updating === 'reminder'} accessibilityLabel={fondero ? (cartaFija ? 'Revisar precios' : 'Publicar el menú') : 'Hora de comer'} onValueChange={updateReminder} />}
           />
-          {canAskOpinion && (
-            <SettingsRow
-              c={sc}
-              icon="location-outline"
-              title="Tus visitas"
-              sub="Al salir de un lugar, te preguntamos qué te pareció. Tu visita cuenta, sin tu nombre, para «Qué tan lleno»."
-              trailing={<ToggleSwitch value={visits} disabled={updating === 'visits'} accessibilityLabel="Tus visitas" onValueChange={updateVisits} />}
-            />
-          )}
         </SettingsGroup>
       </ScrollView>
     </View>

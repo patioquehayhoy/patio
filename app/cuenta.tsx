@@ -12,11 +12,15 @@ import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { supabase } from '@/lib/supabase';
 import { noWidow } from '@/lib/typography';
+import { DEMO_ME } from '@/lib/demo-community';
 import { ProfileView } from './foodie/[id]';
 
 // Pestaña Perfil (2026-11-16): tu perfil público, tal como lo ven los demás.
 // Arriba a la derecha, la campana (Actividad) y el engrane (Ajustes). Sin
 // cuenta, la misma pestaña invita a entrar.
+// En desarrollo, sin cuenta, se ve un perfil de ejemplo (lib/demo-community).
+const DEV_PROFILE = __DEV__ ? DEMO_ME.id : null;
+
 export default function CuentaScreen() {
   const { theme } = useTheme();
   const s = makeStyles(theme);
@@ -28,8 +32,8 @@ export default function CuentaScreen() {
   useFocusEffect(useCallback(() => {
     let active = true;
     supabase.auth.getUser()
-      .then(({ data }) => { if (active) setUserId(data.user && !data.user.is_anonymous ? data.user.id : null); })
-      .catch(() => { if (active) setUserId(null); });
+      .then(({ data }) => { if (active) setUserId(data.user && !data.user.is_anonymous ? data.user.id : DEV_PROFILE); })
+      .catch(() => { if (active) setUserId(DEV_PROFILE); });
     hasUnseenFoodieActivity().then((value) => { if (active) setHasNews(value); }).catch(() => {});
     return () => { active = false; };
   }, []));

@@ -152,6 +152,10 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   // quieres. «Publicar» publica de una vez; desde la vista previa, también.
   // Es una pantalla completa encima del editor: el editor no se reinicia.
   const [previewOpen, setPreviewOpen] = useState(false);
+  // «···» de la barra de arriba (1 dic 2026, Parco: que todo lo de manejar el menú esté
+  // arriba): Vista previa y Seleccionar, en vez de vínculos sueltos bajo la barra.
+  const [toolsMenu, setToolsMenu] = useState(false);
+  const toolsRef = useRef<View>(null);
   // Un menú programado que se abre para cambiarlo: dice cuándo sale.
   const scheduledFor = live && initialData.localFecha && initialData.localPublishAt && Date.parse(initialData.localPublishAt) > Date.now() ? scheduledLabel(initialData.localPublishAt) : null;
   const dataRef = useRef(data);
@@ -1270,6 +1274,9 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             />
           </View>
           <View style={s.navActions}>
+          {!selecting && !menuEmpty && <View ref={toolsRef} collapsable={false}>
+            <GlassIconButton icon="ellipsis-horizontal" accessibilityLabel="Más: vista previa y seleccionar platillos" onPress={() => { Keyboard.dismiss(); setToolsMenu(true); }} />
+          </View>}
           {!live && <View ref={scheduleRef} collapsable={false}>
             <CompactButton tone="neutral" icon="time-outline" label="Programar" disabled={menuEmpty || publishing} maxFontSizeMultiplier={1.2} onPress={() => { Keyboard.dismiss(); setScheduleMenu('hold'); }} accessibilityLabel="Programar menú" />
           </View>}
@@ -1308,27 +1315,18 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             onCancel={exitSelecting}
           />
         ) : (
+        // Solo lo que sirve saber (Parco, 1 dic: «que no exista guardar»): el borrador se
+        // guarda solo y no se anuncia; sí se dice si es el menú que ven hoy, si tiene
+        // cambios sin publicar, si está programado o si no se pudo guardar.
+        (live || draftSaveState === 'error') ? (
         <View style={s.statusRow}>
           <Text style={[s.statusText, live && !changed && !scheduledFor && s.statusLive]} accessibilityLiveRegion="polite">
             {noWidow(live
               ? changed ? 'Cambios sin publicar' : scheduledFor ? `Programado · ${scheduledFor}` : 'Lo ven hoy'
-              : draftSaveState === 'error' ? 'No se pudo guardar el borrador'
-                : draftSaveState === 'saving' || changed ? 'Guardando…' : draftSaveState === 'saved' ? 'Guardado' : 'Sin publicar')}
+              : 'No se pudo guardar el borrador')}
           </Text>
-          {!menuEmpty && (
-            <TouchableOpacity activeOpacity={0.7} onPress={() => { Keyboard.dismiss(); setPreviewOpen(true); }} hitSlop={8} accessibilityRole="button" accessibilityLabel="Vista previa del menú" style={s.previewLink}>
-              <Ionicons name="eye-outline" size={16} color={c.textSecondary} />
-              <Text style={s.previewLinkText}>Vista previa</Text>
-            </TouchableOpacity>
-          )}
-          {/* Acomodar varios a la vez: aparece cuando hay al menos dos platillos. */}
-          {allDishes().length >= 2 && (
-            <TouchableOpacity activeOpacity={0.7} onPress={startSelecting} hitSlop={8} accessibilityRole="button" accessibilityLabel="Seleccionar platillos" accessibilityHint="Para moverlos juntos a una sección o eliminarlos." style={s.previewLink}>
-              <Ionicons name="checkmark-circle-outline" size={16} color={c.textSecondary} />
-              <Text style={s.previewLinkText}>Seleccionar</Text>
-            </TouchableOpacity>
-          )}
         </View>
+        ) : null
         )}
 
         {data.secciones.length >= 4 && !keyboardOpen && (
@@ -1523,6 +1521,16 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
         options={moveOptions}
       />
       <ActionSheet
+        visible={toolsMenu}
+        anchorRef={toolsRef}
+        onDismiss={() => setToolsMenu(false)}
+        options={[
+          { label: 'Vista previa', icon: 'eye-outline', afterDismiss: true, onPress: () => setPreviewOpen(true) },
+          // Acomodar varios a la vez: con al menos dos platillos.
+          ...(allDishes().length >= 2 ? [{ label: 'Seleccionar platillos', icon: 'checkmark-circle-outline' as const, onPress: startSelecting }] : []),
+        ]}
+      />
+      <ActionSheet
         visible={!!scheduleMenu}
         anchorRef={scheduleRef}
         onDismiss={() => setScheduleMenu(null)}
@@ -1586,10 +1594,8 @@ function makeStyles(c: FonderoColors) {
     statusRow: { paddingHorizontal: Layout.screen, minHeight: 44, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 16 },
     statusText: { flexGrow: 1, flexShrink: 1, flexBasis: 120, fontSize: 13, lineHeight: 18, color: c.textSecondary, paddingVertical: 8 },
     statusLive: { fontWeight: '700', color: c.text },
-    previewLink: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 6 },
     selectionHeader: { paddingHorizontal: Layout.screen },
     selectionBar: { position: 'absolute', left: 16, right: 16 },
-    previewLinkText: { fontSize: 13, lineHeight: 18, fontWeight: '500', color: c.textSecondary },
     previewRoot: { flex: 1, backgroundColor: c.bg },
     previewNav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     previewTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: c.text },
@@ -1608,8 +1614,12 @@ function makeStyles(c: FonderoColors) {
     // Tarjeta de sección: recorta sus esquinas, así lo que se desliza (la fila
     // y su «Eliminar») queda dentro, como en una lista agrupada de iOS. Lo que
     // se arrastra va en una copia encima de la lista, no dentro.
-    card: { marginBottom: 24, backgroundColor: c.bg },
-    head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingTop: 8, paddingBottom: 12 },
+    // Aire del menú igual en el editor y en la ficha (1 dic 2026): el título
+    // de una sección a 24 de lo de arriba y a 12 de su primer platillo. El
+    // renglón ya trae sus 12 arriba y abajo; «+ Platillo» y «+ Sección» miden
+    // 44 y dejan 12 de cada lado de su texto.
+    card: { backgroundColor: c.bg },
+    head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingTop: 12 },
     title: { ...Type.section, ...flat, margin: 0, color: c.text },
     body: { flex: 1, minWidth: 0 },
     dish: { flexDirection: 'row', alignItems: 'flex-start', gap: Layout.gap, paddingVertical: Layout.row },
@@ -1639,10 +1649,10 @@ function makeStyles(c: FonderoColors) {
     // «+ Platillo» repite la retícula del renglón: el «+» centrado en la
     // columna de la foto y el texto donde empiezan los nombres. Gris y sin
     // negritas: se repite en cada sección y no compite con «Publicar».
-    addDish: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    addDish: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12 },
     addSlot: { width: 44, alignItems: 'center' },
     // «+ Sección» a la orilla de los títulos de sección.
-    addSection: { minHeight: 44, marginTop: -4, marginBottom: 16, flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' },
+    addSection: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start' },
     addText: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: c.textSecondary },
     // Al arrastrar: lo levantado deja su lugar (invisible) y, si el hueco está
     // en otro lado, se encoge; la copia que sigue al dedo va encima de la lista.

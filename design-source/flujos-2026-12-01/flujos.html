@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujos de Patio</title>
+<style>
+  :root { --bg:#F3F3F0; --card:#fff; --ink:#111214; --soft:#5d5d59; --mute:#9a9a95; --line:rgba(0,0,0,.14); --accent:#F2612F; --bad:#D92D20; --tab:#1f6feb; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111214; --card:#1c1d20; --ink:#f3f3f0; --soft:#b5b5b0; --mute:#77776f; --line:rgba(255,255,255,.16); } }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; background:var(--bg); color:var(--ink); font:14px/1.35 -apple-system, "Neue Montreal", system-ui, sans-serif; overflow:hidden; }
+  header { position:fixed; top:0; left:0; right:0; z-index:5; padding:12px 16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+  header h1 { font-size:17px; margin:0 8px 0 0; }
+  header button { font:inherit; font-weight:600; padding:8px 12px; border-radius:9px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; }
+  header button[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+  .legend { display:flex; gap:12px; color:var(--soft); font-size:12px; flex-wrap:wrap; }
+  .legend i { display:inline-block; width:18px; height:3px; vertical-align:middle; margin-right:4px; border-radius:2px; }
+  #stage { position:absolute; inset:0; cursor:grab; touch-action:none; }
+  #stage.drag { cursor:grabbing; }
+  svg { width:100%; height:100%; }
+  .node rect { fill:var(--card); stroke:var(--line); stroke-width:1; }
+  .node.tabbar rect { fill:color-mix(in srgb, var(--tab) 10%, var(--card)); stroke:var(--tab); }
+  .node.problem rect { stroke:var(--bad); stroke-width:2; }
+  .node text { fill:var(--ink); }
+  .node .id { fill:var(--accent); font-weight:700; font-size:12px; }
+  .node .title { font-weight:700; font-size:15px; }
+  .node .path { fill:var(--mute); font-size:11px; }
+  .node .item { fill:var(--soft); font-size:12px; }
+  .node.dim, .edge.dim { opacity:.15; }
+  .edge path { fill:none; stroke:var(--soft); stroke-width:1.5; }
+  .edge.tab path { stroke:var(--tab); stroke-dasharray:5 4; }
+  .edge.bad path { stroke:var(--bad); stroke-width:2.5; }
+  .edge text { fill:var(--soft); font-size:11px; paint-order:stroke; stroke:var(--bg); stroke-width:4px; }
+  .edge.bad text { fill:var(--bad); font-weight:700; }
+  aside { position:fixed; right:16px; bottom:16px; width:min(380px, calc(100% - 32px)); max-height:55vh; overflow:auto; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; z-index:6; box-shadow:0 4px 12px rgba(0,0,0,.12); }
+  aside h2 { margin:0 0 4px; font-size:17px; }
+  aside .muted { color:var(--mute); font-size:12px; }
+  aside ul { padding-left:18px; margin:8px 0; }
+  aside .bad { color:var(--bad); font-weight:600; }
+  .lane { fill:var(--soft); font-size:22px; font-weight:800; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Flujos de Patio · hoy (1 dic 2026)</h1>
+  <button data-view="negocio" aria-pressed="true">Negocio</button>
+  <button data-view="comensal" aria-pressed="false">Comensal</button>
+  <button id="fit">Ver todo</button>
+  <div class="legend"><span><i style="background:var(--tab)"></i>pestaña de la barra</span><span><i style="background:var(--soft)"></i>abre otra pantalla</span><span><i style="background:var(--bad)"></i>problema</span><span>Toca un cuadro · rueda o pellizco = zoom · arrastra = mover</span></div>
+</header>
+<div id="stage"><svg id="svg"><g id="world"></g></svg></div>
+<aside id="info"><h2>Cómo usarlo</h2><p class="muted">Cada pantalla tiene un número (N1, C1…). Dime «en N5 quita Hoy» y lo cambio así, sin adivinar. Los rojos son los nudos que encontré.</p>
+<ul id="problems"></ul></aside>
+<script>
+// Datos sacados del código (router.push / replace) el 1 dic 2026.
+const VIEWS = {
+  negocio: {
+    nodes: [
+      { id:'N0', t:'Barra de abajo', p:'components/bottom-tab-bar.tsx', x:40, y:80, items:['Menús · Actividad · Crear · Mi Patio · Ajustes'], cls:'tabbar' },
+      { id:'N1', t:'Menús', p:'/historial', x:40, y:260, items:['Lo que ven hoy (tocar = editar)','Esta semana / este mes','Deslizar: Ficha · Imagen · Eliminar','«···»: seleccionar'] },
+      { id:'N2', t:'Actividad', p:'/resenas', x:420, y:260, items:['Seguidores, me gusta, reseñas (números)','Renglón «Hoy» →','Lista de reseñas'], cls:'problem' },
+      { id:'N3', t:'Hoy', p:'/hoy', x:420, y:560, items:['Seguidores nuevos','Me gusta en platillos','Reseñas nuevas →'], cls:'problem' },
+      { id:'N4', t:'Mi Patio', p:'/mi-patio', x:800, y:260, items:['Tu ficha como la ven','Menú, fotos, reseñas, horario','Compartir'] },
+      { id:'N5', t:'Ajustes', p:'/perfil', x:1180, y:260, items:['Nombre y seguidores →','Negocio: Hoy · Mis menús · Editar mi negocio · Equipo · Plan','Notificaciones · Apariencia','Ayuda · Manifiesto','Cambiar a Foodie · Cerrar sesión'], cls:'problem' },
+      { id:'N6', t:'Crear', p:'/crear', x:40, y:620, items:['Foto del menú','Fotos (varias hojas)','A mano','Partir del último menú','Avisar · Aviso especial'] },
+      { id:'N7', t:'Editor del menú', p:'/menu-editar', x:40, y:920, items:['Programar · Publicar','Sin publicar · Vista previa · Seleccionar','Nombre del menú (opcional)','Secciones y platillos'] },
+      { id:'N8', t:'Cámara y lectura', p:'/foto-menu', x:420, y:920, items:['Tomar hojas · Leer'] },
+      { id:'N9', t:'Imagen del menú', p:'/preview', x:420, y:80, items:['Póster para compartir'] },
+      { id:'N11', t:'Seguidores', p:'/foodie/seguidores?patio', x:800, y:620, items:['Quién te sigue'] },
+      { id:'N12', t:'Editar mi negocio', p:'/perfil-editar', x:1180, y:620, items:['Nombre, logo, fotos, horario, pagos'] },
+      { id:'N13', t:'Equipo', p:'/equipo', x:1560, y:260, items:['Quién publica','Registro de actividad →'] },
+      { id:'N14', t:'Plan', p:'/plan', x:1560, y:520, items:['Gratis / Pro'] },
+      { id:'N15', t:'Notificaciones', p:'/avisos', x:1560, y:700, items:['Qué avisos recibes'] },
+      { id:'N16', t:'Manifiesto', p:'/manifiesto', x:1560, y:880, items:['Texto de marca'] },
+      { id:'N17', t:'Avisar / Aviso especial', p:'/avisar · /aviso-especial', x:40, y:1180, items:['Hoy no abrimos, promo…'] },
+      { id:'N19', t:'Registro de actividad', p:'/registro-actividad', x:1940, y:260, items:['Quién cambió qué'] },
+    ],
+    edges: [
+      ['N0','N1','pestaña','tab'],['N0','N2','pestaña','tab'],['N0','N6','Crear','tab'],['N0','N4','pestaña','tab'],['N0','N5','pestaña','tab'],
+      ['N1','N7','tocar un menú'],['N1','N9','Imagen'],['N1','N4','Ficha'],['N1','N6','primer menú'],
+      ['N2','N3','renglón «Hoy»','bad'],['N3','N2','«Reseñas nuevas» abre Actividad otra vez','bad'],['N2','N11','seguidores'],
+      ['N5','N3','«Hoy» repetido','bad'],['N5','N1','«Mis menús» = pestaña','bad'],['N5','N11','seguidores (otra vez)','bad'],
+      ['N5','N12','Editar mi negocio'],['N5','N13','Equipo'],['N5','N14','Plan'],['N5','N15','Notificaciones'],['N5','N16','Manifiesto'],
+      ['N6','N8','foto'],['N6','N7','a mano / último'],['N6','N17','avisar'],['N8','N7','leído'],['N7','N1','Publicar → Menús'],
+      ['N13','N19','registro'],
+    ],
+    problems: [
+      'Actividad (N2) → Hoy (N3) → «Reseñas nuevas» abre Actividad encima: un círculo.',
+      'Ajustes (N5) repite Hoy, Mis menús (ya es pestaña) y Seguidores.',
+      '«Reseñas nuevas»: sobra «nuevas»; siempre salen de la más reciente.',
+      'Identidad del negocio en dos lugares: Ajustes (nombre, seguidores) y Mi Patio.',
+      'Editor (N7): estado, Vista previa, Seleccionar y la etiqueta del nombre hacen ruido arriba.',
+    ],
+  },
+  comensal: {
+    nodes: [
+      { id:'C0', t:'Barra de abajo', p:'components/bottom-tab-bar.tsx', x:40, y:80, items:['Mapa · Patios · Perfil'], cls:'tabbar' },
+      { id:'C1', t:'Mapa', p:'/explorar', x:40, y:260, items:['Buscador (lugares y platillos)','Abierto · Filtros · Listas','Resultados (platillo primero)'] },
+      { id:'C2', t:'Patios', p:'/favoritos', x:420, y:260, items:['Lugares que sigues','Deslizar: Más · Dejar de seguir'] },
+      { id:'C3', t:'Tu perfil', p:'/cuenta', x:800, y:260, items:['Campana (Actividad) · Engrane (Ajustes)','Reseñas · seguidores · siguiendo','Fotos · Reseñas · Listas'] },
+      { id:'C4', t:'Ficha del lugar', p:'/patio/[id]', x:40, y:620, items:['Menú, fotos de platillos','Qué tan lleno · mapita · horario','Reseñas → perfil de quien reseñó','Seguir · Compartir'] },
+      { id:'C5', t:'Seguidores / Siguiendo', p:'/foodie/seguidores', x:800, y:620, items:['Personas y lugares'] },
+      { id:'C6', t:'Actividad', p:'/notificaciones', x:1180, y:260, items:['Comentarios, me gusta, solicitudes'] },
+      { id:'C7', t:'Ajustes', p:'/ajustes', x:1180, y:520, items:['Perfil privado · ¿Tienes un negocio?','Notificaciones · Apariencia · Ayuda · Manifiesto'] },
+      { id:'C8', t:'Perfil de otra persona', p:'/foodie/[id]', x:420, y:620, items:['Seguir','Fotos · Reseñas · Listas'] },
+      { id:'C9', t:'Reseñar', p:'/resena/[id]', x:40, y:960, items:['Estrellas, nota, hasta 5 fotos'] },
+      { id:'C10', t:'Buscar personas', p:'(no existe)', x:420, y:960, items:['Hoy no se puede buscar a Arturo o Adriana'], cls:'problem' },
+    ],
+    edges: [
+      ['C0','C1','pestaña','tab'],['C0','C2','pestaña','tab'],['C0','C3','pestaña','tab'],
+      ['C1','C4','resultado / pin'],['C2','C4','tocar'],['C3','C6','campana'],['C3','C7','engrane'],['C3','C5','números'],['C3','C4','foto / reseña'],
+      ['C4','C8','autor de reseña o foto'],['C4','C9','reseñar'],['C5','C8','persona'],['C8','C4','foto / reseña'],['C6','C8','perfil'],['C6','C4','lugar'],
+      ['C1','C10','el buscador no encuentra personas','bad'],
+    ],
+    problems: [
+      'El buscador del Mapa no encuentra personas (C10): solo desde reseñas o seguidores.',
+    ],
+  },
+};
+const W = 300, LINE = 18;
+const svg = document.getElementById('svg'), world = document.getElementById('world');
+let view = 'negocio', tx = 0, ty = 60, k = 0.6;
+const apply = () => world.setAttribute('transform', `translate(${tx},${ty}) scale(${k})`);
+const size = (n) => ({ w: W, h: 64 + n.items.length * LINE });
+function draw() {
+  const data = VIEWS[view];
+  const byId = Object.fromEntries(data.nodes.map((n) => [n.id, n]));
+  world.innerHTML = '';
+  const ns = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, parent = world) => { const e = document.createElementNS(ns, tag); for (const [a, v] of Object.entries(attrs)) e.setAttribute(a, v); parent.appendChild(e); return e; };
+  const defs = el('defs', {});
+  for (const [name, color] of [['a', 'var(--soft)'], ['b', 'var(--bad)'], ['t', 'var(--tab)']]) {
+    const m = el('marker', { id: 'm' + name, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M0,0 L10,5 L0,10 z', fill: color }, m);
+  }
+  const edgeEls = [];
+  data.edges.forEach(([a, b, label, kind]) => {
+    const A = byId[a], B = byId[b]; const sa = size(A), sb = size(B);
+    const ax = A.x + sa.w / 2, ay = A.y + sa.h / 2, bx = B.x + sb.w / 2, by = B.y + sb.h / 2;
+    const clip = (x, y, n, s, tx2, ty2) => { const dx = tx2 - x, dy = ty2 - y; const f = Math.min(Math.abs((s.w / 2) / (dx || 1e-6)), Math.abs((s.h / 2) / (dy || 1e-6))); return [x + dx * f, y + dy * f]; };
+    const [x1, y1] = clip(ax, ay, A, sa, bx, by), [x2, y2] = clip(bx, by, B, sb, ax, ay);
+    const bend = kind === 'bad' && data.edges.some(([c, d]) => c === b && d === a) ? 40 : 0;
+    const mx = (x1 + x2) / 2 - (y2 - y1) * bend / 300, my = (y1 + y2) / 2 + (x2 - x1) * bend / 300;
+    const g = el('g', { class: 'edge ' + (kind || '') });
+    el('path', { d: `M${x1},${y1} Q${mx},${my} ${x2},${y2}`, 'marker-end': `url(#m${kind === 'bad' ? 'b' : kind === 'tab' ? 't' : 'a'})` }, g);
+    const tl = el('text', { x: mx, y: my - 4, 'text-anchor': 'middle' }, g); tl.textContent = label;
+    edgeEls.push({ g, a, b });
+  });
+  const nodeEls = data.nodes.map((n) => {
+    const s = size(n);
+    const g = el('g', { class: 'node ' + (n.cls || ''), transform: `translate(${n.x},${n.y})`, tabindex: 0, role: 'button', 'aria-label': `${n.id} ${n.t}` });
+    el('rect', { width: s.w, height: s.h, rx: 18 }, g);
+    el('text', { x: 16, y: 24, class: 'id' }, g).textContent = n.id;
+    el('text', { x: 56, y: 24, class: 'title' }, g).textContent = n.t;
+    el('text', { x: 16, y: 44, class: 'path' }, g).textContent = n.p;
+    n.items.forEach((it, i) => { el('text', { x: 16, y: 66 + i * LINE, class: 'item' }, g).textContent = '· ' + it; });
+    const pick = () => select(n, data, nodeEls, edgeEls);
+    g.addEventListener('click', (e) => { e.stopPropagation(); pick(); });
+    g.addEventListener('keydown', (e) => { if (e.key === 'Enter') pick(); });
+    return { g, n };
+  });
+  document.getElementById('problems').innerHTML = data.problems.map((p) => `<li class="bad">${p}</li>`).join('');
+  apply();
+}
+function select(n, data, nodeEls, edgeEls) {
+  const linked = new Set([n.id]);
+  edgeEls.forEach(({ g, a, b }) => { const on = a === n.id || b === n.id; g.classList.toggle('dim', !on); if (on) { linked.add(a); linked.add(b); } });
+  nodeEls.forEach(({ g, n: m }) => g.classList.toggle('dim', !linked.has(m.id)));
+  const out = data.edges.filter(([a]) => a === n.id).map(([, b, l]) => `<li>${l} → ${b}</li>`).join('');
+  const inn = data.edges.filter(([, b]) => b === n.id).map(([a, , l]) => `<li>${a} → ${l}</li>`).join('');
+  document.getElementById('info').innerHTML = `<h2>${n.id} · ${n.t}</h2><div class="muted">${n.p}</div><ul>${n.items.map((i) => `<li>${i}</li>`).join('')}</ul><div class="muted">Sale a</div><ul>${out || '<li>—</li>'}</ul><div class="muted">Llega de</div><ul>${inn || '<li>—</li>'}</ul><p class="muted">Toca el fondo para ver todo.</p>`;
+}
+svg.addEventListener('click', () => { draw(); document.getElementById('info').innerHTML = `<h2>Nudos</h2><ul id="problems">${VIEWS[view].problems.map((p) => `<li class="bad">${p}</li>`).join('')}</ul>`; });
+document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { view = b.dataset.view; document.querySelectorAll('[data-view]').forEach((x) => x.setAttribute('aria-pressed', x === b)); fit(); draw(); }));
+function fit() { const nodes = VIEWS[view].nodes; const maxX = Math.max(...nodes.map((n) => n.x + W)) + 40, maxY = Math.max(...nodes.map((n) => n.y + size(n).h)) + 40; k = Math.min(innerWidth / maxX, (innerHeight - 80) / maxY); tx = 8; ty = 70; apply(); }
+document.getElementById('fit').addEventListener('click', fit);
+// Zoom y arrastre (rueda, pellizco y arrastre).
+const stage = document.getElementById('stage'); const pts = new Map(); let last = null, lastDist = null;
+stage.addEventListener('wheel', (e) => { e.preventDefault(); const f = Math.exp(-e.deltaY * 0.0015); tx = e.clientX - (e.clientX - tx) * f; ty = e.clientY - (e.clientY - ty) * f; k *= f; apply(); }, { passive: false });
+stage.addEventListener('pointerdown', (e) => { pts.set(e.pointerId, e); last = e; stage.classList.add('drag'); });
+stage.addEventListener('pointermove', (e) => {
+  if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, e);
+  if (pts.size === 2) { const [p, q] = [...pts.values()]; const d = Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY); const cx = (p.clientX + q.clientX) / 2, cy = (p.clientY + q.clientY) / 2; if (lastDist) { const f = d / lastDist; tx = cx - (cx - tx) * f; ty = cy - (cy - ty) * f; k *= f; apply(); } lastDist = d; return; }
+  if (last) { tx += e.clientX - last.clientX; ty += e.clientY - last.clientY; apply(); } last = e;
+});
+const up = (e) => { pts.delete(e.pointerId); lastDist = null; last = null; stage.classList.remove('drag'); };
+stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
+draw(); fit();
+</script>
+</body>
+</html>

@@ -13,6 +13,9 @@ type Props = Omit<TextInputProps, 'style' | 'ref'> & {
   trailingAction?: ReactNode;
 };
 
+/** Lo de adentro del buscador queda a 3 de su orilla (1 del contorno y 2 de aire). */
+export const INSET = 3;
+
 // Both discovery surfaces share geometry, focus, clear and text behavior.
 export function SearchField({ inputRef, style, onClear, onCancel, trailingAction, ...input }: Props) {
   const { theme } = useTheme();
@@ -41,7 +44,7 @@ export function SearchField({ inputRef, style, onClear, onCancel, trailingAction
 }
 
 const s = StyleSheet.create({
-  field: { height: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 3 },
+  field: { height: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', borderWidth: 1, flexDirection: 'row', alignItems: 'center', paddingHorizontal: INSET },
   control: { width: 44, height: 48, alignItems: 'center', justifyContent: 'center' },
   input: { flex: 1, minWidth: 0, height: Layout.field, paddingVertical: 0, fontSize: 16, fontWeight: '400' },
 });

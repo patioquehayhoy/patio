@@ -1,0 +1,5606 @@
+{
+ "estudio": {
+  "nombre": "barra-negocio",
+  "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías y personas que venden comida publican su menú del día. La gente los sigue, les deja reseñas con estrellas y fotos, y les da me gusta a los platillos. Abajo hay una barra fija con las partes de la app; la que está abierta se ve en naranja y con su nombre escrito.",
+  "preguntas": [
+   {
+    "id": "publicar",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "hoy": "Cinco botones: Menús · Actividad · Crear · Mi Patio · Ajustes. En Actividad están las reseñas y un renglón «Hoy» que abre los números del día; en Ajustes también están «Hoy» y «Mis menús». Crear es un botón en medio.",
+     "espejo": "Tres botones: Hoy · Menús · Mi Patio. Hoy trae tu menú de hoy y los números del día. Menús trae todos tus menús y un «+» arriba para hacer uno nuevo. Mi Patio es tu página como la ve la gente, con una campanita arriba para reseñas, me gusta y seguidores nuevos, y un engrane para los ajustes.",
+     "opiniones": "Cuatro botones: Hoy · Menús · Opiniones · Mi Patio. Opiniones trae las reseñas y fotos para contestarlas, con un puntito cuando hay nuevas. Mi Patio es tu página con un engrane para los ajustes. Para hacer un menú nuevo, un «+» arriba en Menús.",
+     "minima": "Dos botones: Menús · Mi Patio. Menús empieza con una tarjeta de hoy (si ya publicaste y cuántos lo vieron) y abajo todos tus menús, con «+» arriba. Mi Patio es tu página con campanita para reseñas y engrane para ajustes.",
+     "parco": "Cinco botones: Mi Patio · Actividad · Crear · Menús · Ajustes. Actividad trae reseñas, me gusta, seguidores y los números del día, todo junto. Ajustes solo trae ajustes (equipo, plan, avisos). Crear es un botón en medio."
+    },
+    "texto": "Son las 11 y quieres publicar el menú de hoy. ¿Con cuál de las `opciones` llegas más rápido a hacerlo?"
+   },
+   {
+    "id": "como_me_fue",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "hoy": "Cinco botones: Menús · Actividad · Crear · Mi Patio · Ajustes. En Actividad están las reseñas y un renglón «Hoy» que abre los números del día; en Ajustes también están «Hoy» y «Mis menús». Crear es un botón en medio.",
+     "espejo": "Tres botones: Hoy · Menús · Mi Patio. Hoy trae tu menú de hoy y los números del día. Menús trae todos tus menús y un «+» arriba para hacer uno nuevo. Mi Patio es tu página como la ve la gente, con una campanita arriba para reseñas, me gusta y seguidores nuevos, y un engrane para los ajustes.",
+     "opiniones": "Cuatro botones: Hoy · Menús · Opiniones · Mi Patio. Opiniones trae las reseñas y fotos para contestarlas, con un puntito cuando hay nuevas. Mi Patio es tu página con un engrane para los ajustes. Para hacer un menú nuevo, un «+» arriba en Menús.",
+     "minima": "Dos botones: Menús · Mi Patio. Menús empieza con una tarjeta de hoy (si ya publicaste y cuántos lo vieron) y abajo todos tus menús, con «+» arriba. Mi Patio es tu página con campanita para reseñas y engrane para ajustes.",
+     "parco": "Cinco botones: Mi Patio · Actividad · Crear · Menús · Ajustes. Actividad trae reseñas, me gusta, seguidores y los números del día, todo junto. Ajustes solo trae ajustes (equipo, plan, avisos). Crear es un botón en medio."
+    },
+    "texto": "En la noche quieres saber cuántas personas vieron tu menú hoy. ¿Con cuál de las `opciones` lo encuentras más rápido?"
+   },
+   {
+    "id": "resena",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "hoy": "Cinco botones: Menús · Actividad · Crear · Mi Patio · Ajustes. En Actividad están las reseñas y un renglón «Hoy» que abre los números del día; en Ajustes también están «Hoy» y «Mis menús». Crear es un botón en medio.",
+     "espejo": "Tres botones: Hoy · Menús · Mi Patio. Hoy trae tu menú de hoy y los números del día. Menús trae todos tus menús y un «+» arriba para hacer uno nuevo. Mi Patio es tu página como la ve la gente, con una campanita arriba para reseñas, me gusta y seguidores nuevos, y un engrane para los ajustes.",
+     "opiniones": "Cuatro botones: Hoy · Menús · Opiniones · Mi Patio. Opiniones trae las reseñas y fotos para contestarlas, con un puntito cuando hay nuevas. Mi Patio es tu página con un engrane para los ajustes. Para hacer un menú nuevo, un «+» arriba en Menús.",
+     "minima": "Dos botones: Menús · Mi Patio. Menús empieza con una tarjeta de hoy (si ya publicaste y cuántos lo vieron) y abajo todos tus menús, con «+» arriba. Mi Patio es tu página con campanita para reseñas y engrane para ajustes.",
+     "parco": "Cinco botones: Mi Patio · Actividad · Crear · Menús · Ajustes. Actividad trae reseñas, me gusta, seguidores y los números del día, todo junto. Ajustes solo trae ajustes (equipo, plan, avisos). Crear es un botón en medio."
+    },
+    "texto": "Te llegó una reseña de 2 estrellas y quieres contestarla. ¿Con cuál de las `opciones` la encuentras y la contestas más rápido?"
+   },
+   {
+    "id": "no_perderse",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "hoy": "Cinco botones: Menús · Actividad · Crear · Mi Patio · Ajustes. En Actividad están las reseñas y un renglón «Hoy» que abre los números del día; en Ajustes también están «Hoy» y «Mis menús». Crear es un botón en medio.",
+     "espejo": "Tres botones: Hoy · Menús · Mi Patio. Hoy trae tu menú de hoy y los números del día. Menús trae todos tus menús y un «+» arriba para hacer uno nuevo. Mi Patio es tu página como la ve la gente, con una campanita arriba para reseñas, me gusta y seguidores nuevos, y un engrane para los ajustes.",
+     "opiniones": "Cuatro botones: Hoy · Menús · Opiniones · Mi Patio. Opiniones trae las reseñas y fotos para contestarlas, con un puntito cuando hay nuevas. Mi Patio es tu página con un engrane para los ajustes. Para hacer un menú nuevo, un «+» arriba en Menús.",
+     "minima": "Dos botones: Menús · Mi Patio. Menús empieza con una tarjeta de hoy (si ya publicaste y cuántos lo vieron) y abajo todos tus menús, con «+» arriba. Mi Patio es tu página con campanita para reseñas y engrane para ajustes.",
+     "parco": "Cinco botones: Mi Patio · Actividad · Crear · Menús · Ajustes. Actividad trae reseñas, me gusta, seguidores y los números del día, todo junto. Ajustes solo trae ajustes (equipo, plan, avisos). Crear es un botón en medio."
+    },
+    "texto": "¿Con cuál de las `opciones` es menos probable que te pierdas o no sepas en qué parte estás?"
+   },
+   {
+    "id": "sencilla",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "hoy": "Cinco botones: Menús · Actividad · Crear · Mi Patio · Ajustes. En Actividad están las reseñas y un renglón «Hoy» que abre los números del día; en Ajustes también están «Hoy» y «Mis menús». Crear es un botón en medio.",
+     "espejo": "Tres botones: Hoy · Menús · Mi Patio. Hoy trae tu menú de hoy y los números del día. Menús trae todos tus menús y un «+» arriba para hacer uno nuevo. Mi Patio es tu página como la ve la gente, con una campanita arriba para reseñas, me gusta y seguidores nuevos, y un engrane para los ajustes.",
+     "opiniones": "Cuatro botones: Hoy · Menús · Opiniones · Mi Patio. Opiniones trae las reseñas y fotos para contestarlas, con un puntito cuando hay nuevas. Mi Patio es tu página con un engrane para los ajustes. Para hacer un menú nuevo, un «+» arriba en Menús.",
+     "minima": "Dos botones: Menús · Mi Patio. Menús empieza con una tarjeta de hoy (si ya publicaste y cuántos lo vieron) y abajo todos tus menús, con «+» arriba. Mi Patio es tu página con campanita para reseñas y engrane para ajustes.",
+     "parco": "Cinco botones: Mi Patio · Actividad · Crear · Menús · Ajustes. Actividad trae reseñas, me gusta, seguidores y los números del día, todo junto. Ajustes solo trae ajustes (equipo, plan, avisos). Crear es un botón en medio."
+    },
+    "texto": "¿Cuál de las `opciones` se te hace más sencilla de entender la primera vez?"
+   },
+   {
+    "id": "crear",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "centro": "Un botón Crear en medio de la barra de abajo, siempre a la vista, con relieve.",
+     "arriba": "Un «+» arriba a la derecha en Menús y en Hoy, y un botón grande «Publicar el menú de hoy» cuando aún no publicas."
+    },
+    "texto": "¿Con cuál de las `opciones` haces un menú nuevo más rápido sin equivocarte?"
+   },
+   {
+    "id": "falta_ajustes_tab",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto te hace falta que Ajustes sea un botón de la barra de abajo, en lugar de un engrane arriba en tu página?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "n01": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.16,
+      "espejo": 0.415,
+      "opiniones": 0.02,
+      "minima": 0.355,
+      "parco": 0.05
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "hoy",
+       "parco",
+       "opiniones",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.235,
+      "espejo": 0.45,
+      "opiniones": 0.02,
+      "minima": 0.2,
+      "parco": 0.095
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "parco",
+       "espejo",
+       "minima"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.005,
+      "opiniones": 0.99,
+      "minima": 0.0,
+      "parco": 0.005
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "hoy",
+       "espejo",
+       "minima",
+       "opiniones",
+       "parco"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.155,
+      "espejo": 0.62,
+      "opiniones": 0.04,
+      "minima": 0.095,
+      "parco": 0.09
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.66,
+      "opiniones": 0.03,
+      "minima": 0.28500000000000003,
+      "parco": 0.02
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.19,
+      "arriba": 0.81
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.17
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.18,
+      "espejo": 0.24,
+      "opiniones": 0.075,
+      "minima": 0.41500000000000004,
+      "parco": 0.09
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "parco",
+       "espejo",
+       "minima"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.15000000000000002,
+      "espejo": 0.45999999999999996,
+      "opiniones": 0.0,
+      "minima": 0.33999999999999997,
+      "parco": 0.05
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "hoy",
+       "espejo",
+       "minima",
+       "opiniones",
+       "parco"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.02,
+      "opiniones": 0.965,
+      "minima": 0.015,
+      "parco": 0.0
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.045,
+      "espejo": 0.48,
+      "opiniones": 0.055,
+      "minima": 0.345,
+      "parco": 0.07500000000000001
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.015,
+      "espejo": 0.4,
+      "opiniones": 0.03,
+      "minima": 0.53,
+      "parco": 0.025
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.29000000000000004,
+      "arriba": 0.71
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "centro",
+       "arriba"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.47
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.115,
+      "espejo": 0.395,
+      "opiniones": 0.015,
+      "minima": 0.395,
+      "parco": 0.08
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "hoy",
+       "espejo",
+       "minima",
+       "opiniones",
+       "parco"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.10500000000000001,
+      "espejo": 0.56,
+      "opiniones": 0.01,
+      "minima": 0.28,
+      "parco": 0.045
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.005,
+      "opiniones": 0.98,
+      "minima": 0.005,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.075,
+      "espejo": 0.43999999999999995,
+      "opiniones": 0.055,
+      "minima": 0.375,
+      "parco": 0.055
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.41000000000000003,
+      "opiniones": 0.015,
+      "minima": 0.55,
+      "parco": 0.02
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.44,
+      "arriba": 0.56
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.43
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.185,
+      "espejo": 0.345,
+      "opiniones": 0.015,
+      "minima": 0.315,
+      "parco": 0.14
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.05,
+      "espejo": 0.695,
+      "opiniones": 0.0,
+      "minima": 0.22,
+      "parco": 0.035
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.01,
+      "espejo": 0.02,
+      "opiniones": 0.935,
+      "minima": 0.015,
+      "parco": 0.02
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.14500000000000002,
+      "espejo": 0.52,
+      "opiniones": 0.065,
+      "minima": 0.125,
+      "parco": 0.145
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.02,
+      "espejo": 0.6699999999999999,
+      "opiniones": 0.05,
+      "minima": 0.24,
+      "parco": 0.02
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.24,
+      "arriba": 0.76
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 1.81
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.085,
+      "espejo": 0.33999999999999997,
+      "opiniones": 0.025,
+      "minima": 0.3,
+      "parco": 0.25
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.295,
+      "espejo": 0.36,
+      "opiniones": 0.015,
+      "minima": 0.245,
+      "parco": 0.085
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.01,
+      "espejo": 0.01,
+      "opiniones": 0.97,
+      "minima": 0.0,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.11,
+      "espejo": 0.63,
+      "opiniones": 0.05,
+      "minima": 0.125,
+      "parco": 0.08499999999999999
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.5700000000000001,
+      "opiniones": 0.01,
+      "minima": 0.41500000000000004,
+      "parco": 0.005
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.365,
+      "arriba": 0.635
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.28
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.23500000000000001,
+      "espejo": 0.245,
+      "opiniones": 0.08499999999999999,
+      "minima": 0.255,
+      "parco": 0.18
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.11,
+      "espejo": 0.71,
+      "opiniones": 0.0,
+      "minima": 0.15000000000000002,
+      "parco": 0.03
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.02,
+      "opiniones": 0.955,
+      "minima": 0.015,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.17,
+      "espejo": 0.57,
+      "opiniones": 0.025,
+      "minima": 0.065,
+      "parco": 0.16999999999999998
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.025,
+      "espejo": 0.66,
+      "opiniones": 0.025,
+      "minima": 0.265,
+      "parco": 0.025
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.27,
+      "arriba": 0.73
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "centro",
+       "arriba"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.04
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.21000000000000002,
+      "espejo": 0.45999999999999996,
+      "opiniones": 0.01,
+      "minima": 0.225,
+      "parco": 0.095
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.14500000000000002,
+      "espejo": 0.69,
+      "opiniones": 0.0,
+      "minima": 0.15,
+      "parco": 0.015
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.02,
+      "opiniones": 0.975,
+      "minima": 0.0,
+      "parco": 0.005
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.16,
+      "espejo": 0.505,
+      "opiniones": 0.045000000000000005,
+      "minima": 0.19,
+      "parco": 0.1
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.015,
+      "espejo": 0.47,
+      "opiniones": 0.02,
+      "minima": 0.485,
+      "parco": 0.01
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "espejo",
+       "parco",
+       "minima"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.31,
+      "arriba": 0.69
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.45
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.09,
+      "espejo": 0.35,
+      "opiniones": 0.045,
+      "minima": 0.3,
+      "parco": 0.21500000000000002
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.195,
+      "espejo": 0.61,
+      "opiniones": 0.005,
+      "minima": 0.145,
+      "parco": 0.045000000000000005
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.01,
+      "opiniones": 0.975,
+      "minima": 0.01,
+      "parco": 0.005
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.2,
+      "espejo": 0.43,
+      "opiniones": 0.065,
+      "minima": 0.155,
+      "parco": 0.15000000000000002
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "espejo",
+       "parco",
+       "minima"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.01,
+      "espejo": 0.515,
+      "opiniones": 0.025,
+      "minima": 0.42000000000000004,
+      "parco": 0.03
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "espejo",
+       "hoy",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "minima",
+       "espejo",
+       "parco",
+       "hoy"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.385,
+      "arriba": 0.615
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "centro",
+       "arriba"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.3
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.135,
+      "espejo": 0.345,
+      "opiniones": 0.02,
+      "minima": 0.385,
+      "parco": 0.11499999999999999
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.195,
+      "espejo": 0.675,
+      "opiniones": 0.0,
+      "minima": 0.125,
+      "parco": 0.005
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.05,
+      "opiniones": 0.9299999999999999,
+      "minima": 0.005,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "espejo",
+       "parco",
+       "minima"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.055,
+      "espejo": 0.49,
+      "opiniones": 0.045000000000000005,
+      "minima": 0.355,
+      "parco": 0.05500000000000001
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "espejo",
+       "hoy",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "minima",
+       "espejo",
+       "parco",
+       "hoy"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.485,
+      "opiniones": 0.02,
+      "minima": 0.485,
+      "parco": 0.005
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ],
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.525,
+      "arriba": 0.475
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.19
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.175,
+      "espejo": 0.36,
+      "opiniones": 0.03,
+      "minima": 0.355,
+      "parco": 0.08
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "hoy",
+       "parco",
+       "opiniones",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.25,
+      "espejo": 0.37,
+      "opiniones": 0.01,
+      "minima": 0.265,
+      "parco": 0.10500000000000001
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "parco",
+       "espejo",
+       "minima"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.0,
+      "opiniones": 1.0,
+      "minima": 0.0,
+      "parco": 0.0
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "hoy",
+       "espejo",
+       "minima",
+       "opiniones",
+       "parco"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.14500000000000002,
+      "espejo": 0.55,
+      "opiniones": 0.06,
+      "minima": 0.125,
+      "parco": 0.12
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.395,
+      "opiniones": 0.04,
+      "minima": 0.515,
+      "parco": 0.045
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.33999999999999997,
+      "arriba": 0.6599999999999999
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.11
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.195,
+      "espejo": 0.175,
+      "opiniones": 0.055,
+      "minima": 0.42000000000000004,
+      "parco": 0.155
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "parco",
+       "espejo",
+       "minima"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.12,
+      "espejo": 0.53,
+      "opiniones": 0.0,
+      "minima": 0.32,
+      "parco": 0.03
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "hoy",
+       "espejo",
+       "minima",
+       "opiniones",
+       "parco"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.025,
+      "opiniones": 0.9450000000000001,
+      "minima": 0.015,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.13,
+      "espejo": 0.48000000000000004,
+      "opiniones": 0.060000000000000005,
+      "minima": 0.1,
+      "parco": 0.22999999999999998
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.015,
+      "espejo": 0.41500000000000004,
+      "opiniones": 0.02,
+      "minima": 0.5,
+      "parco": 0.049999999999999996
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.33499999999999996,
+      "arriba": 0.665
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "centro",
+       "arriba"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.07
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.12000000000000001,
+      "espejo": 0.405,
+      "opiniones": 0.01,
+      "minima": 0.395,
+      "parco": 0.07
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "hoy",
+       "espejo",
+       "minima",
+       "opiniones",
+       "parco"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.105,
+      "espejo": 0.5700000000000001,
+      "opiniones": 0.005,
+      "minima": 0.28500000000000003,
+      "parco": 0.035
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.01,
+      "opiniones": 0.98,
+      "minima": 0.0,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.12,
+      "espejo": 0.5,
+      "opiniones": 0.07,
+      "minima": 0.20500000000000002,
+      "parco": 0.10500000000000001
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.455,
+      "opiniones": 0.015,
+      "minima": 0.51,
+      "parco": 0.015
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.225,
+      "arriba": 0.775
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.19
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.21500000000000002,
+      "espejo": 0.29000000000000004,
+      "opiniones": 0.015,
+      "minima": 0.35,
+      "parco": 0.13
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.055,
+      "espejo": 0.715,
+      "opiniones": 0.0,
+      "minima": 0.20500000000000002,
+      "parco": 0.025
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.03,
+      "opiniones": 0.9199999999999999,
+      "minima": 0.015,
+      "parco": 0.030000000000000002
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.105,
+      "espejo": 0.495,
+      "opiniones": 0.05,
+      "minima": 0.21000000000000002,
+      "parco": 0.14
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.01,
+      "espejo": 0.56,
+      "opiniones": 0.04,
+      "minima": 0.37,
+      "parco": 0.02
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.305,
+      "arriba": 0.6950000000000001
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.33
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.09,
+      "espejo": 0.325,
+      "opiniones": 0.015,
+      "minima": 0.225,
+      "parco": 0.345
+     },
+     "elige": "parco",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.29500000000000004,
+      "espejo": 0.375,
+      "opiniones": 0.01,
+      "minima": 0.26,
+      "parco": 0.060000000000000005
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.015,
+      "opiniones": 0.975,
+      "minima": 0.005,
+      "parco": 0.005
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.095,
+      "espejo": 0.675,
+      "opiniones": 0.07,
+      "minima": 0.085,
+      "parco": 0.075
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.6799999999999999,
+      "opiniones": 0.02,
+      "minima": 0.29000000000000004,
+      "parco": 0.01
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.37,
+      "arriba": 0.63
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.44
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.15000000000000002,
+      "espejo": 0.24000000000000002,
+      "opiniones": 0.095,
+      "minima": 0.365,
+      "parco": 0.15000000000000002
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.15000000000000002,
+      "espejo": 0.6000000000000001,
+      "opiniones": 0.0,
+      "minima": 0.20500000000000002,
+      "parco": 0.045
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.02,
+      "opiniones": 0.96,
+      "minima": 0.01,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.14500000000000002,
+      "espejo": 0.64,
+      "opiniones": 0.025,
+      "minima": 0.035,
+      "parco": 0.155
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.025,
+      "espejo": 0.69,
+      "opiniones": 0.03,
+      "minima": 0.22999999999999998,
+      "parco": 0.025
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.26,
+      "arriba": 0.74
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "centro",
+       "arriba"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 1.59
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.2,
+      "espejo": 0.42,
+      "opiniones": 0.01,
+      "minima": 0.225,
+      "parco": 0.14500000000000002
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.21999999999999997,
+      "espejo": 0.6599999999999999,
+      "opiniones": 0.0,
+      "minima": 0.11,
+      "parco": 0.01
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.01,
+      "opiniones": 0.98,
+      "minima": 0.0,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.38,
+      "espejo": 0.225,
+      "opiniones": 0.04,
+      "minima": 0.03,
+      "parco": 0.32499999999999996
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.035,
+      "espejo": 0.62,
+      "opiniones": 0.025,
+      "minima": 0.24,
+      "parco": 0.08
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "espejo",
+       "parco",
+       "minima"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.275,
+      "arriba": 0.725
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 1.6
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.11,
+      "espejo": 0.41500000000000004,
+      "opiniones": 0.045,
+      "minima": 0.305,
+      "parco": 0.125
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.22,
+      "espejo": 0.565,
+      "opiniones": 0.005,
+      "minima": 0.14500000000000002,
+      "parco": 0.065
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.025,
+      "opiniones": 0.945,
+      "minima": 0.02,
+      "parco": 0.005
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.215,
+      "espejo": 0.44,
+      "opiniones": 0.08,
+      "minima": 0.095,
+      "parco": 0.16999999999999998
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "espejo",
+       "parco",
+       "minima"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.01,
+      "espejo": 0.685,
+      "opiniones": 0.03,
+      "minima": 0.235,
+      "parco": 0.04
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "espejo",
+       "hoy",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "minima",
+       "espejo",
+       "parco",
+       "hoy"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.255,
+      "arriba": 0.745
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "centro",
+       "arriba"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 1.81
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.16999999999999998,
+      "espejo": 0.315,
+      "opiniones": 0.045,
+      "minima": 0.345,
+      "parco": 0.125
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.255,
+      "espejo": 0.6499999999999999,
+      "opiniones": 0.0,
+      "minima": 0.08,
+      "parco": 0.015
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.01,
+      "espejo": 0.03,
+      "opiniones": 0.945,
+      "minima": 0.005,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "espejo",
+       "parco",
+       "minima"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.22499999999999998,
+      "espejo": 0.405,
+      "opiniones": 0.075,
+      "minima": 0.09,
+      "parco": 0.20500000000000002
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "espejo",
+       "hoy",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "minima",
+       "espejo",
+       "parco",
+       "hoy"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.015,
+      "espejo": 0.61,
+      "opiniones": 0.034999999999999996,
+      "minima": 0.32,
+      "parco": 0.02
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ],
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.29,
+      "arriba": 0.71
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 1.94
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.09,
+      "espejo": 0.36,
+      "opiniones": 0.049999999999999996,
+      "minima": 0.41000000000000003,
+      "parco": 0.09
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.16499999999999998,
+      "espejo": 0.585,
+      "opiniones": 0.0,
+      "minima": 0.21,
+      "parco": 0.04
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "espejo",
+       "parco",
+       "minima"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.075,
+      "opiniones": 0.865,
+      "minima": 0.04,
+      "parco": 0.015
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "espejo",
+       "hoy",
+       "opiniones"
+      ],
+      [
+       "opiniones",
+       "minima",
+       "espejo",
+       "parco",
+       "hoy"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.08,
+      "espejo": 0.565,
+      "opiniones": 0.045000000000000005,
+      "minima": 0.23500000000000001,
+      "parco": 0.075
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ],
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.44499999999999995,
+      "opiniones": 0.03,
+      "minima": 0.51,
+      "parco": 0.01
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.515,
+      "arriba": 0.485
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.4
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.18,
+      "espejo": 0.16,
+      "opiniones": 0.055,
+      "minima": 0.43,
+      "parco": 0.17500000000000002
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ],
+      [
+       "opiniones",
+       "hoy",
+       "parco",
+       "espejo",
+       "minima"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.185,
+      "espejo": 0.525,
+      "opiniones": 0.005,
+      "minima": 0.245,
+      "parco": 0.04
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "hoy",
+       "espejo",
+       "minima",
+       "opiniones",
+       "parco"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.015,
+      "opiniones": 0.96,
+      "minima": 0.015,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.065,
+      "espejo": 0.365,
+      "opiniones": 0.07,
+      "minima": 0.35,
+      "parco": 0.15000000000000002
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.025,
+      "espejo": 0.41000000000000003,
+      "opiniones": 0.025,
+      "minima": 0.51,
+      "parco": 0.030000000000000002
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.505,
+      "arriba": 0.495
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "centro",
+       "arriba"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.29
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.14500000000000002,
+      "espejo": 0.38,
+      "opiniones": 0.015,
+      "minima": 0.36,
+      "parco": 0.1
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "espejo",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "hoy",
+       "espejo",
+       "minima",
+       "opiniones",
+       "parco"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.13,
+      "espejo": 0.5700000000000001,
+      "opiniones": 0.005,
+      "minima": 0.255,
+      "parco": 0.04
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.0,
+      "opiniones": 0.99,
+      "minima": 0.0,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.195,
+      "espejo": 0.485,
+      "opiniones": 0.075,
+      "minima": 0.115,
+      "parco": 0.13
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.015,
+      "espejo": 0.525,
+      "opiniones": 0.025,
+      "minima": 0.405,
+      "parco": 0.030000000000000002
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.33,
+      "arriba": 0.6699999999999999
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 1.96
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.18,
+      "espejo": 0.27,
+      "opiniones": 0.02,
+      "minima": 0.39,
+      "parco": 0.14
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "hoy",
+       "opiniones",
+       "minima",
+       "parco",
+       "espejo"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.06,
+      "espejo": 0.655,
+      "opiniones": 0.0,
+      "minima": 0.25,
+      "parco": 0.035
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.025,
+      "opiniones": 0.9299999999999999,
+      "minima": 0.015,
+      "parco": 0.025
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.185,
+      "espejo": 0.425,
+      "opiniones": 0.065,
+      "minima": 0.11,
+      "parco": 0.21500000000000002
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.01,
+      "espejo": 0.625,
+      "opiniones": 0.03,
+      "minima": 0.295,
+      "parco": 0.04
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.39,
+      "arriba": 0.61
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "arriba",
+       "centro"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 1.95
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.09,
+      "espejo": 0.28,
+      "opiniones": 0.02,
+      "minima": 0.245,
+      "parco": 0.365
+     },
+     "elige": "parco",
+     "ordenes": [
+      [
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima"
+      ],
+      [
+       "espejo",
+       "minima",
+       "parco",
+       "opiniones",
+       "hoy"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.32999999999999996,
+      "espejo": 0.365,
+      "opiniones": 0.005,
+      "minima": 0.24,
+      "parco": 0.06
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.005,
+      "opiniones": 0.98,
+      "minima": 0.0,
+      "parco": 0.01
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.13,
+      "espejo": 0.64,
+      "opiniones": 0.055,
+      "minima": 0.05500000000000001,
+      "parco": 0.12000000000000001
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.005,
+      "espejo": 0.635,
+      "opiniones": 0.01,
+      "minima": 0.33499999999999996,
+      "parco": 0.015
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.435,
+      "arriba": 0.565
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "arriba",
+       "centro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.36
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "publicar": {
+     "probabilidades": {
+      "hoy": 0.175,
+      "espejo": 0.24,
+      "opiniones": 0.08499999999999999,
+      "minima": 0.365,
+      "parco": 0.135
+     },
+     "elige": "minima",
+     "ordenes": [
+      [
+       "opiniones",
+       "parco",
+       "hoy",
+       "minima",
+       "espejo"
+      ],
+      [
+       "opiniones",
+       "espejo",
+       "minima",
+       "hoy",
+       "parco"
+      ]
+     ]
+    },
+    "como_me_fue": {
+     "probabilidades": {
+      "hoy": 0.10500000000000001,
+      "espejo": 0.6799999999999999,
+      "opiniones": 0.0,
+      "minima": 0.18,
+      "parco": 0.035
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "espejo",
+       "opiniones",
+       "parco"
+      ],
+      [
+       "espejo",
+       "hoy",
+       "minima",
+       "parco",
+       "opiniones"
+      ]
+     ]
+    },
+    "resena": {
+     "probabilidades": {
+      "hoy": 0.0,
+      "espejo": 0.025,
+      "opiniones": 0.955,
+      "minima": 0.015,
+      "parco": 0.005
+     },
+     "elige": "opiniones",
+     "ordenes": [
+      [
+       "minima",
+       "espejo",
+       "parco",
+       "opiniones",
+       "hoy"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "no_perderse": {
+     "probabilidades": {
+      "hoy": 0.11,
+      "espejo": 0.675,
+      "opiniones": 0.02,
+      "minima": 0.065,
+      "parco": 0.13
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "parco",
+       "espejo"
+      ],
+      [
+       "hoy",
+       "minima",
+       "opiniones",
+       "espejo",
+       "parco"
+      ]
+     ]
+    },
+    "sencilla": {
+     "probabilidades": {
+      "hoy": 0.015,
+      "espejo": 0.715,
+      "opiniones": 0.03,
+      "minima": 0.22999999999999998,
+      "parco": 0.01
+     },
+     "elige": "espejo",
+     "ordenes": [
+      [
+       "parco",
+       "minima",
+       "hoy",
+       "espejo",
+       "opiniones"
+      ],
+      [
+       "parco",
+       "opiniones",
+       "hoy",
+       "minima",
+       "espejo"
+      ]
+     ]
+    },
+    "crear": {
+     "probabilidades": {
+      "centro": 0.26,
+      "arriba": 0.74
+     },
+     "elige": "arriba",
+     "ordenes": [
+      [
+       "centro",
+       "arriba"
+      ],
+      [
+       "centro",
+       "arriba"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": {
+     "score": 2.02
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.002647058823529411,
+      0.0027083333333333334
+     ],
+     "espejo": [
+      0.018921568627450983,
+      0.019583333333333338
+     ],
+     "opiniones": [
+      0.9599019607843137,
+      0.9585416666666665
+     ],
+     "minima": [
+      0.008921568627450981,
+      0.009166666666666668
+     ],
+     "parco": [
+      0.009607843137254903,
+      0.01
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.1302941176470588,
+      0.14333333333333334
+     ],
+     "espejo": [
+      0.5220588235294119,
+      0.5104166666666666
+     ],
+     "opiniones": [
+      0.05323529411764707,
+      0.054375
+     ],
+     "minima": [
+      0.16901960784313724,
+      0.15562499999999999
+     ],
+     "parco": [
+      0.1253921568627451,
+      0.13625
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.15470588235294117,
+      0.15333333333333332
+     ],
+     "espejo": [
+      0.32392156862745103,
+      0.32375000000000004
+     ],
+     "opiniones": [
+      0.03588235294117647,
+      0.03645833333333334
+     ],
+     "minima": [
+      0.3400980392156862,
+      0.33874999999999994
+     ],
+     "parco": [
+      0.14539215686274504,
+      0.14770833333333333
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.011470588235294121,
+      0.012291666666666671
+     ],
+     "espejo": [
+      0.5404901960784314,
+      0.554375
+     ],
+     "opiniones": [
+      0.025490196078431372,
+      0.026250000000000006
+     ],
+     "minima": [
+      0.3999019607843138,
+      0.3820833333333334
+     ],
+     "parco": [
+      0.022647058823529416,
+      0.02500000000000001
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.3348039215686274,
+      0.3377083333333333
+     ],
+     "arriba": [
+      0.6651960784313725,
+      0.6622916666666665
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.16725490196078432,
+      0.171875
+     ],
+     "espejo": [
+      0.5602941176470588,
+      0.5677083333333334
+     ],
+     "opiniones": [
+      0.0045098039215686276,
+      0.003958333333333334
+     ],
+     "minima": [
+      0.22284313725490196,
+      0.21291666666666667
+     ],
+     "parco": [
+      0.04509803921568628,
+      0.04354166666666668
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.1854901960784314,
+     2.1333333333333337
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.002647058823529411,
+      0.0027083333333333334
+     ],
+     "espejo": [
+      0.018921568627450983,
+      0.019583333333333338
+     ],
+     "opiniones": [
+      0.9599019607843137,
+      0.9585416666666665
+     ],
+     "minima": [
+      0.008921568627450981,
+      0.009166666666666668
+     ],
+     "parco": [
+      0.009607843137254903,
+      0.01
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.1302941176470588,
+      0.14333333333333334
+     ],
+     "espejo": [
+      0.5220588235294119,
+      0.5104166666666666
+     ],
+     "opiniones": [
+      0.05323529411764707,
+      0.054375
+     ],
+     "minima": [
+      0.16901960784313724,
+      0.15562499999999999
+     ],
+     "parco": [
+      0.1253921568627451,
+      0.13625
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.15470588235294117,
+      0.15333333333333332
+     ],
+     "espejo": [
+      0.32392156862745103,
+      0.32375000000000004
+     ],
+     "opiniones": [
+      0.03588235294117647,
+      0.03645833333333334
+     ],
+     "minima": [
+      0.3400980392156862,
+      0.33874999999999994
+     ],
+     "parco": [
+      0.14539215686274504,
+      0.14770833333333333
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.011470588235294121,
+      0.012291666666666671
+     ],
+     "espejo": [
+      0.5404901960784314,
+      0.554375
+     ],
+     "opiniones": [
+      0.025490196078431372,
+      0.026250000000000006
+     ],
+     "minima": [
+      0.3999019607843138,
+      0.3820833333333334
+     ],
+     "parco": [
+      0.022647058823529416,
+      0.02500000000000001
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.3348039215686274,
+      0.3377083333333333
+     ],
+     "arriba": [
+      0.6651960784313725,
+      0.6622916666666665
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.16725490196078432,
+      0.171875
+     ],
+     "espejo": [
+      0.5602941176470588,
+      0.5677083333333334
+     ],
+     "opiniones": [
+      0.0045098039215686276,
+      0.003958333333333334
+     ],
+     "minima": [
+      0.22284313725490196,
+      0.21291666666666667
+     ],
+     "parco": [
+      0.04509803921568628,
+      0.04354166666666668
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.1854901960784314,
+     2.1333333333333337
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0025,
+      0.0025
+     ],
+     "espejo": [
+      0.045,
+      0.045
+     ],
+     "opiniones": [
+      0.9125,
+      0.9125
+     ],
+     "minima": [
+      0.0275,
+      0.0275
+     ],
+     "parco": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "espejo": [
+      0.46499999999999997,
+      0.46499999999999997
+     ],
+     "opiniones": [
+      0.05750000000000001,
+      0.05750000000000001
+     ],
+     "minima": [
+      0.2925,
+      0.2925
+     ],
+     "parco": [
+      0.11250000000000002,
+      0.11250000000000002
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.135,
+      0.135
+     ],
+     "espejo": [
+      0.26,
+      0.26
+     ],
+     "opiniones": [
+      0.0525,
+      0.0525
+     ],
+     "minima": [
+      0.42000000000000004,
+      0.42000000000000004
+     ],
+     "parco": [
+      0.1325,
+      0.1325
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.015000000000000001,
+      0.015000000000000001
+     ],
+     "espejo": [
+      0.4275,
+      0.4275
+     ],
+     "opiniones": [
+      0.0275,
+      0.0275
+     ],
+     "minima": [
+      0.51,
+      0.51
+     ],
+     "parco": [
+      0.02,
+      0.02
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.51,
+      0.51
+     ],
+     "arriba": [
+      0.49,
+      0.49
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.175,
+      0.175
+     ],
+     "espejo": [
+      0.5549999999999999,
+      0.5549999999999999
+     ],
+     "opiniones": [
+      0.0025,
+      0.0025
+     ],
+     "minima": [
+      0.22749999999999998,
+      0.22749999999999998
+     ],
+     "parco": [
+      0.04,
+      0.04
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.3449999999999998,
+     2.3449999999999998
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0,
+      0.0
+     ],
+     "espejo": [
+      0.015,
+      0.015
+     ],
+     "opiniones": [
+      0.97,
+      0.97
+     ],
+     "minima": [
+      0.005,
+      0.005
+     ],
+     "parco": [
+      0.01,
+      0.01
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.2625,
+      0.2625
+     ],
+     "espejo": [
+      0.4325,
+      0.4325
+     ],
+     "opiniones": [
+      0.0325,
+      0.0325
+     ],
+     "minima": [
+      0.0325,
+      0.0325
+     ],
+     "parco": [
+      0.24,
+      0.24
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.17500000000000002,
+      0.17500000000000002
+     ],
+     "espejo": [
+      0.33,
+      0.33
+     ],
+     "opiniones": [
+      0.0525,
+      0.0525
+     ],
+     "minima": [
+      0.295,
+      0.295
+     ],
+     "parco": [
+      0.14750000000000002,
+      0.14750000000000002
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "espejo": [
+      0.655,
+      0.655
+     ],
+     "opiniones": [
+      0.0275,
+      0.0275
+     ],
+     "minima": [
+      0.235,
+      0.235
+     ],
+     "parco": [
+      0.052500000000000005,
+      0.052500000000000005
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.2675,
+      0.2675
+     ],
+     "arriba": [
+      0.7324999999999999,
+      0.7324999999999999
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.185,
+      0.185
+     ],
+     "espejo": [
+      0.63,
+      0.63
+     ],
+     "opiniones": [
+      0.0,
+      0.0
+     ],
+     "minima": [
+      0.1575,
+      0.1575
+     ],
+     "parco": [
+      0.0275,
+      0.0275
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     1.5950000000000002,
+     1.5950000000000002
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0025,
+      0.0025
+     ],
+     "espejo": [
+      0.0175,
+      0.0175
+     ],
+     "opiniones": [
+      0.9625,
+      0.9625
+     ],
+     "minima": [
+      0.0075,
+      0.0075
+     ],
+     "parco": [
+      0.01,
+      0.01
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.125,
+      0.125
+     ],
+     "espejo": [
+      0.49000000000000005,
+      0.49
+     ],
+     "opiniones": [
+      0.065,
+      0.065
+     ],
+     "minima": [
+      0.1525,
+      0.15250000000000002
+     ],
+     "parco": [
+      0.16749999999999998,
+      0.16749999999999998
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.1575,
+      0.1575
+     ],
+     "espejo": [
+      0.29,
+      0.29000000000000004
+     ],
+     "opiniones": [
+      0.0325,
+      0.0325
+     ],
+     "minima": [
+      0.40750000000000003,
+      0.40750000000000003
+     ],
+     "parco": [
+      0.1125,
+      0.1125
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.01,
+      0.01
+     ],
+     "espejo": [
+      0.43500000000000005,
+      0.43500000000000005
+     ],
+     "opiniones": [
+      0.017499999999999998,
+      0.0175
+     ],
+     "minima": [
+      0.505,
+      0.505
+     ],
+     "parco": [
+      0.0325,
+      0.0325
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.27999999999999997,
+      0.27999999999999997
+     ],
+     "arriba": [
+      0.7200000000000001,
+      0.72
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.1125,
+      0.11249999999999999
+     ],
+     "espejo": [
+      0.55,
+      0.55
+     ],
+     "opiniones": [
+      0.0025,
+      0.0025
+     ],
+     "minima": [
+      0.3025,
+      0.3025
+     ],
+     "parco": [
+      0.0325,
+      0.0325
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.13,
+     2.13
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.003333333333333333,
+      0.0033333333333333335
+     ],
+     "espejo": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "opiniones": [
+      0.9666666666666666,
+      0.9666666666666667
+     ],
+     "minima": [
+      0.005,
+      0.005
+     ],
+     "parco": [
+      0.008333333333333333,
+      0.008333333333333333
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.14666666666666667,
+      0.1466666666666667
+     ],
+     "espejo": [
+      0.5683333333333334,
+      0.5683333333333334
+     ],
+     "opiniones": [
+      0.04000000000000001,
+      0.04000000000000001
+     ],
+     "minima": [
+      0.12666666666666668,
+      0.12666666666666668
+     ],
+     "parco": [
+      0.11833333333333333,
+      0.11833333333333333
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.1766666666666667,
+      0.17666666666666667
+     ],
+     "espejo": [
+      0.34833333333333333,
+      0.34833333333333333
+     ],
+     "opiniones": [
+      0.04,
+      0.039999999999999994
+     ],
+     "minima": [
+      0.26,
+      0.25999999999999995
+     ],
+     "parco": [
+      0.17500000000000002,
+      0.17500000000000002
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.013333333333333334,
+      0.013333333333333334
+     ],
+     "espejo": [
+      0.5666666666666668,
+      0.5666666666666667
+     ],
+     "opiniones": [
+      0.018333333333333333,
+      0.018333333333333337
+     ],
+     "minima": [
+      0.38833333333333336,
+      0.38833333333333336
+     ],
+     "parco": [
+      0.013333333333333334,
+      0.013333333333333334
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.315,
+      0.315
+     ],
+     "arriba": [
+      0.6849999999999999,
+      0.6849999999999999
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.18333333333333335,
+      0.18333333333333335
+     ],
+     "espejo": [
+      0.5866666666666666,
+      0.5866666666666666
+     ],
+     "opiniones": [
+      0.005,
+      0.005
+     ],
+     "minima": [
+      0.18166666666666667,
+      0.18166666666666667
+     ],
+     "parco": [
+      0.04333333333333333,
+      0.043333333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.256666666666667,
+     2.256666666666667
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0025,
+      0.0025
+     ],
+     "espejo": [
+      0.012499999999999999,
+      0.0125
+     ],
+     "opiniones": [
+      0.9674999999999999,
+      0.9675
+     ],
+     "minima": [
+      0.008749999999999999,
+      0.00875
+     ],
+     "parco": [
+      0.008749999999999999,
+      0.00875
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.105,
+      0.10500000000000001
+     ],
+     "espejo": [
+      0.515,
+      0.515
+     ],
+     "opiniones": [
+      0.05375,
+      0.05375
+     ],
+     "minima": [
+      0.235,
+      0.235
+     ],
+     "parco": [
+      0.09125,
+      0.09125
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.16,
+      0.15999999999999998
+     ],
+     "espejo": [
+      0.34874999999999995,
+      0.34875
+     ],
+     "opiniones": [
+      0.031249999999999997,
+      0.03125
+     ],
+     "minima": [
+      0.37000000000000005,
+      0.37
+     ],
+     "parco": [
+      0.09000000000000001,
+      0.09000000000000001
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.011250000000000001,
+      0.01125
+     ],
+     "espejo": [
+      0.535,
+      0.535
+     ],
+     "opiniones": [
+      0.03125,
+      0.03125
+     ],
+     "minima": [
+      0.40125000000000005,
+      0.40125000000000005
+     ],
+     "parco": [
+      0.02125,
+      0.02125
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.29000000000000004,
+      0.29000000000000004
+     ],
+     "arriba": [
+      0.71,
+      0.71
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.135,
+      0.135
+     ],
+     "espejo": [
+      0.54125,
+      0.54125
+     ],
+     "opiniones": [
+      0.0075,
+      0.0075
+     ],
+     "minima": [
+      0.26,
+      0.26
+     ],
+     "parco": [
+      0.05625,
+      0.05625
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.22,
+     2.22
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0025,
+      0.0025
+     ],
+     "espejo": [
+      0.015000000000000001,
+      0.015000000000000001
+     ],
+     "opiniones": [
+      0.9675,
+      0.9675
+     ],
+     "minima": [
+      0.0075,
+      0.0075
+     ],
+     "parco": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.12,
+      0.12
+     ],
+     "espejo": [
+      0.6575,
+      0.6575
+     ],
+     "opiniones": [
+      0.0375,
+      0.0375
+     ],
+     "minima": [
+      0.060000000000000005,
+      0.060000000000000005
+     ],
+     "parco": [
+      0.125,
+      0.125
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.1325,
+      0.1325
+     ],
+     "espejo": [
+      0.26,
+      0.26
+     ],
+     "opiniones": [
+      0.0525,
+      0.0525
+     ],
+     "minima": [
+      0.305,
+      0.305
+     ],
+     "parco": [
+      0.25,
+      0.25
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.01,
+      0.01
+     ],
+     "espejo": [
+      0.675,
+      0.675
+     ],
+     "opiniones": [
+      0.02,
+      0.02
+     ],
+     "minima": [
+      0.2825,
+      0.2825
+     ],
+     "parco": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.34750000000000003,
+      0.34750000000000003
+     ],
+     "arriba": [
+      0.6525,
+      0.6525
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.21749999999999997,
+      0.21749999999999997
+     ],
+     "espejo": [
+      0.5225,
+      0.5225
+     ],
+     "opiniones": [
+      0.0025,
+      0.0025
+     ],
+     "minima": [
+      0.21,
+      0.21
+     ],
+     "parco": [
+      0.0475,
+      0.0475
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.19,
+     2.19
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0025,
+      0.0025
+     ],
+     "espejo": [
+      0.0125,
+      0.0125
+     ],
+     "opiniones": [
+      0.96,
+      0.96
+     ],
+     "minima": [
+      0.0075,
+      0.0075
+     ],
+     "parco": [
+      0.0175,
+      0.0175
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.19,
+      0.19
+     ],
+     "espejo": [
+      0.45499999999999996,
+      0.45499999999999996
+     ],
+     "opiniones": [
+      0.07,
+      0.07
+     ],
+     "minima": [
+      0.1125,
+      0.1125
+     ],
+     "parco": [
+      0.17250000000000001,
+      0.17250000000000001
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.1625,
+      0.1625
+     ],
+     "espejo": [
+      0.325,
+      0.325
+     ],
+     "opiniones": [
+      0.0175,
+      0.0175
+     ],
+     "minima": [
+      0.375,
+      0.375
+     ],
+     "parco": [
+      0.12000000000000001,
+      0.12000000000000001
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.0125,
+      0.0125
+     ],
+     "espejo": [
+      0.575,
+      0.575
+     ],
+     "opiniones": [
+      0.0275,
+      0.0275
+     ],
+     "minima": [
+      0.35,
+      0.35
+     ],
+     "parco": [
+      0.035,
+      0.035
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.36,
+      0.36
+     ],
+     "arriba": [
+      0.6399999999999999,
+      0.6399999999999999
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.095,
+      0.095
+     ],
+     "espejo": [
+      0.6125,
+      0.6125
+     ],
+     "opiniones": [
+      0.0025,
+      0.0025
+     ],
+     "minima": [
+      0.2525,
+      0.2525
+     ],
+     "parco": [
+      0.037500000000000006,
+      0.037500000000000006
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     1.955,
+     1.955
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0075,
+      0.0075
+     ],
+     "espejo": [
+      0.0275,
+      0.0275
+     ],
+     "opiniones": [
+      0.945,
+      0.945
+     ],
+     "minima": [
+      0.0125,
+      0.0125
+     ],
+     "parco": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.21999999999999997,
+      0.21999999999999997
+     ],
+     "espejo": [
+      0.4225,
+      0.4225
+     ],
+     "opiniones": [
+      0.0775,
+      0.0775
+     ],
+     "minima": [
+      0.0925,
+      0.0925
+     ],
+     "parco": [
+      0.1875,
+      0.1875
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.13999999999999999,
+      0.13999999999999999
+     ],
+     "espejo": [
+      0.365,
+      0.365
+     ],
+     "opiniones": [
+      0.045,
+      0.045
+     ],
+     "minima": [
+      0.32499999999999996,
+      0.32499999999999996
+     ],
+     "parco": [
+      0.125,
+      0.125
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.0125,
+      0.0125
+     ],
+     "espejo": [
+      0.6475,
+      0.6475
+     ],
+     "opiniones": [
+      0.0325,
+      0.0325
+     ],
+     "minima": [
+      0.27749999999999997,
+      0.27749999999999997
+     ],
+     "parco": [
+      0.03,
+      0.03
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.27249999999999996,
+      0.27249999999999996
+     ],
+     "arriba": [
+      0.7275,
+      0.7275
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.2375,
+      0.2375
+     ],
+     "espejo": [
+      0.6074999999999999,
+      0.6074999999999999
+     ],
+     "opiniones": [
+      0.0025,
+      0.0025
+     ],
+     "minima": [
+      0.11250000000000002,
+      0.11250000000000002
+     ],
+     "parco": [
+      0.04,
+      0.04
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     1.875,
+     1.875
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0016666666666666668,
+      0.0016666666666666668
+     ],
+     "espejo": [
+      0.02,
+      0.02
+     ],
+     "opiniones": [
+      0.9683333333333333,
+      0.9683333333333333
+     ],
+     "minima": [
+      0.005,
+      0.005
+     ],
+     "parco": [
+      0.005,
+      0.005
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.13333333333333333,
+      0.13333333333333333
+     ],
+     "espejo": [
+      0.49,
+      0.49
+     ],
+     "opiniones": [
+      0.05666666666666667,
+      0.05666666666666667
+     ],
+     "minima": [
+      0.21166666666666667,
+      0.21166666666666667
+     ],
+     "parco": [
+      0.10833333333333334,
+      0.10833333333333334
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.13333333333333333,
+      0.13333333333333333
+     ],
+     "espejo": [
+      0.3516666666666666,
+      0.3516666666666666
+     ],
+     "opiniones": [
+      0.03166666666666667,
+      0.03166666666666667
+     ],
+     "minima": [
+      0.3466666666666667,
+      0.3466666666666667
+     ],
+     "parco": [
+      0.1366666666666667,
+      0.1366666666666667
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "espejo": [
+      0.465,
+      0.465
+     ],
+     "opiniones": [
+      0.028333333333333332,
+      0.028333333333333332
+     ],
+     "minima": [
+      0.47333333333333333,
+      0.47333333333333333
+     ],
+     "parco": [
+      0.02666666666666666,
+      0.02666666666666666
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.4166666666666667,
+      0.4166666666666667
+     ],
+     "arriba": [
+      0.5833333333333333,
+      0.5833333333333333
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.21333333333333335,
+      0.21333333333333335
+     ],
+     "espejo": [
+      0.5516666666666667,
+      0.5516666666666667
+     ],
+     "opiniones": [
+      0.005,
+      0.005
+     ],
+     "minima": [
+      0.17833333333333334,
+      0.17833333333333334
+     ],
+     "parco": [
+      0.05166666666666667,
+      0.05166666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.1999999999999997,
+     2.1999999999999997
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "resena": {
+     "hoy": [
+      0.0025,
+      0.0025
+     ],
+     "espejo": [
+      0.0225,
+      0.0225
+     ],
+     "opiniones": [
+      0.9475,
+      0.9475
+     ],
+     "minima": [
+      0.01,
+      0.01
+     ],
+     "parco": [
+      0.0175,
+      0.0175
+     ]
+    },
+    "no_perderse": {
+     "hoy": [
+      0.1,
+      0.1
+     ],
+     "espejo": [
+      0.585,
+      0.585
+     ],
+     "opiniones": [
+      0.060000000000000005,
+      0.060000000000000005
+     ],
+     "minima": [
+      0.14750000000000002,
+      0.14750000000000002
+     ],
+     "parco": [
+      0.10750000000000001,
+      0.10750000000000001
+     ]
+    },
+    "publicar": {
+     "hoy": [
+      0.15250000000000002,
+      0.15250000000000002
+     ],
+     "espejo": [
+      0.3075,
+      0.3075
+     ],
+     "opiniones": [
+      0.015,
+      0.015
+     ],
+     "minima": [
+      0.2875,
+      0.2875
+     ],
+     "parco": [
+      0.2375,
+      0.2375
+     ]
+    },
+    "sencilla": {
+     "hoy": [
+      0.005,
+      0.005
+     ],
+     "espejo": [
+      0.62,
+      0.62
+     ],
+     "opiniones": [
+      0.03,
+      0.03
+     ],
+     "minima": [
+      0.33,
+      0.33
+     ],
+     "parco": [
+      0.015,
+      0.015
+     ]
+    },
+    "crear": {
+     "centro": [
+      0.3375,
+      0.3375
+     ],
+     "arriba": [
+      0.6625000000000001,
+      0.6625000000000001
+     ]
+    },
+    "como_me_fue": {
+     "hoy": [
+      0.17500000000000002,
+      0.17500000000000002
+     ],
+     "espejo": [
+      0.5449999999999999,
+      0.5449999999999999
+     ],
+     "opiniones": [
+      0.005,
+      0.005
+     ],
+     "minima": [
+      0.2325,
+      0.2325
+     ],
+     "parco": [
+      0.0425,
+      0.0425
+     ]
+    }
+   },
+   "escalas": {
+    "falta_ajustes_tab": [
+     2.385,
+     2.385
+    ]
+   }
+  }
+ }
+}

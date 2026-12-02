@@ -105,8 +105,15 @@ export function usePlaceActions(removal?: PlaceRemoval) {
 }
 
 /** Una fila de lugar, igual en Mapa, Vistos y listas. */
-export function PlaceRow({ patio, actions, distanceLabel, accessibilityLabel, onPress, onPressIn, onPressOut, onLayout }: {
+export function PlaceRow({ patio, dish, peek, actions, distanceLabel, accessibilityLabel, onPress, onPressIn, onPressOut, onLayout }: {
   patio: Patio;
+  /** Al buscar un platillo, la fila empieza por él (`PatioCardInfo`). */
+  dish?: { name: string; price?: string };
+  /**
+   * Con foto del platillo: mantenerlo presionado la muestra, como en la ficha
+   * (`DishPeek`), y al soltar se cierra. «Más» sigue al deslizar y con VoiceOver.
+   */
+  peek?: { open: (pageY: number) => void; close: () => void };
   actions: PlaceActions;
   distanceLabel?: string | null;
   accessibilityLabel?: string;
@@ -129,11 +136,11 @@ export function PlaceRow({ patio, actions, distanceLabel, accessibilityLabel, on
         if (event.nativeEvent.actionName === 'remove') actions.confirmRemove(patio);
       }}
       onPress={onPress}
-      onLongPress={() => actions.open(patio, true)}
+      onLongPress={peek ? (event) => peek.open(event.nativeEvent.pageY) : () => actions.open(patio, true)}
       onPressIn={onPressIn}
-      onPressOut={onPressOut}
+      onPressOut={() => { peek?.close(); onPressOut?.(); }}
       onLayout={removal ? undefined : onLayout}>
-      <PatioCardInfo patio={patio} distanceLabel={distanceLabel} />
+      <PatioCardInfo patio={patio} distanceLabel={distanceLabel} dish={dish} />
     </Row>
   );
   if (!removal) return row;

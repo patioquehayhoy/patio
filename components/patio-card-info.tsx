@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import { getPatioCardInfo, patioCardPrice } from '@/lib/patio-card-info';
+import { publicCurrency } from '@/lib/prices';
 import type { Patio } from '@/lib/patios';
 import { useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -19,11 +20,17 @@ export type PatioCardInfoProps = {
   /** Grid cards place the same price in their leading icon row. */
   showPrice?: boolean;
   style?: StyleProp<ViewStyle>;
+  /**
+   * Resultado de buscar un platillo (Jev, 1 dic 2026: 75 % decide más rápido
+   * así): el platillo y su precio primero; abajo el lugar con su cierre y la
+   * colonia con la distancia. Mismos tres renglones que la fila del lugar.
+   */
+  dish?: { name: string; price?: string };
 };
 
 /** Shared content only: the parent owns navigation, selection and materials. */
 export function PatioCardInfo({
-  patio, variant = 'list', distanceLabel, personalRating, showPersonalRating = false, showPrice = true, style,
+  patio, variant = 'list', distanceLabel, personalRating, showPersonalRating = false, showPrice = true, style, dish,
 }: PatioCardInfoProps) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
@@ -34,6 +41,25 @@ export function PatioCardInfo({
   const ratedByMe = showPersonalRating && info.personalRatingValue !== null;
   const ratingAccessibilityLabel = [info.publicRatingAccessibilityLabel,
     ratedByMe ? info.personalRatingAccessibilityLabel : null].filter(Boolean).join('. ');
+
+  if (dish) {
+    const dishPrice = publicCurrency(dish.price);
+    return (
+      <View style={[s.content, style]}>
+        <View style={[s.heading, stackPrice && s.stackedHeading]}>
+          <Text style={[s.name, stackPrice ? s.stackedIdentity : s.dishName]} allowFontScaling>{noWidow(dish.name)}</Text>
+          {!!dishPrice && <View style={[s.priceSlot, stackPrice ? s.stackedPrice : [s.trailingPrice, { width: PRICE_COLUMN * fontScale }]]}>
+            <Text style={s.price} allowFontScaling>{dishPrice}</Text>
+          </View>}
+        </View>
+        <View style={[s.facts, stackPrice && s.stackedFacts, { minHeight: 18 * fontScale }]}>
+          <Text style={[s.area, s.dishPlace]} allowFontScaling>{noWidow(info.name)}</Text>
+          {!!info.closingLabel && <Text style={[s.meta, s.numeric, s.closing, stackPrice && s.stackedClosing]} accessibilityLabel={info.closingAccessibilityLabel ?? undefined} allowFontScaling>{noWidow(info.closingLabel)}</Text>}
+        </View>
+        <PatioCardLocation area={info.area} distanceLabel={distanceLabel} reserveLine />
+      </View>
+    );
+  }
 
   return (
     <View style={[s.content, style]}>
@@ -110,6 +136,9 @@ function makeStyles(t: Theme) {
     identity: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
     // Como Instagram/X: el sello va pegado al nombre; un nombre largo baja de renglón (nunca «…») y el sello conserva su columna.
     name: { flexShrink: 1, minWidth: 0, fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
+    dishName: { flex: 1 },
+    // El lugar del platillo: 13/18 en negritas, el nombre de algo.
+    dishPlace: { flex: 1, fontWeight: '700', color: t.text },
     verification: { width: 16, height: 21, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
     area: { flexShrink: 1, minWidth: 0, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     location: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, minWidth: 0 },

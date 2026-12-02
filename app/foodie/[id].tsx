@@ -13,7 +13,8 @@ import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { supabase } from '@/lib/supabase';
 import { followProfile, getFollowStatus, getProfileStats, getTopPlaces, unfollowProfile, type FollowStatus, type ProfileStats, type TopPlace } from '@/lib/profile-privacy';
-import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
+import { demoPeople, demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
+import { DEMO_ME, demoFollowList, demoListsOf, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
 import { photoPlaceholder } from '@/lib/photo-hash';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
@@ -55,7 +56,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
 }) {
   // Perfil de prueba (solo en desarrollo): la gente de las reseñas «Dev».
-  const demo = typeof __DEV__ !== 'undefined' && __DEV__ && !!id?.startsWith('demo-');
+  const demo = isDemoProfileId(id);
   const { theme } = useTheme();
   const ins = useSafeAreaInsets();
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -87,10 +88,25 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     try {
       if (!id) { setState('missing'); return; }
       if (demo) {
+        // De ejemplo: tu perfil o el de alguien de las reseñas «Dev», con
+        // seguidores y seguidos que sí se abren y lo que tú sigues.
         const reviews = demoReviewsByAuthor(id);
-        setProfile({ user_id: id, display_name: demoName || 'Persona de prueba', visibility: 'public' });
+        const mine = id === DEMO_ME.id;
+        const people = demoPeople();
+        setProfile(mine
+          ? { user_id: id, display_name: DEMO_ME.name, handle: DEMO_ME.handle, bio: DEMO_ME.bio, visibility: 'public' }
+          : { user_id: id, display_name: demoName || people.find((person) => person.userId === id)?.name || 'Persona de prueba', visibility: 'public' });
         setActivity(reviews);
-        setCounts({ reviews: reviews.length, likes: 12, followers: 48, following: 31 });
+        setLists(demoListsOf(id).map(({ id: listId, title, description }) => ({ id: listId, title, description })));
+        setPlaces([...new Map(reviews.map((review) => [review.placeId, { id: review.placeId, name: review.placeName, stars: review.stars }])).values()]);
+        setOwn(mine);
+        setFollow(!mine && isDemoFollowing(id) ? 'accepted' : 'none');
+        setCounts({
+          reviews: reviews.length,
+          likes: 12,
+          followers: demoFollowList(id, 'seguidores', people).length,
+          following: demoFollowList(id, 'siguiendo', people).length,
+        });
         setState('ready');
         return;
       }
@@ -131,7 +147,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     if (!profile || own || savingRef.current) return;
     // De prueba: solo cambia aquí, sin servidor.
     if (demo) {
-      setFollow((current) => (current === 'none' ? 'accepted' : 'none'));
+      setDemoFollow({ userId: profile.user_id, name: profile.display_name }, follow === 'none');
+      setFollow(follow === 'none' ? 'accepted' : 'none');
       setCounts((current) => ({ ...current, followers: current.followers + (follow === 'none' ? 1 : -1) }));
       return;
     }
@@ -256,6 +273,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
               <CompactButton style={s.follow} tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} disabled={saving} selected={follow !== 'none'} onPress={toggleFollow}
                 accessibilityLabel={follow === 'accepted' ? 'Dejar de seguir perfil' : follow === 'pending' ? 'Retirar solicitud para seguir' : 'Seguir perfil'} />
             )}
+            {demo && root && <Text style={[s.demoLabel, { color: theme.textSecondary }]}>{noWidow('Datos de ejemplo · acceso sin registro')}</Text>}
           </View>
           {locked ? (
             <Group padded style={s.locked}>
@@ -374,4 +392,5 @@ const s = StyleSheet.create({
   statValue: { fontSize: 17, fontWeight: '700', fontVariant: ['tabular-nums'], lineHeight: 22 },
   statLabel: { fontSize: 12, lineHeight: 16, marginTop: 2 },
   locked: { alignItems: 'center', marginTop: 24, paddingVertical: 24 },
+  demoLabel: { ...Type.caption, textAlign: 'center', marginTop: 12 },
 });

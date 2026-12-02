@@ -72,14 +72,11 @@ if (splash.dark?.image) checkAsset(splash.dark.image);
 check(pluginOptions('expo-image-picker').microphonePermission === false, 'Image picker no debe añadir permiso de micrófono.');
 check(pluginOptions('expo-camera').microphonePermission === false && pluginOptions('expo-camera').recordAudioAndroid === false, 'La cámara de fotos no debe añadir grabación de audio.');
 const location = pluginOptions('expo-location');
-// Ubicación «Siempre» solo para visitas reales (opt-in «Pedir mi opinión»,
-// DECISIONES §19): texto que explica el uso, geocercas sin servicio en primer
-// plano y la tarea definida en lib/visits-task.ts.
-const alwaysText = `${location.locationAlwaysAndWhenInUsePermission ?? ''}`;
-check(alwaysText.length > 40 && /visit/i.test(alwaysText) && alwaysText === location.locationAlwaysPermission, 'El permiso de ubicación «Siempre» debe explicar las visitas en ambos textos de iOS.');
-check(location.isIosBackgroundLocationEnabled === true && location.isAndroidBackgroundLocationEnabled === true, 'Las geocercas de visitas necesitan ubicación en segundo plano en iOS y Android.');
-check(location.isAndroidForegroundServiceEnabled === false, 'Las geocercas no usan servicio en primer plano; no declares FOREGROUND_SERVICE_LOCATION.');
-check(existsSync(resolve(root, 'lib/visits-task.ts')), 'Falta la tarea de geocercas (lib/visits-task.ts).');
+// Sin ubicación «Siempre»: «Tus visitas» se quitó (Parco, 1 dic 2026). Solo
+// «Al usar la app», para el mapa y para ubicar el negocio.
+check(!location.locationAlwaysPermission && !location.locationAlwaysAndWhenInUsePermission, 'Patio ya no pide ubicación «Siempre»: quita los textos de permiso en segundo plano.');
+check(location.isIosBackgroundLocationEnabled !== true && location.isAndroidBackgroundLocationEnabled !== true, 'Patio ya no usa ubicación en segundo plano.');
+check(location.isAndroidForegroundServiceEnabled === false, 'Sin servicio en primer plano; no declares FOREGROUND_SERVICE_LOCATION.');
 
 if (platform !== 'android') {
   const image = eas.build?.production?.ios?.image ?? '';

@@ -4,34 +4,52 @@ import { useCallback, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { usePullRefresh } from '@/lib/use-pull-refresh';
+import { BottomTabBar } from '@/components/bottom-tab-bar';
+import { Button } from '@/components/button';
+import { DateTile } from '@/components/date-tile';
 import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
-import { NavBar } from '@/components/nav-bar';
+import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { getBusinessToday, viewsComparison, type BusinessToday } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
+import { getPeakTime, getProStatus } from '@/lib/business-pro';
+import { menuPublicationState, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
 import { fonderoPalette } from '@/lib/fondero-palette';
+import { bottomTabClearance } from '@/lib/layout-metrics';
 import { localMenuDate } from '@/lib/menu-date';
 import { getFonditaId } from '@/lib/menu-store';
+import { menuMeta, menuTile } from '@/lib/menu-tile';
+import { useTabBarScroll } from '@/lib/tab-bar-visibility';
+import { useNow } from '@/lib/use-now';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 const INITIALS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 const dateOf = (day: string) => new Date(`${day}T12:00:00`);
 
-// «Hoy» (v4 §3), lo primero que ve el negocio al tocar el resumen de las
-// 18:00: como Tiempo en pantalla y Salud, el número que decide con su
-// comparación y su gráfica en una sola tarjeta; debajo, listas agrupadas
-// con la etiqueta a la izquierda y el valor en una sola columna a la derecha.
+// «Hoy», primera pestaña del negocio (1 dic 2026, docs/NAVEGACION_NEGOCIO_2026-12-01.md),
+// como «Hoy» de Airbnb anfitrión: tu menú de hoy (o publicarlo) y cómo va el día, en una
+// sola pantalla. Los números abren lo suyo (quién te sigue, tus reseñas), nunca otra
+// pantalla general: sin vueltas. Sin título: la pestaña ya lo dice (14 ago).
 export default function HoyScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
+  const { onScroll } = useTabBarScroll();
+  const now = useNow();
+  const { menus, loading, reuse } = useMenuHistoryController();
   const [today, setToday] = useState<BusinessToday | null>(null);
+  // Pro: cuándo hay más interés.
+  const [peak, setPeak] = useState<{ day: string; hour: number } | null>(null);
+  const businessId = getFonditaId() || (__DEV__ ? DEMO_BUSINESS_ID : null);
 
   const load = useCallback(async () => {
-    const id = getFonditaId() || (__DEV__ ? DEMO_BUSINESS_ID : null);
-    if (id) setToday(await getBusinessToday(id));
-  }, []);
+    if (!businessId) return;
+    const actual = getFonditaId();
+    await Promise.all([
+      getBusinessToday(businessId).then(setToday),
+      actual ? getProStatus(actual).then(async (status) => setPeak(status?.proUntil ? await getPeakTime(actual).catch(() => null) : null)).catch(() => setPeak(null)) : Promise.resolve(),
+    ]);
+  }, [businessId]);
   useFocusEffect(useCallback(() => { load().catch(() => {}); }, [load]));
   const pull = usePullRefresh(load);
 
@@ -42,31 +60,65 @@ export default function HoyScreen() {
   const week = today?.week.length ? today.week : [];
   const top = Math.max(1, ...week.map((entry) => entry.views));
   const dateLabel = dateOf(day).toLocaleDateString('es-MX', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, '');
-  const rows: { icon: keyof typeof Ionicons.glyphMap; label: string; value: string; onPress?: () => void }[] = [
-    { icon: 'person-add-outline', label: 'Seguidores nuevos', value: (today?.followersToday ?? 0).toLocaleString('es-MX') },
-    { icon: 'heart-outline', label: 'Me gusta en platillos', value: (today?.dishLikesToday ?? 0).toLocaleString('es-MX') },
-    { icon: 'star-outline', label: 'Reseñas nuevas', value: (today?.reviewsToday ?? 0).toLocaleString('es-MX'), onPress: () => router.push('/resenas') },
+  const liveMenu = menus.find((menu) => menuPublicationState(menu) === 'live');
+  const liveDishes = liveMenu ? liveMenu.secciones.secciones.reduce((sum, section) => sum + section.platillos.filter((dish) => dish.nombre.trim()).length, 0) : 0;
+  const liveName = liveMenu?.nombre || 'Menú del día';
+  // El número del día; «nuevos» y «nuevas» sobran: todo aquí es de hoy (Parco, 1 dic).
+  const rows: { icon: keyof typeof Ionicons.glyphMap; label: string; value: number; onPress?: () => void }[] = [
+    { icon: 'person-add-outline', label: 'Seguidores', value: today?.followersToday ?? 0, onPress: businessId ? () => router.push({ pathname: '/foodie/seguidores', params: { patio: businessId } }) : undefined },
+    // Quién dio me gusta y a qué platillo está en Actividad, como las reseñas.
+    { icon: 'heart-outline', label: 'Me gusta en platillos', value: today?.dishLikesToday ?? 0, onPress: () => router.push('/resenas') },
+    { icon: 'star-outline', label: 'Reseñas', value: today?.reviewsToday ?? 0, onPress: () => router.push('/resenas') },
   ];
 
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar onBack={() => router.back()} />
-      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
-        <Text style={[s.title, { color: c.text }]} accessibilityRole="header">Hoy</Text>
+      <ScrollView
+        refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        contentContainerStyle={[s.content, { paddingBottom: bottomTabClearance(insets.bottom) }]}
+        showsVerticalScrollIndicator={false}>
         {__DEV__ && !getFonditaId() && <Text style={[s.demoLabel, { color: c.textSecondary }]}>{noWidow('Datos de ejemplo · puedes recorrer tu negocio sin registrarte')}</Text>}
 
+        {/* Tu menú de hoy: tocarlo lo abre para cambiarlo, como en Menús. */}
+        <GroupLabel first>{liveMenu ? 'Lo que ven hoy' : 'Tu menú de hoy'}</GroupLabel>
+        {liveMenu ? (
+          <Group>
+            <Row
+              top
+              lead={<DateTile tile={menuTile(liveMenu.fecha, now)} today />}
+              title={liveName}
+              strong
+              sub={menuMeta({ state: 'live', dishes: liveDishes, publishAt: liveMenu.publishAt, year: null, showLive: false })}
+              chevron
+              onPress={() => reuse(liveMenu)}
+              accessibilityLabel={`Editar el menú que ven hoy: ${liveName}, ${liveDishes} ${liveDishes === 1 ? 'platillo' : 'platillos'}`}
+            />
+          </Group>
+        ) : !loading && (
+          // Encaje lenguaje/mercado (Hacking Growth; Jev, 24 negocios, 1 dic): el estado, el
+          // beneficio en gris y el verbo de siempre en el botón. Con la línea del beneficio,
+          // 57 % entiende qué pasa al tocar y 60 % se anima a publicar (sin ella, 13 % y 5 %).
+          <Group padded>
+            <Text style={[s.pending, { color: c.text }]}>{noWidow('Todavía no publicas el menú de hoy.')}</Text>
+            <Text style={[s.pendingSub, { color: c.textSecondary }]}>{noWidow('Al publicarlo, lo ven quienes te siguen y quien busca comer cerca.')}</Text>
+            <Button label="Publicar el menú" style={s.publish} onPress={() => router.push('/crear')} accessibilityLabel="Publicar el menú de hoy" />
+          </Group>
+        )}
+
+        <GroupLabel>Vistas de tu menú</GroupLabel>
         <Group
           padded
           accessible
           accessibilityLabel={[`Vistas de tu menú hoy: ${views} ${views === 1 ? 'persona' : 'personas'}`, comparison].filter(Boolean).join('. ')}>
           <View style={s.cardHead}>
-            <Text style={[s.cardLabel, { color: c.textSecondary }]}>{noWidow('Vistas de tu menú')}</Text>
+            <View style={s.bigRow}>
+              <Text style={[s.big, { color: c.text }]}>{views.toLocaleString('es-MX')}</Text>
+              <Text style={[s.bigUnit, { color: c.textSecondary }]}>{views === 1 ? 'persona' : 'personas'}</Text>
+            </View>
             <Text style={[s.cardDate, { color: c.textMute }]}>{dateLabel}</Text>
-          </View>
-          <View style={s.bigRow}>
-            <Text style={[s.big, { color: c.text }]}>{views.toLocaleString('es-MX')}</Text>
-            <Text style={[s.bigUnit, { color: c.textSecondary }]}>{views === 1 ? 'persona' : 'personas'}</Text>
           </View>
           {!!comparison && (
             <View style={s.compareRow}>
@@ -95,8 +147,8 @@ export default function HoyScreen() {
         <GroupLabel>Hoy también</GroupLabel>
         <Group>
           {rows.map((row) => (
-            <Row key={row.label} lead={<IconTile icon={row.icon} />} title={row.label} chevron={!!row.onPress} onPress={row.onPress} accessibilityLabel={`${row.label}, ${row.value}`}
-              right={<Text style={[s.rowValue, { color: c.text }]}>{row.value}</Text>} />
+            <Row key={row.label} lead={<IconTile icon={row.icon} />} title={row.label} chevron={!!row.onPress} onPress={row.onPress} accessibilityLabel={`${row.label} hoy, ${row.value}`}
+              right={<Text style={[s.rowValue, { color: c.text }]}>{row.value.toLocaleString('es-MX')}</Text>} />
           ))}
         </Group>
 
@@ -112,7 +164,17 @@ export default function HoyScreen() {
             </Group>
           </>
         )}
+
+        {!!peak && (
+          <>
+            <GroupLabel>Cuándo hay más interés</GroupLabel>
+            <Group padded>
+              <Text style={[s.pending, { color: c.text }]}>{noWidow(`Los ${peak.day} de ${peak.hour} a ${peak.hour + 1} h`)}</Text>
+            </Group>
+          </>
+        )}
       </ScrollView>
+      <BottomTabBar variant="fondero" />
     </View>
   );
 }
@@ -120,12 +182,13 @@ export default function HoyScreen() {
 const s = StyleSheet.create({
   root: { flex: 1 },
   content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
-  title: { ...Type.screen, marginBottom: 16 },
-  demoLabel: { fontSize: 13, lineHeight: 18, marginBottom: 16 },
+  demoLabel: { fontSize: 13, lineHeight: 18, marginBottom: 8 },
+  pending: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
+  pendingSub: { marginTop: 2, fontSize: 13, lineHeight: 18 },
+  publish: { marginTop: 12 },
   cardHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },
-  cardLabel: { flexShrink: 1, fontSize: 13, lineHeight: 18, fontWeight: '600' },
   cardDate: { fontSize: 13, lineHeight: 18 },
-  bigRow: { marginTop: 6, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
+  bigRow: { flexShrink: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
   big: { ...Type.number, fontVariant: ['tabular-nums'] },
   bigUnit: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
   compareRow: { marginTop: 2, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },

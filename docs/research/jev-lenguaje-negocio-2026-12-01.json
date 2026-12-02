@@ -1,0 +1,4837 @@
+{
+ "estudio": {
+  "nombre": "lenguaje-negocio",
+  "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías y personas que venden comida publican su menú del día; la gente que los sigue recibe el aviso y los ve en su lista, y quien busca comer cerca los encuentra en un mapa. Abajo hay tres botones: el primero trae tu menú de hoy (o el botón para publicarlo) y los números del día; el segundo se llama «Menús»; el tercero «Mi Patio» (tu página).",
+  "preguntas": [
+   {
+    "id": "nombre_claridad",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "hoy": "El primer botón se llama «Hoy».",
+     "del_dia": "El primer botón se llama «Del día».",
+     "inicio": "El primer botón se llama «Inicio».",
+     "resumen": "El primer botón se llama «Resumen».",
+     "mi_dia": "El primer botón se llama «Mi día»."
+    },
+    "texto": "Sin abrirlo, ¿con cuál de las `opciones` sabes mejor qué vas a encontrar en ese primer botón?"
+   },
+   {
+    "id": "nombre_como_hablo",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "hoy": "El primer botón se llama «Hoy».",
+     "del_dia": "El primer botón se llama «Del día».",
+     "inicio": "El primer botón se llama «Inicio».",
+     "resumen": "El primer botón se llama «Resumen».",
+     "mi_dia": "El primer botón se llama «Mi día»."
+    },
+    "texto": "¿Cuál de las `opciones` se parece más a como tú hablas de tu negocio?"
+   },
+   {
+    "id": "vacio_ganas",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "estado": "Dice «Todavía no publicas el menú de hoy.» y abajo un botón «Publicar el menú de hoy».",
+     "beneficio": "Dice «Todavía no publicas el menú de hoy.» y debajo, en gris, «Al publicarlo, lo ven quienes te siguen y quien busca comer cerca.» Abajo, el botón «Publicar el menú».",
+     "coloquial": "Dice «El menú de hoy todavía no sale.» y debajo, en gris, «Al publicarlo, lo ven quienes te siguen y quien busca comer cerca.» Abajo, el botón «Publicar el menú»."
+    },
+    "texto": "Abres la app a las 11 y aún no publicas. ¿Con cuál de las `opciones` te dan más ganas de publicar en ese momento?"
+   },
+   {
+    "id": "vacio_entiende",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "estado": "Dice «Todavía no publicas el menú de hoy.» y abajo un botón «Publicar el menú de hoy».",
+     "beneficio": "Dice «Todavía no publicas el menú de hoy.» y debajo, en gris, «Al publicarlo, lo ven quienes te siguen y quien busca comer cerca.» Abajo, el botón «Publicar el menú».",
+     "coloquial": "Dice «El menú de hoy todavía no sale.» y debajo, en gris, «Al publicarlo, lo ven quienes te siguen y quien busca comer cerca.» Abajo, el botón «Publicar el menú»."
+    },
+    "texto": "¿Con cuál de las `opciones` entiendes mejor qué pasa cuando tocas el botón?"
+   },
+   {
+    "id": "aviso_publica",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "pregunta": "Llega un aviso a las 10 de la mañana: «Menú de hoy · ¿Ya publicaste lo de hoy?».",
+     "seguidores": "Llega un aviso a las 10 de la mañana: «Menú de hoy · Tus 186 seguidores todavía no ven el menú de hoy».",
+     "ayer": "Llega un aviso a las 10 de la mañana: «Menú de hoy · Ayer 128 personas vieron tu menú. ¿Publicas lo de hoy?»."
+    },
+    "texto": "¿Con cuál de las `opciones` es más probable que abras la app y publiques el menú antes de abrir tu negocio?"
+   },
+   {
+    "id": "aviso_molesta",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "pregunta": "Llega un aviso a las 10 de la mañana: «Menú de hoy · ¿Ya publicaste lo de hoy?».",
+     "seguidores": "Llega un aviso a las 10 de la mañana: «Menú de hoy · Tus 186 seguidores todavía no ven el menú de hoy».",
+     "ayer": "Llega un aviso a las 10 de la mañana: «Menú de hoy · Ayer 128 personas vieron tu menú. ¿Publicas lo de hoy?»."
+    },
+    "texto": "Te llega todos los días que abres y aún no publicas. ¿Con cuál de las `opciones` es menos probable que apagues los avisos?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "n01": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.77,
+      "del_dia": 0.125,
+      "inicio": 0.0,
+      "resumen": 0.005,
+      "mi_dia": 0.1
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "resumen",
+       "hoy",
+       "del_dia",
+       "inicio"
+      ],
+      [
+       "hoy",
+       "mi_dia",
+       "inicio",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.4,
+      "del_dia": 0.52,
+      "inicio": 0.025,
+      "resumen": 0.005,
+      "mi_dia": 0.05
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ],
+      [
+       "inicio",
+       "hoy",
+       "mi_dia",
+       "del_dia",
+       "resumen"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.045,
+      "beneficio": 0.615,
+      "coloquial": 0.33999999999999997
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.11,
+      "beneficio": 0.515,
+      "coloquial": 0.375
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.315,
+      "seguidores": 0.425,
+      "ayer": 0.26
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.21,
+      "seguidores": 0.395,
+      "ayer": 0.395
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.56,
+      "del_dia": 0.26,
+      "inicio": 0.14,
+      "resumen": 0.015,
+      "mi_dia": 0.025
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ],
+      [
+       "inicio",
+       "hoy",
+       "mi_dia",
+       "del_dia",
+       "resumen"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.5800000000000001,
+      "del_dia": 0.22,
+      "inicio": 0.005,
+      "resumen": 0.0,
+      "mi_dia": 0.195
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "del_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "hoy",
+       "del_dia",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.04,
+      "beneficio": 0.53,
+      "coloquial": 0.43
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.11,
+      "beneficio": 0.515,
+      "coloquial": 0.375
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.32999999999999996,
+      "seguidores": 0.485,
+      "ayer": 0.185
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.17,
+      "seguidores": 0.395,
+      "ayer": 0.435
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.6849999999999999,
+      "del_dia": 0.08,
+      "inicio": 0.005,
+      "resumen": 0.01,
+      "mi_dia": 0.22
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "del_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "hoy",
+       "del_dia",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.555,
+      "del_dia": 0.41000000000000003,
+      "inicio": 0.01,
+      "resumen": 0.0,
+      "mi_dia": 0.025
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "hoy",
+       "inicio",
+       "resumen",
+       "mi_dia",
+       "del_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.065,
+      "beneficio": 0.49,
+      "coloquial": 0.445
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.225,
+      "beneficio": 0.43,
+      "coloquial": 0.345
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.20500000000000002,
+      "seguidores": 0.51,
+      "ayer": 0.28500000000000003
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.28,
+      "seguidores": 0.395,
+      "ayer": 0.325
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.59,
+      "del_dia": 0.37,
+      "inicio": 0.005,
+      "resumen": 0.025,
+      "mi_dia": 0.01
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "hoy",
+       "inicio",
+       "resumen",
+       "mi_dia",
+       "del_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.14,
+      "del_dia": 0.825,
+      "inicio": 0.0,
+      "resumen": 0.015,
+      "mi_dia": 0.02
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "del_dia",
+       "resumen",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.075,
+      "beneficio": 0.54,
+      "coloquial": 0.385
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.07500000000000001,
+      "beneficio": 0.6699999999999999,
+      "coloquial": 0.255
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.24,
+      "seguidores": 0.52,
+      "ayer": 0.24000000000000002
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.16,
+      "seguidores": 0.375,
+      "ayer": 0.46499999999999997
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.1,
+      "del_dia": 0.8300000000000001,
+      "inicio": 0.01,
+      "resumen": 0.04,
+      "mi_dia": 0.02
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "del_dia",
+       "resumen",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.495,
+      "del_dia": 0.34,
+      "inicio": 0.045,
+      "resumen": 0.01,
+      "mi_dia": 0.11
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "mi_dia",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ],
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.08,
+      "beneficio": 0.72,
+      "coloquial": 0.2
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.22999999999999998,
+      "beneficio": 0.505,
+      "coloquial": 0.265
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.265,
+      "seguidores": 0.52,
+      "ayer": 0.215
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.305,
+      "seguidores": 0.385,
+      "ayer": 0.31
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.45,
+      "del_dia": 0.23500000000000001,
+      "inicio": 0.175,
+      "resumen": 0.065,
+      "mi_dia": 0.075
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "mi_dia",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ],
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.475,
+      "del_dia": 0.48,
+      "inicio": 0.0,
+      "resumen": 0.02,
+      "mi_dia": 0.025
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "del_dia",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "mi_dia",
+       "inicio"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.05,
+      "beneficio": 0.62,
+      "coloquial": 0.33
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.23,
+      "beneficio": 0.5449999999999999,
+      "coloquial": 0.225
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.275,
+      "seguidores": 0.49,
+      "ayer": 0.235
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.18,
+      "seguidores": 0.43,
+      "ayer": 0.39
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.63,
+      "del_dia": 0.34500000000000003,
+      "inicio": 0.0,
+      "resumen": 0.015,
+      "mi_dia": 0.01
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "del_dia",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "mi_dia",
+       "inicio"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.41000000000000003,
+      "del_dia": 0.35,
+      "inicio": 0.01,
+      "resumen": 0.025,
+      "mi_dia": 0.205
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "resumen",
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ],
+      [
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.05,
+      "beneficio": 0.615,
+      "coloquial": 0.33499999999999996
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.11,
+      "beneficio": 0.62,
+      "coloquial": 0.27
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.16,
+      "seguidores": 0.53,
+      "ayer": 0.31
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.21,
+      "seguidores": 0.38,
+      "ayer": 0.41000000000000003
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.45999999999999996,
+      "del_dia": 0.185,
+      "inicio": 0.01,
+      "resumen": 0.13,
+      "mi_dia": 0.215
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "resumen",
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ],
+      [
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.76,
+      "del_dia": 0.21000000000000002,
+      "inicio": 0.005,
+      "resumen": 0.005,
+      "mi_dia": 0.02
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia",
+       "del_dia"
+      ],
+      [
+       "hoy",
+       "resumen",
+       "inicio",
+       "del_dia",
+       "mi_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.03,
+      "beneficio": 0.52,
+      "coloquial": 0.45000000000000007
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.07500000000000001,
+      "beneficio": 0.5800000000000001,
+      "coloquial": 0.345
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.14,
+      "seguidores": 0.6699999999999999,
+      "ayer": 0.19
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.21500000000000002,
+      "seguidores": 0.405,
+      "ayer": 0.38
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ],
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.895,
+      "del_dia": 0.075,
+      "inicio": 0.01,
+      "resumen": 0.01,
+      "mi_dia": 0.01
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia",
+       "del_dia"
+      ],
+      [
+       "hoy",
+       "resumen",
+       "inicio",
+       "del_dia",
+       "mi_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.51,
+      "del_dia": 0.255,
+      "inicio": 0.01,
+      "resumen": 0.0,
+      "mi_dia": 0.22499999999999998
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "resumen",
+       "hoy",
+       "del_dia",
+       "inicio"
+      ],
+      [
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.05,
+      "beneficio": 0.625,
+      "coloquial": 0.325
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.15000000000000002,
+      "beneficio": 0.375,
+      "coloquial": 0.47500000000000003
+     },
+     "elige": "coloquial",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.315,
+      "seguidores": 0.36,
+      "ayer": 0.325
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ],
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.24,
+      "seguidores": 0.395,
+      "ayer": 0.365
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.6599999999999999,
+      "del_dia": 0.085,
+      "inicio": 0.005,
+      "resumen": 0.02,
+      "mi_dia": 0.23
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "resumen",
+       "hoy",
+       "del_dia",
+       "inicio"
+      ],
+      [
+       "hoy",
+       "mi_dia",
+       "inicio",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.515,
+      "del_dia": 0.34500000000000003,
+      "inicio": 0.05,
+      "resumen": 0.005,
+      "mi_dia": 0.085
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ],
+      [
+       "inicio",
+       "hoy",
+       "mi_dia",
+       "del_dia",
+       "resumen"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.035,
+      "beneficio": 0.595,
+      "coloquial": 0.37
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.12,
+      "beneficio": 0.45999999999999996,
+      "coloquial": 0.42000000000000004
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.32,
+      "seguidores": 0.44,
+      "ayer": 0.24
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.28,
+      "seguidores": 0.38,
+      "ayer": 0.33999999999999997
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.49,
+      "del_dia": 0.3,
+      "inicio": 0.14500000000000002,
+      "resumen": 0.015,
+      "mi_dia": 0.05
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ],
+      [
+       "inicio",
+       "hoy",
+       "mi_dia",
+       "del_dia",
+       "resumen"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.6,
+      "del_dia": 0.18,
+      "inicio": 0.005,
+      "resumen": 0.0,
+      "mi_dia": 0.21500000000000002
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "del_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "hoy",
+       "del_dia",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.055,
+      "beneficio": 0.655,
+      "coloquial": 0.29
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.07,
+      "beneficio": 0.625,
+      "coloquial": 0.30500000000000005
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.3,
+      "seguidores": 0.515,
+      "ayer": 0.185
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.155,
+      "seguidores": 0.41,
+      "ayer": 0.435
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.63,
+      "del_dia": 0.095,
+      "inicio": 0.005,
+      "resumen": 0.01,
+      "mi_dia": 0.26
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "del_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "hoy",
+       "del_dia",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.535,
+      "del_dia": 0.42,
+      "inicio": 0.005,
+      "resumen": 0.0,
+      "mi_dia": 0.04
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "hoy",
+       "inicio",
+       "resumen",
+       "mi_dia",
+       "del_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.05500000000000001,
+      "beneficio": 0.48,
+      "coloquial": 0.46499999999999997
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.13,
+      "beneficio": 0.5700000000000001,
+      "coloquial": 0.3
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.14500000000000002,
+      "seguidores": 0.665,
+      "ayer": 0.19
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.29000000000000004,
+      "seguidores": 0.36,
+      "ayer": 0.35
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.5750000000000001,
+      "del_dia": 0.395,
+      "inicio": 0.005,
+      "resumen": 0.015,
+      "mi_dia": 0.01
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "hoy",
+       "inicio",
+       "resumen",
+       "mi_dia",
+       "del_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.175,
+      "del_dia": 0.785,
+      "inicio": 0.0,
+      "resumen": 0.01,
+      "mi_dia": 0.03
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "del_dia",
+       "resumen",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.05,
+      "beneficio": 0.565,
+      "coloquial": 0.385
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.035,
+      "beneficio": 0.595,
+      "coloquial": 0.37
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.275,
+      "seguidores": 0.535,
+      "ayer": 0.19
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.21000000000000002,
+      "seguidores": 0.37,
+      "ayer": 0.42000000000000004
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.095,
+      "del_dia": 0.835,
+      "inicio": 0.01,
+      "resumen": 0.035,
+      "mi_dia": 0.025
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "del_dia",
+       "resumen",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.42000000000000004,
+      "del_dia": 0.365,
+      "inicio": 0.08,
+      "resumen": 0.01,
+      "mi_dia": 0.125
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "mi_dia",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ],
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.03,
+      "beneficio": 0.75,
+      "coloquial": 0.22
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.16999999999999998,
+      "beneficio": 0.5549999999999999,
+      "coloquial": 0.275
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.235,
+      "seguidores": 0.565,
+      "ayer": 0.2
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.26,
+      "seguidores": 0.415,
+      "ayer": 0.325
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.425,
+      "del_dia": 0.22499999999999998,
+      "inicio": 0.235,
+      "resumen": 0.035,
+      "mi_dia": 0.08
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "mi_dia",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ],
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.47000000000000003,
+      "del_dia": 0.46,
+      "inicio": 0.01,
+      "resumen": 0.015,
+      "mi_dia": 0.045
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "del_dia",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "mi_dia",
+       "inicio"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.045,
+      "beneficio": 0.63,
+      "coloquial": 0.325
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.13,
+      "beneficio": 0.685,
+      "coloquial": 0.185
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.265,
+      "seguidores": 0.48,
+      "ayer": 0.255
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.16499999999999998,
+      "seguidores": 0.44,
+      "ayer": 0.395
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.51,
+      "del_dia": 0.45,
+      "inicio": 0.005,
+      "resumen": 0.03,
+      "mi_dia": 0.005
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "del_dia",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "mi_dia",
+       "inicio"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.265,
+      "del_dia": 0.325,
+      "inicio": 0.01,
+      "resumen": 0.155,
+      "mi_dia": 0.245
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "resumen",
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ],
+      [
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.05,
+      "beneficio": 0.825,
+      "coloquial": 0.125
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.065,
+      "beneficio": 0.835,
+      "coloquial": 0.1
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.14,
+      "seguidores": 0.5700000000000001,
+      "ayer": 0.29000000000000004
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.125,
+      "seguidores": 0.455,
+      "ayer": 0.42
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.36,
+      "del_dia": 0.21500000000000002,
+      "inicio": 0.01,
+      "resumen": 0.225,
+      "mi_dia": 0.19
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "resumen",
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ],
+      [
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.745,
+      "del_dia": 0.225,
+      "inicio": 0.0,
+      "resumen": 0.01,
+      "mi_dia": 0.02
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia",
+       "del_dia"
+      ],
+      [
+       "hoy",
+       "resumen",
+       "inicio",
+       "del_dia",
+       "mi_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.04,
+      "beneficio": 0.585,
+      "coloquial": 0.375
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.045,
+      "beneficio": 0.775,
+      "coloquial": 0.18
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.115,
+      "seguidores": 0.69,
+      "ayer": 0.195
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.15000000000000002,
+      "seguidores": 0.48,
+      "ayer": 0.37
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ],
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.92,
+      "del_dia": 0.045,
+      "inicio": 0.0,
+      "resumen": 0.03,
+      "mi_dia": 0.005
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia",
+       "del_dia"
+      ],
+      [
+       "hoy",
+       "resumen",
+       "inicio",
+       "del_dia",
+       "mi_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.375,
+      "del_dia": 0.22999999999999998,
+      "inicio": 0.01,
+      "resumen": 0.04,
+      "mi_dia": 0.345
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "resumen",
+       "hoy",
+       "del_dia",
+       "inicio"
+      ],
+      [
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.045,
+      "beneficio": 0.7949999999999999,
+      "coloquial": 0.16
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.165,
+      "beneficio": 0.745,
+      "coloquial": 0.09
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.235,
+      "seguidores": 0.52,
+      "ayer": 0.245
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ],
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.165,
+      "seguidores": 0.445,
+      "ayer": 0.39
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.53,
+      "del_dia": 0.14,
+      "inicio": 0.01,
+      "resumen": 0.015,
+      "mi_dia": 0.305
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "resumen",
+       "hoy",
+       "del_dia",
+       "inicio"
+      ],
+      [
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.585,
+      "del_dia": 0.26,
+      "inicio": 0.02,
+      "resumen": 0.0,
+      "mi_dia": 0.135
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "resumen",
+       "hoy",
+       "del_dia",
+       "inicio"
+      ],
+      [
+       "inicio",
+       "hoy",
+       "del_dia",
+       "mi_dia",
+       "resumen"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.05,
+      "beneficio": 0.505,
+      "coloquial": 0.445
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.13,
+      "beneficio": 0.5249999999999999,
+      "coloquial": 0.345
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ],
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.32,
+      "seguidores": 0.45999999999999996,
+      "ayer": 0.22
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.245,
+      "seguidores": 0.33499999999999996,
+      "ayer": 0.42
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.585,
+      "del_dia": 0.25,
+      "inicio": 0.125,
+      "resumen": 0.015,
+      "mi_dia": 0.025
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ],
+      [
+       "inicio",
+       "hoy",
+       "mi_dia",
+       "del_dia",
+       "resumen"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.585,
+      "del_dia": 0.16999999999999998,
+      "inicio": 0.005,
+      "resumen": 0.0,
+      "mi_dia": 0.24
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "del_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "hoy",
+       "del_dia",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.045,
+      "beneficio": 0.51,
+      "coloquial": 0.44499999999999995
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.11,
+      "beneficio": 0.495,
+      "coloquial": 0.395
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.30000000000000004,
+      "seguidores": 0.45499999999999996,
+      "ayer": 0.245
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.14500000000000002,
+      "seguidores": 0.48,
+      "ayer": 0.375
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.6,
+      "del_dia": 0.09,
+      "inicio": 0.005,
+      "resumen": 0.005,
+      "mi_dia": 0.3
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "mi_dia",
+       "del_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "hoy",
+       "del_dia",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.525,
+      "del_dia": 0.4,
+      "inicio": 0.01,
+      "resumen": 0.005,
+      "mi_dia": 0.06
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "hoy",
+       "inicio",
+       "resumen",
+       "mi_dia",
+       "del_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.04,
+      "beneficio": 0.605,
+      "coloquial": 0.355
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "estado",
+       "beneficio"
+      ],
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.095,
+      "beneficio": 0.6599999999999999,
+      "coloquial": 0.245
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.11,
+      "seguidores": 0.625,
+      "ayer": 0.265
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "pregunta",
+       "seguidores",
+       "ayer"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.2,
+      "seguidores": 0.44999999999999996,
+      "ayer": 0.35
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.57,
+      "del_dia": 0.39,
+      "inicio": 0.0,
+      "resumen": 0.02,
+      "mi_dia": 0.02
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "hoy",
+       "inicio",
+       "resumen",
+       "mi_dia",
+       "del_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.165,
+      "del_dia": 0.745,
+      "inicio": 0.01,
+      "resumen": 0.015,
+      "mi_dia": 0.065
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "del_dia",
+       "resumen",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.04,
+      "beneficio": 0.5700000000000001,
+      "coloquial": 0.39
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.045,
+      "beneficio": 0.705,
+      "coloquial": 0.25
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.24,
+      "seguidores": 0.585,
+      "ayer": 0.175
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.21000000000000002,
+      "seguidores": 0.36,
+      "ayer": 0.43
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.08499999999999999,
+      "del_dia": 0.845,
+      "inicio": 0.005,
+      "resumen": 0.045000000000000005,
+      "mi_dia": 0.02
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "del_dia",
+       "mi_dia",
+       "inicio",
+       "hoy",
+       "resumen"
+      ],
+      [
+       "del_dia",
+       "resumen",
+       "mi_dia",
+       "inicio",
+       "hoy"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.38,
+      "del_dia": 0.41,
+      "inicio": 0.07,
+      "resumen": 0.015,
+      "mi_dia": 0.125
+     },
+     "elige": "del_dia",
+     "ordenes": [
+      [
+       "inicio",
+       "mi_dia",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ],
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.05,
+      "beneficio": 0.665,
+      "coloquial": 0.28500000000000003
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "estado",
+       "beneficio",
+       "coloquial"
+      ],
+      [
+       "estado",
+       "coloquial",
+       "beneficio"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.14,
+      "beneficio": 0.55,
+      "coloquial": 0.31
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.215,
+      "seguidores": 0.555,
+      "ayer": 0.23
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "seguidores",
+       "ayer",
+       "pregunta"
+      ],
+      [
+       "seguidores",
+       "pregunta",
+       "ayer"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.21,
+      "seguidores": 0.44499999999999995,
+      "ayer": 0.345
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "nombre_claridad": {
+     "probabilidades": {
+      "hoy": 0.485,
+      "del_dia": 0.27999999999999997,
+      "inicio": 0.135,
+      "resumen": 0.030000000000000002,
+      "mi_dia": 0.07
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "inicio",
+       "mi_dia",
+       "hoy",
+       "resumen",
+       "del_dia"
+      ],
+      [
+       "inicio",
+       "del_dia",
+       "resumen",
+       "hoy",
+       "mi_dia"
+      ]
+     ]
+    },
+    "nombre_como_hablo": {
+     "probabilidades": {
+      "hoy": 0.485,
+      "del_dia": 0.47,
+      "inicio": 0.005,
+      "resumen": 0.01,
+      "mi_dia": 0.03
+     },
+     "elige": "hoy",
+     "ordenes": [
+      [
+       "hoy",
+       "resumen",
+       "del_dia",
+       "inicio",
+       "mi_dia"
+      ],
+      [
+       "del_dia",
+       "hoy",
+       "resumen",
+       "mi_dia",
+       "inicio"
+      ]
+     ]
+    },
+    "vacio_ganas": {
+     "probabilidades": {
+      "estado": 0.04,
+      "beneficio": 0.615,
+      "coloquial": 0.345
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "coloquial",
+       "beneficio",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "vacio_entiende": {
+     "probabilidades": {
+      "estado": 0.16,
+      "beneficio": 0.585,
+      "coloquial": 0.255
+     },
+     "elige": "beneficio",
+     "ordenes": [
+      [
+       "beneficio",
+       "coloquial",
+       "estado"
+      ],
+      [
+       "beneficio",
+       "estado",
+       "coloquial"
+      ]
+     ]
+    },
+    "aviso_publica": {
+     "probabilidades": {
+      "pregunta": 0.24,
+      "seguidores": 0.51,
+      "ayer": 0.25
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "ayer",
+       "seguidores",
+       "pregunta"
+      ]
+     ]
+    },
+    "aviso_molesta": {
+     "probabilidades": {
+      "pregunta": 0.175,
+      "seguidores": 0.42,
+      "ayer": 0.405
+     },
+     "elige": "seguidores",
+     "ordenes": [
+      [
+       "ayer",
+       "pregunta",
+       "seguidores"
+      ],
+      [
+       "pregunta",
+       "ayer",
+       "seguidores"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.5262745098039217,
+      0.5275
+     ],
+     "del_dia": [
+      0.3042156862745098,
+      0.2977083333333333
+     ],
+     "inicio": [
+      0.04588235294117646,
+      0.04395833333333334
+     ],
+     "resumen": [
+      0.03088235294117648,
+      0.03583333333333334
+     ],
+     "mi_dia": [
+      0.09274509803921566,
+      0.09499999999999997
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.21284313725490198,
+      0.20645833333333333
+     ],
+     "seguidores": [
+      0.4018627450980393,
+      0.40833333333333327
+     ],
+     "ayer": [
+      0.38529411764705884,
+      0.3852083333333333
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.46950980392156855,
+      0.4645833333333333
+     ],
+     "del_dia": [
+      0.39529411764705885,
+      0.39166666666666666
+     ],
+     "inicio": [
+      0.016764705882352945,
+      0.01666666666666667
+     ],
+     "resumen": [
+      0.011274509803921572,
+      0.015416666666666669
+     ],
+     "mi_dia": [
+      0.10715686274509806,
+      0.11166666666666668
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.12931372549019607,
+      0.12187500000000001
+     ],
+     "beneficio": [
+      0.5652941176470588,
+      0.5883333333333333
+     ],
+     "coloquial": [
+      0.3053921568627451,
+      0.2897916666666666
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.24568627450980393,
+      0.23750000000000002
+     ],
+     "seguidores": [
+      0.5205882352941177,
+      0.5283333333333332
+     ],
+     "ayer": [
+      0.2337254901960785,
+      0.23416666666666666
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.05029411764705883,
+      0.04812500000000002
+     ],
+     "beneficio": [
+      0.5981372549019609,
+      0.6093750000000001
+     ],
+     "coloquial": [
+      0.3515686274509804,
+      0.3425
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.5262745098039217,
+      0.5275
+     ],
+     "del_dia": [
+      0.3042156862745098,
+      0.2977083333333333
+     ],
+     "inicio": [
+      0.04588235294117646,
+      0.04395833333333334
+     ],
+     "resumen": [
+      0.03088235294117648,
+      0.03583333333333334
+     ],
+     "mi_dia": [
+      0.09274509803921566,
+      0.09499999999999997
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.21284313725490198,
+      0.20645833333333333
+     ],
+     "seguidores": [
+      0.4018627450980393,
+      0.40833333333333327
+     ],
+     "ayer": [
+      0.38529411764705884,
+      0.3852083333333333
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.46950980392156855,
+      0.4645833333333333
+     ],
+     "del_dia": [
+      0.39529411764705885,
+      0.39166666666666666
+     ],
+     "inicio": [
+      0.016764705882352945,
+      0.01666666666666667
+     ],
+     "resumen": [
+      0.011274509803921572,
+      0.015416666666666669
+     ],
+     "mi_dia": [
+      0.10715686274509806,
+      0.11166666666666668
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.12931372549019607,
+      0.12187500000000001
+     ],
+     "beneficio": [
+      0.5652941176470588,
+      0.5883333333333333
+     ],
+     "coloquial": [
+      0.3053921568627451,
+      0.2897916666666666
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.24568627450980393,
+      0.23750000000000002
+     ],
+     "seguidores": [
+      0.5205882352941177,
+      0.5283333333333332
+     ],
+     "ayer": [
+      0.2337254901960785,
+      0.23416666666666666
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.05029411764705883,
+      0.04812500000000002
+     ],
+     "beneficio": [
+      0.5981372549019609,
+      0.6093750000000001
+     ],
+     "coloquial": [
+      0.3515686274509804,
+      0.3425
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.5575,
+      0.5575
+     ],
+     "del_dia": [
+      0.195,
+      0.195
+     ],
+     "inicio": [
+      0.0675,
+      0.0675
+     ],
+     "resumen": [
+      0.015,
+      0.015
+     ],
+     "mi_dia": [
+      0.165,
+      0.165
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.195,
+      0.195
+     ],
+     "seguidores": [
+      0.4075,
+      0.4075
+     ],
+     "ayer": [
+      0.39749999999999996,
+      0.39749999999999996
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.585,
+      0.585
+     ],
+     "del_dia": [
+      0.215,
+      0.215
+     ],
+     "inicio": [
+      0.0125,
+      0.0125
+     ],
+     "resumen": [
+      0.0,
+      0.0
+     ],
+     "mi_dia": [
+      0.1875,
+      0.1875
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.12,
+      0.12
+     ],
+     "beneficio": [
+      0.51,
+      0.51
+     ],
+     "coloquial": [
+      0.37,
+      0.37
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.31000000000000005,
+      0.31000000000000005
+     ],
+     "seguidores": [
+      0.45749999999999996,
+      0.45749999999999996
+     ],
+     "ayer": [
+      0.23249999999999998,
+      0.23249999999999998
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.0475,
+      0.0475
+     ],
+     "beneficio": [
+      0.5075000000000001,
+      0.5075000000000001
+     ],
+     "coloquial": [
+      0.44499999999999995,
+      0.44499999999999995
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.4675,
+      0.4675
+     ],
+     "del_dia": [
+      0.3375,
+      0.3375
+     ],
+     "inicio": [
+      0.12,
+      0.12
+     ],
+     "resumen": [
+      0.0325,
+      0.0325
+     ],
+     "mi_dia": [
+      0.0425,
+      0.0425
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.145,
+      0.145
+     ],
+     "seguidores": [
+      0.4475,
+      0.4475
+     ],
+     "ayer": [
+      0.4075,
+      0.4075
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.36750000000000005,
+      0.36750000000000005
+     ],
+     "del_dia": [
+      0.3925,
+      0.3925
+     ],
+     "inicio": [
+      0.01,
+      0.01
+     ],
+     "resumen": [
+      0.08499999999999999,
+      0.08499999999999999
+     ],
+     "mi_dia": [
+      0.145,
+      0.145
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.0975,
+      0.0975
+     ],
+     "beneficio": [
+      0.76,
+      0.76
+     ],
+     "coloquial": [
+      0.14250000000000002,
+      0.14250000000000002
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.2025,
+      0.2025
+     ],
+     "seguidores": [
+      0.525,
+      0.525
+     ],
+     "ayer": [
+      0.2725,
+      0.2725
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.0475,
+      0.0475
+     ],
+     "beneficio": [
+      0.7275,
+      0.7275
+     ],
+     "coloquial": [
+      0.225,
+      0.225
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.56,
+      0.56
+     ],
+     "del_dia": [
+      0.1975,
+      0.1975
+     ],
+     "inicio": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "resumen": [
+      0.012499999999999999,
+      0.0125
+     ],
+     "mi_dia": [
+      0.155,
+      0.155
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.2225,
+      0.22250000000000003
+     ],
+     "seguidores": [
+      0.385,
+      0.385
+     ],
+     "ayer": [
+      0.3924999999999999,
+      0.39249999999999996
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.5675,
+      0.5675
+     ],
+     "del_dia": [
+      0.3,
+      0.3
+     ],
+     "inicio": [
+      0.005,
+      0.005
+     ],
+     "resumen": [
+      0.0,
+      0.0
+     ],
+     "mi_dia": [
+      0.1275,
+      0.1275
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.10000000000000002,
+      0.1
+     ],
+     "beneficio": [
+      0.5975,
+      0.5975
+     ],
+     "coloquial": [
+      0.3025,
+      0.3025
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.2225,
+      0.2225
+     ],
+     "seguidores": [
+      0.59,
+      0.5900000000000001
+     ],
+     "ayer": [
+      0.1875,
+      0.1875
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.055000000000000014,
+      0.05500000000000001
+     ],
+     "beneficio": [
+      0.5675,
+      0.5675
+     ],
+     "coloquial": [
+      0.37749999999999995,
+      0.37749999999999995
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.3933333333333333,
+      0.39333333333333337
+     ],
+     "del_dia": [
+      0.47000000000000003,
+      0.47000000000000003
+     ],
+     "inicio": [
+      0.06166666666666666,
+      0.06166666666666667
+     ],
+     "resumen": [
+      0.04,
+      0.04
+     ],
+     "mi_dia": [
+      0.034999999999999996,
+      0.034999999999999996
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.23166666666666666,
+      0.23166666666666666
+     ],
+     "seguidores": [
+      0.3983333333333334,
+      0.39833333333333326
+     ],
+     "ayer": [
+      0.36999999999999994,
+      0.36999999999999994
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.45999999999999996,
+      0.45999999999999996
+     ],
+     "del_dia": [
+      0.38999999999999996,
+      0.38999999999999996
+     ],
+     "inicio": [
+      0.018333333333333333,
+      0.018333333333333333
+     ],
+     "resumen": [
+      0.018333333333333333,
+      0.018333333333333333
+     ],
+     "mi_dia": [
+      0.11333333333333334,
+      0.11333333333333333
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.19,
+      0.18999999999999997
+     ],
+     "beneficio": [
+      0.5566666666666666,
+      0.5566666666666666
+     ],
+     "coloquial": [
+      0.25333333333333335,
+      0.25333333333333335
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.23333333333333334,
+      0.23333333333333336
+     ],
+     "seguidores": [
+      0.5133333333333333,
+      0.5133333333333333
+     ],
+     "ayer": [
+      0.25333333333333335,
+      0.25333333333333335
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.060000000000000005,
+      0.06
+     ],
+     "beneficio": [
+      0.6516666666666666,
+      0.6516666666666666
+     ],
+     "coloquial": [
+      0.28833333333333333,
+      0.28833333333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.65125,
+      0.65125
+     ],
+     "del_dia": [
+      0.20875,
+      0.20875
+     ],
+     "inicio": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "resumen": [
+      0.01375,
+      0.01375
+     ],
+     "mi_dia": [
+      0.08875000000000001,
+      0.08875
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.205,
+      0.20500000000000002
+     ],
+     "seguidores": [
+      0.38999999999999996,
+      0.39
+     ],
+     "ayer": [
+      0.405,
+      0.405
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.41875,
+      0.41875000000000007
+     ],
+     "del_dia": [
+      0.49374999999999997,
+      0.49374999999999997
+     ],
+     "inicio": [
+      0.01,
+      0.01
+     ],
+     "resumen": [
+      0.005,
+      0.005
+     ],
+     "mi_dia": [
+      0.07250000000000001,
+      0.07250000000000001
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.13,
+      0.13
+     ],
+     "beneficio": [
+      0.5325,
+      0.5325
+     ],
+     "coloquial": [
+      0.33749999999999997,
+      0.3375
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.27249999999999996,
+      0.2725
+     ],
+     "seguidores": [
+      0.48500000000000004,
+      0.485
+     ],
+     "ayer": [
+      0.24250000000000002,
+      0.2425
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.05625,
+      0.056249999999999994
+     ],
+     "beneficio": [
+      0.5437500000000001,
+      0.54375
+     ],
+     "coloquial": [
+      0.39999999999999997,
+      0.4
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.285,
+      0.285
+     ],
+     "del_dia": [
+      0.5625,
+      0.5625
+     ],
+     "inicio": [
+      0.07,
+      0.07
+     ],
+     "resumen": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "mi_dia": [
+      0.045000000000000005,
+      0.045000000000000005
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.1925,
+      0.1925
+     ],
+     "seguidores": [
+      0.4325,
+      0.4325
+     ],
+     "ayer": [
+      0.375,
+      0.375
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.4325,
+      0.4325
+     ],
+     "del_dia": [
+      0.43999999999999995,
+      0.43999999999999995
+     ],
+     "inicio": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "resumen": [
+      0.0125,
+      0.0125
+     ],
+     "mi_dia": [
+      0.0775,
+      0.0775
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "beneficio": [
+      0.5675,
+      0.5675
+     ],
+     "coloquial": [
+      0.2825,
+      0.2825
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.22749999999999998,
+      0.22749999999999998
+     ],
+     "seguidores": [
+      0.5325,
+      0.5325
+     ],
+     "ayer": [
+      0.24,
+      0.24
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.045,
+      0.045
+     ],
+     "beneficio": [
+      0.64,
+      0.64
+     ],
+     "coloquial": [
+      0.315,
+      0.315
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.585,
+      0.585
+     ],
+     "del_dia": [
+      0.24,
+      0.24
+     ],
+     "inicio": [
+      0.0025,
+      0.0025
+     ],
+     "resumen": [
+      0.0125,
+      0.0125
+     ],
+     "mi_dia": [
+      0.16,
+      0.16
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "seguidores": [
+      0.40499999999999997,
+      0.40499999999999997
+     ],
+     "ayer": [
+      0.39,
+      0.39
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.34500000000000003,
+      0.34500000000000003
+     ],
+     "del_dia": [
+      0.5725,
+      0.5725
+     ],
+     "inicio": [
+      0.01,
+      0.01
+     ],
+     "resumen": [
+      0.01,
+      0.01
+     ],
+     "mi_dia": [
+      0.0625,
+      0.0625
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.07,
+      0.07
+     ],
+     "beneficio": [
+      0.6824999999999999,
+      0.6824999999999999
+     ],
+     "coloquial": [
+      0.2475,
+      0.2475
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.175,
+      0.175
+     ],
+     "seguidores": [
+      0.605,
+      0.605
+     ],
+     "ayer": [
+      0.22,
+      0.22
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.04,
+      0.04
+     ],
+     "beneficio": [
+      0.5875,
+      0.5875
+     ],
+     "coloquial": [
+      0.3725,
+      0.3725
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.64,
+      0.64
+     ],
+     "del_dia": [
+      0.13,
+      0.13
+     ],
+     "inicio": [
+      0.005,
+      0.005
+     ],
+     "resumen": [
+      0.1275,
+      0.1275
+     ],
+     "mi_dia": [
+      0.0975,
+      0.0975
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.15750000000000003,
+      0.15750000000000003
+     ],
+     "seguidores": [
+      0.4625,
+      0.4625
+     ],
+     "ayer": [
+      0.38,
+      0.38
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.56,
+      0.56
+     ],
+     "del_dia": [
+      0.22749999999999998,
+      0.22749999999999998
+     ],
+     "inicio": [
+      0.005,
+      0.005
+     ],
+     "resumen": [
+      0.025,
+      0.025
+     ],
+     "mi_dia": [
+      0.1825,
+      0.1825
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "beneficio": [
+      0.76,
+      0.76
+     ],
+     "coloquial": [
+      0.135,
+      0.135
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.175,
+      0.175
+     ],
+     "seguidores": [
+      0.605,
+      0.605
+     ],
+     "ayer": [
+      0.22,
+      0.22
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.042499999999999996,
+      0.042499999999999996
+     ],
+     "beneficio": [
+      0.69,
+      0.69
+     ],
+     "coloquial": [
+      0.2675,
+      0.2675
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.6716666666666665,
+      0.6716666666666665
+     ],
+     "del_dia": [
+      0.115,
+      0.115
+     ],
+     "inicio": [
+      0.008333333333333333,
+      0.008333333333333333
+     ],
+     "resumen": [
+      0.05333333333333334,
+      0.05333333333333334
+     ],
+     "mi_dia": [
+      0.15166666666666667,
+      0.15166666666666667
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.24500000000000002,
+      0.24500000000000002
+     ],
+     "seguidores": [
+      0.39333333333333337,
+      0.39333333333333337
+     ],
+     "ayer": [
+      0.36166666666666664,
+      0.36166666666666664
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.5950000000000001,
+      0.5950000000000001
+     ],
+     "del_dia": [
+      0.27,
+      0.27
+     ],
+     "inicio": [
+      0.021666666666666667,
+      0.021666666666666667
+     ],
+     "resumen": [
+      0.0033333333333333335,
+      0.0033333333333333335
+     ],
+     "mi_dia": [
+      0.10999999999999999,
+      0.10999999999999999
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.115,
+      0.115
+     ],
+     "beneficio": [
+      0.4716666666666667,
+      0.4716666666666667
+     ],
+     "coloquial": [
+      0.4133333333333334,
+      0.4133333333333334
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.25833333333333336,
+      0.25833333333333336
+     ],
+     "seguidores": [
+      0.48999999999999994,
+      0.48999999999999994
+     ],
+     "ayer": [
+      0.25166666666666665,
+      0.25166666666666665
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.03833333333333334,
+      0.03833333333333334
+     ],
+     "beneficio": [
+      0.58,
+      0.58
+     ],
+     "coloquial": [
+      0.38166666666666665,
+      0.38166666666666665
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "nombre_claridad": {
+     "hoy": [
+      0.335,
+      0.335
+     ],
+     "del_dia": [
+      0.615,
+      0.615
+     ],
+     "inicio": [
+      0.0075,
+      0.0075
+     ],
+     "resumen": [
+      0.025,
+      0.025
+     ],
+     "mi_dia": [
+      0.0175,
+      0.0175
+     ]
+    },
+    "aviso_molesta": {
+     "pregunta": [
+      0.23500000000000001,
+      0.23500000000000001
+     ],
+     "seguidores": [
+      0.39249999999999996,
+      0.39249999999999996
+     ],
+     "ayer": [
+      0.37250000000000005,
+      0.37250000000000005
+     ]
+    },
+    "nombre_como_hablo": {
+     "hoy": [
+      0.2975,
+      0.2975
+     ],
+     "del_dia": [
+      0.575,
+      0.575
+     ],
+     "inicio": [
+      0.04,
+      0.04
+     ],
+     "resumen": [
+      0.01,
+      0.01
+     ],
+     "mi_dia": [
+      0.0775,
+      0.0775
+     ]
+    },
+    "vacio_entiende": {
+     "estado": [
+      0.1025,
+      0.1025
+     ],
+     "beneficio": [
+      0.575,
+      0.575
+     ],
+     "coloquial": [
+      0.3225,
+      0.3225
+     ]
+    },
+    "aviso_publica": {
+     "pregunta": [
+      0.255,
+      0.255
+     ],
+     "seguidores": [
+      0.55,
+      0.55
+     ],
+     "ayer": [
+      0.195,
+      0.195
+     ]
+    },
+    "vacio_ganas": {
+     "estado": [
+      0.04,
+      0.04
+     ],
+     "beneficio": [
+      0.6575,
+      0.6575
+     ],
+     "coloquial": [
+      0.3025,
+      0.3025
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

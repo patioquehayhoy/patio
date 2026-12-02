@@ -16,6 +16,8 @@ import { followProfile, getFollowStatus, unfollowProfile, type FollowStatus } fr
 import { supabase } from '@/lib/supabase';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+import { DEMO_ME, demoList, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
+import { getPatioById } from '@/lib/patios';
 
 type Collection = { id: string; title: string; description: string; owner_id: string };
 type Place = { id: string; nombre: string };
@@ -48,6 +50,18 @@ export default function PublicCollection() {
     setOwn(false);
     try {
       if (!id) { setState('missing'); return; }
+      // Lista de ejemplo (solo en desarrollo, lib/demo-community).
+      if (isDemoProfileId(id)) {
+        const list = demoList(id);
+        if (!list) { setState('missing'); return; }
+        setItem({ id: list.id, title: list.title, description: list.description, owner_id: list.ownerId });
+        setPlaces(list.placeIds.flatMap((placeId) => { const place = getPatioById(placeId); return place ? [{ id: place.id, nombre: place.name }] : []; }));
+        setOwnerName(list.ownerName);
+        setOwn(list.ownerId === DEMO_ME.id);
+        setFollow(isDemoFollowing(list.ownerId) ? 'accepted' : 'none');
+        setState('ready');
+        return;
+      }
       const [collection, rows, auth] = await Promise.all([
         supabase.from('collections').select('id,title,description,owner_id').eq('id', id).maybeSingle(),
         supabase.from('collection_places').select('negocio_id,sort_order,negocios(id,nombre,categorias)').eq('collection_id', id).order('sort_order'),
@@ -83,6 +97,11 @@ export default function PublicCollection() {
 
   const toggleFollow = async () => {
     if (!item || own || savingRef.current) return;
+    if (isDemoProfileId(item.id)) {
+      setDemoFollow({ userId: item.owner_id, name: ownerName }, follow === 'none');
+      setFollow(follow === 'none' ? 'accepted' : 'none');
+      return;
+    }
     savingRef.current = true;
     setSaving(true);
     const request = requestRef.current;

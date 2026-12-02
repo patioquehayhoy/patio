@@ -1,4 +1,45 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-11-29
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-01
+
+## Corte 2026-12-01 (Claude)
+
+- [x] **Medidas, ya dibujadas** (ficha, editor, Menús, Patios, perfil, bienvenida,
+  entrada; claro y oscuro) con `scripts/design/medir-pantallas.mjs`. Corregido: aire del
+  menú igual en ficha y editor (24 arriba del título, 12 al primer platillo), «Hoy» de
+  Menús a 8 de su caja y el botón del buscador concéntrico
+  ([qué salió](MEDIDAS_2026-12-01.md)).
+- [x] **Resultados del Mapa:** platillo primero cuando coincide un platillo y la ficha
+  abre en él (Jev 75–90 %).
+- [x] **«Tus visitas» quitada** (Parco): sin ubicación «Siempre».
+- [x] **Perfil de ejemplo** en desarrollo: tu perfil, seguir y ver otros perfiles.
+- [x] Recuadro de 44 se queda en 11 (Apple: lo concéntrico es lo que envuelve la esquina).
+- [x] Póster B construido ([medidas](POSTER_2026-11-29.md)). QA: compartir la imagen.
+- [x] «Qué tan lleno» se queda: sin visitas no aparece.
+- [x] Esquina de la ficha: el aviso concéntrico con la hoja (16 y 16, esquina 10).
+- [ ] **Búsqueda «los mejores elotes de la Pensil»:** investigada; construir pasos 1–4
+  ([plan](BUSQUEDA_LOS_MEJORES_2026-12-01.md)).
+- [x] **Modo negocio sin vueltas** (Parco: «hazlo y vemos»): Hoy · Menús · Mi Patio y «+»
+  aparte con relieve; Actividad y Ajustes arriba en Mi Patio; Ajustes sin repetidos; el
+  negocio aterriza en Hoy ([decisión y Jev](NAVEGACION_NEGOCIO_2026-12-01.md)).
+- [x] Campo de comentario con 12 abajo y esquinas concéntricas; «Actividad» ya no se sale
+  de su cápsula; el ícono de «Abierto» mide 20 como los de Filtros y Listas.
+- [x] Datos de ejemplo: actividad del comensal con comentarios, respuestas y solicitudes
+  para seguirte (se contestan en el teléfono).
+- [x] Aviso de publicar: «Menú de hoy · Tus N seguidores todavía no ven el menú de hoy»
+  (Jev 52 % contra 25 %; Parco: «sí, dale»). Hoy sin publicar dice el beneficio.
+- [x] Resultados del Mapa: mantener presionado un platillo con foto la muestra, como en
+  la ficha (la ficha sigue igual: probado).
+- [x] Datos de ejemplo llenos: Valeria con 6 reseñas, 18 seguidores, 6 seguidos y 4 listas;
+  Fonda Doña Rosa con 48 seguidores, 11 reseñas con respuestas, y Actividad con las mismas.
+- [ ] **Parco:** decir si «Hoy» se queda (Jev 45–60 %) o pasa a «Del día».
+- [ ] **Parco:** marcar con círculo el ícono del mapa que ve desalineado, si sigue.
+- [ ] Mapa de flujos profesional (árbol en FigJam): para después (Parco).
+- [ ] «Qué tan lleno» con visitas en primer plano, pregunta «¿Hay lugar ahorita?» y señal
+  del negocio ([propuesta](QUE_TAN_LLENO_2026-12-01.md)).
+- [ ] **QA de Parco en iPhone:** buscar «pozole» en el Mapa y tocar; Perfil sin cuenta →
+  seguir a alguien de una reseña → su perfil → tus seguidos; editor y ficha con el aire nuevo;
+  Menús con «Hoy»; Avisos sin «Tus visitas». La ubicación «Siempre» se va del todo con el
+  siguiente build.
+
 
 ## Corte 2026-11-28 (Claude)
 
@@ -39,7 +80,7 @@
   29 nov: «sí, genial»), en toda la app ([qué quedó](BOTONES_Y_ESQUINAS_2026-11-29.md)).
 - [x] **Sin excepciones de medida** (Parco, 29 nov): editor, ficha, mapa, entrada y
   bienvenida en la escala; 82 espacios sueltos corregidos y vigilados por la prueba.
-- [ ] **Para la siguiente sesión (Parco, 29 nov): comprobar con medidas** la ficha, el
+- [x] **Hecho el 1 dic ([medidas](MEDIDAS_2026-12-01.md)). Para la siguiente sesión (Parco, 29 nov): comprobar con medidas** la ficha, el
   editor, el mapa y buscador, la entrada y la bienvenida («sí creo que lo hiciste bien,
   pero no sé si con medidas»). Los números salen del código y la prueba los cuida; falta
   leerlos ya dibujados, como se hizo con las filas:
@@ -49,9 +90,9 @@
   - comparar contra el brandbook, páginas 25 a 27, y corregir lo que no cuadre;
   - decidir si editor y ficha llevan el mismo aire: hoy el editor deja 32 entre secciones
     y 24 del título al primer platillo, y la ficha 24 y 12.
-- [ ] **Póster con las medidas del sistema, para la siguiente sesión:** A o B
+- [x] **Póster B construido el 1 dic.** A o B
   ([propuesta](POSTER_2026-11-29.md)).
-- [ ] **Resultados del Mapa, para la siguiente sesión:** al buscar un platillo, la fila
+- [x] **Hecho el 1 dic. Resultados del Mapa, para la siguiente sesión:** al buscar un platillo, la fila
   dice el lugar y no el platillo (VoiceOver sí). Parco decide si se agrega.
 - [ ] **QA de Parco en iPhone:** una pasada por toda la app (los dos roles, claro,
   oscuro y letra grande): filas que se iluminan, hojas, gestos, botones, formularios,
@@ -97,7 +138,7 @@
 - [x] Cuenta de revisión de Apple (Consolas §7).
 - [ ] **QA de Parco:** Crear → foto → Leer → Publicar; vista previa; editar
   «Lo que ven hoy»; arrastrar platillos y secciones; carta de 2 hojas.
-- [ ] **Parco decide:** quitar «Tus visitas» (Racha ya se quitó)
+- [x] **Quitada el 1 dic.** quitar «Tus visitas» (Racha ya se quitó)
   ([auditoría](AUDITORIA_JEV_APP_2026-11-24.md)).
 - [ ] Build nuevo y «Resubmit to App Review» cuando la app esté terminada.
 - [x] Punto 5 del encargo: lo hizo Claude (27 nov).

@@ -19,5 +19,5 @@ export async function signedInDestination(session: Session, role: string | null)
   }
   await saveUserRole('fondero');
   const { needsSetup } = await initializeSignedInUser(session);
-  return needsSetup ? '/patio-smart' : '/historial';
+  return needsSetup ? '/patio-smart' : '/hoy';
 }

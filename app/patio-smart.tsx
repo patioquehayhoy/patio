@@ -357,7 +357,7 @@ export default function PatioSmartScreen() {
           <Button label="Tomar foto del menú" maxFontSizeMultiplier={1.3} onPress={() => router.replace({ pathname: '/foto-menu', params: { source: 'camera' } })} style={s.finishButton} />
           {/* La cámara ya trae Fotos y «A mano»; aquí solo la salida. */}
           <TouchableOpacity
-            onPress={() => router.replace('/historial')}
+            onPress={() => router.replace('/hoy')}
             activeOpacity={0.7}
             style={s.finishEdit}
             accessibilityRole="button"

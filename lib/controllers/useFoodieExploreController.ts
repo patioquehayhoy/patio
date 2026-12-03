@@ -13,6 +13,9 @@ import { searchLiveMenus } from '@/lib/menu';
 import { fetchPublicFonditas, type Patio, type PatioDishMatch } from '@/lib/patios';
 import { getSavedMapCategories, setSavedMapCategories } from '@/lib/saved-map-filters';
 import { distanceKm, formatDistance } from '@/lib/geo';
+import { recordNearbyVisits } from '@/lib/busyness';
+import { getFonditaId } from '@/lib/menu-store';
+import { useKnownLocation } from '@/lib/use-known-location';
 
 type FoodieSheetMode = 'nearby' | 'saved' | null;
 
@@ -52,6 +55,13 @@ export function useFoodieExploreController() {
   // selectedId: which pin is highlighted. showHeader: user explicitly tapped a pin/row.
   // These two are always moved together via selectPatio/deselect.
   const [allPatios, setAllPatios] = useState<Patio[]>([]);
+  // Visitas cercanas para «Qué tan lleno» (2 dic 2026): abrir el mapa a menos de 100 m
+  // de un lugar abierto cuenta una visita, una por lugar y día (lib/busyness).
+  const [here] = useKnownLocation();
+  useEffect(() => {
+    if (!here || !allPatios.length) return;
+    recordNearbyVisits(allPatios, here, getFonditaId() || null).catch(() => {});
+  }, [here, allPatios]);
   const [initialLoading, setInitialLoading] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showHeader, setShowHeader] = useState(false);

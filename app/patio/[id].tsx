@@ -16,6 +16,7 @@ import { Contour, Group, GroupLabel, Row } from '@/components/group';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
+import { Chip } from '@/components/choice';
 import { hasUnseenActivity } from '@/lib/activity-feed';
 import { recordPatioView } from '@/lib/patio-views';
 import { AgentSpinner } from '@/components/agent-spinner';
@@ -41,8 +42,8 @@ import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/sur
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { getPatioHighlights, getProStatus, setFeaturedDish, type PatioHighlights } from '@/lib/business-pro';
-import { axisHour, getPlaceBusyness, liveLabel, peakLabel, type Busyness } from '@/lib/busyness';
-import { formatHHMM12 } from '@/lib/horario';
+import { axisHour, CROWD_OPTIONS, crowdLabel, getCrowdNow, getPlaceBusyness, liveLabel, NEARBY_RADIUS_M, peakLabel, recordNearbyVisits, reportCrowd, type Busyness, type CrowdLevel, type CrowdNow } from '@/lib/busyness';
+import { estaAbiertoAhora, formatHHMM12 } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { Fonts, IconSize, Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
@@ -345,6 +346,8 @@ function makeStyles(t: Theme) {
     busyBar: { flex: 1, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderBottomLeftRadius: 1, borderBottomRightRadius: 1, backgroundColor: t.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(17,18,20,0.09)' },
     busyBarNow: { backgroundColor: t.accent },
     busyAxis: { flexDirection: 'row', gap: 4, marginTop: 6 },
+    busyAsk: { marginTop: 16 },
+    busyChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8, marginBottom: 4 },
     busyAxisText: { flex: 1, fontSize: 11, lineHeight: 14, fontWeight: '400', color: t.textMute },
     mapPanel: { height: 92, borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: t.isDark ? '#191A1B' : '#D8D6D0', overflow: 'hidden' },
     mapView: { ...StyleSheet.absoluteFillObject },
@@ -925,8 +928,25 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
     let active = true;
     setBusyness(null);
     getPlaceBusyness(patio.id, patio.weeklyHours).then((value) => { if (active) setBusyness(value); }).catch(() => {});
+    getCrowdNow(patio.id).then((value) => { if (active) setCrowd(value); }).catch(() => {});
     return () => { active = false; };
   }, [patio?.id, patio?.weeklyHours]);
+  // «Ahora» (2 dic 2026): lo que dice el negocio o quienes están cerca (lib/busyness).
+  const [crowd, setCrowd] = useState<CrowdNow | null>(null);
+  const [answered, setAnswered] = useState<CrowdLevel | null>(null);
+  // A menos de 100 m y abierto: cuenta tu visita y te pregunta «¿Hay lugar ahorita?».
+  const nearKm = patio && here ? patioDistance(here, patio) : null;
+  const nearAndOpen = !own && nearKm !== null && nearKm * 1000 <= NEARBY_RADIUS_M && !!patio?.weeklyHours && estaAbiertoAhora(patio.weeklyHours) === true;
+  useEffect(() => {
+    if (own || !patio || !here) return;
+    recordNearbyVisits([{ id: patio.id, latitude: patio.latitude, longitude: patio.longitude, weeklyHours: patio.weeklyHours }], here, getFonditaId() || null).catch(() => {});
+  }, [own, patio, here]);
+  const answerCrowd = (level: CrowdLevel) => {
+    if (!patio) return;
+    Haptics.selectionAsync().catch(() => {});
+    setAnswered(level);
+    reportCrowd(patio.id, level).catch(() => {});
+  };
   // «Me gusta» y recomendado por la identidad del platillo: si te gustó
   // «Pozole» y hoy es «Pozole rojo» (mismo platillo para el negocio), sale con
   // tu corazón y suma sus «me gusta».
@@ -1758,33 +1778,52 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
                 </Group>
               )}
             </View>
-            {!!busyness && (() => {
-              const live = liveLabel(busyness);
-              const peak = peakLabel(busyness);
+            {(!!busyness || !!crowd || nearAndOpen) && (() => {
+              // «Ahora» primero: lo del negocio o de quienes están cerca; si no, lo que
+              // dicen las visitas. Debajo, cuándo suele llenarse y las barras de hoy.
+              const now = crowd ? crowdLabel(crowd) : null;
+              const live = now ? now.lead : busyness ? liveLabel(busyness) : null;
+              const peak = busyness ? peakLabel(busyness) : null;
               return (
                 <View style={s.busySection}>
                   {/* Sin título (8 nov): la primera línea ya dice de qué se
                       trata y los detalles no llevan encabezados; un título
                       del tamaño de las secciones del menú competía con él. */}
-                  <Group padded accessible accessibilityLabel={[live, peak].filter(Boolean).join('. ') || 'Qué tan lleno suele estar'}>
+                  <Group padded accessible={!nearAndOpen} accessibilityLabel={[live, now?.note, peak].filter(Boolean).join('. ') || 'Qué tan lleno suele estar'}>
                     {!!live && (
                       <View style={s.busyLive}>
                         <View style={s.busyDot} />
                         <Text style={s.busyLead} allowFontScaling={true}>{noWidow(live)}</Text>
                       </View>
                     )}
+                    {!!now && <Text style={s.busyNote} allowFontScaling={true}>{noWidow(now.note)}</Text>}
                     {!!peak && <Text style={live ? s.busyNote : s.busyLead} allowFontScaling={true}>{noWidow(peak)}</Text>}
-                    {!live && !peak && <Text style={s.busyLead} allowFontScaling={true}>{noWidow('Qué tan lleno suele estar')}</Text>}
-                    <View style={s.busyBars}>
-                      {busyness.hours.map((item) => (
-                        <View key={item.hour} style={[s.busyBar, { height: `${Math.max(4, item.level)}%` as `${number}%` }, item.hour === busyness.currentHour && s.busyBarNow]} />
-                      ))}
-                    </View>
-                    <View style={s.busyAxis}>
-                      {busyness.hours.map((item, index) => (
-                        <Text key={item.hour} style={s.busyAxisText} allowFontScaling={false}>{index % 2 === 0 ? axisHour(item.hour) : ''}</Text>
-                      ))}
-                    </View>
+                    {!live && !peak && !nearAndOpen && <Text style={s.busyLead} allowFontScaling={true}>{noWidow('Qué tan lleno suele estar')}</Text>}
+                    {!!busyness && <>
+                      <View style={s.busyBars}>
+                        {busyness.hours.map((item) => (
+                          <View key={item.hour} style={[s.busyBar, { height: `${Math.max(4, item.level)}%` as `${number}%` }, item.hour === busyness.currentHour && s.busyBarNow]} />
+                        ))}
+                      </View>
+                      <View style={s.busyAxis}>
+                        {busyness.hours.map((item, index) => (
+                          <Text key={item.hour} style={s.busyAxisText} allowFontScaling={false}>{index % 2 === 0 ? axisHour(item.hour) : ''}</Text>
+                        ))}
+                      </View>
+                    </>}
+                    {/* Estás aquí: una pregunta de un toque (como Google con el transporte).
+                        Tu respuesta se queda marcada; puedes cambiarla. */}
+                    {nearAndOpen && (
+                      <View style={live || peak || busyness ? s.busyAsk : undefined}>
+                        <Text style={s.busyLead} allowFontScaling={true} accessibilityRole="header">{noWidow('¿Hay lugar ahorita?')}</Text>
+                        <View style={s.busyChips} accessibilityRole="radiogroup">
+                          {CROWD_OPTIONS.map((option) => (
+                            <Chip key={option.level} label={option.label} selected={answered === option.level} onPress={() => answerCrowd(option.level)} />
+                          ))}
+                        </View>
+                        {answered !== null && <Text style={s.busyNote} allowFontScaling={true}>{noWidow('Gracias. Tu respuesta ayuda a quien viene en camino.')}</Text>}
+                      </View>
+                    )}
                   </Group>
                 </View>
               );

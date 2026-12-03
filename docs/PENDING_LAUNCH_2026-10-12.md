@@ -33,8 +33,11 @@
 - [ ] **Parco:** decir si «Hoy» se queda (Jev 45–60 %) o pasa a «Del día».
 - [ ] **Parco:** marcar con círculo el ícono del mapa que ve desalineado, si sigue.
 - [ ] Mapa de flujos profesional (árbol en FigJam): para después (Parco).
-- [ ] «Qué tan lleno» con visitas en primer plano, pregunta «¿Hay lugar ahorita?» y señal
-  del negocio ([propuesta](QUE_TAN_LLENO_2026-12-01.md)).
+- [x] «Qué tan lleno» con visitas cercanas, «¿Hay lugar ahorita?» y «Hay mesa / Está lleno»
+  del negocio; migración 20261202090000 en producción ([qué quedó](QUE_TAN_LLENO_2026-12-01.md)).
+- [ ] **Parco, QA:** en Hoy, «Ahora en tu lugar»; en la ficha de un lugar abierto estando
+  ahí, «¿Hay lugar ahorita?». Aviso de privacidad: agregar «contar visitas para mostrar qué
+  tan lleno está» (LFPDPPP).
 - [ ] **QA de Parco en iPhone:** buscar «pozole» en el Mapa y tocar; Perfil sin cuenta →
   seguir a alguien de una reseña → su perfil → tus seguidos; editor y ficha con el aire nuevo;
   Menús con «Hoy»; Avisos sin «Tus visitas». La ubicación «Siempre» se va del todo con el

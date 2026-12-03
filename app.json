@@ -90,7 +90,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Usamos tu ubicación para encontrar comida cercana y ubicar tu negocio en el mapa de Patio",
+          "locationWhenInUsePermission": "Usamos tu ubicación para encontrar comida cercana, ubicar tu negocio en el mapa de Patio y contar, sin tu nombre, las visitas a cada lugar para mostrar qué tan lleno está.",
           "isIosBackgroundLocationEnabled": false,
           "isAndroidBackgroundLocationEnabled": false,
           "isAndroidForegroundServiceEnabled": false

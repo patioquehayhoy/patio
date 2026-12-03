@@ -22,3 +22,18 @@ Parco: la tarjeta y el mapita se quedan, sí o sí, con visitas reales. «Tus vi
    para «Ahora»; escala relativa; borrar visitas crudas a las 8 semanas.
 5. Al negocio: horas y días más llenos y la tendencia. Nunca edades.
 6. Aviso de privacidad: «contar visitas para mostrar qué tan lleno está» (LFPDPPP 2025).
+
+## Construido (2 dic 2026, migración 20261202090000, en producción)
+
+- **Visitas cercanas** (`record_nearby`): abrir el mapa o la ficha a menos de 100 m de un
+  lugar abierto cuenta una visita (una por lugar y día; nunca tu negocio ni donde estás 5
+  de 7 días). Entran a la gráfica con las de antes (`place_visits.source = 'nearby'`).
+- **«¿Hay lugar ahorita?»** (`report_crowd`): en la ficha, estando a menos de 100 m y
+  abierto: Hay lugar · Algo lleno · Lleno. La respuesta se queda marcada y se puede cambiar.
+- **El negocio** (`set_crowd_status`, solo su equipo): en Hoy, «Ahora en tu lugar» con
+  «Hay mesa» / «Está lleno»; vale dos horas; tocarlo otra vez lo quita.
+- **«Ahora»** (`place_crowd_now`): lo del negocio si es reciente; si no, lo que dicen 2 o
+  más personas en 45 minutos. Nunca quién ni cuántos hay dentro.
+- **Umbrales**: 30 visitas en 8 semanas para la gráfica; horas con menos de 3 no se ven;
+  4 personas para el «Ahora» de las geocercas (que ya no llegan).
+- Probado con PGlite (permisos, una por día, constraint de minutos). Cliente: `lib/busyness.ts`.

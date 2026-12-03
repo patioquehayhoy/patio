@@ -1,14 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { Image as PhotoImage } from 'expo-image';
-import { ActivityIndicator, Alert, Image, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
-import { Segmented } from '@/components/choice';
+import { IconTabs } from '@/components/choice';
+import { AvatarCircle } from '@/components/avatar-circle';
+import { ReviewPost } from '@/components/review-post';
 import { Group, IconTile, Row } from '@/components/group';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { supabase } from '@/lib/supabase';
@@ -18,7 +20,10 @@ import { DEMO_ME, demoFollowList, demoListsOf, isDemoFollowing, isDemoProfileId,
 import { photoPlaceholder } from '@/lib/photo-hash';
 import { holdProfilePosts } from '@/lib/profile-posts';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
-import { Layout, Radius, Type, useTheme } from '@/lib/theme';
+import { shareReview } from '@/lib/share-review';
+import { useReviewPosts } from '@/lib/use-review-posts';
+import { beginZoom, measureView, nextFrame, useZoomSource, type ZoomSource } from '@/lib/zoom-transition';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { track } from '@/lib/analytics';
 
@@ -29,11 +34,11 @@ type LoadState = 'loading' | 'ready' | 'missing' | 'error';
 // entre lo que comió (fotos), lo que contó (reseñas) y lo que recomienda
 // (sus lugares y sus listas).
 type ProfileSection = 'fotos' | 'resenas' | 'listas';
-const SECTIONS: { key: ProfileSection; label: string }[] = [
-  { key: 'fotos', label: 'Fotos' },
-  { key: 'resenas', label: 'Reseñas' },
-  { key: 'listas', label: 'Listas' },
-];
+const SECTIONS = [
+  { key: 'fotos', label: 'Fotos', icon: 'grid-outline', iconOn: 'grid' },
+  { key: 'resenas', label: 'Reseñas', icon: 'star-outline', iconOn: 'star' },
+  { key: 'listas', label: 'Listas', icon: 'list-outline', iconOn: 'list' },
+] as const satisfies readonly { key: ProfileSection; label: string; icon: string; iconOn: string }[];
 
 export default function FoodieProfile() {
   const params = useLocalSearchParams<{ id: string | string[]; name?: string | string[] }>();
@@ -187,24 +192,72 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
 
   const back = () => { if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
   const blocked = () => { requestRef.current += 1; setProfile(null); setLists([]); setActivity([]); setFollow('none'); setState('missing'); };
-  // Cada foto de cada visita (hasta 5 por reseña), más nuevas primero.
-  const photos = activity.flatMap((review) => (review.photos ?? []).map((photo, index) => ({ review, photo, index, key: `${review.reviewId}-${photo.id ?? index}` })));
-  // Cuadrícula de 3, como un perfil de fotos; el ancho sale de la pantalla.
-  const tile = Math.floor((screenWidth - Layout.screen * 2 - GRID_GAP * 2) / 3);
+  // Cada foto de cada visita (hasta 5 por reseña), más nuevas primero. `zoom`: su cuadro.
+  const photos = activity.flatMap((review) => (review.photos ?? []).map((photo, index) => ({ review, photo, index, key: `${review.reviewId}-${photo.id ?? index}`, zoom: `${review.reviewId}:${index}` })));
+  // Cuadrícula de 3 de orilla a orilla, con cuadros verticales (3:4), como Instagram.
+  const tileWidth = (screenWidth - GRID_GAP * 2) / 3;
+  const tileHeight = tileWidth * TILE_RATIO;
+  const rows = Array.from({ length: Math.ceil(photos.length / 3) }, (_, row) => photos.slice(row * 3, row * 3 + 3));
   const locked = !!profile && profile.visibility === 'private' && !own && follow !== 'accepted';
   const followLabel = follow === 'accepted' ? 'Siguiendo' : follow === 'pending' ? 'Solicitado' : 'Seguir';
   // Abre en la primera sección que tiene algo.
   const section: ProfileSection = picked ?? (photos.length ? 'fotos' : activity.length ? 'resenas' : 'listas');
   const isMine = own || root;
-  // Tocar una foto o una reseña se queda en el perfil: abre sus reseñas como publicaciones,
-  // en la que se tocó. Su lugar es la segunda acción (Parco, 3 dic 2026).
-  const openPost = (review: AuthorReview, photo = 0) => {
-    if (!profile) return;
-    holdProfilePosts(profile.user_id, profile.display_name, activity);
+  const author = { name: profile?.display_name || 'Sin nombre', avatarUrl: profile?.avatar_url };
+  const { likes, comments, toggleLike } = useReviewPosts(section === 'resenas' ? activity : null, profile?.user_id ?? '');
+  const hold = () => { if (profile) holdProfilePosts(profile.user_id, profile.display_name, activity, profile.avatar_url); };
+
+  // ── La transición zoom (lib/zoom-transition): cada cuadro es una fuente. Al cerrar la
+  // reseña, la cuadrícula se desplaza para que su cuadro se vea y la foto regresa a él.
+  const scrollRef = useRef<ScrollView>(null);
+  const scrollY = useRef(0);
+  const viewport = useRef(0);
+  const gridY = useRef(0);
+  const tiles = useRef<Record<string, View | null>>({});
+  const [hiddenTile, setHiddenTile] = useState<string | null>(null);
+  const layoutRef = useRef({ photos, tileHeight });
+  layoutRef.current = { photos, tileHeight };
+  const zoom = useMemo<ZoomSource>(() => ({
+    measure: (key) => measureView(tiles.current[key]),
+    hide: setHiddenTile,
+    reveal: async (key) => {
+      const { photos: all, tileHeight: height } = layoutRef.current;
+      const index = all.findIndex((item) => item.zoom === key);
+      if (index < 0 || !scrollRef.current) return;
+      const top = gridY.current + Math.floor(index / 3) * (height + GRID_GAP);
+      if (top >= scrollY.current && top + height <= scrollY.current + viewport.current) return;
+      scrollRef.current.scrollTo({ y: Math.max(0, top - (viewport.current - height) / 2), animated: false });
+      await nextFrame();
+    },
+  }), []);
+  const zoomName = profile ? `perfil:${profile.user_id}` : undefined;
+  useZoomSource(zoomName, zoom);
+
+  // Tocar una foto se queda en el perfil: sus reseñas como publicaciones, abiertas en esa foto,
+  // que crece desde su cuadro (Parco, 3 dic 2026). Su lugar es la segunda acción.
+  const opening = useRef(false);
+  const openPost = async (review: AuthorReview, photo = 0) => {
+    if (!profile || !zoomName || opening.current) return;
+    opening.current = true;
+    hold();
+    await beginZoom(zoomName, `${review.reviewId}:${photo}`);
     router.push({
       pathname: '/foodie/publicaciones',
       params: { id: profile.user_id, desde: review.reviewId, foto: String(photo), nombre: profile.display_name, ...(isMine ? { propio: '1' } : {}) },
     });
+    setTimeout(() => { opening.current = false; }, 400);
+  };
+
+  // En la pestaña Reseñas, las fotos bajan conforme te acercas (dos pantallas adelante).
+  const postsY = useRef(0);
+  const [loadUntil, setLoadUntil] = useState(3);
+  const handleScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    scrollY.current = event.nativeEvent.contentOffset.y;
+    if (section === 'resenas') {
+      const reach = Math.floor((scrollY.current + viewport.current * 2 - postsY.current) / (screenWidth * 1.25 + 160)) + 2;
+      if (reach > loadUntil) setLoadUntil(reach);
+    }
+    onScroll?.(event);
   };
 
   // La pestaña Perfil: campana (Actividad, con su punto) y engrane (Ajustes).
@@ -219,25 +272,39 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       </TouchableOpacity>
     </View>
   );
+  // El título va al centro: los dos lados miden lo mismo.
+  const side = { width: root ? 88 : 44 };
 
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: ins.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      {/* Arriba, su usuario, como Instagram; su nombre va junto a su foto. */}
       <View style={s.nav}>
-        {root ? <View style={s.navButton} /> : (
-          <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={back}>
-            <Ionicons name="chevron-back" size={20} color={theme.text} />
-          </TouchableOpacity>
-        )}
-        {root ? rootActions : profile && !own && <ContentSafetyMenu targetType="profile" targetId={profile.user_id} authorId={profile.user_id} onBlocked={blocked} />}
+        <View style={side}>
+          {!root && (
+            <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={back}>
+              <Ionicons name="chevron-back" size={20} color={theme.text} />
+            </TouchableOpacity>
+          )}
+        </View>
+        {profile?.handle ? (
+          <Text style={[s.navTitle, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} accessibilityRole="header" allowFontScaling={true}>{profile.handle}</Text>
+        ) : <View style={s.navTitle} />}
+        <View style={[side, s.navRight]}>
+          {root ? rootActions : profile && !own && <ContentSafetyMenu targetType="profile" targetId={profile.user_id} authorId={profile.user_id} onBlocked={blocked} />}
+        </View>
       </View>
       {state === 'loading' ? <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando perfil" /> : state !== 'ready' ? (
         root && state === 'missing' ? (
           // Tu perfil todavía no tiene nombre: el primer paso es ponérselo.
           <View style={s.head}>
-            <View style={[s.avatar, { backgroundColor: theme.surface, alignItems: 'center', justifyContent: 'center' }]}><Ionicons name="person" size={32} color={theme.textMute} /></View>
-            <Text style={[s.name, { color: theme.text }]}>{noWidow('Tu perfil')}</Text>
-            <Text style={[s.bio, { color: theme.textSecondary }]}>{noWidow('Ponle tu nombre y tu foto para reseñar y armar listas.')}</Text>
+            <View style={s.identity}>
+              <AvatarCircle name="?" size={AVATAR} backgroundColor={theme.fill} textColor={theme.textSecondary} />
+              <View style={s.who}>
+                <Text style={[s.name, { color: theme.text }]} allowFontScaling={true}>{noWidow('Tu perfil')}</Text>
+                <Text style={[s.bio, s.bioBeside, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Ponle tu nombre y tu foto para reseñar y armar listas.')}</Text>
+              </View>
+            </View>
             <CompactButton style={s.follow} tone="neutral" label="Editar perfil" onPress={() => router.push('/perfil-comunidad')} />
           </View>
         ) : (
@@ -246,113 +313,132 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
             : <EmptyState icon="person-outline" title="Este perfil no está disponible" />
         )
       ) : profile && (
-        <ScrollView contentContainerStyle={{ paddingBottom: bottomInset ?? ins.bottom + Layout.end }} onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false}>
+        <ScrollView ref={scrollRef} onLayout={(event) => { viewport.current = event.nativeEvent.layout.height; }}
+          contentContainerStyle={{ paddingBottom: bottomInset ?? ins.bottom + Layout.end }} onScroll={handleScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false}>
+          {/* Como Instagram: su foto a la izquierda y, a su lado, su nombre y sus números. */}
           <View style={s.head}>
-            {profile.avatar_url ? <Image source={{ uri: profile.avatar_url }} style={s.avatar} /> : <View style={[s.avatar, { backgroundColor: theme.surface, alignItems: 'center', justifyContent: 'center' }]}><Ionicons name="person" size={32} color={theme.textMute} /></View>}
-            <Text style={[s.name, { color: theme.text }]}>{noWidow(profile.display_name || 'Sin nombre')}</Text>
-            {!!profile.handle && <Text style={[s.handle, { color: theme.textSecondary }]}>@{profile.handle}</Text>}
-            {/* Como Instagram: los números del perfil se ven aunque sea privado. */}
-            <View style={s.stats} accessibilityRole="summary">
-              {([
-                [counts.reviews, counts.reviews === 1 ? 'reseña' : 'reseñas', null],
-                [counts.followers, counts.followers === 1 ? 'seguidor' : 'seguidores', 'seguidores'],
-                [counts.following, 'siguiendo', 'siguiendo'],
-              ] as const).map(([value, label, list]) => {
-                const content = <>
-                  <Text style={[s.statValue, { color: theme.text }]}>{value.toLocaleString('es-MX')}</Text>
-                  <Text style={[s.statLabel, { color: theme.textSecondary }]}>{label}</Text>
-                </>;
-                // Como Instagram: tocar seguidores o siguiendo abre la lista,
-                // salvo en un perfil privado que todavía no sigues.
-                return list && !locked && value > 0 ? (
-                  <TouchableOpacity activeOpacity={0.7} key={label} style={s.stat} accessibilityRole="button" accessibilityLabel={`${value} ${label}. Ver lista`}
-                    onPress={() => router.push({ pathname: '/foodie/seguidores', params: { id: profile.user_id, tipo: list } })}>
-                    {content}
-                  </TouchableOpacity>
-                ) : (
-                  <View key={label} style={s.stat} accessible accessibilityLabel={`${value} ${label}`}>{content}</View>
-                );
-              })}
+            <View style={s.identity}>
+              <AvatarCircle name={author.name} avatarUrl={profile.avatar_url} size={AVATAR} backgroundColor={theme.fill} textColor={theme.textSecondary} />
+              <View style={s.who}>
+                <Text style={[s.name, { color: theme.text }]} allowFontScaling={true}>{noWidow(author.name)}</Text>
+                {/* Los números del perfil se ven aunque sea privado. */}
+                <View style={s.stats} accessibilityRole="summary">
+                  {([
+                    [counts.reviews, counts.reviews === 1 ? 'reseña' : 'reseñas', null],
+                    [counts.followers, counts.followers === 1 ? 'seguidor' : 'seguidores', 'seguidores'],
+                    [counts.following, 'siguiendo', 'siguiendo'],
+                  ] as const).map(([value, label, list]) => {
+                    const content = <>
+                      <Text style={[s.statValue, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} allowFontScaling={true}>{value.toLocaleString('es-MX')}</Text>
+                      <Text style={[s.statLabel, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} allowFontScaling={true}>{label}</Text>
+                    </>;
+                    // Tocar seguidores o siguiendo abre la lista, salvo en un perfil privado
+                    // que todavía no sigues.
+                    return list && !locked && value > 0 ? (
+                      <TouchableOpacity activeOpacity={0.7} key={label} style={s.stat} accessibilityRole="button" accessibilityLabel={`${value} ${label}. Ver lista`}
+                        onPress={() => router.push({ pathname: '/foodie/seguidores', params: { id: profile.user_id, tipo: list } })}>
+                        {content}
+                      </TouchableOpacity>
+                    ) : (
+                      <View key={label} style={s.stat} accessible accessibilityLabel={`${value} ${label}`}>{content}</View>
+                    );
+                  })}
+                </View>
+              </View>
             </View>
-            {!!profile.bio && <Text style={[s.bio, { color: theme.textSecondary }]}>{noWidow(profile.bio)}</Text>}
+            {!!profile.bio && <Text style={[s.bio, { color: theme.text }]} allowFontScaling={true}>{noWidow(profile.bio)}</Text>}
+            {demo && root && <Text style={[s.demoLabel, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Datos de ejemplo · acceso sin registro')}</Text>}
             {isMine ? (
               <CompactButton style={s.follow} tone="neutral" label="Editar perfil" onPress={() => router.push('/perfil-comunidad')} />
             ) : (
               <CompactButton style={s.follow} tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} disabled={saving} selected={follow !== 'none'} onPress={toggleFollow}
                 accessibilityLabel={follow === 'accepted' ? 'Dejar de seguir perfil' : follow === 'pending' ? 'Retirar solicitud para seguir' : 'Seguir perfil'} />
             )}
-            {demo && root && <Text style={[s.demoLabel, { color: theme.textSecondary }]}>{noWidow('Datos de ejemplo · acceso sin registro')}</Text>}
           </View>
           {locked ? (
             <Group padded style={s.locked}>
               <Ionicons name="lock-closed-outline" size={22} color={theme.textSecondary} />
-              <Text style={[s.listName, { color: theme.text, marginTop: 8 }]}>{noWidow('Este perfil es privado')}</Text>
-              <Text style={[s.desc, { color: theme.textSecondary, textAlign: 'center' }]}>{noWidow(follow === 'pending' ? 'Cuando acepte tu solicitud, verás sus fotos, reseñas y listas.' : 'Síguelo para ver sus fotos, reseñas y listas.')}</Text>
+              <Text style={[s.listName, { color: theme.text, marginTop: 8 }]} allowFontScaling={true}>{noWidow('Este perfil es privado')}</Text>
+              <Text style={[s.desc, { color: theme.textSecondary, textAlign: 'center' }]} allowFontScaling={true}>{noWidow(follow === 'pending' ? 'Cuando acepte tu solicitud, verás sus fotos, reseñas y listas.' : 'Síguelo para ver sus fotos, reseñas y listas.')}</Text>
             </Group>
           ) : <>
-            {/* Una fila para cambiar de sección. */}
-            <Segmented style={s.sections} value={section} onChange={setPicked} options={SECTIONS} />
+            {/* Un ícono por sección, con su rayita, como Instagram. */}
+            <IconTabs style={s.sections} value={section} onChange={setPicked} options={SECTIONS} />
 
-            {/* Lo que comió: tocar una foto abre su reseña, con esa foto. */}
+            {/* Lo que comió: tocar una foto la abre en su reseña, creciendo desde su cuadro. */}
             {section === 'fotos' && (photos.length ? (
-              <View style={s.grid}>
-                {photos.map(({ review, photo, index, key }) => (
-                  <TouchableOpacity
-                    key={key}
-                    activeOpacity={0.7}
-                    accessibilityRole="imagebutton"
-                    accessibilityLabel={`${photo.dish ?? 'Foto'} en ${review.placeName}`}
-                    onPress={() => openPost(review, index)}>
-                    <PhotoImage
-                      source={{ uri: photo.url }}
-                      placeholder={photoPlaceholder(photo.hash)}
-                      placeholderContentFit="cover"
-                      style={[s.gridPhoto, { width: tile, height: tile, backgroundColor: theme.border }]}
-                      contentFit="cover"
-                      cachePolicy="memory-disk"
-                      transition={120}
-                      accessibilityIgnoresInvertColors
-                    />
-                  </TouchableOpacity>
+              <View style={s.grid} onLayout={(event) => { gridY.current = event.nativeEvent.layout.y; }}>
+                {rows.map((row, rowIndex) => (
+                  <View key={rowIndex} style={s.gridRow}>
+                    {[0, 1, 2].map((slot) => {
+                      const item = row[slot];
+                      if (!item) return <View key={slot} style={s.tile} />;
+                      const { review, photo, index, key, zoom: zoomKey } = item;
+                      return (
+                        <View key={key} ref={(view) => { tiles.current[zoomKey] = view; }} collapsable={false} style={[s.tile, hiddenTile === zoomKey && s.away]}>
+                          <TouchableOpacity
+                            activeOpacity={0.7}
+                            style={StyleSheet.absoluteFill}
+                            accessibilityRole="imagebutton"
+                            accessibilityLabel={`${photo.dish ?? 'Foto'} en ${review.placeName}`}
+                            onPress={() => { void openPost(review, index); }}>
+                            <PhotoImage
+                              source={{ uri: photo.url }}
+                              placeholder={photoPlaceholder(photo.hash)}
+                              placeholderContentFit="cover"
+                              style={[StyleSheet.absoluteFill, { backgroundColor: theme.border }]}
+                              contentFit="cover"
+                              cachePolicy="memory-disk"
+                              transition={120}
+                              accessibilityIgnoresInvertColors
+                            />
+                          </TouchableOpacity>
+                        </View>
+                      );
+                    })}
+                  </View>
                 ))}
               </View>
-            ) : <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Todavía no hay fotos.')}</Text>)}
+            ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Todavía no hay fotos.')}</Text>)}
 
-            {/* Lo que contó, completo: tocar una reseña la abre con sus fotos y su lugar. */}
+            {/* Lo que contó: sus reseñas como publicaciones, una debajo de otra. */}
             {section === 'resenas' && (activity.length ? (
-              <Group>
-                {activity.map((review) => (
-                  <Row key={review.reviewId} top accessibilityLabel={`${review.placeName}, ${review.stars} estrellas${review.note ? `. ${review.note}` : ''}`}
-                    onPress={() => openPost(review)}>
-                    <View style={s.reviewHead}>
-                      <Text style={[s.listName, { flex: 1, minWidth: 0, color: theme.text }]}>{noWidow(review.placeName)}</Text>
-                      <View style={s.placeStars}>
-                        <Ionicons name="star" size={14} color={theme.accent} />
-                        <Text style={[s.placeStarsText, { color: theme.textSecondary }]}>{review.stars}</Text>
-                      </View>
-                    </View>
-                    <Text style={[s.desc, { color: theme.textSecondary }]}>
-                      {new Date(review.timestamp).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}
-                    </Text>
-                    {!!review.note && <Text style={[s.reviewNote, { color: theme.text }]}>{review.note}</Text>}
-                  </Row>
+              <View style={s.posts} onLayout={(event) => { postsY.current = event.nativeEvent.layout.y; }}>
+                {activity.map((review, index) => (
+                  <ReviewPost
+                    key={review.reviewId}
+                    style={index > 0 ? s.postGap : undefined}
+                    review={review}
+                    author={author}
+                    width={screenWidth}
+                    loadPhotos={index < loadUntil}
+                    like={likes[review.reviewId] ?? { count: 0, mine: false }}
+                    comments={comments[review.reviewId] ?? 0}
+                    onToggleLike={isMine ? undefined : (like) => toggleLike(review, like)}
+                    onComment={() => { hold(); router.push({ pathname: '/comentarios/[id]', params: { id: review.reviewId, autor: profile.user_id, ...(isMine ? { propio: '1' } : {}) } }); }}
+                    onShare={() => { void shareReview({ author: author.name, stars: review.stars, note: review.note, placeId: review.placeId, placeName: review.placeName }); }}
+                    onOpenPlace={() => router.push({ pathname: '/patio/[id]', params: { id: review.placeId } })}
+                    onOpenDish={(dish) => router.push({ pathname: '/patio/[id]', params: { id: review.placeId, platillo: dish } })}
+                  />
                 ))}
-              </Group>
-            ) : <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Todavía no hay reseñas.')}</Text>)}
+              </View>
+            ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Todavía no hay reseñas.')}</Text>)}
 
             {/* Lo que recomienda: sus listas (2 dic 2026, Parco: «ahí deberían estar las
                 listas de Caro»). Cada una abre sus lugares con lo que escribió de cada uno. */}
             {section === 'listas' && (lists.length ? (
-              <Group>
-                {lists.map((list) => (
-                  <Row key={list.id} top lead={<IconTile icon="list-outline" />} title={list.title} strong
-                    sub={list.description || undefined}
-                    detail={list.count ? `${list.count.toLocaleString('es-MX')} ${list.count === 1 ? 'lugar' : 'lugares'}` : undefined}
-                    chevron accessibilityLabel={`Abrir ${list.title}${list.count ? `, ${list.count} lugares` : ''}`}
-                    onPress={() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.id } })} />
-                ))}
-              </Group>
-            ) : <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Todavía no hay listas públicas.')}</Text>)}
+              <View style={s.lists}>
+                <Group>
+                  {lists.map((list) => (
+                    <Row key={list.id} top lead={<IconTile icon="list-outline" />} title={list.title} strong
+                      sub={list.description || undefined}
+                      detail={list.count ? `${list.count.toLocaleString('es-MX')} ${list.count === 1 ? 'lugar' : 'lugares'}` : undefined}
+                      chevron accessibilityLabel={`Abrir ${list.title}${list.count ? `, ${list.count} lugares` : ''}`}
+                      onPress={() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.id } })} />
+                  ))}
+                </Group>
+              </View>
+            ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Todavía no hay listas públicas.')}</Text>)}
           </>}
         </ScrollView>
       )}
@@ -360,36 +446,43 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   );
 }
 
-// Tres fotos por renglón, con el mismo espacio que la tira de una reseña.
-const GRID_GAP = 8;
+// La foto del perfil (Parco, 3 dic 2026: a la escala de Instagram, sin que se vea tosca).
+const AVATAR = 80;
+// Cuadrícula de orilla a orilla: 2 entre cuadros, verticales de 3:4.
+const GRID_GAP = 2;
+const TILE_RATIO = 4 / 3;
 
 const s = StyleSheet.create({
-  root: { flex: 1, paddingHorizontal: Layout.screen },
-  nav: { height: Layout.nav, marginHorizontal: -2, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  root: { flex: 1 },
+  nav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center' },
+  navTitle: { ...Type.headline, flex: 1, textAlign: 'center' },
+  navRight: { flexDirection: 'row', justifyContent: 'flex-end' },
   navActions: { flexDirection: 'row', alignItems: 'center' },
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: 4 },
   feedback: { alignItems: 'center', marginTop: 48 },
-  head: { alignItems: 'center', paddingVertical: 24 },
-  avatar: { width: 72, height: 72, borderRadius: 36 },
-  name: { ...Type.title, marginTop: 12, textAlign: 'center' },
-  handle: { fontSize: 13, lineHeight: 18, marginTop: 2 },
-  bio: { fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 8, maxWidth: 300 },
-  follow: { marginTop: 16 },
-  sections: { marginBottom: 12 },
-  empty: { fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 24 },
-  placeStars: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  placeStarsText: { fontSize: 13, lineHeight: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP },
-  gridPhoto: { borderRadius: Radius.row, borderCurve: 'continuous' },
-  reviewHead: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  reviewNote: { marginTop: 6, fontSize: 15, lineHeight: 20 },
+  head: { paddingHorizontal: Layout.screen, paddingTop: 8 },
+  identity: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  who: { flex: 1, minWidth: 0 },
+  name: { ...Type.headline },
+  bio: { ...Type.body, marginTop: 12 },
+  bioBeside: { marginTop: 4 },
+  follow: { marginTop: 12 },
+  sections: { marginTop: 16 },
+  empty: { fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 24, paddingHorizontal: Layout.screen },
+  grid: { marginTop: 2, gap: GRID_GAP },
+  gridRow: { flexDirection: 'row', gap: GRID_GAP },
+  tile: { flex: 1, aspectRatio: 1 / TILE_RATIO },
+  away: { opacity: 0 },
+  posts: { paddingTop: 8 },
+  postGap: { marginTop: 16 },
+  lists: { paddingHorizontal: Layout.screen, paddingTop: 12 },
   listName: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
   desc: { ...Type.caption, marginTop: 2 },
-  stats: { flexDirection: 'row', justifyContent: 'center', gap: 24, marginTop: 16 },
-  stat: { alignItems: 'center', minWidth: 56 },
+  stats: { flexDirection: 'row', marginTop: 8 },
+  stat: { flex: 1, minWidth: 0 },
   statValue: { fontSize: 17, fontWeight: '700', fontVariant: ['tabular-nums'], lineHeight: 22 },
-  statLabel: { fontSize: 12, lineHeight: 16, marginTop: 2 },
-  locked: { alignItems: 'center', marginTop: 24, paddingVertical: 24 },
-  demoLabel: { ...Type.caption, textAlign: 'center', marginTop: 12 },
+  statLabel: { fontSize: 15, lineHeight: 20 },
+  locked: { alignItems: 'center', marginTop: 24, marginHorizontal: Layout.screen, paddingVertical: 24 },
+  demoLabel: { ...Type.caption, marginTop: 8 },
 });

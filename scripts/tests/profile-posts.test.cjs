@@ -19,18 +19,28 @@ function load(relative) {
   return module.exports;
 }
 
-test('the profile never jumps to a place: photos and reviews open the posts, on the one tapped', () => {
+test('the profile is laid out like Instagram: photo beside the numbers, icon tabs, an edge-to-edge grid', () => {
   const profile = read('app/foodie/[id].tsx');
-  assert.doesNotMatch(profile, /pathname: '\/patio\/\[id\]'/);
-  assert.doesNotMatch(profile, /platillo:/);
-  assert.match(profile, /onPress=\{\(\) => openPost\(review, index\)\}/);
-  assert.match(profile, /onPress=\{\(\) => openPost\(review\)\}/);
+  // Su foto a la izquierda (80, sin verse tosca) y, a su lado, su nombre y sus números.
+  assert.match(profile, /const AVATAR = 80;/);
+  assert.match(profile, /<AvatarCircle name=\{author\.name\} avatarUrl=\{profile\.avatar_url\} size=\{AVATAR\}/);
+  assert.match(profile, /identity: \{ flexDirection: 'row', alignItems: 'center', gap: 16 \}/);
+  // Un ícono por sección con su rayita, y la cuadrícula de orilla a orilla con cuadros de 3:4.
+  assert.match(profile, /<IconTabs style=\{s\.sections\} value=\{section\} onChange=\{setPicked\} options=\{SECTIONS\} \/>/);
+  assert.doesNotMatch(profile, /Segmented|Radius\.row/);
+  assert.match(profile, /const GRID_GAP = 2;/);
+  assert.match(profile, /const TILE_RATIO = 4 \/ 3;/);
+  // Tocar una foto se queda en el perfil: crece desde su cuadro hasta sus reseñas.
+  assert.match(profile, /onPress=\{\(\) => \{ void openPost\(review, index\); \}\}/);
+  assert.match(profile, /await beginZoom\(zoomName, `\$\{review\.reviewId\}:\$\{photo\}`\);/);
   assert.match(profile, /pathname: '\/foodie\/publicaciones'/);
   assert.match(profile, /desde: review\.reviewId, foto: String\(photo\)/);
-  assert.match(read('app/_layout.tsx'), /name="foodie\/publicaciones"/);
+  // Sus reseñas, en su pestaña, son las mismas publicaciones.
+  assert.match(profile, /<ReviewPost\s/);
+  assert.match(read('components/choice.tsx'), /export function IconTabs/);
 });
 
-test('the place is the second action and opens its ficha plain, without a big photo', () => {
+test('a review is a post like Instagram: who and the place on top, the photo edge to edge, no box', () => {
   const screen = read('app/foodie/publicaciones.tsx');
   assert.match(screen, /onOpenPlace=\{\(\) => router\.push\(\{ pathname: '\/patio\/\[id\]', params: \{ id: review\.placeId \} \}\)\}/);
   // Comentar también se queda en el perfil: abre los comentarios de esa reseña.
@@ -41,8 +51,14 @@ test('the place is the second action and opens its ficha plain, without a big ph
   // Lo propio no se da «me gusta».
   assert.match(screen, /onToggleLike=\{own \? undefined :/);
   const post = read('components/review-post.tsx');
-  assert.match(post, /<Row title=\{review\.placeName\} strong sub=\{date\} chevron onPress=\{onOpenPlace\}/);
+  assert.match(post, /style=\{s\.head\} onPress=\{onOpenPlace\}/);
+  assert.match(post, /<AvatarCircle name=\{author\.name\}/);
+  assert.doesNotMatch(post, /<Group|<Row/);
+  assert.match(post, /export const POST_PHOTO_RATIO = 5 \/ 4;/);
   assert.match(post, /<PostActions/);
+  // Dos renglones y «más»; «Ver los 2 comentarios»; la fecha.
+  assert.match(post, /<Text style=\{s\.captionMore\}>más<\/Text>/);
+  assert.match(post, /`Ver los \$\{comments\.toLocaleString\('es-MX'\)\} comentarios`/);
   // Dos toques dan «me gusta» y nunca lo quitan.
   assert.match(post, /if \(!like\.mine\) onToggleLike\(true\);/);
   assert.match(post, /<LikeBurst burst=\{burst\} \/>/);
@@ -50,15 +66,36 @@ test('the place is the second action and opens its ficha plain, without a big ph
   assert.match(post, /pointerEvents="box-none"/);
 });
 
+test('the zoom: the photo grows from its tile and goes back to the tile you are on', () => {
+  // La ruta se dibuja encima del perfil, que sigue abajo.
+  assert.match(read('app/_layout.tsx'), /name="foodie\/publicaciones" options=\{\{ headerShown: false, presentation: 'transparentModal', animation: 'none'/);
+  const screen = read('app/foodie/publicaciones.tsx');
+  assert.match(screen, /const start = useRef\(takeZoom\(zoomName\)\)\.current;/);
+  assert.match(screen, /await zoom\.open\(next\);/);
+  // Al cerrar: la reseña y la foto que se ven ahora, su cuadro a la vista, y de vuelta.
+  assert.match(screen, /await source\.reveal\?\.\(key\);/);
+  assert.match(screen, /await zoom\.close\(next\);/);
+  assert.match(screen, /BackHandler\.addEventListener\('hardwareBackPress'/);
+  assert.match(screen, /<NavBar title="Reseñas" onBack=\{\(\) => \{ void dismiss\(\); \}\} \/>/);
+  assert.match(screen, /<ZoomFlight flight=\{zoom\.flight\} progress=\{zoom\.progress\} \/>/);
+  const flight = read('components/zoom-flight.tsx');
+  // El resorte de la app; con Reducir movimiento, solo se desvanece (como pide Apple).
+  assert.match(flight, /Animated\.spring\(progress, \{ toValue, \.\.\.SHEET_SPRING \}\)/);
+  assert.match(flight, /AccessibilityInfo\.isReduceMotionEnabled\(\)/);
+  assert.match(flight, /Animated\.divide\(scaleY, scaleX\)/);
+  const registry = read('lib/zoom-transition.ts');
+  assert.match(registry, /export function useZoomSource/);
+  assert.match(read('app/foodie/[id].tsx'), /useZoomSource\(zoomName, zoom\);/);
+});
+
 test('a demo review counts the same likes and comments in the ficha and in the profile', () => {
   const ficha = read('app/patio/[id].tsx');
-  const screen = read('app/foodie/publicaciones.tsx');
-  for (const source of [ficha, screen]) {
-    assert.match(source, /demoReviewLikes\(/);
-    assert.match(source, /shareReview\(\{/);
-  }
+  const posts = read('lib/use-review-posts.ts');
+  assert.match(ficha, /demoReviewLikes\(/);
+  assert.match(posts, /demoReviewLikes\(/);
+  for (const source of [ficha, read('app/foodie/publicaciones.tsx'), read('app/foodie/[id].tsx')]) assert.match(source, /shareReview\(\{/);
   assert.match(ficha, /demoReviewThread\(/);
-  assert.match(screen, /demoReviewThreadCount\(/);
+  assert.match(posts, /demoReviewThreadCount\(/);
   assert.match(read('lib/review-thread.ts'), /demoReviewThread\(\{ userId: review\.authorId, stars: review\.stars \}/);
   assert.doesNotMatch(ficha, /SYNTHETIC_THREAD_NAMES|Share\.share/);
   const { demoReviewLikes, demoReviewThread } = load('lib/demo-review-social.ts');
@@ -74,7 +111,7 @@ test('a demo review counts the same likes and comments in the ficha and in the p
 test('the business reply counts as a comment, as in the ficha', () => {
   const ratings = read('lib/ratings.ts');
   assert.match(ratings, /id,negocio_id,stars,note,created_at,business_reply,business_replied_at,review_photos/);
-  assert.match(read('app/foodie/publicaciones.tsx'), /\(commentCounts\[review\.reviewId\] \?\? 0\) \+ \(review\.businessReply \? 1 : 0\)/);
+  assert.match(read('lib/use-review-posts.ts'), /\(commentCounts\[review\.reviewId\] \?\? 0\) \+ \(review\.businessReply \? 1 : 0\)/);
   assert.match(read('lib/review-comments.ts'), /export async function getReviewCommentCounts/);
 });
 

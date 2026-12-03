@@ -16,7 +16,7 @@ const pieces = {
   '@/components/nav-bar': { NavBar: 'NavBar' },
   '@/components/empty-state': { EmptyState: 'EmptyState' },
   '@/components/load-error': { LoadError: 'LoadError', RetryLine: 'RetryLine' },
-  '@/components/choice': { Chip: 'Chip', DayDots: 'DayDots', Segmented: 'Segmented' },
+  '@/components/choice': { Chip: 'Chip', DayDots: 'DayDots', Segmented: 'Segmented', IconTabs: 'IconTabs' },
   '@/components/compact-button': { CompactButton: 'CompactButton' },
   '@/components/sheet-grabber': { SheetGrabber: 'SheetGrabber' },
   '@/components/avatar-circle': { AvatarCircle: 'AvatarCircle' },

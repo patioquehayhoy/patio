@@ -30,6 +30,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
       return slots[slot];
     },
     useCallback: (fn) => fn,
+    useMemo: (fn) => fn(),
   };
   const jsx = (type, props) => ({ type, props: props ?? {} });
   const theme = { bg: 'white', text: 'black', textSecondary: 'gray', textMute: 'gray', accent: 'orange', surface: 'white', border: 'gray' };
@@ -62,6 +63,11 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/lib/photo-hash': { photoPlaceholder: () => undefined },
     // Tocar una foto o una reseña abre sus publicaciones (3 dic 2026).
     '@/lib/profile-posts': { holdProfilePosts() {} },
+    // Como Instagram (3 dic 2026): sus reseñas como publicaciones y la transición zoom.
+    '@/components/review-post': { ReviewPost: 'ReviewPost' },
+    '@/lib/share-review': { shareReview() {} },
+    '@/lib/use-review-posts': { useReviewPosts: () => ({ likes: {}, comments: {}, toggleLike() {} }) },
+    '@/lib/zoom-transition': { beginZoom: async () => {}, measureView: async () => null, nextFrame: async () => {}, useZoomSource() {} },
     '@/lib/ratings': { getReviewsByAuthor: async () => { if (failRead) throw new Error('Network failed'); return []; } },
     '@/lib/controllers/usePatioDetailController': { demoReviewsByAuthor: () => [], demoPeople: () => [] },
     '@/lib/demo-community': { DEMO_ME: { id: 'demo-dev1-me', name: 'Valeria M.' }, isDemoProfileId: () => false, isDemoFollowing: () => false, setDemoFollow() {}, demoFollowList: () => [], demoListsOf: () => [], demoList: () => null },

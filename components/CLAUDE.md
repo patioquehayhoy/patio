@@ -1,25 +1,33 @@
-## Las reseñas de un perfil como publicaciones (Parco, 2026-12-03)
+## El perfil y sus reseñas, como Instagram (Parco, 2026-12-03)
 
-«Cuando se abre el perfil de la persona no debe irse a la ficha directo, sino mantenerse
-en el perfil; ya como segunda acción, sí.» Tocar una foto o una reseña en un perfil abre
-`app/foodie/publicaciones.tsx` («Reseñas»): sus reseñas una debajo de otra, abierta en la
-que se tocó (y en esa foto). Cada una es `components/review-post.tsx`, hecha como el aviso:
-- Arriba, el lugar y la fecha en una fila con flecha: es la segunda acción y abre su
-  ficha arriba (la ficha nunca abre con una foto grande; Parco: solo el aviso va grande
-  arriba).
-- Las fotos de orilla a orilla, cuadradas, deslizando entre ellas; fundidos abajo, de qué
-  platillo es y «2/3». Dos toques: me gusta (`components/like-burst.tsx`, el mismo
-  corazón que el aviso y las fotos de los platillos). El platillo, con su flecha, se toca:
-  abre la ficha ya en ese platillo (`platillo`, sin foto grande; si hoy no está, arriba).
-- Me gusta · Comentar · Compartir (`PostActions`), las estrellas y lo que escribió.
-  Lo propio no se da «me gusta».
-- **Comentar también se queda en el perfil** (Parco: «sin mover tanto la ficha; en el
-  perfil, sí»): abre el panel de comentarios (`app/comentarios/[id].tsx`). La respuesta del
-  negocio va primero y cuenta como comentario; el negocio no borra lo de sus clientes
-  (`lib/review-thread.ts`). En la ficha, los comentarios de las reseñas siguen abriéndose
-  ahí mismo.
-- Los números de ejemplo salen de `lib/demo-review-social.ts`, los mismos de la ficha;
-  compartir, de `lib/share-review.ts`. Lo cuida `scripts/tests/profile-posts.test.cjs`.
+«Lo único que te pido es que nos inspiremos de Instagram: el perfil, la colocación de la foto
+y la jerarquía de la info.» Perfil (`app/foodie/[id].tsx`), el mismo para el tuyo y el de los
+demás:
+- Arriba, su usuario (si tiene). Su foto de 80 a la izquierda («que no quede tosca») y, a su
+  lado, su nombre (17) y sus números (17 y 15). Debajo, su descripción y un solo botón a lo
+  ancho (Seguir / Siguiendo / Editar perfil).
+- Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Fotos, Reseñas, Listas.
+- Fotos: cuadrícula de 3 de orilla a orilla, 2 entre cuadros, verticales de 3:4, sin esquinas.
+- Reseñas: las mismas publicaciones que se abren desde una foto. Listas: como antes.
+
+Cada reseña es un post (`components/review-post.tsx`), sin caja: arriba quién y, debajo, el
+lugar (tocarlo abre la ficha arriba, la ficha nunca abre con foto grande); las fotos de orilla
+a orilla en 4:5 con el platillo y su flecha (abre la ficha en ese platillo) y «2/3»; me
+gusta · comentar · compartir; las estrellas; lo que escribió en dos renglones y «más»; «Ver
+los 2 comentarios» (abre el panel de comentarios) y la fecha. Dos toques: me gusta
+(`components/like-burst.tsx`). Lo propio no se da «me gusta». Los números salen de
+`lib/use-review-posts.ts` (los de ejemplo, de `lib/demo-review-social.ts`, los mismos de la
+ficha; la respuesta del negocio cuenta como comentario).
+
+**Transición zoom** (Apple; Fotos e Instagram): tocar un cuadro abre
+`app/foodie/publicaciones.tsx` encima del perfil (ruta transparente) y la foto crece desde su
+cuadro; al cerrar (flecha, atrás de Android o desde la orilla izquierda en iOS) regresa al
+cuadro de la reseña y la foto donde te quedaste, y la cuadrícula se desplaza si hace falta.
+El registro vive en `lib/zoom-transition.ts` (cada pantalla con cuadros es una fuente) y el
+vuelo en `components/zoom-flight.tsx`: el resorte de la app (Apple no publica los tiempos del
+zoom) y, con Reducir movimiento, un desvanecido de 200 ms. Va donde una foto o una tarjeta se
+abre en grande (siguen Guardados y Explorar hacia la ficha); las filas de texto, pestañas y
+Ajustes entran como en iOS. Lo cuida `scripts/tests/profile-posts.test.cjs`.
 
 ## El aviso especial como un post (Parco, 2026-12-03)
 
@@ -703,9 +711,9 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   la reseña» / «Volver al platillo» en el lugar de «Volver arriba»; se va al
   tocarla o si regresas desplazándote.
 - Perfil de una persona (`app/foodie/[id].tsx`, 2026-11-15): además de sus
-  lugares y listas, «SUS FOTOS» (cuadrícula de 3) y «SUS RESEÑAS» completas
-  (`getReviewsByAuthor`). Tocar una foto o una reseña se queda en el perfil
-  (ver «Las reseñas de un perfil como publicaciones», arriba). Si el perfil es privado y no lo
+  lugares y listas, sus fotos (cuadrícula de 3) y sus reseñas completas
+  (`getReviewsByAuthor`). Tocar una foto se queda en el perfil (ver «El perfil
+  y sus reseñas, como Instagram», arriba). Si el perfil es privado y no lo
   sigues, no se ven. En desarrollo, la gente de prueba muestra lo suyo
   (`demoReviewsByAuthor`).
 - Lo que un negocio NO puede hacer: borrar ni ocultar reseñas, fotos o

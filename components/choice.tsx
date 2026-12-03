@@ -103,6 +103,40 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
   );
 }
 
+/**
+ * Las pestañas de un perfil, como Instagram (Parco, 3 dic 2026): un ícono por sección y una
+ * rayita bajo la elegida, a todo lo ancho. El ícono elegido se llena y va en tinta; los otros,
+ * en gris.
+ */
+export function IconTabs<K extends string>({ options, value, onChange, style }: {
+  options: readonly { key: K; label: string; icon: keyof typeof Ionicons.glyphMap; iconOn: keyof typeof Ionicons.glyphMap }[];
+  value: K;
+  onChange: (key: K) => void;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const { theme } = useTheme();
+  return (
+    <View style={[s.iconTabs, style]} accessibilityRole="tablist">
+      {options.map((option) => {
+        const on = option.key === value;
+        return (
+          <TouchableOpacity
+            key={option.key}
+            style={s.iconTab}
+            activeOpacity={Press.control}
+            onPress={() => onChange(option.key)}
+            accessibilityRole="tab"
+            accessibilityState={{ selected: on }}
+            accessibilityLabel={option.label}>
+            <Ionicons name={on ? option.iconOn : option.icon} size={IconSize.tile} color={on ? theme.text : theme.textSecondary} />
+            {on && <View style={[s.iconTabMark, { backgroundColor: theme.text }]} />}
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+}
+
 // Del riel a lo elegido: 2 por los cuatro lados, como en iOS.
 const RAIL = 2;
 
@@ -117,4 +151,8 @@ const s = StyleSheet.create({
   segmentOn: { shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.1, shadowRadius: 2 },
   segmentFill: { flex: 1 },
   segmentText: { ...Type.note, fontWeight: '700', textAlign: 'center' },
+  iconTabs: { flexDirection: 'row' },
+  iconTab: { flex: 1, minHeight: Layout.touchTarget, alignItems: 'center', justifyContent: 'center' },
+  // La rayita de la pestaña elegida: 2 de alto, con 32 de aire a cada lado.
+  iconTabMark: { position: 'absolute', left: 32, right: 32, bottom: 0, height: 2, borderRadius: 1 },
 });

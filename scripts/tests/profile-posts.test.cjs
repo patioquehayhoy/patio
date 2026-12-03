@@ -75,3 +75,11 @@ test('commenting from the profile lands on that review in the ficha, also with d
   const ficha = read('app/patio/[id].tsx');
   assert.match(ficha, /fetchedReviews\.find\(\(review\) => !review\.reviewId && focusReview\.startsWith\(`\$\{review\.userId\}-`\)\)/);
 });
+
+test('searching a dish lands on it in the ficha without opening its photos big', () => {
+  const ficha = read('app/patio/[id].tsx');
+  const effect = ficha.slice(ficha.indexOf('const focusedDish = useRef'), ficha.indexOf('const focusedReview = useRef'));
+  assert.match(effect, /scrollRef\.current\?\.scrollTo\(/);
+  assert.doesNotMatch(effect, /openDishPhotos/);
+  assert.match(read('app/explorar.tsx'), /params: \{ id: match\.patio\.id, platillo: match\.item\.name \}/);
+});

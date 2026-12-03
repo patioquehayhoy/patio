@@ -309,8 +309,8 @@ function makeStyles(t: Theme) {
 }
 
 export default function PatioDetailScreen() {
-  // `platillo`: llega desde buscar un platillo en Explorar; la ficha abre las fotos de ese
-  // platillo y lleva ahí. (El perfil de una persona ya no lo usa: se queda en el perfil.)
+  // `platillo`: llega desde buscar un platillo en Explorar; la ficha baja hasta ese platillo,
+  // sin abrir sus fotos. (El perfil de una persona ya no lo usa: se queda en el perfil.)
   // `resena`: llega desde Actividad o desde «Comentar» en las reseñas de un perfil: la ficha
   // baja a esa reseña y abre sus comentarios. «mia» = tu reseña de este lugar.
   const { id, platillo, resena } = useLocalSearchParams<{ id?: string; platillo?: string; resena?: string }>();
@@ -601,14 +601,15 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
       scrollRef.current?.scrollTo({ y: Math.max(0, cardY + menuY + groupTop + dishTop - barHeight - 8), animated: true });
     }, 260);
   };
-  // Llegaste buscando un platillo (Explorar): se abre ese platillo y se va ahí.
+  // Llegaste buscando un platillo (Explorar): la ficha baja hasta él (Jev, 86 %: sin verlo,
+  // dudan que lo haya hoy), sin abrir sus fotos. Arriba de la ficha, en grande, solo va el
+  // aviso del lugar (Parco, 3 dic 2026).
   const focusedDish = useRef<string | null>(null);
   useEffect(() => {
     if (!focusDish || !menuGroups.length || focusedDish.current === focusDish) return;
     const target = dishTarget(focusDish);
     if (!target) return;
     focusedDish.current = focusDish;
-    openDishPhotos(target.key);
     let tries = 0;
     const goThere = () => {
       const { cardY, menuY } = menuFrame.current;

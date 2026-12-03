@@ -1118,7 +1118,7 @@ export default function ExplorarScreen() {
                       onPress={() => {
                         Keyboard.dismiss();
                         void recordRecentPatio(match.patio, 'searched').catch(() => {});
-                        // Al platillo: la ficha baja hasta él y lo abre (Jev, 86 %).
+                        // Al platillo: la ficha baja hasta él (Jev, 86 %), sin abrir sus fotos.
                         router.push(match.section === 'LUGAR'
                           ? `/patio/${match.patio.id}`
                           : { pathname: '/patio/[id]', params: { id: match.patio.id, platillo: match.item.name } });

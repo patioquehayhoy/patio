@@ -187,8 +187,11 @@ test('every event name the app sends is accepted by the server', () => {
   const app = fs.readFileSync(path.join(root, 'lib/analytics.ts'), 'utf8');
   const union = app.slice(app.indexOf('export type EventName'), app.indexOf(';', app.indexOf('export type EventName')));
   const names = [...union.matchAll(/'([a-z_]+)'/g)].map((match) => match[1]);
-  assert.ok(names.length >= 17);
-  for (const name of names) assert.match(sql, new RegExp(`\\('${name}', '`), `${name} missing from app_event_names`);
+  assert.ok(names.length >= 19);
+  // Los nombres que llegaron después viven en su propia migración.
+  const all = fs.readdirSync(path.join(root, 'supabase/migrations')).filter((file) => file >= '20261202110000')
+    .map((file) => fs.readFileSync(path.join(root, 'supabase/migrations', file), 'utf8')).join('\n');
+  for (const name of names) assert.match(all, new RegExp(`\\('${name}', '`), `${name} missing from app_event_names`);
 });
 
 test('events recorded while a batch is on its way are sent once, right after it', async () => {

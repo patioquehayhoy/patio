@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
 import { Contour, Group, GroupLabel, Row, IconTile } from '@/components/group';
+import { NoticeCard } from '@/components/notice-card';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
@@ -43,6 +44,8 @@ import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/sur
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { getPatioHighlights, getProStatus, setFeaturedDish, type PatioHighlights } from '@/lib/business-pro';
+import { setNoticeLike } from '@/lib/notice-likes';
+import { shareNotice } from '@/lib/share-notice';
 import { axisHour, CROWD_OPTIONS, crowdLabel, getCrowdNow, getPlaceBusyness, liveLabel, NEARBY_RADIUS_M, peakLabel, reportCrowd, type Busyness, type CrowdLevel, type CrowdNow } from '@/lib/busyness';
 import { estaAbiertoAhora, formatHHMM12 } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
@@ -216,12 +219,8 @@ function makeStyles(t: Theme) {
     // En color no hace falta contorno.
     // El aviso queda en la esquina de la hoja: a 16 de arriba y del lado, y su esquina
     // es la de la hoja menos esos 16 (concéntrica, WWDC25 356; Parco, 1 dic 2026).
-    notice: { marginTop: Layout.screen - 24, marginBottom: 24, borderRadius: Radius.sheet - Layout.screen, borderCurve: 'continuous', backgroundColor: t.accentSoft },
-    noticeWithImage: { overflow: 'hidden' },
-    noticeImage: { width: '100%', aspectRatio: 1 },
-    noticeRowPlain: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-    noticeRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: Layout.inset },
-    noticeText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
+    // La tarjeta del aviso (components/notice-card) se traslapa con la hoja como lo demás.
+    notice: { marginTop: Layout.screen - 24, marginBottom: 24 },
     featuredLabel: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
     featuredLabelText: { ...Type.label, color: t.accent },
     payments: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -1011,6 +1010,22 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     }
   };
 
+  // «Me gusta» del aviso especial: al instante; el teléfono lo recuerda y, con cuenta, el servidor.
+  const handleNoticeLike = (like: boolean) => {
+    const id = highlights.notice?.id;
+    if (!patio?.id || !id) return;
+    setHighlights((current) => current.notice?.id === id && !!current.notice.liked !== like
+      ? { ...current, notice: { ...current.notice, liked: like, likes: Math.max(0, (current.notice.likes ?? 0) + (like ? 1 : -1)) } }
+      : current);
+    if (like) track('notice_liked', { negocio_id: patio.id });
+    void setNoticeLike(id, like);
+  };
+  const handleNoticeShare = () => {
+    const notice = highlights.notice;
+    if (!patio?.id || !notice) return;
+    void shareNotice({ placeId: patio.id, placeName: patio.name, body: notice.body, image: notice.image, noticeId: notice.id });
+  };
+
   const handleToggleDishLike = async (item: { name: string; aliases?: string[] }) => {
     if (!patio?.id) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
@@ -1546,17 +1561,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
         {/* Card traslapada */}
         <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; }}>
           {!!highlights.notice && (
-            <Group padded={!highlights.notice.image} outline={null} style={[s.notice, !!highlights.notice.image && s.noticeWithImage]} accessible accessibilityLabel={`Aviso de ${patio.name}: ${highlights.notice.body}`}>
-              {/* La imagen de la marca (aviso especial): cuadrada, de orilla a orilla; la
-                  esquina de la tarjeta la recorta (concéntrica con la hoja). */}
-              {!!highlights.notice.image && (
-                <Image source={{ uri: highlights.notice.image }} style={s.noticeImage} contentFit="cover" transition={200} accessibilityIgnoresInvertColors />
-              )}
-              <View style={highlights.notice.image ? s.noticeRow : s.noticeRowPlain}>
-                <Ionicons name={highlights.notice.kind === 'operation' ? 'time-outline' : highlights.notice.kind === 'fresh' ? 'flame-outline' : 'megaphone-outline'} size={20} color={theme.accent} />
-                <Text style={s.noticeText} allowFontScaling={true}>{noWidow(highlights.notice.body)}</Text>
-              </View>
-            </Group>
+            <NoticeCard
+              notice={highlights.notice}
+              placeName={patio.name}
+              mode={own ? 'own' : 'public'}
+              onToggleLike={handleNoticeLike}
+              onShare={handleNoticeShare}
+              style={s.notice}
+            />
           )}
           {soldOut && (
             <Group padded outline={null} style={s.mananaCard}>

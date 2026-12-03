@@ -1,3 +1,15 @@
+## El aviso especial como un post (Parco, 2026-12-03)
+
+`components/notice-card.tsx`, la misma tarjeta en la ficha, Mi Patio y la vista previa de
+«Aviso especial»: la imagen de la marca de orilla a orilla (1080 × 1080), debajo el corazón
+con su cuenta y compartir (a la izquierda, como Instagram) y el texto. Dos toques en la
+imagen dan «me gusta» (nunca lo quitan) con el corazón que salta. Solo en avisos especiales
+(promo). El negocio ve cuántos, sin corazón que se toque; la vista previa no dibuja controles.
+«Me gusta» sin cuenta se queda en el teléfono, como los platillos (`lib/notice-likes.ts`);
+el servidor solo cuenta (nadie ve quién). Compartir manda la imagen con el texto y el enlace
+(`lib/share-notice.ts`; en Android, la imagen sola). Sin comentarios ni «volver a publicar»
+(sin feed, 2 nov); las historias quedan para después del lanzamiento.
+
 ## Modo negocio: Hoy · Menús · Mi Patio y «+» aparte (Parco, 2026-12-01)
 
 Decisión y datos: `docs/NAVEGACION_NEGOCIO_2026-12-01.md` (Jev, 24 negocios; Airbnb

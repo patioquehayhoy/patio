@@ -132,8 +132,8 @@ test('icons come in six sizes', () => {
     const jsx = jsxOf(context);
     if (!jsx || POSTER.test(context.rel) || !/^(Ionicons|MaterialCommunityIcons|PatioGiros|PlaceIcon|BusinessCategoryIcon|PaymentIcon)$/.test(jsx.tag)) return;
     const size = /^\{([\d.]+)\}$/.exec(jsx.attrs.size ?? '');
-    // El corazón grande que salta al dar me gusta a una foto.
-    if (size && !SIZES.has(Number(size[1])) && !(context.rel === 'components/dish-gallery.tsx' && size[1] === '72')) wrong.push(`${context.at(context.node)} ${size[1]}`);
+    // El corazón grande que salta al dar me gusta a una foto o a la imagen de un aviso.
+    if (size && !SIZES.has(Number(size[1])) && !(['components/dish-gallery.tsx', 'components/notice-card.tsx'].includes(context.rel) && size[1] === '72')) wrong.push(`${context.at(context.node)} ${size[1]}`);
   });
   assert.deepEqual(wrong, []);
 });
@@ -330,7 +330,9 @@ test('what you touch takes a quarter of its height; what contains, one inside th
   assert.equal(radius.row, radius.card - layout.lit);
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
   assert.match(read('app/explorar.tsx'), /aiProButton: \{[^}]*borderRadius: Radius\.control - INSET/);
-  assert.match(read('app/patio/[id].tsx'), /notice: \{[^}]*marginTop: Layout\.screen - 24[^}]*borderRadius: Radius\.sheet - Layout\.screen/);
+  // El aviso, concéntrico con la hoja de la ficha (components/notice-card, se traslapa desde la ficha).
+  assert.match(read('app/patio/[id].tsx'), /notice: \{[^}]*marginTop: Layout\.screen - 24/);
+  assert.match(read('components/notice-card.tsx'), /notice: \{[^}]*borderRadius: Radius\.sheet - Layout\.screen/);
   assert.match(read('components/choice.tsx'), /segment: \{[^}]*borderRadius: Radius\.option - RAIL/);
   assert.match(read('components/bottom-tab-bar.tsx'), /borderRadius: \(BOTTOM_TAB_HEIGHT - 8\) \/ 2/);
 });

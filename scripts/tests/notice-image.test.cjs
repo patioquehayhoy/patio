@@ -49,14 +49,15 @@ test('the app crops to a square of at most 1080 and never overwrites an image', 
   assert.match(upload, /`\$\{auth\.user\.id\}\/\$\{randomId\(\)\}\.jpg`/);
 });
 
-test('the ficha and the preview draw the same card: image edge to edge, clipped by the card corner', () => {
+test('the ficha, Mi Patio and the preview draw the same card: image edge to edge, clipped by the card corner', () => {
+  const card = read('components/notice-card.tsx');
+  assert.match(card, /noticeImage: \{ width: '100%', aspectRatio: 1 \}/);
+  assert.match(card, /noticeWithImage: \{ overflow: 'hidden' \}/);
+  assert.match(card, /noticeRow: \{ flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: Layout\.inset \}/);
+  assert.match(card, /borderRadius: Radius\.sheet - Layout\.screen/);
   const ficha = read('app/patio/[id].tsx');
   const editor = read('app/aviso-especial.tsx');
-  for (const source of [ficha, editor]) {
-    assert.match(source, /noticeImage: \{ width: '100%', aspectRatio: 1 \}/);
-    assert.match(source, /noticeWithImage: \{ overflow: 'hidden' \}/);
-    assert.match(source, /noticeRow: \{ flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: Layout\.inset \}/);
-  }
-  assert.match(ficha, /borderRadius: Radius\.sheet - Layout\.screen/);
-  assert.match(editor, /borderRadius: Radius\.sheet - Layout\.screen/);
+  assert.match(ficha, /<NoticeCard[\s\S]*?mode=\{own \? 'own' : 'public'\}/);
+  assert.match(editor, /<NoticeCard [^>]*mode="preview"/);
+  for (const source of [ficha, editor]) assert.doesNotMatch(source, /noticeImage:/, 'the card is drawn only by components/notice-card');
 });

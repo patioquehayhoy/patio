@@ -1,20 +1,19 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
+import { NoticeCard } from '@/components/notice-card';
 import { getProStatus, sendSpecialNotice, setDemoOwnNotice } from '@/lib/business-pro';
 import { getFonditaId } from '@/lib/menu-store';
 import { uploadNoticeImage } from '@/lib/notice-image';
 import { pickPlacePhoto, PlacePhotoPermissionError } from '@/lib/place-photo';
 import { PLANS } from '@/lib/plans';
-import { Layout, Radius, useTheme } from '@/lib/theme';
+import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { track } from '@/lib/analytics';
 
@@ -125,13 +124,7 @@ export default function AvisoEspecialScreen() {
         </Group>
 
         <GroupLabel>Así se ve en tu ficha</GroupLabel>
-        <Group padded={!image} outline={null} style={[s.notice, { backgroundColor: theme.accentSoft }, !!image && s.noticeWithImage]} accessible accessibilityLabel={`Así se ve en tu ficha: ${preview}`}>
-          {!!image && <Image source={{ uri: image.uri }} style={s.noticeImage} contentFit="cover" accessibilityIgnoresInvertColors />}
-          <View style={image ? s.noticeRow : s.noticeRowPlain}>
-            <Ionicons name="megaphone-outline" size={20} color={theme.accent} />
-            <Text style={[s.noticeText, { color: clean ? theme.text : theme.textMute }]}>{noWidow(preview)}</Text>
-          </View>
-        </Group>
+        <NoticeCard notice={{ body: preview, kind: 'promo', image: image?.uri ?? null }} placeName="tu negocio" mode="preview" muted={!clean} />
 
         {!!error && <Text accessibilityLiveRegion="polite" style={[s.error, { color: theme.accent }]}>{noWidow(error)}</Text>}
         {left !== null && <Text style={[s.left, { color: theme.textSecondary }]}>{noWidow(`Te quedan ${left} de ${PLANS.pro.specialNotices} este mes`)}</Text>}
@@ -149,13 +142,6 @@ const s = StyleSheet.create({
   field: { minHeight: 140 },
   input: { minHeight: 90, fontSize: 15, lineHeight: 20, textAlignVertical: 'top' },
   counter: { alignSelf: 'flex-end', fontSize: 11, lineHeight: 14 },
-  // La misma tarjeta del aviso en la ficha (esquina de la hoja menos su margen).
-  notice: { borderRadius: Radius.sheet - Layout.screen, borderCurve: 'continuous' },
-  noticeWithImage: { overflow: 'hidden' },
-  noticeImage: { width: '100%', aspectRatio: 1 },
-  noticeRowPlain: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  noticeRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: Layout.inset },
-  noticeText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400' },
   error: { marginTop: 8, fontSize: 13, lineHeight: 18 },
   left: { marginTop: 16, fontSize: 13, lineHeight: 18 },
   send: { marginTop: 16 },

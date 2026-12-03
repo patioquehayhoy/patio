@@ -59,8 +59,9 @@ Para que Patio funcione mejor y para dar a cada negocio estadísticas de su fich
 registramos lo que pasa en la app:
 
 - qué buscas, a qué hora, cuántos resultados hubo y si fue un platillo o un lugar;
-- qué lugares abres, sigues o dejas de seguir, qué platillos te gustan, qué reseñas
-  publicas, qué perfiles abres y qué listas guardas o compartes;
+- qué lugares abres, sigues o dejas de seguir, qué platillos y avisos te gustan, qué
+  avisos compartes, qué reseñas publicas, qué perfiles abres y qué listas guardas o
+  compartes;
 - si tienes un negocio: cuándo publicas o actualizas tu menú, mandas un aviso o
   compartes la imagen de tu menú;
 - cuándo abres la app o una notificación.

@@ -130,7 +130,7 @@ export async function getDevPublishedPatio(): Promise<Patio | null> {
 // llamar; Café Dev 3 sin número. Fondita Dev además trae tres precios del
 // menú y la carta debajo de lo de hoy.
 type DevBusy = 'busy' | 'quiet' | 'usual' | 'none';
-type DevQa = { patio: Patio; busy: DevBusy; notice?: string; noticeImage?: string; featured?: string };
+type DevQa = { patio: Patio; busy: DevBusy; notice?: string; noticeImage?: string; noticeLikes?: number; featured?: string };
 
 const item = (name: string, price?: string, description?: string, photo?: string, aliases?: string[]): PatioMenuSection['items'][number] => ({
   name, price, description, tags: name.toLowerCase().split(/\s+/).slice(0, 3),
@@ -169,6 +169,7 @@ const DEV_QA: DevQa[] = [
     // Aviso especial con la imagen de la marca (cuadrada, como un post de Instagram).
     notice: '2×1 en tacos al pastor, hoy de 6 a 9 pm.',
     noticeImage: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=1080&h=1080&fit=crop&q=75',
+    noticeLikes: 128,
     featured: 'Mole poblano con pollo',
     patio: devPatio('demo-dev-1', {
       name: 'Fondita Dev',
@@ -368,6 +369,8 @@ const bigMenuPrice = (sectionIndex: number, dishIndex: number) => String(25 + ((
 DEV_QA.push({
   busy: 'usual',
   notice: 'Hoy pozole rojo o verde a $85.',
+  // Caso límite del contador de «me gusta» del aviso.
+  noticeLikes: 12480,
   featured: 'Chiles en nogada',
   patio: devPatio('demo-dev-6', {
     name: 'Cocina Grande Dev 6',
@@ -395,9 +398,9 @@ DEV_QA.push({
 export const DEV_QA_PATIOS: Patio[] = DEV_QA.map((entry) => entry.patio);
 
 /** Aviso especial y platillo recomendado de los lugares «Dev». */
-export function demoHighlights(id: string): { notice: string | null; noticeImage: string | null; featuredDishName: string | null } | null {
+export function demoHighlights(id: string): { notice: string | null; noticeImage: string | null; noticeLikes: number; featuredDishName: string | null } | null {
   const entry = DEV_QA.find((candidate) => candidate.patio.id === id);
-  return entry ? { notice: entry.notice ?? null, noticeImage: entry.noticeImage ?? null, featuredDishName: entry.featured ?? null } : null;
+  return entry ? { notice: entry.notice ?? null, noticeImage: entry.noticeImage ?? null, noticeLikes: entry.noticeLikes ?? 0, featuredDishName: entry.featured ?? null } : null;
 }
 
 /**

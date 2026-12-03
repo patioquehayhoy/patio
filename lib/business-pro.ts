@@ -1,4 +1,5 @@
 import { canonicalDishName } from '@/lib/menu-store';
+import { getLikedNotices } from '@/lib/notice-likes';
 import { supabase } from '@/lib/supabase';
 
 // Herramientas de Pro (migración 20261102120000_business_pro.sql): avisos
@@ -50,7 +51,16 @@ export async function setFeaturedDish(negocioId: string, dishName: string | null
   if (error) throw new Error('No pudimos guardar el platillo destacado.');
 }
 
-export type PatioNotice = { body: string; createdAt: Date; kind?: 'promo' | 'operation' | 'fresh'; image?: string | null };
+export type PatioNotice = {
+  body: string;
+  createdAt: Date;
+  kind?: 'promo' | 'operation' | 'fresh';
+  image?: string | null;
+  /** Para darle «me gusta» (solo avisos especiales). */
+  id?: string;
+  likes?: number;
+  liked?: boolean;
+};
 export type PatioHighlights = { featuredDish: string | null; notice: PatioNotice | null };
 
 /** La imagen del aviso (bucket público `notice-images`); en desarrollo puede ser la foto local. */
@@ -63,7 +73,15 @@ export function noticeImageUrl(path: string | null | undefined): string | null {
 // Mi Patio de ejemplo (desarrollo, sin cuenta): el último aviso «enviado» se ve en la
 // ficha, para probar de punta a punta qué pasa al avisar.
 let demoOwnNotice: PatioNotice | null = null;
-export function setDemoOwnNotice(notice: PatioNotice) { demoOwnNotice = notice; }
+export function setDemoOwnNotice(notice: PatioNotice) { demoOwnNotice = { id: `demo-own-${notice.createdAt.getTime()}`, likes: 0, ...notice }; }
+
+// Lo que este teléfono ya likeó cuenta aunque no haya cuenta (como los platillos).
+async function withMyLike(notice: PatioNotice | null): Promise<PatioNotice | null> {
+  if (!notice?.id || notice.kind !== 'promo') return notice;
+  const local = (await getLikedNotices()).has(notice.id);
+  if (!local || notice.liked) return notice;
+  return { ...notice, liked: true, likes: (notice.likes ?? 0) + 1 };
+}
 
 /** Lo que Pro agrega a la ficha pública: platillo destacado y aviso de las últimas 24 horas. */
 export async function getPatioHighlights(negocioId: string): Promise<PatioHighlights> {
@@ -74,7 +92,9 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
     const demo = demoHighlights(negocioId);
     return {
       featuredDish: demo?.featuredDishName ? canonicalDishName(demo.featuredDishName) : null,
-      notice: demo?.notice ? { body: demo.notice, createdAt: new Date(), kind: 'promo', image: demo.noticeImage } : null,
+      notice: await withMyLike(demo?.notice
+        ? { body: demo.notice, createdAt: new Date(), kind: 'promo', image: demo.noticeImage, id: `demo-notice-${negocioId}`, likes: demo.noticeLikes ?? 0 }
+        : null),
     };
   }
   if (typeof __DEV__ !== 'undefined' && __DEV__ && negocioId === 'demo-mi-patio') return { featuredDish: null, notice: demoOwnNotice };
@@ -83,14 +103,17 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
   const row = !error && Array.isArray(data) ? data[0] : null;
   return {
     featuredDish: row?.featured_dish ?? null,
-    notice: row?.notice_body
+    notice: await withMyLike(row?.notice_body
       ? {
         body: row.notice_body,
         createdAt: new Date(row.notice_at),
         kind: row.notice_kind === 'operation' ? 'operation' : row.notice_kind === 'fresh' ? 'fresh' : 'promo',
         image: noticeImageUrl(row.notice_image),
+        id: row.notice_id ?? undefined,
+        likes: Number(row.notice_likes ?? 0),
+        liked: !!row.notice_liked,
       }
-      : null,
+      : null),
   };
 }
 

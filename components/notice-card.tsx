@@ -2,9 +2,10 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useRef } from 'react';
-import { Animated, Pressable, StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Animated, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Group } from '@/components/group';
+import { PostActions } from '@/components/post-actions';
 import type { PatioNotice } from '@/lib/business-pro';
 import { IconSize, Layout, Radius, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -14,14 +15,16 @@ import { noWidow } from '@/lib/typography';
 const TAP_MS = 280;
 
 type Props = {
-  notice: Pick<PatioNotice, 'body' | 'kind' | 'image' | 'likes' | 'liked'>;
+  notice: Pick<PatioNotice, 'body' | 'kind' | 'image' | 'likes' | 'liked' | 'comments'>;
   placeName: string;
   /**
-   * public: corazón (y dos toques en la imagen) y compartir. own: el negocio ve cuántos
-   * «me gusta» lleva y comparte; no se da «me gusta» a sí mismo. preview: solo cómo se ve.
+   * public: corazón (y dos toques en la imagen), comentar y compartir. own: el negocio ve
+   * cuántos «me gusta» lleva, lee y responde comentarios y comparte; no se da «me gusta» a
+   * sí mismo. preview: solo cómo se ve.
    */
   mode: 'public' | 'own' | 'preview';
   onToggleLike?: (like: boolean) => void;
+  onComment?: () => void;
   onShare?: () => void;
   /** El texto de ejemplo, mientras no se escribe el aviso. */
   muted?: boolean;
@@ -30,11 +33,11 @@ type Props = {
 
 /**
  * El aviso del lugar en su ficha. El aviso especial se ve como un post: la imagen de la
- * marca de orilla a orilla (cuadrada, 1080 × 1080), debajo el corazón y compartir, y el
- * texto. Sin comentarios ni «volver a publicar». La misma tarjeta en la ficha, en Mi Patio
- * y en la vista previa de «Aviso especial».
+ * marca de orilla a orilla (cuadrada, 1080 × 1080), debajo me gusta, comentar y compartir
+ * (en ese orden, como Instagram, Facebook y TikTok) y el texto. Sin «volver a publicar».
+ * La misma tarjeta en la ficha, en Mi Patio y en la vista previa de «Aviso especial».
  */
-export function NoticeCard({ notice, placeName, mode, onToggleLike, onShare, muted = false, style }: Props) {
+export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, onShare, muted = false, style }: Props) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const burst = useRef(new Animated.Value(0)).current;
@@ -45,9 +48,10 @@ export function NoticeCard({ notice, placeName, mode, onToggleLike, onShare, mut
   const liked = !!notice.liked;
   const canLike = mode === 'public' && promo && !!onToggleLike;
   const canShare = mode !== 'preview' && promo && !!onShare;
+  const canComment = mode !== 'preview' && promo && !!onComment;
   const showLikes = canLike || (mode === 'own' && promo && likes > 0);
-  const withActions = showLikes || canShare;
-  const count = likes > 0 ? likes.toLocaleString('es-MX') : '';
+  const withActions = showLikes || canComment || canShare;
+  const comments = notice.comments ?? 0;
   const icon = notice.kind === 'operation' ? 'time-outline' : notice.kind === 'fresh' ? 'flame-outline' : 'megaphone-outline';
 
   const showBurst = () => {
@@ -66,36 +70,18 @@ export function NoticeCard({ notice, placeName, mode, onToggleLike, onShare, mut
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     showBurst();
   };
-  const toggle = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    onToggleLike?.(!liked);
-  };
-
   const actions = withActions && (
-    <View style={image ? s.actionsUnderImage : s.actionsUnderText}>
-      {canLike ? (
-        <TouchableOpacity activeOpacity={0.7} onPress={toggle} hitSlop={11} style={s.action}
-          accessibilityRole="button"
-          accessibilityLabel={liked ? 'Quitar me gusta' : `Me gusta el aviso de ${placeName}`}
-          accessibilityValue={likes ? { text: `${count} me gusta` } : undefined}
-          accessibilityState={{ selected: liked }}>
-          <Ionicons name={liked ? 'heart' : 'heart-outline'} size={IconSize.tile} color={liked ? theme.accent : theme.text} />
-          {!!count && <Text style={[s.count, liked && { color: theme.accent }]} allowFontScaling={true}>{count}</Text>}
-        </TouchableOpacity>
-      ) : showLikes ? (
-        // Lo propio: cuántos, sin corazón que se toque (como «3 ♥» en las fotos del negocio).
-        <View style={s.action} accessible accessibilityLabel={`${count} me gusta`}>
-          <Ionicons name="heart" size={IconSize.tile} color={theme.textMute} />
-          <Text style={[s.count, { color: theme.textSecondary }]} allowFontScaling={true}>{count}</Text>
-        </View>
-      ) : null}
-      {canShare && (
-        <TouchableOpacity activeOpacity={0.7} onPress={onShare} hitSlop={11} style={s.action}
-          accessibilityRole="button" accessibilityLabel="Compartir el aviso">
-          <Ionicons name="share-outline" size={IconSize.tile} color={theme.text} />
-        </TouchableOpacity>
-      )}
-    </View>
+    <PostActions
+      style={image ? s.actionsUnderImage : s.actionsUnderText}
+      like={showLikes ? {
+        count: likes,
+        mine: liked,
+        onPress: canLike ? () => onToggleLike?.(!liked) : undefined,
+        label: liked ? 'Quitar me gusta' : `Me gusta el aviso de ${placeName}`,
+      } : undefined}
+      comment={canComment && onComment ? { count: comments, onPress: onComment, label: comments ? `Ver ${comments.toLocaleString('es-MX')} comentarios` : 'Comentar' } : undefined}
+      share={canShare && onShare ? { onPress: onShare, label: 'Compartir el aviso' } : undefined}
+    />
   );
 
   return (
@@ -132,12 +118,11 @@ function makeStyles(t: Theme) {
     burst: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
     noticeRowPlain: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
     noticeRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: Layout.inset },
-    noticeRowAfterActions: { paddingTop: 8 },
+    // La fila de acciones mide 36 (el ícono de 20 con 8 arriba y abajo): 12 a la vista.
+    noticeRowAfterActions: { paddingTop: 4 },
     noticeText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
-    // Como un post: el corazón con su cuenta y compartir, a la izquierda, debajo de la imagen.
-    actionsUnderImage: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: Layout.inset, paddingTop: Layout.inset },
-    actionsUnderText: { flexDirection: 'row', alignItems: 'center', gap: 16, marginTop: Layout.inset },
-    action: { minHeight: 22, flexDirection: 'row', alignItems: 'center', gap: 6 },
-    count: { fontSize: 13, lineHeight: 18, fontWeight: '500', color: t.text, fontVariant: ['tabular-nums'] },
+    // Como un post (components/post-actions): debajo de la imagen, a 12 a la vista.
+    actionsUnderImage: { paddingHorizontal: Layout.inset, paddingTop: 4 },
+    actionsUnderText: { marginTop: 4 },
   });
 }

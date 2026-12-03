@@ -108,8 +108,8 @@ test('the card: double tap likes (never unlikes), the heart toggles, the busines
   assert.match(card, /const canLike = mode === 'public' && promo && !!onToggleLike;/);
   assert.match(card, /const canShare = mode !== 'preview' && promo && !!onShare;/);
   // La vista previa no dibuja controles que no hacen nada.
-  assert.match(card, /const withActions = showLikes \|\| canShare;/);
-  assert.match(card, /accessibilityLabel="Compartir el aviso"/);
+  assert.match(card, /const withActions = showLikes \|\| canComment \|\| canShare;/);
+  assert.match(card, /label: 'Compartir el aviso'/);
 });
 
 test('sharing sends the brand image with its text and the link to the place', () => {

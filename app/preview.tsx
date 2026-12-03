@@ -79,7 +79,7 @@ export default function PreviewScreen() {
       {/* El póster es un objeto compartible real: la acción principal genera
           un JPG y abre la hoja nativa de iOS. */}
       <View style={[s.ctaWrap, { paddingBottom: (insets.bottom || 10) + 24 }]}>
-        <Button label="Compartir como imagen" icon="share-outline" busy={sharing || refreshing} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'} />
+        <Button label="Compartir como imagen" icon="arrow-redo-outline" busy={sharing || refreshing} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'} />
         <TouchableOpacity
           style={s.shareLink}
           onPress={handleOpenProfile}

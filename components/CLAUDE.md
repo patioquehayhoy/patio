@@ -1,14 +1,26 @@
 ## El aviso especial como un post (Parco, 2026-12-03)
 
 `components/notice-card.tsx`, la misma tarjeta en la ficha, Mi Patio y la vista previa de
-«Aviso especial»: la imagen de la marca de orilla a orilla (1080 × 1080), debajo el corazón
-con su cuenta y compartir (a la izquierda, como Instagram) y el texto. Dos toques en la
-imagen dan «me gusta» (nunca lo quitan) con el corazón que salta. Solo en avisos especiales
-(promo). El negocio ve cuántos, sin corazón que se toque; la vista previa no dibuja controles.
-«Me gusta» sin cuenta se queda en el teléfono, como los platillos (`lib/notice-likes.ts`);
-el servidor solo cuenta (nadie ve quién). Compartir manda la imagen con el texto y el enlace
-(`lib/share-notice.ts`; en Android, la imagen sola). Sin comentarios ni «volver a publicar»
-(sin feed, 2 nov); las historias quedan para después del lanzamiento.
+«Aviso especial»: la imagen de la marca de orilla a orilla (1080 × 1080), debajo la fila de
+acciones y el texto. Dos toques en la imagen dan «me gusta» (nunca lo quitan) con el corazón
+que salta. Solo en avisos especiales (promo); la vista previa no dibuja controles.
+- **Una sola fila de acciones** (`components/post-actions.tsx`), en el aviso y en cada
+  reseña: Me gusta · Comentar · Compartir, en ese orden y a la izquierda (Instagram,
+  Facebook, TikTok), íconos de 20 con su cuenta. El negocio ve cuántos «me gusta», sin
+  corazón que se toque.
+- **Compartir es la flecha curva** (`arrow-redo-outline`, la de YouTube, Facebook y TikTok)
+  en toda la app. Parco rechazó la caja con flecha de iOS («es como de archivo»); el avión
+  de papel ya significa «Enviar» en el campo de comentario. Lo cuida
+  `scripts/tests/notice-comments.test.cjs`.
+- **Comentar** abre `app/aviso/[id].tsx` (los comentarios de un post): el aviso arriba, la
+  conversación con las mismas piezas que las reseñas (`components/comment-thread.tsx`:
+  `CommentItem`, `CommentList`, `CommentReplies`, `CommentComposer`) y el campo fijo abajo.
+  Comenta quien tiene perfil; el negocio responde con su nombre y puede quitar comentarios
+  de su aviso. Al negocio le llega «Comentó tu aviso» y la notificación abre los comentarios.
+- «Me gusta» sin cuenta se queda en el teléfono, como los platillos (`lib/notice-likes.ts`);
+  el servidor solo cuenta (nadie ve quién). Compartir manda la imagen con el texto y el
+  enlace (`lib/share-notice.ts`; en Android, la imagen sola). Sin «volver a publicar» (sin
+  feed, 2 nov); las historias quedan para después del lanzamiento.
 
 ## Modo negocio: Hoy · Menús · Mi Patio y «+» aparte (Parco, 2026-12-01)
 

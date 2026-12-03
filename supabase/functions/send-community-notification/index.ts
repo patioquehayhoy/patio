@@ -1,12 +1,12 @@
 import { requireUser } from '../_shared/auth.ts';
-import { canAct } from '../_shared/team.ts';
+import { canAct, teamUserIds } from '../_shared/team.ts';
 import { pushTargets, sendExpoPush } from '../_shared/expo-push.ts';
 import { corsHeaders, errorResponse, json, readJson } from '../_shared/http.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PREFERENCE = 'social_activity';
 
-type Body = { kind?: 'comment' | 'business_reply' | 'follow'; commentId?: string; reviewId?: string; followedId?: string };
+type Body = { kind?: 'comment' | 'notice_comment' | 'business_reply' | 'follow'; commentId?: string; reviewId?: string; followedId?: string };
 type Admin = Awaited<ReturnType<typeof requireUser>>['admin'];
 
 function snippet(text: string): string {
@@ -19,8 +19,8 @@ async function displayName(admin: Admin, userId: string): Promise<string> {
   return data?.display_name?.trim() || 'Alguien';
 }
 
-// Avisos de comunidad: comentario en tu reseña, respuesta a tu comentario,
-// respuesta del negocio a tu reseña y seguidores o solicitudes. Solo quien
+// Avisos de comunidad: comentario en tu reseña o en el aviso de tu negocio, respuesta a
+// tu comentario, respuesta del negocio a tu reseña y seguidores o solicitudes. Solo quien
 // hizo la acción puede dispararlo, una vez y en los minutos siguientes.
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -67,6 +67,50 @@ Deno.serve(async (req) => {
           title: author,
           body: `Comentó tu reseña: ${snippet(comment.body)}`,
           data: { type: 'review_comment', patioId: review.negocio_id },
+        });
+      }
+      return json({ delivered });
+    }
+
+    // Comentario en un aviso especial: al negocio (dueño y equipo) y, si es respuesta, a
+    // quien escribió el comentario. Tocarlo abre los comentarios del aviso.
+    if (body.kind === 'notice_comment') {
+      if (typeof body.commentId !== 'string' || !UUID.test(body.commentId)) return json({ error: 'Valid commentId is required' }, 400);
+      const { data: comment, error } = await admin.from('notice_comments')
+        .update({ notified_at: now })
+        .eq('id', body.commentId).eq('user_id', user.id).eq('status', 'published')
+        .is('notified_at', null).gte('created_at', since)
+        .select('notice_id,parent_id,body').maybeSingle();
+      if (error) throw error;
+      if (!comment) return json({ delivered: 0, deduplicated: true });
+
+      const { data: notice } = await admin.from('special_notices').select('negocio_id').eq('id', comment.notice_id).maybeSingle();
+      if (!notice) return json({ delivered: 0 });
+      const { data: fondita } = await admin.from('negocios').select('id,nombre,owner_id').eq('id', notice.negocio_id).maybeSingle();
+      if (!fondita) return json({ delivered: 0 });
+      const byBusiness = await canAct(admin, user.id, fondita);
+      const author = byBusiness ? (fondita.nombre?.trim() || 'El Patio') : await displayName(admin, user.id);
+      const data = { type: 'notice_comment', patioId: notice.negocio_id, noticeId: comment.notice_id };
+
+      let parentAuthor: string | null = null;
+      if (comment.parent_id) {
+        const { data: parent } = await admin.from('notice_comments').select('user_id').eq('id', comment.parent_id).maybeSingle();
+        parentAuthor = parent?.user_id ?? null;
+      }
+      let delivered = 0;
+      if (parentAuthor && parentAuthor !== user.id) {
+        delivered += await sendExpoPush(admin, await pushTargets(admin, [parentAuthor], PREFERENCE, true), {
+          title: author,
+          body: `Te respondió: ${snippet(comment.body)}`,
+          data,
+        });
+      }
+      const team = byBusiness ? [] : (await teamUserIds(admin, fondita)).filter((id) => id !== user.id && id !== parentAuthor);
+      if (team.length) {
+        delivered += await sendExpoPush(admin, await pushTargets(admin, team, PREFERENCE, true), {
+          title: author,
+          body: `Comentó tu aviso: ${snippet(comment.body)}`,
+          data,
         });
       }
       return json({ delivered });

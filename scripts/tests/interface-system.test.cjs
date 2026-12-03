@@ -247,6 +247,7 @@ test('there are no lines between rows', () => {
     'app/plan.tsx tableHead', 'app/plan.tsx tableRow', // tabla de precios
     'app/patio/[id].tsx cartaHead', // dónde acaba lo de hoy y empieza la carta
     'components/section-bar.tsx wrap', 'components/menu-composer.tsx bar', // orilla de una barra fija
+    'app/aviso/[id].tsx bar', // orilla de la barra fija del campo de comentario (sobre el teclado)
     'app/explorar.tsx pinPointer', // la punta de un pin
   ]);
   const wrong = [];

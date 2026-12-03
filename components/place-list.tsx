@@ -98,7 +98,7 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
           { label: follows ? 'Dejar de seguir' : 'Seguir', icon: follows ? 'person-remove-outline' : 'person-add-outline', destructive: follows, afterDismiss: follows, onPress: () => follow(target) },
           ...extras.map((extra) => ({ label: extra.label(target), icon: extra.icon, afterDismiss: true, onPress: () => extra.onPress(target) })),
           { label: 'Añadir a lista', icon: 'folder-outline', afterDismiss: true, onPress: () => { setListFor(target); setSaving(true); } },
-          { label: 'Compartir', icon: 'share-outline', afterDismiss: true, onPress: () => { void sharePatio(target); } },
+          { label: 'Compartir', icon: 'arrow-redo-outline', afterDismiss: true, onPress: () => { void sharePatio(target); } },
           ...(removal ? [{ label: removal.label, icon: removal.icon, destructive: true, afterDismiss: true, onPress: () => confirmRemove(target) }] : []),
         ] : []}
       />

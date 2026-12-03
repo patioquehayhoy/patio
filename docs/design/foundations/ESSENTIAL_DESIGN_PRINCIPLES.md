@@ -120,6 +120,11 @@ que los glifos, pesos y tamaños de texto de tu app compartan un mismo lenguaje:
 encaja, la gente asume (aunque no lo piense conscientemente) que el producto fue cuidado
 con intención.
 
+**Decisión de Patio (Parco, 3 dic 2026):** «Compartir» usa la flecha curva de las redes
+(YouTube, Facebook, TikTok), no la caja con flecha de iOS: la gente la reconoce de las apps
+donde comparte comida y la caja «se siente de archivo». Es la misma en toda la app; la
+consistencia interna se cuida con una prueba.
+
 **Pregunta al dominio Patio:** las decisiones concretas (radios, blur, pesos tipográficos) viven en `DESIGN_SYSTEM.md` y pueden evolucionar. La regla aquí es: **una vez decidido un patrón, respetarlo en todas las pantallas** — y romperlo solo con justificación documentada. Para íconos y controles de sistema (compartir, cerrar, ubicación), ¿Patio usa el símbolo que la persona ya reconoce de iOS, o uno propio "de marca" que rompe consistencia externa sin necesidad?
 
 ### 3.5 Mental Model vs Interaction Model

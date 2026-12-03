@@ -4,6 +4,7 @@ export type NotificationRoute =
   | { pathname: '/patio/[id]'; params: { id: string } }
   | { pathname: '/foodie/[id]'; params: { id: string } }
   | { pathname: '/resena/[id]'; params: { id: string } }
+  | { pathname: '/aviso/[id]'; params: { id: string; lugar: string } }
   | { pathname: '/menu-editar'; params: { desde: 'ultimo' } }
   | { pathname: '/avisar'; params: { tipo: 'closed'; auto: '1' } }
   | { pathname: '/notificaciones' | '/historial' | '/explorar' | '/hoy' | '/resenas' | '/favoritos' | '/mi-patio' };
@@ -25,6 +26,10 @@ export function routeForNotification(data: Record<string, unknown> | null | unde
   // «¿Qué te pareció?» después de una visita real: abre la reseña del lugar.
   if (data.type === 'visit_review' && typeof data.patioId === 'string' && data.patioId) {
     return { pathname: '/resena/[id]', params: { id: data.patioId } };
+  }
+  // Un comentario en el aviso especial (o una respuesta): abre sus comentarios.
+  if (data.type === 'notice_comment' && typeof data.noticeId === 'string' && data.noticeId && typeof data.patioId === 'string' && data.patioId) {
+    return { pathname: '/aviso/[id]', params: { id: data.noticeId, lugar: data.patioId } };
   }
   if (data.type === 'new_follower' && typeof data.profileId === 'string' && data.profileId) {
     return { pathname: '/foodie/[id]', params: { id: data.profileId } };

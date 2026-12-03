@@ -1,6 +1,6 @@
 import { supabase } from './supabase';
 
-export type ReportTarget = 'review' | 'profile' | 'patio' | 'collection' | 'comment';
+export type ReportTarget = 'review' | 'profile' | 'patio' | 'collection' | 'comment' | 'notice_comment';
 export type ReportReason = 'spam' | 'abuse' | 'inaccurate' | 'other';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -11,7 +11,7 @@ async function requireUserId() {
 }
 
 export async function reportContent(targetType: ReportTarget, targetId: string, reason: ReportReason, details = '') {
-  if (!UUID.test(targetId) || !['review', 'profile', 'patio', 'collection', 'comment'].includes(targetType) ||
+  if (!UUID.test(targetId) || !['review', 'profile', 'patio', 'collection', 'comment', 'notice_comment'].includes(targetType) ||
       !['spam', 'abuse', 'inaccurate', 'other'].includes(reason)) throw new Error('Este contenido no está disponible.');
   const reporterId = await requireUserId();
   const { data, error } = await supabase.from('content_reports').insert({

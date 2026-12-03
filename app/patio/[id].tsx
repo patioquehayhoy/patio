@@ -6,7 +6,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable, Share, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions, type ScrollView } from 'react-native';
+import { ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable, Share, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type ScrollView } from 'react-native';
 import MapView, { Circle, Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -14,6 +14,8 @@ import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
 import { Contour, Group, GroupLabel, Row, IconTile } from '@/components/group';
 import { NoticeCard } from '@/components/notice-card';
+import { PostActions } from '@/components/post-actions';
+import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
@@ -285,28 +287,10 @@ function makeStyles(t: Theme) {
     reviewReasonText: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary },
     reviewNote: { fontSize: 15, lineHeight: 20, color: t.text },
     businessReply: { marginTop: 12, paddingLeft: 12, borderLeftWidth: 2, borderLeftColor: t.accent },
-    reviewActions: { height: 36, marginTop: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-    reviewAction: { minWidth: 44, height: 36, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
-    reviewActionText: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.textSecondary },
-    reviewThread: { marginTop: 8, gap: 4, paddingLeft: 8, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border },
-    reviewThreadItem: { alignItems: 'flex-start' },
-    reviewThreadChildren: { marginLeft: 16, paddingLeft: 8, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border, gap: 4 },
-    reviewThreadBubble: { maxWidth: '94%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.bg },
-    reviewThreadHead: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 4 },
-    reviewThreadAuthor: { flex: 1, minWidth: 0, fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.text },
-    reviewThreadAuthorLink: { flexShrink: 1, minWidth: 0 },
-    reviewThreadSeal: { width: 16, height: 16, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
-    reviewThreadText: { marginTop: 2, fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    reviewThreadActions: { height: 28, paddingLeft: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
-    reviewThreadTime: { paddingHorizontal: 4, fontSize: 11, lineHeight: 14, color: t.textMute },
-    reviewThreadTextAction: { height: 28, paddingHorizontal: 4, justifyContent: 'center' },
-    reviewThreadTextActionLabel: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary },
-    // El campo de comentario cierra la tarjeta: 12 abajo, como a los lados (la tarjeta
-    // deja 4 y el renglón 8), y en la esquina su curva es la de la caja menos 12.
-    reviewReplyRow: { marginTop: 8, marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },
+    // Me gusta · Comentar · Compartir (components/post-actions), igual que en el aviso.
+    reviewActions: { marginTop: 8 },
+    // El campo de comentario (components/comment-thread) debajo de un comentario.
     reviewInlineReplyRow: { marginLeft: 16, marginTop: 8 },
-    reviewReplyInput: { flex: 1, minHeight: 36, borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', paddingHorizontal: 12, color: t.text, backgroundColor: t.fill },
-    reviewReplySend: { width: Layout.compact, height: Layout.compact, borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.accent },
     // ── Detalles + mapa ──
     section: { paddingTop: 8 },
     earnedBadges: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
@@ -1020,6 +1004,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     if (like) track('notice_liked', { negocio_id: patio.id });
     void setNoticeLike(id, like);
   };
+  // Comentarios del aviso: su propia pantalla, como los comentarios de un post.
+  const handleNoticeComment = () => {
+    const notice = highlights.notice;
+    if (!patio?.id || !notice?.id) return;
+    router.push({ pathname: '/aviso/[id]', params: { id: notice.id, lugar: patio.id, nombre: patio.name, texto: notice.body, hora: notice.createdAt.toISOString(), ...(own ? { propio: '1' } : {}) } });
+  };
   const handleNoticeShare = () => {
     const notice = highlights.notice;
     if (!patio?.id || !notice) return;
@@ -1538,7 +1528,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
           <View style={[s.heroNav, { top: insets.top + 8 }]}>
             {own ? (
               <View ref={shareAnchor} collapsable={false}>
-                <GlassIcon name="share-outline" onPress={patio.hasTodayMenu ? () => setOwnShareMenu(true) : handleShare} label="Compartir" />
+                <GlassIcon name="arrow-redo-outline" onPress={patio.hasTodayMenu ? () => setOwnShareMenu(true) : handleShare} label="Compartir" />
               </View>
             ) : <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />}
             <View style={{ flexDirection: 'row', gap: 8 }}>
@@ -1551,7 +1541,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                 <GlassIcon name="settings-outline" onPress={() => router.push('/perfil')} label="Ajustes" />
               </> : (
                 <View ref={shareAnchor} collapsable={false}>
-                  <GlassIcon name="share-outline" onPress={handleShare} label="Compartir" />
+                  <GlassIcon name="arrow-redo-outline" onPress={handleShare} label="Compartir" />
                 </View>
               )}
             </View>
@@ -1566,6 +1556,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
               placeName={patio.name}
               mode={own ? 'own' : 'public'}
               onToggleLike={handleNoticeLike}
+              onComment={handleNoticeComment}
               onShare={handleNoticeShare}
               style={s.notice}
             />
@@ -2099,11 +2090,22 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                   });
                   return (
                     <>
-                      <View style={s.reviewActions}>
-                        <TouchableOpacity activeOpacity={0.7}
-                          style={s.reviewAction}
-                          hitSlop={4}
-                          onPress={() => {
+                      <PostActions
+                        style={s.reviewActions}
+                        like={{
+                          count: like.count,
+                          mine: like.mine,
+                          label: 'Me gusta',
+                          onPress: () => {
+                            setReviewLikes((current) => ({ ...current, [reviewKey]: { mine: !like.mine, count: Math.max(0, like.count + (like.mine ? -1 : 1)) } }));
+                            if (review.reviewId) void toggleReviewLike(review.reviewId);
+                          },
+                        }}
+                        comment={{
+                          count: replyCount,
+                          label: replyCount > 0 ? (expandedThreads[reviewKey] ? 'Ocultar comentarios' : `Ver ${replyCount} comentarios`) : 'Comentar',
+                          expanded: replyCount > 0 ? (expandedThreads[reviewKey] ?? false) : undefined,
+                          onPress: () => {
                             if (replyCount > 0) {
                               setExpandedThreads((current) => ({ ...current, [reviewKey]: !(current[reviewKey] ?? false) }));
                               setReplyingTo(null);
@@ -2111,36 +2113,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                             } else {
                               setReplyingTo((current) => current === reviewKey ? null : reviewKey);
                             }
-                          }}
-                          accessibilityRole="button"
-                          accessibilityLabel={replyCount > 0 ? (expandedThreads[reviewKey] ? 'Ocultar comentarios' : `Ver ${replyCount} comentarios`) : 'Comentar'}
-                          accessibilityState={{ expanded: replyCount > 0 ? (expandedThreads[reviewKey] ?? false) : undefined }}>
-                          <Ionicons name="chatbubble-outline" size={16} color={theme.textSecondary} />
-                          {!!replyCount && <Text style={s.reviewActionText}>{replyCount}</Text>}
-                        </TouchableOpacity>
-                        <TouchableOpacity activeOpacity={0.7}
-                          style={s.reviewAction}
-                          hitSlop={4}
-                          onPress={() => {
-                            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                            setReviewLikes((current) => ({ ...current, [reviewKey]: { mine: !like.mine, count: Math.max(0, like.count + (like.mine ? -1 : 1)) } }));
-                            if (review.reviewId) void toggleReviewLike(review.reviewId);
-                          }}
-                          accessibilityRole="button"
-                          accessibilityLabel="Me gusta"
-                          accessibilityState={{ selected: like.mine }}>
-                          <Ionicons name={like.mine ? 'heart' : 'heart-outline'} size={16} color={like.mine ? theme.accent : theme.textSecondary} />
-                          {!!like.count && <Text style={[s.reviewActionText, like.mine && { color: theme.accent }]}>{like.count}</Text>}
-                        </TouchableOpacity>
-                        <TouchableOpacity activeOpacity={0.7}
-                          style={s.reviewAction}
-                          hitSlop={4}
-                          onPress={shareReview}
-                          accessibilityRole="button"
-                          accessibilityLabel="Compartir reseña">
-                          <Ionicons name="share-outline" size={16} color={theme.textSecondary} />
-                        </TouchableOpacity>
-                      </View>
+                          },
+                        }}
+                        share={{ onPress: shareReview, label: 'Compartir reseña' }}
+                      />
                       {!!reviewReplies[reviewKey]?.length && (() => {
                         const thread = reviewReplies[reviewKey];
                         const expanded = expandedThreads[reviewKey] ?? false;
@@ -2148,68 +2124,30 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                         const rootReplies = shownReplies.filter((reply) => !reply.parentId);
                         const renderComment = (reply: ReviewThreadReply, parentId: string) => {
                           const reaction = replyLikes[reply.id] ?? { count: reply.likes, mine: false };
+                          const author = reply.mine && !reply.patio ? shownName(reply.author, true) ?? 'Tú' : reply.author;
                           return (
-                            <View key={reply.id} style={s.reviewThreadItem}>
-                              <View style={s.reviewThreadBubble}>
-                                <View style={s.reviewThreadHead}>
-                                  {reply.real && !reply.mine && !reply.patio && isAccountId(reply.userId) ? (
-                                    <TouchableOpacity activeOpacity={0.7} onPress={() => openProfile(reply.userId!)} accessibilityRole="link" accessibilityLabel={`Ver perfil de ${reply.author}`} hitSlop={{ top: 6, bottom: 6 }} style={s.reviewThreadAuthorLink}>
-                                      <Text style={s.reviewThreadAuthor}>{reply.author}</Text>
-                                    </TouchableOpacity>
-                                  ) : <Text style={s.reviewThreadAuthor}>{reply.mine && !reply.patio ? shownName(reply.author, true) ?? 'Tú' : reply.author}</Text>}
-                                  {reply.patio && (
-                                    <View style={s.reviewThreadSeal}>
-                                      <SymbolView name="checkmark.seal.fill" size={13} weight="medium" tintColor={theme.accent} fallback={<TintIcon source={ANDROID_ICONS.verified} size={13} color={theme.accent} />} />
-                                    </View>
-                                  )}
-                                </View>
-                                <Text style={s.reviewThreadText}>{reply.body}</Text>
-                              </View>
-                              <View style={s.reviewThreadActions}>
-                                {!!reply.timeLabel && <Text style={s.reviewThreadTime}>{reply.timeLabel}</Text>}
-                                <TouchableOpacity activeOpacity={0.7}
-                                  style={s.reviewThreadTextAction}
-                                  hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
-                                  onPress={() => toggleCommentReaction(reply, reaction)}
-                                  accessibilityRole="button"
-                                  accessibilityLabel={`Me gusta el comentario de ${reply.mine ? 'ti' : reply.author}`}
-                                  accessibilityState={{ selected: reaction.mine }}>
-                                  <Text style={[s.reviewThreadTextActionLabel, reaction.mine && { color: theme.accent }]}>Me gusta{reaction.count ? ` · ${reaction.count}` : ''}</Text>
-                                </TouchableOpacity>
-                                {(reply.real || !isRealReviewId(review.reviewId)) && <TouchableOpacity activeOpacity={0.7}
-                                  style={s.reviewThreadTextAction}
-                                  hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
-                                  onPress={() => {
-                                    setReplyingToComment({ reviewKey, parentId, author: reply.mine && !reply.patio ? shownName(reply.author, true) ?? 'Tú' : reply.author });
-                                    setReplyingTo(null);
-                                    setReplyDraft('');
-                                  }}
-                                  accessibilityRole="button"
-                                  accessibilityLabel={`Responder a ${reply.mine ? 'tu comentario' : reply.author}`}>
-                                  <Text style={s.reviewThreadTextActionLabel}>Responder</Text>
-                                </TouchableOpacity>}
-                                {reply.real && (reply.mine || review.isMine) && <TouchableOpacity activeOpacity={0.7}
-                                  style={s.reviewThreadTextAction}
-                                  hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
-                                  onPress={() => removeComment(reviewKey, reply)}
-                                  accessibilityRole="button"
-                                  accessibilityLabel={reply.mine ? 'Eliminar tu comentario' : `Eliminar el comentario de ${reply.author}`}>
-                                  <Text style={s.reviewThreadTextActionLabel}>Eliminar</Text>
-                                </TouchableOpacity>}
-                                {reply.real && !reply.mine && <TouchableOpacity activeOpacity={0.7}
-                                  style={s.reviewThreadTextAction}
-                                  hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
-                                  onPress={() => reportComment(reply)}
-                                  accessibilityRole="button"
-                                  accessibilityLabel={`Reportar el comentario de ${reply.author}`}>
-                                  <Text style={s.reviewThreadTextActionLabel}>Reportar</Text>
-                                </TouchableOpacity>}
-                              </View>
-                            </View>
+                            <CommentItem
+                              key={reply.id}
+                              author={author}
+                              body={reply.body}
+                              timeLabel={reply.timeLabel}
+                              mine={reply.mine}
+                              byPatio={reply.patio}
+                              like={reaction}
+                              onLike={() => toggleCommentReaction(reply, reaction)}
+                              onOpenAuthor={reply.real && !reply.mine && !reply.patio && isAccountId(reply.userId) ? () => openProfile(reply.userId!) : undefined}
+                              onReply={reply.real || !isRealReviewId(review.reviewId) ? () => {
+                                setReplyingToComment({ reviewKey, parentId, author });
+                                setReplyingTo(null);
+                                setReplyDraft('');
+                              } : undefined}
+                              onDelete={reply.real && (reply.mine || review.isMine) ? () => removeComment(reviewKey, reply) : undefined}
+                              onReport={reply.real && !reply.mine ? () => reportComment(reply) : undefined}
+                            />
                           );
                         };
                         return (
-                          <View style={[s.reviewThread, !expanded && { borderLeftWidth: 0, paddingLeft: 0 }]}>
+                          <CommentList style={!expanded && { borderLeftWidth: 0, paddingLeft: 0 }}>
                             {rootReplies.map((reply) => {
                               const children = shownReplies.filter((candidate) => candidate.parentId === reply.id);
                               const inlineReplying = replyingToComment?.reviewKey === reviewKey && replyingToComment.parentId === reply.id;
@@ -2217,45 +2155,36 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                                 <View key={reply.id}>
                                   {renderComment(reply, reply.id)}
                                   {!!children.length && (
-                                    <View style={s.reviewThreadChildren}>
+                                    <CommentReplies>
                                       {children.map((child) => renderComment(child, reply.id))}
-                                    </View>
+                                    </CommentReplies>
                                   )}
                                   {inlineReplying && (
-                                    <View style={[s.reviewReplyRow, s.reviewInlineReplyRow]}>
-                                      <TextInput value={replyDraft} onChangeText={setReplyDraft} placeholder={`Responder a ${replyingToComment.author}`} placeholderTextColor={theme.textMute} style={s.reviewReplyInput} maxLength={280} autoFocus />
-                                      <TouchableOpacity activeOpacity={0.85}
-                                        style={[s.reviewReplySend, (!replyDraft.trim() || sendingComment) && { opacity: 0.35 }]}
-                                        hitSlop={3}
-                                        disabled={!replyDraft.trim() || sendingComment}
-                                        onPress={() => { void sendComment(review.reviewId, reviewKey, reply); }}
-                                        accessibilityRole="button"
-                                        accessibilityLabel={sendingComment ? 'Publicando respuesta' : 'Publicar respuesta'}
-                                        accessibilityState={{ disabled: !replyDraft.trim() || sendingComment, busy: sendingComment }}>
-                                        <SymbolView name="paperplane.fill" size={15} weight="semibold" tintColor="#FFFFFF" fallback={<TintIcon source={ANDROID_ICONS.send} size={15} color="#FFFFFF" />} />
-                                      </TouchableOpacity>
-                                    </View>
+                                    <CommentComposer
+                                      value={replyDraft}
+                                      onChangeText={setReplyDraft}
+                                      placeholder={`Responder a ${replyingToComment.author}`}
+                                      sending={sendingComment}
+                                      onSend={() => { void sendComment(review.reviewId, reviewKey, reply); }}
+                                      sendLabel="Publicar respuesta"
+                                      autoFocus
+                                      style={s.reviewInlineReplyRow}
+                                    />
                                   )}
                                 </View>
                               );
                             })}
-                          </View>
+                          </CommentList>
                         );
                       })()}
                       {((expandedThreads[reviewKey] ?? false) || replyingTo === reviewKey) && replyingToComment?.reviewKey !== reviewKey && (
-                        <View style={s.reviewReplyRow}>
-                          <TextInput value={replyDraft} onChangeText={setReplyDraft} placeholder="Escribe un comentario" placeholderTextColor={theme.textMute} style={s.reviewReplyInput} maxLength={280} />
-                          <TouchableOpacity activeOpacity={0.85}
-                            style={[s.reviewReplySend, (!replyDraft.trim() || sendingComment) && { opacity: 0.35 }]}
-                            hitSlop={3}
-                            disabled={!replyDraft.trim() || sendingComment}
-                            onPress={() => { void sendComment(review.reviewId, reviewKey); }}
-                            accessibilityRole="button"
-                            accessibilityLabel={sendingComment ? 'Publicando comentario' : 'Publicar comentario'}
-                            accessibilityState={{ disabled: !replyDraft.trim() || sendingComment, busy: sendingComment }}>
-                            <SymbolView name="paperplane.fill" size={15} weight="semibold" tintColor="#FFFFFF" fallback={<TintIcon source={ANDROID_ICONS.send} size={15} color="#FFFFFF" />} />
-                          </TouchableOpacity>
-                        </View>
+                        <CommentComposer
+                          value={replyDraft}
+                          onChangeText={setReplyDraft}
+                          placeholder="Escribe un comentario"
+                          sending={sendingComment}
+                          onSend={() => { void sendComment(review.reviewId, reviewKey); }}
+                        />
                       )}
                     </>
                   );

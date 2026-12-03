@@ -519,7 +519,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   };
   const closeListMenu = () => { setActionsTarget(null); };
   const listMenuOptions: ActionSheetOption[] = actionsTarget ? [
-    { label: 'Compartir', icon: 'share-outline', onPress: () => shareCollection(actionsTarget) },
+    { label: 'Compartir', icon: 'arrow-redo-outline', onPress: () => shareCollection(actionsTarget) },
     { label: 'Renombrar', icon: 'pencil', onPress: () => startRename(actionsTarget) },
     { label: 'Seleccionar varias', icon: 'checkmark-circle-outline', onPress: () => beginListSelection(actionsTarget.id) },
     { label: 'Eliminar', icon: 'trash-outline', destructive: true, onPress: () => removeCollection(actionsTarget) },
@@ -706,7 +706,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       </View> : !namingList && openPanel === 'lists' && selectingLists ? <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
         <SelectionActions busy={deletingLists || listActionBusy} actions={[
           { label: allPinned ? 'Desfijar' : 'Fijar', icon: allPinned ? 'pin-off-outline' : 'pin-outline', disabled: !selectedLists.length, onPress: pinSelectedLists },
-          { label: 'Compartir', icon: 'share-outline', disabled: !selectedLists.length, onPress: shareSelectedLists },
+          { label: 'Compartir', icon: 'arrow-redo-outline', disabled: !selectedLists.length, onPress: shareSelectedLists },
           { label: 'Mover', icon: 'folder-open-outline', disabled: !selectedPatioIds.length, onPress: () => { if (!selectedPatioIds.length) return; setMoveDestinationId(null); setMovingLists(true); } },
           { label: 'Renombrar', icon: 'pencil', disabled: selectedLists.length !== 1, onPress: () => { if (selectedLists.length === 1) startRename(selectedLists[0]); } },
           { label: 'Eliminar', icon: 'trash-outline', disabled: !selectedLists.length, onPress: removeSelectedLists },

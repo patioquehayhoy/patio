@@ -184,7 +184,7 @@ export default function CollectionDetail() {
           <View style={s.actions}>
             <Button label="Ver en el mapa" icon="map-outline" accessibilityLabel="Ver esta lista en el mapa" style={s.primaryAction} onPress={() => router.replace({ pathname: '/explorar', params: { collection: item.id } })} />
             <TouchableOpacity activeOpacity={Press.control} accessibilityRole="button" accessibilityLabel="Compartir" disabled={busy} accessibilityState={{ disabled: busy, busy }} style={[s.shareButton, { backgroundColor: theme.fill }]} onPress={share}>
-              <Ionicons name="share-outline" size={20} color={theme.text} />
+              <Ionicons name="arrow-redo-outline" size={20} color={theme.text} />
             </TouchableOpacity>
           </View>
         )}
@@ -218,7 +218,7 @@ export default function CollectionDetail() {
         title={item.title}
         onDismiss={() => setActionsOpen(false)}
         options={[
-          { label: 'Compartir', icon: 'share-outline', onPress: share },
+          { label: 'Compartir', icon: 'arrow-redo-outline', onPress: share },
           { label: 'Eliminar lista', icon: 'trash-outline', destructive: true, onPress: confirmDelete },
         ]}
       />

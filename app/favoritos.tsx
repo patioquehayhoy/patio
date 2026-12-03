@@ -522,7 +522,7 @@ export default function FavoritosScreen() {
             setSaveMode('move');
             setSaveSheetVisible(true);
           } },
-          { label: 'Compartir', icon: 'share-outline', disabled: !selectedIds.size, onPress: shareSelected },
+          { label: 'Compartir', icon: 'arrow-redo-outline', disabled: !selectedIds.size, onPress: shareSelected },
           { label: 'Dejar de seguir', icon: 'person-remove-outline', disabled: !selectedIds.size, onPress: () => confirmUnfollow([...selectedIds]) },
         ]} />
       </View> : <BottomTabBar variant="foodie" />}
@@ -533,7 +533,7 @@ export default function FavoritosScreen() {
         onDismiss={() => setActionsFor(null)}
         options={actionsFor ? [
           { label: 'Añadir a lista', icon: 'folder-outline', afterDismiss: true, onPress: () => { setListTargets([actionsFor.id]); setSaveMode('add'); setSaveSheetVisible(true); } },
-          { label: 'Compartir', icon: 'share-outline', afterDismiss: true, onPress: () => { void sharePatio(actionsFor); } },
+          { label: 'Compartir', icon: 'arrow-redo-outline', afterDismiss: true, onPress: () => { void sharePatio(actionsFor); } },
           { label: 'Seleccionar varios', icon: 'checkmark-circle-outline', afterDismiss: true, onPress: () => beginSelecting(actionsFor.id) },
           { label: 'Dejar de seguir', icon: 'person-remove-outline', destructive: true, afterDismiss: true, onPress: () => confirmUnfollow([actionsFor.id], actionsFor.name) },
         ] : []}

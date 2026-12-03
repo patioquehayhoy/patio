@@ -1,0 +1,133 @@
+import { SymbolView } from 'expo-symbols';
+import type { ReactNode } from 'react';
+import { StyleSheet, Text, TextInput, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+
+import { ANDROID_ICONS, TintIcon } from '@/components/tint-icon';
+import { Layout, Radius, useTheme, type Theme } from '@/lib/theme';
+
+// Un comentario y el campo para escribir uno: lo mismo en las reseñas de la ficha y en
+// el aviso especial (Parco, 3 dic 2026: «homologa»). La burbuja va sobre la caja.
+
+type CommentItemProps = {
+  /** Como se muestra: el nombre público o el del negocio, nunca «Tú». */
+  author: string;
+  body: string;
+  timeLabel?: string;
+  mine?: boolean;
+  /** Lo escribió el negocio: lleva su sello. */
+  byPatio?: boolean;
+  like: { count: number; mine: boolean };
+  onLike: () => void;
+  onOpenAuthor?: () => void;
+  onReply?: () => void;
+  onDelete?: () => void;
+  onReport?: () => void;
+};
+
+export function CommentItem({ author, body, timeLabel, mine = false, byPatio = false, like, onLike, onOpenAuthor, onReply, onDelete, onReport }: CommentItemProps) {
+  const { theme } = useTheme();
+  const s = makeStyles(theme);
+  const action = (label: string, accessibilityLabel: string, onPress: () => void, selected?: boolean) => (
+    <TouchableOpacity activeOpacity={0.7}
+      style={s.textAction}
+      hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={selected !== undefined ? { selected } : undefined}>
+      <Text style={[s.textActionLabel, selected && { color: theme.accent }]}>{label}</Text>
+    </TouchableOpacity>
+  );
+  return (
+    <View style={s.item}>
+      <View style={s.bubble}>
+        <View style={s.head}>
+          {onOpenAuthor ? (
+            <TouchableOpacity activeOpacity={0.7} onPress={onOpenAuthor} accessibilityRole="link" accessibilityLabel={`Ver perfil de ${author}`} hitSlop={{ top: 6, bottom: 6 }} style={s.authorLink}>
+              <Text style={s.author}>{author}</Text>
+            </TouchableOpacity>
+          ) : <Text style={s.author}>{author}</Text>}
+          {byPatio && (
+            <View style={s.seal}>
+              <SymbolView name="checkmark.seal.fill" size={13} weight="medium" tintColor={theme.accent} fallback={<TintIcon source={ANDROID_ICONS.verified} size={13} color={theme.accent} />} />
+            </View>
+          )}
+        </View>
+        <Text style={s.text}>{body}</Text>
+      </View>
+      <View style={s.actions}>
+        {!!timeLabel && <Text style={s.time}>{timeLabel}</Text>}
+        {action(`Me gusta${like.count ? ` · ${like.count.toLocaleString('es-MX')}` : ''}`, `Me gusta el comentario de ${mine ? 'ti' : author}`, onLike, like.mine)}
+        {!!onReply && action('Responder', `Responder a ${mine ? 'tu comentario' : author}`, onReply)}
+        {!!onDelete && action('Eliminar', mine ? 'Eliminar tu comentario' : `Eliminar el comentario de ${author}`, onDelete)}
+        {!!onReport && action('Reportar', `Reportar el comentario de ${author}`, onReport)}
+      </View>
+    </View>
+  );
+}
+
+/** La conversación: una línea fina a la izquierda y las respuestas un paso adentro. */
+export function CommentList({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  const { theme } = useTheme();
+  return <View style={[makeStyles(theme).list, style]}>{children}</View>;
+}
+export function CommentReplies({ children }: { children: ReactNode }) {
+  const { theme } = useTheme();
+  return <View style={makeStyles(theme).replies}>{children}</View>;
+}
+
+type CommentComposerProps = {
+  value: string;
+  onChangeText: (value: string) => void;
+  placeholder: string;
+  sending: boolean;
+  onSend: () => void;
+  /** «Publicar comentario» o «Publicar respuesta». */
+  sendLabel?: string;
+  autoFocus?: boolean;
+  style?: StyleProp<ViewStyle>;
+};
+
+export function CommentComposer({ value, onChangeText, placeholder, sending, onSend, sendLabel = 'Publicar comentario', autoFocus, style }: CommentComposerProps) {
+  const { theme } = useTheme();
+  const s = makeStyles(theme);
+  const off = !value.trim() || sending;
+  return (
+    <View style={[s.composer, style]}>
+      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={theme.textMute} style={s.input} maxLength={280} autoFocus={autoFocus} accessibilityLabel={placeholder} />
+      <TouchableOpacity activeOpacity={0.85}
+        style={[s.send, off && { opacity: 0.35 }]}
+        hitSlop={3}
+        disabled={off}
+        onPress={onSend}
+        accessibilityRole="button"
+        accessibilityLabel={sending ? sendLabel.replace('Publicar', 'Publicando') : sendLabel}
+        accessibilityState={{ disabled: off, busy: sending }}>
+        <SymbolView name="paperplane.fill" size={15} weight="semibold" tintColor="#FFFFFF" fallback={<TintIcon source={ANDROID_ICONS.send} size={15} color="#FFFFFF" />} />
+      </TouchableOpacity>
+    </View>
+  );
+}
+
+function makeStyles(t: Theme) {
+  return StyleSheet.create({
+    list: { marginTop: 8, gap: 4, paddingLeft: 8, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border },
+    replies: { marginLeft: 16, paddingLeft: 8, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border, gap: 4 },
+    item: { alignItems: 'flex-start' },
+    bubble: { maxWidth: '94%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.bg },
+    head: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 4 },
+    author: { flex: 1, minWidth: 0, fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.text },
+    authorLink: { flexShrink: 1, minWidth: 0 },
+    seal: { width: 16, height: 16, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
+    text: { marginTop: 2, fontSize: 13, lineHeight: 18, color: t.textSecondary },
+    actions: { height: 28, paddingLeft: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
+    time: { paddingHorizontal: 4, fontSize: 11, lineHeight: 14, color: t.textMute },
+    textAction: { height: 28, paddingHorizontal: 4, justifyContent: 'center' },
+    textActionLabel: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary },
+    // El campo cierra la caja: 12 abajo, como a los lados (la caja deja 4 y el renglón 8),
+    // y en la esquina su curva es la de la caja menos 12.
+    composer: { marginTop: 8, marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },
+    input: { flex: 1, minHeight: 36, borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', paddingHorizontal: 12, color: t.text, backgroundColor: t.fill },
+    send: { width: Layout.compact, height: Layout.compact, borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.accent },
+  });
+}

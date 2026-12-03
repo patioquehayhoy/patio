@@ -60,8 +60,8 @@ registramos lo que pasa en la app:
 
 - qué buscas, a qué hora, cuántos resultados hubo y si fue un platillo o un lugar;
 - qué lugares abres, sigues o dejas de seguir, qué platillos y avisos te gustan, qué
-  avisos compartes, qué reseñas publicas, qué perfiles abres y qué listas guardas o
-  compartes;
+  avisos comentas o compartes, qué reseñas publicas, qué perfiles abres y qué listas
+  guardas o compartes;
 - si tienes un negocio: cuándo publicas o actualizas tu menú, mandas un aviso o
   compartes la imagen de tu menú;
 - cuándo abres la app o una notificación.

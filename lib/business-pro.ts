@@ -1,4 +1,5 @@
 import { canonicalDishName } from '@/lib/menu-store';
+import { demoNoticeCommentCount } from '@/lib/notice-comments';
 import { getLikedNotices } from '@/lib/notice-likes';
 import { supabase } from '@/lib/supabase';
 
@@ -60,6 +61,7 @@ export type PatioNotice = {
   id?: string;
   likes?: number;
   liked?: boolean;
+  comments?: number;
 };
 export type PatioHighlights = { featuredDish: string | null; notice: PatioNotice | null };
 
@@ -93,11 +95,13 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
     return {
       featuredDish: demo?.featuredDishName ? canonicalDishName(demo.featuredDishName) : null,
       notice: await withMyLike(demo?.notice
-        ? { body: demo.notice, createdAt: new Date(), kind: 'promo', image: demo.noticeImage, id: `demo-notice-${negocioId}`, likes: demo.noticeLikes ?? 0 }
+        ? { body: demo.notice, createdAt: new Date(), kind: 'promo', image: demo.noticeImage, id: `demo-notice-${negocioId}`, likes: demo.noticeLikes ?? 0, comments: demoNoticeCommentCount(`demo-notice-${negocioId}`) }
         : null),
     };
   }
-  if (typeof __DEV__ !== 'undefined' && __DEV__ && negocioId === 'demo-mi-patio') return { featuredDish: null, notice: demoOwnNotice };
+  if (typeof __DEV__ !== 'undefined' && __DEV__ && negocioId === 'demo-mi-patio') {
+    return { featuredDish: null, notice: demoOwnNotice && { ...demoOwnNotice, comments: demoNoticeCommentCount(demoOwnNotice.id ?? '') } };
+  }
   if (!UUID.test(negocioId)) return { featuredDish: null, notice: null };
   const { data, error } = await supabase.rpc('patio_highlights', { target: negocioId });
   const row = !error && Array.isArray(data) ? data[0] : null;
@@ -112,6 +116,7 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
         id: row.notice_id ?? undefined,
         likes: Number(row.notice_likes ?? 0),
         liked: !!row.notice_liked,
+        comments: Number(row.notice_comments ?? 0),
       }
       : null),
   };

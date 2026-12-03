@@ -168,7 +168,7 @@ export default function PublicCollection() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar onBack={back} style={s.nav} right={item ? (
         <View style={s.navActions}>
-          <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Compartir lista" onPress={share}><Ionicons name="share-outline" size={20} color={theme.text} /></TouchableOpacity>
+          <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Compartir lista" onPress={share}><Ionicons name="arrow-redo-outline" size={20} color={theme.text} /></TouchableOpacity>
           {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.owner_id} onBlocked={blocked} />}
         </View>
       ) : undefined} />

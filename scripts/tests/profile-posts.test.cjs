@@ -27,7 +27,10 @@ test('the profile is laid out like Instagram: photo beside the numbers, icon tab
   assert.match(profile, /identity: \{ flexDirection: 'row', alignItems: 'center', gap: 16 \}/);
   // Un ícono por sección con su rayita, y la cuadrícula de orilla a orilla con cuadros de 3:4.
   assert.match(profile, /<IconTabs style=\{s\.sections\} value=\{section\} onChange=\{setPicked\} options=\{SECTIONS\} \/>/);
-  assert.match(profile, /key: 'fotos', label: 'Fotos', icon: 'apps-outline', iconOn: 'apps'/, 'Fotos: the 3×3 grid icon, like Instagram');
+  assert.match(profile, /key: 'fotos', label: 'Fotos', icon: 'cuadricula', iconOn: 'cuadricula'/, 'Fotos: the 3×3 grid icon, like Instagram');
+  // Los tres números con el mismo aire entre ellos y el último a la orilla del botón.
+  assert.match(profile, /stats: \{ flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 8 \}/);
+  assert.match(profile, /stat: \{ flexShrink: 1, minWidth: 0 \}/);
   assert.doesNotMatch(profile, /Segmented|Radius\.row/);
   assert.match(profile, /const GRID_GAP = 2;/);
   assert.match(profile, /const TILE_RATIO = 4 \/ 3;/);

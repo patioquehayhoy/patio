@@ -1,0 +1,43 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+const ts = require('typescript');
+
+// La letra de la interfaz (components/app-text): con los archivos de la fuente, cada peso
+// usa su archivo; sin ellos, la letra del sistema CON su peso. Sin eso, en el teléfono todo
+// salía en regular y se perdía la jerarquía (Parco, 3 dic 2026).
+function load(loadedFamilies) {
+  const code = ts.transpileModule(fs.readFileSync(path.resolve(__dirname, '../../components/app-text.tsx'), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React },
+  }).outputText;
+  const flatten = (style) => (Array.isArray(style) ? Object.assign({}, ...style.map(flatten)) : style ?? {});
+  const mocks = {
+    'expo-font': { isLoaded: (family) => loadedFamilies.includes(family) },
+    'react-native': { StyleSheet: { flatten }, Text: 'Text', TextInput: 'TextInput' },
+    '@/lib/theme': { Fonts: { brand: 'Monument-Black', text: 'NeueMontreal-Regular', textSemibold: 'NeueMontreal-Semibold' } },
+    react: { createElement: () => null },
+  };
+  const module = { exports: {} };
+  new Function('module', 'exports', 'require', code)(module, module.exports, (id) => mocks[id]);
+  return { ...module.exports, flatten };
+}
+
+test('without the font files, text keeps its weight in the system font', () => {
+  const { withAppFont, flatten } = load([]);
+  const name = flatten(withAppFont({ fontSize: 17, fontWeight: '700' }));
+  assert.equal(name.fontWeight, '700', 'a name stays bold');
+  assert.equal(name.fontFamily, undefined);
+  const brand = flatten(withAppFont({ fontFamily: 'Monument-Black', fontSize: 32 }));
+  assert.equal(brand.fontFamily, undefined, 'the brand falls back to the system');
+  assert.equal(brand.fontWeight, '700', 'bold, like the iOS large title');
+  const semibold = flatten(withAppFont({ fontFamily: 'NeueMontreal-Semibold', fontSize: 17 }));
+  assert.equal(semibold.fontWeight, '600');
+});
+
+test('with the font files, each weight uses its file', () => {
+  const { withAppFont, flatten } = load(['NeueMontreal-Regular', 'NeueMontreal-Semibold', 'Monument-Black']);
+  assert.deepEqual(flatten(withAppFont({ fontWeight: '700' })), { fontFamily: 'NeueMontreal-Semibold', fontWeight: 'normal' });
+  assert.deepEqual(flatten(withAppFont({ fontSize: 15 })), { fontSize: 15, fontFamily: 'NeueMontreal-Regular', fontWeight: 'normal' });
+  assert.deepEqual(flatten(withAppFont({ fontFamily: 'Monument-Black' })), { fontFamily: 'Monument-Black' });
+});

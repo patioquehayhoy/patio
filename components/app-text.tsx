@@ -1,3 +1,4 @@
+import { isLoaded } from 'expo-font';
 import { StyleSheet, Text as RNText, TextInput as RNTextInput, type TextInputProps, type TextProps, type TextStyle } from 'react-native';
 
 import { Fonts } from '@/lib/theme';
@@ -5,9 +6,40 @@ import { Fonts } from '@/lib/theme';
 // Neue Montreal en toda la interfaz. Las fuentes de archivo no tienen pesos
 // sintéticos: un fontWeight de 600 o más usa el archivo Semibold y el resto el
 // Regular. Un estilo que ya trae fontFamily (la marca, Monument) se respeta.
+//
+// Sin los archivos (las fuentes de prueba no viajan en git ni en los builds desde el
+// 29 oct 2026), la letra es la del sistema, San Francisco en iOS, CON sus pesos. Antes
+// se forzaba «normal» igual y en el teléfono todo salía en regular: nombres, números,
+// etiquetas y botones pesaban lo mismo que el texto (Parco, 3 dic 2026: «la jerarquía
+// colapsó»). La marca cae en negritas, como el título grande de iOS.
+const SYSTEM_WEIGHT: Record<string, TextStyle['fontWeight']> = {
+  [Fonts.brand]: '700',
+  [Fonts.textSemibold]: '600',
+  [Fonts.text]: '400',
+};
+
+// Las fuentes se cargan antes de dibujar el primer texto (app/_layout espera a useFonts);
+// se pregunta una vez por familia.
+const loaded = new Map<string, boolean>();
+function hasFont(family: string) {
+  let value = loaded.get(family);
+  if (value === undefined) {
+    try { value = isLoaded(family); } catch { value = false; }
+    loaded.set(family, value);
+  }
+  return value;
+}
+
 export function withAppFont(style: TextProps['style']): TextProps['style'] {
   const flat = (StyleSheet.flatten(style) ?? {}) as TextStyle;
-  if (flat.fontFamily) return style;
+  if (flat.fontFamily) {
+    const weight = SYSTEM_WEIGHT[flat.fontFamily];
+    if (weight === undefined || hasFont(flat.fontFamily)) return style;
+    const system: TextStyle = { ...flat, fontWeight: weight };
+    delete system.fontFamily;
+    return system;
+  }
+  if (!hasFont(Fonts.text)) return style;
   const weight = flat.fontWeight === 'bold' ? 700 : Number(flat.fontWeight ?? 400);
   return [style, { fontFamily: weight >= 600 ? Fonts.textSemibold : Fonts.text, fontWeight: 'normal' }];
 }

@@ -6,8 +6,14 @@ demás:
 - Arriba, su usuario (si tiene). Su foto de 80 a la izquierda («que no quede tosca») y, a su
   lado, su nombre (17) y sus números (17 y 15). Debajo, su descripción y un solo botón a lo
   ancho (Seguir / Siguiendo / Editar perfil).
-- Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Fotos (nueve cuadros,
-  `apps`, como la cuadrícula de Instagram), Reseñas (estrella), Listas.
+- Sus tres números con el mismo aire entre ellos y el último a la orilla del botón
+  (`space-between`); con columnas iguales quedaban 35 y 13 entre ellos.
+- Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Fotos (la cuadrícula
+  de 3 de Instagram, `'cuadricula'`, dibujada con el trazo de Ionicons porque Ionicons no la
+  trae; `apps` es de nueve puntos y parecía un teclado), Reseñas (estrella), Listas.
+- Una lista de alguien (`app/coleccion-publica/[id].tsx`) no repite nada: «Seguir» solo si no
+  la seguías al abrir (como el autor de un post en Instagram), sin «Lugares 3» encima (la fila
+  del perfil ya lo dijo) y su foto en el mismo gris que en su perfil.
 - Fotos: cuadrícula de 3 de orilla a orilla, 2 entre cuadros, verticales de 3:4, sin esquinas.
 - Reseñas: las mismas publicaciones que se abren desde una foto. Listas: como antes.
 
@@ -38,6 +44,15 @@ filas de lugar de siempre (`PlaceRow` en un `Group`), nunca un carrusel nuevo. E
 los ve en su propia ficha. Sin parecidos, no se dibuja. Sin historias para el lanzamiento
 (2 nov) y sin zoom en Guardados ni Explorar (abren de filas). Lo cuida
 `scripts/tests/recommendations.test.cjs`.
+
+## La letra sin sus archivos (3 dic 2026)
+
+Las fuentes de prueba (Neue Montreal y Monument) no viajan en git ni en los builds desde el
+29 oct, así que en el teléfono la letra es la del sistema. `components/app-text` la deja
+con sus pesos (la marca en negritas, como el título grande de iOS); antes forzaba «normal» y
+todo salía en regular: nombres, números, etiquetas y botones pesaban igual que el texto
+(Parco: «la jerarquía colapsó»). Con los archivos con licencia cargados en `useFonts`, cada
+peso vuelve a usar su archivo. Lo cuida `scripts/tests/app-text.test.cjs`.
 
 ## El aviso especial como un post (Parco, 2026-12-03)
 

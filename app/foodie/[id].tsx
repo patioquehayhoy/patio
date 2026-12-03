@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
-import { IconTabs } from '@/components/choice';
+import { IconTabs, type TabIcon } from '@/components/choice';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { ReviewPost } from '@/components/review-post';
 import { Group, IconTile, Row } from '@/components/group';
@@ -35,11 +35,11 @@ type LoadState = 'loading' | 'ready' | 'missing' | 'error';
 // (sus lugares y sus listas).
 type ProfileSection = 'fotos' | 'resenas' | 'listas';
 const SECTIONS = [
-  // Fotos: nueve cuadros, como la cuadrícula de 3 (Instagram).
-  { key: 'fotos', label: 'Fotos', icon: 'apps-outline', iconOn: 'apps' },
+  // Fotos: la cuadrícula de 3 de Instagram (components/choice, `GridGlyph`).
+  { key: 'fotos', label: 'Fotos', icon: 'cuadricula', iconOn: 'cuadricula' },
   { key: 'resenas', label: 'Reseñas', icon: 'star-outline', iconOn: 'star' },
   { key: 'listas', label: 'Listas', icon: 'list-outline', iconOn: 'list' },
-] as const satisfies readonly { key: ProfileSection; label: string; icon: string; iconOn: string }[];
+] as const satisfies readonly { key: ProfileSection; label: string; icon: TabIcon; iconOn: TabIcon }[];
 
 export default function FoodieProfile() {
   const params = useLocalSearchParams<{ id: string | string[]; name?: string | string[] }>();
@@ -480,8 +480,10 @@ const s = StyleSheet.create({
   lists: { paddingHorizontal: Layout.screen, paddingTop: 12 },
   listName: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
   desc: { ...Type.caption, marginTop: 2 },
-  stats: { flexDirection: 'row', marginTop: 8 },
-  stat: { flex: 1, minWidth: 0 },
+  // Mismo aire entre los tres números y el último a la orilla del botón de abajo (antes,
+  // columnas iguales con el texto a la izquierda dejaban 35 y 13 entre ellos).
+  stats: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 8 },
+  stat: { flexShrink: 1, minWidth: 0 },
   statValue: { fontSize: 17, fontWeight: '700', fontVariant: ['tabular-nums'], lineHeight: 22 },
   statLabel: { fontSize: 15, lineHeight: 20 },
   locked: { alignItems: 'center', marginTop: 24, marginHorizontal: Layout.screen, paddingVertical: 24 },

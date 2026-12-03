@@ -108,8 +108,11 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
  * rayita bajo la elegida, a todo lo ancho. El ícono elegido se llena y va en tinta; los otros,
  * en gris.
  */
+/** Un ícono de Ionicons o la cuadrícula de 3 (`'cuadricula'`), que Ionicons no trae. */
+export type TabIcon = keyof typeof Ionicons.glyphMap | 'cuadricula';
+
 export function IconTabs<K extends string>({ options, value, onChange, style }: {
-  options: readonly { key: K; label: string; icon: keyof typeof Ionicons.glyphMap; iconOn: keyof typeof Ionicons.glyphMap }[];
+  options: readonly { key: K; label: string; icon: TabIcon; iconOn: TabIcon }[];
   value: K;
   onChange: (key: K) => void;
   style?: StyleProp<ViewStyle>;
@@ -128,7 +131,11 @@ export function IconTabs<K extends string>({ options, value, onChange, style }: 
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             accessibilityLabel={option.label}>
-            <Ionicons name={on ? option.iconOn : option.icon} size={IconSize.tile} color={on ? theme.text : theme.textSecondary} />
+            {(() => {
+              const icon = on ? option.iconOn : option.icon;
+              const color = on ? theme.text : theme.textSecondary;
+              return icon === 'cuadricula' ? <GridGlyph color={color} /> : <Ionicons name={icon} size={IconSize.tile} color={color} />;
+            })()}
             {on && <View style={[s.iconTabMark, { backgroundColor: theme.text }]} />}
           </TouchableOpacity>
         );
@@ -137,8 +144,31 @@ export function IconTabs<K extends string>({ options, value, onChange, style }: 
   );
 }
 
+/**
+ * La cuadrícula de 3 de Instagram (Fotos), del tamaño de los íconos de las pestañas (22) y
+ * con el trazo de los de contorno de Ionicons (32 de 512, 1.375). Ionicons solo trae la de
+ * 2 × 2 y la de nueve puntos, que parece un teclado de teléfono.
+ */
+function GridGlyph({ color }: { color: string }) {
+  return (
+    <View style={s.gridIcon} accessible={false}>
+      <View style={[s.gridFrame, { borderColor: color }]}>
+        <View style={[s.gridLineV, { left: GRID_CELL, backgroundColor: color }]} />
+        <View style={[s.gridLineV, { left: GRID_CELL * 2 + GRID_STROKE, backgroundColor: color }]} />
+        <View style={[s.gridLineH, { top: GRID_CELL, backgroundColor: color }]} />
+        <View style={[s.gridLineH, { top: GRID_CELL * 2 + GRID_STROKE, backgroundColor: color }]} />
+      </View>
+    </View>
+  );
+}
+
 // Del riel a lo elegido: 2 por los cuatro lados, como en iOS.
 const RAIL = 2;
+// El trazo de los íconos de contorno de Ionicons a 22: 32 de 512.
+const GRID_STROKE = (IconSize.tile * 32) / 512;
+const GRID_FRAME = 18;
+// Nueve cuadros iguales: cada línea va después de uno y de dos cuadros (sin contar el marco).
+const GRID_CELL = (GRID_FRAME - GRID_STROKE * 4) / 3;
 
 const s = StyleSheet.create({
   chip: { minHeight: 44, maxWidth: '100%', paddingHorizontal: 16, paddingVertical: 8, borderRadius: Radius.option, borderCurve: 'continuous', borderWidth: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
@@ -155,4 +185,8 @@ const s = StyleSheet.create({
   iconTab: { flex: 1, minHeight: Layout.touchTarget, alignItems: 'center', justifyContent: 'center' },
   // La rayita de la pestaña elegida: 2 de alto, con 32 de aire a cada lado.
   iconTabMark: { position: 'absolute', left: 32, right: 32, bottom: 0, height: 2, borderRadius: 1 },
+  gridIcon: { width: IconSize.tile, height: IconSize.tile, alignItems: 'center', justifyContent: 'center' },
+  gridFrame: { width: GRID_FRAME, height: GRID_FRAME, borderWidth: GRID_STROKE, borderRadius: 3 },
+  gridLineV: { position: 'absolute', top: 0, bottom: 0, width: GRID_STROKE },
+  gridLineH: { position: 'absolute', left: 0, right: 0, height: GRID_STROKE },
 });

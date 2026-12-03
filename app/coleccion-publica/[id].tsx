@@ -2,7 +2,7 @@ import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
 import { AvatarCircle } from '@/components/avatar-circle';
-import { Group, GroupLabel, Row, Tile } from '@/components/group';
+import { Group, Row, Tile } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { PlaceIcon } from '@/components/place-icon';
 import { Ionicons } from '@expo/vector-icons';
@@ -46,6 +46,9 @@ export default function PublicCollection() {
   // cuenta y no cada publicación: sus listas viven en su perfil.
   const [ownerName, setOwnerName] = useState('');
   const [follow, setFollow] = useState<FollowStatus>('none');
+  // «Seguir» solo si no la seguías al abrir, como el autor de una publicación en Instagram:
+  // si ya la sigues no se repite el «Siguiendo» de su perfil (Parco, 3 dic 2026: redundancia).
+  const [offerFollow, setOfferFollow] = useState(false);
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<LoadState>('loading');
   const [saving, setSaving] = useState(false);
@@ -59,6 +62,7 @@ export default function PublicCollection() {
     setPlaces([]);
     setOwnerName('');
     setFollow('none');
+    setOfferFollow(false);
     setOwn(false);
     try {
       if (!id) { setState('missing'); return; }
@@ -75,6 +79,7 @@ export default function PublicCollection() {
         setOwnerName(list.ownerName);
         setOwn(list.ownerId === DEMO_ME.id);
         setFollow(isDemoFollowing(list.ownerId) ? 'accepted' : 'none');
+        setOfferFollow(!isDemoFollowing(list.ownerId));
         setState('ready');
         return;
       }
@@ -96,6 +101,7 @@ export default function PublicCollection() {
       if (request !== requestRef.current) return;
       setOwnerName(owner.data?.display_name?.trim() ?? '');
       setFollow(relation);
+      setOfferFollow(relation === 'none');
       setItem(collection.data);
       const reviews = new Map(authorReviews.map((review) => [review.placeId, review]));
       const byId = new Map(patios.map((patio) => [patio.id, patio]));
@@ -181,19 +187,19 @@ export default function PublicCollection() {
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
           {!!item.description && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow(item.description)}</Text>}
           {/* Quién la armó en un renglón (como el autor de una publicación): tocarlo abre su
-              perfil; a la derecha, seguirlo. */}
+              perfil; a la derecha, «Seguir» si todavía no la sigues. La misma foto gris del perfil. */}
           <View style={s.byline}>
             <TouchableOpacity activeOpacity={0.7} style={s.author} accessibilityRole="link" accessibilityLabel={ownerName ? `Ver perfil de ${ownerName}` : 'Ver perfil de quien la armó'}
               onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id, ...(ownerName ? { name: ownerName } : {}) } })}>
-              <AvatarCircle name={ownerName || '?'} size={32} backgroundColor={theme.surface2} textColor={theme.textSecondary} />
+              <AvatarCircle name={ownerName || '?'} size={32} backgroundColor={theme.fill} textColor={theme.textSecondary} />
               <Text style={[s.authorName, { color: theme.text }]} numberOfLines={1}>{ownerName || 'Quien la armó'}</Text>
             </TouchableOpacity>
-            {!own && <CompactButton tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} busy={saving} selected={follow !== 'none'} onPress={toggleFollow}
+            {!own && offerFollow && <CompactButton tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} busy={saving} selected={follow !== 'none'} onPress={toggleFollow}
               accessibilityLabel={follow === 'accepted' ? `Dejar de seguir a ${ownerName || 'esta persona'}` : follow === 'pending' ? 'Retirar solicitud para seguir' : `Seguir a ${ownerName || 'esta persona'}`} />}
           </View>
-          {!!places.length && <GroupLabel right={String(places.length)}>Lugares</GroupLabel>}
+          {/* Sin «Lugares 3» encima: la fila del perfil ya dijo cuántos y aquí se ven. */}
           {!!places.length && (
-            <Group>
+            <Group style={s.places}>
               {places.map((place) => place.patio ? (
                 <PlaceRow key={place.id} patio={place.patio} note={place.note} actions={placeActions} onPress={() => router.push(`/patio/${place.id}`)} />
               ) : (
@@ -219,4 +225,5 @@ const s = StyleSheet.create({
   byline: { marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   author: { flex: 1, minWidth: 0, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8 },
   authorName: { flexShrink: 1, fontSize: 15, lineHeight: 20, fontWeight: '700' },
+  places: { marginTop: 24 },
 });

@@ -230,6 +230,7 @@ test('an outline is 1 point, in the line of Apple, and only on what it belongs t
     'components/patio-identity-icon.tsx frame', 'components/business-logo-picker.tsx tile', // el filo de un logo o una foto
     'app/foto-menu.tsx pageThumb', 'app/foto-menu.tsx shutterOuter', 'app/onboarding.tsx shutter', // cámara
     'components/foodie-loading.tsx arc', // el arco que gira
+    'components/choice.tsx gridFrame', // el ícono de la cuadrícula (Ionicons no lo trae), con el trazo de sus íconos
   ]);
   const wrong = [];
   visit((context) => {

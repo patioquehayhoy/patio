@@ -173,3 +173,11 @@ for (const kind of ['profile', 'collection']) {
     assert.equal(screen.action(), undefined);
   });
 }
+
+test('a list repeats nothing: «Seguir» only if you did not follow, no «Lugares 3», the same gray photo', () => {
+  const list = fs.readFileSync(path.resolve(__dirname, '../../app/coleccion-publica/[id].tsx'), 'utf8');
+  assert.match(list, /setOfferFollow\(relation === 'none'\)/);
+  assert.match(list, /\{!own && offerFollow && <CompactButton/);
+  assert.doesNotMatch(list, />Lugares<\/GroupLabel>/);
+  assert.match(list, /<AvatarCircle name=\{ownerName \|\| '\?'\} size=\{32\} backgroundColor=\{theme\.fill\}/);
+});

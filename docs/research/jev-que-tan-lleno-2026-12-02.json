@@ -1,0 +1,4118 @@
+{
+ "estudio": {
+  "nombre": "que-tan-lleno",
+  "app": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cocinas económicas cercanas. La página de cada lugar trae su menú del día, reseñas, horario, un mapita y una tarjeta «Qué tan lleno» con barras por hora, como la de Google Maps.",
+  "preguntas": [
+   {
+    "id": "confianza",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "visitas": "Sale de visitas reales: la app nota cuándo alguien estuvo dentro del lugar más de 5 minutos, sin su nombre, como Google Maps. Necesita que algunas personas den permiso de ubicación también con la app cerrada.",
+     "abrir_cerca": "Sale de cuántas personas abrieron la app a menos de 100 metros del lugar, sin su nombre. No sabe si entraron ni cuánto tiempo estuvieron; puede contar a quien pasaba por la calle o estaba en el local de al lado.",
+     "negocio": "Lo dice el propio negocio con un botón: «Hay mesa» o «Está lleno». Vale dos horas.",
+     "personas": "Lo dicen otras personas que están en el lugar, contestando «¿Hay lugar ahorita?» con un toque."
+    },
+    "texto": "Vas a ir a comer en 15 minutos y quieres saber si habrá lugar. ¿En cuál de las `opciones` confías más?"
+   },
+   {
+    "id": "permiso",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "si_beneficio": "La app te pregunta: «¿Te avisamos al salir de un lugar para que digas qué te pareció? Usa tu ubicación también con la app cerrada; lo apagas cuando quieras». Aceptas.",
+     "no": "No aceptas: no quieres que la app use tu ubicación con la app cerrada."
+    },
+    "texto": "¿Qué harías ante la pregunta de las `opciones`?"
+   },
+   {
+    "id": "contestar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Estás comiendo en el lugar y la app te pregunta «¿Hay lugar ahorita?» con tres botones. ¿Qué tanto contestarías?"
+   },
+   {
+    "id": "negocio_honesto",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Si el propio negocio dice «Hay mesa», ¿qué tanto le crees?"
+   },
+   {
+    "id": "negocio_presiona",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Tienes en la app dos botones, «Hay mesa» y «Está lleno», que dura dos horas. ¿Qué tanto los usarías en un día de trabajo?"
+   },
+   {
+    "id": "negocio_valor",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "horas": "Ver a qué horas y qué días se llena más tu lugar, sacado de visitas reales de clientes.",
+     "boton": "Tener el botón «Hay mesa / Está lleno» para avisar cómo estás ahorita.",
+     "nada": "Ninguna de las dos me sirve."
+    },
+    "texto": "¿Cuál de las `opciones` te sirve más para tu negocio?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.365,
+      "abrir_cerca": 0.0,
+      "negocio": 0.125,
+      "personas": 0.51
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "personas",
+       "visitas"
+      ],
+      [
+       "negocio",
+       "personas",
+       "visitas",
+       "abrir_cerca"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.32,
+      "no": 0.6799999999999999
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.58
+    },
+    "negocio_honesto": {
+     "score": 1.87
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.37,
+      "abrir_cerca": 0.005,
+      "negocio": 0.245,
+      "personas": 0.38
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "abrir_cerca",
+       "negocio",
+       "visitas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.245,
+      "no": 0.7549999999999999
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.58
+    },
+    "negocio_honesto": {
+     "score": 1.87
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.29000000000000004,
+      "abrir_cerca": 0.01,
+      "negocio": 0.13,
+      "personas": 0.5700000000000001
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ],
+      [
+       "personas",
+       "negocio",
+       "abrir_cerca",
+       "visitas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.18,
+      "no": 0.8200000000000001
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.62
+    },
+    "negocio_honesto": {
+     "score": 1.79
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.24,
+      "abrir_cerca": 0.0,
+      "negocio": 0.215,
+      "personas": 0.5449999999999999
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "personas",
+       "visitas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.365,
+      "no": 0.635
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.73
+    },
+    "negocio_honesto": {
+     "score": 2.0
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.275,
+      "abrir_cerca": 0.01,
+      "negocio": 0.165,
+      "personas": 0.55
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "abrir_cerca",
+       "negocio",
+       "visitas"
+      ],
+      [
+       "personas",
+       "visitas",
+       "negocio",
+       "abrir_cerca"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.29000000000000004,
+      "no": 0.71
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.57
+    },
+    "negocio_honesto": {
+     "score": 1.78
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.095,
+      "abrir_cerca": 0.0,
+      "negocio": 0.16,
+      "personas": 0.745
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "visitas",
+       "abrir_cerca",
+       "negocio",
+       "personas"
+      ],
+      [
+       "abrir_cerca",
+       "visitas",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.395,
+      "no": 0.605
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.66
+    },
+    "negocio_honesto": {
+     "score": 1.82
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.305,
+      "abrir_cerca": 0.01,
+      "negocio": 0.08499999999999999,
+      "personas": 0.6
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "negocio",
+       "abrir_cerca",
+       "personas",
+       "visitas"
+      ],
+      [
+       "personas",
+       "visitas",
+       "abrir_cerca",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.32,
+      "no": 0.6799999999999999
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.99
+    },
+    "negocio_honesto": {
+     "score": 1.61
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.365,
+      "abrir_cerca": 0.0,
+      "negocio": 0.12000000000000001,
+      "personas": 0.515
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "visitas",
+       "personas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "negocio",
+       "personas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.255,
+      "no": 0.745
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.83
+    },
+    "negocio_honesto": {
+     "score": 1.71
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.045,
+      "abrir_cerca": 0.005,
+      "negocio": 0.495,
+      "personas": 0.45499999999999996
+     },
+     "elige": "negocio",
+     "ordenes": [
+      [
+       "negocio",
+       "visitas",
+       "abrir_cerca",
+       "personas"
+      ],
+      [
+       "negocio",
+       "visitas",
+       "abrir_cerca",
+       "personas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.07500000000000001,
+      "no": 0.925
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 1.78
+    },
+    "negocio_honesto": {
+     "score": 1.6
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.16,
+      "abrir_cerca": 0.005,
+      "negocio": 0.37,
+      "personas": 0.46499999999999997
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "personas",
+       "visitas"
+      ],
+      [
+       "negocio",
+       "personas",
+       "visitas",
+       "abrir_cerca"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.11,
+      "no": 0.89
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 1.66
+    },
+    "negocio_honesto": {
+     "score": 1.54
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.07500000000000001,
+      "abrir_cerca": 0.01,
+      "negocio": 0.355,
+      "personas": 0.56
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "abrir_cerca",
+       "negocio",
+       "visitas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.05,
+      "no": 0.95
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 1.86
+    },
+    "negocio_honesto": {
+     "score": 1.79
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.07,
+      "abrir_cerca": 0.0,
+      "negocio": 0.375,
+      "personas": 0.5549999999999999
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ],
+      [
+       "personas",
+       "negocio",
+       "abrir_cerca",
+       "visitas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.12000000000000001,
+      "no": 0.88
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.21
+    },
+    "negocio_honesto": {
+     "score": 1.77
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.030000000000000002,
+      "abrir_cerca": 0.0,
+      "negocio": 0.515,
+      "personas": 0.455
+     },
+     "elige": "negocio",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "personas",
+       "visitas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.02,
+      "no": 0.98
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 1.57
+    },
+    "negocio_honesto": {
+     "score": 1.48
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.075,
+      "abrir_cerca": 0.0,
+      "negocio": 0.43,
+      "personas": 0.495
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "abrir_cerca",
+       "negocio",
+       "visitas"
+      ],
+      [
+       "personas",
+       "visitas",
+       "negocio",
+       "abrir_cerca"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.055,
+      "no": 0.945
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.18
+    },
+    "negocio_honesto": {
+     "score": 1.89
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.155,
+      "abrir_cerca": 0.0,
+      "negocio": 0.295,
+      "personas": 0.55
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "visitas",
+       "abrir_cerca",
+       "negocio",
+       "personas"
+      ],
+      [
+       "abrir_cerca",
+       "visitas",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.265,
+      "no": 0.735
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.79
+    },
+    "negocio_honesto": {
+     "score": 1.79
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.275,
+      "abrir_cerca": 0.005,
+      "negocio": 0.22500000000000003,
+      "personas": 0.495
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "negocio",
+       "abrir_cerca",
+       "personas",
+       "visitas"
+      ],
+      [
+       "personas",
+       "visitas",
+       "abrir_cerca",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.24,
+      "no": 0.76
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.98
+    },
+    "negocio_honesto": {
+     "score": 1.86
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.275,
+      "abrir_cerca": 0.0,
+      "negocio": 0.19,
+      "personas": 0.535
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "visitas",
+       "personas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "negocio",
+       "personas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.16,
+      "no": 0.84
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.74
+    },
+    "negocio_honesto": {
+     "score": 1.86
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.305,
+      "abrir_cerca": 0.01,
+      "negocio": 0.14500000000000002,
+      "personas": 0.54
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "negocio",
+       "visitas",
+       "abrir_cerca",
+       "personas"
+      ],
+      [
+       "negocio",
+       "visitas",
+       "abrir_cerca",
+       "personas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.545,
+      "no": 0.45499999999999996
+     },
+     "elige": "si_beneficio",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.9
+    },
+    "negocio_honesto": {
+     "score": 1.93
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.21500000000000002,
+      "abrir_cerca": 0.005,
+      "negocio": 0.15,
+      "personas": 0.63
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "negocio",
+       "abrir_cerca",
+       "personas",
+       "visitas"
+      ],
+      [
+       "abrir_cerca",
+       "negocio",
+       "personas",
+       "visitas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.525,
+      "no": 0.475
+     },
+     "elige": "si_beneficio",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.72
+    },
+    "negocio_honesto": {
+     "score": 2.11
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.345,
+      "abrir_cerca": 0.005,
+      "negocio": 0.135,
+      "personas": 0.515
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "abrir_cerca",
+       "negocio",
+       "visitas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.245,
+      "no": 0.7549999999999999
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.6
+    },
+    "negocio_honesto": {
+     "score": 2.02
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.25,
+      "abrir_cerca": 0.005,
+      "negocio": 0.15000000000000002,
+      "personas": 0.595
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ],
+      [
+       "personas",
+       "negocio",
+       "abrir_cerca",
+       "visitas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.525,
+      "no": 0.47500000000000003
+     },
+     "elige": "si_beneficio",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 3.14
+    },
+    "negocio_honesto": {
+     "score": 1.79
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.25,
+      "abrir_cerca": 0.0,
+      "negocio": 0.14,
+      "personas": 0.61
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "personas",
+       "visitas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.555,
+      "no": 0.445
+     },
+     "elige": "si_beneficio",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 3.02
+    },
+    "negocio_honesto": {
+     "score": 1.59
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.29000000000000004,
+      "abrir_cerca": 0.005,
+      "negocio": 0.23500000000000001,
+      "personas": 0.47
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "abrir_cerca",
+       "negocio",
+       "visitas"
+      ],
+      [
+       "personas",
+       "visitas",
+       "negocio",
+       "abrir_cerca"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.405,
+      "no": 0.595
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.83
+    },
+    "negocio_honesto": {
+     "score": 1.96
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.11000000000000001,
+      "abrir_cerca": 0.0,
+      "negocio": 0.185,
+      "personas": 0.7050000000000001
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "visitas",
+       "abrir_cerca",
+       "negocio",
+       "personas"
+      ],
+      [
+       "abrir_cerca",
+       "visitas",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.31,
+      "no": 0.69
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.48
+    },
+    "negocio_honesto": {
+     "score": 1.78
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.26,
+      "abrir_cerca": 0.01,
+      "negocio": 0.175,
+      "personas": 0.555
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "negocio",
+       "abrir_cerca",
+       "personas",
+       "visitas"
+      ],
+      [
+       "personas",
+       "visitas",
+       "abrir_cerca",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.355,
+      "no": 0.645
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.8
+    },
+    "negocio_honesto": {
+     "score": 1.88
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.15000000000000002,
+      "abrir_cerca": 0.0,
+      "negocio": 0.365,
+      "personas": 0.485
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "visitas",
+       "personas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "negocio",
+       "personas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.26,
+      "no": 0.74
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.5
+    },
+    "negocio_honesto": {
+     "score": 1.77
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.38,
+      "abrir_cerca": 0.01,
+      "negocio": 0.235,
+      "personas": 0.375
+     },
+     "elige": "visitas",
+     "ordenes": [
+      [
+       "negocio",
+       "visitas",
+       "abrir_cerca",
+       "personas"
+      ],
+      [
+       "negocio",
+       "visitas",
+       "abrir_cerca",
+       "personas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.45999999999999996,
+      "no": 0.54
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.51
+    },
+    "negocio_honesto": {
+     "score": 1.74
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.31,
+      "abrir_cerca": 0.0,
+      "negocio": 0.135,
+      "personas": 0.555
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "negocio",
+       "abrir_cerca",
+       "personas",
+       "visitas"
+      ],
+      [
+       "abrir_cerca",
+       "negocio",
+       "personas",
+       "visitas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.42000000000000004,
+      "no": 0.5800000000000001
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.65
+    },
+    "negocio_honesto": {
+     "score": 1.92
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.28500000000000003,
+      "abrir_cerca": 0.0,
+      "negocio": 0.195,
+      "personas": 0.52
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "visitas",
+       "negocio",
+       "abrir_cerca"
+      ],
+      [
+       "negocio",
+       "personas",
+       "visitas",
+       "abrir_cerca"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.39,
+      "no": 0.6100000000000001
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.67
+    },
+    "negocio_honesto": {
+     "score": 1.78
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.10500000000000001,
+      "abrir_cerca": 0.005,
+      "negocio": 0.21500000000000002,
+      "personas": 0.675
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ],
+      [
+       "personas",
+       "negocio",
+       "abrir_cerca",
+       "visitas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.275,
+      "no": 0.7250000000000001
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.58
+    },
+    "negocio_honesto": {
+     "score": 1.8
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.365,
+      "abrir_cerca": 0.0,
+      "negocio": 0.195,
+      "personas": 0.43999999999999995
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "personas",
+       "visitas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.29,
+      "no": 0.71
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.8
+    },
+    "negocio_honesto": {
+     "score": 1.82
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.255,
+      "abrir_cerca": 0.01,
+      "negocio": 0.175,
+      "personas": 0.56
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "abrir_cerca",
+       "negocio",
+       "visitas"
+      ],
+      [
+       "personas",
+       "visitas",
+       "negocio",
+       "abrir_cerca"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.235,
+      "no": 0.765
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.76
+    },
+    "negocio_honesto": {
+     "score": 2.02
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.08499999999999999,
+      "abrir_cerca": 0.0,
+      "negocio": 0.485,
+      "personas": 0.43000000000000005
+     },
+     "elige": "negocio",
+     "ordenes": [
+      [
+       "visitas",
+       "abrir_cerca",
+       "negocio",
+       "personas"
+      ],
+      [
+       "abrir_cerca",
+       "visitas",
+       "personas",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.115,
+      "no": 0.885
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.1
+    },
+    "negocio_honesto": {
+     "score": 1.86
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.38,
+      "abrir_cerca": 0.005,
+      "negocio": 0.15000000000000002,
+      "personas": 0.46499999999999997
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "negocio",
+       "abrir_cerca",
+       "personas",
+       "visitas"
+      ],
+      [
+       "personas",
+       "visitas",
+       "abrir_cerca",
+       "negocio"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.125,
+      "no": 0.875
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.47
+    },
+    "negocio_honesto": {
+     "score": 1.55
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.24,
+      "abrir_cerca": 0.005,
+      "negocio": 0.14,
+      "personas": 0.615
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "abrir_cerca",
+       "negocio",
+       "visitas",
+       "personas"
+      ],
+      [
+       "visitas",
+       "abrir_cerca",
+       "negocio",
+       "personas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.325,
+      "no": 0.675
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "si_beneficio",
+       "no"
+      ],
+      [
+       "si_beneficio",
+       "no"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 2.91
+    },
+    "negocio_honesto": {
+     "score": 1.77
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "confianza": {
+     "probabilidades": {
+      "visitas": 0.045,
+      "abrir_cerca": 0.005,
+      "negocio": 0.6950000000000001,
+      "personas": 0.255
+     },
+     "elige": "negocio",
+     "ordenes": [
+      [
+       "negocio",
+       "visitas",
+       "abrir_cerca",
+       "personas"
+      ],
+      [
+       "negocio",
+       "visitas",
+       "abrir_cerca",
+       "personas"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "si_beneficio": 0.03,
+      "no": 0.97
+     },
+     "elige": "no",
+     "ordenes": [
+      [
+       "no",
+       "si_beneficio"
+      ],
+      [
+       "no",
+       "si_beneficio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "contestar": {
+     "score": 0.53
+    },
+    "negocio_honesto": {
+     "score": 1.29
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.685,
+      "boton": 0.29,
+      "nada": 0.025
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "boton",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.59
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.5249999999999999,
+      "boton": 0.44999999999999996,
+      "nada": 0.025
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "horas",
+       "boton",
+       "nada"
+      ],
+      [
+       "horas",
+       "nada",
+       "boton"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.28
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.5800000000000001,
+      "boton": 0.37,
+      "nada": 0.05
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "boton",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.11
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.725,
+      "boton": 0.255,
+      "nada": 0.02
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "boton",
+       "nada",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.85
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.5900000000000001,
+      "boton": 0.395,
+      "nada": 0.015
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "horas",
+       "boton"
+      ],
+      [
+       "nada",
+       "boton",
+       "horas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.32
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.675,
+      "boton": 0.315,
+      "nada": 0.01
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "horas",
+       "boton"
+      ],
+      [
+       "horas",
+       "nada",
+       "boton"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.86
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.58,
+      "boton": 0.4,
+      "nada": 0.02
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "horas",
+       "boton",
+       "nada"
+      ],
+      [
+       "boton",
+       "nada",
+       "horas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.8
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.755,
+      "boton": 0.23,
+      "nada": 0.015
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "boton",
+       "horas",
+       "nada"
+      ],
+      [
+       "nada",
+       "horas",
+       "boton"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.24
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.6799999999999999,
+      "boton": 0.215,
+      "nada": 0.10500000000000001
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "boton",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 1.18
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.66,
+      "boton": 0.275,
+      "nada": 0.065
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "boton",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 1.9
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.16999999999999998,
+      "boton": 0.6950000000000001,
+      "nada": 0.135
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "horas",
+       "boton",
+       "nada"
+      ],
+      [
+       "horas",
+       "nada",
+       "boton"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 1.56
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.39,
+      "boton": 0.5349999999999999,
+      "nada": 0.075
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "nada",
+       "boton",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.26
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.72,
+      "boton": 0.23,
+      "nada": 0.05
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "boton",
+       "nada",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.26
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.63,
+      "boton": 0.36,
+      "nada": 0.01
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "horas",
+       "boton"
+      ],
+      [
+       "nada",
+       "boton",
+       "horas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.71
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.615,
+      "boton": 0.33999999999999997,
+      "nada": 0.045
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "horas",
+       "boton"
+      ],
+      [
+       "horas",
+       "nada",
+       "boton"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 1.95
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.81,
+      "boton": 0.17500000000000002,
+      "nada": 0.015
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "horas",
+       "boton",
+       "nada"
+      ],
+      [
+       "boton",
+       "nada",
+       "horas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.42
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.7050000000000001,
+      "boton": 0.28,
+      "nada": 0.015
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "boton",
+       "horas",
+       "nada"
+      ],
+      [
+       "nada",
+       "horas",
+       "boton"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.7
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.905,
+      "boton": 0.08,
+      "nada": 0.015
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "boton",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.46
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.745,
+      "boton": 0.135,
+      "nada": 0.12
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "boton",
+       "nada",
+       "horas"
+      ],
+      [
+       "boton",
+       "nada",
+       "horas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 1.0
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.43,
+      "boton": 0.515,
+      "nada": 0.055
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "horas",
+       "boton",
+       "nada"
+      ],
+      [
+       "horas",
+       "nada",
+       "boton"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 1.22
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.785,
+      "boton": 0.18,
+      "nada": 0.035
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "boton",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.05
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.42500000000000004,
+      "boton": 0.22,
+      "nada": 0.355
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "boton",
+       "nada",
+       "horas"
+      ],
+      [
+       "boton",
+       "horas",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 0.98
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.605,
+      "boton": 0.385,
+      "nada": 0.01
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "horas",
+       "boton"
+      ],
+      [
+       "nada",
+       "boton",
+       "horas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.31
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "negocio_valor": {
+     "probabilidades": {
+      "horas": 0.565,
+      "boton": 0.42000000000000004,
+      "nada": 0.015
+     },
+     "elige": "horas",
+     "ordenes": [
+      [
+       "nada",
+       "horas",
+       "boton"
+      ],
+      [
+       "horas",
+       "nada",
+       "boton"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": {
+     "score": 2.55
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.2247222222222222,
+      0.2247222222222222
+     ],
+     "abrir_cerca": [
+      0.003888888888888889,
+      0.003888888888888889
+     ],
+     "negocio": [
+      0.2443055555555556,
+      0.2443055555555556
+     ],
+     "personas": [
+      0.5270833333333332,
+      0.5270833333333332
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.27374999999999994,
+      0.27374999999999994
+     ],
+     "no": [
+      0.7262499999999998,
+      0.7262499999999998
+     ]
+    },
+    "negocio_valor": {
+     "horas": [
+      0.5997058823529412,
+      0.623125
+     ],
+     "boton": [
+      0.3513725490196078,
+      0.3227083333333333
+     ],
+     "nada": [
+      0.04892156862745097,
+      0.054166666666666675
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     2.1998039215686274,
+     2.148333333333333
+    ],
+    "negocio_honesto": [
+     1.7891666666666675,
+     1.7891666666666675
+    ],
+    "contestar": [
+     2.5083333333333333,
+     2.5083333333333333
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.2247222222222222,
+      0.2247222222222222
+     ],
+     "abrir_cerca": [
+      0.003888888888888889,
+      0.003888888888888889
+     ],
+     "negocio": [
+      0.2443055555555556,
+      0.2443055555555556
+     ],
+     "personas": [
+      0.5270833333333332,
+      0.5270833333333332
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.27374999999999994,
+      0.27374999999999994
+     ],
+     "no": [
+      0.7262499999999998,
+      0.7262499999999998
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.7891666666666675,
+     1.7891666666666675
+    ],
+    "contestar": [
+     2.5083333333333333,
+     2.5083333333333333
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.5997058823529412,
+      0.623125
+     ],
+     "boton": [
+      0.3513725490196078,
+      0.3227083333333333
+     ],
+     "nada": [
+      0.04892156862745097,
+      0.054166666666666675
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     2.1998039215686274,
+     2.148333333333333
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.045,
+      0.045
+     ],
+     "abrir_cerca": [
+      0.005,
+      0.005
+     ],
+     "negocio": [
+      0.6950000000000001,
+      0.6950000000000001
+     ],
+     "personas": [
+      0.255,
+      0.255
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.03,
+      0.03
+     ],
+     "no": [
+      0.97,
+      0.97
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.29,
+     1.29
+    ],
+    "contestar": [
+     0.53,
+     0.53
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.265,
+      0.265
+     ],
+     "abrir_cerca": [
+      0.005,
+      0.005
+     ],
+     "negocio": [
+      0.3,
+      0.3
+     ],
+     "personas": [
+      0.43,
+      0.43
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.36,
+      0.36
+     ],
+     "no": [
+      0.64,
+      0.64
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.755,
+     1.755
+    ],
+    "contestar": [
+     2.505,
+     2.505
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.235,
+      0.235
+     ],
+     "abrir_cerca": [
+      0.0025,
+      0.0025
+     ],
+     "negocio": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "personas": [
+      0.5575,
+      0.5575
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.2825,
+      0.2825
+     ],
+     "no": [
+      0.7175,
+      0.7175
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.81,
+     1.81
+    ],
+    "contestar": [
+     2.69,
+     2.69
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.26,
+      0.26
+     ],
+     "abrir_cerca": [
+      0.005,
+      0.005
+     ],
+     "negocio": [
+      0.1325,
+      0.1325
+     ],
+     "personas": [
+      0.6025,
+      0.6025
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.31500000000000006,
+      0.31500000000000006
+     ],
+     "no": [
+      0.6849999999999999,
+      0.6849999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.73,
+     1.73
+    ],
+    "contestar": [
+     2.7625,
+     2.7625
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.31,
+      0.31
+     ],
+     "abrir_cerca": [
+      0.005,
+      0.005
+     ],
+     "negocio": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "personas": [
+      0.54,
+      0.54
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.225,
+      0.225
+     ],
+     "no": [
+      0.775,
+      0.775
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.6600000000000001,
+     1.6600000000000001
+    ],
+    "contestar": [
+     2.6900000000000004,
+     2.6900000000000004
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.26333333333333336,
+      0.26333333333333336
+     ],
+     "abrir_cerca": [
+      0.0033333333333333335,
+      0.0033333333333333335
+     ],
+     "negocio": [
+      0.17500000000000002,
+      0.17500000000000002
+     ],
+     "personas": [
+      0.5583333333333333,
+      0.5583333333333333
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.49500000000000005,
+      0.49500000000000005
+     ],
+     "no": [
+      0.505,
+      0.505
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.78,
+     1.78
+    ],
+    "contestar": [
+     2.9966666666666666,
+     2.9966666666666666
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.28833333333333333,
+      0.28833333333333333
+     ],
+     "abrir_cerca": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "negocio": [
+      0.14333333333333334,
+      0.14333333333333334
+     ],
+     "personas": [
+      0.5616666666666666,
+      0.5616666666666666
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.4383333333333333,
+      0.4383333333333333
+     ],
+     "no": [
+      0.5616666666666666,
+      0.5616666666666666
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     2.02,
+     2.02
+    ],
+    "contestar": [
+     2.74,
+     2.74
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "abrir_cerca": [
+      0.0,
+      0.0
+     ],
+     "negocio": [
+      0.40249999999999997,
+      0.40249999999999997
+     ],
+     "personas": [
+      0.5249999999999999,
+      0.5249999999999999
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.08750000000000001,
+      0.08750000000000001
+     ],
+     "no": [
+      0.9125,
+      0.9125
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.83,
+     1.83
+    ],
+    "contestar": [
+     2.1950000000000003,
+     2.1950000000000003
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "abrir_cerca": [
+      0.0,
+      0.0
+     ],
+     "negocio": [
+      0.515,
+      0.515
+     ],
+     "personas": [
+      0.455,
+      0.455
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.02,
+      0.02
+     ],
+     "no": [
+      0.98,
+      0.98
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.48,
+     1.48
+    ],
+    "contestar": [
+     1.57,
+     1.57
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.23500000000000001,
+      0.23500000000000001
+     ],
+     "abrir_cerca": [
+      0.0016666666666666668,
+      0.0016666666666666668
+     ],
+     "negocio": [
+      0.23666666666666666,
+      0.23666666666666666
+     ],
+     "personas": [
+      0.5266666666666667,
+      0.5266666666666667
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.22166666666666668,
+      0.22166666666666668
+     ],
+     "no": [
+      0.7783333333333333,
+      0.7783333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.836666666666667,
+     1.836666666666667
+    ],
+    "contestar": [
+     2.8366666666666664,
+     2.8366666666666664
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.185,
+      0.185
+     ],
+     "abrir_cerca": [
+      0.005,
+      0.005
+     ],
+     "negocio": [
+      0.18,
+      0.18
+     ],
+     "personas": [
+      0.6300000000000001,
+      0.6300000000000001
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.3325,
+      0.3325
+     ],
+     "no": [
+      0.6675,
+      0.6675
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.83,
+     1.83
+    ],
+    "contestar": [
+     2.6399999999999997,
+     2.6399999999999997
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.31625,
+      0.31625
+     ],
+     "abrir_cerca": [
+      0.00375,
+      0.00375
+     ],
+     "negocio": [
+      0.17875,
+      0.17875
+     ],
+     "personas": [
+      0.50125,
+      0.50125
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.27749999999999997,
+      0.27749999999999997
+     ],
+     "no": [
+      0.7224999999999999,
+      0.7224999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.8825,
+     1.8825
+    ],
+    "contestar": [
+     2.6275,
+     2.6275
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.2975,
+      0.2975
+     ],
+     "abrir_cerca": [
+      0.0,
+      0.0
+     ],
+     "negocio": [
+      0.165,
+      0.165
+     ],
+     "personas": [
+      0.5375000000000001,
+      0.5375000000000001
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.405,
+      0.405
+     ],
+     "no": [
+      0.5950000000000001,
+      0.5950000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.85,
+     1.85
+    ],
+    "contestar": [
+     2.66,
+     2.66
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.09333333333333334,
+      0.09333333333333334
+     ],
+     "abrir_cerca": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "negocio": [
+      0.4066666666666667,
+      0.4066666666666667
+     ],
+     "personas": [
+      0.49333333333333335,
+      0.49333333333333335
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.07833333333333332,
+      0.07833333333333332
+     ],
+     "no": [
+      0.9216666666666665,
+      0.9216666666666665
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.6433333333333333,
+     1.6433333333333333
+    ],
+    "contestar": [
+     1.7666666666666666,
+     1.7666666666666666
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confianza": {
+     "visitas": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "abrir_cerca": [
+      0.005,
+      0.005
+     ],
+     "negocio": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "personas": [
+      0.49500000000000005,
+      0.49500000000000005
+     ]
+    },
+    "permiso": {
+     "si_beneficio": [
+      0.175,
+      0.175
+     ],
+     "no": [
+      0.825,
+      0.825
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_honesto": [
+     1.94,
+     1.94
+    ],
+    "contestar": [
+     2.4299999999999997,
+     2.4299999999999997
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.5875,
+      0.5875
+     ],
+     "boton": [
+      0.325,
+      0.325
+     ],
+     "nada": [
+      0.0875,
+      0.0875
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     1.1099999999999999,
+     1.1099999999999999
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.7125,
+      0.7125
+     ],
+     "boton": [
+      0.2575,
+      0.2575
+     ],
+     "nada": [
+      0.03,
+      0.03
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     2.185,
+     2.185
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.27999999999999997,
+      0.28
+     ],
+     "boton": [
+      0.6149999999999999,
+      0.615
+     ],
+     "nada": [
+      0.105,
+      0.10500000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     1.91,
+     1.91
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.615,
+      0.6150000000000001
+     ],
+     "boton": [
+      0.37,
+      0.36999999999999994
+     ],
+     "nada": [
+      0.015000000000000001,
+      0.015
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     2.6599999999999997,
+     2.6599999999999997
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.62875,
+      0.62875
+     ],
+     "boton": [
+      0.34125,
+      0.34124999999999994
+     ],
+     "nada": [
+      0.030000000000000002,
+      0.030000000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     2.4575,
+     2.4574999999999996
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.585,
+      0.585
+     ],
+     "boton": [
+      0.4025,
+      0.4025
+     ],
+     "nada": [
+      0.0125,
+      0.0125
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     2.4299999999999997,
+     2.4299999999999997
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.605,
+      0.605
+     ],
+     "boton": [
+      0.2,
+      0.2
+     ],
+     "nada": [
+      0.195,
+      0.195
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     1.515,
+     1.515
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.805,
+      0.805
+     ],
+     "boton": [
+      0.18000000000000002,
+      0.18000000000000002
+     ],
+     "nada": [
+      0.015,
+      0.015
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     2.58,
+     2.58
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.6983333333333334,
+      0.6983333333333334
+     ],
+     "boton": [
+      0.24,
+      0.24
+     ],
+     "nada": [
+      0.06166666666666667,
+      0.06166666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     1.7733333333333334,
+     1.7733333333333334
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_valor": {
+     "horas": [
+      0.675,
+      0.675
+     ],
+     "boton": [
+      0.295,
+      0.295
+     ],
+     "nada": [
+      0.030000000000000002,
+      0.030000000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_presiona": [
+     2.485,
+     2.485
+    ]
+   }
+  }
+ }
+}

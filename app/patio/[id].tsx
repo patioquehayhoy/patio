@@ -42,7 +42,7 @@ import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/sur
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { getPatioHighlights, getProStatus, setFeaturedDish, type PatioHighlights } from '@/lib/business-pro';
-import { axisHour, CROWD_OPTIONS, crowdLabel, getCrowdNow, getPlaceBusyness, liveLabel, NEARBY_RADIUS_M, peakLabel, recordNearbyVisits, reportCrowd, type Busyness, type CrowdLevel, type CrowdNow } from '@/lib/busyness';
+import { axisHour, CROWD_OPTIONS, crowdLabel, getCrowdNow, getPlaceBusyness, liveLabel, NEARBY_RADIUS_M, peakLabel, reportCrowd, type Busyness, type CrowdLevel, type CrowdNow } from '@/lib/busyness';
 import { estaAbiertoAhora, formatHHMM12 } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { Fonts, IconSize, Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
@@ -934,13 +934,10 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
   // «Ahora» (2 dic 2026): lo que dice el negocio o quienes están cerca (lib/busyness).
   const [crowd, setCrowd] = useState<CrowdNow | null>(null);
   const [answered, setAnswered] = useState<CrowdLevel | null>(null);
-  // A menos de 100 m y abierto: cuenta tu visita y te pregunta «¿Hay lugar ahorita?».
+  // A menos de 100 m y abierto: te pregunta «¿Hay lugar ahorita?». Abrir la app cerca ya no
+  // cuenta como visita (2 dic: Jev 0 % de confianza; no sabe si entraste ni cuánto estuviste).
   const nearKm = patio && here ? patioDistance(here, patio) : null;
   const nearAndOpen = !own && nearKm !== null && nearKm * 1000 <= NEARBY_RADIUS_M && !!patio?.weeklyHours && estaAbiertoAhora(patio.weeklyHours) === true;
-  useEffect(() => {
-    if (own || !patio || !here) return;
-    recordNearbyVisits([{ id: patio.id, latitude: patio.latitude, longitude: patio.longitude, weeklyHours: patio.weeklyHours }], here, getFonditaId() || null).catch(() => {});
-  }, [own, patio, here]);
   const answerCrowd = (level: CrowdLevel) => {
     if (!patio) return;
     Haptics.selectionAsync().catch(() => {});

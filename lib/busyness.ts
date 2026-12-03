@@ -170,6 +170,8 @@ export const NEARBY_RADIUS_M = 100;
 const NEARBY_KEY = '@patio_nearby_days';
 
 /**
+ * SIN USO desde el 2 dic 2026 (Jev: 0 % confía en «abrir la app cerca»; no sabe si
+ * entraste ni cuánto estuviste). Las visitas de la gráfica salen de las geocercas.
  * Visitas cercanas: abrir Patio a menos de 100 m de un lugar abierto cuenta una visita
  * (una por lugar y día). La cercanía se decide aquí, con el permiso «Al usar la app»;
  * al servidor solo llega el lugar y el identificador del día. Nunca en tu propio

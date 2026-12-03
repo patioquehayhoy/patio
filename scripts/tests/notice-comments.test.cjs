@@ -56,16 +56,26 @@ test('a comment reaches the business and a reply reaches who wrote the comment; 
 
 test('the notice and the reviews draw comments with the same piece', () => {
   const ficha = read('app/patio/[id].tsx');
-  const screen = read('app/aviso/[id].tsx');
-  for (const source of [ficha, screen]) {
+  // Una sola pantalla de comentarios: la del aviso y la de una reseña desde un perfil.
+  const shared = read('components/comments-screen.tsx');
+  for (const source of [ficha, shared]) {
     assert.match(source, /<CommentItem/);
     assert.match(source, /<CommentComposer/);
     assert.match(source, /<CommentList/);
     assert.match(source, /<CommentReplies>/);
     assert.doesNotMatch(source, /reviewThreadBubble|reviewReplyInput/);
   }
-  assert.match(screen, /reportContent\('notice_comment', comment\.id, reason\)/);
-  assert.match(screen, /onDelete=\{comment\.mine \|\| own \?/);
+  const notice = read('app/aviso/[id].tsx');
+  const review = read('app/comentarios/[id].tsx');
+  for (const screen of [notice, review]) {
+    assert.match(screen, /<CommentsScreen</);
+    assert.doesNotMatch(screen, /<CommentItem|<CommentComposer|TextInput/);
+  }
+  assert.match(notice, /report: \(comment, reason\) => reportContent\('notice_comment', comment\.id, reason\)/);
+  assert.match(notice, /canDelete: \(comment\) => comment\.mine \|\| own,/);
+  // En una reseña, el negocio no borra lo de sus clientes: solo quien lo escribió o quien reseñó.
+  assert.match(review, /reportContent\('comment', comment\.id, reason\)/);
+  assert.match(review, /&& \(comment\.mine \|\| reviewMine\)/);
 });
 
 test('like, comment, share: the same order and the same share arrow everywhere', () => {
@@ -100,5 +110,5 @@ test('like, comment, share: the same order and the same share arrow everywhere',
 
 test('signing in from the comments comes back to them', () => {
   const auth = read('lib/auth-links.ts');
-  assert.match(auth, /\|aviso\|avisos\|/);
+  assert.match(auth, /\|aviso\|avisos\|comentarios\|/);
 });

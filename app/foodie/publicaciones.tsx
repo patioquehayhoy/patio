@@ -1,5 +1,5 @@
-import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, FlatList, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,11 +8,12 @@ import { NavBar } from '@/components/nav-bar';
 import { ReviewPost } from '@/components/review-post';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { isDemoProfileId } from '@/lib/demo-community';
-import { demoReviewLikes, demoReviewThread } from '@/lib/demo-review-social';
+import { demoReviewLikes } from '@/lib/demo-review-social';
 import { peekProfilePosts } from '@/lib/profile-posts';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { getReviewCommentCounts, isRealReviewId } from '@/lib/review-comments';
 import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/review-likes';
+import { demoReviewThreadCount } from '@/lib/review-thread';
 import { shareReview } from '@/lib/share-review';
 import { Layout, useTheme } from '@/lib/theme';
 
@@ -60,7 +61,8 @@ export default function ProfilePostsScreen() {
 
   // «Me gusta» y comentarios: las de ejemplo con los mismos números que su ficha; las
   // reales, del servidor (la respuesta del negocio cuenta como un comentario, como en la ficha).
-  useEffect(() => {
+  // Al volver de los comentarios se cuentan otra vez.
+  useFocusEffect(useCallback(() => {
     if (!reviews?.length) return;
     let active = true;
     const baseLikes: Record<string, Like> = {};
@@ -72,7 +74,7 @@ export default function ProfilePostsScreen() {
         baseComments[review.reviewId] = reply;
       } else {
         baseLikes[review.reviewId] = { count: demoReviewLikes({ userId: id, stars: review.stars, photos: review.photos }), mine: false };
-        baseComments[review.reviewId] = demoReviewThread({ userId: id, stars: review.stars }, review.reviewId, review.placeName).length + reply;
+        baseComments[review.reviewId] = demoReviewThreadCount({ reviewId: review.reviewId, authorId: id, stars: review.stars, placeId: review.placeId, placeName: review.placeName, businessReply: review.businessReply });
       }
     }
     setLikes(baseLikes);
@@ -94,7 +96,7 @@ export default function ProfilePostsScreen() {
       });
     }).catch(() => {});
     return () => { active = false; };
-  }, [reviews, id]);
+  }, [reviews, id]));
 
   // Se abre en la reseña que se tocó, sin verse el salto desde la primera.
   const place = () => {
@@ -169,8 +171,8 @@ export default function ProfilePostsScreen() {
               like={likes[review.reviewId] ?? { count: 0, mine: false }}
               comments={comments[review.reviewId] ?? 0}
               onToggleLike={own ? undefined : (like) => toggleLike(review, like)}
-              // Comentar abre la conversación en su ficha, ya en esa reseña.
-              onComment={() => router.push({ pathname: '/patio/[id]', params: { id: review.placeId, resena: review.reviewId } })}
+              // Comentar se queda en el perfil: abre los comentarios de esa reseña encima.
+              onComment={() => router.push({ pathname: '/comentarios/[id]', params: { id: review.reviewId, autor: id, nombre: author, ...(own ? { propio: '1' } : {}) } })}
               onShare={() => { void shareReview({ author: author || 'Alguien', stars: review.stars, note: review.note, placeId: review.placeId, placeName: review.placeName }); }}
               onOpenPlace={() => router.push({ pathname: '/patio/[id]', params: { id: review.placeId } })}
             />

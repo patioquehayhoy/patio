@@ -61,7 +61,8 @@ export async function getReviewComments(reviewIds: string[], patio: { id: string
     const byPatio = !!owner?.owner_id && row.user_id === owner.owner_id;
     const profile: any = profilesById.get(row.user_id);
     const mine = row.user_id === me;
-    const author = byPatio ? patio.name : mine ? 'Tú' : profile?.display_name?.trim();
+    // Lo tuyo con tu nombre público, como lo ven los demás (nunca «Tú» si ya tienes perfil).
+    const author = byPatio ? patio.name : profile?.display_name?.trim() || (mine ? 'Tú' : undefined);
     if (!author) return [];
     return [{
       id: row.id,

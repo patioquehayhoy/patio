@@ -8,7 +8,7 @@ export function safeReturnTo(value: unknown, fallback = '/explorar'): string {
       path.length > 2048 || /[\\\r\n]/.test(path)) return fallback;
   try {
     const pathname = decodeURIComponent(path.split(/[?#]/)[0]);
-    if (!/^\/(explorar|cuenta|privacidad|favoritos|resena|patio|foodie|coleccion|coleccion-publica|guardar|aviso|avisos|notificaciones|perfil-comunidad)(\/[a-zA-Z0-9_-]+)?$/.test(pathname)) return fallback;
+    if (!/^\/(explorar|cuenta|privacidad|favoritos|resena|patio|foodie|coleccion|coleccion-publica|guardar|aviso|avisos|comentarios|notificaciones|perfil-comunidad)(\/[a-zA-Z0-9_-]+)?$/.test(pathname)) return fallback;
   } catch { return fallback; }
   return path;
 }

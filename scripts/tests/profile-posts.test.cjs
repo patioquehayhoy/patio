@@ -33,7 +33,9 @@ test('the profile never jumps to a place: photos and reviews open the posts, on 
 test('the place is the second action and opens its ficha plain, without a big photo', () => {
   const screen = read('app/foodie/publicaciones.tsx');
   assert.match(screen, /onOpenPlace=\{\(\) => router\.push\(\{ pathname: '\/patio\/\[id\]', params: \{ id: review\.placeId \} \}\)\}/);
-  assert.match(screen, /onComment=\{\(\) => router\.push\(\{ pathname: '\/patio\/\[id\]', params: \{ id: review\.placeId, resena: review\.reviewId \} \}\)\}/);
+  // Comentar también se queda en el perfil: abre los comentarios de esa reseña.
+  assert.match(screen, /onComment=\{\(\) => router\.push\(\{ pathname: '\/comentarios\/\[id\]', params: \{ id: review\.reviewId, autor: id,/);
+  assert.match(read('app/_layout.tsx'), /name="comentarios\/\[id\]"/);
   assert.doesNotMatch(screen, /platillo/);
   // Lo propio no se da «me gusta».
   assert.match(screen, /onToggleLike=\{own \? undefined :/);
@@ -50,9 +52,11 @@ test('a demo review counts the same likes and comments in the ficha and in the p
   const screen = read('app/foodie/publicaciones.tsx');
   for (const source of [ficha, screen]) {
     assert.match(source, /demoReviewLikes\(/);
-    assert.match(source, /demoReviewThread\(/);
     assert.match(source, /shareReview\(\{/);
   }
+  assert.match(ficha, /demoReviewThread\(/);
+  assert.match(screen, /demoReviewThreadCount\(/);
+  assert.match(read('lib/review-thread.ts'), /demoReviewThread\(\{ userId: review\.authorId, stars: review\.stars \}/);
   assert.doesNotMatch(ficha, /SYNTHETIC_THREAD_NAMES|Share\.share/);
   const { demoReviewLikes, demoReviewThread } = load('lib/demo-review-social.ts');
   assert.equal(demoReviewLikes({ userId: 'demo-critical-1', stars: 2 }), 14);
@@ -66,12 +70,19 @@ test('a demo review counts the same likes and comments in the ficha and in the p
 
 test('the business reply counts as a comment, as in the ficha', () => {
   const ratings = read('lib/ratings.ts');
-  assert.match(ratings, /id,negocio_id,stars,note,created_at,business_reply,review_photos/);
+  assert.match(ratings, /id,negocio_id,stars,note,created_at,business_reply,business_replied_at,review_photos/);
   assert.match(read('app/foodie/publicaciones.tsx'), /\(commentCounts\[review\.reviewId\] \?\? 0\) \+ \(review\.businessReply \? 1 : 0\)/);
   assert.match(read('lib/review-comments.ts'), /export async function getReviewCommentCounts/);
 });
 
-test('commenting from the profile lands on that review in the ficha, also with demo reviews', () => {
+test('the comments of a review show the business reply first and never call you «Tú»', () => {
+  const thread = read('lib/review-thread.ts');
+  assert.match(thread, /return \[\.\.\.officialReply\(review\), \.\.\.comments\.map/);
+  assert.match(thread, /author: comment\.mine && comment\.author === 'Tú' \? me\?\.name \?\? comment\.author : comment\.author/);
+  assert.match(read('lib/review-comments.ts'), /const author = byPatio \? patio\.name : profile\?\.display_name\?\.trim\(\) \|\| \(mine \? 'Tú' : undefined\);/);
+});
+
+test('arriving at a review from Actividad lands on it in the ficha, also with demo reviews', () => {
   const ficha = read('app/patio/[id].tsx');
   assert.match(ficha, /fetchedReviews\.find\(\(review\) => !review\.reviewId && focusReview\.startsWith\(`\$\{review\.userId\}-`\)\)/);
 });

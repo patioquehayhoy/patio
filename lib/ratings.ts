@@ -338,6 +338,7 @@ export type AuthorReview = {
   photos?: ReviewPhotoItem[];
   /** La respuesta del negocio: cuenta como un comentario más, como en la ficha. */
   businessReply?: string;
+  businessRepliedAt?: string;
 };
 
 /**
@@ -348,7 +349,7 @@ export type AuthorReview = {
 export async function getReviewsByAuthor(userId: string, limit = 60): Promise<AuthorReview[]> {
   const { data, error } = await supabase
     .from('reviews')
-    .select(`id,negocio_id,stars,note,created_at,business_reply,review_photos(${PHOTO_COLUMNS})`)
+    .select(`id,negocio_id,stars,note,created_at,business_reply,business_replied_at,review_photos(${PHOTO_COLUMNS})`)
     .eq('user_id', userId)
     .eq('status', 'published')
     .order('created_at', { ascending: false })
@@ -371,7 +372,7 @@ export async function getReviewsByAuthor(userId: string, limit = 60): Promise<Au
       note: row.note || undefined,
       timestamp: new Date(row.created_at).getTime(),
       ...(photosFromRows(row.review_photos) ? { photos: photosFromRows(row.review_photos) } : {}),
-      ...(row.business_reply ? { businessReply: String(row.business_reply) } : {}),
+      ...(row.business_reply ? { businessReply: String(row.business_reply), businessRepliedAt: row.business_replied_at ?? undefined } : {}),
     }];
   });
 }

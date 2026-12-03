@@ -36,7 +36,7 @@ const HERO = require('../assets/hero/botanica-5.jpg');
 function purposeFor(returnTo: string | undefined): string {
   const to = returnTo ?? '';
   if (to.startsWith('/resena/')) return 'Te mandamos un código a tu correo para publicar tu reseña.';
-  if (to.startsWith('/aviso/')) return 'Te mandamos un código a tu correo para comentar.';
+  if (to.startsWith('/aviso/') || to.startsWith('/comentarios/')) return 'Te mandamos un código a tu correo para comentar.';
   if (to.startsWith('/avisos')) return 'Te mandamos un código a tu correo para avisarte cuando tus lugares publiquen.';
   if (to.startsWith('/foodie/')) return 'Te mandamos un código a tu correo para seguir a esta persona.';
   if (to.startsWith('/coleccion-publica/')) return 'Te mandamos un código a tu correo para guardar esta lista.';

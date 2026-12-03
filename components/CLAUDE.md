@@ -11,8 +11,13 @@ que se tocó (y en esa foto). Cada una es `components/review-post.tsx`, hecha co
   platillo es y «2/3». Dos toques: me gusta (`components/like-burst.tsx`, el mismo
   corazón que el aviso y las fotos de los platillos).
 - Me gusta · Comentar · Compartir (`PostActions`), las estrellas y lo que escribió.
-  Comentar abre la ficha en esa reseña con sus comentarios (`resena`). Lo propio no se
-  da «me gusta».
+  Lo propio no se da «me gusta».
+- **Comentar también se queda en el perfil** (Parco: «sin mover tanto la ficha; en el
+  perfil, sí»): abre `app/comentarios/[id].tsx`, la misma pantalla que los comentarios
+  del aviso (`components/comments-screen.tsx`: lo que se comenta arriba, la conversación y
+  el campo fijo abajo; cerrar te deja donde estabas). La respuesta del negocio va primero
+  y cuenta como comentario; el negocio no borra lo de sus clientes (`lib/review-thread.ts`).
+  En la ficha, los comentarios de las reseñas siguen abriéndose ahí mismo.
 - Los números de ejemplo salen de `lib/demo-review-social.ts`, los mismos de la ficha;
   compartir, de `lib/share-review.ts`. Lo cuida `scripts/tests/profile-posts.test.cjs`.
 
@@ -30,7 +35,8 @@ que salta. Solo en avisos especiales (promo); la vista previa no dibuja controle
   en toda la app. Parco rechazó la caja con flecha de iOS («es como de archivo»); el avión
   de papel ya significa «Enviar» en el campo de comentario. Lo cuida
   `scripts/tests/notice-comments.test.cjs`.
-- **Comentar** abre `app/aviso/[id].tsx` (los comentarios de un post): el aviso arriba, la
+- **Comentar** abre `app/aviso/[id].tsx` (los comentarios de un post, con
+  `components/comments-screen.tsx`): el aviso arriba, la
   conversación con las mismas piezas que las reseñas (`components/comment-thread.tsx`:
   `CommentItem`, `CommentList`, `CommentReplies`, `CommentComposer`) y el campo fijo abajo.
   Comenta quien tiene perfil; el negocio responde con su nombre y puede quitar comentarios

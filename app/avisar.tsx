@@ -18,6 +18,7 @@ import {
 } from '@/lib/operation-notice';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+import { track } from '@/lib/analytics';
 
 // «Avisar a quienes te siguen» (v4 §4): avisos de operación gratis, uno al
 // día. El negocio elige qué pasa hoy y la hora; ve cómo les llega y avisa.
@@ -85,6 +86,7 @@ export default function AvisarScreen() {
     setError('');
     try {
       await sendOperationNotice(id, kind, time, option.needsDish ? dish : null);
+      track('notice_sent', { negocio_id: id, kind });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       setState('sent');
     } catch (sendError) {

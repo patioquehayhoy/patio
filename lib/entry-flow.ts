@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { initializeSignedInUser } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
+import { setAnalyticsRole } from './analytics';
 
 export const USER_ROLE_KEY = '@patio_user_role';
 export const ONBOARDING_DONE_KEY = 'onboarding_done';
@@ -15,6 +16,7 @@ function parseRole(value: unknown): UserRole | null {
 }
 
 export async function saveUserRole(role: UserRole): Promise<void> {
+  setAnalyticsRole(role === 'fondero' ? 'negocio' : 'comensal');
   await AsyncStorage.setItem(USER_ROLE_KEY, role);
 }
 

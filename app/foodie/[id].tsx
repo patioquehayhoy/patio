@@ -19,6 +19,7 @@ import { photoPlaceholder } from '@/lib/photo-hash';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+import { track } from '@/lib/analytics';
 
 type Profile = { user_id: string; display_name: string; handle?: string; avatar_url?: string; bio?: string; visibility?: string };
 type PublicCollection = { id: string; title: string; description: string; count?: number };
@@ -119,6 +120,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       if (request !== requestRef.current) return;
       if (person.error || collections.error) throw new Error('Profile unavailable');
       if (!person.data) { setState('missing'); return; }
+      if (auth.data.user?.id !== id) track('open_profile');
       const user = auth.data.user;
       setProfile(person.data);
       setLists((collections.data ?? []).map((list: any) => ({ id: list.id, title: list.title, description: list.description, count: Number(list.collection_places?.[0]?.count ?? 0) })));
@@ -160,6 +162,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       // Seguir, dejar de seguir o retirar la solicitud, como en Instagram.
       if (follow === 'none') {
         const next = await followProfile(id!);
+        track('follow_person', { status: next });
         if (request !== requestRef.current) return;
         setFollow(next);
         if (next === 'accepted') {

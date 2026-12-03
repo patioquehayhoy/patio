@@ -22,6 +22,7 @@ import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { SelectionActions } from '@/components/selection-actions';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
+import { track } from '@/lib/analytics';
 
 // "Filtros" combina ATRIBUTOS del lugar (categoría, pagos) — se suman entre
 // sí, como Google Maps. "Listas" cambia a qué colecciones te asomas — varias
@@ -418,6 +419,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
     const link = published.remoteId ? `\n\npatio://coleccion-publica/${published.remoteId}` : '';
     const desc = published.description ? `\n${published.description}` : '';
     await Share.share({ message: `${published.title} — mis lugares en Patio${desc}${link}` });
+    track('list_shared', { from: 'mapa', places: published.patioIds.length });
   });
 
   const removeCollection = (collection: PatioCollection) => {

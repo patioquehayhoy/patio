@@ -58,6 +58,7 @@ function fixture(file, overrides = {}) {
   const mocks = {
     react,
     'react/jsx-runtime': { jsx, jsxs: jsx, Fragment: 'Fragment' },
+    '@/lib/analytics': { track() {}, setAnalyticsZone() {}, setAnalyticsRole() {} },
     'react-native': {
       ...native, Platform: { OS: 'ios' },
       useWindowDimensions: () => ({ width: 320, height: 568, fontScale: 1 }),

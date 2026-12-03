@@ -19,6 +19,7 @@ import { FoodieLoading } from '@/components/foodie-loading';
 import { fetchPublicFonditas, type Patio } from '@/lib/patios';
 import { Layout, Press, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+import { track } from '@/lib/analytics';
 
 
 export default function CollectionDetail() {
@@ -80,6 +81,7 @@ export default function CollectionDetail() {
       itemRef.current = published;
       confirmedItem.current = published;
       await Share.share({ message: `${published.title}\n${patios.map((patio) => `• ${patio.name}`).join('\n')}\n\npatio://coleccion-publica/${published.remoteId}` });
+      track('list_shared', { from: 'lista', places: patios.length });
     } catch (error) {
       Alert.alert(noWidow('No pudimos compartir la lista'), noWidow(
         error instanceof Error && error.message === 'Inicia sesión para compartir esta lista.'

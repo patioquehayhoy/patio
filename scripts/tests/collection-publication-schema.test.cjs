@@ -29,3 +29,24 @@ test('collection RPC has an empty search path and no anonymous execute grant', (
   assert.match(sql, /revoke all on function public\.publish_collection\(uuid, text, text, text, uuid\[\]\) from public, anon, authenticated/);
   assert.match(sql, /grant execute on function public\.publish_collection\(uuid, text, text, text, uuid\[\]\) to authenticated/);
 });
+
+// 2 dic 2026: la misma publicación, ahora con una nota por lugar (p_notes).
+const withNotes = fs.readFileSync(path.resolve(__dirname, '../../supabase/migrations/20261202100000_notas_por_lugar_en_listas.sql'), 'utf8')
+  .replace(/--[^\n]*/g, '').replace(/\s+/g, ' ').toLowerCase();
+
+test('publishing with notes keeps the owner binding, the order and the grants', () => {
+  assert.match(withNotes, /drop function if exists public\.publish_collection\(uuid, text, text, text, uuid\[\]\)/);
+  assert.match(withNotes, /p_notes jsonb default '\{\}'::jsonb/);
+  assert.match(withNotes, /from auth\.users u where u\.id = caller_id and not coalesce\(u\.is_anonymous, false\)/);
+  assert.match(withNotes, /where collections\.owner_id = caller_id returning id into saved_id/);
+  assert.match(withNotes, /with ordinality as place\(id, position\) group by place\.id/);
+  assert.match(withNotes, /security definer set search_path to ''/);
+  assert.match(withNotes, /revoke all on function public\.publish_collection\(uuid, text, text, text, uuid\[\], jsonb\) from public, anon, authenticated/);
+  assert.match(withNotes, /grant execute on function public\.publish_collection\(uuid, text, text, text, uuid\[\], jsonb\) to authenticated/);
+});
+
+test('each note is an object entry of at most 300 letters, saved trimmed or empty', () => {
+  assert.match(withNotes, /jsonb_typeof\(p_notes\) <> 'object'/);
+  assert.match(withNotes, /char_length\(n\.value\) > 300/);
+  assert.match(withNotes, /nullif\(trim\(coalesce\(p_notes, '\{\}'::jsonb\) ->> place\.id::text\), ''\)/);
+});

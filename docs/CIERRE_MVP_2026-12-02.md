@@ -43,7 +43,10 @@ Equipo, Plan, Notificaciones, Apariencia, Ayuda, Manifiesto.
    lote, sin rediseños.
 2. **Licencia de Monument Black y Neue Montreal** (≈ USD 240) antes del build de tienda.
 3. **Aviso de privacidad**: agregar las respuestas anónimas de «¿Hay lugar ahorita?»
-   (identificador que cambia cada día, sin nombre ni ubicación).
+   (identificador que cambia cada día, sin nombre ni ubicación) y el **registro de uso**
+   (`app_events`, 2 dic): qué se busca, abre, sigue, gusta y publica, con un identificador
+   de la instalación, la zona redondeada (~5 km) y la cuenta si hay sesión; para mejorar
+   Patio y dar a cada negocio lo que buscan cerca. A terceros, solo cifras agregadas.
 4. **Build** (EAS) con lo de hoy: quita la ubicación «Siempre» y trae el texto nuevo del
    permiso. **App Store**: «Resubmit» con la cuenta de revisión y sus notas (Consolas §6–7).
 5. **Google Play**: la prueba cerrada pide 12 personas durante 14 días antes de producción.

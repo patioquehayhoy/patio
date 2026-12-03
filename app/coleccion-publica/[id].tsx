@@ -21,6 +21,7 @@ import { fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
+import { track } from '@/lib/analytics';
 
 type Collection = { id: string; title: string; description: string; owner_id: string };
 // Cada lugar con lo que escribió quien armó la lista (o, si no escribió, su reseña de ahí).
@@ -151,6 +152,7 @@ export default function PublicCollection() {
     if (!item) return;
     try {
       await Share.share({ message: `${item.title}\npatio://coleccion-publica/${item.id}` });
+      track('list_shared', { from: 'de_otra_persona', places: places.length });
     } catch {
       Alert.alert(noWidow('No se pudo compartir'), noWidow('Inténtalo otra vez.'));
     }

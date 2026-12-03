@@ -30,6 +30,7 @@ import { cleanMenuPrecios } from '@/lib/menu-prices';
 import { cartaByHeading, cartaSignature, isCartaHeading, isCartaName, joinCarta, splitCarta, withCartaHeading } from '@/lib/menu-carta';
 import { compareDishNames, dishKey } from '@/lib/dish-identity';
 import { declineDishPair, getDeclinedDishPairs, isDeclinedPair } from '@/lib/dish-links';
+import { track } from '@/lib/analytics';
 
 /** Sugerencia de unir un platillo nuevo con uno parecido que ya tiene fotos. */
 export type DishLinkSuggestion = {
@@ -934,6 +935,12 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     try {
       const publishName = schedule && nombre === menuNameForDate(localMenuDate()) ? menuNameForDate(schedule.fecha) : nombre;
       await publishMenuNow(clean, { source, nombre: publishName, draftId, schedule });
+      track(live ? 'menu_updated' : 'menu_published', {
+        negocio_id: getFonditaId() || undefined,
+        dishes: clean.secciones.reduce((sum, section) => sum + section.platillos.length, 0),
+        source,
+        scheduled: !!schedule,
+      });
       const cartaSaved = await saveCartaIfChanged(clean);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       // Publicar publica y regresa a Menús con el aviso arriba (Parco, 24 nov:

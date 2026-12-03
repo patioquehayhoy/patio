@@ -112,6 +112,8 @@ function fixture({ patioIds = ['shared'], sourceCollectionIds = [] } = {}) {
       },
     },
     '@/lib/supabase': {},
+    '@/lib/analytics': { track() {} },
+    './analytics': { track() {} },
     '@/lib/favorites': {},
     '@/lib/recent-patios': {},
     '@/lib/content-safety': { isContentRejected: () => false, CONTENT_REJECTED_MESSAGE: '' },

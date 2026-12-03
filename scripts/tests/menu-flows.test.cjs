@@ -38,6 +38,7 @@ function fixture({ dev = false, overrides = {} } = {}) {
     '@/lib/demo': { saveDevPublishedMenu: async () => {} },
     '@/lib/community-notifications': { announceMenuPublication: async () => {} },
     '@/lib/typography': { noWidow: (text) => text },
+    '@/lib/analytics': { track() {}, setAnalyticsRole() {}, setAnalyticsZone() {} },
     ...overrides,
   };
   const cache = new Map();

@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { withStorageLock } from './storage-queue';
+import { track } from './analytics';
 
 const FAVORITES_KEY = 'patio:favorites';
 
@@ -47,6 +48,7 @@ export async function toggleFavoritePatio(id: string) {
     const current = await getFavoritePatioIds();
     const next = current.includes(id) ? current.filter((favoriteId) => favoriteId !== id) : [id, ...current];
     await writeFavorites(next);
+    track(next.includes(id) ? 'follow_place' : 'unfollow_place', { negocio_id: id });
     return next;
   });
 }

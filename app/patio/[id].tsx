@@ -64,6 +64,7 @@ import { useKnownLocation } from '@/lib/use-known-location';
 import { patioDistance } from '@/lib/patio-sort';
 import { formatDistance } from '@/lib/geo';
 import { bottomTabClearance } from '@/lib/layout-metrics';
+import { track } from '@/lib/analytics';
 
 type ReviewThreadReply = {
   id: string;
@@ -821,7 +822,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   const [metaStacked, setMetaStacked] = useState(false);
   useEffect(() => { setMetaStacked(false); }, [patio?.id, patio?.area, patio?.price, businessStats?.saves]);
   // Cuenta la vista para «Hoy» del negocio (anónima, una al día); el dueño no.
-  useEffect(() => { if (patio?.id && !own) void recordPatioView(patio.id); }, [patio?.id, own]);
+  useEffect(() => {
+    if (!patio?.id || own) return;
+    void recordPatioView(patio.id);
+    track('open_place', { negocio_id: patio.id, dish: focusDish, review: focusReview ? 'si' : undefined });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [patio?.id, own]);
   const heroHeight = Math.max(HERO_HEIGHT, insets.top + 8 + 44 + 16 + identityHeight + 44);
   // La foto de fondo siempre cubre el encabezado aunque crezca por un nombre largo.
   const backdropHeight = heroHeight + 120;
@@ -972,6 +978,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     Haptics.selectionAsync().catch(() => {});
     const previous = answered;
     setAnswered(level);
+    track('crowd_answer', { negocio_id: patio.id, level });
     // Si no llegó, la respuesta vuelve a como estaba: nunca se ve contestado lo que no se guardó.
     reportCrowd(patio.id, level).then((ok) => { if (!ok) setAnswered(previous); }).catch(() => setAnswered(previous));
   };
@@ -1007,6 +1014,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     const names = likedNames.length ? likedNames : [item.name];
     for (const name of names) {
       const nowLiked = await toggleDishLike(patio.id, name);
+      if (nowLiked) track('like_dish', { negocio_id: patio.id, dish: name });
       const key = canonicalDishName(name);
       setLikedDishNames((current) => {
         const next = new Set(current);

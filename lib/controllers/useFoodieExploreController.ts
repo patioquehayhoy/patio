@@ -13,6 +13,7 @@ import { searchLiveMenus } from '@/lib/menu';
 import { fetchPublicFonditas, type Patio, type PatioDishMatch } from '@/lib/patios';
 import { getSavedMapCategories, setSavedMapCategories } from '@/lib/saved-map-filters';
 import { distanceKm, formatDistance } from '@/lib/geo';
+import { setAnalyticsZone, track } from '@/lib/analytics';
 
 type FoodieSheetMode = 'nearby' | 'saved' | null;
 
@@ -71,6 +72,8 @@ export function useFoodieExploreController() {
   // tecla ya movía el mapa y mostraba resultados.
   const [submittedQuery, setSubmittedQuery] = useState('');
   const [visibleRegion, setVisibleRegion] = useState<Region>(FOODIE_INITIAL_REGION);
+  // La zona del mapa, redondeada a unos 5 km, acompaña lo que se registra.
+  useEffect(() => { setAnalyticsZone(visibleRegion); }, [visibleRegion]);
   // El orden de la lista se calcula UNA VEZ por búsqueda, con el centro del
   // mapa que había al confirmar — no con el centro en vivo. Antes ordenaba
   // por `visibleRegion` directo: al tocar un resultado, la cámara se movía
@@ -131,6 +134,16 @@ export function useFoodieExploreController() {
           if (!previous || result.score > previous.score) merged.set(key, result);
         });
         setLiveResults([...merged.values()]);
+        // Qué se busca, cuándo y en qué zona (lib/analytics): la materia de las
+        // recomendaciones al negocio («buscaron mole los viernes cerca de ti»).
+        const found = [...merged.values()];
+        track('search', {
+          q: submittedQuery.trim().toLowerCase().slice(0, 60),
+          mode: aiMode ? 'ia' : 'normal',
+          results: new Set(found.map((result) => result.patio.id)).size,
+          dish: found.some((result) => result.section !== 'LUGAR'),
+          open_now: openNow,
+        });
         setAiNote(note);
         setSearchPending(false);
       }

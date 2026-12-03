@@ -69,6 +69,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/components/place-icon': { PlaceIcon: 'Icon' },
     'expo-router': { useLocalSearchParams: () => ({ id }), useFocusEffect: (callback) => { focus = callback; }, Stack: { Screen: 'Screen' }, router: { push: (route) => routes.push(route), canGoBack: () => false, replace: (route) => routes.push(route) } },
     '@/lib/supabase': { supabase },
+    '@/lib/analytics': { track() {} },
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme }) },
     ...pieces,
     '@/lib/typography': { noWidow: (value) => value },

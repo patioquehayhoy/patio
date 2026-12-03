@@ -11,6 +11,7 @@ import { getFonditaId } from '@/lib/menu-store';
 import { PLANS } from '@/lib/plans';
 import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+import { track } from '@/lib/analytics';
 
 const MAX = 140;
 
@@ -37,6 +38,7 @@ export default function AvisoEspecialScreen() {
     setError('');
     try {
       await sendSpecialNotice(id, clean);
+      track('notice_sent', { negocio_id: id, kind: 'promo' });
       setLeft((value) => (value === null ? value : Math.max(0, value - 1)));
       setState('sent');
     } catch (sendError) {

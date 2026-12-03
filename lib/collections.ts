@@ -4,6 +4,7 @@ import { withStorageLock } from '@/lib/storage-queue';
 import { getFavoritePatioIds } from '@/lib/favorites';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { CONTENT_REJECTED_MESSAGE, isContentRejected } from '@/lib/content-safety';
+import { track } from './analytics';
 
 export type CollectionVisibility = 'private' | 'unlisted' | 'public';
 
@@ -133,6 +134,7 @@ export async function togglePatioInCollection(collectionId: string, patioId: str
 }
 
 export async function setPatiosInCollection(collectionId: string, patioIds: string[], present: boolean) {
+  if (present) patioIds.forEach((id) => track('list_saved', { negocio_id: id }));
   return mutateCollection(collectionId, (item) => ({
     ...item,
     patioIds: present ? [...new Set([...item.patioIds, ...patioIds])] : item.patioIds.filter((id) => !patioIds.includes(id)),

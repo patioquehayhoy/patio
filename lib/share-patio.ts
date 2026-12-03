@@ -2,9 +2,11 @@ import { Share } from 'react-native';
 
 import { resumenHorario } from './horario';
 import type { Patio } from './patios';
+import { track } from './analytics';
 
 /** Compartir un lugar: el mismo mensaje desde su ficha y desde la lista de Patios. */
 export function sharePatio(patio: Patio): Promise<void> {
+  track('place_shared', { negocio_id: patio.id });
   const patioUrl = `patio://patio/${patio.id}`;
   const mapsUrl = `https://maps.apple.com/?q=${patio.latitude},${patio.longitude}`;
   const horario = resumenHorario(patio.weeklyHours) || patio.open;

@@ -50,6 +50,7 @@ import { alphabeticalSections } from '@/lib/library-index';
 import { resolveLibraryMoveSelection } from '@/lib/library-selection';
 import { useKnownLocation } from '@/lib/use-known-location';
 import { useNow } from '@/lib/use-now';
+import { track } from '@/lib/analytics';
 
 const FAVORITES_VIEW_KEY = '@patio_favorites_view';
 const FAVORITES_SORT_KEY = '@patio_favorites_sort';
@@ -228,6 +229,7 @@ export default function FavoritosScreen() {
       setCollections((previous) => previous.map((entry) => entry.id === published.id ? published : entry));
       const link = `\n\npatio://coleccion-publica/${published.remoteId}`;
       await Share.share({ message: `Mis lugares en Patio\n${names.map((name) => `• ${name}`).join('\n')}${link}` });
+      track('list_shared', { from: 'patios', places: ids.length });
     } catch (error) {
       Alert.alert(noWidow('No pudimos compartir los lugares'), noWidow(
         error instanceof Error && error.message === 'Inicia sesión para compartir esta lista.'

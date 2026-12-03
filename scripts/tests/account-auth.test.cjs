@@ -31,6 +31,7 @@ function fixture(supabase = {}) {
     }).outputText;
     const localRequire = (id) => {
       if (id === '@react-native-async-storage/async-storage') return storage;
+      if (id.endsWith('/analytics')) return { track() {}, setAnalyticsRole() {}, setAnalyticsZone() {} };
       if (id.endsWith('/supabase')) return { supabase, clearDeletedAccountSession: async () => {
         await storage.multiRemove(['test-auth-token', 'test-auth-code-verifier']);
       } };

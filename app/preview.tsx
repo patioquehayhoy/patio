@@ -13,6 +13,8 @@ import { Button } from '@/components/button';
 import { GlassIconButton } from '@/components/glass-button';
 import { PosterCard } from '@/components/menu-poster-card';
 import { noWidow } from '@/lib/typography';
+import { track } from '@/lib/analytics';
+import { getFonditaId } from '@/lib/menu-store';
 
 // El póster del menú publicado, para compartirlo como imagen (WhatsApp,
 // estados). Se llega desde «Compartir imagen» al publicar y desde «Imagen» al
@@ -32,6 +34,7 @@ export default function PreviewScreen() {
     setSharing(true);
     try {
       const uri = await captureRef(posterRef, { format: 'jpg', quality: 1, result: 'tmpfile' });
+      track('poster_shared', { negocio_id: getFonditaId() || undefined });
       if (await Sharing.isAvailableAsync()) {
         await Sharing.shareAsync(uri, {
           mimeType: 'image/jpeg',

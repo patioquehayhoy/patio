@@ -20,6 +20,8 @@ import { ThemeProvider, useTheme } from '@/lib/theme';
 import { TabBarVisibilityProvider } from '@/lib/tab-bar-visibility';
 import { PatioGiros } from '@/components/business-category-icon';
 import { FoodieFiltersProvider } from '@/lib/foodie-filters-context';
+import { setAnalyticsRole, startAnalytics, track } from '@/lib/analytics';
+import { getUserRole } from '@/lib/entry-flow';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -80,6 +82,8 @@ function RootStack() {
           : routeForNotification(response?.notification.request.content.data);
       if (route) {
         lastOpened = identifier;
+        const kind = response?.notification.request.content.data?.type;
+        track('notification_open', { type: typeof kind === 'string' ? kind : action ?? 'otro' });
         setPendingRoute(route);
         Notifications?.clearLastNotificationResponseAsync().catch(() => {});
       }
@@ -152,7 +156,19 @@ function RootStack() {
   );
 }
 
+// Registro de uso (lib/analytics): arranca una vez, con el rol guardado.
+function useAnalyticsStart() {
+  useEffect(() => {
+    startAnalytics();
+    getUserRole().then((role) => {
+      setAnalyticsRole(role === 'fondero' ? 'negocio' : 'comensal');
+      track('app_open');
+    }).catch(() => track('app_open'));
+  }, []);
+}
+
 export default function RootLayout() {
+  useAnalyticsStart();
   const [fontsLoaded, fontError] = useFonts({
     PlusJakartaSans_800ExtraBold,
     ...MaterialCommunityIcons.font,

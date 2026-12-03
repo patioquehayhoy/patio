@@ -26,6 +26,7 @@ import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { supabase } from '@/lib/supabase';
 import { noWidow } from '@/lib/typography';
 import { TEXT_LIMITS } from '@/lib/text-limits';
+import { track } from '@/lib/analytics';
 
 // Espacio arriba del título para la «‹» que flota: 8 + 40 del botón + 16 de aire.
 const TOP_CLEARANCE = 64;
@@ -174,6 +175,7 @@ function ResenaContent() {
     setSaving(true);
     try {
       await savePatioRating(cleanId, { stars, reasons: selected, note, photos });
+      track('review_published', { negocio_id: cleanId, stars, photos: photos.length, note: !!note?.trim() });
       const suggestions = patio
         ? await Promise.all([fetchPublicFonditas(), getRatedPatioIds()])
           .then(([all, rated]) => similarPlaces(patio, all, rated))

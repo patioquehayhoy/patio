@@ -1,9 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import { useRef } from 'react';
-import { StyleSheet, View } from 'react-native';
 
-import { CaptionText, CommentsCaption, CommentsScreen } from '@/components/comments-screen';
+import { CommentsSheet } from '@/components/comments-sheet';
 import { reportContent } from '@/lib/content-safety';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { isDemoProfileId } from '@/lib/demo-community';
@@ -14,63 +12,44 @@ import { isRealReviewId } from '@/lib/review-comments';
 import {
   getReviewThread, likeInReviewThread, postToReviewThread, removeFromReviewThread, type ThreadComment, type ThreadReview,
 } from '@/lib/review-thread';
-import { useTheme } from '@/lib/theme';
 
 // Los comentarios de una reseña abierta desde el perfil de quien la escribió (Parco, 3 dic
-// 2026: en el perfil, comentar se queda en el perfil). La misma pantalla que los del aviso
-// (components/comments-screen); en la ficha, las reseñas siguen abriendo su conversación
-// ahí mismo.
+// 2026: en el perfil, comentar se queda en el perfil): la hoja de comentarios
+// (components/comments-sheet), la misma del aviso, encima de la reseña. En la ficha, las
+// reseñas siguen abriendo su conversación ahí mismo.
 export default function ReviewCommentsScreen() {
-  const params = useLocalSearchParams<{ id: string; autor: string; nombre?: string; propio?: string }>();
+  const params = useLocalSearchParams<{ id: string; autor: string; propio?: string }>();
   const reviewId = String(params.id ?? '');
   const authorId = String(params.autor ?? '');
-  const authorName = String(params.nombre ?? peekProfilePosts(authorId)?.name ?? '');
   // Quien escribió la reseña puede quitar lo que le comenten, como en la ficha.
   const reviewMine = params.propio === '1';
-  const { theme } = useTheme();
   const real = isRealReviewId(reviewId);
-  const held = peekProfilePosts(authorId)?.reviews.find((review) => review.reviewId === reviewId) ?? null;
-
-  const threadOf = (review: AuthorReview): ThreadReview => ({
-    reviewId: review.reviewId,
-    authorId,
-    stars: review.stars,
-    placeId: review.placeId,
-    placeName: review.placeName,
-    businessReply: review.businessReply,
-    businessRepliedAt: review.businessRepliedAt,
-  });
-  const captionOf = (review: AuthorReview) => (
-    <CommentsCaption title={authorName || review.placeName}>
-      <View style={s.stars} accessible accessibilityLabel={`${review.stars} de 5 estrellas`}>
-        {Array.from({ length: 5 }, (_, star) => (
-          <Ionicons key={star} name={star < review.stars ? 'star' : 'star-outline'} size={16} color={theme.accent} />
-        ))}
-      </View>
-      <CaptionText
-        body={review.note}
-        meta={`${review.placeName} · ${new Date(review.timestamp).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}`}
-      />
-    </CommentsCaption>
-  );
-  const findReview = async (): Promise<AuthorReview | null> => {
-    if (held) return held;
-    const reviews = isDemoProfileId(authorId) ? demoReviewsByAuthor(authorId) : await getReviewsByAuthor(authorId);
-    return reviews.find((review) => review.reviewId === reviewId) ?? null;
-  };
   // La reseña se busca una vez; publicar, quitar y recargar usan la misma.
-  const found = useRef<AuthorReview | null>(held);
-  const review = async () => (found.current ??= await findReview());
+  const found = useRef<AuthorReview | null>(peekProfilePosts(authorId)?.reviews.find((review) => review.reviewId === reviewId) ?? null);
+  const review = async () => {
+    if (!found.current) {
+      const reviews = isDemoProfileId(authorId) ? demoReviewsByAuthor(authorId) : await getReviewsByAuthor(authorId);
+      found.current = reviews.find((item) => item.reviewId === reviewId) ?? null;
+    }
+    return found.current;
+  };
+  const threadOf = (target: AuthorReview): ThreadReview => ({
+    reviewId: target.reviewId,
+    authorId,
+    stars: target.stars,
+    placeId: target.placeId,
+    placeName: target.placeName,
+    businessReply: target.businessReply,
+    businessRepliedAt: target.businessRepliedAt,
+  });
   const own = (placeId: string) => !!placeId && getFonditaId() === placeId;
 
   return (
-    <CommentsScreen<ThreadComment>
-      initialCaption={held ? captionOf(held) : null}
+    <CommentsSheet<ThreadComment>
       source={{
         load: async () => {
           const target = await review();
-          if (!target) return null;
-          return { caption: captionOf(target), comments: await getReviewThread(threadOf(target)) };
+          return target ? getReviewThread(threadOf(target)) : null;
         },
         post: async (body, parentId) => {
           const target = await review();
@@ -94,8 +73,3 @@ export default function ReviewCommentsScreen() {
     />
   );
 }
-
-const s = StyleSheet.create({
-  // Las estrellas a 4 del nombre y el texto a 8 de ellas, como en la tarjeta de la reseña.
-  stars: { flexDirection: 'row', gap: 4, marginTop: 4, marginBottom: 6 },
-});

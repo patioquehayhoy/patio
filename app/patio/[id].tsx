@@ -977,7 +977,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   const handleNoticeComment = () => {
     const notice = highlights.notice;
     if (!patio?.id || !notice?.id) return;
-    router.push({ pathname: '/aviso/[id]', params: { id: notice.id, lugar: patio.id, nombre: patio.name, texto: notice.body, hora: notice.createdAt.toISOString(), ...(own ? { propio: '1' } : {}) } });
+    router.push({ pathname: '/aviso/[id]', params: { id: notice.id, lugar: patio.id, nombre: patio.name, ...(own ? { propio: '1' } : {}) } });
   };
   const handleNoticeShare = () => {
     const notice = highlights.notice;

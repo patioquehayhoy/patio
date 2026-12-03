@@ -56,8 +56,8 @@ test('a comment reaches the business and a reply reaches who wrote the comment; 
 
 test('the notice and the reviews draw comments with the same piece', () => {
   const ficha = read('app/patio/[id].tsx');
-  // Una sola pantalla de comentarios: la del aviso y la de una reseña desde un perfil.
-  const shared = read('components/comments-screen.tsx');
+  // Una sola hoja de comentarios: la del aviso y la de una reseña desde un perfil.
+  const shared = read('components/comments-sheet.tsx');
   for (const source of [ficha, shared]) {
     assert.match(source, /<CommentItem/);
     assert.match(source, /<CommentComposer/);
@@ -68,14 +68,31 @@ test('the notice and the reviews draw comments with the same piece', () => {
   const notice = read('app/aviso/[id].tsx');
   const review = read('app/comentarios/[id].tsx');
   for (const screen of [notice, review]) {
-    assert.match(screen, /<CommentsScreen</);
+    assert.match(screen, /<CommentsSheet</);
     assert.doesNotMatch(screen, /<CommentItem|<CommentComposer|TextInput/);
   }
-  assert.match(notice, /report: \(comment, reason\) => reportContent\('notice_comment', comment\.id, reason\)/);
+  assert.match(notice, /await reportContent\('notice_comment', comment\.id, reason\)/);
   assert.match(notice, /canDelete: \(comment\) => comment\.mine \|\| own,/);
   // En una reseña, el negocio no borra lo de sus clientes: solo quien lo escribió o quien reseñó.
   assert.match(review, /reportContent\('comment', comment\.id, reason\)/);
   assert.match(review, /&& \(comment\.mine \|\| reviewMine\)/);
+});
+
+test('comments open as a sheet of only comments over the post, like Instagram and TikTok', () => {
+  const layout = read('app/_layout.tsx');
+  for (const name of ['aviso/\\[id\\]', 'comentarios/\\[id\\]']) {
+    assert.match(layout, new RegExp(`name="${name}" options=\\{\\{ headerShown: false, presentation: 'transparentModal', animation: 'none'`));
+  }
+  const sheet = read('components/comments-sheet.tsx');
+  // Sube con el resorte de todas las hojas, se baja con el dedo, tocando arriba o con atrás.
+  assert.match(sheet, /Animated\.spring\(translateY, \{ toValue: 0, \.\.\.SHEET_SPRING \}\)/);
+  assert.match(sheet, /shouldDismissSheet\(gesture\.dy, gesture\.vy\)/);
+  assert.match(sheet, /BackHandler\.addEventListener\('hardwareBackPress'/);
+  assert.match(sheet, /<Pressable style=\{StyleSheet\.absoluteFill\} onPress=\{close\}/);
+  // Vidrio y su orilla, como toda hoja; sin repetir el post arriba.
+  assert.match(sheet, /<BlurView intensity=\{theme\.isDark \? 16 : 20\}/);
+  assert.match(sheet, /<Edge sheet \/>/);
+  assert.doesNotMatch(sheet, /caption/i);
 });
 
 test('like, comment, share: the same order and the same share arrow everywhere', () => {

@@ -1,22 +1,29 @@
 import type { Ionicons } from '@expo/vector-icons';
+import { BlurView } from 'expo-blur';
+import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'react';
+import { ActivityIndicator, Alert, Animated, BackHandler, PanResponder, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
+import { Edge } from '@/components/edge';
 import { EmptyState } from '@/components/empty-state';
-import { Group } from '@/components/group';
 import { LoadError } from '@/components/load-error';
-import { NavBar } from '@/components/nav-bar';
+import { SheetGrabber } from '@/components/sheet-grabber';
 import { writeErrorMessage, type ReportReason } from '@/lib/content-safety';
 import { CommentSignInRequiredError, commentTimeLabel } from '@/lib/review-comments';
-import { Layout, Press, useTheme, type Theme } from '@/lib/theme';
+import { isVerticalSheetDrag, SHEET_DISMISS_MS, SHEET_SCRIM, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
+import { sheetSurfaceTint } from '@/lib/surface-styles';
+import { Layout, Press, Radius, Type, useTheme, type Theme } from '@/lib/theme';
+import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 import { noWidow } from '@/lib/typography';
 
 const isAccountId = (id?: string) => !!id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id);
+// La hoja sube hasta aquí: arriba se sigue viendo lo que se comenta (como Instagram).
+const SHEET_TOP = 0.28;
 
-/** Un comentario como lo pinta la pantalla; el del aviso y el de la reseña tienen esta forma. */
+/** Un comentario como lo pinta la hoja; el del aviso y el de la reseña tienen esta forma. */
 export type CommentRow = {
   id: string;
   parentId?: string;
@@ -33,8 +40,8 @@ export type CommentRow = {
 };
 
 export type CommentsSource<C extends CommentRow> = {
-  /** Lo que se comenta (arriba) y la conversación; null si ya no existe. */
-  load: () => Promise<{ caption: ReactNode; comments: C[] } | null>;
+  /** La conversación; null si lo que se comenta ya no existe. */
+  load: () => Promise<C[] | null>;
   post: (body: string, parentId?: string) => Promise<C>;
   remove: (comment: C) => Promise<void>;
   like: (comment: C, liked: boolean) => Promise<void>;
@@ -49,15 +56,18 @@ export type CommentsSource<C extends CommentRow> = {
 };
 
 /**
- * Los comentarios de un post (Parco, 3 dic 2026), la misma pantalla para el aviso especial
- * y para una reseña abierta desde un perfil: arriba lo que se comenta, debajo la
- * conversación (las piezas de components/comment-thread) y el campo fijo abajo.
+ * Los comentarios de un post en una hoja, como Instagram, TikTok y YouTube (Parco, 3 dic
+ * 2026: «un panel de puros comentarios»): sube encima de lo que se comenta, que se sigue
+ * viendo arriba; solo la conversación (las piezas de components/comment-thread) y el campo
+ * fijo abajo. Se cierra bajándola, tocando arriba o con atrás, y te deja donde estabas.
+ * La misma hoja para el aviso especial y para una reseña abierta desde un perfil.
  */
-export function CommentsScreen<C extends CommentRow>({ source, initialCaption = null }: { source: CommentsSource<C>; initialCaption?: ReactNode }) {
+export function CommentsSheet<C extends CommentRow>({ source }: { source: CommentsSource<C> }) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
-  const [caption, setCaption] = useState<ReactNode>(initialCaption);
+  const { height: screenHeight } = useWindowDimensions();
+  const { keyboardInset, keyboardVisible, viewportHeight } = useSheetKeyboard();
   const [comments, setComments] = useState<C[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'error' | 'missing'>('loading');
   const [draft, setDraft] = useState('');
@@ -68,12 +78,47 @@ export function CommentsScreen<C extends CommentRow>({ source, initialCaption = 
   const sourceRef = useRef(source);
   sourceRef.current = source;
 
+  // ── La hoja: sube con el resorte de todas las hojas; se baja con el dedo.
+  const translateY = useRef(new Animated.Value(screenHeight)).current;
+  const closing = useRef(false);
+  useEffect(() => {
+    Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+  }, [translateY]);
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    Animated.timing(translateY, { toValue: screenHeight, duration: SHEET_DISMISS_MS, useNativeDriver: true }).start(() => {
+      if (router.canGoBack()) router.back(); else router.replace('/explorar');
+    });
+  }, [translateY, screenHeight]);
+  useEffect(() => {
+    const sub = BackHandler.addEventListener('hardwareBackPress', () => { close(); return true; });
+    return () => sub.remove();
+  }, [close]);
+  const pan = useRef(PanResponder.create({
+    onMoveShouldSetPanResponder: (_event, gesture) => isVerticalSheetDrag(gesture.dx, gesture.dy),
+    onPanResponderMove: (_event, gesture) => translateY.setValue(Math.max(0, gesture.dy)),
+    onPanResponderRelease: (_event, gesture) => {
+      if (shouldDismissSheet(gesture.dy, gesture.vy)) {
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+        close();
+        return;
+      }
+      Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+    },
+    onPanResponderTerminate: () => { Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start(); },
+  })).current;
+  const scrim = translateY.interpolate({ inputRange: [0, screenHeight], outputRange: [1, 0], extrapolate: 'clamp' });
+  // Con el teclado, la hoja se apoya en él y su parte de arriba no se mueve.
+  const top = Math.round(screenHeight * SHEET_TOP);
+  const sheetHeight = Math.max(240, viewportHeight - top);
+
+  // ── La conversación.
   const load = useCallback(async () => {
     try {
       const loaded = await sourceRef.current.load();
       if (!loaded) { setState('missing'); return; }
-      setCaption(loaded.caption);
-      setComments(loaded.comments);
+      setComments(loaded);
       setState('ready');
     } catch {
       setState((current) => (current === 'ready' ? current : 'error'));
@@ -170,41 +215,49 @@ export function CommentsScreen<C extends CommentRow>({ source, initialCaption = 
     />
   );
   const roots = comments.filter((comment) => !comment.parentId);
+  const canWrite = state === 'ready';
 
   return (
-    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[s.root, { paddingTop: insets.top }]}>
+    <View style={s.root}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Comentarios" onBack={() => router.back()} icon="close" backLabel="Cerrar" />
-      {state === 'error' ? (
-        <LoadError title="No pudimos abrir los comentarios" onRetry={() => { setState('loading'); void load(); }} />
-      ) : state === 'missing' ? (
-        <EmptyState icon={source.missing.icon} title={source.missing.title} body={noWidow(source.missing.body)} />
-      ) : (
-        <>
-          <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
-            {!!caption && (
-              <Group padded>
-                {caption}
-                {!!roots.length && (
-                  <CommentList style={s.thread}>
-                    {roots.map((root) => {
-                      const children = comments.filter((comment) => comment.parentId === root.id);
-                      return (
-                        <View key={root.id}>
-                          {renderComment(root, root.id)}
-                          {!!children.length && <CommentReplies>{children.map((child) => renderComment(child, root.id))}</CommentReplies>}
-                        </View>
-                      );
-                    })}
-                  </CommentList>
-                )}
-              </Group>
-            )}
-            {state === 'ready' && !roots.length && (
-              <EmptyState icon="chatbubble-outline" title="Todavía no hay comentarios" body={noWidow(source.emptyBody)} minHeight={240} />
-            )}
-          </ScrollView>
-          <View style={[s.bar, { paddingBottom: Math.max(insets.bottom, 8) }]}>
+      <Pressable style={StyleSheet.absoluteFill} onPress={close} accessibilityRole="button" accessibilityLabel="Cerrar comentarios">
+        <Animated.View style={[s.scrim, { opacity: scrim }]} />
+      </Pressable>
+      <Animated.View style={[s.sheet, { height: sheetHeight, bottom: keyboardInset, transform: [{ translateY }] }]} accessibilityViewIsModal>
+        <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: sheetSurfaceTint(theme.isDark) }]} />
+        {/* Agarradera y título: se arrastran para bajar la hoja. */}
+        <View {...pan.panHandlers}>
+          <SheetGrabber />
+          <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>Comentarios</Text>
+        </View>
+        <View style={s.body}>
+          {state === 'loading' ? (
+            <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando comentarios" />
+          ) : state === 'error' ? (
+            <LoadError title="No pudimos abrir los comentarios" onRetry={() => { setState('loading'); void load(); }} />
+          ) : state === 'missing' ? (
+            <EmptyState icon={source.missing.icon} title={source.missing.title} body={noWidow(source.missing.body)} minHeight={200} />
+          ) : !roots.length ? (
+            <EmptyState icon="chatbubble-outline" title="Todavía no hay comentarios" body={noWidow(source.emptyBody)} minHeight={200} />
+          ) : (
+            <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
+              <CommentList>
+                {roots.map((root) => {
+                  const children = comments.filter((comment) => comment.parentId === root.id);
+                  return (
+                    <View key={root.id}>
+                      {renderComment(root, root.id)}
+                      {!!children.length && <CommentReplies>{children.map((child) => renderComment(child, root.id))}</CommentReplies>}
+                    </View>
+                  );
+                })}
+              </CommentList>
+            </ScrollView>
+          )}
+        </View>
+        {canWrite && (
+          <View style={[s.bar, { paddingBottom: keyboardVisible ? 8 : Math.max(insets.bottom, 8) }]}>
             {!!replyingTo && (
               <View style={s.replying}>
                 <Text style={s.replyingText} numberOfLines={1} allowFontScaling={true}>{`Respondiendo a ${replyingTo.author}`}</Text>
@@ -226,47 +279,24 @@ export function CommentsScreen<C extends CommentRow>({ source, initialCaption = 
               style={s.composer}
             />
           </View>
-        </>
-      )}
-    </KeyboardAvoidingView>
-  );
-}
-
-/** Lo que se comenta, arriba: quién (en negritas) y, debajo, lo que dice. */
-export function CommentsCaption({ title, children }: { title: string; children: ReactNode }) {
-  const { theme } = useTheme();
-  const s = makeStyles(theme);
-  return (
-    <>
-      <Text style={s.captionTitle} allowFontScaling={true}>{noWidow(title)}</Text>
-      {children}
-    </>
-  );
-}
-
-/** El texto de lo que se comenta y su segundo renglón (cuándo, dónde). */
-export function CaptionText({ body, meta }: { body?: string; meta?: string }) {
-  const { theme } = useTheme();
-  const s = makeStyles(theme);
-  return (
-    <>
-      {!!body && <Text style={s.captionBody} allowFontScaling={true}>{noWidow(body)}</Text>}
-      {!!meta && <Text style={s.captionMeta} allowFontScaling={true}>{meta}</Text>}
-    </>
+        )}
+        <Edge sheet />
+      </Animated.View>
+    </View>
   );
 }
 
 function makeStyles(t: Theme) {
   return StyleSheet.create({
-    root: { flex: 1, backgroundColor: t.bg },
-    content: { paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: Layout.end },
-    // Nombre y texto: una unidad (2 de aire), como el nombre y la reseña.
-    captionTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
-    captionBody: { marginTop: 2, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
-    captionMeta: { marginTop: 4, fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    thread: { marginTop: 12 },
+    root: { flex: 1, backgroundColor: 'transparent' },
+    scrim: { flex: 1, backgroundColor: SHEET_SCRIM },
+    sheet: { position: 'absolute', left: 0, right: 0, borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden' },
+    title: { ...Type.headline, textAlign: 'center', color: t.text, paddingBottom: 8 },
+    body: { flex: 1 },
+    feedback: { marginTop: 48 },
+    content: { paddingHorizontal: Layout.screen, paddingBottom: Layout.screen },
     // La orilla de una barra fija lleva su filo.
-    bar: { paddingHorizontal: Layout.screen, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, backgroundColor: t.bg },
+    bar: { paddingHorizontal: Layout.screen, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border },
     replying: { minHeight: 24, flexDirection: 'row', alignItems: 'center', gap: 8 },
     replyingText: { flex: 1, minWidth: 0, fontSize: 13, lineHeight: 18, color: t.textSecondary },
     replyingCancel: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.textSecondary },

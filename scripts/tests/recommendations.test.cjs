@@ -34,3 +34,27 @@ test('similar places share giros or dishes, never repeat the base or reviewed pl
   assert.equal(result[0], 'tacos-cerca', 'same giro and close wins');
   assert.ok(result.length <= 3);
 });
+
+test('at the end of the ficha, similar places that published today go first', () => {
+  const { similarPlaces } = load();
+  const base = place('base', ['Tacos'], ['Al pastor', 'Suadero']);
+  const sinMenu = place('tacos-cerca', ['Tacos'], ['Pastor', 'Suadero'], 19.396, -99.155);
+  const conMenu = { ...place('tacos-hoy', ['Tacos'], ['Pastor'], 19.41, -99.17), hasTodayMenu: true };
+  const all = [base, sinMenu, conMenu, place('otro', ['Tacos'], ['Campechanos'], 19.397, -99.156)];
+  assert.equal(similarPlaces(base, all)[0].id, 'tacos-cerca', 'by default, the most similar first');
+  const today = similarPlaces(base, all, new Set(), 3, { todayFirst: true }).map((p) => p.id);
+  assert.equal(today[0], 'tacos-hoy', 'the one with a menu today comes first');
+  assert.ok(today.includes('tacos-cerca'), 'the others stay, after it');
+  assert.ok(!today.includes('base'));
+});
+
+test('the ficha ends with «Parecidos cerca» using the place rows, never in the business own view', () => {
+  const read = (file) => fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8');
+  const ficha = read('app/patio/[id].tsx');
+  assert.match(ficha, /\{!own && <SimilarPlaces patio=\{patio\} \/>\}/);
+  const piece = read('components/similar-places.tsx');
+  assert.match(piece, /<GroupLabel[^>]*>Parecidos cerca<\/GroupLabel>/);
+  assert.match(piece, /<PlaceRow /, 'same rows as the rest of the app, not a new carousel');
+  assert.match(piece, /todayFirst: true/);
+  assert.doesNotMatch(piece, /horizontal/, 'no carousel');
+});

@@ -6,7 +6,8 @@ demás:
 - Arriba, su usuario (si tiene). Su foto de 80 a la izquierda («que no quede tosca») y, a su
   lado, su nombre (17) y sus números (17 y 15). Debajo, su descripción y un solo botón a lo
   ancho (Seguir / Siguiendo / Editar perfil).
-- Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Fotos, Reseñas, Listas.
+- Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Fotos (nueve cuadros,
+  `apps`, como la cuadrícula de Instagram), Reseñas (estrella), Listas.
 - Fotos: cuadrícula de 3 de orilla a orilla, 2 entre cuadros, verticales de 3:4, sin esquinas.
 - Reseñas: las mismas publicaciones que se abren desde una foto. Listas: como antes.
 
@@ -29,6 +30,14 @@ con su resorte por defecto documentado (`smooth` de SwiftUI: 0.5 s, sin rebote; 
 y, con Reducir movimiento, un desvanecido de 200 ms. Va donde una foto se abre en
 grande; las filas (Guardados, Explorar), pestañas y Ajustes entran como en iOS, y la ficha
 sigue subiendo desde abajo. Lo cuida `scripts/tests/profile-posts.test.cjs`.
+
+**Parecidos cerca al final de la ficha** (`components/similar-places.tsx`; Parco, 3 dic):
+los mismos lugares de después de reseñar (`similarPlaces`, `lib/recommendations.ts`), con
+`todayFirst`: de los más parecidos, primero los que publicaron menú hoy. Hasta 3, en las
+filas de lugar de siempre (`PlaceRow` en un `Group`), nunca un carrusel nuevo. El negocio no
+los ve en su propia ficha. Sin parecidos, no se dibuja. Sin historias para el lanzamiento
+(2 nov) y sin zoom en Guardados ni Explorar (abren de filas). Lo cuida
+`scripts/tests/recommendations.test.cjs`.
 
 ## El aviso especial como un post (Parco, 2026-12-03)
 

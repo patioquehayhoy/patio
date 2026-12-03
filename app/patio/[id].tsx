@@ -72,6 +72,7 @@ import { bottomTabClearance } from '@/lib/layout-metrics';
 import { track } from '@/lib/analytics';
 import { demoReviewLikes, demoReviewThread } from '@/lib/demo-review-social';
 import { shareReview } from '@/lib/share-review';
+import { SimilarPlaces } from '@/components/similar-places';
 
 type ReviewThreadReply = {
   id: string;
@@ -2146,6 +2147,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
               <Text style={s.reviewNote}>{noWidow('Tu reseña será la primera experiencia compartida sobre este Patio.')}</Text>
             )}
           </View>
+          {/* Al final, lugares parecidos (primero los que publicaron hoy); el negocio no los ve en el suyo. */}
+          {!own && <SimilarPlaces patio={patio} />}
 
         </View>
       </Animated.ScrollView>

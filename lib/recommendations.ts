@@ -47,9 +47,10 @@ function km(a: Point, b: Point): number {
 /**
  * Hasta `limit` lugares parecidos: 70 % parecido (giros pesan doble que un
  * platillo) y 30 % cercanía al lugar reseñado. Nunca el mismo lugar ni los que
- * ya reseñaste; solo con algo en común.
+ * ya reseñaste; solo con algo en común. `todayFirst` (al final de la ficha, Parco
+ * 3 dic 2026): de los más parecidos, primero los que publicaron menú hoy.
  */
-export function similarPlaces(base: Patio, all: Patio[], exclude: Set<string> = new Set(), limit = 3): Patio[] {
+export function similarPlaces(base: Patio, all: Patio[], exclude: Set<string> = new Set(), limit = 3, { todayFirst = false } = {}): Patio[] {
   const baseTerms = placeTerms(base);
   const giros = new Set([...baseTerms].filter((term) => term.startsWith('giro:')));
   return all
@@ -63,6 +64,8 @@ export function similarPlaces(base: Patio, all: Patio[], exclude: Set<string> = 
     })
     .filter(({ similarity }) => similarity > 0.08)
     .sort((a, b) => b.score - a.score)
+    .slice(0, todayFirst ? limit * 3 : limit)
+    .sort((a, b) => (todayFirst ? Number(!!b.patio.hasTodayMenu) - Number(!!a.patio.hasTodayMenu) : 0))
     .slice(0, limit)
     .map(({ patio }) => patio);
 }

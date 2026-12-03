@@ -35,7 +35,8 @@ type LoadState = 'loading' | 'ready' | 'missing' | 'error';
 // (sus lugares y sus listas).
 type ProfileSection = 'fotos' | 'resenas' | 'listas';
 const SECTIONS = [
-  { key: 'fotos', label: 'Fotos', icon: 'grid-outline', iconOn: 'grid' },
+  // Fotos: nueve cuadros, como la cuadrícula de 3 (Instagram).
+  { key: 'fotos', label: 'Fotos', icon: 'apps-outline', iconOn: 'apps' },
   { key: 'resenas', label: 'Reseñas', icon: 'star-outline', iconOn: 'star' },
   { key: 'listas', label: 'Listas', icon: 'list-outline', iconOn: 'list' },
 ] as const satisfies readonly { key: ProfileSection; label: string; icon: string; iconOn: string }[];

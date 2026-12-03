@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, StyleSheet, View } from 'react-native';
 
-import { SHEET_SPRING } from '@/lib/sheet-motion';
+import { ZOOM_SPRING } from '@/lib/sheet-motion';
 import { Motion } from '@/lib/theme';
 import type { ZoomRect } from '@/lib/zoom-transition';
 
@@ -23,10 +23,10 @@ export function useReduceMotion() {
 
 /**
  * La transición zoom de una pantalla que se abre desde un cuadro (lib/zoom-transition.ts).
- * `progress`: 0 es el cuadro; 1, la pantalla abierta. La foto vuela con el resorte de toda la
- * app (lib/sheet-motion: Apple no publica los tiempos del zoom); lo demás (el fondo y el resto
- * de la pantalla) aparece con `progress`. Sin foto o con Reducir movimiento, solo se desvanece
- * en 200 ms.
+ * `progress`: 0 es el cuadro; 1, la pantalla abierta. La foto vuela con el resorte por
+ * defecto de Apple (`ZOOM_SPRING`: 0.5 s, sin rebote); lo demás (el fondo y el resto de la
+ * pantalla) aparece con `progress`. Sin foto o con Reducir movimiento, solo se desvanece en
+ * 200 ms, como pide Apple.
  */
 export function useZoomFlight() {
   const progress = useRef(new Animated.Value(0)).current;
@@ -39,7 +39,7 @@ export function useZoomFlight() {
     const fly = !!next && !reduceRef.current;
     setFlight(fly ? next : null);
     const animation = fly
-      ? Animated.spring(progress, { toValue, ...SHEET_SPRING })
+      ? Animated.spring(progress, { toValue, ...ZOOM_SPRING })
       : Animated.timing(progress, { toValue, duration: Motion.ms, useNativeDriver: true });
     // Una pintada para que la foto ya esté en su cuadro antes de moverse.
     requestAnimationFrame(() => animation.start(() => done()));

@@ -80,7 +80,11 @@ test('the zoom: the photo grows from its tile and goes back to the tile you are 
   assert.match(screen, /<ZoomFlight flight=\{zoom\.flight\} progress=\{zoom\.progress\} \/>/);
   const flight = read('components/zoom-flight.tsx');
   // El resorte de la app; con Reducir movimiento, solo se desvanece (como pide Apple).
-  assert.match(flight, /Animated\.spring\(progress, \{ toValue, \.\.\.SHEET_SPRING \}\)/);
+  assert.match(flight, /Animated\.spring\(progress, \{ toValue, \.\.\.ZOOM_SPRING \}\)/);
+  // El resorte por defecto que Apple documenta (SwiftUI «smooth»): 0.5 s, sin rebote.
+  const motion = read('lib/sheet-motion.ts');
+  assert.match(motion, /stiffness: \(2 \* Math\.PI \/ 0\.5\) \*\* 2,/);
+  assert.match(motion, /damping: \(4 \* Math\.PI\) \/ 0\.5,/);
   assert.match(flight, /AccessibilityInfo\.isReduceMotionEnabled\(\)/);
   assert.match(flight, /Animated\.divide\(scaleY, scaleX\)/);
   const registry = read('lib/zoom-transition.ts');

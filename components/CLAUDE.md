@@ -24,10 +24,11 @@ ficha; la respuesta del negocio cuenta como comentario).
 cuadro; al cerrar (flecha, atrás de Android o desde la orilla izquierda en iOS) regresa al
 cuadro de la reseña y la foto donde te quedaste, y la cuadrícula se desplaza si hace falta.
 El registro vive en `lib/zoom-transition.ts` (cada pantalla con cuadros es una fuente) y el
-vuelo en `components/zoom-flight.tsx`: el resorte de la app (Apple no publica los tiempos del
-zoom) y, con Reducir movimiento, un desvanecido de 200 ms. Va donde una foto o una tarjeta se
-abre en grande (siguen Guardados y Explorar hacia la ficha); las filas de texto, pestañas y
-Ajustes entran como en iOS. Lo cuida `scripts/tests/profile-posts.test.cjs`.
+vuelo en `components/zoom-flight.tsx`: Apple no publica los números de su zoom, así que va
+con su resorte por defecto documentado (`smooth` de SwiftUI: 0.5 s, sin rebote; `ZOOM_SPRING`)
+y, con Reducir movimiento, un desvanecido de 200 ms. Va donde una foto se abre en
+grande; las filas (Guardados, Explorar), pestañas y Ajustes entran como en iOS, y la ficha
+sigue subiendo desde abajo. Lo cuida `scripts/tests/profile-posts.test.cjs`.
 
 ## El aviso especial como un post (Parco, 2026-12-03)
 

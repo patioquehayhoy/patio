@@ -21,3 +21,18 @@ export function isVerticalSheetDrag(dx: number, dy: number) {
 export function shouldDismissSheet(dy: number, vy: number) {
   return dy > SHEET_DISMISS_DISTANCE || vy > SHEET_DISMISS_VELOCITY;
 }
+
+/**
+ * La transición zoom (components/zoom-flight). Apple no publica los números de su zoom; sí
+ * documenta su resorte por defecto, `smooth` de SwiftUI: 0.5 s y sin rebote. Con la fórmula
+ * de Apple (WWDC23, «Animate with springs»): rigidez (2π / 0.5)² y amortiguación 4π / 0.5,
+ * con masa 1. Se da por terminado cuando le falta medio punto por ciento.
+ */
+export const ZOOM_SPRING = {
+  stiffness: (2 * Math.PI / 0.5) ** 2,
+  damping: (4 * Math.PI) / 0.5,
+  mass: 1,
+  restDisplacementThreshold: 0.005,
+  restSpeedThreshold: 0.005,
+  useNativeDriver: true,
+} as const;

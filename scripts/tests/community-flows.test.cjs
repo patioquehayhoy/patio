@@ -91,7 +91,14 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     if (!Object.hasOwn(mocks, id)) throw new Error(`Unexpected import ${id}`);
     return mocks[id];
   }, module, module.exports);
-  const render = () => { cursor = 0; subject = module.exports.default(); return subject; };
+  // La pantalla del perfil devuelve <ProfileView …/> (2 dic 2026): se pinta ese componente
+  // con sus props, como lo haría React.
+  const render = () => {
+    cursor = 0;
+    const out = module.exports.default();
+    subject = out && typeof out.type === 'function' ? out.type(out.props) : out;
+    return subject;
+  };
   const nodes = (node = subject) => {
     if (Array.isArray(node)) return node.flatMap((child) => nodes(child));
     if (!node || typeof node !== 'object') return [];

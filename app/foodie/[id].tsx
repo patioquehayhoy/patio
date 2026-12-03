@@ -37,9 +37,10 @@ export default function FoodieProfile() {
   const params = useLocalSearchParams<{ id: string | string[]; name?: string | string[] }>();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
   const demoName = Array.isArray(params.name) ? params.name[0] : params.name;
-  // Se llama como función para que este perfil y el de la pestaña Perfil
-  // compartan exactamente la misma pantalla.
-  return ProfileView({ id, demoName });
+  // La misma pantalla que la pestaña Perfil, como componente: llamada como
+  // función, el compilador de React la memorizaba y su carga nunca corría
+  // (el perfil de otra persona se quedaba cargando, 2 dic 2026).
+  return <ProfileView id={id} demoName={demoName} />;
 }
 
 /**

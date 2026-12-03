@@ -19,6 +19,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { ThemeProvider, useTheme } from '@/lib/theme';
 import { TabBarVisibilityProvider } from '@/lib/tab-bar-visibility';
 import { PatioGiros } from '@/components/business-category-icon';
+import { loadDevFonts } from '@/lib/dev-fonts';
 import { FoodieFiltersProvider } from '@/lib/foodie-filters-context';
 import { setAnalyticsRole, startAnalytics, track } from '@/lib/analytics';
 import { getUserRole } from '@/lib/entry-flow';
@@ -123,10 +124,10 @@ function RootStack() {
         <Stack.Screen name="guardar/[id]" options={{ headerShown: false }} />
         {/* Perfil de otra persona y sus listas a pantalla completa (2 dic 2026, como la reseña):
             desde la ficha, una tarjeta encima de otra perdía el espacio de arriba. */}
-        <Stack.Screen name="foodie/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="foodie/seguidores" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="foodie/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
+        <Stack.Screen name="foodie/seguidores" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         <Stack.Screen name="foodie/publicaciones" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
-        <Stack.Screen name="coleccion-publica/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="coleccion-publica/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         {/* Comentarios de un post: una hoja encima de lo que se comenta (ella misma sube y baja). */}
         <Stack.Screen name="aviso/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="comentarios/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
@@ -179,17 +180,20 @@ export default function RootLayout() {
     ...PatioGiros.font,
   });
   const [herosLoaded, setHerosLoaded] = useState(false);
+  // En desarrollo, Neue Montreal y Monument de prueba (lib/dev-fonts); antes del primer texto.
+  const [devFontsTried, setDevFontsTried] = useState(false);
 
   useEffect(() => {
     // Si un asset falla, no bloquear el arranque.
     Asset.loadAsync(HERO_ASSETS).catch(() => {}).finally(() => setHerosLoaded(true));
+    loadDevFonts().catch(() => {}).finally(() => setDevFontsTried(true));
   }, []);
 
   useEffect(() => {
-    if ((fontsLoaded || fontError) && herosLoaded) SplashScreen.hideAsync().catch(() => {});
-  }, [fontError, fontsLoaded, herosLoaded]);
+    if ((fontsLoaded || fontError) && herosLoaded && devFontsTried) SplashScreen.hideAsync().catch(() => {});
+  }, [fontError, fontsLoaded, herosLoaded, devFontsTried]);
 
-  if ((!fontsLoaded && !fontError) || !herosLoaded) return null;
+  if ((!fontsLoaded && !fontError) || !herosLoaded || !devFontsTried) return null;
 
   return (
     <ThemeProvider>

@@ -35,7 +35,7 @@ vuelo en `components/zoom-flight.tsx`: Apple no publica los números de su zoom,
 con su resorte por defecto documentado (`smooth` de SwiftUI: 0.5 s, sin rebote; `ZOOM_SPRING`)
 y, con Reducir movimiento, un desvanecido de 200 ms. Va donde una foto se abre en
 grande; las filas (Guardados, Explorar), pestañas y Ajustes entran como en iOS, y la ficha
-sigue subiendo desde abajo. Lo cuida `scripts/tests/profile-posts.test.cjs`.
+sigue subiendo desde abajo (ver «Personas a la derecha, lugares desde abajo»). Lo cuida `scripts/tests/profile-posts.test.cjs`.
 
 **Parecidos cerca al final de la ficha** (`components/similar-places.tsx`; Parco, 3 dic):
 los mismos lugares de después de reseñar (`similarPlaces`, `lib/recommendations.ts`), con
@@ -45,14 +45,33 @@ los ve en su propia ficha. Sin parecidos, no se dibuja. Sin historias para el la
 (2 nov) y sin zoom en Guardados ni Explorar (abren de filas). Lo cuida
 `scripts/tests/recommendations.test.cjs`.
 
+## Personas a la derecha, lugares desde abajo (Parco, 3 dic 2026)
+
+«Algo así de simple, que no sea tan invasivo» (con un video de Blunt). Instagram donde hay
+personas; Apple Maps donde hay lugares; nada que compita con «¿Qué hay hoy?» (sin feed ni
+historias):
+- Perfil, seguidores y una lista entran desde la derecha y regresan con «‹», atrás de
+  Android o deslizando desde la orilla izquierda (`components/push-screen.tsx`). Antes subían
+  como hoja con «‹»: dos señales contrarias y sin deslizar para regresar.
+- Sus rutas son transparentes (`app/_layout`) porque la ficha es una hoja encima del mapa y lo
+  que se abre desde ella debe quedar arriba (react-native-screens pone un «push» después de un
+  modal debajo de él). El deslizamiento lo dibuja `PushScreen` con `ZOOM_SPRING` (Apple no
+  publica el de su navegación) y, con Reducir movimiento, 200 ms de desvanecido.
+- La orilla (16) y cuándo se suelta (30 % o 0.5) son `EDGE_BACK`, igual en el zoom.
+- La ficha sigue subiendo desde abajo encima del mapa y se cierra jalando (como Apple Maps).
+Lo cuida `scripts/tests/push-navigation.test.cjs`.
+
 ## La letra sin sus archivos (3 dic 2026)
 
 Las fuentes de prueba (Neue Montreal y Monument) no viajan en git ni en los builds desde el
-29 oct, así que en el teléfono la letra es la del sistema. `components/app-text` la deja
-con sus pesos (la marca en negritas, como el título grande de iOS); antes forzaba «normal» y
-todo salía en regular: nombres, números, etiquetas y botones pesaban igual que el texto
-(Parco: «la jerarquía colapsó»). Con los archivos con licencia cargados en `useFonts`, cada
-peso vuelve a usar su archivo. Lo cuida `scripts/tests/app-text.test.cjs`.
+29 oct, así que en un build la letra es la del sistema. `components/app-text` la deja con
+los dos cortes de la fuente (seminegrita desde 600, regular lo demás; la marca en negritas,
+como el título grande de iOS); antes forzaba «normal» y todo salía en regular: nombres,
+números, etiquetas y botones pesaban igual que el texto (Parco: «la jerarquía colapsó»).
+En desarrollo, `lib/dev-fonts.ts` pide las de prueba al servidor de Metro antes del primer
+texto (nunca se empaquetan). Con las licencias, los archivos entran a `assets/fonts`, se
+cargan en `useFonts` y `lib/dev-fonts.ts` se borra. Lo cuidan
+`scripts/tests/app-text.test.cjs` y `scripts/tests/push-navigation.test.cjs`.
 
 ## El aviso especial como un post (Parco, 2026-12-03)
 

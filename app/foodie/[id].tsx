@@ -10,6 +10,7 @@ import { LoadError } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
 import { IconTabs, type TabIcon } from '@/components/choice';
 import { AvatarCircle } from '@/components/avatar-circle';
+import { PushScreen, usePushBack } from '@/components/push-screen';
 import { ReviewPost } from '@/components/review-post';
 import { Group, IconTile, Row } from '@/components/group';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
@@ -48,7 +49,8 @@ export default function FoodieProfile() {
   // La misma pantalla que la pestaña Perfil, como componente: llamada como
   // función, el compilador de React la memorizaba y su carga nunca corría
   // (el perfil de otra persona se quedaba cargando, 2 dic 2026).
-  return <ProfileView id={id} demoName={demoName} />;
+  // Entra desde la derecha y regresa deslizando (components/push-screen).
+  return <PushScreen><ProfileView id={id} demoName={demoName} /></PushScreen>;
 }
 
 /**
@@ -191,7 +193,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     }
   };
 
-  const back = () => { if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
+  const pushBack = usePushBack();
+  const back = () => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
   const blocked = () => { requestRef.current += 1; setProfile(null); setLists([]); setActivity([]); setFollow('none'); setState('missing'); };
   // Cada foto de cada visita (hasta 5 por reseña), más nuevas primero. `zoom`: su cuadro.
   const photos = activity.flatMap((review) => (review.photos ?? []).map((photo, index) => ({ review, photo, index, key: `${review.reviewId}-${photo.id ?? index}`, zoom: `${review.reviewId}:${index}` })));

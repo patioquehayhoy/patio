@@ -11,15 +11,16 @@ import { Fonts } from '@/lib/theme';
 // 29 oct 2026), la letra es la del sistema, San Francisco en iOS, CON sus pesos. Antes
 // se forzaba «normal» igual y en el teléfono todo salía en regular: nombres, números,
 // etiquetas y botones pesaban lo mismo que el texto (Parco, 3 dic 2026: «la jerarquía
-// colapsó»). La marca cae en negritas, como el título grande de iOS.
+// colapsó»). La marca cae en negritas, como el título grande de iOS; el resto, en los dos
+// cortes de la fuente: seminegrita (600 o más) y regular.
 const SYSTEM_WEIGHT: Record<string, TextStyle['fontWeight']> = {
   [Fonts.brand]: '700',
   [Fonts.textSemibold]: '600',
   [Fonts.text]: '400',
 };
 
-// Las fuentes se cargan antes de dibujar el primer texto (app/_layout espera a useFonts);
-// se pregunta una vez por familia.
+// Las fuentes se cargan antes de dibujar el primer texto (app/_layout espera a useFonts y,
+// en desarrollo, a lib/dev-fonts); se pregunta una vez por familia.
 const loaded = new Map<string, boolean>();
 function hasFont(family: string) {
   let value = loaded.get(family);
@@ -39,8 +40,10 @@ export function withAppFont(style: TextProps['style']): TextProps['style'] {
     delete system.fontFamily;
     return system;
   }
-  if (!hasFont(Fonts.text)) return style;
   const weight = flat.fontWeight === 'bold' ? 700 : Number(flat.fontWeight ?? 400);
+  // Sin los archivos, los mismos dos cortes en la letra del sistema: así la jerarquía es la
+  // que se verá con la fuente (y un 700 no se ve más pesado que su seminegrita).
+  if (!hasFont(Fonts.text)) return [style, { fontWeight: weight >= 600 ? '600' : '400' }];
   return [style, { fontFamily: weight >= 600 ? Fonts.textSemibold : Fonts.text, fontWeight: 'normal' }];
 }
 

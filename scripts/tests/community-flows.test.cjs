@@ -65,6 +65,8 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/lib/profile-posts': { holdProfilePosts() {} },
     // Como Instagram (3 dic 2026): sus reseñas como publicaciones y la transición zoom.
     '@/components/review-post': { ReviewPost: 'ReviewPost' },
+    // Entra desde la derecha (components/push-screen): aquí solo envuelve.
+    '@/components/push-screen': { PushScreen: ({ children }) => children, usePushBack: () => null },
     '@/lib/share-review': { shareReview() {} },
     '@/lib/use-review-posts': { useReviewPosts: () => ({ likes: {}, comments: {}, toggleLike() {} }) },
     '@/lib/zoom-transition': { beginZoom: async () => {}, measureView: async () => null, nextFrame: async () => {}, useZoomSource() {} },
@@ -104,8 +106,10 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
   // con sus props, como lo haría React.
   const render = () => {
     cursor = 0;
-    const out = module.exports.default();
-    subject = out && typeof out.type === 'function' ? out.type(out.props) : out;
+    // Se pintan los componentes hasta llegar a la pantalla (PushScreen → ProfileView …).
+    let out = module.exports.default();
+    while (out && typeof out.type === 'function') out = out.type(out.props);
+    subject = out;
     return subject;
   };
   const nodes = (node = subject) => {

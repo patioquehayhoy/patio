@@ -12,14 +12,13 @@ import { isDemoProfileId } from '@/lib/demo-community';
 import { peekProfilePosts } from '@/lib/profile-posts';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { shareReview } from '@/lib/share-review';
-import { SHEET_SPRING } from '@/lib/sheet-motion';
+import { SHEET_SPRING, EDGE_BACK } from '@/lib/sheet-motion';
 import { Layout, useTheme } from '@/lib/theme';
 import { useReviewPosts } from '@/lib/use-review-posts';
 import { measureView, takeZoom, zoomSource, type ZoomRect } from '@/lib/zoom-transition';
 
 const POST_GAP = 16;
 // Desde la orilla izquierda se regresa, como en iOS.
-const EDGE = 16;
 
 // Las reseñas de una persona como publicaciones, abiertas en la que se tocó en su perfil
 // (Parco, 3 dic 2026: «no debe irse a la ficha directo sino mantenerse en el perfil; ya como
@@ -151,7 +150,7 @@ export default function ProfilePostsScreen() {
     },
     onPanResponderMove: (_event, gesture) => dragX.setValue(Math.max(0, gesture.dx)),
     onPanResponderRelease: (_event, gesture) => {
-      if (gesture.dx > screenWidth * 0.3 || gesture.vx > 0.5) void dismissRef.current(Math.max(0, gesture.dx), dragStart.current);
+      if (gesture.dx > screenWidth * EDGE_BACK.distance || gesture.vx > EDGE_BACK.velocity) void dismissRef.current(Math.max(0, gesture.dx), dragStart.current);
       else Animated.spring(dragX, { toValue: 0, ...SHEET_SPRING }).start();
     },
     onPanResponderTerminate: () => Animated.spring(dragX, { toValue: 0, ...SHEET_SPRING }).start(),
@@ -250,5 +249,5 @@ function Separator() {
 const s = StyleSheet.create({
   root: { flex: 1 },
   feedback: { marginTop: 48 },
-  edge: { position: 'absolute', left: 0, top: 0, bottom: 0, width: EDGE },
+  edge: { position: 'absolute', left: 0, top: 0, bottom: 0, width: EDGE_BACK.edge },
 });

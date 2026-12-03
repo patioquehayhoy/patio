@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Segmented } from '@/components/choice';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { AvatarCircle } from '@/components/avatar-circle';
+import { PushScreen, usePushBack } from '@/components/push-screen';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
 import { getPatioFollowers } from '@/lib/business-stats';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
@@ -27,12 +28,18 @@ type Tab = 'seguidores' | 'siguiendo';
 // Si el perfil es privado y no lo sigues, el servidor no entrega la lista.
 // Con `patio`, la misma pantalla muestra quién sigue a ese lugar. Siguiendo
 // incluye personas y lugares.
-export default function FollowListScreen() {
+// Entra desde la derecha y regresa deslizando (components/push-screen).
+export default function FollowListRoute() {
+  return <PushScreen><FollowListScreen /></PushScreen>;
+}
+
+function FollowListScreen() {
   const params = useLocalSearchParams<{ id?: string; tipo?: string; patio?: string }>();
   const patioId = typeof params.patio === 'string' ? params.patio : '';
   const id = typeof params.id === 'string' ? params.id : '';
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
+  const pushBack = usePushBack();
   const [tab, setTab] = useState<Tab>(params.tipo === 'siguiendo' ? 'siguiendo' : 'seguidores');
   const [people, setPeople] = useState<FollowListPerson[] | null>(null);
   const [places, setPlaces] = useState<FollowedPlace[]>([]);
@@ -94,7 +101,7 @@ export default function FollowListScreen() {
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={s.nav}>
-        <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => router.canGoBack() ? router.back() : router.replace('/explorar')} accessibilityRole="button" accessibilityLabel="Volver">
+        <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); }} accessibilityRole="button" accessibilityLabel="Volver">
           <Ionicons name="chevron-back" size={20} color={theme.text} />
         </TouchableOpacity>
         {patioId ? <Text accessibilityRole="header" style={[s.navTitle, { color: theme.text }]}>Seguidores</Text> : <Segmented value={tab} onChange={setTab} minWidth={104} options={[{ key: 'seguidores', label: 'Seguidores' }, { key: 'siguiendo', label: 'Siguiendo' }]} />}

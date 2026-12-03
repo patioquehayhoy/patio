@@ -36,3 +36,11 @@ export const ZOOM_SPRING = {
   restSpeedThreshold: 0.005,
   useNativeDriver: true,
 } as const;
+
+/**
+ * Regresar deslizando desde la orilla izquierda (iOS), igual en lo que entra desde la derecha
+ * (components/push-screen) y en lo que crece desde su cuadro (app/foodie/publicaciones): la
+ * franja donde empieza el dedo y cuándo se suelta para regresar. Números de Patio: Apple no
+ * los publica.
+ */
+export const EDGE_BACK = { edge: 16, distance: 0.3, velocity: 0.5 } as const;

@@ -26,7 +26,8 @@ function load(loadedFamilies) {
 test('without the font files, text keeps its weight in the system font', () => {
   const { withAppFont, flatten } = load([]);
   const name = flatten(withAppFont({ fontSize: 17, fontWeight: '700' }));
-  assert.equal(name.fontWeight, '700', 'a name stays bold');
+  assert.equal(name.fontWeight, '600', 'a name stays semibold, the cut the font has');
+  assert.equal(flatten(withAppFont({ fontSize: 15, fontWeight: '500' })).fontWeight, '400', 'below 600, regular, like the font');
   assert.equal(name.fontFamily, undefined);
   const brand = flatten(withAppFont({ fontFamily: 'Monument-Black', fontSize: 32 }));
   assert.equal(brand.fontFamily, undefined, 'the brand falls back to the system');

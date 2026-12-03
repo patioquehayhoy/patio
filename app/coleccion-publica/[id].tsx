@@ -4,6 +4,7 @@ import { CompactButton } from '@/components/compact-button';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { Group, Row, Tile } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
+import { PushScreen, usePushBack } from '@/components/push-screen';
 import { PlaceIcon } from '@/components/place-icon';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -35,7 +36,12 @@ function placeNote(listNote: string | null | undefined, review: AuthorReview | u
   return said ? said : undefined;
 }
 
-export default function PublicCollection() {
+// Entra desde la derecha y regresa deslizando (components/push-screen).
+export default function PublicCollectionScreen() {
+  return <PushScreen><PublicCollection /></PushScreen>;
+}
+
+function PublicCollection() {
   const params = useLocalSearchParams<{ id: string | string[] }>();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
   const { theme } = useTheme();
@@ -163,7 +169,8 @@ export default function PublicCollection() {
       Alert.alert(noWidow('No se pudo compartir'), noWidow('Inténtalo otra vez.'));
     }
   };
-  const back = () => { if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
+  const pushBack = usePushBack();
+  const back = () => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
   const blocked = () => { requestRef.current += 1; setItem(null); setPlaces([]); setFollow('none'); setState('missing'); };
   const placeActions = usePlaceActions();
   const firstName = ownerName.split(/\s+/)[0] ?? '';

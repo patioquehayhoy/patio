@@ -216,7 +216,11 @@ function makeStyles(t: Theme) {
     // En color no hace falta contorno.
     // El aviso queda en la esquina de la hoja: a 16 de arriba y del lado, y su esquina
     // es la de la hoja menos esos 16 (concéntrica, WWDC25 356; Parco, 1 dic 2026).
-    notice: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: Layout.screen - 24, marginBottom: 24, borderRadius: Radius.sheet - Layout.screen, borderCurve: 'continuous', backgroundColor: t.accentSoft },
+    notice: { marginTop: Layout.screen - 24, marginBottom: 24, borderRadius: Radius.sheet - Layout.screen, borderCurve: 'continuous', backgroundColor: t.accentSoft },
+    noticeWithImage: { overflow: 'hidden' },
+    noticeImage: { width: '100%', aspectRatio: 1 },
+    noticeRowPlain: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+    noticeRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: Layout.inset },
     noticeText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
     featuredLabel: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
     featuredLabelText: { ...Type.label, color: t.accent },
@@ -873,13 +877,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   // Patio, con Pro, la estrella de cada platillo elige cuál se destaca.
   const [highlights, setHighlights] = useState<PatioHighlights>({ featuredDish: null, notice: null });
   const [ownPro, setOwnPro] = useState(false);
-  useEffect(() => {
+  // Al volver a la ficha se lee otra vez: en Mi Patio, el aviso recién mandado ya se ve.
+  useFocusEffect(useCallback(() => {
     if (!patio?.id) return;
     let active = true;
     getPatioHighlights(patio.id).then((value) => { if (active) setHighlights(value); }).catch(() => {});
     if (own) getProStatus(patio.id).then((status) => { if (active) setOwnPro(!!status?.proUntil); }).catch(() => {});
     return () => { active = false; };
-  }, [own, patio?.id]);
+  }, [own, patio?.id]));
   // Barra de secciones (menús de 4 secciones o más): aparece fija arriba en
   // cuanto el menú llega a la parte de arriba, marca la sección en pantalla y
   // lleva a la que toques. Patrón de las apps de comida (ley de Jakob). Sin
@@ -1540,9 +1545,16 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
         {/* Card traslapada */}
         <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; }}>
           {!!highlights.notice && (
-            <Group padded outline={null} style={s.notice} accessible accessibilityLabel={`Aviso de ${patio.name}: ${highlights.notice.body}`}>
-              <Ionicons name={highlights.notice.kind === 'operation' ? 'time-outline' : highlights.notice.kind === 'fresh' ? 'flame-outline' : 'megaphone-outline'} size={20} color={theme.accent} />
-              <Text style={s.noticeText} allowFontScaling={true}>{noWidow(highlights.notice.body)}</Text>
+            <Group padded={!highlights.notice.image} outline={null} style={[s.notice, !!highlights.notice.image && s.noticeWithImage]} accessible accessibilityLabel={`Aviso de ${patio.name}: ${highlights.notice.body}`}>
+              {/* La imagen de la marca (aviso especial): cuadrada, de orilla a orilla; la
+                  esquina de la tarjeta la recorta (concéntrica con la hoja). */}
+              {!!highlights.notice.image && (
+                <Image source={{ uri: highlights.notice.image }} style={s.noticeImage} contentFit="cover" transition={200} accessibilityIgnoresInvertColors />
+              )}
+              <View style={highlights.notice.image ? s.noticeRow : s.noticeRowPlain}>
+                <Ionicons name={highlights.notice.kind === 'operation' ? 'time-outline' : highlights.notice.kind === 'fresh' ? 'flame-outline' : 'megaphone-outline'} size={20} color={theme.accent} />
+                <Text style={s.noticeText} allowFontScaling={true}>{noWidow(highlights.notice.body)}</Text>
+              </View>
             </Group>
           )}
           {soldOut && (

@@ -41,6 +41,8 @@ export default function CrearScreen() {
     }).catch(() => {});
     const id = getFonditaId();
     if (id) getProStatus(id).then((status) => { if (active) setPromoLeft(status?.proUntil ? status.noticesLeft : null); }).catch(() => {});
+    // Negocio de ejemplo (desarrollo): el aviso especial también se prueba.
+    else if (__DEV__) setPromoLeft(PLANS.pro.specialNotices);
     return () => { active = false; };
   }, []);
 

@@ -18,8 +18,8 @@ export async function getProStatus(negocioId: string): Promise<ProStatus | null>
   return { proUntil: row?.pro_until ? new Date(row.pro_until) : null, noticesLeft: Number(row?.notices_left ?? 0) };
 }
 
-export async function sendSpecialNotice(negocioId: string, text: string): Promise<void> {
-  const { error } = await supabase.functions.invoke('send-special-notice', { body: { fonditaId: negocioId, text } });
+export async function sendSpecialNotice(negocioId: string, text: string, imagePath: string | null = null): Promise<void> {
+  const { error } = await supabase.functions.invoke('send-special-notice', { body: { fonditaId: negocioId, text, ...(imagePath ? { imagePath } : {}) } });
   if (!error) return;
   const context = 'context' in error ? (error as { context?: unknown }).context : null;
   if (context instanceof Response && [400, 402, 422, 429].includes(context.status)) {
@@ -50,7 +50,20 @@ export async function setFeaturedDish(negocioId: string, dishName: string | null
   if (error) throw new Error('No pudimos guardar el platillo destacado.');
 }
 
-export type PatioHighlights = { featuredDish: string | null; notice: { body: string; createdAt: Date; kind?: 'promo' | 'operation' | 'fresh' } | null };
+export type PatioNotice = { body: string; createdAt: Date; kind?: 'promo' | 'operation' | 'fresh'; image?: string | null };
+export type PatioHighlights = { featuredDish: string | null; notice: PatioNotice | null };
+
+/** La imagen del aviso (bucket público `notice-images`); en desarrollo puede ser la foto local. */
+export function noticeImageUrl(path: string | null | undefined): string | null {
+  if (!path) return null;
+  if (/^(https?|file|blob|data):/.test(path)) return path;
+  return supabase.storage.from('notice-images').getPublicUrl(path).data.publicUrl;
+}
+
+// Mi Patio de ejemplo (desarrollo, sin cuenta): el último aviso «enviado» se ve en la
+// ficha, para probar de punta a punta qué pasa al avisar.
+let demoOwnNotice: PatioNotice | null = null;
+export function setDemoOwnNotice(notice: PatioNotice) { demoOwnNotice = notice; }
 
 /** Lo que Pro agrega a la ficha pública: platillo destacado y aviso de las últimas 24 horas. */
 export async function getPatioHighlights(negocioId: string): Promise<PatioHighlights> {
@@ -64,13 +77,19 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
       notice: demo?.notice ? { body: demo.notice, createdAt: new Date() } : null,
     };
   }
+  if (typeof __DEV__ !== 'undefined' && __DEV__ && negocioId === 'demo-mi-patio') return { featuredDish: null, notice: demoOwnNotice };
   if (!UUID.test(negocioId)) return { featuredDish: null, notice: null };
   const { data, error } = await supabase.rpc('patio_highlights', { target: negocioId });
   const row = !error && Array.isArray(data) ? data[0] : null;
   return {
     featuredDish: row?.featured_dish ?? null,
     notice: row?.notice_body
-      ? { body: row.notice_body, createdAt: new Date(row.notice_at), kind: row.notice_kind === 'operation' ? 'operation' : row.notice_kind === 'fresh' ? 'fresh' : 'promo' }
+      ? {
+        body: row.notice_body,
+        createdAt: new Date(row.notice_at),
+        kind: row.notice_kind === 'operation' ? 'operation' : row.notice_kind === 'fresh' ? 'fresh' : 'promo',
+        image: noticeImageUrl(row.notice_image),
+      }
       : null,
   };
 }

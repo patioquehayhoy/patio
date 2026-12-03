@@ -10,6 +10,7 @@ import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
 import { Group, GroupLabel } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
+import { setDemoOwnNotice } from '@/lib/business-pro';
 import { getBusinessStats } from '@/lib/business-stats';
 import { loadCarta, loadMenuHoy } from '@/lib/db';
 import { getFonditaId, getFonditaName } from '@/lib/menu-store';
@@ -78,7 +79,11 @@ export default function AvisarScreen() {
     if (state !== 'idle' || sending.current) return;
     // Negocio de ejemplo (desarrollo, sin cuenta): se ve el resultado sin mandar nada.
     if (!id) {
-      if (__DEV__) { setState('sent'); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); }
+      if (__DEV__) {
+        setDemoOwnNotice({ body: text, createdAt: new Date(), kind: kind === 'fresh' ? 'fresh' : 'operation' });
+        setState('sent');
+        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      }
       return;
     }
     sending.current = true;

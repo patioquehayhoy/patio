@@ -4,7 +4,7 @@ import { isPhotoHash } from './photo-hash';
 import { cleanAliases } from './dish-identity';
 import { supabase } from './supabase';
 import { localMenuDate } from './menu-date';
-import { normalizeMenuData } from './menu-store';
+import { normalizeMenuData, type MenuData } from './menu-store';
 import { cleanMenuText } from './menu';
 import { publicCurrency } from './prices';
 import { publicMenuPrices, withMenuPrecios, type PublicMenuPrice } from './menu-prices';
@@ -600,7 +600,12 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
 
 export function getPatioById(id: string | string[] | undefined): Patio | null {
   const cleanId = Array.isArray(id) ? id[0] : id;
-  return MOCK_PATIOS.find((patio) => patio.id === cleanId) ?? null;
+  const found = MOCK_PATIOS.find((patio) => patio.id === cleanId);
+  if (found || !__DEV__ || !cleanId?.startsWith('demo-')) return found ?? null;
+  // Lugares de ejemplo (desarrollo): sus nombres en perfiles y listas, no «Lugar de prueba».
+  const { DEMO_PATIOS, DEV_MY_PATIO_ID, makeDevPublishedPatio } = require('./demo') as typeof import('./demo');
+  if (cleanId === DEV_MY_PATIO_ID) return makeDevPublishedPatio({ secciones: [] } as MenuData);
+  return DEMO_PATIOS.find((patio) => patio.id === cleanId) ?? null;
 }
 
 export function searchPatiosByDish(query: string): PatioDishMatch[] {

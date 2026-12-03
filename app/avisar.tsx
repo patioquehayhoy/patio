@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Image, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
 import { Group, GroupLabel } from '@/components/group';
@@ -59,11 +60,7 @@ export default function AvisarScreen() {
   const sendLabel = state === 'sending' ? 'Avisando…'
     : state === 'sent' ? 'Avisado'
       : followers ? 'Avisar' : 'Publicar en tu ficha';
-  const reach = kind === 'fresh'
-    ? 'Para lo que sale por tandas. Le llega al momento a quienes tienen tus notificaciones en «Todas» y se ve en tu ficha. Hasta 3 al día.'
-    : kind === 'closed'
-    ? 'Le llega al momento a quienes tienen tus notificaciones en «Todas», va en el resumen del día de los demás y se ve en tu ficha hoy.'
-    : 'Le llega al momento a quienes tienen tus notificaciones en «Todas» y se ve en tu ficha hoy.';
+
 
   const choose = (next: OperationKind) => {
     Haptics.selectionAsync().catch(() => {});
@@ -77,7 +74,12 @@ export default function AvisarScreen() {
   const sending = useRef(false);
   const send = async () => {
     const id = getFonditaId();
-    if (!id || state !== 'idle' || sending.current) return;
+    if (state !== 'idle' || sending.current) return;
+    // Negocio de ejemplo (desarrollo, sin cuenta): se ve el resultado sin mandar nada.
+    if (!id) {
+      if (__DEV__) { setState('sent'); Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {}); }
+      return;
+    }
     sending.current = true;
     setState('sending');
     setError('');
@@ -109,7 +111,6 @@ export default function AvisarScreen() {
       <NavBar onBack={() => router.back()} />
       <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 24 }]}>
         <Text style={s.title} accessibilityRole="header">{noWidow('Avisar a quienes te siguen')}</Text>
-        <Text style={s.help}>{noWidow(reach)}</Text>
 
         <View style={s.chips} accessibilityRole="radiogroup">
           {OPERATION_OPTIONS.map((item) => (
@@ -173,9 +174,19 @@ export default function AvisarScreen() {
           </View>
         </Group>
 
+        <GroupLabel>Así se ve en tu ficha</GroupLabel>
+        <Group padded outline={null} style={s.fichaPreview} accessible accessibilityLabel={`Así se ve en tu ficha: ${text}`}>
+          <Ionicons name={kind === 'fresh' ? 'flame-outline' : 'time-outline'} size={20} color={theme.accent} />
+          <Text style={s.previewText}>{noWidow(text)}</Text>
+        </Group>
+
         {!!error && <Text accessibilityLiveRegion="polite" style={s.error}>{noWidow(error)}</Text>}
         <Button label={sendLabel} tone={state === 'sent' ? 'neutral' : 'accent'} icon={state === 'sent' ? 'checkmark' : undefined} busy={state === 'sending'} disabled={state === 'sent' || !text} onPress={() => { void send(); }} style={s.send} />
-        <Text style={s.foot}>{noWidow(state === 'sent' ? 'Ya se ve en tu ficha. Mañana puedes avisar otra vez.' : 'Gratis. Uno al día.')}</Text>
+        {state === 'sent' ? (
+          <Button label="Ver en tu ficha" tone="neutral" onPress={() => router.push('/mi-patio')} style={s.after} />
+        ) : (
+          <Text style={s.foot}>{noWidow('Gratis. Uno al día.')}</Text>
+        )}
       </ScrollView>
     </View>
   );
@@ -202,6 +213,9 @@ function makeStyles(t: Theme) {
     previewText: { marginTop: 1, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
     error: { marginTop: 12, fontSize: 13, lineHeight: 18, color: t.accent },
     send: { marginTop: 24 },
+    after: { marginTop: 12 },
+    // La misma tarjeta del aviso en la ficha (fondo acento suave, ícono y texto).
+    fichaPreview: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, backgroundColor: t.accentSoft },
     foot: { marginTop: 8, fontSize: 13, lineHeight: 18, color: t.textSecondary, textAlign: 'center' },
   });
 }

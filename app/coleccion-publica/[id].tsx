@@ -17,11 +17,22 @@ import { supabase } from '@/lib/supabase';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { DEMO_ME, demoList, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
-import { getPatioById } from '@/lib/patios';
+import { fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
+import { PlaceRow, usePlaceActions } from '@/components/place-list';
+import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
+import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 
 type Collection = { id: string; title: string; description: string; owner_id: string };
-type Place = { id: string; nombre: string };
+// Cada lugar con lo que escribió quien armó la lista (o, si no escribió, su reseña de ahí).
+type Place = { id: string; nombre: string; note?: string; patio?: Patio | null };
 type LoadState = 'loading' | 'ready' | 'missing' | 'error';
+
+function placeNote(listNote: string | null | undefined, review: AuthorReview | undefined): string | undefined {
+  const own = listNote?.trim();
+  if (own) return own;
+  const said = review?.note?.trim();
+  return said ? said : undefined;
+}
 
 export default function PublicCollection() {
   const params = useLocalSearchParams<{ id: string | string[] }>();
@@ -55,7 +66,11 @@ export default function PublicCollection() {
         const list = demoList(id);
         if (!list) { setState('missing'); return; }
         setItem({ id: list.id, title: list.title, description: list.description, owner_id: list.ownerId });
-        setPlaces(list.placeIds.flatMap((placeId) => { const place = getPatioById(placeId); return place ? [{ id: place.id, nombre: place.name }] : []; }));
+        const reviews = new Map(demoReviewsByAuthor(list.ownerId).map((review) => [review.placeId, review]));
+        setPlaces(list.placeIds.flatMap((placeId) => {
+          const place = getPatioById(placeId);
+          return place ? [{ id: place.id, nombre: place.name, patio: place, note: placeNote(list.notes?.[placeId], reviews.get(placeId)) }] : [];
+        }));
         setOwnerName(list.ownerName);
         setOwn(list.ownerId === DEMO_ME.id);
         setFollow(isDemoFollowing(list.ownerId) ? 'accepted' : 'none');
@@ -64,24 +79,28 @@ export default function PublicCollection() {
       }
       const [collection, rows, auth] = await Promise.all([
         supabase.from('collections').select('id,title,description,owner_id').eq('id', id).maybeSingle(),
-        supabase.from('collection_places').select('negocio_id,sort_order,negocios(id,nombre,categorias)').eq('collection_id', id).order('sort_order'),
+        supabase.from('collection_places').select('negocio_id,sort_order,note,negocios(id,nombre,categorias)').eq('collection_id', id).order('sort_order'),
         supabase.auth.getUser(),
       ]);
       if (request !== requestRef.current) return;
       if (collection.error || rows.error) throw new Error('Collection unavailable');
       if (!collection.data) { setState('missing'); return; }
       const user = auth.data.user;
-      const [owner, relation] = await Promise.all([
+      const [owner, relation, authorReviews, patios] = await Promise.all([
         supabase.from('user_profiles').select('display_name').eq('user_id', collection.data.owner_id).maybeSingle(),
         getFollowStatus(collection.data.owner_id),
+        getReviewsByAuthor(collection.data.owner_id).catch(() => [] as AuthorReview[]),
+        fetchPublicFonditas().catch(() => [] as Patio[]),
       ]);
       if (request !== requestRef.current) return;
       setOwnerName(owner.data?.display_name?.trim() ?? '');
       setFollow(relation);
       setItem(collection.data);
-      setPlaces((rows.data ?? []).flatMap((row): Place[] => {
+      const reviews = new Map(authorReviews.map((review) => [review.placeId, review]));
+      const byId = new Map(patios.map((patio) => [patio.id, patio]));
+      setPlaces((rows.data ?? []).flatMap((row: any): Place[] => {
         const place = Array.isArray(row.negocios) ? row.negocios[0] : row.negocios;
-        return place ? [place as Place] : [];
+        return place ? [{ id: place.id, nombre: place.nombre, patio: byId.get(place.id) ?? null, note: placeNote(row.note, reviews.get(place.id)) }] : [];
       }));
       setOwn(user?.id === collection.data.owner_id);
       setState('ready');
@@ -138,6 +157,7 @@ export default function PublicCollection() {
   };
   const back = () => { if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
   const blocked = () => { requestRef.current += 1; setItem(null); setPlaces([]); setFollow('none'); setState('missing'); };
+  const placeActions = usePlaceActions();
   const firstName = ownerName.split(/\s+/)[0] ?? '';
   const followLabel = follow === 'accepted' ? 'Siguiendo' : follow === 'pending' ? 'Solicitado' : firstName ? `Seguir a ${firstName}` : 'Seguir';
 
@@ -158,17 +178,27 @@ export default function PublicCollection() {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
           {!!item.description && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow(item.description)}</Text>}
-          {!own && <CompactButton style={s.button} tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} busy={saving} selected={follow !== 'none'} onPress={toggleFollow}
-            accessibilityLabel={follow === 'accepted' ? `Dejar de seguir a ${ownerName || 'esta persona'}` : follow === 'pending' ? 'Retirar solicitud para seguir' : `Seguir a ${ownerName || 'esta persona'}`} />}
-          <GroupLabel>De</GroupLabel>
-          <Group>
-            <Row lead={<AvatarCircle name={ownerName || '?'} backgroundColor={theme.surface2} textColor={theme.textSecondary} />} title={ownerName ? ownerName : 'Quien la armó'} strong sub="Ver perfil" chevron
-              accessibilityLabel={ownerName ? `Ver perfil de ${ownerName}` : 'Ver perfil de quien la armó'} onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id } })} />
-          </Group>
-          {!!places.length && <GroupLabel right={String(places.length)}>En esta lista</GroupLabel>}
-          <Group>
-            {places.map((place) => <Row key={place.id} lead={<Tile><PlaceIcon size={22} color={theme.textSecondary} /></Tile>} title={place.nombre} strong chevron accessibilityLabel={`Abrir ${place.nombre}`} onPress={() => router.push(`/patio/${place.id}`)} />)}
-          </Group>
+          {/* Quién la armó en un renglón (como el autor de una publicación): tocarlo abre su
+              perfil; a la derecha, seguirlo. */}
+          <View style={s.byline}>
+            <TouchableOpacity activeOpacity={0.7} style={s.author} accessibilityRole="link" accessibilityLabel={ownerName ? `Ver perfil de ${ownerName}` : 'Ver perfil de quien la armó'}
+              onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id, ...(ownerName ? { name: ownerName } : {}) } })}>
+              <AvatarCircle name={ownerName || '?'} size={32} backgroundColor={theme.surface2} textColor={theme.textSecondary} />
+              <Text style={[s.authorName, { color: theme.text }]} numberOfLines={1}>{ownerName || 'Quien la armó'}</Text>
+            </TouchableOpacity>
+            {!own && <CompactButton tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} busy={saving} selected={follow !== 'none'} onPress={toggleFollow}
+              accessibilityLabel={follow === 'accepted' ? `Dejar de seguir a ${ownerName || 'esta persona'}` : follow === 'pending' ? 'Retirar solicitud para seguir' : `Seguir a ${ownerName || 'esta persona'}`} />}
+          </View>
+          {!!places.length && <GroupLabel right={String(places.length)}>Lugares</GroupLabel>}
+          {!!places.length && (
+            <Group>
+              {places.map((place) => place.patio ? (
+                <PlaceRow key={place.id} patio={place.patio} note={place.note} actions={placeActions} onPress={() => router.push(`/patio/${place.id}`)} />
+              ) : (
+                <Row key={place.id} lead={<Tile><PlaceIcon size={22} color={theme.textSecondary} /></Tile>} title={place.nombre} strong sub={place.note ? `«${place.note}»` : undefined} chevron accessibilityLabel={`Abrir ${place.nombre}`} onPress={() => router.push(`/patio/${place.id}`)} />
+              ))}
+            </Group>
+          )}
           {!places.length && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
         </ScrollView>
       )}
@@ -184,5 +214,7 @@ const s = StyleSheet.create({
   feedback: { alignItems: 'center', marginTop: 48 },
   title: { ...Type.screen, marginTop: 4 },
   desc: { ...Type.body, marginTop: 8 },
-  button: { alignSelf: 'flex-start', marginTop: 16 },
+  byline: { marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  author: { flex: 1, minWidth: 0, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  authorName: { flexShrink: 1, fontSize: 15, lineHeight: 20, fontWeight: '700' },
 });

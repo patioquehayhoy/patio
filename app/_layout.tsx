@@ -117,8 +117,11 @@ function RootStack() {
         <Stack.Screen name="actividad" options={{ headerShown: false }} />
         <Stack.Screen name="coleccion/[id]" options={{ headerShown: false }} />
         <Stack.Screen name="guardar/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="foodie/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="coleccion-publica/[id]" options={{ headerShown: false }} />
+        {/* Perfil de otra persona y sus listas a pantalla completa (2 dic 2026, como la reseña):
+            desde la ficha, una tarjeta encima de otra perdía el espacio de arriba. */}
+        <Stack.Screen name="foodie/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="foodie/seguidores" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="coleccion-publica/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="privacidad" options={{ headerShown: false }} />
         <Stack.Screen name="plan" options={{ headerShown: false }} />
         <Stack.Screen name="avisar" options={{ headerShown: false }} />

@@ -20,7 +20,7 @@ import { acceptFollowRequest, declineFollowRequest, getFollowRequests, type Foll
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
-import { answerDemoFollowRequest, demoCommentEvents, demoFollowRequests, isDemoProfileId } from '@/lib/demo-community';
+import { answerDemoFollowRequest, demoCommentEvents, demoFollowRequests, demoReviewLikeEvents, isDemoProfileId } from '@/lib/demo-community';
 
 // Espejo de app/resenas.tsx (Actividad, Fondero) del lado Foodie: la misma
 // reciprocidad, aplicada a quien escribe una reseña en vez de a quien
@@ -53,7 +53,7 @@ export default function NotificacionesScreen() {
       const demo = __DEV__ && !likes.length && !realComments.length && !realPending.length;
       const comments = demo ? demoCommentEvents(now) : realComments;
       const pending = demo ? demoFollowRequests(now) : realPending;
-      const likeEvents = (likes.length || realComments.length ? likes : getDemoReviewLikeEvents('foodie-demo'))
+      const likeEvents = (demo ? demoReviewLikeEvents() : likes.length || realComments.length ? likes : getDemoReviewLikeEvents('foodie-demo'))
         .map((event): ActivityEvent => ({ type: 'like', ...event }));
       const commentEvents = comments.map((event): ActivityEvent => ({
         type: 'comment', ...event, daysAgo: Math.max(0, Math.floor((now - new Date(event.createdAt).getTime()) / 86400000)),
@@ -81,6 +81,11 @@ export default function NotificacionesScreen() {
     } finally {
       setAnswering(null);
     }
+  };
+  // Abre la ficha justo en la reseña (la tuya, con sus comentarios a la vista).
+  const openReview = (fonditaId: string | undefined, reviewId: string | undefined) => {
+    if (!fonditaId) return;
+    router.push({ pathname: '/patio/[id]', params: { id: fonditaId, ...(reviewId ? { resena: reviewId } : {}) } });
   };
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   const pull = usePullRefresh(load);
@@ -128,26 +133,31 @@ export default function NotificacionesScreen() {
               {showGroupLabels ? <GroupLabel first={groupIndex === 0 && !requests.length}>{group.label}</GroupLabel> : <View style={s.unlabeled} />}
               <Group>
                 {group.items.map((event, index) => event.type === 'comment' ? (
+                  // Como la actividad de Instagram: quién y dónde en negritas, el comentario
+                  // en gris (dos renglones) y la hora; tocarlo abre la ficha en esa reseña.
                   <Row
                     key={event.id}
-                    onPress={() => { if (event.fonditaId) router.push({ pathname: '/patio/[id]', params: { id: event.fonditaId } }); }}
-                    accessibilityLabel={`Ver ${event.fonditaName}`}
+                    top
+                    onPress={() => openReview(event.fonditaId, event.reviewId)}
+                    accessibilityLabel={`${event.author} ${event.kind === 'reply' ? 'te respondió' : 'comentó tu reseña'} en ${event.fonditaName}: ${event.body}. Ver la reseña`}
                     lead={<AvatarCircle name={event.author} avatarUrl={event.avatarUrl} backgroundColor={theme.surface2} textColor={theme.textSecondary} />}
                     right={<Ionicons name="chatbubble" size={16} color={theme.accent} />}>
-                    <Text style={[s.rowText, { color: theme.text }]} numberOfLines={3}>
-                      <Text style={s.rowAuthor}>{event.author}</Text>{event.kind === 'reply' ? ' te respondió: ' : ' comentó tu reseña: '}{event.body}
+                    <Text style={[s.rowText, { color: theme.text }]}>
+                      <Text style={s.rowAuthor}>{event.author}</Text>{event.kind === 'reply' ? ' te respondió en ' : ' comentó tu reseña de '}<Text style={s.rowAuthor}>{event.fonditaName}</Text>
                     </Text>
-                    <Text style={[s.rowTime, { color: theme.textMute }]}>{commentTimeLabel(event.createdAt)} · {event.fonditaName}</Text>
+                    <Text style={[s.rowQuote, { color: theme.textSecondary }]} numberOfLines={2}>{`«${event.body}»`}</Text>
+                    <Text style={[s.rowTime, { color: theme.textMute }]}>{commentTimeLabel(event.createdAt)}</Text>
                   </Row>
                 ) : (
                   <Row
                     key={`${event.reviewId}-${index}`}
-                    onPress={() => { if (event.fonditaId) router.push({ pathname: '/patio/[id]', params: { id: event.fonditaId } }); }}
-                    accessibilityLabel={`Ver ${event.fonditaName}`}
+                    top
+                    onPress={() => openReview(event.fonditaId, event.reviewId)}
+                    accessibilityLabel={`A ${formatLikeAuthors(event.authors.map((author) => author.name))} ${event.authors.length === 1 ? 'le gustó' : 'les gustó'} tu reseña de ${event.fonditaName}. Ver la reseña`}
                     lead={<AvatarCircle name={event.authors[0]?.name ?? '?'} avatarUrl={event.authors[0]?.avatarUrl} backgroundColor={theme.surface2} textColor={theme.textSecondary} />}
                     right={<Ionicons name="heart" size={16} color={theme.accent} />}>
                     <Text style={[s.rowText, { color: theme.text }]}>
-                      A <Text style={s.rowAuthor}>{formatLikeAuthors(event.authors.map((author) => author.name))}</Text> {event.authors.length === 1 ? 'le gustó' : 'les gustó'} tu reseña sobre <Text style={s.rowAuthor}>{event.fonditaName}</Text>
+                      A <Text style={s.rowAuthor}>{formatLikeAuthors(event.authors.map((author) => author.name))}</Text> {event.authors.length === 1 ? 'le gustó' : 'les gustó'} tu reseña de <Text style={s.rowAuthor}>{event.fonditaName}</Text>
                     </Text>
                     <Text style={[s.rowTime, { color: theme.textMute }]}>{event.daysAgo === 0 ? 'Hoy' : `Hace ${event.daysAgo} ${event.daysAgo === 1 ? 'día' : 'días'}`}</Text>
                   </Row>
@@ -170,6 +180,7 @@ function makeStyles(t: Theme) {
 
     rowText: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
     rowAuthor: { fontWeight: '700' },
+    rowQuote: { marginTop: 2, fontSize: 13, lineHeight: 18 },
     rowTime: { ...Type.caption, marginTop: 2 },
     unlabeled: { height: 8 },
     requestActions: { marginTop: 8, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

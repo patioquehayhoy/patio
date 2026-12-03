@@ -63,7 +63,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/lib/ratings': { getReviewsByAuthor: async () => { if (failRead) throw new Error('Network failed'); return []; } },
     '@/lib/controllers/usePatioDetailController': { demoReviewsByAuthor: () => [], demoPeople: () => [] },
     '@/lib/demo-community': { DEMO_ME: { id: 'demo-dev1-me', name: 'Valeria M.' }, isDemoProfileId: () => false, isDemoFollowing: () => false, setDemoFollow() {}, demoFollowList: () => [], demoListsOf: () => [], demoList: () => null },
-    '@/lib/patios': { getPatioById: () => null },
+    '@/lib/patios': { getPatioById: () => null, fetchPublicFonditas: async () => [] },
     'react-native-safe-area-context': { useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) },
     '@expo/vector-icons': { Ionicons: 'Icon' },
     '@/components/place-icon': { PlaceIcon: 'Icon' },

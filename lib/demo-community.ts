@@ -1,5 +1,6 @@
 import type { FollowListPerson, FollowRequest } from './profile-privacy';
 import type { MyCommentEvent } from './review-comments';
+import type { MyReviewLikeEvent } from './review-likes';
 
 // Comunidad de ejemplo (solo en desarrollo, 1 dic 2026): sin cuenta, la
 // pestaña Perfil se ve como la de alguien con perfil, y los perfiles de las
@@ -72,9 +73,9 @@ const HOUR = 3_600_000;
 /** Actividad de ejemplo de tu perfil: comentarios a tus reseñas y respuestas (tocarlos abre el lugar). */
 export function demoCommentEvents(now = Date.now()): MyCommentEvent[] {
   return [
-    { id: 'demo-c1', kind: 'comment', author: 'Caro M.', body: '¿Pediste la gringa con piña? La próxima voy por ella.', fonditaId: 'demo-dev-1', fonditaName: 'Fondita Dev', createdAt: new Date(now - 2 * HOUR).toISOString() },
-    { id: 'demo-c2', kind: 'reply', author: 'Fondita Dev', body: 'Gracias, Valeria. Los campechanos salen calientitos desde la una.', fonditaId: 'demo-dev-1', fonditaName: 'Fondita Dev', createdAt: new Date(now - 26 * HOUR).toISOString() },
-    { id: 'demo-c3', kind: 'comment', author: 'Arturo V.', body: 'Coincido con lo del chamorro, de lo mejor de San Rafael.', fonditaId: 'demo-patio-3', fonditaName: 'Chochilocos de Neza Iztapalapa y Antojitos de la Güera', createdAt: new Date(now - 4 * 24 * HOUR).toISOString() },
+    { id: 'demo-c1', reviewId: 'mia', kind: 'comment', author: 'Caro M.', body: '¿Pediste la gringa con piña? La próxima voy por ella.', fonditaId: 'demo-dev-1', fonditaName: 'Fondita Dev', createdAt: new Date(now - 2 * HOUR).toISOString() },
+    { id: 'demo-c2', reviewId: 'mia', kind: 'reply', author: 'Fondita Dev', body: 'Gracias, Valeria. Los campechanos salen calientitos desde la una.', fonditaId: 'demo-dev-1', fonditaName: 'Fondita Dev', createdAt: new Date(now - 26 * HOUR).toISOString() },
+    { id: 'demo-c3', reviewId: 'mia', kind: 'comment', author: 'Arturo V.', body: 'Coincido con lo del chamorro, de lo mejor de San Rafael.', fonditaId: 'demo-patio-3', fonditaName: 'Chochilocos de Neza Iztapalapa y Antojitos de la Güera', createdAt: new Date(now - 4 * 24 * HOUR).toISOString() },
   ];
 }
 
@@ -92,15 +93,15 @@ export function answerDemoFollowRequest(request: FollowRequest, accept: boolean)
 }
 
 /** Listas públicas de ejemplo: las de tu perfil y las de la gente de las reseñas. */
-export type DemoList = { id: string; ownerId: string; ownerName: string; title: string; description: string; placeIds: string[] };
+export type DemoList = { id: string; ownerId: string; ownerName: string; title: string; description: string; placeIds: string[]; notes?: Record<string, string> };
 
 export const DEMO_LISTS: DemoList[] = [
-  { id: 'demo-list-1', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Comida corrida de menos de $100', description: 'Donde como entre semana sin gastar de más.', placeIds: ['demo-dev-1', 'demo-cocina-carmelita', 'demo-patio-3'] },
+  { id: 'demo-list-1', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Comida corrida de menos de $100', description: 'Donde como entre semana sin gastar de más.', placeIds: ['demo-dev-1', 'demo-cocina-carmelita', 'demo-patio-3'], notes: { 'demo-cocina-carmelita': 'Te sirven doble arroz si pides. Las tortitas de los viernes.' } },
   { id: 'demo-list-2', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Para ir con mis papás', description: '', placeIds: ['demo-pozoleria-jalisco', 'demo-patio-4'] },
   { id: 'demo-list-6', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Antojos de la tarde en la Narvarte', description: 'Elotes, jugos y algo dulce de regreso a casa.', placeIds: ['demo-elotes-lupita', 'demo-jugos-sol', 'demo-pasteles-nube'] },
   { id: 'demo-list-7', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Pozole y caldos para días fríos', description: '', placeIds: ['demo-pozoleria-jalisco', 'demo-cocina-carmelita', 'demo-mi-patio'] },
-  { id: 'demo-list-3', ownerId: 'demo-dev1-1', ownerName: 'Caro M.', title: 'Tacos que sí valen la pena', description: 'Pastor, suadero y campechanos, de la Narvarte a la Doctores.', placeIds: ['demo-dev-1', 'demo-dev-6', 'demo-burgers-charly'] },
-  { id: 'demo-list-4', ownerId: 'demo-dev1-11', ownerName: 'Arturo V.', title: 'Antojitos de la tarde', description: 'Elotes, esquites y algo dulce para cerrar.', placeIds: ['demo-elotes-lupita', 'demo-pasteles-nube', 'demo-jugos-sol'] },
+  { id: 'demo-list-3', ownerId: 'demo-dev1-1', ownerName: 'Caro M.', title: 'Tacos que sí valen la pena', description: 'Pastor, suadero y campechanos, de la Narvarte a la Doctores.', placeIds: ['demo-dev-1', 'demo-dev-6', 'demo-burgers-charly'], notes: { 'demo-dev-1': 'La gringa de pastor con piña. Llega antes de la una o se acaba el suadero.', 'demo-dev-6': 'En temporada, los chiles en nogada; el resto del año, las enchiladas.', 'demo-burgers-charly': 'La de chistorra vale la vuelta.' } },
+  { id: 'demo-list-4', ownerId: 'demo-dev1-11', ownerName: 'Arturo V.', title: 'Antojitos de la tarde', description: 'Elotes, esquites y algo dulce para cerrar.', placeIds: ['demo-elotes-lupita', 'demo-pasteles-nube', 'demo-jugos-sol'], notes: { 'demo-elotes-lupita': 'Esquite con tuétano. Pídelo con poquito chile.', 'demo-pasteles-nube': 'El tres leches de los viernes.' } },
   { id: 'demo-list-5', ownerId: 'demo-review-sofia', ownerName: 'Sofía R.', title: 'Moles que extraño de mi abuela', description: '', placeIds: ['demo-mi-patio', 'demo-patio-3'] },
 ];
 
@@ -110,4 +111,12 @@ export function demoListsOf(ownerId: string): DemoList[] {
 
 export function demoList(id: string): DemoList | null {
   return DEMO_LISTS.find((list) => list.id === id) ?? null;
+}
+
+/** «Me gusta» de ejemplo a tus reseñas; tocarlos abre la ficha en tu reseña («mia»). */
+export function demoReviewLikeEvents(): MyReviewLikeEvent[] {
+  return [
+    { reviewId: 'mia', fonditaId: 'demo-pozoleria-jalisco', fonditaName: 'Pozolería Jalisco', authors: [{ name: 'Diego M.' }, { name: 'Caro M.' }, { name: 'Iván R.' }], daysAgo: 1 },
+    { reviewId: 'mia', fonditaId: 'demo-elotes-lupita', fonditaName: 'Elotes Doña Lupita', authors: [{ name: 'Pilar N.' }], daysAgo: 4 },
+  ];
 }

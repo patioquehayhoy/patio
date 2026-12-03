@@ -13,6 +13,7 @@ import { Group, GroupLabel } from '@/components/group';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row';
 import { ActionSheet } from '@/components/action-sheet';
+import { RenameDialog } from '@/components/rename-dialog';
 import { deleteCollection, getCollection, publishCollection, setPatiosInCollection, updateCollection, type PatioCollection } from '@/lib/collections';
 import { FoodieLoading } from '@/components/foodie-loading';
 import { fetchPublicFonditas, type Patio } from '@/lib/patios';
@@ -91,6 +92,17 @@ export default function CollectionDetail() {
   };
 
   const pull = usePullRefresh(load);
+  // Nota por lugar (2 dic 2026): lo que escribes de cada lugar se ve en tu lista
+  // y, si la compartes, en la de quien la abra, como las listas de quien recomienda.
+  const [noteFor, setNoteFor] = useState<Patio | null>(null);
+  const [noteDraft, setNoteDraft] = useState('');
+  const setNote = async (patio: Patio, note: string | null) => {
+    const current = itemRef.current?.notes ?? {};
+    const next = { ...current };
+    if (note?.trim()) next[patio.id] = note.trim().slice(0, 300); else delete next[patio.id];
+    await patch({ notes: next });
+    return true;
+  };
   const actions = usePlaceActions({
     label: 'Quitar de la lista',
     swipe: 'Quitar',
@@ -101,7 +113,9 @@ export default function CollectionDetail() {
       if (next) { setItem(next); itemRef.current = next; confirmedItem.current = next; }
       setPatios((current) => current.filter((entry) => entry.id !== patio.id));
     },
-  });
+  }, [
+    { label: (patio) => (itemRef.current?.notes?.[patio.id] ? 'Cambiar nota' : 'Escribir nota'), icon: 'create-outline', onPress: (patio) => { setNoteDraft(itemRef.current?.notes?.[patio.id] ?? ''); setNoteFor(patio); } },
+  ]);
   const [actionsOpen, setActionsOpen] = useState(false);
   const moreRef = useRef<View | null>(null);
 
@@ -177,7 +191,7 @@ export default function CollectionDetail() {
         {!!patios.length && (
           <Group>
             {patios.map((patio) => (
-              <PlaceRow key={patio.id} patio={patio} actions={actions} onPress={() => router.push(`/patio/${patio.id}`)} />
+              <PlaceRow key={patio.id} patio={patio} note={item.notes?.[patio.id]} actions={actions} onPress={() => router.push(`/patio/${patio.id}`)} />
             ))}
           </Group>
         )}
@@ -187,6 +201,15 @@ export default function CollectionDetail() {
         )}
       </ScrollView>
       {actions.element}
+      <RenameDialog
+        visible={!!noteFor}
+        title={noteFor ? `Tu nota de ${noteFor.name}` : 'Tu nota'}
+        value={noteDraft}
+        onChangeText={setNoteDraft}
+        maxLength={300}
+        onClose={() => setNoteFor(null)}
+        onSave={() => (noteFor ? setNote(noteFor, noteDraft) : Promise.resolve(false))}
+      />
       <ActionSheet
         visible={actionsOpen}
         anchorRef={moreRef}

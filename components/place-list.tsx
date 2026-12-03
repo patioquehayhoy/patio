@@ -2,7 +2,7 @@ import type { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { Alert, type AccessibilityActionEvent, type LayoutChangeEvent, type View } from 'react-native';
+import { Alert, StyleSheet, Text, type AccessibilityActionEvent, type LayoutChangeEvent, type View } from 'react-native';
 
 import { ActionSheet } from '@/components/action-sheet';
 import { Row } from '@/components/group';
@@ -35,7 +35,10 @@ export type PlaceRemoval = {
 
 export type PlaceActions = ReturnType<typeof usePlaceActions>;
 
-export function usePlaceActions(removal?: PlaceRemoval) {
+/** Algo más del menú de la fila (por ejemplo, la nota de un lugar en tu lista). */
+export type PlaceExtraAction = { label: (patio: Patio) => string; icon: keyof typeof Ionicons.glyphMap; onPress: (patio: Patio) => void };
+
+export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction[] = []) {
   const anchor = useRef<View | null>(null);
   const rows = useRef<Map<string, View | null>>(new Map());
   const [target, setTarget] = useState<Patio | null>(null);
@@ -93,6 +96,7 @@ export function usePlaceActions(removal?: PlaceRemoval) {
         onDismiss={() => setTarget(null)}
         options={target ? [
           { label: follows ? 'Dejar de seguir' : 'Seguir', icon: follows ? 'person-remove-outline' : 'person-add-outline', destructive: follows, afterDismiss: follows, onPress: () => follow(target) },
+          ...extras.map((extra) => ({ label: extra.label(target), icon: extra.icon, afterDismiss: true, onPress: () => extra.onPress(target) })),
           { label: 'Añadir a lista', icon: 'folder-outline', afterDismiss: true, onPress: () => { setListFor(target); setSaving(true); } },
           { label: 'Compartir', icon: 'share-outline', afterDismiss: true, onPress: () => { void sharePatio(target); } },
           ...(removal ? [{ label: removal.label, icon: removal.icon, destructive: true, afterDismiss: true, onPress: () => confirmRemove(target) }] : []),
@@ -105,8 +109,10 @@ export function usePlaceActions(removal?: PlaceRemoval) {
 }
 
 /** Una fila de lugar, igual en Mapa, Vistos y listas. */
-export function PlaceRow({ patio, dish, peek, actions, distanceLabel, accessibilityLabel, onPress, onPressIn, onPressOut, onLayout }: {
+export function PlaceRow({ patio, dish, peek, note, actions, distanceLabel, accessibilityLabel, onPress, onPressIn, onPressOut, onLayout }: {
   patio: Patio;
+  /** Lo que la persona escribió de este lugar en su lista: va debajo, entre comillas. */
+  note?: string;
   /** Al buscar un platillo, la fila empieza por él (`PatioCardInfo`). */
   dish?: { name: string; price?: string };
   /**
@@ -141,6 +147,7 @@ export function PlaceRow({ patio, dish, peek, actions, distanceLabel, accessibil
       onPressOut={() => { peek?.close(); onPressOut?.(); }}
       onLayout={removal ? undefined : onLayout}>
       <PatioCardInfo patio={patio} distanceLabel={distanceLabel} dish={dish} />
+      {!!note && <Text style={[styles.note, { color: theme.text }]} allowFontScaling>{noWidow(`«${note}»`)}</Text>}
     </Row>
   );
   if (!removal) return row;
@@ -158,3 +165,8 @@ export function PlaceRow({ patio, dish, peek, actions, distanceLabel, accessibil
     </SwipeRow>
   );
 }
+
+const styles = StyleSheet.create({
+  // La nota del autor de la lista: un renglón aparte, como la línea de una reseña.
+  note: { marginTop: 6, fontSize: 15, lineHeight: 20 },
+});

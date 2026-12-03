@@ -122,6 +122,8 @@ export function commentTimeLabel(createdAt: string, now = Date.now()): string {
 
 export type MyCommentEvent = {
   id: string;
+  /** La reseña donde está el comentario: tocar el aviso abre la ficha en ella. */
+  reviewId?: string;
   kind: 'comment' | 'reply';
   author: string;
   avatarUrl?: string;
@@ -171,6 +173,7 @@ export async function getMyCommentEvents(): Promise<MyCommentEvent[]> {
     if (!author) return [];
     return [{
       id: row.id,
+      reviewId: row.review_id,
       kind: row.kind,
       author,
       avatarUrl: byPatio ? undefined : profile?.avatar_url || undefined,

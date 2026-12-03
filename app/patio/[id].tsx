@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
-import { Contour, Group, GroupLabel, Row } from '@/components/group';
+import { Contour, Group, GroupLabel, Row, IconTile } from '@/components/group';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
@@ -170,6 +170,7 @@ function makeStyles(t: Theme) {
     hero: { height: HERO_HEIGHT, backgroundColor: 'transparent', overflow: 'hidden' },
     heroImgMuted: { opacity: 0.55 },
     heroGradient: { ...StyleSheet.absoluteFillObject },
+    whatsappGroup: { marginTop: 12 },
     ownEmptyNav: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8 },
     ownNewsDot: { position: 'absolute', top: 8, right: 8, width: 8, height: 8, borderRadius: 4 },
     heroNav: { position: 'absolute', left: Layout.screen, right: Layout.screen, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
@@ -194,8 +195,6 @@ function makeStyles(t: Theme) {
     addressRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 },
     placeToday: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.accent },
     address: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
-    contactIcons: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    contactIcon: { width: 32, height: 32, borderRadius: Radius.section, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.fill },
     // Sin descripción, el nombre ya trae su propio aire abajo (los rasgos
     // descendentes de Monument): 4 se ve igual de separado que 16 tras texto.
     heroMetaUnderName: { marginTop: 4 },
@@ -359,13 +358,15 @@ function makeStyles(t: Theme) {
 export default function PatioDetailScreen() {
   // `platillo`: llega desde una foto en el perfil de alguien; la ficha abre
   // las fotos de ese platillo y lleva ahí.
-  const { id, platillo } = useLocalSearchParams<{ id?: string; platillo?: string }>();
-  return <PatioDetailView id={id} focusDish={platillo} />;
+  // `resena`: llega desde Actividad (un comentario o un me gusta a tu reseña): la ficha
+  // baja a esa reseña y abre sus comentarios. «mia» = tu reseña de este lugar.
+  const { id, platillo, resena } = useLocalSearchParams<{ id?: string; platillo?: string; resena?: string }>();
+  return <PatioDetailView id={id} focusDish={platillo} focusReview={resena} />;
 }
 
 // `own`: la pestaña «Mi Patio» del negocio. Es la misma ficha que ve la gente,
 // sin regresar, guardar, reportar ni reseñar, y con la barra del negocio.
-export function PatioDetailView({ id, own = false, focusDish }: { id?: string; own?: boolean; focusDish?: string }) {
+export function PatioDetailView({ id, own = false, focusDish, focusReview }: { id?: string; own?: boolean; focusDish?: string; focusReview?: string }) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
@@ -670,6 +671,31 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusDish, menuGroups]);
+  // Llegaste desde Actividad: baja a esa reseña (la tuya con «mia») con sus comentarios abiertos.
+  const focusedReview = useRef<string | null>(null);
+  useEffect(() => {
+    if (!focusReview || focusedReview.current === focusReview || !fetchedReviews.length) return;
+    const target = focusReview === 'mia'
+      ? fetchedReviews.find((review) => review.isMine)
+      : fetchedReviews.find((review) => review.reviewId === focusReview);
+    if (!target) return;
+    focusedReview.current = focusReview;
+    const key = `${target.userId}-${target.timestamp}`;
+    markReviewsNear();
+    if (ratingFilter !== null) setRatingFilter(null);
+    setExpandedThreads((current) => ({ ...current, [key]: true }));
+    let tries = 0;
+    const goThere = () => {
+      const y = reviewCardY.current[key];
+      if (y == null || !menuFrame.current.cardY) {
+        if (tries++ < 15) setTimeout(goThere, 200);
+        return;
+      }
+      scrollRef.current?.scrollTo({ y: Math.max(0, menuFrame.current.cardY + reviewsY.current + y - insets.top - 8), animated: true });
+    };
+    reviewsPaged.ensureListed(target).catch(() => {}).finally(() => setTimeout(goThere, 300));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusReview, fetchedReviews]);
   const reportPhoto = (photo: DishPhoto, reason: 'inaccurate' | 'abuse', dishName: string) => {
     const thanks = () => Alert.alert(noWidow('Gracias por avisarnos'), noWidow('Revisaremos esta foto.'));
     // Fotos de prueba (sin reseña real): mismo aviso, para probar el flujo.
@@ -1889,28 +1915,26 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
             {/* Dirección completa bajo el mapa (nunca se corta) y, a su derecha,
                 si el negocio tiene WhatsApp, solo su ícono: abre el chat. Sin
                 número, sin llamar y sin texto de botón (decisión de Parco, 15 nov). */}
-            {(!!placeAddress || (!!patio.phone && patio.whatsapp)) && (
+            {(!!placeAddress || !!pedidosHasta) && (
               <View style={s.addressRow}>
                 <View style={{ flex: 1 }}>
-                  <Text style={s.address} allowFontScaling={true}>{placeAddress ? noWidow(placeAddress) : ''}</Text>
+                  {!!placeAddress && <Text style={s.address} allowFontScaling={true}>{noWidow(placeAddress)}</Text>}
                   {!!pedidosHasta && <Text style={s.address} allowFontScaling={true}>{noWidow(pedidosHasta)}</Text>}
                 </View>
-                {!!patio.phone && patio.whatsapp && (
-                  <View style={s.contactIcons}>
-                    {patio.whatsapp && (
-                      <TouchableOpacity
-                        style={s.contactIcon}
-                        onPress={handleWhatsapp}
-                        hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-                        activeOpacity={0.7}
-                        accessibilityRole="button"
-                        accessibilityLabel={`Escribir por WhatsApp a ${patio.name}`}>
-                        <Ionicons name="logo-whatsapp" size={16} color={theme.textSecondary} />
-                      </TouchableOpacity>
-                    )}
-                  </View>
-                )}
               </View>
+            )}
+            {/* WhatsApp en su propio renglón, como los demás (Jev, 60 personas, 2 dic: más
+                ordenado 71 %, el negocio lo prefiere 62 %; el ícono suelto, 13 %). */}
+            {!!patio.phone && patio.whatsapp && (
+              <Group style={s.whatsappGroup}>
+                <Row
+                  lead={<IconTile icon="logo-whatsapp" />}
+                  title="Escribir por WhatsApp"
+                  chevron
+                  onPress={handleWhatsapp}
+                  accessibilityLabel={`Escribir por WhatsApp a ${patio.name}`}
+                />
+              </Group>
             )}
             {/* Sus otros lugares: otras sucursales, o dónde está cada día.
                 Tocar uno abre las indicaciones a ese lugar. */}

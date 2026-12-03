@@ -16,6 +16,8 @@ export type PatioCollection = {
   createdAt: string;
   remoteId?: string;
   pinned?: boolean;
+  /** Lo que escribes de cada lugar en tu lista (hasta 300 letras), por id del lugar. */
+  notes?: Record<string, string>;
 };
 
 export type SavedPatioMeta = {
@@ -214,6 +216,10 @@ async function publishCollectionUnlocked(collection: PatioCollection): Promise<P
     p_collection_id: pending.remoteId, p_title: pending.title,
     p_description: pending.description, p_visibility: collection.visibility,
     p_negocio_ids: [...new Set(pending.patioIds.filter((id) => uuidPattern.test(id)))],
+    // Solo de los lugares que siguen en la lista (2 dic 2026: listas con nota por lugar).
+    p_notes: Object.fromEntries(Object.entries(pending.notes ?? {})
+      .filter(([id, note]) => uuidPattern.test(id) && pending.patioIds.includes(id) && !!note.trim())
+      .map(([id, note]) => [id, note.trim().slice(0, 300)])),
   });
   if (error) throw isContentRejected(error) ? new Error(CONTENT_REJECTED_MESSAGE) : error;
   if (data !== pending.remoteId) throw new Error('No se pudo confirmar la publicación de la lista.');

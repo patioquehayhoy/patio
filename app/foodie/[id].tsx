@@ -9,10 +9,10 @@ import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
 import { Segmented } from '@/components/choice';
-import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
+import { Group, IconTile, Row } from '@/components/group';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { supabase } from '@/lib/supabase';
-import { followProfile, getFollowStatus, getProfileStats, getTopPlaces, unfollowProfile, type FollowStatus, type ProfileStats, type TopPlace } from '@/lib/profile-privacy';
+import { followProfile, getFollowStatus, getProfileStats, unfollowProfile, type FollowStatus, type ProfileStats } from '@/lib/profile-privacy';
 import { demoPeople, demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { DEMO_ME, demoFollowList, demoListsOf, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
 import { photoPlaceholder } from '@/lib/photo-hash';
@@ -21,7 +21,7 @@ import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Profile = { user_id: string; display_name: string; handle?: string; avatar_url?: string; bio?: string; visibility?: string };
-type PublicCollection = { id: string; title: string; description: string };
+type PublicCollection = { id: string; title: string; description: string; count?: number };
 type LoadState = 'loading' | 'ready' | 'missing' | 'error';
 // Secciones del perfil (2026-11-16), como en las redes: una fila para cambiar
 // entre lo que comió (fotos), lo que contó (reseñas) y lo que recomienda
@@ -62,9 +62,6 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const ins = useSafeAreaInsets();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [lists, setLists] = useState<PublicCollection[]>([]);
-  // Sus lugares: lo primero que se quiere ver de alguien que recomienda
-  // dónde comer, aunque no haya armado ninguna lista.
-  const [places, setPlaces] = useState<TopPlace[]>([]);
   // Sus fotos y sus reseñas (2026-11-15): lo que comió y lo que contó.
   const [activity, setActivity] = useState<AuthorReview[]>([]);
   const { width: screenWidth } = useWindowDimensions();
@@ -82,7 +79,6 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     setState('loading');
     setProfile(null);
     setLists([]);
-    setPlaces([]);
     setActivity([]);
     setFollow('none');
     setOwn(false);
@@ -98,8 +94,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           ? { user_id: id, display_name: DEMO_ME.name, handle: DEMO_ME.handle, bio: DEMO_ME.bio, visibility: 'public' }
           : { user_id: id, display_name: demoName || people.find((person) => person.userId === id)?.name || 'Persona de prueba', visibility: 'public' });
         setActivity(reviews);
-        setLists(demoListsOf(id).map(({ id: listId, title, description }) => ({ id: listId, title, description })));
-        setPlaces([...new Map(reviews.map((review) => [review.placeId, { id: review.placeId, name: review.placeName, stars: review.stars }])).values()]);
+        setLists(demoListsOf(id).map(({ id: listId, title, description, placeIds }) => ({ id: listId, title, description, count: placeIds.length })));
         setOwn(mine);
         setFollow(!mine && isDemoFollowing(id) ? 'accepted' : 'none');
         setCounts({
@@ -113,13 +108,12 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       }
       // Las listas de un perfil privado solo llegan si ya lo sigues: el
       // servidor las filtra; aquí solo se explica por qué no se ven.
-      const [person, collections, auth, followCounts, relation, topPlaces, reviews] = await Promise.all([
+      const [person, collections, auth, followCounts, relation, reviews] = await Promise.all([
         supabase.from('user_profiles').select('user_id,display_name,handle,avatar_url,bio,visibility').eq('user_id', id).maybeSingle(),
-        supabase.from('collections').select('id,title,description').eq('owner_id', id).eq('visibility', 'public'),
+        supabase.from('collections').select('id,title,description,collection_places(count)').eq('owner_id', id).eq('visibility', 'public'),
         supabase.auth.getUser(),
         getProfileStats(id),
         getFollowStatus(id),
-        getTopPlaces(id).catch(() => [] as TopPlace[]),
         getReviewsByAuthor(id).catch(() => [] as AuthorReview[]),
       ]);
       if (request !== requestRef.current) return;
@@ -127,8 +121,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       if (!person.data) { setState('missing'); return; }
       const user = auth.data.user;
       setProfile(person.data);
-      setLists(collections.data ?? []);
-      setPlaces(topPlaces);
+      setLists((collections.data ?? []).map((list: any) => ({ id: list.id, title: list.title, description: list.description, count: Number(list.collection_places?.[0]?.count ?? 0) })));
       setActivity(reviews);
       setOwn(user?.id === id);
       setFollow(relation);
@@ -333,27 +326,19 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
               </Group>
             ) : <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Todavía no hay reseñas.')}</Text>)}
 
-            {/* Lo que recomienda: sus lugares mejor calificados y sus listas. */}
-            {section === 'listas' && (places.length || lists.length ? <>
-              {!!places.length && <>
-                <GroupLabel first>Lugares</GroupLabel>
-                <Group>
-                  {places.map((place, index) => (
-                    <Row key={place.id} lead={<Tile><Text style={[s.placeRankText, { color: theme.textSecondary }]} maxFontSizeMultiplier={1.3}>{index + 1}</Text></Tile>} title={place.name} strong chevron
-                      right={place.stars ? <View style={s.placeStars}><Ionicons name="star" size={14} color={theme.accent} /><Text style={[s.placeStarsText, { color: theme.textSecondary }]}>{place.stars}</Text></View> : undefined}
-                      accessibilityLabel={`${index + 1}. ${place.name}${place.stars ? `, ${place.stars} estrellas` : ''}`}
-                      onPress={() => router.push({ pathname: '/patio/[id]', params: { id: place.id } })} />
-                  ))}
-                </Group>
-              </>}
-              {!!lists.length && <>
-                <GroupLabel first={!places.length}>Listas</GroupLabel>
-                <Group>
-                  {lists.map((list) => <Row key={list.id} lead={<IconTile icon="list-outline" />} title={list.title} strong sub={list.description || undefined} chevron accessibilityLabel={`Abrir ${list.title}`}
-                    onPress={() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.id } })} />)}
-                </Group>
-              </>}
-            </> : <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Todavía no hay listas públicas.')}</Text>)}
+            {/* Lo que recomienda: sus listas (2 dic 2026, Parco: «ahí deberían estar las
+                listas de Caro»). Cada una abre sus lugares con lo que escribió de cada uno. */}
+            {section === 'listas' && (lists.length ? (
+              <Group>
+                {lists.map((list) => (
+                  <Row key={list.id} top lead={<IconTile icon="list-outline" />} title={list.title} strong
+                    sub={list.description || undefined}
+                    detail={list.count ? `${list.count.toLocaleString('es-MX')} ${list.count === 1 ? 'lugar' : 'lugares'}` : undefined}
+                    chevron accessibilityLabel={`Abrir ${list.title}${list.count ? `, ${list.count} lugares` : ''}`}
+                    onPress={() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.id } })} />
+                ))}
+              </Group>
+            ) : <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Todavía no hay listas públicas.')}</Text>)}
           </>}
         </ScrollView>
       )}
@@ -379,7 +364,6 @@ const s = StyleSheet.create({
   follow: { marginTop: 16 },
   sections: { marginBottom: 12 },
   empty: { fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 24 },
-  placeRankText: { ...Type.headline, fontVariant: ['tabular-nums'] },
   placeStars: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   placeStarsText: { fontSize: 13, lineHeight: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP },

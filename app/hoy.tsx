@@ -12,8 +12,6 @@ import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { getBusinessToday, viewsComparison, type BusinessToday } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getPeakTime, getProStatus } from '@/lib/business-pro';
-import { getCrowdNow, setCrowdStatus, STATUS_OPTIONS } from '@/lib/busyness';
-import { Chip } from '@/components/choice';
 import { menuPublicationState, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
 import { fonderoPalette } from '@/lib/fondero-palette';
 import { bottomTabClearance } from '@/lib/layout-metrics';
@@ -43,25 +41,13 @@ export default function HoyScreen() {
   // Pro: cuándo hay más interés.
   const [peak, setPeak] = useState<{ day: string; hour: number } | null>(null);
   const businessId = getFonditaId() || (__DEV__ ? DEMO_BUSINESS_ID : null);
-  // Cómo está tu lugar ahora (2 dic 2026): «Hay mesa» o «Está lleno», lo ve la gente
-  // en tu ficha dos horas. Tocar el elegido lo quita. La señal más fiable de «Ahora»
-  // para una fonda (Yelp y OpenTable usan la del lugar; docs/QUE_TAN_LLENO_2026-12-01.md).
-  const [status, setStatus] = useState<1 | 3 | null>(null);
-  const chooseStatus = (level: 1 | 3) => {
-    if (!businessId) return;
-    const next = status === level ? null : level;
-    const previous = status;
-    setStatus(next);
-    setCrowdStatus(businessId, next).then((ok) => { if (!ok) setStatus(previous); }).catch(() => setStatus(previous));
-  };
 
   const load = useCallback(async () => {
     if (!businessId) return;
     const actual = getFonditaId();
     await Promise.all([
-      getBusinessToday(businessId).then(setToday),
+      getBusinessToday(businessId).then(setToday).catch(() => setToday(null)),
       actual ? getProStatus(actual).then(async (pro) => setPeak(pro?.proUntil ? await getPeakTime(actual).catch(() => null) : null)).catch(() => setPeak(null)) : Promise.resolve(),
-      actual ? getCrowdNow(actual).then((now) => setStatus(now?.source === 'negocio' && (now.level === 1 || now.level === 3) ? now.level : null)).catch(() => {}) : Promise.resolve(),
     ]);
   }, [businessId]);
   useFocusEffect(useCallback(() => { load().catch(() => {}); }, [load]));
@@ -121,16 +107,6 @@ export default function HoyScreen() {
             <Button label="Publicar el menú" style={s.publish} onPress={() => router.push('/crear')} accessibilityLabel="Publicar el menú de hoy" />
           </Group>
         )}
-
-        <GroupLabel>Ahora en tu lugar</GroupLabel>
-        <Group padded>
-          <View style={s.statusChips} accessibilityRole="radiogroup">
-            {STATUS_OPTIONS.map((option) => (
-              <Chip key={option.level} label={option.label} selected={status === option.level} onPress={() => chooseStatus(option.level)} />
-            ))}
-          </View>
-          <Text style={[s.pendingSub, { color: c.textSecondary }]}>{noWidow(status ? 'Lo ven en tu ficha durante dos horas. Tócalo otra vez para quitarlo.' : 'Quien busca comer cerca lo ve en tu ficha durante dos horas.')}</Text>
-        </Group>
 
         <GroupLabel>Vistas de tu menú</GroupLabel>
         <Group
@@ -209,7 +185,6 @@ const s = StyleSheet.create({
   demoLabel: { fontSize: 13, lineHeight: 18, marginBottom: 8 },
   pending: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
   pendingSub: { marginTop: 2, fontSize: 13, lineHeight: 18 },
-  statusChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
   publish: { marginTop: 12 },
   cardHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 },
   cardDate: { fontSize: 13, lineHeight: 18 },

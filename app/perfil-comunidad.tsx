@@ -125,7 +125,7 @@ export default function CommunityProfileScreen() {
           }}>
           {avatarUri ? <Image source={{ uri: avatarUri }} style={s.avatarImage} /> : <Ionicons name="camera-outline" size={22} color={theme.textMute} />}
         </TouchableOpacity>
-        <Text style={[s.title, { color: theme.text }]}>{noWidow('Tu perfil de Foodie.')}</Text>
+        <Text style={[s.title, { color: theme.text }]}>{noWidow('Tu perfil.')}</Text>
         <Text style={[s.body, { color: theme.textSecondary }]}>{noWidow('Ayuda a que reseñas y recomendaciones tengan una persona real detrás. Tu correo nunca se muestra.')}</Text>
         <Text style={[s.label, { color: theme.textSecondary }]}>Nombre</Text>
         <TextInput value={firstName} onChangeText={setFirstName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Nombre" autoComplete="given-name" autoCapitalize="words" placeholder="Tu nombre" placeholderTextColor={theme.textMute} style={[s.input, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />

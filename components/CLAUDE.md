@@ -20,13 +20,18 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   barra, a 8 a su derecha, con sombra (relieve) y el «+» en acento (Parco: «el + abajo»).
   El par barra + «+» va centrado. El punto de novedades va en la pestaña Mi Patio.
 
-## «Qué tan lleno» sin segundo plano (2026-12-02)
+## «Qué tan lleno» para el lanzamiento (2026-12-02, cerrado)
 
-`lib/busyness.ts`: visitas cercanas (`recordNearbyVisits`, mapa y ficha, 100 m, abierto),
-«¿Hay lugar ahorita?» en la ficha estando ahí (`Chip`, Hay lugar · Algo lleno · Lleno) y
-«Ahora en tu lugar» en Hoy (Hay mesa · Está lleno, dos horas). La tarjeta de la ficha
-sale con la gráfica, con un «Ahora» o cuando estás ahí; «Ahora» va primero con quién lo
-dice («Lo dice el negocio, hace 20 min» / «Según 3 personas que están cerca…»).
+- **Ahora**: «¿Hay lugar ahorita?» en la ficha, solo a menos de 100 m de un lugar abierto
+  (Hay lugar · Algo lleno · Lleno; la respuesta queda marcada y se puede cambiar). Con 2 o
+  más respuestas en 45 minutos, la tarjeta dice «Ahora: …» y «Según N personas que están
+  cerca, hace X min» (`lib/busyness.ts`, `place_crowd_now`).
+- **La gráfica** sale solo de visitas reales con geocercas (3–240 min, en horario, sin casa
+  ni trabajo). Vuelven después del lanzamiento con su permiso pedido en contexto
+  (`docs/CIERRE_MVP_2026-12-02.md`); mientras, la gráfica no aparece.
+- Abrir la app cerca **no** cuenta visita (Jev: 0 % de confianza) y el negocio **no** edita
+  «Qué tan lleno» (como Google; comensales le creen 1.8 de 4). `record_nearby` y
+  `set_crowd_status` quedan en el servidor sin uso.
 
 ## Editor: todo arriba, en una sola barra (Parco, 2026-12-01)
 

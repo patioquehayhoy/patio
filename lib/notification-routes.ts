@@ -9,7 +9,7 @@ export type NotificationRoute =
   | { pathname: '/notificaciones' | '/historial' | '/explorar' | '/hoy' | '/resenas' | '/favoritos' | '/mi-patio' };
 
 // `/favoritos`: el resumen de los lugares que sigues (varios lugares).
-const ROUTES = new Set(['/notificaciones', '/historial', '/explorar', '/hoy', '/favoritos']);
+const ROUTES = new Set(['/notificaciones', '/historial', '/explorar', '/hoy', '/resenas', '/favoritos', '/mi-patio']);
 
 export function routeForNotification(data: Record<string, unknown> | null | undefined): NotificationRoute | null {
   if (!data) return null;

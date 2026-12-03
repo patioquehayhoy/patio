@@ -70,7 +70,7 @@ export function AccountSettings({ role }: { role: 'foodie' | 'fondero' }) {
       </SettingsGroup>
 
       {(fondero || hasSession) && <SettingsGroup c={sc} label="Cuenta">
-        {fondero && <SettingsRow c={sc} icon="repeat-outline" title="Cambiar a modo Foodie" onPress={switchToFoodie} />}
+        {fondero && <SettingsRow c={sc} icon="repeat-outline" title="Cambiar a tu perfil" onPress={switchToFoodie} />}
         {blockedCount > 0 && <SettingsRow c={sc} icon="ban-outline" title="Cuentas bloqueadas" sub={`${blockedCount}`} onPress={() => router.push('/privacidad')} />}
         {(hasSession || fondero) && <SettingsRow c={sc} icon="log-out-outline" title="Cerrar sesión" onPress={signOut} />}
         {hasSession && <AccountDeletionRow c={sc} />}

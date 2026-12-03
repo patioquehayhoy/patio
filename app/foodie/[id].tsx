@@ -241,7 +241,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
         <ScrollView contentContainerStyle={{ paddingBottom: bottomInset ?? ins.bottom + Layout.end }} onScroll={onScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false}>
           <View style={s.head}>
             {profile.avatar_url ? <Image source={{ uri: profile.avatar_url }} style={s.avatar} /> : <View style={[s.avatar, { backgroundColor: theme.surface, alignItems: 'center', justifyContent: 'center' }]}><Ionicons name="person" size={32} color={theme.textMute} /></View>}
-            <Text style={[s.name, { color: theme.text }]}>{noWidow(profile.display_name || 'Foodie')}</Text>
+            <Text style={[s.name, { color: theme.text }]}>{noWidow(profile.display_name || 'Sin nombre')}</Text>
             {!!profile.handle && <Text style={[s.handle, { color: theme.textSecondary }]}>@{profile.handle}</Text>}
             {/* Como Instagram: los números del perfil se ven aunque sea privado. */}
             <View style={s.stats} accessibilityRole="summary">

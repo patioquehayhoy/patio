@@ -1,6 +1,11 @@
 # HANDOFF
 
-## Cierre 2026-12-01 — retomar aquí (Claude)
+## Cierre 2026-12-02 — retomar aquí (Claude)
+
+Leer [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qué sale, qué no se reabre y qué falta para
+salir. Siguiente: la pasada única de QA de Parco y corregir lo que salga en un lote.
+
+## Cierre 2026-12-01 (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: modo negocio Hoy ·
 Menús · Mi Patio con «+» aparte, editor con todo arriba, medidas dibujadas, lenguaje con

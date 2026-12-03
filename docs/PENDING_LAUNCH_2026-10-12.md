@@ -1,4 +1,19 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-01
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-02
+
+## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
+
+Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qué sale
+(congelado), decisiones cerradas, qué bloquea la salida y qué va después.
+
+- [x] «Qué tan lleno» cerrado: «Ahora» con «¿Hay lugar ahorita?»; la gráfica, con geocercas
+  después de salir; fuera abrir-la-app-cerca y el botón del negocio (Jev, 2 dic).
+- [x] QA estático del cierre: guardar «¿Hay lugar ahorita?» vuelve atrás si no llegó; nunca
+  «Tú» como autor; avisos a Actividad y Mi Patio; sin «Foodie» visible («Cambiar a tu
+  perfil», «Tu perfil.»).
+- [ ] **Parco: una sola pasada de QA** con el guion de CIERRE_MVP §5.
+- [ ] Licencia de fuentes · aviso de privacidad · build · reenvío a Apple · prueba cerrada
+  de Play (12 personas, 14 días) con los primeros negocios.
+
 
 ## Corte 2026-12-01 (Claude)
 
@@ -30,14 +45,12 @@
   la ficha (la ficha sigue igual: probado).
 - [x] Datos de ejemplo llenos: Valeria con 6 reseñas, 18 seguidores, 6 seguidos y 4 listas;
   Fonda Doña Rosa con 48 seguidores, 11 reseñas con respuestas, y Actividad con las mismas.
-- [ ] **Parco:** decir si «Hoy» se queda (Jev 45–60 %) o pasa a «Del día».
+- [x] «Hoy» se queda (cerrado en CIERRE_MVP).
 - [ ] **Parco:** marcar con círculo el ícono del mapa que ve desalineado, si sigue.
 - [ ] Mapa de flujos profesional (árbol en FigJam): para después (Parco).
 - [x] «Qué tan lleno» con visitas cercanas, «¿Hay lugar ahorita?» y «Hay mesa / Está lleno»
   del negocio; migración 20261202090000 en producción ([qué quedó](QUE_TAN_LLENO_2026-12-01.md)).
-- [ ] **Parco, QA:** en Hoy, «Ahora en tu lugar»; en la ficha de un lugar abierto estando
-  ahí, «¿Hay lugar ahorita?». Aviso de privacidad: agregar «contar visitas para mostrar qué
-  tan lleno está» (LFPDPPP).
+- [x] «Ahora en tu lugar» del negocio quitado (2 dic); queda «¿Hay lugar ahorita?».
 - [ ] **QA de Parco en iPhone:** buscar «pozole» en el Mapa y tocar; Perfil sin cuenta →
   seguir a alguien de una reseña → su perfil → tus seguidos; editor y ficha con el aire nuevo;
   Menús con «Hoy»; Avisos sin «Tus visitas». La ubicación «Siempre» se va del todo con el

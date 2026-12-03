@@ -18,6 +18,7 @@ import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
 import { Chip } from '@/components/choice';
 import { hasUnseenActivity } from '@/lib/activity-feed';
+import { DEMO_ME } from '@/lib/demo-community';
 import { recordPatioView } from '@/lib/patio-views';
 import { AgentSpinner } from '@/components/agent-spinner';
 import { PAYMENT_ORDER, PaymentIcon } from '@/components/payment-icon';
@@ -431,7 +432,9 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
     return () => { active = false; };
   }, []);
   // En reseñas reales tu nombre ya llega con la reseña; las de prueba dicen «Tú».
-  const shownName = (author: string | undefined, mine?: boolean) => (mine && (!author || author === 'Tú') ? me?.name : author);
+  // Lo tuyo lleva tu nombre público, nunca «Tú»; sin cuenta (desarrollo), el del perfil de ejemplo.
+  const myName = me?.name ?? (__DEV__ ? DEMO_ME.name : undefined);
+  const shownName = (author: string | undefined, mine?: boolean) => (mine && (!author || author === 'Tú') ? myName : author);
   // Correcciones hechas aquí mismo (cambió de platillo, la frase o la quitó):
   // se ven al momento, sin recargar la ficha. La llave es la de cada foto
   // (una reseña lleva hasta 5).
@@ -941,8 +944,10 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
   const answerCrowd = (level: CrowdLevel) => {
     if (!patio) return;
     Haptics.selectionAsync().catch(() => {});
+    const previous = answered;
     setAnswered(level);
-    reportCrowd(patio.id, level).catch(() => {});
+    // Si no llegó, la respuesta vuelve a como estaba: nunca se ve contestado lo que no se guardó.
+    reportCrowd(patio.id, level).then((ok) => { if (!ok) setAnswered(previous); }).catch(() => setAnswered(previous));
   };
   // «Me gusta» y recomendado por la identidad del platillo: si te gustó
   // «Pozole» y hoy es «Pozole rojo» (mismo platillo para el negocio), sale con
@@ -1125,7 +1130,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
     const body = replyDraft.trim();
     if (!body || sendingComment) return;
     if (!isRealReviewId(reviewId)) {
-      appendReply(reviewKey, { id: `${reviewKey}-mine-${Date.now()}`, author: 'Tú', body, likes: 0, mine: true, parentId: parent ? (parent.parentId ?? parent.id) : undefined });
+      appendReply(reviewKey, { id: `${reviewKey}-mine-${Date.now()}`, author: own ? (patio?.name ?? 'Tu Patio') : (myName ?? 'Tú'), body, likes: 0, mine: true, patio: own || undefined, parentId: parent ? (parent.parentId ?? parent.id) : undefined });
       return;
     }
     setSendingComment(true);
@@ -1134,7 +1139,7 @@ export function PatioDetailView({ id, own = false, focusDish }: { id?: string; o
       const saved = await postReviewComment(reviewId, body, rootId);
       appendReply(reviewKey, {
         id: saved.id,
-        author: own ? (patio?.name ?? 'Tu Patio') : 'Tú',
+        author: own ? (patio?.name ?? 'Tu Patio') : (myName ?? 'Tú'),
         body,
         likes: 0,
         mine: true,

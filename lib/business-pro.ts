@@ -74,7 +74,7 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
     const demo = demoHighlights(negocioId);
     return {
       featuredDish: demo?.featuredDishName ? canonicalDishName(demo.featuredDishName) : null,
-      notice: demo?.notice ? { body: demo.notice, createdAt: new Date() } : null,
+      notice: demo?.notice ? { body: demo.notice, createdAt: new Date(), kind: 'promo', image: demo.noticeImage } : null,
     };
   }
   if (typeof __DEV__ !== 'undefined' && __DEV__ && negocioId === 'demo-mi-patio') return { featuredDish: null, notice: demoOwnNotice };

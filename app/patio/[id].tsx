@@ -983,7 +983,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     Haptics.selectionAsync().catch(() => {});
     const previous = answered;
     setAnswered(level);
-    track('crowd_answer', { negocio_id: patio.id, level });
+    // Sin evento de uso: la respuesta es anónima (identificador del día, sin cuenta) y un
+    // evento con la cuenta diría quién estuvo en qué lugar y a qué hora.
     // Si no llegó, la respuesta vuelve a como estaba: nunca se ve contestado lo que no se guardó.
     reportCrowd(patio.id, level).then((ok) => { if (!ok) setAnswered(previous); }).catch(() => setAnswered(previous));
   };

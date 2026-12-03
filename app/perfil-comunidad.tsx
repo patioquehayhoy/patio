@@ -178,28 +178,34 @@ export default function CommunityProfileScreen() {
     }
   };
 
+  const pickAvatar = async () => {
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.75 });
+      if (!result.canceled && result.assets[0]) setAvatarUri(result.assets[0].uri);
+    } catch {
+      Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow('Revisa los permisos de Patio en Ajustes e inténtalo de nuevo.'));
+    }
+  };
   const field = { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line };
   return (
     <KeyboardAvoidingView style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar onBack={() => router.back()} />
+      {/* Como Instagram: el título va en la barra y todo empieza arriba, sin hueco. */}
+      <NavBar title={hasName ? 'Editar perfil' : 'Tu perfil'} onBack={() => router.back()} />
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
-        <TouchableOpacity activeOpacity={0.7}
-          style={[s.avatar, { backgroundColor: theme.surface, borderColor: theme.border }]}
-          accessibilityRole="button"
-          accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'}
-          onPress={async () => {
-            try {
-              const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.75 });
-              if (!result.canceled && result.assets[0]) setAvatarUri(result.assets[0].uri);
-            } catch {
-              Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow('Revisa los permisos de Patio en Ajustes e inténtalo de nuevo.'));
-            }
-          }}>
-          {avatarUri ? <Image source={{ uri: avatarUri }} style={s.avatarImage} /> : <Ionicons name="camera-outline" size={22} color={theme.textMute} />}
-        </TouchableOpacity>
-        <Text style={[s.title, { color: theme.text }]}>{noWidow('Tu perfil.')}</Text>
-        <Text style={[s.body, { color: theme.textSecondary }]}>{noWidow('Ayuda a que reseñas y recomendaciones tengan una persona real detrás. Tu correo nunca se muestra.')}</Text>
+        <View style={s.photo}>
+          <TouchableOpacity activeOpacity={0.7}
+            style={[s.avatar, { backgroundColor: theme.surface, borderColor: theme.border }]}
+            accessibilityRole="button"
+            accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'}
+            onPress={() => { void pickAvatar(); }}>
+            {avatarUri ? <Image source={{ uri: avatarUri }} style={s.avatarImage} /> : <Ionicons name="person" size={32} color={theme.textMute} />}
+          </TouchableOpacity>
+          <TouchableOpacity activeOpacity={0.7} style={s.photoAction} onPress={() => { void pickAvatar(); }} accessibilityRole="button" accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'}>
+            <Text style={[s.photoActionText, { color: theme.accent }]}>{avatarUri ? 'Cambiar foto' : 'Agregar foto'}</Text>
+          </TouchableOpacity>
+        </View>
+        {!hasName && <Text style={[s.body, { color: theme.textSecondary }]}>{noWidow('Ayuda a que reseñas y recomendaciones tengan una persona real detrás. Tu correo nunca se muestra.')}</Text>}
 
         <Text style={[s.label, { color: theme.textSecondary }]}>nombre</Text>
         <TextInput value={firstName} onChangeText={setFirstName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Nombre" autoComplete="given-name" autoCapitalize="words" placeholder="Tu nombre" placeholderTextColor={theme.textMute} style={[s.input, field]} />
@@ -254,11 +260,13 @@ export default function CommunityProfileScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  content: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: Layout.screen, paddingTop: 16 },
-  avatar: { width: 68, height: 68, borderRadius: 34, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', marginBottom: 24 },
-  avatarImage: { width: 68, height: 68, borderRadius: 34 },
-  title: { ...Type.screen, maxWidth: 340 },
-  body: { ...Type.body, marginTop: 8, marginBottom: 24 },
+  content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
+  photo: { alignItems: 'center', marginBottom: 24 },
+  avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
+  avatarImage: { width: 88, height: 88, borderRadius: 44 },
+  photoAction: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, marginTop: 4 },
+  photoActionText: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
+  body: { ...Type.body, marginBottom: 24 },
   label: { ...Type.label, marginBottom: 6 },
   labelRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 8, marginBottom: 6 },
   labelInRow: { flexShrink: 1, marginBottom: 0 },

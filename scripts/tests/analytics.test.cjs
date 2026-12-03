@@ -50,7 +50,7 @@ function load({ dev = false, values = new Map(), rpc } = {}) {
 
 const queued = (values) => JSON.parse(values.get('@patio_event_queue') ?? '[]');
 
-test('geohash matches the published reference and rounds to about 5 km by default', () => {
+test('geohash matches the published reference; the zone is a colonia (6), never the exact point', () => {
   const { api } = load();
   assert.equal(api.geohash(57.64911, 10.40744, 11), 'u4pruydqqvj');
   assert.equal(api.geohash(57.64911, 10.40744), 'u4pru');
@@ -83,7 +83,8 @@ test('events go in batches of 50 with role, rounded zone, platform and version; 
 
   const first = f.calls[0].args.p_events[0];
   assert.equal(first.role, 'comensal');
-  assert.equal(first.zone, f.api.geohash(19.4326, -99.1332));
+  assert.equal(first.zone, f.api.geohash(19.4326, -99.1332, 6));
+  assert.equal(first.zone.length, 6);
   assert.equal(first.platform, 'ios');
   assert.equal(first.app_version, '1.4.0');
   assert.equal(first.negocio_id, 'b992e8c0-290e-4e17-a65f-bfd89d6e849c');
@@ -186,7 +187,7 @@ test('every event name the app sends is accepted by the server', () => {
   const app = fs.readFileSync(path.join(root, 'lib/analytics.ts'), 'utf8');
   const union = app.slice(app.indexOf('export type EventName'), app.indexOf(';', app.indexOf('export type EventName')));
   const names = [...union.matchAll(/'([a-z_]+)'/g)].map((match) => match[1]);
-  assert.ok(names.length >= 18);
+  assert.ok(names.length >= 17);
   for (const name of names) assert.match(sql, new RegExp(`\\('${name}', '`), `${name} missing from app_event_names`);
 });
 
@@ -202,4 +203,13 @@ test('events recorded while a batch is on its way are sent once, right after it'
   await new Promise(setImmediate);
   assert.deepEqual(f.calls.map((call) => call.args.p_events.map((event) => event.name)), [['search'], ['open_place']]);
   assert.deepEqual(queued(f.values), []);
+});
+
+test('the server accepts the zone the app sends (a colonia, geohash of 6)', () => {
+  const app = fs.readFileSync(path.join(root, 'lib/analytics.ts'), 'utf8');
+  assert.match(app, /export const ZONE_PRECISION = 6;/);
+  const zone = fs.readFileSync(path.join(root, 'supabase/migrations/20261203110000_zona_de_colonia.sql'), 'utf8')
+    .replace(/--[^\n]*/g, '').replace(/\s+/g, ' ').toLowerCase();
+  assert.match(zone, /drop constraint if exists app_events_zone_check/);
+  assert.match(zone, /zone ~ '\^\[0-9b-hjkmnp-z\]\{5,6\}\$'/);
 });

@@ -3,14 +3,16 @@ import { AppState, Platform } from 'react-native';
 
 // Registro de uso desde el primer día (2 dic 2026, migración 20261202110000): qué se
 // busca, qué se abre, qué se sigue, qué gusta y qué publica cada negocio. La app solo
-// manda un identificador de la instalación (aleatorio) y la zona redondeada (~5 km);
+// manda un identificador de la instalación (aleatorio) y la zona del mapa redondeada a
+// una colonia (geohash de 6, unos 1.2 × 0.6 km; 20261203110000); el lugar de cada evento
+// va con su identificador exacto;
 // si hay cuenta, el servidor anota quién es con la sesión. Los eventos se juntan y se
 // mandan en lotes (cada 20 s o al irse la app al fondo) y sobreviven sin red.
 // En desarrollo no se manda nada: solo cuentan las versiones de prueba y de tienda.
 
 export type EventName =
   | 'app_open' | 'search' | 'open_place' | 'follow_place' | 'unfollow_place' | 'like_dish'
-  | 'review_published' | 'crowd_answer' | 'open_profile' | 'follow_person' | 'list_saved'
+  | 'review_published' | 'open_profile' | 'follow_person' | 'list_saved'
   | 'list_shared' | 'place_shared' | 'menu_published' | 'menu_updated' | 'notice_sent'
   | 'poster_shared' | 'notification_open';
 
@@ -54,9 +56,10 @@ function appVersion(): string | undefined {
 /** El rol con que se usa la app ahora (lo pone el arranque y el cambio de modo). */
 export function setAnalyticsRole(next: 'comensal' | 'negocio') { role = next; }
 
-/** Zona redondeada desde un punto (el centro del mapa o la ubicación): geohash de 5. */
+/** Zona redondeada desde el centro del mapa: una colonia (geohash de 6), nunca el punto exacto. */
+export const ZONE_PRECISION = 6;
 export function setAnalyticsZone(point: { latitude: number; longitude: number } | null) {
-  zone = point ? geohash(point.latitude, point.longitude, 5) : undefined;
+  zone = point ? geohash(point.latitude, point.longitude, ZONE_PRECISION) : undefined;
 }
 
 const BASE32 = '0123456789bcdefghjkmnpqrstuvwxyz';

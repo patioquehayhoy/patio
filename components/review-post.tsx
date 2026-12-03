@@ -26,6 +26,8 @@ type Props = {
   onComment: () => void;
   onShare: () => void;
   onOpenPlace: () => void;
+  /** Tocar el platillo escrito sobre la foto: la ficha ya en ese platillo. */
+  onOpenDish?: (dish: string) => void;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -33,9 +35,11 @@ type Props = {
  * Una reseña en el perfil de quien la escribió, como un post (Parco, 3 dic 2026: tocar una
  * foto del perfil se queda en el perfil; el lugar es la segunda acción). Arriba el lugar
  * (se toca para ir a su ficha), las fotos de orilla a orilla, me gusta · comentar ·
- * compartir y lo que escribió. Igual que el aviso especial (components/notice-card).
+ * compartir y lo que escribió. Igual que el aviso especial (components/notice-card). El
+ * platillo escrito sobre la foto lleva a ese platillo en la ficha (Parco: «que sí haya una
+ * forma de ir a ver el platillo exacto»).
  */
-export function ReviewPost({ review, width, initialPhoto = 0, loadPhotos, like, comments, onToggleLike, onComment, onShare, onOpenPlace, style }: Props) {
+export function ReviewPost({ review, width, initialPhoto = 0, loadPhotos, like, comments, onToggleLike, onComment, onShare, onOpenPlace, onOpenDish, style }: Props) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const photos = review.photos ?? [];
@@ -88,8 +92,14 @@ export function ReviewPost({ review, width, initialPhoto = 0, loadPhotos, like, 
                 onPress={tapPhoto}
                 accessibilityRole="image"
                 accessibilityLabel={`${photo.dish ? `Foto de ${photo.dish}` : 'Foto de la visita'}${many ? `. ${index + 1} de ${photos.length}` : ''}`}
-                accessibilityActions={onToggleLike ? [{ name: 'like', label: like.mine ? 'Quitar me gusta' : 'Me gusta' }] : undefined}
-                onAccessibilityAction={() => onToggleLike?.(!like.mine)}>
+                accessibilityActions={[
+                  ...(onToggleLike ? [{ name: 'like', label: like.mine ? 'Quitar me gusta' : 'Me gusta' }] : []),
+                  ...(onOpenDish && photo.dish ? [{ name: 'dish', label: `Ver ${photo.dish} en ${review.placeName}` }] : []),
+                ]}
+                onAccessibilityAction={(event) => {
+                  if (event.nativeEvent.actionName === 'dish' && photo.dish) onOpenDish?.(photo.dish);
+                  else onToggleLike?.(!like.mine);
+                }}>
                 <Image
                   source={loadPhotos ? { uri: photo.url } : null}
                   placeholder={photoPlaceholder(photo.hash)}
@@ -102,10 +112,21 @@ export function ReviewPost({ review, width, initialPhoto = 0, loadPhotos, like, 
                   accessibilityIgnoresInvertColors
                 />
                 {/* De qué platillo es y cuál de cuántas, fundidos dentro de la foto (como las
-                    fotos de un platillo en la ficha): viajan con ella. */}
+                    fotos de un platillo en la ficha): viajan con ella. El platillo, con su
+                    flecha, abre la ficha en él. */}
                 {(!!photo.dish || many) && (
-                  <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.5)']} style={s.fade} pointerEvents="none">
-                    <Text style={s.dish} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{photo.dish ?? ''}</Text>
+                  <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.5)']} style={s.fade} pointerEvents="box-none">
+                    <View style={s.dishSlot} pointerEvents="box-none">
+                      {!!photo.dish && (onOpenDish ? (
+                        <Pressable style={s.dishLink} hitSlop={{ top: 13, bottom: 13, left: 12, right: 12 }} onPress={() => onOpenDish(photo.dish!)}
+                          accessibilityRole="link" accessibilityLabel={`Ver ${photo.dish} en ${review.placeName}`}>
+                          <Text style={s.dishText} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{photo.dish}</Text>
+                          <Ionicons name="chevron-forward" size={12} color="#FFFFFF" style={s.dishChevron} />
+                        </Pressable>
+                      ) : (
+                        <Text style={s.dishText} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{photo.dish}</Text>
+                      ))}
+                    </View>
                     {many && (
                       <Text style={s.counter} allowFontScaling={true} maxFontSizeMultiplier={1.4}>
                         {`${(index + 1).toLocaleString('es-MX')}/${photos.length.toLocaleString('es-MX')}`}
@@ -138,7 +159,10 @@ function makeStyles(t: Theme) {
     post: { overflow: 'hidden' },
     // Velo abajo de la foto: el platillo y «2/3» se leen sobre cualquier foto.
     fade: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 32, paddingBottom: 12, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
-    dish: { flex: 1, color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
+    dishSlot: { flex: 1, minWidth: 0, alignItems: 'flex-start' },
+    dishLink: { flexDirection: 'row', alignItems: 'center', gap: 2, maxWidth: '100%' },
+    dishText: { flexShrink: 1, color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
+    dishChevron: { textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
     counter: { color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '500', fontVariant: ['tabular-nums'], textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
     // Como el aviso: la fila de acciones mide 36 (el ícono de 20 con 8 arriba y abajo).
     actionsUnderPhotos: { paddingHorizontal: Layout.inset, paddingTop: 4 },

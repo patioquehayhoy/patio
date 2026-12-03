@@ -56,8 +56,8 @@ test('a comment reaches the business and a reply reaches who wrote the comment; 
 
 test('the notice and the reviews draw comments with the same piece', () => {
   const ficha = read('app/patio/[id].tsx');
-  // Una sola hoja de comentarios: la del aviso y la de una reseña desde un perfil.
-  const shared = read('components/comments-sheet.tsx');
+  // Un solo panel de comentarios: el del aviso y el de una reseña desde un perfil.
+  const shared = read('components/comments-panel.tsx');
   for (const source of [ficha, shared]) {
     assert.match(source, /<CommentItem/);
     assert.match(source, /<CommentComposer/);
@@ -68,7 +68,7 @@ test('the notice and the reviews draw comments with the same piece', () => {
   const notice = read('app/aviso/[id].tsx');
   const review = read('app/comentarios/[id].tsx');
   for (const screen of [notice, review]) {
-    assert.match(screen, /<CommentsSheet</);
+    assert.match(screen, /<CommentsPanel</);
     assert.doesNotMatch(screen, /<CommentItem|<CommentComposer|TextInput/);
   }
   assert.match(notice, /await reportContent\('notice_comment', comment\.id, reason\)/);
@@ -78,21 +78,19 @@ test('the notice and the reviews draw comments with the same piece', () => {
   assert.match(review, /&& \(comment\.mine \|\| reviewMine\)/);
 });
 
-test('comments open as a sheet of only comments over the post, like Instagram and TikTok', () => {
+test('comments open in a full panel of only comments, like Facebook — never a sheet over the post', () => {
   const layout = read('app/_layout.tsx');
   for (const name of ['aviso/\\[id\\]', 'comentarios/\\[id\\]']) {
-    assert.match(layout, new RegExp(`name="${name}" options=\\{\\{ headerShown: false, presentation: 'transparentModal', animation: 'none'`));
+    assert.match(layout, new RegExp(`name="${name}" options=\\{\\{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' \\}\\}`));
   }
-  const sheet = read('components/comments-sheet.tsx');
-  // Sube con el resorte de todas las hojas, se baja con el dedo, tocando arriba o con atrás.
-  assert.match(sheet, /Animated\.spring\(translateY, \{ toValue: 0, \.\.\.SHEET_SPRING \}\)/);
-  assert.match(sheet, /shouldDismissSheet\(gesture\.dy, gesture\.vy\)/);
-  assert.match(sheet, /BackHandler\.addEventListener\('hardwareBackPress'/);
-  assert.match(sheet, /<Pressable style=\{StyleSheet\.absoluteFill\} onPress=\{close\}/);
-  // Vidrio y su orilla, como toda hoja; sin repetir el post arriba.
-  assert.match(sheet, /<BlurView intensity=\{theme\.isDark \? 16 : 20\}/);
-  assert.match(sheet, /<Edge sheet \/>/);
-  assert.doesNotMatch(sheet, /caption/i);
+  const panel = read('components/comments-panel.tsx');
+  // «Comentarios» arriba con su ✕; el campo fijo abajo, encima del teclado.
+  assert.match(panel, /<NavBar title="Comentarios" onBack=\{close\} icon="close" backLabel="Cerrar" \/>/);
+  assert.match(panel, /<KeyboardAvoidingView behavior=\{Platform\.OS === 'ios' \? 'padding' : undefined\}/);
+  // Parco detesta las hojas que suben a medias con vidrio: nada de eso aquí.
+  assert.doesNotMatch(panel, /BlurView|SheetGrabber|SHEET_SPRING|PanResponder|transparent/);
+  // Solo la conversación: sin repetir lo que se comenta.
+  assert.doesNotMatch(panel, /caption|<Group/i);
 });
 
 test('like, comment, share: the same order and the same share arrow everywhere', () => {

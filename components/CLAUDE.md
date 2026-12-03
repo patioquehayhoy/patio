@@ -5,15 +5,16 @@ en el perfil; ya como segunda acción, sí.» Tocar una foto o una reseña en un
 `app/foodie/publicaciones.tsx` («Reseñas»): sus reseñas una debajo de otra, abierta en la
 que se tocó (y en esa foto). Cada una es `components/review-post.tsx`, hecha como el aviso:
 - Arriba, el lugar y la fecha en una fila con flecha: es la segunda acción y abre su
-  ficha **sin** el parámetro `platillo` (la ficha no abre con una foto grande; Parco: solo
-  el aviso va grande arriba).
+  ficha arriba (la ficha nunca abre con una foto grande; Parco: solo el aviso va grande
+  arriba).
 - Las fotos de orilla a orilla, cuadradas, deslizando entre ellas; fundidos abajo, de qué
   platillo es y «2/3». Dos toques: me gusta (`components/like-burst.tsx`, el mismo
-  corazón que el aviso y las fotos de los platillos).
+  corazón que el aviso y las fotos de los platillos). El platillo, con su flecha, se toca:
+  abre la ficha ya en ese platillo (`platillo`, sin foto grande; si hoy no está, arriba).
 - Me gusta · Comentar · Compartir (`PostActions`), las estrellas y lo que escribió.
   Lo propio no se da «me gusta».
 - **Comentar también se queda en el perfil** (Parco: «sin mover tanto la ficha; en el
-  perfil, sí»): sube la hoja de comentarios (`app/comentarios/[id].tsx`). La respuesta del
+  perfil, sí»): abre el panel de comentarios (`app/comentarios/[id].tsx`). La respuesta del
   negocio va primero y cuenta como comentario; el negocio no borra lo de sus clientes
   (`lib/review-thread.ts`). En la ficha, los comentarios de las reseñas siguen abriéndose
   ahí mismo.
@@ -34,15 +35,16 @@ que salta. Solo en avisos especiales (promo); la vista previa no dibuja controle
   en toda la app. Parco rechazó la caja con flecha de iOS («es como de archivo»); el avión
   de papel ya significa «Enviar» en el campo de comentario. Lo cuida
   `scripts/tests/notice-comments.test.cjs`.
-- **Comentar abre la hoja de comentarios** (`components/comments-sheet.tsx`; Parco, 3 dic:
-  «un panel de puros comentarios, como Instagram»): sube a 72 % encima del post, que se
-  sigue viendo arriba; solo la conversación (`components/comment-thread.tsx`: `CommentItem`,
-  `CommentList`, `CommentReplies`, `CommentComposer`) y el campo fijo abajo, sin repetir el
-  post. Se cierra bajándola, tocando arriba o con atrás. Es una ruta encima
-  (`transparentModal`): `app/aviso/[id].tsx` para el aviso y `app/comentarios/[id].tsx`
-  para una reseña desde un perfil. Comenta quien tiene perfil; el negocio responde con su
-  nombre y puede quitar comentarios de su aviso. Al negocio le llega «Comentó tu aviso» y
-  la notificación abre la hoja.
+- **Comentar abre el panel de comentarios** (`components/comments-panel.tsx`; Parco, 3 dic:
+  «detesto las cards, me late más como paneles completos», como Facebook): pantalla
+  completa (`fullScreenModal`) con «Comentarios» y la ✕ arriba; solo la conversación, con
+  sus burbujas (`components/comment-thread.tsx`: `CommentItem`, `CommentList`,
+  `CommentReplies`, `CommentComposer`), sin repetir el post, y el campo fijo abajo. Nunca
+  una hoja que sube a medias con vidrio encima del post (la probamos y Parco la rechazó).
+  `app/aviso/[id].tsx` para el aviso y `app/comentarios/[id].tsx` para una reseña desde un
+  perfil. Comenta quien tiene perfil; el negocio responde con su nombre y puede quitar
+  comentarios de su aviso. Al negocio le llega «Comentó tu aviso» y la notificación abre el
+  panel.
 - «Me gusta» sin cuenta se queda en el teléfono, como los platillos (`lib/notice-likes.ts`);
   el servidor solo cuenta (nadie ve quién). Compartir manda la imagen con el texto y el
   enlace (`lib/share-notice.ts`; en Android, la imagen sola). Sin «volver a publicar» (sin

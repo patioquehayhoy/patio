@@ -171,10 +171,12 @@ export default function ProfilePostsScreen() {
               like={likes[review.reviewId] ?? { count: 0, mine: false }}
               comments={comments[review.reviewId] ?? 0}
               onToggleLike={own ? undefined : (like) => toggleLike(review, like)}
-              // Comentar se queda en el perfil: la hoja de comentarios sube encima de esa reseña.
+              // Comentar se queda en el perfil: el panel de comentarios de esa reseña.
               onComment={() => router.push({ pathname: '/comentarios/[id]', params: { id: review.reviewId, autor: id, ...(own ? { propio: '1' } : {}) } })}
               onShare={() => { void shareReview({ author: author || 'Alguien', stars: review.stars, note: review.note, placeId: review.placeId, placeName: review.placeName }); }}
               onOpenPlace={() => router.push({ pathname: '/patio/[id]', params: { id: review.placeId } })}
+              // El platillo de la foto: la ficha baja hasta él (si hoy no está, abre arriba).
+              onOpenDish={(dish) => router.push({ pathname: '/patio/[id]', params: { id: review.placeId, platillo: dish } })}
             />
           )}
         />

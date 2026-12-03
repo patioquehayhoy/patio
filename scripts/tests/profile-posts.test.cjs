@@ -36,7 +36,8 @@ test('the place is the second action and opens its ficha plain, without a big ph
   // Comentar también se queda en el perfil: abre los comentarios de esa reseña.
   assert.match(screen, /onComment=\{\(\) => router\.push\(\{ pathname: '\/comentarios\/\[id\]', params: \{ id: review\.reviewId, autor: id,/);
   assert.match(read('app/_layout.tsx'), /name="comentarios\/\[id\]"/);
-  assert.doesNotMatch(screen, /platillo/);
+  // El platillo escrito sobre la foto lleva a ese platillo en la ficha, sin foto grande.
+  assert.match(screen, /onOpenDish=\{\(dish\) => router\.push\(\{ pathname: '\/patio\/\[id\]', params: \{ id: review\.placeId, platillo: dish \} \}\)\}/);
   // Lo propio no se da «me gusta».
   assert.match(screen, /onToggleLike=\{own \? undefined :/);
   const post = read('components/review-post.tsx');
@@ -45,6 +46,8 @@ test('the place is the second action and opens its ficha plain, without a big ph
   // Dos toques dan «me gusta» y nunca lo quitan.
   assert.match(post, /if \(!like\.mine\) onToggleLike\(true\);/);
   assert.match(post, /<LikeBurst burst=\{burst\} \/>/);
+  assert.match(post, /onPress=\{\(\) => onOpenDish\(photo\.dish!\)\}/);
+  assert.match(post, /pointerEvents="box-none"/);
 });
 
 test('a demo review counts the same likes and comments in the ficha and in the profile', () => {

@@ -1,7 +1,7 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useRef } from 'react';
 
-import { CommentsSheet } from '@/components/comments-sheet';
+import { CommentsPanel } from '@/components/comments-panel';
 import { reportContent } from '@/lib/content-safety';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { isDemoProfileId } from '@/lib/demo-community';
@@ -14,8 +14,8 @@ import {
 } from '@/lib/review-thread';
 
 // Los comentarios de una reseña abierta desde el perfil de quien la escribió (Parco, 3 dic
-// 2026: en el perfil, comentar se queda en el perfil): la hoja de comentarios
-// (components/comments-sheet), la misma del aviso, encima de la reseña. En la ficha, las
+// 2026: en el perfil, comentar se queda en el perfil): el panel de comentarios
+// (components/comments-panel), el mismo del aviso, a pantalla completa. En la ficha, las
 // reseñas siguen abriendo su conversación ahí mismo.
 export default function ReviewCommentsScreen() {
   const params = useLocalSearchParams<{ id: string; autor: string; propio?: string }>();
@@ -45,7 +45,7 @@ export default function ReviewCommentsScreen() {
   const own = (placeId: string) => !!placeId && getFonditaId() === placeId;
 
   return (
-    <CommentsSheet<ThreadComment>
+    <CommentsPanel<ThreadComment>
       source={{
         load: async () => {
           const target = await review();

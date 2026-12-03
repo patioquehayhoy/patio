@@ -1,15 +1,15 @@
 import { useLocalSearchParams } from 'expo-router';
 import { useRef } from 'react';
 
-import { CommentsSheet } from '@/components/comments-sheet';
+import { CommentsPanel } from '@/components/comments-panel';
 import { reportContent } from '@/lib/content-safety';
 import { getFonditaId } from '@/lib/menu-store';
 import {
   deleteNoticeComment, getNoticeComments, getNoticeForComments, isRealNotice, postNoticeComment, setNoticeCommentLike, type NoticeComment,
 } from '@/lib/notice-comments';
 
-// Comentarios del aviso especial (Parco, 3 dic 2026): la hoja de comentarios
-// (components/comments-sheet) encima del aviso, como Instagram. El negocio responde con su
+// Comentarios del aviso especial (Parco, 3 dic 2026): el panel de comentarios
+// (components/comments-panel), a pantalla completa, como Facebook. El negocio responde con su
 // nombre y puede quitar comentarios de su aviso. Al llegar desde la notificación
 // «Comentó tu aviso» se confirma que el aviso siga vivo.
 export default function NoticeCommentsScreen() {
@@ -22,7 +22,7 @@ export default function NoticeCommentsScreen() {
   const real = isRealNotice(noticeId);
 
   return (
-    <CommentsSheet<NoticeComment>
+    <CommentsPanel<NoticeComment>
       source={{
         load: async () => {
           if (real && !params.nombre) {

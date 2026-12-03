@@ -4,8 +4,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import { File } from 'expo-file-system';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -14,8 +14,19 @@ import { supabase } from '@/lib/supabase';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { safeReturnTo } from '@/lib/auth-links';
-import { writeErrorMessage } from '@/lib/content-safety';
+import { BIO_LINK_MESSAGE, HANDLE_INVALID_MESSAGE, HANDLE_TAKEN_MESSAGE, writeErrorMessage } from '@/lib/content-safety';
 import { nameLockEnd } from '@/lib/name-changes';
+import { DEMO_ME, saveDemoProfile } from '@/lib/demo-community';
+import { BIO_MAX, checkHandle, cleanHandle, handleIsValid, hasLink, HANDLE_MAX, suggestHandle, type HandleStatus } from '@/lib/profile-handle';
+
+// Decidido el 2 dic 2026 (Parco: «Arturito», reclamar nombres, «Sobre ti» y enlaces):
+// · Nombre y primer apellido, y se publica «Valeria M.» (como Yelp: hay una persona
+//   real detrás de cada reseña; el apellido completo nunca se muestra).
+// · @usuario obligatorio y propuesto solo, como Instagram al crear la cuenta: ahí vive
+//   «arturito». Único y sin los nombres de Patio; si ya lo tomó alguien, se reclama
+//   por Ayuda.
+// · «Sobre ti», 160 letras de puro texto: sin enlaces (TikTok los abre hasta los 1,000
+//   seguidores e Instagram en un campo aparte; son la puerta del spam).
 
 export default function CommunityProfileScreen() {
   const { theme } = useTheme();
@@ -26,14 +37,30 @@ export default function CommunityProfileScreen() {
   const [busy, setBusy] = useState(false);
   const [avatarUri, setAvatarUri] = useState<string | null>(null);
   const [handle, setHandle] = useState('');
+  const [savedHandle, setSavedHandle] = useState('');
+  const [handleTouched, setHandleTouched] = useState(false);
+  const [handleStatus, setHandleStatus] = useState<HandleStatus | 'checking' | null>(null);
   const [bio, setBio] = useState('');
   const [hasName, setHasName] = useState(false);
+  const [demo, setDemo] = useState(false);
   // Como Instagram: dos cambios de nombre cada 14 días. Se avisa antes de
   // escribir; el servidor aplica la misma regla.
   const [nameLockedUntil, setNameLockedUntil] = useState<Date | null>(null);
+  const checkRef = useRef(0);
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => {
+      if (!data.user && __DEV__) {
+        // Perfil de prueba (desarrollo, sin cuenta): el mismo de Perfil.
+        setDemo(true);
+        setFirstName(DEMO_ME.first);
+        setLastName(DEMO_ME.last);
+        setHasName(true);
+        setHandle(DEMO_ME.handle);
+        setSavedHandle(DEMO_ME.handle);
+        setBio(DEMO_ME.bio);
+        return;
+      }
       setFirstName(data.user?.user_metadata?.first_name ?? '');
       setLastName(data.user?.user_metadata?.last_name ?? '');
       setHasName(!!data.user?.user_metadata?.first_name);
@@ -41,6 +68,7 @@ export default function CommunityProfileScreen() {
       if (data.user) {
         supabase.from('user_profiles').select('handle,bio').eq('user_id', data.user.id).maybeSingle().then(({ data: profile }) => {
           setHandle(profile?.handle ?? '');
+          setSavedHandle(profile?.handle ?? '');
           setBio(profile?.bio ?? '');
         });
         const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
@@ -50,6 +78,32 @@ export default function CommunityProfileScreen() {
     }).catch(() => {});
   }, []);
 
+  // Sin usuario todavía: se propone nombre.apellido mientras se escribe el nombre.
+  useEffect(() => {
+    if (handleTouched || savedHandle) return;
+    setHandle(suggestHandle(firstName, lastName));
+  }, [firstName, lastName, handleTouched, savedHandle]);
+
+  // ¿Está libre? Se pregunta al dejar de escribir; lo propio no se pregunta.
+  useEffect(() => {
+    const request = ++checkRef.current;
+    if (!handle || handle === savedHandle) { setHandleStatus(null); return; }
+    if (!handleIsValid(handle)) { setHandleStatus('invalid'); return; }
+    setHandleStatus('checking');
+    const timer = setTimeout(() => {
+      void checkHandle(handle).then((status) => { if (request === checkRef.current) setHandleStatus(status); });
+    }, 350);
+    return () => clearTimeout(timer);
+  }, [handle, savedHandle]);
+
+  const publicName = firstName.trim() ? `${firstName.trim()}${lastName.trim() ? ` ${lastName.trim().charAt(0).toUpperCase()}.` : ''}` : '';
+  const handleNote = handleStatus === 'taken' ? 'taken'
+    : handleStatus === 'reserved' ? 'Ese usuario es de Patio. Elige otro.'
+    : handleStatus === 'invalid' && handle.length > 0 ? (handle.length < 3 ? 'Usa al menos 3 letras o números.' : HANDLE_INVALID_MESSAGE)
+    : handleStatus === 'available' ? 'Disponible.'
+    : null;
+  const bioLink = hasLink(bio);
+
   const save = async () => {
     if (busy) return;
     const validName = (value: string) => /^[\p{L}][\p{L}\p{M}' -]{1,39}$/u.test(value.trim());
@@ -57,8 +111,22 @@ export default function CommunityProfileScreen() {
       Alert.alert(noWidow('Revisa tu nombre'), noWidow('Usa entre 2 y 40 letras. Se permiten espacios, apóstrofe y guion.'));
       return;
     }
-    if (handle && !/^[a-z0-9._]{3,24}$/.test(handle.toLowerCase())) {
-      Alert.alert(noWidow('Revisa tu usuario'), noWidow('Usa de 3 a 24 letras, números, punto o guion bajo.'));
+    if (!handleIsValid(handle)) {
+      Alert.alert(noWidow('Elige tu usuario'), noWidow(handle ? HANDLE_INVALID_MESSAGE : 'Es como te encuentran en Patio: de 3 a 24 letras, números, punto o guion bajo.'));
+      return;
+    }
+    if (handleStatus === 'taken' || handleStatus === 'reserved') {
+      Alert.alert(noWidow('Elige otro usuario'), noWidow(handleStatus === 'taken' ? HANDLE_TAKEN_MESSAGE : 'Ese usuario es de Patio. Elige otro.'));
+      return;
+    }
+    if (bioLink) {
+      Alert.alert(noWidow('Revisa «Sobre ti»'), noWidow(BIO_LINK_MESSAGE));
+      return;
+    }
+    if (demo) {
+      saveDemoProfile({ first: firstName.trim(), last: lastName.trim(), handle, bio: bio.trim() });
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      if (router.canGoBack()) router.back(); else router.replace(safeReturnTo(returnTo) as never);
       return;
     }
     setBusy(true);
@@ -87,7 +155,7 @@ export default function CommunityProfileScreen() {
         avatar_url: avatarUrl,
         // La visibilidad (perfil público o privado) se cambia en Perfil; aquí
         // no se toca para no deshacer esa decisión al editar el nombre.
-        handle: handle.trim().toLowerCase() || null,
+        handle,
         bio: bio.trim() || null,
       };
       // El historial de nombres lo registra el servidor al cambiar el nombre.
@@ -96,7 +164,11 @@ export default function CommunityProfileScreen() {
         const { error: metadataError } = await supabase.auth.updateUser({ data: { first_name: profile.first_name, last_name: profile.last_name, profile_complete: true, avatar_url: avatarUrl, name_changed_at: changingExisting ? new Date().toISOString() : lastChanged } });
         if (metadataError) throw metadataError;
       }
-      if (error) { Alert.alert(noWidow('No pudimos guardar tu perfil'), noWidow(writeErrorMessage(error, 'Inténtalo otra vez.'))); return; }
+      if (error) {
+        if (/user_profiles_handle_key/.test(`${error.message} ${error.details ?? ''}`)) setHandleStatus('taken');
+        Alert.alert(noWidow('No pudimos guardar tu perfil'), noWidow(writeErrorMessage(error, 'Inténtalo otra vez.')));
+        return;
+      }
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       router.replace(safeReturnTo(returnTo) as never);
     } catch {
@@ -106,6 +178,7 @@ export default function CommunityProfileScreen() {
     }
   };
 
+  const field = { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line };
   return (
     <KeyboardAvoidingView style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -127,18 +200,53 @@ export default function CommunityProfileScreen() {
         </TouchableOpacity>
         <Text style={[s.title, { color: theme.text }]}>{noWidow('Tu perfil.')}</Text>
         <Text style={[s.body, { color: theme.textSecondary }]}>{noWidow('Ayuda a que reseñas y recomendaciones tengan una persona real detrás. Tu correo nunca se muestra.')}</Text>
-        <Text style={[s.label, { color: theme.textSecondary }]}>Nombre</Text>
-        <TextInput value={firstName} onChangeText={setFirstName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Nombre" autoComplete="given-name" autoCapitalize="words" placeholder="Tu nombre" placeholderTextColor={theme.textMute} style={[s.input, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />
-        <Text style={[s.label, { color: theme.textSecondary }]}>Primer apellido</Text>
-        <TextInput value={lastName} onChangeText={setLastName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Primer apellido" autoComplete="family-name" autoCapitalize="words" placeholder="Tu apellido" placeholderTextColor={theme.textMute} style={[s.input, s.lastInput, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />
-        {hasName && <Text style={[s.note, { color: theme.textSecondary }]}>{noWidow(nameLockedUntil
-          ? `Podrás cambiar tu nombre a partir del ${nameLockedUntil.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.`
-          : 'Puedes cambiar tu nombre dos veces cada 14 días.')}</Text>}
-        <Text style={[s.label, { color: theme.textSecondary }]}>Usuario · opcional</Text>
-        <TextInput value={handle} onChangeText={setHandle} maxLength={24} accessibilityLabel="Usuario, opcional" autoCorrect={false} autoCapitalize="none" placeholder="sin espacios ni arroba" placeholderTextColor={theme.textMute} style={[s.input, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />
-        <Text style={[s.label, { color: theme.textSecondary }]}>Sobre ti · opcional</Text>
-        <TextInput value={bio} onChangeText={setBio} multiline maxLength={160} accessibilityLabel="Sobre ti, opcional" placeholder="Algo sobre ti" placeholderTextColor={theme.textMute} style={[s.input, s.bio, { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line }]} />
-        <Button label="Continuar" busy={busy} onPress={save} accessibilityLabel={busy ? 'Guardando perfil' : 'Continuar'} style={s.button} />
+
+        <Text style={[s.label, { color: theme.textSecondary }]}>nombre</Text>
+        <TextInput value={firstName} onChangeText={setFirstName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Nombre" autoComplete="given-name" autoCapitalize="words" placeholder="Tu nombre" placeholderTextColor={theme.textMute} style={[s.input, field]} />
+        <Text style={[s.label, { color: theme.textSecondary }]}>primer apellido</Text>
+        <TextInput value={lastName} onChangeText={setLastName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Primer apellido" autoComplete="family-name" autoCapitalize="words" placeholder="Tu apellido" placeholderTextColor={theme.textMute} style={[s.input, s.lastInput, field]} />
+        <Text style={[s.note, { color: theme.textSecondary }]}>{noWidow([
+          publicName ? `En Patio se ve «${publicName}»: del apellido, solo la inicial.` : 'En Patio se ve tu nombre y la inicial de tu apellido.',
+          hasName ? (nameLockedUntil
+            ? `Podrás cambiarlo a partir del ${nameLockedUntil.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.`
+            : 'Puedes cambiarlo dos veces cada 14 días.') : '',
+        ].filter(Boolean).join(' '))}</Text>
+
+        <Text style={[s.label, { color: theme.textSecondary }]}>usuario</Text>
+        <View style={[s.input, s.handleRow, field, !!handleNote && s.lastInput]}>
+          <Text style={[s.at, { color: theme.textSecondary }]} accessible={false}>@</Text>
+          <TextInput
+            value={handle}
+            onChangeText={(value) => { setHandleTouched(true); setHandle(cleanHandle(value)); }}
+            maxLength={HANDLE_MAX}
+            accessibilityLabel="Usuario"
+            accessibilityHint="De 3 a 24 letras, números, punto o guion bajo"
+            autoCorrect={false}
+            autoCapitalize="none"
+            autoComplete="username"
+            placeholder="tu.usuario"
+            placeholderTextColor={theme.textMute}
+            style={[s.handleInput, { color: theme.text }]}
+          />
+          {handleStatus === 'available' && <Ionicons name="checkmark-circle" size={20} color={theme.accent} accessibilityLabel="Disponible" />}
+        </View>
+        {handleNote === 'taken' ? (
+          <Text style={[s.note, { color: theme.danger }]} accessibilityLiveRegion="polite">
+            {noWidow('Ya está en uso. ¿Es tu nombre en Instagram o tu marca? ')}
+            <Text suppressHighlighting style={s.link} accessibilityRole="link" onPress={() => router.push('/soporte?role=foodie&motivo=usuario' as never)}>Escríbenos</Text>.
+          </Text>
+        ) : handleNote ? (
+          <Text style={[s.note, { color: handleStatus === 'available' ? theme.textSecondary : theme.danger }]} accessibilityLiveRegion="polite">{noWidow(handleNote)}</Text>
+        ) : null}
+
+        <View style={s.labelRow}>
+          <Text style={[s.label, s.labelInRow, { color: theme.textSecondary }]}>sobre ti · opcional</Text>
+          <Text style={[s.count, { color: bio.length >= BIO_MAX ? theme.danger : theme.textSecondary }]} accessibilityLabel={`${bio.length} de ${BIO_MAX} letras`}>{bio.length}/{BIO_MAX}</Text>
+        </View>
+        <TextInput value={bio} onChangeText={setBio} multiline maxLength={BIO_MAX} accessibilityLabel="Sobre ti, opcional" placeholder="Qué te gusta comer y por dónde andas" placeholderTextColor={theme.textMute} style={[s.input, s.bio, field, bioLink && s.lastInput]} />
+        {bioLink && <Text style={[s.note, { color: theme.danger }]} accessibilityLiveRegion="polite">{noWidow(BIO_LINK_MESSAGE)}</Text>}
+
+        <Button label={hasName ? 'Guardar' : 'Continuar'} busy={busy} onPress={save} accessibilityLabel={busy ? 'Guardando perfil' : hasName ? 'Guardar' : 'Continuar'} style={s.button} />
       </ScrollView>
     </KeyboardAvoidingView>
   );
@@ -151,10 +259,17 @@ const s = StyleSheet.create({
   avatarImage: { width: 68, height: 68, borderRadius: 34 },
   title: { ...Type.screen, maxWidth: 340 },
   body: { ...Type.body, marginTop: 8, marginBottom: 24 },
-  label: { fontSize: 13, lineHeight: 18, fontWeight: '700', marginBottom: 6 },
+  label: { ...Type.label, marginBottom: 6 },
+  labelRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 8, marginBottom: 6 },
+  labelInRow: { flexShrink: 1, marginBottom: 0 },
+  count: { fontSize: 13, lineHeight: 18, fontVariant: ['tabular-nums'] },
   input: { minHeight: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', borderWidth: 1, paddingHorizontal: 16, paddingVertical: 12, marginBottom: 16, fontSize: 16 },
+  handleRow: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingVertical: 0 },
+  at: { fontSize: 16, lineHeight: 21 },
+  handleInput: { flex: 1, minHeight: Layout.field - 2, fontSize: 16, paddingVertical: 12 },
   bio: { minHeight: 96, textAlignVertical: 'top' },
   lastInput: { marginBottom: 6 },
   note: { fontSize: 13, lineHeight: 18, marginBottom: 16 },
+  link: { fontSize: 13, lineHeight: 18, fontWeight: '700', textDecorationLine: 'underline' },
   button: { marginTop: 8 },
 });

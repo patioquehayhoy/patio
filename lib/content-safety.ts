@@ -53,6 +53,10 @@ export const NAME_CHANGE_LIMIT_MESSAGE = 'Ya cambiaste el nombre dos veces en lo
 // Solo el nombre idéntico al de una marca registrada (migración 20261124090000):
 // «Samborcito» o «Starbucksito» sí se pueden usar.
 export const RESERVED_NAME_MESSAGE = 'Ese nombre ya es de una marca registrada. Prueba con otro. Si trabajas ahí, pide que te inviten a su equipo.';
+// @usuario y «Sobre ti» (migración 20261203090000).
+export const HANDLE_TAKEN_MESSAGE = 'Ese usuario ya está en uso. Elige otro.';
+export const HANDLE_INVALID_MESSAGE = 'Usa de 3 a 24 letras, números, punto o guion bajo, sin punto al principio ni al final.';
+export const BIO_LINK_MESSAGE = 'Quita el enlace de «Sobre ti»: ahí va solo texto.';
 
 function errorText(error: unknown): string {
   if (!error || typeof error !== 'object') return String(error ?? '');
@@ -92,5 +96,9 @@ export function writeErrorMessage(error: unknown, fallback: string): string {
   if (isContentRejected(error)) return CONTENT_REJECTED_MESSAGE;
   if (isNameChangeLimited(error)) return NAME_CHANGE_LIMIT_MESSAGE;
   if (isReservedName(error)) return RESERVED_NAME_MESSAGE;
+  const text = errorText(error);
+  if (text.includes('user_profiles_handle_key')) return HANDLE_TAKEN_MESSAGE;
+  if (text.includes('user_profiles_handle_format')) return HANDLE_INVALID_MESSAGE;
+  if (text.includes('BIO_LINK')) return BIO_LINK_MESSAGE;
   return fallback;
 }

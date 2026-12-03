@@ -10,10 +10,21 @@ import type { MyReviewLikeEvent } from './review-likes';
 /** Tu perfil de ejemplo. Lo propio lleva el nombre público, nunca «Tú». */
 export const DEMO_ME = {
   id: 'demo-dev1-me',
+  first: 'Valeria',
+  last: 'Martínez',
   name: 'Valeria M.',
   handle: 'vale.come',
   bio: 'Fondas, mercados y tacos de la Narvarte.',
 };
+
+/** Editar perfil sin cuenta (solo desarrollo): cambia el perfil de prueba en memoria. */
+export function saveDemoProfile(next: { first: string; last: string; handle: string; bio: string }) {
+  DEMO_ME.first = next.first;
+  DEMO_ME.last = next.last;
+  DEMO_ME.name = `${next.first} ${next.last.charAt(0)}.`;
+  DEMO_ME.handle = next.handle;
+  DEMO_ME.bio = next.bio;
+}
 
 export function isDemoProfileId(id: string | undefined): boolean {
   return typeof __DEV__ !== 'undefined' && __DEV__ && !!id?.startsWith('demo-');

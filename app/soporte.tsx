@@ -12,7 +12,7 @@ import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 const SUPPORT_EMAIL = 'quehayhoy.patio@gmail.com';
-type Reason = { title: string; answer?: string };
+type Reason = { title: string; answer?: string; ask?: string };
 type Topic = { id: string; icon: keyof typeof Ionicons.glyphMap; title: string; hint: string; reasons: Reason[]; askFrequency?: boolean };
 const OTHER: Reason = { title: 'Otra cosa' };
 const FREQUENCY = ['Solo una vez', 'A veces', 'Siempre'];
@@ -29,9 +29,12 @@ const NOTICES: Topic = { id: 'avisos', icon: 'notifications-outline', title: 'Av
   { title: 'No me llegan avisos', answer: 'Revisa en Perfil → Ajustes → Notificaciones que estén activas y que tu teléfono las permita para Patio.' },
   { title: 'Me llegan demasiados', answer: 'Puedes apagarlas en Perfil → Ajustes → Notificaciones.' },
 ] };
+// Como Instagram: un usuario se reclama mostrando que es tuyo (tu cuenta o tu marca).
+const HANDLE_CLAIM: Reason = { title: 'Alguien ya usa mi usuario o mi marca', ask: 'Cuál usuario es y tu Instagram o tu marca, para comprobar que es tuyo.' };
 const SAFETY: Topic = { id: 'seguridad', icon: 'shield-checkmark-outline', title: 'Reseñas y seguridad', hint: 'Reportar contenido o a alguien', reasons: [
   { title: 'Una reseña es ofensiva o falsa', answer: 'Repórtala desde el menú de la reseña. La revisamos y la quitamos si rompe las reglas de Patio.' },
   { title: 'Alguien me molesta', answer: 'Desde el menú de su perfil, su reseña o su comentario puedes reportarlo; desde su perfil o su reseña, bloquear su cuenta. También puedes hacer tu perfil privado en Perfil.' },
+  HANDLE_CLAIM,
 ] };
 const FOODIE_TOPICS: Topic[] = [
   { id: 'mapa', icon: 'map-outline', title: 'Mapa y búsqueda', hint: 'Encontrar lugares y lo de hoy', askFrequency: true, reasons: [
@@ -68,10 +71,11 @@ export default function SoporteScreen() {
   const { role, motivo } = useLocalSearchParams<{ role?: 'foodie' | 'fondero'; motivo?: string }>();
   const topics = role === 'fondero' ? FONDERO_TOPICS : FOODIE_TOPICS;
   const changeType = role === 'fondero' && motivo === 'tipo-lugar';
+  const claimHandle = motivo === 'usuario';
   const businessTopic = FONDERO_TOPICS.find((item) => item.id === 'negocio')!;
-  const [topic, setTopic] = useState<Topic | null>(changeType ? businessTopic : null);
+  const [topic, setTopic] = useState<Topic | null>(changeType ? businessTopic : claimHandle ? SAFETY : null);
   const [frequency, setFrequency] = useState<string | null>(null);
-  const [reason, setReason] = useState<Reason | null>(changeType ? { title: 'Cambiar mi tipo de lugar' } : null);
+  const [reason, setReason] = useState<Reason | null>(changeType ? { title: 'Cambiar mi tipo de lugar' } : claimHandle ? HANDLE_CLAIM : null);
   const [writing, setWriting] = useState(false);
   const [commentOpen, setCommentOpen] = useState(false);
   const [detail, setDetail] = useState('');
@@ -140,7 +144,7 @@ export default function SoporteScreen() {
                 onChangeText={(value) => setDetail(value.slice(0, 300))}
                 multiline
                 autoFocus={commentOpen}
-                placeholder={required ? 'Cuéntanos qué pasó. Sin contraseñas ni códigos.' : 'Agrega un detalle. Sin contraseñas ni códigos.'}
+                placeholder={reason.ask ?? (required ? 'Cuéntanos qué pasó. Sin contraseñas ni códigos.' : 'Agrega un detalle. Sin contraseñas ni códigos.')}
                 placeholderTextColor={theme.textMute}
                 style={[s.input, { color: theme.text }]}
               />

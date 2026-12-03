@@ -102,7 +102,10 @@ test('the phone adds its own like to the count when the server does not have it 
 
 test('the card: double tap likes (never unlikes), the heart toggles, the business only sees how many', () => {
   const card = read('components/notice-card.tsx');
-  assert.match(card, /const TAP_MS = 280;/);
+  // El mismo doble toque y el mismo corazón que las fotos de los platillos y las reseñas.
+  assert.match(read('components/like-burst.tsx'), /export const DOUBLE_TAP_MS = 280;/);
+  assert.match(card, /const tapImage = useDoubleTap\(/);
+  assert.match(card, /<LikeBurst burst=\{burst\} \/>/);
   assert.match(card, /if \(!liked\) onToggleLike\?\.\(true\);/);
   assert.match(card, /onToggleLike\?\.\(!liked\)/);
   assert.match(card, /const canLike = mode === 'public' && promo && !!onToggleLike;/);

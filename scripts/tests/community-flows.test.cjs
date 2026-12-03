@@ -60,6 +60,8 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     // El perfil también muestra sus fotos y reseñas (2026-11-15).
     'expo-image': { Image: 'Image' },
     '@/lib/photo-hash': { photoPlaceholder: () => undefined },
+    // Tocar una foto o una reseña abre sus publicaciones (3 dic 2026).
+    '@/lib/profile-posts': { holdProfilePosts() {} },
     '@/lib/ratings': { getReviewsByAuthor: async () => { if (failRead) throw new Error('Network failed'); return []; } },
     '@/lib/controllers/usePatioDetailController': { demoReviewsByAuthor: () => [], demoPeople: () => [] },
     '@/lib/demo-community': { DEMO_ME: { id: 'demo-dev1-me', name: 'Valeria M.' }, isDemoProfileId: () => false, isDemoFollowing: () => false, setDemoFollow() {}, demoFollowList: () => [], demoListsOf: () => [], demoList: () => null },

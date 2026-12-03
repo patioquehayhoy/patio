@@ -3,9 +3,10 @@ import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, FlatList, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
+import { DOUBLE_TAP_MS, LikeBurst, useLikeBurst } from '@/components/like-burst';
 import { photoDate, type DishPhoto } from '@/lib/dish-photos-order';
 import { photoPlaceholder } from '@/lib/photo-hash';
 import { Radius, useTheme, type Theme } from '@/lib/theme';
@@ -14,7 +15,6 @@ export type DishGalleryLike = { count: number; mine: boolean };
 export type DishGalleryAuthor = { name: string; onPress?: () => void };
 
 const GAP = 8;
-const TAP_MS = 280;
 
 // Fotos del platillo en su lugar (2026-11-15): tocar el platillo abre sus
 // fotos ahí mismo, dentro del menú, sin hoja encima (contexto espacial).
@@ -53,7 +53,7 @@ export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor
   const pageRefs = useRef(new Map<string, View | null>());
   const menuAnchor = useRef<View | null>(null);
   const lastTap = useRef<{ url: string; at: number } | null>(null);
-  const burst = useRef(new Animated.Value(0)).current;
+  const { burst, show: showBurst } = useLikeBurst();
   const many = photos.length > 1;
   // El renglón de abajo (hace cuánto y corazón) existe en todas o en ninguna:
   // así todas las fotos miden lo mismo.
@@ -87,26 +87,19 @@ export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor
   const openedAt = useRef(Date.now());
   const logged = useRef(false);
 
-  const showBurst = () => {
-    burst.setValue(0);
-    Animated.sequence([
-      Animated.spring(burst, { toValue: 1, stiffness: 320, damping: 14, mass: 0.6, useNativeDriver: true }),
-      Animated.timing(burst, { toValue: 0, duration: 200, delay: 260, useNativeDriver: true }),
-    ]).start();
-  };
   // Un toque: sus opciones («Ver la reseña»…), si no llega un segundo toque.
   // Dos toques seguidos en la misma foto: me gusta (nunca lo quita).
   const tapTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   useEffect(() => () => { if (tapTimer.current) clearTimeout(tapTimer.current); }, []);
   const tap = (photo: DishPhoto) => {
     const now = Date.now();
-    if (lastTap.current?.url !== photo.url || now - lastTap.current.at >= TAP_MS) {
+    if (lastTap.current?.url !== photo.url || now - lastTap.current.at >= DOUBLE_TAP_MS) {
       lastTap.current = { url: photo.url, at: now };
       if (tapTimer.current) clearTimeout(tapTimer.current);
       tapTimer.current = setTimeout(() => {
         tapTimer.current = null;
         openMenu(photo, false);
-      }, TAP_MS);
+      }, DOUBLE_TAP_MS);
       return;
     }
     lastTap.current = null;
@@ -244,13 +237,7 @@ export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor
                         )}
                       </View>
                     </LinearGradient>
-                    {i === index && (
-                      <Animated.View
-                        pointerEvents="none"
-                        style={[s.burst, { opacity: burst, transform: [{ scale: burst.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}>
-                        <Ionicons name="heart" size={72} color="#FFFFFF" />
-                      </Animated.View>
-                    )}
+                    {i === index && <LikeBurst burst={burst} />}
                   </Pressable>
                   {withMetaRow && metaRow(item)}
                 </View>
@@ -282,7 +269,6 @@ function makeStyles(t: Theme) {
     overlayFoot: { flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
     author: { flex: 1, color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
     counter: { color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '500', fontVariant: ['tabular-nums'], textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
-    burst: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
     // Renglón fijo bajo la foto, igual en todas: hace cuánto y el corazón.
     metaRow: { marginTop: 8, minHeight: 21, flexDirection: 'row', alignItems: 'center', gap: 12 },
     meta: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },

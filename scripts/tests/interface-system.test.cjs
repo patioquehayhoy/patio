@@ -133,7 +133,7 @@ test('icons come in six sizes', () => {
     if (!jsx || POSTER.test(context.rel) || !/^(Ionicons|MaterialCommunityIcons|PatioGiros|PlaceIcon|BusinessCategoryIcon|PaymentIcon)$/.test(jsx.tag)) return;
     const size = /^\{([\d.]+)\}$/.exec(jsx.attrs.size ?? '');
     // El corazón grande que salta al dar me gusta a una foto o a la imagen de un aviso.
-    if (size && !SIZES.has(Number(size[1])) && !(['components/dish-gallery.tsx', 'components/notice-card.tsx'].includes(context.rel) && size[1] === '72')) wrong.push(`${context.at(context.node)} ${size[1]}`);
+    if (size && !SIZES.has(Number(size[1])) && !(context.rel === 'components/like-burst.tsx' && size[1] === '72')) wrong.push(`${context.at(context.node)} ${size[1]}`);
   });
   assert.deepEqual(wrong, []);
 });

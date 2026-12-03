@@ -211,6 +211,7 @@ export function demoReviewsByAuthor(userId: string): AuthorReview[] {
         note: review.note,
         timestamp: review.timestamp,
         ...(review.photos ? { photos: review.photos } : {}),
+        ...(review.businessReply ? { businessReply: review.businessReply } : {}),
       })))
     .sort((a, b) => b.timestamp - a.timestamp);
 }

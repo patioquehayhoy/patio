@@ -16,6 +16,7 @@ import { followProfile, getFollowStatus, getProfileStats, unfollowProfile, type 
 import { demoPeople, demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { DEMO_ME, demoFollowList, demoListsOf, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
 import { photoPlaceholder } from '@/lib/photo-hash';
+import { holdProfilePosts } from '@/lib/profile-posts';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -187,7 +188,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const back = () => { if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
   const blocked = () => { requestRef.current += 1; setProfile(null); setLists([]); setActivity([]); setFollow('none'); setState('missing'); };
   // Cada foto de cada visita (hasta 5 por reseña), más nuevas primero.
-  const photos = activity.flatMap((review) => (review.photos ?? []).map((photo, index) => ({ review, photo, key: `${review.reviewId}-${photo.id ?? index}` })));
+  const photos = activity.flatMap((review) => (review.photos ?? []).map((photo, index) => ({ review, photo, index, key: `${review.reviewId}-${photo.id ?? index}` })));
   // Cuadrícula de 3, como un perfil de fotos; el ancho sale de la pantalla.
   const tile = Math.floor((screenWidth - Layout.screen * 2 - GRID_GAP * 2) / 3);
   const locked = !!profile && profile.visibility === 'private' && !own && follow !== 'accepted';
@@ -195,6 +196,16 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   // Abre en la primera sección que tiene algo.
   const section: ProfileSection = picked ?? (photos.length ? 'fotos' : activity.length ? 'resenas' : 'listas');
   const isMine = own || root;
+  // Tocar una foto o una reseña se queda en el perfil: abre sus reseñas como publicaciones,
+  // en la que se tocó. Su lugar es la segunda acción (Parco, 3 dic 2026).
+  const openPost = (review: AuthorReview, photo = 0) => {
+    if (!profile) return;
+    holdProfilePosts(profile.user_id, profile.display_name, activity);
+    router.push({
+      pathname: '/foodie/publicaciones',
+      params: { id: profile.user_id, desde: review.reviewId, foto: String(photo), nombre: profile.display_name, ...(isMine ? { propio: '1' } : {}) },
+    });
+  };
 
   // La pestaña Perfil: campana (Actividad, con su punto) y engrane (Ajustes).
   const rootActions = (
@@ -282,16 +293,16 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
             {/* Una fila para cambiar de sección. */}
             <Segmented style={s.sections} value={section} onChange={setPicked} options={SECTIONS} />
 
-            {/* Lo que comió: tocar una foto abre el lugar con ese platillo abierto. */}
+            {/* Lo que comió: tocar una foto abre su reseña, con esa foto. */}
             {section === 'fotos' && (photos.length ? (
               <View style={s.grid}>
-                {photos.map(({ review, photo, key }) => (
+                {photos.map(({ review, photo, index, key }) => (
                   <TouchableOpacity
                     key={key}
                     activeOpacity={0.7}
                     accessibilityRole="imagebutton"
                     accessibilityLabel={`${photo.dish ?? 'Foto'} en ${review.placeName}`}
-                    onPress={() => router.push({ pathname: '/patio/[id]', params: { id: review.placeId, ...(photo.dish ? { platillo: photo.dish } : {}) } })}>
+                    onPress={() => openPost(review, index)}>
                     <PhotoImage
                       source={{ uri: photo.url }}
                       placeholder={photoPlaceholder(photo.hash)}
@@ -307,12 +318,12 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
               </View>
             ) : <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Todavía no hay fotos.')}</Text>)}
 
-            {/* Lo que contó, completo: tocar una reseña abre el lugar. */}
+            {/* Lo que contó, completo: tocar una reseña la abre con sus fotos y su lugar. */}
             {section === 'resenas' && (activity.length ? (
               <Group>
                 {activity.map((review) => (
                   <Row key={review.reviewId} top accessibilityLabel={`${review.placeName}, ${review.stars} estrellas${review.note ? `. ${review.note}` : ''}`}
-                    onPress={() => router.push({ pathname: '/patio/[id]', params: { id: review.placeId } })}>
+                    onPress={() => openPost(review)}>
                     <View style={s.reviewHead}>
                       <Text style={[s.listName, { flex: 1, minWidth: 0, color: theme.text }]}>{noWidow(review.placeName)}</Text>
                       <View style={s.placeStars}>

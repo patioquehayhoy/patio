@@ -1,18 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
-import { useRef } from 'react';
-import { Animated, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { Group } from '@/components/group';
+import { LikeBurst, useDoubleTap, useLikeBurst } from '@/components/like-burst';
 import { PostActions } from '@/components/post-actions';
 import type { PatioNotice } from '@/lib/business-pro';
 import { IconSize, Layout, Radius, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
-
-// Dos toques seguidos en la imagen, como en Instagram (el mismo tiempo que las fotos de
-// los platillos, components/dish-gallery.tsx).
-const TAP_MS = 280;
 
 type Props = {
   notice: Pick<PatioNotice, 'body' | 'kind' | 'image' | 'likes' | 'liked' | 'comments'>;
@@ -40,8 +36,7 @@ type Props = {
 export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, onShare, muted = false, style }: Props) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
-  const burst = useRef(new Animated.Value(0)).current;
-  const lastTap = useRef(0);
+  const { burst, show } = useLikeBurst();
   const image = notice.image ?? null;
   const promo = (notice.kind ?? 'promo') === 'promo';
   const likes = notice.likes ?? 0;
@@ -54,22 +49,12 @@ export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, o
   const comments = notice.comments ?? 0;
   const icon = notice.kind === 'operation' ? 'time-outline' : notice.kind === 'fresh' ? 'flame-outline' : 'megaphone-outline';
 
-  const showBurst = () => {
-    burst.setValue(0);
-    Animated.sequence([
-      Animated.spring(burst, { toValue: 1, stiffness: 320, damping: 14, mass: 0.6, useNativeDriver: true }),
-      Animated.timing(burst, { toValue: 0, duration: 200, delay: 260, useNativeDriver: true }),
-    ]).start();
-  };
   // Dos toques: me gusta (nunca lo quita). Un toque no hace nada, como en Instagram.
-  const tapImage = () => {
-    const now = Date.now();
-    if (now - lastTap.current >= TAP_MS) { lastTap.current = now; return; }
-    lastTap.current = 0;
+  const tapImage = useDoubleTap(() => {
     if (!liked) onToggleLike?.(true);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    showBurst();
-  };
+    show();
+  });
   const actions = withActions && (
     <PostActions
       style={image ? s.actionsUnderImage : s.actionsUnderText}
@@ -89,13 +74,7 @@ export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, o
       {!!image && (
         <Pressable onPress={tapImage} disabled={!canLike} accessible={false}>
           <Image source={{ uri: image }} style={s.noticeImage} contentFit="cover" transition={200} accessibilityIgnoresInvertColors />
-          {canLike && (
-            <Animated.View
-              pointerEvents="none"
-              style={[s.burst, { opacity: burst, transform: [{ scale: burst.interpolate({ inputRange: [0, 1], outputRange: [0.6, 1] }) }] }]}>
-              <Ionicons name="heart" size={72} color="#FFFFFF" />
-            </Animated.View>
-          )}
+          {canLike && <LikeBurst burst={burst} />}
         </Pressable>
       )}
       {!!image && actions}
@@ -115,7 +94,6 @@ function makeStyles(t: Theme) {
     notice: { borderRadius: Radius.sheet - Layout.screen, borderCurve: 'continuous', backgroundColor: t.accentSoft },
     noticeWithImage: { overflow: 'hidden' },
     noticeImage: { width: '100%', aspectRatio: 1 },
-    burst: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
     noticeRowPlain: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
     noticeRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: Layout.inset },
     // La fila de acciones mide 36 (el ícono de 20 con 8 arriba y abajo): 12 a la vista.

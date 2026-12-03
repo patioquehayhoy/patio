@@ -1,3 +1,21 @@
+## Las reseñas de un perfil como publicaciones (Parco, 2026-12-03)
+
+«Cuando se abre el perfil de la persona no debe irse a la ficha directo, sino mantenerse
+en el perfil; ya como segunda acción, sí.» Tocar una foto o una reseña en un perfil abre
+`app/foodie/publicaciones.tsx` («Reseñas»): sus reseñas una debajo de otra, abierta en la
+que se tocó (y en esa foto). Cada una es `components/review-post.tsx`, hecha como el aviso:
+- Arriba, el lugar y la fecha en una fila con flecha: es la segunda acción y abre su
+  ficha **sin** el parámetro `platillo` (la ficha no abre con una foto grande; Parco: solo
+  el aviso va grande arriba).
+- Las fotos de orilla a orilla, cuadradas, deslizando entre ellas; fundidos abajo, de qué
+  platillo es y «2/3». Dos toques: me gusta (`components/like-burst.tsx`, el mismo
+  corazón que el aviso y las fotos de los platillos).
+- Me gusta · Comentar · Compartir (`PostActions`), las estrellas y lo que escribió.
+  Comentar abre la ficha en esa reseña con sus comentarios (`resena`). Lo propio no se
+  da «me gusta».
+- Los números de ejemplo salen de `lib/demo-review-social.ts`, los mismos de la ficha;
+  compartir, de `lib/share-review.ts`. Lo cuida `scripts/tests/profile-posts.test.cjs`.
+
 ## El aviso especial como un post (Parco, 2026-12-03)
 
 `components/notice-card.tsx`, la misma tarjeta en la ficha, Mi Patio y la vista previa de
@@ -675,9 +693,9 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   la reseña» / «Volver al platillo» en el lugar de «Volver arriba»; se va al
   tocarla o si regresas desplazándote.
 - Perfil de una persona (`app/foodie/[id].tsx`, 2026-11-15): además de sus
-  lugares y listas, «SUS FOTOS» (cuadrícula de 3; tocar una abre el lugar
-  con ese platillo abierto: parámetro `platillo` de la ficha) y «SUS
-  RESEÑAS» completas (`getReviewsByAuthor`). Si el perfil es privado y no lo
+  lugares y listas, «SUS FOTOS» (cuadrícula de 3) y «SUS RESEÑAS» completas
+  (`getReviewsByAuthor`). Tocar una foto o una reseña se queda en el perfil
+  (ver «Las reseñas de un perfil como publicaciones», arriba). Si el perfil es privado y no lo
   sigues, no se ven. En desarrollo, la gente de prueba muestra lo suyo
   (`demoReviewsByAuthor`).
 - Lo que un negocio NO puede hacer: borrar ni ocultar reseñas, fotos o

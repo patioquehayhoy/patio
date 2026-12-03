@@ -80,6 +80,17 @@ export async function getReviewComments(reviewIds: string[], patio: { id: string
   });
 }
 
+/** Cuántos comentarios tiene cada reseña (las reseñas de un perfil solo muestran la cuenta). */
+export async function getReviewCommentCounts(reviewIds: string[]): Promise<Record<string, number>> {
+  const ids = reviewIds.filter(isRealReviewId);
+  if (!ids.length) return {};
+  const { data, error } = await supabase.from('review_comments').select('review_id').in('review_id', ids);
+  if (error || !data) return {};
+  const counts: Record<string, number> = {};
+  for (const row of data as { review_id: string }[]) counts[row.review_id] = (counts[row.review_id] ?? 0) + 1;
+  return counts;
+}
+
 /** Publica y avisa (de mejor esfuerzo) a quien escribió la reseña o el comentario. */
 export async function postReviewComment(reviewId: string, body: string, parentId?: string): Promise<{ id: string; createdAt: string; parentId?: string }> {
   const { data: session } = await supabase.auth.getSession();

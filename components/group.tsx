@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Children, useState, type ReactNode, type Ref } from 'react';
+import { Children, createContext, isValidElement, useCallback, useContext, useLayoutEffect, useState, type ReactNode, type Ref } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type AccessibilityActionEvent, type AccessibilityActionInfo, type AccessibilityRole, type AccessibilityState, type AccessibilityValue, type LayoutChangeEvent, type StyleProp, type TextStyle, type TouchableOpacityProps, type ViewProps, type ViewStyle, type GestureResponderEvent } from 'react-native';
 
 import { tileSize } from '@/lib/menu-tile';
@@ -57,12 +57,47 @@ export function Contour({ first = true, last = true, radius = Radius.card, color
  */
 export function Group({ children, padded = false, outline, style, ...view }: ViewProps & { padded?: boolean; outline?: string | null }) {
   const { theme } = useTheme();
+  const rows = useRowSlots(children);
   return (
     <View {...view} style={[s.group, { backgroundColor: theme.surface }, padded && s.padded, style]}>
-      {Children.toArray(children)}
+      {rows}
       {outline !== null && <Contour color={outline} />}
     </View>
   );
+}
+
+/**
+ * Las elegidas seguidas forman un solo bloque (Parco, 3 dic 2026): cada fila le dice a su
+ * caja si está elegida y la caja le dice a cada una si la de arriba o la de abajo también
+ * lo está. El gris sigue a 6 de la caja y corre de una a otra, con las esquinas redondas
+ * solo donde empieza y donde acaba; antes, entre dos elegidas quedaba una raya.
+ */
+type RowSlot = { index: number; litAbove: boolean; litBelow: boolean; report: (index: number, lit: boolean) => void };
+const RowSlotContext = createContext<RowSlot | null>(null);
+
+function useRowSlots(children: ReactNode) {
+  const items = Children.toArray(children);
+  const [lit, setLit] = useState<readonly boolean[]>([]);
+  const report = useCallback((index: number, on: boolean) => {
+    setLit((current) => {
+      if (!!current[index] === on) return current;
+      const next = current.slice();
+      next[index] = on;
+      return next;
+    });
+  }, []);
+  return items.map((child, index) => (
+    <RowSlotContext.Provider
+      key={isValidElement(child) && child.key !== null ? child.key : index}
+      value={{ index, litAbove: index > 0 && !!lit[index - 1], litBelow: index < items.length - 1 && !!lit[index + 1], report }}>
+      {child}
+    </RowSlotContext.Provider>
+  ));
+}
+
+/** Filas de una caja que se arma por partes (las letras de Patios): sus elegidas también se juntan. */
+export function RowSlots({ children }: { children: ReactNode }) {
+  return <>{useRowSlots(children)}</>;
 }
 
 /** Lo iluminado dentro de una caja: la fila que se toca y la elegida. A 6 de la caja y del recuadro. */
@@ -171,9 +206,19 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
   const { fontScale } = useWindowDimensions();
   const size = tileSize(fontScale);
   const [pressed, setPressed] = useState(false);
+  // Elegida (o seleccionada en una lista): se queda iluminada y se junta con las de junto.
+  const chosen = selected || lit;
+  const slot = useContext(RowSlotContext);
+  const slotIndex = slot?.index;
+  const report = slot?.report;
+  useLayoutEffect(() => {
+    if (slotIndex === undefined || !report) return;
+    report(slotIndex, chosen);
+    return () => report(slotIndex, false);
+  }, [slotIndex, report, chosen]);
   const content = (
     <View style={s.row}>
-      <Lit on={pressed || selected || lit} style={s.rowLit} />
+      <Lit on={pressed || chosen} style={chosen && [slot?.litAbove && s.joinAbove, slot?.litBelow && s.joinBelow]} />
       {lead !== undefined && <View style={[s.lead, { width: size }, !top && s.leadCenter]}>{lead}</View>}
       <View style={[s.body, { minHeight: lead !== undefined ? size + Layout.row * 2 : Layout.plainRow }, top && s.bodyTop]}>
         <View style={[s.copy, top && lead !== undefined && { minHeight: size, justifyContent: 'center' }]}>
@@ -227,10 +272,9 @@ const s = StyleSheet.create({
   padded: { padding: Layout.inset },
   contour: { ...StyleSheet.absoluteFillObject, borderCurve: 'continuous', borderLeftWidth: 1, borderRightWidth: 1 },
   lit: { position: 'absolute', top: Layout.lit, right: Layout.lit, bottom: Layout.lit, left: Layout.lit, borderRadius: Radius.row, borderCurve: 'continuous' },
-  // La fila se ilumina de orilla a orilla de su caja (la caja recorta las esquinas), como
-  // iOS: las elegidas seguidas forman un solo bloque y el texto queda a 12 del gris. A 6 de
-  // la caja, el texto quedaba a 6 del gris y entre dos elegidas había rayas (Parco, 3 dic 2026).
-  rowLit: { top: 0, right: 0, bottom: 0, left: 0, borderRadius: 0 },
+  // Junto a otra elegida, el gris llega a la orilla de la fila y ahí no se redondea.
+  joinAbove: { top: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0 },
+  joinBelow: { bottom: 0, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 },
   tile: { flexShrink: 0, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'stretch', gap: Layout.gap, paddingLeft: Layout.inset },
   lead: { paddingTop: Layout.row, alignItems: 'center' },

@@ -1106,9 +1106,20 @@ test('«Tu calificación» orders what you rated first, then by the public stars
   assert.match(library, /\(metaById\[b\.id\]\?\.rating \?\? -1\) - \(metaById\[a\.id\]\?\.rating \?\? -1\)\n\s+\|\| \(getPatioCardInfo\(b\)\.publicRatingValue \?\? 0\) - \(getPatioCardInfo\(a\)\.publicRatingValue \?\? 0\)/);
 });
 
-test('a chosen row lights up edge to edge of its box: chosen rows in a row make one block, text 12 from the gray', () => {
+test('a chosen row lights 6 from its box, and chosen rows in a row make one block with round ends only', () => {
   const read = (f) => require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../..', f), 'utf8');
-  assert.match(read('components/group.tsx'), /<Lit on=\{pressed \|\| selected \|\| lit\} style=\{s\.rowLit\} \/>/);
-  assert.match(read('components/group.tsx'), /rowLit: \{ top: 0, right: 0, bottom: 0, left: 0, borderRadius: 0 \}/);
-  assert.match(read('components/action-sheet.tsx'), /lit: \{ top: 0, right: 0, bottom: 0, left: 0, borderRadius: 0 \}/);
+  const group = read('components/group.tsx');
+  // Lo de siempre: a 6 de la caja, esquina 12 (Parco, 3 dic 2026: de orilla a orilla, no).
+  assert.match(group, /lit: \{ position: 'absolute', top: Layout\.lit, right: Layout\.lit, bottom: Layout\.lit, left: Layout\.lit, borderRadius: Radius\.row/);
+  assert.doesNotMatch(group, /rowLit/);
+  // Junto a otra elegida, el gris llega a la orilla de la fila y ahí no se redondea.
+  assert.match(group, /<Lit on=\{pressed \|\| chosen\} style=\{chosen && \[slot\?\.litAbove && s\.joinAbove, slot\?\.litBelow && s\.joinBelow\]\} \/>/);
+  assert.match(group, /joinAbove: \{ top: 0, borderTopLeftRadius: 0, borderTopRightRadius: 0 \}/);
+  assert.match(group, /joinBelow: \{ bottom: 0, borderBottomLeftRadius: 0, borderBottomRightRadius: 0 \}/);
+  // Cada caja le cuenta a sus filas cuáles de junto están elegidas; una fila que se va lo borra.
+  assert.match(group, /const rows = useRowSlots\(children\);/);
+  assert.match(group, /litAbove: index > 0 && !!lit\[index - 1\], litBelow: index < items\.length - 1 && !!lit\[index \+ 1\]/);
+  assert.match(group, /report\(slotIndex, chosen\);\n    return \(\) => report\(slotIndex, false\);/);
+  assert.match(read('app/favoritos.tsx'), /<RowSlots>\{section\.items\.map\(renderPatio\)\}<\/RowSlots>/, 'the letters of Patios too');
+  assert.match(read('components/action-sheet.tsx'), /lit: \{ top: 1, bottom: 1 \}/, 'menus: 6 to the sides');
 });

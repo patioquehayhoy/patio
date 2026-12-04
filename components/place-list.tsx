@@ -1,4 +1,4 @@
-import type { Ionicons } from '@expo/vector-icons';
+import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
@@ -6,16 +6,16 @@ import { Alert, StyleSheet, Text, type AccessibilityActionEvent, type LayoutChan
 
 import { ActionSheet } from '@/components/action-sheet';
 import { Row } from '@/components/group';
-import { PatioCardInfo } from '@/components/patio-card-info';
+import { PatioCardInfo, PatioMetaLine } from '@/components/patio-card-info';
 import { PatioIdentityIcon } from '@/components/patio-identity-icon';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { SwipeRow } from '@/components/swipe-row';
 import { syncSavedPatioNotificationSubscriptions } from '@/lib/community-notifications';
 import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
-import { patioCardAccessibilityLabel } from '@/lib/patio-card-info';
+import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-info';
 import type { Patio } from '@/lib/patios';
 import { sharePatio } from '@/lib/share-patio';
-import { useTheme } from '@/lib/theme';
+import { Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Los mismos gestos en toda lista de lugares (28 nov 2026): tocar abre; mantener
@@ -109,10 +109,16 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
 }
 
 /** Una fila de lugar, igual en Mapa, Vistos y listas. */
-export function PlaceRow({ patio, dish, peek, note, actions, distanceLabel, accessibilityLabel, onPress, onPressIn, onPressOut, onLayout }: {
+export function PlaceRow({ patio, dish, peek, note, inList = false, actions, distanceLabel, accessibilityLabel, onPress, onPressIn, onPressOut, onLayout }: {
   patio: Patio;
   /** Lo que la persona escribió de este lugar en su lista: va debajo, entre comillas. */
   note?: string;
+  /**
+   * En una lista (la tuya o la de alguien más): el nombre, una línea gris con colonia,
+   * estrellas y precio, y la nota de quien la armó. Sin columna de precio ni horario: lo que
+   * importa es por qué está ahí (Parco, 3 dic 2026).
+   */
+  inList?: boolean;
   /** Al buscar un platillo, la fila empieza por él (`PatioCardInfo`). */
   dish?: { name: string; price?: string };
   /**
@@ -135,7 +141,7 @@ export function PlaceRow({ patio, dish, peek, note, actions, distanceLabel, acce
       top
       rowRef={removal ? undefined : actions.rowRef(patio.id)}
       lead={<PatioIdentityIcon patio={patio} />}
-      accessibilityLabel={accessibilityLabel ?? patioCardAccessibilityLabel(patio, { distanceLabel })}
+      accessibilityLabel={accessibilityLabel ?? [patioCardAccessibilityLabel(patio, { distanceLabel }), note ? `Nota: ${note}` : ''].filter(Boolean).join('. ')}
       accessibilityActions={[{ name: 'more', label: 'Más acciones' }, ...(removal ? [{ name: 'remove', label: removal.label }] : [])]}
       onAccessibilityAction={(event: AccessibilityActionEvent) => {
         if (event.nativeEvent.actionName === 'more') actions.open(patio);
@@ -146,8 +152,11 @@ export function PlaceRow({ patio, dish, peek, note, actions, distanceLabel, acce
       onPressIn={onPressIn}
       onPressOut={() => { peek?.close(); onPressOut?.(); }}
       onLayout={removal ? undefined : onLayout}>
-      <PatioCardInfo patio={patio} distanceLabel={distanceLabel} dish={dish} />
-      {!!note && <Text style={[styles.note, { color: theme.text }]} allowFontScaling>{noWidow(`«${note}»`)}</Text>}
+      {inList ? <>
+        <PlaceName name={patio.name} verified={getPatioCardInfo(patio).verified} />
+        <PatioMetaLine patio={patio} style={styles.meta} />
+      </> : <PatioCardInfo patio={patio} distanceLabel={distanceLabel} dish={dish} />}
+      {!!note && <PlaceNote note={note} />}
     </Row>
   );
   if (!removal) return row;
@@ -166,7 +175,25 @@ export function PlaceRow({ patio, dish, peek, note, actions, distanceLabel, acce
   );
 }
 
+/** El nombre del lugar en la fila, con su sello pegado a la última palabra. */
+export function PlaceName({ name, verified = false }: { name: string; verified?: boolean }) {
+  const { theme } = useTheme();
+  return (
+    <Text style={[styles.name, { color: theme.text }]} allowFontScaling>
+      {noWidow(name)}
+      {verified && <>{'\u00A0'}<Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" /></>}
+    </Text>
+  );
+}
+
+/** Lo que escribió quien armó la lista: un párrafo aparte, entre comillas, como la línea de una reseña. */
+export function PlaceNote({ note }: { note: string }) {
+  const { theme } = useTheme();
+  return <Text style={[styles.note, { color: theme.text }]} allowFontScaling>{noWidow(`«${note}»`)}</Text>;
+}
+
 const styles = StyleSheet.create({
-  // La nota del autor de la lista: un renglón aparte, como la línea de una reseña.
-  note: { marginTop: 6, fontSize: 15, lineHeight: 20 },
+  name: { ...Type.row },
+  meta: { marginTop: 2 },
+  note: { ...Type.body, marginTop: 6 },
 });

@@ -193,7 +193,7 @@ export default function CollectionDetail() {
         {!!patios.length && (
           <Group>
             {patios.map((patio) => (
-              <PlaceRow key={patio.id} patio={patio} note={item.notes?.[patio.id]} actions={actions} onPress={() => router.push(`/patio/${patio.id}`)} />
+              <PlaceRow key={patio.id} patio={patio} note={item.notes?.[patio.id]} inList actions={actions} onPress={() => router.push(`/patio/${patio.id}`)} />
             ))}
           </Group>
         )}

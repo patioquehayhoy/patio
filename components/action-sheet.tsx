@@ -78,8 +78,8 @@ export function MenuRow({ label, icon, description, destructive = false, mark, s
 
 const rowStyles = StyleSheet.create({
   row: { minHeight: 46, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 12 },
-  // Como la fila: de orilla a orilla del menú, que recorta las esquinas (3 dic 2026).
-  lit: { top: 0, right: 0, bottom: 0, left: 0, borderRadius: 0 },
+  // Filas chicas: lo iluminado llena el renglón y deja 6 a los lados.
+  lit: { top: 1, bottom: 1 },
   mark: { width: 20, alignItems: 'center' },
   body: { flex: 1, paddingVertical: 8 },
   text: { fontSize: 15, lineHeight: 20, fontWeight: '500' },

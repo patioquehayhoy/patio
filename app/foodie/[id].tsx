@@ -468,7 +468,7 @@ const s = StyleSheet.create({
   head: { paddingHorizontal: Layout.screen, paddingTop: 8 },
   identity: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   who: { flex: 1, minWidth: 0 },
-  name: { ...Type.headline },
+  name: { ...Type.row },
   bio: { ...Type.body, marginTop: 12 },
   bioBeside: { marginTop: 4 },
   follow: { marginTop: 12 },
@@ -483,12 +483,12 @@ const s = StyleSheet.create({
   lists: { paddingHorizontal: Layout.screen, paddingTop: 12 },
   listName: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
   desc: { ...Type.caption, marginTop: 2 },
-  // Mismo aire entre los tres números y el último a la orilla del botón de abajo (antes,
-  // columnas iguales con el texto a la izquierda dejaban 35 y 13 entre ellos).
-  stats: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 8 },
+  // Como Instagram: los tres números juntos bajo el nombre, cada uno sobre su palabra, sin
+  // estirarse a lo ancho (Parco, 3 dic 2026: repartidos y en 17/15 se veían «columnotas»).
+  stats: { flexDirection: 'row', gap: 24, marginTop: 4 },
   stat: { flexShrink: 1, minWidth: 0 },
-  statValue: { fontSize: 17, fontWeight: '700', fontVariant: ['tabular-nums'], lineHeight: 22 },
-  statLabel: { fontSize: 15, lineHeight: 20 },
+  statValue: { ...Type.body, fontWeight: '700', fontVariant: ['tabular-nums'] },
+  statLabel: { ...Type.note },
   locked: { alignItems: 'center', marginTop: 24, marginHorizontal: Layout.screen, paddingVertical: 24 },
   demoLabel: { ...Type.caption, marginTop: 8 },
 });

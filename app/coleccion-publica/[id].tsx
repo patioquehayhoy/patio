@@ -1,8 +1,9 @@
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
-import { Lit, usePressed } from '@/components/group';
+import { Group, Row, Tile } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
+import { PlaceIcon } from '@/components/place-icon';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
@@ -11,12 +12,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { supabase } from '@/lib/supabase';
-import { IconSize, Layout, Type, useTheme } from '@/lib/theme';
+import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { DEMO_ME, demoList, isDemoProfileId } from '@/lib/demo-community';
 import { fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
-import { PatioMetaLine } from '@/components/patio-card-info';
-import { getPatioCardInfo } from '@/lib/patio-card-info';
+import { PlaceName, PlaceNote, PlaceRow, usePlaceActions } from '@/components/place-list';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { track } from '@/lib/analytics';
@@ -45,8 +45,8 @@ function PublicCollection() {
   const insets = useSafeAreaInsets();
   const [item, setItem] = useState<Collection | null>(null);
   const [places, setPlaces] = useState<Place[]>([]);
-  // Quien la armó es la firma, como en una nota: tocarla abre su perfil, y ahí se le
-  // sigue (Parco, 3 dic 2026: «Seguir» ya no va en la lista).
+  // Quien la armó va chico y en gris bajo el título: ya sabes que estás en su lista. Tocar
+  // su nombre abre su perfil, y ahí se le sigue (Parco, 3 dic 2026).
   const [ownerName, setOwnerName] = useState('');
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<LoadState>('loading');
@@ -124,6 +124,7 @@ function PublicCollection() {
   const back = () => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
   const blocked = () => { requestRef.current += 1; setItem(null); setPlaces([]); setState('missing'); };
   const openAuthor = () => { if (item) router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id, ...(ownerName ? { name: ownerName } : {}) } }); };
+  const placeActions = usePlaceActions();
 
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
@@ -140,25 +141,36 @@ function PublicCollection() {
           : <EmptyState icon="list-outline" title="Esta lista no está disponible" />
       ) : item && (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
-          {/* Como una nota (Parco, 3 dic 2026, «estilo New York Times»): qué es, el título,
-              la firma pequeña de quien la armó, su entrada y, numerados, los lugares con su
-              porqué como párrafo. Sin caja: se lee de corrido. */}
-          <Text style={[s.kicker, { color: theme.textMute }]}>{`lista · ${places.length} ${places.length === 1 ? 'lugar' : 'lugares'}`}</Text>
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
-          <TouchableOpacity activeOpacity={0.7} style={s.byline} onPress={openAuthor} accessibilityRole="link"
+          <TouchableOpacity activeOpacity={Press.control} style={s.author} hitSlop={AUTHOR_SLOP} onPress={openAuthor} accessibilityRole="link"
             accessibilityLabel={ownerName ? `De ${ownerName}. Ver su perfil` : 'Ver el perfil de quien la armó'}>
-            <Text style={[s.bylineText, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
-            <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} />
+            <Text style={[s.authorName, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
           </TouchableOpacity>
-          {!!item.description && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow(item.description)}</Text>}
-          {!!places.length && <View style={[s.rule, { backgroundColor: theme.line }]} />}
-          {places.map((place, index) => <ListEntry key={place.id} place={place} number={index + 1} />)}
-          {!places.length && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
+          {!!item.description && <Text style={[s.desc, { color: theme.text }]}>{noWidow(item.description)}</Text>}
+          {/* Cada lugar con lo que escribió de él quien la armó: por eso está en la lista. */}
+          {!!places.length && (
+            <Group style={s.places}>
+              {places.map((place) => place.patio ? (
+                <PlaceRow key={place.id} patio={place.patio} note={place.note} inList actions={placeActions} onPress={() => router.push(`/patio/${place.id}`)} />
+              ) : (
+                <Row key={place.id} top lead={<Tile><PlaceIcon size={IconSize.tile} color={theme.textSecondary} /></Tile>}
+                  accessibilityLabel={[`Abrir ${place.nombre}`, place.note ? `Nota: ${place.note}` : ''].filter(Boolean).join('. ')} onPress={() => router.push(`/patio/${place.id}`)}>
+                  <PlaceName name={place.nombre} />
+                  {!!place.note && <PlaceNote note={place.note} />}
+                </Row>
+              ))}
+            </Group>
+          )}
+          {!places.length && <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
         </ScrollView>
       )}
+      {placeActions.element}
     </View>
   );
 }
+
+// El nombre mide 20 de alto: el toque llega a 44 sin mover nada.
+const AUTHOR_SLOP = { top: 12, bottom: 12 };
 
 const s = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Layout.screen },
@@ -166,40 +178,10 @@ const s = StyleSheet.create({
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   feedback: { alignItems: 'center', marginTop: 48 },
-  kicker: { ...Type.label, marginTop: 8 },
   title: { ...Type.screen, marginTop: 4 },
-  // La firma como la de la referencia: chica, en gris y con su flecha.
-  byline: { alignSelf: 'flex-start', minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  bylineText: { flexShrink: 1, fontSize: 17, lineHeight: 22, fontWeight: '400' },
-  desc: { fontSize: 17, lineHeight: 22, fontWeight: '400' },
-  rule: { height: 1, marginTop: 24 },
-  entry: { marginTop: 32 },
-  entryFirst: { marginTop: 24 },
-  entryLit: { top: -12, right: -12, bottom: -12, left: -12 },
-  number: { ...Type.section },
-  nameLine: { marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  name: { flexShrink: 1, ...Type.headline },
-  meta: { marginTop: 2 },
-  note: { marginTop: 8, fontSize: 17, lineHeight: 22, fontWeight: '400' },
+  author: { alignSelf: 'flex-start', marginTop: 4 },
+  authorName: { ...Type.body },
+  desc: { ...Type.body, marginTop: 12 },
+  places: { marginTop: 24 },
+  empty: { ...Type.body, marginTop: 24 },
 });
-
-/** Un lugar de la lista: su número, su nombre con la flecha a su ficha, sus datos en gris y el porqué. */
-function ListEntry({ place, number }: { place: Place; number: number }) {
-  const { theme } = useTheme();
-  const [pressed, press] = usePressed();
-  const verified = place.patio ? getPatioCardInfo(place.patio).verified : false;
-  return (
-    <TouchableOpacity activeOpacity={1} {...press} style={number === 1 ? s.entryFirst : s.entry} onPress={() => router.push(`/patio/${place.id}`)}
-      accessibilityRole="button" accessibilityLabel={[`${number}. ${place.nombre}`, place.note].filter(Boolean).join('. ')} accessibilityHint="Abre su ficha">
-      <Lit on={pressed} style={s.entryLit} />
-      <Text style={[s.number, { color: theme.textMute }]}>{String(number)}</Text>
-      <View style={s.nameLine}>
-        <Text style={[s.name, { color: theme.text }]} allowFontScaling>{noWidow(place.nombre)}</Text>
-        {verified && <Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" />}
-        <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} />
-      </View>
-      {!!place.patio && <PatioMetaLine patio={place.patio} style={s.meta} />}
-      {!!place.note && <Text style={[s.note, { color: theme.text }]} allowFontScaling>{noWidow(place.note)}</Text>}
-    </TouchableOpacity>
-  );
-}

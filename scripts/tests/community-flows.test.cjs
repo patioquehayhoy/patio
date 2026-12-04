@@ -67,9 +67,6 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/components/review-post': { ReviewPost: 'ReviewPost' },
     // Entra desde la derecha (components/push-screen): aquí solo envuelve.
     '@/components/push-screen': { PushScreen: ({ children }) => children, usePushBack: () => null },
-    // La lista editorial (3 dic 2026): cada lugar con su línea gris.
-    '@/components/patio-card-info': { PatioMetaLine: 'PatioMetaLine' },
-    '@/lib/patio-card-info': { getPatioCardInfo: () => ({ verified: false }) },
     '@/lib/share-review': { shareReview() {} },
     '@/lib/use-review-posts': { useReviewPosts: () => ({ likes: {}, comments: {}, toggleLike() {} }) },
     '@/lib/zoom-transition': { beginZoom: async () => {}, measureView: async () => null, nextFrame: async () => {}, useZoomSource() {} },
@@ -181,14 +178,20 @@ for (const kind of ['profile', 'collection']) {
   });
 }
 
-test('a list reads like a note: kind, title, a small byline to the profile, and numbered places without a box; following happens on the profile', () => {
+test('a list is built with the pieces: title, its author small and gray, the entry, and the places in a box with their notes', () => {
   const list = fs.readFileSync(path.resolve(__dirname, '../../app/coleccion-publica/[id].tsx'), 'utf8');
   assert.doesNotMatch(list, /CompactButton|followProfile|Seguir a/, '«Seguir» lives on the profile');
-  assert.match(list, /`lista · \$\{places\.length\}/);
-  assert.match(list, /style=\{s\.byline\} onPress=\{openAuthor\}/);
-  assert.doesNotMatch(list, /<Group|AvatarCircle/);
-  assert.match(list, /<ListEntry key=\{place\.id\} place=\{place\} number=\{index \+ 1\} \/>/);
-  assert.match(list, /\{!!place\.patio && <PatioMetaLine patio=\{place\.patio\}/, 'colonia, stars and price; no closing time');
+  // Sin «lista · 3 lugares», sin números, sin raya y sin flechas (Parco, 3 dic 2026).
+  assert.doesNotMatch(list, /lista · |chevron|ListEntry|s\.rule|Type\.section/);
+  assert.match(list, /style=\{s\.author\} hitSlop=\{AUTHOR_SLOP\} onPress=\{openAuthor\}/);
+  assert.match(list, /<Text style=\{\[s\.authorName, \{ color: theme\.textSecondary \}\]\}/);
+  assert.match(list, /<PlaceRow key=\{place\.id\} patio=\{place\.patio\} note=\{place\.note\} inList actions=\{placeActions\}/);
+  assert.match(list, /\{placeActions\.element\}/, 'holding a place opens its menu');
+  assert.match(list, /desc: \{ \.\.\.Type\.body, marginTop: 12 \},\n  places: \{ marginTop: 24 \}/);
+  // Tu lista y la de alguien más: la misma fila.
+  assert.match(fs.readFileSync(path.resolve(__dirname, '../../app/coleccion/[id].tsx'), 'utf8'), /note=\{item\.notes\?\.\[patio\.id\]\} inList/);
+  const row = fs.readFileSync(path.resolve(__dirname, '../../components/place-list.tsx'), 'utf8');
+  assert.match(row, /\{inList \? <>\n\s+<PlaceName name=\{patio\.name\} verified=\{getPatioCardInfo\(patio\)\.verified\} \/>\n\s+<PatioMetaLine patio=\{patio\} style=\{styles\.meta\} \/>/, 'name and one gray line: no price column, no closing time');
 });
 
 test('collection: the list offers no follow button', async () => {

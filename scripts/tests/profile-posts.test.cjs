@@ -28,9 +28,13 @@ test('the profile is laid out like Instagram: photo beside the numbers, icon tab
   // Un ícono por sección con su rayita, y la cuadrícula de orilla a orilla con cuadros de 3:4.
   assert.match(profile, /<IconTabs style=\{s\.sections\} value=\{section\} onChange=\{setPicked\} options=\{SECTIONS\} \/>/);
   assert.match(profile, /key: 'fotos', label: 'Fotos', icon: 'cuadricula', iconOn: 'cuadricula'/, 'Fotos: the 3×3 grid icon, like Instagram');
-  // Los tres números con el mismo aire entre ellos y el último a la orilla del botón.
-  assert.match(profile, /stats: \{ flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 8 \}/);
+  // Los tres números juntos bajo el nombre, sin estirarse a lo ancho, en 15 sobre 13 (Parco,
+  // 3 dic 2026: repartidos y en 17/15 eran «columnotas numerotes»).
+  assert.match(profile, /name: \{ \.\.\.Type\.row \}/);
+  assert.match(profile, /stats: \{ flexDirection: 'row', gap: 24, marginTop: 4 \}/);
   assert.match(profile, /stat: \{ flexShrink: 1, minWidth: 0 \}/);
+  assert.match(profile, /statValue: \{ \.\.\.Type\.body, fontWeight: '700', fontVariant: \['tabular-nums'\] \}/);
+  assert.match(profile, /statLabel: \{ \.\.\.Type\.note \}/);
   assert.doesNotMatch(profile, /Segmented|Radius\.row/);
   assert.match(profile, /const GRID_GAP = 2;/);
   assert.match(profile, /const TILE_RATIO = 4 \/ 3;/);

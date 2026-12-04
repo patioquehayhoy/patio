@@ -25,8 +25,9 @@ import { SelectionHeader } from '@/components/selection-header';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { SearchField } from '@/components/search-field';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
-import { BoxButton, CheckTile, Contour, Group, GroupLabel, Row } from '@/components/group';
+import { BoxButton, CheckTile, Contour, Group, GroupLabel, Row, RowSlots } from '@/components/group';
 import { PatioIdentityIcon } from '@/components/patio-identity-icon';
+import { PlaceName } from '@/components/place-list';
 import { FollowingActivityRow } from '@/components/following-rows';
 import { PatioGiros } from '@/components/business-category-icon';
 import { getFollowingActivity, type FollowingActivity } from '@/lib/profile-privacy';
@@ -40,7 +41,7 @@ import { tileSize } from '@/lib/menu-tile';
 import type { Patio } from '@/lib/patios';
 import { groupByOpen } from '@/lib/place-groups';
 import { sharePatio } from '@/lib/share-patio';
-import { Layout, Radius, Type, type Theme, useTheme } from '@/lib/theme';
+import { Layout, Radius, type Theme, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { noWidow } from '@/lib/typography';
@@ -93,7 +94,6 @@ function makeStyles(t: Theme) {
 
     grid: { paddingHorizontal: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
     gridTop: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
-    gridName: { ...Type.row },
     gridMeta: { marginTop: 2 },
     body: { flex: 1, minWidth: 0, justifyContent: 'flex-start' },
 
@@ -373,9 +373,7 @@ export default function FavoritosScreen() {
               colonia, estrellas y precio; sin precio grande ni horario. */}
           <View style={[s.gridTop, { minHeight: size }]}>{lead}</View>
           <View style={s.body}>
-            <Text style={[s.gridName, { color: theme.text }]} allowFontScaling>
-              {noWidow(patio.name)}{getPatioCardInfo(patio).verified ? <>{'\u00A0'}<Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" /></> : null}
-            </Text>
+            <PlaceName name={patio.name} verified={getPatioCardInfo(patio).verified} />
             <PatioMetaLine patio={patio} personalRating={rating} showPersonalRating compact style={s.gridMeta} />
           </View>
         </BoxButton>
@@ -411,7 +409,7 @@ export default function FavoritosScreen() {
             key={section.letter}
             style={[s.cardSection, { marginRight: ALPHABET_RAIL }, at === 0 && s.cardTop, at === sections.length - 1 && s.cardBottom]}
             onLayout={(event) => { sectionOffsets.current[section.letter] = event.nativeEvent.layout.y; }}>
-            {section.items.map(renderPatio)}
+            <RowSlots>{section.items.map(renderPatio)}</RowSlots>
             <Contour first={at === 0} last={at === sections.length - 1} />
           </View>
         ))

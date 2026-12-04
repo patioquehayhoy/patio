@@ -9,7 +9,7 @@ const tokens = {
 const pieces = {
   '@/components/group': {
     Group: 'Group', GroupLabel: 'GroupLabel', BoxButton: 'BoxButton', IconTile: 'IconTile', Tile: 'Tile', CheckTile: 'CheckTile', Row: 'Row',
-    Contour: 'Contour', Lit: 'Lit', usePressed: () => [false, { onPressIn() {}, onPressOut() {} }],
+    Contour: 'Contour', Lit: 'Lit', RowSlots: 'RowSlots', usePressed: () => [false, { onPressIn() {}, onPressOut() {} }],
   },
   '@/components/button': { Button: 'Button' },
   '@/components/edge': { Edge: 'Edge' },
@@ -20,7 +20,7 @@ const pieces = {
   '@/components/compact-button': { CompactButton: 'CompactButton' },
   '@/components/sheet-grabber': { SheetGrabber: 'SheetGrabber' },
   '@/components/avatar-circle': { AvatarCircle: 'AvatarCircle' },
-  '@/components/place-list': { PlaceRow: 'PlaceRow', usePlaceActions: () => ({ element: null }) },
+  '@/components/place-list': { PlaceRow: 'PlaceRow', PlaceName: 'PlaceName', PlaceNote: 'PlaceNote', usePlaceActions: () => ({ element: null }) },
 };
 /** El botón dibujado, para tocarlo en la prueba: `{ ...pieces, '@/components/button': { Button: drawnButton } }`. */
 const drawnButton = (props) => ({ type: 'TouchableOpacity', props: { ...props, accessibilityRole: 'button', accessibilityLabel: props.accessibilityLabel ?? props.label, disabled: !!(props.disabled || props.busy), accessibilityState: { disabled: !!(props.disabled || props.busy), busy: !!props.busy } } });

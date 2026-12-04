@@ -187,7 +187,7 @@ test('a list is built exactly with the system: title, the author with a small ci
   assert.match(list, /<Group style=\{s\.places\}>/);
   assert.match(list, /<PlaceRow key=\{place\.id\} patio=\{place\.patio\} note=\{place\.note\} inList actions=\{placeActions\}/);
   assert.match(list, /\{placeActions\.element\}/, 'holding a place opens its menu');
-  assert.match(list, /desc: \{ \.\.\.Type\.body, marginTop: 12 \},\n  places: \{ marginTop: 24 \}/);
+  assert.match(list, /desc: \{ \.\.\.Type\.body, marginTop: 4 \},\n  places: \{ marginTop: 24 \}/);
   assert.match(read('app/coleccion/[id].tsx'), /note=\{item\.notes\?\.\[patio\.id\]\} inList/, 'your list and theirs: the same row');
   assert.match(read('components/place-list.tsx'), /\{inList \? <>\n\s+<PlaceName name=\{patio\.name\} verified=\{getPatioCardInfo\(patio\)\.verified\} \/>\n\s+<PatioMetaLine patio=\{patio\} style=\{styles\.meta\} \/>/, 'no price column, no closing time');
 });

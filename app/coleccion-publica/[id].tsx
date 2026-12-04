@@ -145,12 +145,12 @@ function PublicCollection() {
       ) : item && (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
+          {!!item.description && <Text style={[s.desc, { color: theme.text }]}>{noWidow(item.description)}</Text>}
           <TouchableOpacity activeOpacity={Press.control} style={s.author} hitSlop={AUTHOR_SLOP} onPress={openAuthor} accessibilityRole="link"
             accessibilityLabel={ownerName ? `De ${ownerName}. Ver su perfil` : 'Ver el perfil de quien la armó'}>
             <AvatarCircle name={ownerName || '?'} avatarUrl={ownerAvatar} size={IconSize.control} backgroundColor={theme.fill} textColor={theme.textSecondary} />
             <Text style={[s.authorName, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
           </TouchableOpacity>
-          {!!item.description && <Text style={[s.desc, { color: theme.text }]}>{noWidow(item.description)}</Text>}
           {/* Los lugares, en la caja y la fila de toda la app: nombre, una línea gris y la
               nota de quien la armó. */}
           {!!places.length && (
@@ -185,9 +185,9 @@ const s = StyleSheet.create({
   feedback: { alignItems: 'center', marginTop: 48 },
   title: { ...Type.screen, marginTop: 4 },
   // Quien la armó, como en la referencia: su círculo de 20 y su nombre en gris, a 8.
-  author: { alignSelf: 'flex-start', maxWidth: '100%', marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  author: { alignSelf: 'flex-start', maxWidth: '100%', marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 8 },
   authorName: { ...Type.body, flexShrink: 1 },
-  desc: { ...Type.body, marginTop: 12 },
+  desc: { ...Type.body, marginTop: 4 },
   places: { marginTop: 24 },
   empty: { ...Type.body, marginTop: 24 },
 });

@@ -178,22 +178,18 @@ for (const kind of ['profile', 'collection']) {
   });
 }
 
-test('a list reads like a note with the measures of the system: title, the author with a small circle, the entry and the numbered places', () => {
+test('a list is built exactly with the system: title, the author with a small circle, the entry, and the places in a box', () => {
   const read = (file) => fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8');
   const list = read('app/coleccion-publica/[id].tsx');
   assert.doesNotMatch(list, /CompactButton|followProfile|Seguir a/, '«Seguir» lives on the profile');
-  // Sin kicker, sin flechas, sin raya y sin número grande (Parco, 3 dic 2026).
-  assert.doesNotMatch(list, /lista · |chevron|s\.rule|Type\.section|<Group/);
+  assert.doesNotMatch(list, /lista · |chevron|s\.rule|Type\.section|ListPlace/);
   assert.match(list, /<AvatarCircle name=\{ownerName \|\| '\?'\} avatarUrl=\{ownerAvatar\} size=\{IconSize\.control\}/);
-  assert.match(list, /title: \{ \.\.\.Type\.screen, marginTop: 4 \}/);
-  assert.match(list, /desc: \{ \.\.\.Type\.body, marginTop: 12 \}/);
-  assert.match(list, /<ListPlace key=\{place\.id\} number=\{index \+ 1\}/);
+  assert.match(list, /<Group style=\{s\.places\}>/);
+  assert.match(list, /<PlaceRow key=\{place\.id\} patio=\{place\.patio\} note=\{place\.note\} inList actions=\{placeActions\}/);
   assert.match(list, /\{placeActions\.element\}/, 'holding a place opens its menu');
-  const piece = read('components/place-list.tsx');
-  // Número 13/18, nombre 16/21 a 2, línea gris 13/18 a 2, nota 15/20 a 6; 24 entre lugares.
-  assert.match(piece, /entry: \{ marginTop: 24 \},\n  number: \{ \.\.\.Type\.label \},\n  paragraph: \{ \.\.\.Type\.body, marginTop: 6 \}/);
-  assert.match(piece, /entryName: \{ marginTop: 2 \}/);
-  assert.match(piece, /\{!!patio && <PatioMetaLine patio=\{patio\} style=\{styles\.meta\} \/>\}/, 'no closing time');
+  assert.match(list, /desc: \{ \.\.\.Type\.body, marginTop: 12 \},\n  places: \{ marginTop: 24 \}/);
+  assert.match(read('app/coleccion/[id].tsx'), /note=\{item\.notes\?\.\[patio\.id\]\} inList/, 'your list and theirs: the same row');
+  assert.match(read('components/place-list.tsx'), /\{inList \? <>\n\s+<PlaceName name=\{patio\.name\} verified=\{getPatioCardInfo\(patio\)\.verified\} \/>\n\s+<PatioMetaLine patio=\{patio\} style=\{styles\.meta\} \/>/, 'no price column, no closing time');
 });
 
 test('collection: the list offers no follow button', async () => {

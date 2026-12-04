@@ -1,6 +1,8 @@
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { AvatarCircle } from '@/components/avatar-circle';
+import { Group, Row, Tile } from '@/components/group';
+import { PlaceIcon } from '@/components/place-icon';
 import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { Ionicons } from '@expo/vector-icons';
@@ -15,7 +17,7 @@ import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { DEMO_ME, demoList, isDemoProfileId } from '@/lib/demo-community';
 import { fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
-import { ListPlace, usePlaceActions } from '@/components/place-list';
+import { PlaceName, PlaceNote, PlaceRow, usePlaceActions } from '@/components/place-list';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { track } from '@/lib/analytics';
@@ -149,10 +151,21 @@ function PublicCollection() {
             <Text style={[s.authorName, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
           </TouchableOpacity>
           {!!item.description && <Text style={[s.desc, { color: theme.text }]}>{noWidow(item.description)}</Text>}
-          {/* Como una nota: cada lugar numerado, con lo que escribió de él quien la armó. */}
-          {places.map((place, index) => (
-            <ListPlace key={place.id} number={index + 1} name={place.patio?.name ?? place.nombre} patio={place.patio} note={place.note} actions={placeActions} onPress={() => router.push(`/patio/${place.id}`)} />
-          ))}
+          {/* Los lugares, en la caja y la fila de toda la app: nombre, una línea gris y la
+              nota de quien la armó. */}
+          {!!places.length && (
+            <Group style={s.places}>
+              {places.map((place) => place.patio ? (
+                <PlaceRow key={place.id} patio={place.patio} note={place.note} inList actions={placeActions} onPress={() => router.push(`/patio/${place.id}`)} />
+              ) : (
+                <Row key={place.id} top lead={<Tile><PlaceIcon size={IconSize.tile} color={theme.textSecondary} /></Tile>}
+                  accessibilityLabel={[`Abrir ${place.nombre}`, place.note ? `Nota: ${place.note}` : ''].filter(Boolean).join('. ')} onPress={() => router.push(`/patio/${place.id}`)}>
+                  <PlaceName name={place.nombre} />
+                  {!!place.note && <PlaceNote note={place.note} />}
+                </Row>
+              ))}
+            </Group>
+          )}
           {!places.length && <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
         </ScrollView>
       )}
@@ -175,5 +188,6 @@ const s = StyleSheet.create({
   author: { alignSelf: 'flex-start', maxWidth: '100%', marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 8 },
   authorName: { ...Type.body, flexShrink: 1 },
   desc: { ...Type.body, marginTop: 12 },
+  places: { marginTop: 24 },
   empty: { ...Type.body, marginTop: 24 },
 });

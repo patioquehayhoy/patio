@@ -116,7 +116,7 @@ function fixture(file, overrides = {}) {
     '@/components/toggle-switch': { ToggleSwitch: () => null },
     '@/components/patio-status-indicator': { PatioStatusIndicator: 'PatioStatusIndicator' },
     '@/components/patio-identity-icon': { PatioIdentityIcon: 'PatioIdentityIcon' },
-    '@/lib/patio-card-info': { patioCardAccessibilityLabel: (patio) => `Abrir ${patio.name}` },
+    '@/lib/patio-card-info': { patioCardAccessibilityLabel: (patio) => `Abrir ${patio.name}`, getPatioCardInfo: () => ({ verified: false, publicRatingValue: null }) },
     '@/lib/prices': { publicCurrency: (price) => (price ? (String(price).startsWith('$') ? price : `$${price}`) : '') },
     '@/lib/geo': { distanceKm: () => 0, formatDistance: () => '0 m' },
     '@/lib/typography': { noWidow: (value) => value },
@@ -132,7 +132,7 @@ function fixture(file, overrides = {}) {
     '@/lib/use-known-location': { useKnownLocation: () => [null, () => {}] },
     '@/components/selection-actions': { SelectionActions: 'SelectionActions' },
     '@/components/selection-header': { SelectionHeader: 'SelectionHeader' },
-    '@/components/patio-card-info': { PatioCardInfo: 'PatioCardInfo', PatioCardPrice: 'PatioCardPrice' },
+    '@/components/patio-card-info': { PatioCardInfo: 'PatioCardInfo', PatioCardPrice: 'PatioCardPrice', PatioMetaLine: 'PatioMetaLine' },
     ...overrides,
   };
   const output = ts.transpileModule(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8'), {
@@ -1104,4 +1104,11 @@ test('opening lists keeps both header measurements after native layout events ar
 test('«Tu calificación» orders what you rated first, then by the public stars shown on each place', () => {
   const library = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../../app/favoritos.tsx'), 'utf8');
   assert.match(library, /\(metaById\[b\.id\]\?\.rating \?\? -1\) - \(metaById\[a\.id\]\?\.rating \?\? -1\)\n\s+\|\| \(getPatioCardInfo\(b\)\.publicRatingValue \?\? 0\) - \(getPatioCardInfo\(a\)\.publicRatingValue \?\? 0\)/);
+});
+
+test('a chosen row lights up edge to edge of its box: chosen rows in a row make one block, text 12 from the gray', () => {
+  const read = (f) => require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../..', f), 'utf8');
+  assert.match(read('components/group.tsx'), /<Lit on=\{pressed \|\| selected \|\| lit\} style=\{s\.rowLit\} \/>/);
+  assert.match(read('components/group.tsx'), /rowLit: \{ top: 0, right: 0, bottom: 0, left: 0, borderRadius: 0 \}/);
+  assert.match(read('components/action-sheet.tsx'), /lit: \{ top: 0, right: 0, bottom: 0, left: 0, borderRadius: 0 \}/);
 });

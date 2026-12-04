@@ -31,7 +31,7 @@ import { FollowingActivityRow } from '@/components/following-rows';
 import { PatioGiros } from '@/components/business-category-icon';
 import { getFollowingActivity, type FollowingActivity } from '@/lib/profile-privacy';
 import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-info';
-import { PatioCardInfo, PatioCardPrice } from '@/components/patio-card-info';
+import { PatioCardInfo, PatioMetaLine } from '@/components/patio-card-info';
 import { removePatioFollows } from '@/lib/community-notifications';
 import { useFavoritePatiosController } from '@/lib/controllers/useFavoritePatiosController';
 import { useFoodieFilters } from '@/lib/foodie-filters-context';
@@ -40,7 +40,7 @@ import { tileSize } from '@/lib/menu-tile';
 import type { Patio } from '@/lib/patios';
 import { groupByOpen } from '@/lib/place-groups';
 import { sharePatio } from '@/lib/share-patio';
-import { Layout, Radius, type Theme, useTheme } from '@/lib/theme';
+import { Layout, Radius, Type, type Theme, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { noWidow } from '@/lib/typography';
@@ -93,7 +93,8 @@ function makeStyles(t: Theme) {
 
     grid: { paddingHorizontal: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
     gridTop: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
-    gridPrice: { flex: 1, minWidth: 0 },
+    gridName: { ...Type.row },
+    gridMeta: { marginTop: 2 },
     body: { flex: 1, minWidth: 0, justifyContent: 'flex-start' },
 
     // Sin resultados de filtro: misma tarjeta que una fila, para no
@@ -368,12 +369,14 @@ export default function FavoritosScreen() {
     if (grid) {
       return (
         <BoxButton key={patio.id} boxRef={(el: View | null) => { rowRefs.current.set(patio.id, el); }} lit={selecting && isSelected} style={{ width: gridWidth }} {...touch}>
-          <View style={[s.gridTop, { minHeight: size }]}>
-            {lead}
-            <PatioCardPrice patio={patio} style={s.gridPrice} />
-          </View>
+          {/* Sintetizada (Parco, 3 dic 2026): el recuadro, el nombre y una línea gris con
+              colonia, estrellas y precio; sin precio grande ni horario. */}
+          <View style={[s.gridTop, { minHeight: size }]}>{lead}</View>
           <View style={s.body}>
-            <PatioCardInfo patio={patio} variant="grid" showPrice={false} distanceLabel={distance} personalRating={rating} showPersonalRating />
+            <Text style={[s.gridName, { color: theme.text }]} allowFontScaling>
+              {noWidow(patio.name)}{getPatioCardInfo(patio).verified ? <>{'\u00A0'}<Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" /></> : null}
+            </Text>
+            <PatioMetaLine patio={patio} personalRating={rating} showPersonalRating compact style={s.gridMeta} />
           </View>
         </BoxButton>
       );

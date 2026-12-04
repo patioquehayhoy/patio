@@ -67,6 +67,9 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/components/review-post': { ReviewPost: 'ReviewPost' },
     // Entra desde la derecha (components/push-screen): aquí solo envuelve.
     '@/components/push-screen': { PushScreen: ({ children }) => children, usePushBack: () => null },
+    // La lista editorial (3 dic 2026): cada lugar con su línea gris.
+    '@/components/patio-card-info': { PatioMetaLine: 'PatioMetaLine' },
+    '@/lib/patio-card-info': { getPatioCardInfo: () => ({ verified: false }) },
     '@/lib/share-review': { shareReview() {} },
     '@/lib/use-review-posts': { useReviewPosts: () => ({ likes: {}, comments: {}, toggleLike() {} }) },
     '@/lib/zoom-transition': { beginZoom: async () => {}, measureView: async () => null, nextFrame: async () => {}, useZoomSource() {} },
@@ -148,7 +151,7 @@ for (const kind of ['profile', 'collection']) {
     assert.ok(!screen.nodes().some((node) => node.type === 'ContentSafetyMenu'));
   });
 
-  test(`${kind}: failed follow/save never displays success`, async () => {
+  if (kind === 'profile') test(`${kind}: failed follow/save never displays success`, async () => {
     const screen = screenFixture(kind, { failWrite: true });
     await screen.mount();
     await screen.action().props.onPress();
@@ -158,7 +161,7 @@ for (const kind of ['profile', 'collection']) {
     assert.equal(screen.alerts.length, 1);
   });
 
-  test(`${kind}: signed-out action opens login with the exact return route`, async () => {
+  if (kind === 'profile') test(`${kind}: signed-out action opens login with the exact return route`, async () => {
     const screen = screenFixture(kind, { signedIn: false });
     await screen.mount();
     await screen.action().props.onPress();
@@ -178,10 +181,18 @@ for (const kind of ['profile', 'collection']) {
   });
 }
 
-test('a list repeats nothing: «Seguir» only if you did not follow, no «Lugares 3», the same gray photo', () => {
+test('a list reads like a note: kind, title, a small byline to the profile, and numbered places without a box; following happens on the profile', () => {
   const list = fs.readFileSync(path.resolve(__dirname, '../../app/coleccion-publica/[id].tsx'), 'utf8');
-  assert.match(list, /setOfferFollow\(relation === 'none'\)/);
-  assert.match(list, /\{!own && offerFollow && <CompactButton/);
-  assert.doesNotMatch(list, />Lugares<\/GroupLabel>/);
-  assert.match(list, /<AvatarCircle name=\{ownerName \|\| '\?'\} size=\{32\} backgroundColor=\{theme\.fill\}/);
+  assert.doesNotMatch(list, /CompactButton|followProfile|Seguir a/, '«Seguir» lives on the profile');
+  assert.match(list, /`lista · \$\{places\.length\}/);
+  assert.match(list, /style=\{s\.byline\} onPress=\{openAuthor\}/);
+  assert.doesNotMatch(list, /<Group|AvatarCircle/);
+  assert.match(list, /<ListEntry key=\{place\.id\} place=\{place\} number=\{index \+ 1\} \/>/);
+  assert.match(list, /\{!!place\.patio && <PatioMetaLine patio=\{place\.patio\}/, 'colonia, stars and price; no closing time');
+});
+
+test('collection: the list offers no follow button', async () => {
+  const screen = screenFixture('collection');
+  await screen.mount();
+  assert.equal(screen.action(), undefined);
 });

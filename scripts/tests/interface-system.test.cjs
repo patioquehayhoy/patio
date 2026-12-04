@@ -140,7 +140,8 @@ test('icons come in six sizes', () => {
 
 test('pressing answers the same everywhere: a row lights up, 0.7 on controls, 0.85 on filled buttons', () => {
   // Sin bajar de opacidad: lo que se ilumina (fila, caja y renglón de menú) y el fondo que cierra una hoja.
-  const LIGHTS = new Set(['components/group.tsx', 'components/action-sheet.tsx', 'components/library-sheet.tsx', 'components/foodie-filter-bar.tsx']);
+  // La lista editorial (3 dic 2026): cada lugar se ilumina como una fila, sin caja.
+  const LIGHTS = new Set(['components/group.tsx', 'components/action-sheet.tsx', 'components/library-sheet.tsx', 'components/foodie-filter-bar.tsx', 'app/coleccion-publica/[id].tsx']);
   const wrong = [];
   visit((context) => {
     const jsx = jsxOf(context);

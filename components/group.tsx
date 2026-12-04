@@ -173,7 +173,7 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
   const [pressed, setPressed] = useState(false);
   const content = (
     <View style={s.row}>
-      <Lit on={pressed || selected || lit} />
+      <Lit on={pressed || selected || lit} style={s.rowLit} />
       {lead !== undefined && <View style={[s.lead, { width: size }, !top && s.leadCenter]}>{lead}</View>}
       <View style={[s.body, { minHeight: lead !== undefined ? size + Layout.row * 2 : Layout.plainRow }, top && s.bodyTop]}>
         <View style={[s.copy, top && lead !== undefined && { minHeight: size, justifyContent: 'center' }]}>
@@ -227,6 +227,10 @@ const s = StyleSheet.create({
   padded: { padding: Layout.inset },
   contour: { ...StyleSheet.absoluteFillObject, borderCurve: 'continuous', borderLeftWidth: 1, borderRightWidth: 1 },
   lit: { position: 'absolute', top: Layout.lit, right: Layout.lit, bottom: Layout.lit, left: Layout.lit, borderRadius: Radius.row, borderCurve: 'continuous' },
+  // La fila se ilumina de orilla a orilla de su caja (la caja recorta las esquinas), como
+  // iOS: las elegidas seguidas forman un solo bloque y el texto queda a 12 del gris. A 6 de
+  // la caja, el texto quedaba a 6 del gris y entre dos elegidas había rayas (Parco, 3 dic 2026).
+  rowLit: { top: 0, right: 0, bottom: 0, left: 0, borderRadius: 0 },
   tile: { flexShrink: 0, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'stretch', gap: Layout.gap, paddingLeft: Layout.inset },
   lead: { paddingTop: Layout.row, alignItems: 'center' },

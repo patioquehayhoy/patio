@@ -1,11 +1,8 @@
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
-import { CompactButton } from '@/components/compact-button';
-import { AvatarCircle } from '@/components/avatar-circle';
-import { Group, Row, Tile } from '@/components/group';
+import { Lit, usePressed } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
-import { PlaceIcon } from '@/components/place-icon';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
@@ -13,13 +10,13 @@ import { ActivityIndicator, Alert, ScrollView, Share, StyleSheet, Text, Touchabl
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
-import { followProfile, getFollowStatus, unfollowProfile, type FollowStatus } from '@/lib/profile-privacy';
 import { supabase } from '@/lib/supabase';
-import { Layout, Type, useTheme } from '@/lib/theme';
+import { IconSize, Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
-import { DEMO_ME, demoList, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
+import { DEMO_ME, demoList, isDemoProfileId } from '@/lib/demo-community';
 import { fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
-import { PlaceRow, usePlaceActions } from '@/components/place-list';
+import { PatioMetaLine } from '@/components/patio-card-info';
+import { getPatioCardInfo } from '@/lib/patio-card-info';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { track } from '@/lib/analytics';
@@ -48,18 +45,12 @@ function PublicCollection() {
   const insets = useSafeAreaInsets();
   const [item, setItem] = useState<Collection | null>(null);
   const [places, setPlaces] = useState<Place[]>([]);
-  // Se sigue a la persona que armó la lista, como en Instagram se sigue la
-  // cuenta y no cada publicación: sus listas viven en su perfil.
+  // Quien la armó es la firma, como en una nota: tocarla abre su perfil, y ahí se le
+  // sigue (Parco, 3 dic 2026: «Seguir» ya no va en la lista).
   const [ownerName, setOwnerName] = useState('');
-  const [follow, setFollow] = useState<FollowStatus>('none');
-  // «Seguir» solo si no la seguías al abrir, como el autor de una publicación en Instagram:
-  // si ya la sigues no se repite el «Siguiendo» de su perfil (Parco, 3 dic 2026: redundancia).
-  const [offerFollow, setOfferFollow] = useState(false);
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<LoadState>('loading');
-  const [saving, setSaving] = useState(false);
   const requestRef = useRef(0);
-  const savingRef = useRef(false);
 
   const load = useCallback(async () => {
     const request = ++requestRef.current;
@@ -67,8 +58,6 @@ function PublicCollection() {
     setItem(null);
     setPlaces([]);
     setOwnerName('');
-    setFollow('none');
-    setOfferFollow(false);
     setOwn(false);
     try {
       if (!id) { setState('missing'); return; }
@@ -84,8 +73,6 @@ function PublicCollection() {
         }));
         setOwnerName(list.ownerName);
         setOwn(list.ownerId === DEMO_ME.id);
-        setFollow(isDemoFollowing(list.ownerId) ? 'accepted' : 'none');
-        setOfferFollow(!isDemoFollowing(list.ownerId));
         setState('ready');
         return;
       }
@@ -98,16 +85,13 @@ function PublicCollection() {
       if (collection.error || rows.error) throw new Error('Collection unavailable');
       if (!collection.data) { setState('missing'); return; }
       const user = auth.data.user;
-      const [owner, relation, authorReviews, patios] = await Promise.all([
+      const [owner, authorReviews, patios] = await Promise.all([
         supabase.from('user_profiles').select('display_name').eq('user_id', collection.data.owner_id).maybeSingle(),
-        getFollowStatus(collection.data.owner_id),
         getReviewsByAuthor(collection.data.owner_id).catch(() => [] as AuthorReview[]),
         fetchPublicFonditas().catch(() => [] as Patio[]),
       ]);
       if (request !== requestRef.current) return;
       setOwnerName(owner.data?.display_name?.trim() ?? '');
-      setFollow(relation);
-      setOfferFollow(relation === 'none');
       setItem(collection.data);
       const reviews = new Map(authorReviews.map((review) => [review.placeId, review]));
       const byId = new Map(patios.map((patio) => [patio.id, patio]));
@@ -127,39 +111,6 @@ function PublicCollection() {
     return () => { requestRef.current += 1; };
   }, [load]));
 
-  const toggleFollow = async () => {
-    if (!item || own || savingRef.current) return;
-    if (isDemoProfileId(item.id)) {
-      setDemoFollow({ userId: item.owner_id, name: ownerName }, follow === 'none');
-      setFollow(follow === 'none' ? 'accepted' : 'none');
-      return;
-    }
-    savingRef.current = true;
-    setSaving(true);
-    const request = requestRef.current;
-    try {
-      const { data, error } = await supabase.auth.getUser();
-      if (request !== requestRef.current) return;
-      if (!data.user || data.user.is_anonymous) {
-        router.push({ pathname: '/comunidad-acceso', params: { returnTo: `/coleccion-publica/${id}` } });
-        return;
-      }
-      if (error) throw error;
-      if (follow === 'none') {
-        const next = await followProfile(item.owner_id);
-        if (request === requestRef.current) setFollow(next);
-      } else {
-        await unfollowProfile(item.owner_id);
-        if (request === requestRef.current) setFollow('none');
-      }
-    } catch {
-      if (request === requestRef.current) Alert.alert(noWidow('No se pudo actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
-    } finally {
-      savingRef.current = false;
-      setSaving(false);
-    }
-  };
-
   const share = async () => {
     if (!item) return;
     try {
@@ -171,10 +122,8 @@ function PublicCollection() {
   };
   const pushBack = usePushBack();
   const back = () => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
-  const blocked = () => { requestRef.current += 1; setItem(null); setPlaces([]); setFollow('none'); setState('missing'); };
-  const placeActions = usePlaceActions();
-  const firstName = ownerName.split(/\s+/)[0] ?? '';
-  const followLabel = follow === 'accepted' ? 'Siguiendo' : follow === 'pending' ? 'Solicitado' : firstName ? `Seguir a ${firstName}` : 'Seguir';
+  const blocked = () => { requestRef.current += 1; setItem(null); setPlaces([]); setState('missing'); };
+  const openAuthor = () => { if (item) router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id, ...(ownerName ? { name: ownerName } : {}) } }); };
 
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
@@ -191,29 +140,19 @@ function PublicCollection() {
           : <EmptyState icon="list-outline" title="Esta lista no está disponible" />
       ) : item && (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
+          {/* Como una nota (Parco, 3 dic 2026, «estilo New York Times»): qué es, el título,
+              la firma pequeña de quien la armó, su entrada y, numerados, los lugares con su
+              porqué como párrafo. Sin caja: se lee de corrido. */}
+          <Text style={[s.kicker, { color: theme.textMute }]}>{`lista · ${places.length} ${places.length === 1 ? 'lugar' : 'lugares'}`}</Text>
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
+          <TouchableOpacity activeOpacity={0.7} style={s.byline} onPress={openAuthor} accessibilityRole="link"
+            accessibilityLabel={ownerName ? `De ${ownerName}. Ver su perfil` : 'Ver el perfil de quien la armó'}>
+            <Text style={[s.bylineText, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
+            <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} />
+          </TouchableOpacity>
           {!!item.description && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow(item.description)}</Text>}
-          {/* Quién la armó en un renglón (como el autor de una publicación): tocarlo abre su
-              perfil; a la derecha, «Seguir» si todavía no la sigues. La misma foto gris del perfil. */}
-          <View style={s.byline}>
-            <TouchableOpacity activeOpacity={0.7} style={s.author} accessibilityRole="link" accessibilityLabel={ownerName ? `Ver perfil de ${ownerName}` : 'Ver perfil de quien la armó'}
-              onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id, ...(ownerName ? { name: ownerName } : {}) } })}>
-              <AvatarCircle name={ownerName || '?'} size={32} backgroundColor={theme.fill} textColor={theme.textSecondary} />
-              <Text style={[s.authorName, { color: theme.text }]} numberOfLines={1}>{ownerName || 'Quien la armó'}</Text>
-            </TouchableOpacity>
-            {!own && offerFollow && <CompactButton tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} busy={saving} selected={follow !== 'none'} onPress={toggleFollow}
-              accessibilityLabel={follow === 'accepted' ? `Dejar de seguir a ${ownerName || 'esta persona'}` : follow === 'pending' ? 'Retirar solicitud para seguir' : `Seguir a ${ownerName || 'esta persona'}`} />}
-          </View>
-          {/* Sin «Lugares 3» encima: la fila del perfil ya dijo cuántos y aquí se ven. */}
-          {!!places.length && (
-            <Group style={s.places}>
-              {places.map((place) => place.patio ? (
-                <PlaceRow key={place.id} patio={place.patio} note={place.note} actions={placeActions} onPress={() => router.push(`/patio/${place.id}`)} />
-              ) : (
-                <Row key={place.id} lead={<Tile><PlaceIcon size={22} color={theme.textSecondary} /></Tile>} title={place.nombre} strong sub={place.note ? `«${place.note}»` : undefined} chevron accessibilityLabel={`Abrir ${place.nombre}`} onPress={() => router.push(`/patio/${place.id}`)} />
-              ))}
-            </Group>
-          )}
+          {!!places.length && <View style={[s.rule, { backgroundColor: theme.line }]} />}
+          {places.map((place, index) => <ListEntry key={place.id} place={place} number={index + 1} />)}
           {!places.length && <Text style={[s.desc, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
         </ScrollView>
       )}
@@ -227,10 +166,40 @@ const s = StyleSheet.create({
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   feedback: { alignItems: 'center', marginTop: 48 },
+  kicker: { ...Type.label, marginTop: 8 },
   title: { ...Type.screen, marginTop: 4 },
-  desc: { ...Type.body, marginTop: 8 },
-  byline: { marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-  author: { flex: 1, minWidth: 0, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  authorName: { flexShrink: 1, fontSize: 15, lineHeight: 20, fontWeight: '700' },
-  places: { marginTop: 24 },
+  // La firma como la de la referencia: chica, en gris y con su flecha.
+  byline: { alignSelf: 'flex-start', minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  bylineText: { flexShrink: 1, fontSize: 17, lineHeight: 22, fontWeight: '400' },
+  desc: { fontSize: 17, lineHeight: 22, fontWeight: '400' },
+  rule: { height: 1, marginTop: 24 },
+  entry: { marginTop: 32 },
+  entryFirst: { marginTop: 24 },
+  entryLit: { top: -12, right: -12, bottom: -12, left: -12 },
+  number: { ...Type.section },
+  nameLine: { marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  name: { flexShrink: 1, ...Type.headline },
+  meta: { marginTop: 2 },
+  note: { marginTop: 8, fontSize: 17, lineHeight: 22, fontWeight: '400' },
 });
+
+/** Un lugar de la lista: su número, su nombre con la flecha a su ficha, sus datos en gris y el porqué. */
+function ListEntry({ place, number }: { place: Place; number: number }) {
+  const { theme } = useTheme();
+  const [pressed, press] = usePressed();
+  const verified = place.patio ? getPatioCardInfo(place.patio).verified : false;
+  return (
+    <TouchableOpacity activeOpacity={1} {...press} style={number === 1 ? s.entryFirst : s.entry} onPress={() => router.push(`/patio/${place.id}`)}
+      accessibilityRole="button" accessibilityLabel={[`${number}. ${place.nombre}`, place.note].filter(Boolean).join('. ')} accessibilityHint="Abre su ficha">
+      <Lit on={pressed} style={s.entryLit} />
+      <Text style={[s.number, { color: theme.textMute }]}>{String(number)}</Text>
+      <View style={s.nameLine}>
+        <Text style={[s.name, { color: theme.text }]} allowFontScaling>{noWidow(place.nombre)}</Text>
+        {verified && <Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" />}
+        <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} />
+      </View>
+      {!!place.patio && <PatioMetaLine patio={place.patio} style={s.meta} />}
+      {!!place.note && <Text style={[s.note, { color: theme.text }]} allowFontScaling>{noWidow(place.note)}</Text>}
+    </TouchableOpacity>
+  );
+}

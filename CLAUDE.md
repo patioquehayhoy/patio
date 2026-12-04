@@ -89,8 +89,9 @@ Apple, `docs/BOTONES_Y_ESQUINAS_2026-11-29.md`.
   puntos, mapa, vidrio flotante, barra de abajo, avisos que flotan y cámara.
 - Contorno de 1 pt (`theme.line`) en caja, campo suelto, buscador, filtros y opción
   sin elegir; lo que flota, `Edge` o `floatingEdge`. Botones y recuadros, ninguno.
-- Sin líneas entre filas: la fila se ilumina al tocarla (`theme.fill`, a 6 de la
-  caja) y lo elegido se queda iluminado con texto e ícono en acento.
+- Sin líneas entre filas: la fila se ilumina al tocarla (`theme.fill`, de orilla a orilla
+  de su caja, que recorta las esquinas) y lo elegido se queda iluminado con texto e ícono
+  en acento; las elegidas seguidas forman un solo bloque (3 dic 2026).
 - Un solo gris, `theme.fill`: segundo botón, riel, lo iluminado, la sección y la
   pestaña elegidas, el campo adentro de una caja y el botón apagado.
 - Ninguna pantalla dibuja su propia caja, fila, línea, opción, botón, campo, vacío

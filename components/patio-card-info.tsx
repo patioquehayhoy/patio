@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
+import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import { getPatioCardInfo, patioCardPrice } from '@/lib/patio-card-info';
 import { publicCurrency } from '@/lib/prices';
 import type { Patio } from '@/lib/patios';
-import { useTheme, type Theme } from '@/lib/theme';
+import { IconSize, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 /** Columna del precio: 84, para que el nombre quepa junto al recuadro de 44 (28 nov; antes 112). */
@@ -115,6 +116,43 @@ export function PatioCardLocation({ area, distanceLabel, reserveLine = false, va
  * (ley de casos de largo, 2026-11-08). A range that does not fit its column
  * splits after the dash into two right-aligned lines: «$12,500–» / «25,000».
  */
+/**
+ * Una línea gris con lo que ayuda a decidir: «Anáhuac · ★ 4.5 (54) · $142». Sin horario
+ * (el punto del recuadro ya dice si abre). Cada dato va entero: si no cabe, baja completo
+ * al siguiente renglón; nunca se parte un precio ni una colonia en dos (3 dic 2026).
+ */
+export function PatioMetaLine({ patio, personalRating, showPersonalRating = false, compact = false, style }: {
+  patio: Patio;
+  personalRating?: number | null;
+  showPersonalRating?: boolean;
+  /** Sin la cuenta de reseñas, para lo angosto (la cuadrícula). */
+  compact?: boolean;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const { theme } = useTheme();
+  const s = makeStyles(theme);
+  const info = getPatioCardInfo(patio, { personalRating });
+  const price = patioCardPrice(patio);
+  const ratedByMe = showPersonalRating && info.personalRatingValue !== null;
+  const items: { key: string; node: ReactNode }[] = [];
+  if (info.area) items.push({ key: 'area', node: <Text style={[s.metaLine, s.metaShrink]} allowFontScaling>{info.area}</Text> });
+  if (info.publicRatingValue !== null) items.push({ key: 'rating', node: <>
+    <Ionicons name="star" size={IconSize.tiny} color={ratedByMe ? theme.accent : theme.textSecondary} accessible={false} />
+    <Text style={s.metaLine} allowFontScaling>{`\u00A0${compact ? info.publicRatingValue.toFixed(1) : info.publicRating}`}</Text>
+  </> });
+  if (price.source !== 'missing') items.push({ key: 'price', node: <Text style={s.metaLine} allowFontScaling accessibilityLabel={price.accessibilityLabel}>{price.label}</Text> });
+  return (
+    <View style={[{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' }, style]}>
+      {items.map((item, index) => (
+        <View key={item.key} style={{ flexDirection: 'row', alignItems: 'center', maxWidth: '100%' }}>
+          {item.node}
+          {index < items.length - 1 && <Text style={s.metaLine} allowFontScaling>{' · '}</Text>}
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export function PatioCardPrice({ patio, style }: { patio: Patio; style?: StyleProp<ViewStyle> }) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
@@ -156,6 +194,8 @@ function makeStyles(t: Theme) {
     icon: { width: 16, height: 18, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
     meta: { flexShrink: 1, fontSize: 12, lineHeight: 16, fontWeight: '400', color: t.textSecondary },
     numeric: { fontVariant: ['tabular-nums'] },
+    metaLine: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary, fontVariant: ['tabular-nums'] },
+    metaShrink: { flexShrink: 1 },
     priceSlot: { minWidth: 0, alignItems: 'flex-end' },
     trailingPrice: { flexShrink: 0 },
     stackedPrice: { alignSelf: 'flex-end', maxWidth: '100%' },

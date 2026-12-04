@@ -1,5 +1,5 @@
 import * as Font from 'expo-font';
-import { Platform } from 'react-native';
+import { Platform, TurboModuleRegistry, type TurboModule } from 'react-native';
 
 import { Fonts } from '@/lib/theme';
 
@@ -16,12 +16,18 @@ const FILES: Record<string, string> = {
   [Fonts.textSemibold]: 'NeueMontreal-Semibold.otf',
 };
 
+// El módulo nativo que dice de dónde vino el código de la app (el mismo que lee React Native
+// para sus herramientas). Se lee por la API pública: importar el archivo interno de React
+// Native mostraba un aviso amarillo en cada recarga (3 dic 2026).
+interface SourceCode extends TurboModule {
+  getConstants(): { scriptURL: string };
+}
+
 function devServer(): string | null {
   if (Platform.OS === 'web') return typeof window === 'undefined' ? null : `${window.location.origin}/`;
   try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const info = (require('react-native/Libraries/Core/Devtools/getDevServer').default as () => { url: string; bundleLoadedFromServer: boolean })();
-    return info.bundleLoadedFromServer ? info.url : null;
+    const scriptURL = TurboModuleRegistry.get<SourceCode>('SourceCode')?.getConstants().scriptURL ?? '';
+    return scriptURL.match(/^https?:\/\/.*?\//)?.[0] ?? null;
   } catch {
     return null;
   }

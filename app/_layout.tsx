@@ -5,7 +5,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { router, Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { AppState, Platform } from 'react-native';
+import { AppState, LogBox, Platform } from 'react-native';
 import { supabase } from '@/lib/supabase';
 import { routeForNotification, type NotificationRoute } from '@/lib/notification-routes';
 import { ACTION_CLOSED_TODAY, ACTION_DAILY_AGAIN, ACTION_PRICES_SAME, registerReminderCategories, resumeDailyPublishReminder } from '@/lib/local-reminders';
@@ -25,6 +25,12 @@ import { setAnalyticsRole, startAnalytics, track } from '@/lib/analytics';
 import { getUserRole } from '@/lib/entry-flow';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+
+// Solo en desarrollo. React Native escucha el desplazamiento de las listas animadas
+// (Animated.event) y, si una pantalla se cierra a medio rebote, iOS manda un último valor
+// cuando ya nadie escucha. Es un aviso interno de React Native, no un error de Patio, y
+// tapaba la barra de abajo con el aviso amarillo (Parco, 3 dic 2026).
+LogBox.ignoreLogs(['Sending `onAnimatedValueUpdate` with no listeners registered.']);
 
 // Botánicas de entrada/onboarding/acceso: precargarlas evita el flash negro
 // del arranque (en dev los assets llegan por red desde Metro).

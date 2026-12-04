@@ -201,7 +201,6 @@ export default function ExplorarScreen() {
   const { keyboardInset: keyboardHeight, keyboardVisible } = useSheetKeyboard();
   const [sheetHeaderHeight, setSheetHeaderHeight] = useState(45);
   const [sheetRowHeights, setSheetRowHeights] = useState([60, 60, 60]);
-  const shimmerAnim = useRef(new Animated.Value(0)).current;
   const idleLayerOpacity = useRef(new Animated.Value(1)).current;
   const keyboardHeightAnim = useRef(new Animated.Value(0)).current;
   // Apple define medium como "about half of the fully expanded height" (HIG
@@ -441,11 +440,29 @@ export default function ExplorarScreen() {
     () => filteredMatches.map((match) => match.patio.id).sort().join('|'),
     [filteredMatches]
   );
+  // La cámara encuadra cada búsqueda una vez: cuando llegan sus resultados, y
+  // otra cuando el panel termina de medir sus tres filas. Nunca porque el
+  // mapa se movió, las filas se volvieron a medir o los lugares se
+  // recargaron al volver de una ficha. Antes el encuadre dependía del alto
+  // medido del panel, y las filas muestran la distancia al centro del mapa:
+  // encuadrar movía el centro, la distancia cambiaba de largo, la fila de
+  // alto y la cámara volvía a encuadrar, sin parar (Parco, 3 dic 2026).
+  const fitBottom = filteringSheetBottom + mediumSheetHeight;
+  const framedSearch = useRef<{ key: string; bottom: number; settled: boolean } | null>(null);
+  const frameNextSearch = () => {
+    manualMapPosition.current = false;
+    framedSearch.current = null;
+  };
   useEffect(() => {
+    if (!isFiltering) { framedSearch.current = null; return; }
     // No dispara en cada tecla: `searchPending` viene del debounce de 300ms
     // ya existente en useFoodieExploreController — solo se lee aquí, no se
     // agrega un segundo debounce.
-    if (!isFiltering || searchPending || manualMapPosition.current) return;
+    if (searchPending || manualMapPosition.current) return;
+    const last = framedSearch.current;
+    const sameResults = last?.key === matchedResultIdsKey;
+    if (sameResults && (last.settled || last.bottom === fitBottom)) return;
+    framedSearch.current = { key: matchedResultIdsKey, bottom: fitBottom, settled: sameResults };
     const found = filteredMatches
       .map((match) => match.patio)
       .filter((patio) => patio.latitude > 0 && patio.longitude !== 0);
@@ -490,10 +507,10 @@ export default function ExplorarScreen() {
     // siempre reserva exactamente lo que el sheet tapa, ni más ni menos.
     mapRef.current?.fitToCoordinates(
       found.map((patio) => ({ latitude: patio.latitude, longitude: patio.longitude })),
-      { edgePadding: { top: insets.top + 132, right: 54, bottom: filteringSheetBottom + mediumSheetHeight, left: 54 }, animated: true },
+      { edgePadding: { top: insets.top + 132, right: 54, bottom: fitBottom, left: 54 }, animated: true },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [matchedResultIdsKey, isFiltering, searchPending, filteringSheetBottom, mediumSheetHeight]);
+  }, [matchedResultIdsKey, isFiltering, searchPending, fitBottom]);
   const markerDetail = mapMarkerDetail(mapRegion.latitudeDelta);
   const shouldCluster = markerDetail === 'cluster';
   const showCategoryIcons = markerDetail === 'icon';
@@ -603,14 +620,6 @@ export default function ExplorarScreen() {
     animation.start();
     return () => animation.stop();
   }, [keyboardHeight, keyboardHeightAnim]);
-
-  // Shimmer sobre mapa
-  useEffect(() => {
-    Animated.loop(
-      Animated.timing(shimmerAnim, { toValue: 1, duration: 3200, useNativeDriver: true })
-    ).start();
-    return () => shimmerAnim.stopAnimation();
-  }, [shimmerAnim]);
 
   // La búsqueda mantiene el mapa nítido: los resultados se encienden en el
   // propio mapa y los demás puntos bajan de intensidad.
@@ -811,7 +820,9 @@ export default function ExplorarScreen() {
             else closeSheet();
           }}
           onPanDrag={() => {
-            if (isFiltering) { Keyboard.dismiss(); return; }
+            // Si la persona mueve el mapa, la cámara ya no se mueve sola hasta la
+            // siguiente búsqueda (como Apple Maps).
+            if (isFiltering) { manualMapPosition.current = true; Keyboard.dismiss(); return; }
             if (searchActive) closeSearch();
           }}
           onRegionChangeComplete={(region) => {
@@ -946,7 +957,7 @@ export default function ExplorarScreen() {
               placeholder="¿Qué se te antoja?"
               autoFocus
               blurOnSubmit={false}
-              onSubmitEditing={() => { cancelLocation(); manualMapPosition.current = false; reopenSheet(); handleSubmitSearch(); }}
+              onSubmitEditing={() => { cancelLocation(); frameNextSearch(); reopenSheet(); handleSubmitSearch(); }}
               onFocus={reopenSheet}
               onCancel={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); closeSearch(); }}
               // La búsqueda con IA sigue en prueba: solo existe en desarrollo.
@@ -1082,7 +1093,7 @@ export default function ExplorarScreen() {
                       <Text style={s.emptyPruebaLabel} allowFontScaling={true}>{noWidow('Cerca de ti')}</Text>
                       <View style={s.emptyPills}>
                         {emptyResultsSuggestions.map((q) => (
-                          <Chip key={q} role="button" label={q} onPress={() => { cancelLocation(); manualMapPosition.current = false; reopenSheet(); searchFor(q); }} accessibilityLabel={`Buscar ${q}`} />
+                          <Chip key={q} role="button" label={q} onPress={() => { cancelLocation(); frameNextSearch(); reopenSheet(); searchFor(q); }} accessibilityLabel={`Buscar ${q}`} />
                         ))}
                       </View>
                     </>

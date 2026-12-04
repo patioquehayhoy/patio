@@ -20,7 +20,7 @@ const pieces = {
   '@/components/compact-button': { CompactButton: 'CompactButton' },
   '@/components/sheet-grabber': { SheetGrabber: 'SheetGrabber' },
   '@/components/avatar-circle': { AvatarCircle: 'AvatarCircle' },
-  '@/components/place-list': { PlaceRow: 'PlaceRow', PlaceName: 'PlaceName', PlaceNote: 'PlaceNote', usePlaceActions: () => ({ element: null }) },
+  '@/components/place-list': { PlaceRow: 'PlaceRow', PlaceName: 'PlaceName', PlaceNote: 'PlaceNote', ListPlace: 'ListPlace', usePlaceActions: () => ({ element: null }) },
 };
 /** El botón dibujado, para tocarlo en la prueba: `{ ...pieces, '@/components/button': { Button: drawnButton } }`. */
 const drawnButton = (props) => ({ type: 'TouchableOpacity', props: { ...props, accessibilityRole: 'button', accessibilityLabel: props.accessibilityLabel ?? props.label, disabled: !!(props.disabled || props.busy), accessibilityState: { disabled: !!(props.disabled || props.busy), busy: !!props.busy } } });

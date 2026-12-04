@@ -1,9 +1,8 @@
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
-import { Group, Row, Tile } from '@/components/group';
+import { AvatarCircle } from '@/components/avatar-circle';
 import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
-import { PlaceIcon } from '@/components/place-icon';
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
@@ -16,7 +15,7 @@ import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { DEMO_ME, demoList, isDemoProfileId } from '@/lib/demo-community';
 import { fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
-import { PlaceName, PlaceNote, PlaceRow, usePlaceActions } from '@/components/place-list';
+import { ListPlace, usePlaceActions } from '@/components/place-list';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { track } from '@/lib/analytics';
@@ -48,6 +47,7 @@ function PublicCollection() {
   // Quien la armó va chico y en gris bajo el título: ya sabes que estás en su lista. Tocar
   // su nombre abre su perfil, y ahí se le sigue (Parco, 3 dic 2026).
   const [ownerName, setOwnerName] = useState('');
+  const [ownerAvatar, setOwnerAvatar] = useState<string | undefined>();
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<LoadState>('loading');
   const requestRef = useRef(0);
@@ -86,12 +86,13 @@ function PublicCollection() {
       if (!collection.data) { setState('missing'); return; }
       const user = auth.data.user;
       const [owner, authorReviews, patios] = await Promise.all([
-        supabase.from('user_profiles').select('display_name').eq('user_id', collection.data.owner_id).maybeSingle(),
+        supabase.from('user_profiles').select('display_name,avatar_url').eq('user_id', collection.data.owner_id).maybeSingle(),
         getReviewsByAuthor(collection.data.owner_id).catch(() => [] as AuthorReview[]),
         fetchPublicFonditas().catch(() => [] as Patio[]),
       ]);
       if (request !== requestRef.current) return;
       setOwnerName(owner.data?.display_name?.trim() ?? '');
+      setOwnerAvatar(owner.data?.avatar_url ?? undefined);
       setItem(collection.data);
       const reviews = new Map(authorReviews.map((review) => [review.placeId, review]));
       const byId = new Map(patios.map((patio) => [patio.id, patio]));
@@ -144,23 +145,14 @@ function PublicCollection() {
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
           <TouchableOpacity activeOpacity={Press.control} style={s.author} hitSlop={AUTHOR_SLOP} onPress={openAuthor} accessibilityRole="link"
             accessibilityLabel={ownerName ? `De ${ownerName}. Ver su perfil` : 'Ver el perfil de quien la armó'}>
+            <AvatarCircle name={ownerName || '?'} avatarUrl={ownerAvatar} size={IconSize.control} backgroundColor={theme.fill} textColor={theme.textSecondary} />
             <Text style={[s.authorName, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
           </TouchableOpacity>
           {!!item.description && <Text style={[s.desc, { color: theme.text }]}>{noWidow(item.description)}</Text>}
-          {/* Cada lugar con lo que escribió de él quien la armó: por eso está en la lista. */}
-          {!!places.length && (
-            <Group style={s.places}>
-              {places.map((place) => place.patio ? (
-                <PlaceRow key={place.id} patio={place.patio} note={place.note} inList actions={placeActions} onPress={() => router.push(`/patio/${place.id}`)} />
-              ) : (
-                <Row key={place.id} top lead={<Tile><PlaceIcon size={IconSize.tile} color={theme.textSecondary} /></Tile>}
-                  accessibilityLabel={[`Abrir ${place.nombre}`, place.note ? `Nota: ${place.note}` : ''].filter(Boolean).join('. ')} onPress={() => router.push(`/patio/${place.id}`)}>
-                  <PlaceName name={place.nombre} />
-                  {!!place.note && <PlaceNote note={place.note} />}
-                </Row>
-              ))}
-            </Group>
-          )}
+          {/* Como una nota: cada lugar numerado, con lo que escribió de él quien la armó. */}
+          {places.map((place, index) => (
+            <ListPlace key={place.id} number={index + 1} name={place.patio?.name ?? place.nombre} patio={place.patio} note={place.note} actions={placeActions} onPress={() => router.push(`/patio/${place.id}`)} />
+          ))}
           {!places.length && <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
         </ScrollView>
       )}
@@ -179,9 +171,9 @@ const s = StyleSheet.create({
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   feedback: { alignItems: 'center', marginTop: 48 },
   title: { ...Type.screen, marginTop: 4 },
-  author: { alignSelf: 'flex-start', marginTop: 4 },
-  authorName: { ...Type.body },
+  // Quien la armó, como en la referencia: su círculo de 20 y su nombre en gris, a 8.
+  author: { alignSelf: 'flex-start', maxWidth: '100%', marginTop: 4, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  authorName: { ...Type.body, flexShrink: 1 },
   desc: { ...Type.body, marginTop: 12 },
-  places: { marginTop: 24 },
   empty: { ...Type.body, marginTop: 24 },
 });

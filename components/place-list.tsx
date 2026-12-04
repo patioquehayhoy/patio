@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { Alert, StyleSheet, Text, type AccessibilityActionEvent, type LayoutChangeEvent, type View } from 'react-native';
+import { Alert, StyleSheet, Text, TouchableOpacity, type AccessibilityActionEvent, type StyleProp, type TextStyle, type LayoutChangeEvent, type View } from 'react-native';
 
 import { ActionSheet } from '@/components/action-sheet';
 import { Row } from '@/components/group';
@@ -15,7 +15,7 @@ import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '
 import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-info';
 import type { Patio } from '@/lib/patios';
 import { sharePatio } from '@/lib/share-patio';
-import { Type, useTheme } from '@/lib/theme';
+import { Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Los mismos gestos en toda lista de lugares (28 nov 2026): tocar abre; mantener
@@ -176,10 +176,10 @@ export function PlaceRow({ patio, dish, peek, note, inList = false, actions, dis
 }
 
 /** El nombre del lugar en la fila, con su sello pegado a la última palabra. */
-export function PlaceName({ name, verified = false }: { name: string; verified?: boolean }) {
+export function PlaceName({ name, verified = false, style }: { name: string; verified?: boolean; style?: StyleProp<TextStyle> }) {
   const { theme } = useTheme();
   return (
-    <Text style={[styles.name, { color: theme.text }]} allowFontScaling>
+    <Text style={[styles.name, { color: theme.text }, style]} allowFontScaling>
       {noWidow(name)}
       {verified && <>{'\u00A0'}<Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" /></>}
     </Text>
@@ -192,8 +192,45 @@ export function PlaceNote({ note }: { note: string }) {
   return <Text style={[styles.note, { color: theme.text }]} allowFontScaling>{noWidow(`«${note}»`)}</Text>;
 }
 
+/**
+ * Un lugar en la lista de alguien más, como en una nota (Parco, 3 dic 2026): su número,
+ * el nombre, una línea gris con colonia, estrellas y precio, y lo que escribió de él quien
+ * la armó. Sin caja ni flechas; mismos gestos que la fila: tocar abre y mantener abre «Más».
+ */
+export function ListPlace({ number, name, patio, note, actions, onPress }: {
+  number: number;
+  name: string;
+  patio?: Patio | null;
+  note?: string;
+  actions: PlaceActions;
+  onPress: () => void;
+}) {
+  const { theme } = useTheme();
+  return (
+    <TouchableOpacity
+      activeOpacity={Press.control}
+      ref={patio ? actions.rowRef(patio.id) : undefined}
+      style={styles.entry}
+      onPress={onPress}
+      onLongPress={patio ? () => actions.open(patio, true) : undefined}
+      accessibilityRole="button"
+      accessibilityLabel={[`${number}. ${patio ? patioCardAccessibilityLabel(patio) : `Abrir ${name}`}`, note ? `Nota: ${note}` : ''].filter(Boolean).join('. ')}
+      accessibilityActions={patio ? [{ name: 'more', label: 'Más acciones' }] : undefined}
+      onAccessibilityAction={patio ? (event: AccessibilityActionEvent) => { if (event.nativeEvent.actionName === 'more') actions.open(patio); } : undefined}>
+      <Text style={[styles.number, { color: theme.textSecondary }]} allowFontScaling>{String(number)}</Text>
+      <PlaceName name={name} verified={patio ? getPatioCardInfo(patio).verified : false} style={styles.entryName} />
+      {!!patio && <PatioMetaLine patio={patio} style={styles.meta} />}
+      {!!note && <Text style={[styles.paragraph, { color: theme.text }]} allowFontScaling>{noWidow(note)}</Text>}
+    </TouchableOpacity>
+  );
+}
+
 const styles = StyleSheet.create({
+  entry: { marginTop: 24 },
+  number: { ...Type.label },
+  paragraph: { ...Type.body, marginTop: 6 },
   name: { ...Type.row },
+  entryName: { marginTop: 2 },
   meta: { marginTop: 2 },
   note: { ...Type.body, marginTop: 6 },
 });

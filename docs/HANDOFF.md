@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-03 (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: mapa quieto al buscar,
+selección en bloque a 6 de la caja, lista de alguien más con las piezas del sistema y perfil
+como Instagram. Producción sin cambios. Siguiente: QA de Parco en el teléfono.
+
 ## Cierre 2026-12-02 — retomar aquí (Claude)
 
 Leer [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qué sale, qué no se reabre y qué falta para

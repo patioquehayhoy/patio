@@ -15,6 +15,16 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-03 (Claude)
+
+- [x] Mapa: la cámara ya no se mueve sola al buscar; sin pantalla roja «redraw» en iPhone.
+- [x] Comentario centrado; «Tu calificación» reordena de verdad.
+- [x] Selección en bloque a 6 de la caja en toda la app.
+- [x] Lista de alguien más y tu lista con la misma fila del sistema (nota, sin cierre).
+- [x] Perfil: números como Instagram.
+- [ ] Parco: QA en el teléfono de lo anterior.
+- [ ] Brandbook: agregar el bloque de elegidas a la parte 2.
+
 ## Corte 2026-12-01 (Claude)
 
 - [x] **Medidas, ya dibujadas** (ficha, editor, Menús, Patios, perfil, bienvenida,

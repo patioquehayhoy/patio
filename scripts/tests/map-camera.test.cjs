@@ -103,3 +103,12 @@ test('the explore screen runs no endless animation and the dev fonts use public 
   assert.match(dev, /TurboModuleRegistry\.get<SourceCode>\('SourceCode'\)/);
   assert.match(read('app/_layout.tsx'), /LogBox\.ignoreLogs\(\['Sending `onAnimatedValueUpdate` with no listeners registered\.'\]\)/);
 });
+
+test('only Android redraws the pins: Apple Maps has no «redraw» and asking for it showed the red screen', () => {
+  const explore = read('app/explorar.tsx');
+  assert.match(explore, /const REDRAWS_MARKERS = Platform\.OS === 'android';/);
+  const calls = explore.match(/(marker|\?)\.redraw\(\)/g) ?? [];
+  const guarded = explore.match(/if \(!REDRAWS_MARKERS\) return;\n    const frame = requestAnimationFrame\(\(\) => \{\n[^\n]*\.redraw\(\)/g) ?? [];
+  assert.equal(calls.length, 2);
+  assert.equal(guarded.length, calls.length, 'every redraw waits for Android');
+});

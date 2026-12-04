@@ -14,7 +14,7 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, Keyboard, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { Animated, Easing, Keyboard, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import MapView, { Marker, type Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -85,6 +85,8 @@ const FILTERING_SHEET_TOP_OFFSET = FILTER_BAR_TOP_OFFSET + 44 + 8;
 // Cuántas filas de resultado completas caben en el detent medio del sheet
 // de búsqueda — ver `mediumContentHeight` más abajo, junto al PanResponder.
 const SHEET_MEDIUM_ROWS = 3;
+// `Marker.redraw()` existe solo con Google Maps (Android); el mapa de Apple no la tiene.
+const REDRAWS_MARKERS = Platform.OS === 'android';
 const SHEET_LIST_BOTTOM_PADDING = 12;
 // Apple (HIG "Sheets"): un sheet redimensionable descansa en "detents" — el
 // sistema define large (altura completa) y medium ("about half of the fully
@@ -518,7 +520,11 @@ export default function ExplorarScreen() {
   const clusterRefs = useRef<Map<string, { redraw: () => void }>>(new Map());
   // Refresh snapshots once when detail changes; do not remount native markers
   // or leave tracksViewChanges running for every point during map gestures.
+  // Solo Android (Google Maps) toma fotos de los pines: en iPhone el mapa de
+  // Apple dibuja la vista viva, no tiene la orden `redraw` y pedirla tronaba
+  // con la pantalla roja al acercar o alejar (Parco, 3 dic 2026).
   useEffect(() => {
+    if (!REDRAWS_MARKERS) return;
     const frame = requestAnimationFrame(() => {
       if (!shouldCluster) markerRefs.current.forEach(marker => marker.redraw());
     });
@@ -576,6 +582,7 @@ export default function ExplorarScreen() {
     return cells;
   }, [filteredPins, mapRegion, shouldCluster, isFiltering, matchingPatioIds]);
   useEffect(() => {
+    if (!REDRAWS_MARKERS) return;
     const frame = requestAnimationFrame(() => {
       clusterCells.forEach((_cell, key) => clusterRefs.current.get(key)?.redraw());
     });

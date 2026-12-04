@@ -59,7 +59,7 @@ function fixture(overrides = {}) {
     'react-native': {
       Animated: { Value, timing: animate('timing'), spring: animate('spring'), add: () => 0, View: 'Animated.View', loop: () => ({ start() {}, stop() {} }) },
       PanResponder: { create: (handlers) => ({ panHandlers: handlers }) },
-      Keyboard: { dismiss() {} }, Easing: { quad: (v) => v, out: (v) => v },
+      Keyboard: { dismiss() {} }, Easing: { quad: (v) => v, out: (v) => v }, Platform: { OS: 'ios' },
       StyleSheet: { create: (v) => v, hairlineWidth: 0.5, absoluteFillObject: {} },
       useWindowDimensions: () => ({ height: 844, width: 390, fontScale: 1 }),
       View: 'View', Text: 'Text', ScrollView: 'ScrollView', TouchableOpacity: 'TouchableOpacity',

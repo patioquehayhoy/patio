@@ -30,7 +30,7 @@ import { PatioIdentityIcon } from '@/components/patio-identity-icon';
 import { FollowingActivityRow } from '@/components/following-rows';
 import { PatioGiros } from '@/components/business-category-icon';
 import { getFollowingActivity, type FollowingActivity } from '@/lib/profile-privacy';
-import { patioCardAccessibilityLabel } from '@/lib/patio-card-info';
+import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-info';
 import { PatioCardInfo, PatioCardPrice } from '@/components/patio-card-info';
 import { removePatioFollows } from '@/lib/community-notifications';
 import { useFavoritePatiosController } from '@/lib/controllers/useFavoritePatiosController';
@@ -297,7 +297,11 @@ export default function FavoritosScreen() {
   const groups = useMemo((): { key: string; label: string; count: string; items: Patio[] }[] => {
     if (!filtered.length) return [];
     if (sortMode === 'open') return groupByOpen(filtered, now).map((group) => ({ ...group, count: String(group.items.length) }));
-    const items = sortMode === 'rating' ? [...filtered].sort((a, b) => (metaById[b.id]?.rating ?? -1) - (metaById[a.id]?.rating ?? -1))
+    // «Tu calificación»: primero lo que calificaste, de más a menos; lo demás, por sus
+    // estrellas públicas, las que se ven en la fila. Sin calificaciones tuyas el orden no
+    // cambiaba y parecía que no ordenaba (Parco, 3 dic 2026).
+    const items = sortMode === 'rating' ? [...filtered].sort((a, b) => (metaById[b.id]?.rating ?? -1) - (metaById[a.id]?.rating ?? -1)
+      || (getPatioCardInfo(b).publicRatingValue ?? 0) - (getPatioCardInfo(a).publicRatingValue ?? 0))
       : sortMode === 'price' ? sortPatiosByMetric(filtered, patioTypicalPrice)
         : sortMode === 'distance' ? sortPatiosByMetric(filtered, (patio) => patioDistance(here, patio))
           : sortMode === 'az' ? sections.flatMap((section) => section.items)

@@ -1100,3 +1100,8 @@ test('opening lists keeps both header measurements after native layout events ar
   assert.equal(titleSlot.props.style[1].right, 134);
   assert.equal(titleSlot.props.accessibilityElementsHidden, false);
 });
+
+test('«Tu calificación» orders what you rated first, then by the public stars shown on each place', () => {
+  const library = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../../app/favoritos.tsx'), 'utf8');
+  assert.match(library, /\(metaById\[b\.id\]\?\.rating \?\? -1\) - \(metaById\[a\.id\]\?\.rating \?\? -1\)\n\s+\|\| \(getPatioCardInfo\(b\)\.publicRatingValue \?\? 0\) - \(getPatioCardInfo\(a\)\.publicRatingValue \?\? 0\)/);
+});

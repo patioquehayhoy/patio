@@ -1,6 +1,6 @@
 import { SymbolView } from 'expo-symbols';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, TextInput, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ANDROID_ICONS, TintIcon } from '@/components/tint-icon';
 import { Layout, Radius, useTheme, type Theme } from '@/lib/theme';
@@ -91,19 +91,24 @@ type CommentComposerProps = {
 export function CommentComposer({ value, onChangeText, placeholder, sending, onSend, sendLabel = 'Publicar comentario', autoFocus, style }: CommentComposerProps) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
+  const { fontScale } = useWindowDimensions();
   const off = !value.trim() || sending;
+  // Alto fijo, sin relleno arriba ni abajo y con su tamaño de letra, como el buscador: sin
+  // eso iOS dejaba «Escribe un comentario» caído en el campo (Parco, 3 dic 2026).
+  const height = Math.max(Layout.compact, Math.ceil(20 * fontScale + 16));
   return (
     <View style={[s.composer, style]}>
-      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={theme.textMute} style={s.input} maxLength={280} autoFocus={autoFocus} accessibilityLabel={placeholder} />
+      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={theme.textMute} style={[s.input, { height }]} maxLength={280} autoFocus={autoFocus} accessibilityLabel={placeholder} />
       <TouchableOpacity activeOpacity={0.85}
-        style={[s.send, off && { opacity: 0.35 }]}
+        // Apagado, en el gris (un solo sistema), no el naranja deslavado.
+        style={[s.send, off && { backgroundColor: theme.fill }]}
         hitSlop={3}
         disabled={off}
         onPress={onSend}
         accessibilityRole="button"
         accessibilityLabel={sending ? sendLabel.replace('Publicar', 'Publicando') : sendLabel}
         accessibilityState={{ disabled: off, busy: sending }}>
-        <SymbolView name="paperplane.fill" size={15} weight="semibold" tintColor="#FFFFFF" fallback={<TintIcon source={ANDROID_ICONS.send} size={15} color="#FFFFFF" />} />
+        <SymbolView name="paperplane.fill" size={15} weight="semibold" tintColor={off ? theme.textMute : '#FFFFFF'} fallback={<TintIcon source={ANDROID_ICONS.send} size={15} color={off ? theme.textMute : '#FFFFFF'} />} />
       </TouchableOpacity>
     </View>
   );
@@ -127,7 +132,7 @@ function makeStyles(t: Theme) {
     // El campo cierra la caja: 12 abajo, como a los lados (la caja deja 4 y el renglón 8),
     // y en la esquina su curva es la de la caja menos 12.
     composer: { marginTop: 8, marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },
-    input: { flex: 1, minHeight: 36, borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', paddingHorizontal: 12, color: t.text, backgroundColor: t.fill },
+    input: { flex: 1, paddingVertical: 0, paddingHorizontal: 12, fontSize: 15, fontWeight: '400', borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', color: t.text, backgroundColor: t.fill },
     send: { width: Layout.compact, height: Layout.compact, borderRadius: Radius.card - Layout.inset, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', backgroundColor: t.accent },
   });
 }

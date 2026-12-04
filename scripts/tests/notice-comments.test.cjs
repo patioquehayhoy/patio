@@ -127,3 +127,11 @@ test('signing in from the comments comes back to them', () => {
   const auth = read('lib/auth-links.ts');
   assert.match(auth, /\|aviso\|avisos\|comentarios\|/);
 });
+
+test('the comment field sits centered and its send button goes gray when it cannot send', () => {
+  const composer = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../../components/comment-thread.tsx'), 'utf8');
+  assert.match(composer, /input: \{ flex: 1, paddingVertical: 0, paddingHorizontal: 12, fontSize: 15,/, 'like the search field: fixed height, no vertical padding, its own size');
+  assert.match(composer, /style=\{\[s\.input, \{ height \}\]\}/);
+  assert.match(composer, /off && \{ backgroundColor: theme\.fill \}/, 'off is gray, never a washed-out orange');
+  assert.doesNotMatch(composer, /opacity: 0\.35/);
+});

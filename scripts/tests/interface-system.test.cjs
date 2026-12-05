@@ -225,7 +225,7 @@ test('an outline is 1 point, in the line of Apple, and only on what it belongs t
     'app/comunidad-acceso.tsx input', 'app/fondero-acceso.tsx field', 'app/fondero-acceso.tsx backBtn', 'components/email-code-form.tsx input', 'components/button.tsx glass', // en vidrio, sobre foto
     'app/onboarding.tsx role', 'app/onboarding.tsx artCardWrap', // en vidrio, sobre foto
     'app/patio/[id].tsx earnedBadge', // insignia redonda
-    'app/explorar.tsx clusterPin', 'app/patio/[id].tsx mapMarker', // mapa
+    'app/explorar.tsx clusterPin', 'app/patio/[id].tsx mapMarker', 'app/patio/[id].tsx ring', // mapa (ring: cada lugar de un tianguis, 4 dic 2026)
     'app/perfil-comunidad.tsx avatar', 'components/bottom-tab-bar.tsx dot', // persona y punto
     'components/patio-identity-icon.tsx frame', 'components/business-logo-picker.tsx tile', // el filo de un logo o una foto
     'app/foto-menu.tsx pageThumb', 'app/foto-menu.tsx shutterOuter', 'app/onboarding.tsx shutter', // cámara

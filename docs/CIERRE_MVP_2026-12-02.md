@@ -30,11 +30,10 @@ Equipo, Plan, Notificaciones, Apariencia, Ayuda, Manifiesto.
 |---|---|---|
 | Barra del negocio | Hoy · Menús · Mi Patio + «+» aparte | Jev 24 negocios, Apple, Parco |
 | Nombre de la primera pestaña | «Hoy» | Jev 45–60 % en 4 criterios |
-| Qué tan lleno: «Ahora» | «¿Hay lugar ahorita?» estando ahí | Jev 53 % confía (la fuente más creída) |
-| Qué tan lleno: gráfica | Solo visitas reales (geocercas); vuelve después de salir | Jev: abrir la app cerca 0 % |
+| Qué tan lleno | **100 % automático** (4 dic): visitas reales por geocercas de quien da «Siempre» («Tus visitas», ofrecida al publicar la primera reseña); sin preguntas; sin datos no aparece | Parco 4 dic; Jev y CDF en QUE_TAN_LLENO |
 | Botón del negocio «Hay mesa / Está lleno» | Fuera | Comensales le creen 1.8/4; Google no deja al negocio editarlo |
 | Recuadro de 44 | Esquina 11 | Apple: concéntrico es lo que envuelve |
-| Póster | B, con medidas del sistema | Parco |
+| Póster | B, con medidas del sistema; pie con la «P» gris a 8 del tagline (4 dic) | Parco |
 | Aviso de publicar | «Tus N seguidores todavía no ven el menú de hoy» | Jev 52 % contra 25 % |
 
 ## 3. Para salir (bloquea)
@@ -42,13 +41,14 @@ Equipo, Plan, Notificaciones, Apariencia, Ayuda, Manifiesto.
 1. **QA de Parco, una sola pasada** (guion abajo). Lo que salga se corrige en un solo
    lote, sin rediseños.
 2. **Licencia de Monument Black y Neue Montreal** (≈ USD 240) antes del build de tienda.
-3. **Aviso de privacidad**: agregar las respuestas anónimas de «¿Hay lugar ahorita?»
-   (identificador que cambia cada día, sin nombre ni ubicación) y el **registro de uso**
+3. **Aviso de privacidad**: agregar «Tus visitas» (ubicación también con la app cerrada,
+   visitas contadas sin nombre con un identificador que cambia cada día) y el **registro de uso**
    (`app_events`, 2 dic): qué se busca, abre, sigue, gusta y publica, con un identificador
    de la instalación, la zona redondeada (~5 km) y la cuenta si hay sesión; para mejorar
    Patio y dar a cada negocio lo que buscan cerca. A terceros, solo cifras agregadas.
-4. **Build** (EAS) con lo de hoy: quita la ubicación «Siempre» y trae el texto nuevo del
-   permiso. **App Store**: «Resubmit» con la cuenta de revisión y sus notas (Consolas §6–7).
+4. **Build** (EAS) con lo de hoy: vuelve la ubicación «Siempre» (4 dic) con su texto. Play
+   pide la declaración de ubicación en segundo plano con su video; Apple, explicar «Tus
+   visitas» en las notas de revisión. **App Store**: «Resubmit» con la cuenta de revisión y sus notas (Consolas §6–7).
 5. **Google Play**: la prueba cerrada pide 12 personas durante 14 días antes de producción.
    Es la misma prueba con gente real: arrancarla en cuanto esté el build.
 
@@ -56,10 +56,7 @@ No bloquea: `quehayhoy.mx` (enlace y QR del póster), mapa de flujos en FigJam.
 
 ## 4. Después de salir (en orden)
 
-1. **Gráfica de «Qué tan lleno» con geocercas** (el sistema del CDF ya está en
-   `lib/visits.ts` y en el servidor): permiso pedido en contexto, con beneficio propio
-   («¿Te avisamos al salir para que digas qué te pareció?»; Jev 27 % acepta) y la
-   declaración de ubicación en segundo plano de Google Play.
+1. ~~Gráfica con geocercas~~: adelantada al lanzamiento (4 dic).
 2. **Buscar personas** en el buscador (Instagram: nombre o @usuario junto a lugares).
 3. **«Los mejores elotes de la Pensil»** cuando haya reseñas ([plan](BUSQUEDA_LOS_MEJORES_2026-12-01.md)).
 4. Sucursales (fase 2), flyers Pro, «De quienes sigues», portadas por giro, artistas.

@@ -24,6 +24,7 @@ import { writeErrorMessage } from '@/lib/content-safety';
 import { reviewTags } from '@/lib/review-tags';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { supabase } from '@/lib/supabase';
+import { offerVisitsOnce } from '@/lib/visits-offer';
 import { noWidow } from '@/lib/typography';
 import { TEXT_LIMITS } from '@/lib/text-limits';
 import { track } from '@/lib/analytics';
@@ -176,6 +177,8 @@ function ResenaContent() {
     try {
       await savePatioRating(cleanId, { stars, reasons: selected, note, photos });
       track('review_published', { negocio_id: cleanId, stars, photos: photos.length, note: !!note?.trim() });
+      // La primera reseña: ofrecer «Tus visitas» (al salir te preguntamos; cuenta en «Qué tan lleno»).
+      void offerVisitsOnce();
       const suggestions = patio
         ? await Promise.all([fetchPublicFonditas(), getRatedPatioIds()])
           .then(([all, rated]) => similarPlaces(patio, all, rated))

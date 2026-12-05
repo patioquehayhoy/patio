@@ -8,7 +8,7 @@ import { normalizeMenuData, type MenuData } from './menu-store';
 import { cleanMenuText } from './menu';
 import { publicCurrency } from './prices';
 import { publicMenuPrices, withMenuPrecios, type PublicMenuPrice } from './menu-prices';
-import { isModalidad, positionsFor, type Coordinates, type Modalidad, type Punto } from './puntos';
+import { isModalidad, onMapToday, positionsFor, type Coordinates, type Modalidad, type Punto } from './puntos';
 import {
   deserialize,
   migrarStringLegacy,
@@ -93,6 +93,8 @@ export type Patio = {
   puntos?: Punto[];
   // Hoy, además del pin principal (`latitude`/`longitude`): otras sucursales.
   extraPositions?: Coordinates[];
+  /** Hoy no sale en el mapa: solo a domicilio, o un tianguis que hoy no sale (lib/puntos). */
+  offMap?: boolean;
   // Hora límite para pedir («11:00»).
   pedidosHasta?: string;
   // Cuándo revisó el negocio los precios de su carta (ISO): «Precios de noviembre».
@@ -138,6 +140,26 @@ async function fetchWhereTheySell(ids: string[]): Promise<Map<string, WhereTheyS
   return result;
 }
 
+type PlaceOrigin = { area?: string; businessOpenedAt?: string };
+
+// Colonia (la pone Patio al marcar el mapa) y año en que abrió (lo dice el
+// negocio), en una lectura aparte: si el servidor aún no tiene las columnas
+// (20261204090000), todo sale igual.
+async function fetchPlaceOrigins(ids: string[]): Promise<Map<string, PlaceOrigin>> {
+  const result = new Map<string, PlaceOrigin>();
+  const realIds = ids.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+  if (!realIds.length) return result;
+  const { data, error } = await supabase.from('negocios').select('id, colonia, abrio_en').in('id', realIds);
+  if (error || !data) return result;
+  for (const row of data as { id: string; colonia?: string | null; abrio_en?: number | null }[]) {
+    result.set(row.id, {
+      ...(row.colonia?.trim() ? { area: row.colonia.trim() } : {}),
+      ...(row.abrio_en ? { businessOpenedAt: `${row.abrio_en}-01-01` } : {}),
+    });
+  }
+  return result;
+}
+
 type PlaceImages = { photoUrl?: string; logoUrl?: string };
 type PlaceImageRow = { id: string; foto_url?: string | null; logo_url?: string | null };
 
@@ -163,6 +185,11 @@ async function fetchPlaceImages(ids: string[]): Promise<Map<string, PlaceImages>
   return result;
 }
 
+/** Lugares de ejemplo (DEV) que ya traen dónde venden: la misma regla que los reales. */
+function withOwnWhere(patio: Patio): Patio {
+  return patio.modalidad ? withWhereTheySell(patio, { modalidad: patio.modalidad, puntos: patio.puntos ?? [], ...(patio.pedidosHasta ? { pedidosHasta: patio.pedidosHasta } : {}) }) : patio;
+}
+
 /** El pin principal es donde está hoy; los demás lugares de hoy van aparte. */
 function withWhereTheySell(patio: Patio, info: WhereTheySell | undefined, weekday = new Date().getDay()): Patio {
   if (!info) return patio;
@@ -173,6 +200,7 @@ function withWhereTheySell(patio: Patio, info: WhereTheySell | undefined, weekda
     ...(info.puntos.length ? { puntos: info.puntos } : {}),
   };
   const positions = positionsFor(enriched, weekday);
+  if (!onMapToday(enriched, weekday)) return { ...enriched, offMap: true };
   if (!positions.length) return enriched;
   return {
     ...enriched,
@@ -413,7 +441,7 @@ async function withDevPatios(reales: Patio[]): Promise<Patio[]> {
   const { DEMO_PATIOS, DENSITY_DEMO_PATIOS, getDevPublishedPatio } = require('./demo') as typeof import('./demo');
   const published = await getDevPublishedPatio();
   const vistos = new Set(reales.map((p) => p.id));
-  const extra = [...(published ? [published] : []), ...MOCK_PATIOS, ...DEMO_PATIOS, ...DENSITY_DEMO_PATIOS.slice(0, 40)].filter((p) => !vistos.has(p.id));
+  const extra = [...(published ? [published] : []), ...MOCK_PATIOS, ...DEMO_PATIOS.map(withOwnWhere), ...DENSITY_DEMO_PATIOS.slice(0, 40)].filter((p) => !vistos.has(p.id));
   return [...reales, ...extra.map((patio) => ({
     ...patio,
     hasTodayMenu: patio.hasTodayMenu ?? patio.menu.some((section) => section.items.some((item) => item.name.trim())),
@@ -498,7 +526,7 @@ export async function fetchPublicFonditas(options: { throwOnError?: boolean } = 
 
   if (!data) return withDevPatios([]);
   const ids = data.map((row) => row.id as string);
-  const [menus, where, images] = await Promise.all([fetchPublicMenus(ids), fetchWhereTheySell(ids), fetchPlaceImages(ids)]);
+  const [menus, where, images, origins] = await Promise.all([fetchPublicMenus(ids), fetchWhereTheySell(ids), fetchPlaceImages(ids), fetchPlaceOrigins(ids)]);
 
   return withDevPatios(data.map((row: any): Patio => {
     const weekly = weeklyFromRow(row.horario_semanal, row.horario);
@@ -507,7 +535,8 @@ export async function fetchPublicFonditas(options: { throwOnError?: boolean } = 
       ...images.get(row.id),
       name: row.nombre ?? 'Sin nombre',
       categories: categoriasFromRow(row.categorias, row.tipo_negocio),
-      area: '',
+      area: origins.get(row.id)?.area ?? '',
+      ...(origins.get(row.id)?.businessOpenedAt ? { businessOpenedAt: origins.get(row.id)?.businessOpenedAt } : {}),
       price: '$',
       address: row.direccion ?? '',
       open: openLabel(weekly, row.horario),
@@ -560,12 +589,14 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
 
   const weekly = weeklyFromRow(row.horario_semanal, (row.horario as string | null) ?? null);
   // Las imágenes van aparte: si el servidor aún no tiene las columnas, la ficha sale igual.
-  const [menus, images, contact, where] = await Promise.all([
+  const [menus, images, contact, where, origins] = await Promise.all([
     fetchPublicMenus([id]),
     fetchPlaceImages([id]),
     supabase.from('negocios').select('contacto_telefono, contacto_whatsapp').eq('id', id).maybeSingle(),
     fetchWhereTheySell([id]),
+    fetchPlaceOrigins([id]),
   ]);
+  const origin = origins.get(id);
   const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null } | null;
   const menu = menus.get(id);
   return withWhereTheySell({
@@ -575,7 +606,8 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
     whatsapp: !!contactRow?.contacto_telefono && !!contactRow?.contacto_whatsapp,
     name: (row.nombre as string | null) ?? 'Sin nombre',
     categories: categoriasFromRow(row.categorias, row.tipo_negocio as string | null),
-    area: '',
+    area: origin?.area ?? '',
+    ...(origin?.businessOpenedAt ? { businessOpenedAt: origin.businessOpenedAt } : {}),
     price: '$',
     address: (row.direccion as string | null) ?? '',
     open: openLabel(weekly, (row.horario as string | null) ?? null),
@@ -605,7 +637,8 @@ export function getPatioById(id: string | string[] | undefined): Patio | null {
   // Lugares de ejemplo (desarrollo): sus nombres en perfiles y listas, no «Lugar de prueba».
   const { DEMO_PATIOS, DEV_MY_PATIO_ID, makeDevPublishedPatio } = require('./demo') as typeof import('./demo');
   if (cleanId === DEV_MY_PATIO_ID) return makeDevPublishedPatio({ secciones: [] } as MenuData);
-  return DEMO_PATIOS.find((patio) => patio.id === cleanId) ?? null;
+  const demo = DEMO_PATIOS.find((patio) => patio.id === cleanId);
+  return demo ? withOwnWhere(demo) : null;
 }
 
 export function searchPatiosByDish(query: string): PatioDishMatch[] {
@@ -617,7 +650,7 @@ export function searchPatiosByDish(query: string): PatioDishMatch[] {
   const patios = __DEV__
     ? (() => {
         const { DEMO_PATIOS, DENSITY_DEMO_PATIOS } = require('./demo') as typeof import('./demo');
-        return [...MOCK_PATIOS, ...DEMO_PATIOS, ...DENSITY_DEMO_PATIOS.slice(0, 40)];
+        return [...MOCK_PATIOS, ...DEMO_PATIOS.map(withOwnWhere), ...DENSITY_DEMO_PATIOS.slice(0, 40)];
       })()
     : MOCK_PATIOS;
 

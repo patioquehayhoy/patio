@@ -49,6 +49,14 @@ test('delivery only: its zone, never other places', () => {
   assert.deepEqual(puntos.positionsFor(place, 3), [ROMA]);
 });
 
+test('on the map today: never delivery only, a market only on its days', () => {
+  assert.equal(puntos.onMapToday({ ...ROMA, modalidad: 'domicilio' }, 3), false);
+  assert.equal(puntos.onMapToday({ ...ROMA, modalidad: 'local' }, 3), true);
+  const market = { ...ROMA, modalidad: 'itinerante', puntos: [{ id: 'p', nombre: 'Portales', ...PORTALES, dias: [2] }] };
+  assert.equal(puntos.onMapToday(market, 2), true);
+  assert.equal(puntos.onMapToday(market, 1), false);
+});
+
 test('days read like people say them', () => {
   assert.equal(puntos.diasLabel([2, 6]), 'Martes y sábado');
   assert.equal(puntos.diasLabel([1, 2, 3, 4, 5]), 'Lunes a viernes');

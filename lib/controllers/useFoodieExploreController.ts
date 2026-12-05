@@ -11,6 +11,8 @@ import { offerLunchReminderOnce } from '@/lib/first-save-offer';
 import { estaAbiertoAhora } from '@/lib/horario';
 import { searchLiveMenus } from '@/lib/menu';
 import { fetchPublicFonditas, type Patio, type PatioDishMatch } from '@/lib/patios';
+import { getFonditaId } from '@/lib/menu-store';
+import { rememberVisitPlaces } from '@/lib/visits';
 import { getSavedMapCategories, setSavedMapCategories } from '@/lib/saved-map-filters';
 import { distanceKm, formatDistance } from '@/lib/geo';
 import { setAnalyticsZone, track } from '@/lib/analytics';
@@ -204,6 +206,14 @@ export function useFoodieExploreController() {
     }, [])
   );
 
+  // Visitas reales (4 dic 2026, «Qué tan lleno» 100 % automático): el mapa le
+  // pasa al teléfono los lugares que ya cargó, para vigilar los cercanos si la
+  // persona dio la ubicación «Siempre».
+  useEffect(() => {
+    if (!allPatios.length) return;
+    rememberVisitPlaces(allPatios, getFonditaId() ?? null).catch(() => {});
+  }, [allPatios]);
+
   const visiblePatios = useMemo(() => {
     const { latitude, longitude, latitudeDelta, longitudeDelta } = visibleRegion;
     const minLat = latitude - latitudeDelta / 2;
@@ -214,6 +224,7 @@ export function useFoodieExploreController() {
       (patio) =>
         (activeSavedCategories.length === 0 ||
           (savedIds.includes(patio.id) && patio.categories.some((c) => activeSavedCategories.includes(c)))) &&
+        !patio.offMap &&
         patio.latitude > 0 &&
         patio.latitude >= minLat &&
         patio.latitude <= maxLat &&
@@ -271,11 +282,11 @@ export function useFoodieExploreController() {
     [allPatios, savedIds]
   );
   const selectedPatio = selectedId ? (allPatios.find((patio) => patio.id === selectedId) ?? null) : null;
-  const selectedDistanceLabel = selectedPatio && selectedPatio.latitude > 0
+  const selectedDistanceLabel = selectedPatio && !selectedPatio.offMap && selectedPatio.latitude > 0
     ? formatDistance(distanceKm(visibleRegion, selectedPatio))
     : null;
   const distanceLabelForPatio = useCallback(
-    (patio: Patio) => patio.latitude > 0 ? formatDistance(distanceKm(visibleRegion, patio)) : null,
+    (patio: Patio) => !patio.offMap && patio.latitude > 0 ? formatDistance(distanceKm(visibleRegion, patio)) : null,
     [visibleRegion],
   );
   const featuredMatch = showHeader && isFiltering && selectedId

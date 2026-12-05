@@ -5,10 +5,6 @@ import { Platform } from 'react-native';
 import { ahoraCDMX, estaAbiertoAhora, type HorarioSemanal } from './horario';
 import { sha256Hex } from './sha256';
 
-// «Tus visitas» se quitó (Parco, 1 dic 2026): el teléfono ya no las pide ni
-// vigila lugares; lib/visits-task.ts apaga las geocercas de quien la tenía.
-// Queda la regla (probada en scripts/tests/visits.test.cjs) por si vuelve.
-//
 // Visitas reales (DECISIONES §17 y §19). Con «Tus visitas» activado (permiso
 // de ubicación «Siempre»), el teléfono vigila los lugares cercanos con
 // geocercas de 100 m (mínimo que recomienda la guía de geocercas de Android).
@@ -35,7 +31,9 @@ export const REFRESH_REGION_ID = 'patio-refresh';
 const REFRESH_RADIUS_M = 1500;
 const MAX_PLACES = 19; // iOS vigila hasta 20 regiones por app: 19 lugares + la de refresco.
 const MAX_DISTANCE_M = 5000;
+const REFRESH_EVERY_MS = 15 * 60_000;
 const STALE_ENTER_MS = 12 * 3_600_000;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export const VISIT_KEYS = {
   enabled: '@patio_visits_enabled',
@@ -196,8 +194,70 @@ export function visitsSupported(): boolean {
     && Boolean(requireOptionalNativeModule('ExpoLocation'));
 }
 
+/** Además del módulo, el build debe declarar ubicación en segundo plano. */
+export async function visitsAvailable(): Promise<boolean> {
+  if (!visitsSupported()) return false;
+  const Location = await import('expo-location');
+  return Location.isBackgroundLocationAvailableAsync().catch(() => false);
+}
+
+async function readJson<T>(key: string, fallback: T): Promise<T> {
+  try {
+    const raw = await AsyncStorage.getItem(key);
+    return raw ? JSON.parse(raw) as T : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+async function writeJson(key: string, value: unknown): Promise<void> {
+  await AsyncStorage.setItem(key, JSON.stringify(value));
+}
+
 export async function visitsEnabled(): Promise<boolean> {
   return (await AsyncStorage.getItem(VISIT_KEYS.enabled).catch(() => null)) === '1';
+}
+
+/** Guarda los lugares que el mapa ya cargó; con visitas activas, renueva las geocercas cada 15 min. */
+export async function rememberVisitPlaces(places: VisitPlace[], ownPlaceId: string | null): Promise<void> {
+  const clean = places
+    .filter((place) => UUID.test(place.id) && Number.isFinite(place.latitude) && Number.isFinite(place.longitude) && place.latitude !== 0)
+    .map(({ id, name, latitude, longitude, weeklyHours }) => ({ id, name, latitude, longitude, weeklyHours }));
+  if (!clean.length) return;
+  await Promise.all([writeJson(VISIT_KEYS.places, clean), writeJson(VISIT_KEYS.ownPlace, ownPlaceId)]);
+  if (!visitsSupported() || !(await visitsEnabled())) return;
+  const last = Number(await AsyncStorage.getItem(VISIT_KEYS.refreshedAt).catch(() => null)) || 0;
+  if (Date.now() - last < REFRESH_EVERY_MS) return;
+  await refreshRegions().catch(() => {});
+}
+
+export async function refreshRegions(): Promise<void> {
+  if (!visitsSupported()) return;
+  const Location = await import('expo-location');
+  const position = await Location.getLastKnownPositionAsync({ maxAge: 10 * 60_000 })
+    ?? await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+  const places = await readJson<VisitPlace[]>(VISIT_KEYS.places, []);
+  await Location.startGeofencingAsync(VISITS_TASK, regionsFor(places, position.coords));
+  await AsyncStorage.setItem(VISIT_KEYS.refreshedAt, String(Date.now()));
+}
+
+export type EnableVisitsResult = 'enabled' | 'denied' | 'unsupported';
+
+/** Pide ubicación «Siempre» (primero «Al usar la app», como exige iOS) y avisos. */
+export async function enableVisits(): Promise<EnableVisitsResult> {
+  if (!(await visitsAvailable())) return 'unsupported';
+  const Location = await import('expo-location');
+  let foreground = await Location.getForegroundPermissionsAsync();
+  if (!foreground.granted && foreground.canAskAgain) foreground = await Location.requestForegroundPermissionsAsync();
+  if (!foreground.granted) return 'denied';
+  let background = await Location.getBackgroundPermissionsAsync();
+  if (!background.granted && background.canAskAgain) background = await Location.requestBackgroundPermissionsAsync();
+  if (!background.granted) return 'denied';
+  const { requestSystemNotificationPermission } = await import('./community-notifications');
+  await requestSystemNotificationPermission().catch(() => false);
+  await AsyncStorage.setItem(VISIT_KEYS.enabled, '1');
+  await refreshRegions().catch(() => {});
+  return 'enabled';
 }
 
 export async function disableVisits(): Promise<void> {
@@ -217,4 +277,48 @@ export async function deviceDay(now: number): Promise<string> {
     await AsyncStorage.setItem(VISIT_KEYS.secret, secret);
   }
   return sha256Hex(`${secret}:${cdmxDay(now)}`);
+}
+
+async function reportVisit(place: VisitPlace, enteredAt: number, exitedAt: number): Promise<void> {
+  const { supabase } = await import('./supabase');
+  await supabase.rpc('record_visit', {
+    p_negocio: place.id,
+    p_started_at: new Date(enteredAt).toISOString(),
+    p_minutes: Math.round((exitedAt - enteredAt) / 60_000),
+    p_device_day: await deviceDay(exitedAt),
+  });
+}
+
+async function markPresence(place: VisitPlace, inside: boolean): Promise<void> {
+  const { supabase } = await import('./supabase');
+  await supabase.rpc('mark_presence', { p_negocio: place.id, p_device_day: await deviceDay(Date.now()), p_inside: inside });
+}
+
+async function askOpinion(place: VisitPlace): Promise<void> {
+  const Notifications = await import('expo-notifications');
+  if (!(await Notifications.getPermissionsAsync()).granted) return;
+  // Gramática de avisos: título = quién; cuerpo = una línea.
+  await Notifications.scheduleNotificationAsync({
+    content: { title: place.name, body: '¿Qué te pareció?', sound: 'default', data: { type: 'visit_review', patioId: place.id } },
+    trigger: { type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL, seconds: PROMPT_DELAY_S, channelId: 'default' },
+  });
+}
+
+async function isReviewed(placeId: string): Promise<boolean> {
+  const { hasRatedPatio } = await import('./ratings');
+  return hasRatedPatio(placeId);
+}
+
+/** Llamado por la tarea de geocercas (lib/visits-task.ts). */
+export function handleVisitTaskEvent(event: GeofenceEvent) {
+  return handleGeofenceEvent(event, {
+    now: () => Date.now(),
+    read: readJson,
+    write: writeJson,
+    isReviewed,
+    report: reportVisit,
+    presence: markPresence,
+    ask: askOpinion,
+    refresh: refreshRegions,
+  });
 }

@@ -467,7 +467,7 @@ export default function ExplorarScreen() {
     framedSearch.current = { key: matchedResultIdsKey, bottom: fitBottom, settled: sameResults };
     const found = filteredMatches
       .map((match) => match.patio)
-      .filter((patio) => patio.latitude > 0 && patio.longitude !== 0);
+      .filter((patio) => !patio.offMap && patio.latitude > 0 && patio.longitude !== 0);
     if (found.length === 0) {
       // Cero resultados: no mover el mapa. Ni Airbnb reposiciona el mapa sin
       // listados que ubicar (airbnb.com/help/article/252 — el mapa se mueve
@@ -544,7 +544,7 @@ export default function ExplorarScreen() {
     setAnimatingPinIds(new Set());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldCluster]);
-  const stableMapPatios = useMemo(() => allPatios.filter((patio) => patio.latitude > 0 && patio.longitude !== 0), [allPatios]);
+  const stableMapPatios = useMemo(() => allPatios.filter((patio) => !patio.offMap && patio.latitude > 0 && patio.longitude !== 0), [allPatios]);
   // Rejilla fija de 6×5 = 30 celdas (mismo límite `row>5`/`column>4` de
   // siempre). Antes `clusters` era un array que solo incluía las celdas con
   // lugares — al hacer zoom/pan, la rejilla se recalculaba con celdas

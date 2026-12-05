@@ -1,5 +1,12 @@
 # HANDOFF
 
+## Cierre 2026-12-04 (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: «Qué tan lleno»
+automático con «Tus visitas», dónde vende cada negocio (domicilio, tianguis), la ficha con
+horario · pagos · año y WhatsApp junto a la dirección, colonia automática y año que dice el
+negocio. Migración 20261204090000 en producción. Siguiente: la lista de afinación de Parco.
+
 ## Cierre 2026-12-03 (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: mapa quieto al buscar,

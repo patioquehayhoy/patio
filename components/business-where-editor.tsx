@@ -99,7 +99,7 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
 
       {/* Solo a domicilio: la ficha no muestra la dirección, pero lo más seguro es no escribir la calle. */}
       {where.modalidad === 'domicilio' && (
-        <Text style={s.help}>{noWidow('Tu ficha muestra tu zona y tu WhatsApp, no tu dirección. Para cuidarte, en «Dirección» deja solo tu colonia.')}</Text>
+        <Text style={s.help}>{noWidow('Tu ficha muestra solo tu colonia y tu WhatsApp, nunca tu calle. La colonia sale de donde marcaste tu negocio en el mapa.')}</Text>
       )}
 
       {where.modalidad !== 'domicilio' && (

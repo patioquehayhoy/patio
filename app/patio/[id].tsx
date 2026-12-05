@@ -7,19 +7,18 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type ScrollView } from 'react-native';
-import MapView, { Circle, Marker } from 'react-native-maps';
+import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
-import { Contour, Group, GroupLabel, Row, IconTile } from '@/components/group';
+import { Contour, Group, GroupLabel, Row } from '@/components/group';
 import { NoticeCard } from '@/components/notice-card';
 import { PostActions } from '@/components/post-actions';
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
-import { Chip } from '@/components/choice';
 import { hasUnseenActivity } from '@/lib/activity-feed';
 import { DEMO_ME } from '@/lib/demo-community';
 import { recordPatioView } from '@/lib/patio-views';
@@ -39,7 +38,7 @@ import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/
 import { CommentSignInRequiredError, commentTimeLabel, deleteReviewComment, getReviewComments, isRealReviewId, postReviewComment, setCommentLike } from '@/lib/review-comments';
 import { reportContent, writeErrorMessage, type ReportReason } from '@/lib/content-safety';
 import { businessStatsLabel, getBusinessStats, getDishLikeCounts, type BusinessStats } from '@/lib/business-stats';
-import { diasLabel, isToday } from '@/lib/puntos';
+import { isToday, regionFor } from '@/lib/puntos';
 import { atHour } from '@/lib/publish-timing';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
 import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
@@ -48,10 +47,10 @@ import { supabase } from '@/lib/supabase';
 import { getPatioHighlights, getProStatus, setFeaturedDish, type PatioHighlights } from '@/lib/business-pro';
 import { setNoticeLike } from '@/lib/notice-likes';
 import { shareNotice } from '@/lib/share-notice';
-import { axisHour, CROWD_OPTIONS, crowdLabel, getCrowdNow, getPlaceBusyness, liveLabel, NEARBY_RADIUS_M, peakLabel, reportCrowd, type Busyness, type CrowdLevel, type CrowdNow } from '@/lib/busyness';
-import { estaAbiertoAhora, formatHHMM12 } from '@/lib/horario';
+import { axisHour, getPlaceBusyness, liveLabel, peakLabel, type Busyness } from '@/lib/busyness';
+import { formatHHMM12 } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
-import { Fonts, IconSize, Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
+import { Fonts, IconSize, Layout, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { noWidow } from '@/lib/typography';
 import { menuPricesAccessibilityLabel } from '@/lib/menu-prices';
@@ -73,6 +72,8 @@ import { track } from '@/lib/analytics';
 import { demoReviewLikes, demoReviewThread } from '@/lib/demo-review-social';
 import { shareReview } from '@/lib/share-review';
 import { SimilarPlaces } from '@/components/similar-places';
+
+const WHATSAPP_SLOP = { top: 12, bottom: 12 };
 
 type ReviewThreadReply = {
   id: string;
@@ -142,7 +143,9 @@ function makeStyles(t: Theme) {
     hero: { height: HERO_HEIGHT, backgroundColor: 'transparent', overflow: 'hidden' },
     heroImgMuted: { opacity: 0.55 },
     heroGradient: { ...StyleSheet.absoluteFillObject },
-    whatsappGroup: { marginTop: 12 },
+    whatsappLink: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+    whatsappCircle: { width: 20, height: 20, borderRadius: 10, backgroundColor: t.fill, alignItems: 'center', justifyContent: 'center' },
+    whatsappText: { ...Type.body, color: t.textSecondary },
     ownEmptyNav: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8 },
     ownNewsDot: { position: 'absolute', top: 8, right: 8, width: 8, height: 8, borderRadius: 4 },
     heroNav: { position: 'absolute', left: Layout.screen, right: Layout.screen, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
@@ -165,8 +168,8 @@ function makeStyles(t: Theme) {
     heroFacts: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
     heroFactsUnderName: { marginTop: 4 },
     addressRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 },
-    placeToday: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.accent },
-    address: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
+    addressText: { flex: 1, minWidth: 0 },
+    address: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     // Sin descripción, el nombre ya trae su propio aire abajo (los rasgos
     // descendentes de Monument): 4 se ve igual de separado que 16 tras texto.
     heroMetaUnderName: { marginTop: 4 },
@@ -300,11 +303,11 @@ function makeStyles(t: Theme) {
     busyBar: { flex: 1, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderBottomLeftRadius: 1, borderBottomRightRadius: 1, backgroundColor: t.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(17,18,20,0.09)' },
     busyBarNow: { backgroundColor: t.accent },
     busyAxis: { flexDirection: 'row', gap: 4, marginTop: 6 },
-    busyAsk: { marginTop: 16 },
-    busyChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8, marginBottom: 4 },
     busyAxisText: { flex: 1, fontSize: 11, lineHeight: 14, fontWeight: '400', color: t.textMute },
     mapPanel: { height: 92, borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: t.isDark ? '#191A1B' : '#D8D6D0', overflow: 'hidden' },
     mapView: { ...StyleSheet.absoluteFillObject },
+    ring: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
+    ringCenter: { width: 8, height: 8, borderRadius: 4 },
     mapMarker: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#111214', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.82)', alignItems: 'center', justifyContent: 'center', shadowColor: '#FFFFFF', shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.24, shadowRadius: 6, elevation: 4 },
   });
 }
@@ -723,11 +726,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   const earnedBadges = useMemo(() => {
     if (!patio) return [];
     const itemCount = patio.menu.reduce((total, section) => total + section.items.length, 0);
-    const openedYear = patio.businessOpenedAt ? new Date(patio.businessOpenedAt).getFullYear() : null;
     return [
       ...(itemCount >= 8 ? [{ id: 'menu', icon: 'checkmark-circle' as const, title: 'Menú completo', detail: 'Publica información suficiente para decidir antes de llegar.' }] : []),
       ...(patio.isNeighborhoodFavorite ? [{ id: 'community', icon: 'heart' as const, title: 'Reconocido por su comunidad', detail: 'Mantiene una reputación positiva entre quienes lo visitan.' }] : []),
-      ...(openedYear && new Date().getFullYear() - openedYear >= 10 ? [{ id: 'history', icon: 'ribbon' as const, title: 'Trayectoria', detail: 'El negocio lleva al menos diez años abierto.' }] : []),
+      // Sin «Trayectoria» (Parco, 4 dic 2026): el año lo dice el negocio y no se
+      // corrobora; un distintivo de Patio solo sale de lo que Patio puede contar.
     ];
   }, [patio]);
   const activeBadge = earnedBadges.find((badge) => badge.id === activeBadgeId) ?? null;
@@ -914,33 +917,17 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     scrollRef.current?.scrollTo({ y: Math.max(0, cardY + menuY + y - barHeight - 8), animated: true });
   };
 
-  // «Qué tan lleno»: solo aparece con visitas reales suficientes.
+  // «Qué tan lleno»: 100 % automático, de visitas reales (geocercas de quienes dan la
+  // ubicación «Siempre», lib/visits). Sin visitas suficientes no aparece, como en Google
+  // (Parco, 4 dic 2026; Jev y CDF en docs/QUE_TAN_LLENO_2026-12-01.md). Sin preguntas.
   const [busyness, setBusyness] = useState<Busyness | null>(null);
   useEffect(() => {
     if (!patio?.id) return;
     let active = true;
     setBusyness(null);
     getPlaceBusyness(patio.id, patio.weeklyHours).then((value) => { if (active) setBusyness(value); }).catch(() => {});
-    getCrowdNow(patio.id).then((value) => { if (active) setCrowd(value); }).catch(() => {});
     return () => { active = false; };
   }, [patio?.id, patio?.weeklyHours]);
-  // «Ahora» (2 dic 2026): lo que dice el negocio o quienes están cerca (lib/busyness).
-  const [crowd, setCrowd] = useState<CrowdNow | null>(null);
-  const [answered, setAnswered] = useState<CrowdLevel | null>(null);
-  // A menos de 100 m y abierto: te pregunta «¿Hay lugar ahorita?». Abrir la app cerca ya no
-  // cuenta como visita (2 dic: Jev 0 % de confianza; no sabe si entraste ni cuánto estuviste).
-  const nearKm = patio && here ? patioDistance(here, patio) : null;
-  const nearAndOpen = !own && nearKm !== null && nearKm * 1000 <= NEARBY_RADIUS_M && !!patio?.weeklyHours && estaAbiertoAhora(patio.weeklyHours) === true;
-  const answerCrowd = (level: CrowdLevel) => {
-    if (!patio) return;
-    Haptics.selectionAsync().catch(() => {});
-    const previous = answered;
-    setAnswered(level);
-    // Sin evento de uso: la respuesta es anónima (identificador del día, sin cuenta) y un
-    // evento con la cuenta diría quién estuvo en qué lugar y a qué hora.
-    // Si no llegó, la respuesta vuelve a como estaba: nunca se ve contestado lo que no se guardó.
-    reportCrowd(patio.id, level).then((ok) => { if (!ok) setAnswered(previous); }).catch(() => setAnswered(previous));
-  };
   // «Me gusta» y recomendado por la identidad del platillo: si te gustó
   // «Pozole» y hoy es «Pozole rojo» (mismo platillo para el negocio), sale con
   // tu corazón y suma sus «me gusta».
@@ -1263,7 +1250,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     );
   }
 
-  const km = patioDistance(here, patio);
+  // Solo a domicilio: sin distancia (diría dónde vive quien cocina).
+  const km = patio.modalidad === 'domicilio' ? null : patioDistance(here, patio);
   const distance = km === null ? null : formatDistance(km);
   const heroPrice = patioCardPrice(patio);
   // En el encabezado, solo lo que decide la visita: distancia y precio. La
@@ -1293,13 +1281,16 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   const puntos = patio.puntos ?? [];
   const weekday = new Date().getDay();
   const todayPunto = modalidad === 'itinerante' ? puntos.find((punto) => isToday(punto, weekday)) : undefined;
+  const puntosRegion = modalidad === 'itinerante' ? regionFor(puntos) : null;
+  const hasWhatsapp = !!patio.phone && !!patio.whatsapp;
   const placeAddress = modalidad === 'domicilio'
     ? ['Solo a domicilio', patio.area?.trim()].filter(Boolean).join(' · ')
     : todayPunto
       ? [`Hoy: ${todayPunto.nombre}`, todayPunto.direccion?.trim()].filter(Boolean).join(' · ')
       : modalidad === 'itinerante' && puntos.length
         ? 'Hoy no sale'
-        : [patio.address?.trim(), patio.area?.trim()].filter(Boolean).join(' · ');
+        // La colonia solo si la dirección no la trae ya («…, Nápoles · Nápoles»).
+        : [patio.address?.trim(), patio.area?.trim() && !patio.address?.toLowerCase().includes(patio.area.trim().toLowerCase()) ? patio.area.trim() : null].filter(Boolean).join(' · ');
   // Qué tan al día están los precios de la carta (2026-11-21): el mes en que
   // el negocio la cambió o confirmó «Siguen igual».
   const preciosLabel = patio.cartaPreciosAl ? (() => {
@@ -1734,14 +1725,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                   pointerEvents={activeBadge ? 'none' : 'auto'}
                   importantForAccessibility={activeBadge ? 'no-hide-descendants' : 'auto'}
                   accessibilityElementsHidden={!!activeBadge}>
-                {/* Tres lugares fijos (izquierda, centro, derecha): si falta un
-                    dato, su hueco se queda y los demás no se recorren. */}
-                {businessOpeningLabel ? (
-                  <View style={s.factColumn} accessible accessibilityLabel={businessOpeningLabel}>
-                    <Ionicons name="calendar-outline" size={14} color={theme.textMute} />
-                    <Text style={s.historyMetaText}>{noWidow(businessOpeningLabel)}</Text>
-                  </View>
-                ) : <View style={s.factColumn} />}
+                {/* Tres lugares fijos: el horario a la izquierda, los pagos al centro y
+                    el año en que abrió a la derecha (Parco, 4 dic 2026). Si falta un dato,
+                    su hueco se queda; con el horario anclado, el renglón solo se acorta. */}
+                <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={patio.weeklyHours?.length ? 'Ver horario semanal' : 'Horario no disponible'} accessibilityState={{ expanded: showSchedule, disabled: !patio.weeklyHours?.length }} disabled={!patio.weeklyHours?.length} style={s.factColumn} onPress={() => setShowSchedule((value) => !value)}>
+                  <Ionicons name="time-outline" size={14} color={theme.textMute} />
+                  <Text style={s.historyMetaText}>{rangoHoy}</Text>
+                  {!!patio.weeklyHours?.length && <Ionicons name={showSchedule ? 'chevron-up' : 'chevron-down'} size={12} color={theme.textMute} />}
+                </TouchableOpacity>
                 {!patio.payments.length ? <View style={[s.factColumn, s.factColumnCenter]} /> : (
                   <View style={[s.factColumn, s.factColumnCenter]} accessible accessibilityLabel={`Acepta ${patio.payments.join(', ')}`}>
                   <View style={s.payments}>
@@ -1753,11 +1744,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                   </View>
                   </View>
                 )}
-                <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={patio.weeklyHours?.length ? 'Ver horario semanal' : 'Horario no disponible'} accessibilityState={{ expanded: showSchedule, disabled: !patio.weeklyHours?.length }} disabled={!patio.weeklyHours?.length} style={[s.factColumn, s.factColumnRight]} onPress={() => setShowSchedule((value) => !value)}>
-                  <Ionicons name="time-outline" size={14} color={theme.textMute} />
-                  <Text style={[s.historyMetaText, s.factRight]}>{rangoHoy}</Text>
-                  {!!patio.weeklyHours?.length && <Ionicons name={showSchedule ? 'chevron-up' : 'chevron-down'} size={12} color={theme.textMute} />}
-                  </TouchableOpacity>
+                {businessOpeningLabel ? (
+                  <View style={[s.factColumn, s.factColumnRight]} accessible accessibilityLabel={businessOpeningLabel}>
+                    <Ionicons name="calendar-outline" size={14} color={theme.textMute} />
+                    <Text style={[s.historyMetaText, s.factRight]}>{noWidow(businessOpeningLabel)}</Text>
+                  </View>
+                ) : <View style={[s.factColumn, s.factColumnRight]} />}
                 </View>
               </View>
               {showSchedule && !!patio.weeklyHours?.length && (
@@ -1771,62 +1763,54 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                 </Group>
               )}
             </View>
-            {(!!busyness || !!crowd || nearAndOpen) && (() => {
-              // «Ahora» primero: lo del negocio o de quienes están cerca; si no, lo que
-              // dicen las visitas. Debajo, cuándo suele llenarse y las barras de hoy.
-              const now = crowd ? crowdLabel(crowd) : null;
-              const live = now ? now.lead : busyness ? liveLabel(busyness) : null;
-              const peak = busyness ? peakLabel(busyness) : null;
+            {!!busyness && (() => {
+              // «Ahora» (quienes están dentro, por geocercas) y, debajo, cuándo suele
+              // llenarse y las barras de hoy.
+              const live = liveLabel(busyness);
+              const peak = peakLabel(busyness);
               return (
                 <View style={s.busySection}>
                   {/* Sin título (8 nov): la primera línea ya dice de qué se
                       trata y los detalles no llevan encabezados; un título
                       del tamaño de las secciones del menú competía con él. */}
-                  <Group padded accessible={!nearAndOpen} accessibilityLabel={[live, now?.note, peak].filter(Boolean).join('. ') || 'Qué tan lleno suele estar'}>
+                  <Group padded accessible accessibilityLabel={[live, peak].filter(Boolean).join('. ') || 'Qué tan lleno suele estar'}>
                     {!!live && (
                       <View style={s.busyLive}>
                         <View style={s.busyDot} />
                         <Text style={s.busyLead} allowFontScaling={true}>{noWidow(live)}</Text>
                       </View>
                     )}
-                    {!!now && <Text style={s.busyNote} allowFontScaling={true}>{noWidow(now.note)}</Text>}
                     {!!peak && <Text style={live ? s.busyNote : s.busyLead} allowFontScaling={true}>{noWidow(peak)}</Text>}
-                    {!live && !peak && !nearAndOpen && <Text style={s.busyLead} allowFontScaling={true}>{noWidow('Qué tan lleno suele estar')}</Text>}
-                    {!!busyness && <>
-                      <View style={s.busyBars}>
-                        {busyness.hours.map((item) => (
-                          <View key={item.hour} style={[s.busyBar, { height: `${Math.max(4, item.level)}%` as `${number}%` }, item.hour === busyness.currentHour && s.busyBarNow]} />
-                        ))}
-                      </View>
-                      <View style={s.busyAxis}>
-                        {busyness.hours.map((item, index) => (
-                          <Text key={item.hour} style={s.busyAxisText} allowFontScaling={false}>{index % 2 === 0 ? axisHour(item.hour) : ''}</Text>
-                        ))}
-                      </View>
-                    </>}
-                    {/* Estás aquí: una pregunta de un toque (como Google con el transporte).
-                        Tu respuesta se queda marcada; puedes cambiarla. */}
-                    {nearAndOpen && (
-                      <View style={live || peak || busyness ? s.busyAsk : undefined}>
-                        <Text style={s.busyLead} allowFontScaling={true} accessibilityRole="header">{noWidow('¿Hay lugar ahorita?')}</Text>
-                        <View style={s.busyChips} accessibilityRole="radiogroup">
-                          {CROWD_OPTIONS.map((option) => (
-                            <Chip key={option.level} label={option.label} selected={answered === option.level} onPress={() => answerCrowd(option.level)} />
-                          ))}
-                        </View>
-                        {answered !== null && <Text style={s.busyNote} allowFontScaling={true}>{noWidow('Gracias. Tu respuesta ayuda a quien viene en camino.')}</Text>}
-                      </View>
-                    )}
+                    {!live && !peak && <Text style={s.busyLead} allowFontScaling={true}>{noWidow('Qué tan lleno suele estar')}</Text>}
+                    <View style={s.busyBars}>
+                      {busyness.hours.map((item) => (
+                        <View key={item.hour} style={[s.busyBar, { height: `${Math.max(4, item.level)}%` as `${number}%` }, item.hour === busyness.currentHour && s.busyBarNow]} />
+                      ))}
+                    </View>
+                    <View style={s.busyAxis}>
+                      {busyness.hours.map((item, index) => (
+                        <Text key={item.hour} style={s.busyAxisText} allowFontScaling={false}>{index % 2 === 0 ? axisHour(item.hour) : ''}</Text>
+                      ))}
+                    </View>
                   </Group>
                 </View>
               );
             })()}
-            {/* Solo a domicilio: su zona, sin pin ni indicaciones (no hay a dónde llegar). */}
-            {patio.latitude > 0 && modalidad === 'domicilio' && (
-              <View style={s.mapPanel} accessible accessibilityLabel={`Zona de ${patio.name}`}>
+            {/* Solo a domicilio: sin mapa; abajo, su colonia (Parco, 4 dic 2026). */}
+            {/* Tianguis o sobre ruedas: todos sus lugares en el mapita, alejado para que
+                quepan, cada uno como una circunferencia; la de hoy en acento y con su centro
+                (Parco, 4 dic 2026). Tocarlo abre las indicaciones a donde está hoy. */}
+            {modalidad === 'itinerante' && !!puntosRegion && (
+              <TouchableOpacity
+                accessibilityLabel={todayPunto ? `Abrir indicaciones para ${todayPunto.nombre}` : `Dónde vende ${patio.name}`}
+                accessibilityRole={todayPunto ? 'button' : undefined}
+                disabled={!todayPunto}
+                style={s.mapPanel}
+                onPress={() => todayPunto && handleComoLlegar(todayPunto)}
+                activeOpacity={0.7}>
                 <MapView
                   customMapStyle={theme.isDark ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
-                  initialRegion={{ latitude: patio.latitude, longitude: patio.longitude, latitudeDelta: 0.02, longitudeDelta: 0.02 }}
+                  initialRegion={puntosRegion}
                   mapType="mutedStandard"
                   pitchEnabled={false}
                   pointerEvents="none"
@@ -1839,12 +1823,21 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                   style={s.mapView}
                   userInterfaceStyle={theme.isDark ? 'dark' : 'light'}
                   zoomEnabled={false}>
-                  <Circle center={{ latitude: patio.latitude, longitude: patio.longitude }} radius={600} fillColor={theme.isDark ? 'rgba(255,106,61,0.18)' : 'rgba(242,97,47,0.16)'} strokeColor={theme.accent} strokeWidth={1} />
+                  {puntos.map((punto) => {
+                    const today = isToday(punto, weekday);
+                    return (
+                      <Marker key={punto.id} coordinate={{ latitude: punto.latitude, longitude: punto.longitude }} tracksViewChanges={false} zIndex={today ? 1 : 0}>
+                        <View style={[s.ring, { borderColor: today ? theme.accent : theme.textMute }]}>
+                          {today && <View style={[s.ringCenter, { backgroundColor: theme.accent }]} />}
+                        </View>
+                      </Marker>
+                    );
+                  })}
                 </MapView>
                 <Contour />
-              </View>
+              </TouchableOpacity>
             )}
-            {patio.latitude > 0 && modalidad !== 'domicilio' && (
+            {patio.latitude > 0 && modalidad === 'local' && (
               <TouchableOpacity
                 accessibilityLabel={`Abrir indicaciones para ${patio.name}`}
                 accessibilityRole="button"
@@ -1877,51 +1870,43 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                 <Contour />
               </TouchableOpacity>
             )}
-            {/* Dirección completa bajo el mapa (nunca se corta) y, a su derecha,
-                si el negocio tiene WhatsApp, solo su ícono: abre el chat. Sin
-                número, sin llamar y sin texto de botón (decisión de Parco, 15 nov). */}
-            {(!!placeAddress || !!pedidosHasta) && (
+            {/* Bajo el mapa: la dirección a la izquierda (nunca se corta) y WhatsApp a
+                la derecha, chico y gris como el autor de una lista: un círculo de 20 con
+                el logo (Parco, 4 dic 2026). Sin dirección, WhatsApp se queda a la izquierda. */}
+            {(!!placeAddress || !!pedidosHasta || hasWhatsapp) && (
               <View style={s.addressRow}>
-                <View style={{ flex: 1 }}>
-                  {!!placeAddress && <Text style={s.address} allowFontScaling={true}>{noWidow(placeAddress)}</Text>}
-                  {!!pedidosHasta && <Text style={s.address} allowFontScaling={true}>{noWidow(pedidosHasta)}</Text>}
-                </View>
+                {(!!placeAddress || !!pedidosHasta) && (
+                  <View style={s.addressText}>
+                    {!!placeAddress && <Text style={s.address} allowFontScaling={true}>{noWidow(placeAddress)}</Text>}
+                    {!!pedidosHasta && <Text style={s.address} allowFontScaling={true}>{noWidow(pedidosHasta)}</Text>}
+                  </View>
+                )}
+                {hasWhatsapp && (
+                  <TouchableOpacity activeOpacity={Press.control} style={s.whatsappLink} hitSlop={WHATSAPP_SLOP} onPress={handleWhatsapp}
+                    accessibilityRole="link" accessibilityLabel={`Escribir por WhatsApp a ${patio.name}`}>
+                    <View style={s.whatsappCircle}><Ionicons name="logo-whatsapp" size={12} color={theme.textSecondary} /></View>
+                    <Text style={s.whatsappText} allowFontScaling={true}>WhatsApp</Text>
+                  </TouchableOpacity>
+                )}
               </View>
-            )}
-            {/* WhatsApp en su propio renglón, como los demás (Jev, 60 personas, 2 dic: más
-                ordenado 71 %, el negocio lo prefiere 62 %; el ícono suelto, 13 %). */}
-            {!!patio.phone && patio.whatsapp && (
-              <Group style={s.whatsappGroup}>
-                <Row
-                  lead={<IconTile icon="logo-whatsapp" />}
-                  title="Escribir por WhatsApp"
-                  chevron
-                  onPress={handleWhatsapp}
-                  accessibilityLabel={`Escribir por WhatsApp a ${patio.name}`}
-                />
-              </Group>
             )}
             {/* Sus otros lugares: otras sucursales, o dónde está cada día.
                 Tocar uno abre las indicaciones a ese lugar. */}
-            {modalidad !== 'domicilio' && puntos.length > 0 && (
+            {modalidad === 'local' && puntos.length > 0 && (
               <View>
-                <GroupLabel>{modalidad === 'itinerante' ? 'Dónde está cada día' : 'Otras sucursales'}</GroupLabel>
+                <GroupLabel>Otras sucursales</GroupLabel>
                 <Group>
                 {puntos.map((punto) => {
-                  const today = modalidad === 'itinerante' && isToday(punto, weekday);
-                  const detail = [modalidad === 'itinerante' ? diasLabel(punto.dias) : null, punto.direccion?.trim()].filter(Boolean).join(' · ');
+                  const detail = punto.direccion?.trim() ?? '';
                   return (
                     <Row
                       key={punto.id}
                       title={punto.nombre}
                       strong
                       sub={detail || undefined}
-                      right={<>
-                        {today && <Text style={s.placeToday} allowFontScaling={true}>Hoy</Text>}
-                        <Ionicons name="navigate-outline" size={16} color={theme.textMute} />
-                      </>}
+                      right={<Ionicons name="navigate-outline" size={16} color={theme.textMute} />}
                       onPress={() => handleComoLlegar(punto)}
-                      accessibilityLabel={`${punto.nombre}${today ? ', hoy' : ''}${detail ? `, ${detail}` : ''}. Abrir indicaciones`}
+                      accessibilityLabel={`${punto.nombre}${detail ? `, ${detail}` : ''}. Abrir indicaciones`}
                     />
                   );
                 })}

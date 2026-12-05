@@ -91,8 +91,10 @@
         "expo-location",
         {
           "locationWhenInUsePermission": "Usamos tu ubicación para encontrar comida cercana, ubicar tu negocio en el mapa de Patio y contar, sin tu nombre, las visitas a cada lugar para mostrar qué tan lleno está.",
-          "isIosBackgroundLocationEnabled": false,
-          "isAndroidBackgroundLocationEnabled": false,
+          "locationAlwaysPermission": "Con «Tus visitas», Patio nota cuando estás en un lugar del mapa para preguntarte al salir qué te pareció y contar la visita, sin tu nombre, en «Qué tan lleno».",
+          "locationAlwaysAndWhenInUsePermission": "Con «Tus visitas», Patio nota cuando estás en un lugar del mapa para preguntarte al salir qué te pareció y contar la visita, sin tu nombre, en «Qué tan lleno».",
+          "isIosBackgroundLocationEnabled": true,
+          "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": false
         }
       ],

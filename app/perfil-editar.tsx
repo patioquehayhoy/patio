@@ -49,7 +49,7 @@ function makeStyles(theme: Theme) {
     lockedValue:        { flexShrink: 1, fontSize: 16, lineHeight: 21, fontWeight: '400', color: t.text },
     lockedHint:         { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     locationBtn:        { flexDirection: 'row', alignItems: 'center', gap: 4, paddingTop: 12, paddingBottom: 2, alignSelf: 'flex-start' },
-    locationBtnText:    { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
+    locationBtnText:    { flexShrink: 1, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     // Sections
     block:              {},
     blockHelp:          { ...Type.note, marginBottom: 12, paddingHorizontal: Layout.inset, color: t.textSecondary },
@@ -75,6 +75,9 @@ export default function PerfilScreen() {
     setTelefono,
     whatsapp,
     setWhatsapp,
+    abrioEn,
+    setAbrioEn,
+    colonia,
     handleBack,
     handleMarkLocation,
     handleSaveAll,
@@ -181,6 +184,18 @@ export default function PerfilScreen() {
               editable={ready}
               returnKeyType="next"
             />
+            {/* Lo dice el negocio, como la fecha de apertura de Google; la ficha lo
+                muestra como «Abrió en 1998». Opcional. */}
+            <Field
+              label="Año en que abriste"
+              value={abrioEn}
+              onChangeText={(v) => setAbrioEn(v.replace(/\D/g, '').slice(0, 4))}
+              placeholder="Opcional, por ejemplo 1998"
+              keyboardType="number-pad"
+              maxLength={4}
+              editable={ready}
+              returnKeyType="next"
+            />
             <Field
               label="Dirección"
               value={ubicacion}
@@ -197,7 +212,7 @@ export default function PerfilScreen() {
               disabled={isSavingLocation}
               activeOpacity={0.7}
               accessibilityRole="button"
-              accessibilityLabel={locationSaved ? 'En el mapa' : 'Marcar en el mapa'}
+              accessibilityLabel={locationSaved ? (colonia ? `En el mapa, en ${colonia}. Toca para marcar otra vez` : 'En el mapa. Toca para marcar otra vez') : 'Marcar en el mapa'}
               accessibilityState={{ disabled: isSavingLocation, busy: isSavingLocation }}>
               <Ionicons
                 name={locationSaved ? 'checkmark-circle' : 'navigate-outline'}
@@ -205,7 +220,7 @@ export default function PerfilScreen() {
                 color={locationSaved ? theme.accent : theme.textSecondary}
               />
               <Text style={[s.locationBtnText, locationSaved && { color: theme.accent }]}>
-                {isSavingLocation ? 'Ubicando…' : locationSaved ? 'En el mapa' : 'Marcar en el mapa'}
+                {isSavingLocation ? 'Ubicando…' : locationSaved ? (colonia ? `En el mapa · ${colonia}` : 'En el mapa') : 'Marcar en el mapa'}
               </Text>
             </TouchableOpacity>
           </Group>

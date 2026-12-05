@@ -57,7 +57,15 @@ type SavedProfileValues = {
   tipoNegocio: string;
   telefono: string;
   whatsapp: boolean;
+  abrioEn: string;
 };
+
+/** Un año de cuatro cifras, de 1900 a este año: nadie abre en el futuro. */
+export function isOpeningYear(value: string): boolean {
+  if (!/^\d{4}$/.test(value)) return false;
+  const year = Number(value);
+  return year >= 1900 && year <= new Date().getFullYear();
+}
 
 const FONDITA_SELECT = 'id, nombre, nombre_updated_at, descripcion, direccion, direccion_visible, horario, horario_semanal, pagos_efectivo, pagos_transferencia, pagos_tarjeta, tipo_negocio, latitude, longitude';
 
@@ -77,6 +85,7 @@ function savedFromLocal(semanal: HorarioSemanal): SavedProfileValues {
     tipoNegocio: getTipoNegocio() ?? 'otro',
     telefono: '',
     whatsapp: false,
+    abrioEn: '',
   };
 }
 
@@ -99,6 +108,10 @@ export function useFonderoProfileController() {
   // Número del negocio: opcional; vacío o diez dígitos.
   const [telefono, setTelefono] = useState('');
   const [whatsapp, setWhatsapp] = useState(false);
+  // Año en que abrió: opcional, lo dice el negocio («1998»). La colonia la pone
+  // Patio al marcar el mapa.
+  const [abrioEn, setAbrioEn] = useState('');
+  const [colonia, setColonia] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
@@ -130,6 +143,7 @@ export function useFonderoProfileController() {
     !pagosEfectivo && !pagosTrans && !pagosTarjeta ? 'cómo cobras' : null,
     semanal.every((dia) => dia.cerrado) ? 'los días que abres' : null,
     telefono && !isCompletePhone(telefono) ? 'el número completo' : null,
+    abrioEn && !isOpeningYear(abrioEn) ? 'el año en que abriste' : null,
   ].filter((item): item is string => !!item);
   const missingLabel = missing.length
     ? `${missing.length > 1 || missing[0].startsWith('los ') ? 'Faltan' : 'Falta'} ${missing.length > 1 ? `${missing.slice(0, -1).join(', ')} y ${missing[missing.length - 1]}` : missing[0]}`
@@ -144,7 +158,8 @@ export function useFonderoProfileController() {
     pagosTarjeta !== savedValues.pagosTarjeta ||
     tipoNegocio !== savedValues.tipoNegocio ||
     telefono !== savedValues.telefono ||
-    whatsapp !== savedValues.whatsapp;
+    whatsapp !== savedValues.whatsapp ||
+    abrioEn !== savedValues.abrioEn;
   useEffect(() => { if (isDirty) setSavedFlash(false); }, [isDirty]);
   useEffect(() => { setNameError(null); }, [nombre]);
 
@@ -252,6 +267,11 @@ export function useFonderoProfileController() {
         const nextTelefono = contactRow?.contacto_telefono ?? '';
         const nextWhatsapp = !!contactRow?.contacto_whatsapp;
         if (active) { setTelefono(nextTelefono); setWhatsapp(nextWhatsapp); }
+        // Colonia y año (20261204090000): si aún no existen, se quedan vacíos.
+        const origin = await supabase.from('negocios').select('colonia, abrio_en').eq('id', fondita.id).maybeSingle();
+        const originRow = origin.error ? null : origin.data as { colonia?: string | null; abrio_en?: number | null } | null;
+        const nextAbrioEn = originRow?.abrio_en ? String(originRow.abrio_en) : '';
+        if (active) { setAbrioEn(nextAbrioEn); setColonia(originRow?.colonia?.trim() || null); }
 
         const nextNombre = fondita.nombre ?? getFonditaName();
         const nextDescripcion = fondita.descripcion ?? getFonditaDescription();
@@ -295,6 +315,7 @@ export function useFonderoProfileController() {
           tipoNegocio: nextTipoNegocio,
           telefono: nextTelefono,
           whatsapp: nextWhatsapp,
+          abrioEn: nextAbrioEn,
         });
 
         const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
@@ -379,6 +400,10 @@ export function useFonderoProfileController() {
         newSaved.whatsapp = !!telefono && whatsapp;
         if (!telefono) setWhatsapp(false);
       }
+      if (abrioEn !== savedValues.abrioEn) {
+        payload.abrio_en = abrioEn ? Number(abrioEn) : null;
+        newSaved.abrioEn = abrioEn;
+      }
 
       if (Object.keys(payload).length > 0) {
         if (!fonditaId && !__DEV__) throw new Error('No hay un negocio activo.');
@@ -440,6 +465,7 @@ export function useFonderoProfileController() {
     tipoNegocio,
     ubicacion,
     whatsapp,
+    abrioEn,
   ]);
 
   const handleSignOut = useCallback(async () => {
@@ -466,8 +492,13 @@ export function useFonderoProfileController() {
       }
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
       const { latitude, longitude } = pos.coords;
-      const { error } = await supabase.from('negocios').update({ latitude, longitude }).eq('id', fonditaId);
+      // La colonia del punto, sin la calle: la ficha de quien vende a domicilio
+      // dice solo esto. Si el teléfono no la sabe, se guarda el punto igual.
+      const place = await Location.reverseGeocodeAsync({ latitude, longitude }).then((list) => list[0]).catch(() => null);
+      const nextColonia = place?.district?.trim() || null;
+      const { error } = await supabase.from('negocios').update({ latitude, longitude, ...(nextColonia ? { colonia: nextColonia } : {}) }).eq('id', fonditaId);
       if (error) throw error;
+      if (nextColonia) setColonia(nextColonia);
       setLocationSaved(true);
     } catch {
       Alert.alert('Error', 'No se pudo guardar la ubicación. Intenta de nuevo.');
@@ -485,6 +516,9 @@ export function useFonderoProfileController() {
     setTelefono,
     whatsapp,
     setWhatsapp,
+    abrioEn,
+    setAbrioEn,
+    colonia,
     negocioId: fonditaIdRef.current,
     apertura,
     aplicarATodos,

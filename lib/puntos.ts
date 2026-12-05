@@ -52,6 +52,31 @@ export function positionsFor(
   return [...main, ...points];
 }
 
+/**
+ * ¿Sale hoy en el mapa? Solo a domicilio, nunca (Parco, 4 dic 2026: solo su
+ * colonia, para no señalar la casa de nadie); tianguis, solo los días que sale.
+ */
+export function onMapToday(place: Coordinates & { modalidad?: Modalidad; puntos?: Punto[] }, weekday: number): boolean {
+  if (place.modalidad === 'domicilio') return false;
+  return positionsFor(place, weekday).length > 0;
+}
+
+/** La vista del mapita que abarca todos los lugares, con aire alrededor (tianguis, 4 dic 2026). */
+export function regionFor(points: Coordinates[]): { latitude: number; longitude: number; latitudeDelta: number; longitudeDelta: number } | null {
+  const valid = points.filter(validCoords);
+  if (!valid.length) return null;
+  const lats = valid.map((point) => point.latitude);
+  const lngs = valid.map((point) => point.longitude);
+  const [minLat, maxLat, minLng, maxLng] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
+  return {
+    latitude: (minLat + maxLat) / 2,
+    longitude: (minLng + maxLng) / 2,
+    // El mapita es ancho y bajo: el alto manda; 1.8 deja los círculos lejos de la orilla.
+    latitudeDelta: Math.max(0.006, (maxLat - minLat) * 1.8, (maxLng - minLng) * 0.5),
+    longitudeDelta: Math.max(0.006, (maxLng - minLng) * 1.8),
+  };
+}
+
 /** Los lugares de hoy que no son el principal (para pins de más en el mapa). */
 export function extraPositionsFor(place: Coordinates & { modalidad?: Modalidad; puntos?: Punto[] }, weekday: number): Coordinates[] {
   return positionsFor(place, weekday).slice(1);

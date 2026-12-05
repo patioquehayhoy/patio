@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-02
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-04
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -14,6 +14,20 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Licencia de fuentes · aviso de privacidad · build · reenvío a Apple · prueba cerrada
   de Play (12 personas, 14 días) con los primeros negocios.
 
+
+## Corte 2026-12-04 (Claude)
+
+- [x] «Qué tan lleno» automático: «Tus visitas» de vuelta (geocercas, «Siempre»), sin
+  preguntas; sin datos no aparece.
+- [x] Solo a domicilio fuera del mapa; tianguis con circunferencias en el mapita.
+- [x] Ficha: horario · pagos · «Abrió en»; WhatsApp junto a la dirección; sin «Trayectoria».
+- [x] Colonia automática y año del negocio (migración 20261204090000 en producción).
+- [x] Póster con la «P» antes del tagline.
+- [ ] **Build:** declarar ubicación en segundo plano en Play (video) y nota para Apple.
+- [ ] Parco: QA con «dev» de todos los casos de dónde vende.
+- [ ] Afinación del 4 dic: precio junto a «Seguir», puntos del mapa coherentes, aviso
+  naranja, números de las reseñas, «Parecidos cerca», ejes de la gráfica, filtros de
+  bebidas, logros del comensal, manifiesto, foto de perfil, soporte, onboarding y permisos.
 
 ## Corte 2026-12-03 (Claude)
 

@@ -72,10 +72,10 @@ if (splash.dark?.image) checkAsset(splash.dark.image);
 check(pluginOptions('expo-image-picker').microphonePermission === false, 'Image picker no debe añadir permiso de micrófono.');
 check(pluginOptions('expo-camera').microphonePermission === false && pluginOptions('expo-camera').recordAudioAndroid === false, 'La cámara de fotos no debe añadir grabación de audio.');
 const location = pluginOptions('expo-location');
-// Sin ubicación «Siempre»: «Tus visitas» se quitó (Parco, 1 dic 2026). Solo
-// «Al usar la app», para el mapa y para ubicar el negocio.
-check(!location.locationAlwaysPermission && !location.locationAlwaysAndWhenInUsePermission, 'Patio ya no pide ubicación «Siempre»: quita los textos de permiso en segundo plano.');
-check(location.isIosBackgroundLocationEnabled !== true && location.isAndroidBackgroundLocationEnabled !== true, 'Patio ya no usa ubicación en segundo plano.');
+// «Tus visitas» volvió (Parco, 4 dic 2026: «Qué tan lleno» 100 % automático): pide
+// «Siempre» con su texto, y usa geocercas en segundo plano.
+check(/Tus visitas/.test(location.locationAlwaysAndWhenInUsePermission ?? ''), 'El permiso «Siempre» debe explicar «Tus visitas».');
+check(location.isIosBackgroundLocationEnabled === true && location.isAndroidBackgroundLocationEnabled === true, '«Tus visitas» necesita ubicación en segundo plano (geocercas).');
 check(location.isAndroidForegroundServiceEnabled === false, 'Sin servicio en primer plano; no declares FOREGROUND_SERVICE_LOCATION.');
 
 if (platform !== 'android') {

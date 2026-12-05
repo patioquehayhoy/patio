@@ -395,6 +395,92 @@ DEV_QA.push({
   }),
 });
 
+// Dónde vende, todos los casos (Parco, 4 dic 2026, para la QA): busca «dev».
+// Los días van contra hoy, así «hoy» siempre cae en el lugar que debe.
+//   Tianguis Dev            tres lugares; hoy en uno (constelación con naranja)
+//   Barbacoa Dev hoy no     tianguis que hoy no sale: sin pin, «Hoy no sale», sin naranja
+//   Sobre Ruedas Dev        un solo lugar todos los días: un punto al centro
+//   Tianguis Dev juntos     cuatro lugares a media cuadra y nombres larguísimos (choque)
+//   Cocina Dev a domicilio  solo su colonia (Unidad Torres de Toreo), pedidos hasta la 1 pm
+//   Cocina Dev sin colonia  a domicilio sin colonia escrita
+//   Fonda Dev sucursales    local con dos sucursales (pines de más y su lista)
+//   Fonda Dev sin dirección local con pin y WhatsApp, sin calle ni colonia (WhatsApp a la izquierda)
+//   Fonda Dev casi nada     local sin dirección, pagos, año, WhatsApp ni horario
+const TODAY = new Date().getDay();
+const day = (offset: number) => (TODAY + offset) % 7;
+const punto = (id: string, nombre: string, latitude: number, longitude: number, dias?: number[], direccion?: string) => ({ id, nombre, latitude, longitude, ...(dias ? { dias } : {}), ...(direccion ? { direccion } : {}) });
+const smallMenu = (title: string, dishes: [string, string][]) => [section(title, dishes.map(([name, price]) => item(name, price)))];
+DEV_QA.push(
+  { busy: 'none', patio: devPatio('demo-dev-tianguis', {
+    name: 'Tianguis Dev', categories: ['Antojitos'], phone: '5511112222', whatsapp: true, price: '$25–$60',
+    latitude: 19.3905, longitude: -99.1600, modalidad: 'itinerante',
+    puntos: [
+      punto('t1', 'Tianguis de Portales', 19.3690, -99.1430, [day(5)], 'Calz. de Tlalpan y Santa Cruz'),
+      punto('t2', 'Tianguis de la Pensil', 19.4470, -99.1840, [day(0), day(2)], 'Lago Iseo y Lago Garda'),
+      punto('t3', 'Tianguis de Tacuba', 19.4590, -99.1880, [day(3)]),
+    ],
+    menu: smallMenu('QUESADILLAS', [['Quesadilla de flor de calabaza', '$35'], ['Huarache de bistec', '$60']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-barbacoa', {
+    name: 'Barbacoa Dev hoy no', categories: ['Tacos'], price: '$30–$320',
+    latitude: 19.3800, longitude: -99.1500, modalidad: 'itinerante', hasTodayMenu: false,
+    puntos: [
+      punto('b1', 'Tianguis del Sábado', 19.3550, -99.1880, [day(1)]),
+      punto('b2', 'Mercado sobre ruedas de Coyoacán', 19.3500, -99.1620, [day(3), day(4)]),
+    ],
+    menu: smallMenu('BARBACOA', [['Taco de barbacoa', '$30'], ['Kilo de barbacoa', '$320']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-ruedas', {
+    name: 'Sobre Ruedas Dev', categories: ['Tacos'], phone: '5533334444', whatsapp: true,
+    latitude: 19.3930, longitude: -99.1580, modalidad: 'itinerante',
+    puntos: [punto('r1', 'Esquina de Eje Central y Xola', 19.3930, -99.1500)],
+    menu: smallMenu('TACOS', [['Taco al pastor', '$18'], ['Gringa', '$55']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-juntos', {
+    name: 'Tianguis Dev juntos', categories: ['Fondita'],
+    latitude: 19.3910, longitude: -99.1570, modalidad: 'itinerante',
+    puntos: [
+      punto('j1', 'Tianguis de los Jardines del Pedregal de San Ángel', 19.3200, -99.2050, [day(0)]),
+      punto('j2', 'Tianguis de la Unidad Habitacional Vicente Guerrero', 19.3204, -99.2046, [day(1), day(2), day(3)]),
+      punto('j3', 'Mercado sobre ruedas de San Jerónimo', 19.3198, -99.2055, [day(4)]),
+      punto('j4', 'Tianguis de Pedregal', 19.3207, -99.2052, [day(5), day(6)]),
+    ],
+    menu: smallMenu('COMIDA CORRIDA', [['Pollo en mole', '$95']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-domicilio', {
+    name: 'Cocina Dev a domicilio', categories: ['Fondita'], phone: '5555556666', whatsapp: true,
+    area: 'Unidad Torres de Toreo', address: '', pedidosHasta: '13:00',
+    latitude: 19.4555, longitude: -99.2190, modalidad: 'domicilio',
+    menu: smallMenu('MENÚ DEL DÍA', [['Sopa de fideo', ''], ['Chiles rellenos', ''], ['Agua de jamaica', '']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-domicilio-2', {
+    name: 'Cocina Dev sin colonia', categories: ['Postres'], area: '', address: '',
+    latitude: 19.3950, longitude: -99.1620, modalidad: 'domicilio',
+    menu: smallMenu('PASTELES', [['Pastel de tres leches', '$380']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-sucursales', {
+    name: 'Fonda Dev sucursales', categories: ['Fondita'], phone: '5577778888', whatsapp: true,
+    latitude: 19.3940, longitude: -99.1540, modalidad: 'local',
+    puntos: [
+      punto('s1', 'Sucursal Del Valle', 19.3840, -99.1700, undefined, 'Av. Coyoacán 1500'),
+      punto('s2', 'Sucursal Roma', 19.4150, -99.1620, undefined, 'Medellín 120'),
+    ],
+    menu: smallMenu('MENÚ DEL DÍA', [['Arroz rojo', ''], ['Bistec en salsa pasilla', '$95']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-sin-direccion', {
+    name: 'Fonda Dev sin dirección', categories: ['Fondita'], phone: '5588889999', whatsapp: true,
+    area: '', address: '', businessOpenedAt: '2011-05-01',
+    latitude: 19.3960, longitude: -99.1560, modalidad: 'local',
+    menu: smallMenu('MENÚ DEL DÍA', [['Caldo de pollo', ''], ['Milanesa con papas', '$90']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-casi-nada', {
+    name: 'Fonda Dev casi nada', categories: ['Fondita'],
+    area: '', address: '', payments: [], weeklyHours: [],
+    latitude: 19.3970, longitude: -99.1600, modalidad: 'local',
+    menu: smallMenu('MENÚ DEL DÍA', [['Enchiladas verdes', '$80']]),
+  }) },
+);
+
 export const DEV_QA_PATIOS: Patio[] = DEV_QA.map((entry) => entry.patio);
 
 /** Aviso especial y platillo recomendado de los lugares «Dev». */

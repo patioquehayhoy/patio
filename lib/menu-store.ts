@@ -31,7 +31,7 @@ export interface Platillo {
   antes?: string[];
   /** Se acabó hoy (2026-11-21): se marca deslizando en el menú publicado; no pasa al día siguiente. */
   agotado?: boolean;
-  /** Vegetariano (2026-11-21): lo dice quien cocina; `false` recuerda que dijo que no. */
+  /** La hojita puesta a mano (`false`: la quitó). Sin ella, cuenta lo que leyó Patio (lib/dish-diet.ts). */
   vegetariano?: boolean;
 }
 
@@ -267,6 +267,18 @@ export function getMenuExtractionSnapshot(): MenuExtractionSnapshot | null {
 }
 export function clearMenuExtractionSnapshot() {
   _menuExtractionSnapshot = null;
+}
+
+// Cuánto tarda publicar (6 dic 2026; paso 4 del algoritmo: acelerar el ciclo): desde la
+// foto, o desde que se abre el editor a mano, hasta que el menú queda publicado. Solo en
+// memoria; viaja como `seconds` en el evento de publicar.
+let _publishStartedAt: number | null = null;
+export function markPublishStart(at = Date.now()) { _publishStartedAt = at; }
+export function hasPublishStart(): boolean { return _publishStartedAt !== null; }
+export function takePublishSeconds(now = Date.now()): number | null {
+  const started = _publishStartedAt;
+  _publishStartedAt = null;
+  return started === null ? null : Math.max(0, Math.round((now - started) / 1000));
 }
 export function getFonditaName(): string { return _fonditaName; }
 export function setFonditaName(name: string) { _fonditaName = name; }

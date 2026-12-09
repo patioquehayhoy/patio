@@ -1,0 +1,6662 @@
+{
+ "estudio": {
+  "nombre": "tono",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy de comer cerca: fondas, taquerías, cocinas económicas, puestos y cafés publican su menú del día con precios. Tiene un mapa, la página de cada lugar con su menú, reseñas y fotos, y puedes seguir lugares y personas y guardar lugares en listas.",
+   "negocio": "Una app mexicana de celular donde fondas, taquerías, cocinas económicas y puestos publican su menú del día con una foto, y la gente de la zona lo ve en un mapa. Quien sigue tu negocio recibe un aviso cuando publicas. Darte de alta es gratis."
+  },
+  "preguntas": [
+   {
+    "id": "ganas",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "calmado": "Bienvenida: «Lo de hoy, en el mapa. Cada punto es un lugar que ya publicó hoy, con sus precios y su horario.» Búsqueda sin resultados: «No hay coincidencias cerca. Mueve el mapa o cambia tu búsqueda.» Notificación: «Cocina Doña Mary. Publicó su menú de hoy.»",
+     "cercano": "Bienvenida: «La comida de hoy, a unas cuadras. Las fondas, taquerías y puestos de tu zona publican su menú del día, con precio y horario.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles cerca. Mueve el mapa o prueba con algo de lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. Hoy hay pozole rojo y enchiladas verdes. Menú del día, $85.»",
+     "barrio": "Bienvenida: «La fondita de la esquina, en tu cel. Checa qué guisaron hoy, cuánto cuesta y a qué hora cierran.» Búsqueda sin resultados: «Uy, por aquí no hay chilaquiles. Dale una vuelta al mapa o échate otro antojo: pozole, tacos de guisado, enchiladas.» Notificación: «Doña Mary. ¡Ya hay menú! Hoy toca pozolito rojo, ¿te lo vas a perder?»",
+     "practico": "Bienvenida: «Menús del día cerca de ti. Consulta precios, horarios y ubicación de los lugares que publicaron hoy.» Búsqueda sin resultados: «0 resultados para «chilaquiles». Amplía el área de búsqueda o modifica los términos.» Notificación: «Cocina Doña Mary. Nuevo menú del día disponible. Toca para ver detalles.»"
+    },
+    "texto": "Son cuatro formas de escribir los mismos textos de la app. ¿Con cuál de las `opciones` te dan más ganas de usarla?"
+   },
+   {
+    "id": "claro",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "calmado": "Bienvenida: «Lo de hoy, en el mapa. Cada punto es un lugar que ya publicó hoy, con sus precios y su horario.» Búsqueda sin resultados: «No hay coincidencias cerca. Mueve el mapa o cambia tu búsqueda.» Notificación: «Cocina Doña Mary. Publicó su menú de hoy.»",
+     "cercano": "Bienvenida: «La comida de hoy, a unas cuadras. Las fondas, taquerías y puestos de tu zona publican su menú del día, con precio y horario.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles cerca. Mueve el mapa o prueba con algo de lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. Hoy hay pozole rojo y enchiladas verdes. Menú del día, $85.»",
+     "barrio": "Bienvenida: «La fondita de la esquina, en tu cel. Checa qué guisaron hoy, cuánto cuesta y a qué hora cierran.» Búsqueda sin resultados: «Uy, por aquí no hay chilaquiles. Dale una vuelta al mapa o échate otro antojo: pozole, tacos de guisado, enchiladas.» Notificación: «Doña Mary. ¡Ya hay menú! Hoy toca pozolito rojo, ¿te lo vas a perder?»",
+     "practico": "Bienvenida: «Menús del día cerca de ti. Consulta precios, horarios y ubicación de los lugares que publicaron hoy.» Búsqueda sin resultados: «0 resultados para «chilaquiles». Amplía el área de búsqueda o modifica los términos.» Notificación: «Cocina Doña Mary. Nuevo menú del día disponible. Toca para ver detalles.»"
+    },
+    "texto": "¿Con cuál de las `opciones` entiendes más rápido qué puedes hacer en la app?"
+   },
+   {
+    "id": "confianza",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "calmado": "Bienvenida: «Lo de hoy, en el mapa. Cada punto es un lugar que ya publicó hoy, con sus precios y su horario.» Búsqueda sin resultados: «No hay coincidencias cerca. Mueve el mapa o cambia tu búsqueda.» Notificación: «Cocina Doña Mary. Publicó su menú de hoy.»",
+     "cercano": "Bienvenida: «La comida de hoy, a unas cuadras. Las fondas, taquerías y puestos de tu zona publican su menú del día, con precio y horario.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles cerca. Mueve el mapa o prueba con algo de lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. Hoy hay pozole rojo y enchiladas verdes. Menú del día, $85.»",
+     "barrio": "Bienvenida: «La fondita de la esquina, en tu cel. Checa qué guisaron hoy, cuánto cuesta y a qué hora cierran.» Búsqueda sin resultados: «Uy, por aquí no hay chilaquiles. Dale una vuelta al mapa o échate otro antojo: pozole, tacos de guisado, enchiladas.» Notificación: «Doña Mary. ¡Ya hay menú! Hoy toca pozolito rojo, ¿te lo vas a perder?»",
+     "practico": "Bienvenida: «Menús del día cerca de ti. Consulta precios, horarios y ubicación de los lugares que publicaron hoy.» Búsqueda sin resultados: «0 resultados para «chilaquiles». Amplía el área de búsqueda o modifica los términos.» Notificación: «Cocina Doña Mary. Nuevo menú del día disponible. Toca para ver detalles.»"
+    },
+    "texto": "¿Con cuál de las `opciones` confiarías más en publicar ahí el menú de tu negocio?"
+   },
+   {
+    "id": "forzado",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "calmado": "Bienvenida: «Lo de hoy, en el mapa. Cada punto es un lugar que ya publicó hoy, con sus precios y su horario.» Búsqueda sin resultados: «No hay coincidencias cerca. Mueve el mapa o cambia tu búsqueda.» Notificación: «Cocina Doña Mary. Publicó su menú de hoy.»",
+     "cercano": "Bienvenida: «La comida de hoy, a unas cuadras. Las fondas, taquerías y puestos de tu zona publican su menú del día, con precio y horario.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles cerca. Mueve el mapa o prueba con algo de lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. Hoy hay pozole rojo y enchiladas verdes. Menú del día, $85.»",
+     "barrio": "Bienvenida: «La fondita de la esquina, en tu cel. Checa qué guisaron hoy, cuánto cuesta y a qué hora cierran.» Búsqueda sin resultados: «Uy, por aquí no hay chilaquiles. Dale una vuelta al mapa o échate otro antojo: pozole, tacos de guisado, enchiladas.» Notificación: «Doña Mary. ¡Ya hay menú! Hoy toca pozolito rojo, ¿te lo vas a perder?»",
+     "practico": "Bienvenida: «Menús del día cerca de ti. Consulta precios, horarios y ubicación de los lugares que publicaron hoy.» Búsqueda sin resultados: «0 resultados para «chilaquiles». Amplía el área de búsqueda o modifica los términos.» Notificación: «Cocina Doña Mary. Nuevo menú del día disponible. Toca para ver detalles.»"
+    },
+    "texto": "¿Cuál de las `opciones` se siente más forzada o fuera de lugar para una app?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.02,
+      "cercano": 0.51,
+      "barrio": 0.34,
+      "practico": 0.13
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.1,
+      "cercano": 0.29000000000000004,
+      "barrio": 0.05,
+      "practico": 0.56
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.16499999999999998,
+      "cercano": 0.035,
+      "barrio": 0.5900000000000001,
+      "practico": 0.21
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.045000000000000005,
+      "cercano": 0.48,
+      "barrio": 0.065,
+      "practico": 0.41000000000000003
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.12,
+      "cercano": 0.145,
+      "barrio": 0.01,
+      "practico": 0.725
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ],
+      [
+       "practico",
+       "barrio",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.04,
+      "cercano": 0.030000000000000002,
+      "barrio": 0.89,
+      "practico": 0.04
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.475,
+      "barrio": 0.325,
+      "practico": 0.16499999999999998
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ],
+      [
+       "practico",
+       "barrio",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.07,
+      "cercano": 0.08,
+      "barrio": 0.01,
+      "practico": 0.84
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.125,
+      "cercano": 0.03,
+      "barrio": 0.655,
+      "practico": 0.19
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.02,
+      "cercano": 0.53,
+      "barrio": 0.17,
+      "practico": 0.27999999999999997
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.055,
+      "cercano": 0.345,
+      "barrio": 0.05,
+      "practico": 0.55
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.1,
+      "cercano": 0.034999999999999996,
+      "barrio": 0.73,
+      "practico": 0.135
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.0,
+      "cercano": 0.18,
+      "barrio": 0.81,
+      "practico": 0.01
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.045,
+      "cercano": 0.39,
+      "barrio": 0.33499999999999996,
+      "practico": 0.23
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.27,
+      "cercano": 0.015,
+      "barrio": 0.14500000000000002,
+      "practico": 0.5700000000000001
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.0,
+      "cercano": 0.23500000000000001,
+      "barrio": 0.755,
+      "practico": 0.01
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.02,
+      "cercano": 0.375,
+      "barrio": 0.51,
+      "practico": 0.095
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.22499999999999998,
+      "cercano": 0.02,
+      "barrio": 0.125,
+      "practico": 0.63
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.265,
+      "barrio": 0.6950000000000001,
+      "practico": 0.03
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.045,
+      "cercano": 0.28,
+      "barrio": 0.175,
+      "practico": 0.5
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.28,
+      "cercano": 0.015,
+      "barrio": 0.28,
+      "practico": 0.425
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.025,
+      "cercano": 0.565,
+      "barrio": 0.22000000000000003,
+      "practico": 0.19
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.41000000000000003,
+      "barrio": 0.015,
+      "practico": 0.525
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.075,
+      "cercano": 0.055,
+      "barrio": 0.73,
+      "practico": 0.14
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.08,
+      "cercano": 0.32,
+      "barrio": 0.43,
+      "practico": 0.16999999999999998
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.07500000000000001,
+      "cercano": 0.28,
+      "barrio": 0.32,
+      "practico": 0.325
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.14500000000000002,
+      "cercano": 0.045,
+      "barrio": 0.35,
+      "practico": 0.46
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.23,
+      "barrio": 0.625,
+      "practico": 0.095
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.055,
+      "cercano": 0.14,
+      "barrio": 0.7150000000000001,
+      "practico": 0.09
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.175,
+      "cercano": 0.05,
+      "barrio": 0.35,
+      "practico": 0.42500000000000004
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.02,
+      "cercano": 0.14500000000000002,
+      "barrio": 0.785,
+      "practico": 0.05
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.065,
+      "cercano": 0.21,
+      "barrio": 0.615,
+      "practico": 0.11
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ],
+      [
+       "practico",
+       "barrio",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.26,
+      "cercano": 0.09,
+      "barrio": 0.25,
+      "practico": 0.4
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.005,
+      "cercano": 0.14500000000000002,
+      "barrio": 0.8400000000000001,
+      "practico": 0.01
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ],
+      [
+       "practico",
+       "barrio",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.025,
+      "cercano": 0.11,
+      "barrio": 0.74,
+      "practico": 0.125
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.17,
+      "cercano": 0.02,
+      "barrio": 0.20500000000000002,
+      "practico": 0.605
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.08499999999999999,
+      "cercano": 0.125,
+      "barrio": 0.62,
+      "practico": 0.16999999999999998
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.09,
+      "cercano": 0.245,
+      "barrio": 0.515,
+      "practico": 0.15
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.055,
+      "cercano": 0.045,
+      "barrio": 0.6699999999999999,
+      "practico": 0.23
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.08,
+      "barrio": 0.9,
+      "practico": 0.01
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.025,
+      "cercano": 0.08499999999999999,
+      "barrio": 0.81,
+      "practico": 0.08
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.165,
+      "cercano": 0.03,
+      "barrio": 0.155,
+      "practico": 0.65
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.0,
+      "cercano": 0.36,
+      "barrio": 0.595,
+      "practico": 0.045
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.45999999999999996,
+      "barrio": 0.29000000000000004,
+      "practico": 0.215
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.22,
+      "cercano": 0.02,
+      "barrio": 0.27,
+      "practico": 0.49
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.005,
+      "cercano": 0.45499999999999996,
+      "barrio": 0.505,
+      "practico": 0.035
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.025,
+      "cercano": 0.245,
+      "barrio": 0.21000000000000002,
+      "practico": 0.52
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.375,
+      "cercano": 0.02,
+      "barrio": 0.265,
+      "practico": 0.34
+     },
+     "elige": "calmado",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.015,
+      "cercano": 0.45499999999999996,
+      "barrio": 0.385,
+      "practico": 0.14500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.055,
+      "cercano": 0.41,
+      "barrio": 0.045,
+      "practico": 0.49
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.135,
+      "cercano": 0.10500000000000001,
+      "barrio": 0.575,
+      "practico": 0.185
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.38,
+      "barrio": 0.53,
+      "practico": 0.08
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.42,
+      "barrio": 0.105,
+      "practico": 0.42500000000000004
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.16499999999999998,
+      "cercano": 0.055,
+      "barrio": 0.485,
+      "practico": 0.295
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.005,
+      "cercano": 0.20500000000000002,
+      "barrio": 0.78,
+      "practico": 0.01
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.04,
+      "cercano": 0.49,
+      "barrio": 0.305,
+      "practico": 0.165
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.245,
+      "cercano": 0.01,
+      "barrio": 0.30000000000000004,
+      "practico": 0.445
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.27,
+      "cercano": 0.20500000000000002,
+      "barrio": 0.04,
+      "practico": 0.485
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.21000000000000002,
+      "cercano": 0.105,
+      "barrio": 0.005,
+      "practico": 0.6799999999999999
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ],
+      [
+       "practico",
+       "barrio",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.045,
+      "barrio": 0.91,
+      "practico": 0.035
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.48,
+      "barrio": 0.485,
+      "practico": 0.025
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ],
+      [
+       "practico",
+       "barrio",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.07500000000000001,
+      "cercano": 0.35,
+      "barrio": 0.065,
+      "practico": 0.51
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.18,
+      "cercano": 0.02,
+      "barrio": 0.38,
+      "practico": 0.42
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.005,
+      "cercano": 0.33499999999999996,
+      "barrio": 0.645,
+      "practico": 0.015
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.08,
+      "cercano": 0.405,
+      "barrio": 0.135,
+      "practico": 0.38
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.13,
+      "cercano": 0.045000000000000005,
+      "barrio": 0.505,
+      "practico": 0.32
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.215,
+      "barrio": 0.765,
+      "practico": 0.01
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.045,
+      "cercano": 0.26,
+      "barrio": 0.385,
+      "practico": 0.31
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.245,
+      "cercano": 0.025,
+      "barrio": 0.225,
+      "practico": 0.505
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.0,
+      "cercano": 0.20500000000000002,
+      "barrio": 0.7450000000000001,
+      "practico": 0.05
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.03,
+      "cercano": 0.305,
+      "barrio": 0.485,
+      "practico": 0.18
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.315,
+      "cercano": 0.015,
+      "barrio": 0.2,
+      "practico": 0.47
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.16,
+      "barrio": 0.7649999999999999,
+      "practico": 0.065
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.04,
+      "cercano": 0.20500000000000002,
+      "barrio": 0.235,
+      "practico": 0.52
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.27,
+      "cercano": 0.02,
+      "barrio": 0.26,
+      "practico": 0.44999999999999996
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.005,
+      "cercano": 0.16,
+      "barrio": 0.75,
+      "practico": 0.08499999999999999
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.07500000000000001,
+      "cercano": 0.365,
+      "barrio": 0.22,
+      "practico": 0.34
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.33499999999999996,
+      "cercano": 0.04,
+      "barrio": 0.26,
+      "practico": 0.365
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.43,
+      "barrio": 0.24,
+      "practico": 0.295
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.18000000000000002,
+      "barrio": 0.03,
+      "practico": 0.74
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.11,
+      "cercano": 0.06,
+      "barrio": 0.62,
+      "practico": 0.21000000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.3,
+      "barrio": 0.36,
+      "practico": 0.29000000000000004
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.15000000000000002,
+      "cercano": 0.355,
+      "barrio": 0.055,
+      "practico": 0.43999999999999995
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.20500000000000002,
+      "cercano": 0.025,
+      "barrio": 0.5449999999999999,
+      "practico": 0.22499999999999998
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.445,
+      "barrio": 0.3,
+      "practico": 0.20500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.09,
+      "cercano": 0.175,
+      "barrio": 0.04,
+      "practico": 0.6950000000000001
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.14,
+      "cercano": 0.04,
+      "barrio": 0.61,
+      "practico": 0.21000000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.005,
+      "cercano": 0.215,
+      "barrio": 0.765,
+      "practico": 0.015
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ],
+      [
+       "practico",
+       "barrio",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.245,
+      "barrio": 0.43500000000000005,
+      "practico": 0.28500000000000003
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.255,
+      "cercano": 0.025,
+      "barrio": 0.28,
+      "practico": 0.44
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.07500000000000001,
+      "cercano": 0.465,
+      "barrio": 0.20500000000000002,
+      "practico": 0.255
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.16,
+      "cercano": 0.315,
+      "barrio": 0.03,
+      "practico": 0.495
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.025,
+      "barrio": 0.8049999999999999,
+      "practico": 0.12
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.015,
+      "cercano": 0.395,
+      "barrio": 0.55,
+      "practico": 0.04
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.09,
+      "cercano": 0.365,
+      "barrio": 0.165,
+      "practico": 0.38
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.195,
+      "cercano": 0.035,
+      "barrio": 0.41500000000000004,
+      "practico": 0.355
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.075,
+      "cercano": 0.345,
+      "barrio": 0.33499999999999996,
+      "practico": 0.245
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.125,
+      "cercano": 0.365,
+      "barrio": 0.16,
+      "practico": 0.35
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.025,
+      "barrio": 0.725,
+      "practico": 0.215
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.065,
+      "cercano": 0.4,
+      "barrio": 0.46,
+      "practico": 0.07500000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.10500000000000001,
+      "cercano": 0.11000000000000001,
+      "barrio": 0.025,
+      "practico": 0.76
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.08,
+      "cercano": 0.03,
+      "barrio": 0.69,
+      "practico": 0.2
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.0,
+      "cercano": 0.305,
+      "barrio": 0.6699999999999999,
+      "practico": 0.025
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.535,
+      "barrio": 0.11499999999999999,
+      "practico": 0.315
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.235,
+      "cercano": 0.035,
+      "barrio": 0.385,
+      "practico": 0.345
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.11499999999999999,
+      "cercano": 0.28500000000000003,
+      "barrio": 0.41000000000000003,
+      "practico": 0.19
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "cercano",
+       "practico"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "calmado": 0.095,
+      "cercano": 0.225,
+      "barrio": 0.255,
+      "practico": 0.42500000000000004
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.11499999999999999,
+      "cercano": 0.05,
+      "barrio": 0.475,
+      "practico": 0.36
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.245,
+      "barrio": 0.71,
+      "practico": 0.035
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.3,
+      "barrio": 0.575,
+      "practico": 0.09
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.125,
+      "cercano": 0.04,
+      "barrio": 0.25,
+      "practico": 0.585
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.18,
+      "barrio": 0.7949999999999999,
+      "practico": 0.015
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.065,
+      "cercano": 0.3,
+      "barrio": 0.545,
+      "practico": 0.09
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.125,
+      "cercano": 0.02,
+      "barrio": 0.265,
+      "practico": 0.59
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.02,
+      "cercano": 0.21500000000000002,
+      "barrio": 0.69,
+      "practico": 0.07500000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.135,
+      "cercano": 0.305,
+      "barrio": 0.36,
+      "practico": 0.2
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.07,
+      "cercano": 0.034999999999999996,
+      "barrio": 0.31,
+      "practico": 0.585
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.015,
+      "cercano": 0.355,
+      "barrio": 0.5900000000000001,
+      "practico": 0.04
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.060000000000000005,
+      "cercano": 0.44,
+      "barrio": 0.355,
+      "practico": 0.14500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.135,
+      "cercano": 0.08499999999999999,
+      "barrio": 0.43000000000000005,
+      "practico": 0.35
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "practico",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.06,
+      "cercano": 0.36,
+      "barrio": 0.31,
+      "practico": 0.27
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.08,
+      "cercano": 0.315,
+      "barrio": 0.325,
+      "practico": 0.28
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "practico",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.12000000000000001,
+      "cercano": 0.07,
+      "barrio": 0.5800000000000001,
+      "practico": 0.23
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.435,
+      "barrio": 0.405,
+      "practico": 0.125
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.06,
+      "cercano": 0.41500000000000004,
+      "barrio": 0.345,
+      "practico": 0.18
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.1,
+      "cercano": 0.14500000000000002,
+      "barrio": 0.46499999999999997,
+      "practico": 0.29000000000000004
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.255,
+      "barrio": 0.715,
+      "practico": 0.02
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "practico",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.035,
+      "cercano": 0.35,
+      "barrio": 0.51,
+      "practico": 0.10500000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.095,
+      "cercano": 0.035,
+      "barrio": 0.22999999999999998,
+      "practico": 0.64
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.20500000000000002,
+      "barrio": 0.76,
+      "practico": 0.025
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.315,
+      "barrio": 0.535,
+      "practico": 0.1
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.18,
+      "cercano": 0.035,
+      "barrio": 0.19,
+      "practico": 0.595
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.19,
+      "barrio": 0.78,
+      "practico": 0.02
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.07,
+      "cercano": 0.14,
+      "barrio": 0.7050000000000001,
+      "practico": 0.085
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.08,
+      "cercano": 0.015,
+      "barrio": 0.225,
+      "practico": 0.6799999999999999
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.195,
+      "barrio": 0.76,
+      "practico": 0.035
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.030000000000000002,
+      "cercano": 0.29000000000000004,
+      "barrio": 0.56,
+      "practico": 0.12
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.16,
+      "cercano": 0.025,
+      "barrio": 0.21500000000000002,
+      "practico": 0.6000000000000001
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.28,
+      "barrio": 0.66,
+      "practico": 0.05
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.055,
+      "cercano": 0.385,
+      "barrio": 0.455,
+      "practico": 0.10500000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.215,
+      "cercano": 0.02,
+      "barrio": 0.20500000000000002,
+      "practico": 0.56
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.22,
+      "barrio": 0.725,
+      "practico": 0.045
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.04,
+      "cercano": 0.345,
+      "barrio": 0.54,
+      "practico": 0.075
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.095,
+      "cercano": 0.02,
+      "barrio": 0.12000000000000001,
+      "practico": 0.765
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.305,
+      "barrio": 0.645,
+      "practico": 0.04
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.045,
+      "cercano": 0.44,
+      "barrio": 0.405,
+      "practico": 0.11
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.22000000000000003,
+      "cercano": 0.075,
+      "barrio": 0.2,
+      "practico": 0.505
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "calmado",
+       "practico",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.255,
+      "barrio": 0.705,
+      "practico": 0.03
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.03,
+      "cercano": 0.245,
+      "barrio": 0.655,
+      "practico": 0.07
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "practico",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.18,
+      "cercano": 0.065,
+      "barrio": 0.385,
+      "practico": 0.37
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.04,
+      "cercano": 0.385,
+      "barrio": 0.48,
+      "practico": 0.095
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.125,
+      "cercano": 0.335,
+      "barrio": 0.185,
+      "practico": 0.355
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.04,
+      "cercano": 0.115,
+      "barrio": 0.6699999999999999,
+      "practico": 0.175
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.04,
+      "cercano": 0.515,
+      "barrio": 0.275,
+      "practico": 0.16999999999999998
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "calmado",
+       "practico",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.1,
+      "cercano": 0.395,
+      "barrio": 0.08,
+      "practico": 0.425
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.075,
+      "cercano": 0.065,
+      "barrio": 0.62,
+      "practico": 0.24
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.015,
+      "cercano": 0.345,
+      "barrio": 0.6,
+      "practico": 0.04
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.13,
+      "cercano": 0.39,
+      "barrio": 0.245,
+      "practico": 0.235
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.1,
+      "cercano": 0.045,
+      "barrio": 0.42500000000000004,
+      "practico": 0.43
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.065,
+      "cercano": 0.45499999999999996,
+      "barrio": 0.26,
+      "practico": 0.22
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.175,
+      "cercano": 0.17,
+      "barrio": 0.05,
+      "practico": 0.605
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.045,
+      "cercano": 0.015,
+      "barrio": 0.7050000000000001,
+      "practico": 0.235
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.015,
+      "cercano": 0.24,
+      "barrio": 0.72,
+      "practico": 0.025
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "practico",
+       "calmado",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.015,
+      "cercano": 0.19,
+      "barrio": 0.75,
+      "practico": 0.045
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.2,
+      "cercano": 0.065,
+      "barrio": 0.19,
+      "practico": 0.5449999999999999
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "calmado",
+       "practico"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.01,
+      "cercano": 0.225,
+      "barrio": 0.7150000000000001,
+      "practico": 0.05
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ],
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.34,
+      "barrio": 0.52,
+      "practico": 0.09
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.14,
+      "cercano": 0.02,
+      "barrio": 0.31,
+      "practico": 0.53
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.005,
+      "cercano": 0.22,
+      "barrio": 0.73,
+      "practico": 0.045
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "calmado",
+       "practico"
+      ],
+      [
+       "calmado",
+       "cercano",
+       "practico",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.09,
+      "cercano": 0.365,
+      "barrio": 0.36,
+      "practico": 0.185
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.08499999999999999,
+      "cercano": 0.045000000000000005,
+      "barrio": 0.4,
+      "practico": 0.47
+     },
+     "elige": "practico",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.015,
+      "cercano": 0.39,
+      "barrio": 0.515,
+      "practico": 0.08
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "practico",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "practico",
+       "calmado",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.095,
+      "cercano": 0.45,
+      "barrio": 0.175,
+      "practico": 0.27999999999999997
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.135,
+      "cercano": 0.11,
+      "barrio": 0.44,
+      "practico": 0.315
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "practico",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.03,
+      "cercano": 0.33999999999999997,
+      "barrio": 0.55,
+      "practico": 0.08
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "calmado",
+       "barrio",
+       "practico"
+      ],
+      [
+       "barrio",
+       "practico",
+       "cercano",
+       "calmado"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.04,
+      "cercano": 0.265,
+      "barrio": 0.62,
+      "practico": 0.07500000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "calmado",
+       "practico",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "practico",
+       "calmado",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.105,
+      "cercano": 0.07500000000000001,
+      "barrio": 0.445,
+      "practico": 0.375
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "calmado": 0.02,
+      "cercano": 0.385,
+      "barrio": 0.535,
+      "practico": 0.060000000000000005
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "calmado",
+       "practico",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "practico",
+       "calmado"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "calmado": 0.05,
+      "cercano": 0.37,
+      "barrio": 0.43000000000000005,
+      "practico": 0.15000000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "cercano",
+       "barrio",
+       "calmado"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "calmado": 0.125,
+      "cercano": 0.13,
+      "barrio": 0.4,
+      "practico": 0.345
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "practico",
+       "calmado",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "calmado",
+       "practico",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.025344827586206903,
+      0.028666666666666667
+     ],
+     "cercano": [
+      0.3001149425287356,
+      0.31133333333333335
+     ],
+     "barrio": [
+      0.5846551724137928,
+      0.5582499999999999
+     ],
+     "practico": [
+      0.08988505747126437,
+      0.10174999999999998
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.06215686274509804,
+      0.0691666666666667
+     ],
+     "cercano": [
+      0.3286274509803922,
+      0.3272916666666667
+     ],
+     "barrio": [
+      0.4604901960784312,
+      0.4285416666666666
+     ],
+     "practico": [
+      0.14872549019607842,
+      0.17500000000000002
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.14706896551724138,
+      0.15408333333333332
+     ],
+     "cercano": [
+      0.04712643678160918,
+      0.04424999999999999
+     ],
+     "barrio": [
+      0.3822413793103447,
+      0.4164166666666666
+     ],
+     "practico": [
+      0.4235632183908045,
+      0.3852500000000001
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.07041666666666668,
+      0.07041666666666668
+     ],
+     "cercano": [
+      0.28541666666666665,
+      0.28541666666666665
+     ],
+     "barrio": [
+      0.24069444444444446,
+      0.24069444444444446
+     ],
+     "practico": [
+      0.40347222222222223,
+      0.40347222222222223
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.03430555555555556,
+      0.03430555555555556
+     ],
+     "cercano": [
+      0.31902777777777785,
+      0.31902777777777785
+     ],
+     "barrio": [
+      0.5240277777777778,
+      0.5240277777777778
+     ],
+     "practico": [
+      0.1226388888888889,
+      0.1226388888888889
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.17486111111111116,
+      0.17486111111111116
+     ],
+     "cercano": [
+      0.03569444444444444,
+      0.03569444444444444
+     ],
+     "barrio": [
+      0.45305555555555543,
+      0.45305555555555543
+     ],
+     "practico": [
+      0.3363888888888889,
+      0.3363888888888889
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.07041666666666668,
+      0.07041666666666668
+     ],
+     "cercano": [
+      0.28541666666666665,
+      0.28541666666666665
+     ],
+     "barrio": [
+      0.24069444444444446,
+      0.24069444444444446
+     ],
+     "practico": [
+      0.40347222222222223,
+      0.40347222222222223
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.019019607843137262,
+      0.02020833333333334
+     ],
+     "cercano": [
+      0.2867647058823529,
+      0.2997916666666666
+     ],
+     "barrio": [
+      0.6274509803921569,
+      0.6095833333333335
+     ],
+     "practico": [
+      0.06676470588235296,
+      0.07041666666666668
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.06215686274509804,
+      0.0691666666666667
+     ],
+     "cercano": [
+      0.3286274509803922,
+      0.3272916666666667
+     ],
+     "barrio": [
+      0.4604901960784312,
+      0.4285416666666666
+     ],
+     "practico": [
+      0.14872549019607842,
+      0.17500000000000002
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.12745098039215688,
+      0.12291666666666669
+     ],
+     "cercano": [
+      0.05519607843137256,
+      0.05708333333333334
+     ],
+     "barrio": [
+      0.33225490196078433,
+      0.3614583333333334
+     ],
+     "practico": [
+      0.48509803921568617,
+      0.4585416666666666
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "cercano": [
+      0.28500000000000003,
+      0.28500000000000003
+     ],
+     "barrio": [
+      0.41000000000000003,
+      0.41000000000000003
+     ],
+     "practico": [
+      0.19,
+      0.19
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "cercano": [
+      0.05,
+      0.05
+     ],
+     "barrio": [
+      0.475,
+      0.475
+     ],
+     "practico": [
+      0.36,
+      0.36
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.095,
+      0.095
+     ],
+     "cercano": [
+      0.225,
+      0.225
+     ],
+     "barrio": [
+      0.255,
+      0.255
+     ],
+     "practico": [
+      0.42500000000000004,
+      0.42500000000000004
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.02,
+      0.02
+     ],
+     "cercano": [
+      0.295,
+      0.295
+     ],
+     "barrio": [
+      0.495,
+      0.495
+     ],
+     "practico": [
+      0.19,
+      0.19
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.22249999999999998,
+      0.22249999999999998
+     ],
+     "cercano": [
+      0.05,
+      0.05
+     ],
+     "barrio": [
+      0.44,
+      0.44
+     ],
+     "practico": [
+      0.2875,
+      0.2875
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.0625,
+      0.0625
+     ],
+     "cercano": [
+      0.2725,
+      0.2725
+     ],
+     "barrio": [
+      0.125,
+      0.125
+     ],
+     "practico": [
+      0.54,
+      0.54
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.04000000000000001,
+      0.04000000000000001
+     ],
+     "cercano": [
+      0.34,
+      0.34
+     ],
+     "barrio": [
+      0.485,
+      0.485
+     ],
+     "practico": [
+      0.135,
+      0.135
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.1525,
+      0.1525
+     ],
+     "cercano": [
+      0.025,
+      0.025
+     ],
+     "barrio": [
+      0.5425,
+      0.5425
+     ],
+     "practico": [
+      0.28,
+      0.28
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.0975,
+      0.0975
+     ],
+     "cercano": [
+      0.28,
+      0.28
+     ],
+     "barrio": [
+      0.23250000000000004,
+      0.23250000000000004
+     ],
+     "practico": [
+      0.39,
+      0.39
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.00875,
+      0.00875
+     ],
+     "cercano": [
+      0.31125,
+      0.31125
+     ],
+     "barrio": [
+      0.62,
+      0.62
+     ],
+     "practico": [
+      0.06,
+      0.06
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.2125,
+      0.2125
+     ],
+     "cercano": [
+      0.026250000000000002,
+      0.026250000000000002
+     ],
+     "barrio": [
+      0.32,
+      0.32
+     ],
+     "practico": [
+      0.44125000000000003,
+      0.44125000000000003
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.04,
+      0.04
+     ],
+     "cercano": [
+      0.36375,
+      0.36375
+     ],
+     "barrio": [
+      0.25875,
+      0.25875
+     ],
+     "practico": [
+      0.3375,
+      0.3375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.0325,
+      0.0325
+     ],
+     "cercano": [
+      0.35250000000000004,
+      0.35250000000000004
+     ],
+     "barrio": [
+      0.565,
+      0.565
+     ],
+     "practico": [
+      0.05,
+      0.05
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.1575,
+      0.1575
+     ],
+     "cercano": [
+      0.0325,
+      0.0325
+     ],
+     "barrio": [
+      0.5375,
+      0.5375
+     ],
+     "practico": [
+      0.27249999999999996,
+      0.27249999999999996
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.07,
+      0.07
+     ],
+     "cercano": [
+      0.3225,
+      0.3225
+     ],
+     "barrio": [
+      0.06999999999999999,
+      0.06999999999999999
+     ],
+     "practico": [
+      0.5375,
+      0.5375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.008333333333333333,
+      0.008333333333333333
+     ],
+     "cercano": [
+      0.3433333333333333,
+      0.3433333333333333
+     ],
+     "barrio": [
+      0.6316666666666667,
+      0.6316666666666667
+     ],
+     "practico": [
+      0.016666666666666666,
+      0.016666666666666666
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.18499999999999997,
+      0.18499999999999997
+     ],
+     "cercano": [
+      0.03,
+      0.03
+     ],
+     "barrio": [
+      0.37000000000000005,
+      0.37000000000000005
+     ],
+     "practico": [
+      0.41500000000000004,
+      0.41500000000000004
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.06666666666666667,
+      0.06666666666666667
+     ],
+     "cercano": [
+      0.3383333333333334,
+      0.3383333333333334
+     ],
+     "barrio": [
+      0.19499999999999998,
+      0.19499999999999998
+     ],
+     "practico": [
+      0.39999999999999997,
+      0.39999999999999997
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.09500000000000001,
+      0.09500000000000001
+     ],
+     "cercano": [
+      0.26333333333333336,
+      0.26333333333333336
+     ],
+     "barrio": [
+      0.45,
+      0.45
+     ],
+     "practico": [
+      0.19166666666666665,
+      0.19166666666666665
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.13999999999999999,
+      0.13999999999999999
+     ],
+     "cercano": [
+      0.03666666666666667,
+      0.03666666666666667
+     ],
+     "barrio": [
+      0.5650000000000001,
+      0.5650000000000001
+     ],
+     "practico": [
+      0.25833333333333336,
+      0.25833333333333336
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.10000000000000002,
+      0.10000000000000002
+     ],
+     "cercano": [
+      0.3383333333333333,
+      0.3383333333333333
+     ],
+     "barrio": [
+      0.13833333333333334,
+      0.13833333333333334
+     ],
+     "practico": [
+      0.42333333333333334,
+      0.42333333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.0075,
+      0.0075
+     ],
+     "cercano": [
+      0.11250000000000002,
+      0.11250000000000002
+     ],
+     "barrio": [
+      0.8700000000000001,
+      0.8700000000000001
+     ],
+     "practico": [
+      0.01,
+      0.01
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.1675,
+      0.1675
+     ],
+     "cercano": [
+      0.025,
+      0.025
+     ],
+     "barrio": [
+      0.18,
+      0.18
+     ],
+     "practico": [
+      0.6275,
+      0.6275
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.025,
+      0.025
+     ],
+     "cercano": [
+      0.0975,
+      0.0975
+     ],
+     "barrio": [
+      0.775,
+      0.775
+     ],
+     "practico": [
+      0.10250000000000001,
+      0.10250000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.08499999999999999,
+      0.08499999999999999
+     ],
+     "cercano": [
+      0.125,
+      0.125
+     ],
+     "barrio": [
+      0.62,
+      0.62
+     ],
+     "practico": [
+      0.16999999999999998,
+      0.16999999999999998
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.055,
+      0.055
+     ],
+     "cercano": [
+      0.045,
+      0.045
+     ],
+     "barrio": [
+      0.6699999999999999,
+      0.6699999999999999
+     ],
+     "practico": [
+      0.23,
+      0.23
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.09,
+      0.09
+     ],
+     "cercano": [
+      0.245,
+      0.245
+     ],
+     "barrio": [
+      0.515,
+      0.515
+     ],
+     "practico": [
+      0.15,
+      0.15
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "cercano": [
+      0.42333333333333334,
+      0.42333333333333334
+     ],
+     "barrio": [
+      0.49500000000000005,
+      0.49500000000000005
+     ],
+     "practico": [
+      0.07500000000000001,
+      0.07500000000000001
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.24333333333333332,
+      0.24333333333333332
+     ],
+     "cercano": [
+      0.04833333333333334,
+      0.04833333333333334
+     ],
+     "barrio": [
+      0.36999999999999994,
+      0.36999999999999994
+     ],
+     "practico": [
+      0.3383333333333334,
+      0.3383333333333334
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.03833333333333334,
+      0.03833333333333334
+     ],
+     "cercano": [
+      0.37166666666666665,
+      0.37166666666666665
+     ],
+     "barrio": [
+      0.18166666666666667,
+      0.18166666666666667
+     ],
+     "practico": [
+      0.4083333333333334,
+      0.4083333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.005,
+      0.005
+     ],
+     "cercano": [
+      0.1825,
+      0.1825
+     ],
+     "barrio": [
+      0.755,
+      0.755
+     ],
+     "practico": [
+      0.0575,
+      0.0575
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.2925,
+      0.2925
+     ],
+     "cercano": [
+      0.0175,
+      0.0175
+     ],
+     "barrio": [
+      0.23,
+      0.23
+     ],
+     "practico": [
+      0.45999999999999996,
+      0.45999999999999996
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.035,
+      0.035
+     ],
+     "cercano": [
+      0.255,
+      0.255
+     ],
+     "barrio": [
+      0.36,
+      0.36
+     ],
+     "practico": [
+      0.35,
+      0.35
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "cercano": [
+      0.49874999999999997,
+      0.49874999999999997
+     ],
+     "barrio": [
+      0.225,
+      0.225
+     ],
+     "practico": [
+      0.24625000000000002,
+      0.24625000000000002
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.10749999999999998,
+      0.10749999999999998
+     ],
+     "cercano": [
+      0.0325,
+      0.0325
+     ],
+     "barrio": [
+      0.7162499999999999,
+      0.7162499999999999
+     ],
+     "practico": [
+      0.14375,
+      0.14375
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.08625000000000001,
+      0.08625000000000001
+     ],
+     "cercano": [
+      0.215,
+      0.215
+     ],
+     "barrio": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "practico": [
+      0.66875,
+      0.66875
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.05,
+      0.05
+     ],
+     "cercano": [
+      0.3725,
+      0.3725
+     ],
+     "barrio": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "practico": [
+      0.24750000000000003,
+      0.24750000000000003
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.17250000000000001,
+      0.17250000000000001
+     ],
+     "cercano": [
+      0.0325,
+      0.0325
+     ],
+     "barrio": [
+      0.5774999999999999,
+      0.5774999999999999
+     ],
+     "practico": [
+      0.2175,
+      0.2175
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.12000000000000001,
+      0.12000000000000001
+     ],
+     "cercano": [
+      0.265,
+      0.265
+     ],
+     "barrio": [
+      0.0475,
+      0.0475
+     ],
+     "practico": [
+      0.5675,
+      0.5675
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.049999999999999996,
+      0.049999999999999996
+     ],
+     "cercano": [
+      0.2316666666666667,
+      0.2316666666666667
+     ],
+     "barrio": [
+      0.6133333333333333,
+      0.6133333333333333
+     ],
+     "practico": [
+      0.105,
+      0.105
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.19333333333333336,
+      0.19333333333333336
+     ],
+     "cercano": [
+      0.06166666666666667,
+      0.06166666666666667
+     ],
+     "barrio": [
+      0.31666666666666665,
+      0.31666666666666665
+     ],
+     "practico": [
+      0.4283333333333334,
+      0.4283333333333334
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.065,
+      0.065
+     ],
+     "cercano": [
+      0.21,
+      0.21
+     ],
+     "barrio": [
+      0.55,
+      0.55
+     ],
+     "practico": [
+      0.17500000000000002,
+      0.17500000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.045,
+      0.045
+     ],
+     "cercano": [
+      0.37,
+      0.37
+     ],
+     "barrio": [
+      0.4425,
+      0.4425
+     ],
+     "practico": [
+      0.1425,
+      0.1425
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.115,
+      0.115
+     ],
+     "cercano": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "barrio": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "practico": [
+      0.285,
+      0.285
+     ]
+    },
+    "claro": {
+     "calmado": [
+      0.1075,
+      0.1075
+     ],
+     "cercano": [
+      0.365,
+      0.365
+     ],
+     "barrio": [
+      0.1625,
+      0.1625
+     ],
+     "practico": [
+      0.365,
+      0.365
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.0125,
+      0.0125
+     ],
+     "cercano": [
+      0.23249999999999998,
+      0.23249999999999998
+     ],
+     "barrio": [
+      0.7175,
+      0.7175
+     ],
+     "practico": [
+      0.037500000000000006,
+      0.037500000000000006
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.0325,
+      0.0325
+     ],
+     "cercano": [
+      0.265,
+      0.265
+     ],
+     "barrio": [
+      0.635,
+      0.635
+     ],
+     "practico": [
+      0.0675,
+      0.0675
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.17,
+      0.17
+     ],
+     "cercano": [
+      0.0425,
+      0.0425
+     ],
+     "barrio": [
+      0.25,
+      0.25
+     ],
+     "practico": [
+      0.5375,
+      0.5375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.04,
+      0.04
+     ],
+     "cercano": [
+      0.45,
+      0.45
+     ],
+     "barrio": [
+      0.3775,
+      0.3775
+     ],
+     "practico": [
+      0.1325,
+      0.1325
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.1125,
+      0.1125
+     ],
+     "cercano": [
+      0.365,
+      0.365
+     ],
+     "barrio": [
+      0.1325,
+      0.1325
+     ],
+     "practico": [
+      0.39,
+      0.39
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.057499999999999996,
+      0.057499999999999996
+     ],
+     "cercano": [
+      0.09,
+      0.09
+     ],
+     "barrio": [
+      0.645,
+      0.645
+     ],
+     "practico": [
+      0.2075,
+      0.2075
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.01,
+      0.01
+     ],
+     "cercano": [
+      0.25,
+      0.25
+     ],
+     "barrio": [
+      0.6924999999999999,
+      0.6925
+     ],
+     "practico": [
+      0.04750000000000001,
+      0.0475
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.04750000000000001,
+      0.0475
+     ],
+     "cercano": [
+      0.365,
+      0.365
+     ],
+     "barrio": [
+      0.49750000000000005,
+      0.49750000000000005
+     ],
+     "practico": [
+      0.09000000000000001,
+      0.09
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.155,
+      0.155
+     ],
+     "cercano": [
+      0.02,
+      0.02
+     ],
+     "barrio": [
+      0.1625,
+      0.1625
+     ],
+     "practico": [
+      0.6625,
+      0.6625000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.035,
+      0.034999999999999996
+     ],
+     "cercano": [
+      0.35,
+      0.3499999999999999
+     ],
+     "barrio": [
+      0.4766666666666667,
+      0.47666666666666674
+     ],
+     "practico": [
+      0.13833333333333334,
+      0.13833333333333334
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.058333333333333334,
+      0.05833333333333334
+     ],
+     "cercano": [
+      0.36000000000000004,
+      0.36000000000000004
+     ],
+     "barrio": [
+      0.3933333333333333,
+      0.3933333333333333
+     ],
+     "practico": [
+      0.18833333333333335,
+      0.18833333333333335
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.10500000000000002,
+      0.10500000000000002
+     ],
+     "cercano": [
+      0.08333333333333333,
+      0.08333333333333333
+     ],
+     "barrio": [
+      0.42500000000000004,
+      0.425
+     ],
+     "practico": [
+      0.38666666666666666,
+      0.3866666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.013749999999999998,
+      0.01375
+     ],
+     "cercano": [
+      0.24875,
+      0.24875
+     ],
+     "barrio": [
+      0.6962499999999999,
+      0.69625
+     ],
+     "practico": [
+      0.04125,
+      0.04125
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.07375000000000001,
+      0.07375000000000001
+     ],
+     "cercano": [
+      0.33625,
+      0.33625
+     ],
+     "barrio": [
+      0.45875000000000005,
+      0.45875
+     ],
+     "practico": [
+      0.13125,
+      0.13125
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.11375,
+      0.11375
+     ],
+     "cercano": [
+      0.045000000000000005,
+      0.045
+     ],
+     "barrio": [
+      0.31375,
+      0.31375
+     ],
+     "practico": [
+      0.5275,
+      0.5275
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.025,
+      0.025
+     ],
+     "cercano": [
+      0.3625,
+      0.3625
+     ],
+     "barrio": [
+      0.5425,
+      0.5425
+     ],
+     "practico": [
+      0.07,
+      0.07
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.045,
+      0.045
+     ],
+     "cercano": [
+      0.3175,
+      0.3175
+     ],
+     "barrio": [
+      0.525,
+      0.525
+     ],
+     "practico": [
+      0.11250000000000002,
+      0.11250000000000002
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "cercano": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "barrio": [
+      0.4225,
+      0.4225
+     ],
+     "practico": [
+      0.36,
+      0.36
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.01,
+      0.01
+     ],
+     "cercano": [
+      0.305,
+      0.305
+     ],
+     "barrio": [
+      0.6225,
+      0.6225
+     ],
+     "practico": [
+      0.0625,
+      0.0625
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.0925,
+      0.0925
+     ],
+     "cercano": [
+      0.4075,
+      0.4075
+     ],
+     "barrio": [
+      0.26749999999999996,
+      0.26749999999999996
+     ],
+     "practico": [
+      0.23249999999999998,
+      0.23249999999999998
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.11,
+      0.11
+     ],
+     "cercano": [
+      0.0775,
+      0.0775
+     ],
+     "barrio": [
+      0.42000000000000004,
+      0.42000000000000004
+     ],
+     "practico": [
+      0.39249999999999996,
+      0.39249999999999996
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.04,
+      0.04
+     ],
+     "cercano": [
+      0.39999999999999997,
+      0.39999999999999997
+     ],
+     "barrio": [
+      0.43,
+      0.43
+     ],
+     "practico": [
+      0.13,
+      0.13
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.1525,
+      0.1525
+     ],
+     "cercano": [
+      0.28,
+      0.28
+     ],
+     "barrio": [
+      0.1475,
+      0.1475
+     ],
+     "practico": [
+      0.42,
+      0.42
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "cercano": [
+      0.03,
+      0.03
+     ],
+     "barrio": [
+      0.5650000000000001,
+      0.5650000000000001
+     ],
+     "practico": [
+      0.3325,
+      0.3325
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.01,
+      0.01
+     ],
+     "cercano": [
+      0.19666666666666668,
+      0.19666666666666668
+     ],
+     "barrio": [
+      0.7666666666666666,
+      0.7666666666666666
+     ],
+     "practico": [
+      0.02666666666666667,
+      0.02666666666666667
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.05000000000000001,
+      0.05000000000000001
+     ],
+     "cercano": [
+      0.24833333333333338,
+      0.24833333333333338
+     ],
+     "barrio": [
+      0.6000000000000001,
+      0.6000000000000001
+     ],
+     "practico": [
+      0.10166666666666667,
+      0.10166666666666667
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.14,
+      0.14
+     ],
+     "cercano": [
+      0.025000000000000005,
+      0.025000000000000005
+     ],
+     "barrio": [
+      0.21000000000000005,
+      0.21000000000000005
+     ],
+     "practico": [
+      0.625,
+      0.625
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "ganas": {
+     "calmado": [
+      0.01,
+      0.01
+     ],
+     "cercano": [
+      0.28,
+      0.28
+     ],
+     "barrio": [
+      0.675,
+      0.675
+     ],
+     "practico": [
+      0.035,
+      0.035
+     ]
+    },
+    "confianza": {
+     "calmado": [
+      0.0375,
+      0.0375
+     ],
+     "cercano": [
+      0.3425,
+      0.3425
+     ],
+     "barrio": [
+      0.53,
+      0.53
+     ],
+     "practico": [
+      0.09,
+      0.09
+     ]
+    },
+    "forzado": {
+     "calmado": [
+      0.2,
+      0.2
+     ],
+     "cercano": [
+      0.07,
+      0.07
+     ],
+     "barrio": [
+      0.2925,
+      0.2925
+     ],
+     "practico": [
+      0.4375,
+      0.4375
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

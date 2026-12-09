@@ -10,6 +10,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useMemo, useState } from 'react';
 
 import { hasUnseenActivity, hasUnseenFoodieActivity } from '@/lib/activity-feed';
+import { iconCentering } from '@/lib/icon-optics';
 import { getFonditaId } from '@/lib/menu-store';
 import { useTheme, type Theme } from '@/lib/theme';
 import { useTabBarTranslate } from '@/lib/tab-bar-visibility';
@@ -123,7 +124,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
               <View style={styles.icon} pointerEvents="none">
                 {image
                   ? <PatioGiros name={active ? image.on : image.off} size={22} color={active ? theme.accent : theme.textSecondary} />
-                  : <Ionicons name={active ? selectedIcon : icon} size={22} color={active ? theme.accent : theme.textSecondary} />}
+                  : <Ionicons name={active ? selectedIcon : icon} size={22} color={active ? theme.accent : theme.textSecondary} style={iconCentering(active ? selectedIcon : icon, 22)} />}
                 {hasNews && <View style={styles.dot} />}
               </View>
               <Text style={[styles.label, { color: active ? theme.accent : theme.textSecondary }]} numberOfLines={1} maxFontSizeMultiplier={1.15}>{label}</Text>
@@ -144,7 +145,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
           <View style={styles.createGlass} pointerEvents="none">
             <BlurView intensity={isDark ? 16 : 20} tint={isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
           </View>
-          <Ionicons name="add" size={32} color={theme.accent} />
+          <Ionicons name="add" size={32} color={theme.accent} style={iconCentering('add', 32)} />
           <Edge radius={BOTTOM_TAB_HEIGHT / 2} />
         </TouchableOpacity>
       )}

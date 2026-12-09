@@ -1,0 +1,4873 @@
+{
+ "estudio": {
+  "nombre": "manifiesto",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy de comer cerca: fondas, taquerías, cocinas económicas, puestos y cafés publican su menú del día con precios. Tiene un mapa, la página de cada lugar con su menú, reseñas y fotos, y puedes seguir lugares y personas y guardar lugares en listas.",
+   "negocio": "Una app mexicana de celular donde fondas, taquerías, cocinas económicas y puestos publican su menú del día con una foto, y la gente de la zona lo ve en un mapa. Quien sigue tu negocio recibe un aviso cuando publicas. Darte de alta es gratis."
+  },
+  "preguntas": [
+   {
+    "id": "ganas",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "dia": "Todos los días, alguien en tu colonia empieza a cocinar antes de que salga el sol. Escribe el menú, prepara las ollas, abre la cortina. A mediodía, la ciudad entera se pregunta lo mismo. Patio está hecho para ese momento: para saber qué hay hoy, cerca, antes de salir; para que quien cocina llegue a más gente con una foto; para que comer bien sea parte de cualquier día. Hecho en la Ciudad de México.",
+     "dia_clientela": "Todos los días, alguien en tu colonia empieza a cocinar antes de que salga el sol. Conoce a su clientela por su nombre y sabe quién pide la sopa sin cebolla. A mediodía, la ciudad entera se pregunta lo mismo. Patio está hecho para ese momento: para saber qué hay hoy, cerca, antes de salir; para que quien cocina llegue a más gente con una foto; para que comer bien sea parte de cualquier día. Hecho en la Ciudad de México."
+    },
+    "texto": "Este texto presenta la app. ¿Con cuál de las `opciones` te dan más ganas de usarla?"
+   },
+   {
+    "id": "honesto",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "dia": "Todos los días, alguien en tu colonia empieza a cocinar antes de que salga el sol. Escribe el menú, prepara las ollas, abre la cortina. A mediodía, la ciudad entera se pregunta lo mismo. Patio está hecho para ese momento: para saber qué hay hoy, cerca, antes de salir; para que quien cocina llegue a más gente con una foto; para que comer bien sea parte de cualquier día. Hecho en la Ciudad de México.",
+     "dia_clientela": "Todos los días, alguien en tu colonia empieza a cocinar antes de que salga el sol. Conoce a su clientela por su nombre y sabe quién pide la sopa sin cebolla. A mediodía, la ciudad entera se pregunta lo mismo. Patio está hecho para ese momento: para saber qué hay hoy, cerca, antes de salir; para que quien cocina llegue a más gente con una foto; para que comer bien sea parte de cualquier día. Hecho en la Ciudad de México."
+    },
+    "texto": "¿Cuál de las `opciones` se siente más honesta?"
+   },
+   {
+    "id": "presumido",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "dia": "Todos los días, alguien en tu colonia empieza a cocinar antes de que salga el sol. Escribe el menú, prepara las ollas, abre la cortina. A mediodía, la ciudad entera se pregunta lo mismo. Patio está hecho para ese momento: para saber qué hay hoy, cerca, antes de salir; para que quien cocina llegue a más gente con una foto; para que comer bien sea parte de cualquier día. Hecho en la Ciudad de México.",
+     "dia_clientela": "Todos los días, alguien en tu colonia empieza a cocinar antes de que salga el sol. Conoce a su clientela por su nombre y sabe quién pide la sopa sin cebolla. A mediodía, la ciudad entera se pregunta lo mismo. Patio está hecho para ese momento: para saber qué hay hoy, cerca, antes de salir; para que quien cocina llegue a más gente con una foto; para que comer bien sea parte de cualquier día. Hecho en la Ciudad de México."
+    },
+    "texto": "¿Cuál de las `opciones` se siente más exagerada o presumida?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6799999999999999,
+      "dia_clientela": 0.32
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.8500000000000001,
+      "dia_clientela": 0.15
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.16,
+      "dia_clientela": 0.8400000000000001
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.63,
+      "dia_clientela": 0.37
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.785,
+      "dia_clientela": 0.21500000000000002
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.15000000000000002,
+      "dia_clientela": 0.8500000000000001
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.695,
+      "dia_clientela": 0.305
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.8049999999999999,
+      "dia_clientela": 0.195
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.22499999999999998,
+      "dia_clientela": 0.775
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.64,
+      "dia_clientela": 0.36
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.735,
+      "dia_clientela": 0.265
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.14500000000000002,
+      "dia_clientela": 0.855
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.7,
+      "dia_clientela": 0.30000000000000004
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.755,
+      "dia_clientela": 0.245
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.16,
+      "dia_clientela": 0.84
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6,
+      "dia_clientela": 0.4
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.735,
+      "dia_clientela": 0.265
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.13,
+      "dia_clientela": 0.87
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.605,
+      "dia_clientela": 0.395
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.79,
+      "dia_clientela": 0.21000000000000002
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.09,
+      "dia_clientela": 0.91
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.77,
+      "dia_clientela": 0.22999999999999998
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.895,
+      "dia_clientela": 0.105
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.24,
+      "dia_clientela": 0.76
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.615,
+      "dia_clientela": 0.385
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.85,
+      "dia_clientela": 0.15
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.2,
+      "dia_clientela": 0.8
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.69,
+      "dia_clientela": 0.31
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.86,
+      "dia_clientela": 0.14
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.13,
+      "dia_clientela": 0.87
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.71,
+      "dia_clientela": 0.29
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.7749999999999999,
+      "dia_clientela": 0.22499999999999998
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.15000000000000002,
+      "dia_clientela": 0.85
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.46499999999999997,
+      "dia_clientela": 0.535
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.46499999999999997,
+      "dia_clientela": 0.5349999999999999
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.195,
+      "dia_clientela": 0.805
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.515,
+      "dia_clientela": 0.485
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.77,
+      "dia_clientela": 0.23
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.16499999999999998,
+      "dia_clientela": 0.835
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6499999999999999,
+      "dia_clientela": 0.35
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.445,
+      "dia_clientela": 0.555
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.16,
+      "dia_clientela": 0.84
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.505,
+      "dia_clientela": 0.495
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.675,
+      "dia_clientela": 0.325
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.12,
+      "dia_clientela": 0.88
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6799999999999999,
+      "dia_clientela": 0.31999999999999995
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.695,
+      "dia_clientela": 0.305
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.1,
+      "dia_clientela": 0.9
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.47,
+      "dia_clientela": 0.53
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.6950000000000001,
+      "dia_clientela": 0.305
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.23,
+      "dia_clientela": 0.77
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.605,
+      "dia_clientela": 0.395
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.75,
+      "dia_clientela": 0.25
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.185,
+      "dia_clientela": 0.815
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.67,
+      "dia_clientela": 0.33
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.71,
+      "dia_clientela": 0.29000000000000004
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.185,
+      "dia_clientela": 0.815
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.75,
+      "dia_clientela": 0.25
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.88,
+      "dia_clientela": 0.12
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.14500000000000002,
+      "dia_clientela": 0.855
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.615,
+      "dia_clientela": 0.385
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.78,
+      "dia_clientela": 0.22
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.2,
+      "dia_clientela": 0.8
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.54,
+      "dia_clientela": 0.45999999999999996
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.775,
+      "dia_clientela": 0.225
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.165,
+      "dia_clientela": 0.835
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6000000000000001,
+      "dia_clientela": 0.4
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.65,
+      "dia_clientela": 0.35
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.19,
+      "dia_clientela": 0.81
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.645,
+      "dia_clientela": 0.355
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.78,
+      "dia_clientela": 0.22000000000000003
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.14,
+      "dia_clientela": 0.86
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6950000000000001,
+      "dia_clientela": 0.305
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.6499999999999999,
+      "dia_clientela": 0.35
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.11,
+      "dia_clientela": 0.89
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.42000000000000004,
+      "dia_clientela": 0.5800000000000001
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.385,
+      "dia_clientela": 0.615
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.20500000000000002,
+      "dia_clientela": 0.795
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.58,
+      "dia_clientela": 0.42
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.725,
+      "dia_clientela": 0.275
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.21500000000000002,
+      "dia_clientela": 0.785
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.67,
+      "dia_clientela": 0.33
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.735,
+      "dia_clientela": 0.265
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.14,
+      "dia_clientela": 0.86
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.735,
+      "dia_clientela": 0.265
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.7749999999999999,
+      "dia_clientela": 0.22499999999999998
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.16,
+      "dia_clientela": 0.8400000000000001
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.575,
+      "dia_clientela": 0.425
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.63,
+      "dia_clientela": 0.37
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.18,
+      "dia_clientela": 0.8200000000000001
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.54,
+      "dia_clientela": 0.45999999999999996
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.83,
+      "dia_clientela": 0.17
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.115,
+      "dia_clientela": 0.885
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.675,
+      "dia_clientela": 0.325
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.885,
+      "dia_clientela": 0.115
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.16,
+      "dia_clientela": 0.8400000000000001
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.585,
+      "dia_clientela": 0.41500000000000004
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.845,
+      "dia_clientela": 0.155
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.13,
+      "dia_clientela": 0.87
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6299999999999999,
+      "dia_clientela": 0.37
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.64,
+      "dia_clientela": 0.36
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.09,
+      "dia_clientela": 0.91
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.55,
+      "dia_clientela": 0.45
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.805,
+      "dia_clientela": 0.195
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.24,
+      "dia_clientela": 0.76
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.45,
+      "dia_clientela": 0.55
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.79,
+      "dia_clientela": 0.21000000000000002
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.22,
+      "dia_clientela": 0.78
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.57,
+      "dia_clientela": 0.42999999999999994
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.585,
+      "dia_clientela": 0.41500000000000004
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.135,
+      "dia_clientela": 0.865
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.54,
+      "dia_clientela": 0.46
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.31000000000000005,
+      "dia_clientela": 0.69
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.15000000000000002,
+      "dia_clientela": 0.85
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.49,
+      "dia_clientela": 0.51
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.675,
+      "dia_clientela": 0.325
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.1,
+      "dia_clientela": 0.9
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.53,
+      "dia_clientela": 0.47
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.495,
+      "dia_clientela": 0.505
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.12,
+      "dia_clientela": 0.88
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.695,
+      "dia_clientela": 0.305
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.885,
+      "dia_clientela": 0.11499999999999999
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.04,
+      "dia_clientela": 0.96
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.72,
+      "dia_clientela": 0.28
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.5,
+      "dia_clientela": 0.5
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.11,
+      "dia_clientela": 0.89
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.325,
+      "dia_clientela": 0.675
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.735,
+      "dia_clientela": 0.265
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.11499999999999999,
+      "dia_clientela": 0.885
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.745,
+      "dia_clientela": 0.255
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.795,
+      "dia_clientela": 0.20500000000000002
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.08499999999999999,
+      "dia_clientela": 0.915
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.665,
+      "dia_clientela": 0.33499999999999996
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.755,
+      "dia_clientela": 0.245
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.08499999999999999,
+      "dia_clientela": 0.915
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.615,
+      "dia_clientela": 0.385
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.6799999999999999,
+      "dia_clientela": 0.32
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.09,
+      "dia_clientela": 0.91
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.59,
+      "dia_clientela": 0.41000000000000003
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.62,
+      "dia_clientela": 0.38
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.12,
+      "dia_clientela": 0.88
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.605,
+      "dia_clientela": 0.395
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.64,
+      "dia_clientela": 0.36
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.11,
+      "dia_clientela": 0.89
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.585,
+      "dia_clientela": 0.415
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.68,
+      "dia_clientela": 0.32
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.11,
+      "dia_clientela": 0.89
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.48,
+      "dia_clientela": 0.52
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.755,
+      "dia_clientela": 0.245
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.14500000000000002,
+      "dia_clientela": 0.855
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.5900000000000001,
+      "dia_clientela": 0.41000000000000003
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.535,
+      "dia_clientela": 0.46499999999999997
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.15,
+      "dia_clientela": 0.85
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.485,
+      "dia_clientela": 0.515
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.725,
+      "dia_clientela": 0.275
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.14,
+      "dia_clientela": 0.86
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6950000000000001,
+      "dia_clientela": 0.30500000000000005
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.725,
+      "dia_clientela": 0.275
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.11,
+      "dia_clientela": 0.89
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.645,
+      "dia_clientela": 0.355
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.7,
+      "dia_clientela": 0.3
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.1,
+      "dia_clientela": 0.9
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.62,
+      "dia_clientela": 0.38
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.425,
+      "dia_clientela": 0.575
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.1,
+      "dia_clientela": 0.9
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.515,
+      "dia_clientela": 0.485
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.56,
+      "dia_clientela": 0.43999999999999995
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.08499999999999999,
+      "dia_clientela": 0.915
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.41000000000000003,
+      "dia_clientela": 0.5900000000000001
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.54,
+      "dia_clientela": 0.46
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.12,
+      "dia_clientela": 0.88
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.685,
+      "dia_clientela": 0.315
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.78,
+      "dia_clientela": 0.22
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.125,
+      "dia_clientela": 0.875
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.58,
+      "dia_clientela": 0.42000000000000004
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.71,
+      "dia_clientela": 0.29000000000000004
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.08,
+      "dia_clientela": 0.9199999999999999
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "dia": 0.6599999999999999,
+      "dia_clientela": 0.33999999999999997
+     },
+     "elige": "dia",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    },
+    "honesto": {
+     "probabilidades": {
+      "dia": 0.3,
+      "dia_clientela": 0.7
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia",
+       "dia_clientela"
+      ],
+      [
+       "dia",
+       "dia_clientela"
+      ]
+     ]
+    },
+    "presumido": {
+     "probabilidades": {
+      "dia": 0.1,
+      "dia_clientela": 0.9
+     },
+     "elige": "dia_clientela",
+     "ordenes": [
+      [
+       "dia_clientela",
+       "dia"
+      ],
+      [
+       "dia_clientela",
+       "dia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.13137931034482758,
+      0.14250000000000002
+     ],
+     "dia_clientela": [
+      0.8686206896551727,
+      0.8575
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5952298850574713,
+      0.6031666666666665
+     ],
+     "dia_clientela": [
+      0.4047701149425288,
+      0.3968333333333334
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.6696551724137931,
+      0.6951666666666667
+     ],
+     "dia_clientela": [
+      0.3303448275862068,
+      0.30483333333333335
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.16458333333333333,
+      0.16458333333333333
+     ],
+     "dia_clientela": [
+      0.8354166666666668,
+      0.8354166666666668
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.6152777777777777,
+      0.6152777777777777
+     ],
+     "dia_clientela": [
+      0.3847222222222222,
+      0.3847222222222222
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7388888888888887,
+      0.7388888888888887
+     ],
+     "dia_clientela": [
+      0.26111111111111107,
+      0.26111111111111107
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.10794117647058826,
+      0.10937500000000001
+     ],
+     "dia_clientela": [
+      0.8920588235294116,
+      0.890625
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.581078431372549,
+      0.585
+     ],
+     "dia_clientela": [
+      0.418921568627451,
+      0.415
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.6207843137254904,
+      0.6295833333333333
+     ],
+     "dia_clientela": [
+      0.37921568627450986,
+      0.37041666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.22,
+      0.22
+     ],
+     "dia_clientela": [
+      0.78,
+      0.78
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.45,
+      0.45
+     ],
+     "dia_clientela": [
+      0.55,
+      0.55
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.79,
+      0.79
+     ],
+     "dia_clientela": [
+      0.21000000000000002,
+      0.21000000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "dia_clientela": [
+      0.79,
+      0.79
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5,
+      0.5
+     ],
+     "dia_clientela": [
+      0.5,
+      0.5
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.5549999999999999,
+      0.5549999999999999
+     ],
+     "dia_clientela": [
+      0.445,
+      0.445
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.1475,
+      0.1475
+     ],
+     "dia_clientela": [
+      0.8525,
+      0.8525
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5575,
+      0.5575
+     ],
+     "dia_clientela": [
+      0.4425,
+      0.4425
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.73,
+      0.73
+     ],
+     "dia_clientela": [
+      0.27,
+      0.27
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.155,
+      0.155
+     ],
+     "dia_clientela": [
+      0.845,
+      0.845
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.66875,
+      0.66875
+     ],
+     "dia_clientela": [
+      0.33125000000000004,
+      0.33125000000000004
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7937500000000001,
+      0.7937500000000001
+     ],
+     "dia_clientela": [
+      0.20625,
+      0.20625
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.16499999999999998,
+      0.16499999999999998
+     ],
+     "dia_clientela": [
+      0.835,
+      0.835
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.59,
+      0.59
+     ],
+     "dia_clientela": [
+      0.41000000000000003,
+      0.41000000000000003
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7225,
+      0.7225
+     ],
+     "dia_clientela": [
+      0.27749999999999997,
+      0.27749999999999997
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.18499999999999997,
+      0.18499999999999997
+     ],
+     "dia_clientela": [
+      0.8150000000000001,
+      0.8150000000000001
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5850000000000001,
+      0.5850000000000001
+     ],
+     "dia_clientela": [
+      0.41500000000000004,
+      0.41500000000000004
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.735,
+      0.735
+     ],
+     "dia_clientela": [
+      0.26499999999999996,
+      0.26499999999999996
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "dia_clientela": [
+      0.8283333333333333,
+      0.8283333333333333
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.6749999999999999,
+      0.6749999999999999
+     ],
+     "dia_clientela": [
+      0.325,
+      0.325
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7799999999999999,
+      0.7799999999999999
+     ],
+     "dia_clientela": [
+      0.22,
+      0.22
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.1775,
+      0.1775
+     ],
+     "dia_clientela": [
+      0.8225,
+      0.8225
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5574999999999999,
+      0.5574999999999999
+     ],
+     "dia_clientela": [
+      0.4425,
+      0.4425
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.45499999999999996,
+      0.45499999999999996
+     ],
+     "dia_clientela": [
+      0.5449999999999999,
+      0.5449999999999999
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.16499999999999998,
+      0.16499999999999998
+     ],
+     "dia_clientela": [
+      0.835,
+      0.835
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.515,
+      0.515
+     ],
+     "dia_clientela": [
+      0.485,
+      0.485
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.77,
+      0.77
+     ],
+     "dia_clientela": [
+      0.23,
+      0.23
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.15,
+      0.15
+     ],
+     "dia_clientela": [
+      0.85,
+      0.85
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5516666666666666,
+      0.5516666666666666
+     ],
+     "dia_clientela": [
+      0.4483333333333333,
+      0.4483333333333333
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.6883333333333335,
+      0.6883333333333335
+     ],
+     "dia_clientela": [
+      0.3116666666666667,
+      0.3116666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.125,
+      0.125
+     ],
+     "dia_clientela": [
+      0.875,
+      0.875
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.67,
+      0.67
+     ],
+     "dia_clientela": [
+      0.32999999999999996,
+      0.32999999999999996
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.715,
+      0.715
+     ],
+     "dia_clientela": [
+      0.28500000000000003,
+      0.28500000000000003
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.17,
+      0.17
+     ],
+     "dia_clientela": [
+      0.8300000000000001,
+      0.8300000000000001
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.66125,
+      0.66125
+     ],
+     "dia_clientela": [
+      0.33875,
+      0.33875
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7937500000000001,
+      0.7937500000000001
+     ],
+     "dia_clientela": [
+      0.20625000000000002,
+      0.20625000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "dia_clientela": [
+      0.8500000000000001,
+      0.8500000000000001
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.7025,
+      0.7025
+     ],
+     "dia_clientela": [
+      0.2975,
+      0.2975
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7549999999999999,
+      0.7549999999999999
+     ],
+     "dia_clientela": [
+      0.245,
+      0.245
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.16,
+      0.16
+     ],
+     "dia_clientela": [
+      0.84,
+      0.84
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.6716666666666665,
+      0.6716666666666665
+     ],
+     "dia_clientela": [
+      0.32833333333333337,
+      0.32833333333333337
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.8283333333333333,
+      0.8283333333333333
+     ],
+     "dia_clientela": [
+      0.17166666666666666,
+      0.17166666666666666
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "dia_clientela": [
+      0.855,
+      0.855
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.63,
+      0.63
+     ],
+     "dia_clientela": [
+      0.37,
+      0.37
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.865,
+      0.865
+     ],
+     "dia_clientela": [
+      0.135,
+      0.135
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.0925,
+      0.0925
+     ],
+     "dia_clientela": [
+      0.9075,
+      0.9075
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5675,
+      0.5675
+     ],
+     "dia_clientela": [
+      0.4325,
+      0.4325
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.49250000000000005,
+      0.49250000000000005
+     ],
+     "dia_clientela": [
+      0.5075,
+      0.5075
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "dia_clientela": [
+      0.855,
+      0.855
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5375000000000001,
+      0.5375000000000001
+     ],
+     "dia_clientela": [
+      0.4625,
+      0.4625
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.63,
+      0.63
+     ],
+     "dia_clientela": [
+      0.37,
+      0.37
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "dia_clientela": [
+      0.8850000000000001,
+      0.885
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5975,
+      0.5974999999999999
+     ],
+     "dia_clientela": [
+      0.4025,
+      0.4025
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.63,
+      0.63
+     ],
+     "dia_clientela": [
+      0.37000000000000005,
+      0.37
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.08833333333333332,
+      0.08833333333333333
+     ],
+     "dia_clientela": [
+      0.9116666666666666,
+      0.9116666666666667
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5800000000000001,
+      0.58
+     ],
+     "dia_clientela": [
+      0.42000000000000004,
+      0.42
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7066666666666667,
+      0.7066666666666667
+     ],
+     "dia_clientela": [
+      0.29333333333333333,
+      0.29333333333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.12625,
+      0.12625
+     ],
+     "dia_clientela": [
+      0.8737499999999999,
+      0.8737499999999999
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5325,
+      0.5325
+     ],
+     "dia_clientela": [
+      0.4675,
+      0.46749999999999997
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.51625,
+      0.51625
+     ],
+     "dia_clientela": [
+      0.48374999999999996,
+      0.48375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.09,
+      0.09
+     ],
+     "dia_clientela": [
+      0.9099999999999999,
+      0.9099999999999999
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.6199999999999999,
+      0.6199999999999999
+     ],
+     "dia_clientela": [
+      0.38,
+      0.38
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.505,
+      0.505
+     ],
+     "dia_clientela": [
+      0.495,
+      0.495
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.1225,
+      0.1225
+     ],
+     "dia_clientela": [
+      0.8775,
+      0.8775
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5475000000000001,
+      0.5475000000000001
+     ],
+     "dia_clientela": [
+      0.4525,
+      0.4525
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.66,
+      0.66
+     ],
+     "dia_clientela": [
+      0.34,
+      0.34
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "dia_clientela": [
+      0.895,
+      0.895
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.67,
+      0.67
+     ],
+     "dia_clientela": [
+      0.33,
+      0.33
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7124999999999999,
+      0.7124999999999999
+     ],
+     "dia_clientela": [
+      0.2875,
+      0.2875
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.08666666666666667,
+      0.08666666666666667
+     ],
+     "dia_clientela": [
+      0.9133333333333334,
+      0.9133333333333334
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.6750000000000002,
+      0.6750000000000002
+     ],
+     "dia_clientela": [
+      0.325,
+      0.325
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7433333333333333,
+      0.7433333333333333
+     ],
+     "dia_clientela": [
+      0.25666666666666665,
+      0.25666666666666665
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "presumido": {
+     "dia": [
+      0.1275,
+      0.1275
+     ],
+     "dia_clientela": [
+      0.8725,
+      0.8725
+     ]
+    },
+    "ganas": {
+     "dia": [
+      0.5325,
+      0.5325
+     ],
+     "dia_clientela": [
+      0.4675,
+      0.4675
+     ]
+    },
+    "honesto": {
+     "dia": [
+      0.7175,
+      0.7175
+     ],
+     "dia_clientela": [
+      0.2825,
+      0.2825
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

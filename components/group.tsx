@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Children, createContext, isValidElement, useCallback, useContext, useLayoutEffect, useState, type ReactNode, type Ref } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type AccessibilityActionEvent, type AccessibilityActionInfo, type AccessibilityRole, type AccessibilityState, type AccessibilityValue, type LayoutChangeEvent, type StyleProp, type TextStyle, type TouchableOpacityProps, type ViewProps, type ViewStyle, type GestureResponderEvent } from 'react-native';
 
+import { iconCentering } from '@/lib/icon-optics';
 import { tileSize } from '@/lib/menu-tile';
 import { IconSize, Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -16,12 +17,12 @@ import { noWidow } from '@/lib/typography';
  * Etiqueta del grupo, en minúsculas y en la columna de lo que va adentro (28). `right`: una cuenta, en la
  * columna de la derecha de las filas, o un control, a la orilla de la caja.
  */
-export function GroupLabel({ children, right, first = false, style, accessibilityLabel }: { children: string; right?: ReactNode; first?: boolean; style?: StyleProp<ViewStyle>; accessibilityLabel?: string }) {
+export function GroupLabel({ children, right, first = false, plain = false, style, accessibilityLabel }: { children: string; right?: ReactNode; first?: boolean; /** Sobre una lista sin caja: en la columna del recuadro (16). */ plain?: boolean; style?: StyleProp<ViewStyle>; accessibilityLabel?: string }) {
   const { theme } = useTheme();
   const control = right !== undefined && typeof right !== 'string';
   return (
     <View
-      style={[s.labelRow, first && s.labelFirst, control && s.labelControl, style]}
+      style={[s.labelRow, first && s.labelFirst, control && s.labelControl, plain && s.labelPlain, style]}
       {...(accessibilityLabel ? { accessible: true, accessibilityRole: 'header' as const, accessibilityLabel } : null)}>
       <Text style={[s.label, { color: theme.textSecondary }]} accessibilityRole={accessibilityLabel ? undefined : 'header'} allowFontScaling={true}>{noWidow(children)}</Text>
       {typeof right === 'string' ? <Text style={[s.labelCount, { color: theme.textSecondary }]}>{right}</Text> : right}
@@ -54,14 +55,16 @@ export function Contour({ first = true, last = true, radius = Radius.card, color
 /**
  * La caja: superficie, radio 18 y contorno. `padded`, si adentro no van filas: 12 por los
  * cuatro lados. `outline`: otro color de contorno, o `null` si la caja va en color.
+ * `plain`: la lista sin caja, como Instagram (seguidores, 6 dic 2026): las mismas filas, sin
+ * fondo ni contorno, con el recuadro en 16 y el texto en 72; al tocar se iluminan igual.
  */
-export function Group({ children, padded = false, outline, style, ...view }: ViewProps & { padded?: boolean; outline?: string | null }) {
+export function Group({ children, padded = false, outline, plain = false, style, ...view }: ViewProps & { padded?: boolean; outline?: string | null; plain?: boolean }) {
   const { theme } = useTheme();
   const rows = useRowSlots(children);
   return (
-    <View {...view} style={[s.group, { backgroundColor: theme.surface }, padded && s.padded, style]}>
+    <View {...view} style={[s.group, plain ? s.plain : { backgroundColor: theme.surface }, padded && s.padded, style]}>
       {rows}
-      {outline !== null && <Contour color={outline} />}
+      {outline !== null && !plain && <Contour color={outline} />}
     </View>
   );
 }
@@ -141,11 +144,12 @@ export function Tile({ children, background }: { children: ReactNode; background
   return <View style={[s.tile, { width: size, height: size, borderRadius: size / 4, backgroundColor: background ?? theme.iconBg }]}>{children}</View>;
 }
 
-/** Recuadro con un ícono: ajustes y acciones. */
+/** Recuadro con un ícono: ajustes y acciones. El dibujo, en el centro (`lib/icon-optics`). */
 export function IconTile({ icon, color, background }: { icon: keyof typeof Ionicons.glyphMap; color?: string; background?: string }) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
-  return <Tile background={background}><Ionicons name={icon} size={Math.round(tileSize(fontScale) / 2)} color={color ?? theme.textSecondary} /></Tile>;
+  const size = Math.round(tileSize(fontScale) / 2);
+  return <Tile background={background}><Ionicons name={icon} size={size} color={color ?? theme.textSecondary} style={iconCentering(icon, size)} /></Tile>;
 }
 
 /** El círculo de elegir, en la columna del recuadro. */
@@ -153,9 +157,10 @@ export function CheckTile({ checked }: { checked: boolean | 'mixed' }) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
   const size = tileSize(fontScale);
+  const icon = checked === 'mixed' ? 'remove-circle-outline' : checked ? 'checkmark-circle' : 'ellipse-outline';
   return (
     <View style={[s.tile, { width: size, height: size }]}>
-      <Ionicons name={checked === 'mixed' ? 'remove-circle-outline' : checked ? 'checkmark-circle' : 'ellipse-outline'} size={IconSize.tile} color={checked ? theme.accent : theme.textMute} />
+      <Ionicons name={icon} size={IconSize.tile} color={checked ? theme.accent : theme.textMute} style={iconCentering(icon, IconSize.tile)} />
     </View>
   );
 }
@@ -206,6 +211,9 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
   const { fontScale } = useWindowDimensions();
   const size = tileSize(fontScale);
   const [pressed, setPressed] = useState(false);
+  // Lo que mide el control de la derecha: el texto le deja su lugar y 12 de aire (el «···»
+  // de 44 deja 36, como siempre; «Seguir» deja lo suyo). Nunca se enciman.
+  const [accessoryWidth, setAccessoryWidth] = useState(44);
   // Elegida (o seleccionada en una lista): se queda iluminada y se junta con las de junto.
   const chosen = selected || lit;
   const slot = useContext(RowSlotContext);
@@ -231,8 +239,8 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
           )}
         </View>
         {right}
-        {!!accessory && <View style={s.accessorySpace} />}
-        {chevron && <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} />}
+        {!!accessory && <View style={{ width: Math.max(0, accessoryWidth - Layout.inset + 4) }} />}
+        {chevron && <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} style={iconCentering('chevron-forward', IconSize.inline)} />}
       </View>
     </View>
   );
@@ -254,7 +262,15 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
       {content}
     </TouchableOpacity>
   );
-  return accessory ? <View>{row}<View style={s.accessory} pointerEvents="box-none">{accessory}</View></View> : row;
+  return accessory ? (
+    <View>
+      {row}
+      <View style={s.accessory} pointerEvents="box-none"
+        onLayout={(event) => { const next = Math.ceil(event.nativeEvent.layout.width); if (next !== accessoryWidth) setAccessoryWidth(next); }}>
+        {accessory}
+      </View>
+    </View>
+  ) : row;
 }
 
 // Un respiro antes de iluminar: al desplazar la lista, las filas no parpadean (como en iOS).
@@ -266,9 +282,12 @@ const s = StyleSheet.create({
   // Con un control (Menús, «···»), etiqueta y control asientan a 8 de su caja, como
   // toda etiqueta (medido el 1 dic: centrada, la etiqueta quedaba a 21).
   labelControl: { alignItems: 'flex-end', paddingRight: 0 },
+  labelPlain: { paddingHorizontal: 0 },
   label: { ...Type.label, flex: 1, minWidth: 0 },
   labelCount: { ...Type.label, flexShrink: 0, fontVariant: ['tabular-nums'] },
   group: { borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden' },
+  // Sin caja: la fila sale 12 hacia la orilla, así su recuadro queda en el margen (16).
+  plain: { marginHorizontal: -Layout.inset },
   padded: { padding: Layout.inset },
   contour: { ...StyleSheet.absoluteFillObject, borderCurve: 'continuous', borderLeftWidth: 1, borderRightWidth: 1 },
   lit: { position: 'absolute', top: Layout.lit, right: Layout.lit, bottom: Layout.lit, left: Layout.lit, borderRadius: Radius.row, borderCurve: 'continuous' },
@@ -282,7 +301,6 @@ const s = StyleSheet.create({
   body: { flex: 1, minWidth: 0, paddingVertical: Layout.row, paddingRight: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },
   bodyTop: { alignItems: 'flex-start' },
   copy: { flex: 1, minWidth: 0 },
-  accessorySpace: { width: 36 },
   accessory: { position: 'absolute', top: 0, bottom: 0, right: 0, justifyContent: 'center' },
   title: { ...Type.row },
   regular: { fontWeight: '400' },

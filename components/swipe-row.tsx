@@ -17,8 +17,13 @@ import ReAnimated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSha
 // - Una sola fila abierta a la vez: tocar otra fila, tocar fuera, desplazar
 //   la lista o empezar a arrastrar la cierra. Tocar la fila abierta solo la
 //   cierra (no hace lo de la fila).
+// - Más allá de los botones crece lo que está junto a ellos: el aire
+//   (`actionGap`) o el primer botón.
 // - Con `fullSwipe`, deslizar hasta el fondo hace la última acción (Eliminar)
-//   con un golpecito al pasar el punto, y la fila se va.
+//   con un golpecito al pasar el punto: como iOS, en ese momento su color cubre
+//   a las demás y al aire (su palabra se queda donde estaba), y la fila se va.
+//   Antes (6 dic 2026) el rojo crecía del otro lado del aire, pegado al
+//   platillo, y se veía encimado.
 // - Mantener presionado (el arrastre que llega en `drag`) compite con
 //   deslizar: el primero que empieza gana (`Gesture.Race`).
 //
@@ -39,6 +44,8 @@ const SPRING = { duration: SNAP_MS, dampingRatio: 1 };
 const QUICK = { duration: 120, easing: Easing.out(Easing.cubic) };
 // Eliminar: la fila sale completa hacia la izquierda.
 const OUT = { duration: 200, easing: Easing.out(Easing.cubic) };
+// Al pasar el punto de hasta el fondo, la última acción cubre a las demás (número de Patio).
+const COVER = { duration: 150, easing: Easing.out(Easing.cubic) };
 
 // La fila abierta (solo una): se cierra cuando se toca cualquier otra cosa.
 type OpenRow = { id: number; close: () => void; rect: { x: number; y: number; width: number; height: number } | null };
@@ -87,14 +94,17 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
   const start = useSharedValue(0);
   const width = useSharedValue(0);
   const armed = useSharedValue(false);
+  // 0 → 1: la última acción cubre a las demás (hasta el fondo).
+  const cover = useSharedValue(0);
   const [isOpen, setIsOpen] = useState(false);
   const actionsRef = useRef(actions);
   actionsRef.current = actions;
   const widths = actions.map((action) => actionWidth(action.label));
   const total = widths.reduce((sum, item) => sum + item, 0) + actionGap;
-  // Lo que se destapa más allá de los botones toma el color del botón que se
-  // estira: el de hasta el fondo (Eliminar) o el primero (como iOS).
-  const fill = (fullSwipe ? actions[actions.length - 1] : actions[0])?.color;
+  const lastWidth = widths[widths.length - 1] ?? 0;
+  // Lo que se destapa más allá de los botones sigue a lo que tiene junto: el
+  // aire (el fondo de la fila) o el primer botón, que se estira (como iOS).
+  const fill = actionGap > 0 ? background[0] : actions[0]?.color;
 
   const close = () => {
     x.value = reduceMotion ? withTiming(0, QUICK) : withSpring(0, SPRING);
@@ -129,13 +139,18 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
       action.onPress();
       // Si la fila sigue aquí (la acción no se pudo, p. ej. la única sección
       // de hoy), regresa: nunca se queda empujada.
-      setTimeout(() => { if (mounted.current) x.value = reduceMotion ? withTiming(0, QUICK) : withSpring(0, SPRING); }, 260);
+      setTimeout(() => {
+        if (!mounted.current) return;
+        cover.value = 0;
+        x.value = reduceMotion ? withTiming(0, QUICK) : withSpring(0, SPRING);
+      }, 260);
       return;
     }
     x.value = reduceMotion ? withTiming(0, QUICK) : withSpring(0, SPRING);
     action.onPress();
   };
   const slideOutAndRun = (index: number) => {
+    cover.value = reduceMotion ? 1 : withTiming(1, COVER);
     x.value = withTiming(-width.value, OUT, (finished) => {
       if (finished) runOnJS(run)(index, true);
     });
@@ -165,13 +180,17 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
     .activeOffsetX([-14, 14])
     .failOffsetY([-10, 10])
     .onBegin(() => { runOnJS(onTouched)(); })
-    .onStart(() => { start.value = x.value; armed.value = false; })
+    .onStart(() => { start.value = x.value; armed.value = false; cover.value = 0; })
     .onUpdate((event) => {
       let next = Math.min(0, start.value + event.translationX);
       if (fullSwipe) {
         next = Math.max(-width.value, next);
         const past = -next > width.value * FULL_SWIPE;
-        if (past !== armed.value) { armed.value = past; runOnJS(onTick)(); }
+        if (past !== armed.value) {
+          armed.value = past;
+          cover.value = reduce ? (past ? 1 : 0) : withTiming(past ? 1 : 0, COVER);
+          runOnJS(onTick)();
+        }
       } else if (-next > total) {
         // Más allá de los botones, resiste (como iOS).
         next = -(total + (-next - total) * 0.3);
@@ -189,7 +208,7 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
       runOnJS(onSettle)(stays);
     });
     return scrollRef ? pan.blocksExternalGesture(scrollRef as unknown as Parameters<typeof pan.blocksExternalGesture>[0]) : pan;
-  }, [fullSwipe, total, last, scrollRef, reduce, x, start, width, armed, onTouched, onTick, onRun, onSettle]);
+  }, [fullSwipe, total, last, scrollRef, reduce, x, start, width, armed, cover, onTouched, onTick, onRun, onSettle]);
   swipe.enabled(enabled);
   const gesture = useMemo(() => (drag ? Gesture.Race(drag, swipe) : swipe), [drag, swipe]);
 
@@ -199,6 +218,11 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
   // desplazada: en reposo, al levantarla para moverla (su lugar se encoge y
   // se vuelve invisible) o mientras los demás se recorren, nada asoma detrás.
   const reveal = useAnimatedStyle(() => ({ width: Math.max(total, -x.value), opacity: x.value < -0.5 ? 1 : 0 }));
+  // Hasta el fondo: la última acción crece desde su lugar hasta cubrir todo lo destapado.
+  const covering = useAnimatedStyle(() => ({
+    width: lastWidth + (Math.max(total, -x.value) - lastWidth) * cover.value,
+    opacity: cover.value > 0 ? 1 : 0,
+  }));
 
   return (
     <View
@@ -222,6 +246,14 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
             <Text style={styles.actionText} numberOfLines={action.label.includes('\n') ? 2 : 1} maxFontSizeMultiplier={1.2}>{action.label}</Text>
           </TouchableOpacity>
         ))}
+        {fullSwipe && actions[last] && (
+          <ReAnimated.View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+            style={[styles.cover, { backgroundColor: actions[last].color }, covering]}>
+            <View style={[styles.coverLabel, { width: lastWidth }]}>
+              <Text style={styles.actionText} numberOfLines={actions[last].label.includes('\n') ? 2 : 1} maxFontSizeMultiplier={1.2}>{actions[last].label}</Text>
+            </View>
+          </ReAnimated.View>
+        )}
       </ReAnimated.View>
       <GestureDetector gesture={gesture}>
         <ReAnimated.View collapsable={false} style={[style, { backgroundColor: background[0] }, content]}>
@@ -242,5 +274,8 @@ const styles = StyleSheet.create({
   reveal: { position: 'absolute', top: 0, bottom: 0, right: 0, flexDirection: 'row', justifyContent: 'flex-end' },
   // A todo lo alto de la fila, la palabra al centro.
   action: { alignSelf: 'stretch', alignItems: 'center', justifyContent: 'center' },
+  // Encima de las demás, desde la derecha; su palabra, en el mismo lugar que la del botón.
+  cover: { position: 'absolute', top: 0, bottom: 0, right: 0 },
+  coverLabel: { position: 'absolute', top: 0, bottom: 0, right: 0, alignItems: 'center', justifyContent: 'center' },
   actionText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: '#fff', textAlign: 'center' },
 });

@@ -14,9 +14,8 @@ import {
   getSystemNotificationStatus,
   type NotificationPreferences,
   updateRemoteNotificationPreferences,
-  syncSavedPatioNotificationSubscriptions,
 } from '@/lib/community-notifications';
-import { getFavoritePatioIds } from '@/lib/favorites';
+import { syncFollows } from '@/lib/favorites';
 import { getReminder, setReminder } from '@/lib/local-reminders';
 import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -98,10 +97,9 @@ export default function AvisosScreen() {
     try {
       const next = await updateRemoteNotificationPreferences(patch);
       setRemote(next);
-      if (patch.patioPublications !== undefined) {
-        const savedIds = await getFavoritePatioIds();
-        await syncSavedPatioNotificationSubscriptions(savedIds);
-      }
+      // Que cada lugar que sigues tenga sus avisos en el servidor; si no hay red,
+      // se manda después (lib/sync-outbox.ts).
+      if (patch.patioPublications !== undefined) void syncFollows().catch(() => {});
       setSystem(await getSystemNotificationStatus());
     } catch (error) {
       setRemote(previous);

@@ -20,8 +20,14 @@ export async function getProStatus(negocioId: string): Promise<ProStatus | null>
   return { proUntil: row?.pro_until ? new Date(row.pro_until) : null, noticesLeft: Number(row?.notices_left ?? 0) };
 }
 
-export async function sendSpecialNotice(negocioId: string, text: string, imagePath: string | null = null): Promise<void> {
-  const { error } = await supabase.functions.invoke('send-special-notice', { body: { fonditaId: negocioId, text, ...(imagePath ? { imagePath } : {}) } });
+/**
+ * La promoción en dos partes (7 dic 2026): `text`, el renglón (40) que llega en la notificación;
+ * `details`, opcionales (140), solo para la ficha. Lo que pasa, el servidor lo rechaza (422).
+ */
+export async function sendSpecialNotice(negocioId: string, text: string, imagePath: string | null = null, details: string | null = null): Promise<void> {
+  const { error } = await supabase.functions.invoke('send-special-notice', {
+    body: { fonditaId: negocioId, text, ...(details ? { details } : {}), ...(imagePath ? { imagePath } : {}) },
+  });
   if (!error) return;
   const context = 'context' in error ? (error as { context?: unknown }).context : null;
   if (context instanceof Response && [400, 402, 422, 429].includes(context.status)) {
@@ -53,10 +59,13 @@ export async function setFeaturedDish(negocioId: string, dishName: string | null
 }
 
 export type PatioNotice = {
+  /** El renglón (40): lo único que llega en la notificación y en el resumen. */
   body: string;
   createdAt: Date;
   kind?: 'promo' | 'operation' | 'fresh';
   image?: string | null;
+  /** Detalles de la promoción (opcionales, hasta 140, 7 dic 2026): solo en la ficha. */
+  details?: string | null;
   /** Para darle «me gusta» (solo avisos especiales). */
   id?: string;
   likes?: number;
@@ -95,7 +104,7 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
     return {
       featuredDish: demo?.featuredDishName ? canonicalDishName(demo.featuredDishName) : null,
       notice: await withMyLike(demo?.notice
-        ? { body: demo.notice, createdAt: new Date(), kind: 'promo', image: demo.noticeImage, id: `demo-notice-${negocioId}`, likes: demo.noticeLikes ?? 0, comments: demoNoticeCommentCount(`demo-notice-${negocioId}`) }
+        ? { body: demo.notice, details: demo.noticeDetails, createdAt: new Date(), kind: 'promo', image: demo.noticeImage, id: `demo-notice-${negocioId}`, likes: demo.noticeLikes ?? 0, comments: demoNoticeCommentCount(`demo-notice-${negocioId}`) }
         : null),
     };
   }
@@ -113,6 +122,8 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
         createdAt: new Date(row.notice_at),
         kind: row.notice_kind === 'operation' ? 'operation' : row.notice_kind === 'fresh' ? 'fresh' : 'promo',
         image: noticeImageUrl(row.notice_image),
+        // Los avisos de antes (y el servidor sin la migración 20261208090000) no traen detalles.
+        details: row.notice_details ?? null,
         id: row.notice_id ?? undefined,
         likes: Number(row.notice_likes ?? 0),
         liked: !!row.notice_liked,

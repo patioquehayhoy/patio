@@ -93,7 +93,7 @@ export default function CrearScreen() {
             accessibilityLabel="Escribir a mano">
             <Ionicons name="create-outline" size={20} color={c.text} />
             <Text style={s.tileTitle}>{noWidow('Escribir a mano')}</Text>
-            <Text style={s.tileSub}>{noWidow('Siempre gratis')}</Text>
+            <Text style={s.tileSub}>{noWidow('Platillo por platillo')}</Text>
           </BoxButton>
         </View>
         {!!lastMenu && (

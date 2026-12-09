@@ -3,11 +3,9 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, StyleSheet, Text } from 'react-native';
 
-import { AccountDeletionRow } from '@/components/account-deletion-row';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { signOutAccount } from '@/lib/account-session';
-import { getBlockedUsers } from '@/lib/content-safety';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ONBOARDING_DONE_KEY, saveUserRole } from '@/lib/entry-flow';
 import { supabase } from '@/lib/supabase';
@@ -22,17 +20,14 @@ export function AccountSettings({ role }: { role: 'foodie' | 'fondero' }) {
   const { theme, toggleTheme } = useTheme();
   const sc = settingsColors(theme);
   const [hasSession, setHasSession] = useState(false);
-  // Bloquear vive en el menú ••• de cada perfil y reseña (Apple 1.2). La lista
-  // para desbloquear solo aparece cuando hay alguien bloqueado.
-  const [blockedCount, setBlockedCount] = useState(0);
+  const [email, setEmail] = useState<string | null>(null);
 
   useFocusEffect(useCallback(() => {
     let active = true;
     supabase.auth.getSession().then(({ data }) => {
       if (!active) return;
       setHasSession(!!data.session);
-      if (data.session) getBlockedUsers().then((list) => { if (active) setBlockedCount(list.length); }).catch(() => {});
-      else setBlockedCount(0);
+      setEmail(data.session?.user.email ?? null);
     }).catch(() => {});
     return () => { active = false; };
   }, []));
@@ -69,11 +64,12 @@ export function AccountSettings({ role }: { role: 'foodie' | 'fondero' }) {
         <SettingsRow c={sc} icon="sparkles-outline" title="Nuestro manifiesto" onPress={() => router.push('/manifiesto')} />
       </SettingsGroup>
 
-      {(fondero || hasSession) && <SettingsGroup c={sc} label="Cuenta">
+      {/* Tu cuenta (5 dic 2026): el correo, las cuentas bloqueadas (bloquear vive en el
+          ••• de cada perfil y reseña, Apple 1.2) y, al final, «Eliminar cuenta». */}
+      {(fondero || hasSession) && <SettingsGroup c={sc}>
+        {hasSession && <SettingsRow c={sc} icon="person-circle-outline" title="Tu cuenta" sub={email ?? undefined} onPress={() => router.push('/tu-cuenta')} />}
         {fondero && <SettingsRow c={sc} icon="repeat-outline" title="Cambiar a tu perfil" onPress={switchToFoodie} />}
-        {blockedCount > 0 && <SettingsRow c={sc} icon="ban-outline" title="Cuentas bloqueadas" sub={`${blockedCount}`} onPress={() => router.push('/privacidad')} />}
-        {(hasSession || fondero) && <SettingsRow c={sc} icon="log-out-outline" title="Cerrar sesión" onPress={signOut} />}
-        {hasSession && <AccountDeletionRow c={sc} />}
+        <SettingsRow c={sc} icon="log-out-outline" title="Cerrar sesión" onPress={signOut} />
       </SettingsGroup>}
 
       {/* Solo en desarrollo: recorrer la bienvenida y el alta con botones reales. */}

@@ -24,7 +24,7 @@ import { PrivacyConsentLine } from '@/components/privacy-consent-line';
 import { AgentSpinner } from '@/components/agent-spinner';
 import { LOGIN_CALLBACK_URL } from '@/lib/auth';
 import { isValidEmail } from '@/lib/auth-links';
-import { completeOnboarding, saveUserRole } from '@/lib/entry-flow';
+import { completeOnboarding, getUserRole, saveUserRole, type UserRole } from '@/lib/entry-flow';
 import { supabase } from '@/lib/supabase';
 import { Colors } from '@/lib/colors';
 import { Fonts, Layout, Radius, Type } from '@/lib/theme';
@@ -69,10 +69,15 @@ export default function FonderoAccesoScreen() {
   const sending = useRef(false);
   const brandFade = useRef(new Animated.Value(1)).current;
 
+  // Quien llega por «¿Tienes un negocio?» y se regresa sin pedir su código
+  // sigue siendo comensal: al volver a abrir la app, ve el mapa y no la entrada.
+  const askedCode = useRef(false);
   useEffect(() => {
     // Invariante de navegación: cualquier entrada —incluido un deep link— a
     // este acceso pertenece al recorrido de quien publica.
-    saveUserRole('fondero').catch(() => {});
+    let previous: UserRole | null = null;
+    void getUserRole().then((role) => { previous = role; return saveUserRole('fondero'); }).catch(() => {});
+    return () => { if (!askedCode.current && previous === 'foodie') saveUserRole('foodie').catch(() => {}); };
   }, []);
 
   // El logo vive en el centro exacto; al subir el teclado se desvanece
@@ -102,6 +107,7 @@ export default function FonderoAccesoScreen() {
         options: { emailRedirectTo: LOGIN_CALLBACK_URL, shouldCreateUser: true },
       });
       if (err) { showAuthError(err); return false; }
+      askedCode.current = true;
       setEmail(trimmed);
       setSent(true);
       return true;
@@ -169,8 +175,8 @@ export default function FonderoAccesoScreen() {
 
           {!sent ? (
             <View style={s.actionArea}>
-              <Text style={s.title} allowFontScaling={true} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.4}>{noWidow('Que te encuentren hoy.')}</Text>
-              <Text style={s.sub} allowFontScaling={true} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.7}>
+              <Text style={s.title} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{noWidow('Que te encuentren hoy.')}</Text>
+              <Text style={s.sub} allowFontScaling={true} maxFontSizeMultiplier={1.7}>
                 {noWidow('Publica lo que preparas y aparece en el mapa de quien busca dónde comer cerca. Entras con tu correo, sin contraseñas.')}
               </Text>
               <View style={[s.field, error ? { borderColor: '#E5484D' } : null]}>
@@ -209,10 +215,10 @@ export default function FonderoAccesoScreen() {
             </View>
           ) : (
             <View style={s.actionArea}>
-              <Text style={s.title} allowFontScaling={true} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.4}>{noWidow('Revisa tu correo.')}</Text>
-              <Text style={[s.sub, s.sentLead]} allowFontScaling={true} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.7}>{noWidow('Te mandamos un código y un enlace a')}</Text>
+              <Text style={s.title} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{noWidow('Revisa tu correo.')}</Text>
+              <Text style={[s.sub, s.sentLead]} allowFontScaling={true} maxFontSizeMultiplier={1.7}>{noWidow('Te mandamos un código y un enlace a')}</Text>
               <Text style={s.emailHi} allowFontScaling={true} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.4}>{email}</Text>
-              <Text style={s.sentHint} allowFontScaling={true} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.7}>{noWidow('Revisa spam si el correo no aparece.')}</Text>
+              <Text style={s.sentHint} allowFontScaling={true} maxFontSizeMultiplier={1.7}>{noWidow('Revisa spam si el correo no aparece.')}</Text>
               <EmailCodeForm email={email} role="fondero" onResend={handleSend} />
               <TouchableOpacity
                 style={s.changeLink}
@@ -234,7 +240,7 @@ export default function FonderoAccesoScreen() {
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             accessibilityRole="button"
             accessibilityLabel="Ver lo de hoy, explorar sin publicar">
-            <Text style={s.footerText} allowFontScaling={true} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.5}>
+            <Text style={s.footerText} allowFontScaling={true} maxFontSizeMultiplier={1.5}>
               {noWidow('¿Solo buscas algo rico?')} <Text style={s.footerAccent}>{noWidow('Ver lo de hoy →')}</Text>
             </Text>
           </TouchableOpacity>

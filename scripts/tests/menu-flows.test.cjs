@@ -493,6 +493,13 @@ test('production search supports accents, exact place names, and cached dishes d
   assert.equal(names[0].score, 150);
 });
 
+test('search reads only what the map already loaded, without asking the server', async () => {
+  const f = fixture({ overrides: { '@/lib/supabase': { supabase: { from: (table) => { throw new Error(`search asked the server for ${table}`); } } } } });
+  const { searchLiveMenus } = f.load('lib/menu.ts');
+  const dishes = await searchLiveMenus('cafe de olla', [patio]);
+  assert.equal(dishes[0].item.name, 'Café de olla');
+});
+
 test('search does not revive an old permanent-menu dish when a current menu is loaded', async () => {
   const f = fixture({ overrides: { '@/lib/supabase': { supabase: { from: (table) => queryBuilder({ data: table === 'cartas' ? [{ negocio_id: 'one', secciones: menu('Pozole viejo') }] : [] }) } } } });
   const { searchLiveMenus } = f.load('lib/menu.ts');

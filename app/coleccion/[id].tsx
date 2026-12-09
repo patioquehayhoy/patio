@@ -9,6 +9,7 @@ import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { LoadError } from '@/components/load-error';
 import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
+import { GlassIcon } from '@/components/glass-icon';
 import { Group, GroupLabel } from '@/components/group';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row';
@@ -17,7 +18,7 @@ import { RenameDialog } from '@/components/rename-dialog';
 import { deleteCollection, getCollection, publishCollection, setPatiosInCollection, updateCollection, type PatioCollection } from '@/lib/collections';
 import { FoodieLoading } from '@/components/foodie-loading';
 import { fetchPublicFonditas, type Patio } from '@/lib/patios';
-import { Layout, Press, Radius, Type, useTheme } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { track } from '@/lib/analytics';
 
@@ -164,13 +165,18 @@ export default function CollectionDetail() {
       <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} showsVerticalScrollIndicator={false} onScrollBeginDrag={() => closeOpenSwipeRow()} onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)} keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
         <View style={s.nav}>
           <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Volver" style={s.navButton} onPress={() => router.back()}><Ionicons name="chevron-back" size={20} color={theme.text} /></TouchableOpacity>
-          <TouchableOpacity activeOpacity={0.7} ref={moreRef} accessibilityRole="button" accessibilityLabel="Acciones de la lista" style={s.navButton} onPress={() => { Haptics.selectionAsync().catch(() => {}); setActionsOpen(true); }}><Ionicons name="ellipsis-horizontal" size={20} color={theme.text} /></TouchableOpacity>
+          {/* Arriba a la derecha, como en la ficha: «···» y compartir en su círculo de vidrio (6 dic 2026). */}
+          <View style={s.navActions}>
+            <TouchableOpacity activeOpacity={0.7} ref={moreRef} accessibilityRole="button" accessibilityLabel="Acciones de la lista" style={s.navButton} onPress={() => { Haptics.selectionAsync().catch(() => {}); setActionsOpen(true); }}><Ionicons name="ellipsis-horizontal" size={20} color={theme.text} /></TouchableOpacity>
+            {!!patios.length && <GlassIcon name="arrow-redo-outline" label="Compartir lista" disabled={busy} onPress={share} />}
+          </View>
         </View>
 
         <TextInput accessibilityLabel="Nombre de la lista" maxLength={60} value={item.title} editable={!busy} onChangeText={(title) => patch({ title })} multiline style={[s.title, { color: theme.text }]} />
         <TextInput
           accessibilityLabel="Descripción de la lista"
-          maxLength={300}
+          // El servidor acepta 240 (collections.description); con 300, compartir fallaba.
+          maxLength={240}
           value={item.description}
           editable={!busy}
           onChangeText={(description) => patch({ description })}
@@ -183,9 +189,6 @@ export default function CollectionDetail() {
         {!!patios.length && (
           <View style={s.actions}>
             <Button label="Ver en el mapa" icon="map-outline" accessibilityLabel="Ver esta lista en el mapa" style={s.primaryAction} onPress={() => router.replace({ pathname: '/explorar', params: { collection: item.id } })} />
-            <TouchableOpacity activeOpacity={Press.control} accessibilityRole="button" accessibilityLabel="Compartir" disabled={busy} accessibilityState={{ disabled: busy, busy }} style={[s.shareButton, { backgroundColor: theme.fill }]} onPress={share}>
-              <Ionicons name="arrow-redo-outline" size={20} color={theme.text} />
-            </TouchableOpacity>
           </View>
         )}
 
@@ -199,7 +202,7 @@ export default function CollectionDetail() {
         )}
 
         {!patios.length && (
-          <EmptyState icon="bookmark-outline" title="Esta lista está esperando" body="Cuando guardes un lugar, podrás añadirlo aquí." action="Explorar lugares" onAction={() => router.replace('/explorar')} minHeight={320} />
+          <EmptyState icon="bookmark-outline" title="Esta lista está esperando" body="Cuando guardes un lugar, lo puedes agregar aquí." action="Explorar lugares" onAction={() => router.replace('/explorar')} minHeight={320} />
         )}
       </ScrollView>
       {actions.element}
@@ -230,9 +233,9 @@ const s = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Layout.screen },
   nav: { height: Layout.nav, marginHorizontal: -2, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { ...Type.screen, padding: 0 },
   description: { fontSize: 15, lineHeight: 20, marginTop: 8, padding: 0, minHeight: 24 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 16 },
   primaryAction: { flex: 1 },
-  shareButton: { width: Layout.button, height: Layout.button, borderRadius: Radius.control, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
 });

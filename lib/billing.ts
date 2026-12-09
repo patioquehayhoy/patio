@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from 'expo-modules-core';
-import { Platform } from 'react-native';
+import { Linking, Platform } from 'react-native';
 import type { Purchase } from 'expo-iap';
 import { type BillingPeriod, type PaidPlan } from './plans';
 import { supabase } from './supabase';
@@ -137,4 +137,23 @@ export async function restorePlan(plan: PaidPlan): Promise<boolean> {
     if (verified.active) { active = true; await iap.finishTransaction({ purchase, isConsumable: false }).catch(() => {}); }
   }
   return active;
+}
+
+/**
+ * Las suscripciones de la tienda, para cancelar Pro. Al eliminar la cuenta, Apple pide
+ * avisar que la tienda sigue cobrando hasta que se cancela y llevar ahí. En iOS, la hoja de
+ * Apple dentro de la app; si no se puede (sin la tienda nativa), su página; en Android, la
+ * de Google Play con las de Patio.
+ */
+export async function openStoreSubscriptions(): Promise<void> {
+  if (Platform.OS === 'ios' && requireOptionalNativeModule('ExpoIap')) {
+    try {
+      const iap = await import('expo-iap');
+      await iap.deepLinkToSubscriptions();
+      return;
+    } catch { /* la página de Apple */ }
+  }
+  await Linking.openURL(Platform.OS === 'android'
+    ? 'https://play.google.com/store/account/subscriptions?package=com.parcomx.patio'
+    : 'https://apps.apple.com/account/subscriptions');
 }

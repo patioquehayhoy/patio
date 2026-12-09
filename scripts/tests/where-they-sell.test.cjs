@@ -19,7 +19,7 @@ function load(relative, mocks = {}) {
   return module.exports;
 }
 const puntos = load('lib/puntos.ts');
-const timing = load('lib/publish-timing.ts', { './menu-date': { localMenuDate: localDate } });
+const timing = load('lib/publish-timing.ts', { './menu-date': { localMenuDate: localDate }, './horario': load('lib/horario.ts') });
 
 const ROMA = { latitude: 19.4170, longitude: -99.1620 };
 const NARVARTE = { latitude: 19.3960, longitude: -99.1550 };
@@ -81,7 +81,7 @@ test('the week ahead: next open days at the reminder hour', () => {
   const week = Array.from({ length: 7 }, (_, dia) => ({ dia, cerrado: dia === 0, abre: dia === 0 ? null : '13:00', cierra: dia === 0 ? null : '18:00' }));
   // Viernes 27 nov 2026 en la noche: sábado, (domingo cierra), lunes, martes…
   const slots = timing.nextPublishSlots(week, new Date(2026, 10, 27, 21, 0), 3);
-  assert.deepEqual(slots.map((slot) => slot.label), ['Mañana a las 12 pm', 'El lunes a las 12 pm', 'El martes a las 12 pm']);
+  assert.deepEqual(slots.map((slot) => slot.label), ['Mañana a las 12\u00A0pm', 'El lunes a las 12\u00A0pm', 'El martes a las 12\u00A0pm']);
   assert.deepEqual(slots.map((slot) => slot.fecha), ['2026-11-28', '2026-11-30', '2026-12-01']);
 });
 
@@ -96,16 +96,9 @@ test('menu rhythm: daily for fondas and home cooking, carta for places that sell
   assert.deepEqual(routeForNotification({ type: 'prices_check' }), { pathname: '/menu-editar', params: { desde: 'ultimo' } });
 });
 
-test('vegetarian: suggested only when it looks like it and names no meat; filter uses what the cook marked', () => {
-  const { looksVegetarian, hasVegetarian } = load('lib/dish-diet.ts');
-  assert.equal(looksVegetarian('Quesadilla de flor de calabaza'), true);
-  assert.equal(looksVegetarian('Chiles rellenos de queso'), true);
-  assert.equal(looksVegetarian('Sopa de verduras'), true);
-  assert.equal(looksVegetarian('Tacos de pastor'), false);
-  assert.equal(looksVegetarian('Enchiladas de pollo'), false);
-  assert.equal(looksVegetarian('Quesadilla', 'de chicharrón prensado'), false);
-  assert.equal(looksVegetarian('Fresas con crema'), false); // «res» dentro de «fresas» no es carne, y no hay nada vegetariano claro
-  assert.equal(looksVegetarian('Agua de jamaica'), false);
+test('vegetarian: the map filter counts what Patio read and what the business marked (scripts/tests/dish-diet.test.cjs)', () => {
+  const { hasVegetarian } = load('lib/dish-diet.ts');
   assert.equal(hasVegetarian({ menu: [{ items: [{}, { vegetarian: true }] }] }), true);
+  assert.equal(hasVegetarian({ menu: [{ items: [{}] }], carta: [{ items: [{ vegetarian: true }] }] }), true);
   assert.equal(hasVegetarian({ menu: [{ items: [{}] }], carta: [] }), false);
 });

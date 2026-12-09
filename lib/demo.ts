@@ -130,7 +130,7 @@ export async function getDevPublishedPatio(): Promise<Patio | null> {
 // llamar; Café Dev 3 sin número. Fondita Dev además trae tres precios del
 // menú y la carta debajo de lo de hoy.
 type DevBusy = 'busy' | 'quiet' | 'usual' | 'none';
-type DevQa = { patio: Patio; busy: DevBusy; notice?: string; noticeImage?: string; noticeLikes?: number; featured?: string };
+type DevQa = { patio: Patio; busy: DevBusy; notice?: string; noticeDetails?: string; noticeImage?: string; noticeLikes?: number; featured?: string };
 
 const item = (name: string, price?: string, description?: string, photo?: string, aliases?: string[]): PatioMenuSection['items'][number] => ({
   name, price, description, tags: name.toLowerCase().split(/\s+/).slice(0, 3),
@@ -166,8 +166,10 @@ const devPatio = (id: string, fields: Partial<Patio> & Pick<Patio, 'name' | 'cat
 const DEV_QA: DevQa[] = [
   {
     busy: 'busy',
-    // Aviso especial con la imagen de la marca (cuadrada, como un post de Instagram).
+    // Aviso especial con la imagen de la marca (cuadrada, como un post de Instagram): el
+    // renglón en el límite (40) y sus detalles, que solo se ven en la ficha (7 dic 2026).
     notice: '2×1 en tacos al pastor, hoy de 6 a 9 pm.',
+    noticeDetails: 'En la barra o para llevar, uno por persona. No aplica a domicilio.',
     noticeImage: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=1080&h=1080&fit=crop&q=75',
     noticeLikes: 128,
     featured: 'Mole poblano con pollo',
@@ -287,7 +289,8 @@ const DEV_QA: DevQa[] = [
   },
   {
     busy: 'usual',
-    notice: 'Hoy pastel de zanahoria con 20 % de descuento.',
+    // Un renglón (40) sin imagen ni detalles.
+    notice: 'Pastel de zanahoria, 20 % de descuento',
     patio: devPatio('demo-dev-4', {
       name: 'Pastelería Dev 4',
       categories: ['Postres', 'Café'],
@@ -369,7 +372,8 @@ const bigMenuPrice = (sectionIndex: number, dishIndex: number) => String(25 + ((
 DEV_QA.push({
   busy: 'usual',
   notice: 'Hoy pozole rojo o verde a $85.',
-  // Caso límite del contador de «me gusta» del aviso.
+  // Casos límite: los detalles de la promoción (140) y el contador de «me gusta» del aviso.
+  noticeDetails: 'Con tostadas, crema, lechuga, rábano y orégano. De 1 a 5 de la tarde o hasta que se acabe. El jueves también hay blanco con chicharrón, $90.',
   noticeLikes: 12480,
   featured: 'Chiles en nogada',
   patio: devPatio('demo-dev-6', {
@@ -484,9 +488,9 @@ DEV_QA.push(
 export const DEV_QA_PATIOS: Patio[] = DEV_QA.map((entry) => entry.patio);
 
 /** Aviso especial y platillo recomendado de los lugares «Dev». */
-export function demoHighlights(id: string): { notice: string | null; noticeImage: string | null; noticeLikes: number; featuredDishName: string | null } | null {
+export function demoHighlights(id: string): { notice: string | null; noticeDetails: string | null; noticeImage: string | null; noticeLikes: number; featuredDishName: string | null } | null {
   const entry = DEV_QA.find((candidate) => candidate.patio.id === id);
-  return entry ? { notice: entry.notice ?? null, noticeImage: entry.noticeImage ?? null, noticeLikes: entry.noticeLikes ?? 0, featuredDishName: entry.featured ?? null } : null;
+  return entry ? { notice: entry.notice ?? null, noticeDetails: entry.noticeDetails ?? null, noticeImage: entry.noticeImage ?? null, noticeLikes: entry.noticeLikes ?? 0, featuredDishName: entry.featured ?? null } : null;
 }
 
 /**
@@ -736,6 +740,8 @@ export const DEMO_PATIOS: Patio[] = [
     businessOpenedAt: '2008-03-22',
     weeklyHours: null,
     soldOut: true,
+    // El segundo tiempo del precio (5 dic 2026): 18 reseñas dicen cuánto gastaron.
+    spend: { bucket: 3, reports: 18 },
   },
   {
     id: 'demo-cocina-carmelita',
@@ -794,6 +800,7 @@ export const DEMO_PATIOS: Patio[] = [
     payments: ['Efectivo'],
     businessOpenedAt: '2001-11-17',
     weeklyHours: null,
+    spend: { bucket: 2, reports: 9 },
   },
   {
     id: 'demo-pasteles-nube',

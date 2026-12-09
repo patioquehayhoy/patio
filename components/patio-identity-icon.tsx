@@ -6,6 +6,7 @@ import { StyleSheet, View, useWindowDimensions } from 'react-native';
 import { PatioGiros } from '@/components/business-category-icon';
 import { PatioStatusIndicator } from '@/components/patio-status-indicator';
 import type { PatioGiroGlyph } from '@/lib/business-category-icons';
+import { iconCentering } from '@/lib/icon-optics';
 import { tileSize } from '@/lib/menu-tile';
 import { placeTileCandidates } from '@/lib/place-tile';
 import type { Patio } from '@/lib/patios';
@@ -34,7 +35,7 @@ export function PatioIdentityIcon({ patio }: { patio: Patio }) {
         {tile.kind === 'icon' ? (
           tile.icon.startsWith('patio-')
             ? <PatioGiros name={tile.icon as PatioGiroGlyph} size={Math.round(size / 2)} color={theme.textSecondary} />
-            : <Ionicons name={tile.icon as keyof typeof Ionicons.glyphMap} size={Math.round(size / 2)} color={theme.textSecondary} />
+            : <Ionicons name={tile.icon as keyof typeof Ionicons.glyphMap} size={Math.round(size / 2)} color={theme.textSecondary} style={iconCentering(tile.icon, Math.round(size / 2))} />
         ) : (
           <Image
             key={tile.uri}

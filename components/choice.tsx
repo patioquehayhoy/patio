@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { iconCentering } from '@/lib/icon-optics';
 import { IconSize, Layout, Press, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
@@ -31,7 +32,7 @@ export function Chip({ label, selected = false, onPress, disabled = false, role 
       accessibilityRole={role}
       accessibilityState={role === 'button' ? { disabled } : { checked: selected, disabled }}
       accessibilityLabel={accessibilityLabel ?? label}>
-      {!!icon && <Ionicons name={icon} size={IconSize.inline} color={color} />}
+      {!!icon && <Ionicons name={icon} size={IconSize.inline} color={color} style={iconCentering(icon, IconSize.inline)} />}
       <Text style={[s.chipText, { color }]} allowFontScaling={true}>{noWidow(label)}</Text>
     </TouchableOpacity>
   );
@@ -106,13 +107,14 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
 /**
  * Las pestañas de un perfil, como Instagram (Parco, 3 dic 2026): un ícono por sección y una
  * rayita bajo la elegida, a todo lo ancho. El ícono elegido se llena y va en tinta; los otros,
- * en gris.
+ * en gris. Sin ícono, la pestaña dice su nombre con su número («128 seguidores», 6 dic 2026),
+ * en el mismo peso elegida o no.
  */
 /** Un ícono de Ionicons o la cuadrícula de 3 (`'cuadricula'`), que Ionicons no trae. */
 export type TabIcon = keyof typeof Ionicons.glyphMap | 'cuadricula';
 
 export function IconTabs<K extends string>({ options, value, onChange, style }: {
-  options: readonly { key: K; label: string; icon: TabIcon; iconOn: TabIcon }[];
+  options: readonly { key: K; label: string; icon?: TabIcon; iconOn?: TabIcon }[];
   value: K;
   onChange: (key: K) => void;
   style?: StyleProp<ViewStyle>;
@@ -132,9 +134,10 @@ export function IconTabs<K extends string>({ options, value, onChange, style }: 
             accessibilityState={{ selected: on }}
             accessibilityLabel={option.label}>
             {(() => {
-              const icon = on ? option.iconOn : option.icon;
+              const icon = on ? option.iconOn ?? option.icon : option.icon;
               const color = on ? theme.text : theme.textSecondary;
-              return icon === 'cuadricula' ? <GridGlyph color={color} /> : <Ionicons name={icon} size={IconSize.tile} color={color} />;
+              if (!icon) return <Text style={[s.tabText, { color }]} allowFontScaling={true} maxFontSizeMultiplier={1.3}>{option.label}</Text>;
+              return icon === 'cuadricula' ? <GridGlyph color={color} /> : <Ionicons name={icon} size={IconSize.tile} color={color} style={iconCentering(icon, IconSize.tile)} />;
             })()}
             {on && <View style={[s.iconTabMark, { backgroundColor: theme.text }]} />}
           </TouchableOpacity>
@@ -182,7 +185,8 @@ const s = StyleSheet.create({
   segmentFill: { flex: 1 },
   segmentText: { ...Type.note, fontWeight: '700', textAlign: 'center' },
   iconTabs: { flexDirection: 'row' },
-  iconTab: { flex: 1, minHeight: Layout.touchTarget, alignItems: 'center', justifyContent: 'center' },
+  iconTab: { flex: 1, minHeight: Layout.touchTarget, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center' },
+  tabText: { ...Type.body, fontWeight: '700', textAlign: 'center' },
   // La rayita de la pestaña elegida: 2 de alto, con 32 de aire a cada lado.
   iconTabMark: { position: 'absolute', left: 32, right: 32, bottom: 0, height: 2, borderRadius: 1 },
   gridIcon: { width: IconSize.tile, height: IconSize.tile, alignItems: 'center', justifyContent: 'center' },

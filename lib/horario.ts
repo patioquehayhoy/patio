@@ -6,7 +6,7 @@
 // que el lado Foodie lo consuma trivialmente.
 //
 // `abre`/`cierra` son "HH:MM" en 24h. Si `cierra <= abre`, el turno cruza la
-// medianoche (ej. abre 20:00, cierra 03:00 → cierra a las 3am del día siguiente).
+// medianoche (ej. abre 20:00, cierra 03:00 → cierra a las 3 am del día siguiente).
 
 export type DiaHorario = {
   dia: number;            // 0=Dom … 6=Sáb
@@ -60,32 +60,59 @@ export function hhmmToDate(s: string | null): Date {
   return d;
 }
 
-/**
- * "19:00" → "07:00 pm" · "08:30" → "08:30 am". Ancho SIEMPRE constante (8
- * caracteres) — a diferencia de formatHHMM12, que omite ":00" y no rellena
- * la hora (bueno para lectura de horario, pero un chip cuyo texto cambia de
- * 3 a 7 caracteres según el minuto elegido se reacomoda visualmente; ver
- * chip "Abierto" en foodie-filter-bar.tsx).
- */
-export function formatHHMM12Fixed(s: string | null): string {
-  const min = hhmmToMin(s);
-  if (min == null) return '';
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  const ampm = h >= 12 ? 'pm' : 'am';
-  const h12 = h % 12 || 12;
-  return `${h12.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')} ${ampm}`;
+// ─── La hora en texto (Parco y Jev, 5 dic 2026) ─────────────────────────────────
+// Reloj de 12 horas en toda la app y en los avisos: «1 pm», «8:30 am»,
+// «1 pm – 11 pm», «Cierra a las 10 pm», «Mié abre a la 1 pm». Jev: 76 % lo
+// prefiere a «13:00» (docs/research/jev-hora-2026-12-05.json). Como el reloj de
+// iOS, entre el número y su am/pm va un espacio que no se parte: una hora nunca
+// queda en dos renglones. Solo estas funciones escriben horas.
+
+const NBSP = '\u00A0';
+
+/** «9 am», «8:30 am», «1 pm», «12 am» (medianoche). Minutos desde las 0:00. */
+export function hourLabel(minute: number): string {
+  const total = ((Math.round(minute) % 1440) + 1440) % 1440;
+  const hours = Math.floor(total / 60);
+  const minutes = total % 60;
+  const hour = hours % 12 === 0 ? 12 : hours % 12;
+  return `${hour}${minutes ? `:${String(minutes).padStart(2, '0')}` : ''}${NBSP}${hours < 12 ? 'am' : 'pm'}`;
 }
 
-/** "19:00" → "7pm" · "08:30" → "8:30am". Para display. */
+/** «las 9 am» · «la 1 pm» · «la 1:30 pm»: la hora con su artículo. */
+export function theHour(minute: number): string {
+  const label = hourLabel(minute);
+  return `${/^1[:\u00A0]/.test(label) ? 'la' : 'las'} ${label}`;
+}
+
+/** «a las 9 am» · «a la 1 pm» · «a la 1:30 pm». */
+export function atHour(minute: number): string {
+  return `a ${theHour(minute)}`;
+}
+
+/** «hasta las 8 pm» · «hasta la 1 pm» («Pedidos hasta las 8 pm»). */
+export function untilHour(minute: number): string {
+  return `hasta ${theHour(minute)}`;
+}
+
+/** «de 1 a 3 pm» · «de 11 am a 1 pm»: dos horas en punto; el am/pm una vez si es el mismo. */
+export function hourSpan(fromHour: number, toHour: number): string {
+  const from = hourLabel(fromHour * 60);
+  const to = hourLabel(toHour * 60);
+  const [fromNumber, fromMeridiem] = from.split('\u00A0');
+  return `de ${fromMeridiem === to.split('\u00A0')[1] ? fromNumber : from} a ${to}`;
+}
+
+/** «19:00» → «7 pm» · «08:30» → «8:30 am». '' si no es una hora. */
 export function formatHHMM12(s: string | null): string {
   const min = hhmmToMin(s);
-  if (min == null) return '';
-  const h = Math.floor(min / 60);
-  const m = min % 60;
-  const ampm = h >= 12 ? 'pm' : 'am';
-  const h12 = h % 12 || 12;
-  return m === 0 ? `${h12}${ampm}` : `${h12}:${m.toString().padStart(2, '0')}${ampm}`;
+  return min == null ? '' : hourLabel(min);
+}
+
+/** «1 pm – 11 pm»: el horario de un día es un solo dato y no se parte. '' si falta una hora. */
+export function hoursRange(abre: string | null, cierra: string | null): string {
+  const from = formatHHMM12(abre);
+  const to = formatHHMM12(cierra);
+  return from && to ? `${from}${NBSP}–${NBSP}${to}` : '';
 }
 
 // ─── Construcción / serialización ──────────────────────────────────────────────
@@ -233,6 +260,15 @@ export function proximaApertura(h: HorarioSemanal | null, ahora = ahoraCDMX()): 
   return null;
 }
 
+/** «Hoy abre a la 1 pm» · «Mañana abre a las 8 am» · «Mié abre a las 8 am». null sin horario. */
+export function proximaAperturaTexto(h: HorarioSemanal | null, ahora = ahoraCDMX()): string | null {
+  const prox = proximaApertura(h, ahora);
+  const minuto = prox ? hhmmToMin(prox.abre) : null;
+  if (!prox || minuto == null) return null;
+  const cuando = prox.dia === ahora.dia ? 'Hoy' : prox.dia === (ahora.dia + 1) % 7 ? 'Mañana' : DIA_CORTO[prox.dia];
+  return `${cuando} abre ${atHour(minuto)}`;
+}
+
 // ─── Resumen en lenguaje natural ───────────────────────────────────────────────
 
 function mismoHorario(a: DiaHorario, b: DiaHorario): boolean {
@@ -246,7 +282,7 @@ function etiquetaRango(dias: number[]): string {
 }
 
 /**
- * Texto natural: "Todos los días 8am–7pm" · "L–V 8am–7pm · S–D hasta 3am" ·
+ * Texto natural: «Todos los días 8 am – 7 pm» · «Lun–Vie 8 am – 7 pm · Sáb cerrado» ·
  * "Cerrado". Agrupa días contiguos (en orden lunes-first) con mismo horario.
  */
 export function resumenHorario(h: HorarioSemanal | null): string {
@@ -258,7 +294,7 @@ export function resumenHorario(h: HorarioSemanal | null): string {
   const first = byDia(orden[0]);
   if (orden.every(d => mismoHorario(byDia(d), first))) {
     if (first.cerrado) return 'Cerrado';
-    return `Todos los días ${formatHHMM12(first.abre)}–${formatHHMM12(first.cierra)}`;
+    return `Todos los días ${hoursRange(first.abre, first.cierra)}`;
   }
 
   // Agrupar contiguos con mismo horario.
@@ -273,7 +309,7 @@ export function resumenHorario(h: HorarioSemanal | null): string {
     const d = byDia(g[0]);
     const r = etiquetaRango(g);
     if (d.cerrado) return `${r} cerrado`;
-    return `${r} ${formatHHMM12(d.abre)}–${formatHHMM12(d.cierra)}`;
+    return `${r} ${hoursRange(d.abre, d.cierra)}`;
   });
   return partes.join(' · ');
 }
@@ -281,7 +317,7 @@ export function resumenHorario(h: HorarioSemanal | null): string {
 /**
  * Igual que resumenHorario pero estructurado en filas { dias, horas } para
  * mostrarlo agrupado (Grouping/Proximity), no como párrafo de corrido.
- * "dias" = etiqueta del rango ("L–V", "Sáb"); "horas" = "8am–7pm" o "Cerrado".
+ * «dias» = etiqueta del rango («Lun–Vie», «Sáb»); «horas» = «8 am – 7 pm» o «Cerrado».
  */
 export function resumenHorarioFilas(h: HorarioSemanal | null): { dias: string; horas: string }[] {
   if (!h) return [];
@@ -299,7 +335,7 @@ export function resumenHorarioFilas(h: HorarioSemanal | null): { dias: string; h
     const d = byDia(g[0]);
     return {
       dias: etiquetaRango(g),
-      horas: d.cerrado ? 'Cerrado' : `${formatHHMM12(d.abre)}–${formatHHMM12(d.cierra)}`,
+      horas: d.cerrado ? 'Cerrado' : hoursRange(d.abre, d.cierra),
     };
   });
 }

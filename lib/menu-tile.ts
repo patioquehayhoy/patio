@@ -1,3 +1,4 @@
+import { hourLabel } from './horario';
 import { localMenuDate } from './menu-date';
 
 // El cuadrito de fecha de Menús (28 nov 2026, Parco y Jev 74 %): el día de la
@@ -50,13 +51,13 @@ export function menuTile(fecha: string, today: Date = new Date()): MenuTile {
   };
 }
 
-/** «8:00», «23:30»: la hora de lo programado, como «Cierra 17:00» en las tarjetas. */
+/** «8 am», «11:30 pm»: la hora de lo programado, con el reloj de toda la app. */
 function clock(iso: string): string {
   const at = new Date(iso);
-  return `${at.getHours()}:${String(at.getMinutes()).padStart(2, '0')}`;
+  return hourLabel(at.getHours() * 60 + at.getMinutes());
 }
 
-/** «14 platillos», «Programado · 8:00 · 12 platillos», «Borrador · 2 platillos». */
+/** «14 platillos», «Programado · 8 am · 12 platillos», «Borrador · 2 platillos». */
 export function menuMeta(menu: { state: 'draft' | 'scheduled' | 'live' | 'previous'; dishes: number; publishAt?: string | null; year: number | null; showLive?: boolean }): string {
   const count = `${menu.dishes.toLocaleString('es-MX')} ${menu.dishes === 1 ? 'platillo' : 'platillos'}`;
   if (menu.state === 'draft') return `Borrador · ${count}`;

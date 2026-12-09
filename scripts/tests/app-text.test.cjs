@@ -9,14 +9,15 @@ const ts = require('typescript');
 // salía en regular y se perdía la jerarquía (Parco, 3 dic 2026).
 function load(loadedFamilies) {
   const code = ts.transpileModule(fs.readFileSync(path.resolve(__dirname, '../../components/app-text.tsx'), 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.React },
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX },
   }).outputText;
   const flatten = (style) => (Array.isArray(style) ? Object.assign({}, ...style.map(flatten)) : style ?? {});
+  const element = (type, props) => ({ type, props });
   const mocks = {
     'expo-font': { isLoaded: (family) => loadedFamilies.includes(family) },
     'react-native': { StyleSheet: { flatten }, Text: 'Text', TextInput: 'TextInput' },
     '@/lib/theme': { Fonts: { brand: 'Monument-Black', text: 'NeueMontreal-Regular', textSemibold: 'NeueMontreal-Semibold' } },
-    react: { createElement: () => null },
+    'react/jsx-runtime': { jsx: element, jsxs: element },
   };
   const module = { exports: {} };
   new Function('module', 'exports', 'require', code)(module, module.exports, (id) => mocks[id]);
@@ -41,4 +42,16 @@ test('with the font files, each weight uses its file', () => {
   assert.deepEqual(flatten(withAppFont({ fontWeight: '700' })), { fontFamily: 'NeueMontreal-Semibold', fontWeight: 'normal' });
   assert.deepEqual(flatten(withAppFont({ fontSize: 15 })), { fontSize: 15, fontFamily: 'NeueMontreal-Regular', fontWeight: 'normal' });
   assert.deepEqual(flatten(withAppFont({ fontFamily: 'Monument-Black' })), { fontFamily: 'Monument-Black' });
+});
+
+// Cero viudas también en lo que cambia (Parco, 5 dic 2026): iOS empuja una palabra al último
+// renglón (`push-out`, como sus etiquetas) y, en Android, los títulos se reparten parejos.
+test('no word is left alone on the last line, unless a screen asks for something else', () => {
+  const { Text } = load([]);
+  const body = Text({ children: 'Tacos de guisado' }).props;
+  assert.equal(body.lineBreakStrategyIOS, 'push-out');
+  assert.equal(body.textBreakStrategy, undefined, 'body text keeps the Android default');
+  assert.equal(Text({ accessibilityRole: 'header', children: 'Cocina Doña Mary' }).props.textBreakStrategy, 'balanced');
+  assert.equal(Text({ role: 'heading', children: 'Cocina Doña Mary' }).props.textBreakStrategy, 'balanced');
+  assert.equal(Text({ lineBreakStrategyIOS: 'none', children: 'x' }).props.lineBreakStrategyIOS, 'none');
 });

@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-04
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-08
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -13,6 +13,26 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] **Parco: una sola pasada de QA** con el guion de CIERRE_MVP §5.
 - [ ] Licencia de fuentes · aviso de privacidad · build · reenvío a Apple · prueba cerrada
   de Play (12 personas, 14 días) con los primeros negocios.
+
+
+## Corte 2026-12-08 (Claude)
+
+- [x] Entrada sin elegir intención; «¿Tienes un negocio?» en la bienvenida y en Ajustes.
+- [x] Tono de barrio en bienvenida, vacíos y avisos.
+- [x] Datos que sí llegan (20261205120000), vegetariano automático (20261205140000 y
+  `dish-diet`), gasto por persona (20261205100000), eliminar la foto de perfil (20261205090000).
+- [x] Seguidores y bloquear como Instagram (20261206120000, 20261207100000).
+- [x] Sello de verificado, círculo de vidrio e íconos centrados como piezas.
+- [x] Llegar a un platillo (opción A).
+- [x] Avisos de un renglón de 40 y promoción con detalles (20261208090000; funciones
+  desplegadas).
+- [ ] Cerrar la fuga de las listas «con enlace» (Parco: sí, 8 dic).
+- [ ] «Guardar lista» (LISTAS_VIRALES §3.5; Parco: sí, para QA en su teléfono).
+- [ ] Hoy C, como la Actividad de Instagram (aprobado).
+- [ ] Parco: revisar del aviso de un renglón los «…» de 40 justas con la letra del sistema y
+  las diferencias con el still (nombres «Promoción» y «Escribir», fondo rojo de lo que sobra).
+- [ ] Parco: comprar quehayhoy.mx; después, página de listas y enlaces universales.
+- [ ] Parco: nombre legal y domicilio para el aviso de privacidad; licencias de las fuentes.
 
 
 ## Corte 2026-12-04 (Claude)
@@ -241,8 +261,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Campana: comprobar comprensión de Personalizadas y selección por lugar.
 - [ ] Dónde vendes: entrada en alta/edición y recorrido de sucursal/tianguis;
   diseñar modalidad mixta, menús distintos por sucursal y varias marcas.
-- [ ] Vegetariano: evaluar frecuencia/utilidad de preguntas (consulta nueva
-  a Jev pendiente); no marcar por inferencia ni confundir con vegano.
+- [x] Vegetariano: ya no se pregunta; Patio lo lee solo (Parco, 5 dic). Jev 6 dic:
+  salir con la hojita 87 %; negocios 92 % «sola y corregible» (components/CLAUDE.md).
 - [ ] Likes: agrupar por identidad del platillo sin duplicar personas por
   variantes/otros nombres. Conteos visibles no cierran ese trabajo.
 - [ ] Visitante sin cuenta: concretar qué acciones requieren una identidad

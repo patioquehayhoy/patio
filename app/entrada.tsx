@@ -4,6 +4,8 @@ import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
+import { openBusinessDoor } from '@/lib/business-door';
 import { saveUserRole } from '@/lib/entry-flow';
 import { Fonts, Layout } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -30,10 +32,14 @@ export default function EntradaScreen() {
   const insets = useSafeAreaInsets();
 
   const handleStart = () => {
-    // La primera entrada presenta Patio antes de pedir una intención. La
-    // decisión entre explorar y publicar vive al final de la introducción.
+    // La primera entrada presenta Patio y termina en el mapa, sin preguntar para
+    // qué la usas (5 dic 2026): el negocio entra por «¿Tienes un negocio?».
     router.push('/onboarding');
   };
+
+  // Quien baja la app para su negocio no tiene que pasar por la bienvenida del comensal
+  // (Parco, 5 dic 2026): va directo al acceso y al alta del negocio.
+  const handleBusiness = () => { void openBusinessDoor(); };
 
   const handleDevFoodie = async () => {
     await saveUserRole('foodie').catch(() => {});
@@ -75,6 +81,7 @@ export default function EntradaScreen() {
         {/* Acciones abajo */}
         <View style={s.actions}>
           <Button tone="glass" label="Entrar a Patio" onPress={handleStart} style={s.cta} />
+          <TextButton label="¿Tienes un negocio?" onPress={handleBusiness} accessibilityLabel="¿Tienes un negocio? Publica tu menú" />
 
           {__DEV__ && (
             <>

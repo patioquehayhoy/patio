@@ -1,0 +1,23 @@
+import { refreshPushDevice } from './community-notifications';
+import { syncFollows } from './favorites';
+import { flushOutbox } from './sync-outbox';
+import { resendPendingVisits } from './visits';
+
+const FULL_SYNC_MS = 10 * 60_000;
+let lastFull = 0;
+
+/**
+ * Al abrir Patio, al volver a ella y al entrar a una cuenta (app/_layout.tsx):
+ * sale lo pendiente (seguir, «me gusta», visitas), lo que sigues se pone al día
+ * con tu cuenta y este teléfono queda listo para sus avisos. En segundo plano y
+ * sin preguntar nada; lo que falle se reintenta la próxima vez.
+ */
+export function syncInBackground(force = false): void {
+  void flushOutbox();
+  void resendPendingVisits().catch(() => {});
+  const now = Date.now();
+  if (!force && now - lastFull < FULL_SYNC_MS) return;
+  lastFull = now;
+  void syncFollows().catch(() => {});
+  void refreshPushDevice(force).catch(() => false);
+}

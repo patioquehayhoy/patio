@@ -1,0 +1,4055 @@
+{
+ "estudio": {
+  "nombre": "listas-guardar",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy de comer cerca y guardar tus lugares. Cualquiera puede armar listas de lugares, por ejemplo «Los mejores bares de la Roma», y compartirlas por WhatsApp o dejarlas en su perfil. Si alguien te comparte una lista, puedes guardarla: queda en tus listas con el nombre y la @ de quien la armó, y si esa persona le agrega o le quita lugares, a ti también te cambia. Guardar y ver listas no cuesta.",
+   "creador": "Una app mexicana de celular para saber qué hay hoy de comer cerca. Puedes armar listas de lugares, por ejemplo «Los mejores bares de la Roma», y compartirlas con tu audiencia por WhatsApp, Instagram o TikTok, o dejarlas en tu perfil. Quien abre tu lista puede guardarla: queda en sus listas con tu nombre y tu @, y si tú le agregas o le quitas lugares, a esa persona también le cambia. Quien la guarda también puede seguirte, y eso sí te llega con su nombre."
+  },
+  "preguntas": [
+   {
+    "id": "guardar_si",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "solo_cuantos": "Arturo ve cuántas personas guardaron su lista, pero nunca quiénes. No sabe que fuiste tú.",
+     "con_nombre": "A Arturo le llega un aviso con tu nombre cuando la guardas: «Ana guardó tu lista». Sabe que fuiste tú.",
+     "con_permiso": "Para guardarla le pides permiso a Arturo; cuando él acepta, queda en tus listas. Mientras, no la tienes."
+    },
+    "texto": "Arturo, un creador de comida, compartió su lista «Los mejores bares de la Roma» y te llegó por WhatsApp. ¿Con cuál de las `opciones` es más probable que la guardes?"
+   },
+   {
+    "id": "copiar_o_guardar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "guardar": "Guardarla: queda en tus listas con el nombre y la @ de Arturo y cambia cuando él la cambia. Tú no le puedes agregar ni quitar lugares.",
+     "copiar": "Copiarla: se hace una lista tuya con esos lugares, que tú cambias como quieras. Ya no dice que es de Arturo y no cambia cuando él la cambia."
+    },
+    "texto": "Quieres ir este fin de semana a los bares de la lista de Arturo. ¿Cuál de las `opciones` te sirve más para eso?"
+   },
+   {
+    "id": "molesta_nombre",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Guardaste la lista de un creador de comida y después te enteras de que él ve tu nombre entre quienes la guardaron. ¿Qué tanto te molestaría?"
+   },
+   {
+    "id": "pagarias",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Si para guardar las listas de los creadores de comida que sigues tuvieras que pagar 29 pesos al mes, ¿qué tanto lo pagarías?"
+   },
+   {
+    "id": "premio",
+    "grupos": [
+     "creador"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "nada": "En tu lista ves cuántas personas la guardaron. No te llega ningún aviso; lo ves cuando entras a tu lista.",
+     "hitos": "En tu lista ves cuántas personas la guardaron, y te llega un aviso cuando llega a 10, 50, 100, 500…: «Tu lista ya la guardaron 100 personas». Sin nombres.",
+     "cada_uno": "Te llega un aviso con el nombre de cada persona que la guarda: «Ana guardó tu lista». Con 300 personas, 300 avisos; quien la guarda sabe que tú lo ves."
+    },
+    "texto": "Compartiste tu lista «Los mejores bares de la Roma» y la gente la empieza a guardar. ¿Con cuál de las `opciones` te dan más ganas de armar tu siguiente lista?"
+   },
+   {
+    "id": "permiso",
+    "grupos": [
+     "creador"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "abierta": "Quien abre tu lista la guarda sin pedirte nada. Si ya no quieres que la vean, la haces privada y desaparece para todos, también para quien la guardó.",
+     "con_permiso": "Quien quiere guardar tu lista te pide permiso y tú aceptas o rechazas cada solicitud. Si llegan 300 solicitudes, revisas 300."
+    },
+    "texto": "¿Con cuál de las `opciones` compartirías más tus listas con tu audiencia?"
+   },
+   {
+    "id": "cobrar",
+    "grupos": [
+     "creador"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "gratis": "Tus listas se ven y se guardan gratis. Más gente las ve y te sigue; no ganas dinero por ellas.",
+     "de_pago": "Cobras por ver y guardar tus listas, por ejemplo 29 pesos; la app se queda una parte. Ganas por cada persona que paga; menos gente las ve.",
+     "una_especial": "Tus listas son gratis y, si quieres, una lista especial es de pago, por ejemplo 29 pesos; la app se queda una parte. Ganas por esa lista; esa la ven menos personas."
+    },
+    "texto": "Vas empezando a usar la app. ¿Con cuál de las `opciones` te conviene más tener tus listas?"
+   },
+   {
+    "id": "saber_quien",
+    "grupos": [
+     "creador"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto necesitas saber quiénes guardaron tu lista, con su nombre, y no solo cuántas personas?"
+   },
+   {
+    "id": "copia_molesta",
+    "grupos": [
+     "creador"
+    ],
+    "tipo": "escala",
+    "texto": "Alguien copia tu lista como suya: los mismos lugares, en una lista con su nombre, sin tu nombre ni tu @. ¿Qué tanto te molestaría?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "l01": {
+   "id": "l01",
+   "grupo": "comensal",
+   "subgrupo": "listas",
+   "peso": 1,
+   "descripcion": "una joven de 26 años de la Narvarte que sigue a creadores de comida en TikTok y guarda sus recomendaciones para ir el fin de semana"
+  },
+  "l02": {
+   "id": "l02",
+   "grupo": "comensal",
+   "subgrupo": "listas",
+   "peso": 1,
+   "descripcion": "un oficinista de 32 años de Polanco que guarda en su celular los lugares que recomiendan los creadores que sigue"
+  },
+  "l03": {
+   "id": "l03",
+   "grupo": "comensal",
+   "subgrupo": "listas",
+   "peso": 1,
+   "descripcion": "una estudiante de 20 años de Coyoacán que guarda listas de bares y cafés para salir con sus amigas"
+  },
+  "l04": {
+   "id": "l04",
+   "grupo": "comensal",
+   "subgrupo": "listas",
+   "peso": 1,
+   "descripcion": "un señor de 48 años de la Del Valle que sigue a un creador de garnachas y va a los lugares que recomienda"
+  },
+  "l05": {
+   "id": "l05",
+   "grupo": "comensal",
+   "subgrupo": "listas",
+   "peso": 1,
+   "descripcion": "una mujer de 35 años de Iztacalco muy cuidadosa de su privacidad, que casi no da «me gusta» para que no sepan qué ve"
+  },
+  "l06": {
+   "id": "l06",
+   "grupo": "comensal",
+   "subgrupo": "listas",
+   "peso": 1,
+   "descripcion": "un joven de 23 años de Iztapalapa que manda por WhatsApp a sus amigos las listas de lugares que encuentra"
+  },
+  "k01": {
+   "id": "k01",
+   "grupo": "creador",
+   "subgrupo": "grande",
+   "peso": 1,
+   "descripcion": "un creador de comida de 34 años de la Ciudad de México con 2 millones de seguidores en TikTok e Instagram que recorre puestos y fondas y recomienda lugares"
+  },
+  "k02": {
+   "id": "k02",
+   "grupo": "creador",
+   "subgrupo": "grande",
+   "peso": 1,
+   "descripcion": "un creador de 41 años con 500 mil seguidores en YouTube que hace rutas de garnachas por toda la ciudad"
+  },
+  "k03": {
+   "id": "k03",
+   "grupo": "creador",
+   "subgrupo": "mediano",
+   "peso": 1,
+   "descripcion": "una periodista gastronómica de 45 años que escribe guías de fondas y tiene 120 mil seguidores"
+  },
+  "k04": {
+   "id": "k04",
+   "grupo": "creador",
+   "subgrupo": "mediano",
+   "peso": 1,
+   "descripcion": "una mamá de 37 años con 60 mil seguidores que recomienda lugares para ir a comer con niños"
+  },
+  "k05": {
+   "id": "k05",
+   "grupo": "creador",
+   "subgrupo": "chico",
+   "peso": 1,
+   "descripcion": "una creadora de 28 años de la Roma con 40 mil seguidores en Instagram que hace guías de cafés y bares de su colonia"
+  },
+  "k06": {
+   "id": "k06",
+   "grupo": "creador",
+   "subgrupo": "chico",
+   "peso": 1,
+   "descripcion": "un creador de 25 años de Iztapalapa con 15 mil seguidores en TikTok que reseña las garnachas de su zona"
+  },
+  "k07": {
+   "id": "k07",
+   "grupo": "creador",
+   "subgrupo": "chico",
+   "peso": 1,
+   "descripcion": "un joven de 30 años con 8 mil seguidores que recomienda taquerías de Coyoacán en sus historias"
+  },
+  "k08": {
+   "id": "k08",
+   "grupo": "creador",
+   "subgrupo": "chico",
+   "peso": 1,
+   "descripcion": "una chef de 33 años con 25 mil seguidores que recomienda puestos de barrio auténticos"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.495,
+      "con_nombre": 0.46499999999999997,
+      "con_permiso": 0.04
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "solo_cuantos",
+       "con_permiso"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.91,
+      "copiar": 0.09
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.23
+    },
+    "pagarias": {
+     "score": 1.35
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.635,
+      "con_nombre": 0.23,
+      "con_permiso": 0.135
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.91,
+      "copiar": 0.09
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.41
+    },
+    "pagarias": {
+     "score": 1.28
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.645,
+      "con_nombre": 0.205,
+      "con_permiso": 0.15
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.94,
+      "copiar": 0.060000000000000005
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.25
+    },
+    "pagarias": {
+     "score": 1.22
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.595,
+      "con_nombre": 0.35,
+      "con_permiso": 0.055
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.855,
+      "copiar": 0.14500000000000002
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.24
+    },
+    "pagarias": {
+     "score": 1.14
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.5,
+      "con_nombre": 0.29,
+      "con_permiso": 0.21000000000000002
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.9,
+      "copiar": 0.1
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.05
+    },
+    "pagarias": {
+     "score": 1.38
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.725,
+      "con_nombre": 0.11499999999999999,
+      "con_permiso": 0.16
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.9099999999999999,
+      "copiar": 0.09
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.12
+    },
+    "pagarias": {
+     "score": 1.31
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.61,
+      "con_nombre": 0.35500000000000004,
+      "con_permiso": 0.035
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.915,
+      "copiar": 0.08499999999999999
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.21
+    },
+    "pagarias": {
+     "score": 1.32
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.6799999999999999,
+      "con_nombre": 0.18,
+      "con_permiso": 0.13999999999999999
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.93,
+      "copiar": 0.07
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.3
+    },
+    "pagarias": {
+     "score": 1.64
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.8049999999999999,
+      "con_nombre": 0.115,
+      "con_permiso": 0.08
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.925,
+      "copiar": 0.075
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.62
+    },
+    "pagarias": {
+     "score": 0.58
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.61,
+      "con_nombre": 0.335,
+      "con_permiso": 0.055
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "solo_cuantos",
+       "con_permiso"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.865,
+      "copiar": 0.135
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.57
+    },
+    "pagarias": {
+     "score": 0.37
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.6599999999999999,
+      "con_nombre": 0.13,
+      "con_permiso": 0.21000000000000002
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.9,
+      "copiar": 0.1
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.33
+    },
+    "pagarias": {
+     "score": 0.53
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.5700000000000001,
+      "con_nombre": 0.21000000000000002,
+      "con_permiso": 0.22
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.94,
+      "copiar": 0.06
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.63
+    },
+    "pagarias": {
+     "score": 0.79
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.51,
+      "con_nombre": 0.22999999999999998,
+      "con_permiso": 0.26
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.875,
+      "copiar": 0.125
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 2.09
+    },
+    "pagarias": {
+     "score": 0.53
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.34,
+      "con_nombre": 0.395,
+      "con_permiso": 0.265
+     },
+     "elige": "con_nombre",
+     "ordenes": [
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.935,
+      "copiar": 0.065
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.5
+    },
+    "pagarias": {
+     "score": 0.88
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.655,
+      "con_nombre": 0.175,
+      "con_permiso": 0.16999999999999998
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.915,
+      "copiar": 0.08499999999999999
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.36
+    },
+    "pagarias": {
+     "score": 1.62
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.71,
+      "con_nombre": 0.245,
+      "con_permiso": 0.045
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.96,
+      "copiar": 0.04
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.35
+    },
+    "pagarias": {
+     "score": 1.08
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.73,
+      "con_nombre": 0.155,
+      "con_permiso": 0.115
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.945,
+      "copiar": 0.055
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.33
+    },
+    "pagarias": {
+     "score": 1.34
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.855,
+      "con_nombre": 0.12,
+      "con_permiso": 0.025
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.94,
+      "copiar": 0.060000000000000005
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.12
+    },
+    "pagarias": {
+     "score": 1.84
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.42,
+      "con_nombre": 0.5249999999999999,
+      "con_permiso": 0.055
+     },
+     "elige": "con_nombre",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.905,
+      "copiar": 0.095
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 0.98
+    },
+    "pagarias": {
+     "score": 1.67
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.58,
+      "con_nombre": 0.24,
+      "con_permiso": 0.18
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.94,
+      "copiar": 0.060000000000000005
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.26
+    },
+    "pagarias": {
+     "score": 1.77
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.555,
+      "con_nombre": 0.3,
+      "con_permiso": 0.14500000000000002
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.94,
+      "copiar": 0.060000000000000005
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.05
+    },
+    "pagarias": {
+     "score": 1.75
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.5800000000000001,
+      "con_nombre": 0.375,
+      "con_permiso": 0.045
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.92,
+      "copiar": 0.08
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.07
+    },
+    "pagarias": {
+     "score": 1.56
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.41000000000000003,
+      "con_nombre": 0.425,
+      "con_permiso": 0.165
+     },
+     "elige": "con_nombre",
+     "ordenes": [
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.945,
+      "copiar": 0.055
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 0.9
+    },
+    "pagarias": {
+     "score": 1.6
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.715,
+      "con_nombre": 0.115,
+      "con_permiso": 0.16999999999999998
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.89,
+      "copiar": 0.11
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.18
+    },
+    "pagarias": {
+     "score": 0.9
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.635,
+      "con_nombre": 0.32,
+      "con_permiso": 0.045
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.91,
+      "copiar": 0.09
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.22
+    },
+    "pagarias": {
+     "score": 1.08
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.765,
+      "con_nombre": 0.125,
+      "con_permiso": 0.11
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.875,
+      "copiar": 0.125
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.27
+    },
+    "pagarias": {
+     "score": 0.76
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.765,
+      "con_nombre": 0.16,
+      "con_permiso": 0.075
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.945,
+      "copiar": 0.055
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.45
+    },
+    "pagarias": {
+     "score": 1.4
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.41000000000000003,
+      "con_nombre": 0.535,
+      "con_permiso": 0.055
+     },
+     "elige": "con_nombre",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.87,
+      "copiar": 0.13
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.29
+    },
+    "pagarias": {
+     "score": 1.56
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.395,
+      "con_nombre": 0.575,
+      "con_permiso": 0.03
+     },
+     "elige": "con_nombre",
+     "ordenes": [
+      [
+       "con_nombre",
+       "solo_cuantos",
+       "con_permiso"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.915,
+      "copiar": 0.08499999999999999
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.14
+    },
+    "pagarias": {
+     "score": 1.64
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.605,
+      "con_nombre": 0.24000000000000002,
+      "con_permiso": 0.155
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.935,
+      "copiar": 0.065
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.28
+    },
+    "pagarias": {
+     "score": 1.15
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.5,
+      "con_nombre": 0.43000000000000005,
+      "con_permiso": 0.07
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.945,
+      "copiar": 0.055
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.28
+    },
+    "pagarias": {
+     "score": 1.36
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.365,
+      "con_nombre": 0.46499999999999997,
+      "con_permiso": 0.16999999999999998
+     },
+     "elige": "con_nombre",
+     "ordenes": [
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.87,
+      "copiar": 0.13
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.23
+    },
+    "pagarias": {
+     "score": 1.24
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.645,
+      "con_nombre": 0.11,
+      "con_permiso": 0.245
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.865,
+      "copiar": 0.135
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.73
+    },
+    "pagarias": {
+     "score": 0.81
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.62,
+      "con_nombre": 0.325,
+      "con_permiso": 0.05500000000000001
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.92,
+      "copiar": 0.08
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.6
+    },
+    "pagarias": {
+     "score": 1.25
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.755,
+      "con_nombre": 0.13,
+      "con_permiso": 0.11499999999999999
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.94,
+      "copiar": 0.060000000000000005
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.22
+    },
+    "pagarias": {
+     "score": 1.44
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.7,
+      "con_nombre": 0.12,
+      "con_permiso": 0.18
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_permiso",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.74,
+      "copiar": 0.26
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 2.26
+    },
+    "pagarias": {
+     "score": 0.1
+    }
+   }
+  },
+  "l01": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.475,
+      "con_nombre": 0.49,
+      "con_permiso": 0.035
+     },
+     "elige": "con_nombre",
+     "ordenes": [
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.965,
+      "copiar": 0.035
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.15
+    },
+    "pagarias": {
+     "score": 1.78
+    }
+   }
+  },
+  "l02": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.39,
+      "con_nombre": 0.5700000000000001,
+      "con_permiso": 0.04
+     },
+     "elige": "con_nombre",
+     "ordenes": [
+      [
+       "con_nombre",
+       "solo_cuantos",
+       "con_permiso"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.985,
+      "copiar": 0.015
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.21
+    },
+    "pagarias": {
+     "score": 1.88
+    }
+   }
+  },
+  "l03": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.505,
+      "con_nombre": 0.255,
+      "con_permiso": 0.24
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ],
+      [
+       "con_permiso",
+       "con_nombre",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.945,
+      "copiar": 0.055
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "copiar",
+       "guardar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 1.18
+    },
+    "pagarias": {
+     "score": 1.52
+    }
+   }
+  },
+  "l04": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.41000000000000003,
+      "con_nombre": 0.41000000000000003,
+      "con_permiso": 0.18
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_nombre",
+       "solo_cuantos",
+       "con_permiso"
+      ],
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.99,
+      "copiar": 0.01
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "guardar",
+       "copiar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 0.96
+    },
+    "pagarias": {
+     "score": 1.59
+    }
+   }
+  },
+  "l05": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.9550000000000001,
+      "con_nombre": 0.0,
+      "con_permiso": 0.045
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "con_permiso",
+       "solo_cuantos",
+       "con_nombre"
+      ],
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.575,
+      "copiar": 0.425
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 2.88
+    },
+    "pagarias": {
+     "score": 0.89
+    }
+   }
+  },
+  "l06": {
+   "elegir": {
+    "guardar_si": {
+     "probabilidades": {
+      "solo_cuantos": 0.63,
+      "con_nombre": 0.335,
+      "con_permiso": 0.035
+     },
+     "elige": "solo_cuantos",
+     "ordenes": [
+      [
+       "solo_cuantos",
+       "con_nombre",
+       "con_permiso"
+      ],
+      [
+       "con_nombre",
+       "con_permiso",
+       "solo_cuantos"
+      ]
+     ]
+    },
+    "copiar_o_guardar": {
+     "probabilidades": {
+      "guardar": 0.935,
+      "copiar": 0.065
+     },
+     "elige": "guardar",
+     "ordenes": [
+      [
+       "guardar",
+       "copiar"
+      ],
+      [
+       "copiar",
+       "guardar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": {
+     "score": 0.99
+    },
+    "pagarias": {
+     "score": 1.21
+    }
+   }
+  },
+  "k01": {
+   "elegir": {
+    "premio": {
+     "probabilidades": {
+      "nada": 0.055,
+      "hitos": 0.555,
+      "cada_uno": 0.39
+     },
+     "elige": "hitos",
+     "ordenes": [
+      [
+       "hitos",
+       "nada",
+       "cada_uno"
+      ],
+      [
+       "cada_uno",
+       "nada",
+       "hitos"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "abierta": 0.98,
+      "con_permiso": 0.02
+     },
+     "elige": "abierta",
+     "ordenes": [
+      [
+       "abierta",
+       "con_permiso"
+      ],
+      [
+       "abierta",
+       "con_permiso"
+      ]
+     ]
+    },
+    "cobrar": {
+     "probabilidades": {
+      "gratis": 0.665,
+      "de_pago": 0.01,
+      "una_especial": 0.325
+     },
+     "elige": "gratis",
+     "ordenes": [
+      [
+       "gratis",
+       "de_pago",
+       "una_especial"
+      ],
+      [
+       "de_pago",
+       "una_especial",
+       "gratis"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "saber_quien": {
+     "score": 2.57
+    },
+    "copia_molesta": {
+     "score": 2.96
+    }
+   }
+  },
+  "k02": {
+   "elegir": {
+    "premio": {
+     "probabilidades": {
+      "nada": 0.055,
+      "hitos": 0.5449999999999999,
+      "cada_uno": 0.4
+     },
+     "elige": "hitos",
+     "ordenes": [
+      [
+       "cada_uno",
+       "nada",
+       "hitos"
+      ],
+      [
+       "nada",
+       "hitos",
+       "cada_uno"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "abierta": 0.985,
+      "con_permiso": 0.015
+     },
+     "elige": "abierta",
+     "ordenes": [
+      [
+       "abierta",
+       "con_permiso"
+      ],
+      [
+       "con_permiso",
+       "abierta"
+      ]
+     ]
+    },
+    "cobrar": {
+     "probabilidades": {
+      "gratis": 0.705,
+      "de_pago": 0.045,
+      "una_especial": 0.25
+     },
+     "elige": "gratis",
+     "ordenes": [
+      [
+       "una_especial",
+       "gratis",
+       "de_pago"
+      ],
+      [
+       "una_especial",
+       "de_pago",
+       "gratis"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "saber_quien": {
+     "score": 2.64
+    },
+    "copia_molesta": {
+     "score": 2.74
+    }
+   }
+  },
+  "k03": {
+   "elegir": {
+    "premio": {
+     "probabilidades": {
+      "nada": 0.09,
+      "hitos": 0.6799999999999999,
+      "cada_uno": 0.23
+     },
+     "elige": "hitos",
+     "ordenes": [
+      [
+       "nada",
+       "hitos",
+       "cada_uno"
+      ],
+      [
+       "hitos",
+       "cada_uno",
+       "nada"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "abierta": 0.98,
+      "con_permiso": 0.02
+     },
+     "elige": "abierta",
+     "ordenes": [
+      [
+       "abierta",
+       "con_permiso"
+      ],
+      [
+       "con_permiso",
+       "abierta"
+      ]
+     ]
+    },
+    "cobrar": {
+     "probabilidades": {
+      "gratis": 0.6699999999999999,
+      "de_pago": 0.025,
+      "una_especial": 0.305
+     },
+     "elige": "gratis",
+     "ordenes": [
+      [
+       "una_especial",
+       "de_pago",
+       "gratis"
+      ],
+      [
+       "de_pago",
+       "gratis",
+       "una_especial"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "saber_quien": {
+     "score": 2.51
+    },
+    "copia_molesta": {
+     "score": 3.14
+    }
+   }
+  },
+  "k04": {
+   "elegir": {
+    "premio": {
+     "probabilidades": {
+      "nada": 0.09,
+      "hitos": 0.6599999999999999,
+      "cada_uno": 0.25
+     },
+     "elige": "hitos",
+     "ordenes": [
+      [
+       "cada_uno",
+       "nada",
+       "hitos"
+      ],
+      [
+       "cada_uno",
+       "hitos",
+       "nada"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "abierta": 0.97,
+      "con_permiso": 0.03
+     },
+     "elige": "abierta",
+     "ordenes": [
+      [
+       "con_permiso",
+       "abierta"
+      ],
+      [
+       "con_permiso",
+       "abierta"
+      ]
+     ]
+    },
+    "cobrar": {
+     "probabilidades": {
+      "gratis": 0.685,
+      "de_pago": 0.01,
+      "una_especial": 0.305
+     },
+     "elige": "gratis",
+     "ordenes": [
+      [
+       "gratis",
+       "de_pago",
+       "una_especial"
+      ],
+      [
+       "gratis",
+       "una_especial",
+       "de_pago"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "saber_quien": {
+     "score": 2.59
+    },
+    "copia_molesta": {
+     "score": 3.04
+    }
+   }
+  },
+  "k05": {
+   "elegir": {
+    "premio": {
+     "probabilidades": {
+      "nada": 0.04,
+      "hitos": 0.63,
+      "cada_uno": 0.32999999999999996
+     },
+     "elige": "hitos",
+     "ordenes": [
+      [
+       "cada_uno",
+       "hitos",
+       "nada"
+      ],
+      [
+       "hitos",
+       "nada",
+       "cada_uno"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "abierta": 0.98,
+      "con_permiso": 0.02
+     },
+     "elige": "abierta",
+     "ordenes": [
+      [
+       "abierta",
+       "con_permiso"
+      ],
+      [
+       "abierta",
+       "con_permiso"
+      ]
+     ]
+    },
+    "cobrar": {
+     "probabilidades": {
+      "gratis": 0.6499999999999999,
+      "de_pago": 0.015,
+      "una_especial": 0.33499999999999996
+     },
+     "elige": "gratis",
+     "ordenes": [
+      [
+       "una_especial",
+       "de_pago",
+       "gratis"
+      ],
+      [
+       "de_pago",
+       "gratis",
+       "una_especial"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "saber_quien": {
+     "score": 2.93
+    },
+    "copia_molesta": {
+     "score": 3.08
+    }
+   }
+  },
+  "k06": {
+   "elegir": {
+    "premio": {
+     "probabilidades": {
+      "nada": 0.025,
+      "hitos": 0.48,
+      "cada_uno": 0.495
+     },
+     "elige": "cada_uno",
+     "ordenes": [
+      [
+       "nada",
+       "hitos",
+       "cada_uno"
+      ],
+      [
+       "nada",
+       "cada_uno",
+       "hitos"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "abierta": 0.99,
+      "con_permiso": 0.01
+     },
+     "elige": "abierta",
+     "ordenes": [
+      [
+       "con_permiso",
+       "abierta"
+      ],
+      [
+       "con_permiso",
+       "abierta"
+      ]
+     ]
+    },
+    "cobrar": {
+     "probabilidades": {
+      "gratis": 0.785,
+      "de_pago": 0.0,
+      "una_especial": 0.215
+     },
+     "elige": "gratis",
+     "ordenes": [
+      [
+       "de_pago",
+       "una_especial",
+       "gratis"
+      ],
+      [
+       "de_pago",
+       "gratis",
+       "una_especial"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "saber_quien": {
+     "score": 2.56
+    },
+    "copia_molesta": {
+     "score": 3.06
+    }
+   }
+  },
+  "k07": {
+   "elegir": {
+    "premio": {
+     "probabilidades": {
+      "nada": 0.025,
+      "hitos": 0.6200000000000001,
+      "cada_uno": 0.355
+     },
+     "elige": "hitos",
+     "ordenes": [
+      [
+       "cada_uno",
+       "hitos",
+       "nada"
+      ],
+      [
+       "hitos",
+       "nada",
+       "cada_uno"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "abierta": 0.99,
+      "con_permiso": 0.01
+     },
+     "elige": "abierta",
+     "ordenes": [
+      [
+       "con_permiso",
+       "abierta"
+      ],
+      [
+       "con_permiso",
+       "abierta"
+      ]
+     ]
+    },
+    "cobrar": {
+     "probabilidades": {
+      "gratis": 0.8,
+      "de_pago": 0.01,
+      "una_especial": 0.19
+     },
+     "elige": "gratis",
+     "ordenes": [
+      [
+       "una_especial",
+       "gratis",
+       "de_pago"
+      ],
+      [
+       "una_especial",
+       "de_pago",
+       "gratis"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "saber_quien": {
+     "score": 2.7
+    },
+    "copia_molesta": {
+     "score": 2.77
+    }
+   }
+  },
+  "k08": {
+   "elegir": {
+    "premio": {
+     "probabilidades": {
+      "nada": 0.07,
+      "hitos": 0.59,
+      "cada_uno": 0.33999999999999997
+     },
+     "elige": "hitos",
+     "ordenes": [
+      [
+       "hitos",
+       "cada_uno",
+       "nada"
+      ],
+      [
+       "hitos",
+       "nada",
+       "cada_uno"
+      ]
+     ]
+    },
+    "permiso": {
+     "probabilidades": {
+      "abierta": 0.98,
+      "con_permiso": 0.02
+     },
+     "elige": "abierta",
+     "ordenes": [
+      [
+       "abierta",
+       "con_permiso"
+      ],
+      [
+       "con_permiso",
+       "abierta"
+      ]
+     ]
+    },
+    "cobrar": {
+     "probabilidades": {
+      "gratis": 0.805,
+      "de_pago": 0.01,
+      "una_especial": 0.185
+     },
+     "elige": "gratis",
+     "ordenes": [
+      [
+       "una_especial",
+       "gratis",
+       "de_pago"
+      ],
+      [
+       "gratis",
+       "una_especial",
+       "de_pago"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "saber_quien": {
+     "score": 2.89
+    },
+    "copia_molesta": {
+     "score": 2.97
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 50,
+   "peso": 50,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9079761904761909,
+      0.9079761904761909
+     ],
+     "copiar": [
+      0.09202380952380954,
+      0.09202380952380954
+     ]
+    },
+    "premio": {
+     "nada": [
+      0.05625000000000001,
+      0.05625000000000001
+     ],
+     "hitos": [
+      0.595,
+      0.595
+     ],
+     "cada_uno": [
+      0.34875,
+      0.34875
+     ]
+    },
+    "permiso": {
+     "abierta": [
+      0.981875,
+      0.981875
+     ],
+     "con_permiso": [
+      0.018125,
+      0.018125
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.5979761904761904,
+      0.5979761904761904
+     ],
+     "con_nombre": [
+      0.2827380952380953,
+      0.2827380952380953
+     ],
+     "con_permiso": [
+      0.11928571428571429,
+      0.11928571428571429
+     ]
+    },
+    "cobrar": {
+     "gratis": [
+      0.720625,
+      0.720625
+     ],
+     "de_pago": [
+      0.015624999999999998,
+      0.015624999999999998
+     ],
+     "una_especial": [
+      0.26375,
+      0.26375
+     ]
+    }
+   },
+   "escalas": {
+    "copia_molesta": [
+     2.9699999999999998,
+     2.9699999999999998
+    ],
+    "molesta_nombre": [
+     1.3450000000000002,
+     1.3450000000000002
+    ],
+    "pagarias": [
+     1.240714285714286,
+     1.240714285714286
+    ],
+    "saber_quien": [
+     2.67375,
+     2.67375
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 42,
+   "peso": 42,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9079761904761909,
+      0.9079761904761909
+     ],
+     "copiar": [
+      0.09202380952380954,
+      0.09202380952380954
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.5979761904761904,
+      0.5979761904761904
+     ],
+     "con_nombre": [
+      0.2827380952380953,
+      0.2827380952380953
+     ],
+     "con_permiso": [
+      0.11928571428571429,
+      0.11928571428571429
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.3450000000000002,
+     1.3450000000000002
+    ],
+    "pagarias": [
+     1.240714285714286,
+     1.240714285714286
+    ]
+   }
+  },
+  "CREADOR": {
+   "n": 8,
+   "peso": 8,
+   "elegir": {
+    "permiso": {
+     "abierta": [
+      0.981875,
+      0.981875
+     ],
+     "con_permiso": [
+      0.018125,
+      0.018125
+     ]
+    },
+    "cobrar": {
+     "gratis": [
+      0.720625,
+      0.720625
+     ],
+     "de_pago": [
+      0.015624999999999998,
+      0.015624999999999998
+     ],
+     "una_especial": [
+      0.26375,
+      0.26375
+     ]
+    },
+    "premio": {
+     "nada": [
+      0.05625000000000001,
+      0.05625000000000001
+     ],
+     "hitos": [
+      0.595,
+      0.595
+     ],
+     "cada_uno": [
+      0.34875,
+      0.34875
+     ]
+    }
+   },
+   "escalas": {
+    "copia_molesta": [
+     2.9699999999999998,
+     2.9699999999999998
+    ],
+    "saber_quien": [
+     2.67375,
+     2.67375
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.74,
+      0.74
+     ],
+     "copiar": [
+      0.26,
+      0.26
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.7,
+      0.7
+     ],
+     "con_nombre": [
+      0.12,
+      0.12
+     ],
+     "con_permiso": [
+      0.18,
+      0.18
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     2.26,
+     2.26
+    ],
+    "pagarias": [
+     0.1,
+     0.1
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9099999999999999,
+      0.9099999999999999
+     ],
+     "copiar": [
+      0.09,
+      0.09
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.765,
+      0.765
+     ],
+     "con_nombre": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "con_permiso": [
+      0.0925,
+      0.0925
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.3599999999999999,
+     1.3599999999999999
+    ],
+    "pagarias": [
+     1.08,
+     1.08
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.94,
+      0.94
+     ],
+     "copiar": [
+      0.06,
+      0.06
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.5525,
+      0.5525
+     ],
+     "con_nombre": [
+      0.335,
+      0.335
+     ],
+     "con_permiso": [
+      0.1125,
+      0.1125
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.28,
+     1.28
+    ],
+    "pagarias": [
+     1.255,
+     1.255
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9137500000000001,
+      0.9137500000000001
+     ],
+     "copiar": [
+      0.08625000000000001,
+      0.08625000000000001
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.6287499999999999,
+      0.6287499999999999
+     ],
+     "con_nombre": [
+      0.235,
+      0.235
+     ],
+     "con_permiso": [
+      0.13625,
+      0.13625
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.17,
+     1.17
+    ],
+    "pagarias": [
+     1.4124999999999999,
+     1.4124999999999999
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9299999999999999,
+      0.9299999999999999
+     ],
+     "copiar": [
+      0.07,
+      0.07
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.6875,
+      0.6875
+     ],
+     "con_nombre": [
+      0.2275,
+      0.2275
+     ],
+     "con_permiso": [
+      0.08499999999999999,
+      0.08499999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.4100000000000001,
+     1.4100000000000001
+    ],
+    "pagarias": [
+     1.345,
+     1.345
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9349999999999999,
+      0.9349999999999999
+     ],
+     "copiar": [
+      0.065,
+      0.065
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.5150000000000001,
+      0.5150000000000001
+     ],
+     "con_nombre": [
+      0.3666666666666667,
+      0.3666666666666667
+     ],
+     "con_permiso": [
+      0.11833333333333333,
+      0.11833333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.0066666666666666,
+     1.0066666666666666
+    ],
+    "pagarias": [
+     1.6366666666666667,
+     1.6366666666666667
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9283333333333333,
+      0.9283333333333333
+     ],
+     "copiar": [
+      0.07166666666666667,
+      0.07166666666666667
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.6183333333333333,
+      0.6183333333333333
+     ],
+     "con_nombre": [
+      0.295,
+      0.295
+     ],
+     "con_permiso": [
+      0.08666666666666667,
+      0.08666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.12,
+     1.12
+    ],
+    "pagarias": [
+     1.7599999999999998,
+     1.7599999999999998
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9375,
+      0.9375
+     ],
+     "copiar": [
+      0.0625,
+      0.0625
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.45500000000000007,
+      0.45500000000000007
+     ],
+     "con_nombre": [
+      0.3025,
+      0.3025
+     ],
+     "con_permiso": [
+      0.2425,
+      0.2425
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.565,
+     1.565
+    ],
+    "pagarias": [
+     0.835,
+     0.835
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.875,
+      0.875
+     ],
+     "copiar": [
+      0.125,
+      0.125
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.51,
+      0.51
+     ],
+     "con_nombre": [
+      0.22999999999999998,
+      0.22999999999999998
+     ],
+     "con_permiso": [
+      0.26,
+      0.26
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     2.09,
+     2.09
+    ],
+    "pagarias": [
+     0.53,
+     0.53
+    ]
+   }
+  },
+  "comensal/listas": {
+   "n": 6,
+   "peso": 6,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.8991666666666666,
+      0.8991666666666666
+     ],
+     "copiar": [
+      0.10083333333333333,
+      0.10083333333333333
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.5608333333333334,
+      0.5608333333333334
+     ],
+     "con_nombre": [
+      0.3433333333333333,
+      0.3433333333333333
+     ],
+     "con_permiso": [
+      0.09583333333333334,
+      0.09583333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.3949999999999998,
+     1.3949999999999998
+    ],
+    "pagarias": [
+     1.4783333333333333,
+     1.4783333333333333
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.94,
+      0.94
+     ],
+     "copiar": [
+      0.06,
+      0.06
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.6983333333333333,
+      0.6983333333333333
+     ],
+     "con_nombre": [
+      0.19166666666666665,
+      0.19166666666666665
+     ],
+     "con_permiso": [
+      0.10999999999999999,
+      0.10999999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.3466666666666667,
+     1.3466666666666667
+    ],
+    "pagarias": [
+     1.3466666666666667,
+     1.3466666666666667
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9,
+      0.9
+     ],
+     "copiar": [
+      0.1,
+      0.1
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.675,
+      0.675
+     ],
+     "con_nombre": [
+      0.2175,
+      0.2175
+     ],
+     "con_permiso": [
+      0.10749999999999998,
+      0.10749999999999998
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.2,
+     1.2
+    ],
+    "pagarias": [
+     0.99,
+     0.99
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.9037499999999999,
+      0.9037499999999999
+     ],
+     "copiar": [
+      0.09625,
+      0.09625
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.5925,
+      0.5925
+     ],
+     "con_nombre": [
+      0.3125,
+      0.3125
+     ],
+     "con_permiso": [
+      0.095,
+      0.095
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.2825,
+     1.2825
+    ],
+    "pagarias": [
+     1.2474999999999998,
+     1.2474999999999998
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.8925000000000001,
+      0.8925000000000001
+     ],
+     "copiar": [
+      0.1075,
+      0.1075
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.4025,
+      0.4025
+     ],
+     "con_nombre": [
+      0.5549999999999999,
+      0.5549999999999999
+     ],
+     "con_permiso": [
+      0.042499999999999996,
+      0.042499999999999996
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.2149999999999999,
+     1.2149999999999999
+    ],
+    "pagarias": [
+     1.6,
+     1.6
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.8966666666666666,
+      0.8966666666666666
+     ],
+     "copiar": [
+      0.10333333333333335,
+      0.10333333333333335
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.6916666666666668,
+      0.6916666666666668
+     ],
+     "con_nombre": [
+      0.19333333333333336,
+      0.19333333333333336
+     ],
+     "con_permiso": [
+      0.115,
+      0.115
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.5066666666666668,
+     1.5066666666666668
+    ],
+    "pagarias": [
+     0.49333333333333335,
+     0.49333333333333335
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "copiar_o_guardar": {
+     "guardar": [
+      0.8674999999999999,
+      0.8674999999999999
+     ],
+     "copiar": [
+      0.1325,
+      0.1325
+     ]
+    },
+    "guardar_si": {
+     "solo_cuantos": [
+      0.505,
+      0.505
+     ],
+     "con_nombre": [
+      0.2875,
+      0.2875
+     ],
+     "con_permiso": [
+      0.2075,
+      0.2075
+     ]
+    }
+   },
+   "escalas": {
+    "molesta_nombre": [
+     1.48,
+     1.48
+    ],
+    "pagarias": [
+     1.025,
+     1.025
+    ]
+   }
+  },
+  "creador/chico": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "permiso": {
+     "abierta": [
+      0.985,
+      0.985
+     ],
+     "con_permiso": [
+      0.015,
+      0.015
+     ]
+    },
+    "cobrar": {
+     "gratis": [
+      0.7600000000000001,
+      0.7600000000000001
+     ],
+     "de_pago": [
+      0.00875,
+      0.00875
+     ],
+     "una_especial": [
+      0.23125,
+      0.23125
+     ]
+    },
+    "premio": {
+     "nada": [
+      0.04,
+      0.04
+     ],
+     "hitos": [
+      0.58,
+      0.58
+     ],
+     "cada_uno": [
+      0.38,
+      0.38
+     ]
+    }
+   },
+   "escalas": {
+    "copia_molesta": [
+     2.97,
+     2.97
+    ],
+    "saber_quien": [
+     2.7700000000000005,
+     2.7700000000000005
+    ]
+   }
+  },
+  "creador/grande": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "permiso": {
+     "abierta": [
+      0.9824999999999999,
+      0.9824999999999999
+     ],
+     "con_permiso": [
+      0.0175,
+      0.0175
+     ]
+    },
+    "cobrar": {
+     "gratis": [
+      0.685,
+      0.685
+     ],
+     "de_pago": [
+      0.0275,
+      0.0275
+     ],
+     "una_especial": [
+      0.2875,
+      0.2875
+     ]
+    },
+    "premio": {
+     "nada": [
+      0.055,
+      0.055
+     ],
+     "hitos": [
+      0.55,
+      0.55
+     ],
+     "cada_uno": [
+      0.395,
+      0.395
+     ]
+    }
+   },
+   "escalas": {
+    "copia_molesta": [
+     2.85,
+     2.85
+    ],
+    "saber_quien": [
+     2.605,
+     2.605
+    ]
+   }
+  },
+  "creador/mediano": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "permiso": {
+     "abierta": [
+      0.975,
+      0.975
+     ],
+     "con_permiso": [
+      0.025,
+      0.025
+     ]
+    },
+    "cobrar": {
+     "gratis": [
+      0.6775,
+      0.6775
+     ],
+     "de_pago": [
+      0.0175,
+      0.0175
+     ],
+     "una_especial": [
+      0.305,
+      0.305
+     ]
+    },
+    "premio": {
+     "nada": [
+      0.09,
+      0.09
+     ],
+     "hitos": [
+      0.6699999999999999,
+      0.6699999999999999
+     ],
+     "cada_uno": [
+      0.24,
+      0.24
+     ]
+    }
+   },
+   "escalas": {
+    "copia_molesta": [
+     3.09,
+     3.09
+    ],
+    "saber_quien": [
+     2.55,
+     2.55
+    ]
+   }
+  }
+ }
+}

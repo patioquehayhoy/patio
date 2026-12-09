@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
-import * as ImagePicker from 'expo-image-picker';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
@@ -25,27 +24,30 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
-import { PatioGiros } from '@/components/business-category-icon';
+import { TextButton } from '@/components/text-button';
 import { getSystemNotificationStatus, requestSystemNotificationPermission } from '@/lib/community-notifications';
-import { completeOnboarding, saveUserRole, type UserRole } from '@/lib/entry-flow';
+import { completeOnboarding } from '@/lib/entry-flow';
 import { Colors } from '@/lib/colors';
 import { Layout, Radius, Type } from '@/lib/theme';
 import { noWidow, noWidowSegments, type RichSegment } from '@/lib/typography';
 
 // Recorrido con la calma de Leica LUX (decisión de Parco, 2026-11-08): una
 // idea por pantalla, palabras clave en negrita, puntos de avance, «Siguiente»
-// de vidrio y «Omitir» en texto. Orden: cómo vas a usar Patio → tres
-// pantallas de tu lado → permisos explicados → cuenta (opcional para quien
-// busca; el negocio sigue a su acceso). Copy abierto a cualquier lugar:
-// «lo de hoy» y «lugares», sin nombrar giros (IDENTITY_VERBAL).
-// Siempre oscura: el texto vive sobre fondo negro y fotos botánicas.
+// de vidrio y «Omitir» en texto. Orden: tres pantallas → permisos explicados →
+// cuenta (opcional) → el mapa. Sin «¿Cómo vas a usar Patio?» (Parco, 5 dic 2026;
+// Jev: 73 % de comensales y 57 % de negocios llegan más rápido sin la pregunta):
+// el negocio entra por «¿Tienes un negocio?», en la bienvenida y en Ajustes, directo a su
+// acceso; la cámara y los avisos se le piden cuando los usa (al tomar la foto y al
+// publicar por primera vez, lib/first-save-offer).
+// Copy abierto a cualquier lugar: «lo de hoy» y «lugares», sin nombrar giros
+// (IDENTITY_VERBAL). Siempre oscura: el texto vive sobre fondo negro y fotos botánicas.
 
 type IoniconName = ComponentProps<typeof Ionicons>['name'];
 type Segment = RichSegment;
-type Art = 'map' | 'notice' | 'list' | 'camera' | 'pin';
+type Art = 'map' | 'notice' | 'list';
 type Slide = { key: string; title: string; body: Segment[]; art: Art; photo: ImageSourcePropType };
-type Step = 'role' | 'tour' | 'permisos' | 'cuenta';
-type PermKey = 'location' | 'notifications' | 'camera';
+type Step = 'tour' | 'permisos' | 'cuenta';
+type PermKey = 'location' | 'notifications';
 type PermState = 'granted' | 'denied' | 'undetermined';
 
 const MARK = require('../assets/images/p-mark-blanco.png');
@@ -61,35 +63,20 @@ const PHOTO = {
   b8: require('../assets/hero/botanica-8.jpg'),
 };
 
-const SLIDES: Record<UserRole, Slide[]> = {
-  foodie: [
-    { key: 'mapa', title: 'Lo de hoy, en el mapa', art: 'map', photo: PHOTO.b5,
-      body: ['Cada punto es un lugar que ', { b: 'ya publicó hoy' }, ', con sus ', { b: 'precios' }, ' y su ', { b: 'horario' }, '.'] },
-    { key: 'seguir', title: 'Sigue tus lugares', art: 'notice', photo: PHOTO.b1,
-      body: ['Te avisamos cuando ', { b: 'publican' }, ' o tienen una ', { b: 'promo' }, '. Tú decides de quién.'] },
-    { key: 'favoritos', title: 'Tus lugares favoritos', art: 'list', photo: PHOTO.b7,
-      body: ['Guárdalos por ', { b: 'ocasión' }, ' y ', { b: 'compártelos' }, ' con quien quieras.'] },
-  ],
-  fondero: [
-    { key: 'foto', title: 'Una foto y listo', art: 'camera', photo: PHOTO.b4,
-      body: ['Tómale ', { b: 'foto' }, ' a tu pizarrón o a tu carta y Patio ', { b: 'arma tu menú' }, '.'] },
-    { key: 'mapa', title: 'Te encuentran en el mapa', art: 'pin', photo: PHOTO.b6,
-      body: ['Lo que publicas hoy aparece en el ', { b: 'mapa' }, ', con tu ', { b: 'precio' }, ' y tu ', { b: 'horario' }, '.'] },
-    { key: 'avisos', title: 'Avisa a quienes te siguen', art: 'notice', photo: PHOTO.b8,
-      body: ['Cada vez que publicas, les llega un ', { b: 'aviso' }, '. Sin mandar mensajes uno por uno.'] },
-  ],
-};
+const SLIDES: Slide[] = [
+  // El tono de barrio (Parco, 5 dic 2026; la primera, tal cual la eligió).
+  { key: 'mapa', title: 'La fondita de la esquina, en tu cel', art: 'map', photo: PHOTO.b5,
+    body: ['Checa ', { b: 'qué guisaron hoy' }, ', ', { b: 'cuánto cuesta' }, ' y ', { b: 'a qué hora cierran' }, '.'] },
+  { key: 'seguir', title: 'Sigue tus lugares', art: 'notice', photo: PHOTO.b1,
+    body: ['Te avisamos en cuanto ', { b: 'suben su menú' }, ' o tienen ', { b: 'promo' }, '. Tú decides de quién.'] },
+  { key: 'favoritos', title: 'Tus lugares de siempre', art: 'list', photo: PHOTO.b7,
+    body: ['Guárdalos por ', { b: 'ocasión' }, ' y ', { b: 'pásaselos' }, ' a quien quieras.'] },
+];
 
-const PERMS: Record<UserRole, { key: PermKey; icon: IoniconName; title: string; sub: string }[]> = {
-  foodie: [
-    { key: 'location', icon: 'location-outline', title: 'Ubicación', sub: 'Para mostrarte lo que hay cerca' },
-    { key: 'notifications', icon: 'notifications-outline', title: 'Notificaciones', sub: 'Para avisarte cuando publican tus lugares' },
-  ],
-  fondero: [
-    { key: 'notifications', icon: 'notifications-outline', title: 'Notificaciones', sub: 'Para avisarte de reseñas y recordarte publicar' },
-    { key: 'camera', icon: 'camera-outline', title: 'Cámara', sub: 'Para tomarle foto a tu menú' },
-  ],
-};
+const PERMS: { key: PermKey; icon: IoniconName; title: string; sub: string }[] = [
+  { key: 'location', icon: 'location-outline', title: 'Ubicación', sub: 'Para mostrarte lo que hay cerca' },
+  { key: 'notifications', icon: 'notifications-outline', title: 'Notificaciones', sub: 'Para avisarte cuando publican tus lugares' },
+];
 
 function toState(permission: { granted: boolean; canAskAgain: boolean } | null): PermState {
   if (!permission) return 'undetermined';
@@ -100,16 +87,15 @@ function toState(permission: { granted: boolean; canAskAgain: boolean } | null):
 export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const [step, setStep] = useState<Step>('role');
-  const [role, setRole] = useState<UserRole>('foodie');
+  const [step, setStep] = useState<Step>('tour');
   const [page, setPage] = useState(0);
   const [pageHeight, setPageHeight] = useState(0);
   const [routing, setRouting] = useState(false);
-  const [perms, setPerms] = useState<Record<PermKey, PermState>>({ location: 'undetermined', notifications: 'undetermined', camera: 'undetermined' });
+  const [perms, setPerms] = useState<Record<PermKey, PermState>>({ location: 'undetermined', notifications: 'undetermined' });
   const fade = useRef(new Animated.Value(1)).current;
   const pager = useRef<FlatList<Slide>>(null);
   const finishing = useRef(false);
-  const slides = SLIDES[role];
+  const slides = SLIDES;
 
   // Cambio de paso: desvanecido corto, sin deslizar la pantalla entera.
   const go = (next: Step) => {
@@ -122,8 +108,8 @@ export default function OnboardingScreen() {
   // Android: «atrás» regresa un paso del recorrido antes de salir.
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
-      if (step === 'role' || routing) return false;
-      go(step === 'cuenta' ? 'permisos' : step === 'permisos' ? 'tour' : 'role');
+      if (step === 'tour' || routing) return false;
+      go(step === 'cuenta' ? 'permisos' : 'tour');
       return true;
     });
     return () => sub.remove();
@@ -136,28 +122,18 @@ export default function OnboardingScreen() {
     if (step !== 'permisos') return;
     let alive = true;
     void (async () => {
-      const [location, notifications, camera] = await Promise.all([
+      const [location, notifications] = await Promise.all([
         Location.getForegroundPermissionsAsync().catch(() => null),
         getSystemNotificationStatus().catch(() => 'unavailable' as const),
-        ImagePicker.getCameraPermissionsAsync().catch(() => null),
       ]);
       if (!alive) return;
       setPerms({
         location: toState(location),
         notifications: notifications === 'granted' ? 'granted' : notifications === 'denied' ? 'denied' : 'undetermined',
-        camera: toState(camera),
       });
     })();
     return () => { alive = false; };
   }, [step]);
-
-  const chooseRole = (value: UserRole) => {
-    if (routing) return;
-    setRole(value);
-    setPage(0);
-    saveUserRole(value).catch(() => {});
-    go('tour');
-  };
 
   const nextSlide = () => {
     if (page < slides.length - 1) pager.current?.scrollToIndex({ index: page + 1, animated: true });
@@ -179,7 +155,6 @@ export default function OnboardingScreen() {
     let state: PermState = 'undetermined';
     try {
       if (key === 'location') state = toState(await Location.requestForegroundPermissionsAsync());
-      else if (key === 'camera') state = toState(await ImagePicker.requestCameraPermissionsAsync());
       else state = (await requestSystemNotificationPermission()) ? 'granted' : 'denied';
     } catch {
       state = 'undetermined';
@@ -193,42 +168,16 @@ export default function OnboardingScreen() {
     if (finishing.current) return;
     finishing.current = true;
     setRouting(true);
-    const destination = await completeOnboarding(role);
+    const destination = await completeOnboarding('foodie');
     router.replace(destination);
     if (createAccount) router.push('/comunidad-acceso');
   };
 
-  const afterPermisos = () => {
-    if (role === 'foodie') go('cuenta');
-    else void finish(false);
-  };
 
   return (
     <View style={s.root}>
       <StatusBar style="light" />
       <Animated.View style={[s.fill, { opacity: fade }]}>
-        {step === 'role' && (
-          <View style={[s.page, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}>
-            <Image source={MARK} style={s.mark} resizeMode="contain" accessibilityLabel="Patio" />
-            <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow('¿Cómo vas a usar Patio?')}</Text>
-            <Collage photos={[PHOTO.b5, PHOTO.b1, PHOTO.b4, PHOTO.b7, PHOTO.b8]} />
-            <RoleOption
-              icon={<Ionicons name="map-outline" size={22} color={Colors.accentDark} />}
-              title="Ver qué hay hoy"
-              hint="Lugares cerca de ti y lo que tienen hoy"
-              disabled={routing}
-              onPress={() => chooseRole('foodie')}
-            />
-            <RoleOption
-              icon={<PatioGiros name="patio-mipatio" size={20} color={Colors.accentDark} />}
-              title="Publicar lo que preparo"
-              hint="Crea el perfil de tu negocio"
-              disabled={routing}
-              onPress={() => chooseRole('fondero')}
-            />
-          </View>
-        )}
-
         {step === 'tour' && (
           <View style={s.fill}>
             <View style={s.fill} onLayout={(event) => setPageHeight(event.nativeEvent.layout.height)}>
@@ -236,7 +185,7 @@ export default function OnboardingScreen() {
                 <FlatList
                   ref={pager}
                   data={slides}
-                  keyExtractor={(item) => `${role}-${item.key}`}
+                  keyExtractor={(item) => item.key}
                   horizontal
                   scrollsToTop={false}
                   pagingEnabled
@@ -275,7 +224,7 @@ export default function OnboardingScreen() {
             <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>Permisos</Text>
             <Text style={s.lead} allowFontScaling={true}>{noWidow('Patio necesita un par de cosas antes de empezar.')}</Text>
             <View style={s.perms}>
-              {PERMS[role].map((row) => {
+              {PERMS.map((row) => {
                 const state = perms[row.key];
                 return (
                   <TouchableOpacity
@@ -298,13 +247,13 @@ export default function OnboardingScreen() {
               })}
             </View>
             <View style={s.fill} />
-            <GlassButton label="Continuar" disabled={routing} onPress={afterPermisos} />
+            <GlassButton label="Continuar" disabled={routing} onPress={() => go('cuenta')} />
           </View>
         )}
 
         {step === 'cuenta' && (
           <View style={[s.page, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 12 }]}>
-            <Collage photos={[PHOTO.b2, PHOTO.b6, PHOTO.b3, PHOTO.b8]} grid />
+            <Collage photos={[PHOTO.b2, PHOTO.b6, PHOTO.b3, PHOTO.b8]} />
             <Image source={MARK} style={s.mark} resizeMode="contain" accessibilityLabel="Patio" />
             <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow('Crea tu cuenta')}</Text>
             <Text style={s.lead} allowFontScaling={true}>{noWidow('Para seguir lugares, reseñar y no perder tus favoritos.')}</Text>
@@ -329,52 +278,19 @@ function RichBody({ segments }: { segments: Segment[] }) {
   );
 }
 
-function Collage({ photos, grid = false }: { photos: ImageSourcePropType[]; grid?: boolean }) {
-  if (grid) {
-    const [a, b, c, d] = photos;
-    return (
-      <View style={[s.collage, s.collageGrid]}>
-        <View style={s.collageRow}>
-          <Image source={a} style={s.collageCell} resizeMode="cover" />
-          <Image source={b} style={s.collageCell} resizeMode="cover" />
-        </View>
-        <View style={s.collageRow}>
-          <Image source={c} style={s.collageCell} resizeMode="cover" />
-          <Image source={d} style={s.collageCell} resizeMode="cover" />
-        </View>
-      </View>
-    );
-  }
-  const [a, b, c, d, e] = photos;
+function Collage({ photos }: { photos: ImageSourcePropType[] }) {
+  const [a, b, c, d] = photos;
   return (
     <View style={s.collage}>
-      <View style={s.collageCol}>
+      <View style={s.collageRow}>
         <Image source={a} style={s.collageCell} resizeMode="cover" />
-        <Image source={d} style={s.collageCell} resizeMode="cover" />
-      </View>
-      <View style={s.collageCol}>
         <Image source={b} style={s.collageCell} resizeMode="cover" />
       </View>
-      <View style={s.collageCol}>
+      <View style={s.collageRow}>
         <Image source={c} style={s.collageCell} resizeMode="cover" />
-        <Image source={e} style={s.collageCell} resizeMode="cover" />
+        <Image source={d} style={s.collageCell} resizeMode="cover" />
       </View>
     </View>
-  );
-}
-
-function RoleOption({ icon, title, hint, disabled, onPress }: { icon: ReactNode; title: string; hint: string; disabled: boolean; onPress: () => void }) {
-  return (
-    <TouchableOpacity style={s.role} onPress={onPress} disabled={disabled} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={`${title}. ${hint}`} accessibilityState={{ disabled }}>
-      <BlurView intensity={16} tint="dark" style={s.roleInner}>
-        <View style={s.roleIcon}>{icon}</View>
-        <View style={s.roleCopy}>
-          <Text style={s.roleTitle} allowFontScaling={true}>{noWidow(title)}</Text>
-          <Text style={s.roleHint} allowFontScaling={true}>{noWidow(hint)}</Text>
-        </View>
-        <Ionicons name="chevron-forward" size={16} color="rgba(255,255,255,0.46)" />
-      </BlurView>
-    </TouchableOpacity>
   );
 }
 
@@ -384,31 +300,10 @@ function GlassButton({ label, onPress, disabled = false }: { label: string; onPr
   );
 }
 
-function TextButton({ label, onPress, disabled = false }: { label: string; onPress: () => void; disabled?: boolean }) {
-  return (
-    <TouchableOpacity style={[s.textButton, disabled && s.disabled]} onPress={onPress} disabled={disabled} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={label}>
-      <Text style={s.textButtonText} allowFontScaling={true}>{noWidow(label)}</Text>
-    </TouchableOpacity>
-  );
-}
-
 // Ilustraciones sobre la foto: muestran la función sin fingir capturas.
 function SlideArt({ art }: { art: Art }) {
-  if (art === 'camera') {
-    return (
-      <View style={s.artCenter} pointerEvents="none">
-        <View style={s.guide}>
-          <View style={[s.corner, s.cornerTL]} />
-          <View style={[s.corner, s.cornerTR]} />
-          <View style={[s.corner, s.cornerBL]} />
-          <View style={[s.corner, s.cornerBR]} />
-        </View>
-        <View style={s.shutter}><View style={s.shutterInner} /></View>
-      </View>
-    );
-  }
-  if (art === 'map' || art === 'pin') {
-    const pins = art === 'map' ? [{ left: '22%', top: '24%' }, { left: '62%', top: '36%' }, { left: '38%', top: '54%' }] : [{ left: '46%', top: '36%' }];
+  if (art === 'map') {
+    const pins = [{ left: '22%', top: '24%' }, { left: '62%', top: '36%' }, { left: '38%', top: '54%' }];
     return (
       <View style={StyleSheet.absoluteFill} pointerEvents="none">
         {pins.map((pin, index) => (
@@ -418,7 +313,7 @@ function SlideArt({ art }: { art: Art }) {
         ))}
         <ArtCard>
           <Text style={s.artTitle} allowFontScaling={false}>La Esquina</Text>
-          <Text style={s.artSub} allowFontScaling={false}>{art === 'map' ? '$85 · a 300 m · abierto' : 'Abierto · $85'}</Text>
+          <Text style={s.artSub} allowFontScaling={false}>$85 · a 300 m · abierto</Text>
         </ArtCard>
       </View>
     );
@@ -429,7 +324,7 @@ function SlideArt({ art }: { art: Art }) {
         <ArtCard>
           <View style={s.noticeRow}>
             <Image source={APP_ICON} style={s.noticeIcon} />
-            <View style={s.roleCopy}>
+            <View style={s.noticeCopy}>
               <Text style={s.artTitle} allowFontScaling={false}>La Esquina</Text>
               <Text style={s.artSub} allowFontScaling={false}>Publicó su menú de hoy.</Text>
             </View>
@@ -483,21 +378,12 @@ const s = StyleSheet.create({
   dotOn: { backgroundColor: '#FFFFFF' },
   // Vidrio solo en entrada y bienvenida (excepción de marca de CLAUDE.md).
   cta: { alignSelf: 'stretch' },
-  textButton: { height: 44, alignItems: 'center', justifyContent: 'center' },
-  textButtonText: { fontSize: 16, lineHeight: 21, fontWeight: '400', color: 'rgba(255,255,255,0.78)' },
-  disabled: { opacity: 0.4 },
-  collage: { flex: 1, flexDirection: 'row', gap: 8, marginVertical: 24 },
-  collageGrid: { flexDirection: 'column', marginTop: 0, marginBottom: 24 },
+  collage: { flex: 1, gap: 8, marginBottom: 24 },
   collageRow: { flex: 1, flexDirection: 'row', gap: 8 },
-  collageCol: { flex: 1, gap: 8 },
-  collageCell: { flex: 1, width: '100%', borderRadius: Radius.row, borderCurve: 'continuous' },
-  // La fila y el recuadro de toda la app, en vidrio.
-  role: { minHeight: 68, borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden', marginBottom: 8, borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)' },
-  roleInner: { minHeight: 68, padding: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: 'rgba(255,255,255,0.06)' },
-  roleIcon: { width: Layout.tile, height: Layout.tile, borderRadius: Radius.option, borderCurve: 'continuous', backgroundColor: 'rgba(255,106,61,0.16)', alignItems: 'center', justifyContent: 'center' },
-  roleCopy: { flex: 1, minWidth: 0 },
-  roleTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: '#FFFFFF' },
-  roleHint: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(255,255,255,0.62)' },
+  // Alto y ancho de su celda: una imagen local trae su propio alto (el del archivo) y, en
+  // una fila, se salía hasta abajo de la pantalla (la cuadrícula de «Crea tu cuenta», 4 dic).
+  collageCell: { flex: 1, width: '100%', height: '100%', borderRadius: Radius.row, borderCurve: 'continuous' },
+  noticeCopy: { flex: 1, minWidth: 0 },
   perms: { marginTop: 24 },
   permRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: Layout.gap },
   permIcon: { width: Layout.tile, height: Layout.tile, borderRadius: Radius.option, borderCurve: 'continuous', backgroundColor: 'rgba(255,255,255,0.14)', alignItems: 'center', justifyContent: 'center' },
@@ -506,15 +392,6 @@ const s = StyleSheet.create({
   permTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: '#FFFFFF' },
   permSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(255,255,255,0.62)' },
   cuentaActions: { marginTop: 24 },
-  artCenter: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
-  guide: { width: '62%', aspectRatio: 1, maxHeight: '64%' },
-  corner: { position: 'absolute', width: 28, height: 28, borderColor: 'rgba(255,255,255,0.86)' },
-  cornerTL: { top: 0, left: 0, borderTopWidth: 2, borderLeftWidth: 2, borderTopLeftRadius: 8, borderCurve: 'continuous' },
-  cornerTR: { top: 0, right: 0, borderTopWidth: 2, borderRightWidth: 2, borderTopRightRadius: 8, borderCurve: 'continuous' },
-  cornerBL: { bottom: 0, left: 0, borderBottomWidth: 2, borderLeftWidth: 2, borderBottomLeftRadius: 8, borderCurve: 'continuous' },
-  cornerBR: { bottom: 0, right: 0, borderBottomWidth: 2, borderRightWidth: 2, borderBottomRightRadius: 8, borderCurve: 'continuous' },
-  shutter: { position: 'absolute', bottom: 20, width: 56, height: 56, borderRadius: 28, borderWidth: 3, borderColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
-  shutterInner: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#FFFFFF' },
   pinHalo: { position: 'absolute', width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(242,97,47,0.28)', alignItems: 'center', justifyContent: 'center' },
   pin: { width: 12, height: 12, borderRadius: 6, backgroundColor: Colors.accent },
   // La tarjeta va a 8 de la foto: 26 − 8 = 18, una adentro de la otra.

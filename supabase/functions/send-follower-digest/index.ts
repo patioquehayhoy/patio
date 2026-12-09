@@ -65,11 +65,13 @@ Deno.serve(async (req) => {
       const sent = await sendExpoPush(admin, devices, { title: digest.title, body: digest.body, data: digest.data });
       if (!sent) continue;
       delivered += sent;
-      // Lo que ya salió no se repite en el resumen de la tarde.
-      await admin.from('follower_digest_items').upsert(
+      // Lo que ya salió no se repite en el resumen de la tarde. Si no se pudo
+      // anotar, queda en el registro (antes ni eso: el aviso se repetía sin rastro).
+      const { error: markError } = await admin.from('follower_digest_items').upsert(
         digest.items.map((item) => ({ user_id: digest.userId, negocio_id: item.negocioId, day, kind: item.kind })),
         { onConflict: 'user_id,negocio_id,day,kind', ignoreDuplicates: true },
       );
+      if (markError) console.error('send-follower-digest: no se anotó lo enviado', markError.message);
     }
     return json({ slot: body.slot, users: digests.length, delivered });
   } catch (error) {

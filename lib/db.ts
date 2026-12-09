@@ -3,6 +3,7 @@ import { supabase } from './supabase';
 import type { MenuData } from './menu-store';
 import { localMenuDate } from './menu-date';
 import { dishKey } from './dish-identity';
+import { autoVegetarian } from './dish-diet';
 import { myBusinessId } from './team';
 
 export const FONDITA_ID_KEY = '@lafondita_fondita_id';
@@ -110,6 +111,21 @@ export async function loadRecentMenus(fonditaId: string, days = 60): Promise<Men
     .limit(days);
   if (error || !data) return [];
   return (data as { secciones: MenuData | null }[]).flatMap((row) => (row.secciones ? [row.secciones] : []));
+}
+
+/**
+ * Lo que Patio leyó como vegetariano (supabase/functions/dish-diet) en los menús recientes
+ * y en la carta, como pares exactos [nombre, descripción] (lib/dish-diet.ts). El editor
+ * dibuja esa hojita y el negocio la quita o la pone con un toque (Parco, 6 dic 2026).
+ */
+export async function loadVegetarianPairs(fonditaId: string, days = 60): Promise<Set<string>> {
+  if (!isUuid(fonditaId)) return new Set();
+  const [menus, carta] = await Promise.all([
+    supabase.from('menus').select('vegetarianos').eq('negocio_id', fonditaId).order('fecha', { ascending: false }).limit(days),
+    supabase.from('cartas').select('vegetarianos').eq('negocio_id', fonditaId).maybeSingle(),
+  ]);
+  const rows = [...(menus.data ?? []), ...(carta.data ? [carta.data] : [])] as { vegetarianos?: unknown }[];
+  return new Set(rows.flatMap((row) => [...autoVegetarian(row.vegetarianos)]));
 }
 
 export async function deleteCarta(fonditaId: string): Promise<void> {

@@ -1,22 +1,48 @@
-import { ahoraCDMX, type HorarioSemanal } from './horario';
+import { ahoraCDMX, hourLabel, hourSpan, theHour, untilHour, type HorarioSemanal } from './horario';
 import { supabase } from './supabase';
 
-// «Qué tan lleno» en la ficha (DECISIONES §17 y §19), como «Popular times» de
-// Google: historial de semanas con visitas reales y anónimas, y «Ahora» con
-// quien está dentro en este momento. Sin visitas suficientes el servidor no
-// devuelve nada y la sección no aparece.
+// «Qué tan lleno» en la ficha (DECISIONES §17 y §19), como «Horas concurridas» de
+// Google Maps: historial de semanas con visitas reales y anónimas, y «En vivo» con
+// quien está dentro en este momento (el servidor solo lo manda con 4 o más
+// personas de Patio dentro). Sin visitas suficientes el servidor no devuelve nada
+// y la sección no aparece. Parco, 5 dic 2026: «En vivo:» en acento y, en la barra
+// de esta hora, lo de costumbre en gris con lo de ahora encima en naranja, del
+// mismo ancho; sin dato en vivo, la barra de esta hora en naranja y cuándo ir.
 
 export type BusynessRow = { weekday: number; hour_of_day: number; level: number; present_now: number | null; usual_present: number | string | null };
 export type Busyness = {
   weekday: number;
   currentHour: number;
   hours: { hour: number; level: number }[];
+  /** Cuándo se llena: la hora más llena y sus vecinas casi igual de llenas (hasta 3 horas). */
   peak: { from: number; to: number } | null;
   live: 'more' | 'less' | 'usual' | null;
+  /** Alto de la barra en vivo de esta hora (4–100), encima de la de costumbre; null sin dato en vivo. */
+  liveLevel: number | null;
 };
 
+// Números de Patio: «se llena» es al menos 3/4 de la hora más llena, y la ventana
+// no pasa de 3 horas (más larga ya no ayuda a decidir cuándo ir).
+const PEAK_SHARE = 0.75;
+const PEAK_MAX_HOURS = 3;
+
+function peakWindow(hours: { hour: number; level: number }[]): Busyness['peak'] {
+  if (!hours.length) return null;
+  let top = 0;
+  hours.forEach((item, index) => { if (item.level > hours[top].level) top = index; });
+  if (hours[top].level <= 0) return null;
+  let first = top;
+  let last = top;
+  while (last - first + 1 < PEAK_MAX_HOURS) {
+    const before = first > 0 ? hours[first - 1].level : -1;
+    const after = last < hours.length - 1 ? hours[last + 1].level : -1;
+    if (Math.max(before, after) < hours[top].level * PEAK_SHARE) break;
+    if (after >= before) last += 1; else first -= 1;
+  }
+  return { from: hours[first].hour, to: hours[last].hour + 1 };
+}
+
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const DAY_PLURAL = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
 
 function hourParts(hhmm: string | null | undefined): { hour: number; minute: number } | null {
   const match = /^(\d{1,2}):(\d{2})$/.exec(hhmm ?? '');
@@ -41,16 +67,19 @@ export function shapeBusyness(rows: BusynessRow[], now = new Date(), weeklyHours
   const levels = new Map(today.map((row) => [row.hour_of_day, row.level]));
   const hours = Array.from({ length: to - from + 1 }, (_, index) => ({ hour: from + index, level: levels.get(from + index) ?? 0 }));
 
-  const top = today.reduce((best, row) => (row.level > best.level ? row : best));
   // El servidor solo manda present_now si hay suficientes personas dentro.
   const current = rows.find((row) => row.present_now != null);
   let live: Busyness['live'] = null;
+  let liveLevel: number | null = null;
   if (current && current.weekday === dia && current.hour_of_day === currentHour) {
     const usual = Number(current.usual_present ?? 0);
     const ratio = usual > 0 ? (current.present_now ?? 0) / usual : Infinity;
     live = ratio >= 1.3 ? 'more' : ratio <= 0.7 ? 'less' : 'usual';
+    // La barra en vivo crece desde la de costumbre de esta hora; sin costumbre no hay con qué medirla.
+    const usualLevel = levels.get(currentHour) ?? 0;
+    if (usualLevel > 0 && Number.isFinite(ratio)) liveLevel = Math.min(100, Math.max(4, Math.round(usualLevel * ratio)));
   }
-  return { weekday: dia, currentHour, hours, peak: { from: top.hour_of_day, to: top.hour_of_day + 1 }, live };
+  return { weekday: dia, currentHour, hours, peak: peakWindow(hours), live, liveLevel };
 }
 
 export async function getPlaceBusyness(id: string, weeklyHours?: HorarioSemanal | null): Promise<Busyness | null> {
@@ -66,28 +95,44 @@ export async function getPlaceBusyness(id: string, weeklyHours?: HorarioSemanal 
   return shapeBusyness(data as BusynessRow[], new Date(), weeklyHours);
 }
 
-const h12 = (hour: number) => (hour % 12 === 0 ? 12 : hour % 12);
-const meridiem = (hour: number) => (hour % 24 < 12 ? 'am' : 'pm');
-
-/** «2 pm», «12 pm» — eje de la gráfica sin el sufijo, como Google. */
+/**
+ * Eje de la gráfica (Parco, 4 dic 2026: «no sé qué significan los números»): la hora con
+ * am o pm, cada 3 horas, como «Horas concurridas» de Google («9 am», «12 pm», «3 pm»).
+ */
 export function axisHour(hour: number): string {
-  return String(h12(hour));
+  return hourLabel(hour * 60);
 }
 
-export function peakLabel(busyness: Busyness): string | null {
-  if (!busyness.peak) return null;
-  const { from, to } = busyness.peak;
-  const range = meridiem(from) === meridiem(to)
-    ? `${h12(from)} a ${h12(to)} ${meridiem(to)}`
-    : `${h12(from)} ${meridiem(from)} a ${h12(to)} ${meridiem(to)}`;
-  return `Los ${DAY_PLURAL[busyness.weekday]} suele llenarse de ${range}`;
+/** Lleva etiqueta: las horas en punto múltiplos de 3, sin la primera ni la última barra (la etiqueta se saldría de la tarjeta). */
+export function axisLabelAt(hours: { hour: number }[], index: number): boolean {
+  return index > 0 && index < hours.length - 1 && hours[index].hour % 3 === 0;
 }
 
-export function liveLabel(busyness: Busyness): string | null {
-  if (busyness.live === 'more') return 'Ahora: más lleno de lo normal';
-  if (busyness.live === 'less') return 'Ahora: menos lleno de lo normal';
-  if (busyness.live === 'usual') return 'Ahora: tan lleno como de costumbre';
+/** Lo que va después de «En vivo:», en minúsculas como Google. null sin dato en vivo. */
+export function liveStatus(busyness: Busyness): string | null {
+  if (busyness.live === 'more') return 'más lleno que de costumbre';
+  if (busyness.live === 'less') return 'menos lleno que de costumbre';
+  if (busyness.live === 'usual') return 'como de costumbre';
   return null;
+}
+
+/**
+ * Sin dato en vivo, cuándo ir: «Con lugar antes de la 1 pm» y, en gris, «se llena de 1
+ * a 3 pm». A la hora en que se llena, «Suele estar lleno hasta las 3 pm»; ya pasada,
+ * «Ya pasó lo más lleno» y «suele ser de 1 a 3 pm».
+ */
+export function usualLine(busyness: Busyness): { lead: string; rest: string | null } | null {
+  const { peak, currentHour, hours } = busyness;
+  if (!peak) return null;
+  const span = hourSpan(peak.from, peak.to);
+  if (currentHour < peak.from) {
+    // Si se llena desde que abre, no hay «antes».
+    return peak.from > (hours[0]?.hour ?? peak.from)
+      ? { lead: `Con lugar antes de ${theHour(peak.from * 60)}`, rest: `se llena ${span}` }
+      : { lead: `Se llena ${span}`, rest: null };
+  }
+  if (currentHour < peak.to) return { lead: `Suele estar lleno ${untilHour(peak.to * 60)}`, rest: null };
+  return { lead: 'Ya pasó lo más lleno', rest: `suele ser ${span}` };
 }
 
 // ─── «Ahora»: «¿Hay lugar ahorita?» (2 dic 2026) ──────────────────────────────

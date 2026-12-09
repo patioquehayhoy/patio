@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { canonicalDishName } from '@/lib/menu-store';
 import { supabase } from '@/lib/supabase';
+import { queueOutbox } from './sync-outbox';
 
 const KEY = '@patio_dish_likes';
 
@@ -45,10 +46,10 @@ export async function getLikedDishNames(fonditaId: string): Promise<Set<string>>
   return names;
 }
 
-// Alterna el like. Siempre optimista/local; si hay sesión real además
-// sincroniza a Supabase para que cuente en el agregado que ve el Fondero —
-// mismo patrón de degradación que savePatioRating en lib/ratings.ts (remoto
-// solo si hay sesión, local siempre).
+// Alterna el like. Siempre al momento en el teléfono; además va al servidor
+// para que cuente en lo que ve el negocio (lib/sync-outbox.ts): con sesión sale
+// ya y, sin red o sin cuenta todavía, en cuanto se pueda. Antes se intentaba
+// una vez y un fallo se perdía sin que nadie lo supiera (5 dic 2026).
 export async function toggleDishLike(fonditaId: string, dishName: string): Promise<boolean> {
   return withStorageLock(KEY, async () => {
   const key = localKey(fonditaId, dishName);
@@ -56,23 +57,8 @@ export async function toggleDishLike(fonditaId: string, dishName: string): Promi
   const wasLiked = liked.has(key);
   if (wasLiked) liked.delete(key); else liked.add(key);
   await setLocalLiked(liked);
-
   if (/^[0-9a-f-]{36}$/i.test(fonditaId)) {
-    const { data: user } = await supabase.auth.getUser();
-    if (user.user) {
-      const canonical = canonicalDishName(dishName);
-      if (wasLiked) {
-        await supabase.from('dish_likes').delete()
-          .eq('negocio_id', fonditaId).eq('user_id', user.user.id).eq('dish_name', canonical);
-      } else {
-        await supabase.from('dish_likes').upsert({
-          negocio_id: fonditaId,
-          user_id: user.user.id,
-          dish_name: canonical,
-          dish_name_display: dishName.trim(),
-        });
-      }
-    }
+    await queueOutbox('dishLike', { [key]: { liked: !wasLiked, display: dishName.trim() } }).catch(() => {});
   }
   return !wasLiked;
   });

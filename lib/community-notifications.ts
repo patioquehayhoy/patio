@@ -62,6 +62,9 @@ export async function requestSystemNotificationPermission(): Promise<boolean> {
   let permission = await Notifications.getPermissionsAsync();
   if (!permission.granted && permission.canAskAgain) {
     permission = await Notifications.requestPermissionsAsync();
+    // Recién dado (la bienvenida, un recordatorio, Notificaciones): con sesión,
+    // este teléfono queda listo para los avisos de su cuenta.
+    if (permission.granted) void refreshPushDevice(true).catch(() => false);
   }
   return permission.granted;
 }
@@ -82,15 +85,38 @@ export async function getSystemNotificationStatus(): Promise<'granted' | 'denied
 }
 
 /**
- * Called only after an explicit high-value action (enabling an alert category),
- * never from saving a Patio or during app launch.
+ * Pide el permiso si hace falta: solo después de un gesto que lo explica
+ * (prender un aviso), nunca al seguir un lugar ni al abrir Patio.
  */
 export async function registerCurrentDeviceForPush(): Promise<boolean> {
   return withSessionLock(registerPushDevice);
 }
 
+let lastPushRefresh: { userId: string; at: number } | null = null;
+const PUSH_REFRESH_MS = 6 * 60 * 60_000;
+
+/**
+ * Con sesión y el permiso ya dado, este teléfono queda registrado para los
+ * avisos de su cuenta (push_devices) al abrir Patio, al volver a ella y al
+ * entrar. No pregunta nada. Hasta el 5 dic 2026 solo se registraba al prender
+ * un interruptor en Notificaciones: quien seguía lugares sin entrar ahí nunca
+ * recibía sus avisos, y un teléfono que cambiaba de token dejaba de recibirlos.
+ */
+export async function refreshPushDevice(force = false): Promise<boolean> {
+  const Notifications = notificationsModule();
+  if (!Notifications || Platform.OS === 'web') return false;
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+  if (!user || user.is_anonymous) return false;
+  if (!force && lastPushRefresh?.userId === user.id && Date.now() - lastPushRefresh.at < PUSH_REFRESH_MS) return true;
+  if (!(await Notifications.getPermissionsAsync()).granted) return false;
+  const registered = await registerCurrentDeviceForPush();
+  if (registered) lastPushRefresh = { userId: user.id, at: Date.now() };
+  return registered;
+}
+
 async function registerPushDevice(): Promise<boolean> {
-  const userId = await currentUserId();
+  await currentUserId();
   const Notifications = notificationsModule();
   if (!Notifications || Platform.OS === 'web') return false;
 
@@ -102,16 +128,10 @@ async function registerPushDevice(): Promise<boolean> {
   // Persist before the write so even a lost response can be cleaned up on logout.
   await rememberPushDevice(token.data);
 
-  const { error } = await supabase.from('push_devices').upsert(
-    {
-      user_id: userId,
-      expo_push_token: token.data,
-      platform: Platform.OS,
-      active: true,
-      last_seen_at: new Date().toISOString(),
-    },
-    { onConflict: 'expo_push_token' },
-  );
+  // Por el servidor (migración 20261205120000): si el teléfono era de otra
+  // cuenta (se borró la app sin cerrar sesión), pasa a la que entró, y los
+  // avisos de la anterior dejan de llegar aquí.
+  const { error } = await supabase.rpc('register_push_device', { p_token: token.data, p_platform: Platform.OS });
   if (error) throw error;
   return true;
 }
@@ -156,56 +176,10 @@ export async function updateRemoteNotificationPreferences(
 
 // Seguir un lugar y recibir sus avisos son cosas distintas, como la campana
 // de YouTube o de Instagram: patio_follows guarda, por lugar, si la persona
-// quiere sus avisos (notifications_enabled). La fila vive mientras lo sigue,
+// quiere sus avisos (notifications_enabled). La fila nace al seguir y se va al
+// dejar de seguir, siempre por lib/favorites.ts y lib/sync-outbox.ts; vive
 // aunque apague «Menú de hoy» en general, para no perder lo que eligió lugar
 // por lugar; el servidor revisa también ese interruptor general.
-export async function syncSavedPatioNotificationSubscriptions(savedPatioIds: string[]): Promise<void> {
-  const userId = await currentUserId();
-  const desired = [...new Set(savedPatioIds.filter(isUuid))];
-  const { data: current, error: readError } = await supabase
-    .from('patio_follows')
-    .select('negocio_id')
-    .eq('user_id', userId);
-  if (readError) throw readError;
-
-  const currentIds = (current ?? []).map((row) => row.negocio_id as string);
-  const toRemove = currentIds.filter((id) => !desired.includes(id));
-  const toAdd = desired.filter((id) => !currentIds.includes(id));
-
-  if (toRemove.length) {
-    const { error } = await supabase
-      .from('patio_follows')
-      .delete()
-      .eq('user_id', userId)
-      .in('negocio_id', toRemove);
-    if (error) throw error;
-  }
-  if (toAdd.length) {
-    const { error } = await supabase.from('patio_follows').upsert(
-      toAdd.map((fonditaId) => ({
-        user_id: userId,
-        negocio_id: fonditaId,
-        notifications_enabled: true,
-        updated_at: new Date().toISOString(),
-      })),
-      // Nunca pisa una fila existente: un «Silenciar» tocado al mismo tiempo gana.
-      { onConflict: 'user_id,negocio_id', ignoreDuplicates: true },
-    );
-    if (error) throw error;
-  }
-}
-
-/** Deja de seguir en el servidor solo estos lugares; los demás no se tocan. */
-export async function removePatioFollows(patioIds: string[]): Promise<void> {
-  const ids = [...new Set(patioIds.filter(isUuid))];
-  if (!ids.length) return;
-  const { error } = await supabase
-    .from('patio_follows')
-    .delete()
-    .eq('user_id', await currentUserId())
-    .in('negocio_id', ids);
-  if (error) throw error;
-}
 
 /**
  * Notificaciones de cada lugar que sigues (2026-11-21): la campana de YouTube

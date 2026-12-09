@@ -20,7 +20,7 @@ function loadEdge(name, admin, fetchImpl = async () => { throw new Error('Unexpe
       module, exports: module.exports,
       require: (id) => id.startsWith('npm:') ? { createClient: () => admin } : load(path.resolve(path.dirname(filename), id)),
       Deno: { env: { get: () => 'test-secret' }, serve: (fn) => { handler = fn; } },
-      Response, Request, TextDecoder, TextDecoderStream, Uint8Array, AbortSignal, AbortController, setTimeout, clearTimeout,
+      Response, Request, TextDecoder, TextEncoder, TextDecoderStream, Uint8Array, AbortSignal, AbortController, setTimeout, clearTimeout,
       fetch: fetchImpl, console: { error() {}, info() {} },
     }, { filename });
     return module.exports;
@@ -32,7 +32,7 @@ function loadEdge(name, admin, fetchImpl = async () => { throw new Error('Unexpe
 const userId = 'a992e8c0-290e-4e17-a65f-bfd89d6e849c';
 function makeAdmin({ authenticated = true, anonymous = false, failStorage = false, ready = true, failDelete = false, fileCount = 1 } = {}) {
   const calls = [];
-  const objects = { avatars: [...Array.from({ length: fileCount }, (_, index) => `${userId}/avatar-${index}.jpg`), `${userId}/old/photo.jpg`], 'business-logos': [`${userId}/logo.jpg`], 'place-photos': [`${userId}/negocio-1.jpg`], 'dish-photos': [`${userId}/tacos-abc.jpg`], 'review-photos': [`${userId}/r1.jpg`, `${userId}/r2.jpg`] };
+  const objects = { avatars: [...Array.from({ length: fileCount }, (_, index) => `${userId}/avatar-${index}.jpg`), `${userId}/old/photo.jpg`], 'business-logos': [`${userId}/logo.jpg`], 'place-photos': [`${userId}/negocio-1.jpg`], 'dish-photos': [`${userId}/tacos-abc.jpg`], 'review-photos': [`${userId}/r1.jpg`, `${userId}/r2.jpg`], 'notice-images': [`${userId}/aviso-1.jpg`] };
   const admin = {
     auth: {
       getUser: async (token) => {
@@ -103,14 +103,37 @@ test('delete-account: deletes only authenticated user storage before hard deleti
   assert.deepEqual(await response.json(), { deleted: true });
   assert.deepEqual(calls.at(-1), ['deleteUser', userId, false]);
   assert.ok(calls.filter(([operation]) => operation === 'list').every(([, , prefix]) => prefix.startsWith(userId)));
-  assert.deepEqual(Object.values(objects), [[], [], [], [], []]);
+  assert.deepEqual(Object.values(objects), [[], [], [], [], [], []]);
+});
+
+// Lo que alguien sube se va con su cuenta: cada carpeta que la app usa está en la lista
+// de delete-account (Apple 5.1.1(v); 5 dic 2026, faltaban las imágenes de los avisos).
+test('delete-account: every storage bucket the app uploads to is cleaned', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.resolve(__dirname, '../..');
+  const source = fs.readFileSync(path.join(root, 'supabase/functions/delete-account/index.ts'), 'utf8');
+  const cleaned = new Set([...(/for \(const name of \[([^\]]+)\]/.exec(source)?.[1] ?? '').matchAll(/'([a-z-]+)'/g)].map((match) => match[1]));
+  const used = new Set();
+  for (const dir of ['lib', 'app', 'components']) {
+    const walk = (folder) => {
+      for (const entry of fs.readdirSync(folder, { withFileTypes: true })) {
+        const file = path.join(folder, entry.name);
+        if (entry.isDirectory()) walk(file);
+        else if (/\.tsx?$/.test(entry.name)) for (const match of fs.readFileSync(file, 'utf8').matchAll(/storage\.from\('([a-z-]+)'\)/g)) used.add(match[1]);
+      }
+    };
+    walk(path.join(root, dir));
+  }
+  assert.ok(used.size >= 6);
+  assert.deepEqual([...used].filter((bucket) => !cleaned.has(bucket)), []);
 });
 
 test('delete-account: pagination removes every file without skipping shifted offsets', async () => {
   const { admin, calls, objects } = makeAdmin({ fileCount: 205 });
   const response = await loadEdge('delete-account', admin)(request());
   assert.equal(response.status, 200);
-  assert.deepEqual(Object.values(objects), [[], [], [], [], []]);
+  assert.deepEqual(Object.values(objects), [[], [], [], [], [], []]);
   assert.ok(calls.filter(([operation, bucket]) => operation === 'remove' && bucket === 'avatars').length >= 3);
 });
 
@@ -382,4 +405,42 @@ test('read-menu: a reading cut by the token limit is reported and not given back
   const response = await handler(request(MENU_PAGE));
   assert.equal(response.status, 500);
   assert.ok(!calls.some(([, name]) => name === 'return_ai_request'));
+});
+
+// La puerta de la función pide un JWT en Authorization: el secreto de Vault viaja aparte.
+const trialRequest = (body, secret) => new Request('https://example.test/function', {
+  method: 'POST', headers: { Authorization: 'Bearer anon-jwt', ...(secret ? { 'x-patio-secret': secret } : {}) }, body: JSON.stringify(body),
+});
+
+test('read-menu: comparing models needs the Vault secret; without it, a normal reading with session and quota (6 dic 2026)', async () => {
+  const secret = 's'.repeat(40);
+  // Con el secreto de Vault: sin sesión ni cupo, con el modelo pedido y sus tokens.
+  {
+    const { admin, calls } = makeAdmin();
+    admin.rpc = async (name) => { calls.push(['rpc', name]); return { data: name === 'cron_secret' ? secret : true, error: null }; };
+    let sent;
+    const handler = loadEdge('read-menu', admin, async (_url, init) => { sent = JSON.parse(init.body).model; return streamed([JSON.stringify(MENU_REPLY)]); });
+    const response = await handler(trialRequest({ ...MENU_PAGE, modelo: 'claude-haiku-5-5' }, secret));
+    assert.equal(response.status, 200);
+    assert.equal(sent, 'claude-haiku-5-5');
+    const body = await response.json();
+    assert.deepEqual(body.uso, { modelo: 'claude-haiku-5-5', tokens_entrada: 1500, tokens_salida: 42 });
+    assert.ok(!calls.some(([kind, name]) => kind === 'getUser' || name === 'consume_ai_request'));
+  }
+  // Con otro secreto o un modelo que no está en la lista: lectura normal, que pide sesión.
+  for (const [modelo, token] of [['claude-haiku-5-5', 'otro'], ['gpt-x', secret], ['claude-haiku-5-5', null]]) {
+    const { admin } = makeAdmin({ authenticated: false });
+    admin.rpc = async (name) => ({ data: name === 'cron_secret' ? secret : true, error: null });
+    const response = await loadEdge('read-menu', admin)(trialRequest({ ...MENU_PAGE, modelo }, token));
+    assert.equal(response.status, 401, `${modelo} ${token}`);
+  }
+  // Una lectura normal sigue con su modelo de siempre y sin tokens en la respuesta.
+  {
+    const { admin } = makeAdmin();
+    let sent;
+    const response = await loadEdge('read-menu', admin, async (_url, init) => { sent = JSON.parse(init.body).model; return streamed([JSON.stringify(MENU_REPLY)]); })(request(MENU_PAGE));
+    assert.equal(response.status, 200);
+    assert.equal(sent, 'claude-sonnet-4-6');
+    assert.equal((await response.json()).uso, undefined);
+  }
 });

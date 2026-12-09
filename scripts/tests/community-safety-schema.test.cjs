@@ -129,3 +129,20 @@ test('tapping an alert only opens known screens', () => {
   assert.equal(routeForNotification({ route: '/perfil-editar' }), null);
   assert.equal(routeForNotification({}), null);
 });
+
+test('blocking works both ways, like Instagram, and never hides a review from its business', () => {
+  const both = flat(read('20261207100000_bloquear_como_instagram.sql'));
+  // Quien fue bloqueado no ve el contenido del perfil de quien lo bloqueó.
+  assert.match(both, /create or replace function public\.can_view_profile_content\(target uuid\)/);
+  assert.match(both, /and not \(auth\.uid\(\) is not null and target <> auth\.uid\(\) and public\.is_blocked_by\(target, auth\.uid\(\)\)\)/);
+  // Ni sus reseñas, listas o comentarios: políticas restrictivas para quien tiene sesión.
+  for (const [table, column] of [['reviews', 'user_id'], ['collections', 'owner_id'], ['review_comments', 'user_id'], ['notice_comments', 'user_id']]) {
+    assert.match(both, new RegExp(`on public\\.${table} as restrictive for select to authenticated using \\(\\s?not public\\.is_blocked_by\\(${column}, auth\\.uid\\(\\)\\)`), table);
+  }
+  // El negocio siempre ve las reseñas de su negocio y los comentarios en ellas y en sus avisos.
+  assert.match(both, /or negocio_id in \(select public\.mis_negocios\(\)\)/);
+  assert.equal((both.match(/in \(select public\.mis_negocios\(\)\)/g) ?? []).length, 3);
+  // Bloquear también quita los dos seguimientos (6 dic).
+  const follows = flat(read('20261206120000_bloquear_deja_de_seguir.sql'));
+  assert.match(follows, /create trigger end_follows_on_block after insert on public\.blocked_users/);
+});

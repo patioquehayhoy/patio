@@ -21,6 +21,8 @@ export const ACCOUNT_DATA_KEYS = [
   '@patio_activity_seen_at', '@patio_review_likes_seen_at',
   'patio:favorites', 'patio:collections:v1', 'patio:saved-meta:v1', 'patio:recent-patios:v1',
   'patio:menu-collections:v1', 'patio:saved-map-categories',
+  // Lo que falta mandar al servidor (lib/sync-outbox.ts): sale solo con su cuenta.
+  'patio:outbox:v1',
 ] as const;
 
 let pending: Promise<unknown> = Promise.resolve();
@@ -66,6 +68,11 @@ function mergeGuestLibrary(account: [string, string][], guest: readonly [string,
     }
   }
   return [...merged];
+}
+
+/** La cuenta dueña de los datos de este teléfono; null, sin cuenta. */
+export async function activeLocalAccount(): Promise<string | null> {
+  return AsyncStorage.getItem(OWNER_KEY);
 }
 
 /** Archive before clearing so signing out never discards unsynced work. */

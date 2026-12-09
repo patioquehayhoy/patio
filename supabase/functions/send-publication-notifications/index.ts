@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
     if (menuError) throw menuError;
     if (!menu) return json({ error: 'Publish today\'s menu before announcing it' }, 409);
 
-    return json(await announcePublication(admin, fondita, menuDate, user.id, kind));
+    return json(await announcePublication(admin, fondita, menuDate, user.id, kind, menu.secciones));
   } catch (error) {
     return errorResponse(error, 'No pudimos enviar los avisos.');
   }

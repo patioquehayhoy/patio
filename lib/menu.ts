@@ -7,6 +7,7 @@ import { normalizeMenuData, type MenuData } from './menu-store';
 import { localMenuDate } from './menu-date';
 import { publicCurrency } from './prices';
 import { publicMenuPrices, withMenuPrecios, type PublicMenuPrice } from './menu-prices';
+import { autoVegetarian, isVegetarian } from './dish-diet';
 
 export function cleanMenuText(value?: string): string | undefined {
   if (!value) return undefined;
@@ -23,7 +24,8 @@ export function cleanMenuText(value?: string): string | undefined {
 
 export const cleanMenuDescription = cleanMenuText;
 
-export function menuDataToSections(data: MenuData, kind: 'hoy' | 'carta' = 'hoy'): PatioMenuSection[] {
+/** `auto`: lo que Patio leyó como vegetariano en ese menú o carta (lib/dish-diet.ts). */
+export function menuDataToSections(data: MenuData, kind: 'hoy' | 'carta' = 'hoy', auto?: Set<string>): PatioMenuSection[] {
   return (kind === 'carta' ? data : withMenuPrecios(data)).secciones
     // Un encabezado con precio («MENÚ DEL DÍA $100») sale aunque no tenga platillos debajo.
     .filter((sec) => sec.platillos.some((p) => p.nombre) || !!publicCurrency(sec.precio))
@@ -39,7 +41,7 @@ export function menuDataToSections(data: MenuData, kind: 'hoy' | 'carta' = 'hoy'
           ...(isDishPhotoUrl(p.foto) ? { photo: p.foto, ...(isPhotoHash(p.fotoHash) ? { photoHash: p.fotoHash } : {}) } : {}),
           ...(cleanAliases(p.antes, p.nombre).length ? { aliases: cleanAliases(p.antes, p.nombre) } : {}),
           ...(kind === 'hoy' && p.agotado ? { soldOut: true } : {}),
-          ...(p.vegetariano === true ? { vegetarian: true } : {}),
+          ...(isVegetarian(p, auto) ? { vegetarian: true } : {}),
         })),
     }));
 }
@@ -62,43 +64,21 @@ export async function fetchMenuForFondita(fonditaId: string): Promise<FonditaPub
   // Lo de hoy (lo que cambia) arriba, con sus precios; la carta (lo de
   // siempre) abajo. Sin menú de hoy, la carta ocupa su lugar.
   const [{ data: menuHoy }, { data: carta }] = await Promise.all([
-    supabase.from('menus').select('secciones').eq('negocio_id', fonditaId).eq('fecha', localMenuDate()).maybeSingle(),
-    supabase.from('cartas').select('secciones').eq('negocio_id', fonditaId).maybeSingle(),
+    supabase.from('menus').select('secciones, vegetarianos').eq('negocio_id', fonditaId).eq('fecha', localMenuDate()).maybeSingle(),
+    supabase.from('cartas').select('secciones, vegetarianos').eq('negocio_id', fonditaId).maybeSingle(),
   ]);
 
   const permanent = normalizeMenuData(carta?.secciones);
-  const cartaSections = permanent ? menuDataToSections(permanent, 'carta') : [];
+  const cartaSections = permanent ? menuDataToSections(permanent, 'carta', autoVegetarian(carta?.vegetarianos)) : [];
   const today = normalizeMenuData(menuHoy?.secciones);
   if (today?.secciones.some((section) => section.platillos.some((dish) => dish.nombre.trim()))) {
-    return { sections: menuDataToSections(today), prices: publicMenuPrices(today), carta: cartaSections };
+    return { sections: menuDataToSections(today, 'hoy', autoVegetarian(menuHoy?.vegetarianos)), prices: publicMenuPrices(today), carta: cartaSections };
   }
   return { sections: cartaSections, prices: [], carta: [] };
 }
 
 function normalize(s: string): string {
   return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-}
-
-function matchesQuery(text: string, q: string): boolean {
-  return normalize(text).includes(normalize(q));
-}
-
-function extractMatches(secciones: MenuData['secciones'], patio: Patio, query: string): PatioDishMatch[] {
-  const matches: PatioDishMatch[] = [];
-  for (const sec of secciones) {
-    for (const platillo of sec.platillos) {
-      if (!platillo.nombre) continue;
-      if (matchesQuery(platillo.nombre, query) || matchesQuery(sec.nombre, query)) {
-        matches.push({
-          patio,
-          section: sec.nombre,
-          item: { name: platillo.nombre, price: platillo.precio || undefined },
-          score: matchesQuery(platillo.nombre, query) ? 80 : 30,
-        });
-      }
-    }
-  }
-  return matches;
 }
 
 function extractPatioMenuMatches(patio: Patio, query: string): PatioDishMatch[] {
@@ -161,22 +141,15 @@ function extractPatioIdentityMatch(patio: Patio, query: string): PatioDishMatch 
   };
 }
 
+// Busca en lo que ya llegó con el mapa: cada lugar trae su menú de hoy o, sin
+// él, su carta (lib/patios.ts). Funciona sin red y con o sin acentos
+// («cafe»/«café»). Hasta el 5 dic 2026 además pedía al servidor menús y cartas
+// con un filtro que PostgREST rechaza siempre (`secciones::text`), y solo
+// podía encontrar lugares que ya estaban aquí.
 export async function searchLiveMenus(query: string, patios: Patio[]): Promise<PatioDishMatch[]> {
   if (!query.trim()) return [];
-  const patioMap = new Map(patios.map((p) => [p.id, p]));
   const seen = new Set<string>();
   const results: PatioDishMatch[] = [];
-
-  const addResults = (fonditaId: string, secciones: MenuData) => {
-    const patio = patioMap.get(fonditaId);
-    if (!patio) return;
-    const normalized = normalizeMenuData(secciones);
-    if (!normalized) return;
-    for (const match of extractMatches(normalized.secciones, patio, query)) {
-      const key = `${fonditaId}-${match.item.name}`;
-      if (!seen.has(key)) { seen.add(key); results.push(match); }
-    }
-  };
 
   // A query can express a dish ("mole") or a type of place ("bares").
   // Place matches use the same result model but are labeled as LUGAR so the
@@ -189,30 +162,10 @@ export async function searchLiveMenus(query: string, patios: Patio[]): Promise<P
     results.push(match);
   }
 
-  // Buscar también en el menú normalizado que ya llegó con el mapa:
-  // funciona sin otra red y conserva búsquedas sin acentos ("cafe"/"café").
-  // Antes esto corría solo en DEV, ocultando el defecto en las pruebas.
   for (const patio of patios) {
     for (const match of extractPatioMenuMatches(patio, query)) {
       const key = `${patio.id}-${match.item.name}`;
       if (!seen.has(key)) { seen.add(key); results.push(match); }
-    }
-  }
-
-  const [cartas, menus] = await Promise.allSettled([
-    supabase.from('cartas').select('negocio_id, secciones').filter('secciones::text', 'ilike', `%${query}%`),
-    supabase.from('menus').select('negocio_id, secciones').eq('fecha', localMenuDate()).filter('secciones::text', 'ilike', `%${query}%`),
-  ]);
-  // El menú de hoy tiene prioridad sobre una coincidencia duplicada de carta.
-  if (menus.status === 'fulfilled') {
-    for (const row of menus.value.data ?? []) addResults(row.negocio_id, row.secciones as MenuData);
-  }
-  if (cartas.status === 'fulfilled') {
-    for (const row of cartas.value.data ?? []) {
-      // Una carta antigua no debe volver a ofrecer un platillo que no figura
-      // en el menú vigente ya cargado con la ficha del negocio.
-      if (patioMap.get(row.negocio_id)?.menu.length) continue;
-      addResults(row.negocio_id, row.secciones as MenuData);
     }
   }
 

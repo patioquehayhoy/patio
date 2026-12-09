@@ -67,7 +67,7 @@ export default function VistosScreen() {
         />
 
         {loading && !patios.length ? <FoodieLoading label="Cargando lugares" /> : loadError ? <LoadError title="No pudimos cargar los lugares" onRetry={reload} /> : patios.length === 0 ? (
-          <EmptyState icon="eye-outline" title="Aún no has visto nada" body="Cuando abras una cocina en el mapa, aparece aquí para volver rápido." action="Ver qué hay hoy" onAction={() => router.replace('/explorar')} />
+          <EmptyState icon="eye-outline" title="Aún no has visto nada" body="Lo que abras en el mapa se queda aquí, para regresar rápido." action="Ver qué hay hoy" onAction={() => router.replace('/explorar')} />
         ) : (
           <Group style={s.list}>
             {patios.map((patio, index) => (

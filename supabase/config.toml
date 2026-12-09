@@ -48,5 +48,10 @@ verify_jwt = false
 [functions.store-notifications]
 verify_jwt = false
 
+# Vegetariano automático: la llama solo la base al guardarse un menú o una
+# carta, con el secreto de Vault (no hay sesión de usuario).
+[functions.dish-diet]
+verify_jwt = false
+
 [functions.review-login]
 verify_jwt = true

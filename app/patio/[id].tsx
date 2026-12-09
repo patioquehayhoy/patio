@@ -1,30 +1,30 @@
 import { Ionicons } from '@expo/vector-icons';
-import { SymbolView } from 'expo-symbols';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type ScrollView } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, findNodeHandle, useWindowDimensions, type ScrollView } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
-import { Contour, Group, GroupLabel, Row } from '@/components/group';
+import { Contour, Group, GroupLabel, Lit, Row } from '@/components/group';
 import { NoticeCard } from '@/components/notice-card';
 import { PostActions } from '@/components/post-actions';
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
 import { GlassIconButton } from '@/components/glass-button';
+import { GlassIcon } from '@/components/glass-icon';
+import { PlaceDrop, SpotMark } from '@/components/place-marks';
 import { hasUnseenActivity } from '@/lib/activity-feed';
 import { DEMO_ME } from '@/lib/demo-community';
 import { recordPatioView } from '@/lib/patio-views';
 import { AgentSpinner } from '@/components/agent-spinner';
 import { PAYMENT_ORDER, PaymentIcon } from '@/components/payment-icon';
-import { ANDROID_ICONS, TintIcon } from '@/components/tint-icon';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
@@ -38,8 +38,8 @@ import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/
 import { CommentSignInRequiredError, commentTimeLabel, deleteReviewComment, getReviewComments, isRealReviewId, postReviewComment, setCommentLike } from '@/lib/review-comments';
 import { reportContent, writeErrorMessage, type ReportReason } from '@/lib/content-safety';
 import { businessStatsLabel, getBusinessStats, getDishLikeCounts, type BusinessStats } from '@/lib/business-stats';
+import { arrivalLine, mainMark, miniMapPoints, placeMarks, rememberPlace } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
-import { atHour } from '@/lib/publish-timing';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
 import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
@@ -47,10 +47,10 @@ import { supabase } from '@/lib/supabase';
 import { getPatioHighlights, getProStatus, setFeaturedDish, type PatioHighlights } from '@/lib/business-pro';
 import { setNoticeLike } from '@/lib/notice-likes';
 import { shareNotice } from '@/lib/share-notice';
-import { axisHour, getPlaceBusyness, liveLabel, peakLabel, type Busyness } from '@/lib/busyness';
-import { formatHHMM12 } from '@/lib/horario';
+import { axisHour, axisLabelAt, getPlaceBusyness, liveStatus, usualLine, type Busyness } from '@/lib/busyness';
+import { hoursRange, untilHour } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
-import { Fonts, IconSize, Layout, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
+import { Fonts, Layout, Motion, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { noWidow } from '@/lib/typography';
 import { menuPricesAccessibilityLabel } from '@/lib/menu-prices';
@@ -72,6 +72,7 @@ import { track } from '@/lib/analytics';
 import { demoReviewLikes, demoReviewThread } from '@/lib/demo-review-social';
 import { shareReview } from '@/lib/share-review';
 import { SimilarPlaces } from '@/components/similar-places';
+import { VerifiedMark } from '@/components/verified-mark';
 
 const WHATSAPP_SLOP = { top: 12, bottom: 12 };
 
@@ -97,6 +98,9 @@ const canOpenProfile = (id?: string) => isAccountId(id) || (__DEV__ && !!id?.sta
 const openProfile = (id: string, name?: string) => router.push({ pathname: '/foodie/[id]', params: name ? { id, name } : { id } });
 
 const HERO_HEIGHT = 320;
+// «Seguir» / «Editar perfil» mide lo mismo en sus estados; entre él y los datos, 16.
+const FOLLOW_PILL_WIDTH = 112;
+const HERO_META_GAP = 16;
 const TITLE_STEPS = [Type.screen, Type.title, Type.section] as const;
 const PULL_TO_DISMISS_THRESHOLD = 93;
 const DAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -149,33 +153,41 @@ function makeStyles(t: Theme) {
     ownEmptyNav: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8 },
     ownNewsDot: { position: 'absolute', top: 8, right: 8, width: 8, height: 8, borderRadius: 4 },
     heroNav: { position: 'absolute', left: Layout.screen, right: Layout.screen, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
-    glassIcon: { width: 44, height: 44, borderRadius: 22, overflow: 'hidden', alignItems: 'center', justifyContent: 'center', ...floatingEdge(t), shadowColor: '#000', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.2, shadowRadius: 16, elevation: 4 },
     // ── Card traslapada ──
     card: { marginTop: -Radius.sheet, backgroundColor: t.bg, borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, borderCurve: 'continuous', paddingHorizontal: Layout.screen, paddingTop: 24 },
     // 4 y el aire del renglón: 12 arriba y abajo, como a los lados.
     schedule: { marginBottom: 16, paddingVertical: 4 },
     scheduleRow: { minHeight: 36, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+    scheduleRowPlace: { paddingVertical: 6 },
+    scheduleDayCol: { flex: 1, minWidth: 0, paddingRight: 12 },
     scheduleDay: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text },
+    schedulePlace: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     scheduleHours: { fontSize: 13, lineHeight: 18, color: t.textSecondary },
     heroIdentity: { position: 'absolute', left: Layout.screen, right: Layout.screen, bottom: 44 },
     // A 4 del nombre: la cápsula nunca toca los rasgos descendentes del nombre.
     followersLink: { flexShrink: 1 },
-    // Entre grupos 16 (identidad → seguidores y Seguir); dentro del grupo 2.
-    heroMeta: { height: Layout.compact, marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 16 },
+    // Entre grupos 16 (identidad → seguidores y Seguir); dentro del grupo 2. Crece si
+    // algo no cabe: nunca corta ni encima.
+    heroMeta: { minHeight: Layout.compact, marginTop: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: HERO_META_GAP },
+    // Con letra muy grande, los seguidores en su renglón, sobre el botón.
+    followersAlone: { marginTop: 8 },
+    metaMeasure: { position: 'absolute', left: 0, top: 0, width: 10000, alignItems: 'flex-start', opacity: 0 },
     title: { color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 8 },
-    verifiedInline: { paddingLeft: 2 },
     heroBio: { marginTop: 2 },
     heroFacts: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
     heroFactsUnderName: { marginTop: 4 },
     addressRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    addressRowAlone: { marginTop: 0 },
     addressText: { flex: 1, minWidth: 0 },
+    // Cuánto tardas en llegar, arriba de la dirección: lo que decide si vas (Jev 65 %).
+    arrival: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
     address: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     // Sin descripción, el nombre ya trae su propio aire abajo (los rasgos
     // descendentes de Monument): 4 se ve igual de separado que 16 tras texto.
     heroMetaUnderName: { marginTop: 4 },
     heroBioText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
     followersText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)' },
-    followersValue: { fontWeight: '700', color: '#FFFFFF' },
+    followersValue: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: '#FFFFFF' },
     followToast: { position: 'absolute', left: 16, right: 16, borderRadius: 28, borderCurve: 'continuous' },
     followToastInner: { minHeight: 56, paddingLeft: 16, paddingRight: 4, borderRadius: 28, borderCurve: 'continuous', ...floatingEdge(t), overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 8 },
     followToastText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
@@ -184,7 +196,7 @@ function makeStyles(t: Theme) {
     followToastClose: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     // Ancho fijo en sus dos estados, como el botón de Instagram: al seguir no
     // cambia de tamaño ni mueve el nombre.
-    followPill: { width: 112, height: Layout.compact, borderRadius: Radius.compact, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+    followPill: { width: FOLLOW_PILL_WIDTH, height: Layout.compact, borderRadius: Radius.compact, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
     followPillGlass: floatingEdge(t),
     followPillText: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
     // En color no hace falta contorno.
@@ -218,6 +230,8 @@ function makeStyles(t: Theme) {
     groupItem: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, marginBottom: 12 },
     // Platillo y, si se abren, sus fotos debajo; abiertas dejan más aire antes del siguiente.
     dishBlock: { marginBottom: 12 },
+    // Al llegar a un platillo: el gris de lo elegido, a 8 del texto a los lados y a 6 arriba y abajo.
+    dishLit: { top: -6, right: -8, bottom: -6, left: -8 },
     dishRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8 },
     groupItemName: { flex: 1, fontSize: 16, fontWeight: '700', color: t.text, lineHeight: 21 },
     dishPhotoMark: { fontSize: 15, lineHeight: 20 },
@@ -230,6 +244,7 @@ function makeStyles(t: Theme) {
     dishHeartBox: { width: 21, height: 21, alignItems: 'center', justifyContent: 'center' },
     reviewSection: { paddingTop: 32, marginBottom: 24 },
     reviewsSummary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+    reviewsSummaryAlone: { marginBottom: 0 },
     reviewsTitle: { ...Type.section, color: t.text },
     ratingOverview: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16, paddingVertical: 4 },
     ratingScore: { width: 84, minHeight: 88, alignItems: 'center', justifyContent: 'center' },
@@ -240,10 +255,16 @@ function makeStyles(t: Theme) {
     ratingBarRow: { minHeight: 17, flexDirection: 'row', alignItems: 'center', gap: 4, opacity: 0.62 },
     ratingBarRowActive: { opacity: 1 },
     ratingBarLabel: { width: 10, fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary, textAlign: 'right' },
-    ratingTrack: { flex: 1, height: 4, borderRadius: 2, overflow: 'hidden', backgroundColor: t.border },
+    ratingTrack: { flex: 1, height: 4, borderRadius: 2, overflow: 'hidden', backgroundColor: t.fill },
+    // Cuántas reseñas tiene cada estrella: con pocas reseñas dice qué tan firme es el
+    // promedio (Jev, 4 dic 2026: 97 % decide más rápido con el número). Alineado a la
+    // derecha, en la orilla de «Reseñar».
+    ratingCount: { minWidth: 16, fontSize: 11, lineHeight: 14, color: t.textMute, textAlign: 'right', fontVariant: ['tabular-nums'] },
     ratingFill: { height: 4, borderRadius: 2, backgroundColor: t.accent },
-    ratingCount: { width: 15, fontSize: 11, lineHeight: 14, color: t.textMute, textAlign: 'right' },
+    // Me gusta · Comentar · Compartir ya traen su aire de toque; tu reseña no los lleva y
+    // cierra con los 12 de la caja.
     reviewCard: { paddingBottom: 4 },
+    reviewCardOwn: { paddingBottom: Layout.inset },
     reviewCardGap: { marginTop: 8 },
     moreReviews: { marginTop: 8, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
     moreReviewsText: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: t.accent },
@@ -261,11 +282,16 @@ function makeStyles(t: Theme) {
     // El campo de comentario (components/comment-thread) debajo de un comentario.
     reviewInlineReplyRow: { marginLeft: 16, marginTop: 8 },
     // ── Detalles + mapa ──
+    // Ritmo de los detalles (Parco, 4 dic 2026): 32 del menú y hacia las reseñas, 16
+    // entre bloques (reconocimientos, datos, «Qué tan lleno», mapa) y 8 del mapa a
+    // su dirección. La fila de datos mide 48 para tocarse y su texto ya trae 16
+    // arriba y abajo; sin reconocimientos sube 8 para quedar a 32 del menú.
     section: { paddingTop: 8 },
-    earnedBadges: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
+    sectionNoBadges: { marginTop: -8 },
+    earnedBadges: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8 },
     earnedBadge: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: t.surface, borderWidth: 1, borderColor: t.line },
     earnedBadgeActive: { backgroundColor: t.accentSoft, borderColor: t.accent },
-    facts: { marginBottom: 8 },
+    facts: {},
     // Alto mínimo, nunca fijo: con letra grande o un dato largo la franja
     // crece en vez de recortar (antes 48 fijos con overflow oculto).
     // Arriba y al borde izquierdo, como la fila de datos: al abrir o cerrar
@@ -277,7 +303,7 @@ function makeStyles(t: Theme) {
     factColumnRight: { justifyContent: 'flex-end' },
     historyMetaText: { fontSize: 12, lineHeight: 16, color: t.textMute, flexShrink: 1 },
     factRight: { textAlign: 'right' },
-    badgeInline: { minHeight: 48, alignItems: 'flex-start', justifyContent: 'flex-start', paddingHorizontal: 0, paddingVertical: 8 },
+    badgeInline: { minHeight: 48, alignItems: 'flex-start', justifyContent: 'center' },
     badgeOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 1 },
     badgeMeasure: { position: 'absolute', top: 0, left: 0, right: 0, opacity: 0 },
     badgeInlineTitle: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text, textAlign: 'left' },
@@ -295,20 +321,24 @@ function makeStyles(t: Theme) {
       ...floatingEdge(t),
     },
     returnPillText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: t.text },
-    busyLive: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    busyDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: t.accent },
-    busyLead: { flexShrink: 1, fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
-    busyNote: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
-    busyBars: { height: 72, marginTop: 16, flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
-    busyBar: { flex: 1, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderBottomLeftRadius: 1, borderBottomRightRadius: 1, backgroundColor: t.isDark ? 'rgba(255,255,255,0.14)' : 'rgba(17,18,20,0.09)' },
+    // «En vivo:» en acento y negritas; lo demás del renglón, en texto normal (Google Maps).
+    busyLine: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
+    busyLive: { fontWeight: '700', color: t.accent },
+    busyRest: { color: t.textSecondary },
+    busyBars: { height: 72, marginTop: 12, flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
+    // Cada hora es una columna del alto de la gráfica: la barra en vivo se mide contra ella, no contra la de costumbre.
+    busyColumn: { flex: 1, height: '100%', justifyContent: 'flex-end' },
+    busyBar: { width: '100%', borderTopLeftRadius: 4, borderTopRightRadius: 4, backgroundColor: t.fill },
     busyBarNow: { backgroundColor: t.accent },
-    busyAxis: { flexDirection: 'row', gap: 4, marginTop: 6 },
-    busyAxisText: { flex: 1, fontSize: 11, lineHeight: 14, fontWeight: '400', color: t.textMute },
+    busyBarLive: { position: 'absolute', left: 0, bottom: 0, backgroundColor: t.accent },
+    // La base de la gráfica, como Google: la línea de lo que contiene (1 pt).
+    busyBase: { height: 1, backgroundColor: t.line },
+    busyAxis: { height: 14, flexDirection: 'row', gap: 4, marginTop: 6 },
+    // Cada etiqueta, centrada bajo su barra aunque sea más ancha que ella.
+    busyAxisCell: { flex: 1, alignItems: 'center' },
+    busyAxisText: { position: 'absolute', width: 48, fontSize: 11, lineHeight: 14, fontWeight: '400', color: t.textMute, textAlign: 'center' },
     mapPanel: { height: 92, borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: t.isDark ? '#191A1B' : '#D8D6D0', overflow: 'hidden' },
     mapView: { ...StyleSheet.absoluteFillObject },
-    ring: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-    ringCenter: { width: 8, height: 8, borderRadius: 4 },
-    mapMarker: { width: 26, height: 26, borderRadius: 13, backgroundColor: '#111214', borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(255,255,255,0.82)', alignItems: 'center', justifyContent: 'center', shadowColor: '#FFFFFF', shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.24, shadowRadius: 6, elevation: 4 },
   });
 }
 
@@ -609,6 +639,19 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   // dudan que lo haya hoy), sin abrir sus fotos. Arriba de la ficha, en grande, solo va el
   // aviso del lugar (Parco, 3 dic 2026).
   const focusedDish = useRef<string | null>(null);
+  // Al llegar (Parco, 7 dic 2026, opción A): el platillo queda a un tercio de la pantalla, con su
+  // sección arriba, iluminado en el gris del sistema, como la fila a la que te lleva la búsqueda
+  // de Ajustes en iOS. Se apaga en 200 ms con tu primer gesto (desplazar o tocar), nunca por
+  // tiempo; VoiceOver cae en ese platillo.
+  const [arrivedDish, setArrivedDish] = useState<string | null>(null);
+  const arrivedFade = useRef(new Animated.Value(1)).current;
+  const arrivedRef = useRef<string | null>(null);
+  const dishNameNodes = useRef<Record<string, Text | null>>({});
+  const leaveArrival = () => {
+    if (!arrivedRef.current) return;
+    arrivedRef.current = null;
+    Animated.timing(arrivedFade, { toValue: 0, duration: Motion.ms, useNativeDriver: true }).start(() => setArrivedDish(null));
+  };
   useEffect(() => {
     if (!focusDish || !menuGroups.length || focusedDish.current === focusDish) return;
     const target = dishTarget(focusDish);
@@ -623,7 +666,15 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
         if (tries++ < 10) setTimeout(goThere, 150);
         return;
       }
-      scrollRef.current?.scrollTo({ y: Math.max(0, cardY + menuY + groupTop + dishTop - barHeight - 8), animated: true });
+      arrivedFade.setValue(1);
+      arrivedRef.current = target.key;
+      setArrivedDish(target.key);
+      scrollRef.current?.scrollTo({ y: Math.max(0, cardY + menuY + groupTop + dishTop - Math.round(windowHeight / 3)), animated: true });
+      // VoiceOver: en cuanto termina de bajar, lee ese platillo.
+      setTimeout(() => {
+        const tag = findNodeHandle(dishNameNodes.current[target.key]);
+        if (tag) AccessibilityInfo.setAccessibilityFocus(tag);
+      }, 500);
     };
     const timer = setTimeout(goThere, 350);
     return () => clearTimeout(timer);
@@ -778,9 +829,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   // La foto crece si la identidad (nombre largo + descripción abierta) no cabe
   // debajo de volver y compartir: nunca se enciman.
   const [identityHeight, setIdentityHeight] = useState(0);
-  // Datos junto a seguidores: un renglón si cabe; si no, bajan a su línea.
-  const [metaStacked, setMetaStacked] = useState(false);
-  useEffect(() => { setMetaStacked(false); }, [patio?.id, patio?.area, patio?.price, businessStats?.saves]);
+  // Datos junto a seguidores (ViewThatFits de Apple): el ancho del renglón de «Seguir»
+  // y, medidos aparte y sin ancho, lo que piden la línea completa y los seguidores solos.
+  // Antes se contaban los renglones del texto ya acomodado en la fila y, en un iPhone, la
+  // línea se cortaba bajo «Editar perfil» («$100–20…»; Parco, 6 dic 2026).
+  const [metaRowWidth, setMetaRowWidth] = useState(0);
+  const [metaLineWidth, setMetaLineWidth] = useState(0);
+  const [followersWidth, setFollowersWidth] = useState(0);
   // Cuenta la vista para «Hoy» del negocio (anónima, una al día); el dueño no.
   useEffect(() => {
     if (!patio?.id || own) return;
@@ -1201,20 +1256,6 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     router.push(target === 'edit' ? { pathname: '/menu-editar', params: { reuse: '1' } } : '/preview');
   };
 
-  const GlassIcon = ({ name, onPress, color, label, selected }: { name: keyof typeof Ionicons.glyphMap; onPress: () => void; color?: string; label: string; selected?: boolean }) => (
-    <TouchableOpacity
-      style={s.glassIcon}
-      onPress={onPress}
-      activeOpacity={0.7}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={selected !== undefined ? { selected } : undefined}>
-      <BlurView intensity={theme.isDark ? 24 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
-      <View style={[StyleSheet.absoluteFillObject, { backgroundColor: theme.glass }]} />
-      <Ionicons name={name} size={IconSize.control} color={color ?? theme.text} />
-    </TouchableOpacity>
-  );
-
   if (loading) {
     return (
       <View style={[s.container, { paddingTop: insets.top + 8 }]}>
@@ -1280,17 +1321,27 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   const modalidad = patio.modalidad ?? 'local';
   const puntos = patio.puntos ?? [];
   const weekday = new Date().getDay();
-  const todayPunto = modalidad === 'itinerante' ? puntos.find((punto) => isToday(punto, weekday)) : undefined;
-  const puntosRegion = modalidad === 'itinerante' ? regionFor(puntos) : null;
+  // El mapita (Parco, 5 dic 2026): su local con la gota de Explorar o, en un tianguis, solo
+  // donde se pone hoy (o el siguiente día que sale) con el doble círculo. Arriba de la
+  // dirección, cuánto tardas en llegar; tocarlo abre el mapa en grande (app/mapa/[id]).
+  const mapMark = mainMark(patio, placeMarks(patio, weekday), weekday);
+  const mapPoints = mapMark ? miniMapPoints(here, mapMark) : [];
+  const mapRegion = mapPoints.length ? regionFor(mapPoints) : null;
+  const arrival = mapMark ? arrivalLine(patio, here, mapMark, weekday) : null;
   const hasWhatsapp = !!patio.phone && !!patio.whatsapp;
+  const hasMap = !!mapRegion;
   const placeAddress = modalidad === 'domicilio'
     ? ['Solo a domicilio', patio.area?.trim()].filter(Boolean).join(' · ')
-    : todayPunto
-      ? [`Hoy: ${todayPunto.nombre}`, todayPunto.direccion?.trim()].filter(Boolean).join(' · ')
-      : modalidad === 'itinerante' && puntos.length
-        ? 'Hoy no sale'
+    : mapMark?.kind === 'spot'
+      ? mapMark.today ? [`Hoy: ${mapMark.title}`, mapMark.detail].filter(Boolean).join(' · ') : mapMark.detail ?? ''
+      : modalidad === 'itinerante'
+        ? ''
         // La colonia solo si la dirección no la trae ya («…, Nápoles · Nápoles»).
         : [patio.address?.trim(), patio.area?.trim() && !patio.address?.toLowerCase().includes(patio.area.trim().toLowerCase()) ? patio.area.trim() : null].filter(Boolean).join(' · ');
+  const openPlaceMap = () => {
+    rememberPlace(patio);
+    router.push({ pathname: '/mapa/[id]', params: { id: patio.id } });
+  };
   // Qué tan al día están los precios de la carta (2026-11-21): el mes en que
   // el negocio la cambió o confirmó «Siguen igual».
   const preciosLabel = patio.cartaPreciosAl ? (() => {
@@ -1301,10 +1352,25 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   })() : null;
   const pedidosHasta = patio.pedidosHasta ? (() => {
     const [h, m] = patio.pedidosHasta.split(':').map(Number);
-    return Number.isFinite(h) && Number.isFinite(m) ? `Pedidos hasta ${atHour(h * 60 + m)}` : null;
+    return Number.isFinite(h) && Number.isFinite(m) ? `Pedidos ${untilHour(h * 60 + m)}` : null;
   })() : null;
   const followersCount = businessStats ? businessStats.saves.toLocaleString('es-MX') : '';
   const metaLead = businessStats ? followersCount : heroFacts;
+  // Si la línea no cabe junto al botón, los datos bajan a su renglón; si ni los
+  // seguidores caben (letra muy grande), también bajan y el botón queda solo.
+  const metaRoom = metaRowWidth - FOLLOW_PILL_WIDTH - HERO_META_GAP - 4;
+  const metaStacked = metaRowWidth > 0 && metaLineWidth > metaRoom;
+  const followersStacked = metaStacked && !!businessStats && followersWidth > metaRoom;
+  const followersNode = businessStats ? (
+    <><Text style={s.followersValue}>{followersCount}</Text>{` ${businessStats.saves === 1 ? 'seguidor' : 'seguidores'}`}</>
+  ) : null;
+  const followersLink = businessStats ? (
+    <Text
+      suppressHighlighting
+      onPress={/^[0-9a-f-]{36}$/i.test(patio.id) ? () => router.push({ pathname: '/foodie/seguidores', params: { patio: patio.id } }) : undefined}>
+      {followersNode}
+    </Text>
+  ) : null;
   return (
     <View style={s.container}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -1334,6 +1400,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
         onContentSizeChange={(_width, height) => setContentHeight(height)}
+        onTouchStart={leaveArrival}
         onScrollEndDrag={(event) => prefetchVisibleCovers(event.nativeEvent.contentOffset.y)}
         onMomentumScrollEnd={(event) => prefetchVisibleCovers(event.nativeEvent.contentOffset.y)}
         onScroll={Animated.event(
@@ -1390,9 +1457,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
               allowFontScaling={true}>
               {noWidow(patio.name)}
               {/* El sello va pegado a la última palabra, como en X o Instagram. */}
-              {patio.isVerifiedBusiness && !titleClamped && <>{'\u00A0'}<View style={s.verifiedInline}>
-                <SymbolView name="checkmark.seal.fill" size={Math.round(TITLE_STEPS[titleStep].fontSize * 0.72)} weight="medium" tintColor="#FFFFFF" fallback={<TintIcon source={ANDROID_ICONS.verified} size={Math.round(TITLE_STEPS[titleStep].fontSize * 0.72)} color="#FFFFFF" />} />
-              </View></>}
+              {patio.isVerifiedBusiness && !titleClamped && <VerifiedMark fontSize={TITLE_STEPS[titleStep].fontSize} color="#FFFFFF" />}
             </Text>
             {!!description && (
               <Text style={[s.heroBioText, s.heroBio, { marginLeft: opticalIndent(description, Fonts.text, 15) }]} allowFontScaling={true}>{noWidow(description)}</Text>
@@ -1405,23 +1470,25 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
             {metaStacked && !!heroFacts && (
               <Text style={[s.heroFacts, !description && s.heroFactsUnderName, { marginLeft: opticalIndent(heroFacts, Fonts.text, 14) }]} allowFontScaling={true}>{renderFacts('')}</Text>
             )}
-            <View style={[s.heroMeta, !description && !(metaStacked && heroFacts) && s.heroMetaUnderName]}>
-              <View style={s.followersLink}>
-                <Text
-                  style={[s.followersText, { marginLeft: opticalIndent(metaLead, businessStats ? Fonts.textSemibold : Fonts.text, 14) }]}
-                  accessibilityLabel={[businessStats ? businessStatsLabel(businessStats) : '', metaStacked ? '' : heroFacts].filter(Boolean).join('. ')}
-                  onTextLayout={(event) => { if (!metaStacked && event.nativeEvent.lines.length > 1) setMetaStacked(true); }}
-                  allowFontScaling={true}>
-                  {businessStats ? (
-                    <Text
-                      suppressHighlighting
-                      onPress={/^[0-9a-f-]{36}$/i.test(patio.id) ? () => router.push({ pathname: '/foodie/seguidores', params: { patio: patio.id } }) : undefined}>
-                      <Text style={s.followersValue}>{followersCount}</Text>{` ${businessStats.saves === 1 ? 'seguidor' : 'seguidores'}`}
-                    </Text>
-                  ) : null}
-                  {!metaStacked && heroFacts ? renderFacts(businessStats ? ' · ' : '') : null}
-                </Text>
-              </View>
+            {followersStacked && (
+              <Text style={[s.followersText, s.followersAlone, { marginLeft: opticalIndent(metaLead, Fonts.textSemibold, 14) }]}
+                accessibilityLabel={businessStatsLabel(businessStats!)} allowFontScaling={true}>
+                {followersLink}
+              </Text>
+            )}
+            <View style={[s.heroMeta, !description && !(metaStacked && heroFacts) && !followersStacked && s.heroMetaUnderName]}
+              onLayout={(event) => setMetaRowWidth(Math.floor(event.nativeEvent.layout.width))}>
+              {!followersStacked && (
+                <View style={s.followersLink}>
+                  <Text
+                    style={[s.followersText, { marginLeft: opticalIndent(metaLead, businessStats ? Fonts.textSemibold : Fonts.text, 14) }]}
+                    accessibilityLabel={[businessStats ? businessStatsLabel(businessStats) : '', metaStacked ? '' : heroFacts].filter(Boolean).join('. ')}
+                    allowFontScaling={true}>
+                    {followersLink}
+                    {!metaStacked && heroFacts ? renderFacts(businessStats ? ' · ' : '') : null}
+                  </Text>
+                </View>
+              )}
               {own && (
                 <TouchableOpacity
                   style={[s.followPill, s.followPillGlass]}
@@ -1452,6 +1519,17 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                     {isSaved && <Ionicons name={PATIO_NOTIFY_ICONS[notifyMode ?? 'digest']} size={14} color={muted ? theme.textSecondary : theme.text} />}
                   </TouchableOpacity>
                 </View>
+              )}
+            </View>
+            {/* La medida, invisible y sin ancho: lo que pide cada línea en un solo renglón. */}
+            <View style={s.metaMeasure} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+              <Text style={s.followersText} numberOfLines={1} allowFontScaling={true} onLayout={(event) => setMetaLineWidth(Math.ceil(event.nativeEvent.layout.width))}>
+                {followersNode}{heroFacts ? `${businessStats ? ' · ' : ''}${heroFacts}` : ''}
+              </Text>
+              {!!businessStats && (
+                <Text style={s.followersText} numberOfLines={1} allowFontScaling={true} onLayout={(event) => setFollowersWidth(Math.ceil(event.nativeEvent.layout.width))}>
+                  {followersNode}
+                </Text>
               )}
             </View>
           </View>
@@ -1499,7 +1577,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                 <Ionicons name="time-outline" size={12} color={theme.accent} />
                 <Text style={s.mananaEyebrow} allowFontScaling={true}>Se acabó por hoy</Text>
               </View>
-              <Text style={s.mananaBody} allowFontScaling={true}>{noWidow(`${proxTexto ?? `Mañana abre a las ${patio.open.split(/[-–]/)[0]}`}. ${isSaved ? 'Te avisamos cuando publique.' : 'Síguelo y te avisamos cuando publique.'}`)}</Text>
+              <Text style={s.mananaBody} allowFontScaling={true}>{noWidow(`${proxTexto ? `${proxTexto}. ` : ''}${isSaved ? 'Te avisamos cuando publique.' : 'Síguelo y te avisamos cuando publique.'}`)}</Text>
             </Group>
           )}
           {/* Menú del día — agrupado por sección. Si ya se acabó, solo se
@@ -1565,6 +1643,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                         key={`${section.section}-${item.name}`}
                         style={s.dishBlock}
                         onLayout={(event) => { dishY.current[dishKey] = event.nativeEvent.layout.y; }}>
+                      {arrivedDish === dishKey && (
+                        <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { opacity: arrivedFade }]}>
+                          <Lit on style={s.dishLit} />
+                        </Animated.View>
+                      )}
                       <Pressable
                         style={s.dishRow}
                         // Con fotos: tocarlo las abre aquí mismo; mantenerlo, un vistazo.
@@ -1583,6 +1666,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                           )}
                           {/* Con VoiceOver la foto se abre con una acción del nombre. */}
                           <Text
+                            ref={(node) => { dishNameNodes.current[dishKey] = node; }}
                             style={[s.groupItemName, item.soldOut && s.soldOutName]}
                             allowFontScaling={true}
                             accessibilityLabel={item.soldOut || item.vegetarian ? `${item.name}${item.vegetarian ? ', vegetariano' : ''}${item.soldOut ? ', se acabó hoy' : ''}` : undefined}
@@ -1691,7 +1775,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                 ))}
               </View>
             )}
-            <View style={s.facts}>
+            <View style={[s.facts, !earnedBadges.length && s.sectionNoBadges]}>
               {/* Al tocar un reconocimiento, su significado ocupa el lugar de
                   la fila de datos (pagos y horario) sin mover lo de abajo: la
                   fila mide siempre lo que mide el texto más alto de todos los
@@ -1754,42 +1838,65 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
               </View>
               {showSchedule && !!patio.weeklyHours?.length && (
                 <Group style={s.schedule}>
-                  {patio.weeklyHours.map((day) => (
-                    <View key={day.dia} style={s.scheduleRow}>
-                      <Text style={s.scheduleDay}>{DAYS[day.dia]}</Text>
-                      <Text style={s.scheduleHours}>{day.cerrado ? 'Cerrado' : !day.abre || !day.cierra ? 'Sin horario' : `${formatHHMM12(day.abre)}–${formatHHMM12(day.cierra)}`}</Text>
-                    </View>
-                  ))}
+                  {patio.weeklyHours.map((day) => {
+                    // Tianguis o sobre ruedas: bajo cada día, dónde se pone (Parco, 4 dic 2026).
+                    const where = modalidad === 'itinerante' ? puntos.filter((punto) => isToday(punto, day.dia)) : [];
+                    const noSale = modalidad === 'itinerante' && puntos.length > 0 && !where.length;
+                    return (
+                      <View key={day.dia} style={[s.scheduleRow, !!where.length && s.scheduleRowPlace]}>
+                        <View style={s.scheduleDayCol}>
+                          <Text style={s.scheduleDay}>{DAYS[day.dia]}</Text>
+                          {!!where.length && <Text style={s.schedulePlace}>{noWidow(where.map((punto) => punto.nombre).join(' · '))}</Text>}
+                        </View>
+                        <Text style={s.scheduleHours}>{noSale ? 'No sale' : day.cerrado ? 'Cerrado' : !day.abre || !day.cierra ? 'Sin horario' : hoursRange(day.abre, day.cierra)}</Text>
+                      </View>
+                    );
+                  })}
                 </Group>
               )}
             </View>
             {!!busyness && (() => {
-              // «Ahora» (quienes están dentro, por geocercas) y, debajo, cuándo suele
-              // llenarse y las barras de hoy.
-              const live = liveLabel(busyness);
-              const peak = peakLabel(busyness);
+              // Como «Horas concurridas» de Google Maps (Parco, 5 dic 2026): «En vivo:» en
+              // acento con cómo está ahora; sin dato en vivo, cuándo ir. En la barra de
+              // esta hora, lo de costumbre en gris y lo de ahora encima en naranja, del
+              // mismo ancho y sin contorno; sin dato en vivo, esa barra va en naranja.
+              const live = liveStatus(busyness);
+              const usual = usualLine(busyness);
+              const spoken = live ? `En vivo: ${live}` : usual ? [usual.lead, usual.rest].filter(Boolean).join(', ') : 'Qué tan lleno suele estar';
               return (
                 <View style={s.busySection}>
-                  {/* Sin título (8 nov): la primera línea ya dice de qué se
-                      trata y los detalles no llevan encabezados; un título
-                      del tamaño de las secciones del menú competía con él. */}
-                  <Group padded accessible accessibilityLabel={[live, peak].filter(Boolean).join('. ') || 'Qué tan lleno suele estar'}>
-                    {!!live && (
-                      <View style={s.busyLive}>
-                        <View style={s.busyDot} />
-                        <Text style={s.busyLead} allowFontScaling={true}>{noWidow(live)}</Text>
-                      </View>
+                  {/* Sin título (8 nov): la primera línea ya dice de qué se trata. */}
+                  <Group padded accessible accessibilityLabel={spoken}>
+                    {live ? (
+                      <Text style={s.busyLine} allowFontScaling={true}>
+                        <Text style={s.busyLive}>En vivo:</Text>{` ${noWidow(live)}`}
+                      </Text>
+                    ) : usual ? (
+                      <Text style={s.busyLine} allowFontScaling={true}>
+                        {noWidow(usual.lead)}
+                        {!!usual.rest && <Text style={s.busyRest}>{`\u00A0· ${noWidow(usual.rest)}`}</Text>}
+                      </Text>
+                    ) : (
+                      <Text style={s.busyLine} allowFontScaling={true}>{noWidow('Qué tan lleno suele estar')}</Text>
                     )}
-                    {!!peak && <Text style={live ? s.busyNote : s.busyLead} allowFontScaling={true}>{noWidow(peak)}</Text>}
-                    {!live && !peak && <Text style={s.busyLead} allowFontScaling={true}>{noWidow('Qué tan lleno suele estar')}</Text>}
                     <View style={s.busyBars}>
-                      {busyness.hours.map((item) => (
-                        <View key={item.hour} style={[s.busyBar, { height: `${Math.max(4, item.level)}%` as `${number}%` }, item.hour === busyness.currentHour && s.busyBarNow]} />
-                      ))}
+                      {busyness.hours.map((item) => {
+                        const now = item.hour === busyness.currentHour;
+                        const liveLevel = now ? busyness.liveLevel : null;
+                        return (
+                          <View key={item.hour} style={s.busyColumn}>
+                            <View style={[s.busyBar, { height: `${Math.max(4, item.level)}%` as `${number}%` }, now && liveLevel === null && s.busyBarNow]} />
+                            {liveLevel !== null && <View style={[s.busyBar, s.busyBarLive, { height: `${liveLevel}%` as `${number}%` }]} />}
+                          </View>
+                        );
+                      })}
                     </View>
+                    <View style={s.busyBase} />
                     <View style={s.busyAxis}>
                       {busyness.hours.map((item, index) => (
-                        <Text key={item.hour} style={s.busyAxisText} allowFontScaling={false}>{index % 2 === 0 ? axisHour(item.hour) : ''}</Text>
+                        <View key={item.hour} style={s.busyAxisCell}>
+                          {axisLabelAt(busyness.hours, index) && <Text style={s.busyAxisText} allowFontScaling={false}>{axisHour(item.hour)}</Text>}
+                        </View>
                       ))}
                     </View>
                   </Group>
@@ -1797,56 +1904,17 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
               );
             })()}
             {/* Solo a domicilio: sin mapa; abajo, su colonia (Parco, 4 dic 2026). */}
-            {/* Tianguis o sobre ruedas: todos sus lugares en el mapita, alejado para que
-                quepan, cada uno como una circunferencia; la de hoy en acento y con su centro
-                (Parco, 4 dic 2026). Tocarlo abre las indicaciones a donde está hoy. */}
-            {modalidad === 'itinerante' && !!puntosRegion && (
+            {!!mapMark && !!mapRegion && (
               <TouchableOpacity
-                accessibilityLabel={todayPunto ? `Abrir indicaciones para ${todayPunto.nombre}` : `Dónde vende ${patio.name}`}
-                accessibilityRole={todayPunto ? 'button' : undefined}
-                disabled={!todayPunto}
-                style={s.mapPanel}
-                onPress={() => todayPunto && handleComoLlegar(todayPunto)}
-                activeOpacity={0.7}>
-                <MapView
-                  customMapStyle={theme.isDark ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
-                  initialRegion={puntosRegion}
-                  mapType="mutedStandard"
-                  pitchEnabled={false}
-                  pointerEvents="none"
-                  rotateEnabled={false}
-                  scrollEnabled={false}
-                  showsBuildings={false}
-                  showsCompass={false}
-                  showsPointsOfInterest={false}
-                  showsTraffic={false}
-                  style={s.mapView}
-                  userInterfaceStyle={theme.isDark ? 'dark' : 'light'}
-                  zoomEnabled={false}>
-                  {puntos.map((punto) => {
-                    const today = isToday(punto, weekday);
-                    return (
-                      <Marker key={punto.id} coordinate={{ latitude: punto.latitude, longitude: punto.longitude }} tracksViewChanges={false} zIndex={today ? 1 : 0}>
-                        <View style={[s.ring, { borderColor: today ? theme.accent : theme.textMute }]}>
-                          {today && <View style={[s.ringCenter, { backgroundColor: theme.accent }]} />}
-                        </View>
-                      </Marker>
-                    );
-                  })}
-                </MapView>
-                <Contour />
-              </TouchableOpacity>
-            )}
-            {patio.latitude > 0 && modalidad === 'local' && (
-              <TouchableOpacity
-                accessibilityLabel={`Abrir indicaciones para ${patio.name}`}
+                accessibilityLabel={`Ver ${patio.name} en el mapa`}
+                accessibilityHint="Abre el mapa en grande, con cómo llegar"
                 accessibilityRole="button"
                 style={s.mapPanel}
-                onPress={() => handleComoLlegar()}
-                activeOpacity={0.7}>
+                onPress={openPlaceMap}
+                activeOpacity={Press.control}>
                 <MapView
                   customMapStyle={theme.isDark ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
-                  initialRegion={{ latitude: patio.latitude, longitude: patio.longitude, latitudeDelta: 0.006, longitudeDelta: 0.006 }}
+                  initialRegion={mapRegion}
                   mapType="mutedStandard"
                   pitchEnabled={false}
                   pointerEvents="none"
@@ -1856,15 +1924,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                   showsCompass={false}
                   showsPointsOfInterest={false}
                   showsTraffic={false}
+                  showsUserLocation={mapPoints.length > 1}
                   style={s.mapView}
                   userInterfaceStyle={theme.isDark ? 'dark' : 'light'}
                   zoomEnabled={false}>
-                  <Marker
-                    coordinate={{ latitude: patio.latitude, longitude: patio.longitude }}
-                    tracksViewChanges={false}>
-                    <View style={s.mapMarker}>
-                      <Ionicons name="navigate" size={12} color="#FFFFFF" />
-                    </View>
+                  <Marker coordinate={{ latitude: mapMark.latitude, longitude: mapMark.longitude }} tracksViewChanges={false}>
+                    {mapMark.kind === 'spot'
+                      ? <SpotMark today={!!mapMark.today} />
+                      : <PlaceDrop category={patio.categories[0] ?? 'Fondita'} followed={isSaved} />}
                   </Marker>
                 </MapView>
                 <Contour />
@@ -1873,10 +1940,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
             {/* Bajo el mapa: la dirección a la izquierda (nunca se corta) y WhatsApp a
                 la derecha, chico y gris como el autor de una lista: un círculo de 20 con
                 el logo (Parco, 4 dic 2026). Sin dirección, WhatsApp se queda a la izquierda. */}
-            {(!!placeAddress || !!pedidosHasta || hasWhatsapp) && (
-              <View style={s.addressRow}>
-                {(!!placeAddress || !!pedidosHasta) && (
+            {(!!arrival || !!placeAddress || !!pedidosHasta || hasWhatsapp) && (
+              <View style={[s.addressRow, !hasMap && s.addressRowAlone]}>
+                {(!!arrival || !!placeAddress || !!pedidosHasta) && (
                   <View style={s.addressText}>
+                    {!!arrival && <Text style={s.arrival} allowFontScaling={true}>{noWidow(arrival)}</Text>}
                     {!!placeAddress && <Text style={s.address} allowFontScaling={true}>{noWidow(placeAddress)}</Text>}
                     {!!pedidosHasta && <Text style={s.address} allowFontScaling={true}>{noWidow(pedidosHasta)}</Text>}
                   </View>
@@ -1922,7 +1990,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
               // Ficha corta: las reseñas ya se ven sin desplazarse.
               if (event.nativeEvent.layout.y < windowHeight) markReviewsNear();
             }}>
-            <View style={s.reviewsSummary}>
+            <View style={[s.reviewsSummary, !reviewTotal && !visibleReviews.length && s.reviewsSummaryAlone]}>
               <View>
                 <Text style={s.reviewsTitle}>Reseñas</Text>
               </View>
@@ -1966,7 +2034,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
               <Group
                 padded
                 key={`${review.userId}-${review.timestamp}`}
-                style={[s.reviewCard, index > 0 && s.reviewCardGap]}
+                style={[s.reviewCard, review.isMine && s.reviewCardOwn, index > 0 && s.reviewCardGap]}
                 onLayout={(event) => { reviewCardY.current[`${review.userId}-${review.timestamp}`] = event.nativeEvent.layout.y; }}>
                 <View style={s.reviewAuthorRow}>
                   {!review.isMine && canOpenProfile(review.userId) ? (

@@ -1,4 +1,4 @@
-import type { HorarioSemanal } from './horario';
+import { atHour, type HorarioSemanal } from './horario';
 import { localMenuDate } from './menu-date';
 
 // Cuándo se publica (2026-11-21), sin dependencias nativas para probarlo en
@@ -47,20 +47,6 @@ export function isAfterService(horario: HorarioSemanal | null, now = new Date())
   if (opens == null || closes == null) return minute >= EVENING_MIN;
   if (closes <= opens) return false;
   return minute >= closes;
-}
-
-/** «9 am», «8:30 am», «1 pm». */
-export function hourLabel(minute: number): string {
-  const hours = Math.floor(minute / 60);
-  const minutes = minute % 60;
-  const hour = hours % 12 === 0 ? 12 : hours % 12;
-  return `${hour}${minutes ? `:${String(minutes).padStart(2, '0')}` : ''} ${hours < 12 ? 'am' : 'pm'}`;
-}
-
-/** «a las 9 am» · «a la 1 pm». */
-export function atHour(minute: number): string {
-  const label = hourLabel(minute);
-  return `${label.startsWith('1 ') || label.startsWith('1:') ? 'a la' : 'a las'} ${label}`;
 }
 
 export type PublishSlot = { fecha: string; at: Date; label: string };

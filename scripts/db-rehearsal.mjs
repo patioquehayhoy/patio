@@ -280,6 +280,16 @@ await check('avisos de operación: no gastan el cupo de Pro y la ficha los muest
   if (Number(left.notices_left) !== 7) throw new Error(`operation notice used the Pro quota: ${JSON.stringify(left)}`);
   await rejects(admin(`insert into public.special_notices (${fk}, created_by, body, kind) values ($1, $2, 'x', 'spam')`, [business, ids.owner]), /check/);
 });
+await check('promoción en dos partes: detalles opcionales de hasta 140, con filtro de lenguaje, solo en promociones y en la ficha', async () => {
+  const insert = (details, kind = 'promo') => admin(`insert into public.special_notices (${fk}, created_by, body, kind, details) values ($1, $2, 'Hoy el café va gratis con la comida', $3, $4)`, [business, ids.owner, kind, details]);
+  await rejects(insert('Con precios de mierda'), /CONTENT_REJECTED/);
+  await rejects(insert('x'.repeat(141)), /check/);
+  await rejects(insert('   '), /check/);
+  await rejects(insert('Por inventario', 'operation'), /check/);
+  await insert('x'.repeat(140));
+  const shown = (await as(null, `select notice_body, notice_details from public.patio_highlights($1)`, [business])).rows[0];
+  if (shown.notice_body !== 'Hoy el café va gratis con la comida' || shown.notice_details !== 'x'.repeat(140)) throw new Error(JSON.stringify(shown));
+});
 await check('vistas: anónimas, una por teléfono al día, el dueño no cuenta y solo él ve «Hoy»', async () => {
   const phone = 'e'.repeat(64);
   if ((await as(null, `select public.record_patio_view($1, $2) as ok`, [business, phone])).rows[0].ok !== true) throw new Error('view rejected');

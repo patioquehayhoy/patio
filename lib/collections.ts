@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '@/lib/supabase';
 import { withStorageLock } from '@/lib/storage-queue';
-import { getFavoritePatioIds } from '@/lib/favorites';
+import { syncFollows } from '@/lib/favorites';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { CONTENT_REJECTED_MESSAGE, isContentRejected } from '@/lib/content-safety';
 import { track } from './analytics';
@@ -234,15 +234,35 @@ export async function publishCollection(collection: PatioCollection) {
   return withStorageLock(KEY, () => publishCollectionUnlocked(collection));
 }
 
+/** En otro teléfono: lo que anotaste de cada lugar vuelve, sin pisar lo que este ya tiene. */
+async function restoreSavedMeta(userId: string) {
+  const { data, error } = await supabase.from('saved_patios').select('negocio_id, note, status, personal_rating').eq('user_id', userId);
+  if (error) throw error;
+  const rows = (data ?? []).filter((row) => row.note || row.status || row.personal_rating);
+  if (!rows.length) return;
+  await withStorageLock(META_KEY, async () => {
+    const all = await readSavedMeta();
+    const have = new Set(all.map((item) => item.patioId));
+    const restored: SavedPatioMeta[] = rows.filter((row) => !have.has(String(row.negocio_id))).map((row) => ({
+      patioId: String(row.negocio_id),
+      ...(typeof row.note === 'string' && row.note.trim() ? { note: row.note } : {}),
+      ...(row.status === 'want_to_go' || row.status === 'visited' ? { status: row.status } : {}),
+      ...(typeof row.personal_rating === 'number' ? { rating: row.personal_rating } : {}),
+    }));
+    if (restored.length) await AsyncStorage.setItem(META_KEY, JSON.stringify([...all, ...restored]));
+  });
+}
+
 export async function syncLocalLibraryToCloud() {
   return withStorageLock(KEY, async () => {
     const { data: auth, error: authError } = await supabase.auth.getUser();
     if (authError || !auth.user || auth.user.is_anonymous) return;
-    const ids = (await getFavoritePatioIds()).filter((id) => uuidPattern.test(id));
-    if (ids.length) {
-      const { error } = await supabase.from('saved_patios').upsert(ids.map((negocio_id) => ({ user_id: auth.user!.id, negocio_id })));
-      if (error) throw error;
-    }
+    // Lo que sigues, en los dos sentidos (lib/favorites.ts): lo de este teléfono
+    // sube con sus avisos y lo de tu cuenta vuelve, con su nota, si ya fuiste y
+    // tu calificación. Si no hay red, se reintenta al abrir Patio; las listas no
+    // esperan por eso.
+    await syncFollows().catch(() => {});
+    await restoreSavedMeta(auth.user.id).catch(() => {});
     for (const collection of await readCollections()) {
       if (collection.visibility !== 'private' || collection.remoteId) await publishCollectionUnlocked(collection);
     }

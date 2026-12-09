@@ -2,13 +2,19 @@ import { requireUser } from '../_shared/auth.ts';
 import { canAct } from '../_shared/team.ts';
 import { pushTargets, sendExpoPush } from '../_shared/expo-push.ts';
 import { corsHeaders, errorResponse, HttpError, json, readJson } from '../_shared/http.ts';
+import {
+  cleanNoticeText, detailsTooLongMessage, lettersOver, lineTooLongMessage, NOTICE_LINE_MAX, PROMO_DETAILS_MAX,
+} from '../_shared/operation-notice.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const MONTHLY_NOTICES = 8;
 
-// Aviso especial de Pro: el dueño escribe hasta 140 caracteres, se guarda
-// (la base revisa el lenguaje) y llega a quien guardó el lugar y activó
-// Promociones. Cupo de 8 por mes calendario de la Ciudad de México.
+// Aviso especial de Pro, en dos partes (Parco, 7 dic 2026; docs/AVISOS_LARGO_2026-12-06.md):
+// el renglón (hasta 40 letras) es lo único que va en la notificación y en el resumen; los
+// detalles, opcionales y de hasta 140, se ven con la imagen en la ficha durante 24 horas.
+// Lo que pasa se rechaza (422), nunca se recorta. Se guarda (la base revisa el lenguaje de
+// las dos partes) y llega a quien guardó el lugar y activó Promociones. Cupo de 8 por mes
+// calendario de la Ciudad de México.
 // Imagen opcional (2 dic 2026): la sube la app a `notice-images/<quien la sube>/`;
 // aquí solo se acepta de esa carpeta y si de verdad existe.
 Deno.serve(async (req) => {
@@ -16,10 +22,16 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   try {
     const { admin, user } = await requireUser(req);
-    const body = await readJson(req, 2_048) as { fonditaId?: unknown; text?: unknown; imagePath?: unknown };
+    const body = await readJson(req, 2_048) as { fonditaId?: unknown; text?: unknown; details?: unknown; imagePath?: unknown };
     if (typeof body.fonditaId !== 'string' || !UUID.test(body.fonditaId)) return json({ error: 'Valid fonditaId is required' }, 400);
-    const text = typeof body.text === 'string' ? body.text.replace(/\s+/g, ' ').trim() : '';
-    if (!text || text.length > 140) throw new HttpError(400, 'El aviso debe tener de 1 a 140 caracteres.');
+    const text = typeof body.text === 'string' ? cleanNoticeText(body.text) : '';
+    if (!text) throw new HttpError(400, 'Escribe tu aviso.');
+    const over = lettersOver(text, NOTICE_LINE_MAX);
+    if (over) throw new HttpError(422, lineTooLongMessage(over));
+    // Opcionales: las versiones de antes no los mandan y el aviso sale como siempre.
+    const details = typeof body.details === 'string' ? cleanNoticeText(body.details) || null : null;
+    const detailsOver = lettersOver(details, PROMO_DETAILS_MAX);
+    if (detailsOver) throw new HttpError(422, detailsTooLongMessage(detailsOver));
     const imagePath = typeof body.imagePath === 'string' && body.imagePath ? body.imagePath : null;
     if (imagePath && !new RegExp(`^${user.id}/[0-9a-f-]{36}\\.jpg$`).test(imagePath)) throw new HttpError(400, 'La imagen se sube desde Patio.');
 
@@ -49,8 +61,9 @@ Deno.serve(async (req) => {
       if (!found?.some((item) => item.name === file)) throw new HttpError(400, 'No encontramos la imagen. Vuelve a elegirla.');
     }
 
+    // Sin detalles no se escribe la columna: una promoción sin ellos sale igual que antes.
     const { data: notice, error: insertError } = await admin.from('special_notices')
-      .insert({ negocio_id: negocio.id, created_by: user.id, body: text, kind: 'promo', image_path: imagePath }).select('id').single();
+      .insert({ negocio_id: negocio.id, created_by: user.id, body: text, ...(details ? { details } : {}), kind: 'promo', image_path: imagePath }).select('id').single();
     if (insertError?.message?.includes('CONTENT_REJECTED')) throw new HttpError(422, 'Patio no permite insultos ni lenguaje ofensivo.');
     if (insertError || !notice) throw insertError ?? new Error('Could not save notice');
 
@@ -60,6 +73,7 @@ Deno.serve(async (req) => {
     const followerIds = [...new Set((follows ?? []).map((follow) => follow.user_id))].filter((id) => id !== user.id);
     // Promociones viene apagado por defecto (App Review 4.5.4).
     const targets = await pushTargets(admin, followerIds, 'special_notices', false);
+    // Solo el renglón: los detalles se leen en la ficha.
     const delivered = await sendExpoPush(admin, targets, {
       title: negocio.nombre?.trim() || 'Un Patio',
       body: text,

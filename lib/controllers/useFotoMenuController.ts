@@ -9,6 +9,7 @@ import {
   makePlatilloId,
   makePrecioId,
   makeSectionId,
+  markPublishStart,
   setMenuExtractionSnapshot,
   type MenuData,
 } from '@/lib/menu-store';
@@ -147,6 +148,8 @@ export function useFotoMenuController(handlers?: FotoMenuHandlers) {
     const abort = new AbortController();
     readAbort.current = abort;
     const started = Date.now();
+    // Aquí empieza el reloj de «foto → publicado».
+    markPublishStart(started);
     clearMenuExtractionSnapshot();
     setState('processing');
     try {

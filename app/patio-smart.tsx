@@ -115,10 +115,10 @@ function StepHeader({ colors, title, subtitle }: {
 }) {
   return (
     <View style={s.headerBlock}>
-      <Text style={[s.title, { color: colors.text }]} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.35}>
+      <Text style={[s.title, { color: colors.text }]} maxFontSizeMultiplier={1.35}>
         {noWidow(title)}
       </Text>
-      <Text style={[s.subtitle, { color: colors.textSecondary }]} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.6}>
+      <Text style={[s.subtitle, { color: colors.textSecondary }]} maxFontSizeMultiplier={1.6}>
         {noWidow(subtitle)}
       </Text>
     </View>
@@ -338,7 +338,6 @@ export default function PatioSmartScreen() {
         <View style={s.finishIdentity} pointerEvents="none">
           <Text
             style={s.finishName}
-            lineBreakStrategyIOS="push-out"
             maxFontSizeMultiplier={1.25}>
             {noWidow(businessName)}
           </Text>
@@ -348,10 +347,10 @@ export default function PatioSmartScreen() {
           {/* La primera vez se vende la foto: es lo que Patio hace mejor
               (lee el menú solo). Una primaria y una secundaria, como pide la
               regla de celebraciones; los datos se editan con «volver». */}
-          <Text style={s.finishTitle} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.35}>
+          <Text style={s.finishTitle} maxFontSizeMultiplier={1.35}>
             {noWidow('Tómale foto a tu menú.')}
           </Text>
-          <Text style={s.finishBody} lineBreakStrategyIOS="push-out" maxFontSizeMultiplier={1.6}>
+          <Text style={s.finishBody} maxFontSizeMultiplier={1.6}>
             {noWidow('Patio lo lee y lo acomoda por ti. Tú solo revisas y publicas.')}
           </Text>
           <Button label="Tomar foto del menú" maxFontSizeMultiplier={1.3} onPress={() => router.replace({ pathname: '/foto-menu', params: { source: 'camera' } })} style={s.finishButton} />

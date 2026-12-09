@@ -15,7 +15,7 @@ es-419: «Todas», «Personalizadas» —por defecto al suscribirte— y «Ningu
 | Opción | Qué te llega |
 |---|---|
 | **Todas** | Al momento: su menú, «Hoy no abrimos», sus promociones (máx. 3 menús al día en total). |
-| **Personalizadas** (por defecto) | En tu resumen del día, un solo aviso con todos tus lugares: «Fonda Lupita, Tacos El Güero y 5 más · Publicaron su menú de hoy. Postres Ana tiene promoción hoy. Fonda Rosy no abre hoy.» |
+| **Personalizadas** (por defecto) | En tu resumen del día, un solo aviso con todos tus lugares: «Fonda Lupita, Tacos El Güero y 5 más · ¡Ya hay menú! Fonda Rosy no abre hoy.» y, aparte, las promociones («Postres Ana · ¡Hoy hay promo!» o su renglón). |
 | **Ninguna** | Nada; lo ves en la app. |
 
 - El resumen sale a las **8:00** (solo lugares que abren antes de las 10),
@@ -113,6 +113,16 @@ Estos cinco estados no deben confundirse ni cambiarse como efecto lateral.
 - `notification_preferences`: categorías independientes; marketing apagado por
   defecto.
 - `push_devices`: Expo Push Token por dispositivo, con baja de tokens inválidos.
+  Desde el 5 dic 2026 el teléfono se registra solo, sin preguntar, cada vez que
+  hay sesión y el permiso ya está dado (al abrir, al volver y al entrar:
+  `lib/background-sync.ts`), por `register_push_device` (si el token era de otra
+  cuenta, pasa a la que entró). Antes solo al prender un interruptor en
+  Notificaciones: quien seguía lugares sin entrar ahí no recibía nada.
+- Seguir un lugar escribe `saved_patios` (lo que el negocio cuenta) y
+  `patio_follows` (sus avisos) por `lib/sync-outbox.ts`, que reintenta sin red.
+- Un menú publicado al momento cuyo aviso no salió (sin red al publicar) lo
+  anuncia la tarea de cada 5 minutos pasados 2 minutos
+  (`due_scheduled_publications`, migración 20261205120000), sin repetir.
 - `publication_events`: evento idempotente por Patio, fecha y tipo.
 - `notification_deliveries`: ticket y resultado por dispositivo.
 - `send-publication-notifications`: Edge Function que valida al dueño, obtiene
@@ -235,10 +245,19 @@ Por ahora, eventos y campañas quedan registrados, no implementados.
 - Una publicación por Patio y día; guardar/corregir otra vez no hace ruido.
 - `availability_changed` queda reservado para agotados/reposición y puede emitir
   un evento independiente cuando el producto lo incorpore.
-- Copy homologado (2026-11-07): título = quién (lugar o persona); cuerpo =
-  el hecho en una línea, con punto. Menú: `{Lugar}` / «Publicó su menú de hoy.»
+- Copy homologado (2026-11-07; tono de barrio desde el 5 dic 2026): título = quién
+  (lugar o persona); cuerpo = el hecho en una línea, con punto. Menú: `{Lugar}` /
+  «¡Ya hay menú! Hoy toca pozole rojo, enchiladas verdes y más.» (`_shared/menu-teaser.ts`:
+  dos platillos de la sección con más platillos, sin bebidas, postres ni agotados; sin
+  datos, solo «¡Ya hay menú!»).
   Aviso: `{Lugar}` / «Hoy abrimos a las 8 pm.» Nunca repetir «Aviso», «Patio»
   ni «notificación» dentro del texto: el sistema ya lo dice.
+- «Una línea» = 40 letras (Parco, 7 dic 2026; `docs/AVISOS_LARGO_2026-12-06.md`): lo que
+  llega completo en la notificación cerrada de Android y de iPhone. Es el tope de lo que
+  escribe el negocio: «Recién salido» y el renglón de la promoción. Lo que pasa se rechaza
+  (422) y la app dice cuánto quitar; nunca se recorta. La promoción suma detalles
+  opcionales de hasta 140 que solo se ven en la ficha, con la imagen, durante sus 24
+  horas: ni en la notificación ni en el resumen.
 - Cuerpo: máximo dos platillos; si no hay datos fiables, texto genérico.
 - El tap abre `patio://patio/{id}`.
 

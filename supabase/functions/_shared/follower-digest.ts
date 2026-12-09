@@ -85,17 +85,19 @@ export function buildFollowerDigests(rows: DigestCandidate[], now: Date, prefsFo
     };
     // Dos notificaciones, no una larga (Parco, 2026-11-21): publicar y
     // promocionar son cosas distintas.
-    // 1. Lo de hoy: quién publicó y, si alguno no abre, una frase corta.
+    // 1. Lo de hoy: quién publicó y, si alguno no abre, una frase corta. En el tono de
+    // barrio (Parco, 5 dic 2026): «¡Ya hay menú!», igual para uno que para varios.
     if (menus.length) {
-      const sentences = [menus.length === 1 ? 'Publicó su menú de hoy.' : 'Publicaron su menú de hoy.'];
+      const sentences = ['¡Ya hay menú!'];
       if (closed.length) sentences.push(more(names(closed), 'no abre hoy.', 'no abren hoy.'));
       push([...menus, ...closed], namesTitle(names(menus)), sentences.join(' '));
     } else if (closed.length) {
       push(closed, namesTitle(names(closed)), closed.length === 1 ? 'No abre hoy.' : 'No abren hoy.');
     }
-    // 2. Las promociones, aparte: una sola con su texto; varias, quiénes.
+    // 2. Las promociones, aparte: una sola con su texto; varias, quiénes. El texto es solo su
+    // renglón (`body`, hasta 40): los detalles se leen en la ficha (7 dic 2026).
     if (promos.length) {
-      push(promos, namesTitle(names(promos)), promos.length === 1 ? (promos[0].body?.trim() || 'Tiene promoción hoy.') : 'Tienen promoción hoy.');
+      push(promos, namesTitle(names(promos)), promos.length === 1 ? (promos[0].body?.trim() || '¡Hoy hay promo!') : '¡Hoy hay promo!');
     }
   }
   return digests;

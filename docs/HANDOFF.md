@@ -1,5 +1,14 @@
 # HANDOFF
 
+## Cierre 2026-12-08 (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: entrada sin elegir
+intención y tono de barrio, datos que sí llegan, vegetariano automático, gasto por persona,
+seguidores y bloquear como Instagram, llegar a un platillo y avisos de un renglón de 40
+(promoción con detalles). Migraciones hasta 20261208090000 y sus funciones en producción.
+Siguiente: cerrar la fuga de las listas «con enlace», «Guardar lista» y Hoy C, para QA de
+Parco en su teléfono.
+
 ## Cierre 2026-12-04 (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: «Qué tan lleno»

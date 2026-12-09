@@ -45,6 +45,7 @@ export const VISIT_KEYS = {
   days: '@patio_visits_days',
   refreshedAt: '@patio_visits_refreshed_at',
   secret: '@patio_device_secret',
+  pending: '@patio_visits_pending',
 } as const;
 
 export type VisitPlace = { id: string; name: string; latitude: number; longitude: number; weeklyHours: HorarioSemanal | null };
@@ -135,7 +136,39 @@ export type VisitDeps = {
   refresh: () => Promise<void>;
 };
 
+type PendingVisit = { id: string; enteredAt: number; exitedAt: number };
+const PENDING_MAX = 12;
+// El servidor acepta visitas de las últimas 24 horas (record_visit).
+const PENDING_TTL_MS = 23 * 3_600_000;
+
+async function keepVisit(deps: Pick<VisitDeps, 'read' | 'write'>, visit: PendingVisit): Promise<void> {
+  const pending = await deps.read<PendingVisit[]>(VISIT_KEYS.pending, []);
+  const others = pending.filter((item) => item.id !== visit.id || item.enteredAt !== visit.enteredAt);
+  await deps.write(VISIT_KEYS.pending, [...others, visit].slice(-PENDING_MAX));
+}
+
+/**
+ * Las visitas que no llegaron (sin red al salir del lugar) se mandan con el
+ * siguiente aviso de geocerca o al abrir Patio, mientras el servidor las
+ * acepte. Antes se perdían (5 dic 2026).
+ */
+export async function resendVisits(deps: Pick<VisitDeps, 'now' | 'read' | 'write' | 'report'>): Promise<void> {
+  const pending = await deps.read<PendingVisit[]>(VISIT_KEYS.pending, []);
+  if (!pending.length) return;
+  const left: PendingVisit[] = [];
+  for (const visit of pending) {
+    if (deps.now() - visit.enteredAt > PENDING_TTL_MS) continue;
+    try {
+      await deps.report({ id: visit.id, name: '', latitude: 0, longitude: 0, weeklyHours: null }, visit.enteredAt, visit.exitedAt);
+    } catch {
+      left.push(visit);
+    }
+  }
+  await deps.write(VISIT_KEYS.pending, left);
+}
+
 export async function handleGeofenceEvent(event: GeofenceEvent, deps: VisitDeps): Promise<'entered' | 'visit' | 'ignored' | 'refreshed'> {
+  await resendVisits(deps).catch(() => {});
   if (event.id === REFRESH_REGION_ID) {
     if (event.type !== 'exit') return 'ignored';
     await deps.refresh();
@@ -171,7 +204,7 @@ export async function handleGeofenceEvent(event: GeofenceEvent, deps: VisitDeps)
   await deps.write(VISIT_KEYS.days, days);
   if (frequent) return 'ignored';
 
-  await deps.report(place, enteredAt, now).catch(() => {});
+  await deps.report(place, enteredAt, now).catch(() => keepVisit(deps, { id: place.id, enteredAt, exitedAt: now }).catch(() => {}));
   const [asked, lastPromptDay, reviewed] = await Promise.all([
     deps.read<Record<string, number>>(VISIT_KEYS.asked, {}),
     deps.read<string | null>(VISIT_KEYS.lastPromptDay, null),
@@ -281,12 +314,15 @@ export async function deviceDay(now: number): Promise<string> {
 
 async function reportVisit(place: VisitPlace, enteredAt: number, exitedAt: number): Promise<void> {
   const { supabase } = await import('./supabase');
-  await supabase.rpc('record_visit', {
+  const { error } = await supabase.rpc('record_visit', {
     p_negocio: place.id,
     p_started_at: new Date(enteredAt).toISOString(),
     p_minutes: Math.round((exitedAt - enteredAt) / 60_000),
     p_device_day: await deviceDay(exitedAt),
   });
+  // Sin red: se reintenta (resendVisits). Lo que el servidor descarta por sus
+  // reglas regresa `false` sin error y no se reintenta.
+  if (error) throw error;
 }
 
 async function markPresence(place: VisitPlace, inside: boolean): Promise<void> {
@@ -307,6 +343,11 @@ async function askOpinion(place: VisitPlace): Promise<void> {
 async function isReviewed(placeId: string): Promise<boolean> {
   const { hasRatedPatio } = await import('./ratings');
   return hasRatedPatio(placeId);
+}
+
+/** Al abrir Patio: las visitas que no alcanzaron a llegar. */
+export function resendPendingVisits(): Promise<void> {
+  return resendVisits({ now: () => Date.now(), read: readJson, write: writeJson, report: reportVisit });
 }
 
 /** Llamado por la tarea de geocercas (lib/visits-task.ts). */

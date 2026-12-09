@@ -2,6 +2,7 @@ import { isBusinessLogoUrl } from './business-logo-url';
 import { isDishPhotoUrl } from './dish-photo-url';
 import { isPhotoHash } from './photo-hash';
 import { cleanAliases } from './dish-identity';
+import { autoVegetarian, isVegetarian } from './dish-diet';
 import { supabase } from './supabase';
 import { localMenuDate } from './menu-date';
 import { normalizeMenuData, type MenuData } from './menu-store';
@@ -9,11 +10,12 @@ import { cleanMenuText } from './menu';
 import { publicCurrency } from './prices';
 import { publicMenuPrices, withMenuPrecios, type PublicMenuPrice } from './menu-prices';
 import { isModalidad, onMapToday, positionsFor, type Coordinates, type Modalidad, type Punto } from './puntos';
+import { placeSpend, type PlaceSpend } from './spend';
 import {
   deserialize,
   migrarStringLegacy,
   horarioDeHoy,
-  formatHHMM12,
+  hoursRange,
   type HorarioSemanal,
 } from './horario';
 
@@ -30,7 +32,7 @@ export type PatioMenuItem = {
   aliases?: string[];
   /** El negocio marcó que hoy ya se acabó. */
   soldOut?: boolean;
-  /** El negocio dijo que es vegetariano. */
+  /** Vegetariano: lo leyó Patio o lo marcó el negocio (lib/dish-diet.ts). */
   vegetarian?: boolean;
 };
 
@@ -84,6 +86,8 @@ export type Patio = {
   whatsapp?: boolean;
   // Precios del menú de hoy («Completo $95», «Solo guisado $70»).
   menuPrices?: PublicMenuPrice[];
+  // Cuánto gastan por persona, cuando 5 reseñas o más lo dicen (lib/spend.ts).
+  spend?: PlaceSpend;
   // La carta de siempre, cuando además hay menú de hoy (sin menú de hoy, la
   // carta ocupa `menu`).
   carta?: PatioMenuSection[];
@@ -160,6 +164,21 @@ async function fetchPlaceOrigins(ids: string[]): Promise<Map<string, PlaceOrigin
   return result;
 }
 
+// Cuánto gastan por persona (5 dic 2026, migración 20261205100000): el servidor solo
+// entrega lugares con 5 reseñas o más que lo dicen. Sin la función, el precio sale del menú.
+async function fetchPlaceSpend(ids: string[]): Promise<Map<string, PlaceSpend>> {
+  const result = new Map<string, PlaceSpend>();
+  const realIds = ids.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+  if (!realIds.length) return result;
+  const { data, error } = await supabase.rpc('place_spend', { target_negocios: realIds });
+  if (error || !Array.isArray(data)) return result;
+  for (const row of data as { negocio_id: string; spend1: number; spend2: number; spend3: number; spend4: number }[]) {
+    const spend = placeSpend([row.spend1, row.spend2, row.spend3, row.spend4]);
+    if (spend) result.set(row.negocio_id, spend);
+  }
+  return result;
+}
+
 type PlaceImages = { photoUrl?: string; logoUrl?: string };
 type PlaceImageRow = { id: string; foto_url?: string | null; logo_url?: string | null };
 
@@ -220,7 +239,7 @@ function weeklyFromRow(horarioSemanal: unknown, horario: string | null): Horario
 function openLabel(weekly: HorarioSemanal | null, horario: string | null): string {
   const hoy = horarioDeHoy(weekly);
   if (hoy && !hoy.cerrado && hoy.abre && hoy.cierra) {
-    return `${formatHHMM12(hoy.abre)}–${formatHHMM12(hoy.cierra)}`;
+    return hoursRange(hoy.abre, hoy.cierra);
   }
   return horario ?? '';
 }
@@ -452,7 +471,7 @@ const FONDITAS_BASE_COLUMNS = 'id, nombre, descripcion, direccion, horario, hora
 
 type PublicMenuEntry = { menu: PatioMenuSection[]; hasTodayMenu: boolean; menuPrices: PublicMenuPrice[]; carta: PatioMenuSection[]; preciosAl?: string };
 
-function publicMenuSections(value: unknown, kind: 'hoy' | 'carta' = 'hoy'): PatioMenuSection[] {
+function publicMenuSections(value: unknown, kind: 'hoy' | 'carta' = 'hoy', auto?: Set<string>): PatioMenuSection[] {
   const normalized = normalizeMenuData(value);
   // Un menú del día guardado antes del 14 nov tiene el precio del menú en su
   // primera sección: sale como precio del menú, no como precio de esa
@@ -466,7 +485,7 @@ function publicMenuSections(value: unknown, kind: 'hoy' | 'carta' = 'hoy'): Pati
       ...(isDishPhotoUrl(item.foto) ? { photo: item.foto, ...(isPhotoHash(item.fotoHash) ? { photoHash: item.fotoHash } : {}) } : {}),
       ...(cleanAliases(item.antes, item.nombre).length ? { aliases: cleanAliases(item.antes, item.nombre) } : {}),
       ...(kind === 'hoy' && item.agotado ? { soldOut: true } : {}),
-      ...(item.vegetariano === true ? { vegetarian: true } : {}),
+      ...(isVegetarian(item, auto) ? { vegetarian: true } : {}),
     }));
     // Un encabezado con precio («MENÚ DEL DÍA $100») sale aunque no tenga platillos debajo.
     return items.length || publicCurrency(section.precio) ? [{ section: cleanMenuText(section.nombre) || section.nombre, price: publicCurrency(section.precio) || undefined, items }] : [];
@@ -480,18 +499,18 @@ async function fetchPublicMenus(ids: string[]): Promise<Map<string, PublicMenuEn
   if (!ids.length) return result;
   const today = localMenuDate();
   const [daily, permanent] = await Promise.allSettled([
-    supabase.from('menus').select('negocio_id, fecha, secciones').in('negocio_id', ids).eq('fecha', today),
-    supabase.from('cartas').select('negocio_id, secciones, precios_al').in('negocio_id', ids),
+    supabase.from('menus').select('negocio_id, fecha, secciones, vegetarianos').in('negocio_id', ids).eq('fecha', today),
+    supabase.from('cartas').select('negocio_id, secciones, precios_al, vegetarianos').in('negocio_id', ids),
   ]);
   if (permanent.status === 'fulfilled' && !permanent.value.error) {
     for (const row of permanent.value.data ?? []) {
-      result.set(row.negocio_id, { menu: publicMenuSections(row.secciones, 'carta'), hasTodayMenu: false, menuPrices: [], carta: [], ...(typeof row.precios_al === 'string' ? { preciosAl: row.precios_al } : {}) });
+      result.set(row.negocio_id, { menu: publicMenuSections(row.secciones, 'carta', autoVegetarian(row.vegetarianos)), hasTodayMenu: false, menuPrices: [], carta: [], ...(typeof row.precios_al === 'string' ? { preciosAl: row.precios_al } : {}) });
     }
   }
   if (daily.status === 'fulfilled' && !daily.value.error) {
     for (const row of daily.value.data ?? []) {
       if (row.fecha !== today) continue;
-      const menu = publicMenuSections(row.secciones);
+      const menu = publicMenuSections(row.secciones, 'hoy', autoVegetarian(row.vegetarianos));
       const normalized = normalizeMenuData(row.secciones);
       // La carta de siempre sigue debajo del menú de hoy.
       const carta = result.get(row.negocio_id)?.menu ?? [];
@@ -526,7 +545,7 @@ export async function fetchPublicFonditas(options: { throwOnError?: boolean } = 
 
   if (!data) return withDevPatios([]);
   const ids = data.map((row) => row.id as string);
-  const [menus, where, images, origins] = await Promise.all([fetchPublicMenus(ids), fetchWhereTheySell(ids), fetchPlaceImages(ids), fetchPlaceOrigins(ids)]);
+  const [menus, where, images, origins, spends] = await Promise.all([fetchPublicMenus(ids), fetchWhereTheySell(ids), fetchPlaceImages(ids), fetchPlaceOrigins(ids), fetchPlaceSpend(ids).catch(() => new Map<string, PlaceSpend>())]);
 
   return withDevPatios(data.map((row: any): Patio => {
     const weekly = weeklyFromRow(row.horario_semanal, row.horario);
@@ -549,6 +568,7 @@ export async function fetchPublicFonditas(options: { throwOnError?: boolean } = 
       menu: menus.get(row.id)?.menu ?? [],
       hasTodayMenu: menus.get(row.id)?.hasTodayMenu ?? false,
       menuPrices: menus.get(row.id)?.menuPrices ?? [],
+      ...(spends.get(row.id) ? { spend: spends.get(row.id) } : {}),
       carta: menus.get(row.id)?.carta ?? [],
       ...(menus.get(row.id)?.preciosAl ? { cartaPreciosAl: menus.get(row.id)?.preciosAl } : {}),
       payments: [
@@ -589,12 +609,13 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
 
   const weekly = weeklyFromRow(row.horario_semanal, (row.horario as string | null) ?? null);
   // Las imágenes van aparte: si el servidor aún no tiene las columnas, la ficha sale igual.
-  const [menus, images, contact, where, origins] = await Promise.all([
+  const [menus, images, contact, where, origins, spends] = await Promise.all([
     fetchPublicMenus([id]),
     fetchPlaceImages([id]),
     supabase.from('negocios').select('contacto_telefono, contacto_whatsapp').eq('id', id).maybeSingle(),
     fetchWhereTheySell([id]),
     fetchPlaceOrigins([id]),
+    fetchPlaceSpend([id]).catch(() => new Map<string, PlaceSpend>()),
   ]);
   const origin = origins.get(id);
   const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null } | null;
@@ -619,6 +640,7 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
     menu: menu?.menu ?? [],
     hasTodayMenu: menu?.hasTodayMenu ?? false,
     menuPrices: menu?.menuPrices ?? [],
+    ...(spends.get(id) ? { spend: spends.get(id) } : {}),
     carta: menu?.carta ?? [],
     ...(menu?.preciosAl ? { cartaPreciosAl: menu.preciosAl } : {}),
     payments: [

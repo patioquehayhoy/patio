@@ -1,6 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import createIconSet from '@expo/vector-icons/createIconSet';
+import type { ComponentProps } from 'react';
+
 import { businessCategoryIcon, type PatioGiroGlyph } from '@/lib/business-category-icons';
+import { iconCentering } from '@/lib/icon-optics';
 
 // Giros que Ionicons no trae, con su misma línea (origen y licencias en design-source/patio-giros/).
 export const PATIO_GIROS_GLYPHS: Record<PatioGiroGlyph, number> = {
@@ -9,11 +12,22 @@ export const PATIO_GIROS_GLYPHS: Record<PatioGiroGlyph, number> = {
   // parpadea al cambiar de pestaña, como los Ionicons de sus vecinos.
   'patio-mipatio': 0xe007, 'patio-mipatiofilled': 0xe008,
 };
-export const PatioGiros = createIconSet(PATIO_GIROS_GLYPHS, 'PatioGiros8', require('../assets/fonts/PatioGiros.ttf'));
+const GirosFont = createIconSet(PATIO_GIROS_GLYPHS, 'PatioGiros8', require('../assets/fonts/PatioGiros.ttf'));
+
+/**
+ * Un giro, con su dibujo en el centro de su caja (7 dic 2026): la fuente los trae corridos a la
+ * izquierda (las palomitas, 3 pt a 22) y la olla, abajo; los corrige `lib/icon-optics`.
+ */
+export const PatioGiros = Object.assign(
+  function PatioGiros({ name, size = 12, style, ...props }: ComponentProps<typeof GirosFont>) {
+    return <GirosFont {...props} name={name} size={size} style={[iconCentering(name, size), style]} />;
+  },
+  { font: GirosFont.font },
+);
 
 export function BusinessCategoryIcon({ category, context = 'onboarding', size = 19, color }: { category: string; context?: 'onboarding' | 'map'; size?: number; color: string }) {
   const icon = businessCategoryIcon(category, context);
   return icon in PATIO_GIROS_GLYPHS
     ? <PatioGiros name={icon as PatioGiroGlyph} size={size} color={color} />
-    : <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={size} color={color} />;
+    : <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={size} color={color} style={iconCentering(icon, size)} />;
 }

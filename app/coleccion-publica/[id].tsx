@@ -5,13 +5,13 @@ import { Group, Row, Tile } from '@/components/group';
 import { PlaceIcon } from '@/components/place-icon';
 import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
+import { GlassIcon } from '@/components/glass-icon';
 import { supabase } from '@/lib/supabase';
 import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -133,9 +133,10 @@ function PublicCollection() {
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar onBack={back} style={s.nav} right={item ? (
+        // Como en la ficha (6 dic 2026): «···» y, a la orilla, compartir en su círculo de vidrio.
         <View style={s.navActions}>
-          <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Compartir lista" onPress={share}><Ionicons name="arrow-redo-outline" size={20} color={theme.text} /></TouchableOpacity>
-          {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.owner_id} onBlocked={blocked} />}
+          {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.owner_id} authorName={ownerName || undefined} onBlocked={blocked} />}
+          <GlassIcon name="arrow-redo-outline" label="Compartir lista" onPress={share} />
         </View>
       ) : undefined} />
       {state === 'loading' ? <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando lista" /> : state !== 'ready' ? (
@@ -180,7 +181,6 @@ const AUTHOR_SLOP = { top: 12, bottom: 12 };
 const s = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Layout.screen },
   nav: { marginHorizontal: -Layout.screen },
-  navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   feedback: { alignItems: 'center', marginTop: 48 },
   title: { ...Type.screen, marginTop: 4 },

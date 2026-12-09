@@ -17,7 +17,8 @@ function transpile(relative, mocks) {
   new Function('require', 'module', 'exports', source)((id) => mocks[id], module, module.exports);
   return module.exports;
 }
-const timing = () => transpile('lib/publish-timing.ts', { './menu-date': { localMenuDate: localDate } });
+const horario = () => transpile('lib/horario.ts', {});
+const timing = () => transpile('lib/publish-timing.ts', { './menu-date': { localMenuDate: localDate }, './horario': horario() });
 
 function load() {
   const file = path.resolve(__dirname, '../../lib/local-reminders.ts');
@@ -97,7 +98,8 @@ test('a menu left ready for tomorrow skips tomorrow\'s reminder and counts as pu
 });
 
 test('publish timing: after service, next slot and labels', () => {
-  const { isAfterService, nextPublishSlot, hourLabel, atHour, scheduledLabel } = timing();
+  const { isAfterService, nextPublishSlot, scheduledLabel } = timing();
+  const { hourLabel, atHour } = horario();
   const week = Array.from({ length: 7 }, (_, dia) => ({ dia, cerrado: dia === 0, abre: dia === 0 ? null : '10:00', cierra: dia === 0 ? null : '17:00' }));
   // Sábado 28 nov 2026: a las 4 pm sigue el servicio; a las 6 pm ya pasó.
   assert.equal(isAfterService(week, new Date(2026, 10, 28, 16, 0)), false);
@@ -109,14 +111,14 @@ test('publish timing: after service, next slot and labels', () => {
   assert.equal(isAfterService(null, new Date(2026, 10, 28, 19, 0)), true);
   // Sábado en la noche: mañana (domingo) cierra, así que sale el lunes a las 9 am.
   const slot = nextPublishSlot(week, new Date(2026, 10, 28, 21, 0));
-  assert.equal(slot.label, 'El lunes a las 9 am');
+  assert.equal(slot.label, 'El lunes a las 9\u00A0am');
   assert.equal(slot.fecha, '2026-11-30');
   assert.equal(slot.at.getHours(), 9);
-  assert.equal(nextPublishSlot(week, new Date(2026, 10, 26, 21, 0)).label, 'Mañana a las 9 am');
-  assert.equal(hourLabel(13 * 60), '1 pm');
-  assert.equal(atHour(13 * 60), 'a la 1 pm');
-  assert.equal(atHour(8 * 60 + 30), 'a las 8:30 am');
-  assert.equal(scheduledLabel(new Date(2026, 10, 27, 9, 0).toISOString(), new Date(2026, 10, 26, 22, 0)), 'Mañana a las 9 am');
+  assert.equal(nextPublishSlot(week, new Date(2026, 10, 26, 21, 0)).label, 'Mañana a las 9\u00A0am');
+  assert.equal(hourLabel(13 * 60), '1\u00A0pm');
+  assert.equal(atHour(13 * 60), 'a la 1\u00A0pm');
+  assert.equal(atHour(8 * 60 + 30), 'a las 8:30\u00A0am');
+  assert.equal(scheduledLabel(new Date(2026, 10, 27, 9, 0).toISOString(), new Date(2026, 10, 26, 22, 0)), 'Mañana a las 9\u00A0am');
 });
 
 test('carta fija: one price check a month, on the first day it opens, never in the past', () => {

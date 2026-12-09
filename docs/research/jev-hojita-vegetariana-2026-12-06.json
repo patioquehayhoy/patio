@@ -1,0 +1,3549 @@
+{
+ "estudio": {
+  "nombre": "hojita-vegetariana",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy de comer en fondas, taquerías y cocinas económicas cercanas: cada lugar publica su menú del día y en el mapa buscas un platillo o un lugar.",
+   "negocio": "Una app mexicana de celular donde tu negocio publica su menú del día, con una foto o escribiéndolo, y la gente de la zona lo ve en un mapa y en la página de tu lugar."
+  },
+  "preguntas": [
+   {
+    "id": "util",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "En la página de cada lugar, los platillos sin carne llevan una hojita verde junto a su nombre, y en el mapa hay un filtro «Vegetariano» que deja solo los lugares con al menos un platillo así. La hojita la pone la app sola, leyendo el nombre y la descripción de cada platillo; si no está segura, no la pone (por ejemplo, una sopa que suele hacerse con caldo de pollo). ¿Qué tanto te serviría a ti para decidir dónde comer?"
+   },
+   {
+    "id": "estorba",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "En el menú de un lugar, algunos platillos llevan una hojita verde junto a su nombre. ¿Qué tanto te estorba al leer el menú?"
+   },
+   {
+    "id": "confia",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "En la página de cada lugar, los platillos sin carne llevan una hojita verde junto a su nombre, y en el mapa hay un filtro «Vegetariano» que deja solo los lugares con al menos un platillo así. La hojita la pone la app sola, leyendo el nombre y la descripción de cada platillo; si no está segura, no la pone (por ejemplo, una sopa que suele hacerse con caldo de pollo). Comes un platillo con hojita y resulta que tenía caldo de pollo. ¿Qué tanto seguirías confiando en la hojita?"
+   },
+   {
+    "id": "lanzar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "ahora": "La app sale desde el primer día con la hojita en los platillos sin carne y el filtro «Vegetariano» en el mapa. La pone la app sola y a veces puede equivocarse.",
+     "despues": "La app sale sin hojita ni filtro «Vegetariano»; llegan unos meses después, cuando haya más lugares. Mientras, para saber si un platillo lleva carne hay que leer su descripción o preguntar en el lugar."
+    },
+    "texto": "Piensa en el primer mes de la app. ¿Con cuál de las `opciones` te sería más útil?"
+   },
+   {
+    "id": "negocio_util",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "La app marca sola con una hojita verde los platillos sin carne de tu menú, leyendo lo que escribiste; tú no haces nada. ¿Qué tanto crees que te ayuda a que te encuentre gente nueva?"
+   },
+   {
+    "id": "negocio_error",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "La app marcó con hojita tu arroz, que tú haces con caldo de pollo, y un cliente que no come carne se queja contigo. ¿Qué tanto te molestaría?"
+   },
+   {
+    "id": "negocio_control",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "sola_corregir": "La app pone la hojita sola y tú puedes ponerla o quitarla con un toque si se equivocó. Es un botón más en la pantalla donde escribes tu menú.",
+     "sola": "La app pone la hojita sola y tú no tocas nada. Si se equivoca, no lo puedes cambiar.",
+     "sin_hojita": "La app no tiene hojita. Quien no come carne tiene que leer cada platillo o preguntarte."
+    },
+    "texto": "¿Cuál de las `opciones` prefieres para tu negocio?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  },
+  "v01": {
+   "id": "v01",
+   "grupo": "comensal",
+   "subgrupo": "sin_carne",
+   "peso": 1,
+   "descripcion": "una vegetariana de 28 años de la Roma que no come carne desde hace cinco años y come fuera casi a diario"
+  },
+  "v02": {
+   "id": "v02",
+   "grupo": "comensal",
+   "subgrupo": "sin_carne",
+   "peso": 1,
+   "descripcion": "un vegetariano de 36 años que trabaja en una oficina en Benito Juárez y busca comida corrida sin carne"
+  },
+  "v03": {
+   "id": "v03",
+   "grupo": "comensal",
+   "subgrupo": "sin_carne",
+   "peso": 1,
+   "descripcion": "una estudiante vegana de 22 años en Coyoacán con poco dinero para comer"
+  },
+  "v04": {
+   "id": "v04",
+   "grupo": "comensal",
+   "subgrupo": "sin_carne",
+   "peso": 1,
+   "descripcion": "una mamá de 41 años de Tlalpan cuya hija de 12 años es vegetariana"
+  },
+  "v05": {
+   "id": "v05",
+   "grupo": "comensal",
+   "subgrupo": "sin_carne",
+   "peso": 1,
+   "descripcion": "un señor de 61 años de la Narvarte que dejó la carne por indicación de su médico"
+  },
+  "v06": {
+   "id": "v06",
+   "grupo": "comensal",
+   "subgrupo": "sin_carne",
+   "peso": 1,
+   "descripcion": "una enfermera de 33 años de Iztapalapa que no come carne los viernes de Cuaresma"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.9299999999999999,
+      "despues": 0.07
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.49
+    },
+    "estorba": {
+     "score": 0.38
+    },
+    "confia": {
+     "score": 1.4
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.775,
+      "despues": 0.225
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.0
+    },
+    "estorba": {
+     "score": 0.59
+    },
+    "confia": {
+     "score": 1.3
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.905,
+      "despues": 0.095
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.26
+    },
+    "estorba": {
+     "score": 0.57
+    },
+    "confia": {
+     "score": 1.38
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.85,
+      "despues": 0.15
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.48
+    },
+    "estorba": {
+     "score": 0.68
+    },
+    "confia": {
+     "score": 1.38
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.93,
+      "despues": 0.07
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.49
+    },
+    "estorba": {
+     "score": 0.35
+    },
+    "confia": {
+     "score": 1.4
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.915,
+      "despues": 0.08499999999999999
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.19
+    },
+    "estorba": {
+     "score": 0.4
+    },
+    "confia": {
+     "score": 1.35
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.855,
+      "despues": 0.14500000000000002
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.38
+    },
+    "estorba": {
+     "score": 0.44
+    },
+    "confia": {
+     "score": 1.42
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.8300000000000001,
+      "despues": 0.16999999999999998
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.22
+    },
+    "estorba": {
+     "score": 0.38
+    },
+    "confia": {
+     "score": 1.34
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.845,
+      "despues": 0.155
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 1.81
+    },
+    "estorba": {
+     "score": 0.98
+    },
+    "confia": {
+     "score": 1.15
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.85,
+      "despues": 0.15
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 1.63
+    },
+    "estorba": {
+     "score": 0.89
+    },
+    "confia": {
+     "score": 1.21
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.525,
+      "despues": 0.475
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 1.99
+    },
+    "estorba": {
+     "score": 0.77
+    },
+    "confia": {
+     "score": 1.25
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.94,
+      "despues": 0.060000000000000005
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.14
+    },
+    "estorba": {
+     "score": 0.88
+    },
+    "confia": {
+     "score": 1.3
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.74,
+      "despues": 0.26
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 1.86
+    },
+    "estorba": {
+     "score": 1.34
+    },
+    "confia": {
+     "score": 1.08
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.955,
+      "despues": 0.045
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 1.93
+    },
+    "estorba": {
+     "score": 1.22
+    },
+    "confia": {
+     "score": 1.26
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.955,
+      "despues": 0.045
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.26
+    },
+    "estorba": {
+     "score": 0.55
+    },
+    "confia": {
+     "score": 1.29
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.7450000000000001,
+      "despues": 0.255
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.33
+    },
+    "estorba": {
+     "score": 0.31
+    },
+    "confia": {
+     "score": 1.3
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.79,
+      "despues": 0.21000000000000002
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.13
+    },
+    "estorba": {
+     "score": 0.54
+    },
+    "confia": {
+     "score": 1.32
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.89,
+      "despues": 0.11
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.4
+    },
+    "estorba": {
+     "score": 0.44
+    },
+    "confia": {
+     "score": 1.37
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.81,
+      "despues": 0.19
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.18
+    },
+    "estorba": {
+     "score": 0.55
+    },
+    "confia": {
+     "score": 1.34
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.89,
+      "despues": 0.11
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.32
+    },
+    "estorba": {
+     "score": 1.14
+    },
+    "confia": {
+     "score": 1.37
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.885,
+      "despues": 0.115
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.23
+    },
+    "estorba": {
+     "score": 0.46
+    },
+    "confia": {
+     "score": 1.32
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.8400000000000001,
+      "despues": 0.16
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.02
+    },
+    "estorba": {
+     "score": 0.56
+    },
+    "confia": {
+     "score": 1.34
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.845,
+      "despues": 0.15500000000000003
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.18
+    },
+    "estorba": {
+     "score": 0.41
+    },
+    "confia": {
+     "score": 1.34
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.925,
+      "despues": 0.075
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.06
+    },
+    "estorba": {
+     "score": 0.46
+    },
+    "confia": {
+     "score": 1.33
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.8,
+      "despues": 0.2
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 1.91
+    },
+    "estorba": {
+     "score": 0.52
+    },
+    "confia": {
+     "score": 1.31
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.73,
+      "despues": 0.27
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 1.74
+    },
+    "estorba": {
+     "score": 0.63
+    },
+    "confia": {
+     "score": 1.28
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.81,
+      "despues": 0.19
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.14
+    },
+    "estorba": {
+     "score": 0.69
+    },
+    "confia": {
+     "score": 1.36
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.9099999999999999,
+      "despues": 0.09
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.28
+    },
+    "estorba": {
+     "score": 0.49
+    },
+    "confia": {
+     "score": 1.36
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.935,
+      "despues": 0.065
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.19
+    },
+    "estorba": {
+     "score": 0.62
+    },
+    "confia": {
+     "score": 1.3
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.915,
+      "despues": 0.08499999999999999
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.27
+    },
+    "estorba": {
+     "score": 0.53
+    },
+    "confia": {
+     "score": 1.41
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.8200000000000001,
+      "despues": 0.18
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.32
+    },
+    "estorba": {
+     "score": 0.65
+    },
+    "confia": {
+     "score": 1.49
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.92,
+      "despues": 0.08
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.32
+    },
+    "estorba": {
+     "score": 0.4
+    },
+    "confia": {
+     "score": 1.35
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.96,
+      "despues": 0.04
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.13
+    },
+    "estorba": {
+     "score": 1.06
+    },
+    "confia": {
+     "score": 1.18
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.745,
+      "despues": 0.255
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.13
+    },
+    "estorba": {
+     "score": 0.93
+    },
+    "confia": {
+     "score": 1.23
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.91,
+      "despues": 0.09
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.5
+    },
+    "estorba": {
+     "score": 0.39
+    },
+    "confia": {
+     "score": 1.43
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.885,
+      "despues": 0.11499999999999999
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 0.72
+    },
+    "estorba": {
+     "score": 1.55
+    },
+    "confia": {
+     "score": 0.89
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.93,
+      "sola": 0.005,
+      "sin_hojita": 0.065
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola_corregir",
+       "sola",
+       "sin_hojita"
+      ],
+      [
+       "sola_corregir",
+       "sin_hojita",
+       "sola"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.81
+    },
+    "negocio_error": {
+     "score": 1.92
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.9299999999999999,
+      "sola": 0.01,
+      "sin_hojita": 0.06
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.67
+    },
+    "negocio_error": {
+     "score": 1.83
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.88,
+      "sola": 0.025,
+      "sin_hojita": 0.095
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.29
+    },
+    "negocio_error": {
+     "score": 2.14
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.93,
+      "sola": 0.015,
+      "sin_hojita": 0.055
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ],
+      [
+       "sin_hojita",
+       "sola",
+       "sola_corregir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.35
+    },
+    "negocio_error": {
+     "score": 2.06
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.94,
+      "sola": 0.035,
+      "sin_hojita": 0.025
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ],
+      [
+       "sola_corregir",
+       "sin_hojita",
+       "sola"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.43
+    },
+    "negocio_error": {
+     "score": 2.34
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.955,
+      "sola": 0.01,
+      "sin_hojita": 0.035
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola_corregir",
+       "sola",
+       "sin_hojita"
+      ],
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.41
+    },
+    "negocio_error": {
+     "score": 2.07
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.9,
+      "sola": 0.02,
+      "sin_hojita": 0.08
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ],
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.46
+    },
+    "negocio_error": {
+     "score": 2.09
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.925,
+      "sola": 0.005,
+      "sin_hojita": 0.07
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.27
+    },
+    "negocio_error": {
+     "score": 1.94
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.85,
+      "sola": 0.01,
+      "sin_hojita": 0.14
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.29
+    },
+    "negocio_error": {
+     "score": 2.27
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.95,
+      "sola": 0.005,
+      "sin_hojita": 0.045
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola_corregir",
+       "sola",
+       "sin_hojita"
+      ],
+      [
+       "sola_corregir",
+       "sin_hojita",
+       "sola"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.43
+    },
+    "negocio_error": {
+     "score": 1.95
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.9099999999999999,
+      "sola": 0.005,
+      "sin_hojita": 0.08499999999999999
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.63
+    },
+    "negocio_error": {
+     "score": 2.08
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.915,
+      "sola": 0.015,
+      "sin_hojita": 0.07
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.67
+    },
+    "negocio_error": {
+     "score": 2.26
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.9299999999999999,
+      "sola": 0.005,
+      "sin_hojita": 0.065
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ],
+      [
+       "sin_hojita",
+       "sola",
+       "sola_corregir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.23
+    },
+    "negocio_error": {
+     "score": 1.85
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.94,
+      "sola": 0.01,
+      "sin_hojita": 0.05
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ],
+      [
+       "sola_corregir",
+       "sin_hojita",
+       "sola"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.58
+    },
+    "negocio_error": {
+     "score": 1.98
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.925,
+      "sola": 0.005,
+      "sin_hojita": 0.07
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola_corregir",
+       "sola",
+       "sin_hojita"
+      ],
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.48
+    },
+    "negocio_error": {
+     "score": 1.88
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.97,
+      "sola": 0.005,
+      "sin_hojita": 0.025
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ],
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.43
+    },
+    "negocio_error": {
+     "score": 2.11
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.9450000000000001,
+      "sola": 0.005,
+      "sin_hojita": 0.05
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.41
+    },
+    "negocio_error": {
+     "score": 1.8
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.965,
+      "sola": 0.0,
+      "sin_hojita": 0.035
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.48
+    },
+    "negocio_error": {
+     "score": 2.08
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.83,
+      "sola": 0.02,
+      "sin_hojita": 0.15
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola_corregir",
+       "sin_hojita",
+       "sola"
+      ],
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.58
+    },
+    "negocio_error": {
+     "score": 2.2
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.875,
+      "sola": 0.02,
+      "sin_hojita": 0.105
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.52
+    },
+    "negocio_error": {
+     "score": 1.95
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.91,
+      "sola": 0.01,
+      "sin_hojita": 0.08
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ],
+      [
+       "sola",
+       "sola_corregir",
+       "sin_hojita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.21
+    },
+    "negocio_error": {
+     "score": 1.88
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.905,
+      "sola": 0.01,
+      "sin_hojita": 0.08499999999999999
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ],
+      [
+       "sin_hojita",
+       "sola",
+       "sola_corregir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.53
+    },
+    "negocio_error": {
+     "score": 2.08
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.9099999999999999,
+      "sola": 0.01,
+      "sin_hojita": 0.08
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sin_hojita",
+       "sola_corregir",
+       "sola"
+      ],
+      [
+       "sola_corregir",
+       "sin_hojita",
+       "sola"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.49
+    },
+    "negocio_error": {
+     "score": 2.17
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "negocio_control": {
+     "probabilidades": {
+      "sola_corregir": 0.955,
+      "sola": 0.005,
+      "sin_hojita": 0.04
+     },
+     "elige": "sola_corregir",
+     "ordenes": [
+      [
+       "sola_corregir",
+       "sola",
+       "sin_hojita"
+      ],
+      [
+       "sola",
+       "sin_hojita",
+       "sola_corregir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_util": {
+     "score": 2.4
+    },
+    "negocio_error": {
+     "score": 2.1
+    }
+   }
+  },
+  "v01": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.99,
+      "despues": 0.01
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.41
+    },
+    "estorba": {
+     "score": 0.38
+    },
+    "confia": {
+     "score": 1.31
+    }
+   }
+  },
+  "v02": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.99,
+      "despues": 0.01
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.44
+    },
+    "estorba": {
+     "score": 0.27
+    },
+    "confia": {
+     "score": 1.3
+    }
+   }
+  },
+  "v03": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.98,
+      "despues": 0.02
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.29
+    },
+    "estorba": {
+     "score": 0.28
+    },
+    "confia": {
+     "score": 1.3
+    }
+   }
+  },
+  "v04": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.975,
+      "despues": 0.025
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "despues",
+       "ahora"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.34
+    },
+    "estorba": {
+     "score": 0.23
+    },
+    "confia": {
+     "score": 1.25
+    }
+   }
+  },
+  "v05": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.99,
+      "despues": 0.01
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "ahora",
+       "despues"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.12
+    },
+    "estorba": {
+     "score": 0.39
+    },
+    "confia": {
+     "score": 1.25
+    }
+   }
+  },
+  "v06": {
+   "elegir": {
+    "lanzar": {
+     "probabilidades": {
+      "ahora": 0.975,
+      "despues": 0.025
+     },
+     "elige": "ahora",
+     "ordenes": [
+      [
+       "despues",
+       "ahora"
+      ],
+      [
+       "ahora",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "util": {
+     "score": 2.45
+    },
+    "estorba": {
+     "score": 0.61
+    },
+    "confia": {
+     "score": 1.29
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 66,
+   "peso": 93,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9180392156862743,
+      0.9197916666666667
+     ],
+     "sola": [
+      0.012450980392156868,
+      0.01104166666666667
+     ],
+     "sin_hojita": [
+      0.06950980392156862,
+      0.06916666666666667
+     ]
+    },
+    "lanzar": {
+     "ahora": [
+      0.872857142857143,
+      0.872857142857143
+     ],
+     "despues": [
+      0.12714285714285717,
+      0.12714285714285717
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.616904761904762,
+     0.616904761904762
+    ],
+    "util": [
+     2.1590476190476187,
+     2.1590476190476187
+    ],
+    "negocio_util": [
+     2.476078431372549,
+     2.4604166666666667
+    ],
+    "negocio_error": [
+     2.0592156862745097,
+     2.0429166666666667
+    ],
+    "confia": [
+     1.3054761904761905,
+     1.3054761904761905
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 42,
+   "peso": 42,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.872857142857143,
+      0.872857142857143
+     ],
+     "despues": [
+      0.12714285714285717,
+      0.12714285714285717
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.616904761904762,
+     0.616904761904762
+    ],
+    "util": [
+     2.1590476190476187,
+     2.1590476190476187
+    ],
+    "confia": [
+     1.3054761904761905,
+     1.3054761904761905
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9180392156862743,
+      0.9197916666666667
+     ],
+     "sola": [
+      0.012450980392156868,
+      0.01104166666666667
+     ],
+     "sin_hojita": [
+      0.06950980392156862,
+      0.06916666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     2.0592156862745097,
+     2.0429166666666667
+    ],
+    "negocio_util": [
+     2.476078431372549,
+     2.4604166666666667
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.885,
+      0.885
+     ],
+     "despues": [
+      0.11499999999999999,
+      0.11499999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     1.55,
+     1.55
+    ],
+    "util": [
+     0.72,
+     0.72
+    ],
+    "confia": [
+     0.89,
+     0.89
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.77,
+      0.77
+     ],
+     "despues": [
+      0.23,
+      0.23
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.6599999999999999,
+     0.6599999999999999
+    ],
+    "util": [
+     1.94,
+     1.94
+    ],
+    "confia": [
+     1.32,
+     1.32
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.8675,
+      0.8675
+     ],
+     "despues": [
+      0.1325,
+      0.1325
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.5900000000000001,
+     0.5900000000000001
+    ],
+    "util": [
+     2.295,
+     2.295
+    ],
+    "confia": [
+     1.45,
+     1.45
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.8825000000000001,
+      0.8825000000000001
+     ],
+     "despues": [
+      0.11750000000000001,
+      0.11750000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.39249999999999996,
+     0.39249999999999996
+    ],
+    "util": [
+     2.32,
+     2.32
+    ],
+    "confia": [
+     1.3775,
+     1.3775
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.8275,
+      0.8275
+     ],
+     "despues": [
+      0.1725,
+      0.1725
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.66,
+     0.66
+    ],
+    "util": [
+     2.315,
+     2.315
+    ],
+    "confia": [
+     1.33,
+     1.33
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.8566666666666668,
+      0.8566666666666668
+     ],
+     "despues": [
+      0.14333333333333334,
+      0.14333333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.4766666666666666,
+     0.4766666666666666
+    ],
+    "util": [
+     2.143333333333333,
+     2.143333333333333
+    ],
+    "confia": [
+     1.3333333333333333,
+     1.3333333333333333
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.8633333333333334,
+      0.8633333333333334
+     ],
+     "despues": [
+      0.13666666666666666,
+      0.13666666666666666
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.71,
+     0.71
+    ],
+    "util": [
+     2.3000000000000003,
+     2.3000000000000003
+    ],
+    "confia": [
+     1.36,
+     1.36
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.9475,
+      0.9475
+     ],
+     "despues": [
+      0.052500000000000005,
+      0.052500000000000005
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     1.05,
+     1.05
+    ],
+    "util": [
+     2.035,
+     2.035
+    ],
+    "confia": [
+     1.28,
+     1.28
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.74,
+      0.74
+     ],
+     "despues": [
+      0.26,
+      0.26
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     1.34,
+     1.34
+    ],
+    "util": [
+     1.86,
+     1.86
+    ],
+    "confia": [
+     1.08,
+     1.08
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.8300000000000001,
+      0.8300000000000001
+     ],
+     "despues": [
+      0.17,
+      0.17
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.46666666666666673,
+     0.46666666666666673
+    ],
+    "util": [
+     2.2399999999999998,
+     2.2399999999999998
+    ],
+    "confia": [
+     1.3033333333333335,
+     1.3033333333333335
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.8625,
+      0.8625
+     ],
+     "despues": [
+      0.1375,
+      0.1375
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.49,
+     0.49
+    ],
+    "util": [
+     1.9849999999999999,
+     1.9849999999999999
+    ],
+    "confia": [
+     1.32,
+     1.32
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.8650000000000001,
+      0.8650000000000001
+     ],
+     "despues": [
+      0.135,
+      0.135
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.555,
+     0.555
+    ],
+    "util": [
+     2.3075,
+     2.3075
+    ],
+    "confia": [
+     1.365,
+     1.365
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.9225,
+      0.9225
+     ],
+     "despues": [
+      0.0775,
+      0.0775
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.5549999999999999,
+     0.5549999999999999
+    ],
+    "util": [
+     2.235,
+     2.235
+    ],
+    "confia": [
+     1.33,
+     1.33
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.7399999999999999,
+      0.7399999999999999
+     ],
+     "despues": [
+      0.26,
+      0.26
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.88,
+     0.88
+    ],
+    "util": [
+     1.8099999999999998,
+     1.8099999999999998
+    ],
+    "confia": [
+     1.2033333333333334,
+     1.2033333333333334
+    ]
+   }
+  },
+  "comensal/sin_carne": {
+   "n": 6,
+   "peso": 6,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.9833333333333333,
+      0.9833333333333333
+     ],
+     "despues": [
+      0.016666666666666666,
+      0.016666666666666666
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.36000000000000004,
+     0.36000000000000004
+    ],
+    "util": [
+     2.341666666666667,
+     2.341666666666667
+    ],
+    "confia": [
+     1.2833333333333334,
+     1.2833333333333334
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lanzar": {
+     "ahora": [
+      0.94,
+      0.94
+     ],
+     "despues": [
+      0.06,
+      0.06
+     ]
+    }
+   },
+   "escalas": {
+    "estorba": [
+     0.73,
+     0.73
+    ],
+    "util": [
+     2.2249999999999996,
+     2.2249999999999996
+    ],
+    "confia": [
+     1.2650000000000001,
+     1.2650000000000001
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.8525,
+      0.8525
+     ],
+     "sola": [
+      0.02,
+      0.02
+     ],
+     "sin_hojita": [
+      0.1275,
+      0.1275
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     2.075,
+     2.075
+    ],
+    "negocio_util": [
+     2.55,
+     2.55
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9475,
+      0.9475
+     ],
+     "sola": [
+      0.005,
+      0.005
+     ],
+     "sin_hojita": [
+      0.0475,
+      0.0475
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     1.9949999999999999,
+     1.9949999999999999
+    ],
+    "negocio_util": [
+     2.455,
+     2.455
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9125,
+      0.9125
+     ],
+     "sola": [
+      0.01,
+      0.01
+     ],
+     "sin_hojita": [
+      0.0775,
+      0.0775
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     2.17,
+     2.17
+    ],
+    "negocio_util": [
+     2.65,
+     2.65
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9316666666666666,
+      0.9316666666666666
+     ],
+     "sola": [
+      0.021666666666666667,
+      0.021666666666666667
+     ],
+     "sin_hojita": [
+      0.04666666666666667,
+      0.04666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     2.1666666666666665,
+     2.1666666666666665
+    ],
+    "negocio_util": [
+     2.4333333333333336,
+     2.433333333333333
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9175000000000001,
+      0.9175
+     ],
+     "sola": [
+      0.01375,
+      0.01375
+     ],
+     "sin_hojita": [
+      0.06875,
+      0.06875
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     1.9875,
+     1.9875000000000003
+    ],
+    "negocio_util": [
+     2.53,
+     2.5300000000000002
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9324999999999999,
+      0.9324999999999999
+     ],
+     "sola": [
+      0.0075,
+      0.0075
+     ],
+     "sin_hojita": [
+      0.06,
+      0.06
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     2.135,
+     2.135
+    ],
+    "negocio_util": [
+     2.4450000000000003,
+     2.4450000000000003
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9075,
+      0.9075
+     ],
+     "sola": [
+      0.01,
+      0.01
+     ],
+     "sin_hojita": [
+      0.08249999999999999,
+      0.08249999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     1.98,
+     1.98
+    ],
+    "negocio_util": [
+     2.37,
+     2.37
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9550000000000001,
+      0.9550000000000001
+     ],
+     "sola": [
+      0.0025,
+      0.0025
+     ],
+     "sin_hojita": [
+      0.0425,
+      0.0425
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     1.94,
+     1.94
+    ],
+    "negocio_util": [
+     2.4450000000000003,
+     2.4450000000000003
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9083333333333332,
+      0.9083333333333332
+     ],
+     "sola": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "sin_hojita": [
+      0.085,
+      0.085
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     2.0533333333333332,
+     2.0533333333333332
+    ],
+    "negocio_util": [
+     2.33,
+     2.33
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_control": {
+     "sola_corregir": [
+      0.9349999999999999,
+      0.9349999999999999
+     ],
+     "sola": [
+      0.0075,
+      0.0075
+     ],
+     "sin_hojita": [
+      0.0575,
+      0.0575
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_error": [
+     1.915,
+     1.915
+    ],
+    "negocio_util": [
+     2.4050000000000002,
+     2.4050000000000002
+    ]
+   }
+  }
+ }
+}

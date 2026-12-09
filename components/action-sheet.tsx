@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Edge } from '@/components/edge';
 import { Lit, usePressed } from '@/components/group';
+import { iconCentering } from '@/lib/icon-optics';
 import { SHEET_SPRING } from '@/lib/sheet-motion';
 import { Radius, Type, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -66,12 +67,12 @@ export function MenuRow({ label, icon, description, destructive = false, mark, s
       accessibilityHint={accessibilityHint}
       accessibilityState={selected === undefined ? undefined : { selected }}>
       <Lit on={pressed || !!selected} style={rowStyles.lit} />
-      {mark && <View style={rowStyles.mark}>{selected && <Ionicons name="checkmark" size={20} color={color} />}</View>}
+      {mark && <View style={rowStyles.mark}>{selected && <Ionicons name="checkmark" size={20} color={color} style={iconCentering('checkmark', 20)} />}</View>}
       <View style={rowStyles.body}>
         <Text style={[rowStyles.text, { color }]}>{noWidow(label)}</Text>
         {!!description && <Text style={[rowStyles.description, { color: theme.textSecondary }]}>{noWidow(description)}</Text>}
       </View>
-      <Ionicons name={icon} size={20} color={color} />
+      <Ionicons name={icon} size={20} color={color} style={iconCentering(icon, 20)} />
     </TouchableOpacity>
   );
 }

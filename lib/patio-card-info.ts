@@ -1,14 +1,18 @@
-import { ahoraCDMX, estaAbiertoAhora, hhmmToMin, minutosAHHMM, minutosParaCerrar, type DiaHorario } from './horario';
+import { ahoraCDMX, atHour, estaAbiertoAhora, hhmmToMin, minutosParaCerrar, type DiaHorario } from './horario';
 import type { Patio } from './patios';
+import { SPEND_MIN_REPORTS, spendLabel, spendShortLabel, spendSpoken, spendValue } from './spend';
 
 export type PatioCardPrice = {
   label: string;
+  /** En la columna angosta de la tarjeta: sin «por persona». */
+  short: string;
   accessibilityLabel: string;
   /**
+   * spend: lo que 5 reseñas o más dicen que gastaron por persona;
    * menu-day: el «Precio del menú» que pone el negocio (comida corrida);
-   * menu: el precio típico de su menú; patio: precio publicado en su perfil.
+   * menu: lo que cuesta su menú, sin bebidas ni extremos; patio: precio publicado en su perfil.
    */
-  source: 'menu-day' | 'menu' | 'patio' | 'missing';
+  source: 'spend' | 'menu-day' | 'menu' | 'patio' | 'missing';
   /** El número que representa al lugar al ordenar y comparar. */
   value: number | null;
 };
@@ -70,6 +74,8 @@ function isSideSection(name: string): boolean {
   return SIDE_SECTION.test(name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase());
 }
 
+const NBSP = '\u00A0';
+
 /** The middle published amount (the upper one on even counts): always a real menu price. */
 function middleAmount(amounts: number[]): number {
   const sorted = [...amounts].sort((a, b) => a - b);
@@ -81,22 +87,35 @@ function amountsOf(price?: string | null): number[] {
   return !range ? [] : range[0] === range[1] ? [range[0]] : range;
 }
 
+/** Los extremos se van: con 5 precios o más, el 10 % de cada lado (al menos uno). */
+function withoutExtremes(sorted: number[]): number[] {
+  const trim = sorted.length >= 5 ? Math.max(1, Math.floor(sorted.length * 0.1)) : 0;
+  return sorted.slice(trim, sorted.length - trim);
+}
+
 /**
- * Un solo precio típico, tomado siempre de lo que el negocio publicó (nunca
- * un estimado de gasto): el «Precio del menú» si lo puso; si no, el precio de
- * en medio de su menú, sin bebidas ni extras. El rango del más barato al más
- * caro lo dicen el menú y la etiqueta de accesibilidad: sus extremos suelen
- * ser un agua y un platillo para compartir (auditoría 2026-11-08).
+ * El precio en dos tiempos (Parco, 5 dic 2026). Desde el primer día, lo que el negocio
+ * publicó: «Menú $85» si puso el precio del menú; si no, el rango de su menú sin bebidas
+ * ni extras y sin los extremos («$24–38»: un agua y una parrillada para cuatro no dicen lo
+ * que cuesta comer ahí; auditoría 2026-11-08). Con 5 reseñas que dicen cuánto gastaron,
+ * «$100–200 por persona» (lib/spend.ts).
  */
-export function patioCardPrice(patio: Pick<Patio, 'price' | 'menu'> & Pick<Partial<Patio>, 'menuPrices'>): PatioCardPrice {
+export function patioCardPrice(patio: Pick<Patio, 'price' | 'menu'> & Pick<Partial<Patio>, 'menuPrices' | 'spend'>): PatioCardPrice {
+  if (patio.spend && patio.spend.reports >= SPEND_MIN_REPORTS) {
+    const { bucket } = patio.spend;
+    return { label: spendLabel(bucket), short: spendShortLabel(bucket), source: 'spend', value: spendValue(bucket), accessibilityLabel: spendSpoken(patio.spend) };
+  }
+
   // Precios del menú (2026-11-14): el primero es la forma principal de
   // cobrarlo («Completo»); los demás los dice la ficha.
   const menuPrices = (patio.menuPrices ?? []).filter((item) => amountsOf(item.price).length);
   if (menuPrices.length) {
     const [low, high = low] = amountsOf(menuPrices[0].price);
     const main = menuPrices[0].label ? `${menuPrices[0].label}, ` : '';
+    const label = `Menú${NBSP}${rangeLabel(low, high)}`;
     return {
-      label: rangeLabel(low, high),
+      label,
+      short: label,
       source: 'menu-day',
       value: (low + high) / 2,
       accessibilityLabel: `Precio del menú, ${main}${amountLabel(low)}${low === high ? '' : ` a ${amountLabel(high)}`} pesos`,
@@ -112,8 +131,10 @@ export function patioCardPrice(patio: Pick<Patio, 'price' | 'menu'> & Pick<Parti
     : pricedSections.find((section) => /^(?:men[uú]\b|comida corrida\b)/i.test(section.section.trim()));
   if (menuHeading) {
     const [low, high = low] = amountsOf(menuHeading.price);
+    const label = `Menú${NBSP}${rangeLabel(low, high)}`;
     return {
-      label: rangeLabel(low, high),
+      label,
+      short: label,
       source: 'menu-day',
       value: (low + high) / 2,
       accessibilityLabel: low === high
@@ -129,17 +150,18 @@ export function patioCardPrice(patio: Pick<Patio, 'price' | 'menu'> & Pick<Parti
   });
   if (entries.length) {
     const main = entries.filter((entry) => !entry.side);
-    const typical = middleAmount((main.length * 2 >= entries.length ? main : entries).map((entry) => entry.amount));
-    const all = entries.map((entry) => entry.amount);
-    const low = Math.min(...all);
-    const high = Math.max(...all);
+    const kept = withoutExtremes((main.length * 2 >= entries.length ? main : entries).map((entry) => entry.amount).sort((a, b) => a - b));
+    const low = kept[0];
+    const high = kept[kept.length - 1];
+    const label = rangeLabel(low, high);
     return {
-      label: `$${amountLabel(typical)}`,
+      label,
+      short: label,
       source: 'menu',
-      value: typical,
+      value: middleAmount(kept),
       accessibilityLabel: low === high
-        ? `Precio típico, ${amountLabel(typical)} pesos`
-        : `Precio típico, ${amountLabel(typical)} pesos. En el menú, de ${amountLabel(low)} a ${amountLabel(high)} pesos`,
+        ? `En el menú, ${amountLabel(low)} pesos`
+        : `En el menú, de ${amountLabel(low)} a ${amountLabel(high)} pesos`,
     };
   }
 
@@ -148,6 +170,7 @@ export function patioCardPrice(patio: Pick<Patio, 'price' | 'menu'> & Pick<Parti
     const [low, high] = published;
     return {
       label: rangeLabel(low, high),
+      short: rangeLabel(low, high),
       source: 'patio',
       value: (low + high) / 2,
       accessibilityLabel: low === high
@@ -155,7 +178,7 @@ export function patioCardPrice(patio: Pick<Patio, 'price' | 'menu'> & Pick<Parti
         : `Precios publicados, de ${amountLabel(low)} a ${amountLabel(high)} pesos`,
     };
   }
-  return { label: 'Sin precio', accessibilityLabel: 'Sin precios publicados', source: 'missing', value: null };
+  return { label: 'Sin precio', short: 'Sin precio', accessibilityLabel: 'Sin precios publicados', source: 'missing', value: null };
 }
 
 function knownHours(day: DiaHorario | undefined): boolean {
@@ -202,8 +225,9 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
       : end <= start && current.minutos < end;
   });
   const allDay = remaining !== null && !!activeDay && hhmmToMin(activeDay.abre) === hhmmToMin(activeDay.cierra);
-  const closingTime = remaining === null ? null : minutosAHHMM((current.minutos + remaining) % 1440);
-  const closingLabel = closingTime === null ? null : allDay ? 'Abierto 24 h' : `Cierra ${closingTime}`;
+  // «Cierra a las 10 pm» · «Cierra a la 1 am»: el reloj de toda la app (5 dic 2026).
+  const closingAt = remaining === null ? null : atHour((current.minutos + remaining) % 1440);
+  const closingLabel = closingAt === null ? null : allDay ? 'Abierto 24 h' : `Cierra ${closingAt}`;
   const rating = validRating(patio.rating);
   const ownRating = validRating(options.personalRating);
   const count = patio.ratingCount != null && Number.isInteger(patio.ratingCount) && patio.ratingCount > 0
@@ -216,7 +240,7 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
     open,
     closingSoon,
     closingLabel,
-    closingAccessibilityLabel: closingTime === null ? null : allDay ? 'Horario publicado, abierto 24 horas' : `Horario publicado, cierra a las ${closingTime}`,
+    closingAccessibilityLabel: closingAt === null ? null : allDay ? 'Horario publicado, abierto 24 horas' : `Horario publicado, cierra ${closingAt}`,
     openLabel: open === true ? (closingSoon ? 'Cierra pronto' : 'Abierto') : open === false ? 'Cerrado' : 'Sin horario',
     menuLabel: patio.hasTodayMenu === true ? 'Menú de hoy' : patio.hasTodayMenu === false ? 'Sin menú hoy' : 'Menú sin datos',
     price: patioCardPrice(patio),

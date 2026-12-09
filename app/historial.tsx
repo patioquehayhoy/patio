@@ -29,6 +29,7 @@ import { useNow } from '@/lib/use-now';
 import { Layout, Radius, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { syncPublishReminder } from '@/lib/local-reminders';
+import { offerPublishReminderOnce } from '@/lib/first-save-offer';
 import { localMenuDate } from '@/lib/menu-date';
 import { scheduledLabel } from '@/lib/publish-timing';
 
@@ -82,12 +83,17 @@ export default function HistorialScreen() {
   }, [params.publicado, params.at]);
   // Al salir de Menús, el aviso ya se vio.
   useFocusEffect(useCallback(() => () => setNotice(null), []));
+  // La primera vez que publica, se le ofrece el recordatorio (lib/first-save-offer).
+  useEffect(() => {
+    if (notice?.kind === 'hoy' || notice?.kind === 'programado') void offerPublishReminderOnce();
+  }, [notice?.kind]);
   useEffect(() => {
     if (!loading) syncPublishReminder(publishedToday).catch(() => {});
   }, [loading, publishedToday]);
 
-  // «Lo que ven hoy» vive en Hoy (1 dic 2026): aquí el de hoy va en su grupo, como los demás,
-  // con su cuadrito en acento y sus acciones (Ficha, Imagen, Eliminar).
+  // El que ven hoy va solo, en su grupo arriba de todos (Parco, 6 dic 2026; antes iba
+  // mezclado en «Esta semana»), como en Hoy: con su cuadrito en acento y sus acciones
+  // (Ficha, Imagen, Eliminar). Los demás, por periodo.
   const visibleMenus = menus;
 
   const exitSelecting = () => {
@@ -132,9 +138,11 @@ export default function HistorialScreen() {
   };
 
   // Por periodo, con la misma regla que el cuadrito de fecha (lib/menu-tile.ts).
-  const groups = (['week', 'month', 'older'] as const)
-    .map((key) => ({ key, label: PERIOD_LABELS[key], menus: visibleMenus.filter((menu) => menuPeriod(menu.fecha, now) === key) }))
-    .filter((group) => group.menus.length > 0);
+  const groups = [
+    ...(liveMenu ? [{ key: 'live', label: 'Lo que ven hoy', menus: [liveMenu] }] : []),
+    ...(['week', 'month', 'older'] as const)
+      .map((key) => ({ key, label: PERIOD_LABELS[key], menus: visibleMenus.filter((menu) => menu.id !== liveMenu?.id && menuPeriod(menu.fecha, now) === key) })),
+  ].filter((group) => group.menus.length > 0);
 
   // Grupos en cajas, con su etiqueta chica y el cuadrito de fecha (28 nov,
   // Parco: «me gusta la agrupación y el día del mes como ícono»; Jev 78 % las
@@ -151,7 +159,8 @@ export default function HistorialScreen() {
     const isSelected = selectedFechas.has(key);
     const state = menuPublicationState(menu);
     const tile = menuTile(menu.fecha, now);
-    const meta = menuMeta({ state, dishes: dishCount(menu), publishAt: menu.publishAt, year: tile.year, showLive: true });
+    // En su grupo, la etiqueta ya dice «Lo que ven hoy».
+    const meta = menuMeta({ state, dishes: dishCount(menu), publishAt: menu.publishAt, year: tile.year, showLive: !live });
     const name = menuName(menu);
     const openActions = () => openRowMenu(menu);
     return (
@@ -263,7 +272,7 @@ export default function HistorialScreen() {
           </Group>
         )}
         {loading ? <View style={{ minHeight: 240 }}><FoodieLoading label="Cargando menús" /></View> : menus.length === 0 ? (
-          <EmptyState icon="book-outline" title="Publica tu primer menú" body="Toma una foto o escríbelo a mano. Tus menús quedarán aquí para volver a usarlos." action="Nuevo menú" onAction={() => router.push('/crear')} />
+          <EmptyState icon="book-outline" title="Publica tu primer menú" body="Tómale foto al pizarrón o escríbelo a mano. Aquí se quedan tus menús para usarlos otra vez." action="Nuevo menú" onAction={() => router.push('/crear')} />
         ) : (
           <>
             {groups.map((group, groupIndex) => (

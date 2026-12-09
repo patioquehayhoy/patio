@@ -3,7 +3,8 @@ import { router } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 
-import { getDishPhotoCounts, loadCarta, loadMenuHoy, loadRecentMenus, saveCarta, saveMenuHoy } from '@/lib/db';
+import { getDishPhotoCounts, loadCarta, loadMenuHoy, loadRecentMenus, loadVegetarianPairs, saveCarta, saveMenuHoy } from '@/lib/db';
+import { isVegetarian } from '@/lib/dish-diet';
 import { localMenuDate } from '@/lib/menu-date';
 import { menuNameForDate } from '@/lib/menu-title';
 import { announceMenuPublication } from '@/lib/community-notifications';
@@ -15,10 +16,13 @@ import {
   cleanAntes,
   clearMenuExtractionSnapshot,
   getMenuExtractionSnapshot,
+  hasPublishStart,
   makePlatilloId,
   makeSectionId,
+  markPublishStart,
   normalizeMenuData,
   setMenuData,
+  takePublishSeconds,
   type MenuData,
   type Platillo,
   type Seccion,
@@ -314,6 +318,8 @@ export function cleanMenu(data: MenuData): MenuData {
 }
 
 export function useFonderoMenuDraftController(initialData: MenuData, source: 'foto' | 'manual' = 'manual') {
+  // El reloj de publicar: con foto ya corre desde la foto; a mano, desde que se abre el editor.
+  useEffect(() => { if (source === 'manual' || !hasPublishStart()) markPublishStart(); }, [source]);
   const [data, setRawData] = useState<MenuData>(() =>
     normalizeDraftPresentation(boardFromMenu(initialData.secciones.length ? initialData : emptyMenu()))
   );
@@ -556,6 +562,19 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
       .catch(() => {});
     return () => { active = false; };
   }, [initialData, learnPhotos, fillKnownPhotos, setDataQuietly]);
+  // La hojita que puso Patio (supabase/functions/dish-diet): el editor la dibuja igual que la
+  // ficha y el negocio la quita o la pone con un toque; lo puesto a mano manda (6 dic 2026).
+  const [autoVeggie, setAutoVeggie] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    const fonditaId = getFonditaId();
+    if (!fonditaId) return;
+    let active = true;
+    loadVegetarianPairs(fonditaId)
+      .then((pairs) => { if (active) setAutoVeggie(pairs); })
+      .catch(() => {});
+    return () => { active = false; };
+  }, [initialData]);
+  const isVeggie = useCallback((dish: Platillo) => isVegetarian(dish, autoVeggie), [autoVeggie]);
   const draftId = useRef(initialData.localDraftId ?? newMenuDraftId()).current;
   const [publishing, setPublishing] = useState(false);
   const [draftSaveState, setDraftSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
@@ -940,6 +959,8 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
         dishes: clean.secciones.reduce((sum, section) => sum + section.platillos.length, 0),
         source,
         scheduled: !!schedule,
+        // Segundos de la foto (o de abrir el editor) a publicado.
+        seconds: takePublishSeconds(),
       });
       const cartaSaved = await saveCartaIfChanged(clean);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -1037,6 +1058,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     flushDraft,
     hasUnsavedChanges,
     insertDishAfter,
+    isVeggie,
     lastRemoved,
     linkDish,
     linkSuggestion,

@@ -1,6 +1,13 @@
+import { createClient } from 'npm:@supabase/supabase-js@2';
 import { consumeAIRequest, returnAIRequest } from '../_shared/ai-quota.ts';
 import { requireUser } from '../_shared/auth.ts';
 import { corsHeaders, errorResponse, readJson } from '../_shared/http.ts';
+
+const MODEL = 'claude-sonnet-4-6';
+// Para comparar (6 dic 2026), como dish-diet: con el secreto de Vault en `x-patio-secret`
+// (la puerta de la función pide un JWT en Authorization) y «modelo», lee sin cuenta ni cupo,
+// no guarda nada y contesta también los tokens.
+const TRIAL_MODELS = ['claude-sonnet-4-6', 'claude-sonnet-5-5', 'claude-haiku-5-5', 'claude-opus-5-5'] as const;
 
 // El teléfono espera 120 s (READ_DEADLINE_MS en lib/vision.ts). El servidor
 // termina antes, aun con reintentos o una subida lenta, para contestar
@@ -266,7 +273,7 @@ function pagesFrom(body: Record<string, unknown>): Page[] | null {
   return pages.length ? pages : null;
 }
 
-async function readPage(apiKey: string, page: Page, tipo: string | null, deadline: number, progress: Progress, started: number) {
+async function readPage(apiKey: string, page: Page, tipo: string | null, deadline: number, progress: Progress, started: number, model: string) {
   for (let attempt = 1; ; attempt++) {
     progress.intentos = attempt;
     const left = deadline - Date.now();
@@ -277,7 +284,7 @@ async function readPage(apiKey: string, page: Page, tipo: string | null, deadlin
     try {
       let response: Response;
       try {
-        response = await Promise.race([callModel(apiKey, page, tipo, controller.signal), aborted]);
+        response = await Promise.race([callModel(apiKey, page, tipo, controller.signal, model), aborted]);
       } catch {
         throw unavailable(progress, controller.signal.aborted ? 'no empezó a tiempo' : 'sin conexión con el servicio');
       }
@@ -307,7 +314,7 @@ async function readPage(apiKey: string, page: Page, tipo: string | null, deadlin
   }
 }
 
-function callModel(apiKey: string, page: Page, tipo: string | null, signal: AbortSignal) {
+function callModel(apiKey: string, page: Page, tipo: string | null, signal: AbortSignal, model: string) {
   return fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     signal,
@@ -317,7 +324,7 @@ function callModel(apiKey: string, page: Page, tipo: string | null, signal: Abor
       'anthropic-version': '2023-06-01',
     },
     body: JSON.stringify({
-      model: 'claude-sonnet-4-6',
+      model,
       max_tokens: 12000,
       // Conforme escribe (27 nov): se mide cuándo empieza y cuánto lleva, y
       // una lectura trabada se corta sin esperar al tope.
@@ -378,6 +385,30 @@ async function readStream(response: Response, progress: Progress, started: numbe
   return { text, usage, stop };
 }
 
+/** Comparación en tiempo constante para el secreto de Vault. */
+function sameSecret(a: string, b: string): boolean {
+  const left = new TextEncoder().encode(a);
+  const right = new TextEncoder().encode(b);
+  if (left.length !== right.length) return false;
+  let diff = 0;
+  for (let index = 0; index < left.length; index++) diff |= left[index] ^ right[index];
+  return diff === 0;
+}
+
+/** El modelo de una prueba, si trae «modelo» y el secreto de Vault; si no, null (lectura normal). */
+async function trialModel(request: Request, body: Record<string, unknown>): Promise<string | null> {
+  if (typeof body.modelo !== 'string') return null;
+  const model = TRIAL_MODELS.find((item) => item === body.modelo);
+  const url = Deno.env.get('SUPABASE_URL');
+  const key = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY');
+  const token = request.headers.get('x-patio-secret') ?? '';
+  if (!model || !url || !key || !token) return null;
+  const admin = createClient(url, key, { auth: { autoRefreshToken: false, persistSession: false } });
+  const { data: expected, error } = await admin.rpc('cron_secret');
+  if (error || typeof expected !== 'string' || expected.length < 32 || !sameSecret(token, expected)) return null;
+  return model;
+}
+
 /** Las hojas se juntan en orden; una sección que sigue en la hoja siguiente se une. */
 function mergePages(results: ReturnType<typeof normalizeResult>[]) {
   const merged = results[0];
@@ -407,7 +438,8 @@ Deno.serve(async (request) => {
   try {
     // Primero lo que subió el teléfono, luego la sesión (ver readJson).
     const body = await readJson(request, 7_000_000);
-    const auth = await requireUser(request);
+    const trial = await trialModel(request, body);
+    const auth = trial ? null : await requireUser(request);
     const pages = pagesFrom(body);
     if (!pages) return Response.json({ error: 'Imagen inválida' }, { status: 400, headers: corsHeaders });
     if (pages.length > MAX_PAGES) {
@@ -416,33 +448,40 @@ Deno.serve(async (request) => {
     const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
     if (!apiKey) throw new Error('ANTHROPIC_API_KEY no está configurada');
 
-    await consumeAIRequest(auth, 'read-menu', pages.length);
-    charged = { auth, count: pages.length };
+    if (auth) {
+      await consumeAIRequest(auth, 'read-menu', pages.length);
+      charged = { auth, count: pages.length };
+    }
+    const model = trial ?? MODEL;
     // Medición de la lectura lenta (2026-11-23): cuánto tarda cada parte y
     // cuántos tokens escribe el modelo. Sin datos de la persona ni del menú.
     modelStarted = Date.now();
     const tipo = typeof body.tipo === 'string' ? body.tipo : null;
     const deadline = started + SERVER_BUDGET_MS;
     progress = pages.map(() => ({ intentos: 0, ms_primer_texto: 0, caracteres: 0, tokens_salida: 0 }));
-    const read = await Promise.all(pages.map((page, index) => readPage(apiKey, page, tipo, deadline, progress[index], modelStarted)));
+    const read = await Promise.all(pages.map((page, index) => readPage(apiKey, page, tipo, deadline, progress[index], modelStarted, model)));
     const modelMs = Date.now() - modelStarted;
     const result = mergePages(read.map((page) => page.result));
+    const tokens = {
+      tokens_entrada: read.reduce((total, page) => total + (page.usage?.input_tokens ?? 0), 0),
+      tokens_salida: read.reduce((total, page) => total + (page.usage?.output_tokens ?? 0), 0),
+    };
     console.info(JSON.stringify({
       lectura: 'read-menu',
+      ...(trial ? { prueba: true, modelo: model } : {}),
       hojas: pages.length,
       ms_total: Date.now() - started,
       ms_antes_del_modelo: modelStarted - started,
       ms_modelo: modelMs,
       kb_imagen: Math.round(pages.reduce((total, page) => total + page.imageBase64.length, 0) * 0.75 / 1024),
-      tokens_entrada: read.reduce((total, page) => total + (page.usage?.input_tokens ?? 0), 0),
-      tokens_salida: read.reduce((total, page) => total + (page.usage?.output_tokens ?? 0), 0),
+      ...tokens,
       secciones: result.secciones.length,
       platillos: result.secciones.reduce((total, section) => total + section.platillos.length, 0),
       hojas_detalle: progress,
     }));
     // Sin datos de la persona ni del menú: la app de desarrollo lo muestra para medir.
     const tiempos = { ms_total: Date.now() - started, ms_antes_del_modelo: modelStarted - started, ms_modelo: modelMs, hojas: progress };
-    return Response.json({ ...result, tiempos }, { headers: { ...corsHeaders, 'content-type': 'application/json' } });
+    return Response.json({ ...result, tiempos, ...(trial ? { uso: { modelo: model, ...tokens } } : {}) }, { headers: { ...corsHeaders, 'content-type': 'application/json' } });
   } catch (error) {
     const tiempos = { ms_total: Date.now() - started, ms_antes_del_modelo: modelStarted ? modelStarted - started : 0, hojas: progress };
     console.error(JSON.stringify({

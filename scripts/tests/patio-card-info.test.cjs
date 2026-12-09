@@ -46,19 +46,24 @@ test('every card has a price slot; incomplete and textual amounts do not invent 
   }
 });
 
-// Auditoría 2026-11-08: el rango del más barato al más caro suele ir de un
-// agua a un platillo para compartir; la tarjeta muestra un precio típico.
-test('the menu price (comida corrida) is the place price', () => {
+// El precio en dos tiempos (Parco, 5 dic 2026): desde el primer día lo que el negocio
+// publicó («Menú $85» o el rango de su menú sin bebidas ni extremos: un agua y una
+// parrillada para cuatro no dicen lo que cuesta comer ahí, auditoría 2026-11-08); con 5
+// reseñas que dicen cuánto gastaron, «$100–200 por persona».
+const N = ' ';
+test('the menu price (comida corrida) is the place price, said as the menu', () => {
   const menu = [
     { section: 'Comida corrida', price: '$95', items: [{ name: 'Sopa' }, { name: 'Guisado' }] },
     { section: 'Bebidas', items: [{ name: 'Agua', price: '$20' }] },
   ];
   assert.deepEqual(patioCardPrice(patio({ price: '$150–$1,250', menu })), {
-    label: '$95', source: 'menu-day', value: 95, accessibilityLabel: 'Precio del menú, 95 pesos',
+    label: `Menú${N}$95`, short: `Menú${N}$95`, source: 'menu-day', value: 95, accessibilityLabel: 'Precio del menú, 95 pesos',
   });
+  const forms = patioCardPrice(patio({ menuPrices: [{ label: 'Completo', price: '$95' }, { label: 'Solo guisado', price: '$70' }] }));
+  assert.equal(forms.label, `Menú${N}$95`, 'the main way to pay it');
 });
 
-test('without a menu price the card shows the middle dish price, never a menu extreme', () => {
+test('without a menu price the card shows the menu range, without drinks nor extremes', () => {
   const menu = [
     { section: 'Tacos', items: [{ name: 'Frijol', price: '$12' }, { name: 'Pastor', price: '$24' }, { name: 'Suadero', price: '$26' }, { name: 'Bistec', price: '$38' }] },
     { section: 'Para compartir', items: [{ name: 'Parrillada para cuatro', price: '$420' }] },
@@ -66,12 +71,16 @@ test('without a menu price the card shows the middle dish price, never a menu ex
     { section: 'Especiales', items: [{ name: 'Especial', price: 'Desde $10' }, { name: 'Sabores', price: '$20 / $30' }] },
   ];
   assert.deepEqual(patioCardPrice(patio({ menu })), {
-    label: '$26', source: 'menu', value: 26,
-    accessibilityLabel: 'Precio típico, 26 pesos. En el menú, de 12 a 420 pesos',
+    label: '$24–38', short: '$24–38', source: 'menu', value: 26,
+    accessibilityLabel: 'En el menú, de 24 a 38 pesos',
   });
-  // Even counts take the upper middle price: always a real price from the menu.
-  const even = [{ section: 'Comida', items: [{ name: 'Mole', price: '$90' }, { name: 'Agua', price: '$25.50' }] }];
-  assert.equal(patioCardPrice(patio({ menu: even })).label, '$90');
+  // Con menos de 5 precios no se quita nada: todos son del menú.
+  const two = [{ section: 'Comida', items: [{ name: 'Mole', price: '$90' }, { name: 'Agua', price: '$25.50' }] }];
+  assert.equal(patioCardPrice(patio({ menu: two })).label, '$25.5–90');
+  assert.equal(patioCardPrice(patio({ menu: [{ section: 'Comida', items: [{ name: 'Mole', price: '$90' }] }] })).accessibilityLabel, 'En el menú, 90 pesos');
+  // Veinte precios: se van dos de cada lado.
+  const many = [{ section: 'Carta', items: Array.from({ length: 20 }, (_, index) => ({ name: 'Platillo ' + index, price: '$' + (index + 1) * 10 })) }];
+  assert.equal(patioCardPrice(patio({ menu: many })).label, '$30–180');
 });
 
 test('drinks count when they are most of the menu, as in a café', () => {
@@ -79,7 +88,7 @@ test('drinks count when they are most of the menu, as in a café', () => {
     { section: 'Bebidas calientes', items: [{ name: 'Americano', price: '$45' }, { name: 'Latte', price: '$55' }, { name: 'Moka', price: '$60' }] },
     { section: 'Pan', items: [{ name: 'Concha', price: '$25' }] },
   ];
-  assert.equal(patioCardPrice(patio({ menu })).label, '$55');
+  assert.equal(patioCardPrice(patio({ menu })).label, '$25–60');
 });
 
 test('several section prices are per-section prices, not a menu price', () => {
@@ -89,7 +98,8 @@ test('several section prices are per-section prices, not a menu price', () => {
     { section: 'Cena', price: '$120', items: [{ name: 'Tacos' }] },
   ];
   assert.equal(patioCardPrice(patio({ menu })).source, 'menu');
-  assert.equal(patioCardPrice(patio({ menu })).label, '$95');
+  assert.equal(patioCardPrice(patio({ menu })).label, '$75–120');
+  assert.equal(patioCardPrice(patio({ menu })).value, 95);
 });
 
 test('a published price is the fallback when the menu has no amounts', () => {
@@ -97,6 +107,22 @@ test('a published price is the fallback when the menu has no amounts', () => {
   assert.equal(patioCardPrice(patio({ price: '$100–$120' })).value, 110);
   assert.equal(patioCardPrice(patio({ price: '$1,250.50 MXN' })).label, '$1,250.5');
   assert.equal(patioCardPrice(patio({ price: '$95', menu: [{ section: 'Carta', items: [{ name: 'Mole' }] }] })).label, '$95');
+});
+
+test('with 5 reviews that say what they spent, the place says it per person', () => {
+  const { placeSpend, spendLabel } = load('lib/spend.ts');
+  const menu = [{ section: 'Comida corrida', price: '$95', items: [{ name: 'Sopa' }] }];
+  assert.equal(placeSpend([1, 2, 1, 0]), null, 'four reports say nothing');
+  assert.deepEqual(placeSpend([1, 3, 1, 0]), { bucket: 2, reports: 5 });
+  assert.deepEqual(placeSpend([0, 3, 3, 1]), { bucket: 2, reports: 7 }, 'a tie takes the cheaper one');
+  const price = patioCardPrice(patio({ menu, spend: { bucket: 2, reports: 12 } }));
+  assert.equal(price.source, 'spend');
+  assert.equal(price.label, '$100–200 por' + N + 'persona');
+  assert.equal(price.short, '$100–200');
+  assert.equal(price.accessibilityLabel, 'De 100 a 200 pesos por persona, según 12 reseñas');
+  assert.equal(spendLabel(1), 'Hasta' + N + '$100 por' + N + 'persona');
+  assert.equal(spendLabel(4), 'Más' + N + 'de' + N + '$400 por' + N + 'persona');
+  assert.equal(patioCardPrice(patio({ menu, spend: { bucket: 3, reports: 4 } })).source, 'menu-day', 'under five, the menu still speaks');
 });
 
 test('a permanent menu and unknown publication state never become a claim of a menu today', () => {
@@ -155,17 +181,17 @@ test('closing-soon status follows the actual closing time, including overnight h
 test('closing labels use published hours, including midnight, and omit unknown or closed places', () => {
   const day = patio({ weeklyHours: crearHorarioBase('08:00', '18:00') });
   const afternoon = new Date('2026-10-10T21:00:00Z'); // 15:00 CDMX.
-  assert.equal(getPatioCardInfo(day, { now: afternoon }).closingLabel, 'Cierra 18:00');
-  assert.match(patioCardAccessibilityLabel(day, { now: afternoon }), /Horario publicado, cierra a las 18:00/);
+  assert.equal(getPatioCardInfo(day, { now: afternoon }).closingLabel, 'Cierra a las 6\u00A0pm');
+  assert.match(patioCardAccessibilityLabel(day, { now: afternoon }), /Horario publicado, cierra a las 6\u00A0pm/);
   assert.equal(getPatioCardInfo(day, { now: new Date('2026-10-11T01:00:00Z') }).closingLabel, null);
   assert.equal(getPatioCardInfo(patio(), { now: afternoon }).closingLabel, null);
   const overnight = patio({ weeklyHours: crearHorarioBase('20:00', '03:00') });
-  assert.equal(getPatioCardInfo(overnight, { now: new Date('2026-10-11T08:00:00Z') }).closingLabel, 'Cierra 03:00');
+  assert.equal(getPatioCardInfo(overnight, { now: new Date('2026-10-11T08:00:00Z') }).closingLabel, 'Cierra a las 3\u00A0am');
   const allDay = patio({ weeklyHours: crearHorarioBase('00:00', '00:00') });
   assert.equal(getPatioCardInfo(allDay, { now: afternoon }).closingLabel, 'Abierto 24 h');
   const overlapping = crearHorarioBase('08:00', '18:00');
   overlapping[5] = { dia: 5, cerrado: false, abre: '12:00', cierra: '12:00' };
-  assert.equal(getPatioCardInfo(patio({ weeklyHours: overlapping }), { now: new Date('2026-10-10T16:00:00Z') }).closingLabel, 'Cierra 18:00');
+  assert.equal(getPatioCardInfo(patio({ weeklyHours: overlapping }), { now: new Date('2026-10-10T16:00:00Z') }).closingLabel, 'Cierra a las 6\u00A0pm');
 });
 
 

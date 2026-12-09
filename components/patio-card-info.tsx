@@ -2,11 +2,15 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
+import { VerifiedMark } from '@/components/verified-mark';
 import { getPatioCardInfo, patioCardPrice } from '@/lib/patio-card-info';
 import { publicCurrency } from '@/lib/prices';
 import type { Patio } from '@/lib/patios';
 import { IconSize, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+
+/** El nombre del lugar, 16/21; el sello mide con él. */
+const NAME_SIZE = 16;
 
 /** Columna del precio: 84, para que el nombre quepa junto al recuadro de 44 (28 nov; antes 112). */
 export const PRICE_COLUMN = 84;
@@ -66,10 +70,10 @@ export function PatioCardInfo({
     <View style={[s.content, style]}>
       <View style={[s.heading, stackPrice && s.stackedHeading]}>
         <View style={[s.identity, stackPrice && s.stackedIdentity, { minHeight: 21 * fontScale }]}>
-          <Text style={s.name} accessibilityLabel={info.name} allowFontScaling>{noWidow(info.name)}</Text>
-          <View style={[s.verification, { height: 21 * fontScale }]} accessible={false}>
-            {info.verified && <Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" />}
-          </View>
+          <Text style={s.name} accessibilityLabel={info.verified ? `${info.name}, negocio verificado` : info.name} allowFontScaling>
+            {noWidow(info.name)}
+            {info.verified && <VerifiedMark fontSize={NAME_SIZE} />}
+          </Text>
         </View>
         {showPrice && <PatioCardPrice patio={patio} style={stackPrice ? s.stackedPrice : [s.trailingPrice, { width: PRICE_COLUMN * fontScale }]} />}
       </View>
@@ -157,7 +161,8 @@ export function PatioCardPrice({ patio, style }: { patio: Patio; style?: StylePr
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const price = patioCardPrice(patio);
-  const label = price.source === 'missing' ? noWidow(price.label) : price.label.replace('–', '–\u200B');
+  // En la columna, sin «por persona»; un rango solo puede bajar de renglón después del guion.
+  const label = price.source === 'missing' ? noWidow(price.short) : /\s/.test(price.short) ? price.short : price.short.replace('–', '–\u200B');
   return <View style={[s.priceSlot, style]}>
     <Text style={[s.price, price.source === 'missing' && s.missingPrice]} allowFontScaling accessibilityLabel={price.accessibilityLabel}>
       {label}
@@ -173,11 +178,10 @@ function makeStyles(t: Theme) {
     stackedIdentity: { flex: 0, width: '100%' },
     identity: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
     // Como Instagram/X: el sello va pegado al nombre; un nombre largo baja de renglón (nunca «…») y el sello conserva su columna.
-    name: { flexShrink: 1, minWidth: 0, fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
+    name: { flexShrink: 1, minWidth: 0, fontSize: NAME_SIZE, lineHeight: 21, fontWeight: '700', color: t.text },
     dishName: { flex: 1 },
     // El lugar del platillo: 13/18 en negritas, el nombre de algo.
     dishPlace: { flex: 1, fontWeight: '700', color: t.text },
-    verification: { width: 16, height: 21, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
     area: { flexShrink: 1, minWidth: 0, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     location: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2, minWidth: 0 },
     locationSeparator: { flexShrink: 0 },

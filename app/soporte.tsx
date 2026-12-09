@@ -23,7 +23,7 @@ const ACCOUNT: Topic = { id: 'cuenta', icon: 'key-outline', title: 'Mi cuenta', 
   { title: 'No me llega el código', answer: 'Revisa las carpetas de spam y promociones; el correo puede tardar un par de minutos. Si pasó más tiempo, pide otro código desde la misma pantalla.' },
   { title: 'El código no funciona', answer: 'Usa siempre el código más reciente: cuando pides otro, el anterior deja de servir. Escribe los 8 dígitos sin espacios.' },
   { title: 'Quiero cambiar mi correo', answer: 'El cambio de correo lo hacemos nosotros. Escríbenos desde tu correo actual y dinos cuál quieres usar.' },
-  { title: 'Quiero eliminar mi cuenta', answer: 'Si usas Patio para comer, abre Perfil, toca el engrane de Ajustes y elige Eliminar cuenta. Si tienes un negocio, entra en Ajustes y elige Eliminar cuenta. Se borran tu cuenta, tus fotos y lo que guardaste en ella.' },
+  { title: 'Quiero eliminar mi cuenta', answer: 'Toca el engrane de Ajustes (en Perfil o, si tienes un negocio, en Mi Patio), entra a Tu cuenta y elige Eliminar cuenta. Se borran tu cuenta, tus fotos y lo que guardaste en ella. Si pagas Pro, cancélalo antes en tus suscripciones de Apple o Google Play: la tienda te sigue cobrando aunque borres tu cuenta.' },
 ] };
 const NOTICES: Topic = { id: 'avisos', icon: 'notifications-outline', title: 'Avisos', hint: 'No llegan o llegan de más', askFrequency: true, reasons: [
   { title: 'No me llegan avisos', answer: 'Revisa en Perfil → Ajustes → Notificaciones que estén activas y que tu teléfono las permita para Patio.' },
@@ -36,18 +36,28 @@ const SAFETY: Topic = { id: 'seguridad', icon: 'shield-checkmark-outline', title
   { title: 'Alguien me molesta', answer: 'Desde el menú de su perfil, su reseña o su comentario puedes reportarlo; desde su perfil o su reseña, bloquear su cuenta. También puedes hacer tu perfil privado en Perfil.' },
   HANDLE_CLAIM,
 ] };
+// «Tus visitas» usa la ubicación «Siempre»: quien lo note debe saber por qué y cómo
+// apagarlo sin escribirnos (4 dic 2026).
+const LOCATION: Topic = { id: 'ubicacion', icon: 'location-outline', title: 'Ubicación', hint: 'Tus visitas y el permiso de ubicación', reasons: [
+  { title: '¿Por qué Patio usa mi ubicación siempre?', answer: 'Solo si activaste «Tus visitas»: al salir de un lugar del mapa te preguntamos qué te pareció y tu visita cuenta, sin tu nombre, en «Qué tan lleno». Se apaga en Perfil → Ajustes → Notificaciones → Tus visitas.' },
+] };
 const FOODIE_TOPICS: Topic[] = [
   { id: 'mapa', icon: 'map-outline', title: 'Mapa y búsqueda', hint: 'Encontrar lugares y lo de hoy', askFrequency: true, reasons: [
     { title: 'El mapa no muestra dónde estoy', answer: 'Permite la ubicación en Ajustes → Patio → Ubicación y vuelve a abrir el mapa.' },
     { title: 'No encuentro un lugar', answer: 'Busca por su nombre o por un platillo. Un lugar aparece en el mapa cuando tiene lo de hoy publicado y está abierto.' },
-    { title: 'Un lugar tiene datos incorrectos', answer: 'En la ficha del lugar toca ••• → Reportar contenido → Información incorrecta. Lo revisamos con el negocio.' },
+    { title: 'Un lugar tiene datos incorrectos', answer: 'En la ficha del lugar toca ••• → Reportar → Información incorrecta. Lo revisamos con el negocio.' },
   ] },
   { id: 'listas', icon: 'bookmark-outline', title: 'Lugares y listas', hint: 'Seguir, organizar y compartir', askFrequency: true, reasons: [
     { title: 'No veo los lugares que sigo', answer: 'Entra con el mismo correo que usaste antes: los lugares que sigues viven en tu cuenta. Las listas privadas que nunca compartiste se guardan en el teléfono donde las creaste.' },
     { title: 'No puedo compartir una lista', answer: 'Abre la lista y toca compartir. Necesitas haber iniciado sesión para generar el enlace.' },
   ] },
-  SAFETY, NOTICES, ACCOUNT,
+  SAFETY, NOTICES, LOCATION, ACCOUNT,
 ];
+// Pro se paga en la tienda (Apple o Google): ahí se cancela y desde Plan se restaura.
+const PLAN: Topic = { id: 'plan', icon: 'rocket-outline', title: 'Mi plan', hint: 'Pro, pagos y cancelar', reasons: [
+  { title: 'Pagué y no veo Pro', answer: 'En Mi Patio, toca el engrane, entra a Plan y toca «Restaurar compras». Usa la misma cuenta de Apple o de Google con la que pagaste.' },
+  { title: 'Quiero cancelar Pro', answer: 'Pro se cancela en la tienda donde lo pagaste: en iPhone, en Ajustes → tu nombre → Suscripciones; en Android, en Google Play → Pagos y suscripciones. Sigue activo hasta que termina el periodo que pagaste.' },
+] };
 const FONDERO_TOPICS: Topic[] = [
   { id: 'menu', icon: 'document-text-outline', title: 'Mi menú', hint: 'Foto, lectura y publicación', askFrequency: true, reasons: [
     { title: 'La foto no se leyó bien', answer: 'Toma la foto de frente, con buena luz y sin reflejos, que se vea el menú completo. Antes de publicar puedes corregir cualquier platillo a mano.' },
@@ -57,9 +67,9 @@ const FONDERO_TOPICS: Topic[] = [
   { id: 'negocio', icon: 'storefront-outline', title: 'Mi negocio', hint: 'Nombre, horario y ubicación', askFrequency: true, reasons: [
     { title: 'Cambiar nombre, horario o ubicación', answer: 'Todo se edita en Perfil → Editar mi negocio. Puedes cambiar el nombre dos veces cada 14 días; para la ubicación puedes usar dónde estás o escribir la dirección.' },
     { title: 'Cambiar mi tipo de lugar', answer: 'Cuéntanos a qué tipo cambias y por qué. Lo revisamos para que tu lugar aparezca donde la gente lo busca.' },
-    { title: 'No aparezco en el mapa', answer: 'Apareces cuando tienes lo de hoy publicado y estás abierto. Revisa tu horario y tu ubicación en Editar mi negocio.' },
+    { title: 'No aparezco en el mapa', answer: 'Apareces cuando tienes lo de hoy publicado y estás abierto. Revisa tu horario y tu ubicación en Editar mi negocio. Si vendes solo a domicilio, no sales en el mapa: la gente te encuentra al buscarte.' },
   ] },
-  SAFETY, NOTICES, ACCOUNT,
+  PLAN, SAFETY, NOTICES, ACCOUNT,
 ];
 const IDEAS: Topic = { id: 'idea', icon: 'bulb-outline', title: 'Sugerencias', hint: 'Ideas para mejorar Patio', reasons: [
   { title: 'Una función nueva' }, { title: 'Algo es confuso' }, { title: 'Un lugar que debería estar' },

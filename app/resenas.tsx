@@ -271,7 +271,7 @@ export default function ResenasScreen() {
             </View>
           ))
         ) : (
-          <EmptyState icon="heart-outline" title="Aún no hay nada que mostrar" body="Cuando alguien deje una reseña en tu perfil, aparecerá aquí." minHeight={280} />
+          <EmptyState icon="heart-outline" title="Todavía nada por aquí" body="Cuando alguien te deje una reseña, aquí la ves." minHeight={280} />
         )}
       </ScrollView>
       <DishLikeDetailSheet

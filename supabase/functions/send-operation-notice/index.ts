@@ -2,12 +2,14 @@ import { requireUser } from '../_shared/auth.ts';
 import { canAct } from '../_shared/team.ts';
 import { pushTargets, sendExpoPush } from '../_shared/expo-push.ts';
 import { corsHeaders, errorResponse, HttpError, json, readJson } from '../_shared/http.ts';
-import { freshDishName, OPERATION_KINDS, operationNoticeText, type OperationKind } from '../_shared/operation-notice.ts';
+import { FRESH_MAX, lettersOver, lineTooLongMessage, OPERATION_KINDS, operationNoticeText, type OperationKind } from '../_shared/operation-notice.ts';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Aviso de operación (gratis): «Hoy abrimos a las 8 pm.», «Hoy no abrimos.»…
-// El dueño elige el tipo y la hora; el texto lo arma este servidor. Uno al día
+// El dueño elige el tipo y la hora y el texto lo arma este servidor; «Recién salido» lo
+// escribe el dueño (un renglón de hasta 40 letras, 3 al día; lo que pasa se rechaza con
+// 422 y nunca se recorta, 7 dic 2026). Uno al día
 // por lugar (día de la Ciudad de México). Llega a quien sigue el lugar con
 // avisos encendidos y «Menús y avisos» activado, y se ve en la ficha ese día.
 Deno.serve(async (req) => {
@@ -15,16 +17,20 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   try {
     const { admin, user } = await requireUser(req);
-    const body = await readJson(req, 1_024) as { fonditaId?: unknown; kind?: unknown; time?: unknown; dish?: unknown };
+    const body = await readJson(req, 1_024) as { fonditaId?: unknown; kind?: unknown; time?: unknown; text?: unknown; dish?: unknown };
     if (typeof body.fonditaId !== 'string' || !UUID.test(body.fonditaId)) return json({ error: 'Valid fonditaId is required' }, 400);
     if (typeof body.kind !== 'string' || !(OPERATION_KINDS as readonly string[]).includes(body.kind)) {
       throw new HttpError(400, 'Elige qué quieres avisar.');
     }
     const kind = body.kind as OperationKind;
     const fresh = kind === 'fresh';
-    const dish = typeof body.dish === 'string' ? body.dish : null;
-    const text = operationNoticeText(kind, typeof body.time === 'string' ? body.time : null, dish);
-    if (!text) throw new HttpError(400, fresh ? 'Elige el platillo.' : 'Elige la hora.');
+    // «Recién salido» lo escribe el negocio; las versiones anteriores de la app mandan solo el platillo.
+    const note = typeof body.text === 'string' ? body.text : typeof body.dish === 'string' ? `Recién salido: ${body.dish}` : null;
+    const text = operationNoticeText(kind, typeof body.time === 'string' ? body.time : null, note);
+    if (!text) throw new HttpError(400, fresh ? 'Escribe tu aviso.' : 'Elige la hora.');
+    // Un renglón (docs/AVISOS_LARGO_2026-12-06.md): antes de guardar nada.
+    const over = fresh ? lettersOver(text, FRESH_MAX) : 0;
+    if (over) throw new HttpError(422, lineTooLongMessage(over));
 
     const { data: negocio, error: negocioError } = await admin.from('negocios')
       .select('id,nombre,owner_id').eq('id', body.fonditaId).maybeSingle();
@@ -37,24 +43,8 @@ Deno.serve(async (req) => {
     const part = (type: string) => parts.find((value) => value.type === type)?.value;
     // Inicio del día en la Ciudad de México (UTC−6, sin horario de verano).
     const dayStart = new Date(`${part('year')}-${part('month')}-${part('day')}T00:00:00-06:00`).toISOString();
-    // «Recién salido» (tandas): solo un platillo de su menú de hoy o de su carta,
-    // hasta 3 al día, aparte del aviso del día.
-    if (fresh) {
-      const today = `${part('year')}-${part('month')}-${part('day')}`;
-      const [menu, carta] = await Promise.all([
-        admin.from('menus').select('secciones').eq('negocio_id', negocio.id).eq('fecha', today).maybeSingle(),
-        admin.from('cartas').select('secciones').eq('negocio_id', negocio.id).maybeSingle(),
-      ]);
-      const key = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
-      const names = new Set<string>();
-      for (const source of [menu.data?.secciones, carta.data?.secciones]) {
-        const secciones = (source as { secciones?: { platillos?: { nombre?: unknown }[] }[] } | null)?.secciones ?? [];
-        for (const seccion of secciones) for (const platillo of seccion.platillos ?? []) {
-          if (typeof platillo.nombre === 'string' && platillo.nombre.trim()) names.add(key(platillo.nombre));
-        }
-      }
-      if (!names.has(key(freshDishName(dish) ?? ''))) throw new HttpError(400, 'Elige un platillo de tu menú.');
-    }
+    // «Recién salido» (tandas): hasta 3 al día, aparte del aviso del día. La base revisa el
+    // lenguaje de todo aviso (special_notices_moderation).
     const { count, error: countError } = await admin.from('special_notices')
       .select('id', { count: 'exact', head: true })
       .eq('negocio_id', negocio.id).eq('kind', fresh ? 'fresh' : 'operation').gte('created_at', dayStart);
@@ -64,6 +54,7 @@ Deno.serve(async (req) => {
 
     const { data: notice, error: insertError } = await admin.from('special_notices')
       .insert({ negocio_id: negocio.id, created_by: user.id, body: text, kind: fresh ? 'fresh' : 'operation' }).select('id').single();
+    if (insertError?.message?.includes('CONTENT_REJECTED')) throw new HttpError(422, 'Patio no permite insultos ni lenguaje ofensivo.');
     if (insertError || !notice) throw insertError ?? new Error('Could not save notice');
 
     // Al momento, solo a quien tiene este lugar en «Todas»; «Hoy no abrimos» va también en el resumen de los demás.

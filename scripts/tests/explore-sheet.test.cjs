@@ -232,6 +232,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     'expo-blur': { BlurView: 'BlurView' }, 'expo-linear-gradient': { LinearGradient: 'LinearGradient' }, '@expo/vector-icons': { Ionicons: 'Icon' },
     '@/components/place-icon': { PlaceIcon: 'Icon' },
     '@/components/business-category-icon': { BusinessCategoryIcon: 'BusinessCategoryIcon' },
+    '@/components/place-marks': { PlaceDrop: 'PlaceDrop', SpotMark: 'SpotMark' },
     '@/lib/controllers/useFoodieExploreController': { FOODIE_INITIAL_REGION: initialRegion, useFoodieExploreController: () => controller },
     ...pieces,
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { accent: '#F2612F', isDark: false } }) },
@@ -277,13 +278,13 @@ test('the real map screen restores its tabs after swipe and reopens results on s
   };
   let markers = zoom(0.012).filter(n => n.type === 'Marker' && n.props.opacity === 1);
   assert.equal(markers.length, 1, 'Medium zoom only shows the matching place');
-  assert.equal(nodes(markers[0]).some(n => n.type === 'BusinessCategoryIcon'), false);
+  assert.equal(nodes(markers[0]).some(n => n.type === 'PlaceDrop'), false);
   markers = zoom(0.004).filter(n => n.type === 'Marker' && n.props.opacity === 1);
-  assert.equal(nodes(markers[0]).find(n => n.type === 'BusinessCategoryIcon').props.category, 'Fondita');
+  assert.equal(nodes(markers[0]).find(n => n.type === 'PlaceDrop').props.category, 'Fondita');
   markers = zoom(0.05).filter(n => n.type === 'Marker' && n.props.opacity === 1);
   assert.equal(markers.length, 1);
   assert.equal(markers[0].props.accessibilityLabel, '1 lugar, acercar mapa', 'Far clusters exclude nonmatching businesses');
-  assert.equal(nodes(markers[0]).some(n => n.type === 'BusinessCategoryIcon'), false);
+  assert.equal(nodes(markers[0]).some(n => n.type === 'PlaceDrop'), false);
   assert.equal(controller.query, 'mole', 'Zoom never clears the search');
   controller.isFiltering = false;
   tree = f.render(screen);

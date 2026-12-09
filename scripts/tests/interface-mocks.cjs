@@ -18,9 +18,16 @@ const pieces = {
   '@/components/load-error': { LoadError: 'LoadError', RetryLine: 'RetryLine' },
   '@/components/choice': { Chip: 'Chip', DayDots: 'DayDots', Segmented: 'Segmented', IconTabs: 'IconTabs' },
   '@/components/compact-button': { CompactButton: 'CompactButton' },
+  '@/components/follow-button': { FollowButton: 'FollowButton' },
+  '@/components/glass-icon': { GlassIcon: 'GlassIcon' },
+  '@/components/verified-mark': { VerifiedMark: 'VerifiedMark' },
   '@/components/sheet-grabber': { SheetGrabber: 'SheetGrabber' },
   '@/components/avatar-circle': { AvatarCircle: 'AvatarCircle' },
+  '@/components/avatar-viewer': { AvatarViewer: 'AvatarViewer' },
+  '@/components/action-sheet': { ActionSheet: 'ActionSheet', MenuRow: 'MenuRow' },
   '@/components/place-list': { PlaceRow: 'PlaceRow', PlaceName: 'PlaceName', PlaceNote: 'PlaceNote', ListPlace: 'ListPlace', usePlaceActions: () => ({ element: null }) },
+  // Lo que centra cada ícono en su caja (las piezas lo usan); la tabla real la revisa interface-system.
+  '@/lib/icon-optics': { ICON_EM: 512, ICON_OPTICS: {}, iconCentering: () => undefined },
 };
 /** El botón dibujado, para tocarlo en la prueba: `{ ...pieces, '@/components/button': { Button: drawnButton } }`. */
 const drawnButton = (props) => ({ type: 'TouchableOpacity', props: { ...props, accessibilityRole: 'button', accessibilityLabel: props.accessibilityLabel ?? props.label, disabled: !!(props.disabled || props.busy), accessibilityState: { disabled: !!(props.disabled || props.busy), busy: !!props.busy } } });

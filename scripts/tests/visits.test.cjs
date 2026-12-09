@@ -116,6 +116,42 @@ test('geofence events: enter then exit reports the visit and asks once', async (
   assert.equal(await handleGeofenceEvent({ type: 'exit', id: 'patio-refresh' }, deps), 'refreshed');
 });
 
+test('a visit that could not reach the server is sent with the next event, while the server still takes it', async () => {
+  const { handleGeofenceEvent, resendVisits, VISIT_KEYS } = V();
+  const store = { [VISIT_KEYS.places]: [place], [VISIT_KEYS.ownPlace]: null };
+  let now = at(14, 0);
+  let online = false;
+  const sent = [];
+  const deps = {
+    now: () => now,
+    read: async (key, fallback) => (key in store ? JSON.parse(JSON.stringify(store[key])) : fallback),
+    write: async (key, value) => { store[key] = JSON.parse(JSON.stringify(value)); },
+    isReviewed: async () => true,
+    report: async (visitPlace, enteredAt, exitedAt) => {
+      if (!online) throw new Error('Network request failed');
+      sent.push([visitPlace.id, enteredAt, exitedAt]);
+    },
+    presence: async () => {},
+    ask: async () => {},
+    refresh: async () => {},
+  };
+  await handleGeofenceEvent({ type: 'enter', id: place.id }, deps);
+  now = at(14, 30);
+  assert.equal(await handleGeofenceEvent({ type: 'exit', id: place.id }, deps), 'visit');
+  assert.deepEqual(sent, []);
+  assert.deepEqual(store[VISIT_KEYS.pending], [{ id: place.id, enteredAt: at(14, 0), exitedAt: at(14, 30) }], 'kept, not lost');
+  online = true;
+  now = at(16, 0);
+  await handleGeofenceEvent({ type: 'enter', id: place.id }, deps);
+  assert.deepEqual(sent, [[place.id, at(14, 0), at(14, 30)]], 'the next event sends it with its own times');
+  assert.deepEqual(store[VISIT_KEYS.pending], []);
+  // A day later the server no longer takes it: it is dropped, not retried forever.
+  store[VISIT_KEYS.pending] = [{ id: place.id, enteredAt: at(14, 0) - 86_400_000, exitedAt: at(14, 30) - 86_400_000 }];
+  await resendVisits(deps);
+  assert.equal(sent.length, 1);
+  assert.deepEqual(store[VISIT_KEYS.pending], []);
+});
+
 test('own business never counts as a visit', async () => {
   const { handleGeofenceEvent, VISIT_KEYS } = V();
   const store = { [VISIT_KEYS.places]: [place], [VISIT_KEYS.ownPlace]: place.id };
@@ -137,8 +173,9 @@ test('own business never counts as a visit', async () => {
   assert.equal(reported, 0);
 });
 
-test('busyness: bars inside opening hours, peak label and live only with enough recent visits', () => {
+test('busyness: bars inside opening hours, when it fills up and live only with enough recent visits', () => {
   const B = load('lib/busyness.ts', { './supabase': { supabase: {} } });
+  const N = ' ';
   const rows = [
     { weekday: 5, hour_of_day: 13, level: 60, present_now: null, usual_present: null },
     { weekday: 5, hour_of_day: 14, level: 100, present_now: 6, usual_present: '2.5' },
@@ -151,15 +188,36 @@ test('busyness: bars inside opening hours, peak label and live only with enough 
   assert.deepEqual(shaped.hours.map((h) => h.hour), [13, 14, 15, 16]);
   assert.equal(shaped.currentHour, 14);
   assert.equal(shaped.live, 'more');
-  assert.equal(B.peakLabel(shaped), 'Los viernes suele llenarse de 2 a 3 pm');
-  assert.equal(B.liveLabel(shaped), 'Ahora: más lleno de lo normal');
+  assert.equal(shaped.liveLevel, 100, 'the live bar grows from the usual one and stops at the top of the chart');
+  assert.equal(B.liveStatus(shaped), 'más lleno que de costumbre');
+  assert.deepEqual(shaped.peak, { from: 14, to: 15 });
   const calm = B.shapeBusyness(rows.map((r) => (r.present_now ? { ...r, present_now: 1 } : r)), now, hours);
   assert.equal(calm.live, 'less');
+  assert.equal(calm.liveLevel, 40);
+  assert.equal(B.liveStatus(calm), 'menos lleno que de costumbre');
   const unknown = B.shapeBusyness(rows.map((r) => ({ ...r, present_now: null })), now, hours);
   assert.equal(unknown.live, null, 'the server sends nobody inside when there are too few');
+  assert.equal(unknown.liveLevel, null);
+  assert.equal(B.liveStatus(unknown), null);
   assert.equal(B.shapeBusyness(rows, new Date(at(14, 0, 8)), hours), null, 'no data for Sunday');
-  assert.equal(B.axisHour(13), '1');
-  assert.equal(B.peakLabel({ ...shaped, peak: { from: 11, to: 12 } }), 'Los viernes suele llenarse de 11 am a 12 pm');
+  assert.equal(B.axisHour(13), `1${N}pm`);
+  assert.equal(B.axisHour(12), `12${N}pm`);
+  // Cada 3 horas, sin la primera ni la última barra (se saldrían de la tarjeta).
+  const day = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map((hour) => ({ hour }));
+  assert.deepEqual(day.filter((_, i) => B.axisLabelAt(day, i)).map((h) => B.axisHour(h.hour)), ['9 am', '12 pm', '3 pm', '6 pm', '9 pm'].map((x) => x.replace(' ', N)));
+
+  // Sin dato en vivo, cuándo ir: antes, durante y después de que se llena.
+  assert.deepEqual(B.usualLine({ ...shaped, currentHour: 12 }), { lead: `Con lugar antes de las 2${N}pm`, rest: `se llena de 2 a 3${N}pm` });
+  assert.deepEqual(B.usualLine(shaped), { lead: `Suele estar lleno hasta las 3${N}pm`, rest: null });
+  assert.deepEqual(B.usualLine({ ...shaped, currentHour: 16 }), { lead: 'Ya pasó lo más lleno', rest: `suele ser de 2 a 3${N}pm` });
+  assert.deepEqual(B.usualLine({ ...shaped, peak: { from: 13, to: 15 }, currentHour: 11 }), { lead: `Se llena de 1 a 3${N}pm`, rest: null }, 'full from opening: no «before»');
+  const morning = { ...shaped, hours: [9, 10, 11, 12, 13].map((hour) => ({ hour, level: 50 })), peak: { from: 11, to: 13 }, currentHour: 9 };
+  assert.deepEqual(B.usualLine(morning), { lead: `Con lugar antes de las 11${N}am`, rest: `se llena de 11${N}am a 1${N}pm` });
+  assert.deepEqual(B.usualLine({ ...morning, peak: { from: 13, to: 14 } }).lead, `Con lugar antes de la 1${N}pm`);
+
+  // «Se llena»: la hora más llena y sus vecinas con al menos 3/4 de ella, hasta 3 horas.
+  const wide = B.shapeBusyness([20, 80, 100, 90, 30].map((level, i) => ({ weekday: 5, hour_of_day: 12 + i, level, present_now: null, usual_present: null })), now, null);
+  assert.deepEqual(wide.peak, { from: 13, to: 16 });
 });
 
 test('a place you are at almost every day stops counting and asking', async () => {

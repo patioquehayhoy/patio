@@ -166,7 +166,7 @@ export default function NotificacionesScreen() {
             </View>
           ))
         ) : (
-          <EmptyState icon="heart-outline" title="Aún no hay nada que mostrar" body="Cuando alguien comente o le guste una reseña tuya, aparecerá aquí." />
+          <EmptyState icon="heart-outline" title="Todavía nada por aquí" body="Cuando a alguien le guste tu reseña o la comente, aquí te enteras." />
         )}
       </ScrollView>
       <BottomTabBar variant="foodie" />

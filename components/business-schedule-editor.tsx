@@ -8,7 +8,7 @@ import * as Haptics from 'expo-haptics';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import type { HorarioSemanal } from '@/lib/horario';
+import { hourLabel, type HorarioSemanal } from '@/lib/horario';
 import { Layout, Radius, Type } from '@/lib/theme';
 
 export type ScheduleEditorColors = {
@@ -51,9 +51,10 @@ function timeFromDate(value: Date): string {
   return `${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}`;
 }
 
+/** «8 am», «4:30 pm»: el reloj de toda la app (5 dic 2026). */
 function displayTime(value: string | null, fallback: string): string {
-  return dateFromTime(value, fallback)
-    .toLocaleTimeString('es-MX', { hour: 'numeric', minute: '2-digit', hour12: true });
+  const at = dateFromTime(value, fallback);
+  return hourLabel(at.getHours() * 60 + at.getMinutes());
 }
 
 type Props = {
@@ -174,7 +175,7 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
                     transform: [{ scale: confirmAnim(pickerKey).interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }],
                   }]}>
                   <TouchableOpacity
-                    accessibilityLabel={`${field === 'abre' ? 'Apertura' : 'Cierre'} de ${item.label}`}
+                    accessibilityLabel={`${field === 'abre' ? 'Abre' : 'Cierra'} el ${item.label.toLowerCase()}, ${displayTime(day[field], field === 'abre' ? '08:00' : '16:00')}`}
                     accessibilityRole="button"
                     activeOpacity={0.7}
                     onPress={() => {

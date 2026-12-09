@@ -1,6 +1,7 @@
 // Equipo del negocio (fase 1, docs/SUCURSALES_Y_EQUIPO_2026-11-23.md §3).
 // Cada persona entra con su propio correo; el dueño la invita con un rol.
 // Todo lo que se publica o cambia queda en el Registro de actividad.
+import { hourLabel } from './horario';
 import { supabase } from './supabase';
 
 export type TeamRole = 'propietario' | 'administrador';
@@ -105,7 +106,7 @@ export async function removeFromTeam(memberId: string): Promise<void> {
 export function inviteMessage(businessName: string, email: string): string {
   const name = businessName.trim() || 'mi negocio';
   return `Te invité al equipo de ${name} en Patio para publicar lo que hay hoy. `
-    + `Descarga Patio, toca «Publicar lo que preparo» y entra con este correo: ${normalizeEmail(email)}. `
+    + `Descarga Patio, toca «¿Tienes un negocio?» y entra con este correo: ${normalizeEmail(email)}. `
     + `La invitación dura ${INVITE_DAYS} días.`;
 }
 
@@ -165,15 +166,14 @@ export function describeActivity(entry: Pick<ActivityEntry, 'action' | 'detail'>
   }
 }
 
-/** «1:05 p. m.» en la hora de la Ciudad de México. */
+/** «1:05 pm» en la hora de la Ciudad de México, con el reloj de toda la app. */
 export function activityTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
-  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', hour: 'numeric', minute: '2-digit', hour12: true }).formatToParts(date);
-  const hour = parts.find((part) => part.type === 'hour')?.value ?? '';
-  const minute = parts.find((part) => part.type === 'minute')?.value ?? '';
-  const pm = (parts.find((part) => part.type === 'dayPeriod')?.value ?? '').toUpperCase() === 'PM';
-  return `${hour}:${minute} ${pm ? 'p. m.' : 'a. m.'}`;
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date);
+  const hour = Number(parts.find((part) => part.type === 'hour')?.value ?? NaN);
+  const minute = Number(parts.find((part) => part.type === 'minute')?.value ?? NaN);
+  return Number.isFinite(hour) && Number.isFinite(minute) ? hourLabel((hour % 24) * 60 + minute) : '';
 }
 
 /** Día de la Ciudad de México en formato AAAA-MM-DD, para agrupar. */

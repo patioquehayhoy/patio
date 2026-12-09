@@ -2,12 +2,13 @@ import { withStorageLock } from './storage-queue';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { supabase } from '@/lib/supabase';
+import { queueOutbox } from './sync-outbox';
 
 const KEY = '@patio_review_likes';
 
-// Mismo patrón que lib/dish-likes.ts: optimista y local siempre (funciona
-// sin cuenta), sincroniza a Supabase solo si hay sesión real — para que el
-// like cuente en el agregado que ve quien escribió la reseña.
+// Mismo patrón que lib/dish-likes.ts: al momento en el teléfono (funciona
+// sin cuenta) y al servidor por lib/sync-outbox.ts, para que el like cuente
+// en lo que ve quien escribió la reseña aunque al tocarlo no hubiera red.
 async function getLocalLiked(): Promise<Set<string>> {
   const raw = await AsyncStorage.getItem(KEY);
   if (!raw) return new Set();
@@ -35,14 +36,7 @@ export async function toggleReviewLike(reviewId: string): Promise<boolean> {
   if (wasLiked) liked.delete(reviewId); else liked.add(reviewId);
   await setLocalLiked(liked);
 
-  const { data: user } = await supabase.auth.getUser();
-  if (user.user) {
-    if (wasLiked) {
-      await supabase.from('review_likes').delete().eq('review_id', reviewId).eq('user_id', user.user.id);
-    } else {
-      await supabase.from('review_likes').upsert({ review_id: reviewId, user_id: user.user.id });
-    }
-  }
+  await queueOutbox('reviewLike', { [reviewId]: !wasLiked }).catch(() => {});
   return !wasLiked;
   });
 }

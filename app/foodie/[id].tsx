@@ -2,20 +2,25 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { Image as PhotoImage } from 'expo-image';
+import * as ImagePicker from 'expo-image-picker';
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
+import { FollowButton } from '@/components/follow-button';
 import { IconTabs, type TabIcon } from '@/components/choice';
+import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { AvatarCircle } from '@/components/avatar-circle';
+import { AvatarViewer } from '@/components/avatar-viewer';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { ReviewPost } from '@/components/review-post';
 import { Group, IconTile, Row } from '@/components/group';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
+import { changeProfileAvatar } from '@/lib/avatar';
 import { supabase } from '@/lib/supabase';
-import { followProfile, getFollowStatus, getProfileStats, unfollowProfile, type FollowStatus, type ProfileStats } from '@/lib/profile-privacy';
+import { followProfile, getFollowsMe, getFollowStatus, getProfileStats, unfollowProfile, type FollowStatus, type ProfileStats } from '@/lib/profile-privacy';
 import { demoPeople, demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { DEMO_ME, demoFollowList, demoListsOf, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
 import { photoPlaceholder } from '@/lib/photo-hash';
@@ -76,11 +81,19 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const [activity, setActivity] = useState<AuthorReview[]>([]);
   const { width: screenWidth } = useWindowDimensions();
   const [follow, setFollow] = useState<FollowStatus>('none');
+  // Ya te sigue: el botón dice «Seguir también», como Instagram.
+  const [followsMe, setFollowsMe] = useState(false);
   const [own, setOwn] = useState(false);
   const [counts, setCounts] = useState<ProfileStats>({ reviews: 0, likes: 0, followers: 0, following: 0 });
   const [state, setState] = useState<LoadState>('loading');
   const [saving, setSaving] = useState(false);
   const [picked, setPicked] = useState<ProfileSection | null>(null);
+  // Tu foto, como Instagram (5 dic 2026): en tu perfil, tocarla abre «Ver foto», «Nueva foto
+  // del perfil» y «Eliminar foto actual», y se guarda al momento; en el de otra persona, la abre en grande.
+  const [photoMenu, setPhotoMenu] = useState(false);
+  const [viewing, setViewing] = useState(false);
+  const [photoBusy, setPhotoBusy] = useState(false);
+  const avatarAnchor = useRef<View>(null);
   const requestRef = useRef(0);
   const savingRef = useRef(false);
 
@@ -91,6 +104,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     setLists([]);
     setActivity([]);
     setFollow('none');
+    setFollowsMe(false);
     setOwn(false);
     try {
       if (!id) { setState('missing'); return; }
@@ -107,6 +121,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
         setLists(demoListsOf(id).map(({ id: listId, title, description, placeIds }) => ({ id: listId, title, description, count: placeIds.length })));
         setOwn(mine);
         setFollow(!mine && isDemoFollowing(id) ? 'accepted' : 'none');
+        setFollowsMe(!mine && demoFollowList(DEMO_ME.id, 'seguidores', people).some((person) => person.userId === id));
         setCounts({
           reviews: reviews.length,
           likes: 12,
@@ -118,13 +133,14 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       }
       // Las listas de un perfil privado solo llegan si ya lo sigues: el
       // servidor las filtra; aquí solo se explica por qué no se ven.
-      const [person, collections, auth, followCounts, relation, reviews] = await Promise.all([
+      const [person, collections, auth, followCounts, relation, reviews, followers] = await Promise.all([
         supabase.from('user_profiles').select('user_id,display_name,handle,avatar_url,bio,visibility').eq('user_id', id).maybeSingle(),
         supabase.from('collections').select('id,title,description,collection_places(count)').eq('owner_id', id).eq('visibility', 'public'),
         supabase.auth.getUser(),
         getProfileStats(id),
         getFollowStatus(id),
         getReviewsByAuthor(id).catch(() => [] as AuthorReview[]),
+        getFollowsMe([id]).catch(() => new Set<string>()),
       ]);
       if (request !== requestRef.current) return;
       if (person.error || collections.error) throw new Error('Profile unavailable');
@@ -136,6 +152,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       setActivity(reviews);
       setOwn(user?.id === id);
       setFollow(relation);
+      setFollowsMe(user?.id !== id && followers.has(id));
       setCounts(followCounts);
       setState('ready');
     } catch {
@@ -193,9 +210,34 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     }
   };
 
+  const applyAvatar = async (uri: string | null) => {
+    if (!profile || photoBusy) return;
+    // De prueba: solo cambia aquí, sin servidor.
+    if (demo) { setProfile({ ...profile, avatar_url: uri ?? undefined }); return; }
+    setPhotoBusy(true);
+    try {
+      const url = await changeProfileAvatar(uri);
+      setProfile((current) => current && { ...current, avatar_url: url ?? undefined });
+    } catch {
+      Alert.alert(noWidow(uri ? 'No pudimos cambiar tu foto' : 'No pudimos eliminar tu foto'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+    } finally {
+      setPhotoBusy(false);
+    }
+  };
+  const pickAvatar = async () => {
+    try {
+      const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.75 });
+      if (!result.canceled && result.assets[0]) await applyAvatar(result.assets[0].uri);
+    } catch {
+      Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow('Revisa los permisos de Patio en Ajustes e inténtalo de nuevo.'));
+    }
+  };
+
   const pushBack = usePushBack();
   const back = () => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
   const blocked = () => { requestRef.current += 1; setProfile(null); setLists([]); setActivity([]); setFollow('none'); setState('missing'); };
+  // «Eliminar seguidor» desde su «···»: ya no te sigue y su número de seguidos baja al momento.
+  const removedFollower = () => { setFollowsMe(false); setCounts((current) => ({ ...current, following: Math.max(0, current.following - 1) })); };
   // Cada foto de cada visita (hasta 5 por reseña), más nuevas primero. `zoom`: su cuadro.
   const photos = activity.flatMap((review) => (review.photos ?? []).map((photo, index) => ({ review, photo, index, key: `${review.reviewId}-${photo.id ?? index}`, zoom: `${review.reviewId}:${index}` })));
   // Cuadrícula de 3 de orilla a orilla, con cuadros verticales (3:4), como Instagram.
@@ -203,7 +245,6 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const tileHeight = tileWidth * TILE_RATIO;
   const rows = Array.from({ length: Math.ceil(photos.length / 3) }, (_, row) => photos.slice(row * 3, row * 3 + 3));
   const locked = !!profile && profile.visibility === 'private' && !own && follow !== 'accepted';
-  const followLabel = follow === 'accepted' ? 'Siguiendo' : follow === 'pending' ? 'Solicitado' : 'Seguir';
   // Abre en la primera sección que tiene algo.
   const section: ProfileSection = picked ?? (photos.length ? 'fotos' : activity.length ? 'resenas' : 'listas');
   const isMine = own || root;
@@ -295,7 +336,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           <Text style={[s.navTitle, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} accessibilityRole="header" allowFontScaling={true}>{profile.handle}</Text>
         ) : <View style={s.navTitle} />}
         <View style={[side, s.navRight]}>
-          {root ? rootActions : profile && !own && <ContentSafetyMenu targetType="profile" targetId={profile.user_id} authorId={profile.user_id} onBlocked={blocked} />}
+          {root ? rootActions : profile && !own && <ContentSafetyMenu targetType="profile" targetId={profile.user_id} authorId={profile.user_id} authorName={author.name} followsYou={followsMe} onBlocked={blocked} onRemovedFollower={removedFollower} />}
         </View>
       </View>
       {state === 'loading' ? <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando perfil" /> : state !== 'ready' ? (
@@ -303,7 +344,11 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           // Tu perfil todavía no tiene nombre: el primer paso es ponérselo.
           <View style={s.head}>
             <View style={s.identity}>
-              <AvatarCircle name="?" size={AVATAR} backgroundColor={theme.fill} textColor={theme.textSecondary} />
+              {/* Sin foto, la silueta de persona de Instagram y de «Editar perfil», no un «?». */}
+              <TouchableOpacity activeOpacity={0.7} style={[s.emptyAvatar, { backgroundColor: theme.fill }]} onPress={() => router.push('/perfil-comunidad')}
+                accessibilityRole="button" accessibilityLabel="Agregar foto de perfil">
+                <Ionicons name="person" size={32} color={theme.textMute} />
+              </TouchableOpacity>
               <View style={s.who}>
                 <Text style={[s.name, { color: theme.text }]} allowFontScaling={true}>{noWidow('Tu perfil')}</Text>
                 <Text style={[s.bio, s.bioBeside, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Ponle tu nombre y tu foto para reseñar y armar listas.')}</Text>
@@ -322,7 +367,16 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           {/* Como Instagram: su foto a la izquierda y, a su lado, su nombre y sus números. */}
           <View style={s.head}>
             <View style={s.identity}>
-              <AvatarCircle name={author.name} avatarUrl={profile.avatar_url} size={AVATAR} backgroundColor={theme.fill} textColor={theme.textSecondary} />
+              <View ref={avatarAnchor} collapsable={false}>
+                <TouchableOpacity activeOpacity={0.7} disabled={photoBusy || (!isMine && !profile.avatar_url)}
+                  onPress={() => (isMine ? setPhotoMenu(true) : setViewing(true))}
+                  accessibilityRole="button"
+                  accessibilityLabel={isMine ? 'Tu foto de perfil' : `Ver foto de perfil de ${author.name}`}
+                  accessibilityHint={isMine ? 'Ver, cambiar o eliminar' : undefined}>
+                  <AvatarCircle name={author.name} avatarUrl={profile.avatar_url} size={AVATAR} backgroundColor={theme.fill} textColor={theme.textSecondary} />
+                  {photoBusy && <View style={[s.avatarBusy, { backgroundColor: theme.glass }]}><ActivityIndicator color={theme.text} accessibilityLabel="Guardando tu foto" /></View>}
+                </TouchableOpacity>
+              </View>
               <View style={s.who}>
                 <Text style={[s.name, { color: theme.text }]} allowFontScaling={true}>{noWidow(author.name)}</Text>
                 {/* Los números del perfil se ven aunque sea privado. */}
@@ -330,17 +384,17 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                   {([
                     [counts.reviews, counts.reviews === 1 ? 'reseña' : 'reseñas', null],
                     [counts.followers, counts.followers === 1 ? 'seguidor' : 'seguidores', 'seguidores'],
-                    [counts.following, 'siguiendo', 'siguiendo'],
+                    [counts.following, counts.following === 1 ? 'seguido' : 'seguidos', 'siguiendo'],
                   ] as const).map(([value, label, list]) => {
                     const content = <>
                       <Text style={[s.statValue, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} allowFontScaling={true}>{value.toLocaleString('es-MX')}</Text>
                       <Text style={[s.statLabel, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} allowFontScaling={true}>{label}</Text>
                     </>;
-                    // Tocar seguidores o siguiendo abre la lista, salvo en un perfil privado
+                    // Tocar seguidores o seguidos abre la lista, salvo en un perfil privado
                     // que todavía no sigues.
                     return list && !locked && value > 0 ? (
                       <TouchableOpacity activeOpacity={0.7} key={label} style={s.stat} accessibilityRole="button" accessibilityLabel={`${value} ${label}. Ver lista`}
-                        onPress={() => router.push({ pathname: '/foodie/seguidores', params: { id: profile.user_id, tipo: list } })}>
+                        onPress={() => router.push({ pathname: '/foodie/seguidores', params: { id: profile.user_id, tipo: list, name: author.name, seguidores: String(counts.followers), seguidos: String(counts.following) } })}>
                         {content}
                       </TouchableOpacity>
                     ) : (
@@ -355,8 +409,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
             {isMine ? (
               <CompactButton style={s.follow} tone="neutral" label="Editar perfil" onPress={() => router.push('/perfil-comunidad')} />
             ) : (
-              <CompactButton style={s.follow} tone={follow === 'none' ? 'accent' : 'neutral'} label={followLabel} disabled={saving} selected={follow !== 'none'} onPress={toggleFollow}
-                accessibilityLabel={follow === 'accepted' ? 'Dejar de seguir perfil' : follow === 'pending' ? 'Retirar solicitud para seguir' : 'Seguir perfil'} />
+              <FollowButton style={s.follow} status={follow} followsYou={followsMe} name={author.name} disabled={saving} onPress={toggleFollow} />
             )}
           </View>
           {locked ? (
@@ -446,6 +499,18 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           </>}
         </ScrollView>
       )}
+      {!!profile && <>
+        <AvatarViewer url={profile.avatar_url} name={author.name} visible={viewing} onClose={() => setViewing(false)} />
+        <ActionSheet
+          visible={photoMenu}
+          anchorRef={avatarAnchor}
+          onDismiss={() => setPhotoMenu(false)}
+          options={[
+            ...(profile.avatar_url ? [{ label: 'Ver foto', icon: 'expand-outline', afterDismiss: true, onPress: () => setViewing(true) } satisfies ActionSheetOption] : []),
+            { label: 'Nueva foto del perfil', icon: 'image-outline', afterDismiss: true, onPress: () => { void pickAvatar(); } },
+            ...(profile.avatar_url ? [{ label: 'Eliminar foto actual', icon: 'trash-outline', destructive: true, onPress: () => { void applyAvatar(null); } } satisfies ActionSheetOption] : []),
+          ]} />
+      </>}
     </View>
   );
 }
@@ -457,6 +522,8 @@ const GRID_GAP = 2;
 const TILE_RATIO = 4 / 3;
 
 const s = StyleSheet.create({
+  emptyAvatar: { width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center' },
+  avatarBusy: { position: 'absolute', top: 0, left: 0, width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center' },
   root: { flex: 1 },
   nav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center' },
   navTitle: { ...Type.headline, flex: 1, textAlign: 'center' },

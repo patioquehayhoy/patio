@@ -1,141 +1,271 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState, type ReactElement } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Segmented } from '@/components/choice';
-import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { AvatarCircle } from '@/components/avatar-circle';
+import { IconTabs } from '@/components/choice';
+import { EmptyState } from '@/components/empty-state';
+import { FollowButton } from '@/components/follow-button';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { LoadError } from '@/components/load-error';
+import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
-import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
+import { SearchField } from '@/components/search-field';
 import { getPatioFollowers } from '@/lib/business-stats';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { demoPeople } from '@/lib/controllers/usePatioDetailController';
-import { DEMO_ME, demoFollowList, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
+import { DEMO_ME, demoFollowList, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
 import { getPatioById } from '@/lib/patios';
-import { removePatioFollows } from '@/lib/community-notifications';
-import { getFavoritePatioIds, removeFavoritePatios } from '@/lib/favorites';
-import { getFollowedPlaces, getFollowList, unfollowProfile, type FollowedPlace, type FollowListPerson } from '@/lib/profile-privacy';
+import { getFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
+import { followProfile, getFollowedPlaces, getFollowList, getFollowsMe, getMyFollowStatuses, getProfileStats, unfollowProfile, withColonias, type FollowedPlace, type FollowListPerson, type FollowStatus } from '@/lib/profile-privacy';
+import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
-import { Layout, useTheme } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Tab = 'seguidores' | 'siguiendo';
+type Counts = { seguidores: number; seguidos: number };
 
-// Seguidores y siguiendo de un perfil, como al tocar los números en Instagram.
-// Si el perfil es privado y no lo sigues, el servidor no entrega la lista.
-// Con `patio`, la misma pantalla muestra quién sigue a ese lugar. Siguiendo
-// incluye personas y lugares.
-// Entra desde la derecha y regresa deslizando (components/push-screen).
+// Seguidores y seguidos de un perfil, copiados de Instagram (Parco, 6 dic 2026): arriba el
+// nombre, las dos pestañas con su número y su rayita, y el buscador; las filas sin caja (la
+// foto en 16 y el texto en 72) y en cada una su botón: «Seguir» o «Seguir también» (si ya te
+// sigue) en naranja, «Siguiendo» o «Solicitado» en gris. «Siguiendo» pregunta antes de dejar
+// de seguir y la fila se queda. No se quita a un seguidor desde aquí. Seguidos incluye los
+// lugares, con su colonia. Si el perfil es privado y no lo sigues, el servidor no entrega la
+// lista. Con `patio`, la misma pantalla muestra quién sigue a ese lugar: lo ve el negocio,
+// sin botones. Entra desde la derecha y regresa deslizando (components/push-screen).
 export default function FollowListRoute() {
   return <PushScreen><FollowListScreen /></PushScreen>;
 }
 
+// Buscar sin acentos ni mayúsculas: «sofia» encuentra a Sofía.
+const fold = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+const countLabel = (value: number | undefined, one: string, many: string) => (value === undefined ? many : `${value.toLocaleString('es-MX')} ${value === 1 ? one : many}`);
+
 function FollowListScreen() {
-  const params = useLocalSearchParams<{ id?: string; tipo?: string; patio?: string }>();
+  const params = useLocalSearchParams<{ id?: string; tipo?: string; patio?: string; name?: string; seguidores?: string; seguidos?: string }>();
   const patioId = typeof params.patio === 'string' ? params.patio : '';
   const id = typeof params.id === 'string' ? params.id : '';
+  const title = patioId ? 'Seguidores' : typeof params.name === 'string' ? params.name : '';
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const pushBack = usePushBack();
   const [tab, setTab] = useState<Tab>(params.tipo === 'siguiendo' ? 'siguiendo' : 'seguidores');
+  // Los números llegan del perfil para no parpadear; luego se piden otra vez.
+  const [counts, setCounts] = useState<Counts | null>(() => {
+    const seguidores = Number(params.seguidores);
+    const seguidos = Number(params.seguidos);
+    return params.seguidores !== undefined && Number.isFinite(seguidores) && Number.isFinite(seguidos) ? { seguidores, seguidos } : null;
+  });
   const [people, setPeople] = useState<FollowListPerson[] | null>(null);
   const [places, setPlaces] = useState<FollowedPlace[]>([]);
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const [query, setQuery] = useState('');
   const [mine, setMine] = useState(false);
+  const [meId, setMeId] = useState<string | null>(null);
+  // Cómo sigues a cada persona de la lista; null mientras se sabe (sin botón).
+  const [statuses, setStatuses] = useState<Record<string, FollowStatus> | null>(null);
+  // Quiénes de la lista ya te siguen: «Seguir también».
+  const [followsMe, setFollowsMe] = useState<Set<string>>(new Set());
+  // Los lugares que tú sigues; null mientras se sabe (sin botón).
+  const [placeIds, setPlaceIds] = useState<Set<string> | null>(null);
+  const [busyId, setBusyId] = useState<string | null>(null);
   // Perfiles de ejemplo (solo en desarrollo): listas de lib/demo-community; lo
   // que tú sigues incluye los lugares que guardaste en este teléfono.
   const demo = !patioId && isDemoProfileId(id);
+
   useEffect(() => {
     let active = true;
-    if (demo) { setMine(id === DEMO_ME.id); return; }
-    supabase.auth.getSession().then(({ data }) => { if (active) setMine(!!id && data.session?.user.id === id); }).catch(() => {});
+    if (patioId || demo || !id) return;
+    getProfileStats(id)
+      .then((stats) => { if (active) setCounts({ seguidores: stats.followers, seguidos: stats.following }); })
+      .catch(() => {});
     return () => { active = false; };
-  }, [id, demo]);
+  }, [id, patioId, demo]);
 
+  // Todo de una vez (6 dic 2026; Parco: «tarda en cargar o se reacomoda»): quién eres, la
+  // lista, cómo sigues a cada quien, quién te sigue y tus lugares. Las filas aparecen ya con
+  // su botón y nada brinca después; antes el botón llegaba solo y movía el renglón.
   useEffect(() => {
     let active = true;
     setPeople(null);
     setPlaces([]);
     setFailed(false);
-    const load = demo
-      ? (id === DEMO_ME.id && tab === 'siguiendo' ? getFavoritePatioIds() : Promise.resolve([] as string[]))
-        .then((ids) => ({
-          list: demoFollowList(id, tab, demoPeople()),
-          placesList: ids.map((placeId) => ({ id: placeId, name: getPatioById(placeId)?.name ?? '' })).filter((place) => place.name),
-        }))
-      : patioId
-      ? getPatioFollowers(patioId).then((list) => ({ list, placesList: [] as FollowedPlace[] }))
-      : Promise.all([getFollowList(id, tab), tab === 'siguiendo' ? getFollowedPlaces(id) : Promise.resolve([])])
-        .then(([list, placesList]) => ({ list, placesList }));
-    load
-      .then(({ list, placesList }) => { if (active) { setPeople(list); setPlaces(placesList); } })
-      .catch(() => { if (active) setFailed(true); });
+    (async () => {
+      let me: string | null = null;
+      let isMine = false;
+      if (demo) {
+        me = DEMO_ME.id;
+        isMine = id === DEMO_ME.id;
+      } else if (!patioId) {
+        const { data } = await supabase.auth.getSession();
+        const user = data.session?.user;
+        isMine = !!id && user?.id === id;
+        me = user && !user.is_anonymous ? user.id : null;
+      }
+      const { list, placesList } = await (demo
+        ? (id === DEMO_ME.id && tab === 'siguiendo' ? getFavoritePatioIds() : Promise.resolve([] as string[]))
+          .then((ids) => ({
+            list: demoFollowList(id, tab, demoPeople()),
+            placesList: ids.flatMap((placeId): FollowedPlace[] => {
+              const place = getPatioById(placeId);
+              return place?.name ? [{ id: placeId, name: place.name, colonia: place.area || undefined }] : [];
+            }),
+          }))
+        : patioId
+        ? getPatioFollowers(patioId).then((found) => ({ list: found, placesList: [] as FollowedPlace[] }))
+        : Promise.all([getFollowList(id, tab), tab === 'siguiendo' ? getFollowedPlaces(id).then(withColonias) : Promise.resolve([])])
+          .then(([found, placesFound]) => ({ list: found, placesList: placesFound })));
+      const ids = list.map((person) => person.userId);
+      const withPeople = !patioId && ids.length > 0;
+      const [nextStatuses, followers, myPlaces] = await Promise.all([
+        !withPeople ? Promise.resolve(null)
+          : demo ? Promise.resolve(Object.fromEntries(ids.map((personId) => [personId, isDemoFollowing(personId) ? 'accepted' : 'none'])) as Record<string, FollowStatus>)
+          : getMyFollowStatuses(ids).catch(() => null),
+        // En tus seguidores, todos ya te siguen.
+        !withPeople ? Promise.resolve(new Set<string>())
+          : demo ? Promise.resolve(new Set(demoFollowList(DEMO_ME.id, 'seguidores', demoPeople()).map((person) => person.userId)))
+          : isMine && tab === 'seguidores' ? Promise.resolve(new Set(ids))
+          : getFollowsMe(ids).catch(() => new Set<string>()),
+        placesList.length ? getFavoritePatioIds().then((placeIds) => new Set(placeIds)).catch(() => null) : Promise.resolve(null),
+      ]);
+      if (!active) return;
+      setMine(isMine);
+      setMeId(me);
+      setStatuses(nextStatuses);
+      setFollowsMe(followers);
+      setPlaceIds(myPlaces);
+      setPlaces(placesList);
+      setPeople(list);
+    })().catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, [id, patioId, tab, demo]);
+  }, [id, patioId, tab, demo, attempt]);
 
-  // Lo que tú sigues se quita deslizando, como en Patios; pide confirmar.
-  const unfollow = (key: string, name: string, kind: 'person' | 'place') => {
-    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir ${kind === 'person' ? 'a ' : ''}${name}.`), [
+  // Tus seguidos cambian al momento, como en Instagram.
+  const bump = (delta: number) => {
+    if (mine) setCounts((current) => current && { ...current, seguidos: Math.max(0, current.seguidos + delta) });
+  };
+
+  // «Seguir» sigue (o pide, si es privado); «Solicitado» retira la solicitud; «Siguiendo»
+  // pregunta antes de dejar de seguir, como toda lista de Patio. La fila se queda.
+  const applyFollow = async (person: FollowListPerson, on: boolean) => {
+    const before = statuses?.[person.userId] ?? 'none';
+    if (demo) {
+      setDemoFollow(person, on);
+      setStatuses((current) => ({ ...current, [person.userId]: on ? 'accepted' : 'none' }));
+      bump(on ? 1 : -1);
+      return;
+    }
+    if (!meId) {
+      router.push({ pathname: '/comunidad-acceso', params: { returnTo: `/foodie/${person.userId}` } });
+      return;
+    }
+    setBusyId(person.userId);
+    try {
+      let next: FollowStatus = 'none';
+      if (on) {
+        next = await followProfile(person.userId);
+        track('follow_person', { status: next });
+      } else {
+        await unfollowProfile(person.userId);
+      }
+      setStatuses((current) => ({ ...current, [person.userId]: next }));
+      if (before !== 'accepted' && next === 'accepted') bump(1);
+      if (before === 'accepted' && next !== 'accepted') bump(-1);
+      Haptics.selectionAsync().catch(() => {});
+    } catch {
+      Alert.alert(noWidow('No se pudo actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+  const pressFollow = (person: FollowListPerson) => {
+    if (busyId) return;
+    const status = statuses?.[person.userId] ?? 'none';
+    if (status !== 'accepted') { void applyFollow(person, status === 'none'); return; }
+    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir a ${person.name}.`), [
       { text: 'Cancelar', style: 'cancel' },
-      { text: 'Dejar de seguir', style: 'destructive', onPress: () => {
-        const work = kind === 'person'
-          ? (demo ? Promise.resolve(setDemoFollow({ userId: key, name }, false)) : unfollowProfile(key)) : removeFavoritePatios([key]).then(() => removePatioFollows([key]));
-        work.then(() => {
-          if (kind === 'person') setPeople((current) => (current ?? []).filter((person) => person.userId !== key));
-          else setPlaces((current) => current.filter((place) => place.id !== key));
-          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-        }).catch(() => Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
-      } },
+      { text: 'Dejar de seguir', style: 'destructive', onPress: () => { void applyFollow(person, false); } },
     ]);
   };
-  const unfollowable = (key: string, name: string, kind: 'person' | 'place', row: ReactElement) => (mine && tab === 'siguiendo' && !patioId ? (
-    <SwipeRow key={key} enabled background={[theme.surface]} actions={[{ label: 'Dejar\nde seguir', color: theme.danger, accessibilityLabel: `Dejar de seguir ${name}`, onPress: () => unfollow(key, name, kind) }]}>
-      {row}
-    </SwipeRow>
-  ) : row);
+  const followButton = (person: FollowListPerson) => {
+    if (patioId || !statuses || person.userId === meId) return undefined;
+    return (
+      <FollowButton style={s.followButton} status={statuses[person.userId] ?? 'none'} followsYou={followsMe.has(person.userId)} name={person.name}
+        busy={busyId === person.userId} onPress={() => pressFollow(person)} />
+    );
+  };
+
+  // Un lugar se sigue y se deja de seguir como en su ficha (lib/favorites); dejarlo pregunta.
+  const pressPlace = (place: FollowedPlace) => {
+    const on = !placeIds?.has(place.id);
+    const run = () => {
+      toggleFavoritePatio(place.id).then((next) => {
+        setPlaceIds(new Set(next));
+        bump(on ? 1 : -1);
+        Haptics.selectionAsync().catch(() => {});
+      }).catch(() => Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
+    };
+    if (on) { run(); return; }
+    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir ${place.name}.`), [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Dejar de seguir', style: 'destructive', onPress: run },
+    ]);
+  };
+  const placeButton = (place: FollowedPlace) => (placeIds ? (
+    <FollowButton style={s.followButton} place status={placeIds.has(place.id) ? 'accepted' : 'none'} name={place.name} onPress={() => pressPlace(place)} />
+  ) : undefined);
+
+  const searched = fold(query).replace(/^@/, '');
+  const shownPeople = useMemo(() => (people ?? []).filter((person) => !searched || fold(person.name).includes(searched) || (!!person.handle && fold(person.handle).includes(searched))), [people, searched]);
+  const shownPlaces = useMemo(() => places.filter((place) => !searched || fold(place.name).includes(searched) || (!!place.colonia && fold(place.colonia).includes(searched))), [places, searched]);
+  const tabs = [
+    { key: 'seguidores' as const, label: countLabel(counts?.seguidores, 'seguidor', 'seguidores') },
+    { key: 'siguiendo' as const, label: countLabel(counts?.seguidos, 'seguido', 'seguidos') },
+  ];
+  const back = () => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
 
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); }} accessibilityRole="button" accessibilityLabel="Volver">
-          <Ionicons name="chevron-back" size={20} color={theme.text} />
-        </TouchableOpacity>
-        {patioId ? <Text accessibilityRole="header" style={[s.navTitle, { color: theme.text }]}>Seguidores</Text> : <Segmented value={tab} onChange={setTab} minWidth={104} options={[{ key: 'seguidores', label: 'Seguidores' }, { key: 'siguiendo', label: 'Siguiendo' }]} />}
-        <View style={s.navButton} />
-      </View>
-      <ScrollView onScrollBeginDrag={() => closeOpenSwipeRow()} onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
-        {__DEV__ && patioId === DEMO_BUSINESS_ID && <Text style={[s.empty, { color: theme.textSecondary, marginTop: 0, marginBottom: 16 }]}>{noWidow('Seguidores de ejemplo')}</Text>}
+      <NavBar title={title} onBack={back} />
+      {!patioId && (
+        <View style={[s.tabs, { borderColor: theme.border }]}>
+          <IconTabs options={tabs} value={tab} onChange={(next) => { setQuery(''); setTab(next); }} />
+        </View>
+      )}
+      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
+        {__DEV__ && patioId === DEMO_BUSINESS_ID && <Text style={[s.note, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Seguidores de ejemplo')}</Text>}
         {people === null && !failed ? (
-          <ActivityIndicator style={{ marginTop: 48 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
+          <ActivityIndicator style={s.loading} color={theme.textSecondary} accessibilityLabel="Cargando" />
         ) : failed ? (
-          <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('No pudimos cargar la lista. Revisa tu conexión.')}</Text>
+          <LoadError title="No pudimos cargar la lista" onRetry={() => setAttempt((current) => current + 1)} />
         ) : !people?.length && !places.length ? (
-          <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow(patioId ? 'Todavía nadie sigue este lugar.' : tab === 'seguidores' ? 'Todavía nadie sigue este perfil, o es privado.' : 'Este perfil todavía no sigue a nadie, o es privado.')}</Text>
+          <EmptyState icon="people-outline" title={patioId ? 'Todavía nadie sigue este lugar' : tab === 'seguidores' ? 'Todavía nadie sigue este perfil, o es privado' : 'Este perfil todavía no sigue a nadie, o es privado'} />
         ) : (<>
-          {!!people?.length && (
-            <>
-              {places.length ? <GroupLabel first>Personas</GroupLabel> : <View style={s.unlabeled} />}
-              <Group>
-                {people.map((person) => unfollowable(person.userId, person.name, 'person', (
-                  <Row key={person.userId} lead={<AvatarCircle name={person.name} avatarUrl={person.avatarUrl} backgroundColor={theme.surface2} textColor={theme.textSecondary} />}
-                    title={person.name} strong sub={person.handle ? `@${person.handle}` : undefined} chevron accessibilityLabel={`Ver perfil de ${person.name}`}
-                    onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: person.userId, name: person.name } })} />
-                )))}
-              </Group>
-            </>
+          <SearchField style={s.search} value={query} onChangeText={setQuery} placeholder="Buscar" accessibilityLabel={`Buscar en ${tab === 'seguidores' ? 'seguidores' : 'seguidos'}`} />
+          {!shownPeople.length && !shownPlaces.length && <EmptyState icon="search-outline" title="Sin resultados" minHeight={240} />}
+          {!!shownPeople.length && (
+            <Group plain>
+              {shownPeople.map((person) => (
+                <Row key={person.userId} lead={<AvatarCircle name={person.name} avatarUrl={person.avatarUrl} backgroundColor={theme.surface2} textColor={theme.textSecondary} />}
+                  title={person.name} strong sub={person.handle ? `@${person.handle}` : undefined} accessory={followButton(person)} accessibilityLabel={`Ver perfil de ${person.name}`}
+                  onPress={() => router.push({ pathname: '/foodie/[id]', params: { id: person.userId, name: person.name } })} />
+              ))}
+            </Group>
           )}
-          {!!places.length && (
+          {!!shownPlaces.length && (
             <>
-              <GroupLabel first={!people?.length}>Lugares</GroupLabel>
-              <Group>
-                {places.map((place) => unfollowable(place.id, place.name, 'place', (
-                  <Row key={place.id} lead={<IconTile icon="storefront-outline" />} title={place.name} strong chevron accessibilityLabel={`Ver ${place.name}`}
+              <GroupLabel plain first={!shownPeople.length}>Lugares</GroupLabel>
+              <Group plain>
+                {shownPlaces.map((place) => (
+                  <Row key={place.id} lead={<IconTile icon="storefront-outline" />} title={place.name} strong sub={place.colonia} accessory={placeButton(place)}
+                    accessibilityLabel={place.colonia ? `Ver ${place.name}, ${place.colonia}` : `Ver ${place.name}`}
                     onPress={() => router.push({ pathname: '/patio/[id]', params: { id: place.id } })} />
-                )))}
+                ))}
               </Group>
             </>
           )}
@@ -147,9 +277,11 @@ function FollowListScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  nav: { minHeight: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  navTitle: { flex: 1, textAlign: 'center', fontSize: 17, lineHeight: 22, fontWeight: '700' },
-  unlabeled: { height: 8 },
-  empty: { marginTop: 48, textAlign: 'center', fontSize: 15, lineHeight: 20 },
+  // Orilla de la barra fija: la lista pasa por debajo de las pestañas.
+  tabs: { borderBottomWidth: StyleSheet.hairlineWidth },
+  search: { marginTop: 12, marginBottom: 4 },
+  loading: { marginTop: 48 },
+  note: { ...Type.note, marginTop: 12 },
+  // A 12 de la orilla de la fila: 16 de la pantalla, como el margen.
+  followButton: { marginRight: Layout.inset },
 });

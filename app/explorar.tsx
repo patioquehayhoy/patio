@@ -5,7 +5,8 @@ import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { DishPeek, type DishPeekItem } from '@/components/dish-peek';
 import { publicCurrency } from '@/lib/prices';
 import { hasVegetarian } from '@/lib/dish-diet';
-import { BusinessCategoryIcon, PatioGiros } from '@/components/business-category-icon';
+import { PatioGiros } from '@/components/business-category-icon';
+import { PlaceDrop } from '@/components/place-marks';
 import { mapMarkerDetail } from '@/lib/business-category-icons';
 import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { Ionicons } from '@expo/vector-icons';
@@ -28,6 +29,7 @@ import { useFoodieFilters } from '@/lib/foodie-filters-context';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { useExploreSheet } from '@/lib/use-explore-sheet';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
+import { noResultsTitle } from '@/lib/search-copy';
 import { noWidow } from '@/lib/typography';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { createCollection, getCollections, type PatioCollection } from '@/lib/collections';
@@ -108,25 +110,8 @@ function makeStyles(t: Theme) {
     // Claro y oscuro: mismo punto naranja sin contorno; solo cambia la fuerza de la sombra leve.
     mapDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: t.accent, shadowColor: '#000', shadowOpacity: t.isDark ? 0.35 : 0.18, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 2 },
     pinHitArea: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
-    // Gota invertida como UNA sola pieza (no círculo + triángulo pegado):
-    // cuadrado con 3 esquinas redondeadas al 50% y la esquina inferior
-    // izquierda recta, rotado -45° — la técnica clásica del pin de mapa (el
-    // mismo truco detrás del marcador de Google Maps). Como es una forma
-    // continua, el anillo de abajo (mismo corte + misma rotación) la cubre
-    // completa sin dejar ninguna parte fuera — a diferencia del círculo +
-    // triángulo suelto de antes. El ícono adentro se contrarrota +45° para
-    // quedar derecho.
-    // Sin borde propio en reposo — un hairline blanco/negro fijo se veía
-    // como un filo indeseado alrededor de la gota, sobre todo en oscuro.
-    pinCategory: { width: 26, height: 26, borderTopLeftRadius: 13, borderTopRightRadius: 13, borderBottomRightRadius: 13, borderBottomLeftRadius: 0, transform: [{ rotate: '-45deg' }], alignItems: 'center', justifyContent: 'center', backgroundColor: t.isDark ? 'rgba(18,19,22,0.90)' : 'rgba(255,255,255,0.92)', shadowColor: '#000', shadowOffset: { width: 0, height: 3 }, shadowOpacity: t.isDark ? 0.24 : 0.12, shadowRadius: 6, elevation: 3 },
-    // El relleno normal del pin no es 100% opaco (92%/90% arriba) — a
-    // propósito, deja pasar un poco el mapa de abajo. Pero cuando hay un
-    // degradado detrás (seleccionado o match), ese 8-10% de transparencia
-    // deja que el color se filtre A TRAVÉS de todo el pin, no solo se asome
-    // en el anillo — se ve como un "corte"/silueta de la capa de atrás.
-    // Este override fuerza opacidad completa SOLO mientras el degradado
-    // está activo, para taparlo del todo.
-    pinCategoryOpaque: { backgroundColor: t.isDark ? 'rgb(18,19,22)' : '#FFFFFF' },
+    // La gota vive en components/place-marks.tsx (`PlaceDrop`), la misma en la ficha y en
+    // el mapa de un lugar.
     // Sigue viva para el marker de CLUSTER (`clusterMarkerElements` más
     // abajo), que conserva la forma de globo clásica — no participa en la
     // selección ni en el anillo, no tenía el problema de la gota.
@@ -309,6 +294,7 @@ export default function ExplorarScreen() {
     isFiltering,
     openSearch,
     query,
+    submittedQuery,
     savedIds,
     mapFilteredPatios,
     searchActive,
@@ -710,9 +696,7 @@ export default function ExplorarScreen() {
               />
             </View>
           )}
-          <View style={[s.pinCategory, (showSelectedOverlay || showMatch) && s.pinCategoryOpaque]}>
-            <View style={{ transform: [{ rotate: '45deg' }] }}><BusinessCategoryIcon context="map" category={patio.categories[0] ?? 'Fondita'} size={16} color={followed ? theme.accent : theme.text} /></View>
-          </View>
+          <PlaceDrop category={patio.categories[0] ?? 'Fondita'} followed={followed} opaque={showSelectedOverlay || showMatch} />
           </> : <View style={s.mapDotWrap}><View style={[s.mapDot, !followed && { backgroundColor: theme.text }, showMatch && { backgroundColor: theme.accent, borderColor: theme.accent }]} /></View>}
         </View>
       </Marker>
@@ -742,9 +726,7 @@ export default function ExplorarScreen() {
         }}>
         <View style={s.pinHitArea}>
           {showCategoryIcons ? (
-            <View style={s.pinCategory}>
-              <View style={{ transform: [{ rotate: '45deg' }] }}><BusinessCategoryIcon context="map" category={patio.categories[0] ?? 'Fondita'} size={16} color={followed ? theme.accent : theme.text} /></View>
-            </View>
+            <PlaceDrop category={patio.categories[0] ?? 'Fondita'} followed={followed} />
           ) : <View style={s.mapDotWrap}><View style={[s.mapDot, !followed && { backgroundColor: theme.text }]} /></View>}
         </View>
       </Marker>
@@ -1093,8 +1075,8 @@ export default function ExplorarScreen() {
                     <Ionicons name="search" size={32} color={theme.textSecondary} />
                   </View>
                   <Text style={s.emptyEyebrow} allowFontScaling={true}>{noWidow('Sin resultados')}</Text>
-                  <Text style={s.emptyTitle} allowFontScaling={true}>{noWidow('No hay coincidencias cerca')}</Text>
-                  <Text style={s.emptySub} allowFontScaling={true}>{noWidow('Mueve el mapa o cambia tu búsqueda.')}</Text>
+                  <Text style={s.emptyTitle} allowFontScaling={true}>{noWidow(noResultsTitle(submittedQuery))}</Text>
+                  <Text style={s.emptySub} allowFontScaling={true}>{noWidow('Dale una vuelta al mapa o échate otro antojo.')}</Text>
                   {!!emptyResultsSuggestions.length && (
                     <>
                       <Text style={s.emptyPruebaLabel} allowFontScaling={true}>{noWidow('Cerca de ti')}</Text>

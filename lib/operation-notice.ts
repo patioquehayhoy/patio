@@ -1,4 +1,5 @@
 import { markClosedToday } from '@/lib/closed-days';
+import { atHour, hourLabel } from '@/lib/horario';
 import { supabase } from '@/lib/supabase';
 
 // Avisos de operación (gratis, v4 §4): el dueño elige qué pasa hoy y, si hace
@@ -6,46 +7,115 @@ import { supabase } from '@/lib/supabase';
 // operation-notice.ts; una prueba compara las dos copias).
 export type OperationKind = 'late' | 'early' | 'closed' | 'soldout' | 'fresh';
 
-export const OPERATION_OPTIONS: { kind: OperationKind; label: string; needsTime: boolean; needsDish?: boolean; defaultTime?: string }[] = [
+export const OPERATION_OPTIONS: { kind: OperationKind; label: string; needsTime: boolean; needsText?: boolean; defaultTime?: string }[] = [
   { kind: 'late', label: 'Abrimos tarde', needsTime: true, defaultTime: '20:00' },
   { kind: 'early', label: 'Cerramos temprano', needsTime: true, defaultTime: '16:00' },
   { kind: 'closed', label: 'Hoy no abrimos', needsTime: false },
   { kind: 'soldout', label: 'Se acabó', needsTime: false },
-  // Por tandas (2026-11-21): «Recién salido: Bolillo.», hasta 3 al día.
-  { kind: 'fresh', label: 'Recién salido', needsTime: false, needsDish: true },
+  // Por tandas (2026-11-21), hasta 3 al día; el aviso lo escribe el negocio (6 dic 2026).
+  { kind: 'fresh', label: 'Recién salido', needsTime: false, needsText: true },
 ];
 
-/** «20:00» → «8 pm»; «08:30» → «8:30 am»; «13:00» → «1 pm». */
+/** «20:00» → «8 pm»; «08:30» → «8:30 am»; «13:00» → «1 pm». null si no es «HH:MM». */
 export function operationHourLabel(hhmm: string): string | null {
   const match = /^(\d{2}):(\d{2})$/.exec(hhmm);
   if (!match) return null;
   const hours = Number(match[1]);
   const minutes = Number(match[2]);
   if (hours > 23 || minutes > 59) return null;
-  const meridiem = hours < 12 ? 'am' : 'pm';
-  const hour = hours % 12 === 0 ? 12 : hours % 12;
-  return `${hour}${minutes ? `:${String(minutes).padStart(2, '0')}` : ''} ${meridiem}`;
+  return hourLabel(hours * 60 + minutes);
 }
 
 
-/** Nombre de platillo para «Recién salido»: una línea, sin punto final, hasta 60 letras. */
-export function freshDishName(dish?: string | null): string | null {
-  const clean = (dish ?? '').replace(/\s+/g, ' ').trim().replace(/[.。]+$/, '').slice(0, 60).trim();
-  return clean || null;
+/**
+ * Un renglón (Parco, 7 dic 2026; docs/AVISOS_LARGO_2026-12-06.md): 40 letras llegan completas
+ * en la notificación cerrada de Android (3 de cada 4 teléfonos en México) y en la del iPhone.
+ * Es el tope del aviso que escribe el negocio («Recién salido», `fresh`) y del renglón de la
+ * promoción. Nada se recorta: lo que pasa, el servidor lo rechaza (422) y la app dice cuánto
+ * quitar. Los detalles de la promoción (opcionales, hasta 140) solo se ven en la ficha.
+ */
+export const NOTICE_LINE_MAX = 40;
+export const FRESH_MAX = NOTICE_LINE_MAX;
+export const PROMO_DETAILS_MAX = 140;
+
+/** Como se guarda: espacios y saltos seguidos cuentan uno y las orillas no cuentan. */
+export function cleanNoticeText(text?: string | null): string {
+  return (text ?? '').replace(/\s+/g, ' ').trim();
 }
 
-/** «Hoy abrimos a las 8 pm.» — «a la 1 pm» en singular. null si falta la hora (o el platillo). */
-export function operationNoticeText(kind: OperationKind, time?: string | null, dish?: string | null): string | null {
+/** Letras como las cuenta la base (`char_length`): un emoji cuenta una. */
+export function noticeLetters(text?: string | null): number {
+  return Array.from(cleanNoticeText(text)).length;
+}
+
+/** Cuántas letras sobran; 0 si cabe. */
+export function lettersOver(text: string | null | undefined, max: number): number {
+  return Math.max(0, noticeLetters(text) - max);
+}
+
+/** «1 letra» · «8 letras». */
+export function lettersCount(count: number): string {
+  return `${count} ${count === 1 ? 'letra' : 'letras'}`;
+}
+
+/** Lo que contesta el servidor (422) si el renglón no cabe. */
+export function lineTooLongMessage(over: number): string {
+  return `Tu aviso es de un renglón, hasta ${NOTICE_LINE_MAX} letras. Quita ${lettersCount(over)}.`;
+}
+
+/** Lo que contesta el servidor (422) si los detalles de la promoción no caben. */
+export function detailsTooLongMessage(over: number): string {
+  return `Los detalles son de hasta ${PROMO_DETAILS_MAX} letras. Quita ${lettersCount(over)}.`;
+}
+
+/**
+ * «Recién salido» lo escribe el negocio completo (Parco, 6 dic 2026: «Recién salió la sopa»,
+ * «Ya hay agua de jamaica»). Llega tal cual: si pasa del renglón, se rechaza (7 dic 2026).
+ */
+export function freshNoticeText(text?: string | null): string | null {
+  return cleanNoticeText(text) || null;
+}
+
+/** El botón apagado cuando sobra (como «Escribe tu aviso»): «Quita 1 letra» · «Quita 8 letras». */
+export function removeLettersLabel(over: number): string {
+  return `Quita ${lettersCount(over)}`;
+}
+
+/** Lo que oye VoiceOver cuando sobra: «1 letra de más» · «8 letras de más». */
+export function lettersOverLabel(over: number): string {
+  return `${lettersCount(over)} de más`;
+}
+
+/**
+ * Dónde empieza lo que sobra en lo escrito tal cual (con sus espacios), para marcarlo en la
+ * caja; null si cabe. Cuenta como se guarda: espacios seguidos valen uno y las orillas, nada.
+ */
+export function noticeOverflowStart(raw: string, max: number): number | null {
+  let counted = 0;
+  let gap = false;
+  let index = 0;
+  for (const char of raw) {
+    if (/\s/.test(char)) gap = counted > 0;
+    else {
+      counted += gap ? 2 : 1;
+      gap = false;
+      if (counted > max) return index;
+    }
+    index += char.length;
+  }
+  return null;
+}
+
+/** «Hoy abrimos a las 8 pm.» — «a la 1 pm» en singular. null si falta la hora (o el texto de «Recién salido»). */
+export function operationNoticeText(kind: OperationKind, time?: string | null, text?: string | null): string | null {
   if (kind === 'closed') return 'Hoy no abrimos.';
   if (kind === 'soldout') return 'Se acabó lo de hoy.';
-  if (kind === 'fresh') {
-    const name = freshDishName(dish);
-    return name ? `Recién salido: ${name}.` : null;
-  }
+  if (kind === 'fresh') return freshNoticeText(text);
   const hour = time ? operationHourLabel(time) : null;
   if (!hour) return null;
-  const article = hour.startsWith('1 ') || hour.startsWith('1:') ? 'a la' : 'a las';
-  return kind === 'late' ? `Hoy abrimos ${article} ${hour}.` : `Hoy cerramos ${article} ${hour}.`;
+  const [hours, minutes] = time!.split(':').map(Number);
+  const at = atHour(hours * 60 + minutes);
+  return kind === 'late' ? `Hoy abrimos ${at}.` : `Hoy cerramos ${at}.`;
 }
 
 export function timeFromDate(date: Date): string {
@@ -59,15 +129,15 @@ export function dateFromTime(hhmm: string): Date {
   return date;
 }
 
-export async function sendOperationNotice(negocioId: string, kind: OperationKind, time: string | null, dish?: string | null): Promise<{ delivered: number }> {
-  const { data, error } = await supabase.functions.invoke('send-operation-notice', { body: { fonditaId: negocioId, kind, time, ...(dish ? { dish } : {}) } });
+export async function sendOperationNotice(negocioId: string, kind: OperationKind, time: string | null, text?: string | null): Promise<{ delivered: number }> {
+  const { data, error } = await supabase.functions.invoke('send-operation-notice', { body: { fonditaId: negocioId, kind, time, ...(text ? { text } : {}) } });
   if (!error) {
     // «Hoy no abrimos»: hoy no cuenta como día sin publicar (lib/local-reminders.ts).
     if (kind === 'closed') await markClosedToday().catch(() => {});
     return { delivered: Number((data as { delivered?: unknown } | null)?.delivered ?? 0) };
   }
   const context = 'context' in error ? (error as { context?: unknown }).context : null;
-  if (context instanceof Response && [400, 403, 429].includes(context.status)) {
+  if (context instanceof Response && [400, 403, 422, 429].includes(context.status)) {
     const body = await context.clone().json().catch(() => null);
     if (typeof body?.error === 'string' && body.error.trim() && context.status !== 403) throw new Error(body.error.slice(0, 200));
   }

@@ -22,6 +22,7 @@ import { pickPhotos, PlacePhotoPermissionError, type PlacePhotoSource } from '@/
 import { similarPlaces } from '@/lib/recommendations';
 import { writeErrorMessage } from '@/lib/content-safety';
 import { reviewTags } from '@/lib/review-tags';
+import { SPEND_OPTIONS, type SpendBucket } from '@/lib/spend';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { supabase } from '@/lib/supabase';
 import { offerVisitsOnce } from '@/lib/visits-offer';
@@ -89,6 +90,8 @@ function ResenaContent() {
   const [stars, setStars] = useState(initialStars);
   const [selected, setSelected] = useState<string[]>([]);
   const [note, setNote] = useState('');
+  // Cuánto gastó por persona (5 dic 2026): opcional, de un toque; tocarlo otra vez lo quita.
+  const [spend, setSpend] = useState<SpendBucket | null>(null);
   // Fotos de la visita (2026-11-21, Jev: varias por visita; hasta 5). Cada una
   // dice, si quieres, de qué platillo es: así sale en ese platillo del menú.
   const [photos, setPhotos] = useState<{ uri: string; dish?: string }[]>([]);
@@ -120,7 +123,7 @@ function ResenaContent() {
   };
 
   const left = MAX_REVIEW_PHOTOS - photos.length;
-  const dirty = stars > 0 || selected.length > 0 || !!note.trim() || photos.length > 0;
+  const dirty = stars > 0 || selected.length > 0 || !!note.trim() || photos.length > 0 || spend !== null;
   const choosePhoto = async (source: PlacePhotoSource) => {
     try {
       const assets = await pickPhotos(source, left);
@@ -175,7 +178,7 @@ function ResenaContent() {
     }
     setSaving(true);
     try {
-      await savePatioRating(cleanId, { stars, reasons: selected, note, photos });
+      await savePatioRating(cleanId, { stars, reasons: selected, note, photos, ...(spend ? { spend } : {}) });
       track('review_published', { negocio_id: cleanId, stars, photos: photos.length, note: !!note?.trim() });
       // La primera reseña: ofrecer «Tus visitas» (al salir te preguntamos; cuenta en «Qué tan lleno»).
       void offerVisitsOnce();
@@ -258,6 +261,20 @@ function ResenaContent() {
         <Text style={s.sectionLabel} allowFontScaling={true}>{noWidow(tagLabel)}</Text>
         <View style={s.tagsWrap}>
           {TAGS.map((tag) => <Chip key={tag} label={tag} role="checkbox" selected={selected.includes(tag)} onPress={() => toggleTag(tag)} />)}
+        </View>
+
+        <Text style={s.sectionLabel} allowFontScaling={true}>{noWidow('¿Cuánto gastaste por persona? (opcional)')}</Text>
+        <View style={s.tagsWrap} accessibilityRole="radiogroup">
+          {SPEND_OPTIONS.map((option) => (
+            <Chip
+              key={option.value}
+              label={option.label}
+              role="radio"
+              selected={spend === option.value}
+              onPress={() => setSpend((current) => (current === option.value ? null : option.value))}
+              accessibilityLabel={`${option.spoken} por persona`}
+            />
+          ))}
         </View>
 
         <Group padded style={s.noteCard}>

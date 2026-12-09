@@ -74,7 +74,7 @@ export default function AvisosLugaresScreen() {
       <NavBar title="Elegir lugares" onBack={() => router.back()} />
       <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
         <Text style={[s.help, { color: theme.textSecondary }]}>
-          {noWidow('«Todas»: te avisamos al momento en que publica. «Personalizadas»: va en tu resumen del día, un solo aviso con tus lugares (8:00 para desayunos, 11:30 para la comida y 17:30 si hay algo nuevo). «Ninguna»: no te avisamos.')}
+          {noWidow('«Todas»: te avisamos al momento en que publica. «Personalizadas»: va en tu resumen del día, un solo aviso con tus lugares (8\u00A0am para desayunos, 11:30\u00A0am para la comida y 5:30\u00A0pm si hay algo nuevo). «Ninguna»: no te avisamos.')}
         </Text>
         {places === null && !failed ? (
           <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando" />

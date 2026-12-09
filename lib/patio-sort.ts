@@ -18,7 +18,7 @@ export function patioDistance(origin: Coordinates | null, patio: Coordinates & {
   return distances.length ? Math.min(...distances) : null;
 }
 
-/** Orders by the same typical price the card shows (2026-11-08), never by a menu extreme. */
+/** Orders by the price the card shows: the middle of its menu without extremes, the menu price or what people spend (5 dic 2026). */
 export function patioTypicalPrice(patio: Pick<Patio, 'price' | 'menu'> & Pick<Partial<Patio>, 'menuPrices'>): number | null {
   return patioCardPrice(patio).value;
 }

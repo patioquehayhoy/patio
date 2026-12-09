@@ -61,6 +61,9 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     // El perfil también muestra sus fotos y reseñas (2026-11-15).
     'expo-image': { Image: 'Image' },
     '@/lib/photo-hash': { photoPlaceholder: () => undefined },
+    // Tu foto, como Instagram (5 dic 2026): cambiarla o quitarla al momento.
+    'expo-image-picker': { launchImageLibraryAsync: async () => ({ canceled: true, assets: [] }) },
+    '@/lib/avatar': { changeProfileAvatar: async (uri) => uri },
     // Tocar una foto o una reseña abre sus publicaciones (3 dic 2026).
     '@/lib/profile-posts': { holdProfilePosts() {} },
     // Como Instagram (3 dic 2026): sus reseñas como publicaciones y la transición zoom.
@@ -88,6 +91,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/lib/profile-privacy': {
       getProfileStats: async () => { if (failRead) throw new Error('Network failed'); return { reviews: 0, likes: 0, followers: 0, following: 0 }; },
       getFollowStatus: async () => 'none',
+      getFollowsMe: async () => new Set(),
       getTopPlaces: async () => [],
       followProfile: async (target) => { writes.push(['profile_follows', { followed_id: target }]); if (failWrite) throw new Error('Offline'); return 'accepted'; },
       unfollowProfile: async () => { writes.push(['profile_follows', 'delete']); if (failWrite) throw new Error('Offline'); },
@@ -125,8 +129,8 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
   return {
     alerts, routes, writes, render, nodes, text,
     async mount() { render(); focus(); await new Promise(setImmediate); render(); },
-    // «Seguir» es el botón compacto de todos (components/compact-button).
-    action() { return nodes().find((node) => node.type === 'CompactButton' && node.props.selected !== undefined); },
+    // «Seguir» es la pieza de todos (components/follow-button); guardar, el botón compacto.
+    action() { return nodes().find((node) => node.type === 'FollowButton' || (node.type === 'CompactButton' && node.props.selected !== undefined)); },
   };
 }
 
@@ -154,7 +158,7 @@ for (const kind of ['profile', 'collection']) {
     await screen.action().props.onPress();
     screen.render();
     assert.equal(screen.writes.length, 1);
-    assert.equal(screen.action().props.selected, false);
+    assert.equal(screen.action().props.status, 'none');
     assert.equal(screen.alerts.length, 1);
   });
 

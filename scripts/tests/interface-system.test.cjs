@@ -138,6 +138,42 @@ test('icons come in six sizes', () => {
   assert.deepEqual(wrong, []);
 });
 
+// Cada ícono, con su dibujo en el centro de su caja (7 dic 2026; Parco: «las palomitas, en su
+// recuadrito, desalineadas»). React Native centra la letra y algunos dibujos van corridos dentro
+// de ella: las palomitas, 3 pt a la izquierda a 22. La tabla lib/icon-optics.ts sale de las
+// fuentes (node scripts/design/icon-optics.mjs) y las piezas la aplican. Se mide como lo pinta
+// iOS, con scripts/design/glyph-geometry.cjs.
+test('every icon sits in the center of its box: the table comes from the fonts and the pieces apply it', () => {
+  const geometry = require('../design/glyph-geometry.cjs');
+  const regenerate = 'corre node scripts/design/icon-optics.mjs';
+  const table = geometry.readTable();
+  // Todo ícono que dibuja la app está en la tabla, con lo que miden las fuentes.
+  const missing = [...geometry.iconNames(ts)].filter(([name]) => !(name in table)).map(([name, at]) => `${name} (${at[0]})`);
+  assert.deepEqual(missing, [], `íconos sin medir: ${regenerate}`);
+  const stale = Object.entries(table).filter(([name, shift]) => !geometry.isIcon(name) || String(geometry.correction(name)) !== String(shift)).map(([name]) => name);
+  assert.deepEqual(stale, [], `la tabla no es la de las fuentes: ${regenerate}`);
+  // Con la tabla, ninguno queda a medio punto del centro en un tamaño del sistema, en @2x ni en @3x.
+  const off = [];
+  for (const [name, shift] of Object.entries(table)) {
+    for (const size of Object.values(geometry.iconSizes())) {
+      for (const scale of geometry.SCALES) {
+        const { dx, dy } = geometry.offsetAt(name, size, shift, scale);
+        if (Math.max(Math.abs(dx), Math.abs(dy)) >= geometry.VISIBLE) off.push(`${name} a ${size} en @${scale}x: ${dx.toFixed(2)}, ${dy.toFixed(2)}`);
+      }
+    }
+  }
+  assert.deepEqual(off, []);
+  // Las piezas pasan cada ícono por iconCentering, con su nombre y su tamaño: lo que dibujan lo
+  // eligen las pantallas. Los giros solo se dibujan con PatioGiros, que también.
+  const PIECES = ['group', 'action-sheet', 'compact-button', 'choice', 'post-actions', 'glass-icon', 'glass-button', 'business-category-icon'].map((name) => `components/${name}.tsx`);
+  const elements = geometry.iconElements(ts);
+  assert.deepEqual(elements.filter((icon) => PIECES.includes(icon.rel) && !icon.centered).map((icon) => icon.at), []);
+  assert.deepEqual(geometry.sourceFiles().filter((rel) => /PatioGiros\.ttf/.test(fs.readFileSync(path.join(root, rel), 'utf8'))), ['components/business-category-icon.tsx']);
+  // En una pantalla, un ícono escrito que la tabla mueve también pasa por iconCentering.
+  const loose = elements.filter((icon) => !icon.centered && icon.names.some((name) => String(table[name]) !== '0,0'));
+  assert.deepEqual(loose.map((icon) => `${icon.at} ${icon.names.join(' ')}`), []);
+});
+
 test('pressing answers the same everywhere: a row lights up, 0.7 on controls, 0.85 on filled buttons', () => {
   // Sin bajar de opacidad: lo que se ilumina (fila, caja y renglón de menú) y el fondo que cierra una hoja.
   const LIGHTS = new Set(['components/group.tsx', 'components/action-sheet.tsx', 'components/library-sheet.tsx', 'components/foodie-filter-bar.tsx']);
@@ -199,7 +235,7 @@ test('the box, its outline and the big button are drawn only by their pieces', (
     'components/rename-dialog.tsx card', 'components/dish-peek.tsx card', // flotan
     'components/place-photo-picker.tsx frame', 'app/patio/[id].tsx mapPanel', // foto y mapa, con Contour
     'app/favoritos.tsx cardTop', 'app/favoritos.tsx cardBottom', // la caja de A–Z, por pedazos, con Contour
-    'app/onboarding.tsx role', 'app/onboarding.tsx artCardWrap', // en vidrio, sobre foto
+    'app/onboarding.tsx artCardWrap', // en vidrio, sobre foto
   ]);
   const wrong = [];
   visit((context) => {
@@ -209,8 +245,8 @@ test('the box, its outline and the big button are drawn only by their pieces', (
     const radius = style.props.borderRadius ?? style.props.borderTopLeftRadius ?? style.props.borderBottomLeftRadius;
     if (radius === 'Radius.card' && context.rel !== 'components/group.tsx' && !BOX.has(key)) wrong.push(`${context.at(context.node)} ${style.name}: usa Group o BoxButton`);
     const height = style.props.minHeight ?? style.props.height;
-    if (radius === 'Radius.control' && context.rel !== 'components/button.tsx' && /button|btn|cta/i.test(style.name) && key !== 'app/coleccion/[id].tsx shareButton') wrong.push(`${context.at(context.node)} ${style.name}: usa Button`);
-    if ((height === '50' || height === '54' || height === 'Layout.button') && style.props.backgroundColor && context.rel !== 'components/button.tsx' && /button|btn|cta|publish|save|send/i.test(style.name) && key !== 'app/coleccion/[id].tsx shareButton') wrong.push(`${context.at(context.node)} ${style.name}: usa Button`);
+    if (radius === 'Radius.control' && context.rel !== 'components/button.tsx' && /button|btn|cta/i.test(style.name)) wrong.push(`${context.at(context.node)} ${style.name}: usa Button`);
+    if ((height === '50' || height === '54' || height === 'Layout.button') && style.props.backgroundColor && context.rel !== 'components/button.tsx' && /button|btn|cta|publish|save|send/i.test(style.name)) wrong.push(`${context.at(context.node)} ${style.name}: usa Button`);
   });
   assert.deepEqual(wrong, []);
 });
@@ -249,6 +285,9 @@ test('there are no lines between rows', () => {
     'app/patio/[id].tsx cartaHead', // dónde acaba lo de hoy y empieza la carta
     'components/section-bar.tsx wrap', 'components/menu-composer.tsx bar', // orilla de una barra fija
     'components/comments-panel.tsx bar', // orilla de la barra fija del campo de comentario (sobre el teclado)
+    'app/foodie/seguidores.tsx tabs', // orilla de las pestañas fijas de seguidores y seguidos (la lista pasa por debajo), como Instagram
+    'app/mapa/[id].tsx bar', // orilla de la barra fija de «Cómo llegar» en el mapa de un lugar
+    'components/notice-compose.tsx bar', // orilla de la barra fija del aviso (Avisar y Aviso especial): la vista previa se queda junto al botón
     'app/explorar.tsx pinPointer', // la punta de un pin
   ]);
   const wrong = [];
@@ -304,6 +343,18 @@ test('choosing and small buttons come from the shared pieces', () => {
   assert.deepEqual(wrong, []);
 });
 
+test('the verified seal is one piece, glued to the last word of the name', () => {
+  // Parco, 6 dic 2026: en los comentarios el sello se iba a la orilla de la fila («súper
+  // alejada»). Uno solo (components/verified-mark), dentro del texto del nombre.
+  const wrong = sources
+    .filter(({ rel, sf }) => rel !== 'components/verified-mark.tsx' && /checkmark\.seal|ANDROID_ICONS\.verified|Negocio verificado/.test(sf.getFullText()))
+    .map(({ rel }) => rel);
+  assert.deepEqual(wrong, []);
+  assert.match(fs.readFileSync(path.join(root, 'components/verified-mark.tsx'), 'utf8'), /'\\u00A0'/, 'the seal brings its non-breaking space');
+  // Un nombre que lleva el sello nunca ocupa todo el ancho: lo empujaría a la orilla.
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/comment-thread.tsx'), 'utf8'), /author: \{ flex: 1/);
+});
+
 test('the row tokens add up to one text column, with the same air on every side of the tile', () => {
   const layout = tokensOf('Layout');
   assert.equal(layout.inset, layout.row);
@@ -337,4 +388,36 @@ test('what you touch takes a quarter of its height; what contains, one inside th
   assert.match(read('components/notice-card.tsx'), /notice: \{[^}]*borderRadius: Radius\.sheet - Layout\.screen/);
   assert.match(read('components/choice.tsx'), /segment: \{[^}]*borderRadius: Radius\.option - RAIL/);
   assert.match(read('components/bottom-tab-bar.tsx'), /borderRadius: \(BOTTOM_TAB_HEIGHT - 8\) \/ 2/);
+});
+
+test('swiping: past the buttons grows what sits beside them; the full swipe covers with the last action', () => {
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  const row = read('components/swipe-row.tsx');
+  // El aire de 12 de los platillos crece, nunca un rojo pegado al platillo (6 dic 2026).
+  assert.match(row, /const fill = actionGap > 0 \? background\[0\] : actions\[0\]\?\.color;/);
+  assert.match(row, /cover\.value = reduce \? \(past \? 1 : 0\) : withTiming\(past \? 1 : 0, COVER\)/);
+  assert.match(row, /\{fullSwipe && actions\[last\] && \(/);
+});
+
+test('the ficha decides the meta line by measuring, never by cutting it under the button', () => {
+  const ficha = fs.readFileSync(path.join(root, 'app/patio/[id].tsx'), 'utf8');
+  assert.doesNotMatch(ficha, /heroMeta: \{ height:/, 'the row grows instead of cutting');
+  assert.match(ficha, /const metaStacked = metaRowWidth > 0 && metaLineWidth > metaRoom;/);
+  assert.match(ficha, /metaMeasure: \{ position: 'absolute'/);
+  assert.doesNotMatch(ficha, /setMetaStacked/);
+});
+
+test('arriving at a dish: a third down, lit in the system gray, gone with your first gesture, never by time', () => {
+  const ficha = fs.readFileSync(path.join(root, 'app/patio/[id].tsx'), 'utf8');
+  // A un tercio de la pantalla, con su sección arriba (Parco, 7 dic 2026, opción A).
+  assert.match(ficha, /cardY \+ menuY \+ groupTop \+ dishTop - Math\.round\(windowHeight \/ 3\)/);
+  // El gris de lo elegido es la pieza `Lit`, no un fondo dibujado aquí.
+  assert.match(ficha, /<Lit on style=\{s\.dishLit\} \/>/);
+  // Se apaga con el primer toque o desplazamiento, en los 200 ms de Patio; nunca un temporizador.
+  assert.match(ficha, /onTouchStart=\{leaveArrival\}/);
+  assert.match(ficha, /Animated\.timing\(arrivedFade, \{ toValue: 0, duration: Motion\.ms/);
+  const leave = ficha.slice(ficha.indexOf('const leaveArrival'), ficha.indexOf('useEffect(', ficha.indexOf('const leaveArrival')));
+  assert.doesNotMatch(leave, /setTimeout/);
+  // VoiceOver lee ese platillo.
+  assert.match(ficha, /AccessibilityInfo\.setAccessibilityFocus\(tag\)/);
 });

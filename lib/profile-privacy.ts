@@ -48,11 +48,55 @@ export async function followProfile(targetId: string): Promise<FollowStatus> {
   return getFollowStatus(targetId);
 }
 
+// Una lista larga se pregunta de 100 en 100: cada id viaja en la dirección de la consulta.
+async function inChunks<T>(ids: string[], ask: (chunk: string[]) => Promise<T[]>): Promise<T[]> {
+  const chunks: string[][] = [];
+  for (let start = 0; start < ids.length; start += 100) chunks.push(ids.slice(start, start + 100));
+  return (await Promise.all(chunks.map(ask))).flat();
+}
+
+/** Cómo sigues a cada persona de una lista (Seguir, Siguiendo o Solicitado), como Instagram. */
+export async function getMyFollowStatuses(ids: string[]): Promise<Record<string, FollowStatus>> {
+  const userId = await currentUserId();
+  if (!userId || !ids.length) return {};
+  const rows = await inChunks(ids, async (chunk) => {
+    const { data, error } = await supabase.from('profile_follows').select('followed_id,status')
+      .eq('follower_id', userId).in('followed_id', chunk);
+    if (error) throw error;
+    return (data ?? []) as { followed_id: string; status: string }[];
+  });
+  const statuses: Record<string, FollowStatus> = {};
+  for (const row of rows) statuses[row.followed_id] = row.status === 'pending' ? 'pending' : 'accepted';
+  return statuses;
+}
+
+/** Quiénes de una lista ya te siguen: a ellos el botón les dice «Seguir también», como Instagram. */
+export async function getFollowsMe(ids: string[]): Promise<Set<string>> {
+  const userId = await currentUserId();
+  if (!userId || !ids.length) return new Set();
+  const rows = await inChunks(ids, async (chunk) => {
+    const { data, error } = await supabase.from('profile_follows').select('follower_id')
+      .eq('followed_id', userId).eq('status', 'accepted').in('follower_id', chunk);
+    if (error) throw error;
+    return (data ?? []) as { follower_id: string }[];
+  });
+  return new Set(rows.map((row) => row.follower_id));
+}
+
 /** Deja de seguir o cancela la solicitud. */
 export async function unfollowProfile(targetId: string): Promise<void> {
   const userId = await currentUserId();
   if (!userId) throw new Error('Inicia sesión para continuar.');
   const { error } = await supabase.from('profile_follows').delete().eq('follower_id', userId).eq('followed_id', targetId);
+  if (error) throw error;
+}
+
+/** Quita a alguien de tus seguidores, como «Eliminar seguidor» de Instagram: no se le avisa
+ * y, si tu perfil es público, puede volver a seguirte (para que no, se bloquea). */
+export async function removeFollower(followerId: string): Promise<void> {
+  const userId = await currentUserId();
+  if (!userId) throw new Error('Inicia sesión para continuar.');
+  const { error } = await supabase.from('profile_follows').delete().eq('follower_id', followerId).eq('followed_id', userId);
   if (error) throw error;
 }
 
@@ -127,7 +171,7 @@ export async function getFollowList(targetId: string, kind: 'seguidores' | 'sigu
   });
 }
 
-export type FollowedPlace = { id: string; name: string };
+export type FollowedPlace = { id: string; name: string; colonia?: string };
 
 /** Lugares que sigue un perfil; vacío si es privado y no lo sigues. */
 export async function getFollowedPlaces(targetId: string): Promise<FollowedPlace[]> {
@@ -135,6 +179,19 @@ export async function getFollowedPlaces(targetId: string): Promise<FollowedPlace
   const { data, error } = await supabase.rpc('profile_followed_places', { target: targetId });
   if (error) throw error;
   return ((data ?? []) as any[]).map((row) => ({ id: row.negocio_id, name: row.nombre }));
+}
+
+/** La colonia de cada lugar, para el segundo renglón de la lista. De mejor esfuerzo: sin ella, solo el nombre. */
+export async function withColonias(places: FollowedPlace[]): Promise<FollowedPlace[]> {
+  const ids = places.map((place) => place.id).filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+  if (!ids.length) return places;
+  const rows = await inChunks(ids, async (chunk) => {
+    const { data, error } = await supabase.from('negocios').select('id, colonia').in('id', chunk);
+    if (error) throw error;
+    return (data ?? []) as { id: string; colonia?: string | null }[];
+  }).catch(() => [] as { id: string; colonia?: string | null }[]);
+  const byId = new Map(rows.map((row) => [row.id, row.colonia?.trim() || undefined]));
+  return places.map((place) => (byId.get(place.id) ? { ...place, colonia: byId.get(place.id) } : place));
 }
 
 export type TopPlace = { id: string; name: string; stars?: number };

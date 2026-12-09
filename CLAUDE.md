@@ -69,7 +69,8 @@ Toda pantalla y toda hoja, en los dos roles, se arma con las mismas piezas y
 medidas. Manda sobre cualquier otra medida de este archivo. Números en
 `lib/theme.tsx` (`Layout`, `Radius`, `Type`, `IconSize`, `Press`, `Motion`); piezas en
 `components/` (`group`, `button`, `compact-button`, `choice`, `field`, `edge`,
-`nav-bar`, `empty-state`, `load-error`, `place-list`, `sheet-grabber`); lo cuida
+`nav-bar`, `empty-state`, `load-error`, `place-list`, `sheet-grabber`, `glass-icon`,
+`verified-mark`); lo cuida
 `scripts/tests/interface-system.test.cjs`, que falla si una pantalla usa otra
 medida. Se ve en el brandbook (`artifacts/patio-sistema.html`, parte 2).
 Decisiones y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial de
@@ -95,8 +96,9 @@ Apple, `docs/BOTONES_Y_ESQUINAS_2026-11-29.md`.
   donde empieza y donde acaba (3 dic 2026).
 - Un solo gris, `theme.fill`: segundo botón, riel, lo iluminado, la sección y la
   pestaña elegidas, el campo adentro de una caja y el botón apagado.
-- Ninguna pantalla dibuja su propia caja, fila, línea, opción, botón, campo, vacío
-  ni «Reintentar»: se usa la pieza o se le agrega a la pieza.
+- Ninguna pantalla dibuja su propia caja, fila, línea, opción, botón, campo, vacío,
+  sello de verificado, círculo de vidrio ni «Reintentar»: se usa la pieza o se le
+  agrega a la pieza.
 - Una excepción nueva se escribe en la prueba con su motivo y se le dice a Parco.
 
 ## Campos de texto agrupados
@@ -157,6 +159,7 @@ Lo que borra (Eliminar, Quitar) usa `t.danger` (rojo de iOS), nunca el naranja d
 - **Botón de confirmación prominente** (la única acción destacada de la pantalla, sea cual sea su verbo — guardar/publicar/continuar/enviar/comenzar): `Button`, 50 de alto y esquina 12.5, fondo `ACCENT` (naranja), texto blanco `fontWeight '700'`. Apagado, gris con el texto tenue.
 - **Segundo botón:** `Button tone="neutral"`, en el gris y sin línea.
 - **Compactos** (`CompactButton`): 36 de alto, esquina 9, área de 44; acento solo si es la acción que destaca, tinta entre varias del mismo peso, neutro (gris) para la secundaria.
+- **Seguir** (`FollowButton`): la palabra siempre dentro del botón, como Instagram: «Seguir» o «Seguir también» (si ya te sigue) en naranja, aunque se repita en cada fila de una lista; «Siguiendo» y «Solicitado» en gris. Es la única excepción a un solo naranja por pantalla (Parco, 6 dic 2026). Un seguidor no se quita desde la lista.
 - **Elegir** (`components/choice`): `Chip` y `DayDots` de 44 y 11, lo elegido en acento; `Segmented` de 44 sobre riel gris. El peso no cambia al elegir.
 - **Separadores**: no hay entre filas. Solo entre grupos de un menú, en la tabla de planes y donde empieza la carta en la ficha.
 - **Placeholders**: `BLACK60`
@@ -205,9 +208,12 @@ rol específico y no debe usarse fuera de él:
 - Controles nativos junto al dato que editan. Horas en iOS usan picker compacto
   anclado; prohibido envolver una edición atómica en un sheet inferior adicional.
 - Ubicación se pide en contexto y ofrece ubicación actual + dirección manual.
-- La introducción visual ocurre antes de elegir intención. “Ver qué hay hoy”
-  conduce a avisos opcionales y mapa; “Publicar lo que preparo” omite avisos y
-  conduce al acceso/alta del negocio.
+- Nadie elige intención al entrar (Parco, 5 dic 2026; Jev: 73 % de comensales y
+  57 % de negocios llegan más rápido así): la introducción termina en el mapa, y
+  «¿Tienes un negocio?» —en la bienvenida y en Ajustes; bajo el buscador quedaba encimado y
+  se quitó (6 dic 2026)— lleva
+  al acceso y al alta del negocio. Sus permisos se piden al usarlos: la cámara al
+  tomar la foto y los avisos al publicar por primera vez.
 - Alta y perfil deben importar el mismo editor de horarios y pagos; nunca mantener
   dos versiones visuales o conductuales de esos controles.
 - En celebraciones, el nombre/identidad ocupa el centro geométrico exacto de la

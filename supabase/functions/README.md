@@ -39,6 +39,29 @@ supabase secrets set ANTHROPIC_API_KEY=tu_clave
 La app llama `supabase.functions.invoke('read-menu')`. La función requiere el
 secreto `ANTHROPIC_API_KEY`; no uses una variable `EXPO_PUBLIC_*` para esta clave.
 
+## `dish-diet` (vegetariano automático, 5 dic 2026)
+
+Nadie le pregunta al negocio si un platillo es vegetariano: al guardarse un
+menú o una carta, la base la llama (migración
+`20261205140000_vegetariano_automatico.sql`, con `patio_project_url` y
+`patio_cron_secret` de Vault; `verify_jwt = false`). Lee con Claude
+(`claude-haiku-5-5` desde el 6 dic; ≈ USD 0.001 por lectura) solo los platillos nuevos
+de ese negocio, guarda lo leído en `dish_diet` y deja en `vegetarianos` del
+renglón los pares exactos `[nombre, descripción]` que sí son. Lo que nombra
+carne nunca lleva la hojita; la hojita puesta a mano manda. Topes: 120
+platillos nuevos por guardado y 400 por negocio al día. Despliegue: primero
+la función, luego la migración.
+
+```bash
+supabase functions deploy dish-diet --use-api
+supabase db push
+```
+
+Probar sin guardar nada: POST con el secreto de Vault y
+`{ "platillos": [{ "nombre": "…", "descripcion": "…" }], "modelo": "claude-sonnet-5-5" }`
+(`modelo` opcional, para comparar); contesta lo leído y los tokens. Cada lectura real deja
+sus tokens en los registros de la función (`dish-diet: uso`).
+
 ## `smart-setup`
 
 Alta conversacional (Patio Smart, `app/patio-smart.tsx`): relato libre →

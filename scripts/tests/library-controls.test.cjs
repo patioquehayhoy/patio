@@ -92,7 +92,7 @@ function fixture(file, overrides = {}) {
       DIA_CORTO: { 1: 'Lun', 2: 'Mar', 3: 'Mié', 4: 'Jue', 5: 'Vie', 6: 'Sáb', 7: 'Dom' },
       DIAS_ORDEN_LUNES: [1, 2, 3, 4, 5, 6, 7],
       estaAbiertoAhora: (weeklyHours) => weeklyHours?.open === true,
-      formatHHMM12Fixed: (value) => value,
+      atHour: (minutes) => `a las ${Math.floor(minutes / 60)}`,
       hhmmToDate: () => new Date(2026, 8, 16, 10, 0),
       minutosAHHMM: (minutes) => `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`,
     },
@@ -176,7 +176,8 @@ test('one rating star acknowledges a valid personal vote while retaining the pub
   assert.ok(nodes(tree).some((node) => node.props?.children === '4.7'));
   assert.ok(nodes(tree).some((node) => /Calificación pública, 4.7.*213 reseñas.*Tu calificación, 2.0/.test(node.props?.accessibilityLabel ?? '')));
   // 2026-11-08 (ley de casos de largo): el nombre baja de renglón, nunca se corta.
-  const nameNode = nodes(tree).find((node) => node.props?.accessibilityLabel === props.patio.name);
+  // 6 dic 2026: el sello va pegado al nombre y VoiceOver lo dice en el nombre mismo.
+  const nameNode = nodes(tree).find((node) => node.props?.accessibilityLabel === `${props.patio.name}, negocio verificado`);
   assert.equal(nameNode.props.numberOfLines, undefined);
   assert.equal(nameNode.props.ellipsizeMode, undefined);
   for (const personalRating of [null, 0, 6, NaN]) {
@@ -436,7 +437,6 @@ test('index dragging clamps to real sections even beyond rail edges', () => {
 const patiosMocks = {
   '@/components/swipe-row': { SwipeRow: 'SwipeRow', closeOpenSwipeRow() {}, closeSwipeRowOnTouch() {} },
   '@/components/business-category-icon': { PatioGiros: 'PatioGiros' },
-  '@/lib/community-notifications': { removePatioFollows: async () => {} },
   '@/lib/menu-tile': { tileSize: () => 44 },
   '@/lib/place-groups': pureModule('lib/place-groups.ts'),
   '@/lib/profile-privacy': { getFollowingActivity: async () => [] },
@@ -459,12 +459,12 @@ test('Patios groups what is open first, and a row swipes, opens its menu and sto
     '@/components/foodie-filter-bar': { FoodieFilterBar: 'FoodieFilterBar', matchesFoodieFilters: () => true },
     '@/components/following-rows': { FollowingActivityRow: 'FollowingActivityRow' },
     ...patiosMocks,
-    '@/lib/community-notifications': { removePatioFollows: async (ids) => { unfollowed.push(ids); } },
     '@/lib/share-patio': { sharePatio: async (patio) => { shared.push(patio.id); } },
     '@/lib/controllers/useFavoritePatiosController': { useFavoritePatiosController: () => ({ patios: places, metaById: {}, removeLocally(ids) { removed.push(ids); } }) },
     '@/lib/foodie-filters-context': { useFoodieFilters: () => ({ filters: { collectionIds: [] }, setFilters() {} }) },
     '@/lib/collections': { getCollections: async () => [] },
-    '@/lib/favorites': { removeFavoritePatios: async () => [] },
+    // Dejar de seguir pasa por lib/favorites.ts, que también lo quita en el servidor (lib/sync-outbox.ts).
+    '@/lib/favorites': { removeFavoritePatios: async (ids) => { unfollowed.push(ids); return []; } },
     '@/lib/horario': {}, '@/lib/library-index': fixture('lib/library-index.ts').exports,
     '@/lib/library-selection': fixture('lib/library-selection.ts').exports,
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme: {} }) },
@@ -668,7 +668,7 @@ test('compact filter overview summarizes selections and returns from each group 
   assert.equal(panel().props.hideTitle, false);
   assert.deepEqual(nodes(panel().props.children).filter((node) => node.props?.accessibilityRole === 'checkbox').map((node) => node.props.accessibilityLabel), []);
   assert.equal(control('Menú de hoy'), undefined);
-  assert.match(nodes(tree).find((node) => node.props?.accessibilityLabel?.startsWith('Abierto')).props.accessibilityLabel, /^Abierto,/);
+  assert.match(nodes(tree).find((node) => node.props?.accessibilityLabel?.startsWith('Abierto')).props.accessibilityLabel, /^Abierto hoy a las /);
   assert.equal(control('Tipo de lugar').props.accessibilityRole, 'button');
   assert.equal(control('Pago').props.accessibilityRole, 'button');
   assert.match(control('Tipo de lugar').props.accessibilityValue.text, /Guisados/);

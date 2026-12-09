@@ -45,7 +45,7 @@ test('menus and promotions arrive as two short notifications', () => {
   const [menus, promos, ...others] = buildFollowerDigests(rows, NOON, all);
   assert.equal(others.length, 0);
   assert.equal(menus.title, 'Fonda Lupita, Tacos El Güero y 1 más');
-  assert.equal(menus.body, 'Publicaron su menú de hoy. Fonda Doña Mary no abre hoy.');
+  assert.equal(menus.body, '¡Ya hay menú! Fonda Doña Mary no abre hoy.');
   assert.deepEqual(routeForNotification(menus.data), { pathname: '/favoritos' });
   assert.equal(menus.items.length, 4);
   assert.equal(promos.title, 'Postres Ana');
@@ -58,7 +58,7 @@ test('a single place opens its page; promos respect the promotions switch', () =
   assert.equal(onlyMenus.length, 1);
   const [only] = onlyMenus;
   assert.equal(only.title, 'Fonda Lupita');
-  assert.equal(only.body, 'Publicó su menú de hoy.');
+  assert.equal(only.body, '¡Ya hay menú!');
   assert.deepEqual(routeForNotification(only.data), { pathname: '/patio/[id]', params: { id: 'lupita' } });
   const [promo] = buildFollowerDigests([row({ nombre: 'Postres Ana', kind: 'promo', body: '2×1 en flan.' })], NOON, all);
   assert.equal(promo.title, 'Postres Ana');

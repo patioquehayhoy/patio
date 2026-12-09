@@ -8,6 +8,7 @@ import { AccountSettings } from '@/components/account-settings';
 import { getFollowRequests, getMyProfilePrivacy, setProfilePrivate } from '@/lib/profile-privacy';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
+import { openBusinessDoor } from '@/lib/business-door';
 import { useFoodieAccountController } from '@/lib/controllers/useFoodieAccountController';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -27,7 +28,7 @@ export default function AjustesScreen() {
   const s = makeStyles(theme);
   const sc = settingsColors(theme);
   const insets = useSafeAreaInsets();
-  const { handleDevFondero, handleFonderoAccess, hasSession } = useFoodieAccountController();
+  const { hasSession } = useFoodieAccountController();
   // Perfil privado, como Instagram: null mientras no hay perfil de Foodie.
   const [isPrivate, setIsPrivate] = useState<boolean | null>(null);
   const [savingPrivacy, setSavingPrivacy] = useState(false);
@@ -85,7 +86,7 @@ export default function AjustesScreen() {
 
           {/* El Foodie no tiene planes: la única puerta es registrar un negocio. */}
           <SettingsGroup c={sc}>
-            <SettingsRow c={sc} icon="storefront-outline" title="¿Tienes un negocio?" sub="Publica tu menú gratis" onPress={() => void (__DEV__ ? handleDevFondero() : handleFonderoAccess())} />
+            <SettingsRow c={sc} icon="storefront-outline" title="¿Tienes un negocio?" sub="Publica tu menú gratis" onPress={() => { void openBusinessDoor(); }} />
           </SettingsGroup>
 
           <AccountSettings role="foodie" />

@@ -3,14 +3,25 @@ import { router, usePathname } from 'expo-router';
 import { useRef, useState } from 'react';
 import { ActivityIndicator, Alert, TouchableOpacity, View } from 'react-native';
 import { blockUser, reportContent, type ReportReason, type ReportTarget } from '@/lib/content-safety';
+import { removeFollower } from '@/lib/profile-privacy';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { ActionSheet } from './action-sheet';
 
-type Props = { targetType: ReportTarget; targetId: string; authorId?: string; onBlocked?: () => void };
+type Props = {
+  targetType: ReportTarget;
+  targetId: string;
+  authorId?: string;
+  /** Su nombre público, para preguntar como Instagram: «¿Bloquear a Caro M.?». */
+  authorName?: string;
+  /** Esa persona te sigue: el menú de su perfil ofrece «Eliminar seguidor». */
+  followsYou?: boolean;
+  onBlocked?: () => void;
+  onRemovedFollower?: () => void;
+};
 
-export function ContentSafetyMenu({ targetType, targetId, authorId, onBlocked }: Props) {
+export function ContentSafetyMenu({ targetType, targetId, authorId, authorName, followsYou = false, onBlocked, onRemovedFollower }: Props) {
   const { theme } = useTheme();
   const pathname = usePathname();
   const anchor = useRef<View>(null);
@@ -50,11 +61,18 @@ export function ContentSafetyMenu({ targetType, targetId, authorId, onBlocked }:
         { label: 'Información incorrecta', icon: 'information-circle-outline', onPress: () => report('inaccurate') },
         { label: 'Otro motivo', icon: 'ellipsis-horizontal', onPress: () => report('other') },
       ] : [
-        { label: 'Reportar contenido', icon: 'flag-outline', onPress: () => setMenu('reasons') },
-        ...(authorId ? [{ label: 'Bloquear cuenta', icon: 'ban-outline' as const, onPress: () => Alert.alert(
-          noWidow('¿Bloquear esta cuenta?'), noWidow('Dejarás de ver su perfil, reseñas y colecciones. Puedes desbloquearla en Perfil → Cuentas bloqueadas.'),
+        // Como el «···» de un perfil en Instagram (6 dic 2026): quitarlo de tus seguidores,
+        // bloquear y reportar. A nadie se le avisa lo que hiciste.
+        ...(authorId && followsYou ? [{ label: 'Eliminar seguidor', icon: 'person-remove-outline' as const, destructive: true, onPress: () => Alert.alert(
+          '¿Eliminar seguidor?', noWidow(`Patio no le avisará a ${authorName || 'esta persona'} que ya no está entre tus seguidores.`),
+          [{ text: 'Cancelar', style: 'cancel' as const }, { text: 'Eliminar', style: 'destructive' as const, onPress: () => void run(() => removeFollower(authorId), () => { onRemovedFollower?.(); }) }],
+        ) }] : []),
+        ...(authorId ? [{ label: 'Bloquear', icon: 'ban-outline' as const, destructive: true, onPress: () => Alert.alert(
+          noWidow(authorName ? `¿Bloquear a ${authorName}?` : '¿Bloquear esta cuenta?'),
+          noWidow('No podrá ver tu perfil, tus reseñas ni tus listas, ni tú lo suyo, y dejarán de seguirse. No le avisaremos. Puedes desbloquear la cuenta cuando quieras en Ajustes → Tu cuenta.'),
           [{ text: 'Cancelar', style: 'cancel' as const }, { text: 'Bloquear', style: 'destructive' as const, onPress: () => void run(() => blockUser(authorId), () => { onBlocked?.(); }) }],
         ) }] : []),
+        { label: 'Reportar', icon: 'flag-outline', onPress: () => setMenu('reasons') },
       ]} />
   </View>;
 }

@@ -1,0 +1,5778 @@
+{
+ "estudio": {
+  "nombre": "tono_mezcla",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy de comer cerca: fondas, taquerías, cocinas económicas, puestos y cafés publican su menú del día con precios. Tiene un mapa, la página de cada lugar con su menú, reseñas y fotos, y puedes seguir lugares y personas y guardar lugares en listas.",
+   "negocio": "Una app mexicana de celular donde fondas, taquerías, cocinas económicas y puestos publican su menú del día con una foto, y la gente de la zona lo ve en un mapa. Quien sigue tu negocio recibe un aviso cuando publicas. Darte de alta es gratis."
+  },
+  "preguntas": [
+   {
+    "id": "ganas",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "cercano": "Bienvenida: «La comida de hoy, a unas cuadras. Las fondas, taquerías y puestos de tu zona publican su menú del día, con precio y horario.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles cerca. Mueve el mapa o prueba con algo de lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. Hoy hay pozole rojo y enchiladas verdes. Menú del día, $85.»",
+     "barrio": "Bienvenida: «La fondita de la esquina, en tu cel. Checa qué guisaron hoy, cuánto cuesta y a qué hora cierran.» Búsqueda sin resultados: «Uy, por aquí no hay chilaquiles. Dale una vuelta al mapa o échate otro antojo: pozole, tacos de guisado, enchiladas.» Notificación: «Doña Mary. ¡Ya hay menú! Hoy toca pozolito rojo, ¿te lo vas a perder?»",
+     "mezcla": "Bienvenida: «La fonda de la esquina, en el mapa. Mira qué cocinaron hoy en tu zona, cuánto cuesta y hasta qué hora abren.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles por aquí. Mueve el mapa o prueba con lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. ¡Ya hay menú! Pozole rojo y enchiladas verdes, $85.»"
+    },
+    "texto": "Son cuatro formas de escribir los mismos textos de la app. ¿Con cuál de las `opciones` te dan más ganas de usarla?"
+   },
+   {
+    "id": "claro",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "cercano": "Bienvenida: «La comida de hoy, a unas cuadras. Las fondas, taquerías y puestos de tu zona publican su menú del día, con precio y horario.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles cerca. Mueve el mapa o prueba con algo de lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. Hoy hay pozole rojo y enchiladas verdes. Menú del día, $85.»",
+     "barrio": "Bienvenida: «La fondita de la esquina, en tu cel. Checa qué guisaron hoy, cuánto cuesta y a qué hora cierran.» Búsqueda sin resultados: «Uy, por aquí no hay chilaquiles. Dale una vuelta al mapa o échate otro antojo: pozole, tacos de guisado, enchiladas.» Notificación: «Doña Mary. ¡Ya hay menú! Hoy toca pozolito rojo, ¿te lo vas a perder?»",
+     "mezcla": "Bienvenida: «La fonda de la esquina, en el mapa. Mira qué cocinaron hoy en tu zona, cuánto cuesta y hasta qué hora abren.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles por aquí. Mueve el mapa o prueba con lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. ¡Ya hay menú! Pozole rojo y enchiladas verdes, $85.»"
+    },
+    "texto": "¿Con cuál de las `opciones` entiendes más rápido qué puedes hacer en la app?"
+   },
+   {
+    "id": "confianza",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "cercano": "Bienvenida: «La comida de hoy, a unas cuadras. Las fondas, taquerías y puestos de tu zona publican su menú del día, con precio y horario.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles cerca. Mueve el mapa o prueba con algo de lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. Hoy hay pozole rojo y enchiladas verdes. Menú del día, $85.»",
+     "barrio": "Bienvenida: «La fondita de la esquina, en tu cel. Checa qué guisaron hoy, cuánto cuesta y a qué hora cierran.» Búsqueda sin resultados: «Uy, por aquí no hay chilaquiles. Dale una vuelta al mapa o échate otro antojo: pozole, tacos de guisado, enchiladas.» Notificación: «Doña Mary. ¡Ya hay menú! Hoy toca pozolito rojo, ¿te lo vas a perder?»",
+     "mezcla": "Bienvenida: «La fonda de la esquina, en el mapa. Mira qué cocinaron hoy en tu zona, cuánto cuesta y hasta qué hora abren.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles por aquí. Mueve el mapa o prueba con lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. ¡Ya hay menú! Pozole rojo y enchiladas verdes, $85.»"
+    },
+    "texto": "¿Con cuál de las `opciones` confiarías más en publicar ahí el menú de tu negocio?"
+   },
+   {
+    "id": "forzado",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "cercano": "Bienvenida: «La comida de hoy, a unas cuadras. Las fondas, taquerías y puestos de tu zona publican su menú del día, con precio y horario.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles cerca. Mueve el mapa o prueba con algo de lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. Hoy hay pozole rojo y enchiladas verdes. Menú del día, $85.»",
+     "barrio": "Bienvenida: «La fondita de la esquina, en tu cel. Checa qué guisaron hoy, cuánto cuesta y a qué hora cierran.» Búsqueda sin resultados: «Uy, por aquí no hay chilaquiles. Dale una vuelta al mapa o échate otro antojo: pozole, tacos de guisado, enchiladas.» Notificación: «Doña Mary. ¡Ya hay menú! Hoy toca pozolito rojo, ¿te lo vas a perder?»",
+     "mezcla": "Bienvenida: «La fonda de la esquina, en el mapa. Mira qué cocinaron hoy en tu zona, cuánto cuesta y hasta qué hora abren.» Búsqueda sin resultados: «Hoy nadie tiene chilaquiles por aquí. Mueve el mapa o prueba con lo que sí hay: pozole, tacos de guisado, enchiladas.» Notificación: «Cocina Doña Mary. ¡Ya hay menú! Pozole rojo y enchiladas verdes, $85.»"
+    },
+    "texto": "¿Cuál de las `opciones` se siente más forzada o fuera de lugar para una app?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.28500000000000003,
+      "barrio": 0.355,
+      "mezcla": 0.36
+     },
+     "elige": "mezcla",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.775,
+      "barrio": 0.05,
+      "mezcla": 0.17500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.22999999999999998,
+      "barrio": 0.59,
+      "mezcla": 0.18
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.585,
+      "barrio": 0.155,
+      "mezcla": 0.26
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.825,
+      "barrio": 0.030000000000000002,
+      "mezcla": 0.14500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.165,
+      "barrio": 0.69,
+      "mezcla": 0.14500000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.275,
+      "barrio": 0.425,
+      "mezcla": 0.3
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.7,
+      "barrio": 0.035,
+      "mezcla": 0.265
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.14500000000000002,
+      "barrio": 0.735,
+      "mezcla": 0.12
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.44499999999999995,
+      "barrio": 0.18,
+      "mezcla": 0.375
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.925,
+      "barrio": 0.030000000000000002,
+      "mezcla": 0.045
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.15000000000000002,
+      "barrio": 0.7,
+      "mezcla": 0.15000000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.13,
+      "barrio": 0.71,
+      "mezcla": 0.16
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.53,
+      "barrio": 0.295,
+      "mezcla": 0.17500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.41000000000000003,
+      "barrio": 0.415,
+      "mezcla": 0.175
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.085,
+      "barrio": 0.85,
+      "mezcla": 0.065
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.385,
+      "barrio": 0.4,
+      "mezcla": 0.21500000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.57,
+      "barrio": 0.21000000000000002,
+      "mezcla": 0.22
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.13,
+      "barrio": 0.5900000000000001,
+      "mezcla": 0.28
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.54,
+      "barrio": 0.28500000000000003,
+      "mezcla": 0.17500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.49,
+      "barrio": 0.29500000000000004,
+      "mezcla": 0.215
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.395,
+      "barrio": 0.33499999999999996,
+      "mezcla": 0.27
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.605,
+      "barrio": 0.04,
+      "mezcla": 0.355
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.275,
+      "barrio": 0.45999999999999996,
+      "mezcla": 0.265
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.08,
+      "barrio": 0.7250000000000001,
+      "mezcla": 0.195
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.59,
+      "barrio": 0.3,
+      "mezcla": 0.11
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.325,
+      "barrio": 0.52,
+      "mezcla": 0.155
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.22,
+      "barrio": 0.5800000000000001,
+      "mezcla": 0.2
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.225,
+      "barrio": 0.62,
+      "mezcla": 0.155
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.435,
+      "barrio": 0.33999999999999997,
+      "mezcla": 0.225
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.12,
+      "barrio": 0.8,
+      "mezcla": 0.08
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.29500000000000004,
+      "barrio": 0.615,
+      "mezcla": 0.09
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.505,
+      "barrio": 0.275,
+      "mezcla": 0.22000000000000003
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.09000000000000001,
+      "barrio": 0.8300000000000001,
+      "mezcla": 0.08
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.205,
+      "barrio": 0.65,
+      "mezcla": 0.14500000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.46499999999999997,
+      "barrio": 0.36,
+      "mezcla": 0.175
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.215,
+      "barrio": 0.635,
+      "mezcla": 0.15
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.6799999999999999,
+      "barrio": 0.245,
+      "mezcla": 0.075
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.29,
+      "barrio": 0.56,
+      "mezcla": 0.15
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.125,
+      "barrio": 0.785,
+      "mezcla": 0.09
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.135,
+      "barrio": 0.785,
+      "mezcla": 0.08
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.46499999999999997,
+      "barrio": 0.36,
+      "mezcla": 0.175
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.19,
+      "barrio": 0.645,
+      "mezcla": 0.165
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.535,
+      "barrio": 0.195,
+      "mezcla": 0.27
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.32,
+      "barrio": 0.47,
+      "mezcla": 0.21000000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.25,
+      "barrio": 0.375,
+      "mezcla": 0.375
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.585,
+      "barrio": 0.275,
+      "mezcla": 0.13999999999999999
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.39,
+      "barrio": 0.345,
+      "mezcla": 0.265
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.28500000000000003,
+      "barrio": 0.51,
+      "mezcla": 0.20500000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.38,
+      "barrio": 0.16,
+      "mezcla": 0.45999999999999996
+     },
+     "elige": "mezcla",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.28,
+      "barrio": 0.425,
+      "mezcla": 0.29500000000000004
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.17,
+      "barrio": 0.425,
+      "mezcla": 0.405
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.825,
+      "barrio": 0.095,
+      "mezcla": 0.08
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.21,
+      "barrio": 0.6799999999999999,
+      "mezcla": 0.11000000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.16,
+      "barrio": 0.675,
+      "mezcla": 0.16499999999999998
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.66,
+      "barrio": 0.16,
+      "mezcla": 0.18
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.45499999999999996,
+      "barrio": 0.35000000000000003,
+      "mezcla": 0.195
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.69,
+      "barrio": 0.07,
+      "mezcla": 0.24
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.78,
+      "barrio": 0.02,
+      "mezcla": 0.2
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.085,
+      "barrio": 0.845,
+      "mezcla": 0.07
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.2,
+      "barrio": 0.46499999999999997,
+      "mezcla": 0.33499999999999996
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.7,
+      "barrio": 0.05,
+      "mezcla": 0.25
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.20500000000000002,
+      "barrio": 0.625,
+      "mezcla": 0.16999999999999998
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.135,
+      "barrio": 0.5449999999999999,
+      "mezcla": 0.32
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.845,
+      "barrio": 0.08,
+      "mezcla": 0.07500000000000001
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.31,
+      "barrio": 0.38,
+      "mezcla": 0.31
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.135,
+      "barrio": 0.665,
+      "mezcla": 0.2
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.51,
+      "barrio": 0.29000000000000004,
+      "mezcla": 0.2
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.30000000000000004,
+      "barrio": 0.515,
+      "mezcla": 0.185
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.14,
+      "barrio": 0.74,
+      "mezcla": 0.12
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.405,
+      "barrio": 0.385,
+      "mezcla": 0.21000000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.475,
+      "barrio": 0.26,
+      "mezcla": 0.265
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.1,
+      "barrio": 0.7,
+      "mezcla": 0.2
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.33999999999999997,
+      "barrio": 0.52,
+      "mezcla": 0.14
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.55,
+      "barrio": 0.25,
+      "mezcla": 0.2
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.05500000000000001,
+      "barrio": 0.85,
+      "mezcla": 0.095
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.060000000000000005,
+      "barrio": 0.775,
+      "mezcla": 0.16499999999999998
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.525,
+      "barrio": 0.25,
+      "mezcla": 0.22500000000000003
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.28500000000000003,
+      "barrio": 0.38,
+      "mezcla": 0.335
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.8300000000000001,
+      "barrio": 0.08499999999999999,
+      "mezcla": 0.085
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.175,
+      "barrio": 0.675,
+      "mezcla": 0.15
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.35,
+      "barrio": 0.395,
+      "mezcla": 0.255
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.715,
+      "barrio": 0.08499999999999999,
+      "mezcla": 0.2
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.21500000000000002,
+      "barrio": 0.505,
+      "mezcla": 0.28
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.31999999999999995,
+      "barrio": 0.405,
+      "mezcla": 0.275
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.905,
+      "barrio": 0.06,
+      "mezcla": 0.035
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.14,
+      "barrio": 0.6599999999999999,
+      "mezcla": 0.2
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.11499999999999999,
+      "barrio": 0.72,
+      "mezcla": 0.165
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.4,
+      "barrio": 0.345,
+      "mezcla": 0.255
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.315,
+      "barrio": 0.445,
+      "mezcla": 0.24000000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.385,
+      "barrio": 0.255,
+      "mezcla": 0.36
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.925,
+      "barrio": 0.03,
+      "mezcla": 0.045
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.14,
+      "barrio": 0.6799999999999999,
+      "mezcla": 0.18
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.235,
+      "barrio": 0.515,
+      "mezcla": 0.25
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.61,
+      "barrio": 0.17,
+      "mezcla": 0.22
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.255,
+      "barrio": 0.5549999999999999,
+      "mezcla": 0.19
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.41000000000000003,
+      "barrio": 0.39,
+      "mezcla": 0.19999999999999998
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.61,
+      "barrio": 0.14500000000000002,
+      "mezcla": 0.245
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.1,
+      "barrio": 0.81,
+      "mezcla": 0.09
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.22,
+      "barrio": 0.45999999999999996,
+      "mezcla": 0.32
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.7,
+      "barrio": 0.05,
+      "mezcla": 0.25
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.29000000000000004,
+      "barrio": 0.46499999999999997,
+      "mezcla": 0.245
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.14,
+      "barrio": 0.665,
+      "mezcla": 0.195
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.35,
+      "barrio": 0.33,
+      "mezcla": 0.32
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.52,
+      "barrio": 0.3,
+      "mezcla": 0.18
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.11499999999999999,
+      "barrio": 0.71,
+      "mezcla": 0.175
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "claro": {
+     "probabilidades": {
+      "cercano": 0.73,
+      "barrio": 0.2,
+      "mezcla": 0.07
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.245,
+      "barrio": 0.565,
+      "mezcla": 0.19
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.20500000000000002,
+      "barrio": 0.55,
+      "mezcla": 0.245
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.425,
+      "barrio": 0.32,
+      "mezcla": 0.255
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.46,
+      "barrio": 0.33999999999999997,
+      "mezcla": 0.2
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.125,
+      "barrio": 0.69,
+      "mezcla": 0.185
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.2,
+      "barrio": 0.615,
+      "mezcla": 0.185
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.42000000000000004,
+      "barrio": 0.485,
+      "mezcla": 0.095
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.21000000000000002,
+      "barrio": 0.61,
+      "mezcla": 0.18
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.445,
+      "barrio": 0.445,
+      "mezcla": 0.11
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.395,
+      "barrio": 0.475,
+      "mezcla": 0.13
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.19,
+      "barrio": 0.565,
+      "mezcla": 0.245
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.41500000000000004,
+      "barrio": 0.315,
+      "mezcla": 0.27
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.385,
+      "barrio": 0.495,
+      "mezcla": 0.12000000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.33499999999999996,
+      "barrio": 0.44,
+      "mezcla": 0.225
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.33999999999999997,
+      "barrio": 0.35,
+      "mezcla": 0.31
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.36,
+      "barrio": 0.475,
+      "mezcla": 0.165
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.255,
+      "barrio": 0.395,
+      "mezcla": 0.35
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.53,
+      "barrio": 0.18,
+      "mezcla": 0.29
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.41000000000000003,
+      "barrio": 0.39,
+      "mezcla": 0.2
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.155,
+      "barrio": 0.635,
+      "mezcla": 0.21000000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.38,
+      "barrio": 0.375,
+      "mezcla": 0.245
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.385,
+      "barrio": 0.49,
+      "mezcla": 0.125
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.11,
+      "barrio": 0.665,
+      "mezcla": 0.225
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.37,
+      "barrio": 0.48,
+      "mezcla": 0.15000000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.45999999999999996,
+      "barrio": 0.385,
+      "mezcla": 0.15500000000000003
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.14,
+      "barrio": 0.7050000000000001,
+      "mezcla": 0.155
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.29,
+      "barrio": 0.605,
+      "mezcla": 0.10500000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.52,
+      "barrio": 0.345,
+      "mezcla": 0.135
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.155,
+      "barrio": 0.685,
+      "mezcla": 0.16
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.255,
+      "barrio": 0.5449999999999999,
+      "mezcla": 0.2
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.55,
+      "barrio": 0.235,
+      "mezcla": 0.21500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.18,
+      "barrio": 0.5700000000000001,
+      "mezcla": 0.25
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.38,
+      "barrio": 0.36,
+      "mezcla": 0.26
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.485,
+      "barrio": 0.375,
+      "mezcla": 0.14
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.165,
+      "barrio": 0.635,
+      "mezcla": 0.2
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.355,
+      "barrio": 0.505,
+      "mezcla": 0.14
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.5249999999999999,
+      "barrio": 0.355,
+      "mezcla": 0.12
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.15,
+      "barrio": 0.66,
+      "mezcla": 0.19
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.365,
+      "barrio": 0.37,
+      "mezcla": 0.265
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.485,
+      "barrio": 0.31,
+      "mezcla": 0.20500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.175,
+      "barrio": 0.63,
+      "mezcla": 0.195
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.23,
+      "barrio": 0.54,
+      "mezcla": 0.22999999999999998
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.495,
+      "barrio": 0.375,
+      "mezcla": 0.13
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.185,
+      "barrio": 0.435,
+      "mezcla": 0.38
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.55,
+      "barrio": 0.16999999999999998,
+      "mezcla": 0.28
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.37,
+      "barrio": 0.485,
+      "mezcla": 0.14500000000000002
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.365,
+      "barrio": 0.3,
+      "mezcla": 0.335
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.575,
+      "barrio": 0.10500000000000001,
+      "mezcla": 0.32
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.22499999999999998,
+      "barrio": 0.6599999999999999,
+      "mezcla": 0.11499999999999999
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.185,
+      "barrio": 0.47,
+      "mezcla": 0.345
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.5800000000000001,
+      "barrio": 0.23,
+      "mezcla": 0.19
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.275,
+      "barrio": 0.605,
+      "mezcla": 0.12
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.38,
+      "barrio": 0.30500000000000005,
+      "mezcla": 0.315
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.735,
+      "barrio": 0.08,
+      "mezcla": 0.185
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.155,
+      "barrio": 0.72,
+      "mezcla": 0.125
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.10500000000000001,
+      "barrio": 0.755,
+      "mezcla": 0.14
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.205,
+      "barrio": 0.62,
+      "mezcla": 0.175
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.605,
+      "barrio": 0.25,
+      "mezcla": 0.14500000000000002
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.13,
+      "barrio": 0.6499999999999999,
+      "mezcla": 0.22
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ],
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.33999999999999997,
+      "barrio": 0.47,
+      "mezcla": 0.19
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.455,
+      "barrio": 0.42000000000000004,
+      "mezcla": 0.125
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.15000000000000002,
+      "barrio": 0.62,
+      "mezcla": 0.23
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.48,
+      "barrio": 0.395,
+      "mezcla": 0.125
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.41000000000000003,
+      "barrio": 0.43,
+      "mezcla": 0.16
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.21500000000000002,
+      "barrio": 0.6000000000000001,
+      "mezcla": 0.185
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.595,
+      "barrio": 0.165,
+      "mezcla": 0.24
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.32,
+      "barrio": 0.485,
+      "mezcla": 0.195
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.215,
+      "barrio": 0.565,
+      "mezcla": 0.22000000000000003
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "cercano",
+       "barrio"
+      ],
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.31,
+      "barrio": 0.44499999999999995,
+      "mezcla": 0.245
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "cercano",
+       "barrio",
+       "mezcla"
+      ],
+      [
+       "cercano",
+       "mezcla",
+       "barrio"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.41500000000000004,
+      "barrio": 0.435,
+      "mezcla": 0.15
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "ganas": {
+     "probabilidades": {
+      "cercano": 0.185,
+      "barrio": 0.515,
+      "mezcla": 0.3
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "confianza": {
+     "probabilidades": {
+      "cercano": 0.45999999999999996,
+      "barrio": 0.275,
+      "mezcla": 0.265
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "mezcla",
+       "barrio",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    },
+    "forzado": {
+     "probabilidades": {
+      "cercano": 0.445,
+      "barrio": 0.365,
+      "mezcla": 0.19
+     },
+     "elige": "cercano",
+     "ordenes": [
+      [
+       "barrio",
+       "mezcla",
+       "cercano"
+      ],
+      [
+       "barrio",
+       "cercano",
+       "mezcla"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.5781944444444443,
+      0.5781944444444443
+     ],
+     "barrio": [
+      0.24680555555555556,
+      0.24680555555555556
+     ],
+     "mezcla": [
+      0.17500000000000004,
+      0.17500000000000004
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.3851724137931035,
+      0.3571666666666667
+     ],
+     "barrio": [
+      0.44632183908045975,
+      0.4658333333333334
+     ],
+     "mezcla": [
+      0.16850574712643676,
+      0.177
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.20614942528735639,
+      0.21550000000000008
+     ],
+     "barrio": [
+      0.5652298850574712,
+      0.55275
+     ],
+     "mezcla": [
+      0.22862068965517252,
+      0.23175000000000007
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.3838235294117648,
+      0.4087500000000001
+     ],
+     "barrio": [
+      0.3968627450980392,
+      0.37333333333333335
+     ],
+     "mezcla": [
+      0.2193137254901961,
+      0.21791666666666668
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.5781944444444443,
+      0.5781944444444443
+     ],
+     "barrio": [
+      0.24680555555555556,
+      0.24680555555555556
+     ],
+     "mezcla": [
+      0.17500000000000004,
+      0.17500000000000004
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.31722222222222224,
+      0.31722222222222224
+     ],
+     "barrio": [
+      0.4879166666666668,
+      0.4879166666666668
+     ],
+     "mezcla": [
+      0.1948611111111111,
+      0.1948611111111111
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.22958333333333336,
+      0.22958333333333336
+     ],
+     "barrio": [
+      0.5420833333333334,
+      0.5420833333333334
+     ],
+     "mezcla": [
+      0.2283333333333334,
+      0.2283333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.43313725490196087,
+      0.4170833333333334
+     ],
+     "barrio": [
+      0.4169607843137254,
+      0.4327083333333334
+     ],
+     "mezcla": [
+      0.14990196078431375,
+      0.15020833333333336
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.1896078431372549,
+      0.19437499999999996
+     ],
+     "barrio": [
+      0.5815686274509805,
+      0.5687500000000001
+     ],
+     "mezcla": [
+      0.2288235294117647,
+      0.23687499999999997
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.3838235294117648,
+      0.4087500000000001
+     ],
+     "barrio": [
+      0.3968627450980392,
+      0.37333333333333335
+     ],
+     "mezcla": [
+      0.2193137254901961,
+      0.21791666666666668
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.73,
+      0.73
+     ],
+     "barrio": [
+      0.2,
+      0.2
+     ],
+     "mezcla": [
+      0.07,
+      0.07
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.245,
+      0.245
+     ],
+     "barrio": [
+      0.565,
+      0.565
+     ],
+     "mezcla": [
+      0.19,
+      0.19
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "barrio": [
+      0.71,
+      0.71
+     ],
+     "mezcla": [
+      0.175,
+      0.175
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.44500000000000006,
+      0.44500000000000006
+     ],
+     "barrio": [
+      0.43,
+      0.43
+     ],
+     "mezcla": [
+      0.125,
+      0.125
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.35,
+      0.35
+     ],
+     "barrio": [
+      0.4625,
+      0.4625
+     ],
+     "mezcla": [
+      0.1875,
+      0.1875
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.17,
+      0.17
+     ],
+     "barrio": [
+      0.615,
+      0.615
+     ],
+     "mezcla": [
+      0.21500000000000002,
+      0.21500000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.6625000000000001,
+      0.6625000000000001
+     ],
+     "barrio": [
+      0.1875,
+      0.1875
+     ],
+     "mezcla": [
+      0.15,
+      0.15
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.2275,
+      0.2275
+     ],
+     "barrio": [
+      0.5625,
+      0.5625
+     ],
+     "mezcla": [
+      0.21000000000000002,
+      0.21000000000000002
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.25,
+      0.25
+     ],
+     "barrio": [
+      0.4875,
+      0.4875
+     ],
+     "mezcla": [
+      0.2625,
+      0.2625
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.515,
+      0.515
+     ],
+     "barrio": [
+      0.255,
+      0.255
+     ],
+     "mezcla": [
+      0.23,
+      0.23
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.43625,
+      0.43625
+     ],
+     "barrio": [
+      0.345,
+      0.345
+     ],
+     "mezcla": [
+      0.21875,
+      0.21875
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.185,
+      0.185
+     ],
+     "barrio": [
+      0.6212500000000001,
+      0.6212500000000001
+     ],
+     "mezcla": [
+      0.19375,
+      0.19375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.5249999999999999,
+      0.5249999999999999
+     ],
+     "barrio": [
+      0.19,
+      0.19
+     ],
+     "mezcla": [
+      0.28500000000000003,
+      0.28500000000000003
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.405,
+      0.405
+     ],
+     "barrio": [
+      0.38249999999999995,
+      0.38249999999999995
+     ],
+     "mezcla": [
+      0.2125,
+      0.2125
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.18,
+      0.18
+     ],
+     "barrio": [
+      0.5625,
+      0.5625
+     ],
+     "mezcla": [
+      0.2575,
+      0.2575
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.6849999999999999,
+      0.6849999999999999
+     ],
+     "barrio": [
+      0.14,
+      0.14
+     ],
+     "mezcla": [
+      0.17500000000000002,
+      0.17500000000000002
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.27166666666666667,
+      0.27166666666666667
+     ],
+     "barrio": [
+      0.5066666666666667,
+      0.5066666666666667
+     ],
+     "mezcla": [
+      0.22166666666666668,
+      0.22166666666666668
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.15666666666666668,
+      0.15666666666666668
+     ],
+     "barrio": [
+      0.5583333333333332,
+      0.5583333333333332
+     ],
+     "mezcla": [
+      0.285,
+      0.285
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.7549999999999999,
+      0.7549999999999999
+     ],
+     "barrio": [
+      0.09166666666666667,
+      0.09166666666666667
+     ],
+     "mezcla": [
+      0.15333333333333335,
+      0.15333333333333335
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.24999999999999997,
+      0.24999999999999997
+     ],
+     "barrio": [
+      0.625,
+      0.625
+     ],
+     "mezcla": [
+      0.12500000000000003,
+      0.12500000000000003
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.34,
+      0.34
+     ],
+     "barrio": [
+      0.39000000000000007,
+      0.39000000000000007
+     ],
+     "mezcla": [
+      0.27,
+      0.27
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "barrio": [
+      0.7175,
+      0.7175
+     ],
+     "mezcla": [
+      0.11250000000000002,
+      0.11250000000000002
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.46499999999999997,
+      0.46499999999999997
+     ],
+     "barrio": [
+      0.36,
+      0.36
+     ],
+     "mezcla": [
+      0.175,
+      0.175
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "barrio": [
+      0.8075000000000001,
+      0.8075000000000001
+     ],
+     "mezcla": [
+      0.08499999999999999,
+      0.08499999999999999
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.6799999999999999,
+      0.6799999999999999
+     ],
+     "barrio": [
+      0.245,
+      0.245
+     ],
+     "mezcla": [
+      0.075,
+      0.075
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.29,
+      0.29
+     ],
+     "barrio": [
+      0.56,
+      0.56
+     ],
+     "mezcla": [
+      0.15,
+      0.15
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.215,
+      0.215
+     ],
+     "barrio": [
+      0.635,
+      0.635
+     ],
+     "mezcla": [
+      0.15,
+      0.15
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.5,
+      0.5
+     ],
+     "barrio": [
+      0.21,
+      0.21
+     ],
+     "mezcla": [
+      0.29,
+      0.29
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.33,
+      0.33
+     ],
+     "barrio": [
+      0.41333333333333333,
+      0.41333333333333333
+     ],
+     "mezcla": [
+      0.25666666666666665,
+      0.25666666666666665
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.2416666666666667,
+      0.2416666666666667
+     ],
+     "barrio": [
+      0.51,
+      0.51
+     ],
+     "mezcla": [
+      0.24833333333333338,
+      0.24833333333333338
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.3725,
+      0.3725
+     ],
+     "barrio": [
+      0.4525,
+      0.4525
+     ],
+     "mezcla": [
+      0.17500000000000002,
+      0.17500000000000002
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.5125,
+      0.5125
+     ],
+     "barrio": [
+      0.255,
+      0.255
+     ],
+     "mezcla": [
+      0.2325,
+      0.2325
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.12000000000000001,
+      0.12000000000000001
+     ],
+     "barrio": [
+      0.72,
+      0.72
+     ],
+     "mezcla": [
+      0.16,
+      0.16
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.8062499999999999,
+      0.8062499999999999
+     ],
+     "barrio": [
+      0.036250000000000004,
+      0.036250000000000004
+     ],
+     "mezcla": [
+      0.15750000000000003,
+      0.15750000000000003
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.17250000000000001,
+      0.17250000000000001
+     ],
+     "barrio": [
+      0.67875,
+      0.67875
+     ],
+     "mezcla": [
+      0.14875,
+      0.14875
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.39749999999999996,
+      0.39749999999999996
+     ],
+     "barrio": [
+      0.27875,
+      0.27875
+     ],
+     "mezcla": [
+      0.32375,
+      0.32375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.81,
+      0.81
+     ],
+     "barrio": [
+      0.0725,
+      0.0725
+     ],
+     "mezcla": [
+      0.11750000000000001,
+      0.11750000000000001
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.17750000000000002,
+      0.17750000000000002
+     ],
+     "barrio": [
+      0.5825,
+      0.5825
+     ],
+     "mezcla": [
+      0.24000000000000002,
+      0.24000000000000002
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.33499999999999996,
+      0.33499999999999996
+     ],
+     "barrio": [
+      0.4,
+      0.4
+     ],
+     "mezcla": [
+      0.265,
+      0.265
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.36999999999999994,
+      0.36999999999999994
+     ],
+     "barrio": [
+      0.5116666666666666,
+      0.5116666666666666
+     ],
+     "mezcla": [
+      0.11833333333333333,
+      0.11833333333333333
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.4216666666666667,
+      0.4216666666666667
+     ],
+     "barrio": [
+      0.37833333333333335,
+      0.37833333333333335
+     ],
+     "mezcla": [
+      0.20000000000000004,
+      0.20000000000000004
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.13999999999999999,
+      0.13999999999999999
+     ],
+     "barrio": [
+      0.7016666666666668,
+      0.7016666666666668
+     ],
+     "mezcla": [
+      0.15833333333333335,
+      0.15833333333333335
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "claro": {
+     "cercano": [
+      0.61,
+      0.61
+     ],
+     "barrio": [
+      0.15750000000000003,
+      0.15750000000000003
+     ],
+     "mezcla": [
+      0.23249999999999998,
+      0.23249999999999998
+     ]
+    },
+    "forzado": {
+     "cercano": [
+      0.1775,
+      0.1775
+     ],
+     "barrio": [
+      0.6825,
+      0.6825
+     ],
+     "mezcla": [
+      0.14,
+      0.14
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.3225,
+      0.3225
+     ],
+     "barrio": [
+      0.4525,
+      0.4525
+     ],
+     "mezcla": [
+      0.22499999999999998,
+      0.22499999999999998
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.53,
+      0.53
+     ],
+     "barrio": [
+      0.335,
+      0.335
+     ],
+     "mezcla": [
+      0.135,
+      0.135
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.11750000000000001,
+      0.11750000000000001
+     ],
+     "barrio": [
+      0.7024999999999999,
+      0.7024999999999999
+     ],
+     "mezcla": [
+      0.18,
+      0.18
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.27249999999999996,
+      0.27249999999999996
+     ],
+     "barrio": [
+      0.5449999999999999,
+      0.5449999999999999
+     ],
+     "mezcla": [
+      0.1825,
+      0.1825
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.2975,
+      0.2975
+     ],
+     "barrio": [
+      0.5725,
+      0.5725
+     ],
+     "mezcla": [
+      0.13,
+      0.13
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.275,
+      0.275
+     ],
+     "barrio": [
+      0.3675,
+      0.3675
+     ],
+     "mezcla": [
+      0.35750000000000004,
+      0.35750000000000004
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.5625,
+      0.5625
+     ],
+     "barrio": [
+      0.1375,
+      0.1375
+     ],
+     "mezcla": [
+      0.30000000000000004,
+      0.30000000000000004
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.505,
+      0.5049999999999999
+     ],
+     "barrio": [
+      0.365,
+      0.365
+     ],
+     "mezcla": [
+      0.13,
+      0.13
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.17250000000000001,
+      0.1725
+     ],
+     "barrio": [
+      0.6025,
+      0.6025
+     ],
+     "mezcla": [
+      0.225,
+      0.225
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.3675,
+      0.3675
+     ],
+     "barrio": [
+      0.43250000000000005,
+      0.4325
+     ],
+     "mezcla": [
+      0.20000000000000004,
+      0.2
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.385,
+      0.385
+     ],
+     "barrio": [
+      0.4516666666666666,
+      0.45166666666666666
+     ],
+     "mezcla": [
+      0.16333333333333336,
+      0.16333333333333333
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.24833333333333332,
+      0.24833333333333332
+     ],
+     "barrio": [
+      0.49,
+      0.49
+     ],
+     "mezcla": [
+      0.26166666666666666,
+      0.26166666666666666
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.41666666666666674,
+      0.4166666666666667
+     ],
+     "barrio": [
+      0.30166666666666664,
+      0.3016666666666667
+     ],
+     "mezcla": [
+      0.2816666666666666,
+      0.2816666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.41500000000000004,
+      0.41500000000000004
+     ],
+     "barrio": [
+      0.44875,
+      0.44875
+     ],
+     "mezcla": [
+      0.13625,
+      0.13625
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.18250000000000002,
+      0.1825
+     ],
+     "barrio": [
+      0.6037499999999999,
+      0.60375
+     ],
+     "mezcla": [
+      0.21375,
+      0.21375
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.37125,
+      0.37125
+     ],
+     "barrio": [
+      0.42375,
+      0.42375
+     ],
+     "mezcla": [
+      0.205,
+      0.20500000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.43000000000000005,
+      0.43000000000000005
+     ],
+     "barrio": [
+      0.4,
+      0.4
+     ],
+     "mezcla": [
+      0.16999999999999998,
+      0.16999999999999998
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.2,
+      0.2
+     ],
+     "barrio": [
+      0.54,
+      0.54
+     ],
+     "mezcla": [
+      0.26,
+      0.26
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.385,
+      0.385
+     ],
+     "barrio": [
+      0.36,
+      0.36
+     ],
+     "mezcla": [
+      0.255,
+      0.255
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.365,
+      0.365
+     ],
+     "barrio": [
+      0.4575,
+      0.4575
+     ],
+     "mezcla": [
+      0.1775,
+      0.1775
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.18250000000000002,
+      0.18250000000000002
+     ],
+     "barrio": [
+      0.6100000000000001,
+      0.6100000000000001
+     ],
+     "mezcla": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.5375,
+      0.5375
+     ],
+     "barrio": [
+      0.28,
+      0.28
+     ],
+     "mezcla": [
+      0.1825,
+      0.1825
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.21500000000000002,
+      0.21500000000000002
+     ],
+     "barrio": [
+      0.6625,
+      0.6625
+     ],
+     "mezcla": [
+      0.1225,
+      0.1225
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.2825,
+      0.2825
+     ],
+     "barrio": [
+      0.3875,
+      0.3875
+     ],
+     "mezcla": [
+      0.32999999999999996,
+      0.32999999999999996
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.6575,
+      0.6575
+     ],
+     "barrio": [
+      0.155,
+      0.155
+     ],
+     "mezcla": [
+      0.1875,
+      0.1875
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.51,
+      0.51
+     ],
+     "barrio": [
+      0.32166666666666666,
+      0.32166666666666666
+     ],
+     "mezcla": [
+      0.16833333333333336,
+      0.16833333333333336
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.135,
+      0.135
+     ],
+     "barrio": [
+      0.685,
+      0.685
+     ],
+     "mezcla": [
+      0.18000000000000002,
+      0.18000000000000002
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.305,
+      0.305
+     ],
+     "barrio": [
+      0.5433333333333333,
+      0.5433333333333333
+     ],
+     "mezcla": [
+      0.15166666666666667,
+      0.15166666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "forzado": {
+     "cercano": [
+      0.49,
+      0.49
+     ],
+     "barrio": [
+      0.3425,
+      0.3425
+     ],
+     "mezcla": [
+      0.1675,
+      0.1675
+     ]
+    },
+    "ganas": {
+     "cercano": [
+      0.16249999999999998,
+      0.16249999999999998
+     ],
+     "barrio": [
+      0.645,
+      0.645
+     ],
+     "mezcla": [
+      0.1925,
+      0.1925
+     ]
+    },
+    "confianza": {
+     "cercano": [
+      0.2975,
+      0.2975
+     ],
+     "barrio": [
+      0.455,
+      0.455
+     ],
+     "mezcla": [
+      0.2475,
+      0.2475
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

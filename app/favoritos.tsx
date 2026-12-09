@@ -33,7 +33,6 @@ import { PatioGiros } from '@/components/business-category-icon';
 import { getFollowingActivity, type FollowingActivity } from '@/lib/profile-privacy';
 import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-info';
 import { PatioCardInfo, PatioMetaLine } from '@/components/patio-card-info';
-import { removePatioFollows } from '@/lib/community-notifications';
 import { useFavoritePatiosController } from '@/lib/controllers/useFavoritePatiosController';
 import { useFoodieFilters } from '@/lib/foodie-filters-context';
 import { formatDistance } from '@/lib/geo';
@@ -190,7 +189,6 @@ export default function FavoritosScreen() {
             try {
               await removeFavoritePatios(ids);
               removeLocally(ids);
-              removePatioFollows(ids).catch(() => {});
               Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
               exitSelecting();
             } catch {

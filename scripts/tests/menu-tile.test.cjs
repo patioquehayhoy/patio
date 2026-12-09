@@ -62,7 +62,7 @@ test('the second line says only what the tile does not', () => {
   assert.equal(menuMeta({ state: 'live', dishes: 14, year: null }), '14 platillos', 'the group label already says it is live');
   assert.equal(menuMeta({ state: 'live', dishes: 14, year: null, showLive: true }), 'Lo ven hoy · 14 platillos');
   const at = new Date(2026, 10, 30, 8, 5).toISOString();
-  assert.equal(menuMeta({ state: 'scheduled', dishes: 12, publishAt: at, year: null }), 'Programado · 8:05 · 12 platillos');
+  assert.equal(menuMeta({ state: 'scheduled', dishes: 12, publishAt: at, year: null }), 'Programado · 8:05\u00A0am · 12 platillos');
   assert.equal(menuMeta({ state: 'scheduled', dishes: 12, year: null }), 'Programado · 12 platillos');
   assert.match(menuMeta({ state: 'previous', dishes: 1240, year: null }), /^1,240 platillos$/);
 });

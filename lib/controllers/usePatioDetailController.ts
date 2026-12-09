@@ -1,18 +1,18 @@
 import { patioCardOpenState } from '@/lib/patio-card-info';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, Linking, Platform } from 'react-native';
+import { Alert, Linking } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
-import { syncSavedPatioNotificationSubscriptions } from '@/lib/community-notifications';
 import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
+import { openDirections } from '@/lib/directions';
 import { offerLunchReminderOnce } from '@/lib/first-save-offer';
 import {
   DIA_CORTO,
-  formatHHMM12,
   horarioDeHoy,
+  hoursRange,
   minutosParaCerrar,
-  proximaApertura,
+  proximaAperturaTexto,
 } from '@/lib/horario';
 import { cleanMenuDescription, cleanMenuText, fetchMenuForFondita, type FonditaPublicMenu } from '@/lib/menu';
 import { fetchFonditaById, getPatioById, type Patio, type PatioMenuSection } from '@/lib/patios';
@@ -340,13 +340,9 @@ export function usePatioDetailController(id: PatioParam) {
     if (!patio.weeklyHours?.length) return 'Sin horario';
     if (!hoy) return 'Sin horario hoy';
     if (hoy.cerrado) return 'Cerrado hoy';
-    if (hoy.abre && hoy.cierra) return `${formatHHMM12(hoy.abre)}–${formatHHMM12(hoy.cierra)}`;
-    return 'Sin horario hoy';
+    return hoursRange(hoy.abre, hoy.cierra) || 'Sin horario hoy';
   }, [hoy, patio]);
-  const proxTexto = useMemo(() => {
-    const prox = patio ? proximaApertura(patio.weeklyHours) : null;
-    return prox ? `${DIA_CORTO[prox.dia]} abre a las ${formatHHMM12(prox.abre)}` : null;
-  }, [patio]);
+  const proxTexto = useMemo(() => (patio ? proximaAperturaTexto(patio.weeklyHours) : null), [patio]);
   const menuPrice = menuPrices[0]?.price ?? sections.find((section) => publicPrice(section.price))?.price;
   const priceLabel = menuPrice ? publicCurrency(menuPrice) : publicPrice(patio?.price);
   const todayLabel = DIA_CORTO[hoy?.dia ?? new Date().getDay()];
@@ -378,19 +374,7 @@ export function usePatioDetailController(id: PatioParam) {
   const handleComoLlegar = useCallback((point?: { latitude: number; longitude: number }) => {
     if (!patio) return;
     const target = point && typeof point.latitude === 'number' && typeof point.longitude === 'number' ? point : patio;
-    const { latitude, longitude } = target;
-    const url = Platform.select({
-      ios: `maps://maps.apple.com/?daddr=${latitude},${longitude}&dirflg=d`,
-      android: `google.navigation:q=${latitude},${longitude}`,
-    });
-    if (url) {
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-      Linking.openURL(url).catch(() => {
-        void Linking.openURL(`https://www.google.com/maps/dir/?api=1&destination=${latitude},${longitude}`).catch(() => {
-          Alert.alert(noWidow('No pudimos abrir el mapa'), noWidow('Inténtalo de nuevo.'));
-        });
-      });
-    }
+    openDirections(target, 'car');
   }, [patio]);
 
   const handleToggleSaved = useCallback(async () => {
@@ -399,7 +383,6 @@ export function usePatioDetailController(id: PatioParam) {
     setIsSaved(next.includes(patio.id));
     if (next.includes(patio.id)) void offerLunchReminderOnce();
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    syncSavedPatioNotificationSubscriptions(next).catch(() => {});
   }, [patio]);
 
   const handleShare = useCallback(() => {

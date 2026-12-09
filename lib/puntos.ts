@@ -111,3 +111,33 @@ export function dayName(day: number): string {
 export function isToday(punto: Punto, weekday: number): boolean {
   return activeOn(punto, weekday);
 }
+
+const DAY_ABBR = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+
+/** Junto a su lugar en el mapa: «jue» · «sáb y dom» · «lun, mié y vie». '' sin días (sale todos). */
+export function spotDays(punto: Punto): string {
+  const days = WEEK_ORDER.filter((day) => punto.dias?.includes(day));
+  if (!days.length || days.length === 7) return '';
+  const names = days.map((day) => DAY_ABBR[day]);
+  return names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
+}
+
+/**
+ * Dónde se pone hoy o, si hoy no sale, el siguiente día que sale (tianguis, Parco, 5 dic
+ * 2026: el mapita enseña solo ese lugar). `ahead`: 0 hoy, 1 mañana…
+ */
+export function nextPunto(puntos: Punto[], weekday: number): { punto: Punto; weekday: number; ahead: number } | null {
+  const valid = puntos.filter(validCoords);
+  for (let ahead = 0; ahead < 7; ahead++) {
+    const day = (weekday + ahead) % 7;
+    const punto = valid.find((item) => activeOn(item, day));
+    if (punto) return { punto, weekday: day, ahead };
+  }
+  return null;
+}
+
+/** «Hoy: Tianguis de la Pensil» · «Mañana: …» · «El jueves: …». */
+export function puntoWhen(next: { punto: Punto; weekday: number; ahead: number }): string {
+  const when = next.ahead === 0 ? 'Hoy' : next.ahead === 1 ? 'Mañana' : `El ${DAY_NAMES[next.weekday]}`;
+  return `${when}: ${next.punto.nombre}`;
+}

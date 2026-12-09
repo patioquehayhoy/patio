@@ -23,6 +23,8 @@ import { loadDevFonts } from '@/lib/dev-fonts';
 import { FoodieFiltersProvider } from '@/lib/foodie-filters-context';
 import { setAnalyticsRole, startAnalytics, track } from '@/lib/analytics';
 import { getUserRole } from '@/lib/entry-flow';
+import { onLocalAccountChange } from '@/lib/account-storage';
+import { syncInBackground } from '@/lib/background-sync';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -61,6 +63,15 @@ function RootStack() {
     refresh(AppState.currentState);
     const subscription = AppState.addEventListener('change', refresh);
     return () => { subscription.remove(); supabase.auth.stopAutoRefresh(); };
+  }, []);
+
+  // Lo que se hizo sin red llega al servidor, y el teléfono queda registrado
+  // para los avisos de la cuenta: al abrir, al volver y al entrar (lib/background-sync.ts).
+  useEffect(() => {
+    syncInBackground(true);
+    const appState = AppState.addEventListener('change', (state) => { if (state === 'active') syncInBackground(); });
+    const account = onLocalAccountChange(() => syncInBackground(true));
+    return () => { appState.remove(); account(); };
   }, []);
 
   useEffect(() => {
@@ -134,10 +145,14 @@ function RootStack() {
         <Stack.Screen name="foodie/seguidores" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         <Stack.Screen name="foodie/publicaciones" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         <Stack.Screen name="coleccion-publica/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
+        {/* El mapa de un lugar (5 dic 2026): entra desde la derecha encima de la ficha, como lo de arriba. */}
+        <Stack.Screen name="mapa/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         {/* Comentarios de un post: una hoja encima de lo que se comenta (ella misma sube y baja). */}
         <Stack.Screen name="aviso/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="comentarios/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="privacidad" options={{ headerShown: false }} />
+        <Stack.Screen name="tu-cuenta" options={{ headerShown: false }} />
+        <Stack.Screen name="eliminar-cuenta" options={{ headerShown: false }} />
         <Stack.Screen name="plan" options={{ headerShown: false }} />
         <Stack.Screen name="avisar" options={{ headerShown: false }} />
         <Stack.Screen name="hoy" options={{ headerShown: false }} />

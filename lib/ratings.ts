@@ -5,6 +5,7 @@ import { localMenuDate } from './menu-date';
 import { isReviewPhotoUrl } from './dish-photo-url';
 import { isPhotoHash } from './photo-hash';
 import { uploadReviewPhoto } from './dish-photo';
+import { isSpendBucket, type SpendBucket } from './spend';
 
 const KEY = '@patio_ratings';
 
@@ -231,6 +232,8 @@ export type SaveRatingInput = {
   note?: string;
   /** Fotos del teléfono (hasta 5), cada una con su platillo opcional. */
   photos?: { uri: string; dish?: string }[];
+  /** Cuánto gastó por persona, si quiso decirlo (lib/spend.ts). */
+  spend?: SpendBucket;
 };
 
 /** Lugares que ya reseñaste desde este teléfono. */
@@ -292,6 +295,8 @@ export async function savePatioRating(
           dish: picked[index].dish?.trim().slice(0, 120) || null,
           hash: photo.hash ?? null,
         })),
+        // Solo si contestó: así publica igual con un servidor sin el dato (migración 20261205100000).
+        ...(isSpendBucket(data.spend) ? { review_spend: data.spend } : {}),
       });
       if (error) { dropUploaded(); throw error; }
       // Aviso al dueño de mejor esfuerzo: la reseña ya quedó publicada.

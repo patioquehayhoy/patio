@@ -47,8 +47,21 @@ export function withAppFont(style: TextProps['style']): TextProps['style'] {
   return [style, { fontFamily: weight >= 600 ? Fonts.textSemibold : Fonts.text, fontWeight: 'normal' }];
 }
 
+// Ninguna palabra sola en el último renglón, tampoco en lo que cambia (nombres, colonias,
+// reseñas): en iOS el texto empuja una palabra al último renglón para acompañarla, como sus
+// propias etiquetas (`push-out`, el `text-wrap: pretty` de la web); en Android, los títulos
+// reparten sus renglones parejos (`balanced`). Lo fijo ya llega con noWidow(). Una pantalla
+// que necesite otra cosa la pide en sus props.
 export function Text(props: TextProps) {
-  return <RNText {...props} style={withAppFont(props.style)} />;
+  const title = props.accessibilityRole === 'header' || props.role === 'heading';
+  return (
+    <RNText
+      lineBreakStrategyIOS="push-out"
+      textBreakStrategy={title ? 'balanced' : undefined}
+      {...props}
+      style={withAppFont(props.style)}
+    />
+  );
 }
 
 export function TextInput(props: TextInputProps) {

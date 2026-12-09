@@ -1,4 +1,5 @@
 import type { requireUser } from './auth.ts';
+import { publicationBody } from './menu-teaser.ts';
 import { followersShouldHear } from './publication-window.ts';
 
 type Admin = Awaited<ReturnType<typeof requireUser>>['admin'];
@@ -17,7 +18,8 @@ type ExpoTicket = {
  * Anuncia un menú publicado a quienes tienen ese lugar en «Todas» (una vez por
  * lugar y día). Lo usan la publicación al momento (send-publication-
  * notifications, con la sesión del dueño) y la programada (send-scheduled-
- * publications, con pg_cron). Regresa lo que la función responde.
+ * publications, con pg_cron). Regresa lo que la función responde. `secciones`, el menú
+ * ya leído; sin él, se lee aquí para decir qué hay hoy (lib: _shared/menu-teaser.ts).
  */
 export async function announcePublication(
   admin: Admin,
@@ -25,6 +27,7 @@ export async function announcePublication(
   menuDate: string,
   createdBy: string | null,
   kind = 'menu_published',
+  secciones?: unknown,
 ): Promise<Record<string, unknown>> {
   const { data: existing, error: existingError } = await admin
     .from('publication_events')
@@ -88,11 +91,21 @@ export async function announcePublication(
     && (eventsByUser.get(device.user_id)?.size ?? 0) < DAILY_CAP);
   if (!targets.length) return { eventId: event.id, delivered: 0 };
 
+  // Qué hay hoy (5 dic 2026): si el menú no se puede leer, el aviso sale igual.
+  let menu = secciones;
+  if (menu === undefined) {
+    try {
+      const { data } = await admin.from('menus').select('secciones').eq('negocio_id', fondita.id).eq('fecha', menuDate).maybeSingle();
+      menu = (data as { secciones?: unknown } | null)?.secciones ?? null;
+    } catch { menu = null; }
+  }
+  const body = publicationBody(menu);
+
   const messages = targets.map((device) => ({
     to: device.expo_push_token,
     title: fondita.nombre?.trim() || 'Un Patio',
-    // Copy homologado: título = quién, cuerpo = el hecho en una línea.
-    body: 'Publicó su menú de hoy.',
+    // Título = quién; cuerpo = «¡Ya hay menú!» y qué toca hoy, en el tono de barrio.
+    body,
     sound: 'default',
     channelId: 'default',
     data: {

@@ -15,7 +15,7 @@ function load(relative) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
   }).outputText;
   const module = { exports: {} };
-  new Function('require', 'module', 'exports', output)(() => ({ supabase: {} }), module, module.exports);
+  new Function('require', 'module', 'exports', output)((id) => (id === './horario' ? load('lib/horario.ts') : { supabase: {} }), module, module.exports);
   return module.exports;
 }
 const team = load('lib/team.ts');
@@ -33,9 +33,10 @@ test('the activity log says what happened with the person name, never «Tú»', 
   }
 });
 
-test('times read like iOS in Mexico City and group by local day', () => {
-  assert.equal(team.activityTime('2026-11-23T19:05:00Z'), '1:05 p. m.');
-  assert.equal(team.activityTime('2026-11-23T15:00:00Z'), '9:00 a. m.');
+test('times read with the app clock in Mexico City and group by local day', () => {
+  assert.equal(team.activityTime('2026-11-23T19:05:00Z'), '1:05\u00A0pm');
+  assert.equal(team.activityTime('2026-11-23T15:00:00Z'), '9\u00A0am');
+  assert.equal(team.activityTime('2026-11-23T06:30:00Z'), '12:30\u00A0am');
   assert.equal(team.activityDay('2026-11-24T03:00:00Z'), '2026-11-23');
 });
 
@@ -53,7 +54,7 @@ test('the invitation message says what to do and with which email', () => {
   const message = team.inviteMessage('Fonda Doña Mary', ' Hija@Correo.MX ');
   assert.match(message, /Fonda Doña Mary/);
   assert.match(message, /hija@correo\.mx/);
-  assert.match(message, /Publicar lo que preparo/);
+  assert.match(message, /¿Tienes un negocio\?/);
   assert.equal(team.isValidEmail('hija@correo.mx'), true);
   assert.equal(team.isValidEmail('hija@correo'), false);
 });

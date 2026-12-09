@@ -47,7 +47,6 @@ import { SelectionHeader } from '@/components/selection-header';
 import { useBoardDrag, type BoardDragItem } from '@/components/board-drag';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
 import { mergeDescription, suggestDishSplit } from '@/lib/dish-split';
-import { looksVegetarian } from '@/lib/dish-diet';
 import { noWidow } from '@/lib/typography';
 import { TEXT_LIMITS } from '@/lib/text-limits';
 import { DishPhotoPermissionError, pickDishPhoto, uploadDishPhoto } from '@/lib/dish-photo';
@@ -116,6 +115,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     flushDraft,
     hasUnsavedChanges,
     insertDishAfter,
+    isVeggie,
     lastRemoved,
     linkDish,
     linkSuggestion,
@@ -410,8 +410,8 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     exitSelecting();
   };
   // Vegetariano de varios: la hojita llena si todos lo son (tocarla los quita),
-  // como el corazón de Fotos.
-  const allVeggie = selectedCount > 0 && selected.every((item) => item.dish.vegetariano === true);
+  // como el corazón de Fotos. Cuenta la que puso Patio.
+  const allVeggie = selectedCount > 0 && selected.every((item) => isVeggie(item.dish));
   const veggieSelected = () => {
     patchDishes(selected.map((item) => item.dish.id), { vegetariano: !allVeggie });
     Haptics.selectionAsync().catch(() => {});
@@ -734,13 +734,14 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   // el menú de este momento.
   const barActions = useRef({ nextPrice: () => {}, remove: () => {}, pickTitle: (_name: string) => {}, toggleVeggie: () => {} });
   barActions.current = {
-    // Vegetariano: la hojita marca o quita el platillo que escribes.
+    // Vegetariano: la hojita marca o quita el platillo que escribes, también la que puso
+    // Patio (quitarla se guarda como «no» y manda sobre su lectura).
     toggleVeggie: () => {
       const key = lastFocused.current;
       if (!key || !(key.startsWith('n-') || key.startsWith('d-'))) return;
       const found = allDishes().find((item) => item.dish.id === key.slice(2));
       if (!found) return;
-      patchDish(found.section.id, found.dish.id, { vegetariano: !found.dish.vegetariano });
+      patchDish(found.section.id, found.dish.id, { vegetariano: !isVeggie(found.dish) });
       Haptics.selectionAsync().catch(() => {});
     },
     nextPrice: () => {
@@ -814,7 +815,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
         {/* Los mismos campos que el renglón (sin editar): cada letra cae en el mismo pixel. */}
         <View style={s.nameRow}>
           <TextInput editable={false} style={[s.dishName, s.nameField]} value={dish.nombre} placeholder="Platillo" placeholderTextColor={c.textMute} multiline scrollEnabled={false} />
-          {dish.vegetariano === true && <Ionicons name="leaf-outline" size={14} color={c.textMute} style={s.nameLeaf} />}
+          {isVeggie(dish) && <Ionicons name="leaf-outline" size={14} color={c.textMute} style={s.nameLeaf} />}
         </View>
         <TextInput editable={false} style={s.description} value={dish.descripcion} placeholder="Descripción" placeholderTextColor={c.textMute} multiline scrollEnabled={false} />
         {!!dish.revision && !/precio|\$|importe/i.test(dish.revision) && (
@@ -873,20 +874,15 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   // Ojo: no apagarlos mientras arrastras (apagar un gesto activo lo cancela).
   const gesturesOn = !keyboardOpen && !selecting;
 
-  const veggieAskId = allDishes().find(({ dish }) => dish.vegetariano === undefined && !!dish.nombre.trim()
-    && looksVegetarian(dish.nombre, dish.descripcion) && !linkSuggestion(dish) && !suggestDishSplit(dish.nombre))?.dish.id ?? null;
   const renderDish = (section: Seccion, dish: Platillo, index: number) => {
     const nameKey = `n-${dish.id}`;
     const busy = !!photoBusy[dish.id];
     // Una sugerencia a la vez por platillo (Parco, 27 nov: tantas avisos
-    // abrumaban): primero si es el mismo que otro, luego partir el nombre y,
-    // al último, si es vegetariano.
+    // abrumaban): primero si es el mismo que otro, luego partir el nombre.
+    // Vegetariano no se pregunta (Parco, 5 dic): Patio lo lee solo al
+    // guardarse (supabase/functions/dish-diet).
     const link = !keyboardOpen && !selecting ? linkSuggestion(dish) : null;
     const split = !keyboardOpen && !selecting && !link ? suggestDishSplit(dish.nombre) : null;
-    // «¿Es vegetariano?»: solo si lo parece, nunca lo ha contestado (quien
-    // cocina decide) y es el primero del menú que falta: de a uno, no en
-    // todos a la vez.
-    const askVeggie = !keyboardOpen && !selecting && !link && !split && dish.id === veggieAskId;
     // Mientras arrastras: lo levantado se queda montado (invisible, y encogido
     // si el hueco está en otro lado) y los demás abren su hueco.
     const lifted = draggedDishId === dish.id;
@@ -949,7 +945,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             submitBehavior="submit"
             returnKeyType="next"
             inputAccessoryViewID={Platform.OS === 'ios' ? BAR_TEXT : undefined}
-            accessibilityLabel={dish.nombre ? `Platillo ${dish.nombre}${dish.vegetariano ? ', vegetariano' : ''}` : 'Platillo nuevo'}
+            accessibilityLabel={dish.nombre ? `Platillo ${dish.nombre}${isVeggie(dish) ? ', vegetariano' : ''}` : 'Platillo nuevo'}
             accessibilityActions={[
               ...(index > 0 ? [{ name: 'moveUp', label: 'Subir' }] : []),
               ...(index < section.platillos.length - 1 ? [{ name: 'moveDown', label: 'Bajar' }] : []),
@@ -961,8 +957,8 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           />
           {gesturesOn && focused !== nameKey && <TapToEdit onPress={() => focusKey(nameKey)} />}
           </View>
-          {/* Vegetariano: solo la hojita, como en la ficha. */}
-          {dish.vegetariano === true && <Ionicons name="leaf-outline" size={14} color={c.textMute} style={s.nameLeaf} />}
+          {/* Vegetariano: solo la hojita, como en la ficha (la de Patio o la puesta a mano). */}
+          {isVeggie(dish) && <Ionicons name="leaf-outline" size={14} color={c.textMute} style={s.nameLeaf} />}
           </View>
           <View collapsable={false}>
           <TextInput
@@ -994,29 +990,6 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             </View>
           )}
           {dish.agotado && <Text style={s.soldOutTag} accessibilityLabel="Se acabó hoy">Se acabó</Text>}
-          {askVeggie && (
-            <View style={s.linkHint}>
-              <Text style={s.linkHintText}>{noWidow('¿Es vegetariano? Así lo encuentra quien no come carne.')}</Text>
-              <View style={s.linkActions}>
-                <TouchableOpacity
-                  hitSlop={{ top: 8, bottom: 8, left: 4, right: 8 }}
-                  onPress={() => { smoothly(); patchDish(section.id, dish.id, { vegetariano: true }); Haptics.selectionAsync().catch(() => {}); }}
-                  activeOpacity={0.7}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Sí, ${dish.nombre} es vegetariano`}>
-                  <Text style={s.hintAction}>Sí</Text>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                  onPress={() => { smoothly(); patchDish(section.id, dish.id, { vegetariano: false }); }}
-                  activeOpacity={0.7}
-                  accessibilityRole="button"
-                  accessibilityLabel={`No, ${dish.nombre} no es vegetariano`}>
-                  <Text style={s.hintAction}>No</Text>
-                </TouchableOpacity>
-              </View>
-            </View>
-          )}
           {/* Sugerencias del sistema, solo con el teclado cerrado: mientras
               escribes, nada aparece ni se mueve. */}
           {!!split && (

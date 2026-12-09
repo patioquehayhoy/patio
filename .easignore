@@ -53,6 +53,9 @@ app-example
 design-source/**/node_modules/
 design-source/**/dist/
 design-source/fuentes-prueba/paquetes/
+# Las fuentes de prueba de Pangram no viajan a los builds (lib/dev-fonts.ts). Con un
+# .easignore, EAS no lee el .gitignore de su carpeta.
+assets/fonts/prueba/
 
 # EAS: lo que no entra al binario
 /docs/

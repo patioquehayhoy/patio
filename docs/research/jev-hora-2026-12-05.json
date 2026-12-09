@@ -1,0 +1,4873 @@
+{
+ "estudio": {
+  "nombre": "hora",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy de comer cerca: fondas, taquerías, cocinas económicas, puestos y cafés publican su menú del día con precios. Tiene un mapa, la página de cada lugar con su menú, reseñas y fotos, y puedes seguir lugares y personas y guardar lugares en listas.",
+   "negocio": "Una app mexicana de celular donde fondas, taquerías, cocinas económicas y puestos publican su menú del día con una foto, y la gente de la zona lo ve en un mapa. Quien sigue tu negocio recibe un aviso cuando publicas. Darte de alta es gratis."
+  },
+  "preguntas": [
+   {
+    "id": "prefiere",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "doce": "Reloj de 12 horas: «Abre a la 1 pm · Cierra a las 11 pm», «Se llena de 2 a 3 pm», «Mañana abre a las 8:30 am».",
+     "veinticuatro": "Reloj de 24 horas: «Abre 13:00 · Cierra 23:00», «Se llena de 14:00 a 15:00», «Mañana abre a las 8:30»."
+    },
+    "texto": "En la app, ¿cómo prefieres ver las horas? Elige una de las `opciones`."
+   },
+   {
+    "id": "celular",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "doce": "Reloj de 12 horas: «Abre a la 1 pm · Cierra a las 11 pm», «Se llena de 2 a 3 pm», «Mañana abre a las 8:30 am».",
+     "veinticuatro": "Reloj de 24 horas: «Abre 13:00 · Cierra 23:00», «Se llena de 14:00 a 15:00», «Mañana abre a las 8:30»."
+    },
+    "texto": "¿Cuál de las `opciones` se parece más a como tienes la hora en tu celular?"
+   },
+   {
+    "id": "error",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "doce": "Reloj de 12 horas: «Abre a la 1 pm · Cierra a las 11 pm», «Se llena de 2 a 3 pm», «Mañana abre a las 8:30 am».",
+     "veinticuatro": "Reloj de 24 horas: «Abre 13:00 · Cierra 23:00», «Se llena de 14:00 a 15:00», «Mañana abre a las 8:30»."
+    },
+    "texto": "¿Con cuál de las `opciones` sería más fácil equivocarte y llegar cuando ya cerró?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.535,
+      "veinticuatro": 0.46499999999999997
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.5700000000000001,
+      "veinticuatro": 0.43
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.55,
+      "veinticuatro": 0.45
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.46499999999999997,
+      "veinticuatro": 0.5349999999999999
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.54,
+      "veinticuatro": 0.45999999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.69,
+      "veinticuatro": 0.31
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.315,
+      "veinticuatro": 0.685
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.4,
+      "veinticuatro": 0.6000000000000001
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.84,
+      "veinticuatro": 0.16
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.7350000000000001,
+      "veinticuatro": 0.265
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.575,
+      "veinticuatro": 0.425
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.39,
+      "veinticuatro": 0.61
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.765,
+      "veinticuatro": 0.235
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.655,
+      "veinticuatro": 0.345
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.515,
+      "veinticuatro": 0.485
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.835,
+      "veinticuatro": 0.16499999999999998
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.635,
+      "veinticuatro": 0.365
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.395,
+      "veinticuatro": 0.605
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.665,
+      "veinticuatro": 0.33499999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.5,
+      "veinticuatro": 0.5
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.545,
+      "veinticuatro": 0.455
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.515,
+      "veinticuatro": 0.485
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.53,
+      "veinticuatro": 0.47
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.765,
+      "veinticuatro": 0.235
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.94,
+      "veinticuatro": 0.06
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.785,
+      "veinticuatro": 0.215
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.375,
+      "veinticuatro": 0.625
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.87,
+      "veinticuatro": 0.13
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.7849999999999999,
+      "veinticuatro": 0.21500000000000002
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.365,
+      "veinticuatro": 0.635
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.8,
+      "veinticuatro": 0.2
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.81,
+      "veinticuatro": 0.19
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.4,
+      "veinticuatro": 0.6000000000000001
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.9099999999999999,
+      "veinticuatro": 0.09000000000000001
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.8600000000000001,
+      "veinticuatro": 0.14
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.33499999999999996,
+      "veinticuatro": 0.665
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.9199999999999999,
+      "veinticuatro": 0.08
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.8,
+      "veinticuatro": 0.2
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.2,
+      "veinticuatro": 0.8
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.875,
+      "veinticuatro": 0.125
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.775,
+      "veinticuatro": 0.225
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.205,
+      "veinticuatro": 0.7949999999999999
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.905,
+      "veinticuatro": 0.095
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.8049999999999999,
+      "veinticuatro": 0.195
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.425,
+      "veinticuatro": 0.575
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.815,
+      "veinticuatro": 0.185
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.77,
+      "veinticuatro": 0.22999999999999998
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.435,
+      "veinticuatro": 0.565
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.91,
+      "veinticuatro": 0.09
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.8049999999999999,
+      "veinticuatro": 0.195
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.56,
+      "veinticuatro": 0.44
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.675,
+      "veinticuatro": 0.32499999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.5700000000000001,
+      "veinticuatro": 0.43
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.635,
+      "veinticuatro": 0.365
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.685,
+      "veinticuatro": 0.315
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.515,
+      "veinticuatro": 0.485
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.605,
+      "veinticuatro": 0.395
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.425,
+      "veinticuatro": 0.575
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.39,
+      "veinticuatro": 0.61
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.665,
+      "veinticuatro": 0.33499999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.69,
+      "veinticuatro": 0.31000000000000005
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.5349999999999999,
+      "veinticuatro": 0.46499999999999997
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.79,
+      "veinticuatro": 0.21000000000000002
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.7350000000000001,
+      "veinticuatro": 0.265
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.64,
+      "veinticuatro": 0.36
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.525,
+      "veinticuatro": 0.475
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.625,
+      "veinticuatro": 0.375
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.53,
+      "veinticuatro": 0.47
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.665,
+      "veinticuatro": 0.33499999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.795,
+      "veinticuatro": 0.20500000000000002
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.6699999999999999,
+      "veinticuatro": 0.32999999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.565,
+      "veinticuatro": 0.435
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.44,
+      "veinticuatro": 0.56
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.42,
+      "veinticuatro": 0.58
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.745,
+      "veinticuatro": 0.255
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.8200000000000001,
+      "veinticuatro": 0.18
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.8049999999999999,
+      "veinticuatro": 0.195
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.515,
+      "veinticuatro": 0.485
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.705,
+      "veinticuatro": 0.29500000000000004
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.63,
+      "veinticuatro": 0.37
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.61,
+      "veinticuatro": 0.39
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.24,
+      "veinticuatro": 0.76
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.335,
+      "veinticuatro": 0.665
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.74,
+      "veinticuatro": 0.26
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.235,
+      "veinticuatro": 0.765
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.26,
+      "veinticuatro": 0.74
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.7749999999999999,
+      "veinticuatro": 0.225
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.885,
+      "veinticuatro": 0.115
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.81,
+      "veinticuatro": 0.19
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.47,
+      "veinticuatro": 0.53
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.5449999999999999,
+      "veinticuatro": 0.455
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.445,
+      "veinticuatro": 0.5549999999999999
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.5,
+      "veinticuatro": 0.5
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.755,
+      "veinticuatro": 0.245
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.76,
+      "veinticuatro": 0.24
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.47000000000000003,
+      "veinticuatro": 0.53
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.95,
+      "veinticuatro": 0.05
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.845,
+      "veinticuatro": 0.155
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.32999999999999996,
+      "veinticuatro": 0.6699999999999999
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.33999999999999997,
+      "veinticuatro": 0.66
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.47500000000000003,
+      "veinticuatro": 0.525
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.63,
+      "veinticuatro": 0.37
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.75,
+      "veinticuatro": 0.25
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.59,
+      "veinticuatro": 0.41000000000000003
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.5700000000000001,
+      "veinticuatro": 0.43
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.96,
+      "veinticuatro": 0.04
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.75,
+      "veinticuatro": 0.25
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.28,
+      "veinticuatro": 0.72
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.845,
+      "veinticuatro": 0.155
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.81,
+      "veinticuatro": 0.19
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.335,
+      "veinticuatro": 0.665
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.875,
+      "veinticuatro": 0.125
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.9,
+      "veinticuatro": 0.1
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.32999999999999996,
+      "veinticuatro": 0.6699999999999999
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.935,
+      "veinticuatro": 0.065
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.76,
+      "veinticuatro": 0.24
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.42500000000000004,
+      "veinticuatro": 0.575
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.8,
+      "veinticuatro": 0.2
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.78,
+      "veinticuatro": 0.22
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.565,
+      "veinticuatro": 0.435
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.635,
+      "veinticuatro": 0.365
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.5349999999999999,
+      "veinticuatro": 0.465
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.39,
+      "veinticuatro": 0.61
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.605,
+      "veinticuatro": 0.395
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.775,
+      "veinticuatro": 0.225
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.7,
+      "veinticuatro": 0.30000000000000004
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.93,
+      "veinticuatro": 0.07
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.675,
+      "veinticuatro": 0.32499999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.535,
+      "veinticuatro": 0.46499999999999997
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.75,
+      "veinticuatro": 0.25
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.64,
+      "veinticuatro": 0.36
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.615,
+      "veinticuatro": 0.385
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.885,
+      "veinticuatro": 0.11499999999999999
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.855,
+      "veinticuatro": 0.145
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.19,
+      "veinticuatro": 0.81
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.81,
+      "veinticuatro": 0.19
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.595,
+      "veinticuatro": 0.405
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.585,
+      "veinticuatro": 0.415
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.7949999999999999,
+      "veinticuatro": 0.20500000000000002
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.81,
+      "veinticuatro": 0.19
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.54,
+      "veinticuatro": 0.45999999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.9299999999999999,
+      "veinticuatro": 0.07
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.78,
+      "veinticuatro": 0.21999999999999997
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.43999999999999995,
+      "veinticuatro": 0.56
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.835,
+      "veinticuatro": 0.165
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.78,
+      "veinticuatro": 0.22000000000000003
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.525,
+      "veinticuatro": 0.475
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.87,
+      "veinticuatro": 0.13
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.745,
+      "veinticuatro": 0.255
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.305,
+      "veinticuatro": 0.6950000000000001
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.53,
+      "veinticuatro": 0.47
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.74,
+      "veinticuatro": 0.26
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.655,
+      "veinticuatro": 0.345
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.55,
+      "veinticuatro": 0.44999999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.41,
+      "veinticuatro": 0.59
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.8200000000000001,
+      "veinticuatro": 0.18
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.6699999999999999,
+      "veinticuatro": 0.32999999999999996
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.605,
+      "veinticuatro": 0.395
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.585,
+      "veinticuatro": 0.41500000000000004
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.575,
+      "veinticuatro": 0.425
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.7350000000000001,
+      "veinticuatro": 0.265
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.445,
+      "veinticuatro": 0.5549999999999999
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.885,
+      "veinticuatro": 0.115
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.855,
+      "veinticuatro": 0.14500000000000002
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.33,
+      "veinticuatro": 0.67
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.8,
+      "veinticuatro": 0.2
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.77,
+      "veinticuatro": 0.22999999999999998
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.47,
+      "veinticuatro": 0.53
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.915,
+      "veinticuatro": 0.08499999999999999
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.8200000000000001,
+      "veinticuatro": 0.18
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.485,
+      "veinticuatro": 0.515
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.65,
+      "veinticuatro": 0.35
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.515,
+      "veinticuatro": 0.485
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.715,
+      "veinticuatro": 0.28500000000000003
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.825,
+      "veinticuatro": 0.175
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.705,
+      "veinticuatro": 0.295
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.44499999999999995,
+      "veinticuatro": 0.5549999999999999
+     },
+     "elige": "veinticuatro",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "prefiere": {
+     "probabilidades": {
+      "doce": 0.74,
+      "veinticuatro": 0.26
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    },
+    "celular": {
+     "probabilidades": {
+      "doce": 0.85,
+      "veinticuatro": 0.15000000000000002
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "doce",
+       "veinticuatro"
+      ],
+      [
+       "doce",
+       "veinticuatro"
+      ]
+     ]
+    },
+    "error": {
+     "probabilidades": {
+      "doce": 0.58,
+      "veinticuatro": 0.42
+     },
+     "elige": "doce",
+     "ordenes": [
+      [
+       "veinticuatro",
+       "doce"
+      ],
+      [
+       "veinticuatro",
+       "doce"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.755977011494253,
+      0.7278333333333333
+     ],
+     "veinticuatro": [
+      0.24402298850574713,
+      0.2721666666666666
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.6950000000000001,
+      0.6669999999999999
+     ],
+     "veinticuatro": [
+      0.30500000000000005,
+      0.33299999999999996
+     ]
+    },
+    "error": {
+     "doce": [
+      0.5017241379310343,
+      0.5180833333333332
+     ],
+     "veinticuatro": [
+      0.49827586206896546,
+      0.48191666666666655
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.6952777777777777,
+      0.6952777777777777
+     ],
+     "veinticuatro": [
+      0.30472222222222217,
+      0.30472222222222217
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.6270833333333334,
+      0.6270833333333334
+     ],
+     "veinticuatro": [
+      0.3729166666666666,
+      0.3729166666666666
+     ]
+    },
+    "error": {
+     "doce": [
+      0.529861111111111,
+      0.529861111111111
+     ],
+     "veinticuatro": [
+      0.4701388888888887,
+      0.4701388888888887
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.7988235294117647,
+      0.7766666666666664
+     ],
+     "veinticuatro": [
+      0.20117647058823532,
+      0.2233333333333333
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.7429411764705882,
+      0.726875
+     ],
+     "veinticuatro": [
+      0.25705882352941173,
+      0.273125
+     ]
+    },
+    "error": {
+     "doce": [
+      0.48186274509803934,
+      0.5004166666666667
+     ],
+     "veinticuatro": [
+      0.5181372549019606,
+      0.4995833333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.96,
+      0.96
+     ],
+     "veinticuatro": [
+      0.04,
+      0.04
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.75,
+      0.75
+     ],
+     "veinticuatro": [
+      0.25,
+      0.25
+     ]
+    },
+    "error": {
+     "doce": [
+      0.28,
+      0.28
+     ],
+     "veinticuatro": [
+      0.72,
+      0.72
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.7625,
+      0.7625
+     ],
+     "veinticuatro": [
+      0.23750000000000002,
+      0.23750000000000002
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.7175,
+      0.7175
+     ],
+     "veinticuatro": [
+      0.2825,
+      0.2825
+     ]
+    },
+    "error": {
+     "doce": [
+      0.5625,
+      0.5625
+     ],
+     "veinticuatro": [
+      0.4375,
+      0.4375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.715,
+      0.715
+     ],
+     "veinticuatro": [
+      0.28500000000000003,
+      0.28500000000000003
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.6275000000000001,
+      0.6275000000000001
+     ],
+     "veinticuatro": [
+      0.37249999999999994,
+      0.37249999999999994
+     ]
+    },
+    "error": {
+     "doce": [
+      0.485,
+      0.485
+     ],
+     "veinticuatro": [
+      0.515,
+      0.515
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.6950000000000001,
+      0.6950000000000001
+     ],
+     "veinticuatro": [
+      0.30499999999999994,
+      0.30499999999999994
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.5800000000000001,
+      0.5800000000000001
+     ],
+     "veinticuatro": [
+      0.42,
+      0.42
+     ]
+    },
+    "error": {
+     "doce": [
+      0.555,
+      0.555
+     ],
+     "veinticuatro": [
+      0.44499999999999995,
+      0.44499999999999995
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.5449999999999999,
+      0.5449999999999999
+     ],
+     "veinticuatro": [
+      0.455,
+      0.455
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.5325,
+      0.5325
+     ],
+     "veinticuatro": [
+      0.4675,
+      0.4675
+     ]
+    },
+    "error": {
+     "doce": [
+      0.6000000000000001,
+      0.6000000000000001
+     ],
+     "veinticuatro": [
+      0.4,
+      0.4
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.6833333333333332,
+      0.6833333333333332
+     ],
+     "veinticuatro": [
+      0.3166666666666667,
+      0.3166666666666667
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.5683333333333332,
+      0.5683333333333332
+     ],
+     "veinticuatro": [
+      0.43166666666666664,
+      0.43166666666666664
+     ]
+    },
+    "error": {
+     "doce": [
+      0.66,
+      0.66
+     ],
+     "veinticuatro": [
+      0.34,
+      0.34
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.5950000000000001,
+      0.5950000000000001
+     ],
+     "veinticuatro": [
+      0.40499999999999997,
+      0.40499999999999997
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.4916666666666667,
+      0.4916666666666667
+     ],
+     "veinticuatro": [
+      0.5083333333333333,
+      0.5083333333333333
+     ]
+    },
+    "error": {
+     "doce": [
+      0.635,
+      0.635
+     ],
+     "veinticuatro": [
+      0.365,
+      0.365
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.8925,
+      0.8925
+     ],
+     "veinticuatro": [
+      0.10750000000000001,
+      0.10750000000000001
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.8175000000000001,
+      0.8175000000000001
+     ],
+     "veinticuatro": [
+      0.1825,
+      0.1825
+     ]
+    },
+    "error": {
+     "doce": [
+      0.26999999999999996,
+      0.26999999999999996
+     ],
+     "veinticuatro": [
+      0.73,
+      0.73
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.9199999999999999,
+      0.9199999999999999
+     ],
+     "veinticuatro": [
+      0.08,
+      0.08
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.8,
+      0.8
+     ],
+     "veinticuatro": [
+      0.2,
+      0.2
+     ]
+    },
+    "error": {
+     "doce": [
+      0.2,
+      0.2
+     ],
+     "veinticuatro": [
+      0.8,
+      0.8
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.8766666666666666,
+      0.8766666666666666
+     ],
+     "veinticuatro": [
+      0.12333333333333334,
+      0.12333333333333334
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.7933333333333333,
+      0.7933333333333333
+     ],
+     "veinticuatro": [
+      0.20666666666666667,
+      0.20666666666666667
+     ]
+    },
+    "error": {
+     "doce": [
+      0.47333333333333333,
+      0.47333333333333333
+     ],
+     "veinticuatro": [
+      0.5266666666666666,
+      0.5266666666666666
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.6175,
+      0.6175
+     ],
+     "veinticuatro": [
+      0.38250000000000006,
+      0.38250000000000006
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.5449999999999999,
+      0.5449999999999999
+     ],
+     "veinticuatro": [
+      0.45499999999999996,
+      0.45499999999999996
+     ]
+    },
+    "error": {
+     "doce": [
+      0.655,
+      0.655
+     ],
+     "veinticuatro": [
+      0.345,
+      0.345
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.5125,
+      0.5125
+     ],
+     "veinticuatro": [
+      0.48750000000000004,
+      0.48750000000000004
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.52125,
+      0.52125
+     ],
+     "veinticuatro": [
+      0.47875,
+      0.47875
+     ]
+    },
+    "error": {
+     "doce": [
+      0.6175,
+      0.6175
+     ],
+     "veinticuatro": [
+      0.3825,
+      0.3825
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.2375,
+      0.2375
+     ],
+     "veinticuatro": [
+      0.7625,
+      0.7625
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.2975,
+      0.2975
+     ],
+     "veinticuatro": [
+      0.7025,
+      0.7025
+     ]
+    },
+    "error": {
+     "doce": [
+      0.7575,
+      0.7575
+     ],
+     "veinticuatro": [
+      0.2425,
+      0.2425
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.8700000000000001,
+      0.8700000000000001
+     ],
+     "veinticuatro": [
+      0.13,
+      0.13
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.7933333333333333,
+      0.7933333333333333
+     ],
+     "veinticuatro": [
+      0.2066666666666667,
+      0.2066666666666667
+     ]
+    },
+    "error": {
+     "doce": [
+      0.38000000000000006,
+      0.38000000000000006
+     ],
+     "veinticuatro": [
+      0.62,
+      0.62
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.8525,
+      0.8525
+     ],
+     "veinticuatro": [
+      0.1475,
+      0.1475
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.8025,
+      0.8025
+     ],
+     "veinticuatro": [
+      0.1975,
+      0.1975
+     ]
+    },
+    "error": {
+     "doce": [
+      0.4,
+      0.4
+     ],
+     "veinticuatro": [
+      0.6,
+      0.6
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.8425,
+      0.8425
+     ],
+     "veinticuatro": [
+      0.1575,
+      0.1575
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.8125,
+      0.8125
+     ],
+     "veinticuatro": [
+      0.1875,
+      0.1875
+     ]
+    },
+    "error": {
+     "doce": [
+      0.4,
+      0.4
+     ],
+     "veinticuatro": [
+      0.6000000000000001,
+      0.6000000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.54,
+      0.54
+     ],
+     "veinticuatro": [
+      0.45999999999999996,
+      0.45999999999999996
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.575,
+      0.575
+     ],
+     "veinticuatro": [
+      0.425,
+      0.425
+     ]
+    },
+    "error": {
+     "doce": [
+      0.7375,
+      0.7375
+     ],
+     "veinticuatro": [
+      0.26249999999999996,
+      0.26249999999999996
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.8624999999999999,
+      0.8624999999999999
+     ],
+     "veinticuatro": [
+      0.13749999999999998,
+      0.1375
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.7949999999999999,
+      0.795
+     ],
+     "veinticuatro": [
+      0.205,
+      0.205
+     ]
+    },
+    "error": {
+     "doce": [
+      0.49,
+      0.49
+     ],
+     "veinticuatro": [
+      0.51,
+      0.51
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.7233333333333333,
+      0.7233333333333333
+     ],
+     "veinticuatro": [
+      0.27666666666666667,
+      0.27666666666666667
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.6616666666666666,
+      0.6616666666666667
+     ],
+     "veinticuatro": [
+      0.3383333333333333,
+      0.3383333333333334
+     ]
+    },
+    "error": {
+     "doce": [
+      0.5416666666666666,
+      0.5416666666666666
+     ],
+     "veinticuatro": [
+      0.4583333333333333,
+      0.4583333333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.86375,
+      0.86375
+     ],
+     "veinticuatro": [
+      0.13625,
+      0.13625
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.8125,
+      0.8125
+     ],
+     "veinticuatro": [
+      0.1875,
+      0.1875
+     ]
+    },
+    "error": {
+     "doce": [
+      0.41375,
+      0.41375
+     ],
+     "veinticuatro": [
+      0.5862499999999999,
+      0.5862499999999999
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.7825,
+      0.7825
+     ],
+     "veinticuatro": [
+      0.2175,
+      0.2175
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.7775,
+      0.7775
+     ],
+     "veinticuatro": [
+      0.2225,
+      0.2225
+     ]
+    },
+    "error": {
+     "doce": [
+      0.5125,
+      0.5125
+     ],
+     "veinticuatro": [
+      0.48749999999999993,
+      0.48749999999999993
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.7825,
+      0.7825
+     ],
+     "veinticuatro": [
+      0.21749999999999997,
+      0.21749999999999997
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.6675,
+      0.6675
+     ],
+     "veinticuatro": [
+      0.3325,
+      0.3325
+     ]
+    },
+    "error": {
+     "doce": [
+      0.6,
+      0.6
+     ],
+     "veinticuatro": [
+      0.4,
+      0.4
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.6224999999999999,
+      0.6224999999999999
+     ],
+     "veinticuatro": [
+      0.37749999999999995,
+      0.37749999999999995
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.67,
+      0.67
+     ],
+     "veinticuatro": [
+      0.33,
+      0.33
+     ]
+    },
+    "error": {
+     "doce": [
+      0.515,
+      0.515
+     ],
+     "veinticuatro": [
+      0.485,
+      0.485
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.8150000000000001,
+      0.8150000000000001
+     ],
+     "veinticuatro": [
+      0.18499999999999997,
+      0.18499999999999997
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.6966666666666667,
+      0.6966666666666667
+     ],
+     "veinticuatro": [
+      0.30333333333333334,
+      0.30333333333333334
+     ]
+    },
+    "error": {
+     "doce": [
+      0.4633333333333333,
+      0.4633333333333333
+     ],
+     "veinticuatro": [
+      0.5366666666666667,
+      0.5366666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "prefiere": {
+     "doce": [
+      0.8525,
+      0.8525
+     ],
+     "veinticuatro": [
+      0.14750000000000002,
+      0.14750000000000002
+     ]
+    },
+    "celular": {
+     "doce": [
+      0.7625,
+      0.7625
+     ],
+     "veinticuatro": [
+      0.23750000000000002,
+      0.23750000000000002
+     ]
+    },
+    "error": {
+     "doce": [
+      0.41500000000000004,
+      0.41500000000000004
+     ],
+     "veinticuatro": [
+      0.585,
+      0.585
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

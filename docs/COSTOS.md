@@ -63,6 +63,40 @@ menú se resolvió gratis en código (era problema de modelo de datos, no visual
 
 ---
 
+## 2b) Costo por uso de la app (variable, crece con cada negocio) — 6 dic 2026
+
+Precios de Anthropic (USD por millón de tokens, entrada / salida): Sonnet 4.6 $3 / $15,
+Haiku 5.5 $0.10 / $0.50. Tipo de cambio supuesto: ~18 MXN por USD.
+
+| Qué | Modelo | Costo por uso | Quién lo dispara |
+|---|---|---|---|
+| Leer la foto del menú (`read-menu`) | Sonnet 4.6 | ≈ USD 0.023 por hoja, medido (USD 0.015 un pizarrón corto, 0.05 una carta de 47 platillos; ≈ 4,100 tokens de entrada y 730 de salida en promedio) | El negocio, al leer con foto |
+| La hojita vegetariana (`dish-diet`) | Haiku 5.5 | ≈ USD 0.001 por lectura; un platillo ya leído no se paga otra vez | Al guardarse un menú o carta |
+| Búsqueda con «IA» (`search-intent`) | Sonnet 4.6 | ≈ USD 0.005 por búsqueda | El comensal, con el botón IA |
+| Alta conversacional (`smart-setup`) | Sonnet 4.6 | ≈ USD 0.03 por negocio, una vez | El negocio, al darse de alta |
+
+**Medido el 6 dic 2026** con 30 fotos reales de menú (9 pizarrones, 3 hojas, 10 impresos,
+8 digitales; `docs/research/menus-gmaps`) por la puerta de prueba de `read-menu`: Sonnet 4.6,
+USD 0.69 en total y 10.6 s de mediana. Haiku 5.5 costó USD 0.05 (14 veces menos) y tardó
+7.5 s, pero encontró 82 % de los platillos (79 % en pizarrones, 50 % en hojas), leyó precios
+equivocados ($115 por $45, $130 por $20) y partió una comida corrida en «Agua» y «Tortillas»
+como platillos. Sonnet 5.5 costó lo mismo (USD 0.023 por hoja) y tardó 4.4 s, con 97 % de
+precios iguales, pero también partió en platillos sueltos lo que incluye una comida («Agua»,
+«Tortillas», «Guisado, 1/2 litro»). La lectura sigue con Sonnet 4.6.
+
+**10 fonditas que leen una hoja con foto al día:** 300 hojas al mes ≈ USD 7 (≈ $125 MXN).
+Tope de Gratis (3 hojas al día cada una): ≈ USD 21 al mes como máximo. Cada fonda que lee
+una hoja diaria cuesta ≈ USD 0.70 (≈ $12.5 MXN) al mes.
+
+**Inversión o costo de operación:** lo fijo (Apple, dominio, Supabase, fuentes, herramientas)
+y la IA de negocios en Gratis o Fundadores es inversión: es arrancar el lado difícil. Un
+negocio en Pro ($99 al mes, ≈ $84 netos tras el 15 % de la tienda) deja ≈ $72 al mes después
+de su IA si lee una hoja diaria. El tope de Pro (30 hojas al día) es un techo: en su peor caso
+costaría más de lo que paga, así que se vigila en los registros de `read-menu`, que ya anotan
+`tokens_entrada` y `tokens_salida` de cada lectura.
+
+---
+
 ## 3) Gastos únicos (one-time)
 
 > Compras que no se repiten: assets, registro de marca, hardware, etc.

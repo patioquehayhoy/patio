@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ANDROID_ICONS, TintIcon } from '@/components/tint-icon';
+import { VerifiedMark } from '@/components/verified-mark';
 import { Layout, Radius, useTheme, type Theme } from '@/lib/theme';
 
 // Un comentario y el campo para escribir uno: lo mismo en las reseñas de la ficha y en
@@ -43,15 +44,10 @@ export function CommentItem({ author, body, timeLabel, mine = false, byPatio = f
       <View style={s.bubble}>
         <View style={s.head}>
           {onOpenAuthor ? (
-            <TouchableOpacity activeOpacity={0.7} onPress={onOpenAuthor} accessibilityRole="link" accessibilityLabel={`Ver perfil de ${author}`} hitSlop={{ top: 6, bottom: 6 }} style={s.authorLink}>
-              <Text style={s.author}>{author}</Text>
+            <TouchableOpacity activeOpacity={0.7} onPress={onOpenAuthor} accessibilityRole="link" accessibilityLabel={`Ver perfil de ${author}${byPatio ? ', negocio verificado' : ''}`} hitSlop={{ top: 6, bottom: 6 }} style={s.authorLink}>
+              <Text style={s.author}>{author}{byPatio && <VerifiedMark fontSize={AUTHOR_SIZE} />}</Text>
             </TouchableOpacity>
-          ) : <Text style={s.author}>{author}</Text>}
-          {byPatio && (
-            <View style={s.seal}>
-              <SymbolView name="checkmark.seal.fill" size={13} weight="medium" tintColor={theme.accent} fallback={<TintIcon source={ANDROID_ICONS.verified} size={13} color={theme.accent} />} />
-            </View>
-          )}
+          ) : <Text style={s.author} accessibilityLabel={byPatio ? `${author}, negocio verificado` : undefined}>{author}{byPatio && <VerifiedMark fontSize={AUTHOR_SIZE} />}</Text>}
         </View>
         <Text style={s.text}>{body}</Text>
       </View>
@@ -114,6 +110,9 @@ export function CommentComposer({ value, onChangeText, placeholder, sending, onS
   );
 }
 
+// El nombre de quien comenta, 12/16 (el sello mide con él).
+const AUTHOR_SIZE = 12;
+
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     list: { marginTop: 8, gap: 4, paddingLeft: 8, borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: t.border },
@@ -121,9 +120,8 @@ function makeStyles(t: Theme) {
     item: { alignItems: 'flex-start' },
     bubble: { maxWidth: '94%', paddingHorizontal: 12, paddingVertical: 8, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.bg },
     head: { width: '100%', flexDirection: 'row', alignItems: 'center', gap: 4 },
-    author: { flex: 1, minWidth: 0, fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.text },
+    author: { flexShrink: 1, minWidth: 0, fontSize: AUTHOR_SIZE, lineHeight: 16, fontWeight: '700', color: t.text },
     authorLink: { flexShrink: 1, minWidth: 0 },
-    seal: { width: 16, height: 16, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
     text: { marginTop: 2, fontSize: 13, lineHeight: 18, color: t.textSecondary },
     actions: { height: 28, paddingLeft: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
     time: { paddingHorizontal: 4, fontSize: 11, lineHeight: 14, color: t.textMute },

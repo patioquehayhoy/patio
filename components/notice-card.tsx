@@ -7,11 +7,11 @@ import { Group } from '@/components/group';
 import { LikeBurst, useDoubleTap, useLikeBurst } from '@/components/like-burst';
 import { PostActions } from '@/components/post-actions';
 import type { PatioNotice } from '@/lib/business-pro';
-import { IconSize, Layout, Radius, useTheme, type Theme } from '@/lib/theme';
+import { IconSize, Layout, Radius, Type, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Props = {
-  notice: Pick<PatioNotice, 'body' | 'kind' | 'image' | 'likes' | 'liked' | 'comments'>;
+  notice: Pick<PatioNotice, 'body' | 'kind' | 'image' | 'likes' | 'liked' | 'comments' | 'details'>;
   placeName: string;
   /**
    * public: corazón (y dos toques en la imagen), comentar y compartir. own: el negocio ve
@@ -30,7 +30,8 @@ type Props = {
 /**
  * El aviso del lugar en su ficha. El aviso especial se ve como un post: la imagen de la
  * marca de orilla a orilla (cuadrada, 1080 × 1080), debajo me gusta, comentar y compartir
- * (en ese orden, como Instagram, Facebook y TikTok) y el texto. Sin «volver a publicar».
+ * (en ese orden, como Instagram, Facebook y TikTok) y el texto: su renglón y, si los tiene,
+ * sus detalles (7 dic 2026). Sin «volver a publicar».
  * La misma tarjeta en la ficha, en Mi Patio y en la vista previa de «Aviso especial».
  */
 export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, onShare, muted = false, style }: Props) {
@@ -47,6 +48,8 @@ export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, o
   const showLikes = canLike || (mode === 'own' && promo && likes > 0);
   const withActions = showLikes || canComment || canShare;
   const comments = notice.comments ?? 0;
+  // Los detalles de la promoción (7 dic 2026): solo aquí, durante sus 24 horas; nunca en la notificación.
+  const details = notice.details?.trim() || null;
   const icon = notice.kind === 'operation' ? 'time-outline' : notice.kind === 'fresh' ? 'flame-outline' : 'megaphone-outline';
 
   // Dos toques: me gusta (nunca lo quita). Un toque no hace nada, como en Instagram.
@@ -79,9 +82,12 @@ export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, o
       )}
       {!!image && actions}
       <View style={image ? [s.noticeRow, withActions && s.noticeRowAfterActions] : s.noticeRowPlain}
-        accessible accessibilityLabel={`Aviso de ${placeName}: ${notice.body}`}>
+        accessible accessibilityLabel={`Aviso de ${placeName}: ${notice.body}${details ? `. ${details}` : ''}`}>
         <Ionicons name={icon} size={IconSize.control} color={theme.accent} />
-        <Text style={[s.noticeText, muted && { color: theme.textMute }]} allowFontScaling={true}>{noWidow(notice.body)}</Text>
+        <View style={s.noticeCopy}>
+          <Text style={[s.noticeText, muted && { color: theme.textMute }]} allowFontScaling={true}>{noWidow(notice.body)}</Text>
+          {!!details && <Text style={s.noticeDetails} allowFontScaling={true}>{noWidow(details)}</Text>}
+        </View>
       </View>
       {!image && actions}
     </Group>
@@ -98,7 +104,10 @@ function makeStyles(t: Theme) {
     noticeRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, padding: Layout.inset },
     // La fila de acciones mide 36 (el ícono de 20 con 8 arriba y abajo): 12 a la vista.
     noticeRowAfterActions: { paddingTop: 4 },
-    noticeText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
+    noticeCopy: { flex: 1, minWidth: 0 },
+    noticeText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
+    // Los detalles de la promoción, bajo el renglón: el segundo renglón del sistema, a 2.
+    noticeDetails: { ...Type.note, marginTop: 2, color: t.textSecondary },
     // Como un post (components/post-actions): debajo de la imagen, a 12 a la vista.
     actionsUnderImage: { paddingHorizontal: Layout.inset, paddingTop: 4 },
     actionsUnderText: { marginTop: 4 },

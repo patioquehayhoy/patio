@@ -1,8 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
-import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
-import { File } from 'expo-file-system';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
@@ -10,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { NavBar } from '@/components/nav-bar';
+import { uploadAvatar } from '@/lib/avatar';
 import { supabase } from '@/lib/supabase';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -133,15 +132,7 @@ export default function CommunityProfileScreen() {
     try {
       const { data: auth } = await supabase.auth.getUser();
       if (!auth.user) { router.replace('/comunidad-acceso'); return; }
-      let avatarUrl = avatarUri;
-      if (avatarUri && !/^https:\/\//.test(avatarUri)) {
-        const image = await manipulateAsync(avatarUri, [{ resize: { width: 600 } }], { compress: 0.8, format: SaveFormat.JPEG });
-        const bytes = await new File(image.uri).arrayBuffer();
-        const path = `${auth.user.id}/avatar.jpg`;
-        const upload = await supabase.storage.from('avatars').upload(path, bytes, { contentType: 'image/jpeg', upsert: true });
-        if (upload.error) throw upload.error;
-        avatarUrl = `${supabase.storage.from('avatars').getPublicUrl(path).data.publicUrl}?v=${Date.now()}`;
-      }
+      const avatarUrl = avatarUri && !/^https:\/\//.test(avatarUri) ? await uploadAvatar(auth.user.id, avatarUri) : avatarUri;
       const lastChanged = auth.user.user_metadata?.name_changed_at;
       const changingExisting = auth.user.user_metadata?.first_name && (
         auth.user.user_metadata.first_name !== firstName.trim() || auth.user.user_metadata.last_name !== lastName.trim()

@@ -1,37 +1,32 @@
-// Vegetariano (2026-11-21): el editor pregunta «¿Es vegetariano?» solo cuando
-// el nombre o la descripción lo parecen y no nombran carne; quien cocina
-// decide, nunca se marca solo. Sin dependencias para probarlo en Node.
+// Vegetariano automático (Parco, 5 dic 2026: «no le preguntes nada al
+// fondero, nosotros tenemos que analizar la info automáticamente»). Patio lee
+// cada platillo al guardarse el menú o la carta (supabase/functions/dish-diet)
+// y deja lo vegetariano en `vegetarianos` del renglón, como pares exactos
+// [nombre, descripción]. La hojita que el negocio ponga a mano manda sobre esa
+// lectura. Sin dependencias para probarlo en Node.
 
-const normalize = (text: string) => text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+/** Un platillo en `vegetarianos`: su texto exacto, sin espacios en las orillas (igual que dietPair en la función). */
+export const dietPairKey = (nombre: string, descripcion = '') => `${nombre.trim()}\u0000${descripcion.trim()}`;
 
-// Carnes, pescados y caldos que casi siempre llevan carne. Palabras completas
-// («res» no es «fresas»), en singular o plural.
-const MEAT = [
-  'pollo', 'res', 'cerdo', 'puerco', 'carne', 'pastor', 'suadero', 'carnitas', 'chorizo', 'longaniza', 'bistec', 'bistek',
-  'cecina', 'tasajo', 'barbacoa', 'birria', 'chicharron', 'jamon', 'tocino', 'salchicha', 'pescado', 'camaron', 'atun',
-  'marisco', 'pulpo', 'tinga', 'milanesa', 'costilla', 'arrachera', 'lengua', 'tripa', 'cabeza', 'buche', 'machaca',
-  'albondiga', 'higado', 'pavo', 'pato', 'conejo', 'borrego', 'chivo', 'cabrito', 'pancita', 'menudo', 'pozole',
-  'consome', 'cochinita', 'carnero', 'chamorro', 'pechuga', 'alambre', 'campechano', 'surtida', 'surtido', 'nuggets',
-];
-// Lo que sí suele ser vegetariano (solo cuenta si no nombra carne).
-const VEGGIE = [
-  'vegetariano', 'vegetariana', 'vegano', 'vegana', 'verdura', 'vegetal', 'champinon', 'hongo', 'flor de calabaza',
-  'huitlacoche', 'nopal', 'rajas', 'calabacita', 'espinaca', 'ensalada', 'queso', 'frijol', 'lenteja', 'garbanzo',
-  'elote', 'esquite', 'papa', 'quesadilla', 'enfrijolada', 'mollete', 'tlacoyo',
-];
-
-const word = (term: string) => new RegExp(`\\b${term.replace(/ /g, '\\s+')}(s|es)?\\b`);
-const MEAT_RE = MEAT.map(word);
-const VEGGIE_RE = VEGGIE.map(word);
-
-/** ¿El platillo parece vegetariano por su nombre y descripción? Solo para sugerir. */
-export function looksVegetarian(nombre: string, descripcion = ''): boolean {
-  const text = normalize(`${nombre} ${descripcion}`);
-  if (MEAT_RE.some((re) => re.test(text))) return false;
-  return VEGGIE_RE.some((re) => re.test(text));
+/** Lo que Patio leyó como vegetariano en un menú o una carta (columna `vegetarianos`). */
+export function autoVegetarian(value: unknown): Set<string> {
+  const keys = new Set<string>();
+  if (!Array.isArray(value)) return keys;
+  for (const pair of value) {
+    if (Array.isArray(pair) && typeof pair[0] === 'string' && typeof pair[1] === 'string' && pair[0].trim()) {
+      keys.add(dietPairKey(pair[0], pair[1]));
+    }
+  }
+  return keys;
 }
 
-/** ¿Tiene algún platillo marcado vegetariano hoy o en su carta? (filtro del mapa) */
+/** ¿Lleva la hojita? Lo que marcó el negocio manda; si no marcó nada, lo que leyó Patio. */
+export function isVegetarian(dish: { nombre: string; descripcion?: string; vegetariano?: boolean }, auto?: Set<string>): boolean {
+  if (typeof dish.vegetariano === 'boolean') return dish.vegetariano;
+  return auto?.has(dietPairKey(dish.nombre, dish.descripcion ?? '')) ?? false;
+}
+
+/** ¿Tiene algún platillo vegetariano hoy o en su carta? (filtro del mapa) */
 export function hasVegetarian(place: { menu?: { items: { vegetarian?: boolean }[] }[]; carta?: { items: { vegetarian?: boolean }[] }[] }): boolean {
   return [...(place.menu ?? []), ...(place.carta ?? [])].some((section) => section.items.some((item) => item.vegetarian === true));
 }

@@ -47,8 +47,8 @@ Phone number**, recopilado, opcional, compartido no (es público por decisión
 del negocio, no se entrega a terceros).
 
 Proveedores que procesan datos por cuenta de Patio (no cuentan como
-«compartir»): Supabase (base y archivos), Anthropic (lee la foto del menú y el
-texto del alta con IA), Expo + APNs/FCM (avisos), Gmail SMTP (correos de
+«compartir»): Supabase (base y archivos), Anthropic (lee la foto del menú, sus
+platillos para la hojita vegetariana y el texto del alta con IA), Expo + APNs/FCM (avisos), Gmail SMTP (correos de
 acceso), Apple y Google (cobro) y Google Maps en Android.
 
 ## 2. App Store Connect → App Privacy
@@ -123,8 +123,14 @@ Contestar con la verdad. Lo que aplica a Patio:
 Decisión de Parco (2026-11-11): «Tus visitas» también en Android. Se quitó
 el bloqueo de `ACCESS_BACKGROUND_LOCATION` en `app.json` y el control de
 release ahora exige que no esté bloqueado. Antes del permiso sale un aviso
-propio («Tus visitas» → «Ahora no» / «Continuar») en `app/avisos.tsx`, como
-pide Google. Necesita un build Android nuevo.
+propio («Ahora no» / «Continuar», `confirmVisitsDisclosure` en
+`lib/visits-offer.ts`), como pide Google, en los dos caminos: una vez al
+publicar la primera reseña (uso normal) y en Perfil → Ajustes → Notificaciones
+→ «Tus visitas». Texto del aviso (6 dic 2026): «Patio usa tu ubicación, también
+con la app cerrada, para notar cuándo visitas un lugar del mapa. Al salir te
+preguntamos qué te pareció, y tu visita cuenta, sin tu nombre, en «Qué tan
+lleno». Lo apagas cuando quieras.» Necesita un build Android nuevo (el último
+es del 9 nov).
 
 **iPhone:** Apple no pide video; basta el texto del permiso (en `app.json`)
 y la nota para el revisor de §6.
@@ -133,13 +139,15 @@ y la nota para el revisor de §6.
 
 ```
 Feature: "Tus visitas" (visit check-ins), off by default.
-When the user turns it on, Patio places geofences around the food places
-listed on its map. Background location lets Patio notice a visit while the
-app is closed, ask the user afterwards how the place was, and count the
-visit anonymously (no name, no stored coordinates) to show how busy each
-place is. Visits happen with the phone in a pocket, so the feature cannot
-work with foreground-only location. Users can turn it off at any time in
-Profile → Settings → Notificaciones → "Tus visitas".
+When the user turns it on, Patio places 100 m geofences around the nearest
+food places listed on its map (up to 19). Background location lets Patio
+notice a visit while the app is closed, send a reminder afterwards to rate
+the place, and count the visit anonymously (no name, no account, no stored
+coordinates) to show how busy each place usually is. Visits happen with the
+phone in a pocket, so the feature cannot work with foreground-only location.
+A prominent in-app disclosure is shown before the permission request, once
+after the user publishes their first review and in Profile → Settings →
+Notificaciones → "Tus visitas", where users can also turn it off at any time.
 ```
 
 **Video para Google (máximo 30 s, subido a YouTube como «No listado»).**

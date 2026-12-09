@@ -5,7 +5,21 @@ y la jerarquía de la info.» Perfil (`app/foodie/[id].tsx`), el mismo para el t
 demás:
 - Arriba, su usuario (si tiene). Su foto de 80 a la izquierda («que no quede tosca») y, a su
   lado, su nombre (17) y sus números (17 y 15). Debajo, su descripción y un solo botón a lo
-  ancho (Seguir / Siguiendo / Editar perfil).
+  ancho (Seguir / Seguir también / Siguiendo / Editar perfil).
+- Seguidores y seguidos (`app/foodie/seguidores.tsx`, 6 dic 2026), copia de Instagram: el
+  nombre arriba, «128 seguidores» y «64 seguidos» como pestañas con rayita (`IconTabs` sin
+  ícono), el buscador y las filas sin caja (`Group plain`: foto en 16, texto en 72). Cada fila
+  lleva `FollowButton`, del mismo ancho en todas (lo de «Seguir también»). Los lugares van
+  aparte, con su colonia. Sin deslizar ni «Eliminar» seguidor en la lista.
+- Quitar a alguien de tus seguidores, bloquear y reportar van en el «···» de su perfil,
+  como Instagram (6 dic 2026): «Eliminar seguidor» (solo si te sigue), «Bloquear» y
+  «Reportar», cada uno con su confirmación y su nombre completo. A nadie se le avisa.
+  Bloquear deja de seguir a los dos y quita lo pendiente (trigger `end_follows_on_block`,
+  migración 20261206120000) y funciona de los dos lados, como Instagram (7 dic,
+  20261207100000): quien fue bloqueado tampoco ve el contenido del perfil, las reseñas, las
+  listas ni los comentarios de quien lo bloqueó. El negocio siempre ve las reseñas de su
+  negocio y sus comentarios, para responder o reportar. Quitar a un seguidor es
+  `removeFollower` (`lib/profile-privacy.ts`).
 - Sus tres números con el mismo aire entre ellos y el último a la orilla del botón
   (`space-between`); con columnas iguales quedaban 35 y 13 entre ellos.
 - Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Fotos (la cuadrícula
@@ -44,6 +58,37 @@ filas de lugar de siempre (`PlaceRow` en un `Group`), nunca un carrusel nuevo. E
 los ve en su propia ficha. Sin parecidos, no se dibuja. Sin historias para el lanzamiento
 (2 nov) y sin zoom en Guardados ni Explorar (abren de filas). Lo cuida
 `scripts/tests/recommendations.test.cjs`.
+
+## El sello de verificado, el círculo de vidrio y los íconos centrados (6 y 7 dic 2026)
+
+- **Sello** (`components/verified-mark.tsx`, `VerifiedMark`): uno solo en toda la app. Va
+  adentro del texto del nombre, pegado a la última palabra con un espacio duro (nunca baja
+  solo a otro renglón), mide 0.72 de la letra del nombre (mínimo 10) y va en acento; sobre
+  foto, en blanco. Lo usan el nombre del lugar en filas (`PlaceName`), la tarjeta del mapa,
+  el título de la ficha y el autor de un comentario (Parco: el nombre ocupaba todo el ancho y
+  empujaba el sello a la orilla). VoiceOver no lo lee aparte: el nombre dice «…, negocio
+  verificado». Lo cuida `scripts/tests/interface-system.test.cjs`.
+- **Círculo de vidrio** (`components/glass-icon.tsx`, `GlassIcon`): el de la ficha («‹»,
+  compartir, campana, engrane). Compartir una lista, la tuya o la de alguien, usa el mismo
+  botón en el mismo lugar (Parco: «que el botón de compartir dentro de una lista esté igual
+  que en el de ficha»).
+- **Íconos centrados por su dibujo** (`lib/icon-optics.ts`, 7 dic; Parco: «el de palomitas… en
+  su recuadrito están desalineados»): React Native centra la caja de la letra y algunos dibujos
+  van corridos dentro de ella (los giros de PatioGiros, hasta 3 pt a la izquierda, porque la
+  fuente trae lsb 0; la olla, 1 pt abajo). Toda pieza que dibuja un ícono lo pasa por
+  `iconCentering(nombre, tamaño)`, que lo mueve en píxeles enteros sin mover nada alrededor. La
+  tabla se genera de las fuentes (`node scripts/design/icon-optics.mjs`; un ícono nuevo la pide)
+  y `interface-system.test.cjs` falla si un ícono queda a medio punto o más de su centro.
+
+## Llegar a un platillo (Parco, 7 dic 2026, opción A)
+
+Desde buscar un platillo o la flecha del platillo en una reseña, la ficha baja hasta él y lo
+deja a un tercio de la pantalla, con su sección arriba (antes quedaba pegado a la barra y había
+que buscarlo con los ojos). Va iluminado con `Lit`, el gris de lo elegido, a 8 del texto a los
+lados y a 6 arriba y abajo, como la fila a la que te lleva la búsqueda de Ajustes en iOS. Se
+apaga en 200 ms con tu primer gesto (tocar o desplazar), nunca por tiempo, y VoiceOver lee ese
+platillo. Se descartaron el contorno naranja (un segundo naranja) y el destello que se apaga
+solo. Lo cuida `scripts/tests/interface-system.test.cjs`.
 
 ## Personas a la derecha, lugares desde abajo (Parco, 3 dic 2026)
 
@@ -113,8 +158,10 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   (Seguidores, Me gusta en platillos, Reseñas: el número de hoy, sin «nuevos»); lo que más
   gustó y, con Pro, cuándo hay más interés. Cada renglón abre lo suyo (la lista de
   seguidores, Actividad), nunca otra pestaña encima.
-- **Menús**: solo la colección. El de hoy va en su grupo con «Lo ven hoy»; el «···» de
-  organizar va en la etiqueta del primer grupo.
+- **Menús**: solo la colección. El que ven hoy va solo, en el primer grupo («Lo que ven
+  hoy», 6 dic 2026), y los demás por periodo; el «···» de organizar es uno para toda la
+  lista y va en la etiqueta del primer grupo. Lo de cada menú, en su fila (deslizar o
+  mantener presionado), como iOS.
 - **Mi Patio**: la ficha como la ve la gente. Arriba: compartir a la izquierda; campana
   (Actividad, con su punto) y engrane (Ajustes) a la derecha, como el perfil del comensal.
   El botón del héroe es «Editar perfil» (`/perfil-editar`).
@@ -150,6 +197,16 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   Patio sola al «Marcar en el mapa» (la del punto, sin calle); es lo único que dice dónde
   está quien vende a domicilio. El año lo escribe el negocio en «Editar mi negocio»
   (opcional, 1900 a este año); es su palabra, como en Google, y no se corrobora.
+- **Ritmo de la ficha (4 dic):** 32 del menú a los detalles y de los detalles a «Reseñas»;
+  16 entre bloques (reconocimientos, datos, «Qué tan lleno», mapa); 8 del mapa a su
+  dirección. La fila de datos mide 48 para tocarse y su texto ya trae 16 arriba y abajo.
+- **Reseñas:** las barras de 5 a 1 llevan cuántas tiene cada una (Jev, 4 dic: 97 % decide
+  más rápido con el número), con el riel en el gris del sistema. Tu propia reseña cierra
+  con los 12 de la caja (no lleva Me gusta · Comentar · Compartir).
+- **«Qué tan lleno»:** barras en el gris del sistema; el eje, cada 3 horas con am/pm
+  («9 am · 12 pm · 3 pm»), centrado bajo su barra y sin la primera ni la última.
+- **Tianguis:** al abrir el horario, bajo cada día va dónde se pone; el día sin lugar dice
+  «No sale».
 - **Renglón de datos:** horario a la izquierda, pagos al centro, «Abrió en» a la derecha
   (Parco, 4 dic). Lugares fijos: con el horario anclado, lo que falta solo acorta el renglón.
 
@@ -229,8 +286,10 @@ Decisiones, Jev y fuentes: `docs/MENUS_Y_PATIOS_2026-11-28.md`. Medidas:
   («Dejar\nde seguir»): nunca una palabra sola abajo.
 - `useNow`: la hora de lo que dice «ahora» u «hoy». Sin eso, al regresar a la
   app al día siguiente el menú de ayer seguía como «Lo que ven hoy».
-- Dejar de seguir desde Patios también lo quita en el servidor, solo ese lugar
-  (`removePatioFollows`); antes seguían llegando sus avisos.
+- Seguir y dejar de seguir pasan siempre por `lib/favorites.ts`: el teléfono al
+  momento y el servidor (seguidores y avisos) por `lib/sync-outbox.ts`, que
+  reintenta si no hay red. Ninguna pantalla llama al servidor por su cuenta
+  (5 dic 2026; antes cada pantalla lo intentaba una vez y lo perdido no volvía).
 
 ## Seleccionar varios platillos (Parco, 2026-11-28)
 
@@ -271,8 +330,7 @@ Mail (marcar, mover, eliminar): **Se acabó** (solo en el menú que ya ven),
 ### Pulido del editor con los principios de Apple (2026-11-28)
 
 - **Síntesis:** una sugerencia a la vez por platillo (mismo platillo →
-  partir nombre → vegetariano) y «¿Es vegetariano?» solo en el primer
-  platillo que falta del menú, no en todos.
+  partir nombre). Vegetariano ya no se pregunta (5 dic): lo lee Patio.
 - **Simetría de traslación:** «+ Platillo» repite la retícula del renglón
   (el «+» centrado en la columna de la foto, el texto donde empiezan los
   nombres); «+ Sección» a la orilla de los títulos.
@@ -306,9 +364,8 @@ Mail (marcar, mover, eliminar): **Se acabó** (solo en el menú que ya ven),
   fondas, comidas corridas y cocinas económicas se llaman «Restaurante…»
   (`docs/research/menus-gmaps`). Llaves como único marcador de tiempos: 0 de
   157 fotos de menú; las 2 con llaves sin encabezado eran opciones.
-- Propuestas que esperan a Parco: preguntar vegetariano de a uno (no en
-  todos los platillos a la vez) y el ruido general del editor después de
-  leer. No construir sin su sí.
+- Propuesta que espera a Parco: el ruido general del editor después de
+  leer. No construir sin su sí. (Vegetariano ya no se pregunta: 5 dic.)
 
 ## Corrección de Parco — publicar, nombre y secciones (2026-11-24)
 
@@ -362,7 +419,7 @@ visual en simulador ni darla por aprobada con pruebas de código.
 - Crear es una sola hoja: grupos por contenido, sin tarjetas independientes.
 - VoiceOver: el nombre del platillo y el título de sección ofrecen Subir y
   Bajar cuando hay destino dentro de su lista. Validación en iPhone pendiente.
-- «No» a vegetariano se guarda; es distinto de no haber contestado.
+- Quitar la hojita a mano se guarda (`false`) y manda sobre lo que lee Patio.
 - Fecha por defecto y nombre opcional (Parco, 22 nov). El campo lo dice;
   estados del no publicado breves, sin explicar «se guarda solo» cada vez.
 - Póster: agotado se expresa como Se acabó en la columna del precio, con
@@ -473,7 +530,7 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   esquinas) y las acciones aparecen detrás, a todo lo alto. Los botones están
   quietos detrás de la fila y ella los destapa (cortina): las palabras no se
   mueven ni se estiran, y cada botón mide lo que su palabra (mínimo 76; así
-  «Eliminar» no se corta). Más allá de los botones solo crece el color. En
+  «Eliminar» no se corta). Más allá de los botones crece lo que está junto a ellos (el aire de 12 de los platillos o el primer botón); pasado el punto de hasta el fondo, «Eliminar» cubre a los demás, como iOS (6 dic 2026: el rojo crecía pegado al platillo y se veía encimado). En
   Menús y Patios los botones llegan a la orilla de su caja, que recorta las
   esquinas (28 nov; antes, a la orilla de la pantalla).
   Al soltar se abre o se cierra, nunca a medias.
@@ -624,13 +681,32 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
     (fonda 3.75 de 4) y «Se acabó» por platillo (fonda 3.2 de 4); un día que
     ya tiene menú programado no lleva aviso.
 
-## Vegetariano en el editor (2026-11-21)
+## Vegetariano automático (Parco, 2026-12-05; antes, 2026-11-21)
 
+- «No le preguntes nada al fondero, nosotros tenemos que analizar la info
+  automáticamente.» Se quitó «¿Es vegetariano?» del editor. Al guardarse un
+  menú o una carta, Patio lee los platillos (`supabase/functions/dish-diet`) y
+  deja los vegetarianos en `vegetarianos` del renglón, como pares exactos
+  [nombre, descripción]; la ficha y el filtro del mapa los juntan con la
+  hojita puesta a mano (`isVegetarian`, `lib/dish-diet.ts`), que manda.
 - Solo la hojita, nunca la palabra (Parco): junto al nombre del platillo en
-  el editor y en la ficha. Se marca o se quita con la hojita de la barra del
-  teclado mientras escribes el platillo, o contestando «¿Es vegetariano?»
-  cuando el nombre lo parece (`lib/dish-diet.ts`). No va en deslizar:
-  deslizar es para quitar o «Se acabó».
+  la ficha y en el editor, que dibuja la de Patio igual que la ficha
+  (`loadVegetarianPairs`, `isVeggie`; 6 dic: «ponerla automático y poder
+  quitarla de un toque»). Un toque en la hojita de la barra del teclado o en
+  «Vegetariano» de Seleccionar la quita o la pone; se guarda a mano y manda.
+  No va en deslizar: deslizar es para quitar o «Se acabó».
+- Lo que nombra carne nunca lleva la hojita; ante la duda, no. Lo cuida
+  `scripts/tests/dish-diet.test.cjs`.
+- Jev (6 dic, `docs/research/jev-hojita-vegetariana-2026-12-06.json`, 42 comensales con 6
+  que no comen carne y 24 negocios): salir con la hojita 87 % (quien no come carne 98 %);
+  estorba 0.6 de 4; sirve 2.2 de 4 (negocios 2.5). Tras un error la confianza cae a 1.3 de 4:
+  por eso ante la duda no se marca. Negocios: 92 % quiere que Patio la ponga sola y poder
+  quitarla o ponerla con un toque; 1 % sin poder corregir; 7 % sin hojita.
+- Costo medido (6 dic, 24 platillos de fonda): Opus 5.5 ≈ USD 0.027 por lectura (9 s);
+  Sonnet 5.5 ≈ 0.007 (3 s); Haiku 5.5 ≈ 0.001 (9 s). Coinciden en lo claro y difieren en
+  cuatro dudosos (caldillo, salsas). Un platillo ya leído no se vuelve a pagar. Lee
+  Haiku 5.5 desde el 6 dic: el más prudente y el más barato; la lectura corre después de
+  guardar, así que su velocidad no se nota.
 
 ## Notificaciones de los lugares que sigues (2026-11-21)
 

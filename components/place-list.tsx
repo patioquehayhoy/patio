@@ -10,7 +10,7 @@ import { PatioCardInfo, PatioMetaLine } from '@/components/patio-card-info';
 import { PatioIdentityIcon } from '@/components/patio-identity-icon';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { SwipeRow } from '@/components/swipe-row';
-import { syncSavedPatioNotificationSubscriptions } from '@/lib/community-notifications';
+import { VerifiedMark } from '@/components/verified-mark';
 import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
 import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-info';
 import type { Patio } from '@/lib/patios';
@@ -61,7 +61,6 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
       const next = await toggleFavoritePatio(patio.id);
       setFollowing(next);
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-      syncSavedPatioNotificationSubscriptions(next).catch(() => {});
     } catch {
       Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Inténtalo otra vez.'));
     }
@@ -179,9 +178,9 @@ export function PlaceRow({ patio, dish, peek, note, inList = false, actions, dis
 export function PlaceName({ name, verified = false, style }: { name: string; verified?: boolean; style?: StyleProp<TextStyle> }) {
   const { theme } = useTheme();
   return (
-    <Text style={[styles.name, { color: theme.text }, style]} allowFontScaling>
+    <Text style={[styles.name, { color: theme.text }, style]} allowFontScaling accessibilityLabel={verified ? `${name}, negocio verificado` : undefined}>
       {noWidow(name)}
-      {verified && <>{'\u00A0'}<Ionicons name="checkmark-circle" size={14} color={theme.accent} accessibilityLabel="Negocio verificado" /></>}
+      {verified && <VerifiedMark fontSize={StyleSheet.flatten([styles.name, style]).fontSize ?? Type.row.fontSize} />}
     </Text>
   );
 }

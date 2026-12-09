@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
@@ -12,8 +12,9 @@ function makeStyles(t: Theme) {
       flex: 1,
       backgroundColor: t.bg,
     },
+    // Centrado cuando cabe; con letra grande se desplaza (antes se cortaba).
     content: {
-      flex: 1,
+      flexGrow: 1,
       justifyContent: 'center',
       paddingHorizontal: Layout.screen,
     },
@@ -21,23 +22,19 @@ function makeStyles(t: Theme) {
       width: 220,
       height: 82,
       alignSelf: 'center',
-      marginBottom: 24,
+      marginBottom: 32,
     },
     // Par de marca: mismas dos líneas, mismo rol; la segunda en el acento.
-    closing: { alignItems: 'center', marginTop: 16 },
+    closing: { alignItems: 'center', marginTop: 32 },
     // 20 pt: el mínimo de la fuente de marca; remate, no titular.
     intro: { ...Type.section, color: t.text, textAlign: 'center' },
     introSub: { ...Type.section, color: t.accent, textAlign: 'center' },
-    block: {
-      marginBottom: 12,
-    },
-    blockLabel: { ...Type.headline, color: t.text, marginBottom: 6 },
-    body: { ...Type.body, color: t.textSecondary, marginBottom: 12 },
-    divider: {
-      height: StyleSheet.hairlineWidth,
-      backgroundColor: t.sep,
-      marginTop: 2,
-    },
+    // Sin líneas entre bloques (un solo sistema): el aire los separa, 24 entre uno y
+    // otro; título y texto son una unidad, a 4.
+    block: { marginTop: 24 },
+    blockFirst: { marginTop: 0 },
+    blockLabel: { ...Type.headline, color: t.text, marginBottom: 4 },
+    body: { ...Type.body, color: t.textSecondary },
     nav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center' },
     back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   });
@@ -63,7 +60,7 @@ export default function ManifiestoScreen() {
       </View>
       {/* Logo, bloques y par de marca son una sola pieza centrada en la
           pantalla: nada se ancla al borde y no hay scroll. */}
-      <View style={[s.content, { paddingBottom: insets.bottom + 52 }]}>
+      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.nav }]} showsVerticalScrollIndicator={false}>
         <Image
           source={theme.isDark ? require('../assets/images/logo-blanco.png') : require('../assets/images/logo-negro.png')}
           style={s.logo}
@@ -72,26 +69,23 @@ export default function ManifiestoScreen() {
         />
 
         <View>
-          <View style={s.block}>
+          <View style={[s.block, s.blockFirst]}>
             <Text style={s.blockLabel} allowFontScaling={true}>{noWidow('Lo de hoy, cerca de ti')}</Text>
             <Text style={s.body} allowFontScaling={true}>
               {noWidow('La fonda, la taquería, el puesto de elotes de la esquina: cada lugar publica lo que preparó hoy. Lo ves en el mapa, con su precio y qué tan cerca te queda.')}
             </Text>
-            <View style={s.divider} />
           </View>
           <View style={s.block}>
             <Text style={s.blockLabel} allowFontScaling={true}>{noWidow('Para quien busca dónde comer')}</Text>
             <Text style={s.body} allowFontScaling={true}>
               {noWidow('Busca por platillo o por antojo, guarda tus lugares en listas y compártelas con quien quieras. Tus reseñas ayudan a que otras personas elijan bien.')}
             </Text>
-            <View style={s.divider} />
           </View>
           <View style={s.block}>
             <Text style={s.blockLabel} allowFontScaling={true}>{noWidow('Para quien cocina')}</Text>
             <Text style={s.body} allowFontScaling={true}>
               {noWidow('Le tomas foto a tu menú y Patio lo pasa en limpio. Lo de hoy aparece para quien anda cerca y se oculta solo cuando cierras.')}
             </Text>
-            <View style={s.divider} />
           </View>
           <View style={s.block}>
             <Text style={s.blockLabel} allowFontScaling={true}>{noWidow('Hecho en la Ciudad de México')}</Text>
@@ -105,7 +99,7 @@ export default function ManifiestoScreen() {
           <Text style={s.intro} allowFontScaling={true}>{noWidow('¿Qué hay hoy?')}</Text>
           <Text style={s.introSub} allowFontScaling={true}>Saaaaaaabes.</Text>
         </View>
-      </View>
+      </ScrollView>
     </View>
   );
 }

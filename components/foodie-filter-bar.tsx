@@ -16,7 +16,7 @@ import { ActivityIndicator, Alert, Animated, Keyboard, Modal, Pressable, ScrollV
 
 import { ActionSheet, MenuRow, menuWidthFor, type ActionSheetOption } from '@/components/action-sheet';
 import { createCollection, deleteCollection, movePatiosToCollection, normalizeCollectionTitle, publishCollection, renameCollection, setCollectionsPinned, type PatioCollection } from '@/lib/collections';
-import { ahoraCDMX, DIA_CORTO, DIAS_ORDEN_LUNES, estaAbiertoAhora, formatHHMM12Fixed, hhmmToDate, minutosAHHMM, type HorarioSemanal } from '@/lib/horario';
+import { ahoraCDMX, atHour, DIA_CORTO, DIAS_ORDEN_LUNES, estaAbiertoAhora, hhmmToDate, minutosAHHMM, type HorarioSemanal } from '@/lib/horario';
 import { LibrarySheet } from '@/components/library-sheet';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -49,7 +49,7 @@ export type FoodieFilters = {
   categories: string[];
   payments: string[];
   collectionIds: string[];
-  /** Solo lugares con algún platillo vegetariano (lo marca quien cocina). */
+  /** Solo lugares con algún platillo vegetariano (lo lee Patio; la hojita del negocio manda). */
   vegetarian?: boolean;
 };
 
@@ -308,7 +308,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   const hoyDia = ahoraCDMX().dia;
   const openMoment = filters.openAt && !('ahora' in filters.openAt) ? filters.openAt : null;
   const otroDiaActivo = openMoment !== null && openMoment.dia !== hoyDia;
-  const openLabel = !openMoment ? 'Abierto' : formatHHMM12Fixed(minutosAHHMM(openMoment.minutos));
+  const openAt = openMoment ? atHour(openMoment.minutos) : null;
   // Orden fijo Lun–Dom (el mismo que ya usa el editor de horario del
   // Fondero) — no "hoy, mañana, ..." rotando: ese orden cambiaba de largo
   // cada día ("Mañana" es una palabra larga entre abreviaturas de 3 letras)
@@ -577,7 +577,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         style={[s.organizer, s.scopeControl, s.openChip, { backgroundColor: filters.openAt ? theme.accent : pillBg, borderColor: filters.openAt ? theme.accent : theme.line }]}
         activeOpacity={0.85}
         accessibilityRole="button"
-        accessibilityLabel={`Abierto${!openMoment ? (filters.openAt ? ' ahora' : '') : otroDiaActivo ? ` el ${DIA_CORTO[openMoment.dia]}, ${openLabel}` : `, hasta ${openLabel}`}`}
+        accessibilityLabel={`Abierto${!openMoment ? (filters.openAt ? ' ahora' : '') : otroDiaActivo ? ` el ${DIA_CORTO[openMoment.dia]} ${openAt}` : ` hoy ${openAt}`}`}
         accessibilityHint={filters.openAt ? 'Toca para quitar el filtro. Mantén presionado para elegir día y hora' : 'Toca para ver lo abierto ahora. Mantén presionado para elegir día y hora'}
         accessibilityState={{ expanded: openPickerVisible }}>
         {!filters.openAt && floating && <View style={s.pillBlurClip}>
@@ -770,7 +770,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
                 accessibilityRole="button" accessibilityLabel={group.title} accessibilityValue={{ text: summary }} accessibilityState={{ disabled }}
                 onPress={() => { Haptics.selectionAsync().catch(() => {}); setFilterDetail(group.field); }} />;
             })}
-            {/* Vegetariano: lugares con algún platillo que quien cocina marcó así. */}
+            {/* Vegetariano: lugares con algún platillo vegetariano (lib/dish-diet.ts). */}
             <Row title="Vegetariano" lead={<IconTile icon="leaf-outline" />}
               right={<ToggleSwitch value={!!filters.vegetarian} accessibilityLabel="Vegetariano" onValueChange={(on) => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, vegetarian: on }); }} />} />
           </Group></View>

@@ -7,6 +7,7 @@ import { Row } from '@/components/group';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { loadWhereTheySell, saveModalidad, savePedidosHasta, type WhereTheySell } from '@/lib/business-places';
+import { hhmmToMin, untilHour } from '@/lib/horario';
 import { dateFromTime, operationHourLabel, timeFromDate } from '@/lib/operation-notice';
 import { diasLabel, type Modalidad } from '@/lib/puntos';
 import { Radius, type Theme } from '@/lib/theme';
@@ -135,7 +136,7 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
           c={sc}
           icon="time-outline"
           title="Hora límite para pedir"
-          sub={where.pedidosHasta ? `Pedidos hasta ${operationHourLabel(where.pedidosHasta) ?? where.pedidosHasta}` : 'Por ejemplo, si cocinas sobre pedido'}
+          sub={where.pedidosHasta && hhmmToMin(where.pedidosHasta) != null ? `Pedidos ${untilHour(hhmmToMin(where.pedidosHasta)!)}` : 'Por ejemplo, si cocinas sobre pedido'}
           trailing={<ToggleSwitch value={!!where.pedidosHasta} accessibilityLabel="Hora límite para pedir" onValueChange={(on) => { void setCutoff(on ? DEFAULT_CUTOFF : null); }} />}
         />
         {!!where.pedidosHasta && (

@@ -106,6 +106,10 @@ cron a su hora; ambas siguen pendientes de Parco.
 
 ## Vegetariano: utilidad y límites
 
+> Superado el 5 dic 2026: Parco pidió no preguntar y analizar automáticamente. Patio lee
+> los platillos al guardarse (`supabase/functions/dish-diet`); ver components/CLAUDE.md,
+> «Vegetariano automático». Los casos de abajo siguen valiendo como reglas de la lectura.
+
 El dato sirve para encontrar platillos, sin exigir que la fonda completa se
 anuncie vegetariana. La implementación actual (`lib/dish-diet.ts`) sugiere
 la pregunta por nombre/descripción y excluye palabras de carne. No conoce

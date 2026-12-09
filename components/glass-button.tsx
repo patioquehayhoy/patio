@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
+import { iconCentering } from '@/lib/icon-optics';
 import { floatingEdge } from '@/lib/surface-styles';
 import { useTheme } from '@/lib/theme';
 
@@ -47,7 +48,7 @@ export function GlassIconButton({
           floatingEdge(theme),
           { borderRadius: size / 2 },
         ]}>
-        <Ionicons name={icon} size={iconSize} color={theme.text} />
+        <Ionicons name={icon} size={iconSize} color={theme.text} style={iconCentering(icon, iconSize)} />
       </View>
     </TouchableOpacity>
   );

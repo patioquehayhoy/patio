@@ -2,27 +2,26 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Image, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Ionicons } from '@expo/vector-icons';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
-import { Group, GroupLabel } from '@/components/group';
+import { Group } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
+import { NoticeBar, NoticeField } from '@/components/notice-compose';
 import { setDemoOwnNotice } from '@/lib/business-pro';
 import { getBusinessStats } from '@/lib/business-stats';
-import { loadCarta, loadMenuHoy } from '@/lib/db';
 import { getFonditaId, getFonditaName } from '@/lib/menu-store';
 import {
-  dateFromTime, OPERATION_OPTIONS, operationHourLabel, operationNoticeText, sendOperationNotice, timeFromDate, type OperationKind,
+  dateFromTime, FRESH_MAX, lettersOver, OPERATION_OPTIONS, operationHourLabel, operationNoticeText, removeLettersLabel, sendOperationNotice, timeFromDate, type OperationKind,
 } from '@/lib/operation-notice';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { track } from '@/lib/analytics';
 
-// «Avisar a quienes te siguen» (v4 §4): avisos de operación gratis, uno al
-// día. El negocio elige qué pasa hoy y la hora; ve cómo les llega y avisa.
+// «Avisar a quienes te siguen» (v4 §4): avisos de operación gratis. El negocio elige qué
+// pasa hoy y la hora, o escribe lo que acaba de salir; abajo, fijo, ve cómo les llega.
 export default function AvisarScreen() {
   const { theme } = useTheme();
   const s = makeStyles(theme);
@@ -35,6 +34,8 @@ export default function AvisarScreen() {
   const [followers, setFollowers] = useState<number | null>(null);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [error, setError] = useState('');
+  // «Recién salido» lo escribe el negocio completo, como un aviso corto (Parco, 6 dic 2026).
+  const [note, setNote] = useState('');
 
   useFocusEffect(useCallback(() => {
     const id = getFonditaId();
@@ -43,26 +44,23 @@ export default function AvisarScreen() {
 
   const option = OPERATION_OPTIONS.find((item) => item.kind === kind)!;
   const time = option.needsTime ? times[kind] ?? option.defaultTime ?? '12:00' : null;
-  // «Recién salido»: el platillo sale de tu menú de hoy o de tu carta.
-  const [dish, setDish] = useState<string | null>(null);
-  const [dishOptions, setDishOptions] = useState<string[] | null>(null);
-  useEffect(() => {
-    if (!option.needsDish || dishOptions) return;
-    const id = getFonditaId();
-    if (!id) { setDishOptions([]); return; }
-    Promise.all([loadMenuHoy(id), loadCarta(id)]).then(([menu, carta]) => {
-      const names = [menu, carta].flatMap((data) => (data?.secciones ?? []).flatMap((section) => section.platillos.map((platillo) => platillo.nombre.trim()))).filter(Boolean);
-      setDishOptions([...new Set(names)].slice(0, 30));
-    }).catch(() => setDishOptions([]));
-  }, [option.needsDish, dishOptions]);
-  const text = operationNoticeText(kind, time, dish) ?? '';
+  const text = operationNoticeText(kind, time, note) ?? '';
+  // Un renglón de 40 (7 dic 2026): lo que pasa no se recorta; el botón dice cuánto quitar.
+  const over = option.needsText ? lettersOver(note, FRESH_MAX) : 0;
   const name = getFonditaName().trim() || 'Tu negocio';
+  const missing = option.needsText && !text ? 'Escribe tu aviso' : over ? removeLettersLabel(over) : '';
   // Al momento solo le llega a quienes tienen tus notificaciones en «Todas»;
   // «Hoy no abrimos» va también en el resumen de los demás (2026-11-21).
   const sendLabel = state === 'sending' ? 'Avisando…'
     : state === 'sent' ? 'Avisado'
-      : followers ? 'Avisar' : 'Publicar en tu ficha';
-
+      : missing || (followers ? 'Avisar' : 'Publicar en tu ficha');
+  // El campo nunca queda bajo el teclado: al encogerse la lista, corre hasta él.
+  const scroll = useRef<ScrollView>(null);
+  const fieldY = useRef(0);
+  const typing = useRef(false);
+  const showField = () => {
+    if (typing.current) scroll.current?.scrollTo({ y: Math.max(0, fieldY.current - Layout.screen), animated: true });
+  };
 
   const choose = (next: OperationKind) => {
     Haptics.selectionAsync().catch(() => {});
@@ -76,7 +74,7 @@ export default function AvisarScreen() {
   const sending = useRef(false);
   const send = async () => {
     const id = getFonditaId();
-    if (state !== 'idle' || sending.current) return;
+    if (state !== 'idle' || sending.current || !text || over > 0) return;
     // Negocio de ejemplo (desarrollo, sin cuenta): se ve el resultado sin mandar nada.
     if (!id) {
       if (__DEV__) {
@@ -90,7 +88,7 @@ export default function AvisarScreen() {
     setState('sending');
     setError('');
     try {
-      await sendOperationNotice(id, kind, time, option.needsDish ? dish : null);
+      await sendOperationNotice(id, kind, time, option.needsText ? text : null);
       track('notice_sent', { negocio_id: id, kind });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       setState('sent');
@@ -113,10 +111,12 @@ export default function AvisarScreen() {
   }, [auto, kind]);
 
   return (
-    <View style={[s.root, { paddingTop: insets.top }]}>
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar onBack={() => router.back()} />
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 24 }]}>
+      {/* Lo que se elige corre arriba; el aviso se queda fijo abajo, junto a «Avisar»,
+          para ver cada cambio (Parco, 6 dic 2026). */}
+      <ScrollView ref={scroll} style={s.options} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" onLayout={showField}>
         <Text style={s.title} accessibilityRole="header">{noWidow('Avisar a quienes te siguen')}</Text>
 
         <View style={s.chips} accessibilityRole="radiogroup">
@@ -125,21 +125,17 @@ export default function AvisarScreen() {
           ))}
         </View>
 
-        {option.needsDish && (
-          <View style={s.dishPick}>
-            <Text style={s.timeLabel}>{noWidow('¿Qué acaba de salir?')}</Text>
-            {dishOptions === null ? (
-              <ActivityIndicator style={{ marginTop: 12 }} color={theme.textSecondary} accessibilityLabel="Cargando tus platillos" />
-            ) : dishOptions.length ? (
-              <View style={s.chips}>
-                {dishOptions.map((name) => (
-                  <Chip key={name} label={name} selected={dish === name} disabled={state !== 'idle'} onPress={() => { Haptics.selectionAsync().catch(() => {}); setDish(dish === name ? null : name); setError(''); }} />
-                ))}
-              </View>
-            ) : (
-              <Text style={s.help}>{noWidow('Publica tu menú o guarda tu carta para elegir el platillo.')}</Text>
-            )}
-          </View>
+        {option.needsText && (
+          <NoticeField
+            max={FRESH_MAX}
+            value={note}
+            onChangeText={(value) => { setNote(value); setError(''); }}
+            placeholder={noWidow('Recién salió la sopa de fideo')}
+            editable={state === 'idle'}
+            onFocus={() => { typing.current = true; }}
+            onBlur={() => { typing.current = false; }}
+            onLayout={(event) => { fieldY.current = event.nativeEvent.layout.y; }}
+          />
         )}
 
         {option.needsTime && !!time && (
@@ -168,61 +164,29 @@ export default function AvisarScreen() {
             )}
           </Group>
         )}
-
-        <GroupLabel>Así les llega</GroupLabel>
-        <Group padded style={s.preview} accessible accessibilityLabel={`Así les llega: ${name}. ${text}`}>
-          <Image source={require('../assets/images/p-icon.png')} style={s.previewIcon} />
-          <View style={s.previewBody}>
-            <View style={s.previewHead}>
-              <Text style={s.previewTitle}>{noWidow(name)}</Text>
-              <Text style={s.previewTime}>ahora</Text>
-            </View>
-            <Text style={s.previewText}>{noWidow(text)}</Text>
-          </View>
-        </Group>
-
-        <GroupLabel>Así se ve en tu ficha</GroupLabel>
-        <Group padded outline={null} style={s.fichaPreview} accessible accessibilityLabel={`Así se ve en tu ficha: ${text}`}>
-          <Ionicons name={kind === 'fresh' ? 'flame-outline' : 'time-outline'} size={20} color={theme.accent} />
-          <Text style={s.previewText}>{noWidow(text)}</Text>
-        </Group>
-
-        {!!error && <Text accessibilityLiveRegion="polite" style={s.error}>{noWidow(error)}</Text>}
-        <Button label={sendLabel} tone={state === 'sent' ? 'neutral' : 'accent'} icon={state === 'sent' ? 'checkmark' : undefined} busy={state === 'sending'} disabled={state === 'sent' || !text} onPress={() => { void send(); }} style={s.send} />
-        {state === 'sent' ? (
-          <Button label="Ver en tu ficha" tone="neutral" onPress={() => router.push('/mi-patio')} style={s.after} />
-        ) : (
-          <Text style={s.foot}>{noWidow('Gratis. Uno al día.')}</Text>
-        )}
       </ScrollView>
-    </View>
+
+      <NoticeBar placeName={name} notice={{ body: text || 'Tu aviso', kind: kind === 'fresh' ? 'fresh' : 'operation', image: null }} muted={!text}>
+        {!!error && <Text accessibilityLiveRegion="polite" style={s.error}>{noWidow(error)}</Text>}
+        <Button label={sendLabel} tone={state === 'sent' ? 'neutral' : 'accent'} icon={state === 'sent' ? 'checkmark' : undefined} busy={state === 'sending'} disabled={state === 'sent' || !text || over > 0} onPress={() => { void send(); }} />
+        {state === 'sent' && <Button label="Ver en tu ficha" tone="neutral" onPress={() => router.push('/mi-patio')} style={s.after} />}
+      </NoticeBar>
+    </KeyboardAvoidingView>
   );
 }
 
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
+    options: { flex: 1 },
+    content: { paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: Layout.section },
     title: { ...Type.title, color: t.text },
-    help: { ...Type.body, marginTop: 8, color: t.textSecondary },
     chips: { marginTop: 24, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    dishPick: { marginTop: 24 },
     timeRow: { marginTop: 16, minHeight: Layout.plainRow, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
     timeLabel: { flexShrink: 1, fontSize: 16, lineHeight: 21, fontWeight: '400', color: t.text },
     timeChip: { minHeight: 36, paddingHorizontal: 12, borderRadius: Radius.compact, borderCurve: 'continuous', backgroundColor: t.fill, alignItems: 'center', justifyContent: 'center' },
     timeChipText: { fontSize: 16, lineHeight: 21, fontWeight: '600', color: t.text, fontVariant: ['tabular-nums'] },
-    preview: { flexDirection: 'row', alignItems: 'flex-start', gap: Layout.gap },
-    previewIcon: { width: Layout.tile, height: Layout.tile, borderRadius: Radius.option, borderCurve: 'continuous' },
-    previewBody: { flex: 1, minWidth: 0 },
-    previewHead: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-    previewTitle: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
-    previewTime: { fontSize: 13, lineHeight: 18, color: t.textMute },
-    previewText: { marginTop: 1, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
-    error: { marginTop: 12, fontSize: 13, lineHeight: 18, color: t.accent },
-    send: { marginTop: 24 },
+    error: { marginBottom: 8, fontSize: 13, lineHeight: 18, color: t.accent },
     after: { marginTop: 12 },
-    // La misma tarjeta del aviso en la ficha (fondo acento suave, ícono y texto).
-    fichaPreview: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, backgroundColor: t.accentSoft },
-    foot: { marginTop: 8, fontSize: 13, lineHeight: 18, color: t.textSecondary, textAlign: 'center' },
   });
 }

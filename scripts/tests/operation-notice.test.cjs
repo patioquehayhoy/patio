@@ -92,37 +92,38 @@ test('the button says how much to remove and VoiceOver hears how much is over', 
   assert.equal(app.lettersOverLabel(1), '1 letra de más');
   assert.equal(app.lettersOverLabel(6), '6 letras de más');
   const avisar = read('app/avisar.tsx');
-  assert.match(avisar, /const over = option\.needsText \? lettersOver\(note, FRESH_MAX\) : 0;/);
+  assert.match(avisar, /const over = option\?\.needsText \? lettersOver\(note, FRESH_MAX\) : 0;/);
   assert.match(avisar, /: over \? removeLettersLabel\(over\) : ''/);
   assert.match(avisar, /\|\| over > 0\) return;/, 'nothing is sent while it is over');
-  assert.match(avisar, /disabled=\{state === 'sent' \|\| !text \|\| over > 0\}/);
+  assert.match(avisar, /disabled=\{!text \|\| over > 0\}/);
   const promo = read('app/aviso-especial.tsx');
   assert.match(promo, /const over = lettersOver\(text, NOTICE_LINE_MAX\) \+ lettersOver\(details, PROMO_DETAILS_MAX\);/);
   assert.match(promo, /: over \? removeLettersLabel\(over\) : ''/);
-  assert.match(promo, /const ready = !missing && state !== 'sent';/);
+  assert.match(promo, /disabled=\{!!missing\}/);
   // Los ejemplos caben en el renglón.
   for (const [file, example] of [['app/avisar.tsx', 'Recién salió la sopa de fideo'], ['app/aviso-especial.tsx', 'Hoy el café va gratis con la comida']]) {
-    assert.ok(read(file).includes(`placeholder={noWidow('${example}')}`), `${file}: the example`);
+    assert.ok(read(file).includes(`placeholder: '${example}'`), `${file}: the example`);
     assert.ok(app.noticeLetters(example) <= app.NOTICE_LINE_MAX, `${file}: the example fits`);
   }
 });
 
-test('the field takes everything typed or pasted and paints what is over; «Así les llega» shows one line of each', () => {
+test('the field takes everything typed or pasted and paints what is over; the strip shows one line of each', () => {
   const compose = read('components/notice-compose.tsx');
-  const field = /export function NoticeField[\s\S]*?\n}\n/.exec(compose)?.[0] ?? '';
-  assert.ok(field, 'NoticeField');
+  const field = compose;
+  assert.match(compose, /function NoticeInput\(/);
+  assert.match(compose, /<NoticeInput label="Tu aviso" \{\.\.\.write\}/, 'you write in the strip');
   assert.doesNotMatch(field, /maxLength=|\bcut\(|\.slice\(0, max\)/, 'nothing is cut while typing');
   assert.match(field, /Omit<TextInputProps, [^>]*'maxLength'/, 'and no screen can pass a cut of its own');
   assert.match(field, /const extra = over \? noticeOverflowStart\(value, max\) : null;/);
-  assert.match(field, /<Text style=\{\{ color: theme\.danger \}\}>\{value\.slice\(extra\)\}<\/Text>/, 'what is over, in the error color');
+  assert.match(field, /<Text style=\{\{ color: theme\.danger, backgroundColor: theme\.dangerSoft \}\}>\{value\.slice\(extra\)\}<\/Text>/, 'what is over, in red over soft red');
   assert.match(field, /color: over \? theme\.danger : theme\.textMute/, 'the counter too');
   assert.match(field, /AccessibilityInfo\.announceForAccessibility\(lettersOverLabel\(over\)\)/);
   assert.match(field, /accessibilityHint=\{over \? lettersOverLabel\(over\) : undefined\}/);
   assert.match(field, /accessibilityLabel=\{`\$\{count\} de \$\{max\} letras\$\{over \? `, \$\{lettersOverLabel\(over\)\}` : ''\}`\}/);
-  const bar = /export function NoticeBar[\s\S]*?\n}\n/.exec(compose)?.[0] ?? '';
+  const bar = /export function NoticeStrip[\s\S]*?\n}\n/.exec(compose)?.[0] ?? '';
   assert.match(bar, /numberOfLines=\{1\}>\{placeName\}<\/Text>/, 'the name, one line');
-  assert.match(bar, /numberOfLines=\{1\}>\{notice\.body\}<\/Text>/, 'the notice, one line with «…» like the system');
-  assert.doesNotMatch(bar, /notice\.details/, 'the details never go in the notification');
+  assert.match(bar, /numberOfLines=\{1\}>\{text\}<\/Text>/, 'the notice, one line with «…» like the system');
+  assert.doesNotMatch(bar, /details/, 'the details never go in the notification');
   // Dónde empieza lo que sobra, en lo escrito tal cual.
   assert.equal(app.noticeOverflowStart('x'.repeat(40), 40), null);
   assert.equal(app.noticeOverflowStart('x'.repeat(41), 40), 40);
@@ -140,15 +141,24 @@ test('the field takes everything typed or pasted and paints what is over; «Así
   }
 });
 
-test('Avisar and Aviso especial share the field and the fixed bar with the preview', () => {
+test('Aviso and Promoción share the strip on top, where you write, and the button fixed at the bottom', () => {
   for (const screen of ['app/avisar.tsx', 'app/aviso-especial.tsx']) {
     const source = fs.readFileSync(path.join(root, screen), 'utf8');
-    assert.match(source, /<NoticeField[\s\S]*max=\{/, `${screen}: the same field`);
-    assert.match(source, /<NoticeBar /, `${screen}: the same fixed bar`);
+    assert.match(source, /<NavBar title="(Aviso|Promoción)"[\s\S]*<NoticeStrip [\s\S]*<ScrollView[\s\S]*<\/ScrollView>[\s\S]*<NoticeActions>/, `${screen}: strip, options, button`);
+    // Enviado: se quita lo que se elegía, queda la confirmación y un solo botón (12 dic 2026).
+    assert.match(source, /state === 'sent' \? <NoticeSent /, `${screen}: the confirmation takes the place of the options`);
+    assert.match(source, /state === 'sent'\s+\? <Button label="Ver en tu ficha"/, `${screen}: one button after sending`);
+    assert.doesNotMatch(source, /icon=\{state === 'sent'/, `${screen}: no dead button as confirmation`);
     assert.doesNotMatch(source, /<TextInput/, `${screen}: no field of its own`);
   }
   const avisar = fs.readFileSync(path.join(root, 'app/avisar.tsx'), 'utf8');
-  assert.match(avisar, /max=\{FRESH_MAX\}/);
+  assert.match(avisar, /max: FRESH_MAX/);
+  // Nada viene elegido; arriba, cómo llega y cómo se ve en la ficha (Parco, 12 dic 2026).
+  assert.match(avisar, /item\.kind === tipo\)\?\.kind \?\? null/);
+  assert.match(avisar, /!option \? 'Elige un aviso'/);
+  assert.match(avisar, /<NoticePreview pinned [\s\S]*<\/NoticeStrip>\s+<ScrollView/);
+  assert.match(read('lib/operation-notice.ts'), /kind: 'fresh', label: 'Escribir'/);
+  assert.match(read('app/aviso-especial.tsx'), /missing \|\| 'Enviar promoción'/);
   assert.doesNotMatch(avisar, /Gratis\. (Uno|Hasta 3) al día/, 'the limits belong to the plans, not to this screen');
 });
 

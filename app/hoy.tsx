@@ -8,8 +8,9 @@ import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Button } from '@/components/button';
 import { DateTile } from '@/components/date-tile';
 import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
+import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
-import { getBusinessToday, viewsComparison, type BusinessToday } from '@/lib/business-today';
+import { getBusinessToday, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getPeakTime, getProStatus } from '@/lib/business-pro';
 import { menuPublicationState, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
@@ -21,14 +22,16 @@ import { menuMeta, menuTile } from '@/lib/menu-tile';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { useNow } from '@/lib/use-now';
 import { Layout, Type, useTheme } from '@/lib/theme';
-import { noWidow } from '@/lib/typography';
+import { noWidow, noWidowSegments } from '@/lib/typography';
 
+// Sin nadie que mostrar (quien te siguió no tiene nombre público), el ícono de lo que pasó.
+const ACTIVITY_ICON = { followers: 'person-add-outline', likes: 'heart', reviews: 'star-outline' } as const;
 const INITIALS = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 const dateOf = (day: string) => new Date(`${day}T12:00:00`);
 
 // «Hoy», primera pestaña del negocio (1 dic 2026, docs/NAVEGACION_NEGOCIO_2026-12-01.md),
 // como «Hoy» de Airbnb anfitrión: tu menú de hoy (o publicarlo) y cómo va el día, en una
-// sola pantalla. Los números abren lo suyo (quién te sigue, tus reseñas), nunca otra
+// sola pantalla. Cada renglón de «Lo de hoy» abre lo suyo (quién te sigue, tus reseñas), nunca otra
 // pantalla general: sin vueltas. Sin título: la pestaña ya lo dice (14 ago).
 export default function HoyScreen() {
   const insets = useSafeAreaInsets();
@@ -63,13 +66,13 @@ export default function HoyScreen() {
   const liveMenu = menus.find((menu) => menuPublicationState(menu) === 'live');
   const liveDishes = liveMenu ? liveMenu.secciones.secciones.reduce((sum, section) => sum + section.platillos.filter((dish) => dish.nombre.trim()).length, 0) : 0;
   const liveName = liveMenu?.nombre || 'Menú del día';
-  // El número del día; «nuevos» y «nuevas» sobran: todo aquí es de hoy (Parco, 1 dic).
-  const rows: { icon: keyof typeof Ionicons.glyphMap; label: string; value: number; onPress?: () => void }[] = [
-    { icon: 'person-add-outline', label: 'Seguidores', value: today?.followersToday ?? 0, onPress: businessId ? () => router.push({ pathname: '/foodie/seguidores', params: { patio: businessId } }) : undefined },
-    // Quién dio me gusta y a qué platillo está en Actividad, como las reseñas.
-    { icon: 'heart-outline', label: 'Me gusta en platillos', value: today?.dishLikesToday ?? 0, onPress: () => router.push('/resenas') },
-    { icon: 'star-outline', label: 'Reseñas', value: today?.reviewsToday ?? 0, onPress: () => router.push('/resenas') },
-  ];
+  // «Lo de hoy» (Parco, 8 dic 2026, opción C): quién y qué, en frases, como la Actividad de
+  // Instagram. Solo lo que pasó; cada renglón abre lo suyo.
+  const activity = today ? todayActivity(today) : [];
+  const openActivity = (row: TodayActivity) => {
+    if (row.key !== 'followers') { router.push('/resenas'); return; }
+    if (businessId) router.push({ pathname: '/foodie/seguidores', params: { patio: businessId } });
+  };
 
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
@@ -144,13 +147,31 @@ export default function HoyScreen() {
           {!today && <Text style={[s.empty, { color: c.textSecondary }]}>{noWidow('Cuando la gente vea tu menú, aquí verás cuántas personas fueron.')}</Text>}
         </Group>
 
-        <GroupLabel>Hoy también</GroupLabel>
-        <Group>
-          {rows.map((row) => (
-            <Row key={row.label} lead={<IconTile icon={row.icon} />} title={row.label} chevron={!!row.onPress} onPress={row.onPress} accessibilityLabel={`${row.label} hoy, ${row.value}`}
-              right={<Text style={[s.rowValue, { color: c.text }]}>{row.value.toLocaleString('es-MX')}</Text>} />
-          ))}
-        </Group>
+        {!!today && <GroupLabel>Lo de hoy</GroupLabel>}
+        {!!today && (activity.length ? (
+          <Group>
+            {activity.map((row) => (
+              <Row
+                key={row.key}
+                top
+                chevron
+                onPress={() => openActivity(row)}
+                accessibilityLabel={row.label}
+                lead={row.people.length
+                  ? <LikeAvatarStack authors={row.people} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} />
+                  : <IconTile icon={ACTIVITY_ICON[row.key]} color={row.key === 'likes' ? c.accent : undefined} />}>
+                <Text style={[s.sentence, { color: c.text }]}>
+                  {noWidowSegments(row.sentence).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
+                </Text>
+                {!!row.detail && <Text style={[s.detail, { color: c.textSecondary }]} numberOfLines={row.quote ? 3 : undefined}>{noWidow(row.detail)}</Text>}
+              </Row>
+            ))}
+          </Group>
+        ) : (
+          <Group padded>
+            <Text style={[s.quiet, { color: c.textSecondary }]}>{noWidow('Todo tranquilo por ahora. Aquí sale quién te empieza a seguir, qué platillos gustan y lo que te escriben.')}</Text>
+          </Group>
+        ))}
 
         {!!today?.topDishes.length && (
           <>
@@ -200,6 +221,10 @@ const s = StyleSheet.create({
   bar: { width: '100%', borderRadius: 4, borderCurve: 'continuous' },
   barDay: { fontSize: 11, lineHeight: 14, fontWeight: '600' },
   empty: { marginTop: 8, fontSize: 13, lineHeight: 18 },
+  sentence: { ...Type.row, fontWeight: '400' },
+  name: { fontWeight: '700' },
+  detail: { ...Type.note, marginTop: 2 },
+  quiet: { ...Type.note },
   rowValue: { ...Type.row, fontVariant: ['tabular-nums'], textAlign: 'right' },
   rankText: { ...Type.headline, fontVariant: ['tabular-nums'] },
   likes: { flexDirection: 'row', alignItems: 'center', gap: 4 },

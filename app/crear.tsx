@@ -108,8 +108,8 @@ export default function CrearScreen() {
           <Row lead={<IconTile icon="notifications-outline" />} title="Avisar a quienes te siguen" sub="Abrimos tarde, hoy no abrimos, se acabó" chevron
             onPress={() => router.replace('/avisar')} accessibilityLabel="Avisar a quienes te siguen. Abrimos tarde, hoy no abrimos, se acabó" />
           {promoLeft !== null && (
-            <Row lead={<IconTile icon="megaphone-outline" />} title="Aviso especial" sub={`Promoción de 24 horas · te quedan ${promoLeft} de ${PLANS.pro.specialNotices}`} chevron
-              onPress={() => router.replace('/aviso-especial')} accessibilityLabel={`Aviso especial. Te quedan ${promoLeft} de ${PLANS.pro.specialNotices} este mes`} />
+            <Row lead={<IconTile icon="megaphone-outline" />} title="Promoción" sub={`24 horas en tu ficha · te quedan ${promoLeft} de ${PLANS.pro.specialNotices}`} chevron
+              onPress={() => router.replace('/aviso-especial')} accessibilityLabel={`Promoción. 24 horas en tu ficha. Te quedan ${promoLeft} de ${PLANS.pro.specialNotices} este mes`} />
           )}
         </Group>
       </ScrollView>

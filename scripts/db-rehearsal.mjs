@@ -35,6 +35,7 @@ alter default privileges in schema public grant all on sequences to anon, authen
 create table public.fonditas (id uuid primary key default gen_random_uuid(), telefono text unique, nombre text, created_at timestamptz default now(), descripcion text, tipo_negocio text, direccion text, horario text, pagos_efectivo boolean, pagos_transferencia boolean, pagos_tarjeta boolean);
 create table public.menus (id uuid primary key default gen_random_uuid(), fondita_id uuid references public.fonditas(id) on delete cascade, secciones jsonb, fecha date, created_at timestamptz default now(), unique (fondita_id, fecha));
 create table public.cartas (id uuid primary key default gen_random_uuid(), fondita_id uuid references public.fonditas(id) on delete cascade, secciones jsonb, updated_at timestamptz default now());
+create function public.update_updated_at() returns trigger language plpgsql as $$ begin new.updated_at := now(); return new; end; $$;
 grant all on public.fonditas, public.menus, public.cartas to anon, authenticated, service_role;
 `;
 
@@ -225,6 +226,9 @@ await check('seguidores públicos de un lugar; lugares que sigue un perfil respe
   await as(ids.ana, `delete from public.blocked_users where blocker_id = $1`, [ids.ana]);
 });
 await check('«De quienes sigues»: lo reciente de quien sigues, sin bloqueos ni anónimos', async () => {
+  // Bloquear quita el seguimiento de los dos lados (6 dic): Luis la vuelve a seguir.
+  await as(ids.luis, `insert into public.profile_follows (follower_id, followed_id) values ($1, $2) on conflict do nothing`, [ids.luis, ids.ana]);
+  await as(ids.ana, `update public.profile_follows set status = 'accepted' where follower_id = $1 and followed_id = $2`, [ids.luis, ids.ana]);
   const seen = (await as(ids.luis, `select kind, display_name, negocio_id from public.following_activity()`)).rows;
   if (!seen.some((row) => row.kind === 'follow' && row.display_name === 'Ana P.' && row.negocio_id === business)) throw new Error(JSON.stringify(seen));
   if (seen.some((row) => row.display_name === 'Luis P.')) throw new Error('own activity listed');
@@ -350,7 +354,7 @@ await check('qué tan lleno: nada con pocas visitas; niveles contra la hora pico
   await admin(`insert into public.place_visits (negocio_id, started_at, minutes, device_day)
     select $1, now() - (g || ' days')::interval, 20, md5(g::text) || md5((g + 500)::text) from generate_series(1, 40) g`, [business]);
   await admin(`insert into public.place_presence (negocio_id, device_day, arrived_at)
-    select $1, md5((g + 900)::text) || md5((g + 1900)::text), now() - interval '10 minutes' from generate_series(1, 3) g`, [business]);
+    select $1, md5((g + 900)::text) || md5((g + 1900)::text), now() - interval '10 minutes' from generate_series(1, 4) g`, [business]);
   await admin(`insert into public.place_presence (negocio_id, device_day, arrived_at)
     values ($1, md5('justnow') || md5('justnow2'), now() - interval '1 minute')`, [business]);
   const rows = (await as(null, `select * from public.place_busyness($1)`, [business])).rows;
@@ -358,7 +362,7 @@ await check('qué tan lleno: nada con pocas visitas; niveles contra la hora pico
   if (Math.max(...rows.map((row) => row.level)) !== 100) throw new Error('peak is not 100');
   if (rows.some((row) => row.level < 1 || row.level > 100)) throw new Error('level out of range');
   const current = rows.filter((row) => row.usual_present !== null);
-  if (current.length !== 1 || current[0].present_now !== 3) throw new Error(JSON.stringify(current));
+  if (current.length !== 1 || current[0].present_now !== 4) throw new Error(JSON.stringify(current));
   await admin(`update public.visit_settings set value = 100 where key = 'busy_min_visits'`);
   const hidden = (await as(null, `select * from public.place_busyness($1)`, [business])).rows;
   if (hidden.length) throw new Error('threshold not read from visit_settings');
@@ -386,6 +390,95 @@ await check('logo del negocio: solo de la carpeta del dueño, con su tope, y cua
   const { rows: bucket } = await admin(`select file_size_limit, allowed_mime_types from storage.buckets where id = 'business-logos'`);
   if (Number(bucket[0]?.file_size_limit) !== 2097152) throw new Error(JSON.stringify(bucket));
   await as(ids.owner, `update public.${table} set logo_url = null where id = $1`, [business]);
+});
+const listId = '55555555-5555-4555-8555-555555555555';
+const publishList = (visibility) => as(ids.luis, `select public.publish_collection($1, 'Bares de la Roma', 'Para el viernes', $3, array[$2]::uuid[], jsonb_build_object($2::text, 'Pide el mezcal'))`, [listId, business, visibility]);
+const openList = async (user, ref) => (await as(user, `select public.shared_list($1) as list`, [ref])).rows[0].list;
+const linkCode = async (user = ids.luis) => (await as(user, `select public.list_link($1) as link`, [listId])).rows[0].link?.split('/').pop();
+await check('lista con enlace: nadie la encuentra sin su código', async () => {
+  await publishList('unlisted');
+  for (const viewer of [null, ids.ana]) {
+    const lists = await as(viewer, `select id from public.collections where visibility = 'unlisted'`);
+    if (lists.rows.length) throw new Error('unlisted lists can be enumerated');
+    const places = await as(viewer, `select * from public.collection_places where collection_id = $1`, [listId]);
+    if (places.rows.length) throw new Error('places of an unlisted list are readable');
+    if (await openList(viewer, listId)) throw new Error('opens with its id');
+    await rejects(as(viewer, `select * from public.collection_links`), /permission denied/);
+    if (await openList(viewer, 'AAAAAAAAAA')) throw new Error('opens with any code');
+  }
+  if (!(await as(ids.luis, `select id from public.collections where id = $1`, [listId])).rows.length) throw new Error('owner cannot read it');
+});
+await check('lista con enlace: con su código se abre completa; el enlace solo se lo da a su dueño', async () => {
+  const code = await linkCode();
+  if (!/^[0-9A-Za-z]{10}$/.test(code)) throw new Error(`code ${code}`);
+  if (await linkCode(ids.ana)) throw new Error('someone else got the link');
+  const list = await openList(null, code);
+  if (list.title !== 'Bares de la Roma' || list.owner_name !== 'Luis P.' || list.places[0]?.note !== 'Pide el mezcal' || list.saves !== null || list.saved || !list.link.endsWith(`/${code}`)) throw new Error(JSON.stringify(list));
+  await publishList('unlisted');
+  if ((await linkCode()) !== code) throw new Error('sharing again changed the link');
+});
+await check('guardar lista: con cuenta, no la propia, y solo su dueño sabe cuántos', async () => {
+  const code = await linkCode();
+  await rejects(as(null, `select public.save_list($1, true)`, [code]), /permission denied/);
+  await rejects(as(ids.luis, `select public.save_list($1, true)`, [code]), /OWN_LIST/);
+  await rejects(as(ids.ana, `select public.save_list($1, true)`, [listId]), /LIST_UNAVAILABLE/);
+  await rejects(as(ids.ana, `insert into public.saved_collections (user_id, collection_id) values ($1, $2)`, [ids.ana, listId]), /permission denied/);
+  await as(ids.ana, `select public.save_list($1, true)`, [code]);
+  await as(ids.ana, `select public.save_list($1, true)`, [code]);
+  const mine = (await as(ids.ana, `select * from public.saved_lists()`)).rows;
+  if (mine.length !== 1 || mine[0].code !== code || mine[0].owner_name !== 'Luis P.' || mine[0].places !== 1) throw new Error(JSON.stringify(mine));
+  const seen = await openList(ids.ana, code);
+  if (!seen.saved || seen.saves !== null) throw new Error(JSON.stringify(seen));
+  if ((await openList(ids.luis, listId)).saves !== 1) throw new Error('owner count');
+  if ((await as(ids.luis, `select * from public.saved_collections`)).rows.length) throw new Error('owner can read who saved it');
+});
+await check('guardar lista: aviso al dueño a las 10, una sola vez y solo por la función', async () => {
+  const claim = async () => (await admin(`select * from public.claim_list_milestone($1, $2)`, [listId, ids.ana])).rows;
+  if ((await claim()).length) throw new Error('announced with one');
+  await admin(`with people as (insert into auth.users (email) select 'p' || g || '@x.mx' from generate_series(1, 9) g returning id)
+    insert into public.saved_collections (user_id, collection_id) select id, $1 from people`, [listId]);
+  const first = await claim();
+  if (first[0]?.milestone !== 10 || first[0].owner_id !== ids.luis) throw new Error(JSON.stringify(first));
+  if ((await claim()).length) throw new Error('announced twice');
+  if ((await admin(`select * from public.claim_list_milestone($1, $2)`, [listId, ids.owner])).rows.length) throw new Error('claimed by someone who did not save it');
+  await rejects(as(ids.ana, `select * from public.claim_list_milestone($1, $2)`, [listId, ids.ana]), /permission denied/);
+});
+await check('guardar lista: un bloqueo, en cualquier sentido, la esconde', async () => {
+  const code = await linkCode();
+  for (const [from, to] of [[ids.luis, ids.ana], [ids.ana, ids.luis]]) {
+    await as(from, `insert into public.blocked_users (blocker_id, blocked_user_id) values ($1, $2)`, [from, to]);
+    if (await openList(ids.ana, code)) throw new Error('opens while blocked');
+    if ((await as(ids.ana, `select * from public.saved_lists()`)).rows.length) throw new Error('listed while blocked');
+    await as(from, `delete from public.blocked_users where blocker_id = $1`, [from]);
+  }
+});
+await check('«Hacer privada» la quita a todos y su enlace viejo no revive', async () => {
+  const code = await linkCode();
+  await publishList('private');
+  if (await openList(ids.ana, code)) throw new Error('old link opens a private list');
+  if (await linkCode()) throw new Error('private list has a link');
+  if ((await admin(`select * from public.saved_collections where collection_id = $1`, [listId])).rows.length) throw new Error('still saved');
+  await publishList('unlisted');
+  const next = await linkCode();
+  if (!next || next === code) throw new Error('same code after being private');
+  if (await openList(null, code)) throw new Error('old link came back');
+});
+await check('lista pública: por su id, con la privacidad del perfil', async () => {
+  await publishList('public');
+  if (!(await openList(null, listId))) throw new Error('public list hidden');
+  await as(ids.luis, `update public.user_profiles set visibility = 'private' where user_id = $1`, [ids.luis]);
+  if (await openList(null, listId)) throw new Error('private profile list opens with its id');
+  if (!(await openList(null, await linkCode()))) throw new Error('its link stopped working');
+  await as(ids.luis, `update public.user_profiles set visibility = 'public' where user_id = $1`, [ids.luis]);
+});
+await check('«Lo de hoy»: quién siguió, qué gustó y la última reseña, solo para el equipo', async () => {
+  await rejects(as(ids.luis, `select * from public.business_today($1)`, [business]), /not authorized/);
+  await rejects(as(null, `select * from public.business_today($1)`, [business]), /permission denied/);
+  const day = (await as(ids.owner, `select * from public.business_today($1)`, [business])).rows[0];
+  if (day.followers_today !== day.followers_total || day.new_followers.length !== Math.min(2, day.followers_total)) throw new Error(JSON.stringify(day));
+  if (day.dish_likes_today && (!day.liked_dishes.length || day.liked_dish_count < day.liked_dishes.length)) throw new Error(JSON.stringify(day));
+  if (day.reviews_today && (!day.latest_review?.name || day.latest_review.stars < 1)) throw new Error(JSON.stringify(day));
+  if (!day.reviews_today && !day.followers_today) throw new Error('nothing to check');
 });
 await check('eliminar la cuenta del dueño borra su negocio (trigger reescrito)', async () => {
   await admin(`delete from auth.users where id = $1`, [ids.owner]);

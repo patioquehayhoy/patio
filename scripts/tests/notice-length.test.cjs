@@ -211,10 +211,10 @@ test('the digest carries only the line, even if a row brought the details', () =
   assert.doesNotMatch(JSON.stringify(promo), /tostadas/);
 });
 
-test('the app: two parts in Aviso especial, the details under the line in the ficha, never in «Así les llega»', () => {
+test('the app: two parts in Promoción, the details under the line in the ficha, never in the strip', () => {
   const screen = read('app/aviso-especial.tsx');
-  assert.equal((screen.match(/<NoticeField/g) ?? []).length, 2);
-  assert.match(screen, /<NoticeField\s+max=\{NOTICE_LINE_MAX\}/);
+  assert.equal((screen.match(/<NoticeField/g) ?? []).length, 1, 'the line is written in the strip');
+  assert.match(screen, /<NoticeStrip [^>]*write=\{state === 'sent' \? undefined : \{\s+max: NOTICE_LINE_MAX,/);
   assert.match(screen, /label="Detalles · opcional"[\s\S]*?max=\{PROMO_DETAILS_MAX\}/);
   assert.match(screen, /accessibilityLabel="Detalles, opcional"/);
   assert.match(screen, /const missing = !line \? 'Escribe tu aviso'/, 'the line is required, the details are not');
@@ -228,7 +228,7 @@ test('the app: two parts in Aviso especial, the details under the line in the fi
   assert.match(card, /const details = notice\.details\?\.trim\(\) \|\| null;/);
   assert.match(card, /\{!!details && <Text style=\{s\.noticeDetails\} allowFontScaling=\{true\}>\{noWidow\(details\)\}<\/Text>\}/);
   assert.match(card, /accessibilityLabel=\{`Aviso de \$\{placeName\}: \$\{notice\.body\}\$\{details \? `\. \$\{details\}` : ''\}`\}/, 'VoiceOver reads both parts');
-  const bar = /export function NoticeBar[\s\S]*?\n}\n/.exec(read('components/notice-compose.tsx'))?.[0] ?? '';
-  assert.ok(bar, 'NoticeBar');
-  assert.doesNotMatch(bar, /\{notice\.details\}/, 'the details never go in the notification preview');
+  const bar = /export function NoticeStrip[\s\S]*?\n}\n/.exec(read('components/notice-compose.tsx'))?.[0] ?? '';
+  assert.ok(bar, 'NoticeStrip');
+  assert.doesNotMatch(bar, /details/, 'the details never go in the strip');
 });

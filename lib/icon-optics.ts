@@ -28,6 +28,7 @@ export const ICON_OPTICS: Readonly<Record<string, readonly [number, number]>> = 
   'bicycle-outline': [0, 0],
   'book': [0, 8],
   'book-outline': [0, 0],
+  'bookmark': [0, 0],
   'bookmark-outline': [0, 0],
   'bulb-outline': [0, 0],
   'cafe-outline': [0, 8],

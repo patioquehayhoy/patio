@@ -8,6 +8,10 @@
 > saliendo con `patio://`. Los textos de Patio entre comillas son provisionales: la voz de
 > marca la da Parco.
 
+> **Estado al 12 dic:** construido el cierre del hueco (§2) y «Guardar lista» como §3.5
+> (migraciones 20261212090000 y 20261212100000). Faltan el dominio y la página (§7), la lista
+> entre todos (§3.3) y «Agregar al perfil».
+
 **Lado difícil hoy: el negocio que publica su menú diario.** Estos bucles crecen el lado
 fácil (comensales) y ayudan al difícil porque cada lista manda gente a los negocios. Nada de
 esto le pone barrera al negocio.
@@ -20,8 +24,7 @@ esto le pone barrera al negocio.
   tuya). 3) *Entre todos*: «Invitar colaboradores» y cada quien agrega lugares.
 - **Hoy no cierra ninguno**: `patio://` no abre nada sin la app ni se puede tocar en
   WhatsApp; no hay dominio, página, enlaces universales ni App Links.
-- **Antes de hacer ruido hay que cerrar un hueco**: cualquiera con la llave pública puede
-  listar todas las listas «con enlace» (§2).
+- **El hueco de las listas «con enlace» (§2) se cerró el 12 dic**: solo se abren con su código.
 - **Orden**: 0) seguridad y compartir que nunca falle, sin dominio → 1) dominio, página y
   enlaces → 2) guardar y llevártela → 3) entre todos y sus avisos. Se mide desde el paso 0.
 - **Infraestructura**: Supabase no sirve HTML en `*.supabase.co`. Recomendado: Cloudflare
@@ -263,7 +266,7 @@ y compromiso»). Jev, 42 comensales y 8 creadores
 ([script](research/jev_listas_guardar_2026-12-07.py),
 [resultado](research/jev-listas-guardar-2026-12-07.json)):
 
-| Pregunta | Resultado | Qué se hace (propuesta, falta el sí de Parco) |
+| Pregunta | Resultado | Qué se hace (Parco: sí, 8 dic; construido el 12) |
 |---|---|---|
 | Comensal: ¿con cuál la guardas? | solo cuántos 60 %, aviso con tu nombre 28 %, pedir permiso 12 % | Quién guarda sigue privado, como Instagram; regla vigente desde nov |
 | Comensal: para ir a sus bares, ¿guardar o copiar? | guardar (con su nombre, cambia con él) 91 %, copiar 9 % | «Guardar lista» es la acción; sin «copiar como tuya» la lista entera |

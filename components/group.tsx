@@ -240,7 +240,7 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
         </View>
         {right}
         {!!accessory && <View style={{ width: Math.max(0, accessoryWidth - Layout.inset + 4) }} />}
-        {chevron && <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} style={iconCentering('chevron-forward', IconSize.inline)} />}
+        {chevron && <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} style={[iconCentering('chevron-forward', IconSize.inline), s.chevron]} />}
       </View>
     </View>
   );
@@ -301,6 +301,8 @@ const s = StyleSheet.create({
   body: { flex: 1, minWidth: 0, paddingVertical: Layout.row, paddingRight: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },
   bodyTop: { alignItems: 'flex-start' },
   copy: { flex: 1, minWidth: 0 },
+  // A la mitad de la fila aunque el recuadro vaya arriba, como en iOS.
+  chevron: { alignSelf: 'center' },
   accessory: { position: 'absolute', top: 0, bottom: 0, right: 0, justifyContent: 'center' },
   title: { ...Type.row },
   regular: { fontWeight: '400' },

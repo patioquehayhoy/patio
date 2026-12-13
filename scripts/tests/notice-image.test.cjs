@@ -57,10 +57,10 @@ test('the ficha, Mi Patio and the preview draw the same card: image edge to edge
   assert.match(card, /borderRadius: Radius\.sheet - Layout\.screen/);
   const ficha = read('app/patio/[id].tsx');
   const editor = read('app/aviso-especial.tsx');
-  // La vista previa de «Aviso especial» (y de «Avisar») la dibuja la barra fija compartida.
+  // La vista previa de «Promoción» (y de «Aviso») la dibuja la pieza compartida.
   const bar = read('components/notice-compose.tsx');
   assert.match(ficha, /<NoticeCard[\s\S]*?mode=\{own \? 'own' : 'public'\}/);
   assert.match(bar, /<NoticeCard [^>]*mode="preview"/);
-  assert.match(editor, /<NoticeBar /);
+  assert.match(editor, /<NoticePreview /);
   for (const source of [ficha, editor, bar]) assert.doesNotMatch(source, /noticeImage:/, 'the card is drawn only by components/notice-card');
 });

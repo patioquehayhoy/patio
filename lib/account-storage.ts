@@ -23,6 +23,8 @@ export const ACCOUNT_DATA_KEYS = [
   'patio:menu-collections:v1', 'patio:saved-map-categories',
   // Lo que falta mandar al servidor (lib/sync-outbox.ts): sale solo con su cuenta.
   'patio:outbox:v1',
+  // Las listas de otras personas que guardaste (lib/saved-lists.ts).
+  'patio:saved-lists:v1',
 ] as const;
 
 let pending: Promise<unknown> = Promise.resolve();
@@ -41,7 +43,7 @@ function parseArchive(stored: string | null): [string, string][] | null {
     ACCOUNT_DATA_KEYS.includes(entry[0]) && typeof entry[1] === 'string');
 }
 
-const GUEST_LIBRARY_KEYS = ['patio:favorites', 'patio:collections:v1', 'patio:saved-meta:v1'];
+const GUEST_LIBRARY_KEYS = ['patio:favorites', 'patio:collections:v1', 'patio:saved-meta:v1', 'patio:saved-lists:v1'];
 function mergeGuestLibrary(account: [string, string][], guest: readonly [string, string | null][]): [string, string][] {
   const merged = new Map(account);
   for (const [key, raw] of guest) {

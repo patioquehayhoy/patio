@@ -55,7 +55,7 @@ Aquí solo se describe lo que existe en la app.
 - **Llega:** suscripción desde Planes (se ofrece cuando el cobro esté
   encendido) o como Fundador.
 - **Costo:** $99/mes · $990/año.
-- **Puede:** lo de Gratis + 30 lecturas con foto al día, 8 avisos especiales
+- **Puede:** lo de Gratis + 30 lecturas con foto al día, 8 promociones
   (promociones) al mes, platillo destacado en su ficha, día y hora con más
   interés (sin nombres). Todo vive en Actividad y en Mi Patio.
 

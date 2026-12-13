@@ -6,7 +6,7 @@ import { corsHeaders, errorResponse, json, readJson } from '../_shared/http.ts';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PREFERENCE = 'social_activity';
 
-type Body = { kind?: 'comment' | 'notice_comment' | 'business_reply' | 'follow'; commentId?: string; reviewId?: string; followedId?: string };
+type Body = { kind?: 'comment' | 'notice_comment' | 'business_reply' | 'follow' | 'list_saved'; commentId?: string; reviewId?: string; followedId?: string; listId?: string };
 type Admin = Awaited<ReturnType<typeof requireUser>>['admin'];
 
 function snippet(text: string): string {
@@ -20,7 +20,8 @@ async function displayName(admin: Admin, userId: string): Promise<string> {
 }
 
 // Avisos de comunidad: comentario en tu reseña o en el aviso de tu negocio, respuesta a
-// tu comentario, respuesta del negocio a tu reseña y seguidores o solicitudes. Solo quien
+// tu comentario, respuesta del negocio a tu reseña, seguidores o solicitudes y cuántas
+// personas guardaron tu lista (por cantidad, nunca quién). Solo quien
 // hizo la acción puede dispararlo, una vez y en los minutos siguientes.
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
@@ -158,6 +159,22 @@ Deno.serve(async (req) => {
         title: name,
         body: pending ? 'Quiere seguirte.' : 'Empezó a seguirte.',
         data: { type: pending ? 'follow_request' : 'new_follower', profileId: user.id },
+      });
+      return json({ delivered });
+    }
+
+    // «50 personas guardaron tu lista»: a las 10, 50, 100, 500… y una sola vez (la base
+    // aparta la cantidad). Guardar es privado: nunca dice quién (Parco, 8 dic 2026).
+    if (body.kind === 'list_saved') {
+      if (typeof body.listId !== 'string' || !UUID.test(body.listId)) return json({ error: 'Valid listId is required' }, 400);
+      const { data, error } = await admin.rpc('claim_list_milestone', { p_collection_id: body.listId, p_saver: user.id });
+      if (error) throw error;
+      const reached = Array.isArray(data) ? data[0] : data;
+      if (!reached) return json({ delivered: 0 });
+      const delivered = await sendExpoPush(admin, await pushTargets(admin, [reached.owner_id], PREFERENCE, true), {
+        title: reached.title,
+        body: `${Number(reached.milestone).toLocaleString('es-MX')} personas guardaron tu lista.`,
+        data: { type: 'list_milestone', listId: body.listId },
       });
       return json({ delivered });
     }

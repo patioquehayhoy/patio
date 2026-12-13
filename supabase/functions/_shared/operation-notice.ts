@@ -25,7 +25,7 @@ export function operationHourLabel(hhmm: string): string | null {
 /**
  * Un renglón (Parco, 7 dic 2026; docs/AVISOS_LARGO_2026-12-06.md): 40 letras llegan completas
  * en la notificación cerrada de Android (3 de cada 4 teléfonos en México) y en la del iPhone.
- * Es el tope del aviso que escribe el negocio («Recién salido», `fresh`) y del renglón de la
+ * Es el tope del aviso que escribe el negocio («Escribir», `fresh`) y del renglón de la
  * promoción. Nada se recorta: lo que pasa, el servidor lo rechaza (422) y la app dice cuánto
  * quitar. Los detalles de la promoción (opcionales, hasta 140) solo se ven en la ficha.
  */
@@ -64,14 +64,14 @@ export function detailsTooLongMessage(over: number): string {
 }
 
 /**
- * «Recién salido» lo escribe el negocio completo (Parco, 6 dic 2026: «Recién salió la sopa»,
+ * «Escribir» lo escribe el negocio completo (Parco, 6 dic 2026: «Recién salió la sopa»,
  * «Ya hay agua de jamaica»). Llega tal cual: si pasa del renglón, se rechaza (7 dic 2026).
  */
 export function freshNoticeText(text?: string | null): string | null {
   return cleanNoticeText(text) || null;
 }
 
-/** «Hoy abrimos a las 8 pm.» — «a la 1 pm» en singular. null si falta la hora (o el texto de «Recién salido»). */
+/** «Hoy abrimos a las 8 pm.» — «a la 1 pm» en singular. null si falta la hora (o el texto de «Escribir»). */
 export function operationNoticeText(kind: OperationKind, time?: string | null, text?: string | null): string | null {
   if (kind === 'closed') return 'Hoy no abrimos.';
   if (kind === 'soldout') return 'Se acabó lo de hoy.';

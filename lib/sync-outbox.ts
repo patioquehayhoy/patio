@@ -15,17 +15,18 @@ import { withStorageLock } from './storage-queue';
 // de una cuenta nunca sale con la sesión de otra.
 export const OUTBOX_KEY = 'patio:outbox:v1';
 
-/** Seguir: id del lugar → sí/no. Platillo: `lugar::platillo canónico` → me gusta y su nombre. Reseña: id → sí/no. */
+/** Seguir: id del lugar → sí/no. Platillo: `lugar::platillo canónico` → me gusta y su nombre. Reseña: id → sí/no. Lista de alguien: su id → guardada y con qué se abre (código o id). */
 export type OutboxEntries = {
   follow: Record<string, boolean>;
   dishLike: Record<string, { liked: boolean; display: string }>;
   reviewLike: Record<string, boolean>;
+  savedList: Record<string, { saved: boolean; ref: string }>;
 };
 type Kind = keyof OutboxEntries;
 type Outbox = { [K in Kind]?: OutboxEntries[K] };
 type DbError = { code?: string; message?: string } | null;
 
-const KINDS: Kind[] = ['follow', 'dishLike', 'reviewLike'];
+const KINDS: Kind[] = ['follow', 'dishLike', 'reviewLike', 'savedList'];
 const MAX_PER_KIND = 500;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -124,7 +125,7 @@ async function flushOnce(): Promise<void> {
   // Solo con la cuenta dueña de estos datos en el teléfono.
   if ((await activeLocalAccount()) !== user.id) return;
   const userId = user.id;
-  const done: Record<Kind, string[]> = { follow: [], dishLike: [], reviewLike: [] };
+  const done: Record<Kind, string[]> = { follow: [], dishLike: [], reviewLike: [], savedList: [] };
 
   const follow = outbox.follow ?? {};
   const followKeys = Object.keys(follow);
@@ -183,6 +184,20 @@ async function flushOnce(): Promise<void> {
     const { error } = await supabase.from('review_likes').delete().eq('user_id', userId).in('review_id', ids);
     return error;
   }));
+
+  // Guardar la lista de alguien: el servidor revisa su código y los bloqueos. Al guardarla,
+  // a su dueño se le avisa por cantidad (10, 50, 100…), nunca quién.
+  const savedList = outbox.savedList ?? {};
+  for (const [id, entry] of Object.entries(savedList)) {
+    if (!UUID.test(id)) { done.savedList.push(id); continue; }
+    const { error } = await supabase.rpc('save_list', { p_ref: entry.saved ? entry.ref : id, p_saved: entry.saved });
+    if (error && !refused(error)) break;
+    done.savedList.push(id);
+    if (!entry.saved) continue;
+    const { settleSavedList } = await import('./saved-lists');
+    await settleSavedList(id, !error).catch(() => {});
+    if (!error) void supabase.functions.invoke('send-community-notification', { body: { kind: 'list_saved', listId: id } }).catch(() => {});
+  }
 
   // Se borra solo lo que no cambió mientras se mandaba: un toque nuevo se manda después.
   await withStorageLock(OUTBOX_KEY, async () => {

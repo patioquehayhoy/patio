@@ -25,6 +25,10 @@ demás:
 - Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Fotos (la cuadrícula
   de 3 de Instagram, `'cuadricula'`, dibujada con el trazo de Ionicons porque Ionicons no la
   trae; `apps` es de nueve puntos y parecía un teclado), Reseñas (estrella), Listas.
+- «Guardar lista» (12 dic; `docs/LISTAS_VIRALES_2026-12-06.md` §3.5): la acción en acento de la
+  lista de alguien; guardada, «Guardada» en gris. Sigue siendo de su autor y cambia con él.
+  Vive en «Guardadas» (`components/saved-lists-group.tsx`, `lib/saved-lists.ts`). El autor ve
+  cuántas personas, nunca quiénes. Una lista «con enlace» solo se abre con su código.
 - Una lista de alguien (`app/coleccion-publica/[id].tsx`) no repite nada: «Seguir» solo si no
   la seguías al abrir (como el autor de un post en Instagram), sin «Lugares 3» encima (la fila
   del perfil ya lo dijo) y su foto en el mismo gris que en su perfil.
@@ -118,12 +122,28 @@ texto (nunca se empaquetan). Con las licencias, los archivos entran a `assets/fo
 cargan en `useFonts` y `lib/dev-fonts.ts` se borra. Lo cuidan
 `scripts/tests/app-text.test.cjs` y `scripts/tests/push-navigation.test.cjs`.
 
-## El aviso especial como un post (Parco, 2026-12-03)
+## Escribir un aviso (still aprobado por Parco, 2026-12-08)
+
+`components/notice-compose.tsx`, igual en «Aviso» (`app/avisar.tsx`) y en «Promoción»
+(`app/aviso-especial.tsx`): arriba, fija, la tira como llega la notificación, y ahí mismo se
+escribe; en medio, lo que se elige; abajo, fijo sobre el teclado, el botón. Nada se corta: lo
+que pasa de 40 (detalles, 140) va en `danger` sobre `dangerSoft` y el botón dice «Quita N
+letras». Repaso del 12 dic 2026 (Parco):
+- **Nada viene elegido.** «Tu aviso» en gris arriba y el botón dice «Elige un aviso»; el
+  naranja llega al elegir. «Hoy no abro» desde la notificación sí llega elegido.
+- **Cómo queda va arriba y lo que se edita, abajo**: en «Aviso», «Así se ve en tu ficha» va
+  fija bajo la tira (`pinned`). En «Promoción» sigue al final: lleva imagen y detalles.
+- **Elegir no mueve lo que tocas**: lo de arriba mide igual vacío que lleno; las letras que
+  van («40/40») toman el lugar de «ahora».
+- **Enviado** (`NoticeSent`): se quita lo que se elegía, queda la confirmación en una fila y un
+  solo botón, «Ver en tu ficha», en acento. Nunca un botón apagado con palomita.
+
+## La promoción como un post (Parco, 2026-12-03)
 
 `components/notice-card.tsx`, la misma tarjeta en la ficha, Mi Patio y la vista previa de
-«Aviso especial»: la imagen de la marca de orilla a orilla (1080 × 1080), debajo la fila de
+«Promoción»: la imagen de la marca de orilla a orilla (1080 × 1080), debajo la fila de
 acciones y el texto. Dos toques en la imagen dan «me gusta» (nunca lo quitan) con el corazón
-que salta. Solo en avisos especiales (promo); la vista previa no dibuja controles.
+que salta. Solo en promociones (`promo`); la vista previa no dibuja controles.
 - **Una sola fila de acciones** (`components/post-actions.tsx`), en el aviso y en cada
   reseña: Me gusta · Comentar · Compartir, en ese orden y a la izquierda (Instagram,
   Facebook, TikTok), íconos de 20 con su cuenta. El negocio ve cuántos «me gusta», sin
@@ -154,8 +174,9 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Hoy** (`app/hoy.tsx`, primera pestaña y donde aterriza el negocio): «Lo que ven hoy»
   (tocar edita) o, sin publicar, el estado + el beneficio en gris («Al publicarlo, lo ven
   quienes te siguen y quien busca comer cerca») + «Publicar el menú» (encaje
-  lenguaje/mercado, `docs/LENGUAJE_NEGOCIO_2026-12-01.md`); vistas del día con la semana; «Hoy también»
-  (Seguidores, Me gusta en platillos, Reseñas: el número de hoy, sin «nuevos»); lo que más
+  lenguaje/mercado, `docs/LENGUAJE_NEGOCIO_2026-12-01.md`); vistas del día con la semana; «Lo de hoy»
+  (Hoy C, 8 dic: frases como la Actividad de Instagram, con caras y lo que escribieron en la
+  reseña, hasta tres renglones; si no ha pasado nada, lo dice); lo que más
   gustó y, con Pro, cuándo hay más interés. Cada renglón abre lo suyo (la lista de
   seguidores, Actividad), nunca otra pestaña encima.
 - **Menús**: solo la colección. El que ven hoy va solo, en el primer grupo («Lo que ven
@@ -530,7 +551,7 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   esquinas) y las acciones aparecen detrás, a todo lo alto. Los botones están
   quietos detrás de la fila y ella los destapa (cortina): las palabras no se
   mueven ni se estiran, y cada botón mide lo que su palabra (mínimo 76; así
-  «Eliminar» no se corta). Más allá de los botones crece lo que está junto a ellos (el aire de 12 de los platillos o el primer botón); pasado el punto de hasta el fondo, «Eliminar» cubre a los demás, como iOS (6 dic 2026: el rojo crecía pegado al platillo y se veía encimado). En
+  «Eliminar» no se corta). El margen viaja con la fila, así que nada toca los botones ni a medio camino: en una caja lo trae la fila; en el editor, `bleed` la lleva a las orillas de la pantalla con su 16 adentro y los botones llegan a la orilla (12 dic 2026: el precio iba pegado al gris). Más allá de los botones se estira el primero; pasado el punto de hasta el fondo, «Eliminar» cubre a los demás, como iOS. En
   Menús y Patios los botones llegan a la orilla de su caja, que recorta las
   esquinas (28 nov; antes, a la orilla de la pantalla).
   Al soltar se abre o se cierra, nunca a medias.

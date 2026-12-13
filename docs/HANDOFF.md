@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-12 (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Listas «con enlace» sin fuga, «Guardar lista», Hoy
+C, los avisos como el still aprobado (con el repaso de Parco) y el margen al deslizar. Migraciones hasta 20261212100000 y sus funciones en
+producción. Siguiente: QA de Parco en el teléfono, con dos cuentas.
+
 ## Cierre 2026-12-08 (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Guardado y en `origin`: entrada sin elegir

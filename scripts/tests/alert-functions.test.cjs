@@ -201,6 +201,28 @@ test('a follow request to a private profile asks for approval', async () => {
   assert.equal(sent[0].data.type, 'follow_request');
 });
 
+test('the owner of a list learns how many saved it at 10, 50, 100…, never who', async () => {
+  const sent = [];
+  const list = '88888888-8888-4888-8888-888888888888';
+  const admin = makeAdmin({
+    push_devices: [{ id: 'd5', user_id: reviewAuthor, expo_push_token: 'ExponentPushToken[l]' }],
+    notification_preferences: [], user_profiles: { display_name: 'Luis R.' },
+  });
+  let reached = [{ owner_id: reviewAuthor, title: 'Bares de la Roma', milestone: 1000 }];
+  const claims = [];
+  admin.rpc = async (name, params) => { claims.push([name, params]); return { data: reached, error: null }; };
+  const handler = loadEdge('send-community-notification', admin, sendOk(sent));
+  assert.equal((await (await handler(post({ kind: 'list_saved', listId: list }))).json()).delivered, 1);
+  assert.equal(sent[0].title, 'Bares de la Roma');
+  assert.equal(sent[0].body, '1,000 personas guardaron tu lista.');
+  assert.deepEqual(sent[0].data, { type: 'list_milestone', listId: list });
+  assert.equal(JSON.stringify(claims[0]), JSON.stringify(['claim_list_milestone', { p_collection_id: list, p_saver: reviewer }]));
+  assert.doesNotMatch(JSON.stringify(sent), /Luis/);
+  reached = [];
+  assert.equal((await (await handler(post({ kind: 'list_saved', listId: list }))).json()).delivered, 0);
+  assert.equal((await handler(post({ kind: 'list_saved', listId: 'nope' }))).status, 400);
+});
+
 test('community alerts reject unknown kinds and malformed ids', async () => {
   const admin = makeAdmin({});
   const handler = loadEdge('send-community-notification', admin, async () => { throw new Error('must not call Expo'); });

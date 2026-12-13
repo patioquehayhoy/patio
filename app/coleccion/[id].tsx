@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import * as Haptics from 'expo-haptics';
-import { Alert, RefreshControl, ScrollView, Share, StyleSheet, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { usePullRefresh } from '@/lib/use-pull-refresh';
@@ -14,8 +14,10 @@ import { Group, GroupLabel } from '@/components/group';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row';
 import { ActionSheet } from '@/components/action-sheet';
+import { confirmMakePrivate } from '@/components/make-list-private';
 import { RenameDialog } from '@/components/rename-dialog';
-import { deleteCollection, getCollection, publishCollection, setPatiosInCollection, updateCollection, type PatioCollection } from '@/lib/collections';
+import { deleteCollection, getCollection, makeCollectionPrivate, setPatiosInCollection, shareableCollection, updateCollection, type PatioCollection } from '@/lib/collections';
+import { openSharedList, savesLine } from '@/lib/saved-lists';
 import { FoodieLoading } from '@/components/foodie-loading';
 import { fetchPublicFonditas, type Patio } from '@/lib/patios';
 import { Layout, Type, useTheme } from '@/lib/theme';
@@ -36,6 +38,8 @@ export default function CollectionDetail() {
   const [loadState, setLoadState] = useState<'loading' | 'ready' | 'error' | 'missing'>('loading');
   const loadRequest = useRef(0);
   const [patios, setPatios] = useState<Patio[]>([]);
+  // Cuántas personas la guardaron, nunca quién (Parco, 8 dic 2026).
+  const [saves, setSaves] = useState<number | null>(null);
   const load = useCallback(async () => {
     const request = ++loadRequest.current;
     // Al volver o al jalar, la lista se queda a la vista mientras se actualiza.
@@ -48,6 +52,9 @@ export default function CollectionDetail() {
       confirmedItem.current = collection;
       setPatios(collection ? all.filter((patio) => collection.patioIds.includes(patio.id)) : []);
       setLoadState(collection ? 'ready' : 'missing');
+      if (collection?.remoteId && collection.visibility !== 'private') {
+        openSharedList(collection.remoteId).then((shared) => { if (request === loadRequest.current) setSaves(shared?.saves ?? null); }).catch(() => {});
+      } else setSaves(null);
     } catch { if (request === loadRequest.current) setLoadState('error'); }
   }, [id]);
   useFocusEffect(useCallback(() => { void load(); return () => { loadRequest.current += 1; }; }, [load]));
@@ -76,12 +83,11 @@ export default function CollectionDetail() {
     // privada, NUNCA se publicaba — se compartía sin link, solo texto suelto.
     // Ahora sube automáticamente a `unlisted` para que el link sí funcione.
     try {
-      const target = item.visibility === 'private' ? { ...item, visibility: 'unlisted' as const } : item;
-      const published = await publishCollection(target);
+      const { collection: published, link } = await shareableCollection(item);
       setItem(published);
       itemRef.current = published;
       confirmedItem.current = published;
-      await Share.share({ message: `${published.title}\n${patios.map((patio) => `• ${patio.name}`).join('\n')}\n\npatio://coleccion-publica/${published.remoteId}` });
+      await Share.share({ message: `${published.title}\n${patios.map((patio) => `• ${patio.name}`).join('\n')}\n\n${link}` });
       track('list_shared', { from: 'lista', places: patios.length });
     } catch (error) {
       Alert.alert(noWidow('No pudimos compartir la lista'), noWidow(
@@ -120,6 +126,25 @@ export default function CollectionDetail() {
     { label: (patio) => (itemRef.current?.notes?.[patio.id] ? 'Cambiar nota' : 'Escribir nota'), icon: 'create-outline', onPress: (patio) => { setNoteDraft(itemRef.current?.notes?.[patio.id] ?? ''); setNoteFor(patio); } },
   ]);
   const [actionsOpen, setActionsOpen] = useState(false);
+  const confirmPrivate = () => confirmMakePrivate(async () => {
+    const current = itemRef.current;
+    if (!current || actionPending.current) return;
+    actionPending.current = true;
+    setBusy(true);
+    try {
+      const next = await makeCollectionPrivate(current);
+      setItem(next);
+      itemRef.current = next;
+      confirmedItem.current = next;
+      setSaves(null);
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    } catch {
+      Alert.alert(noWidow('No pudimos hacerla privada'), noWidow('Su enlace sigue abriendo. Revisa tu conexión e inténtalo de nuevo.'));
+    } finally {
+      actionPending.current = false;
+      setBusy(false);
+    }
+  });
   const moreRef = useRef<View | null>(null);
 
   const confirmDelete = () => {
@@ -186,6 +211,8 @@ export default function CollectionDetail() {
           style={[s.description, { color: theme.textSecondary }]}
         />
 
+        {!!savesLine(saves) && <Text style={[s.saves, { color: theme.textSecondary }]}>{noWidow(savesLine(saves)!)}</Text>}
+
         {!!patios.length && (
           <View style={s.actions}>
             <Button label="Ver en el mapa" icon="map-outline" accessibilityLabel="Ver esta lista en el mapa" style={s.primaryAction} onPress={() => router.replace({ pathname: '/explorar', params: { collection: item.id } })} />
@@ -222,6 +249,7 @@ export default function CollectionDetail() {
         onDismiss={() => setActionsOpen(false)}
         options={[
           { label: 'Compartir', icon: 'arrow-redo-outline', onPress: share },
+          ...(item.visibility !== 'private' ? [{ label: 'Hacer privada', icon: 'lock-closed-outline' as const, afterDismiss: true, onPress: confirmPrivate }] : []),
           { label: 'Eliminar lista', icon: 'trash-outline', destructive: true, onPress: confirmDelete },
         ]}
       />
@@ -236,6 +264,7 @@ const s = StyleSheet.create({
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { ...Type.screen, padding: 0 },
   description: { fontSize: 15, lineHeight: 20, marginTop: 8, padding: 0, minHeight: 24 },
+  saves: { ...Type.note, marginTop: 4 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 16 },
   primaryAction: { flex: 1 },
 });

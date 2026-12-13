@@ -287,7 +287,7 @@ test('there are no lines between rows', () => {
     'components/comments-panel.tsx bar', // orilla de la barra fija del campo de comentario (sobre el teclado)
     'app/foodie/seguidores.tsx tabs', // orilla de las pestañas fijas de seguidores y seguidos (la lista pasa por debajo), como Instagram
     'app/mapa/[id].tsx bar', // orilla de la barra fija de «Cómo llegar» en el mapa de un lugar
-    'components/notice-compose.tsx bar', // orilla de la barra fija del aviso (Avisar y Aviso especial): la vista previa se queda junto al botón
+    'components/notice-compose.tsx strip', // orilla de la tira fija del aviso (Aviso y Promoción): lo que se elige corre por debajo (still aprobado, 8 dic)
     'app/explorar.tsx pinPointer', // la punta de un pin
   ]);
   const wrong = [];
@@ -390,11 +390,13 @@ test('what you touch takes a quarter of its height; what contains, one inside th
   assert.match(read('components/bottom-tab-bar.tsx'), /borderRadius: \(BOTTOM_TAB_HEIGHT - 8\) \/ 2/);
 });
 
-test('swiping: past the buttons grows what sits beside them; the full swipe covers with the last action', () => {
+test('swiping: the row carries its own margin, so nothing touches the buttons midway; the full swipe covers with the last action', () => {
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
   const row = read('components/swipe-row.tsx');
-  // El aire de 12 de los platillos crece, nunca un rojo pegado al platillo (6 dic 2026).
-  assert.match(row, /const fill = actionGap > 0 \? background\[0\] : actions\[0\]\?\.color;/);
+  // El margen viaja con la fila (12 dic 2026): con el aire detrás, el precio iba pegado al botón.
+  assert.match(row, /bleed > 0 && \{ marginHorizontal: -bleed \}/);
+  assert.match(row, /bleed > 0 && \{ paddingHorizontal: bleed \}/);
+  assert.equal((read('components/menu-composer.tsx').match(/bleed=\{Layout\.screen\}/g) ?? []).length, 2, 'dishes and section titles');
   assert.match(row, /cover\.value = reduce \? \(past \? 1 : 0\) : withTiming\(past \? 1 : 0, COVER\)/);
   assert.match(row, /\{fullSwipe && actions\[last\] && \(/);
 });

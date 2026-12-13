@@ -295,7 +295,7 @@ export default function PerfilScreen() {
           <View style={s.saveBarBorder} />
           {/* Un estado por momento: falta algo (gris, dice qué), listo
               (naranja), guardando, guardado (hasta que vuelvas a editar). */}
-          <Button label={saveLabel} icon={savedFlash ? 'checkmark' : undefined} busy={isSaving} disabled={savedFlash || !!blockedBy} onPress={handleSaveAll} />
+          <Button label={saveLabel} busy={isSaving} disabled={savedFlash || !!blockedBy} onPress={handleSaveAll} />
         </View>
       )}
 

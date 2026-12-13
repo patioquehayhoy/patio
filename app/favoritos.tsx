@@ -22,6 +22,7 @@ import { AlphabetIndex } from '@/components/alphabet-index';
 import { EMPTY_FOODIE_FILTERS, FoodieFilterBar, matchesFoodieFilters } from '@/components/foodie-filter-bar';
 import { SelectionActions } from '@/components/selection-actions';
 import { SelectionHeader } from '@/components/selection-header';
+import { SavedListsGroup } from '@/components/saved-lists-group';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { SearchField } from '@/components/search-field';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
@@ -44,7 +45,7 @@ import { Layout, Radius, type Theme, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { noWidow } from '@/lib/typography';
-import { createCollection, getCollections, publishCollection, setPatiosInCollection, type PatioCollection } from '@/lib/collections';
+import { createCollection, getCollections, shareableCollection, setPatiosInCollection, type PatioCollection } from '@/lib/collections';
 import { removeFavoritePatios } from '@/lib/favorites';
 import { alphabeticalSections } from '@/lib/library-index';
 import { resolveLibraryMoveSelection } from '@/lib/library-selection';
@@ -223,11 +224,10 @@ export default function FavoritosScreen() {
       if (!created) throw new Error('La lista ya no está disponible.');
       shareDraft.current = created;
       setCollections((previous) => previous.map((entry) => entry.id === created.id ? created : entry));
-      const published = await publishCollection({ ...created, visibility: 'unlisted' });
+      const { collection: published, link } = await shareableCollection(created);
       shareDraft.current = published;
       setCollections((previous) => previous.map((entry) => entry.id === published.id ? published : entry));
-      const link = `\n\npatio://coleccion-publica/${published.remoteId}`;
-      await Share.share({ message: `Mis lugares en Patio\n${names.map((name) => `• ${name}`).join('\n')}${link}` });
+      await Share.share({ message: `Mis lugares en Patio\n${names.map((name) => `• ${name}`).join('\n')}\n\n${link}` });
       track('list_shared', { from: 'patios', places: ids.length });
     } catch (error) {
       Alert.alert(noWidow('No pudimos compartir los lugares'), noWidow(
@@ -503,7 +503,11 @@ export default function FavoritosScreen() {
         </>}
         {loadError && patios.length > 0 && <RetryLine style={s.retry} text="No pudimos actualizar" onRetry={reload} />}
         {loading && patios.length === 0 ? <View style={{ minHeight: 240 }}><FoodieLoading label="Cargando lugares que sigues" /></View> : loadError && patios.length === 0 ? <LoadError title="No pudimos cargar los lugares que sigues" onRetry={reload} /> : patios.length === 0 ? (
-          <EmptyState icon={<PatioGiros name="patio-mipatio" size={32} color={theme.textSecondary} />} title="Todavía no sigues ningún lugar" action="Buscar algo rico" onAction={() => router.replace('/explorar')} />
+          <>
+            <EmptyState icon={<PatioGiros name="patio-mipatio" size={32} color={theme.textSecondary} />} title="Todavía no sigues ningún lugar" action="Buscar algo rico" onAction={() => router.replace('/explorar')} />
+            {/* Guardar la lista de alguien no sigue sus lugares: sin ninguno, aquí se encuentran. */}
+            <SavedListsGroup onOpen={(list) => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.ref } })} />
+          </>
         ) : filtered.length === 0 ? (
           <Group style={s.filterEmptyCard}>
             <Ionicons name={normalizedQuery ? 'search-outline' : 'options-outline'} size={22} color={theme.textSecondary} />

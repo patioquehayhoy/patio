@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-08
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-12
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -15,6 +15,21 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-12 (Claude)
+
+- [x] Cerrar la fuga de las listas «con enlace» (20261212090000, 20261212100000).
+- [x] «Guardar lista» y «Guardadas»; aviso al autor a las 10, 50, 100….
+- [x] Hoy C (20261208120000).
+- [x] «Aviso» y «Promoción» como el still aprobado, y el repaso con Parco: nada viene elegido,
+  la ficha fija arriba y la confirmación en una fila.
+- [x] Al deslizar un platillo, el precio ya no toca los botones.
+- [x] Afinación del 4 dic, salvo lo que sigue.
+- [ ] Parco: QA en iPhone de lo anterior, con dos cuentas, y «Escribir» con el teclado arriba.
+- [ ] Parco: texto del manifiesto, fotos botánicas nuevas con su crédito y llave de Apple Maps.
+- [ ] Después de salir: logros del comensal, filtro «Bares», soporte enviado por el servidor y
+  poner una lista en tu perfil.
+
+
 ## Corte 2026-12-08 (Claude)
 
 - [x] Entrada sin elegir intención; «¿Tienes un negocio?» en la bienvenida y en Ajustes.
@@ -26,11 +41,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Llegar a un platillo (opción A).
 - [x] Avisos de un renglón de 40 y promoción con detalles (20261208090000; funciones
   desplegadas).
-- [ ] Cerrar la fuga de las listas «con enlace» (Parco: sí, 8 dic).
-- [ ] «Guardar lista» (LISTAS_VIRALES §3.5; Parco: sí, para QA en su teléfono).
-- [ ] Hoy C, como la Actividad de Instagram (aprobado).
-- [ ] Parco: revisar del aviso de un renglón los «…» de 40 justas con la letra del sistema y
-  las diferencias con el still (nombres «Promoción» y «Escribir», fondo rojo de lo que sobra).
+- [x] Fuga de las listas, «Guardar lista», Hoy C y avisos como el still: hechos el 12 dic.
 - [ ] Parco: comprar quehayhoy.mx; después, página de listas y enlaces universales.
 - [ ] Parco: nombre legal y domicilio para el aviso de privacidad; licencias de las fuentes.
 
@@ -45,7 +56,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Póster con la «P» antes del tagline.
 - [ ] **Build:** declarar ubicación en segundo plano en Play (video) y nota para Apple.
 - [ ] Parco: QA con «dev» de todos los casos de dónde vende.
-- [ ] Afinación del 4 dic: precio junto a «Seguir», puntos del mapa coherentes, aviso
+- [x] Afinación del 4 dic (lo que queda, en el corte del 12): precio junto a «Seguir», puntos del mapa coherentes, aviso
   naranja, números de las reseñas, «Parecidos cerca», ejes de la gráfica, filtros de
   bebidas, logros del comensal, manifiesto, foto de perfil, soporte, onboarding y permisos.
 

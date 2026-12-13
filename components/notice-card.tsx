@@ -19,11 +19,11 @@ type Props = {
    * sí mismo. preview: solo cómo se ve.
    */
   mode: 'public' | 'own' | 'preview';
+  /** Vista previa sin aviso todavía: en gris; el naranja llega con el aviso. */
+  empty?: boolean;
   onToggleLike?: (like: boolean) => void;
   onComment?: () => void;
   onShare?: () => void;
-  /** El texto de ejemplo, mientras no se escribe el aviso. */
-  muted?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -32,9 +32,9 @@ type Props = {
  * marca de orilla a orilla (cuadrada, 1080 × 1080), debajo me gusta, comentar y compartir
  * (en ese orden, como Instagram, Facebook y TikTok) y el texto: su renglón y, si los tiene,
  * sus detalles (7 dic 2026). Sin «volver a publicar».
- * La misma tarjeta en la ficha, en Mi Patio y en la vista previa de «Aviso especial».
+ * La misma tarjeta en la ficha, en Mi Patio y en la vista previa de «Promoción».
  */
-export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, onShare, muted = false, style }: Props) {
+export function NoticeCard({ notice, placeName, mode, empty = false, onToggleLike, onComment, onShare, style }: Props) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const { burst, show } = useLikeBurst();
@@ -73,7 +73,7 @@ export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, o
   );
 
   return (
-    <Group padded={!image} outline={null} style={[s.notice, !!image && s.noticeWithImage, style]}>
+    <Group padded={!image} outline={null} style={[s.notice, empty && s.noticeEmpty, !!image && s.noticeWithImage, style]}>
       {!!image && (
         <Pressable onPress={tapImage} disabled={!canLike} accessible={false}>
           <Image source={{ uri: image }} style={s.noticeImage} contentFit="cover" transition={200} accessibilityIgnoresInvertColors />
@@ -83,9 +83,9 @@ export function NoticeCard({ notice, placeName, mode, onToggleLike, onComment, o
       {!!image && actions}
       <View style={image ? [s.noticeRow, withActions && s.noticeRowAfterActions] : s.noticeRowPlain}
         accessible accessibilityLabel={`Aviso de ${placeName}: ${notice.body}${details ? `. ${details}` : ''}`}>
-        <Ionicons name={icon} size={IconSize.control} color={theme.accent} />
+        <Ionicons name={icon} size={IconSize.control} color={empty ? theme.textMute : theme.accent} />
         <View style={s.noticeCopy}>
-          <Text style={[s.noticeText, muted && { color: theme.textMute }]} allowFontScaling={true}>{noWidow(notice.body)}</Text>
+          <Text style={[s.noticeText, empty && s.noticeTextEmpty]} allowFontScaling={true}>{noWidow(notice.body)}</Text>
           {!!details && <Text style={s.noticeDetails} allowFontScaling={true}>{noWidow(details)}</Text>}
         </View>
       </View>
@@ -98,6 +98,7 @@ function makeStyles(t: Theme) {
   return StyleSheet.create({
     // Esquina de la hoja menos su margen: concéntrica con la ficha.
     notice: { borderRadius: Radius.sheet - Layout.screen, borderCurve: 'continuous', backgroundColor: t.accentSoft },
+    noticeEmpty: { backgroundColor: t.fill },
     noticeWithImage: { overflow: 'hidden' },
     noticeImage: { width: '100%', aspectRatio: 1 },
     noticeRowPlain: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
@@ -106,6 +107,7 @@ function makeStyles(t: Theme) {
     noticeRowAfterActions: { paddingTop: 4 },
     noticeCopy: { flex: 1, minWidth: 0 },
     noticeText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
+    noticeTextEmpty: { color: t.textMute },
     // Los detalles de la promoción, bajo el renglón: el segundo renglón del sistema, a 2.
     noticeDetails: { ...Type.note, marginTop: 2, color: t.textSecondary },
     // Como un post (components/post-actions): debajo de la imagen, a 12 a la vista.

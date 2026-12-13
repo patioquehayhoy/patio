@@ -104,10 +104,10 @@ export function answerDemoFollowRequest(request: FollowRequest, accept: boolean)
 }
 
 /** Listas públicas de ejemplo: las de tu perfil y las de la gente de las reseñas. */
-export type DemoList = { id: string; ownerId: string; ownerName: string; title: string; description: string; placeIds: string[]; notes?: Record<string, string> };
+export type DemoList = { id: string; ownerId: string; ownerName: string; title: string; description: string; placeIds: string[]; notes?: Record<string, string>; /** Cuántas personas la guardaron: solo lo ve quien la armó. */ saves?: number };
 
 export const DEMO_LISTS: DemoList[] = [
-  { id: 'demo-list-1', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Comida corrida de menos de $100', description: 'Donde como entre semana sin gastar de más.', placeIds: ['demo-dev-1', 'demo-cocina-carmelita', 'demo-patio-3'], notes: { 'demo-cocina-carmelita': 'Te sirven doble arroz si pides. Las tortitas de los viernes.' } },
+  { id: 'demo-list-1', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Comida corrida de menos de $100', description: 'Donde como entre semana sin gastar de más.', saves: 24, placeIds: ['demo-dev-1', 'demo-cocina-carmelita', 'demo-patio-3'], notes: { 'demo-cocina-carmelita': 'Te sirven doble arroz si pides. Las tortitas de los viernes.' } },
   { id: 'demo-list-2', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Para ir con mis papás', description: '', placeIds: ['demo-pozoleria-jalisco', 'demo-patio-4'] },
   { id: 'demo-list-6', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Antojos de la tarde en la Narvarte', description: 'Elotes, jugos y algo dulce de regreso a casa.', placeIds: ['demo-elotes-lupita', 'demo-jugos-sol', 'demo-pasteles-nube'] },
   { id: 'demo-list-7', ownerId: DEMO_ME.id, ownerName: DEMO_ME.name, title: 'Pozole y caldos para días fríos', description: '', placeIds: ['demo-pozoleria-jalisco', 'demo-cocina-carmelita', 'demo-mi-patio'] },

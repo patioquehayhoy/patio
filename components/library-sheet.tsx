@@ -37,8 +37,8 @@ function sheetStyles(t: Theme) {
   });
 }
 
-export function LibrarySheet({ visible, onClose, title, viewKey: viewKeyProp, onClear, onBack, hideTitle, hideClose, onCreate, leadingAction, headerActions, footer, dismissDisabled, editing, preserveBrowsingHeight, stabilizeEditor, editor, preferredHeight, children, overlay, onOverlayClose, theme }: {
-  visible: boolean; onClose: () => boolean | void; title: string; viewKey?: string; onClear?: () => void; onBack?: () => void;
+export function LibrarySheet({ visible, onClose, onClosed, title, viewKey: viewKeyProp, onClear, onBack, hideTitle, hideClose, onCreate, leadingAction, headerActions, footer, dismissDisabled, editing, preserveBrowsingHeight, stabilizeEditor, editor, preferredHeight, children, overlay, onOverlayClose, theme }: {
+  visible: boolean; onClose: () => boolean | void; /** Ya no se ve: momento de abrir otra pantalla. */ onClosed?: () => void; title: string; viewKey?: string; onClear?: () => void; onBack?: () => void;
   preferredHeight: number; hideTitle?: boolean; hideClose?: boolean; onCreate?: () => void; leadingAction?: React.ReactNode; headerActions?: React.ReactNode; footer?: React.ReactNode; dismissDisabled?: boolean; editing?: boolean; preserveBrowsingHeight?: boolean; stabilizeEditor?: boolean; editor?: React.ReactNode;
   children: React.ReactNode; overlay?: React.ReactNode; onOverlayClose?: () => void; theme: ReturnType<typeof useTheme>['theme'];
 }) {
@@ -127,10 +127,11 @@ export function LibrarySheet({ visible, onClose, title, viewKey: viewKeyProp, on
       if (animatedClose.current) {
         animatedClose.current = false;
         setRendered(false);
+        onClosed?.();
         return;
       }
       Animated.timing(translateY, { toValue: sheetHeight, duration: SHEET_DISMISS_MS, useNativeDriver: true }).start(({ finished }) => {
-        if (finished) setRendered(false);
+        if (finished) { setRendered(false); onClosed?.(); }
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

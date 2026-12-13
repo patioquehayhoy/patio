@@ -17,13 +17,15 @@ import ReAnimated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSha
 // - Una sola fila abierta a la vez: tocar otra fila, tocar fuera, desplazar
 //   la lista o empezar a arrastrar la cierra. Tocar la fila abierta solo la
 //   cierra (no hace lo de la fila).
-// - Más allá de los botones crece lo que está junto a ellos: el aire
-//   (`actionGap`) o el primer botón.
+// - El margen de la fila viaja con ella: el contenido nunca toca los botones,
+//   tampoco a medio camino. En una caja lo trae la fila; sin caja, `bleed`
+//   lleva la fila a las orillas de la pantalla con ese margen adentro, y los
+//   botones llegan a la orilla (12 dic 2026: con el aire detrás, junto a los
+//   botones, el precio iba pegado al gris mientras se deslizaba).
+// - Más allá de los botones, el primero se estira.
 // - Con `fullSwipe`, deslizar hasta el fondo hace la última acción (Eliminar)
 //   con un golpecito al pasar el punto: como iOS, en ese momento su color cubre
-//   a las demás y al aire (su palabra se queda donde estaba), y la fila se va.
-//   Antes (6 dic 2026) el rojo crecía del otro lado del aire, pegado al
-//   platillo, y se veía encimado.
+//   a las demás (su palabra se queda donde estaba), y la fila se va.
 // - Mantener presionado (el arrastre que llega en `drag`) compite con
 //   deslizar: el primero que empieza gana (`Gesture.Race`).
 //
@@ -66,7 +68,7 @@ export function closeSwipeRowOnTouch(pageX: number, pageY: number) {
   if (!inside) closeOpenSwipeRow();
 }
 
-export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, background, scrollRef, style, outerStyle, onLayout, rowRef, actionGap = 0 }: {
+export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, background, scrollRef, style, onLayout, rowRef, bleed = 0 }: {
   children: ReactNode;
   /** El arrastre para mover (mantener presionado), si lo hay. */
   drag?: GestureType;
@@ -79,12 +81,10 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
   /** La lista: espera a que deslizar falle antes de desplazarse. */
   scrollRef?: React.RefObject<ScrollView | null>;
   style?: StyleProp<ViewStyle>;
-  /** El contenedor: p. ej. a todo lo ancho de la pantalla para que las acciones lleguen a la orilla. */
-  outerStyle?: StyleProp<ViewStyle>;
   onLayout?: (event: LayoutChangeEvent) => void;
   rowRef?: (view: View | null) => void;
-  /** Aire entre el contenido desplazado y el primer botón revelado. */
-  actionGap?: number;
+  /** Sin caja: el margen de la pantalla, que la fila se lleva adentro. */
+  bleed?: number;
 }) {
   const reduceMotion = useReducedMotion();
   const id = useRef(0);
@@ -100,11 +100,10 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
   const actionsRef = useRef(actions);
   actionsRef.current = actions;
   const widths = actions.map((action) => actionWidth(action.label));
-  const total = widths.reduce((sum, item) => sum + item, 0) + actionGap;
+  const total = widths.reduce((sum, item) => sum + item, 0);
   const lastWidth = widths[widths.length - 1] ?? 0;
-  // Lo que se destapa más allá de los botones sigue a lo que tiene junto: el
-  // aire (el fondo de la fila) o el primer botón, que se estira (como iOS).
-  const fill = actionGap > 0 ? background[0] : actions[0]?.color;
+  // Lo que se destapa más allá de los botones: el primero se estira (como iOS).
+  const fill = actions[0]?.color;
 
   const close = () => {
     x.value = reduceMotion ? withTiming(0, QUICK) : withSpring(0, SPRING);
@@ -228,13 +227,12 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
     <View
       ref={(view) => { outer.current = view; rowRef?.(view); }}
       collapsable={false}
-      style={outerStyle}
+      style={bleed > 0 && { marginHorizontal: -bleed }}
       onLayout={(event) => { width.value = event.nativeEvent.layout.width; onLayout?.(event); }}>
       <ReAnimated.View
         style={[styles.reveal, { backgroundColor: fill }, reveal]}
         accessibilityElementsHidden={!isOpen}
         importantForAccessibility={isOpen ? 'auto' : 'no-hide-descendants'}>
-        {actionGap > 0 && <View pointerEvents="none" style={{ width: actionGap, backgroundColor: background[0] }} />}
         {actions.map((action, index) => (
           <TouchableOpacity
             key={action.label}
@@ -256,7 +254,7 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
         )}
       </ReAnimated.View>
       <GestureDetector gesture={gesture}>
-        <ReAnimated.View collapsable={false} style={[style, { backgroundColor: background[0] }, content]}>
+        <ReAnimated.View collapsable={false} style={[style, bleed > 0 && { paddingHorizontal: bleed }, { backgroundColor: background[0] }, content]}>
           {/* La fila se desliza con su fondo: el lienzo y, encima, el de la tarjeta. */}
           {!!background[1] && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: background[1] }]} />}
           {children}

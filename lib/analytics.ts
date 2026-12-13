@@ -13,7 +13,7 @@ import { AppState, Platform } from 'react-native';
 export type EventName =
   | 'app_open' | 'search' | 'open_place' | 'follow_place' | 'unfollow_place' | 'like_dish'
   | 'review_published' | 'open_profile' | 'follow_person' | 'list_saved'
-  | 'list_shared' | 'place_shared' | 'menu_published' | 'menu_updated' | 'notice_sent'
+  | 'list_opened' | 'list_followed' | 'list_unfollowed' | 'list_shared' | 'place_shared' | 'menu_published' | 'menu_updated' | 'notice_sent'
   | 'poster_shared' | 'notification_open' | 'notice_liked' | 'notice_shared' | 'notice_commented';
 
 type Props = Record<string, string | number | boolean | null | undefined>;

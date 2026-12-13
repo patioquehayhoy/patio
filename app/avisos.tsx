@@ -195,10 +195,10 @@ export default function AvisosScreen() {
             <SettingsGroup c={sc} label="Tus lugares">
               <SettingsRow c={sc} icon="document-text-outline" title="Menú de hoy" sub="Cuando los lugares que sigues publican" trailing={toggle('patioPublications', 'Menú de hoy')} />
               {remote.patioPublications && <SettingsRow c={sc} icon="options-outline" title="Elegir lugares" sub="Todas, Personalizadas o Ninguna, lugar por lugar" onPress={() => router.push('/avisos-lugares')} />}
-              <SettingsRow c={sc} icon="megaphone-outline" title="Promociones" sub="Avisos especiales de lugares que sigues" trailing={toggle('specialNotices', 'Promociones')} />
+              <SettingsRow c={sc} icon="megaphone-outline" title="Promociones" sub="De los lugares que sigues" trailing={toggle('specialNotices', 'Promociones')} />
             </SettingsGroup>
             <SettingsGroup c={sc} label="Tu comunidad">
-              <SettingsRow c={sc} icon="chatbubble-ellipses-outline" title="Comentarios y seguidores" sub="Cuando comentan tus reseñas, te responden o te quieren seguir" trailing={toggle('socialActivity', 'Comentarios y seguidores')} />
+              <SettingsRow c={sc} icon="chatbubble-ellipses-outline" title="Comentarios y seguidores" sub="Cuando comentan tus reseñas, te siguen o guardan tus listas" trailing={toggle('socialActivity', 'Comentarios y seguidores')} />
             </SettingsGroup>
           </>
         )}

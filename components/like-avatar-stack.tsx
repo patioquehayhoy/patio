@@ -21,7 +21,8 @@ export function LikeAvatarStack({ authors, backgroundColor, textColor, ringColor
   backgroundColor: string;
   textColor: string;
   ringColor: string;
-  accent: string;
+  /** Sin acento no lleva corazón: solo las caras (quién te siguió, en «Hoy»). */
+  accent?: string;
   size?: number;
 }) {
   const { fontScale } = useWindowDimensions();
@@ -71,13 +72,13 @@ export function LikeAvatarStack({ authors, backgroundColor, textColor, ringColor
           </View>
         );
       })()}
-      <View style={[s.badge, {
+      {!!accent && <View style={[s.badge, {
         width: badgeSize, height: badgeSize, borderRadius: badgeSize / 2, backgroundColor: ringColor, zIndex: MAX_VISIBLE + 1,
       }]}>
         <View style={[s.badgeFill, { width: badgeSize - 4, height: badgeSize - 4, borderRadius: (badgeSize - 4) / 2, backgroundColor: accent }]}>
           <Ionicons name="heart" size={badgeSize * 0.5} color="#FFFFFF" />
         </View>
-      </View>
+      </View>}
     </View>
   );
 }

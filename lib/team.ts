@@ -151,7 +151,7 @@ export function describeActivity(entry: Pick<ActivityEntry, 'action' | 'detail'>
     case 'cambio_carta': return 'cambió la carta';
     case 'confirmo_precios': return 'confirmó los precios de la carta';
     case 'aviso': return 'mandó un aviso';
-    case 'aviso_especial': return 'mandó un aviso especial';
+    case 'aviso_especial': return 'mandó una promoción';
     case 'respondio_resena': return 'respondió una reseña';
     case 'invito': return text(d.correo) ? `invitó a ${text(d.correo)}` : 'invitó a alguien';
     case 'cancelo_invitacion': return text(d.correo) ? `canceló la invitación de ${text(d.correo)}` : 'canceló una invitación';

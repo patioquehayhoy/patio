@@ -1,3 +1,4 @@
+import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -5,6 +6,7 @@ import { Group, Row, Tile } from '@/components/group';
 import { PlaceIcon } from '@/components/place-icon';
 import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
+import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
@@ -21,8 +23,9 @@ import { PlaceName, PlaceNote, PlaceRow, usePlaceActions } from '@/components/pl
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { track } from '@/lib/analytics';
+import { forgetSavedList, isListSaved, openSharedList, refreshSavedList, savesLine, setListSaved, type SharedList } from '@/lib/saved-lists';
 
-type Collection = { id: string; title: string; description: string; owner_id: string };
+type Collection = Pick<SharedList, 'id' | 'ref' | 'link' | 'title' | 'description' | 'ownerId' | 'saves'>;
 // Cada lugar con lo que escribió quien armó la lista (o, si no escribió, su reseña de ahí).
 type Place = { id: string; nombre: string; note?: string; patio?: Patio | null };
 type LoadState = 'loading' | 'ready' | 'missing' | 'error';
@@ -52,7 +55,9 @@ function PublicCollection() {
   const [ownerAvatar, setOwnerAvatar] = useState<string | undefined>();
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<LoadState>('loading');
+  const [saved, setSaved] = useState(false);
   const requestRef = useRef(0);
+  const openedRef = useRef<string | null>(null);
 
   const load = useCallback(async () => {
     const request = ++requestRef.current;
@@ -67,7 +72,10 @@ function PublicCollection() {
       if (isDemoProfileId(id)) {
         const list = demoList(id);
         if (!list) { setState('missing'); return; }
-        setItem({ id: list.id, title: list.title, description: list.description, owner_id: list.ownerId });
+        const saved = await isListSaved(list.id);
+        if (request !== requestRef.current) return;
+        setSaved(saved);
+        setItem({ id: list.id, ref: list.id, link: null, title: list.title, description: list.description, ownerId: list.ownerId, saves: list.saves ?? null });
         const reviews = new Map(demoReviewsByAuthor(list.ownerId).map((review) => [review.placeId, review]));
         setPlaces(list.placeIds.flatMap((placeId) => {
           const place = getPatioById(placeId);
@@ -78,31 +86,27 @@ function PublicCollection() {
         setState('ready');
         return;
       }
-      const [collection, rows, auth] = await Promise.all([
-        supabase.from('collections').select('id,title,description,owner_id').eq('id', id).maybeSingle(),
-        supabase.from('collection_places').select('negocio_id,sort_order,note,negocios(id,nombre,categorias)').eq('collection_id', id).order('sort_order'),
-        supabase.auth.getUser(),
-      ]);
+      // Con enlace, solo se abre con su código; el servidor también revisa los bloqueos (12 dic 2026).
+      const [list, auth] = await Promise.all([openSharedList(id), supabase.auth.getUser()]);
       if (request !== requestRef.current) return;
-      if (collection.error || rows.error) throw new Error('Collection unavailable');
-      if (!collection.data) { setState('missing'); return; }
-      const user = auth.data.user;
-      const [owner, authorReviews, patios] = await Promise.all([
-        supabase.from('user_profiles').select('display_name,avatar_url').eq('user_id', collection.data.owner_id).maybeSingle(),
-        getReviewsByAuthor(collection.data.owner_id).catch(() => [] as AuthorReview[]),
+      if (!list) { void forgetSavedList(id).catch(() => {}); setState('missing'); return; }
+      const [authorReviews, patios, savedHere] = await Promise.all([
+        getReviewsByAuthor(list.ownerId).catch(() => [] as AuthorReview[]),
         fetchPublicFonditas().catch(() => [] as Patio[]),
+        isListSaved(list.id),
       ]);
       if (request !== requestRef.current) return;
-      setOwnerName(owner.data?.display_name?.trim() ?? '');
-      setOwnerAvatar(owner.data?.avatar_url ?? undefined);
-      setItem(collection.data);
+      const mine = auth.data.user?.id === list.ownerId;
+      setOwnerName(list.ownerName);
+      setOwnerAvatar(list.ownerAvatar);
+      setItem(list);
+      setSaved(savedHere);
       const reviews = new Map(authorReviews.map((review) => [review.placeId, review]));
       const byId = new Map(patios.map((patio) => [patio.id, patio]));
-      setPlaces((rows.data ?? []).flatMap((row: any): Place[] => {
-        const place = Array.isArray(row.negocios) ? row.negocios[0] : row.negocios;
-        return place ? [{ id: place.id, nombre: place.nombre, patio: byId.get(place.id) ?? null, note: placeNote(row.note, reviews.get(place.id)) }] : [];
-      }));
-      setOwn(user?.id === collection.data.owner_id);
+      setPlaces(list.places.map((place) => ({ id: place.id, nombre: place.nombre, patio: byId.get(place.id) ?? null, note: placeNote(place.note, reviews.get(place.id)) })));
+      setOwn(mine);
+      if (savedHere) void refreshSavedList({ id: list.id, ref: list.ref, title: list.title, ownerId: list.ownerId, ownerName: list.ownerName, count: list.places.length }).catch(() => {});
+      if (!mine && openedRef.current !== list.id) { openedRef.current = list.id; track('list_opened', { places: list.places.length }); }
       setState('ready');
     } catch {
       if (request === requestRef.current) setState('error');
@@ -117,7 +121,7 @@ function PublicCollection() {
   const share = async () => {
     if (!item) return;
     try {
-      await Share.share({ message: `${item.title}\npatio://coleccion-publica/${item.id}` });
+      await Share.share({ message: `${item.title}\n${item.link ?? `patio://coleccion-publica/${item.ref}`}` });
       track('list_shared', { from: 'de_otra_persona', places: places.length });
     } catch {
       Alert.alert(noWidow('No se pudo compartir'), noWidow('Inténtalo otra vez.'));
@@ -126,8 +130,21 @@ function PublicCollection() {
   const pushBack = usePushBack();
   const back = () => { if (pushBack) pushBack(); else if (router.canGoBack()) router.back(); else router.replace('/explorar'); };
   const blocked = () => { requestRef.current += 1; setItem(null); setPlaces([]); setState('missing'); };
-  const openAuthor = () => { if (item) router.push({ pathname: '/foodie/[id]', params: { id: item.owner_id, ...(ownerName ? { name: ownerName } : {}) } }); };
+  const openAuthor = () => { if (item) router.push({ pathname: '/foodie/[id]', params: { id: item.ownerId, ...(ownerName ? { name: ownerName } : {}) } }); };
   const placeActions = usePlaceActions();
+  // Guardar no pide cuenta: queda en el teléfono y, con cuenta, en el servidor.
+  const toggleSaved = async () => {
+    if (!item) return;
+    const next = !saved;
+    setSaved(next);
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    try {
+      await setListSaved({ id: item.id, ref: item.ref, title: item.title, ownerId: item.ownerId, ownerName, count: places.length }, next);
+    } catch {
+      setSaved(!next);
+      Alert.alert(noWidow(next ? 'No pudimos guardar la lista' : 'No pudimos quitar la lista'), noWidow('Inténtalo otra vez.'));
+    }
+  };
 
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
@@ -135,7 +152,7 @@ function PublicCollection() {
       <NavBar onBack={back} style={s.nav} right={item ? (
         // Como en la ficha (6 dic 2026): «···» y, a la orilla, compartir en su círculo de vidrio.
         <View style={s.navActions}>
-          {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.owner_id} authorName={ownerName || undefined} onBlocked={blocked} />}
+          {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.ownerId} authorName={ownerName || undefined} onBlocked={blocked} />}
           <GlassIcon name="arrow-redo-outline" label="Compartir lista" onPress={share} />
         </View>
       ) : undefined} />
@@ -152,6 +169,20 @@ function PublicCollection() {
             <AvatarCircle name={ownerName || '?'} avatarUrl={ownerAvatar} size={IconSize.control} backgroundColor={theme.fill} textColor={theme.textSecondary} />
             <Text style={[s.authorName, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
           </TouchableOpacity>
+          {/* Su lista, viva y con su nombre (Parco, 8 dic 2026). En la tuya, cuántos la guardaron: nunca quién. */}
+          {own
+            ? !!savesLine(item.saves) && <Text style={[s.saves, { color: theme.textSecondary }]}>{noWidow(savesLine(item.saves)!)}</Text>
+            : (
+              <Button
+                label={saved ? 'Guardada' : 'Guardar lista'}
+                icon={saved ? 'bookmark' : 'bookmark-outline'}
+                tone={saved ? 'neutral' : 'accent'}
+                style={s.save}
+                onPress={() => { void toggleSaved(); }}
+                accessibilityLabel={saved ? 'Quitar de tus listas guardadas' : 'Guardar lista'}
+                accessibilityHint={saved ? undefined : 'La encuentras en Listas, en Patios y en el mapa'}
+              />
+            )}
           {/* Los lugares, en la caja y la fila de toda la app: nombre, una línea gris y la
               nota de quien la armó. */}
           {!!places.length && (
@@ -189,5 +220,7 @@ const s = StyleSheet.create({
   authorName: { ...Type.body, flexShrink: 1 },
   desc: { ...Type.body, marginTop: 4 },
   places: { marginTop: 24 },
+  save: { marginTop: 16 },
+  saves: { ...Type.note, marginTop: 12 },
   empty: { ...Type.body, marginTop: 24 },
 });

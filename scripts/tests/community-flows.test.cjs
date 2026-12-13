@@ -8,7 +8,7 @@ const { tokens, pieces, slots: inner } = require('./interface-mocks.cjs');
 
 // Run the screen's real event handlers with isolated native and network APIs.
 // Assertions inspect user-visible state, returned routes and failed mutations.
-function screenFixture(kind, { signedIn = true, failRead = false, missing = false, failWrite = false } = {}) {
+function screenFixture(kind, { signedIn = true, failRead = false, missing = false, failWrite = false, own = false } = {}) {
   const id = 'target-id';
   const slots = [];
   let cursor = 0;
@@ -46,8 +46,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
         if (mode === 'write') return Promise.resolve({ error: failWrite ? new Error('Offline') : null }).then(resolve, reject);
         let data = null;
         if (table === 'user_profiles' && !missing) data = { user_id: id, display_name: 'Vecino', bio: '' };
-        if (table === 'collections') data = kind === 'profile' ? [] : missing ? null : { id, owner_id: 'author-id', title: 'Lista local', description: '' };
-        if (table === 'collection_places') data = [];
+        if (table === 'collections') data = [];
         return Promise.resolve({ data, count: 0, error: failRead ? new Error('Network failed') : null }).then(resolve, reject);
       };
       return query;
@@ -83,6 +82,17 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     'expo-router': { useLocalSearchParams: () => ({ id }), useFocusEffect: (callback) => { focus = callback; }, Stack: { Screen: 'Screen' }, router: { push: (route) => routes.push(route), canGoBack: () => false, replace: (route) => routes.push(route) } },
     '@/lib/supabase': { supabase },
     '@/lib/analytics': { track() {} },
+    'expo-haptics': { impactAsync: async () => {}, ImpactFeedbackStyle: { Light: 'light' } },
+    // Guardar lista y abrirla con su código (12 dic 2026): lib/saved-lists tiene su prueba.
+    '@/lib/saved-lists': {
+      openSharedList: async (ref) => {
+        if (failRead) throw new Error('Network failed');
+        return missing ? null : { id, ref: 'Ab3dE6gH9k', link: 'patio://coleccion-publica/Ab3dE6gH9k', title: 'Lista local', description: '', ownerId: own ? 'current-user' : 'author-id', ownerName: 'Vecino', places: [], saved: false, saves: own ? 24 : null, asked: ref };
+      },
+      isListSaved: async () => false, refreshSavedList: async () => {}, forgetSavedList: async (ref) => { writes.push(['forget', ref]); },
+      setListSaved: async (list, saved) => { writes.push(['saved_list', list.ref, saved]); if (failWrite) throw new Error('Disk full'); },
+      savesLine: (count) => (count ? `${count} personas la guardaron` : null),
+    },
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme }) },
     ...pieces,
     '@/lib/typography': { noWidow: (value) => value },
@@ -200,4 +210,43 @@ test('collection: the list offers no follow button', async () => {
   const screen = screenFixture('collection');
   await screen.mount();
   assert.equal(screen.action(), undefined);
+});
+
+test('collection: someone’s list is saved with its code, says so, and taking it out is the same button', async () => {
+  const screen = screenFixture('collection');
+  await screen.mount();
+  const button = () => screen.nodes().find((node) => node.type === 'Button');
+  assert.equal(button().props.label, 'Guardar lista');
+  assert.equal(button().props.tone, 'accent');
+  await button().props.onPress();
+  screen.render();
+  assert.equal(button().props.label, 'Guardada');
+  assert.equal(button().props.tone, 'neutral');
+  await button().props.onPress();
+  assert.deepEqual(screen.writes, [['saved_list', 'Ab3dE6gH9k', true], ['saved_list', 'Ab3dE6gH9k', false]]);
+  assert.deepEqual(screen.routes, [], 'saving never asks for an account');
+});
+
+test('collection: a list that could not be saved goes back to «Guardar lista» and says it', async () => {
+  const screen = screenFixture('collection', { failWrite: true });
+  await screen.mount();
+  const button = () => screen.nodes().find((node) => node.type === 'Button');
+  await button().props.onPress();
+  await new Promise(setImmediate);
+  screen.render();
+  assert.equal(button().props.label, 'Guardar lista');
+  assert.equal(screen.alerts.length, 1);
+});
+
+test('collection: your own list shows how many saved it, never who, and no save button', async () => {
+  const screen = screenFixture('collection', { own: true });
+  await screen.mount();
+  assert.match(screen.text(), /24 personas la guardaron/);
+  assert.equal(screen.nodes().find((node) => node.type === 'Button'), undefined);
+});
+
+test('collection: a list that is gone leaves your saved lists', async () => {
+  const screen = screenFixture('collection', { missing: true });
+  await screen.mount();
+  assert.deepEqual(screen.writes, [['forget', 'target-id']]);
 });

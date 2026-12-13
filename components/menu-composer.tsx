@@ -894,7 +894,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
         <SwipeRow
           drag={board.rowFor({ kind: 'dish', dishId: dish.id, sectionId: section.id }, HOLD_IN_PLACE_MS).enabled(gesturesOn)}
           enabled={gesturesOn}
-          actionGap={12}
+          bleed={Layout.screen}
           fullSwipe
           actions={[
             // En el menú ya publicado, lo de hoy se marca «Se acabó» al instante.
@@ -1120,6 +1120,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           <SwipeRow
             drag={board.rowFor({ kind: 'section', sectionId: section.id }, HOLD_IN_PLACE_MS).enabled(gesturesOn)}
             enabled={gesturesOn && !nothingToDelete}
+            bleed={Layout.screen}
             fullSwipe
             actions={[{ label: 'Eliminar', color: c.danger, accessibilityLabel: `Eliminar ${sectionLabel}`, onPress: () => { smoothly(); removeSection(section.id); } }]}
             background={[c.bg]}

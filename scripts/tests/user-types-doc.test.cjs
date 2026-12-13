@@ -29,5 +29,5 @@ test('user types doc matches the plan catalog', () => {
   assert.deepEqual(Object.keys(PLANS), ['free', 'pro']);
   assert.match(section('Negocio Gratis'), new RegExp(`${PLANS.free.photoReads} lecturas con foto`));
   assert.match(section('Negocio Pro'), new RegExp(`${PLANS.pro.photoReads} lecturas con foto`));
-  assert.match(section('Negocio Pro'), new RegExp(`${PLANS.pro.specialNotices} avisos especiales`));
+  assert.match(section('Negocio Pro'), new RegExp(`${PLANS.pro.specialNotices} promociones`));
 });

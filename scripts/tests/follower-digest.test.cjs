@@ -84,3 +84,8 @@ test('the 8:00 digest only carries places that open before 10; the rest wait for
   const [noon] = buildFollowerDigests(rows, NOON, all, 'mediodia');
   assert.equal(noon.title, 'Jugos Don Beto y Fonda Lupita');
 });
+
+test('«50 personas guardaron tu lista» opens your list', () => {
+  assert.deepEqual(routeForNotification({ type: 'list_milestone', listId: 'lista-1' }), { pathname: '/coleccion-publica/[id]', params: { id: 'lista-1' } });
+  assert.equal(routeForNotification({ type: 'list_milestone' }), null);
+});

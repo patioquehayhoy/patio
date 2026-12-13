@@ -43,7 +43,7 @@ Deno.serve(async (req) => {
     }
     const { data: pro, error: proError } = await admin.rpc('has_pro', { p_user: user.id });
     if (proError) throw proError;
-    if (pro !== true) throw new HttpError(402, 'Los avisos especiales son parte de Pro.');
+    if (pro !== true) throw new HttpError(402, 'Las promociones son parte de Pro.');
 
     const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit' }).formatToParts(new Date());
     const part = (type: string) => parts.find((value) => value.type === type)?.value;
@@ -52,7 +52,7 @@ Deno.serve(async (req) => {
     const { count, error: countError } = await admin.from('special_notices')
       .select('id', { count: 'exact', head: true }).eq('negocio_id', negocio.id).eq('kind', 'promo').gte('created_at', monthStart);
     if (countError) throw countError;
-    if ((count ?? 0) >= MONTHLY_NOTICES) throw new HttpError(429, 'Ya enviaste tus 8 avisos de este mes.');
+    if ((count ?? 0) >= MONTHLY_NOTICES) throw new HttpError(429, 'Ya enviaste tus 8 promociones de este mes.');
 
     if (imagePath) {
       const [folder, file] = imagePath.split('/');

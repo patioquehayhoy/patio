@@ -42,6 +42,11 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
     insights: { saves: followers.length, savesWeek: 5, dishLikes: 74, dishLikesWeek: 26 },
     followers, dishes,
     today: { viewsToday: 86, viewsUsual: 64, week, followersToday: 2, dishLikesToday: 8, reviewsToday: 1,
-      topDishes: dishes.map((dish) => ({ name: dish.displayName, likes: dish.likes })) },
+      // Los 8 «me gusta» de hoy, repartidos: suman lo mismo que el renglón de arriba.
+      topDishes: dishes.map((dish, index) => ({ name: dish.displayName, likes: [4, 3, 1][index] })),
+      followersTotal: followers.length,
+      newFollowers: [{ id: 'demo-dev1-1', name: 'Caro M.' }, { id: 'demo-dev1-2', name: 'Iván R.' }],
+      likedDishes: dishes.map((dish) => dish.displayName), likedDishCount: dishes.length,
+      latestReview: { id: 'demo-review-today', authorId: 'demo-established-3', name: 'Pilar N.', stars: 5, text: 'La sopa de fideo como la de mi abuela' } },
   };
 }

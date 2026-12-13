@@ -9,17 +9,20 @@ import { CheckTile, Group, IconTile, Row, Tile } from '@/components/group';
 import { LibraryListRow } from '@/components/library-list-row';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
+import { router } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Animated, Keyboard, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 import { ActionSheet, MenuRow, menuWidthFor, type ActionSheetOption } from '@/components/action-sheet';
-import { createCollection, deleteCollection, movePatiosToCollection, normalizeCollectionTitle, publishCollection, renameCollection, setCollectionsPinned, type PatioCollection } from '@/lib/collections';
+import { createCollection, deleteCollection, movePatiosToCollection, makeCollectionPrivate, normalizeCollectionTitle, renameCollection, setCollectionsPinned, shareableCollection, type PatioCollection } from '@/lib/collections';
 import { ahoraCDMX, atHour, DIA_CORTO, DIAS_ORDEN_LUNES, estaAbiertoAhora, hhmmToDate, minutosAHHMM, type HorarioSemanal } from '@/lib/horario';
 import { LibrarySheet } from '@/components/library-sheet';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+import { confirmMakePrivate } from '@/components/make-list-private';
+import { SavedListsGroup } from '@/components/saved-lists-group';
 import { SelectionActions } from '@/components/selection-actions';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
 import { track } from '@/lib/analytics';
@@ -263,6 +266,8 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   const [filterDetail, setFilterDetail] = useState<FilterDetail>(null);
   const [organizerVisible, setOrganizerVisible] = useState(false);
   const organizerRef = useRef<View>(null);
+  // La lista guardada que se tocó: se abre cuando la hoja ya se cerró (iOS no presenta dos).
+  const openAfterClose = useRef<string | null>(null);
   const [creatingList, setCreatingList] = useState(false);
   const [selectingLists, setSelectingLists] = useState(false);
   const [selectedListIds, setSelectedListIds] = useState<string[]>([]);
@@ -411,16 +416,19 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
 
   const shareCollection = (collection: PatioCollection) => void runListAction(async () => {
     Haptics.selectionAsync().catch(() => {});
-    const target = collection.visibility === 'private' ? { ...collection, visibility: 'unlisted' as const } : collection;
-    const published = await publishCollection(target);
+    const { collection: published, link } = await shareableCollection(collection);
     if (published.remoteId !== collection.remoteId || published.visibility !== collection.visibility) {
       onCollectionUpdated?.(published);
     }
-    const link = published.remoteId ? `\n\npatio://coleccion-publica/${published.remoteId}` : '';
     const desc = published.description ? `\n${published.description}` : '';
-    await Share.share({ message: `${published.title} — mis lugares en Patio${desc}${link}` });
+    await Share.share({ message: `${published.title} — mis lugares en Patio${desc}\n\n${link}` });
     track('list_shared', { from: 'mapa', places: published.patioIds.length });
   });
+
+  const makePrivate = (collection: PatioCollection) => confirmMakePrivate(() => void runListAction(async () => {
+    onCollectionUpdated?.(await makeCollectionPrivate(collection));
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+  }));
 
   const removeCollection = (collection: PatioCollection) => {
     Alert.alert(
@@ -504,7 +512,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       const spaceBelow = bottomEdge - below;
       const spaceAbove = above - topEdge;
       const left = Math.min(Math.max(insets.left + 8, x + width - menuWidth), viewport.width - insets.right - menuWidth - 8);
-      const estimatedHeight = 34 * viewport.fontScale + 4 * Math.max(46, 23 * viewport.fontScale + 16);
+      const estimatedHeight = 34 * viewport.fontScale + (collection.visibility === 'private' ? 4 : 5) * Math.max(46, 23 * viewport.fontScale + 16);
       setActionsLayout(spaceBelow >= estimatedHeight || spaceBelow >= spaceAbove
         ? { top: below, left, width: menuWidth, maxHeight: spaceBelow }
         : { bottom: viewport.height - above, left, width: menuWidth, maxHeight: spaceAbove });
@@ -521,6 +529,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   const listMenuOptions: ActionSheetOption[] = actionsTarget ? [
     { label: 'Compartir', icon: 'arrow-redo-outline', onPress: () => shareCollection(actionsTarget) },
     { label: 'Renombrar', icon: 'pencil', onPress: () => startRename(actionsTarget) },
+    ...(actionsTarget.visibility !== 'private' ? [{ label: 'Hacer privada', icon: 'lock-closed-outline' as const, onPress: () => makePrivate(actionsTarget) }] : []),
     { label: 'Seleccionar varias', icon: 'checkmark-circle-outline', onPress: () => beginListSelection(actionsTarget.id) },
     { label: 'Eliminar', icon: 'trash-outline', destructive: true, onPress: () => removeCollection(actionsTarget) },
   ] : [];
@@ -545,9 +554,9 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   const shareSelectedLists = () => void runListAction(async () => {
     const messages: string[] = [];
     for (const item of selectedLists) {
-      const published = await publishCollection(item.visibility === 'private' ? { ...item, visibility: 'unlisted' } : item);
+      const { collection: published, link } = await shareableCollection(item);
       onCollectionUpdated?.(published);
-      messages.push(`${published.title}\npatio://coleccion-publica/${published.remoteId}`);
+      messages.push(`${published.title}\n${link}`);
     }
     await Share.share({ message: messages.join('\n\n') });
   });
@@ -682,6 +691,11 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         setRenameTarget(null);
         return true;
       }}
+      onClosed={() => {
+        const ref = openAfterClose.current;
+        openAfterClose.current = null;
+        if (ref) requestAnimationFrame(() => requestAnimationFrame(() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: ref } })));
+      }}
       hideTitle={false}
       hideClose={selectingLists && !movingLists && !namingList}
       title={openPanel === 'filters' ? filterDetail === 'categories' ? 'Tipo de lugar' : filterDetail === 'payments' ? 'Pago' : 'Filtros' : renameTarget ? 'Renombrar lista' : creatingList ? 'Nueva lista' : movingLists ? 'Destino' : selectingLists ? selectedListIds.length ? `${selectedListIds.length} ${selectedListIds.length === 1 ? 'lista seleccionada' : 'listas seleccionadas'}` : 'Organizar listas' : 'Listas'}
@@ -802,7 +816,11 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
               moreRef={(el) => { moreRefs.current.set(collection.id, el); }} onMore={selectingLists ? undefined : () => openListActions(collection)} />;
           })}
         </Group></View>
-        {!collections.length && <View style={s.emptyLists}><Ionicons name="list-outline" size={32} color={theme.textSecondary} /><Text style={s.emptyTitle}>{noWidow('Sin listas')}</Text></View>}
+        {/* Las de otras personas: se abren, no filtran. Al organizar las tuyas no estorban. */}
+        {!selectingLists && <SavedListsGroup
+          style={s.group}
+          onOpen={(list) => { openAfterClose.current = list.ref; setOpenPanel(null); }}
+          empty={!collections.length ? <View style={s.emptyLists}><Ionicons name="list-outline" size={32} color={theme.textSecondary} /><Text style={s.emptyTitle}>{noWidow('Sin listas')}</Text></View> : null} />}
 
       </>}
 

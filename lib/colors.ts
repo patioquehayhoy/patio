@@ -11,6 +11,7 @@ export const Colors = {
   accent:        '#F2612F',  // Acento de marca
   accentSoft:    '#FBE7DD',  // Fondos tibios, chip "elige uno"
   danger:        '#FF3B30',  // Lo que borra (rojo de iOS, systemRed)
+  dangerSoft:    'rgba(255,59,48,0.14)',  // Detrás de lo que sobra al escribir
   border:        'rgba(17,18,20,0.08)',  // Línea translúcida fina (Figma v02)
   line:          'rgba(0,0,0,0.12)',        // Contorno de lo que contiene (separador de Apple)
   edge:          'rgba(0,0,0,0.20)',        // Contorno de lo que flota (menú de Apple)
@@ -28,6 +29,7 @@ export const Colors = {
   accentDark:        '#FF6A3D',
   accentSoftDark:    'rgba(255,106,61,0.18)',
   dangerDark:        '#FF453A',  // systemRed en oscuro
+  dangerSoftDark:    'rgba(255,69,58,0.24)',
   borderDark:        'rgba(255,255,255,0.10)',
   lineDark:          'rgba(255,255,255,0.12)',
   edgeDark:          'rgba(255,255,255,0.20)',

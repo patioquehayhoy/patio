@@ -19,6 +19,8 @@ export type PatioCollection = {
   pinned?: boolean;
   /** Lo que escribes de cada lugar en tu lista (hasta 300 letras), por id del lugar. */
   notes?: Record<string, string>;
+  /** Compartida y con cambios que el servidor aún no tiene: se mandan solos. */
+  dirty?: boolean;
 };
 
 export type SavedPatioMeta = {
@@ -69,6 +71,16 @@ async function writeCollections(collections: PatioCollection[]): Promise<void> {
   await AsyncStorage.setItem(KEY, JSON.stringify(collections));
 }
 
+// Quien guardó tu lista la ve como la dejas (12 dic 2026): cambiarle el nombre, la
+// descripción, los lugares o las notas sale solo al servidor; fijarla es solo tuyo.
+const published = (item: PatioCollection) => JSON.stringify([item.title, item.description, item.patioIds, item.notes ?? {}]);
+function withChanges(previous: PatioCollection, next: PatioCollection): PatioCollection {
+  const shared = next.visibility !== 'private' && !!next.remoteId;
+  const dirty = shared && (!!previous.dirty || published(previous) !== published(next));
+  if (dirty) sendSharedChangesSoon();
+  return { ...next, dirty: dirty || undefined };
+}
+
 export async function getCollections(): Promise<PatioCollection[]> {
   try { return (await readCollections()).sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned)); } catch { return []; }
 }
@@ -92,7 +104,7 @@ export async function createCollection(title: string, visibility: CollectionVisi
 export async function updateCollection(next: PatioCollection) {
   return withStorageLock(KEY, async () => {
     const current = await readCollections();
-    await writeCollections(current.map((item) => item.id === next.id ? { ...next, remoteId: item.remoteId ?? next.remoteId } : item));
+    await writeCollections(current.map((item) => item.id === next.id ? withChanges(item, { ...next, remoteId: item.remoteId ?? next.remoteId }) : item));
   });
 }
 
@@ -103,9 +115,14 @@ export async function deleteCollection(id: string) {
     if (target?.remoteId) {
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError || !auth.user || auth.user.is_anonymous) throw new Error('Inicia sesión para eliminar esta lista.');
-      // FK ON DELETE CASCADE retira los lugares en la misma transacción.
-      const { error } = await supabase.from('collections').delete().eq('id', target.remoteId).eq('owner_id', auth.user.id);
-      if (error) throw error;
+      const ownerId = auth.user.id;
+      // En orden con los envíos: un cambio que iba saliendo no la vuelve a crear.
+      return inOrder(async () => {
+        // FK ON DELETE CASCADE retira los lugares en la misma transacción.
+        const { error } = await supabase.from('collections').delete().eq('id', target.remoteId).eq('owner_id', ownerId);
+        if (error) throw error;
+        await writeCollections(current.filter((item) => item.id !== id));
+      });
     }
     await writeCollections(current.filter((item) => item.id !== id));
   });
@@ -116,7 +133,7 @@ async function mutateCollection(id: string, change: (item: PatioCollection) => P
     const current = await readCollections();
     const target = current.find((item) => item.id === id);
     if (!target) return null;
-    const next = change(target);
+    const next = withChanges(target, change(target));
     await writeCollections(current.map((item) => item.id === id ? next : item));
     return next;
   });
@@ -162,8 +179,8 @@ export async function movePatiosToCollection(patioIds: string[], sourceIds: stri
     const moving = [...new Set(current.filter((item) => sourceIds.includes(item.id)).flatMap((item) => item.patioIds.filter((id) => selected.has(id))))];
     if (!moving.length) throw new Error('No hay lugares de la selección en las listas de origen.');
     const next = current.map((item) => item.id === destinationId
-      ? { ...item, patioIds: [...new Set([...item.patioIds, ...moving])] }
-      : sourceIds.includes(item.id) ? { ...item, patioIds: item.patioIds.filter((id) => !selected.has(id)) } : item);
+      ? withChanges(item, { ...item, patioIds: [...new Set([...item.patioIds, ...moving])] })
+      : sourceIds.includes(item.id) ? withChanges(item, { ...item, patioIds: item.patioIds.filter((id) => !selected.has(id)) }) : item);
     await writeCollections(next);
     return next;
   });
@@ -204,6 +221,29 @@ export async function saveSavedPatioMeta(meta: SavedPatioMeta) {
   });
 }
 
+// Un envío a la vez, en orden: un cambio que iba saliendo nunca llega después de «Hacer
+// privada» y la vuelve a abrir.
+let sending: Promise<unknown> = Promise.resolve();
+function inOrder<T>(operation: () => Promise<T>): Promise<T> {
+  const next = sending.then(operation, operation);
+  sending = next.catch(() => {});
+  return next;
+}
+
+async function sendCollection(item: PatioCollection): Promise<void> {
+  const { data, error } = await supabase.rpc('publish_collection', {
+    p_collection_id: item.remoteId, p_title: item.title,
+    p_description: item.description, p_visibility: item.visibility,
+    p_negocio_ids: [...new Set(item.patioIds.filter((id) => uuidPattern.test(id)))],
+    // Solo de los lugares que siguen en la lista (2 dic 2026: listas con nota por lugar).
+    p_notes: Object.fromEntries(Object.entries(item.notes ?? {})
+      .filter(([id, note]) => uuidPattern.test(id) && item.patioIds.includes(id) && !!note.trim())
+      .map(([id, note]) => [id, note.trim().slice(0, 300)])),
+  });
+  if (error) throw isContentRejected(error) ? new Error(CONTENT_REJECTED_MESSAGE) : error;
+  if (data !== item.remoteId) throw new Error('No se pudo confirmar la publicación de la lista.');
+}
+
 // Privado: solo se llama dentro del lock. No anidar locks de la misma clave.
 async function publishCollectionUnlocked(collection: PatioCollection): Promise<PatioCollection> {
   const { data: auth, error: authError } = await supabase.auth.getUser();
@@ -214,24 +254,72 @@ async function publishCollectionUnlocked(collection: PatioCollection): Promise<P
   const pending = { ...target, remoteId: target.remoteId ?? newRemoteId() };
   // Solo se reserva el ID. La visibilidad nueva se confirma tras el RPC.
   await writeCollections(current.map((item) => item.id === target.id ? pending : item));
-  const { data, error } = await supabase.rpc('publish_collection', {
-    p_collection_id: pending.remoteId, p_title: pending.title,
-    p_description: pending.description, p_visibility: collection.visibility,
-    p_negocio_ids: [...new Set(pending.patioIds.filter((id) => uuidPattern.test(id)))],
-    // Solo de los lugares que siguen en la lista (2 dic 2026: listas con nota por lugar).
-    p_notes: Object.fromEntries(Object.entries(pending.notes ?? {})
-      .filter(([id, note]) => uuidPattern.test(id) && pending.patioIds.includes(id) && !!note.trim())
-      .map(([id, note]) => [id, note.trim().slice(0, 300)])),
+  return inOrder(async () => {
+    const next = { ...pending, visibility: collection.visibility, dirty: undefined };
+    await sendCollection(next);
+    await writeCollections(current.map((item) => item.id === target.id ? next : item));
+    return next;
   });
-  if (error) throw isContentRejected(error) ? new Error(CONTENT_REJECTED_MESSAGE) : error;
-  if (data !== pending.remoteId) throw new Error('No se pudo confirmar la publicación de la lista.');
-  const published = { ...pending, visibility: collection.visibility };
-  await writeCollections(current.map((item) => item.id === target.id ? published : item));
-  return published;
 }
 
 export async function publishCollection(collection: PatioCollection) {
   return withStorageLock(KEY, () => publishCollectionUnlocked(collection));
+}
+
+/**
+ * El enlace de tu lista. Lo arma el servidor con su código: sin él, una lista con enlace no
+ * se puede abrir ni encontrar (12 dic 2026), y con el dominio propio cambia sin otro build.
+ */
+export async function collectionLink(collection: PatioCollection): Promise<string> {
+  const { data, error } = await supabase.rpc('list_link', { p_collection_id: collection.remoteId });
+  if (error) throw error;
+  if (typeof data !== 'string' || !data) throw new Error('No se pudo crear el enlace de la lista.');
+  return data;
+}
+
+/** Compartir: si era privada, queda con enlace. Regresa la lista publicada y su enlace. */
+export async function shareableCollection(collection: PatioCollection): Promise<{ collection: PatioCollection; link: string }> {
+  const ready = await publishCollection(collection.visibility === 'private' ? { ...collection, visibility: 'unlisted' } : collection);
+  return { collection: ready, link: await collectionLink(ready) };
+}
+
+/** «Hacer privada»: el enlace deja de abrir y la lista se quita a quienes la guardaron. */
+export async function makeCollectionPrivate(collection: PatioCollection): Promise<PatioCollection> {
+  return publishCollection({ ...collection, visibility: 'private' });
+}
+
+const SEND_DELAY_MS = 1500;
+let sendTimer: ReturnType<typeof setTimeout> | null = null;
+function sendSharedChangesSoon() {
+  if (sendTimer) clearTimeout(sendTimer);
+  sendTimer = setTimeout(() => { sendTimer = null; void syncSharedCollections().catch(() => {}); }, SEND_DELAY_MS);
+  (sendTimer as unknown as { unref?: () => void }).unref?.();
+}
+
+/**
+ * Manda los cambios de tus listas compartidas. Sin red se quedan apuntados y salen al volver
+ * a Patio (lib/background-sync). No detiene lo que sigas cambiando mientras tanto.
+ */
+export async function syncSharedCollections(): Promise<void> {
+  const { activeLocalAccount } = await import('./account-storage');
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+  if (!user || user.is_anonymous || (await activeLocalAccount()) !== user.id) return;
+  const pendingIds = (await readCollections()).filter((item) => item.dirty).map((item) => item.id);
+  for (const id of pendingIds) {
+    const sent = await inOrder(async () => {
+      // Se lee justo antes de mandar: si entretanto se hizo privada o se borró, no sale nada.
+      const item = (await readCollections()).find((entry) => entry.id === id);
+      if (!item?.dirty || item.visibility === 'private' || !item.remoteId) return null;
+      await sendCollection(item);
+      return item;
+    });
+    if (!sent) continue;
+    await withStorageLock(KEY, async () => {
+      const current = await readCollections();
+      await writeCollections(current.map((item) => item.id === id && published(item) === published(sent) ? { ...item, dirty: undefined } : item));
+    });
+  }
 }
 
 /** En otro teléfono: lo que anotaste de cada lugar vuelve, sin pisar lo que este ya tiene. */

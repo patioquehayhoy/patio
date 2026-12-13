@@ -64,7 +64,17 @@ function fakeServer() {
     getSession: async () => ({ data: { session: state.user ? { user: state.user } : null } }),
     getUser: async () => ({ data: { user: state.user }, error: null }),
   } };
-  return { tables, state, supabase };
+  // Las funciones que usan las listas: se contesta lo que la prueba ponga en `state.rpc`.
+  const invoked = [];
+  const sent = [];
+  supabase.rpc = async (name, params) => {
+    if (state.gate) await state.gate;
+    if (state.offline) return { data: null, error: OFFLINE };
+    sent.push([name, params]);
+    return state.rpc?.[name]?.(params) ?? { data: null, error: null };
+  };
+  supabase.functions = { invoke: async (name, options) => { invoked.push([name, options.body]); return { data: null, error: null }; } };
+  return { tables, state, supabase, invoked, sent };
 }
 
 function fixture() {
@@ -286,4 +296,108 @@ test('no screen follows or unfollows on the server on its own', () => {
   };
   for (const dir of ['app', 'components', 'lib']) walk(path.join(root, dir));
   assert.deepEqual(offenders, []);
+});
+
+const LIST = { id: A, ref: 'Ab3dE6gH9k', title: 'Bares de la Roma', ownerId: B, ownerName: 'Luis P.', count: 6 };
+const remoteList = (over = {}) => ({ id: A, code: 'Ab3dE6gH9k', title: 'Bares de la Roma', owner_id: B, owner_name: 'Luis P.', places: 6, saved_at: '2026-12-10T10:00:00Z', ...over });
+const settle = async (f) => { await f.flush(); await new Promise((resolve) => setTimeout(resolve, 10)); };
+
+test('saving someone’s list goes up with its code and lets the server count it; taking it out too', async () => {
+  const f = fixture();
+  const lists = f.load('lib/saved-lists.ts');
+  await lists.setListSaved(LIST, true);
+  await settle(f);
+  assert.deepEqual(f.server.sent, [['save_list', { p_ref: 'Ab3dE6gH9k', p_saved: true }]]);
+  assert.deepEqual(f.server.invoked, [['send-community-notification', { kind: 'list_saved', listId: A }]]);
+  assert.equal((await lists.getSavedLists())[0].synced, true);
+  await lists.setListSaved(LIST, false);
+  await settle(f);
+  assert.deepEqual(f.server.sent[1], ['save_list', { p_ref: A, p_saved: false }]);
+  assert.equal(f.server.invoked.length, 1, 'taking it out tells no one');
+  assert.deepEqual(await lists.getSavedLists(), []);
+  assert.deepEqual(f.outbox().savedList, {});
+});
+
+test('a list saved without an account stays on the phone and goes up when there is one', async () => {
+  const f = fixture();
+  const lists = f.load('lib/saved-lists.ts');
+  f.server.state.user = null; f.server.state.owner = null;
+  await lists.setListSaved(LIST, true);
+  await settle(f);
+  assert.deepEqual(f.server.sent, []);
+  // Al entrar a una cuenta que ya tenía datos, lo pendiente sin cuenta no viaja: lo repone el repaso.
+  f.values.delete('patio:outbox:v1');
+  f.server.state.user = { id: USER }; f.server.state.owner = USER;
+  f.server.state.rpc = { saved_lists: () => ({ data: [], error: null }) };
+  await lists.syncSavedLists();
+  await settle(f);
+  assert.ok(f.server.sent.some(([name, params]) => name === 'save_list' && params.p_saved));
+  assert.equal((await lists.getSavedLists()).length, 1);
+});
+
+test('what its owner made private leaves your saved lists; on another phone the rest come back', async () => {
+  const f = fixture();
+  const lists = f.load('lib/saved-lists.ts');
+  f.values.set('patio:saved-lists:v1', JSON.stringify([{ ...LIST, id: C, title: 'Ya es privada', savedAt: '2026-12-01', synced: true }]));
+  f.server.state.rpc = { saved_lists: () => ({ data: [remoteList()], error: null }) };
+  await lists.syncSavedLists();
+  assert.deepEqual((await lists.getSavedLists()).map((item) => [item.title, item.ownerName, item.count]), [['Bares de la Roma', 'Luis P.', 6]]);
+});
+
+test('a list the server does not accept is not left as saved', async () => {
+  const f = fixture();
+  const lists = f.load('lib/saved-lists.ts');
+  f.server.state.rpc = { save_list: () => ({ data: null, error: { code: '22023', message: 'LIST_UNAVAILABLE' } }) };
+  await lists.setListSaved(LIST, true);
+  await settle(f);
+  assert.deepEqual(await lists.getSavedLists(), []);
+  assert.deepEqual(f.server.invoked, []);
+});
+
+const ownList = (over = {}) => ({ id: 'local-1', title: 'Mis bares', description: '', visibility: 'unlisted', patioIds: [A], createdAt: '2026-12-01', remoteId: C, ...over });
+const publishOk = { publish_collection: (params) => ({ data: params.p_collection_id, error: null }), list_link: () => ({ data: 'patio://coleccion-publica/Ab3dE6gH9k', error: null }) };
+
+test('a shared list changes for whoever saved it; a private one stays on the phone', async () => {
+  const f = fixture();
+  const collections = f.load('lib/collections.ts');
+  f.server.state.rpc = publishOk;
+  f.values.set('patio:collections:v1', JSON.stringify([ownList(), ownList({ id: 'local-2', visibility: 'private', remoteId: undefined })]));
+  await collections.setPatiosInCollection('local-1', [B], true);
+  await collections.setPatiosInCollection('local-2', [B], true);
+  f.server.state.offline = true;
+  await assert.rejects(collections.syncSharedCollections());
+  assert.equal((await collections.getCollection('local-1')).dirty, true, 'kept for later');
+  f.server.state.offline = false;
+  await collections.syncSharedCollections();
+  assert.deepEqual(f.server.sent.map(([name, params]) => [name, params.p_collection_id, params.p_negocio_ids]), [['publish_collection', C, [A, B]]]);
+  assert.equal((await collections.getCollection('local-1')).dirty, undefined);
+  await collections.setCollectionsPinned(['local-1'], true);
+  await collections.syncSharedCollections();
+  assert.equal(f.server.sent.length, 1, 'pinning is only yours');
+});
+
+test('«Hacer privada» is the last word: a change on its way never opens the list again', async () => {
+  const f = fixture();
+  const collections = f.load('lib/collections.ts');
+  f.server.state.rpc = publishOk;
+  f.values.set('patio:collections:v1', JSON.stringify([ownList({ dirty: true })]));
+  const list = await collections.getCollection('local-1');
+  await Promise.all([collections.syncSharedCollections(), collections.makeCollectionPrivate(list), collections.syncSharedCollections()]);
+  await collections.syncSharedCollections();
+  const visibility = f.server.sent.filter(([name]) => name === 'publish_collection').map(([, params]) => params.p_visibility);
+  assert.equal(visibility.at(-1), 'private');
+  assert.equal((await collections.getCollection('local-1')).visibility, 'private');
+});
+
+test('sharing asks the server for the link; no screen builds it with the id of the list', async () => {
+  const f = fixture();
+  const collections = f.load('lib/collections.ts');
+  f.server.state.rpc = publishOk;
+  f.values.set('patio:collections:v1', JSON.stringify([ownList({ visibility: 'private', remoteId: undefined })]));
+  const { collection, link } = await collections.shareableCollection(await collections.getCollection('local-1'));
+  assert.equal(link, 'patio://coleccion-publica/Ab3dE6gH9k');
+  assert.equal(collection.visibility, 'unlisted');
+  for (const file of ['app/coleccion/[id].tsx', 'app/coleccion-publica/[id].tsx', 'app/favoritos.tsx', 'components/foodie-filter-bar.tsx']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /coleccion-publica\/\$\{[^}]*(remoteId|item\.id)/, file);
+  }
 });

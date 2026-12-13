@@ -27,6 +27,7 @@ export type Theme = {
   textMute: string;       // ink-mute — captions/metadata
   accentSoft: string;     // fondos tibios, chip "elige uno"
   danger: string;         // lo que borra (eliminar, quitar), Foodie y Fondero
+  dangerSoft: string;     // detrás de lo que sobra al escribir (un aviso de más de 40)
   glass: string;          // capas glass (sheets, search bars)
   isDark: boolean;
 };
@@ -52,6 +53,7 @@ export const lightTheme: Theme = {
   textMute:      Colors.textMute,
   accentSoft:    Colors.accentSoft,
   danger:        Colors.danger,
+  dangerSoft:    Colors.dangerSoft,
   glass:         Colors.glass,
   isDark:        false,
 };
@@ -77,6 +79,7 @@ export const darkTheme: Theme = {
   textMute:      Colors.textMuteDark,
   accentSoft:    Colors.accentSoftDark,
   danger:        Colors.dangerDark,
+  dangerSoft:    Colors.dangerSoftDark,
   glass:         Colors.glassDark,
   isDark:        true,
 };

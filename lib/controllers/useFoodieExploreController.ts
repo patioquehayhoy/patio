@@ -13,7 +13,10 @@ import { fetchPublicFonditas, type Patio, type PatioDishMatch } from '@/lib/pati
 import { getFonditaId } from '@/lib/menu-store';
 import { rememberVisitPlaces } from '@/lib/visits';
 import { getSavedMapCategories, setSavedMapCategories } from '@/lib/saved-map-filters';
-import { distanceKm, formatDistance } from '@/lib/geo';
+import { distanceKm } from '@/lib/geo';
+import { inRegion, placeWhere, searchOrigin } from '@/lib/place-map';
+import type { Coordinates } from '@/lib/puntos';
+import { useKnownLocation } from '@/lib/use-known-location';
 import { setAnalyticsZone, track } from '@/lib/analytics';
 
 type FoodieSheetMode = 'nearby' | 'saved' | null;
@@ -73,18 +76,22 @@ export function useFoodieExploreController() {
   // tecla ya movía el mapa y mostraba resultados.
   const [submittedQuery, setSubmittedQuery] = useState('');
   const [visibleRegion, setVisibleRegion] = useState<Region>(FOODIE_INITIAL_REGION);
+  const [here] = useKnownLocation();
   // La zona del mapa, redondeada a unos 5 km, acompaña lo que se registra.
   useEffect(() => { setAnalyticsZone(visibleRegion); }, [visibleRegion]);
-  // El orden de la lista se calcula UNA VEZ por búsqueda, con el centro del
-  // mapa que había al confirmar — no con el centro en vivo. Antes ordenaba
+  // Desde dónde se ordenan los resultados y se escoge la sucursal de cada uno: desde ti o, si
+  // moviste el mapa a otra zona, desde el centro de esa zona (13 dic 2026).
+  // Se fija UNA VEZ por búsqueda, al confirmarla — no con el centro en vivo. Antes ordenaba
   // por `visibleRegion` directo: al tocar un resultado, la cámara se movía
   // para encuadrarlo, eso cambiaba `visibleRegion`, y la lista se
   // reacomodaba sola bajo el dedo (el resultado que acabas de tocar podía
   // saltar de posición). Ni Apple ni Google reordenan la lista mientras la
   // exploras — solo al buscar de nuevo.
-  const sortAnchorRegion = useRef<Region>(FOODIE_INITIAL_REGION);
+  const [searchFrom, setSearchFrom] = useState<Coordinates>(FOODIE_INITIAL_REGION);
+  const movedMap = useRef(false);
+  const markMapMoved = useCallback((moved: boolean) => { movedMap.current = moved; }, []);
   useEffect(() => {
-    if (submittedQuery.trim()) sortAnchorRegion.current = visibleRegion;
+    if (submittedQuery.trim()) setSearchFrom(searchOrigin(here, visibleRegion, movedMap.current));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [submittedQuery]);
   const [liveResults, setLiveResults] = useState<PatioDishMatch[]>([]);
@@ -213,24 +220,15 @@ export function useFoodieExploreController() {
     rememberVisitPlaces(allPatios, getFonditaId() ?? null).catch(() => {});
   }, [allPatios]);
 
-  const visiblePatios = useMemo(() => {
-    const { latitude, longitude, latitudeDelta, longitudeDelta } = visibleRegion;
-    const minLat = latitude - latitudeDelta / 2;
-    const maxLat = latitude + latitudeDelta / 2;
-    const minLng = longitude - longitudeDelta / 2;
-    const maxLng = longitude + longitudeDelta / 2;
-    return allPatios.filter(
-      (patio) =>
-        (activeSavedCategories.length === 0 ||
-          (savedIds.includes(patio.id) && patio.categories.some((c) => activeSavedCategories.includes(c)))) &&
-        !patio.offMap &&
-        patio.latitude > 0 &&
-        patio.latitude >= minLat &&
-        patio.latitude <= maxLat &&
-        patio.longitude >= minLng &&
-        patio.longitude <= maxLng
-    );
-  }, [visibleRegion, allPatios, activeSavedCategories, savedIds]);
+  // Con varias sucursales basta con que se vea una: antes, al alejarte de la principal, los
+  // pines de las demás desaparecían aunque las tuvieras enfrente (13 dic 2026).
+  const visiblePatios = useMemo(() => allPatios.filter(
+    (patio) =>
+      (activeSavedCategories.length === 0 ||
+        (savedIds.includes(patio.id) && patio.categories.some((c) => activeSavedCategories.includes(c)))) &&
+      !patio.offMap &&
+      [patio, ...(patio.extraPositions ?? [])].some((point) => point.latitude !== 0 && inRegion(point, visibleRegion))
+  ), [visibleRegion, allPatios, activeSavedCategories, savedIds]);
 
   const mapFilteredPatios = useMemo(
     () => activeSavedCategories.length === 0
@@ -246,22 +244,23 @@ export function useFoodieExploreController() {
 
   const searchResults = useMemo(() => {
     if (!submittedQuery.trim()) return [];
-    const anchor = sortAnchorRegion.current;
+    const far = new Map(liveResults.map(({ patio }) => {
+      const where = placeWhere(patio, searchFrom, { asked: submittedQuery });
+      const km = where.km ?? distanceKm(searchFrom, where);
+      return [patio.id, Number.isFinite(km) ? km : Number.MAX_VALUE];
+    }));
     return [...liveResults].sort((a, b) => {
-      // Relevance decides the tier; distance from the map center AT SEARCH
-      // TIME orders equivalent matches (not the live center — ver
-      // `sortAnchorRegion`). This prevents a nearby weak tag from
-      // outranking an exact dish while keeping useful results walkable.
+      // Relevance decides the tier; distance from where the search started
+      // (`searchFrom`) orders equivalent matches. This prevents a nearby weak
+      // tag from outranking an exact dish while keeping useful results walkable.
       const relevanceTierA = Math.floor(a.score / 20);
       const relevanceTierB = Math.floor(b.score / 20);
       if (relevanceTierA !== relevanceTierB) return relevanceTierB - relevanceTierA;
-      const distanceA = distanceKm(anchor, a.patio);
-      const distanceB = distanceKm(anchor, b.patio);
       const ratingA = Number.parseFloat(a.patio.rating ?? '') || 0;
       const ratingB = Number.parseFloat(b.patio.rating ?? '') || 0;
-      return (aiMode ? ratingB - ratingA : 0) || distanceA - distanceB || b.score - a.score;
+      return (aiMode ? ratingB - ratingA : 0) || far.get(a.patio.id)! - far.get(b.patio.id)! || b.score - a.score;
     });
-  }, [aiMode, liveResults, submittedQuery]);
+  }, [aiMode, liveResults, searchFrom, submittedQuery]);
 
   const matchingPatioIds = useMemo(() => new Set(searchResults.map((result) => result.patio.id)), [searchResults]);
   const isFiltering = submittedQuery.trim().length > 0;
@@ -281,13 +280,6 @@ export function useFoodieExploreController() {
     [allPatios, savedIds]
   );
   const selectedPatio = selectedId ? (allPatios.find((patio) => patio.id === selectedId) ?? null) : null;
-  const selectedDistanceLabel = selectedPatio && !selectedPatio.offMap && selectedPatio.latitude > 0
-    ? formatDistance(distanceKm(visibleRegion, selectedPatio))
-    : null;
-  const distanceLabelForPatio = useCallback(
-    (patio: Patio) => !patio.offMap && patio.latitude > 0 ? formatDistance(distanceKm(visibleRegion, patio)) : null,
-    [visibleRegion],
-  );
   const featuredMatch = showHeader && isFiltering && selectedId
     ? (searchResults.find((result) => result.patio.id === selectedId) ?? null)
     : null;
@@ -409,15 +401,16 @@ export function useFoodieExploreController() {
     closeSheet,
     closeSearch,
     deselect,
-    distanceLabelForPatio,
     featuredMatch,
     handleQueryChange,
     handleSubmitSearch,
     searchFor,
     handleShareSelected,
+    here,
     idleMode,
     initialLoading,
     isFiltering,
+    markMapMoved,
     matchingPatioIds,
     mapFilteredPatios,
     openSearch,
@@ -428,12 +421,12 @@ export function useFoodieExploreController() {
     savedIds,
     savedPatios,
     searchActive,
+    searchFrom,
     searchInputRef,
     searchPending,
     setAiMode,
     selectPatio,
     selectedId,
-    selectedDistanceLabel,
     selectedPatio,
     selectedSaved,
     setVisibleRegion,

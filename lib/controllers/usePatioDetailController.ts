@@ -5,7 +5,6 @@ import { Alert, Linking } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
 import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
-import { openDirections } from '@/lib/directions';
 import { offerLunchReminderOnce } from '@/lib/first-save-offer';
 import {
   DIA_CORTO,
@@ -369,14 +368,6 @@ export function usePatioDetailController(id: PatioParam) {
     });
   }, [patio]);
 
-  // A su lugar de hoy o, desde la lista de la ficha, a otra sucursal o al
-  // lugar de otro día (lib/puntos.ts). Un toque directo trae el evento, no un lugar.
-  const handleComoLlegar = useCallback((point?: { latitude: number; longitude: number }) => {
-    if (!patio) return;
-    const target = point && typeof point.latitude === 'number' && typeof point.longitude === 'number' ? point : patio;
-    openDirections(target, 'car');
-  }, [patio]);
-
   const handleToggleSaved = useCallback(async () => {
     if (!patio) return;
     const next = await toggleFavoritePatio(patio.id);
@@ -398,7 +389,6 @@ export function usePatioDetailController(id: PatioParam) {
     cierraProntoMin,
     cleanId,
     handleBack,
-    handleComoLlegar,
     handleCall,
     handleWhatsapp,
     handleShare,

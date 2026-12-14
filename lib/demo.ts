@@ -407,7 +407,10 @@ DEV_QA.push({
 //   Tianguis Dev juntos     cuatro lugares a media cuadra y nombres larguísimos (choque)
 //   Cocina Dev a domicilio  solo su colonia (Unidad Torres de Toreo), pedidos hasta la 1 pm
 //   Cocina Dev sin colonia  a domicilio sin colonia escrita
-//   Fonda Dev sucursales    local con dos sucursales (pines de más y su lista)
+//   Fonda Dev sucursales    local con otras dos («Otras 2 sucursales»)
+//   Taquería Dev dos        local con otra («Otra sucursal   Roma · 2.4 km»)
+//   Cafetería Dev doce      las 12 que caben: nombres cortos y larguísimos, «Sucursal 2», la
+//                           marca en el nombre, sin dirección y una junto a donde abre el Mapa
 //   Fonda Dev sin dirección local con pin y WhatsApp, sin calle ni colonia (WhatsApp a la izquierda)
 //   Fonda Dev casi nada     local sin dirección, pagos, año, WhatsApp ni horario
 const TODAY = new Date().getDay();
@@ -470,6 +473,31 @@ DEV_QA.push(
       punto('s2', 'Sucursal Roma', 19.4150, -99.1620, undefined, 'Medellín 120'),
     ],
     menu: smallMenu('MENÚ DEL DÍA', [['Arroz rojo', ''], ['Bistec en salsa pasilla', '$95']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-dos', {
+    name: 'Taquería Dev dos', categories: ['Tacos'], phone: '5511113333', whatsapp: true,
+    area: 'Narvarte', address: 'Xola 1012', latitude: 19.3958, longitude: -99.1552, modalidad: 'local',
+    puntos: [punto('x1', 'Sucursal Roma', 19.4162, -99.1622, undefined, 'Tonalá 84')],
+    menu: smallMenu('TACOS', [['Taco de suadero', '$22'], ['Taco de tripa', '$26']]),
+  }) },
+  { busy: 'none', patio: devPatio('demo-dev-doce', {
+    name: 'Cafetería Dev doce', categories: ['Café'], phone: '5522224444', whatsapp: true,
+    area: 'Narvarte', address: 'Dr. Vértiz 800', latitude: 19.3972, longitude: -99.1518, modalidad: 'local',
+    puntos: [
+      punto('d1', 'Sucursal Aeropuerto', 19.4361, -99.0719, undefined, 'Terminal 1, local 14'),
+      punto('d2', 'Sucursal Centro', 19.4340, -99.1390, undefined, '5 de Mayo 61'),
+      punto('d3', 'Cafetería Dev doce Coapa', 19.3010, -99.1260, undefined, 'Calz. del Hueso 519'),
+      punto('d4', 'Sucursal Del Valle', 19.3780, -99.1720, undefined, 'Av. Coyoacán 1500'),
+      punto('d5', 'Sucursal 2', 19.4022, -99.1668, undefined, 'Insurgentes Sur 700'),
+      punto('d6', 'Sucursal Lindavista', 19.4890, -99.1320),
+      punto('d7', 'Sucursal Jardines del Pedregal de San Ángel', 19.3170, -99.2080, undefined, 'Av. de las Fuentes 566 esquina con Boulevard de la Luz, planta baja'),
+      punto('d8', 'Sucursal Perisur', 19.3040, -99.1900, undefined, 'Periférico Sur 4690'),
+      punto('d9', 'Roma', 19.4140, -99.1630, undefined, 'Medellín 120'),
+      punto('d10', 'Sucursal Santa Fe', 19.3590, -99.2760, undefined, 'Vasco de Quiroga 3800'),
+      punto('d11', 'Sucursal Nueva Anzures', 19.4329, -99.1795, undefined, 'Leibnitz 100'),
+      punto('d12', 'Sucursal Anáhuac', 19.4436, -99.2022, undefined, 'Lago Alberto 320'),
+    ],
+    menu: smallMenu('DESAYUNOS', [['Molletes', '$85'], ['Enchiladas suizas', '$165'], ['Café americano', '$48']]),
   }) },
   { busy: 'none', patio: devPatio('demo-dev-sin-direccion', {
     name: 'Fonda Dev sin dirección', categories: ['Fondita'], phone: '5588889999', whatsapp: true,
@@ -906,6 +934,9 @@ export const DENSITY_DEMO_PATIOS: Patio[] = Array.from({ length: 400 }, (_, inde
     area: DENSITY_AREAS[index % DENSITY_AREAS.length],
     latitude: 19.4429 + Math.sin(angle) * radius * 0.012,
     longitude: -99.2044 + Math.cos(angle) * radius * 0.015,
+    // Un solo local: las sucursales y los tianguis son del lugar que copian.
+    modalidad: undefined,
+    puntos: undefined,
     ratingCount: (index * 7) % 93,
   };
 });

@@ -27,8 +27,8 @@ const PORTALES = { latitude: 19.3700, longitude: -99.1450 };
 
 test('local: its address first, then other branches', () => {
   const place = { ...ROMA, modalidad: 'local', puntos: [{ id: 'b', nombre: 'Sucursal Narvarte', ...NARVARTE }] };
-  assert.deepEqual(puntos.positionsFor(place, 2), [ROMA, NARVARTE]);
-  assert.deepEqual(puntos.extraPositionsFor(place, 2), [NARVARTE]);
+  assert.deepEqual(puntos.positionsFor(place, 2), [ROMA, { id: 'b', ...NARVARTE }], 'each branch carries its id: the map opens the one you tap');
+  assert.deepEqual(puntos.extraPositionsFor(place, 2), [{ id: 'b', ...NARVARTE }]);
 });
 
 test('market stall: only where it is today; nowhere on days it does not go out', () => {
@@ -39,8 +39,8 @@ test('market stall: only where it is today; nowhere on days it does not go out',
       { id: 'm', nombre: 'Mercado sobre ruedas', ...NARVARTE, dias: [4] },
     ],
   };
-  assert.deepEqual(puntos.positionsFor(place, 2), [PORTALES]); // martes
-  assert.deepEqual(puntos.positionsFor(place, 4), [NARVARTE]); // jueves
+  assert.deepEqual(puntos.positionsFor(place, 2), [{ id: 't', ...PORTALES }]); // martes
+  assert.deepEqual(puntos.positionsFor(place, 4), [{ id: 'm', ...NARVARTE }]); // jueves
   assert.deepEqual(puntos.positionsFor(place, 1), []); // lunes
 });
 
@@ -64,17 +64,6 @@ test('days read like people say them', () => {
   assert.equal(puntos.diasLabel([1, 3, 5]), 'Lunes, miércoles y viernes');
   assert.equal(puntos.diasLabel(undefined), 'Todos los días');
   assert.equal(puntos.diasLabel([0, 1, 2, 3, 4, 5, 6]), 'Todos los días');
-});
-
-test('distance uses the closest branch', () => {
-  const { patioDistance } = load('lib/patio-sort.ts', {
-    './geo': { distanceKm: (a, b) => Math.hypot(a.latitude - b.latitude, a.longitude - b.longitude) * 111 },
-    './patio-card-info': { patioCardPrice: () => ({ value: null }) },
-  });
-  const me = { latitude: 19.3705, longitude: -99.1452 };
-  const near = patioDistance(me, { ...ROMA, extraPositions: [PORTALES] });
-  const far = patioDistance(me, ROMA);
-  assert.ok(near < 1 && far > 4);
 });
 
 test('the week ahead: next open days at the reminder hour', () => {

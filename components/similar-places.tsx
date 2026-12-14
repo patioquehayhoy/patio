@@ -4,11 +4,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { Group, GroupLabel } from '@/components/group';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
-import { formatDistance } from '@/lib/geo';
 import { fetchPublicFonditas, type Patio } from '@/lib/patios';
-import { patioDistance } from '@/lib/patio-sort';
 import { similarPlaces } from '@/lib/recommendations';
-import { useKnownLocation } from '@/lib/use-known-location';
 
 /**
  * «Parecidos cerca» al final de la ficha (Parco, 3 dic 2026): los mismos de después de
@@ -18,7 +15,6 @@ import { useKnownLocation } from '@/lib/use-known-location';
  */
 export function SimilarPlaces({ patio }: { patio: Patio }) {
   const [places, setPlaces] = useState<Patio[]>([]);
-  const [here] = useKnownLocation();
   const actions = usePlaceActions();
   useEffect(() => {
     let active = true;
@@ -33,13 +29,10 @@ export function SimilarPlaces({ patio }: { patio: Patio }) {
     <View style={s.wrap}>
       <GroupLabel style={s.label}>Parecidos cerca</GroupLabel>
       <Group>
-        {places.map((place) => {
-          const km = patioDistance(here, place);
-          return (
-            <PlaceRow key={place.id} patio={place} actions={actions} distanceLabel={km === null ? null : formatDistance(km)}
-              onPress={() => router.push({ pathname: '/patio/[id]', params: { id: place.id } })} />
-          );
-        })}
+        {places.map((place) => (
+          <PlaceRow key={place.id} patio={place} actions={actions} distance
+            onPress={() => router.push({ pathname: '/patio/[id]', params: { id: place.id } })} />
+        ))}
       </Group>
       {actions.element}
     </View>

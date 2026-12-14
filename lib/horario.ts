@@ -62,7 +62,8 @@ export function hhmmToDate(s: string | null): Date {
 
 // ─── La hora en texto (Parco y Jev, 5 dic 2026) ─────────────────────────────────
 // Reloj de 12 horas en toda la app y en los avisos: «1 pm», «8:30 am»,
-// «1 pm – 11 pm», «Cierra a las 10 pm», «Mié abre a la 1 pm». Jev: 76 % lo
+// «1 pm – 11 pm», «Cierra 10 pm», «Mié abre 1 pm» (estado corto, sin «a las»: Parco, 13 dic
+// 2026); en una frase, «Hoy abrimos a las 8 pm». Jev: 76 % lo
 // prefiere a «13:00» (docs/research/jev-hora-2026-12-05.json). Como el reloj de
 // iOS, entre el número y su am/pm va un espacio que no se parte: una hora nunca
 // queda en dos renglones. Solo estas funciones escriben horas.
@@ -260,13 +261,13 @@ export function proximaApertura(h: HorarioSemanal | null, ahora = ahoraCDMX()): 
   return null;
 }
 
-/** «Hoy abre a la 1 pm» · «Mañana abre a las 8 am» · «Mié abre a las 8 am». null sin horario. */
+/** «Hoy abre 1 pm» · «Mañana abre 8 am» · «Mié abre 8 am». null sin horario. */
 export function proximaAperturaTexto(h: HorarioSemanal | null, ahora = ahoraCDMX()): string | null {
   const prox = proximaApertura(h, ahora);
   const minuto = prox ? hhmmToMin(prox.abre) : null;
   if (!prox || minuto == null) return null;
   const cuando = prox.dia === ahora.dia ? 'Hoy' : prox.dia === (ahora.dia + 1) % 7 ? 'Mañana' : DIA_CORTO[prox.dia];
-  return `${cuando} abre ${atHour(minuto)}`;
+  return `${cuando} abre ${hourLabel(minuto)}`;
 }
 
 // ─── Resumen en lenguaje natural ───────────────────────────────────────────────

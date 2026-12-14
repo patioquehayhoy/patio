@@ -51,10 +51,10 @@ test('hours read on a 12-hour clock, and the number never leaves its am/pm', () 
 
 test('the next opening says today, tomorrow or the weekday', () => {
   const week = horario.crearHorarioBase('13:00', '23:00');
-  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 9 * 60 }), `Hoy abre a la 1${N}pm`);
-  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 23 * 60 + 30 }), `Mañana abre a la 1${N}pm`);
+  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 9 * 60 }), `Hoy abre 1${N}pm`);
+  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 23 * 60 + 30 }), `Mañana abre 1${N}pm`);
   week[4] = { dia: 4, cerrado: true, abre: null, cierra: null };
-  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 23 * 60 + 30 }), `Vie abre a la 1${N}pm`);
+  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 23 * 60 + 30 }), `Vie abre 1${N}pm`);
   assert.equal(horario.proximaAperturaTexto(null), null);
 });
 
@@ -130,13 +130,12 @@ test('above the address: minutes when you are near; when and where when it is no
 
 test('the big map bar says how it is today and where the tianguis is', () => {
   const wednesdayNoon = new Date('2026-12-02T19:00:00Z'); // 1 pm en la Ciudad de México
-  const mark = placeMap.mainMark(base, placeMap.placeMarks(base, 3), 3);
-  assert.match(placeMap.markMeta(base, mark, wednesdayNoon), new RegExp(`^Abierto · cierra a las 5${N}pm`));
+  const marks = placeMap.placeMarks(base, 3);
+  const mark = placeMap.mainMark(base, marks, 3);
+  assert.match(placeMap.markMeta(base, marks, mark, wednesdayNoon), new RegExp(`^Abierto · cierra 5${N}pm`));
   const night = new Date('2026-12-03T04:00:00Z'); // 10 pm
-  assert.equal(placeMap.markMeta(base, mark, night).split(' · ').slice(0, 2).join(' · '), `Cerrado · mañana abre a las 8${N}am`);
+  assert.equal(placeMap.markMeta(base, marks, mark, night).split(' · ').slice(0, 2).join(' · '), `Cerrado · mañana abre 8${N}am`);
   const spots = placeMap.placeMarks(tianguis, 3);
-  assert.equal(placeMap.markMeta(tianguis, spots[0], wednesdayNoon), `Hoy: Tianguis de la Pensil · hasta las 5${N}pm`);
-  assert.equal(placeMap.markMeta(tianguis, spots[1], wednesdayNoon), 'Mañana: Tianguis de Tacuba');
-  const branch = { key: 'b', kind: 'place', latitude: 1, longitude: 1, title: 'Sucursal Roma', detail: 'Álvaro Obregón 12' };
-  assert.equal(placeMap.markMeta(base, branch, wednesdayNoon), 'Sucursal Roma · Álvaro Obregón 12');
+  assert.equal(placeMap.markMeta(tianguis, spots, spots[0], wednesdayNoon), `Hoy: Tianguis de la Pensil · hasta las 5${N}pm`);
+  assert.equal(placeMap.markMeta(tianguis, spots, spots[1], wednesdayNoon), 'Mañana: Tianguis de Tacuba');
 });

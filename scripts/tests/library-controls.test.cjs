@@ -114,7 +114,8 @@ function fixture(file, overrides = {}) {
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, text: '#111', bg: '#fff', border: '#eee', accent: '#f60', danger: '#FF3B30' } }) },
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => ({ onScroll() {}, reveal() {} }), useHideTabBarWhile: () => {} },
     '@/lib/recent-patios': { recordRecentPatio: async () => {} },
-    '@/lib/patio-sort': { patioDistance: () => null, patioTypicalPrice: () => null, sortPatiosByMetric: (items) => [...items] },
+    '@/lib/patio-sort': { patioTypicalPrice: () => null, sortPatiosByMetric: (items) => [...items] },
+    '@/lib/place-map': pureModule('lib/place-map.ts'),
     '@/lib/dish-diet': { hasVegetarian: () => false },
     '@/components/toggle-switch': { ToggleSwitch: () => null },
     '@/components/patio-status-indicator': { PatioStatusIndicator: 'PatioStatusIndicator' },
@@ -135,6 +136,8 @@ function fixture(file, overrides = {}) {
     '@/lib/use-known-location': { useKnownLocation: () => [null, () => {}] },
     '@/components/selection-actions': { SelectionActions: 'SelectionActions' },
     '@/components/selection-header': { SelectionHeader: 'SelectionHeader' },
+    '@/components/friend-faces': { FriendFaces: 'FriendFaces' },
+    '@/lib/friends-by-place': { friendsSpoken: () => '', refreshFriendsByPlace: async () => {}, useFriendsAt: () => [], useFriendsByPlace: () => ({}) },
     '@/components/patio-card-info': { PatioCardInfo: 'PatioCardInfo', PatioCardPrice: 'PatioCardPrice', PatioMetaLine: 'PatioMetaLine' },
     ...overrides,
   };

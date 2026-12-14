@@ -1,0 +1,323 @@
+{
+ "app": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías, cocinas económicas y cafés cercanos. Arriba hay un mapa con un punto por lugar y tu ubicación; abajo, una lista de los mismos lugares. Cada lugar de la lista lleva un punto verde si está abierto. Tocar un lugar abre su página, con el menú, la dirección completa y el horario.",
+ "datos": {
+  "precio": "el precio («$95»)",
+  "calificacion": "la calificación y cuántas reseñas tiene («4.8 (126)»)",
+  "distancia": "la distancia desde donde estás («300 m»)",
+  "colonia": "el nombre de la colonia («Narvarte»)",
+  "cierre": "la hora a la que cierra («Cierra a las 6 pm»)",
+  "caras": "las fotos de los amigos que sigues y que van a ese lugar"
+ },
+ "situaciones": {
+  "hambre": "Son las 2 de la tarde, tienes hambre y buscas a dónde ir cerca, ahora.",
+  "otra_zona": "Estás en tu casa y buscas dónde comer mañana en otra zona de la ciudad, a 9 km.",
+  "noche": "Son las 8 de la noche y apenas vas a salir a cenar."
+ },
+ "filas": {
+  "sin_colonia": "Dos renglones. Arriba: nombre y precio. Abajo: calificación, fotos de amigos que van y, a la derecha, la distancia. La colonia y la hora de cierre se leen en la página del lugar; si cierra en menos de media hora, la fila dice «Cierra pronto». Todas las filas miden igual. Caben 5 lugares.",
+  "con_colonia": "Arriba: nombre y precio. Abajo: calificación, colonia y, a la derecha, la distancia. Si la colonia es larga, baja a un tercer renglón, así que unas filas son más altas que otras. Caben entre 4 y 5 lugares. No dice la hora de cierre.",
+  "todo": "Tres renglones siempre. Nombre y precio; colonia y distancia; calificación, fotos de amigos y la hora a la que cierra. Caben 4 lugares."
+ },
+ "comensales": {
+  "oficina": {
+   "datos": {
+    "hambre": {
+     "precio": 1.55,
+     "calificacion": 1.35,
+     "distancia": 2.41,
+     "colonia": 1.43,
+     "cierre": 1.71,
+     "caras": 0.45
+    },
+    "otra_zona": {
+     "precio": 1.47,
+     "calificacion": 1.18,
+     "distancia": 0.55,
+     "colonia": 1.54,
+     "cierre": 1.82,
+     "caras": 0.46
+    },
+    "noche": {
+     "precio": 1.4,
+     "calificacion": 1.26,
+     "distancia": 1.79,
+     "colonia": 1.08,
+     "cierre": 2.88,
+     "caras": 0.56
+    }
+   },
+   "filas": {
+    "hambre": {
+     "sin_colonia": 0.6100000000000001,
+     "con_colonia": 0.03,
+     "todo": 0.36
+    },
+    "otra_zona": {
+     "sin_colonia": 0.155,
+     "con_colonia": 0.25,
+     "todo": 0.595
+    },
+    "noche": {
+     "sin_colonia": 0.3,
+     "con_colonia": 0.01,
+     "todo": 0.69
+    },
+    "sencillez": {
+     "sin_colonia": 0.6599999999999999,
+     "con_colonia": 0.06999999999999999,
+     "todo": 0.27
+    }
+   }
+  },
+  "senor": {
+   "datos": {
+    "hambre": {
+     "precio": 1.39,
+     "calificacion": 1.46,
+     "distancia": 2.11,
+     "colonia": 1.47,
+     "cierre": 2.43,
+     "caras": 0.4
+    },
+    "otra_zona": {
+     "precio": 1.77,
+     "calificacion": 1.35,
+     "distancia": 0.85,
+     "colonia": 1.72,
+     "cierre": 1.98,
+     "caras": 0.65
+    },
+    "noche": {
+     "precio": 1.23,
+     "calificacion": 0.89,
+     "distancia": 2.3,
+     "colonia": 1.52,
+     "cierre": 2.8,
+     "caras": 0.39
+    }
+   },
+   "filas": {
+    "hambre": {
+     "sin_colonia": 0.42000000000000004,
+     "con_colonia": 0.075,
+     "todo": 0.505
+    },
+    "otra_zona": {
+     "sin_colonia": 0.17,
+     "con_colonia": 0.24,
+     "todo": 0.5900000000000001
+    },
+    "noche": {
+     "sin_colonia": 0.4,
+     "con_colonia": 0.005,
+     "todo": 0.595
+    },
+    "sencillez": {
+     "sin_colonia": 0.6699999999999999,
+     "con_colonia": 0.065,
+     "todo": 0.265
+    }
+   }
+  },
+  "estudiante": {
+   "datos": {
+    "hambre": {
+     "precio": 1.33,
+     "calificacion": 1.55,
+     "distancia": 2.28,
+     "colonia": 1.17,
+     "cierre": 1.89,
+     "caras": 0.57
+    },
+    "otra_zona": {
+     "precio": 1.52,
+     "calificacion": 0.97,
+     "distancia": 0.99,
+     "colonia": 1.43,
+     "cierre": 2.36,
+     "caras": 0.59
+    },
+    "noche": {
+     "precio": 1.52,
+     "calificacion": 1.28,
+     "distancia": 2.26,
+     "colonia": 1.34,
+     "cierre": 2.87,
+     "caras": 0.51
+    }
+   },
+   "filas": {
+    "hambre": {
+     "sin_colonia": 0.6100000000000001,
+     "con_colonia": 0.08499999999999999,
+     "todo": 0.305
+    },
+    "otra_zona": {
+     "sin_colonia": 0.125,
+     "con_colonia": 0.315,
+     "todo": 0.56
+    },
+    "noche": {
+     "sin_colonia": 0.52,
+     "con_colonia": 0.01,
+     "todo": 0.47
+    },
+    "sencillez": {
+     "sin_colonia": 0.72,
+     "con_colonia": 0.05,
+     "todo": 0.23
+    }
+   }
+  },
+  "mama": {
+   "datos": {
+    "hambre": {
+     "precio": 1.52,
+     "calificacion": 1.73,
+     "distancia": 2.28,
+     "colonia": 1.35,
+     "cierre": 2.13,
+     "caras": 1.29
+    },
+    "otra_zona": {
+     "precio": 1.47,
+     "calificacion": 1.35,
+     "distancia": 0.76,
+     "colonia": 1.48,
+     "cierre": 2.45,
+     "caras": 1.21
+    },
+    "noche": {
+     "precio": 1.67,
+     "calificacion": 1.38,
+     "distancia": 2.45,
+     "colonia": 1.62,
+     "cierre": 3.0,
+     "caras": 0.76
+    }
+   },
+   "filas": {
+    "hambre": {
+     "sin_colonia": 0.62,
+     "con_colonia": 0.115,
+     "todo": 0.265
+    },
+    "otra_zona": {
+     "sin_colonia": 0.085,
+     "con_colonia": 0.29,
+     "todo": 0.625
+    },
+    "noche": {
+     "sin_colonia": 0.375,
+     "con_colonia": 0.01,
+     "todo": 0.615
+    },
+    "sencillez": {
+     "sin_colonia": 0.53,
+     "con_colonia": 0.05,
+     "todo": 0.42
+    }
+   }
+  },
+  "foraneo": {
+   "datos": {
+    "hambre": {
+     "precio": 1.53,
+     "calificacion": 1.76,
+     "distancia": 2.54,
+     "colonia": 1.26,
+     "cierre": 2.1,
+     "caras": 0.47
+    },
+    "otra_zona": {
+     "precio": 1.73,
+     "calificacion": 1.5,
+     "distancia": 1.05,
+     "colonia": 1.49,
+     "cierre": 2.63,
+     "caras": 0.63
+    },
+    "noche": {
+     "precio": 1.48,
+     "calificacion": 1.56,
+     "distancia": 2.51,
+     "colonia": 1.42,
+     "cierre": 2.86,
+     "caras": 0.64
+    }
+   },
+   "filas": {
+    "hambre": {
+     "sin_colonia": 0.615,
+     "con_colonia": 0.045,
+     "todo": 0.33999999999999997
+    },
+    "otra_zona": {
+     "sin_colonia": 0.20500000000000002,
+     "con_colonia": 0.35,
+     "todo": 0.44499999999999995
+    },
+    "noche": {
+     "sin_colonia": 0.31,
+     "con_colonia": 0.005,
+     "todo": 0.685
+    },
+    "sencillez": {
+     "sin_colonia": 0.31,
+     "con_colonia": 0.135,
+     "todo": 0.5549999999999999
+    }
+   }
+  },
+  "jubilada": {
+   "datos": {
+    "hambre": {
+     "precio": 1.52,
+     "calificacion": 1.67,
+     "distancia": 2.41,
+     "colonia": 0.97,
+     "cierre": 2.23,
+     "caras": 0.66
+    },
+    "otra_zona": {
+     "precio": 1.58,
+     "calificacion": 1.43,
+     "distancia": 0.88,
+     "colonia": 1.68,
+     "cierre": 2.41,
+     "caras": 0.9
+    },
+    "noche": {
+     "precio": 1.47,
+     "calificacion": 1.34,
+     "distancia": 2.34,
+     "colonia": 0.93,
+     "cierre": 2.96,
+     "caras": 0.7
+    }
+   },
+   "filas": {
+    "hambre": {
+     "sin_colonia": 0.36,
+     "con_colonia": 0.225,
+     "todo": 0.41500000000000004
+    },
+    "otra_zona": {
+     "sin_colonia": 0.1,
+     "con_colonia": 0.2,
+     "todo": 0.7
+    },
+    "noche": {
+     "sin_colonia": 0.305,
+     "con_colonia": 0.01,
+     "todo": 0.685
+    },
+    "sencillez": {
+     "sin_colonia": 0.36,
+     "con_colonia": 0.315,
+     "todo": 0.325
+    }
+   }
+  }
+ }
+}

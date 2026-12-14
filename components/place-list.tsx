@@ -12,11 +12,16 @@ import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { SwipeRow } from '@/components/swipe-row';
 import { VerifiedMark } from '@/components/verified-mark';
 import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
+import { friendsSpoken, refreshFriendsByPlace, useFriendsAt } from '@/lib/friends-by-place';
+import { formatDistance } from '@/lib/geo';
 import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-info';
 import type { Patio } from '@/lib/patios';
+import { placeWhere, type PlaceWhere } from '@/lib/place-map';
+import { publicCurrency } from '@/lib/prices';
 import { sharePatio } from '@/lib/share-patio';
 import { Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
+import { refreshKnownLocation, useHere } from '@/lib/use-known-location';
 
 // Los mismos gestos en toda lista de lugares (28 nov 2026): tocar abre; mantener
 // presionado abre el menú del lugar; deslizar muestra «Más» y lo que quita, donde
@@ -47,6 +52,8 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
   const [following, setFollowing] = useState<string[]>(() => peekFavoritePatioIds() ?? []);
   useFocusEffect(useCallback(() => {
     let active = true;
+    void refreshFriendsByPlace();
+    void refreshKnownLocation();
     getFavoritePatioIds().then((ids) => { if (active) setFollowing(ids); }).catch(() => {});
     return () => { active = false; };
   }, []));
@@ -107,9 +114,14 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
   return { open, confirmRemove, removal, element, rowRef: (id: string) => (view: View | null) => { rows.current.set(id, view); } };
 }
 
-/** Una fila de lugar, igual en Mapa, Vistos y listas. */
-export function PlaceRow({ patio, dish, peek, note, inList = false, actions, distanceLabel, accessibilityLabel, onPress, onPressIn, onPressOut, onLayout }: {
+/**
+ * Una fila de lugar, igual en Mapa, Vistos y listas. Con varias sucursales, la colonia y la
+ * distancia son de la que te queda más cerca, la misma que enseña su ficha (Parco, 13 dic 2026).
+ */
+export function PlaceRow({ patio, where, dish, peek, note, inList = false, actions, distance = false, onPress, onPressIn, onPressOut, onLayout }: {
   patio: Patio;
+  /** Cuál de sus sucursales, si la pantalla ya lo sabe (al buscar en el Mapa). */
+  where?: PlaceWhere;
   /** Lo que la persona escribió de este lugar en su lista: va debajo, entre comillas. */
   note?: string;
   /**
@@ -126,8 +138,8 @@ export function PlaceRow({ patio, dish, peek, note, inList = false, actions, dis
    */
   peek?: { open: (pageY: number) => void; close: () => void };
   actions: PlaceActions;
-  distanceLabel?: string | null;
-  accessibilityLabel?: string;
+  /** Con la distancia junto a la colonia, donde se escoge a dónde ir (el Mapa). */
+  distance?: boolean;
   onPress: () => void;
   onPressIn?: () => void;
   onPressOut?: () => void;
@@ -135,12 +147,19 @@ export function PlaceRow({ patio, dish, peek, note, inList = false, actions, dis
 }) {
   const { theme } = useTheme();
   const { removal } = actions;
+  const friends = useFriendsAt(patio.id);
+  const here = useHere();
+  const { area, km } = where ?? placeWhere(patio, here);
+  const distanceLabel = distance && km !== null ? formatDistance(km) : null;
+  const dishPrice = publicCurrency(dish?.price);
   const row = (
     <Row
       top
       rowRef={removal ? undefined : actions.rowRef(patio.id)}
       lead={<PatioIdentityIcon patio={patio} />}
-      accessibilityLabel={accessibilityLabel ?? [patioCardAccessibilityLabel(patio, { distanceLabel }), note ? `Nota: ${note}` : ''].filter(Boolean).join('. ')}
+      accessibilityLabel={dish
+        ? [dish.name, dishPrice, `en ${patio.name}`, area, distanceLabel].filter(Boolean).join(', ')
+        : [patioCardAccessibilityLabel(patio, { area, distanceLabel, friendsLabel: inList ? '' : friendsSpoken(friends) }), note ? `Nota: ${note}` : ''].filter(Boolean).join('. ')}
       accessibilityActions={[{ name: 'more', label: 'Más acciones' }, ...(removal ? [{ name: 'remove', label: removal.label }] : [])]}
       onAccessibilityAction={(event: AccessibilityActionEvent) => {
         if (event.nativeEvent.actionName === 'more') actions.open(patio);
@@ -153,8 +172,8 @@ export function PlaceRow({ patio, dish, peek, note, inList = false, actions, dis
       onLayout={removal ? undefined : onLayout}>
       {inList ? <>
         <PlaceName name={patio.name} verified={getPatioCardInfo(patio).verified} />
-        <PatioMetaLine patio={patio} style={styles.meta} />
-      </> : <PatioCardInfo patio={patio} distanceLabel={distanceLabel} dish={dish} />}
+        <PatioMetaLine patio={patio} area={area} style={styles.meta} />
+      </> : <PatioCardInfo patio={patio} area={area} distanceLabel={distanceLabel} dish={dish} />}
       {!!note && <PlaceNote note={note} />}
     </Row>
   );

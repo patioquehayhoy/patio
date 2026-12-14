@@ -9,7 +9,7 @@ import { normalizeMenuData, type MenuData } from './menu-store';
 import { cleanMenuText } from './menu';
 import { publicCurrency } from './prices';
 import { publicMenuPrices, withMenuPrecios, type PublicMenuPrice } from './menu-prices';
-import { isModalidad, onMapToday, positionsFor, type Coordinates, type Modalidad, type Punto } from './puntos';
+import { isModalidad, onMapToday, positionsFor, type Modalidad, type Position, type Punto } from './puntos';
 import { placeSpend, type PlaceSpend } from './spend';
 import {
   deserialize,
@@ -96,7 +96,7 @@ export type Patio = {
   modalidad?: Modalidad;
   puntos?: Punto[];
   // Hoy, además del pin principal (`latitude`/`longitude`): otras sucursales.
-  extraPositions?: Coordinates[];
+  extraPositions?: Position[];
   /** Hoy no sale en el mapa: solo a domicilio, o un tianguis que hoy no sale (lib/puntos). */
   offMap?: boolean;
   // Hora límite para pedir («11:00»).

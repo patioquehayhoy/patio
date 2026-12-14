@@ -1,4 +1,4 @@
-import { ahoraCDMX, atHour, estaAbiertoAhora, hhmmToMin, minutosParaCerrar, type DiaHorario } from './horario';
+import { ahoraCDMX, atHour, estaAbiertoAhora, hhmmToMin, hourLabel, minutosParaCerrar, type DiaHorario } from './horario';
 import type { Patio } from './patios';
 import { SPEND_MIN_REPORTS, spendLabel, spendShortLabel, spendSpoken, spendValue } from './spend';
 
@@ -25,6 +25,8 @@ export type PatioCardInfoData = {
   openLabel: string;
   closingSoon: boolean;
   closingLabel: string | null;
+  /** La hora de cierre en la fila: solo cuando ya importa (`CLOSING_ROW_MINUTES`). */
+  rowClosingLabel: string | null;
   closingAccessibilityLabel: string | null;
   menuLabel: string;
   price: PatioCardPrice;
@@ -38,10 +40,20 @@ export type PatioCardInfoData = {
   distanceAccessibilityLabel: string;
 };
 
+/**
+ * La fila dice a qué hora cierra solo si faltan dos horas o menos (13 dic 2026): llegar,
+ * pedir y comer toma hora y media. Antes basta el punto verde. VoiceOver la dice siempre.
+ */
+export const CLOSING_ROW_MINUTES = 120;
+
 export type PatioCardInfoOptions = {
+  /** Dónde le queda a la persona: la colonia de la sucursal más cercana (`placeWhere`). Sin ella, la del negocio. */
+  area?: string;
   distanceLabel?: string | null;
   personalRating?: number | null;
   includePersonalRating?: boolean;
+  /** «Lo siguen Caro M. e Iván R.»: las caras de la fila, dichas (lib/friends-by-place). */
+  friendsLabel?: string;
   now?: Date;
 };
 
@@ -225,9 +237,10 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
       : end <= start && current.minutos < end;
   });
   const allDay = remaining !== null && !!activeDay && hhmmToMin(activeDay.abre) === hhmmToMin(activeDay.cierra);
-  // «Cierra a las 10 pm» · «Cierra a la 1 am»: el reloj de toda la app (5 dic 2026).
-  const closingAt = remaining === null ? null : atHour((current.minutos + remaining) % 1440);
-  const closingLabel = closingAt === null ? null : allDay ? 'Abierto 24 h' : `Cierra ${closingAt}`;
+  // Se ve «Cierra 10 pm» (Parco, 13 dic 2026: sin «a las»); VoiceOver dice «cierra a las 10 pm».
+  const closingMinute = remaining === null ? null : (current.minutos + remaining) % 1440;
+  const closingAt = closingMinute === null ? null : atHour(closingMinute);
+  const closingLabel = closingMinute === null ? null : allDay ? 'Abierto 24 h' : `Cierra ${hourLabel(closingMinute)}`;
   const rating = validRating(patio.rating);
   const ownRating = validRating(options.personalRating);
   const count = patio.ratingCount != null && Number.isInteger(patio.ratingCount) && patio.ratingCount > 0
@@ -235,11 +248,12 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
   const distance = options.distanceLabel?.trim() || null;
   return {
     name: patio.name,
-    area: patio.area.trim(),
+    area: (options.area ?? patio.area).trim(),
     verified: patio.isVerifiedBusiness === true,
     open,
     closingSoon,
     closingLabel,
+    rowClosingLabel: remaining !== null && !allDay && remaining <= CLOSING_ROW_MINUTES ? closingLabel : null,
     closingAccessibilityLabel: closingAt === null ? null : allDay ? 'Horario publicado, abierto 24 horas' : `Horario publicado, cierra ${closingAt}`,
     openLabel: open === true ? (closingSoon ? 'Cierra pronto' : 'Abierto') : open === false ? 'Cerrado' : 'Sin horario',
     menuLabel: patio.hasTodayMenu === true ? 'Menú de hoy' : patio.hasTodayMenu === false ? 'Sin menú hoy' : 'Menú sin datos',
@@ -263,7 +277,7 @@ export function patioCardAccessibilityLabel(patio: Patio, options: PatioCardInfo
   return [
     `Abrir ${info.name}`, info.area,
     info.verified ? 'Negocio verificado' : '', info.openLabel, info.closingAccessibilityLabel,
-    info.price.accessibilityLabel, info.publicRatingAccessibilityLabel,
+    info.price.accessibilityLabel, info.publicRatingAccessibilityLabel, options.friendsLabel,
     options.distanceLabel?.trim() ? info.distanceAccessibilityLabel : '',
     options.includePersonalRating || validRating(options.personalRating) !== null ? info.personalRatingAccessibilityLabel : '',
   ].filter(Boolean).join('. ');

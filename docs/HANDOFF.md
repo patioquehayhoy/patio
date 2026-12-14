@@ -1,5 +1,12 @@
 # HANDOFF
 
+## Cierre 2026-12-13 (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Una sucursal en la ficha y las demás en el mapa,
+colonia y distancia de la misma sucursal en toda fila, caras de quienes sigues junto a las
+estrellas y «Cierra 7 pm». Migraciones hasta 20261213090000 en producción. La ruta dibujada
+está escrita y sin compilar. Siguiente: QA de Parco en el teléfono.
+
 ## Cierre 2026-12-12 (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Listas «con enlace» sin fuga, «Guardar lista», Hoy

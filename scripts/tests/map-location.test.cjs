@@ -9,8 +9,20 @@ function deferred() { let resolve; const promise = new Promise((done) => { resol
 const tick = () => new Promise(setImmediate);
 const point = { latitude: 19.4326, longitude: -99.1332 };
 
+function compile(file) {
+  return ts.transpileModule(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
+  }).outputText;
+}
+function pure(file, mocks = {}) {
+  const module = { exports: {} };
+  new Function('require', 'module', 'exports', compile(file))((name) => mocks[name] ?? {}, module, module.exports);
+  return module.exports;
+}
+
 function fixture(file = 'lib/use-map-location.ts') {
   const slots = []; const effects = []; const timers = new Map();
+  const clock = { now: 1_000_000 }; const appListeners = new Set();
   let cursor = 0; let unmounted = false; let lateWrites = 0; let id = 0;
   const controls = { permission: { granted: true, canAskAgain: true }, cache: { coords: point }, current: { coords: point } };
   const calls = { permission: 0, ask: 0, cache: [], current: [], centers: [], alerts: [] };
@@ -24,10 +36,12 @@ function fixture(file = 'lib/use-map-location.ts') {
     useEffect(fn, deps) { const i = cursor++; if (!slots[i] || deps.some((d, j) => !Object.is(d, slots[i].deps[j]))) {
       const prev = slots[i]; slots[i] = { deps }; effects.push(() => { prev?.cleanup?.(); slots[i].cleanup = fn(); });
     } },
+    useSyncExternalStore(subscribe, get) { return get(); },
   };
   const mocks = {
     react,
-    'react-native': { Keyboard: { dismiss() {} }, Linking: { openSettings: async () => {} }, Alert: { alert: (...args) => calls.alerts.push(args) } },
+    './geo': pure('lib/geo.ts'), './tiny-store': pure('lib/tiny-store.ts', { react }),
+    'react-native': { AppState: { addEventListener: (_, listener) => { appListeners.add(listener); return { remove: () => appListeners.delete(listener) }; } }, Keyboard: { dismiss() {} }, Linking: { openSettings: async () => {} }, Alert: { alert: (...args) => calls.alerts.push(args) } },
     'expo-location': {
       Accuracy: { Balanced: 3 },
       getForegroundPermissionsAsync: async () => { calls.permission++; return controls.permission; },
@@ -38,15 +52,14 @@ function fixture(file = 'lib/use-map-location.ts') {
     '@/lib/typography': { noWidow: (v) => v },
   };
   const module = { exports: {} };
-  const code = ts.transpileModule(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
-  }).outputText;
-  new Function('require', 'module', 'exports', 'setTimeout', 'clearTimeout', code)(
+  new Function('require', 'module', 'exports', 'setTimeout', 'clearTimeout', 'Date', compile(file))(
     (name) => { assert.ok(Object.hasOwn(mocks, name), name); return mocks[name]; }, module, module.exports,
-    (callback) => { const token = ++id; timers.set(token, callback); return token; }, (token) => timers.delete(token),
+    (callback) => { const token = ++id; timers.set(token, callback); return token; }, (token) => timers.delete(token), { now: () => clock.now },
   );
   return {
-    controls, calls,
+    controls, calls, clock, exports: module.exports,
+    openApp() { appListeners.forEach((listener) => listener('active')); },
+    get listening() { return appListeners.size; },
     render(callback = (v) => calls.centers.push(v)) { cursor = 0; const value = module.exports.useMapLocation ? module.exports.useMapLocation(callback) : module.exports.useKnownLocation(); effects.splice(0).forEach((fn) => fn()); return value; },
     fireTimeouts() { [...timers.values()].forEach((fn) => fn()); },
     unmount() { unmounted = true; slots.forEach((slot) => slot?.cleanup?.()); },
@@ -137,4 +150,44 @@ test('known location ignores invalid coordinates and a late cache after unmount'
   f.controls.cache = cache.promise; f.render(); await tick(); f.unmount();
   cache.resolve(null); await tick();
   assert.equal(f.calls.current.length, 0); assert.equal(f.lateWrites, 0);
+});
+
+// Una sola ubicación para toda la app (13 dic 2026): así la fila, la ficha y el mapa dicen la
+// misma sucursal y los mismos metros.
+test('every screen measures from the same point, asked once and refreshed after a minute', async () => {
+  const f = fixture('lib/use-known-location.ts');
+  f.render(); void f.exports.refreshKnownLocation(); void f.exports.refreshKnownLocation(); await tick();
+  assert.equal(f.calls.permission, 1, 'several screens at once ask only once');
+  assert.deepEqual(f.render()[0], point);
+  assert.equal(f.exports.useHere(), f.render()[0], 'the rows read the same point');
+  await f.exports.refreshKnownLocation(); f.openApp(); await tick();
+  assert.equal(f.calls.permission, 1, 'fresh for a minute');
+  f.clock.now += 61_000; f.openApp(); await tick();
+  assert.equal(f.calls.permission, 2, 'coming back to the app refreshes it');
+  f.unmount();
+  assert.equal(f.listening, 0);
+});
+
+test('a few meters of GPS noise never redraw the lists, a real walk does, and taking the permission back erases it', async () => {
+  const f = fixture('lib/use-known-location.ts');
+  f.render(); await tick();
+  const before = f.exports.useHere();
+  f.exports.setKnownLocation({ latitude: point.latitude + 0.0001, longitude: point.longitude }); // 11 m
+  assert.equal(f.exports.useHere(), before);
+  f.exports.setKnownLocation({ latitude: 91, longitude: 0 });
+  assert.equal(f.exports.useHere(), before);
+  f.exports.setKnownLocation({ latitude: point.latitude + 0.002, longitude: point.longitude }); // 220 m
+  assert.equal(f.exports.useHere().latitude, point.latitude + 0.002);
+  f.clock.now += 61_000; f.controls.permission = { granted: false, canAskAgain: false };
+  await f.exports.refreshKnownLocation();
+  assert.equal(f.exports.useHere(), null);
+});
+
+test('a list alone never turns the GPS on: it reads what the phone already knows', async () => {
+  const f = fixture('lib/use-known-location.ts'); f.controls.cache = null;
+  await f.exports.refreshKnownLocation();
+  assert.equal(f.calls.current.length, 0); assert.equal(f.calls.ask, 0);
+  f.render(); await tick();
+  assert.deepEqual(f.calls.current, [{ accuracy: 3 }], 'a screen that measures does');
+  assert.deepEqual(f.exports.useHere(), point);
 });

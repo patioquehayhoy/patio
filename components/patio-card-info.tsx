@@ -2,7 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
+import { FriendFaces } from '@/components/friend-faces';
 import { VerifiedMark } from '@/components/verified-mark';
+import { useFriendsAt } from '@/lib/friends-by-place';
 import { getPatioCardInfo, patioCardPrice } from '@/lib/patio-card-info';
 import { publicCurrency } from '@/lib/prices';
 import type { Patio } from '@/lib/patios';
@@ -18,6 +20,8 @@ export const PRICE_COLUMN = 84;
 export type PatioCardInfoProps = {
   patio: Patio;
   variant?: 'list' | 'grid';
+  /** Colonia y distancia van juntas y son del mismo lugar: la sucursal más cercana (`placeWhere`). */
+  area?: string;
   distanceLabel?: string | null;
   personalRating?: number | null;
   /** Accent the public-rating star when this person has rated the place. */
@@ -35,14 +39,17 @@ export type PatioCardInfoProps = {
 
 /** Shared content only: the parent owns navigation, selection and materials. */
 export function PatioCardInfo({
-  patio, variant = 'list', distanceLabel, personalRating, showPersonalRating = false, showPrice = true, style, dish,
+  patio, variant = 'list', area, distanceLabel, personalRating, showPersonalRating = false, showPrice = true, style, dish,
 }: PatioCardInfoProps) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const { fontScale, width } = useWindowDimensions();
   const grid = variant === 'grid';
   const stackPrice = fontScale > 1.4 && width < 600;
-  const info = getPatioCardInfo(patio, { distanceLabel, personalRating });
+  const info = getPatioCardInfo(patio, { area, distanceLabel, personalRating });
+  const friends = useFriendsAt(patio.id);
+  // Si falta lugar, primero ceden las caras: dos en un teléfono angosto, una con letra grande.
+  const maxFaces = !info.rowClosingLabel || stackPrice ? 3 : fontScale > 1.2 ? 1 : width < 375 ? 2 : 3;
   const ratedByMe = showPersonalRating && info.personalRatingValue !== null;
   const ratingAccessibilityLabel = [info.publicRatingAccessibilityLabel,
     ratedByMe ? info.personalRatingAccessibilityLabel : null].filter(Boolean).join('. ');
@@ -59,7 +66,7 @@ export function PatioCardInfo({
         </View>
         <View style={[s.facts, stackPrice && s.stackedFacts, { minHeight: 18 * fontScale }]}>
           <Text style={[s.area, s.dishPlace]} allowFontScaling>{noWidow(info.name)}</Text>
-          {!!info.closingLabel && <Text style={[s.meta, s.numeric, s.closing, stackPrice && s.stackedClosing]} accessibilityLabel={info.closingAccessibilityLabel ?? undefined} allowFontScaling>{noWidow(info.closingLabel)}</Text>}
+          {!!info.rowClosingLabel && <Text style={[s.meta, s.numeric, s.closing, stackPrice && s.stackedClosing]} accessibilityLabel={info.closingAccessibilityLabel ?? undefined} allowFontScaling>{noWidow(info.rowClosingLabel)}</Text>}
         </View>
         <PatioCardLocation area={info.area} distanceLabel={distanceLabel} reserveLine />
       </View>
@@ -83,7 +90,8 @@ export function PatioCardInfo({
           <View style={s.icon}><Ionicons name="star" size={12} color={ratedByMe ? theme.accent : theme.textSecondary} /></View>
           <Text style={[s.meta, s.numeric]} allowFontScaling>{grid ? info.publicRatingValue?.toFixed(1) ?? '—' : info.publicRating}</Text>
         </View>
-        {!!info.closingLabel && <Text style={[s.meta, s.numeric, s.closing, stackPrice && s.stackedClosing]} accessibilityLabel={info.closingAccessibilityLabel ?? undefined} allowFontScaling>{noWidow(info.closingLabel)}</Text>}
+        <FriendFaces friends={friends} max={maxFaces} />
+        {!!info.rowClosingLabel && <Text style={[s.meta, s.numeric, s.closing, stackPrice && s.stackedClosing]} accessibilityLabel={info.closingAccessibilityLabel ?? undefined} allowFontScaling>{noWidow(info.rowClosingLabel)}</Text>}
       </View>
     </View>
   );
@@ -125,8 +133,9 @@ export function PatioCardLocation({ area, distanceLabel, reserveLine = false, va
  * (el punto del recuadro ya dice si abre). Cada dato va entero: si no cabe, baja completo
  * al siguiente renglón; nunca se parte un precio ni una colonia en dos (3 dic 2026).
  */
-export function PatioMetaLine({ patio, personalRating, showPersonalRating = false, compact = false, style }: {
+export function PatioMetaLine({ patio, area, personalRating, showPersonalRating = false, compact = false, style }: {
   patio: Patio;
+  area?: string;
   personalRating?: number | null;
   showPersonalRating?: boolean;
   /** Sin la cuenta de reseñas, para lo angosto (la cuadrícula). */
@@ -135,7 +144,7 @@ export function PatioMetaLine({ patio, personalRating, showPersonalRating = fals
 }) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
-  const info = getPatioCardInfo(patio, { personalRating });
+  const info = getPatioCardInfo(patio, { area, personalRating });
   const price = patioCardPrice(patio);
   const ratedByMe = showPersonalRating && info.personalRatingValue !== null;
   const items: { key: string; node: ReactNode }[] = [];

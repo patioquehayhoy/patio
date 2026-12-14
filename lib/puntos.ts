@@ -20,6 +20,9 @@ export type Punto = {
 
 export type Coordinates = { latitude: number; longitude: number };
 
+/** Un lugar en el mapa. Con `id`, el de su punto; sin él, la dirección del negocio. */
+export type Position = Coordinates & { id?: string };
+
 const DAY_NAMES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const DAY_SHORT = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 // Lunes primero, como el editor de horario.
@@ -43,10 +46,10 @@ const activeOn = (punto: Punto, weekday: number) => !punto.dias?.length || punto
 export function positionsFor(
   place: Coordinates & { modalidad?: Modalidad; puntos?: Punto[] },
   weekday: number,
-): Coordinates[] {
+): Position[] {
   const main = validCoords(place) ? [{ latitude: place.latitude, longitude: place.longitude }] : [];
   const puntos = (place.puntos ?? []).filter((punto) => validCoords(punto) && activeOn(punto, weekday));
-  const points = puntos.map(({ latitude, longitude }) => ({ latitude, longitude }));
+  const points = puntos.map(({ id, latitude, longitude }) => ({ id, latitude, longitude }));
   if (place.modalidad === 'domicilio') return main;
   if (place.modalidad === 'itinerante') return points;
   return [...main, ...points];
@@ -78,7 +81,7 @@ export function regionFor(points: Coordinates[]): { latitude: number; longitude:
 }
 
 /** Los lugares de hoy que no son el principal (para pins de más en el mapa). */
-export function extraPositionsFor(place: Coordinates & { modalidad?: Modalidad; puntos?: Punto[] }, weekday: number): Coordinates[] {
+export function extraPositionsFor(place: Coordinates & { modalidad?: Modalidad; puntos?: Punto[] }, weekday: number): Position[] {
   return positionsFor(place, weekday).slice(1);
 }
 

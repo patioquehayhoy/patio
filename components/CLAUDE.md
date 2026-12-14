@@ -231,6 +231,24 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Renglón de datos:** horario a la izquierda, pagos al centro, «Abrió en» a la derecha
   (Parco, 4 dic). Lugares fijos: con el horario anclado, lo que falta solo acorta el renglón.
 
+## Sucursales: una en la ficha, las demás en el mapa (Parco, 2026-12-13)
+
+- Las reglas viven en `lib/place-map.ts`. Toda fila dice **una** sucursal, la más cercana a
+  la persona, con la distancia de esa misma (`placeWhere`); en el Mapa, la de la zona que
+  buscas o la que nombraste («toks roma»). Nunca la colonia de una y los metros de otra.
+- La ficha enseña una sola: la que tocaste en el Mapa (`sucursal`), si no la más cercana y,
+  sin ubicación, la principal. Debajo, a 16, un solo renglón: «Otras 12 sucursales» o «Otra
+  sucursal — Roma · 2.4 km». Nunca una tira por cada una.
+- Ese renglón abre `app/mapa/[id]` con las más cercanas a la vista (`elegir`). La elegida va
+  en naranja y más grande (`DropPin`); tocar otra cambia nombre, dirección y minutos. Al
+  regresar, la ficha enseña la que quedó elegida (`leaveBranch`, `takeBranch`).
+- El mapa en grande acaba donde empieza la barra: el logo y el aviso legal de Apple no se
+  tapan (HIG, «Maps»).
+- Dónde está la persona se sabe una sola vez para toda la app (`lib/use-known-location.ts`).
+- Todas las sucursales comparten menú, horario y reseñas.
+- La ruta dibujada (`lib/route.ts`, `modules/patio-rutas`) solo sale en iPhone y con una
+  versión de la app que traiga el módulo; sin él, los minutos son estimados.
+
 ## Editor: todo arriba, en una sola barra (Parco, 2026-12-01)
 
 «‹» · «···» · Programar · Publicar. «···» trae Vista previa y Seleccionar platillos (con
@@ -273,6 +291,13 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
   inicial de una persona no escala aparte: el círculo ya creció.
 - `PlaceRow` + `usePlaceActions(removal?)`: la fila de lugar y sus gestos. «Dejar
   de seguir» confirma en toda lista.
+- La hora en la fila (13 dic 2026): «Cierra 7 pm», sin «a las», y solo si faltan dos horas o
+  menos (`rowClosingLabel`); antes basta el punto verde. VoiceOver la dice siempre y completa.
+- `FriendFaces` (13 dic 2026): junto a las estrellas, hasta tres caras de 16 de personas que
+  sigues y que siguen ese lugar (`lib/friends-by-place`, RPC `friends_by_place`). Solo con foto;
+  se enciman 4 y la fila no crece. Si falta lugar, ceden las caras. Los nombres los dice
+  VoiceOver. No van en la lista de alguien ni en el resultado de un platillo. Parco dejó
+  fuera cambiar la ubicación de la fila y poner «Guardar» y «Compartir» en la ficha o en la fila.
 - `Chip` (uno: `radio`; varios: `checkbox`; una sugerencia: `button`), `DayDots`
   (LU…DO, igual en el alta y en un día de tianguis), `Segmented` (`tab` para secciones, `radio` en un
   formulario), `CompactButton` (`accent`, `ink`, `neutral`).
@@ -765,9 +790,8 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   leen aparte en `lib/patios.ts` (`fetchWhereTheySell`): si el servidor no
   tiene las tablas, el mapa y la ficha salen como antes.
 - El pin principal es donde está hoy (`latitude`/`longitude` ya ajustados);
-  otras sucursales van en `extraPositions` y el mapa las dibuja aparte
-  (`extraMarkerElements`): mismos colores, abren la misma ficha y se esconden
-  al agrupar.
+  otras sucursales van en `extraPositions`, cada una con su `id`. El mapa pone un
+  pin por sucursal (`placePins`), todos iguales; cada uno abre la ficha en la suya.
 - El cliente solo ve lo vigente: el menú de hoy o, sin él, la carta. Nunca
   fechas ni menús anteriores (`fetchPublicMenus` lee solo `fecha = hoy`). La
   fecha solo va en el póster que el negocio comparte.

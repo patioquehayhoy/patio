@@ -181,22 +181,37 @@ test('closing-soon status follows the actual closing time, including overnight h
 test('closing labels use published hours, including midnight, and omit unknown or closed places', () => {
   const day = patio({ weeklyHours: crearHorarioBase('08:00', '18:00') });
   const afternoon = new Date('2026-10-10T21:00:00Z'); // 15:00 CDMX.
-  assert.equal(getPatioCardInfo(day, { now: afternoon }).closingLabel, 'Cierra a las 6\u00A0pm');
+  assert.equal(getPatioCardInfo(day, { now: afternoon }).closingLabel, 'Cierra 6\u00A0pm');
   assert.match(patioCardAccessibilityLabel(day, { now: afternoon }), /Horario publicado, cierra a las 6\u00A0pm/);
   assert.equal(getPatioCardInfo(day, { now: new Date('2026-10-11T01:00:00Z') }).closingLabel, null);
   assert.equal(getPatioCardInfo(patio(), { now: afternoon }).closingLabel, null);
   const overnight = patio({ weeklyHours: crearHorarioBase('20:00', '03:00') });
-  assert.equal(getPatioCardInfo(overnight, { now: new Date('2026-10-11T08:00:00Z') }).closingLabel, 'Cierra a las 3\u00A0am');
+  assert.equal(getPatioCardInfo(overnight, { now: new Date('2026-10-11T08:00:00Z') }).closingLabel, 'Cierra 3\u00A0am');
   const allDay = patio({ weeklyHours: crearHorarioBase('00:00', '00:00') });
   assert.equal(getPatioCardInfo(allDay, { now: afternoon }).closingLabel, 'Abierto 24 h');
   const overlapping = crearHorarioBase('08:00', '18:00');
   overlapping[5] = { dia: 5, cerrado: false, abre: '12:00', cierra: '12:00' };
-  assert.equal(getPatioCardInfo(patio({ weeklyHours: overlapping }), { now: new Date('2026-10-10T16:00:00Z') }).closingLabel, 'Cierra a las 6\u00A0pm');
+  assert.equal(getPatioCardInfo(patio({ weeklyHours: overlapping }), { now: new Date('2026-10-10T16:00:00Z') }).closingLabel, 'Cierra 6\u00A0pm');
 });
 
 
+test('a row says the closing time only in its last two hours; VoiceOver always does', () => {
+  const day = patio({ weeklyHours: crearHorarioBase('08:00', '18:00') });
+  const at = (iso) => getPatioCardInfo(day, { now: new Date(iso) }).rowClosingLabel;
+  assert.equal(at('2026-10-10T21:59:00Z'), null); // 15:59 CDMX
+  assert.equal(at('2026-10-10T22:00:00Z'), 'Cierra 6\u00A0pm');
+  assert.equal(at('2026-10-10T23:50:00Z'), 'Cierra 6\u00A0pm');
+  assert.equal(at('2026-10-11T01:00:00Z'), null); // ya cerró
+  assert.match(patioCardAccessibilityLabel(day, { now: new Date('2026-10-10T18:00:00Z') }), /cierra a las 6\u00A0pm/);
+  const late = patio({ weeklyHours: crearHorarioBase('20:00', '01:00') });
+  assert.equal(getPatioCardInfo(late, { now: new Date('2026-10-11T05:30:00Z') }).rowClosingLabel, 'Cierra 1\u00A0am');
+  const allDay = patio({ weeklyHours: crearHorarioBase('00:00', '00:00') });
+  assert.equal(getPatioCardInfo(allDay, { now: new Date('2026-10-11T05:30:00Z') }).rowClosingLabel, null);
+});
+
 test('price and distance ordering keep missing data last and ties stable', () => {
-  const { patioTypicalPrice, patioDistance, sortPatiosByMetric } = load('lib/patio-sort.ts');
+  const { patioTypicalPrice, sortPatiosByMetric } = load('lib/patio-sort.ts');
+  const { placeWhere } = load('lib/place-map.ts');
   const expensive = patio({ id: 'expensive', price: '$120–180' });
   // A $12 taco no longer makes a $420-platter place sort as the cheapest.
   const tacos = patio({ id: 'tacos', menu: [{ section: 'Tacos', items: [{ name: 'Frijol', price: '$12' }, { name: 'Pastor', price: '$95' }, { name: 'Parrillada', price: '$420' }] }] });
@@ -209,12 +224,13 @@ test('price and distance ordering keep missing data last and ties stable', () =>
   assert.deepEqual(sortPatiosByMetric(entries, patioTypicalPrice).map(x => x.id), ['same', 'tacos', 'expensive', 'unknown']);
   assert.deepEqual(entries.map(x => x.id), ['unknown', 'expensive', 'tacos', 'same']);
   const origin = { latitude: 19.4, longitude: -99.1 };
-  assert.equal(patioDistance(null, origin), null);
-  assert.equal(patioDistance(origin, { latitude: 0, longitude: 0 }), null);
-  assert.equal(patioDistance(origin, { latitude: 91, longitude: -99 }), null);
-  assert.equal(patioDistance(origin, origin), 0);
+  const km = (here, at) => placeWhere(patio(at), here).km;
+  assert.equal(km(null, origin), null);
+  assert.equal(km(origin, { latitude: 0, longitude: 0 }), null);
+  assert.equal(km(origin, { latitude: 91, longitude: -99 }), null);
+  assert.equal(km(origin, origin), 0);
   const nearby = patio({ id: 'nearby', ...origin });
   const farther = patio({ id: 'farther', latitude: 19.5, longitude: -99.1 });
   const absent = patio({ id: 'absent', latitude: 0, longitude: 0 });
-  assert.deepEqual(sortPatiosByMetric([absent, farther, nearby], x => patioDistance(origin, x)).map(x => x.id), ['nearby', 'farther', 'absent']);
+  assert.deepEqual(sortPatiosByMetric([absent, farther, nearby], x => placeWhere(x, origin).km).map(x => x.id), ['nearby', 'farther', 'absent']);
 });

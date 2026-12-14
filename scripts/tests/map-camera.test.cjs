@@ -17,7 +17,7 @@ function framing() {
   assert.ok(start > 0 && end > start, 'the framing code is where the test expects it');
   const body = source.slice(start, end + endMark.length);
   const js = ts.transpileModule(`return (function render(props) {
-    const { filteredMatches, matchedResultIdsKey, isFiltering, searchPending, filteringSheetBottom, mediumSheetHeight } = props;
+    const { filteredMatches, matchWhere, matchedResultIdsKey, isFiltering, searchPending, filteringSheetBottom, mediumSheetHeight } = props;
     ${body}
     return { frameNextSearch };
   });`, { compilerOptions: { target: ts.ScriptTarget.ES2022 } }).outputText;
@@ -25,8 +25,9 @@ function framing() {
   const slots = [];
   let cursor = 0;
   const moves = [];
+  const framed = [];
   const mapRef = { current: {
-    fitToCoordinates: (points, options) => moves.push({ kind: 'fit', bottom: options.edgePadding.bottom }),
+    fitToCoordinates: (points, options) => { framed.push(points); moves.push({ kind: 'fit', bottom: options.edgePadding.bottom }); },
     animateToRegion: () => moves.push({ kind: 'region' }),
   } };
   const manualMapPosition = { current: false };
@@ -37,7 +38,8 @@ function framing() {
     if (!last || deps.some((value, n) => !Object.is(value, last[n]))) { slots[i] = deps; fn(); }
   };
   const render = new Function('useRef', 'useEffect', 'mapRef', 'manualMapPosition', 'insets', js)(useRef, useEffect, mapRef, manualMapPosition, { top: 47 });
-  const place = (id, n) => ({ patio: { id, latitude: 19.4 + n / 100, longitude: -99.1 } });
+  // Each business with its main address far away: the row, and the camera, go to the branch.
+  const place = (id, n) => ({ patio: { id, latitude: 25, longitude: -100 }, where: { key: 'b', latitude: 19 + n, longitude: -99.1 } });
   const results = { 'a|b': [place('a', 1), place('b', 2)], 'c|d': [place('c', 3), place('d', 4)] };
   let state = { key: 'a|b', isFiltering: true, searchPending: true, keyboard: 0, sheet: 300 };
   let api;
@@ -46,6 +48,7 @@ function framing() {
     cursor = 0;
     api = render({
       filteredMatches: results[state.key] ?? [],
+      matchWhere: new Map((results[state.key] ?? []).map(({ patio, where }) => [patio.id, where])),
       matchedResultIdsKey: state.key,
       isFiltering: state.isFiltering,
       searchPending: state.searchPending,
@@ -53,7 +56,7 @@ function framing() {
       mediumSheetHeight: state.sheet,
     });
   };
-  return { show, moves, manualMapPosition, frameNextSearch: () => api.frameNextSearch() };
+  return { show, moves, framed, manualMapPosition, frameNextSearch: () => api.frameNextSearch() };
 }
 
 test('the map frames a search once, and once more when the panel measures its rows', () => {
@@ -64,8 +67,9 @@ test('the map frames a search once, and once more when the panel measures its ro
   assert.deepEqual(map.moves, [{ kind: 'fit', bottom: 300 }]);
   map.show({ sheet: 324 });
   assert.deepEqual(map.moves.at(-1), { kind: 'fit', bottom: 324 }, 'the rows measured: frame with the real panel');
-  // The rows show the distance to the center of the map: moving the camera changes their
-  // length and height. Before, each change framed again, and the camera never stopped.
+  assert.deepEqual(map.framed.at(-1), [{ latitude: 20, longitude: -99.1 }, { latitude: 21, longitude: -99.1 }], 'the branch of each row, not the main address');
+  // The rows can change height later (faces that arrive, a longer line). Before, each change
+  // framed again, and the camera never stopped.
   for (const sheet of [300, 340, 324, 300]) map.show({ sheet });
   assert.equal(map.moves.length, 2, 'the camera stops');
 });

@@ -11,7 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
-import { Contour, Group, GroupLabel, Lit, Row } from '@/components/group';
+import { Contour, Group, Lit, Row } from '@/components/group';
 import { NoticeCard } from '@/components/notice-card';
 import { PostActions } from '@/components/post-actions';
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
@@ -38,7 +38,7 @@ import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/
 import { CommentSignInRequiredError, commentTimeLabel, deleteReviewComment, getReviewComments, isRealReviewId, postReviewComment, setCommentLike } from '@/lib/review-comments';
 import { reportContent, writeErrorMessage, type ReportReason } from '@/lib/content-safety';
 import { businessStatsLabel, getBusinessStats, getDishLikeCounts, type BusinessStats } from '@/lib/business-stats';
-import { arrivalLine, mainMark, miniMapPoints, placeMarks, rememberPlace } from '@/lib/place-map';
+import { arrivalLine, mainMark, markAddress, markDistance, miniMapPoints, otherBranches, placeMarks, rememberPlace, takeBranch } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
 import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
@@ -65,7 +65,8 @@ import { orderDishPhotos, type DishPhoto } from '@/lib/dish-photos-order';
 import { removeMyReviewPhoto, updateMyReviewPhoto } from '@/lib/ratings';
 import { isCartaName } from '@/lib/menu-carta';
 import { useKnownLocation } from '@/lib/use-known-location';
-import { patioDistance } from '@/lib/patio-sort';
+import { useRoute } from '@/lib/route';
+import { preferredMode, routeMinutes } from '@/lib/travel';
 import { formatDistance } from '@/lib/geo';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { track } from '@/lib/analytics';
@@ -179,6 +180,7 @@ function makeStyles(t: Theme) {
     addressRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 },
     addressRowAlone: { marginTop: 0 },
     addressText: { flex: 1, minWidth: 0 },
+    branches: { marginTop: 16 },
     // Cuánto tardas en llegar, arriba de la dirección: lo que decide si vas (Jev 65 %).
     arrival: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
     address: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
@@ -347,17 +349,19 @@ export default function PatioDetailScreen() {
   // sin abrir sus fotos. (El perfil de una persona ya no lo usa: se queda en el perfil.)
   // `resena`: llega desde Actividad o desde «Comentar» en las reseñas de un perfil: la ficha
   // baja a esa reseña y abre sus comentarios. «mia» = tu reseña de este lugar.
-  const { id, platillo, resena } = useLocalSearchParams<{ id?: string; platillo?: string; resena?: string }>();
-  return <PatioDetailView id={id} focusDish={platillo} focusReview={resena} />;
+  // `sucursal`: la que tocaste en el Mapa; sin ella, la ficha enseña la que te queda más cerca.
+  const { id, platillo, resena, sucursal } = useLocalSearchParams<{ id?: string; platillo?: string; resena?: string; sucursal?: string }>();
+  return <PatioDetailView id={id} focusDish={platillo} focusReview={resena} openBranch={sucursal} />;
 }
 
 // `own`: la pestaña «Mi Patio» del negocio. Es la misma ficha que ve la gente,
 // sin regresar, guardar, reportar ni reseñar, y con la barra del negocio.
-export function PatioDetailView({ id, own = false, focusDish, focusReview }: { id?: string; own?: boolean; focusDish?: string; focusReview?: string }) {
+export function PatioDetailView({ id, own = false, focusDish, focusReview, openBranch }: { id?: string; own?: boolean; focusDish?: string; focusReview?: string; openBranch?: string }) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
   const [here] = useKnownLocation();
+  const [branch, setBranch] = useState<string | null>(openBranch ?? null);
   const [showSchedule, setShowSchedule] = useState(false);
   const [activeBadgeId, setActiveBadgeId] = useState<string | null>(null);
   // Alto fijo de la fila de datos: el del texto de reconocimiento más alto.
@@ -379,7 +383,6 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   const {
     cleanId,
     handleBack,
-    handleComoLlegar,
     handleWhatsapp,
     handleShare,
     handleStarPress,
@@ -896,6 +899,20 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
     if (own) getProStatus(patio.id).then((status) => { if (active) setOwnPro(!!status?.proUntil); }).catch(() => {});
     return () => { active = false; };
   }, [own, patio?.id]));
+  // Dónde está (Parco, 5 y 13 dic 2026): su local con la gota de Explorar; con varias
+  // sucursales, una sola, la que tocaste en el Mapa o la que te queda más cerca; en un
+  // tianguis, donde se pone hoy (o el siguiente día que sale), con el doble círculo. Si en el
+  // mapa en grande escoges otra, al regresar la ficha enseña esa.
+  const weekday = new Date().getDay();
+  const placeMap = useMemo(() => (patio ? placeMarks(patio, weekday) : []), [patio, weekday]);
+  const mapMark = patio ? mainMark(patio, placeMap, weekday, { here, key: branch }) : null;
+  const km = markDistance(here, mapMark);
+  // Los minutos de la ruta de Apple se piden al acercarte al mapita, no al abrir cada ficha.
+  const route = useRoute(reviewsNear && km !== null ? here : null, mapMark, km === null ? 'walk' : preferredMode(km));
+  useFocusEffect(useCallback(() => {
+    const chosen = patio?.id ? takeBranch(patio.id) : null;
+    if (chosen) setBranch(chosen);
+  }, [patio?.id]));
   // Barra de secciones (menús de 4 secciones o más): aparece fija arriba en
   // cuanto el menú llega a la parte de arriba, marca la sección en pantalla y
   // lleva a la que toques. Patrón de las apps de comida (ley de Jakob). Sin
@@ -1292,7 +1309,6 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   }
 
   // Solo a domicilio: sin distancia (diría dónde vive quien cocina).
-  const km = patio.modalidad === 'domicilio' ? null : patioDistance(here, patio);
   const distance = km === null ? null : formatDistance(km);
   const heroPrice = patioCardPrice(patio);
   // En el encabezado, solo lo que decide la visita: distancia y precio. La
@@ -1320,14 +1336,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
   // domicilio (su zona, nunca su calle).
   const modalidad = patio.modalidad ?? 'local';
   const puntos = patio.puntos ?? [];
-  const weekday = new Date().getDay();
-  // El mapita (Parco, 5 dic 2026): su local con la gota de Explorar o, en un tianguis, solo
-  // donde se pone hoy (o el siguiente día que sale) con el doble círculo. Arriba de la
-  // dirección, cuánto tardas en llegar; tocarlo abre el mapa en grande (app/mapa/[id]).
-  const mapMark = mainMark(patio, placeMarks(patio, weekday), weekday);
+  // Arriba de la dirección, cuánto tardas en llegar; tocar el mapita abre el mapa en grande
+  // (app/mapa/[id]) y «Otras sucursales» lo abre con las más cercanas, para escoger.
   const mapPoints = mapMark ? miniMapPoints(here, mapMark) : [];
   const mapRegion = mapPoints.length ? regionFor(mapPoints) : null;
-  const arrival = mapMark ? arrivalLine(patio, here, mapMark, weekday) : null;
+  const arrival = arrivalLine(patio, here, mapMark, weekday, route ? routeMinutes(route.seconds) : null);
+  const others = otherBranches(placeMap, mapMark, here);
   const hasWhatsapp = !!patio.phone && !!patio.whatsapp;
   const hasMap = !!mapRegion;
   const placeAddress = modalidad === 'domicilio'
@@ -1336,11 +1350,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
       ? mapMark.today ? [`Hoy: ${mapMark.title}`, mapMark.detail].filter(Boolean).join(' · ') : mapMark.detail ?? ''
       : modalidad === 'itinerante'
         ? ''
-        // La colonia solo si la dirección no la trae ya («…, Nápoles · Nápoles»).
-        : [patio.address?.trim(), patio.area?.trim() && !patio.address?.toLowerCase().includes(patio.area.trim().toLowerCase()) ? patio.area.trim() : null].filter(Boolean).join(' · ');
-  const openPlaceMap = () => {
+        : markAddress(mapMark ?? { detail: patio.address ?? null, area: patio.area ?? '' });
+  const openPlaceMap = (choose?: string) => {
     rememberPlace(patio);
-    router.push({ pathname: '/mapa/[id]', params: { id: patio.id } });
+    router.push({ pathname: '/mapa/[id]', params: { id: patio.id, ...(choose ? { sucursal: choose, elegir: '1' } : others && mapMark ? { sucursal: mapMark.key } : {}) } });
   };
   // Qué tan al día están los precios de la carta (2026-11-21): el mes en que
   // el negocio la cambió o confirmó «Siguen igual».
@@ -1910,11 +1923,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                 accessibilityHint="Abre el mapa en grande, con cómo llegar"
                 accessibilityRole="button"
                 style={s.mapPanel}
-                onPress={openPlaceMap}
+                onPress={() => openPlaceMap()}
                 activeOpacity={Press.control}>
                 <MapView
                   customMapStyle={theme.isDark ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
-                  initialRegion={mapRegion}
+                  region={mapRegion}
                   mapType="mutedStandard"
                   pitchEnabled={false}
                   pointerEvents="none"
@@ -1958,28 +1971,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview }: { i
                 )}
               </View>
             )}
-            {/* Sus otros lugares: otras sucursales, o dónde está cada día.
-                Tocar uno abre las indicaciones a ese lugar. */}
-            {modalidad === 'local' && puntos.length > 0 && (
-              <View>
-                <GroupLabel>Otras sucursales</GroupLabel>
-                <Group>
-                {puntos.map((punto) => {
-                  const detail = punto.direccion?.trim() ?? '';
-                  return (
-                    <Row
-                      key={punto.id}
-                      title={punto.nombre}
-                      strong
-                      sub={detail || undefined}
-                      right={<Ionicons name="navigate-outline" size={16} color={theme.textMute} />}
-                      onPress={() => handleComoLlegar(punto)}
-                      accessibilityLabel={`${punto.nombre}${detail ? `, ${detail}` : ''}. Abrir indicaciones`}
-                    />
-                  );
-                })}
-                </Group>
-              </View>
+            {/* Con varias sucursales, un solo renglón: las demás se escogen en el mapa
+                (Parco, 13 dic 2026; antes, una tira por cada una). */}
+            {others && (
+              <Group style={s.branches}>
+                <Row title={others.title} value={others.value} chevron onPress={() => openPlaceMap(others.open)} accessibilityHint="Abre el mapa para escoger" />
+              </Group>
             )}
           </View>
 

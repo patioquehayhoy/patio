@@ -6,7 +6,7 @@ import { noWidow } from './typography';
 
 // «Cómo llegar» abre la app de mapas del teléfono ya con la ruta (Apple Maps en iPhone,
 // Google Maps en Android): la navegación vuelta por vuelta la hace mejor el teléfono,
-// como en Airbnb o Uber Eats. Lo usan la ficha, sus sucursales y el mapa de un lugar.
+// como en Airbnb o Uber Eats. Lo usa el mapa de un lugar (app/mapa/[id].tsx).
 
 type Point = { latitude: number; longitude: number };
 

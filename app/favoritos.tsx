@@ -3,7 +3,8 @@ import { EmptyState } from '@/components/empty-state';
 import { hasVegetarian } from '@/lib/dish-diet';
 import { BottomContentFade } from '@/components/bottom-content-fade';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
-import { patioDistance, patioTypicalPrice, sortPatiosByMetric, type PatioSortMode } from '@/lib/patio-sort';
+import { patioTypicalPrice, sortPatiosByMetric, type PatioSortMode } from '@/lib/patio-sort';
+import { placeAreas, placeWhere } from '@/lib/place-map';
 import { FoodieLoading } from '@/components/foodie-loading';
 import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { Ionicons } from '@expo/vector-icons';
@@ -36,6 +37,7 @@ import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-
 import { PatioCardInfo, PatioMetaLine } from '@/components/patio-card-info';
 import { useFavoritePatiosController } from '@/lib/controllers/useFavoritePatiosController';
 import { useFoodieFilters } from '@/lib/foodie-filters-context';
+import { friendsSpoken, refreshFriendsByPlace, useFriendsByPlace } from '@/lib/friends-by-place';
 import { formatDistance } from '@/lib/geo';
 import { tileSize } from '@/lib/menu-tile';
 import type { Patio } from '@/lib/patios';
@@ -143,6 +145,7 @@ export default function FavoritosScreen() {
   const [followingActivity, setFollowingActivity] = useState<FollowingActivity[]>([]);
   useFocusEffect(useCallback(() => {
     let active = true;
+    void refreshFriendsByPlace();
     getFollowingActivity().then((events) => { if (active) setFollowingActivity(events); }).catch(() => {});
     return () => { active = false; };
   }, []));
@@ -244,7 +247,7 @@ export default function FavoritosScreen() {
   );
   const normalizedQuery = searchQuery.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
   const searched = useMemo(() => normalizedQuery ? patios.filter((patio) => [
-    patio.name, patio.area, ...patio.categories, ...(patio.menu ?? []).flatMap((section) => [section.section, ...section.items.map((item) => item.name)]),
+    patio.name, placeAreas(patio), ...patio.categories, ...(patio.menu ?? []).flatMap((section) => [section.section, ...section.items.map((item) => item.name)]),
   ].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').includes(normalizedQuery)) : patios, [normalizedQuery, patios]);
   const filtered = useMemo(() => searched.filter((patio) => matchesFoodieFilters(filters, {
     patioId: patio.id,
@@ -302,7 +305,7 @@ export default function FavoritosScreen() {
     const items = sortMode === 'rating' ? [...filtered].sort((a, b) => (metaById[b.id]?.rating ?? -1) - (metaById[a.id]?.rating ?? -1)
       || (getPatioCardInfo(b).publicRatingValue ?? 0) - (getPatioCardInfo(a).publicRatingValue ?? 0))
       : sortMode === 'price' ? sortPatiosByMetric(filtered, patioTypicalPrice)
-        : sortMode === 'distance' ? sortPatiosByMetric(filtered, (patio) => patioDistance(here, patio))
+        : sortMode === 'distance' ? sortPatiosByMetric(filtered, (patio) => placeWhere(patio, here).km)
           : sortMode === 'az' ? sections.flatMap((section) => section.items)
             : filtered;
     const count = filtered.length === patios.length ? String(patios.length) : `${filtered.length} de ${patios.length}`;
@@ -333,9 +336,10 @@ export default function FavoritosScreen() {
   };
   const size = tileSize(fontScale);
 
+  const friendsByPlace = useFriendsByPlace();
   const renderPatio = (patio: Patio) => {
     const isSelected = selectedIds.has(patio.id);
-    const km = patioDistance(here, patio);
+    const { area, km } = placeWhere(patio, here);
     const distance = km === null ? null : formatDistance(km);
     const rating = metaById[patio.id]?.rating;
     const grid = viewMode === 'grid';
@@ -356,7 +360,7 @@ export default function FavoritosScreen() {
       },
       accessibilityRole: selecting ? 'checkbox' as const : 'button' as const,
       accessibilityState: selecting ? { checked: isSelected } : undefined,
-      accessibilityLabel: selecting ? `${isSelected ? 'Quitar de la selección' : 'Seleccionar'} ${patio.name}` : patioCardAccessibilityLabel(patio, { distanceLabel: distance, personalRating: rating, includePersonalRating: true }),
+      accessibilityLabel: selecting ? `${isSelected ? 'Quitar de la selección' : 'Seleccionar'} ${patio.name}` : patioCardAccessibilityLabel(patio, { area, distanceLabel: distance, personalRating: rating, includePersonalRating: true, friendsLabel: grid ? '' : friendsSpoken(friendsByPlace[patio.id]) }),
       // Con VoiceOver, lo mismo que deslizar y que mantener presionado.
       accessibilityActions: selecting ? undefined : [{ name: 'more', label: 'Más acciones' }, { name: 'unfollow', label: 'Dejar de seguir' }],
       onAccessibilityAction: (event: AccessibilityActionEvent) => {
@@ -372,7 +376,7 @@ export default function FavoritosScreen() {
           <View style={[s.gridTop, { minHeight: size }]}>{lead}</View>
           <View style={s.body}>
             <PlaceName name={patio.name} verified={getPatioCardInfo(patio).verified} />
-            <PatioMetaLine patio={patio} personalRating={rating} showPersonalRating compact style={s.gridMeta} />
+            <PatioMetaLine patio={patio} area={area} personalRating={rating} showPersonalRating compact style={s.gridMeta} />
           </View>
         </BoxButton>
       );
@@ -388,7 +392,7 @@ export default function FavoritosScreen() {
           { label: 'Dejar\nde seguir', color: theme.danger, accessibilityLabel: `Dejar de seguir ${patio.name}`, onPress: () => confirmUnfollow([patio.id], patio.name) },
         ]}>
         <Row top lit={selecting && isSelected} lead={lead} {...touch}>
-          <PatioCardInfo patio={patio} distanceLabel={distance} personalRating={rating} showPersonalRating />
+          <PatioCardInfo patio={patio} area={area} distanceLabel={distance} personalRating={rating} showPersonalRating />
         </Row>
       </SwipeRow>
     );

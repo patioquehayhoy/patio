@@ -63,14 +63,14 @@ Un solo concepto, los **puntos**: dónde se consigue el negocio cada día.
 
 | Modalidad | Para | En el mapa | En la ficha |
 |---|---|---|---|
-| **En mi local** | Fondas, taquerías, cadenas chicas | Su dirección y un pin por cada **otra sucursal** | «OTRAS SUCURSALES»; tocar una abre indicaciones |
+| **En mi local** | Fondas, taquerías, cadenas chicas | Su dirección y un pin por cada **otra sucursal** | La más cercana o la que tocaste, y un renglón «Otras 12 sucursales» que abre el mapa para escoger (13 dic 2026) |
 | **En tianguis o sobre ruedas** | Tianguis, mercados sobre ruedas, food trucks | Solo donde está **hoy** (ningún pin el día que no sale) | «Hoy: Tianguis de la Portales» y «DÓNDE ESTÁ CADA DÍA» |
 | **Solo a domicilio** | Cocinas sin local (dark kitchens), comida en casa | Su **zona** (el servidor redondea a ~500 m); nunca su calle | Círculo de su zona, «Solo a domicilio», WhatsApp; sin «Cómo llegar» |
 
 - **Pedidos hasta** (opcional): «Pedidos hasta las 11 am» en la ficha.
 - **Menú de la semana**: mantener presionado «Publicar» ofrece los
   siguientes 5 días que abre; cada día es su propio menú programado.
-- La distancia de las tarjetas usa la sucursal más cercana.
+- La colonia y la distancia de una fila son de la misma sucursal: la más cercana a la persona.
 - El negocio lo elige en Editar mi negocio → DÓNDE VENDES (se guarda al
   elegir); cada sucursal o día se edita en su pantalla (`/punto-editar`):
   nombre, dirección, días y «Marcar donde estoy» o «Buscar la dirección».

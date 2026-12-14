@@ -169,6 +169,8 @@ export type RowProps = {
   /** Recuadro de 44: foto, logo, fecha, inicial o ícono. */
   lead?: ReactNode;
   title?: string;
+  /** Un dato corto a la derecha del título, en gris («Roma · 2.4 km»); si no cabe, baja entero a su renglón. */
+  value?: string;
   sub?: string;
   /** Dato en su propio renglón (un correo, cuándo vence): nunca se junta con `sub` para luego partirse. */
   detail?: string;
@@ -206,7 +208,7 @@ export type RowProps = {
 };
 
 /** La fila: 12, recuadro de 44, 12 y el texto en 84; 12 arriba y 12 abajo. Sin líneas: se ilumina al tocarla. */
-export function Row({ lead, title, sub, detail, strong = false, color, titleStyle, children, right, accessory, chevron = false, selected = false, lit = false, top = false, disabled, onPress, onLongPress, onPressIn, onPressOut, rowRef, ...a11y }: RowProps) {
+export function Row({ lead, title, value, sub, detail, strong = false, color, titleStyle, children, right, accessory, chevron = false, selected = false, lit = false, top = false, disabled, onPress, onLongPress, onPressIn, onPressOut, rowRef, ...a11y }: RowProps) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
   const size = tileSize(fontScale);
@@ -224,6 +226,7 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
     report(slotIndex, chosen);
     return () => report(slotIndex, false);
   }, [slotIndex, report, chosen]);
+  const titleText = <Text style={[s.title, !strong && s.regular, { color: color ?? (selected ? theme.accent : theme.text) }, titleStyle]} allowFontScaling={true}>{noWidow(title ?? '')}</Text>;
   const content = (
     <View style={s.row}>
       <Lit on={pressed || chosen} style={chosen && [slot?.litAbove && s.joinAbove, slot?.litBelow && s.joinBelow]} />
@@ -232,7 +235,12 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
         <View style={[s.copy, top && lead !== undefined && { minHeight: size, justifyContent: 'center' }]}>
           {children ?? (
             <>
-              <Text style={[s.title, !strong && s.regular, { color: color ?? (selected ? theme.accent : theme.text) }, titleStyle]} allowFontScaling={true}>{noWidow(title ?? '')}</Text>
+              {value ? (
+                <View style={s.titleRow}>
+                  {titleText}
+                  <Text style={[s.value, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(value)}</Text>
+                </View>
+              ) : titleText}
               {!!sub && <Text style={[s.sub, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(sub)}</Text>}
               {!!detail && <Text style={[s.sub, s.detail, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(detail)}</Text>}
             </>
@@ -257,7 +265,7 @@ export function Row({ lead, title, sub, detail, strong = false, color, titleStyl
       onPressOut={() => { setPressed(false); onPressOut?.(); }}
       {...a11y}
       accessibilityRole={a11y.accessibilityRole ?? 'button'}
-      accessibilityLabel={a11y.accessibilityLabel ?? [title, sub, detail].filter(Boolean).join(', ')}
+      accessibilityLabel={a11y.accessibilityLabel ?? [title, value, sub, detail].filter(Boolean).join(', ')}
       accessibilityState={{ disabled: !!disabled, ...a11y.accessibilityState }}>
       {content}
     </TouchableOpacity>
@@ -306,6 +314,9 @@ const s = StyleSheet.create({
   accessory: { position: 'absolute', top: 0, bottom: 0, right: 0, justifyContent: 'center' },
   title: { ...Type.row },
   regular: { fontWeight: '400' },
+  // Título y dato en un renglón; el que no quepa baja completo y queda en la columna del título.
+  titleRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 2 },
+  value: { ...Type.note, fontVariant: ['tabular-nums'] },
   sub: { ...Type.note, marginTop: 2 },
   detail: { marginTop: 0 },
 });

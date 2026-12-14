@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-12
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-13
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -15,6 +15,18 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-13 (Claude)
+
+- [x] Sucursales: una en la ficha, un renglón para las demás y se escogen en el mapa.
+- [x] Colonia y distancia de la misma sucursal en toda fila; «toks roma» abre esa.
+- [x] Caras de quienes sigues junto a las estrellas (20261213090000).
+- [x] «Cierra 7 pm», y en la fila solo si faltan dos horas o menos.
+- [ ] **Antes del build: la ruta dibujada** (`modules/patio-rutas`, 13 dic 2026): compilarla
+  completa (solo se revisaron sus tipos), probarla en iPhone y decir en el aviso de privacidad
+  que en iPhone la ruta la calcula Apple. No necesita llave.
+- [ ] Parco: QA en iPhone de las sucursales («dev doce», «dev dos») y de las caras.
+
+
 ## Corte 2026-12-12 (Claude)
 
 - [x] Cerrar la fuga de las listas «con enlace» (20261212090000, 20261212100000).
@@ -25,7 +37,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Al deslizar un platillo, el precio ya no toca los botones.
 - [x] Afinación del 4 dic, salvo lo que sigue.
 - [ ] Parco: QA en iPhone de lo anterior, con dos cuentas, y «Escribir» con el teclado arriba.
-- [ ] Parco: texto del manifiesto, fotos botánicas nuevas con su crédito y llave de Apple Maps.
+- [ ] Parco: texto del manifiesto, fotos botánicas nuevas con su crédito. (La llave de
+  Apple Maps ya no hace falta: ver el corte del 13.)
 - [ ] Después de salir: logros del comensal, filtro «Bares», soporte enviado por el servidor y
   poner una lista en tu perfil.
 

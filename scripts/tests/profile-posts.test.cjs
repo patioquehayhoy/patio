@@ -144,5 +144,5 @@ test('searching a dish lands on it in the ficha without opening its photos big',
   const effect = ficha.slice(ficha.indexOf('const focusedDish = useRef'), ficha.indexOf('const focusedReview = useRef'));
   assert.match(effect, /scrollRef\.current\?\.scrollTo\(/);
   assert.doesNotMatch(effect, /openDishPhotos/);
-  assert.match(read('app/explorar.tsx'), /params: \{ id: match\.patio\.id, platillo: match\.item\.name \}/);
+  assert.match(read('app/explorar.tsx'), /placeHref\(match\.patio, where\.key, match\.section === 'LUGAR' \? \{\} : \{ platillo: match\.item\.name \}\)/);
 });

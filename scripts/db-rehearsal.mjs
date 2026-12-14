@@ -233,9 +233,21 @@ await check('«De quienes sigues»: lo reciente de quien sigues, sin bloqueos ni
   if (!seen.some((row) => row.kind === 'follow' && row.display_name === 'Ana P.' && row.negocio_id === business)) throw new Error(JSON.stringify(seen));
   if (seen.some((row) => row.display_name === 'Luis P.')) throw new Error('own activity listed');
   await rejects(as(null, `select * from public.following_activity()`), /permission denied/);
+  // Las caras junto a las estrellas: solo con foto, sin verme a mí, sin sesión ni bloqueos.
+  const faces = async () => (await as(ids.luis, `select negocio_id, display_name, avatar_url from public.friends_by_place()`)).rows;
+  await admin(`update public.user_profiles set avatar_url = null where user_id = $1`, [ids.ana]);
+  if ((await faces()).length) throw new Error('face without a photo');
+  await admin(`update public.user_profiles set avatar_url = 'https://example.com/ana.jpg' where user_id = $1`, [ids.ana]);
+  const shown = await faces();
+  if (shown.length !== 1 || shown[0].display_name !== 'Ana P.' || shown[0].negocio_id !== business) throw new Error(JSON.stringify(shown));
+  await rejects(as(null, `select * from public.friends_by_place()`), /permission denied/);
+  await admin(`update public.profile_follows set status = 'pending' where follower_id = $1 and followed_id = $2`, [ids.luis, ids.ana]);
+  if ((await faces()).length) throw new Error('pending request sees faces');
+  await admin(`update public.profile_follows set status = 'accepted' where follower_id = $1 and followed_id = $2`, [ids.luis, ids.ana]);
   await as(ids.ana, `insert into public.blocked_users (blocker_id, blocked_user_id) values ($1, $2)`, [ids.ana, ids.luis]);
   const blocked = (await as(ids.luis, `select * from public.following_activity()`)).rows;
   if (blocked.length) throw new Error('blocked person activity visible');
+  if ((await faces()).length) throw new Error('blocked person face visible');
   await as(ids.ana, `delete from public.blocked_users where blocker_id = $1`, [ids.ana]);
 });
 await check('Pro: platillo destacado solo con Pro y solo mientras dure', async () => {

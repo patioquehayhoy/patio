@@ -8,6 +8,7 @@ import { localMenuDate } from './menu-date';
 import { publicCurrency } from './prices';
 import { publicMenuPrices, withMenuPrecios, type PublicMenuPrice } from './menu-prices';
 import { autoVegetarian, isVegetarian } from './dish-diet';
+import { placeAreas } from './place-map';
 
 export function cleanMenuText(value?: string): string | undefined {
   if (!value) return undefined;
@@ -116,16 +117,20 @@ function extractPatioMenuMatches(patio: Patio, query: string): PatioDishMatch[] 
 function extractPatioIdentityMatch(patio: Patio, query: string): PatioDishMatch | null {
   const q = normalize(query);
   const stem = q.replace(/(?:es|s)$/u, '');
-  const identity = normalize([patio.name, ...patio.categories, patio.reason, patio.area].join(' '));
-  if (!identity.includes(q) && (stem.length < 3 || !identity.includes(stem))) return null;
+  // Con varias sucursales, todas sus colonias: «roma» y «toks roma» encuentran a Toks
+  // aunque su dirección principal sea otra (13 dic 2026).
   const name = normalize(patio.name);
   const category = normalize(patio.categories.join(' '));
-  const area = normalize(patio.area);
+  const area = normalize(placeAreas(patio));
+  const identity = normalize([name, category, patio.reason, area].join(' '));
+  const asked = q.split(/\s+/);
+  const both = asked.length > 1 && asked.some((word) => name.includes(word)) && asked.every((word) => `${name} ${area}`.includes(word));
+  if (!both && !identity.includes(q) && (stem.length < 3 || !identity.includes(stem))) return null;
   const score = name === q
     ? 150
     : name.startsWith(q)
       ? 125
-      : name.includes(q)
+      : both || name.includes(q)
         ? 105
         : category.includes(stem || q)
           ? 52

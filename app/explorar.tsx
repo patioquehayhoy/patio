@@ -34,10 +34,11 @@ import { noWidow } from '@/lib/typography';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { createCollection, getCollections, type PatioCollection } from '@/lib/collections';
 import { PATIO_CATEGORIES } from '@/lib/patio-categories';
-import type { Patio } from '@/lib/patios';
+import { pinId, placeHref, placePins, placeWhere, type PlacePin } from '@/lib/place-map';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
+import { setKnownLocation } from '@/lib/use-known-location';
 import { useMapLocation } from '@/lib/use-map-location';
 
 // Degradado del contorno de acento (pin seleccionado y match de búsqueda):
@@ -285,10 +286,10 @@ export default function ExplorarScreen() {
     clearSavedMapFilter,
     closeSheet,
     closeSearch,
-    distanceLabelForPatio,
     handleQueryChange,
     handleSubmitSearch,
     searchFor,
+    here,
     idleMode,
     initialLoading,
     isFiltering,
@@ -297,7 +298,9 @@ export default function ExplorarScreen() {
     submittedQuery,
     savedIds,
     mapFilteredPatios,
+    markMapMoved,
     searchActive,
+    searchFrom,
     searchInputRef,
     searchPending,
     setAiMode,
@@ -307,13 +310,13 @@ export default function ExplorarScreen() {
     visiblePatios,
   } = useFoodieExploreController();
   useEffect(() => () => pinTimers.current.forEach(clearTimeout), []);
-  const openPatioFromPin = useCallback((patioId: string) => {
+  const openPatioFromPin = useCallback((pin: PlacePin) => {
     if (pinNavigationPending.current) return;
     pinNavigationPending.current = true;
-    setPressedPinId(patioId);
+    setPressedPinId(pin.id);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
     pinTimers.current.push(setTimeout(() => {
-      router.push(`/patio/${patioId}`);
+      router.push(placeHref(pin.patio, pin.key));
       pinTimers.current.push(setTimeout(() => {
         setPressedPinId(null);
         pinNavigationPending.current = false;
@@ -364,6 +367,9 @@ export default function ExplorarScreen() {
     collections,
   })), [topMatchPerPatio, filters, collections, activeSavedCategories, savedIds]);
   const matchingPatioIds = useMemo(() => new Set(filteredMatches.map((match) => match.patio.id)), [filteredMatches]);
+  // De cada resultado, una sola sucursal: la que nombraste o la más cercana en la zona que
+  // buscas. Es la de su fila, la que encuadra la cámara y la que abre su ficha (13 dic 2026).
+  const matchWhere = useMemo(() => new Map(filteredMatches.map(({ patio }) => [patio.id, placeWhere(patio, here, { near: searchFrom, asked: submittedQuery })])), [filteredMatches, here, searchFrom, submittedQuery]);
   const filteredPinIds = useMemo(() => new Set(filteredPins.map((patio) => patio.id)), [filteredPins]);
   // Los pines de match/muted cambian de CONTENIDO nativo (se agrega/quita la
   // capa de degradado, cambia el relleno a opaco, cambia opacity/tappable)
@@ -432,7 +438,7 @@ export default function ExplorarScreen() {
   // otra cuando el panel termina de medir sus tres filas. Nunca porque el
   // mapa se movió, las filas se volvieron a medir o los lugares se
   // recargaron al volver de una ficha. Antes el encuadre dependía del alto
-  // medido del panel, y las filas muestran la distancia al centro del mapa:
+  // medido del panel, y las filas mostraban la distancia al centro del mapa:
   // encuadrar movía el centro, la distancia cambiaba de largo, la fila de
   // alto y la cámara volvía a encuadrar, sin parar (Parco, 3 dic 2026).
   const fitBottom = filteringSheetBottom + mediumSheetHeight;
@@ -452,8 +458,9 @@ export default function ExplorarScreen() {
     if (sameResults && (last.settled || last.bottom === fitBottom)) return;
     framedSearch.current = { key: matchedResultIdsKey, bottom: fitBottom, settled: sameResults };
     const found = filteredMatches
-      .map((match) => match.patio)
-      .filter((patio) => !patio.offMap && patio.latitude > 0 && patio.longitude !== 0);
+      .filter(({ patio }) => !patio.offMap)
+      .map(({ patio }) => matchWhere.get(patio.id)!)
+      .filter((point) => point.latitude !== 0 && point.longitude !== 0);
     if (found.length === 0) {
       // Cero resultados: no mover el mapa. Ni Airbnb reposiciona el mapa sin
       // listados que ubicar (airbnb.com/help/article/252 — el mapa se mueve
@@ -494,7 +501,7 @@ export default function ExplorarScreen() {
     // el sheet respecto al grande, no su alto real), así el encuadre
     // siempre reserva exactamente lo que el sheet tapa, ni más ni menos.
     mapRef.current?.fitToCoordinates(
-      found.map((patio) => ({ latitude: patio.latitude, longitude: patio.longitude })),
+      found.map(({ latitude, longitude }) => ({ latitude, longitude })),
       { edgePadding: { top: insets.top + 132, right: 54, bottom: fitBottom, left: 54 }, animated: true },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -530,7 +537,9 @@ export default function ExplorarScreen() {
     setAnimatingPinIds(new Set());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [shouldCluster]);
-  const stableMapPatios = useMemo(() => allPatios.filter((patio) => !patio.offMap && patio.latitude > 0 && patio.longitude !== 0), [allPatios]);
+  // Un pin por lugar y, con sucursales, uno por cada una, todos iguales: cada quien toca la
+  // suya y la ficha abre en esa.
+  const pins = useMemo(() => allPatios.flatMap((patio) => placePins(patio)), [allPatios]);
   // Rejilla fija de 6×5 = 30 celdas (mismo límite `row>5`/`column>4` de
   // siempre). Antes `clusters` era un array que solo incluía las celdas con
   // lugares — al hacer zoom/pan, la rejilla se recalculaba con celdas
@@ -546,27 +555,27 @@ export default function ExplorarScreen() {
   const CLUSTER_ROWS = 6;
   const CLUSTER_COLS = 5;
   const clusterCells = useMemo(() => {
-    const cells = new Map<string, { patios: Patio[]; latitude: number; longitude: number }>();
+    const cells = new Map<string, { pins: PlacePin[]; latitude: number; longitude: number }>();
     if (!shouldCluster) return cells;
     const latStep = mapRegion.latitudeDelta / CLUSTER_ROWS;
     const lngStep = mapRegion.longitudeDelta / CLUSTER_COLS;
     const minLat = mapRegion.latitude - mapRegion.latitudeDelta / 2;
     const minLng = mapRegion.longitude - mapRegion.longitudeDelta / 2;
 
-    filteredPins.forEach((patio) => {
-      if (isFiltering && !matchingPatioIds.has(patio.id)) return;
-      const row = Math.floor((patio.latitude - minLat) / latStep);
-      const column = Math.floor((patio.longitude - minLng) / lngStep);
+    pins.forEach((pin) => {
+      if (!filteredPinIds.has(pin.patio.id) || (isFiltering && !matchingPatioIds.has(pin.patio.id))) return;
+      const row = Math.floor((pin.latitude - minLat) / latStep);
+      const column = Math.floor((pin.longitude - minLng) / lngStep);
       if (row < 0 || row >= CLUSTER_ROWS || column < 0 || column >= CLUSTER_COLS) return;
       const key = `${row}:${column}`;
-      const cell = cells.get(key) ?? { patios: [], latitude: 0, longitude: 0 };
-      cell.patios.push(patio);
-      cell.latitude += patio.latitude;
-      cell.longitude += patio.longitude;
+      const cell = cells.get(key) ?? { pins: [], latitude: 0, longitude: 0 };
+      cell.pins.push(pin);
+      cell.latitude += pin.latitude;
+      cell.longitude += pin.longitude;
       cells.set(key, cell);
     });
     return cells;
-  }, [filteredPins, mapRegion, shouldCluster, isFiltering, matchingPatioIds]);
+  }, [filteredPinIds, pins, mapRegion, shouldCluster, isFiltering, matchingPatioIds]);
   useEffect(() => {
     if (!REDRAWS_MARKERS) return;
     const frame = requestAnimationFrame(() => {
@@ -592,8 +601,10 @@ export default function ExplorarScreen() {
   const placeActions = usePlaceActions();
   const scrollViewKey = `${sheetView.mounted}:${sheetView.filtering}`;
   const edges = useScrollEdges(scrollViewKey);
-  const { centerOnLocation, locating, location, cancelLocation } = useMapLocation((point) => {
+  const { centerOnLocation, locating, cancelLocation } = useMapLocation((point) => {
     manualMapPosition.current = true;
+    markMapMoved(false);
+    setKnownLocation(point);
     // Revealing the map keeps the searched term, filters and highlighted pins.
     dismissSheet();
     mapRef.current?.animateToRegion({ ...point, latitudeDelta: 0.009, longitudeDelta: 0.009 }, 420);
@@ -623,10 +634,11 @@ export default function ExplorarScreen() {
 
   const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
   // Abrir/correr las ruedas no debe reconciliar cientos de vistas AIRMap.
-  const patioMarkerElements = useMemo(() => stableMapPatios.map((patio) => {
+  const patioMarkerElements = useMemo(() => pins.map((pin) => {
+    const { patio } = pin;
     const included = filteredPinIds.has(patio.id);
-    const selected = pressedPinId === patio.id;
-    const isAnimatingSelection = animatingPinIds.has(patio.id);
+    const selected = pressedPinId === pin.id;
+    const isAnimatingSelection = animatingPinIds.has(pin.id);
     const showSelectedOverlay = selected || isAnimatingSelection;
     const isMuted = included && isFiltering && !matchingPatioIds.has(patio.id);
     // El anillo de selección y el borde de "match" son el mismo color de
@@ -641,10 +653,10 @@ export default function ExplorarScreen() {
       <Marker
         // Al seguir o dejar de seguir cambia el color: la llave nueva rehace el
         // dibujo del pin (los marcadores no se redibujan solos).
-        key={`${patio.id}-${followed ? 'sigue' : 'no'}`}
-        ref={marker => { if (marker) markerRefs.current.set(patio.id, marker); else markerRefs.current.delete(patio.id); }}
-        accessibilityLabel={`Abrir ${patio.name}`}
-        coordinate={{ latitude: patio.latitude, longitude: patio.longitude }}
+        key={`${pin.id}-${followed ? 'sigue' : 'no'}`}
+        ref={marker => { if (marker) markerRefs.current.set(pin.id, marker); else markerRefs.current.delete(pin.id); }}
+        accessibilityLabel={`Abrir ${pin.label}`}
+        coordinate={{ latitude: pin.latitude, longitude: pin.longitude }}
         // Antes los que no hacían match se mostraban atenuados (18%) en vez
         // de ocultarse — se sentían como "fantasmas" ensuciando el mapa.
         // Ahora, mientras hay búsqueda activa, solo se ven los que sí hacen
@@ -659,7 +671,7 @@ export default function ExplorarScreen() {
         onPress={(event: any) => {
           if (!included) return;
           event.stopPropagation?.();
-          openPatioFromPin(patio.id);
+          openPatioFromPin(pin);
         }}>
         <View style={s.pinHitArea}>
           {showCategoryIcons || showSelectedOverlay ? <>
@@ -669,10 +681,10 @@ export default function ExplorarScreen() {
               style={[
                 s.pinSelectedGlowPosition,
                 {
-                  opacity: getSelectedPinAnim(patio.id),
+                  opacity: getSelectedPinAnim(pin.id),
                   transform: [
                     { rotate: '-45deg' },
-                    { scale: getSelectedPinAnim(patio.id).interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
+                    { scale: getSelectedPinAnim(pin.id).interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
                   ],
                 },
               ]}>
@@ -701,48 +713,18 @@ export default function ExplorarScreen() {
         </View>
       </Marker>
     );
-  }), [animatingPinIds, filteredPinIds, getSelectedPinAnim, isFiltering, matchingPatioIds, matchTrackWindow, openPatioFromPin, pinGlowColors, pressedPinId, s, savedSet, shouldCluster, showCategoryIcons, stableMapPatios, theme]);
-
-  // Otras sucursales abiertas hoy (lib/puntos.ts, 2026-11-21): el mismo lugar
-  // en otro punto del mapa. Se ven y se tocan igual que su pin principal y
-  // abren la misma ficha; mientras el mapa agrupa, se esconden con los demás.
-  const extraMarkerElements = useMemo(() => stableMapPatios.flatMap((patio) => (patio.extraPositions ?? []).map((point, index) => {
-    const included = filteredPinIds.has(patio.id);
-    const isMuted = included && isFiltering && !matchingPatioIds.has(patio.id);
-    const visible = included && !shouldCluster && !isMuted;
-    const followed = savedSet.has(patio.id);
-    return (
-      <Marker
-        key={`${patio.id}#${index}-${followed ? 'sigue' : 'no'}`}
-        accessibilityLabel={`Abrir ${patio.name}`}
-        coordinate={point}
-        opacity={visible ? 1 : 0}
-        tappable={visible}
-        tracksViewChanges={false}
-        onPress={(event: any) => {
-          if (!included) return;
-          event.stopPropagation?.();
-          openPatioFromPin(patio.id);
-        }}>
-        <View style={s.pinHitArea}>
-          {showCategoryIcons ? (
-            <PlaceDrop category={patio.categories[0] ?? 'Fondita'} followed={followed} />
-          ) : <View style={s.mapDotWrap}><View style={[s.mapDot, !followed && { backgroundColor: theme.text }]} /></View>}
-        </View>
-      </Marker>
-    );
-  })), [filteredPinIds, isFiltering, matchingPatioIds, openPatioFromPin, s, savedSet, shouldCluster, showCategoryIcons, stableMapPatios, theme]);
+  }), [animatingPinIds, filteredPinIds, getSelectedPinAnim, isFiltering, matchingPatioIds, matchTrackWindow, openPatioFromPin, pinGlowColors, pins, pressedPinId, s, savedSet, shouldCluster, showCategoryIcons, theme]);
 
   const clusterMarkerElements = useMemo(() => clusterGridKeys.map((key) => {
     const cell = clusterCells.get(key);
-    const visible = !!cell && cell.patios.length > 0;
-    const latitude = cell && visible ? cell.latitude / cell.patios.length : FOODIE_INITIAL_REGION.latitude;
-    const longitude = cell && visible ? cell.longitude / cell.patios.length : FOODIE_INITIAL_REGION.longitude;
+    const visible = !!cell && cell.pins.length > 0;
+    const latitude = cell && visible ? cell.latitude / cell.pins.length : FOODIE_INITIAL_REGION.latitude;
+    const longitude = cell && visible ? cell.longitude / cell.pins.length : FOODIE_INITIAL_REGION.longitude;
     return (
       <Marker
         key={`cluster-${key}`}
         ref={marker => { if (marker) clusterRefs.current.set(key, marker); else clusterRefs.current.delete(key); }}
-        accessibilityLabel={cell ? `${cell.patios.length} ${cell.patios.length === 1 ? 'lugar' : 'lugares'}, acercar mapa` : undefined}
+        accessibilityLabel={cell ? `${cell.pins.length} ${cell.pins.length === 1 ? 'lugar' : 'lugares'}, acercar mapa` : undefined}
         coordinate={{ latitude, longitude }}
         opacity={visible ? 1 : 0}
         tappable={visible}
@@ -751,9 +733,9 @@ export default function ExplorarScreen() {
           if (!visible || !cell) return;
           event.stopPropagation?.();
           Haptics.selectionAsync().catch(() => {});
-          if (cell.patios.length > 1) {
+          if (cell.pins.length > 1) {
             mapRef.current?.fitToCoordinates(
-              cell.patios.map((patio) => ({ latitude: patio.latitude, longitude: patio.longitude })),
+              cell.pins.map((pin) => ({ latitude: pin.latitude, longitude: pin.longitude })),
               { edgePadding: { top: 190, right: 54, bottom: 150, left: 54 }, animated: true },
             );
           } else {
@@ -788,7 +770,7 @@ export default function ExplorarScreen() {
           showsBuildings={false}
           showsCompass={false}
           showsMyLocationButton={false}
-          showsUserLocation={location !== null}
+          showsUserLocation={here !== null}
           followsUserLocation={false}
           showsPointsOfInterest={false}
           showsTraffic={false}
@@ -809,6 +791,7 @@ export default function ExplorarScreen() {
             else closeSheet();
           }}
           onPanDrag={() => {
+            markMapMoved(true);
             // Si la persona mueve el mapa, la cámara ya no se mueve sola hasta la
             // siguiente búsqueda (como Apple Maps).
             if (isFiltering) { manualMapPosition.current = true; Keyboard.dismiss(); return; }
@@ -819,7 +802,6 @@ export default function ExplorarScreen() {
             setVisibleRegion(region);
           }}>
           {patioMarkerElements}
-          {extraMarkerElements}
           {clusterMarkerElements}
           {/*
           {stableMapPatios.map((patio) => {
@@ -1091,47 +1073,46 @@ export default function ExplorarScreen() {
                 )
               ) : (
                 <Group style={s.results}>
-                  {filteredMatches.map((match, index) => (
-                    <PlaceRow
-                      key={`${match.patio.id}-${match.item.name}`}
-                      patio={match.patio}
-                      // Platillo primero cuando lo que coincidió es un platillo;
-                      // si coincidió el lugar (nombre, giro, colonia), su fila de siempre.
-                      dish={match.section === 'LUGAR' ? undefined : match.item}
-                      // Platillo con foto: mantenerlo presionado la muestra, como en la ficha.
-                      peek={match.section !== 'LUGAR' && match.item.photo ? {
-                        open: (pageY) => {
-                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                          setResultPeek({ item: { name: match.item.name, description: match.item.description, price: publicCurrency(match.item.price) || undefined, photo: match.item.photo!, hash: match.item.photoHash, by: match.patio.name, count: 1 }, touchY: pageY });
-                        },
-                        close: () => setResultPeek(null),
-                      } : undefined}
-                      actions={placeActions}
-                      distanceLabel={distanceLabelForPatio(match.patio)}
-                      accessibilityLabel={match.section === 'LUGAR'
-                        ? undefined
-                        : [`${match.item.name}${publicCurrency(match.item.price) ? `, ${publicCurrency(match.item.price)}` : ''}`, `en ${match.patio.name}`, match.patio.area, distanceLabelForPatio(match.patio)].filter(Boolean).join(', ')}
-                      onLayout={index < SHEET_MEDIUM_ROWS ? (event) => {
-                        const height = Math.max(60, Math.ceil(event.nativeEvent.layout.height));
-                        setSheetRowHeights((current) => current[index] === height ? current : current.map((value, row) => row === index ? height : value));
-                      } : undefined}
-                      onPress={() => {
-                        Keyboard.dismiss();
-                        void recordRecentPatio(match.patio, 'searched').catch(() => {});
-                        // Al platillo: la ficha baja hasta él (Jev, 86 %), sin abrir sus fotos.
-                        router.push(match.section === 'LUGAR'
-                          ? `/patio/${match.patio.id}`
-                          : { pathname: '/patio/[id]', params: { id: match.patio.id, platillo: match.item.name } });
-                      }}
-                      onPressIn={() => {
-                        // El toque resalta el pin; desplazar la lista no
-                        // debe cambiar la posición ni los resultados del mapa.
-                        if (match.patio.latitude <= 0) return;
-                        setPressedPinId(match.patio.id);
-                      }}
-                      onPressOut={() => setPressedPinId((id) => (id === match.patio.id ? null : id))}
-                    />
-                  ))}
+                  {filteredMatches.map((match, index) => {
+                    const where = matchWhere.get(match.patio.id)!;
+                    const pin = pinId(match.patio.id, where.key);
+                    return (
+                      <PlaceRow
+                        key={`${match.patio.id}-${match.item.name}`}
+                        patio={match.patio}
+                        // Platillo primero cuando lo que coincidió es un platillo;
+                        // si coincidió el lugar (nombre, giro, colonia), su fila de siempre.
+                        dish={match.section === 'LUGAR' ? undefined : match.item}
+                        // Platillo con foto: mantenerlo presionado la muestra, como en la ficha.
+                        peek={match.section !== 'LUGAR' && match.item.photo ? {
+                          open: (pageY) => {
+                            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                            setResultPeek({ item: { name: match.item.name, description: match.item.description, price: publicCurrency(match.item.price) || undefined, photo: match.item.photo!, hash: match.item.photoHash, by: match.patio.name, count: 1 }, touchY: pageY });
+                          },
+                          close: () => setResultPeek(null),
+                        } : undefined}
+                        actions={placeActions}
+                        where={where}
+                        distance
+                        onLayout={index < SHEET_MEDIUM_ROWS ? (event) => {
+                          const height = Math.max(60, Math.ceil(event.nativeEvent.layout.height));
+                          setSheetRowHeights((current) => current[index] === height ? current : current.map((value, row) => row === index ? height : value));
+                        } : undefined}
+                        onPress={() => {
+                          Keyboard.dismiss();
+                          void recordRecentPatio(match.patio, 'searched').catch(() => {});
+                          // Al platillo: la ficha baja hasta él (Jev, 86 %), sin abrir sus fotos.
+                          router.push(placeHref(match.patio, where.key, match.section === 'LUGAR' ? {} : { platillo: match.item.name }));
+                        }}
+                        onPressIn={() => {
+                          // El toque resalta el pin; desplazar la lista no
+                          // debe cambiar la posición ni los resultados del mapa.
+                          setPressedPinId(pin);
+                        }}
+                        onPressOut={() => setPressedPinId((id) => (id === pin ? null : id))}
+                      />
+                    );
+                  })}
                 </Group>
               )
             ) : listPatios.length === 0 ? (
@@ -1146,7 +1127,7 @@ export default function ExplorarScreen() {
             ) : (
               <Group style={s.results}>
                 {listPatios.map((patio) => (
-                  <PlaceRow key={patio.id} patio={patio} actions={placeActions} distanceLabel={distanceLabelForPatio(patio)} onPress={() => router.push(`/patio/${patio.id}`)} />
+                  <PlaceRow key={patio.id} patio={patio} actions={placeActions} distance onPress={() => router.push(`/patio/${patio.id}`)} />
                 ))}
               </Group>
             )}

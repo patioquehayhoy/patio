@@ -77,6 +77,7 @@ function fixture(overrides = {}) {
     new Function('require', 'module', 'exports', '__DEV__', 'requestAnimationFrame', 'cancelAnimationFrame', output)((id) => {
       if (Object.hasOwn(mocks, id)) return mocks[id];
       if (id.startsWith('@/')) return load(`${id.slice(2)}.ts`);
+      if (id.startsWith('./')) return load(path.posix.join(path.posix.dirname(file), `${id}.ts`));
       throw new Error(`Unexpected dependency: ${id}`);
     }, module, module.exports, false, callback => { callback(); return 1; }, () => {});
     return module.exports;
@@ -220,7 +221,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     searchActive: true, query: 'mole', isFiltering: true, searchPending: false, initialLoading: false,
     sheetMode: null, topMatchPerPatio: [{ patio: patios[0], item: { name: 'Mole' } }], visiblePatios: patios, idleMode: false, searchInputRef: { current: null },
     closeSheet() { throw new Error('Search swipe must preserve mole'); }, closeSearch() {}, clearSavedMapFilter() {},
-    distanceLabelForPatio() {}, handleQueryChange(text) { controller.query = text; }, handleSubmitSearch() {}, searchFor() {}, openSearch() {}, setAiMode() {}, setVisibleRegion() {},
+    here: null, searchFrom: initialRegion, submittedQuery: 'mole', handleQueryChange(text) { controller.query = text; }, handleSubmitSearch() {}, searchFor() {}, openSearch() {}, setAiMode() {}, setVisibleRegion() {}, markMapMoved() {},
   };
   const filters = {}; const filterContext = { filters, setFilters() {} };
   const tabScroll = { onScroll() {}, reveal() {} };
@@ -244,6 +245,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     '@/lib/foodie-filters-context': { useFoodieFilters: () => filterContext },
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => tabScroll, useHideTabBarWhile: () => {} },
     '@/lib/use-sheet-keyboard': { useSheetKeyboard: () => ({ keyboardInset: 0, keyboardVisible: false }) },
+    '@/lib/use-known-location': { setKnownLocation() {} },
     '@/lib/use-map-location': { useMapLocation: () => ({ centerOnLocation() {}, cancelLocation() {}, locating: false, location: null }) },
     '@/lib/use-scroll-edges': { useScrollEdges: () => ({ onLayout() {}, onContentSizeChange() {}, onScroll() {} }) },
     '@/lib/recent-patios': { recordRecentPatio: async () => {} },

@@ -1,0 +1,408 @@
+{
+ "app": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías, cocinas económicas y cafés cercanos. Arriba hay un mapa con un punto por lugar y tu ubicación; abajo, una lista de los mismos lugares. Cada lugar de la lista lleva un punto verde si está abierto. Tocar un lugar abre su página, con el menú, la dirección completa y el horario.",
+ "con": {
+  "nada": "No dice dónde está. Se ve en el mapa de arriba y en la página del lugar. No ocupa espacio.",
+  "distancia": "«300 m» o «1.2 km». Siempre corto, en el mismo renglón de la calificación.",
+  "minutos": "«5 min a pie» o «15 min a pie». Es un cálculo aproximado. Corto, en el mismo renglón de la calificación.",
+  "colonia": "«Narvarte» o «Jardines del Pedregal de San Ángel». Ocupa un renglón más, así que cabe un lugar menos en la pantalla.",
+  "colonia_distancia": "«Narvarte · 300 m» o «Jardines del Pedregal de San Ángel · 1.2 km». Ocupa un renglón más, así que cabe un lugar menos en la pantalla.",
+  "calle": "«Dr. Vértiz 123» o «Av. División del Norte 2462, local 4». Ocupa un renglón más, así que cabe un lugar menos en la pantalla."
+ },
+ "sin": {
+  "nada": "No dice dónde está. Se ve en el mapa de arriba y en la página del lugar. No ocupa espacio.",
+  "colonia": "«Narvarte» o «Jardines del Pedregal de San Ángel». Ocupa un renglón más, así que cabe un lugar menos en la pantalla.",
+  "calle": "«Dr. Vértiz 123» o «Av. División del Norte 2462, local 4». Ocupa un renglón más, así que cabe un lugar menos en la pantalla."
+ },
+ "situaciones": {
+  "cerca": "Son las 2 de la tarde, tienes hambre y vas a ir a pie. Todos los lugares de la lista están a menos de 2 km de ti.",
+  "lejos": "Estás en tu casa y buscas dónde comer el sábado. Moviste el mapa a otra parte de la ciudad, a 9 km.",
+  "sin_ubicacion": "Abriste la app y no le diste permiso de saber dónde estás, así que no puede decirte distancias."
+ },
+ "texto": {
+  "distancia": {
+   "300 m": "«300 m»",
+   "a 300 m": "«a 300 m»",
+   "A 300 m de ti": "«A 300 m de ti»"
+  },
+  "minutos": {
+   "5 min a pie": "«5 min a pie», solo texto",
+   "icono 5 min": "el dibujo de una persona caminando y «5 min»",
+   "5 min": "«5 min», sin dibujo",
+   "5 min a pie · 300 m": "«5 min a pie · 300 m»"
+  },
+  "colonia": {
+   "Narvarte": "«Narvarte»",
+   "En Narvarte": "«En Narvarte»",
+   "Col. Narvarte": "«Col. Narvarte»",
+   "Narvarte, Benito Juárez": "«Narvarte, Benito Juárez»"
+  }
+ },
+ "comensales": {
+  "oficina": {
+   "cerca": {
+    "nada": 0.01,
+    "distancia": 0.2366666666666667,
+    "minutos": 0.6666666666666667,
+    "colonia": 0.013333333333333334,
+    "colonia_distancia": 0.06666666666666667,
+    "calle": 0.006666666666666667
+   },
+   "cerca_facil": {
+    "nada": 0.12666666666666665,
+    "distancia": 0.44999999999999996,
+    "minutos": 0.4,
+    "colonia": 0.01,
+    "colonia_distancia": 0.013333333333333334,
+    "calle": 0.0
+   },
+   "lejos": {
+    "nada": 0.03333333333333333,
+    "distancia": 0.3766666666666667,
+    "minutos": 0.06333333333333334,
+    "colonia": 0.14,
+    "colonia_distancia": 0.3566666666666667,
+    "calle": 0.03
+   },
+   "lejos_facil": {
+    "nada": 0.3666666666666667,
+    "distancia": 0.41000000000000003,
+    "minutos": 0.07666666666666666,
+    "colonia": 0.06,
+    "colonia_distancia": 0.08666666666666667,
+    "calle": 0.0
+   },
+   "sin_ubicacion": {
+    "nada": 0.19666666666666666,
+    "colonia": 0.4,
+    "calle": 0.4033333333333333
+   },
+   "sin_ubicacion_facil": {
+    "nada": 0.9166666666666667,
+    "colonia": 0.07,
+    "calle": 0.013333333333333334
+   },
+   "texto_distancia": {
+    "300 m": 0.5800000000000001,
+    "a 300 m": 0.13,
+    "A 300 m de ti": 0.29
+   },
+   "texto_minutos": {
+    "5 min a pie": 0.18666666666666665,
+    "icono 5 min": 0.41,
+    "5 min": 0.19,
+    "5 min a pie · 300 m": 0.21333333333333332
+   },
+   "texto_colonia": {
+    "Narvarte": 0.4766666666666667,
+    "En Narvarte": 0.22666666666666668,
+    "Col. Narvarte": 0.2066666666666667,
+    "Narvarte, Benito Juárez": 0.09
+   }
+  },
+  "senor": {
+   "cerca": {
+    "nada": 0.01,
+    "distancia": 0.3566666666666667,
+    "minutos": 0.5,
+    "colonia": 0.023333333333333334,
+    "colonia_distancia": 0.10666666666666666,
+    "calle": 0.0033333333333333335
+   },
+   "cerca_facil": {
+    "nada": 0.26666666666666666,
+    "distancia": 0.32999999999999996,
+    "minutos": 0.3666666666666667,
+    "colonia": 0.023333333333333334,
+    "colonia_distancia": 0.013333333333333334,
+    "calle": 0.0
+   },
+   "lejos": {
+    "nada": 0.03666666666666667,
+    "distancia": 0.52,
+    "minutos": 0.05666666666666667,
+    "colonia": 0.13,
+    "colonia_distancia": 0.22,
+    "calle": 0.03666666666666667
+   },
+   "lejos_facil": {
+    "nada": 0.43666666666666665,
+    "distancia": 0.35,
+    "minutos": 0.02666666666666667,
+    "colonia": 0.11000000000000001,
+    "colonia_distancia": 0.07,
+    "calle": 0.006666666666666667
+   },
+   "sin_ubicacion": {
+    "nada": 0.15666666666666668,
+    "colonia": 0.44999999999999996,
+    "calle": 0.3933333333333333
+   },
+   "sin_ubicacion_facil": {
+    "nada": 0.7866666666666667,
+    "colonia": 0.18666666666666668,
+    "calle": 0.02666666666666667
+   },
+   "texto_distancia": {
+    "300 m": 0.4933333333333334,
+    "a 300 m": 0.12333333333333335,
+    "A 300 m de ti": 0.38333333333333336
+   },
+   "texto_minutos": {
+    "5 min a pie": 0.4066666666666667,
+    "icono 5 min": 0.26333333333333336,
+    "5 min": 0.23333333333333334,
+    "5 min a pie · 300 m": 0.09666666666666668
+   },
+   "texto_colonia": {
+    "Narvarte": 0.5933333333333334,
+    "En Narvarte": 0.14,
+    "Col. Narvarte": 0.13,
+    "Narvarte, Benito Juárez": 0.13666666666666666
+   }
+  },
+  "estudiante": {
+   "cerca": {
+    "nada": 0.006666666666666667,
+    "distancia": 0.36,
+    "minutos": 0.5266666666666666,
+    "colonia": 0.01,
+    "colonia_distancia": 0.09333333333333332,
+    "calle": 0.0033333333333333335
+   },
+   "cerca_facil": {
+    "nada": 0.24666666666666665,
+    "distancia": 0.39,
+    "minutos": 0.3433333333333334,
+    "colonia": 0.006666666666666667,
+    "colonia_distancia": 0.013333333333333334,
+    "calle": 0.0
+   },
+   "lejos": {
+    "nada": 0.05,
+    "distancia": 0.45999999999999996,
+    "minutos": 0.06666666666666667,
+    "colonia": 0.13,
+    "colonia_distancia": 0.2733333333333333,
+    "calle": 0.02
+   },
+   "lejos_facil": {
+    "nada": 0.29666666666666663,
+    "distancia": 0.5433333333333332,
+    "minutos": 0.02666666666666667,
+    "colonia": 0.05666666666666667,
+    "colonia_distancia": 0.07666666666666667,
+    "calle": 0.0
+   },
+   "sin_ubicacion": {
+    "nada": 0.24,
+    "colonia": 0.5333333333333333,
+    "calle": 0.22666666666666668
+   },
+   "sin_ubicacion_facil": {
+    "nada": 0.8433333333333334,
+    "colonia": 0.14666666666666667,
+    "calle": 0.01
+   },
+   "texto_distancia": {
+    "300 m": 0.38666666666666666,
+    "a 300 m": 0.18,
+    "A 300 m de ti": 0.43333333333333335
+   },
+   "texto_minutos": {
+    "5 min a pie": 0.3333333333333333,
+    "icono 5 min": 0.3733333333333333,
+    "5 min": 0.18666666666666668,
+    "5 min a pie · 300 m": 0.10666666666666667
+   },
+   "texto_colonia": {
+    "Narvarte": 0.46333333333333326,
+    "En Narvarte": 0.25333333333333335,
+    "Col. Narvarte": 0.21000000000000002,
+    "Narvarte, Benito Juárez": 0.07333333333333333
+   }
+  },
+  "mama": {
+   "cerca": {
+    "nada": 0.006666666666666667,
+    "distancia": 0.2733333333333333,
+    "minutos": 0.62,
+    "colonia": 0.02,
+    "colonia_distancia": 0.06666666666666667,
+    "calle": 0.013333333333333334
+   },
+   "cerca_facil": {
+    "nada": 0.14666666666666667,
+    "distancia": 0.40666666666666673,
+    "minutos": 0.41666666666666663,
+    "colonia": 0.016666666666666666,
+    "colonia_distancia": 0.013333333333333334,
+    "calle": 0.0
+   },
+   "lejos": {
+    "nada": 0.043333333333333335,
+    "distancia": 0.41000000000000003,
+    "minutos": 0.15333333333333332,
+    "colonia": 0.13,
+    "colonia_distancia": 0.24,
+    "calle": 0.023333333333333334
+   },
+   "lejos_facil": {
+    "nada": 0.23333333333333334,
+    "distancia": 0.41333333333333333,
+    "minutos": 0.09666666666666668,
+    "colonia": 0.11000000000000001,
+    "colonia_distancia": 0.14,
+    "calle": 0.006666666666666667
+   },
+   "sin_ubicacion": {
+    "nada": 0.19333333333333333,
+    "colonia": 0.46,
+    "calle": 0.3466666666666667
+   },
+   "sin_ubicacion_facil": {
+    "nada": 0.8233333333333334,
+    "colonia": 0.15333333333333335,
+    "calle": 0.023333333333333334
+   },
+   "texto_distancia": {
+    "300 m": 0.41999999999999993,
+    "a 300 m": 0.09666666666666666,
+    "A 300 m de ti": 0.4833333333333333
+   },
+   "texto_minutos": {
+    "5 min a pie": 0.31666666666666665,
+    "icono 5 min": 0.30666666666666664,
+    "5 min": 0.20333333333333337,
+    "5 min a pie · 300 m": 0.17333333333333334
+   },
+   "texto_colonia": {
+    "Narvarte": 0.45,
+    "En Narvarte": 0.29666666666666663,
+    "Col. Narvarte": 0.12666666666666668,
+    "Narvarte, Benito Juárez": 0.12666666666666665
+   }
+  },
+  "foraneo": {
+   "cerca": {
+    "nada": 0.01,
+    "distancia": 0.26333333333333336,
+    "minutos": 0.58,
+    "colonia": 0.03333333333333333,
+    "colonia_distancia": 0.10666666666666666,
+    "calle": 0.006666666666666667
+   },
+   "cerca_facil": {
+    "nada": 0.15333333333333332,
+    "distancia": 0.45,
+    "minutos": 0.32,
+    "colonia": 0.05,
+    "colonia_distancia": 0.02666666666666667,
+    "calle": 0.0
+   },
+   "lejos": {
+    "nada": 0.04,
+    "distancia": 0.47,
+    "minutos": 0.07333333333333333,
+    "colonia": 0.13,
+    "colonia_distancia": 0.26666666666666666,
+    "calle": 0.02
+   },
+   "lejos_facil": {
+    "nada": 0.30333333333333334,
+    "distancia": 0.41000000000000003,
+    "minutos": 0.07333333333333333,
+    "colonia": 0.09999999999999999,
+    "colonia_distancia": 0.11000000000000001,
+    "calle": 0.0033333333333333335
+   },
+   "sin_ubicacion": {
+    "nada": 0.22333333333333333,
+    "colonia": 0.4866666666666667,
+    "calle": 0.29
+   },
+   "sin_ubicacion_facil": {
+    "nada": 0.8700000000000001,
+    "colonia": 0.11,
+    "calle": 0.02
+   },
+   "texto_distancia": {
+    "300 m": 0.38,
+    "a 300 m": 0.12666666666666668,
+    "A 300 m de ti": 0.49333333333333335
+   },
+   "texto_minutos": {
+    "5 min a pie": 0.2866666666666667,
+    "icono 5 min": 0.37333333333333335,
+    "5 min": 0.07333333333333333,
+    "5 min a pie · 300 m": 0.26666666666666666
+   },
+   "texto_colonia": {
+    "Narvarte": 0.49000000000000005,
+    "En Narvarte": 0.24333333333333335,
+    "Col. Narvarte": 0.13666666666666666,
+    "Narvarte, Benito Juárez": 0.13
+   }
+  },
+  "jubilada": {
+   "cerca": {
+    "nada": 0.01,
+    "distancia": 0.2733333333333333,
+    "minutos": 0.5366666666666667,
+    "colonia": 0.06333333333333334,
+    "colonia_distancia": 0.09333333333333334,
+    "calle": 0.023333333333333334
+   },
+   "cerca_facil": {
+    "nada": 0.21666666666666667,
+    "distancia": 0.2733333333333334,
+    "minutos": 0.36,
+    "colonia": 0.10666666666666666,
+    "colonia_distancia": 0.04,
+    "calle": 0.0033333333333333335
+   },
+   "lejos": {
+    "nada": 0.03666666666666667,
+    "distancia": 0.27,
+    "minutos": 0.12,
+    "colonia": 0.22,
+    "colonia_distancia": 0.30666666666666664,
+    "calle": 0.04666666666666667
+   },
+   "lejos_facil": {
+    "nada": 0.32666666666666666,
+    "distancia": 0.3733333333333333,
+    "minutos": 0.07333333333333333,
+    "colonia": 0.10666666666666667,
+    "colonia_distancia": 0.10666666666666666,
+    "calle": 0.013333333333333334
+   },
+   "sin_ubicacion": {
+    "nada": 0.16,
+    "colonia": 0.42666666666666664,
+    "calle": 0.41333333333333333
+   },
+   "sin_ubicacion_facil": {
+    "nada": 0.8966666666666667,
+    "colonia": 0.08666666666666667,
+    "calle": 0.016666666666666666
+   },
+   "texto_distancia": {
+    "300 m": 0.23333333333333334,
+    "a 300 m": 0.09333333333333334,
+    "A 300 m de ti": 0.6733333333333332
+   },
+   "texto_minutos": {
+    "5 min a pie": 0.34,
+    "icono 5 min": 0.3633333333333333,
+    "5 min": 0.17333333333333334,
+    "5 min a pie · 300 m": 0.12333333333333332
+   },
+   "texto_colonia": {
+    "Narvarte": 0.42333333333333334,
+    "En Narvarte": 0.29666666666666663,
+    "Col. Narvarte": 0.21666666666666667,
+    "Narvarte, Benito Juárez": 0.06333333333333332
+   }
+  }
+ }
+}

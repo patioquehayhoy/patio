@@ -16,7 +16,7 @@ Contrato posterior de columnas y elipsis, tras auditar Uber Base/Material:
 ## Un solo sistema (28 y 29 nov 2026)
 
 Manda sobre cualquier otra medida de este archivo. Se ve en el brandbook
-(`artifacts/patio-sistema.html`, parte 2 «Interfaz»); decisión y excepciones en
+(`artifacts/patio-sistema.html`, partes 2 a 4: Fundamentos, Patrones y Componentes); decisión y excepciones en
 [HOMOLOGACION](HOMOLOGACION_2026-11-28.md) y, para botones, esquinas, contorno y aire,
 [BOTONES_Y_ESQUINAS](BOTONES_Y_ESQUINAS_2026-11-29.md); números en `lib/theme.tsx`; lo
 cuida `scripts/tests/interface-system.test.cjs`.

@@ -4,7 +4,7 @@ Parco: «ya al final solo sería homologar la interfaz, porque siento que hay
 componentes con distintos paddings laterales, tamaños, etc.». Se midió en el
 código (103 archivos, 1,636 estilos, 232 íconos, 287 controles). §1–§3 son el
 **antes**; §4, el sistema que aprobó («sí me late», 28 nov); §6, lo construido. Se
-ve completo en el brandbook: `artifacts/patio-sistema.html`, parte 2 «Interfaz».
+ve completo en el brandbook: `artifacts/patio-sistema.html`, partes 2 a 4 (Fundamentos, Patrones y Componentes).
 
 > **29 nov:** botones, esquinas, contorno, aire (adentro 12, etiqueta 28, texto 84), líneas
 > y títulos cambiaron con lo oficial de Apple: manda

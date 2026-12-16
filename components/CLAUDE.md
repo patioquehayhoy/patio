@@ -269,7 +269,7 @@ La etiqueta «Nombre del menú (opcional)» se queda por ahora (Parco: «déjalo
 Decisión, medidas y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial
 de Apple (aire, esquinas, contorno, botones, sin líneas),
 `docs/BOTONES_Y_ESQUINAS_2026-11-29.md`. Se ve en el brandbook
-(`artifacts/patio-sistema.html`, parte 2). Reglas al usarlas:
+(`artifacts/patio-sistema.html`, partes 2 a 4). Reglas al usarlas:
 
 - `Group` dibuja el fondo y el contorno (encima, sin mover nada): `padded` si adentro no
   van filas, `outline={null}` si la caja va en color. Una caja que se toca entera es

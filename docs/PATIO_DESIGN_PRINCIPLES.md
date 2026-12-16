@@ -204,7 +204,7 @@ igual (Jakob Nielsen, Nielsen Norman Group). Por eso:
 
 Una medida por función en toda la app. Si algo no cabe, cambia el contenido, no
 la medida. Números, piezas y excepciones: [DESIGN_SYSTEM](DESIGN_SYSTEM.md), «Un
-solo sistema»; se ve en el brandbook (`artifacts/patio-sistema.html`, parte 2).
+solo sistema»; se ve en el brandbook (`artifacts/patio-sistema.html`, partes 2 a 4).
 Reabrió, con el sí de Parco, los márgenes de 20 y 24, los íconos de 21 y la letra
 de 14 (2 nov), los resultados del Mapa sin cajas (10 oct) y «Seguir» de 32. El 29 nov,
 con los valores oficiales de Apple: la cápsula y el alto de 54 de los botones, el 12 de

@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-16 (Claude) · brandbook
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Brandbook 2.0: seis partes como la HIG de Apple
+(Fundamentos, Patrones y Componentes nuevos), letra y composición corregidas y animación solo en
+lo que explica algo. Producción sin cambios. Siguiente: QA general de Parco.
+
 ## Cierre 2026-12-16 (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). La dirección de la ficha en un renglón, el mapita abre

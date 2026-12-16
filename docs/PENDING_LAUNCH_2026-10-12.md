@@ -15,6 +15,12 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-16 (Claude)
+
+- [x] Brandbook 2.0: seis partes como la HIG de Apple, 49 páginas, Color y Calle corregidas,
+  sin mayúsculas, al día con la barra del negocio, el Aviso y la ficha.
+- [ ] Parco: QA general en el iPhone.
+
 ## Corte 2026-12-15 (Claude)
 
 - [x] ~~Ruta dibujada~~: quitada el 16 dic con el mapa en grande; tocar el mapita abre Mapas.

@@ -237,17 +237,24 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   la persona, con la distancia de esa misma (`placeWhere`); en el Mapa, la de la zona que
   buscas o la que nombraste («toks roma»). Nunca la colonia de una y los metros de otra.
 - La ficha enseña una sola: la que tocaste en el Mapa (`sucursal`), si no la más cercana y,
-  sin ubicación, la principal. Debajo, a 16, un solo renglón: «Otras 12 sucursales» o «Otra
-  sucursal — Roma · 2.4 km». Nunca una tira por cada una.
-- Ese renglón abre `app/mapa/[id]` con las más cercanas a la vista (`elegir`). La elegida va
-  en naranja y más grande (`DropPin`); tocar otra cambia nombre, dirección y minutos. Al
-  regresar, la ficha enseña la que quedó elegida (`leaveBranch`, `takeBranch`).
-- El mapa en grande acaba donde empieza la barra: el logo y el aviso legal de Apple no se
-  tapan (HIG, «Maps»).
+  sin ubicación, la principal.
+- **Bajo el mapita, un solo renglón** (Parco, 15 dic 2026, opción B de
+  `docs/design/direccion-ficha-2-2026-12-15.png`): la letra del renglón del horario (12/16
+  regular, `textMute`, íconos de 14). A la izquierda 📍 y la dirección; a la derecha la tiendita
+  con cuántas sucursales más hay y WhatsApp. Sin minutos ni km (la distancia ya va arriba, junto
+  a los seguidores; «¿cómo sabes que voy en coche?»). Nada en negritas.
+- Tocar el mapita abre Mapas (Google Maps en Android) directo, sin escoger a pie o en auto
+  (`openInMaps`): la app de mapas usa el modo de la persona, como Google Maps.
+- La tiendita abre el Mapa principal buscando el lugar (`buscar`): ahí salen todas.
+- Sin mapa en grande dentro de Patio ni ruta dibujada (16 dic 2026): Parco sintió esa pantalla a
+  medias; se borraron `app/mapa/[id]`, `lib/route.ts`, `lib/travel.ts` y `modules/patio-rutas`
+  (siguen en git, commit 71d58db).
 - Dónde está la persona se sabe una sola vez para toda la app (`lib/use-known-location.ts`).
 - Todas las sucursales comparten menú, horario y reseñas.
-- La ruta dibujada (`lib/route.ts`, `modules/patio-rutas`) solo sale en iPhone y con una
-  versión de la app que traiga el módulo; sin él, los minutos son estimados.
+- Lo que dice Patio y no el negocio («Se acabó por hoy») usa la misma `NoticeCard` en gris
+  (`system`): Jev, 15 dic, 94 % lo distingue así del naranja del negocio.
+- Un vínculo de texto con flecha (› o ⌄) lleva la flecha de 12; la flecha de una fila, 16. La
+  que apunta abajo abre ahí mismo; la de la derecha lleva a otro lado (como Apple).
 
 ## Editor: todo arriba, en una sola barra (Parco, 2026-12-01)
 

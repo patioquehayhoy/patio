@@ -21,6 +21,9 @@ type Props = {
   mode: 'public' | 'own' | 'preview';
   /** Vista previa sin aviso todavía: en gris; el naranja llega con el aviso. */
   empty?: boolean;
+  /** Lo que dice Patio, no el negocio («Se acabó por hoy»): en el gris del sistema, para que no
+   *  se confunda con un aviso suyo (Jev, 15 dic 2026: 94 % lo distingue en gris). */
+  system?: boolean;
   onToggleLike?: (like: boolean) => void;
   onComment?: () => void;
   onShare?: () => void;
@@ -34,7 +37,7 @@ type Props = {
  * sus detalles (7 dic 2026). Sin «volver a publicar».
  * La misma tarjeta en la ficha, en Mi Patio y en la vista previa de «Promoción».
  */
-export function NoticeCard({ notice, placeName, mode, empty = false, onToggleLike, onComment, onShare, style }: Props) {
+export function NoticeCard({ notice, placeName, mode, empty = false, system = false, onToggleLike, onComment, onShare, style }: Props) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const { burst, show } = useLikeBurst();
@@ -73,7 +76,7 @@ export function NoticeCard({ notice, placeName, mode, empty = false, onToggleLik
   );
 
   return (
-    <Group padded={!image} outline={null} style={[s.notice, empty && s.noticeEmpty, !!image && s.noticeWithImage, style]}>
+    <Group padded={!image} outline={null} style={[s.notice, (empty || system) && s.noticeEmpty, !!image && s.noticeWithImage, style]}>
       {!!image && (
         <Pressable onPress={tapImage} disabled={!canLike} accessible={false}>
           <Image source={{ uri: image }} style={s.noticeImage} contentFit="cover" transition={200} accessibilityIgnoresInvertColors />
@@ -83,7 +86,7 @@ export function NoticeCard({ notice, placeName, mode, empty = false, onToggleLik
       {!!image && actions}
       <View style={image ? [s.noticeRow, withActions && s.noticeRowAfterActions] : s.noticeRowPlain}
         accessible accessibilityLabel={`Aviso de ${placeName}: ${notice.body}${details ? `. ${details}` : ''}`}>
-        <Ionicons name={icon} size={IconSize.control} color={empty ? theme.textMute : theme.accent} />
+        <Ionicons name={icon} size={IconSize.control} color={empty ? theme.textMute : system ? theme.textSecondary : theme.accent} />
         <View style={s.noticeCopy}>
           <Text style={[s.noticeText, empty && s.noticeTextEmpty]} allowFontScaling={true}>{noWidow(notice.body)}</Text>
           {!!details && <Text style={s.noticeDetails} allowFontScaling={true}>{noWidow(details)}</Text>}

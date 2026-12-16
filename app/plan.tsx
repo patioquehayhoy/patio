@@ -51,7 +51,7 @@ function PlanCard({ t, name, tagline, price, was, unit, badge, highlight, action
     </View>)}</View>
     {benefits.length > PREVIEW && <TouchableOpacity activeOpacity={0.7} onPress={() => setOpen((value) => !value)} accessibilityRole="button" style={s.more}>
       <Text style={[s.moreText, { color: t.textSecondary }]}>{open ? 'Mostrar menos' : 'Mostrar más'}</Text>
-      <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={t.textSecondary} />
+      <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={12} color={t.textSecondary} />
     </TouchableOpacity>}
   </Group>;
 }

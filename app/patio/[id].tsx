@@ -11,7 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
-import { Contour, Group, Lit, Row } from '@/components/group';
+import { Contour, Group, Lit } from '@/components/group';
 import { NoticeCard } from '@/components/notice-card';
 import { PostActions } from '@/components/post-actions';
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
@@ -38,7 +38,7 @@ import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/
 import { CommentSignInRequiredError, commentTimeLabel, deleteReviewComment, getReviewComments, isRealReviewId, postReviewComment, setCommentLike } from '@/lib/review-comments';
 import { reportContent, writeErrorMessage, type ReportReason } from '@/lib/content-safety';
 import { businessStatsLabel, getBusinessStats, getDishLikeCounts, type BusinessStats } from '@/lib/business-stats';
-import { arrivalLine, mainMark, markAddress, markDistance, miniMapPoints, otherBranches, placeMarks, rememberPlace, takeBranch } from '@/lib/place-map';
+import { mainMark, markAddress, markDistance, miniMapPoints, placeMarks, spotWhen } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
 import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
@@ -65,8 +65,7 @@ import { orderDishPhotos, type DishPhoto } from '@/lib/dish-photos-order';
 import { removeMyReviewPhoto, updateMyReviewPhoto } from '@/lib/ratings';
 import { isCartaName } from '@/lib/menu-carta';
 import { useKnownLocation } from '@/lib/use-known-location';
-import { useRoute } from '@/lib/route';
-import { preferredMode, routeMinutes } from '@/lib/travel';
+import { openInMaps } from '@/lib/directions';
 import { formatDistance } from '@/lib/geo';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { track } from '@/lib/analytics';
@@ -75,7 +74,8 @@ import { shareReview } from '@/lib/share-review';
 import { SimilarPlaces } from '@/components/similar-places';
 import { VerifiedMark } from '@/components/verified-mark';
 
-const WHATSAPP_SLOP = { top: 12, bottom: 12 };
+// Lo que se toca en el renglón de la dirección mide 16: con esto, 44.
+const ADDRESS_SLOP = { top: 14, bottom: 14, left: 6, right: 6 };
 
 type ReviewThreadReply = {
   id: string;
@@ -148,9 +148,6 @@ function makeStyles(t: Theme) {
     hero: { height: HERO_HEIGHT, backgroundColor: 'transparent', overflow: 'hidden' },
     heroImgMuted: { opacity: 0.55 },
     heroGradient: { ...StyleSheet.absoluteFillObject },
-    whatsappLink: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    whatsappCircle: { width: 20, height: 20, borderRadius: 10, backgroundColor: t.fill, alignItems: 'center', justifyContent: 'center' },
-    whatsappText: { ...Type.body, color: t.textSecondary },
     ownEmptyNav: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8 },
     ownNewsDot: { position: 'absolute', top: 8, right: 8, width: 8, height: 8, borderRadius: 4 },
     heroNav: { position: 'absolute', left: Layout.screen, right: Layout.screen, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
@@ -177,13 +174,16 @@ function makeStyles(t: Theme) {
     heroBio: { marginTop: 2 },
     heroFacts: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
     heroFactsUnderName: { marginTop: 4 },
-    addressRow: { marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    addressRow: { marginTop: 8, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
     addressRowAlone: { marginTop: 0 },
     addressText: { flex: 1, minWidth: 0 },
-    branches: { marginTop: 16 },
     // Cuánto tardas en llegar, arriba de la dirección: lo que decide si vas (Jev 65 %).
-    arrival: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
-    address: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
+    // La letra del renglón del horario (historyMetaText): 12/16 regular en gris tenue.
+    address: { ...Type.caption, color: t.textMute, flexShrink: 1 },
+    addressMeta: { ...Type.caption, color: t.textMute },
+    addressLine: { flexDirection: 'row', alignItems: 'flex-start', gap: 4 },
+    addressIcon: { marginTop: 1 },
+    addressAction: { flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 16 },
     // Sin descripción, el nombre ya trae su propio aire abajo (los rasgos
     // descendentes de Monument): 4 se ve igual de separado que 16 tras texto.
     heroMetaUnderName: { marginTop: 4 },
@@ -205,16 +205,12 @@ function makeStyles(t: Theme) {
     // El aviso queda en la esquina de la hoja: a 16 de arriba y del lado, y su esquina
     // es la de la hoja menos esos 16 (concéntrica, WWDC25 356; Parco, 1 dic 2026).
     // La tarjeta del aviso (components/notice-card) se traslapa con la hoja como lo demás.
-    notice: { marginTop: Layout.screen - 24, marginBottom: 24 },
+    notices: { marginTop: Layout.screen - 24, marginBottom: 24, gap: 8 },
     featuredLabel: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
     featuredLabelText: { ...Type.label, color: t.accent },
     payments: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     paymentIconBox: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
     // ── Menú agrupado ──
-    mananaCard: { backgroundColor: t.accentSoft, marginBottom: 24 },
-    mananaHead: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 8 },
-    mananaEyebrow: { ...Type.label, color: t.accent },
-    mananaBody: { fontSize: 15, fontWeight: '400', lineHeight: 20, color: t.text },
     // Jerarquía del menú (2026-11-08): la sección manda (marca, 21), el
     // platillo después (16 Semibold) y la descripción al final (13, gris).
     // Entre secciones, el doble que entre platillos (24 contra 12): el último
@@ -361,7 +357,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
   const [here] = useKnownLocation();
-  const [branch, setBranch] = useState<string | null>(openBranch ?? null);
+  const branch = openBranch ?? null;
   const [showSchedule, setShowSchedule] = useState(false);
   const [activeBadgeId, setActiveBadgeId] = useState<string | null>(null);
   // Alto fijo de la fila de datos: el del texto de reconocimiento más alto.
@@ -902,17 +898,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   // Dónde está (Parco, 5 y 13 dic 2026): su local con la gota de Explorar; con varias
   // sucursales, una sola, la que tocaste en el Mapa o la que te queda más cerca; en un
   // tianguis, donde se pone hoy (o el siguiente día que sale), con el doble círculo. Si en el
-  // mapa en grande escoges otra, al regresar la ficha enseña esa.
+  // Mapa escoges otra, la ficha enseña esa.
   const weekday = new Date().getDay();
   const placeMap = useMemo(() => (patio ? placeMarks(patio, weekday) : []), [patio, weekday]);
   const mapMark = patio ? mainMark(patio, placeMap, weekday, { here, key: branch }) : null;
   const km = markDistance(here, mapMark);
-  // Los minutos de la ruta de Apple se piden al acercarte al mapita, no al abrir cada ficha.
-  const route = useRoute(reviewsNear && km !== null ? here : null, mapMark, km === null ? 'walk' : preferredMode(km));
-  useFocusEffect(useCallback(() => {
-    const chosen = patio?.id ? takeBranch(patio.id) : null;
-    if (chosen) setBranch(chosen);
-  }, [patio?.id]));
   // Barra de secciones (menús de 4 secciones o más): aparece fija arriba en
   // cuanto el menú llega a la parte de arriba, marca la sección en pantalla y
   // lleva a la que toques. Patrón de las apps de comida (ley de Jakob). Sin
@@ -1336,25 +1326,25 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   // domicilio (su zona, nunca su calle).
   const modalidad = patio.modalidad ?? 'local';
   const puntos = patio.puntos ?? [];
-  // Arriba de la dirección, cuánto tardas en llegar; tocar el mapita abre el mapa en grande
-  // (app/mapa/[id]) y «Otras sucursales» lo abre con las más cercanas, para escoger.
+  // Tocar el mapita abre la app de mapas del teléfono (openInMaps); la tiendita de la
+  // dirección abre el Mapa principal buscando el lugar, donde salen todas sus sucursales.
   const mapPoints = mapMark ? miniMapPoints(here, mapMark) : [];
   const mapRegion = mapPoints.length ? regionFor(mapPoints) : null;
-  const arrival = arrivalLine(patio, here, mapMark, weekday, route ? routeMinutes(route.seconds) : null);
-  const others = otherBranches(placeMap, mapMark, here);
   const hasWhatsapp = !!patio.phone && !!patio.whatsapp;
   const hasMap = !!mapRegion;
   const placeAddress = modalidad === 'domicilio'
     ? ['Solo a domicilio', patio.area?.trim()].filter(Boolean).join(' · ')
     : mapMark?.kind === 'spot'
-      ? mapMark.today ? [`Hoy: ${mapMark.title}`, mapMark.detail].filter(Boolean).join(' · ') : mapMark.detail ?? ''
+      ? mapMark.today ? [`Hoy: ${mapMark.title}`, mapMark.detail].filter(Boolean).join(' · ') : [spotWhen(patio, mapMark, weekday), mapMark.detail].filter(Boolean).join(' · ')
       : modalidad === 'itinerante'
         ? ''
         : markAddress(mapMark ?? { detail: patio.address ?? null, area: patio.area ?? '' });
-  const openPlaceMap = (choose?: string) => {
-    rememberPlace(patio);
-    router.push({ pathname: '/mapa/[id]', params: { id: patio.id, ...(choose ? { sucursal: choose, elegir: '1' } : others && mapMark ? { sucursal: mapMark.key } : {}) } });
+  // Las demás sucursales se ven en el Mapa principal: busca el lugar y salen todas (15 dic 2026).
+  const branchCount = mapMark?.kind === 'place' ? placeMap.filter((mark) => mark.kind === 'place').length - 1 : 0;
+  const showBranches = () => {
+    router.navigate({ pathname: '/explorar', params: { buscar: patio.name } });
   };
+
   // Qué tan al día están los precios de la carta (2026-11-21): el mes en que
   // el negocio la cambió o confirmó «Siguen igual».
   const preciosLabel = patio.cartaPreciosAl ? (() => {
@@ -1573,25 +1563,30 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
 
         {/* Card traslapada */}
         <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; }}>
-          {!!highlights.notice && (
-            <NoticeCard
-              notice={highlights.notice}
-              placeName={patio.name}
-              mode={own ? 'own' : 'public'}
-              onToggleLike={handleNoticeLike}
-              onComment={handleNoticeComment}
-              onShare={handleNoticeShare}
-              style={s.notice}
-            />
-          )}
-          {soldOut && (
-            <Group padded outline={null} style={s.mananaCard}>
-              <View style={s.mananaHead}>
-                <Ionicons name="time-outline" size={12} color={theme.accent} />
-                <Text style={s.mananaEyebrow} allowFontScaling={true}>Se acabó por hoy</Text>
-              </View>
-              <Text style={s.mananaBody} allowFontScaling={true}>{noWidow(`${proxTexto ? `${proxTexto}. ` : ''}${isSaved ? 'Te avisamos cuando publique.' : 'Síguelo y te avisamos cuando publique.'}`)}</Text>
-            </Group>
+          {/* Los avisos de la ficha son una sola pieza (Parco, 15 dic 2026): el del negocio y «Se
+              acabó por hoy» con la misma caja, ícono y columna de texto; juntos, a 8. El de Patio va
+              en gris (Jev: sirve 2.7 de 4 y 94 % lo distingue así del naranja del negocio). */}
+          {(!!highlights.notice || soldOut) && (
+            <View style={s.notices}>
+              {!!highlights.notice && (
+                <NoticeCard
+                  notice={highlights.notice}
+                  placeName={patio.name}
+                  mode={own ? 'own' : 'public'}
+                  onToggleLike={handleNoticeLike}
+                  onComment={handleNoticeComment}
+                  onShare={handleNoticeShare}
+                />
+              )}
+              {soldOut && (
+                <NoticeCard
+                  notice={{ kind: 'operation', body: 'Se acabó por hoy', details: `${proxTexto ? `${proxTexto}. ` : ''}${isSaved ? 'Te avisamos cuando publique.' : 'Síguelo y te avisamos cuando publique.'}` }}
+                  placeName={patio.name}
+                  mode="preview"
+                  system
+                />
+              )}
+            </View>
           )}
           {/* Menú del día — agrupado por sección. Si ya se acabó, solo se
               atenúa: el aviso de arriba ya lo dice, sin caja ni etiqueta extra. */}
@@ -1920,10 +1915,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
             {!!mapMark && !!mapRegion && (
               <TouchableOpacity
                 accessibilityLabel={`Ver ${patio.name} en el mapa`}
-                accessibilityHint="Abre el mapa en grande, con cómo llegar"
+                accessibilityHint="Abre Mapas con cómo llegar"
                 accessibilityRole="button"
                 style={s.mapPanel}
-                onPress={() => openPlaceMap()}
+                onPress={() => openInMaps(mapMark)}
                 activeOpacity={Press.control}>
                 <MapView
                   customMapStyle={theme.isDark ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
@@ -1950,33 +1945,34 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                 <Contour />
               </TouchableOpacity>
             )}
-            {/* Bajo el mapa: la dirección a la izquierda (nunca se corta) y WhatsApp a
-                la derecha, chico y gris como el autor de una lista: un círculo de 20 con
-                el logo (Parco, 4 dic 2026). Sin dirección, WhatsApp se queda a la izquierda. */}
-            {(!!arrival || !!placeAddress || !!pedidosHasta || hasWhatsapp) && (
+            {/* Bajo el mapa, un solo renglón con la letra del horario (Parco, 15 dic 2026, opción B:
+                12 regular en gris tenue e íconos de 14): la dirección a la izquierda y, a la
+                derecha, las demás sucursales (la tiendita y cuántas) y WhatsApp. Sin minutos ni
+                km: la distancia ya va arriba y Mapas sabe cómo vas. */}
+            {(!!placeAddress || !!pedidosHasta || hasWhatsapp || branchCount > 0) && (
               <View style={[s.addressRow, !hasMap && s.addressRowAlone]}>
-                {(!!arrival || !!placeAddress || !!pedidosHasta) && (
+                <View style={[s.addressText, s.addressLine]}>
+                  {!!placeAddress && <Ionicons name="location-outline" size={14} color={theme.textMute} style={s.addressIcon} />}
                   <View style={s.addressText}>
-                    {!!arrival && <Text style={s.arrival} allowFontScaling={true}>{noWidow(arrival)}</Text>}
                     {!!placeAddress && <Text style={s.address} allowFontScaling={true}>{noWidow(placeAddress)}</Text>}
                     {!!pedidosHasta && <Text style={s.address} allowFontScaling={true}>{noWidow(pedidosHasta)}</Text>}
                   </View>
+                </View>
+                {branchCount > 0 && (
+                  <TouchableOpacity activeOpacity={Press.control} style={s.addressAction} hitSlop={ADDRESS_SLOP} onPress={showBranches}
+                    accessibilityRole="button" accessibilityLabel={branchCount === 1 ? 'Otra sucursal' : `Otras ${branchCount} sucursales`} accessibilityHint="Las enseña en el mapa">
+                    <Ionicons name="storefront-outline" size={14} color={theme.textMute} />
+                    <Text style={s.addressMeta} allowFontScaling={true}>{branchCount}</Text>
+                  </TouchableOpacity>
                 )}
                 {hasWhatsapp && (
-                  <TouchableOpacity activeOpacity={Press.control} style={s.whatsappLink} hitSlop={WHATSAPP_SLOP} onPress={handleWhatsapp}
+                  <TouchableOpacity activeOpacity={Press.control} style={s.addressAction} hitSlop={ADDRESS_SLOP} onPress={handleWhatsapp}
                     accessibilityRole="link" accessibilityLabel={`Escribir por WhatsApp a ${patio.name}`}>
-                    <View style={s.whatsappCircle}><Ionicons name="logo-whatsapp" size={12} color={theme.textSecondary} /></View>
-                    <Text style={s.whatsappText} allowFontScaling={true}>WhatsApp</Text>
+                    <Ionicons name="logo-whatsapp" size={14} color={theme.textMute} />
+                    <Text style={s.addressMeta} allowFontScaling={true}>WhatsApp</Text>
                   </TouchableOpacity>
                 )}
               </View>
-            )}
-            {/* Con varias sucursales, un solo renglón: las demás se escogen en el mapa
-                (Parco, 13 dic 2026; antes, una tira por cada una). */}
-            {others && (
-              <Group style={s.branches}>
-                <Row title={others.title} value={others.value} chevron onPress={() => openPlaceMap(others.open)} accessibilityHint="Abre el mapa para escoger" />
-              </Group>
             )}
           </View>
 

@@ -1,6 +1,6 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountSettings } from '@/components/account-settings';
@@ -10,7 +10,6 @@ import { fonderoPalette } from '@/lib/fondero-palette';
 import { getFonditaId } from '@/lib/user-store';
 import { getMyRole } from '@/lib/team';
 import { Layout, useTheme } from '@/lib/theme';
-import { noWidow } from '@/lib/typography';
 
 // Ajustes del negocio (1 dic 2026): lo abre el engrane de Mi Patio, como el del perfil
 // del comensal. Solo ajustes: quién publica contigo, tu plan, avisos, apariencia, ayuda
@@ -22,7 +21,6 @@ export default function PerfilScreen() {
   const c = fonderoPalette(theme.isDark);
   // El plan lo ve y lo paga solo el propietario principal (Equipo, fase 1).
   const [principal, setPrincipal] = useState(true);
-  const demoMode = __DEV__ && !getFonditaId();
 
   useFocusEffect(useCallback(() => {
     let active = true;
@@ -38,7 +36,6 @@ export default function PerfilScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Ajustes" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
       <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
-        {demoMode && <Text style={[s.demoLabel, { color: c.textSecondary }]}>{noWidow('Datos de ejemplo · acceso sin registro')}</Text>}
         <View>
           <SettingsGroup c={sc} label="Negocio">
             <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
@@ -53,5 +50,4 @@ export default function PerfilScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  demoLabel: { fontSize: 13, lineHeight: 18, marginTop: 4 },
 });

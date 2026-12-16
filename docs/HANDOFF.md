@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-16 (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). La dirección de la ficha en un renglón, el mapita abre
+Mapas directo, la tiendita abre el Mapa principal; fuera el mapa en grande y la ruta dibujada; lo
+que dice Patio en gris con la pieza del aviso. Producción sin cambios. Siguiente: QA de Parco.
+
 ## Cierre 2026-12-15 (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). La ruta dibujada compila; «Fondero» de desarrollo entra a

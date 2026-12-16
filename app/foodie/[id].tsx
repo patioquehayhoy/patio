@@ -405,7 +405,6 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
               </View>
             </View>
             {!!profile.bio && <Text style={[s.bio, { color: theme.text }]} allowFontScaling={true}>{noWidow(profile.bio)}</Text>}
-            {demo && root && <Text style={[s.demoLabel, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Datos de ejemplo · acceso sin registro')}</Text>}
             {isMine ? (
               <CompactButton style={s.follow} tone="neutral" label="Editar perfil" onPress={() => router.push('/perfil-comunidad')} />
             ) : (
@@ -557,5 +556,4 @@ const s = StyleSheet.create({
   statValue: { ...Type.body, fontWeight: '700', fontVariant: ['tabular-nums'] },
   statLabel: { ...Type.note },
   locked: { alignItems: 'center', marginTop: 24, marginHorizontal: Layout.screen, paddingVertical: 24 },
-  demoLabel: { ...Type.caption, marginTop: 8 },
 });

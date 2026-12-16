@@ -52,9 +52,8 @@ quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
 
 - **Ubicación mientras usas la app, con tu permiso:** para mostrarte lo que hay cerca o
   ubicar tu negocio. No guardamos el punto exacto donde estás.
-- **Cómo llegar:** en iPhone, la ruta a un lugar y sus minutos los calcula Apple Maps
-  con tu ubicación y la del lugar. Esa consulta va directo de tu teléfono a Apple, no pasa
-  por Patio, y la ruta solo vive en la memoria de la app mientras la ves.
+- **Cómo llegar:** al tocar el mapa de un lugar se abre la app de mapas de tu teléfono
+  (Apple Maps o Google Maps) con la ruta. Patio solo le pasa la ubicación del lugar.
 - **«Tus visitas», solo si lo activas** (permiso de ubicación «Siempre»): tu teléfono
   usa tu ubicación, también con la app cerrada o sin usarla, para notar cuándo entras a
   uno de los lugares de Patio cercanos (a menos de 100 m) y cuándo sales. Al servidor
@@ -135,7 +134,7 @@ aviso:
 | Supabase | Base de datos, cuentas, correos de acceso y almacenamiento de fotos |
 | Anthropic | Leer la foto y los platillos de tu menú, ayudarte a dar de alta tu negocio y entender búsquedas |
 | Expo | Entregar notificaciones a tu teléfono |
-| Apple y Google | Notificaciones del sistema, mapas, rutas para llegar (Apple, en iPhone) y cobro del plan Pro |
+| Apple y Google | Notificaciones del sistema, mapas y cobro del plan Pro |
 
 Algunos de estos proveedores tratan los datos fuera de México, por ejemplo en Estados
 Unidos, siempre por nuestra cuenta.

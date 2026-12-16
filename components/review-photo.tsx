@@ -71,7 +71,7 @@ export function ReviewPhoto({ photo, load, onOpenInMenu }: {
           {!!onOpenInMenu && (
             <TouchableOpacity activeOpacity={0.7} style={s.menuLink} onPress={onOpenInMenu} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Ver ${photo.dish ?? 'el platillo'} en el menú`}>
               <Text style={s.menuLinkText} allowFontScaling={true}>Ver en el menú</Text>
-              <Ionicons name="chevron-forward" size={14} color={theme.accent} />
+              <Ionicons name="chevron-forward" size={12} color={theme.accent} />
             </TouchableOpacity>
           )}
         </View>
@@ -144,7 +144,7 @@ export function ReviewPhotos({ photos, load, inMenu, onOpenInMenu }: {
               {!!linkFor(shown) && (
                 <TouchableOpacity activeOpacity={0.7} style={s.menuLink} onPress={linkFor(shown)} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Ver ${shown.dish ?? 'el platillo'} en el menú`}>
                   <Text style={s.menuLinkText} allowFontScaling={true}>Ver en el menú</Text>
-                  <Ionicons name="chevron-forward" size={14} color={theme.accent} />
+                  <Ionicons name="chevron-forward" size={12} color={theme.accent} />
                 </TouchableOpacity>
               )}
             </View>

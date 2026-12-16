@@ -178,7 +178,7 @@ function makeStyles(t: Theme) {
 }
 
 export default function ExplorarScreen() {
-  const params = useLocalSearchParams<{ collection?: string; saved?: string }>();
+  const params = useLocalSearchParams<{ collection?: string; saved?: string; buscar?: string }>();
   const { theme } = useTheme();
   const s = useMemo(() => makeStyles(theme), [theme]);
   const accentTransparent = useMemo(() => accentToTransparentRgba(theme.accent), [theme.accent]);
@@ -323,6 +323,16 @@ export default function ExplorarScreen() {
       }, 360));
     }, 145));
   }, []);
+  // Las sucursales de un lugar, desde la tiendita de su ficha (15 dic 2026): se busca su nombre y
+  // el mapa enseña todas, como al escribirlo en el buscador.
+  const askedSearch = useRef<string | null>(null);
+  useEffect(() => {
+    const wanted = params.buscar?.trim();
+    if (!wanted || askedSearch.current === wanted) return;
+    askedSearch.current = wanted;
+    frameNextSearch();
+    searchFor(wanted);
+  }, [params.buscar, searchFor]);
   const { filters, setFilters } = useFoodieFilters();
   const [collections, setCollections] = useState<PatioCollection[]>([]);
   useEffect(() => {

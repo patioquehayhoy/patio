@@ -1,0 +1,9620 @@
+{
+ "estudio": {
+  "nombre": "avisos-ruta-sucursales",
+  "app": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas. La página de cada lugar trae su menú del día, reseñas, horario, un mapita y la dirección. Arriba del menú pueden salir avisos en una caja de color naranja suave: los que escribe el negocio («Pastel de zanahoria, 20 % de descuento», «Hoy cerramos temprano, 4 pm»).",
+  "preguntas": [
+   {
+    "id": "aviso_sirve",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Son las 6 de la tarde, abres la página de una pastelería y ya no hay nada de lo de hoy. ¿Qué tanto te sirve que arriba del menú diga «Se acabó por hoy. Mañana abre 10 am. Síguelo y te avisamos cuando publique»?"
+   },
+   {
+    "id": "aviso_entender",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "igual": "La app pone sola una caja igual a la de los avisos del negocio (naranja suave, mismo ícono de reloj): «Se acabó por hoy. Mañana abre 10 am. Síguelo y te avisamos cuando publique». El menú se ve atenuado. Ocupa unos tres renglones.",
+     "gris": "La app pone sola una caja gris, distinta a la naranja de los avisos del negocio: «Se acabó por hoy. Mañana abre 10 am. Síguelo y te avisamos cuando publique». El menú se ve atenuado. Ocupa unos tres renglones.",
+     "renglon": "Sin caja: un renglón chico en gris justo arriba del menú, «Se acabó por hoy · mañana abre 10 am». El menú se ve atenuado. Ocupa un renglón.",
+     "nada": "No sale ningún aviso: solo el menú atenuado y los platillos tachados."
+    },
+    "texto": "Ya no hay nada de lo de hoy en ese lugar. ¿Con cuál de las `opciones` entiendes más rápido que hoy ya no hay?"
+   },
+   {
+    "id": "aviso_distinguir",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "igual": "La app pone sola una caja igual a la de los avisos del negocio (naranja suave, mismo ícono de reloj): «Se acabó por hoy. Mañana abre 10 am. Síguelo y te avisamos cuando publique». El menú se ve atenuado. Ocupa unos tres renglones.",
+     "gris": "La app pone sola una caja gris, distinta a la naranja de los avisos del negocio: «Se acabó por hoy. Mañana abre 10 am. Síguelo y te avisamos cuando publique». El menú se ve atenuado. Ocupa unos tres renglones.",
+     "renglon": "Sin caja: un renglón chico en gris justo arriba del menú, «Se acabó por hoy · mañana abre 10 am». El menú se ve atenuado. Ocupa un renglón.",
+     "nada": "No sale ningún aviso: solo el menú atenuado y los platillos tachados."
+    },
+    "texto": "¿Con cuál de las `opciones` distingues mejor lo que escribió el negocio de lo que dice la app?"
+   },
+   {
+    "id": "aviso_negocio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "igual": "La app pone sola una caja igual a la de los avisos del negocio (naranja suave, mismo ícono de reloj): «Se acabó por hoy. Mañana abre 10 am. Síguelo y te avisamos cuando publique». El menú se ve atenuado. Ocupa unos tres renglones.",
+     "gris": "La app pone sola una caja gris, distinta a la naranja de los avisos del negocio: «Se acabó por hoy. Mañana abre 10 am. Síguelo y te avisamos cuando publique». El menú se ve atenuado. Ocupa unos tres renglones.",
+     "renglon": "Sin caja: un renglón chico en gris justo arriba del menú, «Se acabó por hoy · mañana abre 10 am». El menú se ve atenuado. Ocupa un renglón.",
+     "nada": "No sale ningún aviso: solo el menú atenuado y los platillos tachados."
+    },
+    "texto": "Es la página de tu negocio y ya se acabó lo de hoy. ¿Cuál de las `opciones` te conviene más?"
+   },
+   {
+    "id": "ruta_usar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "dibujada": "En el mapa de la app se dibuja la ruta por las calles con los minutos a pie y en auto; si quieres que te guíe vuelta por vuelta, un botón abre Mapas o Google Maps.",
+     "opciones": "En el mapa de la app se dibujan dos o tres rutas para escoger, cada una con sus minutos; si quieres que te guíe vuelta por vuelta, un botón abre Mapas o Google Maps. Ocupa más espacio abajo del mapa.",
+     "guia": "La app te guía ahí mismo vuelta por vuelta, sin salirte, con la pantalla prendida mientras caminas o manejas.",
+     "afuera": "La app solo dice a cuántos minutos está; un botón abre Mapas o Google Maps con la ruta."
+    },
+    "texto": "Decidiste ir a una fonda que no conoces. ¿Cuál de las `opciones` usarías de verdad para llegar?"
+   },
+   {
+    "id": "ruta_decidir",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "dibujada": "En el mapa de la app se dibuja la ruta por las calles con los minutos a pie y en auto; si quieres que te guíe vuelta por vuelta, un botón abre Mapas o Google Maps.",
+     "opciones": "En el mapa de la app se dibujan dos o tres rutas para escoger, cada una con sus minutos; si quieres que te guíe vuelta por vuelta, un botón abre Mapas o Google Maps. Ocupa más espacio abajo del mapa.",
+     "guia": "La app te guía ahí mismo vuelta por vuelta, sin salirte, con la pantalla prendida mientras caminas o manejas.",
+     "afuera": "La app solo dice a cuántos minutos está; un botón abre Mapas o Google Maps con la ruta."
+    },
+    "texto": "Todavía no decides si ir. ¿Con cuál de las `opciones` decides más rápido si te queda cerca?"
+   },
+   {
+    "id": "suc_encontrar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "renglon": "Un renglón propio en la página, debajo de la dirección: «Otras 12 sucursales · la más cercana a 800 m». Al tocarlo se abre el mapa grande para escoger. Ocupa un renglón entero con su ícono y su flecha.",
+     "mapita": "En el mapita de la página se ven las sucursales cercanas como puntos; al tocar el mapita se abre en grande y escoges ahí. Sin renglón extra.",
+     "texto": "Al final de la dirección, en el mismo renglón, un texto chico «+12 sucursales» que abre el mapa grande. No agrega renglones.",
+     "nada": "En la página solo sale la sucursal más cercana; las demás se ven en el mapa principal de la app."
+    },
+    "texto": "Abriste la página de una cafetería que tiene 13 sucursales. ¿Con cuál de las `opciones` encuentras más rápido la que te queda más cerca?"
+   },
+   {
+    "id": "suc_ordenada",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "renglon": "Un renglón propio en la página, debajo de la dirección: «Otras 12 sucursales · la más cercana a 800 m». Al tocarlo se abre el mapa grande para escoger. Ocupa un renglón entero con su ícono y su flecha.",
+     "mapita": "En el mapita de la página se ven las sucursales cercanas como puntos; al tocar el mapita se abre en grande y escoges ahí. Sin renglón extra.",
+     "texto": "Al final de la dirección, en el mismo renglón, un texto chico «+12 sucursales» que abre el mapa grande. No agrega renglones.",
+     "nada": "En la página solo sale la sucursal más cercana; las demás se ven en el mapa principal de la app."
+    },
+    "texto": "¿Con cuál de las `opciones` la página del lugar se ve más ordenada y menos cargada?"
+   },
+   {
+    "id": "suc_negocio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "renglon": "Un renglón propio en la página, debajo de la dirección: «Otras 12 sucursales · la más cercana a 800 m». Al tocarlo se abre el mapa grande para escoger. Ocupa un renglón entero con su ícono y su flecha.",
+     "mapita": "En el mapita de la página se ven las sucursales cercanas como puntos; al tocar el mapita se abre en grande y escoges ahí. Sin renglón extra.",
+     "texto": "Al final de la dirección, en el mismo renglón, un texto chico «+12 sucursales» que abre el mapa grande. No agrega renglones.",
+     "nada": "En la página solo sale la sucursal más cercana; las demás se ven en el mapa principal de la app."
+    },
+    "texto": "Tu negocio tiene varias sucursales. ¿Cuál de las `opciones` te conviene más en la página?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.3,
+      "gris": 0.33499999999999996,
+      "renglon": 0.29500000000000004,
+      "nada": 0.07
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.94,
+      "renglon": 0.04,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "gris",
+       "igual"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.095,
+      "opciones": 0.07500000000000001,
+      "guia": 0.225,
+      "afuera": 0.605
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "opciones",
+       "guia",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.07,
+      "opciones": 0.055,
+      "guia": 0.005,
+      "afuera": 0.8700000000000001
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.28500000000000003,
+      "mapita": 0.165,
+      "texto": 0.08,
+      "nada": 0.47
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "mapita",
+       "texto"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.13,
+      "texto": 0.15500000000000003,
+      "nada": 0.7050000000000001
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "texto",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.29
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.30500000000000005,
+      "gris": 0.29,
+      "renglon": 0.335,
+      "nada": 0.07
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "gris",
+       "igual"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.935,
+      "renglon": 0.045,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.165,
+      "opciones": 0.16,
+      "guia": 0.25,
+      "afuera": 0.425
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.10500000000000001,
+      "opciones": 0.035,
+      "guia": 0.0,
+      "afuera": 0.86
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "opciones",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.26,
+      "mapita": 0.18,
+      "texto": 0.11499999999999999,
+      "nada": 0.445
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "texto",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "texto",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.09,
+      "texto": 0.16999999999999998,
+      "nada": 0.725
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ],
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.76
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.29000000000000004,
+      "gris": 0.24,
+      "renglon": 0.33999999999999997,
+      "nada": 0.13
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.9299999999999999,
+      "renglon": 0.05,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.07,
+      "opciones": 0.13,
+      "guia": 0.325,
+      "afuera": 0.475
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "opciones",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.125,
+      "opciones": 0.09000000000000001,
+      "guia": 0.02,
+      "afuera": 0.7649999999999999
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "guia",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.41500000000000004,
+      "mapita": 0.16,
+      "texto": 0.09,
+      "nada": 0.33499999999999996
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ],
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.16499999999999998,
+      "texto": 0.14,
+      "nada": 0.68
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "texto",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.93
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.275,
+      "gris": 0.28,
+      "renglon": 0.375,
+      "nada": 0.07
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.005,
+      "gris": 0.945,
+      "renglon": 0.045,
+      "nada": 0.005
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ],
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.16,
+      "opciones": 0.14,
+      "guia": 0.345,
+      "afuera": 0.355
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "guia",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.065,
+      "opciones": 0.03,
+      "guia": 0.0,
+      "afuera": 0.905
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ],
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.33999999999999997,
+      "mapita": 0.07500000000000001,
+      "texto": 0.08,
+      "nada": 0.505
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "texto",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.185,
+      "texto": 0.195,
+      "nada": 0.605
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.61
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.38,
+      "gris": 0.225,
+      "renglon": 0.26,
+      "nada": 0.135
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ],
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.955,
+      "renglon": 0.035,
+      "nada": 0.0
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.155,
+      "opciones": 0.16,
+      "guia": 0.365,
+      "afuera": 0.32
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ],
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.16,
+      "opciones": 0.14,
+      "guia": 0.01,
+      "afuera": 0.69
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "guia",
+       "afuera",
+       "dibujada"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.3,
+      "mapita": 0.24,
+      "texto": 0.08,
+      "nada": 0.38
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.14500000000000002,
+      "texto": 0.24,
+      "nada": 0.605
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.69
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.445,
+      "gris": 0.19,
+      "renglon": 0.28500000000000003,
+      "nada": 0.08
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.92,
+      "renglon": 0.060000000000000005,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "igual",
+       "nada"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.125,
+      "opciones": 0.10500000000000001,
+      "guia": 0.395,
+      "afuera": 0.375
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "guia",
+       "afuera",
+       "dibujada"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.10500000000000001,
+      "opciones": 0.03,
+      "guia": 0.005,
+      "afuera": 0.86
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.44,
+      "mapita": 0.135,
+      "texto": 0.085,
+      "nada": 0.33999999999999997
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.095,
+      "texto": 0.135,
+      "nada": 0.76
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.12
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.33499999999999996,
+      "gris": 0.23,
+      "renglon": 0.32499999999999996,
+      "nada": 0.11
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "igual",
+       "nada"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.015,
+      "gris": 0.955,
+      "renglon": 0.03,
+      "nada": 0.0
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ],
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.11,
+      "opciones": 0.060000000000000005,
+      "guia": 0.375,
+      "afuera": 0.455
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.16,
+      "opciones": 0.14500000000000002,
+      "guia": 0.01,
+      "afuera": 0.685
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "dibujada",
+       "afuera",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.39,
+      "mapita": 0.275,
+      "texto": 0.105,
+      "nada": 0.22999999999999998
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.13,
+      "texto": 0.18,
+      "nada": 0.675
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "nada",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.09
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.47,
+      "gris": 0.09,
+      "renglon": 0.345,
+      "nada": 0.095
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ],
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.935,
+      "renglon": 0.05,
+      "nada": 0.005
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.2,
+      "opciones": 0.1,
+      "guia": 0.28500000000000003,
+      "afuera": 0.41500000000000004
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "dibujada",
+       "afuera",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.09,
+      "opciones": 0.08499999999999999,
+      "guia": 0.005,
+      "afuera": 0.8200000000000001
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.31,
+      "mapita": 0.225,
+      "texto": 0.08,
+      "nada": 0.385
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "nada",
+       "texto"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.175,
+      "texto": 0.255,
+      "nada": 0.56
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.85
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.30000000000000004,
+      "gris": 0.38,
+      "renglon": 0.245,
+      "nada": 0.075
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.945,
+      "renglon": 0.035,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "renglon",
+       "nada",
+       "igual",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.08,
+      "opciones": 0.09,
+      "guia": 0.155,
+      "afuera": 0.675
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.03,
+      "opciones": 0.015,
+      "guia": 0.0,
+      "afuera": 0.955
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.53,
+      "mapita": 0.14,
+      "texto": 0.04,
+      "nada": 0.29000000000000004
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.034999999999999996,
+      "mapita": 0.09,
+      "texto": 0.060000000000000005,
+      "nada": 0.815
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ],
+      [
+       "texto",
+       "nada",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.52
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.315,
+      "gris": 0.37,
+      "renglon": 0.23500000000000001,
+      "nada": 0.08
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.9299999999999999,
+      "renglon": 0.05,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "gris",
+       "igual"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.025,
+      "opciones": 0.02,
+      "guia": 0.46499999999999997,
+      "afuera": 0.49
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "opciones",
+       "guia",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.1,
+      "opciones": 0.055,
+      "guia": 0.01,
+      "afuera": 0.835
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.37,
+      "mapita": 0.195,
+      "texto": 0.065,
+      "nada": 0.37
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "mapita",
+       "texto"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.095,
+      "texto": 0.05,
+      "nada": 0.845
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "texto",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.15
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.29000000000000004,
+      "gris": 0.355,
+      "renglon": 0.28500000000000003,
+      "nada": 0.07
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "gris",
+       "igual"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.005,
+      "gris": 0.93,
+      "renglon": 0.055,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.095,
+      "opciones": 0.05,
+      "guia": 0.1,
+      "afuera": 0.755
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.03,
+      "opciones": 0.01,
+      "guia": 0.0,
+      "afuera": 0.96
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "opciones",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.37,
+      "mapita": 0.175,
+      "texto": 0.11,
+      "nada": 0.345
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "texto",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "texto",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.03,
+      "texto": 0.125,
+      "nada": 0.835
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ],
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.19
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.365,
+      "gris": 0.335,
+      "renglon": 0.23500000000000001,
+      "nada": 0.065
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.9450000000000001,
+      "renglon": 0.035,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.125,
+      "opciones": 0.05500000000000001,
+      "guia": 0.49,
+      "afuera": 0.33
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "opciones",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.1,
+      "opciones": 0.065,
+      "guia": 0.015,
+      "afuera": 0.8200000000000001
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "guia",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.44999999999999996,
+      "mapita": 0.195,
+      "texto": 0.035,
+      "nada": 0.32
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ],
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.025,
+      "mapita": 0.155,
+      "texto": 0.095,
+      "nada": 0.7250000000000001
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "texto",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.66
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.355,
+      "gris": 0.395,
+      "renglon": 0.185,
+      "nada": 0.065
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.95,
+      "renglon": 0.03,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ],
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.095,
+      "opciones": 0.1,
+      "guia": 0.185,
+      "afuera": 0.62
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "guia",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.045,
+      "opciones": 0.01,
+      "guia": 0.0,
+      "afuera": 0.945
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ],
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.45,
+      "mapita": 0.105,
+      "texto": 0.025,
+      "nada": 0.42000000000000004
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "texto",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.05500000000000001,
+      "mapita": 0.11,
+      "texto": 0.08499999999999999,
+      "nada": 0.75
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.32
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.415,
+      "gris": 0.31,
+      "renglon": 0.185,
+      "nada": 0.09
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ],
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.015,
+      "gris": 0.9450000000000001,
+      "renglon": 0.035,
+      "nada": 0.005
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.1,
+      "opciones": 0.05,
+      "guia": 0.54,
+      "afuera": 0.31
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ],
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.04,
+      "opciones": 0.045000000000000005,
+      "guia": 0.01,
+      "afuera": 0.905
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "guia",
+       "afuera",
+       "dibujada"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.505,
+      "mapita": 0.12,
+      "texto": 0.04,
+      "nada": 0.33499999999999996
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.08499999999999999,
+      "texto": 0.08,
+      "nada": 0.825
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.69
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.385,
+      "gris": 0.245,
+      "renglon": 0.315,
+      "nada": 0.055
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.93,
+      "renglon": 0.05,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "igual",
+       "nada"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.125,
+      "opciones": 0.115,
+      "guia": 0.445,
+      "afuera": 0.315
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "guia",
+       "afuera",
+       "dibujada"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.1,
+      "opciones": 0.03,
+      "guia": 0.005,
+      "afuera": 0.865
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.4,
+      "mapita": 0.21000000000000002,
+      "texto": 0.055,
+      "nada": 0.335
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.12,
+      "texto": 0.14,
+      "nada": 0.73
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.16
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.285,
+      "gris": 0.24000000000000002,
+      "renglon": 0.395,
+      "nada": 0.08
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "igual",
+       "nada"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.015,
+      "gris": 0.96,
+      "renglon": 0.025,
+      "nada": 0.0
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ],
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.19,
+      "opciones": 0.08499999999999999,
+      "guia": 0.22,
+      "afuera": 0.505
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.16,
+      "opciones": 0.09,
+      "guia": 0.005,
+      "afuera": 0.745
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "dibujada",
+       "afuera",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.41000000000000003,
+      "mapita": 0.12,
+      "texto": 0.1,
+      "nada": 0.37
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.1,
+      "texto": 0.21000000000000002,
+      "nada": 0.675
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "nada",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.86
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.505,
+      "gris": 0.12,
+      "renglon": 0.335,
+      "nada": 0.04
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ],
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.9299999999999999,
+      "renglon": 0.055,
+      "nada": 0.005
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.2,
+      "opciones": 0.13,
+      "guia": 0.255,
+      "afuera": 0.41500000000000004
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "dibujada",
+       "afuera",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.135,
+      "opciones": 0.13,
+      "guia": 0.01,
+      "afuera": 0.7250000000000001
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.41500000000000004,
+      "mapita": 0.2,
+      "texto": 0.060000000000000005,
+      "nada": 0.325
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "nada",
+       "texto"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.175,
+      "texto": 0.185,
+      "nada": 0.625
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.74
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.30000000000000004,
+      "gris": 0.28,
+      "renglon": 0.365,
+      "nada": 0.05500000000000001
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.015,
+      "gris": 0.94,
+      "renglon": 0.035,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "renglon",
+       "nada",
+       "igual",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.19,
+      "opciones": 0.14,
+      "guia": 0.425,
+      "afuera": 0.245
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.115,
+      "opciones": 0.065,
+      "guia": 0.01,
+      "afuera": 0.81
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.42000000000000004,
+      "mapita": 0.255,
+      "texto": 0.05500000000000001,
+      "nada": 0.27
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.195,
+      "texto": 0.165,
+      "nada": 0.625
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ],
+      [
+       "texto",
+       "nada",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.13
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.505,
+      "gris": 0.1,
+      "renglon": 0.27999999999999997,
+      "nada": 0.11499999999999999
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "renglon",
+       "nada",
+       "igual",
+       "gris"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.9450000000000001,
+      "renglon": 0.03,
+      "nada": 0.015
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.115,
+      "opciones": 0.095,
+      "guia": 0.575,
+      "afuera": 0.21500000000000002
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.155,
+      "opciones": 0.11,
+      "guia": 0.005,
+      "afuera": 0.73
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.435,
+      "mapita": 0.255,
+      "texto": 0.12,
+      "nada": 0.19
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ],
+      [
+       "texto",
+       "nada",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.16,
+      "texto": 0.15500000000000003,
+      "nada": 0.67
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ],
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.81
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.315,
+      "gris": 0.42000000000000004,
+      "renglon": 0.22499999999999998,
+      "nada": 0.04
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "gris",
+       "igual"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.9450000000000001,
+      "renglon": 0.035,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.185,
+      "opciones": 0.08499999999999999,
+      "guia": 0.54,
+      "afuera": 0.19
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.22,
+      "opciones": 0.045,
+      "guia": 0.015,
+      "afuera": 0.72
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "opciones",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.375,
+      "mapita": 0.27,
+      "texto": 0.07,
+      "nada": 0.28500000000000003
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "texto",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "texto",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.03,
+      "mapita": 0.12,
+      "texto": 0.085,
+      "nada": 0.765
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ],
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.16
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.35,
+      "gris": 0.225,
+      "renglon": 0.345,
+      "nada": 0.08
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.95,
+      "renglon": 0.03,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.15,
+      "opciones": 0.14500000000000002,
+      "guia": 0.355,
+      "afuera": 0.35
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "opciones",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.14,
+      "opciones": 0.16,
+      "guia": 0.015,
+      "afuera": 0.685
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "guia",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.4,
+      "mapita": 0.18,
+      "texto": 0.07500000000000001,
+      "nada": 0.345
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ],
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.02,
+      "mapita": 0.19,
+      "texto": 0.15500000000000003,
+      "nada": 0.635
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "texto",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.06
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.35000000000000003,
+      "gris": 0.275,
+      "renglon": 0.29000000000000004,
+      "nada": 0.08499999999999999
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.945,
+      "renglon": 0.03,
+      "nada": 0.015
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ],
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.2,
+      "opciones": 0.16999999999999998,
+      "guia": 0.33,
+      "afuera": 0.3
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "opciones",
+       "guia",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.10500000000000001,
+      "opciones": 0.055,
+      "guia": 0.01,
+      "afuera": 0.8300000000000001
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ],
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.29,
+      "mapita": 0.11499999999999999,
+      "texto": 0.07,
+      "nada": 0.5249999999999999
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "texto",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.22,
+      "texto": 0.215,
+      "nada": 0.55
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.01
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.38,
+      "gris": 0.23,
+      "renglon": 0.28500000000000003,
+      "nada": 0.10500000000000001
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ],
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.935,
+      "renglon": 0.04,
+      "nada": 0.015
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.175,
+      "opciones": 0.14500000000000002,
+      "guia": 0.395,
+      "afuera": 0.28500000000000003
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ],
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.20500000000000002,
+      "opciones": 0.115,
+      "guia": 0.01,
+      "afuera": 0.6699999999999999
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "guia",
+       "afuera",
+       "dibujada"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.3,
+      "mapita": 0.21000000000000002,
+      "texto": 0.08,
+      "nada": 0.41000000000000003
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.18,
+      "texto": 0.22,
+      "nada": 0.5900000000000001
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.04
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.405,
+      "gris": 0.18,
+      "renglon": 0.355,
+      "nada": 0.06
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.925,
+      "renglon": 0.055,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "igual",
+       "nada"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.16,
+      "opciones": 0.11499999999999999,
+      "guia": 0.435,
+      "afuera": 0.29000000000000004
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "guia",
+       "afuera",
+       "dibujada"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.1,
+      "opciones": 0.015,
+      "guia": 0.005,
+      "afuera": 0.88
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.41000000000000003,
+      "mapita": 0.12000000000000001,
+      "texto": 0.055,
+      "nada": 0.41500000000000004
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.1,
+      "texto": 0.115,
+      "nada": 0.7749999999999999
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.11
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.275,
+      "gris": 0.235,
+      "renglon": 0.385,
+      "nada": 0.10500000000000001
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "igual",
+       "nada"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.015,
+      "gris": 0.925,
+      "renglon": 0.05,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ],
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.05,
+      "opciones": 0.03,
+      "guia": 0.665,
+      "afuera": 0.255
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.11,
+      "opciones": 0.08,
+      "guia": 0.015,
+      "afuera": 0.7949999999999999
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "dibujada",
+       "afuera",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.335,
+      "mapita": 0.2,
+      "texto": 0.115,
+      "nada": 0.35000000000000003
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.1,
+      "texto": 0.165,
+      "nada": 0.72
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "nada",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.47
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.47,
+      "gris": 0.07,
+      "renglon": 0.36,
+      "nada": 0.1
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ],
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.935,
+      "renglon": 0.05,
+      "nada": 0.005
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.15500000000000003,
+      "opciones": 0.065,
+      "guia": 0.36,
+      "afuera": 0.42
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "dibujada",
+       "afuera",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.1,
+      "opciones": 0.08,
+      "guia": 0.005,
+      "afuera": 0.815
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.325,
+      "mapita": 0.24,
+      "texto": 0.14500000000000002,
+      "nada": 0.29000000000000004
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "nada",
+       "texto"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.135,
+      "texto": 0.25,
+      "nada": 0.605
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.7
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.30500000000000005,
+      "gris": 0.26,
+      "renglon": 0.34,
+      "nada": 0.095
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.025,
+      "gris": 0.93,
+      "renglon": 0.035,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "renglon",
+       "nada",
+       "igual",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.14500000000000002,
+      "opciones": 0.15000000000000002,
+      "guia": 0.38,
+      "afuera": 0.325
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.07500000000000001,
+      "opciones": 0.035,
+      "guia": 0.005,
+      "afuera": 0.885
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.4,
+      "mapita": 0.135,
+      "texto": 0.07,
+      "nada": 0.395
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.02,
+      "mapita": 0.18,
+      "texto": 0.17,
+      "nada": 0.63
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ],
+      [
+       "texto",
+       "nada",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.87
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.43,
+      "gris": 0.08,
+      "renglon": 0.38,
+      "nada": 0.11
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "renglon",
+       "nada",
+       "igual",
+       "gris"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.935,
+      "renglon": 0.04,
+      "nada": 0.015
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.1,
+      "opciones": 0.065,
+      "guia": 0.5900000000000001,
+      "afuera": 0.245
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.12,
+      "opciones": 0.075,
+      "guia": 0.015,
+      "afuera": 0.79
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.33,
+      "mapita": 0.185,
+      "texto": 0.1,
+      "nada": 0.385
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ],
+      [
+       "texto",
+       "nada",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.095,
+      "texto": 0.135,
+      "nada": 0.76
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ],
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.77
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.31,
+      "gris": 0.21,
+      "renglon": 0.31,
+      "nada": 0.16999999999999998
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.915,
+      "renglon": 0.065,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "igual",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.1,
+      "opciones": 0.08,
+      "guia": 0.475,
+      "afuera": 0.345
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.11,
+      "opciones": 0.07500000000000001,
+      "guia": 0.01,
+      "afuera": 0.8049999999999999
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ],
+      [
+       "guia",
+       "afuera",
+       "opciones",
+       "dibujada"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.28500000000000003,
+      "mapita": 0.10500000000000001,
+      "texto": 0.060000000000000005,
+      "nada": 0.55
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ],
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.01,
+      "mapita": 0.22999999999999998,
+      "texto": 0.255,
+      "nada": 0.505
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "renglon",
+       "nada",
+       "mapita",
+       "texto"
+      ],
+      [
+       "nada",
+       "renglon",
+       "mapita",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.65
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.42000000000000004,
+      "gris": 0.27,
+      "renglon": 0.245,
+      "nada": 0.065
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ],
+      [
+       "igual",
+       "gris",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.955,
+      "renglon": 0.025,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.21,
+      "opciones": 0.075,
+      "guia": 0.425,
+      "afuera": 0.29000000000000004
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "afuera",
+       "dibujada",
+       "opciones",
+       "guia"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.135,
+      "opciones": 0.075,
+      "guia": 0.015,
+      "afuera": 0.775
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "guia",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.6000000000000001,
+      "mapita": 0.14500000000000002,
+      "texto": 0.03,
+      "nada": 0.22500000000000003
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ],
+      [
+       "texto",
+       "renglon",
+       "mapita",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.025,
+      "mapita": 0.18,
+      "texto": 0.11,
+      "nada": 0.685
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "texto",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.04
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.36500000000000005,
+      "gris": 0.3,
+      "renglon": 0.26,
+      "nada": 0.07500000000000001
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.005,
+      "gris": 0.95,
+      "renglon": 0.035,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ],
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.16499999999999998,
+      "opciones": 0.16999999999999998,
+      "guia": 0.19,
+      "afuera": 0.475
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "guia",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.08499999999999999,
+      "opciones": 0.07,
+      "guia": 0.005,
+      "afuera": 0.8400000000000001
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ],
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.315,
+      "mapita": 0.2,
+      "texto": 0.05,
+      "nada": 0.435
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "texto",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.02,
+      "mapita": 0.27,
+      "texto": 0.21500000000000002,
+      "nada": 0.495
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.11
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.435,
+      "gris": 0.255,
+      "renglon": 0.195,
+      "nada": 0.11499999999999999
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ],
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.955,
+      "renglon": 0.03,
+      "nada": 0.005
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.155,
+      "opciones": 0.11499999999999999,
+      "guia": 0.375,
+      "afuera": 0.355
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ],
+      [
+       "guia",
+       "dibujada",
+       "opciones",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.14,
+      "opciones": 0.09,
+      "guia": 0.015,
+      "afuera": 0.755
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "guia",
+       "afuera",
+       "dibujada"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.27,
+      "mapita": 0.28,
+      "texto": 0.06,
+      "nada": 0.39
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.15000000000000002,
+      "texto": 0.16,
+      "nada": 0.675
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.45
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.45,
+      "gris": 0.325,
+      "renglon": 0.19,
+      "nada": 0.035
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.935,
+      "renglon": 0.045,
+      "nada": 0.01
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "igual",
+       "nada"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.08,
+      "opciones": 0.07500000000000001,
+      "guia": 0.5800000000000001,
+      "afuera": 0.265
+     },
+     "elige": "guia",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "guia",
+       "afuera",
+       "dibujada"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.07,
+      "opciones": 0.01,
+      "guia": 0.01,
+      "afuera": 0.91
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.47,
+      "mapita": 0.14500000000000002,
+      "texto": 0.025,
+      "nada": 0.36
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.030000000000000002,
+      "mapita": 0.065,
+      "texto": 0.04,
+      "nada": 0.865
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.64
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.26,
+      "gris": 0.32499999999999996,
+      "renglon": 0.28500000000000003,
+      "nada": 0.13
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "gris",
+       "renglon",
+       "igual",
+       "nada"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.01,
+      "gris": 0.955,
+      "renglon": 0.03,
+      "nada": 0.005
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ],
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.13,
+      "opciones": 0.105,
+      "guia": 0.345,
+      "afuera": 0.42000000000000004
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "afuera",
+       "dibujada",
+       "guia",
+       "opciones"
+      ],
+      [
+       "guia",
+       "afuera",
+       "dibujada",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.175,
+      "opciones": 0.11,
+      "guia": 0.01,
+      "afuera": 0.7050000000000001
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "dibujada",
+       "afuera",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.37,
+      "mapita": 0.33999999999999997,
+      "texto": 0.10500000000000001,
+      "nada": 0.185
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.125,
+      "texto": 0.135,
+      "nada": 0.725
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "nada",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 2.93
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.595,
+      "gris": 0.11,
+      "renglon": 0.21000000000000002,
+      "nada": 0.08499999999999999
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ],
+      [
+       "renglon",
+       "igual",
+       "gris",
+       "nada"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.015,
+      "gris": 0.895,
+      "renglon": 0.08499999999999999,
+      "nada": 0.005
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.16999999999999998,
+      "opciones": 0.105,
+      "guia": 0.305,
+      "afuera": 0.42000000000000004
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "opciones",
+       "dibujada",
+       "afuera",
+       "guia"
+      ],
+      [
+       "dibujada",
+       "afuera",
+       "guia",
+       "opciones"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.23500000000000001,
+      "opciones": 0.14,
+      "guia": 0.03,
+      "afuera": 0.595
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.35,
+      "mapita": 0.365,
+      "texto": 0.095,
+      "nada": 0.19
+     },
+     "elige": "mapita",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "nada",
+       "texto"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.015,
+      "mapita": 0.20500000000000002,
+      "texto": 0.265,
+      "nada": 0.515
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 3.02
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "aviso_entender": {
+     "probabilidades": {
+      "igual": 0.36,
+      "gris": 0.275,
+      "renglon": 0.28500000000000003,
+      "nada": 0.08
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ],
+      [
+       "gris",
+       "renglon",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "aviso_distinguir": {
+     "probabilidades": {
+      "igual": 0.02,
+      "gris": 0.92,
+      "renglon": 0.045,
+      "nada": 0.015
+     },
+     "elige": "gris",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "renglon",
+       "nada",
+       "igual",
+       "gris"
+      ]
+     ]
+    },
+    "ruta_usar": {
+     "probabilidades": {
+      "dibujada": 0.04,
+      "opciones": 0.1,
+      "guia": 0.26,
+      "afuera": 0.6
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "afuera",
+       "dibujada"
+      ],
+      [
+       "opciones",
+       "dibujada",
+       "guia",
+       "afuera"
+      ]
+     ]
+    },
+    "ruta_decidir": {
+     "probabilidades": {
+      "dibujada": 0.07,
+      "opciones": 0.015,
+      "guia": 0.01,
+      "afuera": 0.905
+     },
+     "elige": "afuera",
+     "ordenes": [
+      [
+       "guia",
+       "opciones",
+       "dibujada",
+       "afuera"
+      ],
+      [
+       "dibujada",
+       "opciones",
+       "afuera",
+       "guia"
+      ]
+     ]
+    },
+    "suc_encontrar": {
+     "probabilidades": {
+      "renglon": 0.56,
+      "mapita": 0.155,
+      "texto": 0.05,
+      "nada": 0.235
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    },
+    "suc_ordenada": {
+     "probabilidades": {
+      "renglon": 0.02,
+      "mapita": 0.060000000000000005,
+      "texto": 0.065,
+      "nada": 0.855
+     },
+     "elige": "nada",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ],
+      [
+       "texto",
+       "nada",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": {
+     "score": 1.24
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.5549999999999999,
+      "gris": 0.225,
+      "renglon": 0.195,
+      "nada": 0.025
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "nada",
+       "igual",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.5700000000000001,
+      "mapita": 0.175,
+      "texto": 0.22499999999999998,
+      "nada": 0.03
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.44999999999999996,
+      "gris": 0.33999999999999997,
+      "renglon": 0.185,
+      "nada": 0.025
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "nada",
+       "gris",
+       "igual"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.675,
+      "mapita": 0.205,
+      "texto": 0.1,
+      "nada": 0.02
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "nada",
+       "renglon",
+       "texto"
+      ],
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.46,
+      "gris": 0.315,
+      "renglon": 0.2,
+      "nada": 0.025
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "nada",
+       "gris"
+      ],
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.6100000000000001,
+      "mapita": 0.21500000000000002,
+      "texto": 0.14,
+      "nada": 0.035
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "nada",
+       "renglon",
+       "texto"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.52,
+      "gris": 0.265,
+      "renglon": 0.185,
+      "nada": 0.03
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "igual",
+       "nada",
+       "gris",
+       "renglon"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.52,
+      "mapita": 0.24,
+      "texto": 0.185,
+      "nada": 0.05500000000000001
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.33999999999999997,
+      "gris": 0.19,
+      "renglon": 0.43,
+      "nada": 0.04
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.405,
+      "mapita": 0.245,
+      "texto": 0.275,
+      "nada": 0.075
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.41500000000000004,
+      "gris": 0.21,
+      "renglon": 0.33499999999999996,
+      "nada": 0.04
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.635,
+      "mapita": 0.22,
+      "texto": 0.12,
+      "nada": 0.025
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ],
+      [
+       "nada",
+       "texto",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.475,
+      "gris": 0.275,
+      "renglon": 0.22,
+      "nada": 0.03
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "nada",
+       "igual",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "igual",
+       "nada",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.8,
+      "mapita": 0.14,
+      "texto": 0.045,
+      "nada": 0.015
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.42000000000000004,
+      "gris": 0.31,
+      "renglon": 0.22999999999999998,
+      "nada": 0.04
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "nada",
+       "igual",
+       "renglon"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.5549999999999999,
+      "mapita": 0.235,
+      "texto": 0.18,
+      "nada": 0.03
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "renglon",
+       "nada",
+       "mapita",
+       "texto"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.44499999999999995,
+      "gris": 0.30000000000000004,
+      "renglon": 0.22999999999999998,
+      "nada": 0.025
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.69,
+      "mapita": 0.21000000000000002,
+      "texto": 0.065,
+      "nada": 0.035
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "mapita",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.54,
+      "gris": 0.2,
+      "renglon": 0.22999999999999998,
+      "nada": 0.03
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "nada",
+       "igual",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.41500000000000004,
+      "mapita": 0.225,
+      "texto": 0.32999999999999996,
+      "nada": 0.03
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "renglon",
+       "nada",
+       "texto",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.435,
+      "gris": 0.32,
+      "renglon": 0.21500000000000002,
+      "nada": 0.03
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "nada",
+       "gris",
+       "igual"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.485,
+      "mapita": 0.305,
+      "texto": 0.18,
+      "nada": 0.03
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "nada",
+       "renglon",
+       "texto"
+      ],
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.5249999999999999,
+      "gris": 0.23500000000000001,
+      "renglon": 0.20500000000000002,
+      "nada": 0.035
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "nada",
+       "gris"
+      ],
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.6,
+      "mapita": 0.22,
+      "texto": 0.135,
+      "nada": 0.045
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "nada",
+       "renglon",
+       "texto"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.54,
+      "gris": 0.235,
+      "renglon": 0.19,
+      "nada": 0.035
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "igual",
+       "nada",
+       "gris",
+       "renglon"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.6,
+      "mapita": 0.215,
+      "texto": 0.16,
+      "nada": 0.025
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.435,
+      "gris": 0.37,
+      "renglon": 0.16999999999999998,
+      "nada": 0.025
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.655,
+      "mapita": 0.175,
+      "texto": 0.14,
+      "nada": 0.03
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.405,
+      "gris": 0.275,
+      "renglon": 0.28,
+      "nada": 0.04
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.5449999999999999,
+      "mapita": 0.28500000000000003,
+      "texto": 0.135,
+      "nada": 0.035
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ],
+      [
+       "nada",
+       "texto",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.5349999999999999,
+      "gris": 0.3,
+      "renglon": 0.145,
+      "nada": 0.02
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "nada",
+       "igual",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "igual",
+       "nada",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.71,
+      "mapita": 0.175,
+      "texto": 0.1,
+      "nada": 0.015
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "texto",
+       "nada",
+       "renglon",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.4,
+      "gris": 0.39,
+      "renglon": 0.185,
+      "nada": 0.025
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "nada",
+       "igual",
+       "renglon"
+      ],
+      [
+       "igual",
+       "gris",
+       "renglon",
+       "nada"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.485,
+      "mapita": 0.265,
+      "texto": 0.20500000000000002,
+      "nada": 0.045
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "renglon",
+       "nada",
+       "mapita",
+       "texto"
+      ],
+      [
+       "mapita",
+       "renglon",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.455,
+      "gris": 0.365,
+      "renglon": 0.16,
+      "nada": 0.02
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "nada",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.6599999999999999,
+      "mapita": 0.2,
+      "texto": 0.12,
+      "nada": 0.02
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ],
+      [
+       "nada",
+       "renglon",
+       "mapita",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.5,
+      "gris": 0.265,
+      "renglon": 0.21000000000000002,
+      "nada": 0.025
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "renglon",
+       "gris",
+       "igual",
+       "nada"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.615,
+      "mapita": 0.23,
+      "texto": 0.125,
+      "nada": 0.030000000000000002
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "texto",
+       "renglon",
+       "mapita"
+      ],
+      [
+       "mapita",
+       "texto",
+       "renglon",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.445,
+      "gris": 0.31,
+      "renglon": 0.22,
+      "nada": 0.025
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "gris",
+       "igual",
+       "renglon",
+       "nada"
+      ],
+      [
+       "renglon",
+       "nada",
+       "gris",
+       "igual"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.58,
+      "mapita": 0.26,
+      "texto": 0.145,
+      "nada": 0.015
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "nada",
+       "renglon",
+       "texto"
+      ],
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.535,
+      "gris": 0.315,
+      "renglon": 0.13,
+      "nada": 0.02
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "renglon",
+       "igual",
+       "nada",
+       "gris"
+      ],
+      [
+       "renglon",
+       "gris",
+       "nada",
+       "igual"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.545,
+      "mapita": 0.28500000000000003,
+      "texto": 0.14,
+      "nada": 0.03
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "nada",
+       "renglon",
+       "texto"
+      ],
+      [
+       "renglon",
+       "mapita",
+       "texto",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.555,
+      "gris": 0.20500000000000002,
+      "renglon": 0.21,
+      "nada": 0.03
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "igual",
+       "nada",
+       "gris",
+       "renglon"
+      ],
+      [
+       "nada",
+       "igual",
+       "gris",
+       "renglon"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.575,
+      "mapita": 0.245,
+      "texto": 0.14500000000000002,
+      "nada": 0.035
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "mapita",
+       "renglon",
+       "nada",
+       "texto"
+      ],
+      [
+       "texto",
+       "mapita",
+       "nada",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.45,
+      "gris": 0.315,
+      "renglon": 0.20500000000000002,
+      "nada": 0.03
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "gris",
+       "renglon",
+       "igual"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.545,
+      "mapita": 0.24000000000000002,
+      "texto": 0.18,
+      "nada": 0.035
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "nada",
+       "renglon",
+       "texto",
+       "mapita"
+      ],
+      [
+       "texto",
+       "mapita",
+       "renglon",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "aviso_negocio": {
+     "probabilidades": {
+      "igual": 0.47,
+      "gris": 0.27,
+      "renglon": 0.22999999999999998,
+      "nada": 0.03
+     },
+     "elige": "igual",
+     "ordenes": [
+      [
+       "nada",
+       "igual",
+       "renglon",
+       "gris"
+      ],
+      [
+       "igual",
+       "nada",
+       "renglon",
+       "gris"
+      ]
+     ]
+    },
+    "suc_negocio": {
+     "probabilidades": {
+      "renglon": 0.6799999999999999,
+      "mapita": 0.225,
+      "texto": 0.08,
+      "nada": 0.015
+     },
+     "elige": "renglon",
+     "ordenes": [
+      [
+       "texto",
+       "renglon",
+       "nada",
+       "mapita"
+      ],
+      [
+       "nada",
+       "texto",
+       "mapita",
+       "renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.3855555555555556,
+      0.3855555555555556
+     ],
+     "mapita": [
+      0.18930555555555556,
+      0.18930555555555556
+     ],
+     "texto": [
+      0.07430555555555557,
+      0.07430555555555557
+     ],
+     "nada": [
+      0.35083333333333333,
+      0.35083333333333333
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.011111111111111112,
+      0.011111111111111112
+     ],
+     "gris": [
+      0.9380555555555556,
+      0.9380555555555556
+     ],
+     "renglon": [
+      0.042083333333333334,
+      0.042083333333333334
+     ],
+     "nada": [
+      0.00875,
+      0.00875
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.36930555555555555,
+      0.36930555555555555
+     ],
+     "gris": [
+      0.2515277777777778,
+      0.2515277777777778
+     ],
+     "renglon": [
+      0.2934722222222222,
+      0.2934722222222222
+     ],
+     "nada": [
+      0.08569444444444445,
+      0.08569444444444445
+     ]
+    },
+    "aviso_negocio": {
+     "igual": [
+      0.4686274509803921,
+      0.47104166666666664
+     ],
+     "gris": [
+      0.2769607843137255,
+      0.2833333333333333
+     ],
+     "renglon": [
+      0.2245098039215686,
+      0.21645833333333334
+     ],
+     "nada": [
+      0.029901960784313727,
+      0.02916666666666667
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.11347222222222222,
+      0.11347222222222222
+     ],
+     "opciones": [
+      0.06888888888888889,
+      0.06888888888888889
+     ],
+     "guia": [
+      0.009027777777777779,
+      0.009027777777777779
+     ],
+     "afuera": [
+      0.8086111111111111,
+      0.8086111111111111
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.13305555555555557,
+      0.13305555555555557
+     ],
+     "opciones": [
+      0.10152777777777779,
+      0.10152777777777779
+     ],
+     "guia": [
+      0.3729166666666667,
+      0.3729166666666667
+     ],
+     "afuera": [
+      0.3925,
+      0.3925
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.016805555555555556,
+      0.016805555555555556
+     ],
+     "mapita": [
+      0.1398611111111111,
+      0.1398611111111111
+     ],
+     "texto": [
+      0.15486111111111112,
+      0.15486111111111112
+     ],
+     "nada": [
+      0.6884722222222223,
+      0.6884722222222223
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.59,
+      0.5897916666666666
+     ],
+     "mapita": [
+      0.2231372549019608,
+      0.22645833333333334
+     ],
+     "texto": [
+      0.1543137254901961,
+      0.1522916666666667
+     ],
+     "nada": [
+      0.03254901960784314,
+      0.03145833333333333
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.69,
+     2.69
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.3855555555555556,
+      0.3855555555555556
+     ],
+     "mapita": [
+      0.18930555555555556,
+      0.18930555555555556
+     ],
+     "texto": [
+      0.07430555555555557,
+      0.07430555555555557
+     ],
+     "nada": [
+      0.35083333333333333,
+      0.35083333333333333
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.011111111111111112,
+      0.011111111111111112
+     ],
+     "gris": [
+      0.9380555555555556,
+      0.9380555555555556
+     ],
+     "renglon": [
+      0.042083333333333334,
+      0.042083333333333334
+     ],
+     "nada": [
+      0.00875,
+      0.00875
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.36930555555555555,
+      0.36930555555555555
+     ],
+     "gris": [
+      0.2515277777777778,
+      0.2515277777777778
+     ],
+     "renglon": [
+      0.2934722222222222,
+      0.2934722222222222
+     ],
+     "nada": [
+      0.08569444444444445,
+      0.08569444444444445
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.11347222222222222,
+      0.11347222222222222
+     ],
+     "opciones": [
+      0.06888888888888889,
+      0.06888888888888889
+     ],
+     "guia": [
+      0.009027777777777779,
+      0.009027777777777779
+     ],
+     "afuera": [
+      0.8086111111111111,
+      0.8086111111111111
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.13305555555555557,
+      0.13305555555555557
+     ],
+     "opciones": [
+      0.10152777777777779,
+      0.10152777777777779
+     ],
+     "guia": [
+      0.3729166666666667,
+      0.3729166666666667
+     ],
+     "afuera": [
+      0.3925,
+      0.3925
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.016805555555555556,
+      0.016805555555555556
+     ],
+     "mapita": [
+      0.1398611111111111,
+      0.1398611111111111
+     ],
+     "texto": [
+      0.15486111111111112,
+      0.15486111111111112
+     ],
+     "nada": [
+      0.6884722222222223,
+      0.6884722222222223
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.69,
+     2.69
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.4686274509803921,
+      0.47104166666666664
+     ],
+     "gris": [
+      0.2769607843137255,
+      0.2833333333333333
+     ],
+     "renglon": [
+      0.2245098039215686,
+      0.21645833333333334
+     ],
+     "nada": [
+      0.029901960784313727,
+      0.02916666666666667
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.59,
+      0.5897916666666666
+     ],
+     "mapita": [
+      0.2231372549019608,
+      0.22645833333333334
+     ],
+     "texto": [
+      0.1543137254901961,
+      0.1522916666666667
+     ],
+     "nada": [
+      0.03254901960784314,
+      0.03145833333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.56,
+      0.56
+     ],
+     "mapita": [
+      0.155,
+      0.155
+     ],
+     "texto": [
+      0.05,
+      0.05
+     ],
+     "nada": [
+      0.235,
+      0.235
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.02,
+      0.02
+     ],
+     "gris": [
+      0.92,
+      0.92
+     ],
+     "renglon": [
+      0.045,
+      0.045
+     ],
+     "nada": [
+      0.015,
+      0.015
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.36,
+      0.36
+     ],
+     "gris": [
+      0.275,
+      0.275
+     ],
+     "renglon": [
+      0.28500000000000003,
+      0.28500000000000003
+     ],
+     "nada": [
+      0.08,
+      0.08
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.07,
+      0.07
+     ],
+     "opciones": [
+      0.015,
+      0.015
+     ],
+     "guia": [
+      0.01,
+      0.01
+     ],
+     "afuera": [
+      0.905,
+      0.905
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.04,
+      0.04
+     ],
+     "opciones": [
+      0.1,
+      0.1
+     ],
+     "guia": [
+      0.26,
+      0.26
+     ],
+     "afuera": [
+      0.6,
+      0.6
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.02,
+      0.02
+     ],
+     "mapita": [
+      0.060000000000000005,
+      0.060000000000000005
+     ],
+     "texto": [
+      0.065,
+      0.065
+     ],
+     "nada": [
+      0.855,
+      0.855
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     1.24,
+     1.24
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.36250000000000004,
+      0.36250000000000004
+     ],
+     "mapita": [
+      0.1875,
+      0.1875
+     ],
+     "texto": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "nada": [
+      0.3425,
+      0.3425
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.0175,
+      0.0175
+     ],
+     "gris": [
+      0.9325000000000001,
+      0.9325000000000001
+     ],
+     "renglon": [
+      0.0425,
+      0.0425
+     ],
+     "nada": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.3875,
+      0.3875
+     ],
+     "gris": [
+      0.165,
+      0.165
+     ],
+     "renglon": [
+      0.35,
+      0.35
+     ],
+     "nada": [
+      0.0975,
+      0.0975
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.08750000000000001,
+      0.08750000000000001
+     ],
+     "opciones": [
+      0.0575,
+      0.0575
+     ],
+     "guia": [
+      0.005,
+      0.005
+     ],
+     "afuera": [
+      0.85,
+      0.85
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "opciones": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "guia": [
+      0.37,
+      0.37
+     ],
+     "afuera": [
+      0.3725,
+      0.3725
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.015,
+      0.015
+     ],
+     "mapita": [
+      0.1575,
+      0.1575
+     ],
+     "texto": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "nada": [
+      0.6174999999999999,
+      0.6174999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.785,
+     2.785
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.4575,
+      0.4575
+     ],
+     "mapita": [
+      0.17250000000000001,
+      0.17250000000000001
+     ],
+     "texto": [
+      0.04,
+      0.04
+     ],
+     "nada": [
+      0.33,
+      0.33
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.0075,
+      0.0075
+     ],
+     "gris": [
+      0.9524999999999999,
+      0.9524999999999999
+     ],
+     "renglon": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "nada": [
+      0.01,
+      0.01
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.39250000000000007,
+      0.39250000000000007
+     ],
+     "gris": [
+      0.28500000000000003,
+      0.28500000000000003
+     ],
+     "renglon": [
+      0.2525,
+      0.2525
+     ],
+     "nada": [
+      0.07,
+      0.07
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.11,
+      0.11
+     ],
+     "opciones": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "guia": [
+      0.01,
+      0.01
+     ],
+     "afuera": [
+      0.8075000000000001,
+      0.8075000000000001
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.1875,
+      0.1875
+     ],
+     "opciones": [
+      0.1225,
+      0.1225
+     ],
+     "guia": [
+      0.3075,
+      0.3075
+     ],
+     "afuera": [
+      0.3825,
+      0.3825
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.0225,
+      0.0225
+     ],
+     "mapita": [
+      0.225,
+      0.225
+     ],
+     "texto": [
+      0.1625,
+      0.1625
+     ],
+     "nada": [
+      0.5900000000000001,
+      0.5900000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     3.075,
+     3.075
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.36,
+      0.36
+     ],
+     "mapita": [
+      0.21875,
+      0.21875
+     ],
+     "texto": [
+      0.0875,
+      0.0875
+     ],
+     "nada": [
+      0.33375,
+      0.33375
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.01125,
+      0.01125
+     ],
+     "gris": [
+      0.94125,
+      0.94125
+     ],
+     "renglon": [
+      0.043750000000000004,
+      0.043750000000000004
+     ],
+     "nada": [
+      0.00375,
+      0.00375
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.4075,
+      0.4075
+     ],
+     "gris": [
+      0.18375,
+      0.18375
+     ],
+     "renglon": [
+      0.30374999999999996,
+      0.30374999999999996
+     ],
+     "nada": [
+      0.10500000000000001,
+      0.10500000000000001
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.12875,
+      0.12875
+     ],
+     "opciones": [
+      0.1,
+      0.1
+     ],
+     "guia": [
+      0.0075,
+      0.0075
+     ],
+     "afuera": [
+      0.76375,
+      0.76375
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.1475,
+      0.1475
+     ],
+     "opciones": [
+      0.10625000000000001,
+      0.10625000000000001
+     ],
+     "guia": [
+      0.355,
+      0.355
+     ],
+     "afuera": [
+      0.39125,
+      0.39125
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.01125,
+      0.01125
+     ],
+     "mapita": [
+      0.13625,
+      0.13625
+     ],
+     "texto": [
+      0.2025,
+      0.2025
+     ],
+     "nada": [
+      0.65,
+      0.65
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.6875,
+     2.6875
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.36,
+      0.36
+     ],
+     "mapita": [
+      0.3525,
+      0.3525
+     ],
+     "texto": [
+      0.1,
+      0.1
+     ],
+     "nada": [
+      0.1875,
+      0.1875
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.0125,
+      0.0125
+     ],
+     "gris": [
+      0.925,
+      0.925
+     ],
+     "renglon": [
+      0.057499999999999996,
+      0.057499999999999996
+     ],
+     "nada": [
+      0.005,
+      0.005
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.4275,
+      0.4275
+     ],
+     "gris": [
+      0.21749999999999997,
+      0.21749999999999997
+     ],
+     "renglon": [
+      0.24750000000000003,
+      0.24750000000000003
+     ],
+     "nada": [
+      0.1075,
+      0.1075
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "opciones": [
+      0.125,
+      0.125
+     ],
+     "guia": [
+      0.02,
+      0.02
+     ],
+     "afuera": [
+      0.65,
+      0.65
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.15,
+      0.15
+     ],
+     "opciones": [
+      0.105,
+      0.105
+     ],
+     "guia": [
+      0.32499999999999996,
+      0.32499999999999996
+     ],
+     "afuera": [
+      0.42000000000000004,
+      0.42000000000000004
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.015,
+      0.015
+     ],
+     "mapita": [
+      0.165,
+      0.165
+     ],
+     "texto": [
+      0.2,
+      0.2
+     ],
+     "nada": [
+      0.62,
+      0.62
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.975,
+     2.975
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.33,
+      0.33
+     ],
+     "mapita": [
+      0.16833333333333333,
+      0.16833333333333333
+     ],
+     "texto": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "nada": [
+      0.4266666666666666,
+      0.4266666666666666
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.01,
+      0.01
+     ],
+     "gris": [
+      0.9433333333333334,
+      0.9433333333333334
+     ],
+     "renglon": [
+      0.03333333333333333,
+      0.03333333333333333
+     ],
+     "nada": [
+      0.013333333333333334,
+      0.013333333333333334
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.36000000000000004,
+      0.36000000000000004
+     ],
+     "gris": [
+      0.24333333333333332,
+      0.24333333333333332
+     ],
+     "renglon": [
+      0.3066666666666667,
+      0.3066666666666667
+     ],
+     "nada": [
+      0.09000000000000001,
+      0.09000000000000001
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "opciones": [
+      0.11,
+      0.11
+     ],
+     "guia": [
+      0.011666666666666667,
+      0.011666666666666667
+     ],
+     "afuera": [
+      0.7283333333333334,
+      0.7283333333333334
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.17500000000000002,
+      0.17500000000000002
+     ],
+     "opciones": [
+      0.15333333333333335,
+      0.15333333333333335
+     ],
+     "guia": [
+      0.36000000000000004,
+      0.36000000000000004
+     ],
+     "afuera": [
+      0.3116666666666667,
+      0.3116666666666667
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.015,
+      0.015
+     ],
+     "mapita": [
+      0.19666666666666666,
+      0.19666666666666666
+     ],
+     "texto": [
+      0.19666666666666668,
+      0.19666666666666668
+     ],
+     "nada": [
+      0.5916666666666667,
+      0.5916666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     3.0366666666666666,
+     3.0366666666666666
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.41,
+      0.41
+     ],
+     "mapita": [
+      0.26,
+      0.26
+     ],
+     "texto": [
+      0.08166666666666667,
+      0.08166666666666667
+     ],
+     "nada": [
+      0.24833333333333338,
+      0.24833333333333338
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.011666666666666667,
+      0.011666666666666667
+     ],
+     "gris": [
+      0.9433333333333334,
+      0.9433333333333334
+     ],
+     "renglon": [
+      0.03333333333333333,
+      0.03333333333333333
+     ],
+     "nada": [
+      0.011666666666666667,
+      0.011666666666666667
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.37333333333333335,
+      0.37333333333333335
+     ],
+     "gris": [
+      0.26666666666666666,
+      0.26666666666666666
+     ],
+     "renglon": [
+      0.29,
+      0.29
+     ],
+     "nada": [
+      0.06999999999999999,
+      0.06999999999999999
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.16333333333333333,
+      0.16333333333333333
+     ],
+     "opciones": [
+      0.07333333333333333,
+      0.07333333333333333
+     ],
+     "guia": [
+      0.01,
+      0.01
+     ],
+     "afuera": [
+      0.7533333333333333,
+      0.7533333333333333
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.16333333333333333,
+      0.16333333333333333
+     ],
+     "opciones": [
+      0.10666666666666667,
+      0.10666666666666667
+     ],
+     "guia": [
+      0.5133333333333333,
+      0.5133333333333333
+     ],
+     "afuera": [
+      0.21666666666666667,
+      0.21666666666666667
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.02,
+      0.02
+     ],
+     "mapita": [
+      0.15833333333333333,
+      0.15833333333333333
+     ],
+     "texto": [
+      0.135,
+      0.135
+     ],
+     "nada": [
+      0.6866666666666666,
+      0.6866666666666666
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     3.033333333333333,
+     3.033333333333333
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.4775,
+      0.4775
+     ],
+     "mapita": [
+      0.1575,
+      0.1575
+     ],
+     "texto": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "nada": [
+      0.3275,
+      0.3275
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.0125,
+      0.0125
+     ],
+     "gris": [
+      0.9450000000000001,
+      0.9450000000000001
+     ],
+     "renglon": [
+      0.035,
+      0.035
+     ],
+     "nada": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.39,
+      0.39
+     ],
+     "gris": [
+      0.3225,
+      0.3225
+     ],
+     "renglon": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "nada": [
+      0.0775,
+      0.0775
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.07,
+      0.07
+     ],
+     "opciones": [
+      0.05500000000000001,
+      0.05500000000000001
+     ],
+     "guia": [
+      0.0125,
+      0.0125
+     ],
+     "afuera": [
+      0.8625,
+      0.8625
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.1125,
+      0.1125
+     ],
+     "opciones": [
+      0.052500000000000005,
+      0.052500000000000005
+     ],
+     "guia": [
+      0.515,
+      0.515
+     ],
+     "afuera": [
+      0.32,
+      0.32
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.0175,
+      0.0175
+     ],
+     "mapita": [
+      0.12,
+      0.12
+     ],
+     "texto": [
+      0.0875,
+      0.0875
+     ],
+     "nada": [
+      0.775,
+      0.775
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.675,
+     2.675
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.45,
+      0.45
+     ],
+     "mapita": [
+      0.105,
+      0.105
+     ],
+     "texto": [
+      0.025,
+      0.025
+     ],
+     "nada": [
+      0.42000000000000004,
+      0.42000000000000004
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.01,
+      0.01
+     ],
+     "gris": [
+      0.95,
+      0.95
+     ],
+     "renglon": [
+      0.03,
+      0.03
+     ],
+     "nada": [
+      0.01,
+      0.01
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.355,
+      0.355
+     ],
+     "gris": [
+      0.395,
+      0.395
+     ],
+     "renglon": [
+      0.185,
+      0.185
+     ],
+     "nada": [
+      0.065,
+      0.065
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.045,
+      0.045
+     ],
+     "opciones": [
+      0.01,
+      0.01
+     ],
+     "guia": [
+      0.0,
+      0.0
+     ],
+     "afuera": [
+      0.945,
+      0.945
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.095,
+      0.095
+     ],
+     "opciones": [
+      0.1,
+      0.1
+     ],
+     "guia": [
+      0.185,
+      0.185
+     ],
+     "afuera": [
+      0.62,
+      0.62
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.05500000000000001,
+      0.05500000000000001
+     ],
+     "mapita": [
+      0.11,
+      0.11
+     ],
+     "texto": [
+      0.08499999999999999,
+      0.08499999999999999
+     ],
+     "nada": [
+      0.75,
+      0.75
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.32,
+     2.32
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.4083333333333334,
+      0.4083333333333334
+     ],
+     "mapita": [
+      0.17666666666666667,
+      0.17666666666666667
+     ],
+     "texto": [
+      0.07166666666666667,
+      0.07166666666666667
+     ],
+     "nada": [
+      0.3433333333333333,
+      0.3433333333333333
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.011666666666666667,
+      0.011666666666666667
+     ],
+     "gris": [
+      0.94,
+      0.94
+     ],
+     "renglon": [
+      0.043333333333333335,
+      0.043333333333333335
+     ],
+     "nada": [
+      0.005,
+      0.005
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.39166666666666666,
+      0.39166666666666666
+     ],
+     "gris": [
+      0.20166666666666666,
+      0.20166666666666666
+     ],
+     "renglon": [
+      0.34833333333333333,
+      0.34833333333333333
+     ],
+     "nada": [
+      0.05833333333333333,
+      0.05833333333333333
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.13166666666666668,
+      0.13166666666666668
+     ],
+     "opciones": [
+      0.08333333333333333,
+      0.08333333333333333
+     ],
+     "guia": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "afuera": [
+      0.7783333333333333,
+      0.7783333333333333
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "opciones": [
+      0.11,
+      0.11
+     ],
+     "guia": [
+      0.3066666666666667,
+      0.3066666666666667
+     ],
+     "afuera": [
+      0.4116666666666667,
+      0.4116666666666667
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.013333333333333334,
+      0.013333333333333334
+     ],
+     "mapita": [
+      0.13166666666666668,
+      0.13166666666666668
+     ],
+     "texto": [
+      0.17833333333333334,
+      0.17833333333333334
+     ],
+     "nada": [
+      0.6766666666666667,
+      0.6766666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.92,
+     2.92
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.37250000000000005,
+      0.37250000000000005
+     ],
+     "mapita": [
+      0.16,
+      0.16
+     ],
+     "texto": [
+      0.085,
+      0.085
+     ],
+     "nada": [
+      0.38250000000000006,
+      0.38250000000000006
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.0125,
+      0.0125
+     ],
+     "gris": [
+      0.925,
+      0.925
+     ],
+     "renglon": [
+      0.052500000000000005,
+      0.052500000000000005
+     ],
+     "nada": [
+      0.01,
+      0.01
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.34,
+      0.34
+     ],
+     "gris": [
+      0.2075,
+      0.2075
+     ],
+     "renglon": [
+      0.37,
+      0.37
+     ],
+     "nada": [
+      0.0825,
+      0.0825
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "opciones": [
+      0.0475,
+      0.0475
+     ],
+     "guia": [
+      0.01,
+      0.01
+     ],
+     "afuera": [
+      0.8374999999999999,
+      0.8374999999999999
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "opciones": [
+      0.0725,
+      0.0725
+     ],
+     "guia": [
+      0.55,
+      0.55
+     ],
+     "afuera": [
+      0.2725,
+      0.2725
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.0125,
+      0.0125
+     ],
+     "mapita": [
+      0.1,
+      0.1
+     ],
+     "texto": [
+      0.14,
+      0.14
+     ],
+     "nada": [
+      0.7474999999999999,
+      0.7474999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.29,
+     2.29
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.325,
+      0.325
+     ],
+     "mapita": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "texto": [
+      0.09125,
+      0.09125
+     ],
+     "nada": [
+      0.43875,
+      0.43875
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.00875,
+      0.00875
+     ],
+     "gris": [
+      0.9375,
+      0.9375
+     ],
+     "renglon": [
+      0.045,
+      0.045
+     ],
+     "nada": [
+      0.00875,
+      0.00875
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.29250000000000004,
+      0.29250000000000004
+     ],
+     "gris": [
+      0.28625,
+      0.28625
+     ],
+     "renglon": [
+      0.33625,
+      0.33625
+     ],
+     "nada": [
+      0.085,
+      0.085
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.09125,
+      0.09125
+     ],
+     "opciones": [
+      0.052500000000000005,
+      0.052500000000000005
+     ],
+     "guia": [
+      0.00625,
+      0.00625
+     ],
+     "afuera": [
+      0.85,
+      0.85
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.1225,
+      0.1225
+     ],
+     "opciones": [
+      0.12625,
+      0.12625
+     ],
+     "guia": [
+      0.28625,
+      0.28625
+     ],
+     "afuera": [
+      0.46499999999999997,
+      0.46499999999999997
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.01375,
+      0.01375
+     ],
+     "mapita": [
+      0.1425,
+      0.1425
+     ],
+     "texto": [
+      0.165,
+      0.165
+     ],
+     "nada": [
+      0.67875,
+      0.67875
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.6475,
+     2.6475
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.3075,
+      0.3075
+     ],
+     "mapita": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "texto": [
+      0.08,
+      0.08
+     ],
+     "nada": [
+      0.4675,
+      0.4675
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.01,
+      0.01
+     ],
+     "gris": [
+      0.925,
+      0.925
+     ],
+     "renglon": [
+      0.052500000000000005,
+      0.052500000000000005
+     ],
+     "nada": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.37,
+      0.37
+     ],
+     "gris": [
+      0.145,
+      0.145
+     ],
+     "renglon": [
+      0.345,
+      0.345
+     ],
+     "nada": [
+      0.13999999999999999,
+      0.13999999999999999
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "opciones": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "guia": [
+      0.0125,
+      0.0125
+     ],
+     "afuera": [
+      0.7975,
+      0.7975
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.1,
+      0.1
+     ],
+     "opciones": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "guia": [
+      0.5325,
+      0.5325
+     ],
+     "afuera": [
+      0.295,
+      0.295
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.01,
+      0.01
+     ],
+     "mapita": [
+      0.16249999999999998,
+      0.16249999999999998
+     ],
+     "texto": [
+      0.195,
+      0.195
+     ],
+     "nada": [
+      0.6325000000000001,
+      0.6325000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.71,
+     2.71
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.42333333333333334,
+      0.42333333333333334
+     ],
+     "mapita": [
+      0.17,
+      0.17
+     ],
+     "texto": [
+      0.07166666666666667,
+      0.07166666666666667
+     ],
+     "nada": [
+      0.33499999999999996,
+      0.33499999999999996
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.008333333333333333,
+      0.008333333333333333
+     ],
+     "gris": [
+      0.9349999999999999,
+      0.9349999999999999
+     ],
+     "renglon": [
+      0.04666666666666667,
+      0.04666666666666667
+     ],
+     "nada": [
+      0.01,
+      0.01
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.3016666666666667,
+      0.3016666666666667
+     ],
+     "gris": [
+      0.36833333333333335,
+      0.36833333333333335
+     ],
+     "renglon": [
+      0.255,
+      0.255
+     ],
+     "nada": [
+      0.075,
+      0.075
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.05333333333333334,
+      0.05333333333333334
+     ],
+     "opciones": [
+      0.02666666666666667,
+      0.02666666666666667
+     ],
+     "guia": [
+      0.0033333333333333335,
+      0.0033333333333333335
+     ],
+     "afuera": [
+      0.9166666666666666,
+      0.9166666666666666
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.06666666666666667,
+      0.06666666666666667
+     ],
+     "opciones": [
+      0.05333333333333334,
+      0.05333333333333334
+     ],
+     "guia": [
+      0.24,
+      0.24
+     ],
+     "afuera": [
+      0.64,
+      0.64
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.01833333333333333,
+      0.01833333333333333
+     ],
+     "mapita": [
+      0.07166666666666667,
+      0.07166666666666667
+     ],
+     "texto": [
+      0.07833333333333334,
+      0.07833333333333334
+     ],
+     "nada": [
+      0.8316666666666667,
+      0.8316666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.2866666666666666,
+     2.2866666666666666
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "suc_encontrar": {
+     "renglon": [
+      0.37,
+      0.37
+     ],
+     "mapita": [
+      0.21250000000000002,
+      0.21250000000000002
+     ],
+     "texto": [
+      0.042499999999999996,
+      0.042499999999999996
+     ],
+     "nada": [
+      0.375,
+      0.375
+     ]
+    },
+    "aviso_distinguir": {
+     "igual": [
+      0.01,
+      0.01
+     ],
+     "gris": [
+      0.9450000000000001,
+      0.9450000000000001
+     ],
+     "renglon": [
+      0.0375,
+      0.0375
+     ],
+     "nada": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "aviso_entender": {
+     "igual": [
+      0.4425,
+      0.4425
+     ],
+     "gris": [
+      0.29000000000000004,
+      0.29000000000000004
+     ],
+     "renglon": [
+      0.1925,
+      0.1925
+     ],
+     "nada": [
+      0.075,
+      0.075
+     ]
+    },
+    "ruta_decidir": {
+     "dibujada": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "opciones": [
+      0.049999999999999996,
+      0.049999999999999996
+     ],
+     "guia": [
+      0.0125,
+      0.0125
+     ],
+     "afuera": [
+      0.8325,
+      0.8325
+     ]
+    },
+    "ruta_usar": {
+     "dibujada": [
+      0.1175,
+      0.1175
+     ],
+     "opciones": [
+      0.095,
+      0.095
+     ],
+     "guia": [
+      0.47750000000000004,
+      0.47750000000000004
+     ],
+     "afuera": [
+      0.31,
+      0.31
+     ]
+    },
+    "suc_ordenada": {
+     "renglon": [
+      0.0225,
+      0.0225
+     ],
+     "mapita": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "texto": [
+      0.1,
+      0.1
+     ],
+     "nada": [
+      0.77,
+      0.77
+     ]
+    }
+   },
+   "escalas": {
+    "aviso_sirve": [
+     2.545,
+     2.545
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.47250000000000003,
+      0.47250000000000003
+     ],
+     "gris": [
+      0.2875,
+      0.2875
+     ],
+     "renglon": [
+      0.21500000000000002,
+      0.21500000000000002
+     ],
+     "nada": [
+      0.025,
+      0.025
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.5974999999999999,
+      0.5974999999999999
+     ],
+     "mapita": [
+      0.245,
+      0.245
+     ],
+     "texto": [
+      0.135,
+      0.135
+     ],
+     "nada": [
+      0.0225,
+      0.0225
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.47,
+      0.47
+     ],
+     "gris": [
+      0.2875,
+      0.2875
+     ],
+     "renglon": [
+      0.21250000000000002,
+      0.21250000000000002
+     ],
+     "nada": [
+      0.03,
+      0.03
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.6275,
+      0.6275
+     ],
+     "mapita": [
+      0.23,
+      0.23
+     ],
+     "texto": [
+      0.11750000000000001,
+      0.11750000000000001
+     ],
+     "nada": [
+      0.025,
+      0.025
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.48,
+      0.48
+     ],
+     "gris": [
+      0.2775,
+      0.2775
+     ],
+     "renglon": [
+      0.21,
+      0.21000000000000002
+     ],
+     "nada": [
+      0.0325,
+      0.0325
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.5425,
+      0.5425
+     ],
+     "mapita": [
+      0.2625,
+      0.2625
+     ],
+     "texto": [
+      0.1575,
+      0.1575
+     ],
+     "nada": [
+      0.0375,
+      0.0375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.41,
+      0.41
+     ],
+     "gris": [
+      0.22500000000000003,
+      0.225
+     ],
+     "renglon": [
+      0.32833333333333337,
+      0.3283333333333333
+     ],
+     "nada": [
+      0.03666666666666666,
+      0.03666666666666667
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.6133333333333334,
+      0.6133333333333334
+     ],
+     "mapita": [
+      0.20166666666666666,
+      0.20166666666666666
+     ],
+     "texto": [
+      0.14666666666666667,
+      0.14666666666666667
+     ],
+     "nada": [
+      0.03833333333333333,
+      0.03833333333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.49625,
+      0.49624999999999997
+     ],
+     "gris": [
+      0.28625,
+      0.28625
+     ],
+     "renglon": [
+      0.19125,
+      0.19125
+     ],
+     "nada": [
+      0.026250000000000006,
+      0.026250000000000002
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.5937500000000001,
+      0.59375
+     ],
+     "mapita": [
+      0.20875,
+      0.20875
+     ],
+     "texto": [
+      0.1625,
+      0.1625
+     ],
+     "nada": [
+      0.035,
+      0.035
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.45999999999999996,
+      0.45999999999999996
+     ],
+     "gris": [
+      0.2925,
+      0.2925
+     ],
+     "renglon": [
+      0.2175,
+      0.2175
+     ],
+     "nada": [
+      0.03,
+      0.03
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.6125,
+      0.6125
+     ],
+     "mapita": [
+      0.2325,
+      0.2325
+     ],
+     "texto": [
+      0.13,
+      0.13
+     ],
+     "nada": [
+      0.025,
+      0.025
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.545,
+      0.545
+     ],
+     "gris": [
+      0.26,
+      0.26
+     ],
+     "renglon": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "nada": [
+      0.025,
+      0.025
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.56,
+      0.56
+     ],
+     "mapita": [
+      0.265,
+      0.265
+     ],
+     "texto": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "nada": [
+      0.0325,
+      0.0325
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.4275,
+      0.4275
+     ],
+     "gris": [
+      0.3775,
+      0.3775
+     ],
+     "renglon": [
+      0.1725,
+      0.1725
+     ],
+     "nada": [
+      0.0225,
+      0.0225
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.5725,
+      0.5725
+     ],
+     "mapita": [
+      0.2325,
+      0.2325
+     ],
+     "texto": [
+      0.1625,
+      0.1625
+     ],
+     "nada": [
+      0.0325,
+      0.0325
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.4683333333333333,
+      0.4683333333333333
+     ],
+     "gris": [
+      0.27,
+      0.27
+     ],
+     "renglon": [
+      0.22999999999999998,
+      0.22999999999999998
+     ],
+     "nada": [
+      0.03166666666666667,
+      0.03166666666666667
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.5533333333333333,
+      0.5533333333333333
+     ],
+     "mapita": [
+      0.22333333333333336,
+      0.22333333333333336
+     ],
+     "texto": [
+      0.19166666666666665,
+      0.19166666666666665
+     ],
+     "nada": [
+      0.03166666666666667,
+      0.03166666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "aviso_negocio": {
+     "igual": [
+      0.48750000000000004,
+      0.48750000000000004
+     ],
+     "gris": [
+      0.3025,
+      0.3025
+     ],
+     "renglon": [
+      0.18,
+      0.18
+     ],
+     "nada": [
+      0.030000000000000002,
+      0.030000000000000002
+     ]
+    },
+    "suc_negocio": {
+     "renglon": [
+      0.6275,
+      0.6275
+     ],
+     "mapita": [
+      0.195,
+      0.195
+     ],
+     "texto": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "nada": [
+      0.0275,
+      0.0275
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

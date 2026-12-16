@@ -27,7 +27,6 @@ function load(relative, mocks = {}) {
 
 const N = ' ';
 const horario = load('lib/horario.ts');
-const travel = load('lib/travel.ts');
 const puntos = load('lib/puntos.ts');
 const placeMap = load('lib/place-map.ts');
 
@@ -58,31 +57,15 @@ test('the next opening says today, tomorrow or the weekday', () => {
   assert.equal(horario.proximaAperturaTexto(null), null);
 });
 
-test('minutes are estimated from the distance: on foot up to 2 km, by car beyond', () => {
-  assert.equal(travel.travelMinutes(0.65, 'walk'), 11);
-  assert.equal(travel.travelMinutes(9.4, 'car'), 37);
-  assert.equal(travel.travelMinutes(0.01, 'walk'), 1, 'never zero minutes');
-  assert.equal(travel.preferredMode(2), 'walk');
-  assert.equal(travel.preferredMode(2.1), 'car');
-  assert.equal(travel.travelLine(0.65), `11${N}min a pie · 650${N}m`);
-  assert.equal(travel.travelLine(9.4), `37${N}min en auto · 9.4${N}km`);
-  assert.equal(travel.travelLine(null), null);
-  assert.equal(travel.minutesLabel(65), `1${N}h 5${N}min`);
-  assert.equal(travel.minutesLabel(120), `2${N}h`);
-  assert.equal(travel.minutesSpoken(65), '1 hora y 5 minutos');
-  assert.equal(travel.minutesSpoken(1), '1 minuto');
-});
-
-test('the maps app opens with the route on foot or by car', () => {
+test('the mapita opens the maps app with the route, and the maps app picks how you go', () => {
   const directions = load('lib/directions.ts', {
     'expo-haptics': { impactAsync: async () => {}, ImpactFeedbackStyle: { Light: 'light' } },
     'react-native': { Platform: { OS: 'ios' }, Linking: {}, Alert: {} },
     './typography': { noWidow: (text) => text },
   });
   const point = { latitude: 19.39, longitude: -99.17 };
-  assert.equal(directions.directionsUrl(point, 'walk', 'ios'), 'maps://maps.apple.com/?daddr=19.39,-99.17&dirflg=w');
-  assert.equal(directions.directionsUrl(point, 'car', 'android'), 'google.navigation:q=19.39,-99.17&mode=d');
-  assert.equal(directions.directionsUrl(point, 'walk', 'web'), 'https://www.google.com/maps/dir/?api=1&destination=19.39,-99.17&travelmode=walking');
+  assert.equal(directions.placeUrl(point, 'ios'), 'maps://maps.apple.com/?daddr=19.39,-99.17');
+  assert.equal(directions.placeUrl(point, 'android'), 'https://www.google.com/maps/dir/?api=1&destination=19.39,-99.17');
 });
 
 const base = {
@@ -115,27 +98,10 @@ test('a place shows its drop; a tianguis, only where it is today or next', () =>
   assert.equal(puntos.spotDays({ id: 'x', nombre: 'x', latitude: 1, longitude: 1, dias: [1, 3, 5] }), 'lun, mié y vie');
 });
 
-test('above the address: minutes when you are near; when and where when it is not there today', () => {
+test('the mapita: you and the place when you are near; only the place when you are far', () => {
   const near = { latitude: 19.3945, longitude: -99.17 }; // unos 500 m
   const far = { latitude: 19.48, longitude: -99.17 }; // unos 10 km
   const mark = placeMap.mainMark(base, placeMap.placeMarks(base, 3), 3);
-  assert.match(placeMap.arrivalLine(base, near, mark, 3), /^\d+ min a pie · 500 m$/);
-  assert.match(placeMap.arrivalLine(base, far, mark, 3), /^\d+\u00A0min en auto · \d+(\.\d)?\u00A0km$/);
-  assert.equal(placeMap.arrivalLine(base, null, mark, 3), null, 'without your location, only the address');
   assert.equal(placeMap.miniMapPoints(near, mark).length, 2, 'near: you and the place');
   assert.equal(placeMap.miniMapPoints(far, mark).length, 1, 'far: only the place');
-  const tacuba = placeMap.placeMarks(tianguis, 3).find((item) => item.key === 'tacuba');
-  assert.equal(placeMap.arrivalLine(tianguis, near, tacuba, 3), 'Mañana: Tianguis de Tacuba');
-});
-
-test('the big map bar says how it is today and where the tianguis is', () => {
-  const wednesdayNoon = new Date('2026-12-02T19:00:00Z'); // 1 pm en la Ciudad de México
-  const marks = placeMap.placeMarks(base, 3);
-  const mark = placeMap.mainMark(base, marks, 3);
-  assert.match(placeMap.markMeta(base, marks, mark, wednesdayNoon), new RegExp(`^Abierto · cierra 5${N}pm`));
-  const night = new Date('2026-12-03T04:00:00Z'); // 10 pm
-  assert.equal(placeMap.markMeta(base, marks, mark, night).split(' · ').slice(0, 2).join(' · '), `Cerrado · mañana abre 8${N}am`);
-  const spots = placeMap.placeMarks(tianguis, 3);
-  assert.equal(placeMap.markMeta(tianguis, spots, spots[0], wednesdayNoon), `Hoy: Tianguis de la Pensil · hasta las 5${N}pm`);
-  assert.equal(placeMap.markMeta(tianguis, spots, spots[1], wednesdayNoon), 'Mañana: Tianguis de Tacuba');
 });

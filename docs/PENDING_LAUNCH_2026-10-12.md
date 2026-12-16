@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-15
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-16
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -17,12 +17,17 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 
 ## Corte 2026-12-15 (Claude)
 
-- [x] Ruta dibujada: el módulo `PatioRutas` compila para iPhone (falta verla con un build nuevo).
+- [x] ~~Ruta dibujada~~: quitada el 16 dic con el mapa en grande; tocar el mapita abre Mapas.
 - [x] «Fondero» de desarrollo entra a un negocio vivo: Hoy con menú publicado, Menús con
   programado, borrador e historial; sin letreros «de ejemplo».
 - [x] Aviso de privacidad y términos con responsable y domicilio; la ruta de Apple en el aviso.
 - [ ] Parco: QA en iPhone como Fonda Doña Rosa y como comensal.
 - [ ] Fecha de publicación del aviso y los términos, al publicarlos en `quehayhoy.mx`.
+- [x] «Se acabó por hoy» en gris con la pieza del aviso (Jev: sirve 2.7/4; 94 % lo distingue).
+- [x] Bajo el mapita, un renglón con la letra del horario: dirección, tiendita con cuántas
+  sucursales (abre el Mapa principal) y WhatsApp; el mapita abre Mapas directo.
+- [x] Sin letreros «Datos de ejemplo» en ninguna pantalla; flechas de vínculo en 12.
+- [ ] Parco: QA de lo anterior en el iPhone (la tiendita en el Mapa principal sin probar).
 
 ## Corte 2026-12-13 (Claude)
 
@@ -30,8 +35,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Colonia y distancia de la misma sucursal en toda fila; «toks roma» abre esa.
 - [x] Caras de quienes sigues junto a las estrellas (20261213090000).
 - [x] «Cierra 7 pm», y en la fila solo si faltan dos horas o menos.
-- [ ] **Antes del build: la ruta dibujada** (`modules/patio-rutas`, 13 dic 2026): ~~compilarla~~ y
-  ~~el aviso de privacidad~~ (15 dic); falta probarla en iPhone con el build. No necesita llave.
+- [x] ~~Antes del build: la ruta dibujada~~: quitada el 16 dic (Parco), con el mapa en grande.
 - [ ] Parco: QA en iPhone de las sucursales («dev doce», «dev dos») y de las caras.
 
 

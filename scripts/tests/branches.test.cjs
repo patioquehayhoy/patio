@@ -22,7 +22,6 @@ function load(relative, mocks = {}) {
   return module.exports;
 }
 const map = load('lib/place-map.ts');
-const travel = load('lib/travel.ts');
 const N = ' ';
 
 const at = (latitude, longitude) => ({ latitude, longitude });
@@ -94,63 +93,19 @@ test('the ficha opens on the branch you tapped or, if none, on the closest one',
   assert.deepEqual(map.placeHref(alone, 'main').params, { id: 'toks' });
 });
 
-test('one line for the others: how many or, if it is only one, which and how far', () => {
-  const line = (patio, here, key) => { const marks = map.placeMarks(patio, 3); return map.otherBranches(marks, map.mainMark(patio, marks, 3, { here, key }), here); };
-  assert.equal(line(alone, inRoma), null);
-  assert.deepEqual(line(toks, inRoma), { title: 'Otras 3 sucursales', open: 'roma' });
-  assert.deepEqual(line(two, inNarvarte), { title: 'Otra sucursal', value: `Roma · 2.4${N}km`, open: 'roma' });
-  assert.deepEqual(line(two, null), { title: 'Otra sucursal', value: 'Roma', open: 'roma' });
-  assert.equal(line(tianguis, inRoma), null);
+test('the address says the area once', () => {
   assert.equal(map.markAddress({ detail: 'Dr. Vértiz 800', area: 'Narvarte' }), 'Dr. Vértiz 800, Narvarte');
   assert.equal(map.markAddress({ detail: 'Av. Coyoacán 1500, Del Valle', area: 'Del Valle' }), 'Av. Coyoacán 1500, Del Valle', 'the area is said once');
   assert.equal(map.markAddress({ detail: null, area: 'Centro' }), 'Centro');
 });
 
-test('the big map: your area, the chosen one named with its address, and the ficha keeps it', () => {
-  const marks = map.placeMarks(toks, 3);
-  const roma = map.mainMark(toks, marks, 3, { key: 'roma' });
-  assert.equal(map.markTitle(toks, marks, roma), 'Toks Roma');
-  assert.equal(map.markTitle(alone, map.placeMarks(alone, 3), marks[0]), 'Toks');
-  assert.equal(map.markTitle({ ...toks, name: 'Café Roma' }, marks, roma), 'Café Roma');
-  const open = { ...toks, weeklyHours: load('lib/horario.ts').crearHorarioBase('08:00', '23:00') };
-  assert.equal(map.markMeta(open, marks, roma, new Date('2026-12-02T19:00:00Z')), `Abierto · cierra 11${N}pm · Medellín 120`);
-  // Opened from the mini map: the place and you. Opened to choose: also the closest ones.
-  assert.equal(map.bigMapPoints(inRoma, marks, roma).length, 2);
-  assert.equal(map.bigMapPoints(inRoma, marks, roma, true).length, 5);
-  assert.equal(map.bigMapPoints(at(20.6, -103.3), marks, roma).length, 1, 'from another city, the place and its streets');
-  map.leaveBranch('toks', 'valle');
-  assert.deepEqual([map.takeBranch('toks'), map.takeBranch('toks')], ['valle', null], 'only once');
-});
-
-test('the map stays still when everything already fits', () => {
-  const frame = map.frameOf([inRoma]);
-  assert.ok(Math.abs(frame[1].latitude - frame[0].latitude - 0.004) < 1e-9, 'one place: also its streets');
-  assert.equal(map.frameOf([at(0, 0)]), null);
-  const region = { ...inRoma, latitudeDelta: 0.02, longitudeDelta: 0.02 };
-  assert.equal(map.frameVisible(frame, region), true);
-  assert.equal(map.frameVisible(frame, region, 0.45), false, 'under the back button it does not count');
-  assert.equal(map.frameVisible(map.frameOf([inRoma, inNarvarte]), region), false);
-});
-
-test('the route of Apple, when there is one, gives the minutes; without it they are estimated', () => {
-  assert.equal(travel.routeMinutes(7 * 60 + 10), 7);
-  assert.equal(travel.travelLine(0.4, 6), `6${N}min a pie · 400${N}m`);
-  const react = { useEffect: (run) => { run(); } };
-  const store = { './tiny-store': { createStore: (value) => ({ get: () => value, set: (next) => { value = next; } }), useStore: (from, select) => select(from.get()) } };
-  const android = load('lib/route.ts', { ...store, react, 'react-native': { Platform: { OS: 'android' } }, 'expo-modules-core': { requireOptionalNativeModule() { throw new Error('only on iPhone'); } } });
-  assert.equal(android.useRoute(inRoma, inNarvarte, 'walk'), null);
-  const old = load('lib/route.ts', { ...store, react, 'react-native': { Platform: { OS: 'ios' } }, 'expo-modules-core': { requireOptionalNativeModule: () => null } });
-  assert.equal(old.useRoute(inRoma, inNarvarte, 'walk'), null, 'an app installed before the module keeps working');
-  assert.equal(old.parseRoute({ points: [19.4, -99.1], meters: 1, seconds: 1 }), null, 'one point is no line');
-  assert.deepEqual(old.parseRoute({ points: [1, 2, 3, 4], meters: 5, seconds: 6 }), { points: [at(1, 2), at(3, 4)], meters: 5, seconds: 6 });
-});
-
-test('the ficha has one line for the others, never one strip each, at 16 from the address', () => {
+test('the ficha says the others with the shop icon and how many, in the address line; they show on the main map', () => {
   const ficha = read('app/patio/[id].tsx');
-  assert.match(ficha, /\{others && \(\s+<Group style=\{s\.branches\}>\s+<Row title=\{others\.title\} value=\{others\.value\} chevron/);
-  assert.match(ficha, /branches: \{ marginTop: 16 \}/);
+  // Parco, 15 dic 2026, opción B: un renglón con la letra del horario; sin caja ni renglón propio.
+  assert.match(ficha, /\{branchCount > 0 && \(\s+<TouchableOpacity[^>]*onPress=\{showBranches\}/);
+  assert.match(ficha, /name="storefront-outline" size=\{14\}/);
+  assert.match(ficha, /address: \{ \.\.\.Type\.caption, color: t\.textMute/);
+  assert.match(ficha, /onPress=\{\(\) => openInMaps\(mapMark\)\}/, 'the mapita opens Maps directly');
+  assert.match(read('app/explorar.tsx'), /searchFor\(wanted\)/, 'the main map searches the place');
   assert.doesNotMatch(ficha, /<GroupLabel>Otras sucursales|puntos\.map\(\(punto\) => \{/);
-  const big = read('app/mapa/[id].tsx');
-  assert.match(big, /leaveBranch\(placeId, branch\)/);
-  assert.match(big, /accessibilityLabel=\{spoken\(mark\)\}/, 'VoiceOver says each branch and how far it is');
 });

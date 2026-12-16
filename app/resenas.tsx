@@ -262,7 +262,6 @@ export default function ResenasScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Actividad" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
       <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
-        {__DEV__ && !getFonditaId() && <Text style={[s.proSub, { color: c.textSecondary, marginBottom: 8 }]}>{noWidow('Datos de ejemplo · actividad del negocio sin registro')}</Text>}
         {groups.length ? (
           groups.map((group) => (
             <View key={group.key}>

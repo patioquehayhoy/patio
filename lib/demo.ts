@@ -90,7 +90,7 @@ export function makeDevPublishedPatio(data: MenuData): Patio {
     address: 'Presa Salinillas 24',
     open: '8am-5pm',
     rating: 'Nuevo',
-    reason: 'Tu menú publicado en modo simulador',
+    reason: 'Comida corrida de casa: sopa, guisado del día, agua fresca y tortillas hechas a mano.',
     latitude: 19.4429,
     longitude: -99.2044,
     x: 52,
@@ -109,6 +109,17 @@ export function makeDevPublishedPatio(data: MenuData): Patio {
       { dia: 6, cerrado: false, abre: '09:00', cierra: '15:00' },
     ],
   };
+}
+
+/** Entrada DEV · Fondero: Fonda Doña Rosa ya vive — menú de hoy publicado, historial de menús,
+ *  vistas, seguidores, reseñas y actividad (estos últimos, de lib/business-demo.ts). */
+export async function seedDemoBusiness(): Promise<void> {
+  if (!__DEV__) return;
+  const menu = makeDemoMenu();
+  await saveDevPublishedMenu(menu);
+  await AsyncStorage.setItem(DEV_PUBLISHED_MENU_VERSION_KEY, DEV_PUBLISHED_MENU_VERSION);
+  const { resetDemoBusinessHistory } = await import('./menu-history');
+  await resetDemoBusinessHistory(menu);
 }
 
 export async function getDevPublishedPatio(): Promise<Patio | null> {

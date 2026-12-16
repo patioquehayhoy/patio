@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-15 (Claude)
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). La ruta dibujada compila; «Fondero» de desarrollo entra a
+Fonda Doña Rosa ya viva (menú de hoy, programado, borrador e historial); aviso y términos con
+responsable y domicilio. Producción sin cambios. Siguiente: QA de Parco y build de EAS.
+
 ## Cierre 2026-12-13 (Claude)
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Una sucursal en la ficha y las demás en el mapa,

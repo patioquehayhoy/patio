@@ -1,7 +1,7 @@
 # Aviso de privacidad integral — Patio
 
-> **Borrador para revisión legal (actualizado 2026-12-06).** Faltan los campos entre
-> corchetes: nombre completo y domicilio del responsable, y la fecha de publicación.
+> **Borrador para revisión legal (actualizado 2026-12-15).** Responsable y domicilio tomados
+> de su constancia de situación fiscal; falta la fecha de publicación.
 > Se redactó contra la nueva LFPDPPP (DOF 20 de marzo de 2025) y contra lo que la app
 > recoge hoy, revisado en el código (tablas, funciones y eventos). Si cambia lo que
 > recogemos, este aviso se actualiza antes de publicar ese cambio. Va en
@@ -12,7 +12,7 @@
 
 ## 1. Quién es responsable de tus datos
 
-[NOMBRE COMPLETO DEL RESPONSABLE], persona física, con domicilio en [DOMICILIO], es
+Alejandro Pérez Márquez, persona física, con domicilio en Av. Monte de Piedad 274, colonia Evolución, C.P. 57700, Ciudad Nezahualcóyotl, Estado de México, es
 responsable del tratamiento de tus datos personales en la app Patio y en
 quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
 **quehayhoy.patio@gmail.com**.
@@ -52,6 +52,9 @@ quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
 
 - **Ubicación mientras usas la app, con tu permiso:** para mostrarte lo que hay cerca o
   ubicar tu negocio. No guardamos el punto exacto donde estás.
+- **Cómo llegar:** en iPhone, la ruta a un lugar y sus minutos los calcula Apple Maps
+  con tu ubicación y la del lugar. Esa consulta va directo de tu teléfono a Apple, no pasa
+  por Patio, y la ruta solo vive en la memoria de la app mientras la ves.
 - **«Tus visitas», solo si lo activas** (permiso de ubicación «Siempre»): tu teléfono
   usa tu ubicación, también con la app cerrada o sin usarla, para notar cuándo entras a
   uno de los lugares de Patio cercanos (a menos de 100 m) y cuándo sales. Al servidor
@@ -132,7 +135,7 @@ aviso:
 | Supabase | Base de datos, cuentas, correos de acceso y almacenamiento de fotos |
 | Anthropic | Leer la foto y los platillos de tu menú, ayudarte a dar de alta tu negocio y entender búsquedas |
 | Expo | Entregar notificaciones a tu teléfono |
-| Apple y Google | Notificaciones del sistema, mapas y cobro del plan Pro |
+| Apple y Google | Notificaciones del sistema, mapas, rutas para llegar (Apple, en iPhone) y cobro del plan Pro |
 
 Algunos de estos proveedores tratan los datos fuera de México, por ejemplo en Estados
 Unidos, siempre por nuestra cuenta.

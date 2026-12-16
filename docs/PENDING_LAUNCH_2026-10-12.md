@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-13
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-15
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -15,15 +15,23 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-15 (Claude)
+
+- [x] Ruta dibujada: el módulo `PatioRutas` compila para iPhone (falta verla con un build nuevo).
+- [x] «Fondero» de desarrollo entra a un negocio vivo: Hoy con menú publicado, Menús con
+  programado, borrador e historial; sin letreros «de ejemplo».
+- [x] Aviso de privacidad y términos con responsable y domicilio; la ruta de Apple en el aviso.
+- [ ] Parco: QA en iPhone como Fonda Doña Rosa y como comensal.
+- [ ] Fecha de publicación del aviso y los términos, al publicarlos en `quehayhoy.mx`.
+
 ## Corte 2026-12-13 (Claude)
 
 - [x] Sucursales: una en la ficha, un renglón para las demás y se escogen en el mapa.
 - [x] Colonia y distancia de la misma sucursal en toda fila; «toks roma» abre esa.
 - [x] Caras de quienes sigues junto a las estrellas (20261213090000).
 - [x] «Cierra 7 pm», y en la fila solo si faltan dos horas o menos.
-- [ ] **Antes del build: la ruta dibujada** (`modules/patio-rutas`, 13 dic 2026): compilarla
-  completa (solo se revisaron sus tipos), probarla en iPhone y decir en el aviso de privacidad
-  que en iPhone la ruta la calcula Apple. No necesita llave.
+- [ ] **Antes del build: la ruta dibujada** (`modules/patio-rutas`, 13 dic 2026): ~~compilarla~~ y
+  ~~el aviso de privacidad~~ (15 dic); falta probarla en iPhone con el build. No necesita llave.
 - [ ] Parco: QA en iPhone de las sucursales («dev doce», «dev dos») y de las caras.
 
 
@@ -56,7 +64,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   desplegadas).
 - [x] Fuga de las listas, «Guardar lista», Hoy C y avisos como el still: hechos el 12 dic.
 - [ ] Parco: comprar quehayhoy.mx; después, página de listas y enlaces universales.
-- [ ] Parco: nombre legal y domicilio para el aviso de privacidad; licencias de las fuentes.
+- [x] Nombre legal y domicilio en el aviso de privacidad (15 dic).
+- [ ] Parco: licencias de las fuentes.
 
 
 ## Corte 2026-12-04 (Claude)
@@ -81,7 +90,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Lista de alguien más y tu lista con la misma fila del sistema (nota, sin cierre).
 - [x] Perfil: números como Instagram.
 - [ ] Parco: QA en el teléfono de lo anterior.
-- [ ] Brandbook: agregar el bloque de elegidas a la parte 2.
+- [x] Brandbook: bloque de elegidas en la parte 2 (Interfaz 08), 15 dic.
 
 ## Corte 2026-12-01 (Claude)
 

@@ -83,7 +83,6 @@ export default function HoyScreen() {
         scrollEventThrottle={16}
         contentContainerStyle={[s.content, { paddingBottom: bottomTabClearance(insets.bottom) }]}
         showsVerticalScrollIndicator={false}>
-        {__DEV__ && !getFonditaId() && <Text style={[s.demoLabel, { color: c.textSecondary }]}>{noWidow('Datos de ejemplo · puedes recorrer tu negocio sin registrarte')}</Text>}
 
         {/* Tu menú de hoy: tocarlo lo abre para cambiarlo, como en Menús. */}
         <GroupLabel first>{liveMenu ? 'Lo que ven hoy' : 'Tu menú de hoy'}</GroupLabel>
@@ -203,7 +202,6 @@ export default function HoyScreen() {
 const s = StyleSheet.create({
   root: { flex: 1 },
   content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
-  demoLabel: { fontSize: 13, lineHeight: 18, marginBottom: 8 },
   pending: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
   pendingSub: { marginTop: 2, fontSize: 13, lineHeight: 18 },
   publish: { marginTop: 12 },

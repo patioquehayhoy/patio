@@ -162,6 +162,25 @@ const DEMO_MENUS: [number, MenuData][] = [
   )],
 ];
 
+/** Entrada DEV · Fondero (Parco, 15 dic 2026: «como si ya toda la app estuviera viva»): el
+ *  negocio de ejemplo abre con el menú de hoy publicado, el de mañana programado, un borrador
+ *  y los de días anteriores. Se rehace cada vez que se entra por ese botón. */
+export async function resetDemoBusinessHistory(today: MenuData): Promise<void> {
+  if (!__DEV__) return;
+  const day = (offset: number) => { const d = new Date(); d.setDate(d.getDate() + offset); return localMenuDate(d); };
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1); tomorrow.setHours(8, 0, 0, 0);
+  const [, past2, past4] = DEMO_MENUS.map(([, secciones]) => secciones);
+  const entries: LocalMenuEntry[] = [
+    { id: day(1), fecha: day(1), secciones: past2, nombre: 'Menú del día', published: true, publishAt: tomorrow.toISOString() },
+    { id: day(0), fecha: day(0), secciones: today, nombre: 'Menú del día', published: true },
+    { id: newMenuDraftId(), fecha: day(0), secciones: past4, nombre: 'Comida corrida del sábado', published: false },
+    ...DEMO_MENUS.map(([daysAgo, secciones]) => ({ id: day(-daysAgo), fecha: day(-daysAgo), secciones, published: true })),
+  ];
+  try {
+    await AsyncStorage.setItem(KEY, JSON.stringify(entries));
+  } catch {}
+}
+
 export async function seedDemoHistory(): Promise<void> {
   if (!__DEV__) return;
   const existing = await getLocalMenus();

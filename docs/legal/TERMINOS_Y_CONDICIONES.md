@@ -1,7 +1,7 @@
 # Términos y condiciones de uso — Patio
 
-> **Borrador para revisión legal (2026-11-01).** Faltan nombre completo del
-> responsable y domicilio. La sección de suscripciones aplica solo cuando el
+> **Borrador para revisión legal (2026-12-15).** Responsable y domicilio tomados de su
+> constancia de situación fiscal; falta la fecha de publicación. La sección de suscripciones aplica solo cuando el
 > cobro esté activo.
 
 Última actualización: [FECHA DE PUBLICACIÓN]
@@ -9,8 +9,8 @@
 ## 1. Qué es Patio
 
 Patio es una app para descubrir qué preparan hoy los lugares de comida cercanos
-y para que esos lugares publiquen su menú del día. La opera [NOMBRE COMPLETO
-DEL RESPONSABLE], con domicilio en [DOMICILIO]. Contacto:
+y para que esos lugares publiquen su menú del día. La opera Alejandro Pérez Márquez,
+con domicilio en Av. Monte de Piedad 274, colonia Evolución, C.P. 57700, Ciudad Nezahualcóyotl, Estado de México. Contacto:
 quehayhoy.patio@gmail.com.
 
 Al usar Patio aceptas estos términos y el [aviso de privacidad](AVISO_DE_PRIVACIDAD.md).

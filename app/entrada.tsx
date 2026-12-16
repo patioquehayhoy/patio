@@ -46,9 +46,12 @@ export default function EntradaScreen() {
     router.replace('/explorar');
   };
 
+  // Fonda Doña Rosa ya viva (Parco, 15 dic 2026): aterriza en Hoy, como un negocio que ya publica.
   const handleDevFondero = async () => {
+    const { seedDemoBusiness } = await import('@/lib/demo');
+    await seedDemoBusiness().catch(() => {});
     await saveUserRole('fondero').catch(() => {});
-    router.replace('/patio-smart');
+    router.replace('/hoy');
   };
 
   const handleDevOnboarding = async () => {

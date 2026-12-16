@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -14,7 +14,6 @@ import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { SearchField } from '@/components/search-field';
 import { getPatioFollowers } from '@/lib/business-stats';
-import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { demoPeople } from '@/lib/controllers/usePatioDetailController';
 import { DEMO_ME, demoFollowList, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
 import { getPatioById } from '@/lib/patios';
@@ -22,7 +21,7 @@ import { getFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
 import { followProfile, getFollowedPlaces, getFollowList, getFollowsMe, getMyFollowStatuses, getProfileStats, unfollowProfile, withColonias, type FollowedPlace, type FollowListPerson, type FollowStatus } from '@/lib/profile-privacy';
 import { track } from '@/lib/analytics';
 import { supabase } from '@/lib/supabase';
-import { Layout, Type, useTheme } from '@/lib/theme';
+import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Tab = 'seguidores' | 'siguiendo';
@@ -238,7 +237,6 @@ function FollowListScreen() {
         </View>
       )}
       <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
-        {__DEV__ && patioId === DEMO_BUSINESS_ID && <Text style={[s.note, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Seguidores de ejemplo')}</Text>}
         {people === null && !failed ? (
           <ActivityIndicator style={s.loading} color={theme.textSecondary} accessibilityLabel="Cargando" />
         ) : failed ? (
@@ -281,7 +279,6 @@ const s = StyleSheet.create({
   tabs: { borderBottomWidth: StyleSheet.hairlineWidth },
   search: { marginTop: 12, marginBottom: 4 },
   loading: { marginTop: 48 },
-  note: { ...Type.note, marginTop: 12 },
   // A 12 de la orilla de la fila: 16 de la pantalla, como el margen.
   followButton: { marginRight: Layout.inset },
 });

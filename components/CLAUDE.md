@@ -212,8 +212,8 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   (`regionFor`), cada uno como circunferencia de 20 (`ring`); la de hoy en acento con su
   centro. Tocarlo abre las indicaciones a donde está hoy. En el mapa grande, solo los días
   que sale. (Se probó una «constelación» sin mapa y Parco la descartó, 4 dic.)
-- **WhatsApp:** a la derecha de la dirección, bajo el mapa, chico y gris como el autor de
-  una lista (círculo de 20 y «WhatsApp»), nunca en caja propia. Sin dirección, a la izquierda.
+- **WhatsApp:** a la derecha de la dirección, bajo el mapa, chico y gris (ícono de 14 y la
+  palabra), nunca en caja propia. Sin dirección, a la izquierda.
 - **Colonia y año (4 dic, `negocios.colonia`, `negocios.abrio_en`):** la colonia la pone
   Patio sola al «Marcar en el mapa» (la del punto, sin calle); es lo único que dice dónde
   está quien vende a domicilio. El año lo escribe el negocio en «Editar mi negocio»
@@ -229,7 +229,25 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Tianguis:** al abrir el horario, bajo cada día va dónde se pone; el día sin lugar dice
   «No sale».
 - **Renglón de datos:** horario a la izquierda, pagos al centro, «Abrió en» a la derecha
-  (Parco, 4 dic). Lugares fijos: con el horario anclado, lo que falta solo acorta el renglón.
+  (Parco, 4 dic), en tercios iguales. Lugares fijos: con el horario anclado, lo que falta solo
+  acorta el renglón. Los pagos van con palabra, sin íconos y sin el efectivo, que se da por
+  hecho (Parco, 17 dic 2026; `lib/payment-summary.ts`): «Tarjeta», «Transferencia», «Tarjeta y
+  transferencia» o «Solo efectivo»; nunca «Sin efectivo» (un negocio que no marcó efectivo casi
+  siempre lo olvidó). Sin marcas de tarjeta (Jev: 1.9 de 4). Los filtros del mapa tampoco traen
+  «Efectivo». Todo cabe en un renglón en su tercio (119): «Tarjeta y transferencia», 112.
+- **Pagar con transferencia** (Parco, 17 dic 2026, tras muchas vueltas de stills en
+  `docs/design/pagar-*-2026-12-17.png`): si el negocio puso su CLABE o tarjeta en «Editar mi
+  negocio», el centro del renglón de datos dice «Tarjeta · Transferir ⌄» (o «Transferir ⌄») y
+  se toca como el horario: despliega ahí mismo, bajo el renglón, la caja (`TransferAccountBox`):
+  «Transferencia · CLABE banco», el número en 17, a nombre de quién y «Copiar» en gris (se queda
+  en «Copiado», con un golpecito). Abrir uno cierra el otro. Parco: siempre arriba (nada bajo el
+  mapa junto a WhatsApp) y desplegable (no siempre a la vista). Con letra grande «Copiar» baja a
+  su renglón y el número nunca se parte (baja de tamaño). El banco sale de la CLABE
+  (`lib/transfer-account.ts`), nunca se pregunta. Sin «Ya pagué»: Jev, 3 % de negocios confía en
+  él. Descartados: íconos con ⌄ (parecía abrir los íconos), la caja siempre a la vista, abrir en
+  otra pantalla (Uber, Airbnb), botones redondos, «Transferir» junto a «Seguir» o junto a
+  WhatsApp. Copiar usa expo-clipboard (`lib/clipboard.ts`); en una app de desarrollo vieja abre
+  compartir.
 
 ## Sucursales: una en la ficha, las demás en el mapa (Parco, 2026-12-13)
 
@@ -241,8 +259,10 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Bajo el mapita, un solo renglón** (Parco, 15 dic 2026, opción B de
   `docs/design/direccion-ficha-2-2026-12-15.png`): la letra del renglón del horario (12/16
   regular, `textMute`, íconos de 14). A la izquierda 📍 y la dirección; a la derecha la tiendita
-  con cuántas sucursales más hay y WhatsApp. Sin minutos ni km (la distancia ya va arriba, junto
-  a los seguidores; «¿cómo sabes que voy en coche?»). Nada en negritas.
+  con cuántas sucursales más hay (solo si tiene) y WhatsApp. El 17 dic se probó poner ahí
+  «Transferir» y bajar las acciones a su renglón; Parco lo rechazó. Sin minutos ni km
+  (la distancia ya va arriba, junto a los seguidores; «¿cómo sabes que voy en coche?»). Nada en
+  negritas.
 - Tocar el mapita abre Mapas (Google Maps en Android) directo, sin escoger a pie o en auto
   (`openInMaps`): la app de mapas usa el modo de la persona, como Google Maps.
 - La tiendita abre el Mapa principal buscando el lugar (`buscar`): ahí salen todas.

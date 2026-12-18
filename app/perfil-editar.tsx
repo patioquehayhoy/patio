@@ -25,6 +25,7 @@ import { BusinessLogoPicker } from '@/components/business-logo-picker';
 import { PlacePhotoPicker } from '@/components/place-photo-picker';
 import { BusinessPaymentSelector } from '@/components/business-payment-selector';
 import { BusinessContactEditor } from '@/components/business-contact-editor';
+import { BusinessTransferEditor } from '@/components/business-transfer-editor';
 import { BusinessRhythmEditor } from '@/components/business-rhythm-editor';
 import { BusinessWhereEditor } from '@/components/business-where-editor';
 import { BusinessScheduleEditor } from '@/components/business-schedule-editor';
@@ -77,6 +78,10 @@ export default function PerfilScreen() {
     setWhatsapp,
     abrioEn,
     setAbrioEn,
+    cuenta,
+    setCuenta,
+    titular,
+    setTitular,
     colonia,
     handleBack,
     handleMarkLocation,
@@ -261,6 +266,15 @@ export default function PerfilScreen() {
             }}
           />
         </View>
+
+        {/* ── TRANSFERENCIA ── opcional; en la ficha, los pagos se abren con «Copiar» (17 dic 2026). */}
+        {pagosTrans && (
+          <View style={s.block}>
+            <GroupLabel>Para que te transfieran</GroupLabel>
+            <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Opcional. En tu ficha sale «Transferir»; al tocarlo, aparece tu cuenta con un botón para copiarla.')}</Text>
+            <BusinessTransferEditor cuenta={cuenta} titular={titular} editable={ready} onChangeCuenta={setCuenta} onChangeTitular={setTitular} />
+          </View>
+        )}
 
         {/* ── CONTACTO ── opcional; en la ficha abre llamar o WhatsApp. */}
         <View style={s.block}>

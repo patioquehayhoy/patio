@@ -90,7 +90,8 @@ export function matchesFoodieFilters(filters: FoodieFilters, input: {
   return true;
 }
 
-const PAYMENT_METHODS = ['Efectivo', 'Tarjeta', 'Transferencia'];
+// Sin «Efectivo»: todos lo aceptan y la ficha ya no lo dice (Parco, 17 dic 2026).
+const PAYMENT_METHODS = ['Tarjeta', 'Transferencia'];
 function toggleValue(list: string[], value: string) {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 }

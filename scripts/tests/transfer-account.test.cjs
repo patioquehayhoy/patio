@@ -1,0 +1,88 @@
+/* global __dirname */
+// Pagar con transferencia en la ficha (Parco y Jev, 17 dic 2026): la cuenta se valida y se escribe
+// como la imprime el banco; el banco sale de la CLABE y nunca se pregunta.
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { test } = require('node:test');
+const ts = require('typescript');
+
+const root = path.resolve(__dirname, '../..');
+const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+
+function load() {
+  const code = ts.transpileModule(read('lib/transfer-account.ts'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const module = { exports: {} };
+  new Function('module', 'exports', code)(module, module.exports);
+  return module.exports;
+}
+
+test('a CLABE and a card are checked by their own control digit', () => {
+  const { accountIsValid, accountKind, cleanAccount } = load();
+  assert.equal(cleanAccount('012 180 01234567890 9'), '012180012345678909');
+  assert.equal(accountKind('012180012345678909'), 'clabe');
+  assert.equal(accountIsValid('012180012345678909'), true);
+  assert.equal(accountIsValid('012180012345678908'), false, 'a misread last digit is caught');
+  assert.equal(accountKind('4152313800001237'), 'tarjeta');
+  assert.equal(accountIsValid('4152313800001237'), true);
+  assert.equal(accountIsValid('4152313800001234'), false);
+  assert.equal(accountIsValid('12345'), false);
+});
+
+test('the bank comes from the CLABE and the number is grouped like the bank prints it', () => {
+  const { accountLabel, formatAccount, bankFromClabe } = load();
+  assert.equal(bankFromClabe('012180012345678909'), 'BBVA');
+  assert.equal(accountLabel('012180012345678909'), 'CLABE · BBVA');
+  assert.equal(accountLabel('999180012345678909'), 'CLABE', 'an unknown bank says only CLABE');
+  assert.equal(accountLabel('4152313800001237'), 'Tarjeta');
+  const { transferHeading } = load();
+  assert.equal(transferHeading('072180002345678904'), 'Transferencia · CLABE Banorte');
+  assert.equal(transferHeading('999180012345678909'), 'Transferencia · CLABE');
+  assert.equal(transferHeading('4152313800001237'), 'Transferencia a tarjeta');
+  assert.equal(formatAccount('012180012345678909'), '012 180 01234567890 9');
+  assert.equal(formatAccount('4152313800001237'), '4152 3138 0000 1237');
+  assert.equal(formatAccount('0121'), '012 1', 'a CLABE being typed groups as a CLABE');
+});
+
+function loadSummary() {
+  const code = ts.transpileModule(read('lib/payment-summary.ts'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const module = { exports: {} };
+  new Function('module', 'exports', code)(module, module.exports);
+  return module.exports;
+}
+
+test('the ficha says payments in words and takes cash for granted', () => {
+  const { paymentSummary, paymentsSpoken } = loadSummary();
+  const label = (payments, account = false) => paymentSummary(payments, account)?.label ?? null;
+  assert.equal(label(['Efectivo']), 'Solo efectivo');
+  assert.equal(label(['Efectivo', 'Tarjeta']), 'Tarjeta');
+  assert.equal(label(['Efectivo', 'Tarjeta', 'Transferencia']), 'Tarjeta y transferencia');
+  assert.equal(label(['Efectivo', 'Transferencia']), 'Transferencia');
+  assert.equal(label(['Efectivo', 'Tarjeta', 'Transferencia'], true), 'Tarjeta · Transferir', 'with an account it is a verb');
+  assert.equal(label(['Efectivo', 'Transferencia'], true), 'Transferir');
+  assert.equal(paymentSummary(['Efectivo', 'Transferencia'], true).opensAccount, true);
+  assert.equal(label(['Tarjeta']), 'Tarjeta', 'never «Sin efectivo»: a missing cash mark is usually forgotten');
+  assert.equal(label([]), null);
+  assert.equal(paymentsSpoken(['Efectivo', 'Tarjeta', 'Transferencia']), 'Acepta efectivo, tarjeta y transferencia');
+});
+
+test('«Transferir ⌄» in the data row unfolds the account in place, like the hours', () => {
+  const ficha = read('app/patio/[id].tsx');
+  assert.match(ficha, /paymentSummary\(patio\.payments, !!transferAccount\)/);
+  assert.match(ficha, /setShowSchedule\(false\); setShowTransfer/, 'opening one closes the other');
+  assert.match(ficha, /showTransfer && !!transferAccount && \(\s*<TransferAccountBox/);
+  assert.doesNotMatch(ficha, />Transferir</, '«Transferir» lives in the data row, not by WhatsApp');
+  assert.doesNotMatch(ficha, /PAYMENT_ORDER/, 'the payment icons are gone');
+  assert.doesNotMatch(read('components/foodie-filter-bar.tsx'), /'Efectivo'/, 'no cash filter: everyone takes cash');
+  const box = read('components/transfer-account-box.tsx');
+  assert.match(box, /tone="neutral"/, 'Copiar is the gray button, never a second orange');
+  assert.match(box, /adjustsFontSizeToFit/, 'the number never breaks across lines');
+  assert.match(box, /Haptics/);
+  const server = read('supabase/migrations/20261217140000_pagar_con_transferencia.sql');
+  assert.match(server, /transfer_cuenta/);
+  assert.match(server, /grant select \(transfer_cuenta, transfer_titular\)/);
+});

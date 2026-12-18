@@ -25,7 +25,8 @@ import { hasUnseenActivity } from '@/lib/activity-feed';
 import { DEMO_ME } from '@/lib/demo-community';
 import { recordPatioView } from '@/lib/patio-views';
 import { AgentSpinner } from '@/components/agent-spinner';
-import { PAYMENT_ORDER, PaymentIcon } from '@/components/payment-icon';
+import { TransferAccountBox } from '@/components/transfer-account-box';
+import { paymentSummary, paymentsSpoken } from '@/lib/payment-summary';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
@@ -157,6 +158,7 @@ function makeStyles(t: Theme) {
     card: { marginTop: -Radius.sheet, backgroundColor: t.bg, borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, borderCurve: 'continuous', paddingHorizontal: Layout.screen, paddingTop: 24 },
     // 4 y el aire del renglón: 12 arriba y abajo, como a los lados.
     schedule: { marginBottom: 16, paddingVertical: 4 },
+    transferBox: { marginBottom: 16 },
     scheduleRow: { minHeight: 36, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
     scheduleRowPlace: { paddingVertical: 6 },
     scheduleDayCol: { flex: 1, minWidth: 0, paddingRight: 12 },
@@ -210,8 +212,6 @@ function makeStyles(t: Theme) {
     notices: { marginTop: Layout.screen - 24, marginBottom: 24, gap: 8 },
     featuredLabel: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
     featuredLabelText: { ...Type.label, color: t.accent },
-    payments: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    paymentIconBox: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
     // ── Menú agrupado ──
     // Jerarquía del menú (2026-11-08): la sección manda (marca, 21), el
     // platillo después (16 Semibold) y la descripción al final (13, gris).
@@ -303,6 +303,8 @@ function makeStyles(t: Theme) {
     factColumnRight: { justifyContent: 'flex-end' },
     historyMetaText: { fontSize: 12, lineHeight: 16, color: t.textMute, flexShrink: 1 },
     factRight: { textAlign: 'right' },
+    // «Tarjeta y transferencia» (112) y «Tarjeta · Transferir ⌄» (112) caben en su tercio (119).
+    factCenter: { flexShrink: 1, textAlign: 'center' },
     badgeInline: { minHeight: 48, alignItems: 'flex-start', justifyContent: 'center' },
     badgeOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 1 },
     badgeMeasure: { position: 'absolute', top: 0, left: 0, right: 0, opacity: 0 },
@@ -361,6 +363,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   const [here] = useKnownLocation();
   const branch = openBranch ?? null;
   const [showSchedule, setShowSchedule] = useState(false);
+  const [showTransfer, setShowTransfer] = useState(false);
   const [activeBadgeId, setActiveBadgeId] = useState<string | null>(null);
   // Alto fijo de la fila de datos: el del texto de reconocimiento más alto.
   const [badgeStageHeight, setBadgeStageHeight] = useState(0);
@@ -1351,6 +1354,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
         : markAddress(mapMark ?? { detail: patio.address ?? null, area: patio.area ?? '' });
   // Las demás sucursales se ven en el Mapa principal: busca el lugar y salen todas (15 dic 2026).
   const branchCount = mapMark?.kind === 'place' ? placeMap.filter((mark) => mark.kind === 'place').length - 1 : 0;
+  // Con cuenta, el centro del renglón de datos dice «Transferir ⌄» y despliega la cuenta.
+  const transferAccount = patio.transferAccount;
+  const paymentLine = paymentSummary(patio.payments, !!transferAccount);
   const showBranches = () => {
     router.navigate({ pathname: '/explorar', params: { buscar: patio.name } });
   };
@@ -1830,20 +1836,26 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                 {/* Tres lugares fijos: el horario a la izquierda, los pagos al centro y
                     el año en que abrió a la derecha (Parco, 4 dic 2026). Si falta un dato,
                     su hueco se queda; con el horario anclado, el renglón solo se acorta. */}
-                <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={patio.weeklyHours?.length ? 'Ver horario semanal' : 'Horario no disponible'} accessibilityState={{ expanded: showSchedule, disabled: !patio.weeklyHours?.length }} disabled={!patio.weeklyHours?.length} style={s.factColumn} onPress={() => setShowSchedule((value) => !value)}>
+                <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={patio.weeklyHours?.length ? 'Ver horario semanal' : 'Horario no disponible'} accessibilityState={{ expanded: showSchedule, disabled: !patio.weeklyHours?.length }} disabled={!patio.weeklyHours?.length} style={s.factColumn} onPress={() => { setShowTransfer(false); setShowSchedule((value) => !value); }}>
                   <Ionicons name="time-outline" size={14} color={theme.textMute} />
                   <Text style={s.historyMetaText}>{rangoHoy}</Text>
                   {!!patio.weeklyHours?.length && <Ionicons name={showSchedule ? 'chevron-up' : 'chevron-down'} size={12} color={theme.textMute} />}
                 </TouchableOpacity>
-                {!patio.payments.length ? <View style={[s.factColumn, s.factColumnCenter]} /> : (
-                  <View style={[s.factColumn, s.factColumnCenter]} accessible accessibilityLabel={`Acepta ${patio.payments.join(', ')}`}>
-                  <View style={s.payments}>
-                    {PAYMENT_ORDER.filter((payment) => patio.payments.includes(payment)).map((payment) => (
-                      <View key={payment} style={s.paymentIconBox}>
-                        <PaymentIcon method={payment} size={20} color={theme.textMute} />
-                      </View>
-                    ))}
-                  </View>
+                {/* Los pagos con palabra y sin el efectivo, que se da por hecho (Parco, 17 dic 2026):
+                    «Tarjeta», «Transferencia», «Tarjeta y transferencia» o «Solo efectivo». Con
+                    cuenta dice «Transferir ⌄» y despliega la cuenta ahí mismo, como el horario. */}
+                {!paymentLine ? <View style={[s.factColumn, s.factColumnCenter]} /> : paymentLine.opensAccount ? (
+                  <TouchableOpacity activeOpacity={0.7} style={[s.factColumn, s.factColumnCenter]}
+                    onPress={() => { setShowSchedule(false); setShowTransfer((value) => !value); }}
+                    accessibilityRole="button" accessibilityLabel={`${paymentsSpoken(patio.payments)}. Transferir`}
+                    accessibilityHint={showTransfer ? 'Oculta la cuenta' : 'Muestra la cuenta para copiarla'}
+                    accessibilityState={{ expanded: showTransfer }}>
+                    <Text style={[s.historyMetaText, s.factCenter]}>{noWidow(paymentLine.label)}</Text>
+                    <Ionicons name={showTransfer ? 'chevron-up' : 'chevron-down'} size={12} color={theme.textMute} />
+                  </TouchableOpacity>
+                ) : (
+                  <View style={[s.factColumn, s.factColumnCenter]} accessible accessibilityLabel={paymentsSpoken(patio.payments)}>
+                    <Text style={[s.historyMetaText, s.factCenter]}>{noWidow(paymentLine.label)}</Text>
                   </View>
                 )}
                 {businessOpeningLabel ? (
@@ -1854,6 +1866,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                 ) : <View style={[s.factColumn, s.factColumnRight]} />}
                 </View>
               </View>
+              {showTransfer && !!transferAccount && (
+                <TransferAccountBox account={transferAccount} titular={patio.transferTitular} style={s.transferBox} />
+              )}
               {showSchedule && !!patio.weeklyHours?.length && (
                 <Group style={s.schedule}>
                   {patio.weeklyHours.map((day) => {

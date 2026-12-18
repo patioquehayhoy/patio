@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-18 (Claude) · pagar con transferencia
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Pagos con palabras en la ficha (sin íconos ni
+efectivo) y «Transferir ⌄» que despliega la cuenta con «Copiar»; el negocio la pone en «Editar
+mi negocio». Migración 20261217140000 aplicada. Siguiente: QA de Parco y build.
+
 ## Cierre 2026-12-17 (Claude) · Hoy, entrar con Apple y Google, límites
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Hoy como Instagram (cabeza con colonia · distancia,

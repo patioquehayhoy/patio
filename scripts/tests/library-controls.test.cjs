@@ -616,19 +616,20 @@ test('selected categories remain removable across screens and combine alternativ
   assert.equal(checkbox('Tacos').props.accessibilityState.checked, true);
   goBack();
   openGroup('Pago');
-  for (const label of ['Efectivo', 'Tarjeta']) {
+  assert.equal(checkbox('Efectivo'), undefined, 'no cash filter: everyone takes cash (17 dic 2026)');
+  for (const label of ['Tarjeta', 'Transferencia']) {
     checkbox(label).props.onPress();
     tree = f.render(FoodieFilterBar, props);
     assert.equal(checkbox(label).props.accessibilityState.checked, true);
   }
   const place = { patioId: 'one', weeklyHours: { open: true }, categories: ['Tacos'], payments: ['Tarjeta'], collections: props.collections };
   for (const category of ['Guisados', 'Tacos']) {
-    for (const payment of ['Efectivo', 'Tarjeta']) {
+    for (const payment of ['Tarjeta', 'Transferencia']) {
       assert.equal(matchesFoodieFilters(props.filters, { ...place, categories: [category], payments: [payment] }), true);
     }
   }
   for (const mismatch of [
-    { categories: ['Panadería'] }, { payments: ['Transferencia'] },
+    { categories: ['Panadería'] }, { payments: ['Efectivo'] },
     { weeklyHours: { open: false } }, { patioId: 'outside-list' },
   ]) {
     assert.equal(matchesFoodieFilters(props.filters, { ...place, ...mismatch }), false);

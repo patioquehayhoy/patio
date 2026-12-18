@@ -1,0 +1,70 @@
+import * as Haptics from 'expo-haptics';
+import { useState } from 'react';
+import { AccessibilityInfo, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+
+import { CompactButton } from '@/components/compact-button';
+import { Group } from '@/components/group';
+import { copyText } from '@/lib/clipboard';
+import { useTheme, Type, type Theme } from '@/lib/theme';
+import { formatAccount, transferHeading } from '@/lib/transfer-account';
+import { noWidow } from '@/lib/typography';
+
+// La cuenta para pagar por transferencia: se despliega en la ficha al tocar «Transferir ⌄», al
+// centro del renglón de datos, como el horario (Parco, 17 dic 2026). Como un dato de Contactos o Wallet, el dato es la fila y lo
+// único que se toca es «Copiar».
+// Arriba qué es, en grande el número, abajo a nombre de quién. «Copiado» se queda hasta que la
+// ficha se cierra (nada se apaga solo) y el teléfono da un golpecito.
+// Con letra grande, «Copiar» baja a su renglón; el número nunca se parte: si no cabe, baja de
+// tamaño.
+export function TransferAccountBox({ account, titular, style }: {
+  account: string;
+  titular?: string;
+  style?: StyleProp<ViewStyle>;
+}) {
+  const { theme } = useTheme();
+  const s = makeStyles(theme);
+  const { fontScale } = useWindowDimensions();
+  const stacked = fontScale > 1.2;
+  const [copied, setCopied] = useState(false);
+  const heading = transferHeading(account);
+  const copy = async () => {
+    const how = await copyText(account);
+    if (how !== 'copied') return;
+    setCopied(true);
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+    AccessibilityInfo.announceForAccessibility('Cuenta copiada');
+  };
+  return (
+    <Group padded style={style}>
+      <View style={[s.row, stacked && s.rowStacked]}>
+        <View
+          style={s.body}
+          accessible
+          accessibilityLabel={`${heading}: ${account.split('').join(' ')}.${titular ? ` A nombre de ${titular}.` : ''}`}>
+          <Text style={s.detail} allowFontScaling={true}>{noWidow(heading)}</Text>
+          <Text style={s.number} allowFontScaling={true} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>
+            {formatAccount(account)}
+          </Text>
+          {!!titular && <Text style={s.detail} allowFontScaling={true}>{noWidow(titular)}</Text>}
+        </View>
+        <CompactButton
+          tone="neutral"
+          icon={copied ? 'checkmark' : 'copy-outline'}
+          label={copied ? 'Copiado' : 'Copiar'}
+          onPress={() => { void copy(); }}
+          accessibilityLabel={copied ? 'Cuenta copiada' : 'Copiar la cuenta'}
+          style={stacked && s.buttonStacked}
+        />
+      </View>
+    </Group>
+  );
+}
+
+const makeStyles = (t: Theme) => StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  rowStacked: { flexDirection: 'column', alignItems: 'flex-start', gap: 8 },
+  body: { flex: 1, minWidth: 0, alignSelf: 'stretch' },
+  detail: { ...Type.note, color: t.textSecondary },
+  number: { ...Type.headline, color: t.text, fontVariant: ['tabular-nums'] },
+  buttonStacked: { alignSelf: 'flex-start' },
+});

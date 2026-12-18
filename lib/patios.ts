@@ -84,6 +84,9 @@ export type Patio = {
   // Número del negocio (opcional): llamar y, si lo marca, WhatsApp.
   phone?: string;
   whatsapp?: boolean;
+  /** CLABE (18) o tarjeta (16) para pagar por transferencia, si el negocio la puso (17 dic 2026). */
+  transferAccount?: string;
+  transferTitular?: string;
   // Precios del menú de hoy («Completo $95», «Solo guisado $70»).
   menuPrices?: PublicMenuPrice[];
   // Cuánto gastan por persona, cuando 5 reseñas o más lo dicen (lib/spend.ts).
@@ -612,19 +615,20 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
   const [menus, images, contact, where, origins, spends] = await Promise.all([
     fetchPublicMenus([id]),
     fetchPlaceImages([id]),
-    supabase.from('negocios').select('contacto_telefono, contacto_whatsapp').eq('id', id).maybeSingle(),
+    supabase.from('negocios').select('contacto_telefono, contacto_whatsapp, transfer_cuenta, transfer_titular').eq('id', id).maybeSingle(),
     fetchWhereTheySell([id]),
     fetchPlaceOrigins([id]),
     fetchPlaceSpend([id]).catch(() => new Map<string, PlaceSpend>()),
   ]);
   const origin = origins.get(id);
-  const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null } | null;
+  const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null; transfer_cuenta?: string | null; transfer_titular?: string | null } | null;
   const menu = menus.get(id);
   return withWhereTheySell({
     id: row.id as string,
     ...images.get(id),
     phone: contactRow?.contacto_telefono ?? undefined,
     whatsapp: !!contactRow?.contacto_telefono && !!contactRow?.contacto_whatsapp,
+    ...(row.pagos_transferencia && contactRow?.transfer_cuenta ? { transferAccount: contactRow.transfer_cuenta, transferTitular: contactRow.transfer_titular ?? undefined } : {}),
     name: (row.nombre as string | null) ?? 'Sin nombre',
     categories: categoriasFromRow(row.categorias, row.tipo_negocio as string | null),
     area: origin?.area ?? '',

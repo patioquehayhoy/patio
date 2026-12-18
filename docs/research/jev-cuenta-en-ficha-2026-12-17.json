@@ -1,0 +1,5581 @@
+{
+ "estudio": {
+  "nombre": "cuenta-en-ficha",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican su menú del día y la gente cercana lo ve. Cada negocio tiene su ficha: nombre, estrellas, horario, formas de pago y menú.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y puestos cercanos. Cada lugar tiene su ficha: nombre, estrellas, horario, formas de pago y menú."
+  },
+  "preguntas": [
+   {
+    "id": "encuentra_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Debajo de ese renglón hay una caja siempre a la vista: «Transferencia · CLABE Banorte», el número en grande, a nombre de quién y un botón gris «Copiar». No hay que abrir nada.",
+     "tocar_icono": "No se ve nada más: los íconos siguen grises y sin flechita. Si tocas el ícono de transferencia, se abre ahí debajo la caja con la CLABE, a nombre de quién y «Copiar».",
+     "icono_naranja": "El ícono de transferencia va en naranja (los otros dos en gris), sin flechita. Al tocarlo se abre ahí debajo la caja con la CLABE, a nombre de quién y «Copiar».",
+     "boton_transferir": "Junto a «Seguir», arriba, hay un botón gris «Transferir» del mismo tamaño. Al tocarlo se abre ahí mismo la caja con la CLABE, a nombre de quién y «Copiar»."
+    },
+    "texto": "Arriba de la ficha va el nombre del lugar y un botón «Seguir». Más abajo hay un renglón chico: a la izquierda el horario, al centro tres íconos grises de pago (billete, tarjeta y flechas de transferencia) y a la derecha «Abrió en 1998». El negocio puso su CLABE para que quien ya comió le pague por transferencia. Ya comiste y quieres pagar. ¿Con cuál de las `opciones` llegas más rápido a copiar la CLABE?"
+   },
+   {
+    "id": "solo_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Debajo de ese renglón hay una caja siempre a la vista: «Transferencia · CLABE Banorte», el número en grande, a nombre de quién y un botón gris «Copiar». No hay que abrir nada.",
+     "tocar_icono": "No se ve nada más: los íconos siguen grises y sin flechita. Si tocas el ícono de transferencia, se abre ahí debajo la caja con la CLABE, a nombre de quién y «Copiar».",
+     "icono_naranja": "El ícono de transferencia va en naranja (los otros dos en gris), sin flechita. Al tocarlo se abre ahí debajo la caja con la CLABE, a nombre de quién y «Copiar».",
+     "boton_transferir": "Junto a «Seguir», arriba, hay un botón gris «Transferir» del mismo tamaño. Al tocarlo se abre ahí mismo la caja con la CLABE, a nombre de quién y «Copiar»."
+    },
+    "texto": "Arriba de la ficha va el nombre del lugar y un botón «Seguir». Más abajo hay un renglón chico: a la izquierda el horario, al centro tres íconos grises de pago (billete, tarjeta y flechas de transferencia) y a la derecha «Abrió en 1998». El negocio puso su CLABE para que quien ya comió le pague por transferencia. Es la primera vez y nadie te explica nada. ¿Con cuál de las `opciones` descubrirías tú solo cómo pagar por transferencia?"
+   },
+   {
+    "id": "estorba_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Debajo de ese renglón hay una caja siempre a la vista: «Transferencia · CLABE Banorte», el número en grande, a nombre de quién y un botón gris «Copiar». No hay que abrir nada.",
+     "tocar_icono": "No se ve nada más: los íconos siguen grises y sin flechita. Si tocas el ícono de transferencia, se abre ahí debajo la caja con la CLABE, a nombre de quién y «Copiar».",
+     "icono_naranja": "El ícono de transferencia va en naranja (los otros dos en gris), sin flechita. Al tocarlo se abre ahí debajo la caja con la CLABE, a nombre de quién y «Copiar».",
+     "boton_transferir": "Junto a «Seguir», arriba, hay un botón gris «Transferir» del mismo tamaño. Al tocarlo se abre ahí mismo la caja con la CLABE, a nombre de quién y «Copiar»."
+    },
+    "texto": "Arriba de la ficha va el nombre del lugar y un botón «Seguir». Más abajo hay un renglón chico: a la izquierda el horario, al centro tres íconos grises de pago (billete, tarjeta y flechas de transferencia) y a la derecha «Abrió en 1998». El negocio puso su CLABE para que quien ya comió le pague por transferencia. Casi siempre abres la ficha para ver qué hay hoy, no para pagar. ¿Cuál de las `opciones` estorba menos?"
+   },
+   {
+    "id": "prefiere_n",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Debajo de ese renglón hay una caja siempre a la vista: «Transferencia · CLABE Banorte», el número en grande, a nombre de quién y un botón gris «Copiar». No hay que abrir nada.",
+     "tocar_icono": "No se ve nada más: los íconos siguen grises y sin flechita. Si tocas el ícono de transferencia, se abre ahí debajo la caja con la CLABE, a nombre de quién y «Copiar».",
+     "icono_naranja": "El ícono de transferencia va en naranja (los otros dos en gris), sin flechita. Al tocarlo se abre ahí debajo la caja con la CLABE, a nombre de quién y «Copiar».",
+     "boton_transferir": "Junto a «Seguir», arriba, hay un botón gris «Transferir» del mismo tamaño. Al tocarlo se abre ahí mismo la caja con la CLABE, a nombre de quién y «Copiar»."
+    },
+    "texto": "Arriba de la ficha va el nombre del lugar y un botón «Seguir». Más abajo hay un renglón chico: a la izquierda el horario, al centro tres íconos grises de pago (billete, tarjeta y flechas de transferencia) y a la derecha «Abrió en 1998». El negocio puso su CLABE para que quien ya comió le pague por transferencia. Es tu negocio y le dices al cliente «búscame en la app y ahí está mi cuenta». ¿Cuál de las `opciones` quieres?"
+   },
+   {
+    "id": "descubre_gris_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Arriba de la ficha va el nombre del lugar y un botón «Seguir». Más abajo hay un renglón chico: a la izquierda el horario, al centro tres íconos grises de pago (billete, tarjeta y flechas de transferencia) y a la derecha «Abrió en 1998». El negocio puso su CLABE para que quien ya comió le pague por transferencia. Si los tres íconos se ven iguales, grises y sin flechita, ¿qué tan probable es que se te ocurra tocar el de transferencia para ver la cuenta?"
+   },
+   {
+    "id": "descubre_naranja_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Arriba de la ficha va el nombre del lugar y un botón «Seguir». Más abajo hay un renglón chico: a la izquierda el horario, al centro tres íconos grises de pago (billete, tarjeta y flechas de transferencia) y a la derecha «Abrió en 1998». El negocio puso su CLABE para que quien ya comió le pague por transferencia. Si el ícono de transferencia va en naranja y los otros en gris, ¿qué tan probable es que se te ocurra tocarlo para ver la cuenta?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.89,
+      "tocar_icono": 0.005,
+      "icono_naranja": 0.04,
+      "boton_transferir": 0.065
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.245,
+      "tocar_icono": 0.195,
+      "icono_naranja": 0.3,
+      "boton_transferir": 0.26
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.07500000000000001,
+      "tocar_icono": 0.745,
+      "icono_naranja": 0.13,
+      "boton_transferir": 0.05
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.75
+    },
+    "descubre_naranja_c": {
+     "score": 2.58
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.895,
+      "tocar_icono": 0.03,
+      "icono_naranja": 0.01,
+      "boton_transferir": 0.065
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.28,
+      "tocar_icono": 0.175,
+      "icono_naranja": 0.32,
+      "boton_transferir": 0.225
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.11,
+      "tocar_icono": 0.585,
+      "icono_naranja": 0.24,
+      "boton_transferir": 0.065
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.71
+    },
+    "descubre_naranja_c": {
+     "score": 2.48
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.905,
+      "tocar_icono": 0.035,
+      "icono_naranja": 0.02,
+      "boton_transferir": 0.04
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.305,
+      "tocar_icono": 0.155,
+      "icono_naranja": 0.325,
+      "boton_transferir": 0.21500000000000002
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.065,
+      "tocar_icono": 0.78,
+      "icono_naranja": 0.065,
+      "boton_transferir": 0.09
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.83
+    },
+    "descubre_naranja_c": {
+     "score": 2.93
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.93,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.015,
+      "boton_transferir": 0.04
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.29000000000000004,
+      "tocar_icono": 0.125,
+      "icono_naranja": 0.335,
+      "boton_transferir": 0.25
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.1,
+      "tocar_icono": 0.75,
+      "icono_naranja": 0.095,
+      "boton_transferir": 0.05500000000000001
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.47
+    },
+    "descubre_naranja_c": {
+     "score": 2.3
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.91,
+      "tocar_icono": 0.025,
+      "icono_naranja": 0.02,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.265,
+      "tocar_icono": 0.13,
+      "icono_naranja": 0.35,
+      "boton_transferir": 0.255
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.07,
+      "tocar_icono": 0.7549999999999999,
+      "icono_naranja": 0.1,
+      "boton_transferir": 0.075
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.77
+    },
+    "descubre_naranja_c": {
+     "score": 2.89
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.925,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.015,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.33,
+      "tocar_icono": 0.1,
+      "icono_naranja": 0.345,
+      "boton_transferir": 0.22499999999999998
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.115,
+      "tocar_icono": 0.6699999999999999,
+      "icono_naranja": 0.16,
+      "boton_transferir": 0.05500000000000001
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.64
+    },
+    "descubre_naranja_c": {
+     "score": 2.52
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.9,
+      "tocar_icono": 0.02,
+      "icono_naranja": 0.034999999999999996,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.27,
+      "tocar_icono": 0.08499999999999999,
+      "icono_naranja": 0.455,
+      "boton_transferir": 0.19
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.08,
+      "tocar_icono": 0.765,
+      "icono_naranja": 0.115,
+      "boton_transferir": 0.04
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.73
+    },
+    "descubre_naranja_c": {
+     "score": 2.84
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.905,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.030000000000000002,
+      "boton_transferir": 0.055
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.33,
+      "tocar_icono": 0.07,
+      "icono_naranja": 0.325,
+      "boton_transferir": 0.275
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.095,
+      "tocar_icono": 0.69,
+      "icono_naranja": 0.14,
+      "boton_transferir": 0.075
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.69
+    },
+    "descubre_naranja_c": {
+     "score": 2.83
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.87,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.02,
+      "boton_transferir": 0.095
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.32,
+      "tocar_icono": 0.04,
+      "icono_naranja": 0.41,
+      "boton_transferir": 0.23
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.07500000000000001,
+      "tocar_icono": 0.81,
+      "icono_naranja": 0.06,
+      "boton_transferir": 0.055
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.07
+    },
+    "descubre_naranja_c": {
+     "score": 1.75
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.885,
+      "tocar_icono": 0.005,
+      "icono_naranja": 0.035,
+      "boton_transferir": 0.07500000000000001
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.39,
+      "tocar_icono": 0.095,
+      "icono_naranja": 0.3,
+      "boton_transferir": 0.215
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.15500000000000003,
+      "tocar_icono": 0.615,
+      "icono_naranja": 0.17,
+      "boton_transferir": 0.06
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 0.92
+    },
+    "descubre_naranja_c": {
+     "score": 1.64
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.87,
+      "tocar_icono": 0.03,
+      "icono_naranja": 0.034999999999999996,
+      "boton_transferir": 0.065
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.41000000000000003,
+      "tocar_icono": 0.11,
+      "icono_naranja": 0.295,
+      "boton_transferir": 0.185
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.11499999999999999,
+      "tocar_icono": 0.59,
+      "icono_naranja": 0.225,
+      "boton_transferir": 0.07
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.33
+    },
+    "descubre_naranja_c": {
+     "score": 2.05
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.905,
+      "tocar_icono": 0.02,
+      "icono_naranja": 0.025,
+      "boton_transferir": 0.05
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.355,
+      "tocar_icono": 0.07,
+      "icono_naranja": 0.345,
+      "boton_transferir": 0.23
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.075,
+      "tocar_icono": 0.675,
+      "icono_naranja": 0.12000000000000001,
+      "boton_transferir": 0.13
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.26
+    },
+    "descubre_naranja_c": {
+     "score": 2.16
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.92,
+      "tocar_icono": 0.005,
+      "icono_naranja": 0.02,
+      "boton_transferir": 0.05500000000000001
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.435,
+      "tocar_icono": 0.095,
+      "icono_naranja": 0.29000000000000004,
+      "boton_transferir": 0.18
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.11499999999999999,
+      "tocar_icono": 0.59,
+      "icono_naranja": 0.225,
+      "boton_transferir": 0.07
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 0.97
+    },
+    "descubre_naranja_c": {
+     "score": 1.5
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.9199999999999999,
+      "tocar_icono": 0.02,
+      "icono_naranja": 0.03,
+      "boton_transferir": 0.03
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.425,
+      "tocar_icono": 0.060000000000000005,
+      "icono_naranja": 0.295,
+      "boton_transferir": 0.22000000000000003
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.10500000000000001,
+      "tocar_icono": 0.595,
+      "icono_naranja": 0.21000000000000002,
+      "boton_transferir": 0.09
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.19
+    },
+    "descubre_naranja_c": {
+     "score": 2.12
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.9099999999999999,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.015,
+      "boton_transferir": 0.06
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.345,
+      "tocar_icono": 0.1,
+      "icono_naranja": 0.33999999999999997,
+      "boton_transferir": 0.21500000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.095,
+      "tocar_icono": 0.72,
+      "icono_naranja": 0.13,
+      "boton_transferir": 0.055
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.64
+    },
+    "descubre_naranja_c": {
+     "score": 2.55
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.905,
+      "tocar_icono": 0.02,
+      "icono_naranja": 0.034999999999999996,
+      "boton_transferir": 0.04
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.345,
+      "tocar_icono": 0.1,
+      "icono_naranja": 0.395,
+      "boton_transferir": 0.16
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.095,
+      "tocar_icono": 0.745,
+      "icono_naranja": 0.12000000000000001,
+      "boton_transferir": 0.04
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.7
+    },
+    "descubre_naranja_c": {
+     "score": 2.73
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.895,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.03,
+      "boton_transferir": 0.065
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.42000000000000004,
+      "tocar_icono": 0.04,
+      "icono_naranja": 0.29500000000000004,
+      "boton_transferir": 0.245
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.08,
+      "tocar_icono": 0.6499999999999999,
+      "icono_naranja": 0.2,
+      "boton_transferir": 0.07
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.54
+    },
+    "descubre_naranja_c": {
+     "score": 2.53
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.865,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.03,
+      "boton_transferir": 0.095
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.195,
+      "tocar_icono": 0.07,
+      "icono_naranja": 0.48,
+      "boton_transferir": 0.255
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.06,
+      "tocar_icono": 0.835,
+      "icono_naranja": 0.05,
+      "boton_transferir": 0.055
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.83
+    },
+    "descubre_naranja_c": {
+     "score": 2.79
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.89,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.035,
+      "boton_transferir": 0.06
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.30500000000000005,
+      "tocar_icono": 0.1,
+      "icono_naranja": 0.36,
+      "boton_transferir": 0.235
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.055,
+      "tocar_icono": 0.83,
+      "icono_naranja": 0.07,
+      "boton_transferir": 0.045
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.96
+    },
+    "descubre_naranja_c": {
+     "score": 2.85
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.9099999999999999,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.030000000000000002,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.305,
+      "tocar_icono": 0.14,
+      "icono_naranja": 0.31,
+      "boton_transferir": 0.245
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.095,
+      "tocar_icono": 0.675,
+      "icono_naranja": 0.16999999999999998,
+      "boton_transferir": 0.060000000000000005
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.51
+    },
+    "descubre_naranja_c": {
+     "score": 2.53
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.915,
+      "tocar_icono": 0.03,
+      "icono_naranja": 0.02,
+      "boton_transferir": 0.035
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.195,
+      "tocar_icono": 0.17,
+      "icono_naranja": 0.41,
+      "boton_transferir": 0.225
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.055,
+      "tocar_icono": 0.73,
+      "icono_naranja": 0.12,
+      "boton_transferir": 0.095
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.84
+    },
+    "descubre_naranja_c": {
+     "score": 2.86
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.925,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.015,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.245,
+      "tocar_icono": 0.17,
+      "icono_naranja": 0.385,
+      "boton_transferir": 0.2
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.065,
+      "tocar_icono": 0.78,
+      "icono_naranja": 0.11000000000000001,
+      "boton_transferir": 0.045
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.72
+    },
+    "descubre_naranja_c": {
+     "score": 2.84
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.9,
+      "tocar_icono": 0.03,
+      "icono_naranja": 0.02,
+      "boton_transferir": 0.05
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.28,
+      "tocar_icono": 0.155,
+      "icono_naranja": 0.32999999999999996,
+      "boton_transferir": 0.235
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.05,
+      "tocar_icono": 0.75,
+      "icono_naranja": 0.115,
+      "boton_transferir": 0.085
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.8
+    },
+    "descubre_naranja_c": {
+     "score": 2.91
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.9,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.025,
+      "boton_transferir": 0.060000000000000005
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.32,
+      "tocar_icono": 0.09,
+      "icono_naranja": 0.32499999999999996,
+      "boton_transferir": 0.265
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.09,
+      "tocar_icono": 0.685,
+      "icono_naranja": 0.16499999999999998,
+      "boton_transferir": 0.060000000000000005
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.48
+    },
+    "descubre_naranja_c": {
+     "score": 2.44
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.895,
+      "tocar_icono": 0.025,
+      "icono_naranja": 0.034999999999999996,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.32,
+      "tocar_icono": 0.095,
+      "icono_naranja": 0.435,
+      "boton_transferir": 0.15000000000000002
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.07500000000000001,
+      "tocar_icono": 0.8,
+      "icono_naranja": 0.08499999999999999,
+      "boton_transferir": 0.04
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.92
+    },
+    "descubre_naranja_c": {
+     "score": 2.57
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.895,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.030000000000000002,
+      "boton_transferir": 0.065
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.4,
+      "tocar_icono": 0.055,
+      "icono_naranja": 0.29000000000000004,
+      "boton_transferir": 0.255
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.11,
+      "tocar_icono": 0.575,
+      "icono_naranja": 0.225,
+      "boton_transferir": 0.09
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.48
+    },
+    "descubre_naranja_c": {
+     "score": 2.64
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.855,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.025,
+      "boton_transferir": 0.11
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.25,
+      "tocar_icono": 0.07,
+      "icono_naranja": 0.415,
+      "boton_transferir": 0.265
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.06,
+      "tocar_icono": 0.8300000000000001,
+      "icono_naranja": 0.06,
+      "boton_transferir": 0.05
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.63
+    },
+    "descubre_naranja_c": {
+     "score": 2.39
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.915,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.035,
+      "boton_transferir": 0.04
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.375,
+      "tocar_icono": 0.135,
+      "icono_naranja": 0.245,
+      "boton_transferir": 0.245
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.09,
+      "tocar_icono": 0.73,
+      "icono_naranja": 0.11499999999999999,
+      "boton_transferir": 0.065
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.77
+    },
+    "descubre_naranja_c": {
+     "score": 2.75
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.925,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.02,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.32999999999999996,
+      "tocar_icono": 0.215,
+      "icono_naranja": 0.20500000000000002,
+      "boton_transferir": 0.25
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.09,
+      "tocar_icono": 0.7250000000000001,
+      "icono_naranja": 0.115,
+      "boton_transferir": 0.07
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.7
+    },
+    "descubre_naranja_c": {
+     "score": 2.55
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.92,
+      "tocar_icono": 0.02,
+      "icono_naranja": 0.015,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.335,
+      "tocar_icono": 0.09,
+      "icono_naranja": 0.35,
+      "boton_transferir": 0.225
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.09000000000000001,
+      "tocar_icono": 0.735,
+      "icono_naranja": 0.095,
+      "boton_transferir": 0.08
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.53
+    },
+    "descubre_naranja_c": {
+     "score": 2.56
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.915,
+      "tocar_icono": 0.02,
+      "icono_naranja": 0.015,
+      "boton_transferir": 0.05
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.31,
+      "tocar_icono": 0.185,
+      "icono_naranja": 0.29000000000000004,
+      "boton_transferir": 0.21500000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.085,
+      "tocar_icono": 0.77,
+      "icono_naranja": 0.08499999999999999,
+      "boton_transferir": 0.060000000000000005
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.82
+    },
+    "descubre_naranja_c": {
+     "score": 2.56
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.905,
+      "tocar_icono": 0.025,
+      "icono_naranja": 0.025,
+      "boton_transferir": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.305,
+      "tocar_icono": 0.095,
+      "icono_naranja": 0.29000000000000004,
+      "boton_transferir": 0.31
+     },
+     "elige": "boton_transferir",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.08,
+      "tocar_icono": 0.6950000000000001,
+      "icono_naranja": 0.115,
+      "boton_transferir": 0.11
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.95
+    },
+    "descubre_naranja_c": {
+     "score": 2.66
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.855,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.045000000000000005,
+      "boton_transferir": 0.09
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.44,
+      "tocar_icono": 0.055,
+      "icono_naranja": 0.28500000000000003,
+      "boton_transferir": 0.21999999999999997
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.115,
+      "tocar_icono": 0.64,
+      "icono_naranja": 0.19,
+      "boton_transferir": 0.055
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.2
+    },
+    "descubre_naranja_c": {
+     "score": 2.02
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.88,
+      "tocar_icono": 0.02,
+      "icono_naranja": 0.04,
+      "boton_transferir": 0.06
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.29000000000000004,
+      "tocar_icono": 0.145,
+      "icono_naranja": 0.35,
+      "boton_transferir": 0.215
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.05500000000000001,
+      "tocar_icono": 0.8,
+      "icono_naranja": 0.11,
+      "boton_transferir": 0.035
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.59
+    },
+    "descubre_naranja_c": {
+     "score": 2.75
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.865,
+      "tocar_icono": 0.015,
+      "icono_naranja": 0.05,
+      "boton_transferir": 0.07
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "siempre",
+       "boton_transferir"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.315,
+      "tocar_icono": 0.065,
+      "icono_naranja": 0.38,
+      "boton_transferir": 0.24
+     },
+     "elige": "icono_naranja",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.08499999999999999,
+      "tocar_icono": 0.5900000000000001,
+      "icono_naranja": 0.235,
+      "boton_transferir": 0.09
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 1.83
+    },
+    "descubre_naranja_c": {
+     "score": 2.89
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "encuentra_c": {
+     "probabilidades": {
+      "siempre": 0.84,
+      "tocar_icono": 0.01,
+      "icono_naranja": 0.03,
+      "boton_transferir": 0.12
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "tocar_icono",
+       "boton_transferir"
+      ]
+     ]
+    },
+    "solo_c": {
+     "probabilidades": {
+      "siempre": 0.405,
+      "tocar_icono": 0.025,
+      "icono_naranja": 0.28500000000000003,
+      "boton_transferir": 0.28500000000000003
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ],
+      [
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    },
+    "estorba_c": {
+     "probabilidades": {
+      "siempre": 0.11000000000000001,
+      "tocar_icono": 0.7050000000000001,
+      "icono_naranja": 0.075,
+      "boton_transferir": 0.11
+     },
+     "elige": "tocar_icono",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": {
+     "score": 0.54
+    },
+    "descubre_naranja_c": {
+     "score": 1.34
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.55,
+      "tocar_icono": 0.05,
+      "icono_naranja": 0.19,
+      "boton_transferir": 0.21
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.6100000000000001,
+      "tocar_icono": 0.05500000000000001,
+      "icono_naranja": 0.165,
+      "boton_transferir": 0.17
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.635,
+      "tocar_icono": 0.065,
+      "icono_naranja": 0.135,
+      "boton_transferir": 0.165
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "boton_transferir",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.675,
+      "tocar_icono": 0.095,
+      "icono_naranja": 0.105,
+      "boton_transferir": 0.125
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.595,
+      "tocar_icono": 0.06,
+      "icono_naranja": 0.195,
+      "boton_transferir": 0.15000000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.585,
+      "tocar_icono": 0.11000000000000001,
+      "icono_naranja": 0.135,
+      "boton_transferir": 0.16999999999999998
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.56,
+      "tocar_icono": 0.045,
+      "icono_naranja": 0.19,
+      "boton_transferir": 0.20500000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "boton_transferir",
+       "siempre",
+       "icono_naranja"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "boton_transferir",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.64,
+      "tocar_icono": 0.07,
+      "icono_naranja": 0.155,
+      "boton_transferir": 0.135
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "boton_transferir",
+       "siempre",
+       "icono_naranja"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.615,
+      "tocar_icono": 0.05500000000000001,
+      "icono_naranja": 0.15000000000000002,
+      "boton_transferir": 0.18
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.515,
+      "tocar_icono": 0.08,
+      "icono_naranja": 0.225,
+      "boton_transferir": 0.18
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "siempre",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.535,
+      "tocar_icono": 0.07500000000000001,
+      "icono_naranja": 0.195,
+      "boton_transferir": 0.195
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.6100000000000001,
+      "tocar_icono": 0.065,
+      "icono_naranja": 0.195,
+      "boton_transferir": 0.13
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "boton_transferir",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.655,
+      "tocar_icono": 0.1,
+      "icono_naranja": 0.10500000000000001,
+      "boton_transferir": 0.14
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.545,
+      "tocar_icono": 0.10500000000000001,
+      "icono_naranja": 0.20500000000000002,
+      "boton_transferir": 0.14500000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.46499999999999997,
+      "tocar_icono": 0.195,
+      "icono_naranja": 0.18,
+      "boton_transferir": 0.16
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.61,
+      "tocar_icono": 0.045,
+      "icono_naranja": 0.155,
+      "boton_transferir": 0.19
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "boton_transferir",
+       "siempre",
+       "icono_naranja"
+      ],
+      [
+       "icono_naranja",
+       "siempre",
+       "boton_transferir",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.645,
+      "tocar_icono": 0.055,
+      "icono_naranja": 0.175,
+      "boton_transferir": 0.125
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "boton_transferir",
+       "siempre",
+       "icono_naranja"
+      ],
+      [
+       "siempre",
+       "tocar_icono",
+       "icono_naranja",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.565,
+      "tocar_icono": 0.07,
+      "icono_naranja": 0.15500000000000003,
+      "boton_transferir": 0.21000000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "boton_transferir",
+       "icono_naranja"
+      ],
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.61,
+      "tocar_icono": 0.08499999999999999,
+      "icono_naranja": 0.185,
+      "boton_transferir": 0.12
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "siempre",
+       "boton_transferir"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.585,
+      "tocar_icono": 0.06,
+      "icono_naranja": 0.16,
+      "boton_transferir": 0.195
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "tocar_icono",
+       "siempre",
+       "icono_naranja",
+       "boton_transferir"
+      ],
+      [
+       "icono_naranja",
+       "boton_transferir",
+       "tocar_icono",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.585,
+      "tocar_icono": 0.07,
+      "icono_naranja": 0.16,
+      "boton_transferir": 0.185
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "icono_naranja",
+       "siempre",
+       "boton_transferir",
+       "tocar_icono"
+      ],
+      [
+       "icono_naranja",
+       "tocar_icono",
+       "boton_transferir",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.5449999999999999,
+      "tocar_icono": 0.13,
+      "icono_naranja": 0.125,
+      "boton_transferir": 0.2
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja"
+      ],
+      [
+       "boton_transferir",
+       "siempre",
+       "tocar_icono",
+       "icono_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.515,
+      "tocar_icono": 0.115,
+      "icono_naranja": 0.225,
+      "boton_transferir": 0.14500000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "tocar_icono",
+       "icono_naranja",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "prefiere_n": {
+     "probabilidades": {
+      "siempre": 0.44499999999999995,
+      "tocar_icono": 0.175,
+      "icono_naranja": 0.18,
+      "boton_transferir": 0.2
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "boton_transferir",
+       "siempre",
+       "icono_naranja",
+       "tocar_icono"
+      ],
+      [
+       "siempre",
+       "boton_transferir",
+       "icono_naranja",
+       "tocar_icono"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.08708333333333335,
+      0.08708333333333335
+     ],
+     "tocar_icono": [
+      0.7113888888888888,
+      0.7113888888888888
+     ],
+     "icono_naranja": [
+      0.13361111111111112,
+      0.13361111111111112
+     ],
+     "boton_transferir": [
+      0.06791666666666668,
+      0.06791666666666668
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.3244444444444444,
+      0.3244444444444444
+     ],
+     "tocar_icono": [
+      0.1075,
+      0.1075
+     ],
+     "icono_naranja": [
+      0.33722222222222226,
+      0.33722222222222226
+     ],
+     "boton_transferir": [
+      0.23083333333333333,
+      0.23083333333333333
+     ]
+    },
+    "prefiere_n": {
+     "siempre": [
+      0.5829411764705883,
+      0.5789583333333334
+     ],
+     "tocar_icono": [
+      0.08068627450980392,
+      0.08458333333333334
+     ],
+     "icono_naranja": [
+      0.1695098039215686,
+      0.16854166666666667
+     ],
+     "boton_transferir": [
+      0.16686274509803922,
+      0.1679166666666667
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.8975000000000001,
+      0.8975000000000001
+     ],
+     "tocar_icono": [
+      0.016944444444444443,
+      0.016944444444444443
+     ],
+     "icono_naranja": [
+      0.026944444444444444,
+      0.026944444444444444
+     ],
+     "boton_transferir": [
+      0.05861111111111111,
+      0.05861111111111111
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.5641666666666667,
+     1.5641666666666667
+    ],
+    "descubre_naranja_c": [
+     2.4805555555555556,
+     2.4805555555555556
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.08708333333333335,
+      0.08708333333333335
+     ],
+     "tocar_icono": [
+      0.7113888888888888,
+      0.7113888888888888
+     ],
+     "icono_naranja": [
+      0.13361111111111112,
+      0.13361111111111112
+     ],
+     "boton_transferir": [
+      0.06791666666666668,
+      0.06791666666666668
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.3244444444444444,
+      0.3244444444444444
+     ],
+     "tocar_icono": [
+      0.1075,
+      0.1075
+     ],
+     "icono_naranja": [
+      0.33722222222222226,
+      0.33722222222222226
+     ],
+     "boton_transferir": [
+      0.23083333333333333,
+      0.23083333333333333
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.8975000000000001,
+      0.8975000000000001
+     ],
+     "tocar_icono": [
+      0.016944444444444443,
+      0.016944444444444443
+     ],
+     "icono_naranja": [
+      0.026944444444444444,
+      0.026944444444444444
+     ],
+     "boton_transferir": [
+      0.05861111111111111,
+      0.05861111111111111
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.5641666666666667,
+     1.5641666666666667
+    ],
+    "descubre_naranja_c": [
+     2.4805555555555556,
+     2.4805555555555556
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.5829411764705883,
+      0.5789583333333334
+     ],
+     "tocar_icono": [
+      0.08068627450980392,
+      0.08458333333333334
+     ],
+     "icono_naranja": [
+      0.1695098039215686,
+      0.16854166666666667
+     ],
+     "boton_transferir": [
+      0.16686274509803922,
+      0.1679166666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.11000000000000001,
+      0.11000000000000001
+     ],
+     "tocar_icono": [
+      0.7050000000000001,
+      0.7050000000000001
+     ],
+     "icono_naranja": [
+      0.075,
+      0.075
+     ],
+     "boton_transferir": [
+      0.11,
+      0.11
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.405,
+      0.405
+     ],
+     "tocar_icono": [
+      0.025,
+      0.025
+     ],
+     "icono_naranja": [
+      0.28500000000000003,
+      0.28500000000000003
+     ],
+     "boton_transferir": [
+      0.28500000000000003,
+      0.28500000000000003
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.84,
+      0.84
+     ],
+     "tocar_icono": [
+      0.01,
+      0.01
+     ],
+     "icono_naranja": [
+      0.03,
+      0.03
+     ],
+     "boton_transferir": [
+      0.12,
+      0.12
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     0.54,
+     0.54
+    ],
+    "descubre_naranja_c": [
+     1.34,
+     1.34
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.08499999999999999,
+      0.08499999999999999
+     ],
+     "tocar_icono": [
+      0.7025,
+      0.7025
+     ],
+     "icono_naranja": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "boton_transferir": [
+      0.07,
+      0.07
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.325,
+      0.325
+     ],
+     "tocar_icono": [
+      0.0625,
+      0.0625
+     ],
+     "icono_naranja": [
+      0.35250000000000004,
+      0.35250000000000004
+     ],
+     "boton_transferir": [
+      0.26,
+      0.26
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.875,
+      0.875
+     ],
+     "tocar_icono": [
+      0.01,
+      0.01
+     ],
+     "icono_naranja": [
+      0.027500000000000004,
+      0.027500000000000004
+     ],
+     "boton_transferir": [
+      0.0875,
+      0.0875
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.555,
+     1.555
+    ],
+    "descubre_naranja_c": [
+     2.515,
+     2.515
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.08750000000000001,
+      0.08750000000000001
+     ],
+     "tocar_icono": [
+      0.7525,
+      0.7525
+     ],
+     "icono_naranja": [
+      0.09,
+      0.09
+     ],
+     "boton_transferir": [
+      0.07,
+      0.07
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.3225,
+      0.3225
+     ],
+     "tocar_icono": [
+      0.1375,
+      0.1375
+     ],
+     "icono_naranja": [
+      0.32,
+      0.32
+     ],
+     "boton_transferir": [
+      0.22000000000000003,
+      0.22000000000000003
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.9175,
+      0.9175
+     ],
+     "tocar_icono": [
+      0.02,
+      0.02
+     ],
+     "icono_naranja": [
+      0.015,
+      0.015
+     ],
+     "boton_transferir": [
+      0.0475,
+      0.0475
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.675,
+     1.675
+    ],
+    "descubre_naranja_c": [
+     2.56,
+     2.56
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.09,
+      0.09
+     ],
+     "tocar_icono": [
+      0.72,
+      0.72
+     ],
+     "icono_naranja": [
+      0.12875,
+      0.12875
+     ],
+     "boton_transferir": [
+      0.06125,
+      0.06125
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.29875,
+      0.29875
+     ],
+     "tocar_icono": [
+      0.09625,
+      0.09625
+     ],
+     "icono_naranja": [
+      0.36875,
+      0.36875
+     ],
+     "boton_transferir": [
+      0.23625000000000002,
+      0.23625000000000002
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.91,
+      0.91
+     ],
+     "tocar_icono": [
+      0.0175,
+      0.0175
+     ],
+     "icono_naranja": [
+      0.025,
+      0.025
+     ],
+     "boton_transferir": [
+      0.0475,
+      0.0475
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.7075,
+     1.7075
+    ],
+    "descubre_naranja_c": [
+     2.77,
+     2.77
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.07,
+      0.07
+     ],
+     "tocar_icono": [
+      0.6950000000000001,
+      0.6950000000000001
+     ],
+     "icono_naranja": [
+      0.1725,
+      0.1725
+     ],
+     "boton_transferir": [
+      0.0625,
+      0.0625
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.3025,
+      0.3025
+     ],
+     "tocar_icono": [
+      0.105,
+      0.105
+     ],
+     "icono_naranja": [
+      0.365,
+      0.365
+     ],
+     "boton_transferir": [
+      0.22749999999999998,
+      0.22749999999999998
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.8725,
+      0.8725
+     ],
+     "tocar_icono": [
+      0.0175,
+      0.0175
+     ],
+     "icono_naranja": [
+      0.045,
+      0.045
+     ],
+     "boton_transferir": [
+      0.065,
+      0.065
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.71,
+     1.71
+    ],
+    "descubre_naranja_c": [
+     2.8200000000000003,
+     2.8200000000000003
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.05666666666666667,
+      0.05666666666666667
+     ],
+     "tocar_icono": [
+      0.7533333333333333,
+      0.7533333333333333
+     ],
+     "icono_naranja": [
+      0.115,
+      0.115
+     ],
+     "boton_transferir": [
+      0.075,
+      0.075
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.24,
+      0.24
+     ],
+     "tocar_icono": [
+      0.165,
+      0.165
+     ],
+     "icono_naranja": [
+      0.375,
+      0.375
+     ],
+     "boton_transferir": [
+      0.22,
+      0.22
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.9133333333333334,
+      0.9133333333333334
+     ],
+     "tocar_icono": [
+      0.024999999999999998,
+      0.024999999999999998
+     ],
+     "icono_naranja": [
+      0.018333333333333333,
+      0.018333333333333333
+     ],
+     "boton_transferir": [
+      0.043333333333333335,
+      0.043333333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.7866666666666668,
+     1.7866666666666668
+    ],
+    "descubre_naranja_c": [
+     2.8699999999999997,
+     2.8699999999999997
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.06999999999999999,
+      0.06999999999999999
+     ],
+     "tocar_icono": [
+      0.7799999999999999,
+      0.7799999999999999
+     ],
+     "icono_naranja": [
+      0.09666666666666666,
+      0.09666666666666666
+     ],
+     "boton_transferir": [
+      0.05333333333333334,
+      0.05333333333333334
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.26833333333333337,
+      0.26833333333333337
+     ],
+     "tocar_icono": [
+      0.10333333333333335,
+      0.10333333333333335
+     ],
+     "icono_naranja": [
+      0.3833333333333333,
+      0.3833333333333333
+     ],
+     "boton_transferir": [
+      0.245,
+      0.245
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.8883333333333333,
+      0.8883333333333333
+     ],
+     "tocar_icono": [
+      0.013333333333333334,
+      0.013333333333333334
+     ],
+     "icono_naranja": [
+      0.03166666666666667,
+      0.03166666666666667
+     ],
+     "boton_transferir": [
+      0.06666666666666667,
+      0.06666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.7666666666666666,
+     1.7666666666666666
+    ],
+    "descubre_naranja_c": [
+     2.723333333333333,
+     2.723333333333333
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.09,
+      0.09
+     ],
+     "tocar_icono": [
+      0.635,
+      0.635
+     ],
+     "icono_naranja": [
+      0.165,
+      0.165
+     ],
+     "boton_transferir": [
+      0.11,
+      0.11
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.39,
+      0.39
+     ],
+     "tocar_icono": [
+      0.065,
+      0.065
+     ],
+     "icono_naranja": [
+      0.31999999999999995,
+      0.31999999999999995
+     ],
+     "boton_transferir": [
+      0.22500000000000003,
+      0.22500000000000003
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.9125,
+      0.9125
+     ],
+     "tocar_icono": [
+      0.02,
+      0.02
+     ],
+     "icono_naranja": [
+      0.0275,
+      0.0275
+     ],
+     "boton_transferir": [
+      0.04,
+      0.04
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.225,
+     1.225
+    ],
+    "descubre_naranja_c": [
+     2.14,
+     2.14
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "tocar_icono": [
+      0.59,
+      0.59
+     ],
+     "icono_naranja": [
+      0.225,
+      0.225
+     ],
+     "boton_transferir": [
+      0.07,
+      0.07
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.435,
+      0.435
+     ],
+     "tocar_icono": [
+      0.095,
+      0.095
+     ],
+     "icono_naranja": [
+      0.29000000000000004,
+      0.29000000000000004
+     ],
+     "boton_transferir": [
+      0.18,
+      0.18
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.92,
+      0.92
+     ],
+     "tocar_icono": [
+      0.005,
+      0.005
+     ],
+     "icono_naranja": [
+      0.02,
+      0.02
+     ],
+     "boton_transferir": [
+      0.05500000000000001,
+      0.05500000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     0.97,
+     0.97
+    ],
+    "descubre_naranja_c": [
+     1.5,
+     1.5
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.09000000000000001,
+      0.09000000000000001
+     ],
+     "tocar_icono": [
+      0.705,
+      0.705
+     ],
+     "icono_naranja": [
+      0.15,
+      0.15
+     ],
+     "boton_transferir": [
+      0.055,
+      0.055
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.36999999999999994,
+      0.36999999999999994
+     ],
+     "tocar_icono": [
+      0.08,
+      0.08
+     ],
+     "icono_naranja": [
+      0.3433333333333333,
+      0.3433333333333333
+     ],
+     "boton_transferir": [
+      0.20666666666666667,
+      0.20666666666666667
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.9033333333333333,
+      0.9033333333333333
+     ],
+     "tocar_icono": [
+      0.015,
+      0.015
+     ],
+     "icono_naranja": [
+      0.02666666666666666,
+      0.02666666666666666
+     ],
+     "boton_transferir": [
+      0.055,
+      0.055
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.6266666666666667,
+     1.6266666666666667
+    ],
+    "descubre_naranja_c": [
+     2.603333333333333,
+     2.603333333333333
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.0825,
+      0.0825
+     ],
+     "tocar_icono": [
+      0.7425,
+      0.7425
+     ],
+     "icono_naranja": [
+      0.12499999999999999,
+      0.12499999999999999
+     ],
+     "boton_transferir": [
+      0.05,
+      0.05
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.32,
+      0.32
+     ],
+     "tocar_icono": [
+      0.0925,
+      0.0925
+     ],
+     "icono_naranja": [
+      0.38,
+      0.38
+     ],
+     "boton_transferir": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.8975,
+      0.8975
+     ],
+     "tocar_icono": [
+      0.02,
+      0.02
+     ],
+     "icono_naranja": [
+      0.03,
+      0.03
+     ],
+     "boton_transferir": [
+      0.052500000000000005,
+      0.052500000000000005
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.7,
+     1.7
+    ],
+    "descubre_naranja_c": [
+     2.505,
+     2.505
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.08750000000000001,
+      0.08750000000000001
+     ],
+     "tocar_icono": [
+      0.715,
+      0.715
+     ],
+     "icono_naranja": [
+      0.1325,
+      0.1325
+     ],
+     "boton_transferir": [
+      0.065,
+      0.065
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.28,
+      0.28
+     ],
+     "tocar_icono": [
+      0.1625,
+      0.1625
+     ],
+     "icono_naranja": [
+      0.32,
+      0.32
+     ],
+     "boton_transferir": [
+      0.23750000000000002,
+      0.23750000000000002
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.905,
+      0.905
+     ],
+     "tocar_icono": [
+      0.02125,
+      0.02125
+     ],
+     "icono_naranja": [
+      0.02125,
+      0.02125
+     ],
+     "boton_transferir": [
+      0.052500000000000005,
+      0.052500000000000005
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.69,
+     1.69
+    ],
+    "descubre_naranja_c": [
+     2.5725,
+     2.5725
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.09,
+      0.09
+     ],
+     "tocar_icono": [
+      0.7275,
+      0.7275
+     ],
+     "icono_naranja": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "boton_transferir": [
+      0.0675,
+      0.0675
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.3525,
+      0.3525
+     ],
+     "tocar_icono": [
+      0.175,
+      0.175
+     ],
+     "icono_naranja": [
+      0.225,
+      0.225
+     ],
+     "boton_transferir": [
+      0.2475,
+      0.2475
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.92,
+      0.92
+     ],
+     "tocar_icono": [
+      0.01,
+      0.01
+     ],
+     "icono_naranja": [
+      0.027500000000000004,
+      0.027500000000000004
+     ],
+     "boton_transferir": [
+      0.042499999999999996,
+      0.042499999999999996
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.7349999999999999,
+     1.7349999999999999
+    ],
+    "descubre_naranja_c": [
+     2.65,
+     2.65
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.115,
+      0.115
+     ],
+     "tocar_icono": [
+      0.6716666666666667,
+      0.6716666666666667
+     ],
+     "icono_naranja": [
+      0.15166666666666667,
+      0.15166666666666667
+     ],
+     "boton_transferir": [
+      0.06166666666666667,
+      0.06166666666666667
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.37333333333333335,
+      0.37333333333333335
+     ],
+     "tocar_icono": [
+      0.08166666666666667,
+      0.08166666666666667
+     ],
+     "icono_naranja": [
+      0.33499999999999996,
+      0.33499999999999996
+     ],
+     "boton_transferir": [
+      0.21,
+      0.21
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.875,
+      0.875
+     ],
+     "tocar_icono": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "icono_naranja": [
+      0.03,
+      0.03
+     ],
+     "boton_transferir": [
+      0.07833333333333334,
+      0.07833333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.1066666666666667,
+     1.1066666666666667
+    ],
+    "descubre_naranja_c": [
+     1.8133333333333332,
+     1.8133333333333332
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorba_c": {
+     "siempre": [
+      0.0975,
+      0.0975
+     ],
+     "tocar_icono": [
+      0.6675,
+      0.6675
+     ],
+     "icono_naranja": [
+      0.1525,
+      0.1525
+     ],
+     "boton_transferir": [
+      0.0825,
+      0.0825
+     ]
+    },
+    "solo_c": {
+     "siempre": [
+      0.3725,
+      0.3725
+     ],
+     "tocar_icono": [
+      0.075,
+      0.075
+     ],
+     "icono_naranja": [
+      0.28750000000000003,
+      0.28750000000000003
+     ],
+     "boton_transferir": [
+      0.265,
+      0.265
+     ]
+    },
+    "encuentra_c": {
+     "siempre": [
+      0.88,
+      0.88
+     ],
+     "tocar_icono": [
+      0.0175,
+      0.0175
+     ],
+     "icono_naranja": [
+      0.035,
+      0.035
+     ],
+     "boton_transferir": [
+      0.0675,
+      0.0675
+     ]
+    }
+   },
+   "escalas": {
+    "descubre_gris_c": [
+     1.575,
+     1.575
+    ],
+    "descubre_naranja_c": [
+     2.34,
+     2.34
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.5974999999999999,
+      0.5974999999999999
+     ],
+     "tocar_icono": [
+      0.0725,
+      0.0725
+     ],
+     "icono_naranja": [
+      0.1725,
+      0.1725
+     ],
+     "boton_transferir": [
+      0.1575,
+      0.1575
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.5375,
+      0.5375
+     ],
+     "tocar_icono": [
+      0.12,
+      0.12
+     ],
+     "icono_naranja": [
+      0.16749999999999998,
+      0.16749999999999998
+     ],
+     "boton_transferir": [
+      0.175,
+      0.175
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.5725000000000001,
+      0.5725
+     ],
+     "tocar_icono": [
+      0.07,
+      0.07
+     ],
+     "icono_naranja": [
+      0.19499999999999998,
+      0.195
+     ],
+     "boton_transferir": [
+      0.1625,
+      0.1625
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.58,
+      0.58
+     ],
+     "tocar_icono": [
+      0.07166666666666667,
+      0.07166666666666667
+     ],
+     "icono_naranja": [
+      0.17333333333333334,
+      0.17333333333333334
+     ],
+     "boton_transferir": [
+      0.17500000000000002,
+      0.17500000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.6175,
+      0.6175
+     ],
+     "tocar_icono": [
+      0.06625000000000002,
+      0.06625
+     ],
+     "icono_naranja": [
+      0.14875000000000002,
+      0.14875
+     ],
+     "boton_transferir": [
+      0.16749999999999998,
+      0.1675
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.48,
+      0.48
+     ],
+     "tocar_icono": [
+      0.145,
+      0.145
+     ],
+     "icono_naranja": [
+      0.2025,
+      0.2025
+     ],
+     "boton_transferir": [
+      0.17250000000000001,
+      0.17250000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.565,
+      0.565
+     ],
+     "tocar_icono": [
+      0.1,
+      0.1
+     ],
+     "icono_naranja": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "boton_transferir": [
+      0.1925,
+      0.1925
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.605,
+      0.605
+     ],
+     "tocar_icono": [
+      0.0625,
+      0.0625
+     ],
+     "icono_naranja": [
+      0.165,
+      0.165
+     ],
+     "boton_transferir": [
+      0.1675,
+      0.1675
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.59,
+      0.59
+     ],
+     "tocar_icono": [
+      0.06833333333333334,
+      0.06833333333333334
+     ],
+     "icono_naranja": [
+      0.17666666666666667,
+      0.17666666666666667
+     ],
+     "boton_transferir": [
+      0.165,
+      0.165
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "prefiere_n": {
+     "siempre": [
+      0.6000000000000001,
+      0.6000000000000001
+     ],
+     "tocar_icono": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "icono_naranja": [
+      0.15500000000000003,
+      0.15500000000000003
+     ],
+     "boton_transferir": [
+      0.14250000000000002,
+      0.14250000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

@@ -1,0 +1,5129 @@
+{
+ "estudio": {
+  "nombre": "icono-transferencia",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican su menú del día y la gente cercana lo ve. Cada negocio tiene su ficha: nombre, horario, formas de pago y menú.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y puestos cercanos. Cada lugar tiene su ficha: nombre, horario, formas de pago y menú."
+  },
+  "preguntas": [
+   {
+    "id": "entiende",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "flechas": "Dos flechas horizontales, una hacia la derecha arriba y otra hacia la izquierda abajo (⇄).",
+     "banco": "Un edificio de banco: techo triangular y columnas.",
+     "celular": "Un celular con una flecha que sale hacia la derecha.",
+     "pesos_circulo": "Un signo de pesos ($) rodeado por dos flechas que dan la vuelta en círculo."
+    },
+    "texto": "En la ficha, en un renglón chico, van tres íconos grises sin texto que dicen cómo se puede pagar: un billete (efectivo), una tarjeta (tarjeta) y un tercero que debe decir «transferencia». ¿Cuál de las `opciones` entiendes más rápido como «aquí aceptan transferencia»?"
+   },
+   {
+    "id": "confunde",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "flechas": "Dos flechas horizontales, una hacia la derecha arriba y otra hacia la izquierda abajo (⇄).",
+     "banco": "Un edificio de banco: techo triangular y columnas.",
+     "celular": "Un celular con una flecha que sale hacia la derecha.",
+     "pesos_circulo": "Un signo de pesos ($) rodeado por dos flechas que dan la vuelta en círculo."
+    },
+    "texto": "En la ficha, en un renglón chico, van tres íconos grises sin texto que dicen cómo se puede pagar: un billete (efectivo), una tarjeta (tarjeta) y un tercero que debe decir «transferencia». ¿Cuál de las `opciones` podrías confundir con otra cosa (cambiar, compartir, enviar, un banco cerca)?"
+   },
+   {
+    "id": "tocaria",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "flechas": "Dos flechas horizontales, una hacia la derecha arriba y otra hacia la izquierda abajo (⇄).",
+     "banco": "Un edificio de banco: techo triangular y columnas.",
+     "celular": "Un celular con una flecha que sale hacia la derecha.",
+     "pesos_circulo": "Un signo de pesos ($) rodeado por dos flechas que dan la vuelta en círculo."
+    },
+    "texto": "En la ficha, en un renglón chico, van tres íconos grises sin texto que dicen cómo se puede pagar: un billete (efectivo), una tarjeta (tarjeta) y un tercero que debe decir «transferencia». Ya comiste y quieres pagar por transferencia. ¿Cuál de las `opciones` te daría más ganas de tocarlo para ver la cuenta?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.485,
+      "banco": 0.15000000000000002,
+      "celular": 0.115,
+      "pesos_circulo": 0.25
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.165,
+      "banco": 0.22999999999999998,
+      "celular": 0.36,
+      "pesos_circulo": 0.245
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.25,
+      "banco": 0.175,
+      "celular": 0.28500000000000003,
+      "pesos_circulo": 0.29000000000000004
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.185,
+      "banco": 0.265,
+      "celular": 0.32,
+      "pesos_circulo": 0.22999999999999998
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.16,
+      "banco": 0.305,
+      "celular": 0.33,
+      "pesos_circulo": 0.20500000000000002
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.2,
+      "banco": 0.16,
+      "celular": 0.14,
+      "pesos_circulo": 0.5
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.27999999999999997,
+      "banco": 0.2,
+      "celular": 0.24,
+      "pesos_circulo": 0.27999999999999997
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.175,
+      "banco": 0.18,
+      "celular": 0.405,
+      "pesos_circulo": 0.24
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.315,
+      "banco": 0.255,
+      "celular": 0.33999999999999997,
+      "pesos_circulo": 0.09
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.21500000000000002,
+      "banco": 0.16999999999999998,
+      "celular": 0.23,
+      "pesos_circulo": 0.385
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.16999999999999998,
+      "banco": 0.245,
+      "celular": 0.375,
+      "pesos_circulo": 0.21000000000000002
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.04,
+      "banco": 0.14,
+      "celular": 0.26,
+      "pesos_circulo": 0.56
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.31000000000000005,
+      "banco": 0.195,
+      "celular": 0.385,
+      "pesos_circulo": 0.11
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.09,
+      "banco": 0.14500000000000002,
+      "celular": 0.485,
+      "pesos_circulo": 0.28
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.28500000000000003,
+      "banco": 0.19,
+      "celular": 0.255,
+      "pesos_circulo": 0.27
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.105,
+      "banco": 0.155,
+      "celular": 0.42500000000000004,
+      "pesos_circulo": 0.315
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.16499999999999998,
+      "banco": 0.19,
+      "celular": 0.33999999999999997,
+      "pesos_circulo": 0.305
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.27,
+      "banco": 0.08,
+      "celular": 0.3,
+      "pesos_circulo": 0.35
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.275,
+      "banco": 0.19,
+      "celular": 0.195,
+      "pesos_circulo": 0.34
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.16999999999999998,
+      "banco": 0.18,
+      "celular": 0.37,
+      "pesos_circulo": 0.28
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.1,
+      "banco": 0.235,
+      "celular": 0.15000000000000002,
+      "pesos_circulo": 0.515
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.27,
+      "banco": 0.155,
+      "celular": 0.255,
+      "pesos_circulo": 0.32
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.14,
+      "banco": 0.255,
+      "celular": 0.28,
+      "pesos_circulo": 0.325
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.395,
+      "banco": 0.075,
+      "celular": 0.15000000000000002,
+      "pesos_circulo": 0.38
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.185,
+      "banco": 0.345,
+      "celular": 0.13,
+      "pesos_circulo": 0.33999999999999997
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.22499999999999998,
+      "banco": 0.195,
+      "celular": 0.22499999999999998,
+      "pesos_circulo": 0.355
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.325,
+      "banco": 0.455,
+      "celular": 0.1,
+      "pesos_circulo": 0.12000000000000001
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.35,
+      "banco": 0.27,
+      "celular": 0.155,
+      "pesos_circulo": 0.225
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.15,
+      "banco": 0.18,
+      "celular": 0.395,
+      "pesos_circulo": 0.275
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.175,
+      "banco": 0.36,
+      "celular": 0.25,
+      "pesos_circulo": 0.215
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.155,
+      "banco": 0.38,
+      "celular": 0.315,
+      "pesos_circulo": 0.15000000000000002
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.165,
+      "banco": 0.275,
+      "celular": 0.305,
+      "pesos_circulo": 0.255
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.23,
+      "banco": 0.185,
+      "celular": 0.14500000000000002,
+      "pesos_circulo": 0.44
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.165,
+      "banco": 0.33999999999999997,
+      "celular": 0.36,
+      "pesos_circulo": 0.135
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.14,
+      "banco": 0.19,
+      "celular": 0.405,
+      "pesos_circulo": 0.265
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.28500000000000003,
+      "banco": 0.255,
+      "celular": 0.35,
+      "pesos_circulo": 0.11
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.22999999999999998,
+      "banco": 0.27,
+      "celular": 0.16999999999999998,
+      "pesos_circulo": 0.33
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.14,
+      "banco": 0.245,
+      "celular": 0.425,
+      "pesos_circulo": 0.19
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.05,
+      "banco": 0.28500000000000003,
+      "celular": 0.21000000000000002,
+      "pesos_circulo": 0.455
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.24,
+      "banco": 0.315,
+      "celular": 0.33,
+      "pesos_circulo": 0.115
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.15,
+      "banco": 0.2,
+      "celular": 0.32999999999999996,
+      "pesos_circulo": 0.32
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.21,
+      "banco": 0.295,
+      "celular": 0.095,
+      "pesos_circulo": 0.4
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.14,
+      "banco": 0.125,
+      "celular": 0.41000000000000003,
+      "pesos_circulo": 0.325
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.19,
+      "banco": 0.215,
+      "celular": 0.275,
+      "pesos_circulo": 0.32
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.245,
+      "banco": 0.13,
+      "celular": 0.27,
+      "pesos_circulo": 0.355
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.245,
+      "banco": 0.24,
+      "celular": 0.21999999999999997,
+      "pesos_circulo": 0.295
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.14,
+      "banco": 0.16,
+      "celular": 0.43999999999999995,
+      "pesos_circulo": 0.26
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.125,
+      "banco": 0.265,
+      "celular": 0.09,
+      "pesos_circulo": 0.52
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.245,
+      "banco": 0.19,
+      "celular": 0.24,
+      "pesos_circulo": 0.325
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.11499999999999999,
+      "banco": 0.295,
+      "celular": 0.275,
+      "pesos_circulo": 0.315
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.275,
+      "banco": 0.135,
+      "celular": 0.155,
+      "pesos_circulo": 0.435
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.21000000000000002,
+      "banco": 0.19,
+      "celular": 0.10500000000000001,
+      "pesos_circulo": 0.495
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.175,
+      "banco": 0.175,
+      "celular": 0.325,
+      "pesos_circulo": 0.325
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.45499999999999996,
+      "banco": 0.195,
+      "celular": 0.27,
+      "pesos_circulo": 0.08
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.315,
+      "banco": 0.1,
+      "celular": 0.14500000000000002,
+      "pesos_circulo": 0.44
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.19,
+      "banco": 0.315,
+      "celular": 0.28500000000000003,
+      "pesos_circulo": 0.21000000000000002
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.060000000000000005,
+      "banco": 0.155,
+      "celular": 0.48,
+      "pesos_circulo": 0.305
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.225,
+      "banco": 0.245,
+      "celular": 0.29500000000000004,
+      "pesos_circulo": 0.23500000000000001
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.18,
+      "banco": 0.245,
+      "celular": 0.29500000000000004,
+      "pesos_circulo": 0.28
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.22,
+      "banco": 0.145,
+      "celular": 0.18,
+      "pesos_circulo": 0.455
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.3,
+      "banco": 0.2,
+      "celular": 0.29500000000000004,
+      "pesos_circulo": 0.20500000000000002
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.14500000000000002,
+      "banco": 0.195,
+      "celular": 0.365,
+      "pesos_circulo": 0.29500000000000004
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.275,
+      "banco": 0.215,
+      "celular": 0.405,
+      "pesos_circulo": 0.105
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.24000000000000002,
+      "banco": 0.14,
+      "celular": 0.235,
+      "pesos_circulo": 0.385
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.13,
+      "banco": 0.265,
+      "celular": 0.47,
+      "pesos_circulo": 0.135
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.06,
+      "banco": 0.095,
+      "celular": 0.275,
+      "pesos_circulo": 0.5700000000000001
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.275,
+      "banco": 0.2,
+      "celular": 0.4,
+      "pesos_circulo": 0.125
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.08,
+      "banco": 0.14,
+      "celular": 0.53,
+      "pesos_circulo": 0.25
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.365,
+      "banco": 0.185,
+      "celular": 0.255,
+      "pesos_circulo": 0.195
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.13,
+      "banco": 0.165,
+      "celular": 0.43000000000000005,
+      "pesos_circulo": 0.275
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.135,
+      "banco": 0.26,
+      "celular": 0.28500000000000003,
+      "pesos_circulo": 0.32
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.21,
+      "banco": 0.115,
+      "celular": 0.28500000000000003,
+      "pesos_circulo": 0.39
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.24,
+      "banco": 0.24,
+      "celular": 0.22000000000000003,
+      "pesos_circulo": 0.3
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.15000000000000002,
+      "banco": 0.15,
+      "celular": 0.405,
+      "pesos_circulo": 0.29500000000000004
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.05500000000000001,
+      "banco": 0.375,
+      "celular": 0.125,
+      "pesos_circulo": 0.445
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.195,
+      "banco": 0.16,
+      "celular": 0.33999999999999997,
+      "pesos_circulo": 0.305
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.15500000000000003,
+      "banco": 0.215,
+      "celular": 0.265,
+      "pesos_circulo": 0.365
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.32499999999999996,
+      "banco": 0.085,
+      "celular": 0.19,
+      "pesos_circulo": 0.4
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.2,
+      "banco": 0.28,
+      "celular": 0.135,
+      "pesos_circulo": 0.385
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.165,
+      "banco": 0.18,
+      "celular": 0.31,
+      "pesos_circulo": 0.345
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.355,
+      "banco": 0.32,
+      "celular": 0.255,
+      "pesos_circulo": 0.07
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.375,
+      "banco": 0.07500000000000001,
+      "celular": 0.18,
+      "pesos_circulo": 0.37
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.2,
+      "banco": 0.28,
+      "celular": 0.305,
+      "pesos_circulo": 0.21500000000000002
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.04,
+      "banco": 0.15,
+      "celular": 0.475,
+      "pesos_circulo": 0.33499999999999996
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.39,
+      "banco": 0.25,
+      "celular": 0.225,
+      "pesos_circulo": 0.135
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.115,
+      "banco": 0.175,
+      "celular": 0.49,
+      "pesos_circulo": 0.21999999999999997
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.21,
+      "banco": 0.145,
+      "celular": 0.215,
+      "pesos_circulo": 0.43
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "flechas",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.24,
+      "banco": 0.22499999999999998,
+      "celular": 0.32,
+      "pesos_circulo": 0.215
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "celular",
+       "banco",
+       "flechas"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.175,
+      "banco": 0.17,
+      "celular": 0.36,
+      "pesos_circulo": 0.29500000000000004
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.3,
+      "banco": 0.16,
+      "celular": 0.405,
+      "pesos_circulo": 0.135
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.26,
+      "banco": 0.155,
+      "celular": 0.175,
+      "pesos_circulo": 0.41000000000000003
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.17,
+      "banco": 0.23,
+      "celular": 0.38,
+      "pesos_circulo": 0.22
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.08,
+      "banco": 0.14,
+      "celular": 0.255,
+      "pesos_circulo": 0.525
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.26,
+      "banco": 0.185,
+      "celular": 0.44,
+      "pesos_circulo": 0.115
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.10500000000000001,
+      "banco": 0.14500000000000002,
+      "celular": 0.44,
+      "pesos_circulo": 0.31
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.29000000000000004,
+      "banco": 0.165,
+      "celular": 0.24,
+      "pesos_circulo": 0.305
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.095,
+      "banco": 0.21000000000000002,
+      "celular": 0.42000000000000004,
+      "pesos_circulo": 0.275
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.135,
+      "banco": 0.345,
+      "celular": 0.255,
+      "pesos_circulo": 0.265
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.18,
+      "banco": 0.185,
+      "celular": 0.25,
+      "pesos_circulo": 0.385
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.32499999999999996,
+      "banco": 0.255,
+      "celular": 0.19,
+      "pesos_circulo": 0.22999999999999998
+     },
+     "elige": "flechas",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.13,
+      "banco": 0.16999999999999998,
+      "celular": 0.48,
+      "pesos_circulo": 0.22
+     },
+     "elige": "celular",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.165,
+      "banco": 0.25,
+      "celular": 0.15000000000000002,
+      "pesos_circulo": 0.435
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.29,
+      "banco": 0.175,
+      "celular": 0.185,
+      "pesos_circulo": 0.35
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "celular",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.125,
+      "banco": 0.30500000000000005,
+      "celular": 0.195,
+      "pesos_circulo": 0.375
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.36,
+      "banco": 0.115,
+      "celular": 0.1,
+      "pesos_circulo": 0.425
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.11,
+      "banco": 0.48,
+      "celular": 0.08,
+      "pesos_circulo": 0.32999999999999996
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "flechas",
+       "banco",
+       "pesos_circulo"
+      ]
+     ]
+    },
+    "confunde": {
+     "probabilidades": {
+      "flechas": 0.195,
+      "banco": 0.225,
+      "celular": 0.185,
+      "pesos_circulo": 0.395
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "celular",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    },
+    "tocaria": {
+     "probabilidades": {
+      "flechas": 0.315,
+      "banco": 0.485,
+      "celular": 0.08,
+      "pesos_circulo": 0.12
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.08,
+      "banco": 0.355,
+      "celular": 0.32999999999999996,
+      "pesos_circulo": 0.235
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.17,
+      "banco": 0.255,
+      "celular": 0.215,
+      "pesos_circulo": 0.36
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "flechas",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.1,
+      "banco": 0.44000000000000006,
+      "celular": 0.07,
+      "pesos_circulo": 0.39
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.2,
+      "banco": 0.265,
+      "celular": 0.21000000000000002,
+      "pesos_circulo": 0.325
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.19,
+      "banco": 0.375,
+      "celular": 0.19,
+      "pesos_circulo": 0.245
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "banco",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.18,
+      "banco": 0.385,
+      "celular": 0.14500000000000002,
+      "pesos_circulo": 0.29
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "pesos_circulo",
+       "banco"
+      ],
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.10500000000000001,
+      "banco": 0.5800000000000001,
+      "celular": 0.2,
+      "pesos_circulo": 0.115
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "flechas",
+       "pesos_circulo",
+       "banco",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.175,
+      "banco": 0.375,
+      "celular": 0.28500000000000003,
+      "pesos_circulo": 0.16499999999999998
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.145,
+      "banco": 0.48,
+      "celular": 0.245,
+      "pesos_circulo": 0.13
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.08,
+      "banco": 0.34,
+      "celular": 0.33499999999999996,
+      "pesos_circulo": 0.245
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.28500000000000003,
+      "banco": 0.35,
+      "celular": 0.16,
+      "pesos_circulo": 0.20500000000000002
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "flechas",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.075,
+      "banco": 0.605,
+      "celular": 0.08,
+      "pesos_circulo": 0.24
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.26,
+      "banco": 0.21,
+      "celular": 0.245,
+      "pesos_circulo": 0.285
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.195,
+      "banco": 0.33999999999999997,
+      "celular": 0.19,
+      "pesos_circulo": 0.275
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "banco",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.25,
+      "banco": 0.35,
+      "celular": 0.15000000000000002,
+      "pesos_circulo": 0.25
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "pesos_circulo",
+       "banco"
+      ],
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.11499999999999999,
+      "banco": 0.605,
+      "celular": 0.14500000000000002,
+      "pesos_circulo": 0.135
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "flechas",
+       "pesos_circulo",
+       "banco",
+       "celular"
+      ],
+      [
+       "pesos_circulo",
+       "flechas",
+       "banco",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.18,
+      "banco": 0.385,
+      "celular": 0.28500000000000003,
+      "pesos_circulo": 0.15
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "banco",
+       "celular",
+       "flechas"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.14500000000000002,
+      "banco": 0.525,
+      "celular": 0.22,
+      "pesos_circulo": 0.11
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "pesos_circulo",
+       "flechas",
+       "celular",
+       "banco"
+      ],
+      [
+       "flechas",
+       "pesos_circulo",
+       "celular",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.22999999999999998,
+      "banco": 0.34,
+      "celular": 0.24,
+      "pesos_circulo": 0.19
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "banco",
+       "pesos_circulo",
+       "flechas",
+       "celular"
+      ],
+      [
+       "celular",
+       "flechas",
+       "pesos_circulo",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.19,
+      "banco": 0.2,
+      "celular": 0.175,
+      "pesos_circulo": 0.435
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ],
+      [
+       "banco",
+       "flechas",
+       "celular",
+       "pesos_circulo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.14,
+      "banco": 0.27,
+      "celular": 0.14,
+      "pesos_circulo": 0.44999999999999996
+     },
+     "elige": "pesos_circulo",
+     "ordenes": [
+      [
+       "celular",
+       "banco",
+       "flechas",
+       "pesos_circulo"
+      ],
+      [
+       "flechas",
+       "banco",
+       "pesos_circulo",
+       "celular"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.235,
+      "banco": 0.33,
+      "celular": 0.17500000000000002,
+      "pesos_circulo": 0.26
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "pesos_circulo",
+       "celular"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "flechas",
+       "banco"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.235,
+      "banco": 0.41000000000000003,
+      "celular": 0.145,
+      "pesos_circulo": 0.21
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "banco",
+       "flechas",
+       "celular",
+       "pesos_circulo"
+      ],
+      [
+       "celular",
+       "pesos_circulo",
+       "banco",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "entiende": {
+     "probabilidades": {
+      "flechas": 0.185,
+      "banco": 0.375,
+      "celular": 0.14500000000000002,
+      "pesos_circulo": 0.29500000000000004
+     },
+     "elige": "banco",
+     "ordenes": [
+      [
+       "celular",
+       "flechas",
+       "pesos_circulo",
+       "banco"
+      ],
+      [
+       "celular",
+       "banco",
+       "pesos_circulo",
+       "flechas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.22486111111111112,
+      0.22486111111111112
+     ],
+     "banco": [
+      0.20430555555555557,
+      0.20430555555555557
+     ],
+     "celular": [
+      0.23430555555555557,
+      0.23430555555555557
+     ],
+     "pesos_circulo": [
+      0.33652777777777776,
+      0.33652777777777776
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.19959770114942532,
+      0.215
+     ],
+     "banco": [
+      0.3140229885057471,
+      0.2838333333333333
+     ],
+     "celular": [
+      0.2210919540229885,
+      0.23383333333333337
+     ],
+     "pesos_circulo": [
+      0.2652873563218391,
+      0.2673333333333333
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.15291666666666667,
+      0.15291666666666667
+     ],
+     "banco": [
+      0.21861111111111112,
+      0.21861111111111112
+     ],
+     "celular": [
+      0.35125,
+      0.35125
+     ],
+     "pesos_circulo": [
+      0.27722222222222226,
+      0.27722222222222226
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.22486111111111112,
+      0.22486111111111112
+     ],
+     "banco": [
+      0.20430555555555557,
+      0.20430555555555557
+     ],
+     "celular": [
+      0.23430555555555557,
+      0.23430555555555557
+     ],
+     "pesos_circulo": [
+      0.33652777777777776,
+      0.33652777777777776
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.24319444444444446,
+      0.24319444444444446
+     ],
+     "banco": [
+      0.21902777777777777,
+      0.21902777777777777
+     ],
+     "celular": [
+      0.2586111111111111,
+      0.2586111111111111
+     ],
+     "pesos_circulo": [
+      0.2791666666666667,
+      0.2791666666666667
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.15291666666666667,
+      0.15291666666666667
+     ],
+     "banco": [
+      0.21861111111111112,
+      0.21861111111111112
+     ],
+     "celular": [
+      0.35125,
+      0.35125
+     ],
+     "pesos_circulo": [
+      0.27722222222222226,
+      0.27722222222222226
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.1688235294117647,
+      0.17270833333333335
+     ],
+     "banco": [
+      0.381078431372549,
+      0.38104166666666667
+     ],
+     "celular": [
+      0.1946078431372549,
+      0.19666666666666666
+     ],
+     "pesos_circulo": [
+      0.2554901960784314,
+      0.24958333333333335
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.315,
+      0.315
+     ],
+     "banco": [
+      0.485,
+      0.485
+     ],
+     "celular": [
+      0.08,
+      0.08
+     ],
+     "pesos_circulo": [
+      0.12,
+      0.12
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.11,
+      0.11
+     ],
+     "banco": [
+      0.48,
+      0.48
+     ],
+     "celular": [
+      0.08,
+      0.08
+     ],
+     "pesos_circulo": [
+      0.32999999999999996,
+      0.32999999999999996
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.195,
+      0.195
+     ],
+     "banco": [
+      0.225,
+      0.225
+     ],
+     "celular": [
+      0.185,
+      0.185
+     ],
+     "pesos_circulo": [
+      0.395,
+      0.395
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.33999999999999997,
+      0.33999999999999997
+     ],
+     "banco": [
+      0.2025,
+      0.2025
+     ],
+     "celular": [
+      0.2225,
+      0.2225
+     ],
+     "pesos_circulo": [
+      0.23500000000000001,
+      0.23500000000000001
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.1975,
+      0.1975
+     ],
+     "banco": [
+      0.22000000000000003,
+      0.22000000000000003
+     ],
+     "celular": [
+      0.2375,
+      0.2375
+     ],
+     "pesos_circulo": [
+      0.345,
+      0.345
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.16000000000000003,
+      0.16000000000000003
+     ],
+     "banco": [
+      0.1975,
+      0.1975
+     ],
+     "celular": [
+      0.2875,
+      0.2875
+     ],
+     "pesos_circulo": [
+      0.355,
+      0.355
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.19,
+      0.19
+     ],
+     "banco": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "celular": [
+      0.33,
+      0.33
+     ],
+     "pesos_circulo": [
+      0.33,
+      0.33
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.25,
+      0.25
+     ],
+     "banco": [
+      0.19,
+      0.19
+     ],
+     "celular": [
+      0.2475,
+      0.2475
+     ],
+     "pesos_circulo": [
+      0.3125,
+      0.3125
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.1725,
+      0.1725
+     ],
+     "banco": [
+      0.2,
+      0.2
+     ],
+     "celular": [
+      0.37,
+      0.37
+     ],
+     "pesos_circulo": [
+      0.2575,
+      0.2575
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.2625,
+      0.2625
+     ],
+     "banco": [
+      0.145,
+      0.145
+     ],
+     "celular": [
+      0.21375,
+      0.21375
+     ],
+     "pesos_circulo": [
+      0.37875000000000003,
+      0.37875000000000003
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.24000000000000002,
+      0.24000000000000002
+     ],
+     "banco": [
+      0.17375000000000002,
+      0.17375000000000002
+     ],
+     "celular": [
+      0.315,
+      0.315
+     ],
+     "pesos_circulo": [
+      0.27125,
+      0.27125
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.14125,
+      0.14125
+     ],
+     "banco": [
+      0.1925,
+      0.1925
+     ],
+     "celular": [
+      0.36875,
+      0.36875
+     ],
+     "pesos_circulo": [
+      0.2975,
+      0.2975
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.2625,
+      0.2625
+     ],
+     "banco": [
+      0.1825,
+      0.1825
+     ],
+     "celular": [
+      0.125,
+      0.125
+     ],
+     "pesos_circulo": [
+      0.43,
+      0.43
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.3075,
+      0.3075
+     ],
+     "banco": [
+      0.215,
+      0.215
+     ],
+     "celular": [
+      0.1875,
+      0.1875
+     ],
+     "pesos_circulo": [
+      0.29,
+      0.29
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.1275,
+      0.1275
+     ],
+     "banco": [
+      0.23750000000000002,
+      0.23750000000000002
+     ],
+     "celular": [
+      0.3375,
+      0.3375
+     ],
+     "pesos_circulo": [
+      0.2975,
+      0.2975
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.2333333333333333,
+      0.2333333333333333
+     ],
+     "banco": [
+      0.165,
+      0.165
+     ],
+     "celular": [
+      0.3116666666666667,
+      0.3116666666666667
+     ],
+     "pesos_circulo": [
+      0.29000000000000004,
+      0.29000000000000004
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.27166666666666667,
+      0.27166666666666667
+     ],
+     "banco": [
+      0.18000000000000002,
+      0.18000000000000002
+     ],
+     "celular": [
+      0.31,
+      0.31
+     ],
+     "pesos_circulo": [
+      0.23833333333333337,
+      0.23833333333333337
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.11833333333333335,
+      0.11833333333333335
+     ],
+     "banco": [
+      0.20000000000000004,
+      0.20000000000000004
+     ],
+     "celular": [
+      0.455,
+      0.455
+     ],
+     "pesos_circulo": [
+      0.22666666666666668,
+      0.22666666666666668
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.245,
+      0.245
+     ],
+     "banco": [
+      0.165,
+      0.165
+     ],
+     "celular": [
+      0.31,
+      0.31
+     ],
+     "pesos_circulo": [
+      0.27999999999999997,
+      0.27999999999999997
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.25,
+      0.25
+     ],
+     "banco": [
+      0.17833333333333334,
+      0.17833333333333334
+     ],
+     "celular": [
+      0.18166666666666667,
+      0.18166666666666667
+     ],
+     "pesos_circulo": [
+      0.38999999999999996,
+      0.38999999999999996
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.18166666666666664,
+      0.18166666666666664
+     ],
+     "banco": [
+      0.245,
+      0.245
+     ],
+     "celular": [
+      0.3016666666666667,
+      0.3016666666666667
+     ],
+     "pesos_circulo": [
+      0.27166666666666667,
+      0.27166666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.2475,
+      0.2475
+     ],
+     "banco": [
+      0.275,
+      0.275
+     ],
+     "celular": [
+      0.22249999999999998,
+      0.22249999999999998
+     ],
+     "pesos_circulo": [
+      0.255,
+      0.255
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.2025,
+      0.2025
+     ],
+     "banco": [
+      0.3275,
+      0.3275
+     ],
+     "celular": [
+      0.345,
+      0.345
+     ],
+     "pesos_circulo": [
+      0.125,
+      0.125
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "banco": [
+      0.195,
+      0.195
+     ],
+     "celular": [
+      0.3675,
+      0.3675
+     ],
+     "pesos_circulo": [
+      0.2925,
+      0.2925
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.05,
+      0.05
+     ],
+     "banco": [
+      0.28500000000000003,
+      0.28500000000000003
+     ],
+     "celular": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "pesos_circulo": [
+      0.455,
+      0.455
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.22999999999999998,
+      0.22999999999999998
+     ],
+     "banco": [
+      0.27,
+      0.27
+     ],
+     "celular": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "pesos_circulo": [
+      0.33,
+      0.33
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.14,
+      0.14
+     ],
+     "banco": [
+      0.245,
+      0.245
+     ],
+     "celular": [
+      0.425,
+      0.425
+     ],
+     "pesos_circulo": [
+      0.19,
+      0.19
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.215,
+      0.215
+     ],
+     "banco": [
+      0.17666666666666667,
+      0.17666666666666667
+     ],
+     "celular": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "pesos_circulo": [
+      0.4366666666666667,
+      0.4366666666666667
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.21,
+      0.21
+     ],
+     "banco": [
+      0.18499999999999997,
+      0.18499999999999997
+     ],
+     "celular": [
+      0.29,
+      0.29
+     ],
+     "pesos_circulo": [
+      0.315,
+      0.315
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.14833333333333334,
+      0.14833333333333334
+     ],
+     "banco": [
+      0.2233333333333333,
+      0.2233333333333333
+     ],
+     "celular": [
+      0.33,
+      0.33
+     ],
+     "pesos_circulo": [
+      0.29833333333333334,
+      0.29833333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.1325,
+      0.1325
+     ],
+     "banco": [
+      0.245,
+      0.245
+     ],
+     "celular": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "pesos_circulo": [
+      0.4175,
+      0.4175
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.185,
+      0.185
+     ],
+     "banco": [
+      0.2025,
+      0.2025
+     ],
+     "celular": [
+      0.32500000000000007,
+      0.32500000000000007
+     ],
+     "pesos_circulo": [
+      0.2875,
+      0.2875
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "banco": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "celular": [
+      0.34500000000000003,
+      0.34500000000000003
+     ],
+     "pesos_circulo": [
+      0.3075,
+      0.3075
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.20125,
+      0.20125
+     ],
+     "banco": [
+      0.1825,
+      0.1825
+     ],
+     "celular": [
+      0.25625,
+      0.25625
+     ],
+     "pesos_circulo": [
+      0.36000000000000004,
+      0.36000000000000004
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.29125,
+      0.29125
+     ],
+     "banco": [
+      0.19625,
+      0.19625
+     ],
+     "celular": [
+      0.22625,
+      0.22625
+     ],
+     "pesos_circulo": [
+      0.28625,
+      0.28625
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.16749999999999998,
+      0.16749999999999998
+     ],
+     "banco": [
+      0.24,
+      0.24
+     ],
+     "celular": [
+      0.3675,
+      0.3675
+     ],
+     "pesos_circulo": [
+      0.225,
+      0.225
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.125,
+      0.125
+     ],
+     "banco": [
+      0.1475,
+      0.1475
+     ],
+     "celular": [
+      0.345,
+      0.345
+     ],
+     "pesos_circulo": [
+      0.38249999999999995,
+      0.38249999999999995
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.3825,
+      0.3825
+     ],
+     "banco": [
+      0.1625,
+      0.1625
+     ],
+     "celular": [
+      0.2025,
+      0.2025
+     ],
+     "pesos_circulo": [
+      0.2525,
+      0.2525
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.1575,
+      0.1575
+     ],
+     "banco": [
+      0.2275,
+      0.2275
+     ],
+     "celular": [
+      0.39749999999999996,
+      0.39749999999999996
+     ],
+     "pesos_circulo": [
+      0.2175,
+      0.2175
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.24333333333333332,
+      0.24333333333333332
+     ],
+     "banco": [
+      0.3333333333333333,
+      0.3333333333333333
+     ],
+     "celular": [
+      0.165,
+      0.165
+     ],
+     "pesos_circulo": [
+      0.25833333333333336,
+      0.25833333333333336
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.22999999999999998,
+      0.22999999999999998
+     ],
+     "banco": [
+      0.33166666666666667,
+      0.33166666666666667
+     ],
+     "celular": [
+      0.19999999999999998,
+      0.19999999999999998
+     ],
+     "pesos_circulo": [
+      0.2383333333333333,
+      0.2383333333333333
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.18000000000000002,
+      0.18000000000000002
+     ],
+     "banco": [
+      0.21666666666666667,
+      0.21666666666666667
+     ],
+     "celular": [
+      0.30833333333333335,
+      0.30833333333333335
+     ],
+     "pesos_circulo": [
+      0.295,
+      0.295
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tocaria": {
+     "flechas": [
+      0.23500000000000001,
+      0.23500000000000001
+     ],
+     "banco": [
+      0.175,
+      0.175
+     ],
+     "celular": [
+      0.245,
+      0.245
+     ],
+     "pesos_circulo": [
+      0.345,
+      0.345
+     ]
+    },
+    "entiende": {
+     "flechas": [
+      0.1775,
+      0.1775
+     ],
+     "banco": [
+      0.1975,
+      0.1975
+     ],
+     "celular": [
+      0.43000000000000005,
+      0.43000000000000005
+     ],
+     "pesos_circulo": [
+      0.195,
+      0.195
+     ]
+    },
+    "confunde": {
+     "flechas": [
+      0.12000000000000001,
+      0.12000000000000001
+     ],
+     "banco": [
+      0.245,
+      0.245
+     ],
+     "celular": [
+      0.34750000000000003,
+      0.34750000000000003
+     ],
+     "pesos_circulo": [
+      0.2875,
+      0.2875
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.21,
+      0.21
+     ],
+     "banco": [
+      0.27,
+      0.27
+     ],
+     "celular": [
+      0.2075,
+      0.2075
+     ],
+     "pesos_circulo": [
+      0.3125,
+      0.3125
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.1825,
+      0.1825
+     ],
+     "banco": [
+      0.4775,
+      0.4775
+     ],
+     "celular": [
+      0.14750000000000002,
+      0.14750000000000002
+     ],
+     "pesos_circulo": [
+      0.1925,
+      0.1925
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.18000000000000002,
+      0.18000000000000002
+     ],
+     "banco": [
+      0.4775,
+      0.4775
+     ],
+     "celular": [
+      0.12,
+      0.12
+     ],
+     "pesos_circulo": [
+      0.2225,
+      0.2225
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.15833333333333335,
+      0.15833333333333333
+     ],
+     "banco": [
+      0.4466666666666667,
+      0.4466666666666667
+     ],
+     "celular": [
+      0.17833333333333334,
+      0.17833333333333334
+     ],
+     "pesos_circulo": [
+      0.21666666666666667,
+      0.21666666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.1375,
+      0.1375
+     ],
+     "banco": [
+      0.32875000000000004,
+      0.32875
+     ],
+     "celular": [
+      0.20625000000000002,
+      0.20625
+     ],
+     "pesos_circulo": [
+      0.3275,
+      0.3275
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.21,
+      0.21
+     ],
+     "banco": [
+      0.3925,
+      0.3925
+     ],
+     "celular": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "pesos_circulo": [
+      0.2525,
+      0.2525
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.1875,
+      0.1875
+     ],
+     "banco": [
+      0.30000000000000004,
+      0.30000000000000004
+     ],
+     "celular": [
+      0.15750000000000003,
+      0.15750000000000003
+     ],
+     "pesos_circulo": [
+      0.355,
+      0.355
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.1625,
+      0.1625
+     ],
+     "banco": [
+      0.455,
+      0.455
+     ],
+     "celular": [
+      0.2525,
+      0.2525
+     ],
+     "pesos_circulo": [
+      0.13,
+      0.13
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.13333333333333333,
+      0.13333333333333333
+     ],
+     "banco": [
+      0.3983333333333334,
+      0.3983333333333334
+     ],
+     "celular": [
+      0.28833333333333333,
+      0.28833333333333333
+     ],
+     "pesos_circulo": [
+      0.18000000000000002,
+      0.18000000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "entiende": {
+     "flechas": [
+      0.2275,
+      0.2275
+     ],
+     "banco": [
+      0.27499999999999997,
+      0.27499999999999997
+     ],
+     "celular": [
+      0.2175,
+      0.2175
+     ],
+     "pesos_circulo": [
+      0.28,
+      0.28
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

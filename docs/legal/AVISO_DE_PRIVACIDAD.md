@@ -47,7 +47,9 @@ quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
 - **Tu negocio** (público por naturaleza: sirve para que la gente te encuentre): nombre,
   giro, descripción, dirección y ubicación en el mapa, la colonia (Patio la toma del
   punto que marcas), horario, formas de pago, logo, foto del lugar y, si los agregas,
-  el año en que abriste, teléfono y WhatsApp.
+  el año en que abriste, teléfono y WhatsApp, y la CLABE o tarjeta con el nombre de su
+  titular para que tus clientes te transfieran (sale en tu ficha para copiarla; Patio no
+  mueve dinero ni ve tus movimientos).
 - **Lo que publicas:** fotos de tus menús, los menús y sus platillos con sus fotos,
   respuestas a reseñas y avisos (su texto y, si la agregas, su imagen). Patio lee el
   nombre y la descripción de cada platillo para marcar con una hojita los que no llevan

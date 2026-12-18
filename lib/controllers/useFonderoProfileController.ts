@@ -45,6 +45,7 @@ import {
 } from '@/lib/menu-store';
 import { supabase } from '@/lib/supabase';
 import { getFonditaId, setFonditaId } from '@/lib/user-store';
+import { accountIsValid } from '@/lib/transfer-account';
 
 type SavedProfileValues = {
   nombre: string;
@@ -58,6 +59,8 @@ type SavedProfileValues = {
   telefono: string;
   whatsapp: boolean;
   abrioEn: string;
+  cuenta: string;
+  titular: string;
 };
 
 /** Un año de cuatro cifras, de 1900 a este año: nadie abre en el futuro. */
@@ -86,6 +89,8 @@ function savedFromLocal(semanal: HorarioSemanal): SavedProfileValues {
     telefono: '',
     whatsapp: false,
     abrioEn: '',
+    cuenta: '',
+    titular: '',
   };
 }
 
@@ -111,6 +116,9 @@ export function useFonderoProfileController() {
   // Año en que abrió: opcional, lo dice el negocio («1998»). La colonia la pone
   // Patio al marcar el mapa.
   const [abrioEn, setAbrioEn] = useState('');
+  // Cuenta para pagar por transferencia (17 dic 2026): opcional, CLABE o tarjeta y a nombre de quién.
+  const [cuenta, setCuenta] = useState('');
+  const [titular, setTitular] = useState('');
   const [colonia, setColonia] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -144,6 +152,8 @@ export function useFonderoProfileController() {
     semanal.every((dia) => dia.cerrado) ? 'los días que abres' : null,
     telefono && !isCompletePhone(telefono) ? 'el número completo' : null,
     abrioEn && !isOpeningYear(abrioEn) ? 'el año en que abriste' : null,
+    pagosTrans && cuenta && !accountIsValid(cuenta) ? 'la cuenta completa' : null,
+    pagosTrans && cuenta && titular.trim().length < 2 ? 'a nombre de quién' : null,
   ].filter((item): item is string => !!item);
   const missingLabel = missing.length
     ? `${missing.length > 1 || missing[0].startsWith('los ') ? 'Faltan' : 'Falta'} ${missing.length > 1 ? `${missing.slice(0, -1).join(', ')} y ${missing[missing.length - 1]}` : missing[0]}`
@@ -159,7 +169,9 @@ export function useFonderoProfileController() {
     tipoNegocio !== savedValues.tipoNegocio ||
     telefono !== savedValues.telefono ||
     whatsapp !== savedValues.whatsapp ||
-    abrioEn !== savedValues.abrioEn;
+    abrioEn !== savedValues.abrioEn ||
+    cuenta !== savedValues.cuenta ||
+    titular !== savedValues.titular;
   useEffect(() => { if (isDirty) setSavedFlash(false); }, [isDirty]);
   useEffect(() => { setNameError(null); }, [nombre]);
 
@@ -267,6 +279,12 @@ export function useFonderoProfileController() {
         const nextTelefono = contactRow?.contacto_telefono ?? '';
         const nextWhatsapp = !!contactRow?.contacto_whatsapp;
         if (active) { setTelefono(nextTelefono); setWhatsapp(nextWhatsapp); }
+        // La cuenta para transferencias (20261217140000): si aún no existe, se queda vacía.
+        const transfer = await supabase.from('negocios').select('transfer_cuenta, transfer_titular').eq('id', fondita.id).maybeSingle();
+        const transferRow = transfer.error ? null : transfer.data as { transfer_cuenta?: string | null; transfer_titular?: string | null } | null;
+        const nextCuenta = transferRow?.transfer_cuenta ?? '';
+        const nextTitular = transferRow?.transfer_titular ?? '';
+        if (active) { setCuenta(nextCuenta); setTitular(nextTitular); }
         // Colonia y año (20261204090000): si aún no existen, se quedan vacíos.
         const origin = await supabase.from('negocios').select('colonia, abrio_en').eq('id', fondita.id).maybeSingle();
         const originRow = origin.error ? null : origin.data as { colonia?: string | null; abrio_en?: number | null } | null;
@@ -316,6 +334,8 @@ export function useFonderoProfileController() {
           telefono: nextTelefono,
           whatsapp: nextWhatsapp,
           abrioEn: nextAbrioEn,
+          cuenta: nextCuenta,
+          titular: nextTitular,
         });
 
         const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
@@ -404,6 +424,13 @@ export function useFonderoProfileController() {
         payload.abrio_en = abrioEn ? Number(abrioEn) : null;
         newSaved.abrioEn = abrioEn;
       }
+      if (cuenta !== savedValues.cuenta || titular !== savedValues.titular) {
+        payload.transfer_cuenta = cuenta || null;
+        payload.transfer_titular = cuenta ? titular.trim() || null : null;
+        newSaved.cuenta = cuenta;
+        newSaved.titular = cuenta ? titular : '';
+        if (!cuenta) setTitular('');
+      }
 
       if (Object.keys(payload).length > 0) {
         if (!fonditaId && !__DEV__) throw new Error('No hay un negocio activo.');
@@ -466,6 +493,8 @@ export function useFonderoProfileController() {
     ubicacion,
     whatsapp,
     abrioEn,
+    cuenta,
+    titular,
   ]);
 
   const handleSignOut = useCallback(async () => {
@@ -518,6 +547,10 @@ export function useFonderoProfileController() {
     setWhatsapp,
     abrioEn,
     setAbrioEn,
+    cuenta,
+    setCuenta,
+    titular,
+    setTitular,
     colonia,
     negocioId: fonditaIdRef.current,
     apertura,

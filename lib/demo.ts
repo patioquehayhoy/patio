@@ -99,6 +99,9 @@ export function makeDevPublishedPatio(data: MenuData): Patio {
     y: 45,
     menu: menuToSections(data),
     payments: ['Efectivo', 'Transferencia', 'Tarjeta'],
+    // Pagar con transferencia (17 dic 2026): «Tarjeta · Transferir ⌄» despliega la cuenta con «Copiar».
+    transferAccount: '012180012345678909',
+    transferTitular: 'Rosa María Hernández Ruiz',
     patioJoinedAt: '2026-07-25',
     businessOpenedAt: '2012-04-01',
     weeklyHours: [
@@ -811,6 +814,8 @@ export const DEMO_PATIOS: Patio[] = [
       },
     ],
     payments: ['Efectivo', 'Transferencia'],
+    transferAccount: '072180002345678904',
+    transferTitular: 'Carmela Ortiz Sánchez',
     businessOpenedAt: '2014-09-05',
     weeklyHours: null,
   },

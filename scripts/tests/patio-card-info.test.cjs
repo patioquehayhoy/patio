@@ -181,17 +181,17 @@ test('closing-soon status follows the actual closing time, including overnight h
 test('closing labels use published hours, including midnight, and omit unknown or closed places', () => {
   const day = patio({ weeklyHours: crearHorarioBase('08:00', '18:00') });
   const afternoon = new Date('2026-10-10T21:00:00Z'); // 15:00 CDMX.
-  assert.equal(getPatioCardInfo(day, { now: afternoon }).closingLabel, 'Cierra 6\u00A0pm');
-  assert.match(patioCardAccessibilityLabel(day, { now: afternoon }), /Horario publicado, cierra a las 6\u00A0pm/);
+  assert.equal(getPatioCardInfo(day, { now: afternoon }).closingLabel, 'Cierra 18:00');
+  assert.match(patioCardAccessibilityLabel(day, { now: afternoon }), /Horario publicado, cierra a las 18:00/);
   assert.equal(getPatioCardInfo(day, { now: new Date('2026-10-11T01:00:00Z') }).closingLabel, null);
   assert.equal(getPatioCardInfo(patio(), { now: afternoon }).closingLabel, null);
   const overnight = patio({ weeklyHours: crearHorarioBase('20:00', '03:00') });
-  assert.equal(getPatioCardInfo(overnight, { now: new Date('2026-10-11T08:00:00Z') }).closingLabel, 'Cierra 3\u00A0am');
+  assert.equal(getPatioCardInfo(overnight, { now: new Date('2026-10-11T08:00:00Z') }).closingLabel, 'Cierra 3:00');
   const allDay = patio({ weeklyHours: crearHorarioBase('00:00', '00:00') });
   assert.equal(getPatioCardInfo(allDay, { now: afternoon }).closingLabel, 'Abierto 24 h');
   const overlapping = crearHorarioBase('08:00', '18:00');
   overlapping[5] = { dia: 5, cerrado: false, abre: '12:00', cierra: '12:00' };
-  assert.equal(getPatioCardInfo(patio({ weeklyHours: overlapping }), { now: new Date('2026-10-10T16:00:00Z') }).closingLabel, 'Cierra 6\u00A0pm');
+  assert.equal(getPatioCardInfo(patio({ weeklyHours: overlapping }), { now: new Date('2026-10-10T16:00:00Z') }).closingLabel, 'Cierra 18:00');
 });
 
 
@@ -199,12 +199,12 @@ test('a row says the closing time only in its last two hours; VoiceOver always d
   const day = patio({ weeklyHours: crearHorarioBase('08:00', '18:00') });
   const at = (iso) => getPatioCardInfo(day, { now: new Date(iso) }).rowClosingLabel;
   assert.equal(at('2026-10-10T21:59:00Z'), null); // 15:59 CDMX
-  assert.equal(at('2026-10-10T22:00:00Z'), 'Cierra 6\u00A0pm');
-  assert.equal(at('2026-10-10T23:50:00Z'), 'Cierra 6\u00A0pm');
+  assert.equal(at('2026-10-10T22:00:00Z'), 'Cierra 18:00');
+  assert.equal(at('2026-10-10T23:50:00Z'), 'Cierra 18:00');
   assert.equal(at('2026-10-11T01:00:00Z'), null); // ya cerró
-  assert.match(patioCardAccessibilityLabel(day, { now: new Date('2026-10-10T18:00:00Z') }), /cierra a las 6\u00A0pm/);
+  assert.match(patioCardAccessibilityLabel(day, { now: new Date('2026-10-10T18:00:00Z') }), /cierra a las 18:00/);
   const late = patio({ weeklyHours: crearHorarioBase('20:00', '01:00') });
-  assert.equal(getPatioCardInfo(late, { now: new Date('2026-10-11T05:30:00Z') }).rowClosingLabel, 'Cierra 1\u00A0am');
+  assert.equal(getPatioCardInfo(late, { now: new Date('2026-10-11T05:30:00Z') }).rowClosingLabel, 'Cierra 1:00');
   const allDay = patio({ weeklyHours: crearHorarioBase('00:00', '00:00') });
   assert.equal(getPatioCardInfo(allDay, { now: new Date('2026-10-11T05:30:00Z') }).rowClosingLabel, null);
 });

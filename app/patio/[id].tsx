@@ -300,11 +300,17 @@ function makeStyles(t: Theme) {
     factsLine: { minHeight: 48, flexDirection: 'row', alignItems: 'center' },
     factColumn: { flex: 1, minWidth: 0, minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 4 },
     factColumnCenter: { justifyContent: 'center' },
+    factHoursMeasure: { position: 'absolute', left: 0, top: 0, opacity: 0, flexDirection: 'row', alignItems: 'center', gap: 4 },
     factColumnRight: { justifyContent: 'flex-end' },
     historyMetaText: { fontSize: 12, lineHeight: 16, color: t.textMute, flexShrink: 1 },
     factRight: { textAlign: 'right' },
     // «Tarjeta y transferencia» (112) y «Tarjeta · Transferir ⌄» (112) caben en su tercio (119).
     factCenter: { flexShrink: 1, textAlign: 'center' },
+    // El centro mide al menos un tercio y crece para que los pagos quepan en un renglón, siempre a
+    // 8 de lo de los lados: «Tarjeta y transferencia ⌄» pide 128 + 16 y el tercio da 119. Los lados
+    // ceden lo mismo y el centro sigue al centro; si un horario largo ya no cabe, baja de renglón
+    // como siempre. Nunca pasa de la mitad (con letra grande, el texto baja de renglón).
+    factColumnPayments: { flexGrow: 0, flexShrink: 0, flexBasis: 'auto', minWidth: '33.333%', maxWidth: '50%', paddingHorizontal: 8 },
     badgeInline: { minHeight: 48, alignItems: 'flex-start', justifyContent: 'center' },
     badgeOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 1 },
     badgeMeasure: { position: 'absolute', top: 0, left: 0, right: 0, opacity: 0 },
@@ -364,6 +370,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   const branch = openBranch ?? null;
   const [showSchedule, setShowSchedule] = useState(false);
   const [showTransfer, setShowTransfer] = useState(false);
+  // Lo que mide el horario de hoy con su reloj y su flecha (una copia invisible, sin ancho que la
+  // apriete): su columna nunca es más angosta, así que el horario nunca se parte; si hace falta,
+  // cede el año (con letra grande o en un teléfono chico).
+  const [hoursWidth, setHoursWidth] = useState(0);
   const [activeBadgeId, setActiveBadgeId] = useState<string | null>(null);
   // Alto fijo de la fila de datos: el del texto de reconocimiento más alto.
   const [badgeStageHeight, setBadgeStageHeight] = useState(0);
@@ -1833,28 +1843,34 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                   pointerEvents={activeBadge ? 'none' : 'auto'}
                   importantForAccessibility={activeBadge ? 'no-hide-descendants' : 'auto'}
                   accessibilityElementsHidden={!!activeBadge}>
+                <View style={s.factHoursMeasure} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
+                  onLayout={(event) => setHoursWidth(Math.ceil(event.nativeEvent.layout.width))}>
+                  <Ionicons name="time-outline" size={14} color={theme.textMute} />
+                  <Text style={s.historyMetaText}>{noWidow(rangoHoy)}</Text>
+                  {!!patio.weeklyHours?.length && <Ionicons name="chevron-down" size={12} color={theme.textMute} />}
+                </View>
                 {/* Tres lugares fijos: el horario a la izquierda, los pagos al centro y
                     el año en que abrió a la derecha (Parco, 4 dic 2026). Si falta un dato,
                     su hueco se queda; con el horario anclado, el renglón solo se acorta. */}
-                <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={patio.weeklyHours?.length ? 'Ver horario semanal' : 'Horario no disponible'} accessibilityState={{ expanded: showSchedule, disabled: !patio.weeklyHours?.length }} disabled={!patio.weeklyHours?.length} style={s.factColumn} onPress={() => { setShowTransfer(false); setShowSchedule((value) => !value); }}>
+                <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={patio.weeklyHours?.length ? 'Ver horario semanal' : 'Horario no disponible'} accessibilityState={{ expanded: showSchedule, disabled: !patio.weeklyHours?.length }} disabled={!patio.weeklyHours?.length} style={[s.factColumn, hoursWidth > 0 && { minWidth: hoursWidth }]} onPress={() => { setShowTransfer(false); setShowSchedule((value) => !value); }}>
                   <Ionicons name="time-outline" size={14} color={theme.textMute} />
-                  <Text style={s.historyMetaText}>{rangoHoy}</Text>
+                  <Text style={s.historyMetaText}>{noWidow(rangoHoy)}</Text>
                   {!!patio.weeklyHours?.length && <Ionicons name={showSchedule ? 'chevron-up' : 'chevron-down'} size={12} color={theme.textMute} />}
                 </TouchableOpacity>
                 {/* Los pagos con palabra y sin el efectivo, que se da por hecho (Parco, 17 dic 2026):
                     «Tarjeta», «Transferencia», «Tarjeta y transferencia» o «Solo efectivo». Con
-                    cuenta dice «Transferir ⌄» y despliega la cuenta ahí mismo, como el horario. */}
+                    cuenta lleva la flecha y despliega la cuenta ahí mismo, como el horario (18 dic). */}
                 {!paymentLine ? <View style={[s.factColumn, s.factColumnCenter]} /> : paymentLine.opensAccount ? (
-                  <TouchableOpacity activeOpacity={0.7} style={[s.factColumn, s.factColumnCenter]}
+                  <TouchableOpacity activeOpacity={0.7} style={[s.factColumn, s.factColumnCenter, s.factColumnPayments]}
                     onPress={() => { setShowSchedule(false); setShowTransfer((value) => !value); }}
-                    accessibilityRole="button" accessibilityLabel={`${paymentsSpoken(patio.payments)}. Transferir`}
-                    accessibilityHint={showTransfer ? 'Oculta la cuenta' : 'Muestra la cuenta para copiarla'}
+                    accessibilityRole="button" accessibilityLabel={paymentsSpoken(patio.payments)}
+                    accessibilityHint={showTransfer ? 'Oculta la cuenta para transferir' : 'Muestra la cuenta para transferir'}
                     accessibilityState={{ expanded: showTransfer }}>
                     <Text style={[s.historyMetaText, s.factCenter]}>{noWidow(paymentLine.label)}</Text>
                     <Ionicons name={showTransfer ? 'chevron-up' : 'chevron-down'} size={12} color={theme.textMute} />
                   </TouchableOpacity>
                 ) : (
-                  <View style={[s.factColumn, s.factColumnCenter]} accessible accessibilityLabel={paymentsSpoken(patio.payments)}>
+                  <View style={[s.factColumn, s.factColumnCenter, s.factColumnPayments]} accessible accessibilityLabel={paymentsSpoken(patio.payments)}>
                     <Text style={[s.historyMetaText, s.factCenter]}>{noWidow(paymentLine.label)}</Text>
                   </View>
                 )}

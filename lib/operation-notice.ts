@@ -16,7 +16,7 @@ export const OPERATION_OPTIONS: { kind: OperationKind; label: string; needsTime:
   { kind: 'fresh', label: 'Escribir', needsTime: false, needsText: true },
 ];
 
-/** «20:00» → «8 pm»; «08:30» → «8:30 am»; «13:00» → «1 pm». null si no es «HH:MM». */
+/** «20:00» → «20:00»; «08:30» → «8:30»; «13:00» → «13:00». null si no es «HH:MM». */
 export function operationHourLabel(hhmm: string): string | null {
   const match = /^(\d{2}):(\d{2})$/.exec(hhmm);
   if (!match) return null;
@@ -106,7 +106,7 @@ export function noticeOverflowStart(raw: string, max: number): number | null {
   return null;
 }
 
-/** «Hoy abrimos a las 8 pm.» — «a la 1 pm» en singular. null si falta la hora (o el texto de «Escribir»). */
+/** «Hoy abrimos a las 20:00.» — «a la 1:00» en singular. null si falta la hora (o el texto de «Escribir»). */
 export function operationNoticeText(kind: OperationKind, time?: string | null, text?: string | null): string | null {
   if (kind === 'closed') return 'Hoy no abrimos.';
   if (kind === 'soldout') return 'Se acabó lo de hoy.';

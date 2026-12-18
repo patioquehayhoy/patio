@@ -51,7 +51,7 @@ function timeFromDate(value: Date): string {
   return `${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}`;
 }
 
-/** «8 am», «4:30 pm»: el reloj de toda la app (5 dic 2026). */
+/** «8:00», «16:30»: el reloj de toda la app (24 horas, 18 dic 2026). */
 function displayTime(value: string | null, fallback: string): string {
   const at = dateFromTime(value, fallback);
   return hourLabel(at.getHours() * 60 + at.getMinutes());

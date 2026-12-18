@@ -30,30 +30,32 @@ const horario = load('lib/horario.ts');
 const puntos = load('lib/puntos.ts');
 const placeMap = load('lib/place-map.ts');
 
-test('hours read on a 12-hour clock, and the number never leaves its am/pm', () => {
-  assert.equal(horario.hourLabel(13 * 60), `1${N}pm`);
-  assert.equal(horario.hourLabel(8 * 60 + 30), `8:30${N}am`);
-  assert.equal(horario.hourLabel(0), `12${N}am`);
-  assert.equal(horario.hourLabel(12 * 60), `12${N}pm`);
-  assert.equal(horario.hourLabel(24 * 60 + 60), `1${N}am`, 'past midnight wraps');
-  assert.equal(horario.atHour(13 * 60), `a la 1${N}pm`);
-  assert.equal(horario.atHour(13 * 60 + 30), `a la 1:30${N}pm`);
-  assert.equal(horario.atHour(22 * 60), `a las 10${N}pm`);
-  assert.equal(horario.untilHour(13 * 60), `hasta la 1${N}pm`);
-  assert.equal(horario.formatHHMM12('19:00'), `7${N}pm`);
+test('hours read on a 24-hour clock, and the hours of a day never split (Parco, 18 dic 2026)', () => {
+  assert.equal(horario.hourLabel(13 * 60), '13:00');
+  assert.equal(horario.hourLabel(8 * 60 + 30), '8:30');
+  assert.equal(horario.hourLabel(0), '0:00');
+  assert.equal(horario.hourLabel(12 * 60), '12:00');
+  assert.equal(horario.hourLabel(24 * 60 + 60), '1:00', 'past midnight wraps');
+  assert.equal(horario.atHour(13 * 60), 'a las 13:00');
+  assert.equal(horario.atHour(60), 'a la 1:00');
+  assert.equal(horario.atHour(13 * 60 + 30), 'a las 13:30');
+  assert.equal(horario.atHour(22 * 60), 'a las 22:00');
+  assert.equal(horario.untilHour(13 * 60), 'hasta las 13:00');
+  assert.equal(horario.formatHHMM12('19:00'), '19:00');
   assert.equal(horario.formatHHMM12('bad'), '');
-  assert.equal(horario.hoursRange('13:00', '23:00'), `1${N}pm${N}–${N}11${N}pm`);
+  assert.equal(horario.hoursRange('13:00', '23:00'), `13:00${N}–${N}23:00`);
   assert.equal(horario.hoursRange('13:00', null), '');
-  assert.equal(horario.hourSpan(13, 15), `de 1 a 3${N}pm`);
-  assert.equal(horario.hourSpan(11, 13), `de 11${N}am a 1${N}pm`);
+  assert.equal(horario.hourSpan(13, 15), 'de 13:00 a 15:00');
+  assert.equal(horario.hourSpan(11, 13), 'de 11:00 a 13:00');
+  for (const minute of [0, 9 * 60, 13 * 60 + 30, 23 * 60 + 59]) assert.doesNotMatch(horario.hourLabel(minute), /am|pm/);
 });
 
 test('the next opening says today, tomorrow or the weekday', () => {
   const week = horario.crearHorarioBase('13:00', '23:00');
-  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 9 * 60 }), `Hoy abre 1${N}pm`);
-  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 23 * 60 + 30 }), `Mañana abre 1${N}pm`);
+  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 9 * 60 }), 'Hoy abre 13:00');
+  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 23 * 60 + 30 }), 'Mañana abre 13:00');
   week[4] = { dia: 4, cerrado: true, abre: null, cierra: null };
-  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 23 * 60 + 30 }), `Vie abre 1${N}pm`);
+  assert.equal(horario.proximaAperturaTexto(week, { dia: 3, minutos: 23 * 60 + 30 }), 'Vie abre 13:00');
   assert.equal(horario.proximaAperturaTexto(null), null);
 });
 

@@ -62,16 +62,20 @@ test('the ficha says payments in words and takes cash for granted', () => {
   assert.equal(label(['Efectivo', 'Tarjeta']), 'Tarjeta');
   assert.equal(label(['Efectivo', 'Tarjeta', 'Transferencia']), 'Tarjeta y transferencia');
   assert.equal(label(['Efectivo', 'Transferencia']), 'Transferencia');
-  assert.equal(label(['Efectivo', 'Tarjeta', 'Transferencia'], true), 'Tarjeta · Transferir', 'with an account it is a verb');
-  assert.equal(label(['Efectivo', 'Transferencia'], true), 'Transferir');
+  assert.equal(label(['Efectivo', 'Tarjeta', 'Transferencia'], true), 'Tarjeta y transferencia', 'with an account it names the same methods; the arrow says it opens');
+  assert.equal(label(['Efectivo', 'Transferencia'], true), 'Transferencia');
   assert.equal(paymentSummary(['Efectivo', 'Transferencia'], true).opensAccount, true);
+  assert.equal(paymentSummary(['Efectivo', 'Transferencia'], false).opensAccount, false, 'without an account there is nothing to open');
+  assert.equal(paymentSummary(['Efectivo', 'Tarjeta'], false).opensAccount, false);
   assert.equal(label(['Tarjeta']), 'Tarjeta', 'never «Sin efectivo»: a missing cash mark is usually forgotten');
   assert.equal(label([]), null);
   assert.equal(paymentsSpoken(['Efectivo', 'Tarjeta', 'Transferencia']), 'Acepta efectivo, tarjeta y transferencia');
 });
 
-test('«Transferir ⌄» in the data row unfolds the account in place, like the hours', () => {
+test('«Transferencia ⌄» in the data row unfolds the account in place, like the hours', () => {
   const ficha = read('app/patio/[id].tsx');
+  assert.match(ficha, /factColumnPayments: \{ flexGrow: 0, flexShrink: 0, flexBasis: 'auto', minWidth: '33\.333%', maxWidth: '50%', paddingHorizontal: 8 \}/, 'the center is at least a third, grows so «Tarjeta y transferencia ⌄» fits in one line and keeps 8 from the sides');
+  assert.doesNotMatch(read('lib/payment-summary.ts'), /label: [^}]*Transferir/, 'the row names the method; «Copiar» is the only action');
   assert.match(ficha, /paymentSummary\(patio\.payments, !!transferAccount\)/);
   assert.match(ficha, /setShowSchedule\(false\); setShowTransfer/, 'opening one closes the other');
   assert.match(ficha, /showTransfer && !!transferAccount && \(\s*<TransferAccountBox/);

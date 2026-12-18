@@ -163,10 +163,11 @@ test('Aviso and Promoción share the strip on top, where you write, and the butt
 });
 
 test('notice copy: short, in Spanish hours, «a la 1»', () => {
-  assert.equal(server.operationNoticeText('late', '20:00'), 'Hoy abrimos a las 8\u00A0pm.');
-  assert.equal(server.operationNoticeText('late', '13:00'), 'Hoy abrimos a la 1\u00A0pm.');
-  assert.equal(server.operationNoticeText('early', '16:30'), 'Hoy cerramos a las 4:30\u00A0pm.');
-  assert.equal(server.operationNoticeText('early', '00:00'), 'Hoy cerramos a las 12\u00A0am.');
+  assert.equal(server.operationNoticeText('late', '20:00'), 'Hoy abrimos a las 20:00.');
+  assert.equal(server.operationNoticeText('late', '13:00'), 'Hoy abrimos a las 13:00.');
+  assert.equal(server.operationNoticeText('late', '01:00'), 'Hoy abrimos a la 1:00.');
+  assert.equal(server.operationNoticeText('early', '16:30'), 'Hoy cerramos a las 16:30.');
+  assert.equal(server.operationNoticeText('early', '00:00'), 'Hoy cerramos a las 0:00.');
   assert.equal(server.operationNoticeText('closed'), 'Hoy no abrimos.');
   assert.equal(server.operationNoticeText('soldout'), 'Se acabó lo de hoy.');
   assert.equal(server.operationNoticeText('late', null), null);

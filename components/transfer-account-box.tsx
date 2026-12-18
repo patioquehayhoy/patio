@@ -9,8 +9,8 @@ import { useTheme, Type, type Theme } from '@/lib/theme';
 import { formatAccount, transferHeading } from '@/lib/transfer-account';
 import { noWidow } from '@/lib/typography';
 
-// La cuenta para pagar por transferencia: se despliega en la ficha al tocar «Transferir ⌄», al
-// centro del renglón de datos, como el horario (Parco, 17 dic 2026). Como un dato de Contactos o Wallet, el dato es la fila y lo
+// La cuenta para pagar por transferencia: se despliega en la ficha al tocar «Transferencia ⌄», al
+// centro del renglón de datos, como el horario (Parco, 17 y 18 dic 2026). Como un dato de Contactos o Wallet, el dato es la fila y lo
 // único que se toca es «Copiar».
 // Arriba qué es, en grande el número, abajo a nombre de quién. «Copiado» se queda hasta que la
 // ficha se cierra (nada se apaga solo) y el teléfono da un golpecito.

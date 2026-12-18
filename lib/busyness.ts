@@ -96,8 +96,8 @@ export async function getPlaceBusyness(id: string, weeklyHours?: HorarioSemanal 
 }
 
 /**
- * Eje de la gráfica (Parco, 4 dic 2026: «no sé qué significan los números»): la hora con
- * am o pm, cada 3 horas, como «Horas concurridas» de Google («9 am», «12 pm», «3 pm»).
+ * Eje de la gráfica (Parco, 4 dic 2026: «no sé qué significan los números»): la hora, cada 3
+ * horas, como «Horas concurridas» de Google, con el reloj de 24 horas («9:00», «12:00», «15:00»).
  */
 export function axisHour(hour: number): string {
   return hourLabel(hour * 60);
@@ -117,9 +117,9 @@ export function liveStatus(busyness: Busyness): string | null {
 }
 
 /**
- * Sin dato en vivo, cuándo ir: «Con lugar antes de la 1 pm» y, en gris, «se llena de 1
- * a 3 pm». A la hora en que se llena, «Suele estar lleno hasta las 3 pm»; ya pasada,
- * «Ya pasó lo más lleno» y «suele ser de 1 a 3 pm».
+ * Sin dato en vivo, cuándo ir: «Con lugar antes de las 13:00» y, en gris, «se llena de
+ * 13:00 a 15:00». A la hora en que se llena, «Suele estar lleno hasta las 15:00»; ya pasada,
+ * «Ya pasó lo más lleno» y «suele ser de 13:00 a 15:00».
  */
 export function usualLine(busyness: Busyness): { lead: string; rest: string | null } | null {
   const { peak, currentHour, hours } = busyness;

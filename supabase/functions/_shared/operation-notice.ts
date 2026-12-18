@@ -7,8 +7,8 @@ export const OPERATION_KINDS = ['late', 'early', 'closed', 'soldout', 'fresh'] a
 export type OperationKind = typeof OPERATION_KINDS[number];
 
 /**
- * «20:00» → «8 pm»; «08:30» → «8:30 am»; «13:00» → «1 pm». Como `hourLabel` de
- * lib/horario.ts: el número y su am/pm con un espacio que no se parte.
+ * «20:00» → «20:00»; «08:30» → «8:30»; «13:00» → «13:00». Como `hourLabel` de
+ * lib/horario.ts: reloj de 24 horas en toda la app (Parco, 18 dic 2026).
  */
 export function operationHourLabel(hhmm: string): string | null {
   const match = /^(\d{2}):(\d{2})$/.exec(hhmm);
@@ -16,9 +16,7 @@ export function operationHourLabel(hhmm: string): string | null {
   const hours = Number(match[1]);
   const minutes = Number(match[2]);
   if (hours > 23 || minutes > 59) return null;
-  const meridiem = hours < 12 ? 'am' : 'pm';
-  const hour = hours % 12 === 0 ? 12 : hours % 12;
-  return `${hour}${minutes ? `:${String(minutes).padStart(2, '0')}` : ''}\u00A0${meridiem}`;
+  return `${hours}:${String(minutes).padStart(2, '0')}`;
 }
 
 
@@ -71,7 +69,7 @@ export function freshNoticeText(text?: string | null): string | null {
   return cleanNoticeText(text) || null;
 }
 
-/** «Hoy abrimos a las 8 pm.» — «a la 1 pm» en singular. null si falta la hora (o el texto de «Escribir»). */
+/** «Hoy abrimos a las 20:00.» — «a la 1:00» en singular. null si falta la hora (o el texto de «Escribir»). */
 export function operationNoticeText(kind: OperationKind, time?: string | null, text?: string | null): string | null {
   if (kind === 'closed') return 'Hoy no abrimos.';
   if (kind === 'soldout') return 'Se acabó lo de hoy.';

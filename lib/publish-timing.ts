@@ -3,7 +3,7 @@ import { localMenuDate } from './menu-date';
 
 // Cuándo se publica (2026-11-21), sin dependencias nativas para probarlo en
 // Node. Lo usan el aviso «¿Ya publicaste lo de hoy?» (lib/local-reminders.ts),
-// el menú programado («Mañana a las 9 am», components/menu-composer.tsx) y,
+// el menú programado («Mañana a las 9:00», components/menu-composer.tsx) y,
 // copiada, el resumen del servidor (supabase/functions/_shared/digest.ts; una
 // prueba compara las dos).
 
@@ -34,7 +34,7 @@ export function publishReminderMinute(horario: HorarioSemanal | null, weekday: n
 
 /**
  * ¿Ya pasó el servicio de hoy? Hoy cierra, o ya es después de su hora de
- * cerrar (sin horario, después de las 6 pm). Un turno que cruza la medianoche
+ * cerrar (sin horario, después de las 18:00). Un turno que cruza la medianoche
  * (abre 20:00, cierra 03:00) nunca «ya pasó» de día: lo de hoy es para la noche.
  */
 export function isAfterService(horario: HorarioSemanal | null, now = new Date()): boolean {
@@ -53,7 +53,7 @@ export type PublishSlot = { fecha: string; at: Date; label: string };
 
 /**
  * El siguiente día que abre, a la hora del aviso (una hora antes de abrir):
- * «Mañana a las 9 am» o, si mañana cierra, «El lunes a las 9 am».
+ * «Mañana a las 9:00» o, si mañana cierra, «El lunes a las 9:00».
  */
 export function nextPublishSlot(horario: HorarioSemanal | null, now = new Date()): PublishSlot {
   for (let ahead = 1; ahead <= 7; ahead++) {
@@ -86,7 +86,7 @@ export function nextPublishSlots(horario: HorarioSemanal | null, now = new Date(
   return slots.length ? slots : [nextPublishSlot(horario, now)];
 }
 
-/** «Mañana a las 9 am» para un menú ya programado (en Menús y al confirmar). */
+/** «Mañana a las 9:00» para un menú ya programado (en Menús y al confirmar). */
 export function scheduledLabel(publishAt: string, now = new Date()): string {
   const at = new Date(publishAt);
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());

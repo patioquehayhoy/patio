@@ -111,14 +111,14 @@ test('publish timing: after service, next slot and labels', () => {
   assert.equal(isAfterService(null, new Date(2026, 10, 28, 19, 0)), true);
   // Sábado en la noche: mañana (domingo) cierra, así que sale el lunes a las 9 am.
   const slot = nextPublishSlot(week, new Date(2026, 10, 28, 21, 0));
-  assert.equal(slot.label, 'El lunes a las 9\u00A0am');
+  assert.equal(slot.label, 'El lunes a las 9:00');
   assert.equal(slot.fecha, '2026-11-30');
   assert.equal(slot.at.getHours(), 9);
-  assert.equal(nextPublishSlot(week, new Date(2026, 10, 26, 21, 0)).label, 'Mañana a las 9\u00A0am');
-  assert.equal(hourLabel(13 * 60), '1\u00A0pm');
-  assert.equal(atHour(13 * 60), 'a la 1\u00A0pm');
-  assert.equal(atHour(8 * 60 + 30), 'a las 8:30\u00A0am');
-  assert.equal(scheduledLabel(new Date(2026, 10, 27, 9, 0).toISOString(), new Date(2026, 10, 26, 22, 0)), 'Mañana a las 9\u00A0am');
+  assert.equal(nextPublishSlot(week, new Date(2026, 10, 26, 21, 0)).label, 'Mañana a las 9:00');
+  assert.equal(hourLabel(13 * 60), '13:00');
+  assert.equal(atHour(13 * 60), 'a las 13:00');
+  assert.equal(atHour(8 * 60 + 30), 'a las 8:30');
+  assert.equal(scheduledLabel(new Date(2026, 10, 27, 9, 0).toISOString(), new Date(2026, 10, 26, 22, 0)), 'Mañana a las 9:00');
 });
 
 test('carta fija: one price check a month, on the first day it opens, never in the past', () => {

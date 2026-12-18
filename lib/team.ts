@@ -166,7 +166,7 @@ export function describeActivity(entry: Pick<ActivityEntry, 'action' | 'detail'>
   }
 }
 
-/** «1:05 pm» en la hora de la Ciudad de México, con el reloj de toda la app. */
+/** «13:05» en la hora de la Ciudad de México, con el reloj de toda la app. */
 export function activityTime(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';

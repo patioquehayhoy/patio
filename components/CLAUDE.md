@@ -224,24 +224,32 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Reseñas:** las barras de 5 a 1 llevan cuántas tiene cada una (Jev, 4 dic: 97 % decide
   más rápido con el número), con el riel en el gris del sistema. Tu propia reseña cierra
   con los 12 de la caja (no lleva Me gusta · Comentar · Compartir).
-- **«Qué tan lleno»:** barras en el gris del sistema; el eje, cada 3 horas con am/pm
-  («9 am · 12 pm · 3 pm»), centrado bajo su barra y sin la primera ni la última.
+- **«Qué tan lleno»:** barras en el gris del sistema; el eje, cada 3 horas
+  («9:00 · 12:00 · 15:00»), centrado bajo su barra y sin la primera ni la última.
 - **Tianguis:** al abrir el horario, bajo cada día va dónde se pone; el día sin lugar dice
   «No sale».
 - **Renglón de datos:** horario a la izquierda, pagos al centro, «Abrió en» a la derecha
-  (Parco, 4 dic), en tercios iguales. Lugares fijos: con el horario anclado, lo que falta solo
+  (Parco, 4 dic), en tercios. Lugares fijos: con el horario anclado, lo que falta solo
   acorta el renglón. Los pagos van con palabra, sin íconos y sin el efectivo, que se da por
   hecho (Parco, 17 dic 2026; `lib/payment-summary.ts`): «Tarjeta», «Transferencia», «Tarjeta y
   transferencia» o «Solo efectivo»; nunca «Sin efectivo» (un negocio que no marcó efectivo casi
   siempre lo olvidó). Sin marcas de tarjeta (Jev: 1.9 de 4). Los filtros del mapa tampoco traen
-  «Efectivo». Todo cabe en un renglón en su tercio (119): «Tarjeta y transferencia», 112.
+  «Efectivo». El centro mide al menos un tercio, siempre a 8 de los lados, y crece lo que
+  pidan los pagos para ir en un renglón (`factColumnPayments`, hasta la mitad): solo «Tarjeta y
+  transferencia ⌄» lo pasa. El horario va con el reloj de 24 horas (Parco, 18 dic 2026: sin am/pm,
+  para que todo quepa; `lib/horario.ts`) y su columna nunca es más angosta que él (se mide con una
+  copia invisible): el horario nunca se parte; con letra grande o en un teléfono chico, cede el
+  año. En un iPhone de 390, aun «10:30 – 23:30 ⌄ · Tarjeta y transferencia ⌄ · Abrió en 2014»
+  cabe en un renglón y centrado (`docs/design/horario-24-horas-2026-12-18.png`).
 - **Pagar con transferencia** (Parco, 17 dic 2026, tras muchas vueltas de stills en
   `docs/design/pagar-*-2026-12-17.png`): si el negocio puso su CLABE o tarjeta en «Editar mi
-  negocio», el centro del renglón de datos dice «Tarjeta · Transferir ⌄» (o «Transferir ⌄») y
-  se toca como el horario: despliega ahí mismo, bajo el renglón, la caja (`TransferAccountBox`):
+  negocio», el centro del renglón de datos lleva la flecha, «Transferencia ⌄» o «Tarjeta y
+  transferencia ⌄» (Parco y Codex, 18 dic: el renglón nombra cómo se paga, como la hora; la
+  única acción es «Copiar»; antes decía «Transferir»), y se toca como el horario: despliega ahí mismo, bajo el renglón, la caja (`TransferAccountBox`):
   «Transferencia · CLABE banco», el número en 17, a nombre de quién y «Copiar» en gris (se queda
   en «Copiado», con un golpecito). Abrir uno cierra el otro. Parco: siempre arriba (nada bajo el
-  mapa junto a WhatsApp) y desplegable (no siempre a la vista). Con letra grande «Copiar» baja a
+  mapa junto a WhatsApp) y desplegable (no siempre a la vista). Abierto, gris como el horario
+  (Codex proponía naranja; el horario no cambia de color y «Seguir» ya es el naranja). Con letra grande «Copiar» baja a
   su renglón y el número nunca se parte (baja de tamaño). El banco sale de la CLABE
   (`lib/transfer-account.ts`), nunca se pregunta. Sin «Ya pagué»: Jev, 3 % de negocios confía en
   él. Descartados: íconos con ⌄ (parecía abrir los íconos), la caja siempre a la vista, abrir en
@@ -318,7 +326,7 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
   inicial de una persona no escala aparte: el círculo ya creció.
 - `PlaceRow` + `usePlaceActions(removal?)`: la fila de lugar y sus gestos. «Dejar
   de seguir» confirma en toda lista.
-- La hora en la fila (13 dic 2026): «Cierra 7 pm», sin «a las», y solo si faltan dos horas o
+- La hora en la fila (13 dic 2026): «Cierra 19:00», sin «a las», y solo si faltan dos horas o
   menos (`rowClosingLabel`); antes basta el punto verde. VoiceOver la dice siempre y completa.
 - `FriendFaces` (13 dic 2026): junto a las estrellas, hasta tres caras de 16 de personas que
   sigues y que siguen ese lugar (`lib/friends-by-place`, RPC `friends_by_place`). Solo con foto;

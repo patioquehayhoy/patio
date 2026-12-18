@@ -70,7 +70,7 @@ test('the week ahead: next open days at the reminder hour', () => {
   const week = Array.from({ length: 7 }, (_, dia) => ({ dia, cerrado: dia === 0, abre: dia === 0 ? null : '13:00', cierra: dia === 0 ? null : '18:00' }));
   // Viernes 27 nov 2026 en la noche: sábado, (domingo cierra), lunes, martes…
   const slots = timing.nextPublishSlots(week, new Date(2026, 10, 27, 21, 0), 3);
-  assert.deepEqual(slots.map((slot) => slot.label), ['Mañana a las 12\u00A0pm', 'El lunes a las 12\u00A0pm', 'El martes a las 12\u00A0pm']);
+  assert.deepEqual(slots.map((slot) => slot.label), ['Mañana a las 12:00', 'El lunes a las 12:00', 'El martes a las 12:00']);
   assert.deepEqual(slots.map((slot) => slot.fecha), ['2026-11-28', '2026-11-30', '2026-12-01']);
 });
 

@@ -18,9 +18,11 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 ## Corte 2026-12-18 (Claude)
 
 - [x] Pagos con palabras en el renglón de datos, sin íconos ni efectivo; sin «Efectivo» en filtros.
-- [x] «Transferir ⌄» despliega la cuenta con «Copiar»; CLABE o tarjeta en «Editar mi negocio»
+- [x] «Transferencia ⌄» (opción A de Codex) despliega la cuenta con «Copiar»; CLABE o tarjeta en «Editar mi negocio»
   (migración 20261217140000 aplicada).
-- [ ] Parco: QA en el iPhone (Fonda Doña Rosa, Cocina Carmelita) y decidir si quiere íconos.
+- [x] Reloj de 24 horas en toda la app y en los avisos del servidor; el renglón de datos cabe en un renglón.
+- [x] «Elegir lugares» sin el párrafo de arriba.
+- [ ] Parco: QA en el iPhone (Fonda Doña Rosa, Cocina Carmelita, Patios, horario, Menús, Aviso y Elegir lugares).
 - [ ] El build de EAS trae `expo-clipboard` y el golpecito al copiar.
 - [ ] Después: vales de comida como forma de pago (Jev 2.6 de 4).
 

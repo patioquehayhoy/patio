@@ -237,7 +237,7 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
       : end <= start && current.minutos < end;
   });
   const allDay = remaining !== null && !!activeDay && hhmmToMin(activeDay.abre) === hhmmToMin(activeDay.cierra);
-  // Se ve «Cierra 10 pm» (Parco, 13 dic 2026: sin «a las»); VoiceOver dice «cierra a las 10 pm».
+  // Se ve «Cierra 22:00» (Parco, 13 dic 2026: sin «a las»); VoiceOver dice «cierra a las 22:00».
   const closingMinute = remaining === null ? null : (current.minutos + remaining) % 1440;
   const closingAt = closingMinute === null ? null : atHour(closingMinute);
   const closingLabel = closingMinute === null ? null : allDay ? 'Abierto 24 h' : `Cierra ${hourLabel(closingMinute)}`;

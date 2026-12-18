@@ -99,7 +99,7 @@ export function makeDevPublishedPatio(data: MenuData): Patio {
     y: 45,
     menu: menuToSections(data),
     payments: ['Efectivo', 'Transferencia', 'Tarjeta'],
-    // Pagar con transferencia (17 dic 2026): «Tarjeta · Transferir ⌄» despliega la cuenta con «Copiar».
+    // Pagar con transferencia (17 dic 2026): «Tarjeta y transferencia ⌄» despliega la cuenta con «Copiar».
     transferAccount: '012180012345678909',
     transferTitular: 'Rosa María Hernández Ruiz',
     patioJoinedAt: '2026-07-25',
@@ -184,7 +184,7 @@ const DEV_QA: DevQa[] = [
     busy: 'busy',
     // Aviso especial con la imagen de la marca (cuadrada, como un post de Instagram): el
     // renglón en el límite (40) y sus detalles, que solo se ven en la ficha (7 dic 2026).
-    notice: '2×1 en tacos al pastor, hoy de 6 a 9 pm.',
+    notice: '2×1 en tacos al pastor, hoy de 18:00 a 21:00.',
     noticeDetails: 'En la barra o para llevar, uno por persona. No aplica a domicilio.',
     noticeImage: 'https://images.unsplash.com/photo-1613514785940-daed07799d9b?w=1080&h=1080&fit=crop&q=75',
     noticeLikes: 128,
@@ -421,7 +421,7 @@ DEV_QA.push({
 //   Barbacoa Dev hoy no     tianguis que hoy no sale: sin pin, «Hoy no sale», sin naranja
 //   Sobre Ruedas Dev        un solo lugar todos los días: un punto al centro
 //   Tianguis Dev juntos     cuatro lugares a media cuadra y nombres larguísimos (choque)
-//   Cocina Dev a domicilio  solo su colonia (Unidad Torres de Toreo), pedidos hasta la 1 pm
+//   Cocina Dev a domicilio  solo su colonia (Unidad Torres de Toreo), pedidos hasta las 13:00
 //   Cocina Dev sin colonia  a domicilio sin colonia escrita
 //   Fonda Dev sucursales    local con otras dos («Otras 2 sucursales»)
 //   Taquería Dev dos        local con otra («Otra sucursal   Roma · 2.4 km»)

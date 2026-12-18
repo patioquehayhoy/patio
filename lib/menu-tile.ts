@@ -51,13 +51,13 @@ export function menuTile(fecha: string, today: Date = new Date()): MenuTile {
   };
 }
 
-/** «8 am», «11:30 pm»: la hora de lo programado, con el reloj de toda la app. */
+/** «8:00», «23:30»: la hora de lo programado, con el reloj de toda la app. */
 function clock(iso: string): string {
   const at = new Date(iso);
   return hourLabel(at.getHours() * 60 + at.getMinutes());
 }
 
-/** «14 platillos», «Programado · 8 am · 12 platillos», «Borrador · 2 platillos». */
+/** «14 platillos», «Programado · 8:00 · 12 platillos», «Borrador · 2 platillos». */
 export function menuMeta(menu: { state: 'draft' | 'scheduled' | 'live' | 'previous'; dishes: number; publishAt?: string | null; year: number | null; showLive?: boolean }): string {
   const count = `${menu.dishes.toLocaleString('es-MX')} ${menu.dishes === 1 ? 'platillo' : 'platillos'}`;
   if (menu.state === 'draft') return `Borrador · ${count}`;

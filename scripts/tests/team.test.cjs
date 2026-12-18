@@ -34,9 +34,9 @@ test('the activity log says what happened with the person name, never «Tú»', 
 });
 
 test('times read with the app clock in Mexico City and group by local day', () => {
-  assert.equal(team.activityTime('2026-11-23T19:05:00Z'), '1:05\u00A0pm');
-  assert.equal(team.activityTime('2026-11-23T15:00:00Z'), '9\u00A0am');
-  assert.equal(team.activityTime('2026-11-23T06:30:00Z'), '12:30\u00A0am');
+  assert.equal(team.activityTime('2026-11-23T19:05:00Z'), '13:05');
+  assert.equal(team.activityTime('2026-11-23T15:00:00Z'), '9:00');
+  assert.equal(team.activityTime('2026-11-23T06:30:00Z'), '0:30');
   assert.equal(team.activityDay('2026-11-24T03:00:00Z'), '2026-11-23');
 });
 

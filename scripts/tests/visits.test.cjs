@@ -200,20 +200,20 @@ test('busyness: bars inside opening hours, when it fills up and live only with e
   assert.equal(unknown.liveLevel, null);
   assert.equal(B.liveStatus(unknown), null);
   assert.equal(B.shapeBusyness(rows, new Date(at(14, 0, 8)), hours), null, 'no data for Sunday');
-  assert.equal(B.axisHour(13), `1${N}pm`);
-  assert.equal(B.axisHour(12), `12${N}pm`);
+  assert.equal(B.axisHour(13), '13:00');
+  assert.equal(B.axisHour(12), '12:00');
   // Cada 3 horas, sin la primera ni la última barra (se saldrían de la tarjeta).
   const day = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map((hour) => ({ hour }));
-  assert.deepEqual(day.filter((_, i) => B.axisLabelAt(day, i)).map((h) => B.axisHour(h.hour)), ['9 am', '12 pm', '3 pm', '6 pm', '9 pm'].map((x) => x.replace(' ', N)));
+  assert.deepEqual(day.filter((_, i) => B.axisLabelAt(day, i)).map((h) => B.axisHour(h.hour)), ['9:00', '12:00', '15:00', '18:00', '21:00'].map((x) => x.replace(' ', N)));
 
   // Sin dato en vivo, cuándo ir: antes, durante y después de que se llena.
-  assert.deepEqual(B.usualLine({ ...shaped, currentHour: 12 }), { lead: `Con lugar antes de las 2${N}pm`, rest: `se llena de 2 a 3${N}pm` });
-  assert.deepEqual(B.usualLine(shaped), { lead: `Suele estar lleno hasta las 3${N}pm`, rest: null });
-  assert.deepEqual(B.usualLine({ ...shaped, currentHour: 16 }), { lead: 'Ya pasó lo más lleno', rest: `suele ser de 2 a 3${N}pm` });
-  assert.deepEqual(B.usualLine({ ...shaped, peak: { from: 13, to: 15 }, currentHour: 11 }), { lead: `Se llena de 1 a 3${N}pm`, rest: null }, 'full from opening: no «before»');
+  assert.deepEqual(B.usualLine({ ...shaped, currentHour: 12 }), { lead: 'Con lugar antes de las 14:00', rest: 'se llena de 14:00 a 15:00' });
+  assert.deepEqual(B.usualLine(shaped), { lead: 'Suele estar lleno hasta las 15:00', rest: null });
+  assert.deepEqual(B.usualLine({ ...shaped, currentHour: 16 }), { lead: 'Ya pasó lo más lleno', rest: 'suele ser de 14:00 a 15:00' });
+  assert.deepEqual(B.usualLine({ ...shaped, peak: { from: 13, to: 15 }, currentHour: 11 }), { lead: 'Se llena de 13:00 a 15:00', rest: null }, 'full from opening: no «before»');
   const morning = { ...shaped, hours: [9, 10, 11, 12, 13].map((hour) => ({ hour, level: 50 })), peak: { from: 11, to: 13 }, currentHour: 9 };
-  assert.deepEqual(B.usualLine(morning), { lead: `Con lugar antes de las 11${N}am`, rest: `se llena de 11${N}am a 1${N}pm` });
-  assert.deepEqual(B.usualLine({ ...morning, peak: { from: 13, to: 14 } }).lead, `Con lugar antes de la 1${N}pm`);
+  assert.deepEqual(B.usualLine(morning), { lead: 'Con lugar antes de las 11:00', rest: 'se llena de 11:00 a 13:00' });
+  assert.deepEqual(B.usualLine({ ...morning, peak: { from: 13, to: 14 } }).lead, 'Con lugar antes de las 13:00');
 
   // «Se llena»: la hora más llena y sus vecinas con al menos 3/4 de ella, hasta 3 horas.
   const wide = B.shapeBusyness([20, 80, 100, 90, 30].map((level, i) => ({ weekday: 5, hour_of_day: 12 + i, level, present_now: null, usual_present: null })), now, null);

@@ -81,7 +81,7 @@ function NoticeCounter({ value, max, style }: { value: string; max: number; styl
 /**
  * La tira, fija arriba: el aviso como llega. El nombre en un renglón con «ahora» y el aviso
  * en otro. `write`: se escribe ahí mismo y las letras que van toman el lugar de «ahora»; sin
- * él, el texto que arma Patio («Hoy abrimos a las 8 pm»), en un renglón y con «…» si no cabe,
+ * él, el texto que arma Patio («Hoy abrimos a las 20:00»), en un renglón y con «…» si no cabe,
  * como el sistema. Sin texto, «Tu aviso» en gris. `children`: lo que va fijo con ella.
  */
 export function NoticeStrip({ placeName, text, write, children }: { placeName: string; text: string; write?: Written; children?: ReactNode }) {

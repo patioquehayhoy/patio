@@ -1,9 +1,15 @@
 # HANDOFF
 
+## Cierre 2026-12-18 (Claude) · reloj de 24 horas
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Toda la app con reloj de 24 horas para que el renglón
+de datos de la ficha quepa en un renglón (el horario nunca se parte), y «Elegir lugares» sin el
+párrafo de arriba. Avisos del servidor desplegados. Siguiente: QA de Parco en el iPhone.
+
 ## Cierre 2026-12-18 (Claude) · pagar con transferencia
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Pagos con palabras en la ficha (sin íconos ni
-efectivo) y «Transferir ⌄» que despliega la cuenta con «Copiar»; el negocio la pone en «Editar
+efectivo) y «Transferencia ⌄» (opción A de Codex) que despliega la cuenta con «Copiar»; el negocio la pone en «Editar
 mi negocio». Migración 20261217140000 aplicada. Siguiente: QA de Parco y build.
 
 ## Cierre 2026-12-17 (Claude) · Hoy, entrar con Apple y Google, límites

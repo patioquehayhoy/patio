@@ -16,7 +16,8 @@ type Place = { id: string; name: string };
 
 // Notificaciones lugar por lugar, con la campana de YouTube tal cual
 // (2026-11-21): «Todas», «Personalizadas» (por defecto) o «Ninguna». Tocar el
-// lugar abre las tres ahí mismo.
+// lugar abre las tres ahí mismo, cada una con lo que hace. Sin párrafo arriba
+// que las repita (Parco, 18 dic 2026: «demasiado texto»), como YouTube.
 const MODES: PatioNotifyMode[] = ['every', 'digest', 'off'];
 const MODE_ICON = PATIO_NOTIFY_ICONS;
 export default function AvisosLugaresScreen() {
@@ -73,9 +74,6 @@ export default function AvisosLugaresScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Elegir lugares" onBack={() => router.back()} />
       <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
-        <Text style={[s.help, { color: theme.textSecondary }]}>
-          {noWidow('«Todas»: te avisamos al momento en que publica. «Personalizadas»: va en tu resumen del día, un solo aviso con tus lugares (8\u00A0am para desayunos, 11:30\u00A0am para la comida y 5:30\u00A0pm si hay algo nuevo). «Ninguna»: no te avisamos.')}
-        </Text>
         {places === null && !failed ? (
           <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
         ) : failed ? (
@@ -118,6 +116,6 @@ export default function AvisosLugaresScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
+  content: { paddingHorizontal: Layout.screen },
   help: { ...Type.body },
 });

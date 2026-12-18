@@ -271,7 +271,7 @@ export default function PerfilScreen() {
         {pagosTrans && (
           <View style={s.block}>
             <GroupLabel>Para que te transfieran</GroupLabel>
-            <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Opcional. En tu ficha sale «Transferir»; al tocarlo, aparece tu cuenta con un botón para copiarla.')}</Text>
+            <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Opcional. En tu ficha, al tocar «Transferencia», aparece tu cuenta con un botón para copiarla.')}</Text>
             <BusinessTransferEditor cuenta={cuenta} titular={titular} editable={ready} onChangeCuenta={setCuenta} onChangeTitular={setTitular} />
           </View>
         )}

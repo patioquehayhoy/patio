@@ -962,6 +962,18 @@ export const DENSITY_DEMO_PATIOS: Patio[] = Array.from({ length: 400 }, (_, inde
 // Guardados y vistos de ejemplo: mezcla de mocks reales y demo para que
 // Guardados/Vistos tengan volumen y variedad de categorías.
 const DEMO_SAVED = ['demo-cocina-carmelita', 'demo-pozoleria-jalisco', 'demo-elotes-lupita', 'cochitacos', 'don-bonachon', 'demo-pasteles-nube'];
+// Un lugar de ejemplo por cada letra (con la Ñ y «#»), para probar las letras completas en
+// el teléfono (Parco, 18 dic 2026: «llenar de muchos más patios para que se complete»).
+const ABC_NAMES = ['Antojitos Doña Chela', 'Birria El Güero', 'Carnitas Michoacán', 'Dulcería La Abuelita', 'Enchiladas Potosinas', 'Flautas Doña Tere', 'Gorditas Doña Lola', 'Huaraches La Merced', 'Itacate Cocina', 'Jugos Naturales Rosy', 'Kiosko El Tlacoyo', 'Lonchería La Pasadita', 'Mariscos El Jarocho', 'Nieves de Garrafa Tony', 'Ñam Ñam Tortas', 'Ostionería La Playa', 'Pambazos Don Memo', 'Quesadillas Doña Mary', 'Rosticería El Pollo Feliz', 'Sopes La Güera', 'Tamales Doña Emi', 'Ultramarinos La Fe', 'Vampiros y Cocteles El Puerto', 'Wings y Alitas El Barrio', 'Xocolate Oaxaqueño', 'Yogurt Helado Polar', 'Zacahuil Huasteco', '24 Horas Tortas Ahogadas'];
+export const ABC_DEMO_PATIOS: Patio[] = ABC_NAMES.map((name, index) => ({ ...DENSITY_DEMO_PATIOS[40 + index], id: `abc-lab-${index + 1}`, name }));
+
+// Las letras de Patios y de «Elegir lugares» salen con 20 lugares o más: para probarlas en
+// el teléfono, la app de desarrollo te pone a seguir 22 lugares de ejemplo más, una sola vez
+// (Parco, 18 dic 2026). Nunca llegan al servidor (lib/favorites.ts solo manda ids reales) y,
+// si los dejas de seguir, no vuelven.
+const DEMO_SAVED_LETTERS = DENSITY_DEMO_PATIOS.slice(0, 22).map((patio) => patio.id);
+const DEMO_SAVED_LETTERS_KEY = '@patio_demo_saved_letters';
+const DEMO_SAVED_ABC_KEY = '@patio_demo_saved_abc';
 const DEMO_VIEWED = ['demo-jugos-sol', 'demo-burgers-charly', 'demo-mariscos-güero', 'cintora-taqueria', 'aaattaco', 'demo-cocina-carmelita', 'demo-pozoleria-jalisco', 'cochitacos'];
 
 export async function seedDemoFoodie(): Promise<void> {
@@ -977,6 +989,16 @@ export async function seedDemoFoodie(): Promise<void> {
     await AsyncStorage.setItem(DEV_PUBLISHED_MENU_VERSION_KEY, DEV_PUBLISHED_MENU_VERSION);
   }
   if (saved.length === 0) await setFavoritePatioIds(DEMO_SAVED);
+  if (!(await AsyncStorage.getItem(DEMO_SAVED_LETTERS_KEY))) {
+    const current = await getFavoritePatioIds();
+    await setFavoritePatioIds([...current, ...DEMO_SAVED_LETTERS.filter((id) => !current.includes(id))]);
+    await AsyncStorage.setItem(DEMO_SAVED_LETTERS_KEY, '1');
+  }
+  if (!(await AsyncStorage.getItem(DEMO_SAVED_ABC_KEY))) {
+    const current = await getFavoritePatioIds();
+    await setFavoritePatioIds([...current, ...ABC_DEMO_PATIOS.map((patio) => patio.id).filter((id) => !current.includes(id))]);
+    await AsyncStorage.setItem(DEMO_SAVED_ABC_KEY, '1');
+  }
   if (viewed.length <= 5) {
     // Registrar en orden inverso deja el primero de la lista como el más reciente.
     for (const id of [...DEMO_VIEWED].reverse()) await registerPatioView(id);

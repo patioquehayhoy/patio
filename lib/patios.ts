@@ -460,10 +460,10 @@ function categoriasFromRow(categorias: unknown, tipoNegocio: string | null): str
 // de los reales, para poder recorrer la app completa. En producción solo Supabase.
 async function withDevPatios(reales: Patio[]): Promise<Patio[]> {
   if (!__DEV__) return reales;
-  const { DEMO_PATIOS, DENSITY_DEMO_PATIOS, getDevPublishedPatio } = require('./demo') as typeof import('./demo');
+  const { ABC_DEMO_PATIOS, DEMO_PATIOS, DENSITY_DEMO_PATIOS, getDevPublishedPatio } = require('./demo') as typeof import('./demo');
   const published = await getDevPublishedPatio();
   const vistos = new Set(reales.map((p) => p.id));
-  const extra = [...(published ? [published] : []), ...MOCK_PATIOS, ...DEMO_PATIOS.map(withOwnWhere), ...DENSITY_DEMO_PATIOS.slice(0, 40)].filter((p) => !vistos.has(p.id));
+  const extra = [...(published ? [published] : []), ...MOCK_PATIOS, ...DEMO_PATIOS.map(withOwnWhere), ...DENSITY_DEMO_PATIOS.slice(0, 40), ...ABC_DEMO_PATIOS].filter((p) => !vistos.has(p.id));
   return [...reales, ...extra.map((patio) => ({
     ...patio,
     hasTodayMenu: patio.hasTodayMenu ?? patio.menu.some((section) => section.items.some((item) => item.name.trim())),

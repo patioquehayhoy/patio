@@ -1,16 +1,30 @@
-import { Share } from 'react-native';
+import { requireOptionalNativeModule } from 'expo-modules-core';
+import { Share, TurboModuleRegistry } from 'react-native';
 
-// Copiar un texto. expo-clipboard llega con el build del 17 dic 2026; en una app de desarrollo más
-// vieja su pieza nativa no existe y `require` truena, así que se pide al tocar y, sin ella, se abre
-// la hoja de compartir, que también trae «Copiar».
+type CoreClipboard = { setString(text: string): void };
+
+// Copiar un texto, siempre ahí mismo: el botón dice «Copiado» y nada se abre (Parco, 18 dic 2026).
+// expo-clipboard llega con el próximo build; en una app de desarrollo más vieja se usa el
+// portapapeles que React Native todavía trae. Se pregunta antes de pedir cada pieza: con
+// `require` a secas, aunque el error se atrapara, la app de desarrollo lo enseñaba en rojo.
+// Solo si no hubiera ninguno se abre la hoja de compartir, que también trae «Copiar».
 export async function copyText(text: string): Promise<'copied' | 'shared'> {
-  try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- pieza nativa opcional en builds viejos
-    const Clipboard = require('expo-clipboard') as typeof import('expo-clipboard');
-    await Clipboard.setStringAsync(text);
-    return 'copied';
-  } catch {
-    await Share.share({ message: text });
-    return 'shared';
+  if (requireOptionalNativeModule('ExpoClipboard')) {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports -- pieza nativa opcional en builds viejos
+      const Clipboard = require('expo-clipboard') as typeof import('expo-clipboard');
+      await Clipboard.setStringAsync(text);
+      return 'copied';
+    } catch {
+      // Sigue con el de React Native.
+    }
   }
+  try {
+    const core = TurboModuleRegistry.get<CoreClipboard & import('react-native').TurboModule>('Clipboard');
+    if (core) { core.setString(text); return 'copied'; }
+  } catch {
+    // Sigue con compartir.
+  }
+  await Share.share({ message: text });
+  return 'shared';
 }

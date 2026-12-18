@@ -234,13 +234,16 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   hecho (Parco, 17 dic 2026; `lib/payment-summary.ts`): «Tarjeta», «Transferencia», «Tarjeta y
   transferencia» o «Solo efectivo»; nunca «Sin efectivo» (un negocio que no marcó efectivo casi
   siempre lo olvidó). Sin marcas de tarjeta (Jev: 1.9 de 4). Los filtros del mapa tampoco traen
-  «Efectivo». El centro mide al menos un tercio, siempre a 8 de los lados, y crece lo que
-  pidan los pagos para ir en un renglón (`factColumnPayments`, hasta la mitad): solo «Tarjeta y
-  transferencia ⌄» lo pasa. El horario va con el reloj de 24 horas (Parco, 18 dic 2026: sin am/pm,
-  para que todo quepa; `lib/horario.ts`) y su columna nunca es más angosta que él (se mide con una
-  copia invisible): el horario nunca se parte; con letra grande o en un teléfono chico, cede el
-  año. En un iPhone de 390, aun «10:30 – 23:30 ⌄ · Tarjeta y transferencia ⌄ · Abrió en 2014»
-  cabe en un renglón y centrado (`docs/design/horario-24-horas-2026-12-18.png`).
+  «Efectivo». El horario va con el reloj de 24 horas (Parco, 18 dic
+  2026: sin am/pm, para que todo quepa; `lib/horario.ts`). **Nada se parte** y los anchos son
+  fijos (`lib/facts-row.ts`): una copia invisible mide cada dato sin partirse y el centro mide al
+  menos un tercio, a 8 de los lados, y crece lo que pidan los pagos; los lados se reparten lo
+  demás. Nunca `flex` con mínimos: Yoga le suma a una columna flexible su mínimo y luego su parte,
+  así que en el iPhone el horario se comía el renglón y los pagos y el año bajaban de renglón
+  (QA de Parco, 18 dic; en web se veía bien). En un iPhone de 390 y en un SE, aun «10:30 – 23:30 ⌄
+  · Tarjeta y transferencia ⌄ · Abrió en 2014» cabe en un renglón y centrado. Si con letra grande
+  no caben, cada dato va en su renglón, a la izquierda, como Apple. Lo cuida
+  `scripts/tests/facts-row.test.cjs`.
 - **Pagar con transferencia** (Parco, 17 dic 2026, tras muchas vueltas de stills en
   `docs/design/pagar-*-2026-12-17.png`): si el negocio puso su CLABE o tarjeta en «Editar mi
   negocio», el centro del renglón de datos lleva la flecha, «Transferencia ⌄» o «Tarjeta y
@@ -802,6 +805,17 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
   ya conoce de las redes (Parco rechazó «Cada vez»).
 - «Hoy no abro» (botón del aviso de publicar) abre «Avisar» y lo manda solo
   (`auto=1`): al momento a «Todas», en el resumen de los demás.
+- «Elegir lugares» solo aparece con «Menú de hoy» prendido. En la app de desarrollo enseña
+  también los lugares de ejemplo que sigues, los mismos de Patios (Parco, 18 dic 2026: «mete
+  ahí lugares sintéticos»). Su campana se guarda en el teléfono mientras la app sigue
+  abierta, igual en la ficha, y nunca llega al servidor; en la app de la tienda no existen.
+  Para probar las letras (salen con 20 lugares o más), la app de desarrollo te pone a seguir
+  22 lugares de ejemplo más y uno por cada letra, una sola vez (`seedDemoFoodie`, `lib/demo.ts`).
+- Las letras de Patios y de «Elegir lugares» copian el índice de iOS (Parco, 18 dic 2026): van
+  todas (A–Z y #, sin Ñ como iOS en español: la Ñ va en la N) aunque no haya lugares con alguna,
+  en el acento, de 11 en negritas, una cada 16, pegadas a la orilla en 16 (kit de iOS 27) y se tocan en 30 (UIKit). Una letra sin lugares
+  lleva a la siguiente que sí tiene. Lo cuida `scripts/tests/library-controls.test.cjs`. Lo cuida
+  `scripts/tests/data-sync.test.cjs`.
 
 ## Publicar más tarde y «Se acabó» (menu-composer.tsx, 2026-11-21)
 

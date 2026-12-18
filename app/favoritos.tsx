@@ -49,7 +49,7 @@ import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { noWidow } from '@/lib/typography';
 import { createCollection, getCollections, shareableCollection, setPatiosInCollection, type PatioCollection } from '@/lib/collections';
 import { removeFavoritePatios } from '@/lib/favorites';
-import { alphabeticalSections } from '@/lib/library-index';
+import { ALPHABET_RAIL, alphabeticalSections, INDEX_LETTERS, letterAtScroll, sectionForLetter, showsAlphabetIndex } from '@/lib/library-index';
 import { resolveLibraryMoveSelection } from '@/lib/library-selection';
 import { useKnownLocation } from '@/lib/use-known-location';
 import { useNow } from '@/lib/use-now';
@@ -76,8 +76,6 @@ const SORT_HINTS: Partial<Record<LibrarySort, string>> = {
   distance: 'Distancia en línea recta desde tu ubicación. Sin coordenadas al final.',
 };
 const isSort = (value: string | null): value is LibrarySort => SORTS.includes(value as LibrarySort);
-// La barra de letras ocupa esta columna a la derecha.
-const ALPHABET_RAIL = 44;
 
 function makeStyles(t: Theme) {
   return StyleSheet.create({
@@ -312,7 +310,7 @@ export default function FavoritosScreen() {
     return [{ key: 'all', label: SORT_LABELS[sortMode], count, items }];
   }, [filtered, here, metaById, now, patios.length, sections, sortMode]);
   const letters = sections.map((section) => section.letter);
-  const showAlphabet = !selecting && viewMode === 'list' && sortMode === 'az' && !normalizedQuery && filtered.length >= 20 && letters.length >= 4;
+  const showAlphabet = !selecting && viewMode === 'list' && sortMode === 'az' && !normalizedQuery && showsAlphabetIndex(filtered.length);
   const moveSelection = resolveLibraryMoveSelection({
     collections, activeCollectionIds: filters.collectionIds, selectedPatioIds: [...selectedIds],
   });
@@ -492,12 +490,8 @@ export default function FavoritosScreen() {
           if (!showAlphabet) return;
           const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
           const y = contentOffset.y;
-          if (y + layoutMeasurement.height >= contentSize.height - 4) {
-            setActiveLetter(letters[letters.length - 1]);
-            return;
-          }
-          const section = [...sections].reverse().find(({ letter }) => (sectionOffsets.current[letter] ?? Infinity) <= y + 8);
-          if (section) setActiveLetter(section.letter);
+          const letter = letterAtScroll(sectionOffsets.current, letters, y, y + layoutMeasurement.height >= contentSize.height - 4);
+          if (letter) setActiveLetter(letter);
         }}>
         {!selecting && !normalizedQuery && <>
           <FollowingActivityRow events={followingActivity} onOpen={(event) => {
@@ -522,7 +516,7 @@ export default function FavoritosScreen() {
           </Group>
         ) : groups.flatMap(renderGroup)}
       </ScrollView>
-      {showAlphabet && <View pointerEvents="box-none" style={[StyleSheet.absoluteFillObject, { bottom: insets.bottom + 90 }]}><AlphabetIndex letters={letters} activeLetter={activeLetter || letters[0]} onSelect={jumpToLetter} /></View>}
+      {showAlphabet && <View pointerEvents="box-none" style={[StyleSheet.absoluteFillObject, { bottom: insets.bottom + 90 }]}><AlphabetIndex letters={INDEX_LETTERS as string[]} activeLetter={activeLetter || letters[0]} onSelect={(letter) => { const target = sectionForLetter(letter, letters); if (target) jumpToLetter(target); }} /></View>}
       </View>
       {selecting ? !saveSheetVisible && !organizerOverlayVisible && <View onLayout={(event) => setSelectionBarHeight(event.nativeEvent.layout.height)} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 8 }}>
         <BottomContentFade height={Math.max(52, selectionBarHeight) + insets.bottom + 8 + 16} bottom={-(insets.bottom + 8)} inset={16} />

@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-18 (Claude) · «Elegir lugares» y letras como iOS
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). «Elegir lugares» con foto y campana en la esquina,
+letras como el índice de iOS en Patios y ahí (todas, sin Ñ, pegadas a la orilla), lugares de
+ejemplo para probarlas y copiar sin abrir compartir. Nada que aplicar. Siguiente: QA completa de Parco.
+
 ## Cierre 2026-12-18 (Claude) · reloj de 24 horas
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Toda la app con reloj de 24 horas para que el renglón

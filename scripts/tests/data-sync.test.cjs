@@ -77,7 +77,7 @@ function fakeServer() {
   return { tables, state, supabase, invoked, sent };
 }
 
-function fixture() {
+function fixture({ dev = false } = {}) {
   const values = new Map();
   const server = fakeServer();
   const storage = {
@@ -91,6 +91,8 @@ function fixture() {
     '@/lib/analytics': { track() {} },
     '@/lib/recent-patios': { recordRecentPatio: async () => {} },
     '@/lib/content-safety': { CONTENT_REJECTED_MESSAGE: '', isContentRejected: () => false },
+    'expo-constants': {},
+    'react-native': { Platform: { OS: 'ios' } },
   };
   const cache = new Map();
   function load(relative) {
@@ -109,7 +111,7 @@ function fixture() {
       if (Object.hasOwn(mocks, canonical)) return mocks[canonical];
       return load(fs.existsSync(`${local}.ts`) ? `${local}.ts` : local);
     };
-    new Function('require', 'module', 'exports', '__DEV__', source)(requireModule, module, module.exports, false);
+    new Function('require', 'module', 'exports', '__DEV__', source)(requireModule, module, module.exports, dev);
     return module.exports;
   }
   const outbox = () => JSON.parse(values.get('patio:outbox:v1') ?? '{}');
@@ -400,4 +402,26 @@ test('sharing asks the server for the link; no screen builds it with the id of t
   for (const file of ['app/coleccion/[id].tsx', 'app/coleccion-publica/[id].tsx', 'app/favoritos.tsx', 'components/foodie-filter-bar.tsx']) {
     assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), /coleccion-publica\/\$\{[^}]*(remoteId|item\.id)/, file);
   }
+});
+
+// «Elegir lugares» con los lugares de ejemplo que sigues (Parco, 18 dic 2026: «mete ahí
+// lugares sintéticos»): en la app de desarrollo su campana se queda en el teléfono; en la
+// tienda no existen y al servidor solo llegan los lugares de verdad.
+test('example places keep their bell only in the development app, and never reach the server', async () => {
+  for (const dev of [false, true]) {
+    const f = fixture({ dev });
+    const notices = f.load('lib/community-notifications.ts');
+    await notices.setPatioNotificationMode('demo-cocina-carmelita', 'every');
+    await notices.setPatioNotificationMode(A, 'off');
+    const modes = await notices.getPatioNotificationModes();
+    assert.equal(modes.get('demo-cocina-carmelita'), dev ? 'every' : undefined);
+    assert.equal(modes.get(A), 'off');
+    assert.deepEqual(f.server.tables.patio_follows.map((row) => row.negocio_id), [A], 'only the real place reaches the server');
+    // Sin cuenta, la app de desarrollo se ve como con cuenta; la de la tienda pide entrar.
+    f.server.state.user = null;
+    if (dev) assert.deepEqual([...(await notices.getPatioNotificationModes())], [['demo-cocina-carmelita', 'every']]);
+    else await assert.rejects(notices.getPatioNotificationModes(), { name: 'CommunitySignInRequiredError' });
+  }
+  const screen = fs.readFileSync(path.join(root, 'app/avisos-lugares.tsx'), 'utf8');
+  assert.match(screen, /const examples = __DEV__ \? followed\.filter/, 'the example places only exist in the development app');
 });

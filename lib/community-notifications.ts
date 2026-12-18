@@ -224,18 +224,35 @@ export const PATIO_NOTIFY_ICONS: Record<PatioNotifyMode, 'notifications' | 'noti
   off: 'notifications-off-outline',
 };
 
+// Los lugares de ejemplo de la app de desarrollo no existen en el servidor: su
+// campana vive aquí mientras la app está abierta, para que «Elegir lugares» y
+// la ficha digan lo mismo (Parco, 18 dic 2026: «mete ahí lugares sintéticos»).
+const exampleNotifyModes = new Map<string, PatioNotifyMode>();
+
 export async function getPatioNotificationModes(): Promise<Map<string, PatioNotifyMode>> {
-  const userId = await currentUserId();
+  let userId: string;
+  try {
+    userId = await currentUserId();
+  } catch (error) {
+    // Sin cuenta, la app de desarrollo se ve como con cuenta (app/avisos.tsx).
+    if (__DEV__ && error instanceof CommunitySignInRequiredError) return new Map(exampleNotifyModes);
+    throw error;
+  }
   const { data, error } = await supabase.from('patio_follows').select('negocio_id,notifications_enabled,every_time').eq('user_id', userId);
   if (error) throw error;
-  return new Map((data ?? []).map((row) => [
+  const modes = new Map<string, PatioNotifyMode>((data ?? []).map((row) => [
     row.negocio_id as string,
     !row.notifications_enabled ? 'off' : row.every_time ? 'every' : 'digest',
   ]));
+  if (__DEV__) exampleNotifyModes.forEach((mode, id) => modes.set(id, mode));
+  return modes;
 }
 
 export async function setPatioNotificationMode(patioId: string, mode: PatioNotifyMode): Promise<void> {
-  if (!isUuid(patioId)) return;
+  if (!isUuid(patioId)) {
+    if (__DEV__) exampleNotifyModes.set(patioId, mode);
+    return;
+  }
   const userId = await currentUserId();
   const { error } = await supabase.from('patio_follows').upsert(
     { user_id: userId, negocio_id: patioId, notifications_enabled: mode !== 'off', every_time: mode === 'every', updated_at: new Date().toISOString() },

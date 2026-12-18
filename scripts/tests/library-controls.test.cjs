@@ -419,16 +419,16 @@ test('iOS opens a subsequent panel only after actual native menu dismissal, once
   assert.equal(opened, 1);
 });
 
-test('alphabetical sections preserve all records and Spanish Ñ while folding accents', () => {
+test('alphabetical sections preserve all records and fold Ñ into N like the iOS index', () => {
   const { alphabeticalSections, libraryInitial } = fixture('lib/library-index.ts').exports;
   const places = [{ name: 'Ñoño' }, { name: 'Árbol' }, { name: 'Nopal' }, { name: 'ábaco' }, { name: '3 tacos' }, { name: 'Órale' }, { name: '' }, { name: 'A\u0301rbol' }];
   const original = [...places];
   const sections = alphabeticalSections(places);
-  assert.deepEqual(sections.map((section) => section.letter), ['A', 'N', 'Ñ', 'O', '#']);
+  assert.deepEqual(sections.map((section) => section.letter), ['A', 'N', 'O', '#']);
   assert.deepEqual(sections[0].items.map((item) => item.name), ['ábaco', 'Árbol', 'A\u0301rbol']);
   assert.equal(sections.flatMap((section) => section.items).length, places.length);
   assert.deepEqual(places, original);
-  assert.equal(libraryInitial('  n\u0303andú'), 'Ñ');
+  assert.equal(libraryInitial('  n\u0303andú'), 'N');
 });
 
 test('index dragging clamps to real sections even beyond rail edges', () => {
@@ -546,12 +546,16 @@ test('Patios index scrolls without filtering and hides for search, grid and sele
   tree = f.render(f.exports.default);
   assert.equal(bar().props.organizationOptions.find((option) => option.selected).label, 'Alfabético A–Z');
   let rail = nodes(tree).find((node) => node.type === 'AlphabetIndex');
-  assert.deepEqual(rail.props.letters, ['A', 'Ñ', 'O', 'T']);
+  assert.deepEqual(rail.props.letters, [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'], 'every letter shows, like the iOS index');
   const sections = nodes(tree).filter((node) => node.props?.onLayout && node.type === 'View');
   sections.forEach((section, i) => section.props.onLayout({ nativeEvent: { layout: { y: i * 400 } } }));
   nodes(tree).find((node) => node.type === 'ScrollView').props.ref.current = { scrollTo: (position) => scrolls.push(position) };
-  rail.props.onSelect('Ñ');
+  rail.props.onSelect('N');
   assert.deepEqual(scrolls.at(-1), { y: 400, animated: false });
+  rail.props.onSelect('B');
+  assert.deepEqual(scrolls.at(-1), { y: 400, animated: false }, 'a letter without places goes to the next one that has');
+  rail.props.onSelect('Z');
+  assert.deepEqual(scrolls.at(-1), { y: 1200, animated: false }, 'past the last letter, the last section');
   assert.equal(nodes(tree).filter((node) => node.props?.accessibilityLabel?.startsWith('Abrir ')).length, 24);
   nodes(tree).find((node) => node.props?.accessibilityLabel === 'Buscar en Patios').props.onChangeText('Ñoño 5');
   tree = f.render(f.exports.default);

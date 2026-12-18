@@ -22,6 +22,9 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   (migración 20261217140000 aplicada).
 - [x] Reloj de 24 horas en toda la app y en los avisos del servidor; el renglón de datos cabe en un renglón.
 - [x] «Elegir lugares» sin el párrafo de arriba.
+- [x] «Elegir lugares» con foto y campana en la esquina; letras como iOS en Patios y ahí (todas, sin Ñ, a la orilla).
+- [x] Copiar la cuenta sin abrir compartir en la app de desarrollo; golpecito y «Copiado».
+- [ ] Decidir si seguir un lugar prende «Menú de hoy» (hoy viene apagado para todos y no llega aviso).
 - [ ] Parco: QA en el iPhone (Fonda Doña Rosa, Cocina Carmelita, Patios, horario, Menús, Aviso y Elegir lugares).
 - [ ] El build de EAS trae `expo-clipboard` y el golpecito al copiar.
 - [ ] Después: vales de comida como forma de pago (Jev 2.6 de 4).

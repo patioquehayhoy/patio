@@ -1,30 +1,38 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
-import { createRef, useCallback, useRef, useState, type RefObject } from 'react';
+import { createRef, useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { NavBar } from '@/components/nav-bar';
 import { ActionSheet } from '@/components/action-sheet';
-import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
+import { AlphabetIndex } from '@/components/alphabet-index';
+import { Group, GroupLabel, Row } from '@/components/group';
+import { NavBar } from '@/components/nav-bar';
+import { PatioIdentityIcon } from '@/components/patio-identity-icon';
 import { getPatioNotificationModes, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
 import { getFavoritePatioIds } from '@/lib/favorites';
-import { supabase } from '@/lib/supabase';
+import { ALPHABET_RAIL, alphabeticalSections, INDEX_LETTERS, letterAtScroll, sectionForLetter, showsAlphabetIndex } from '@/lib/library-index';
+import { fetchFonditaById, type Patio } from '@/lib/patios';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
-
-type Place = { id: string; name: string };
 
 // Notificaciones lugar por lugar, con la campana de YouTube tal cual
 // (2026-11-21): «Todas», «Personalizadas» (por defecto) o «Ninguna». Tocar el
 // lugar abre las tres ahí mismo, cada una con lo que hace. Sin párrafo arriba
 // que las repita (Parco, 18 dic 2026: «demasiado texto»), como YouTube.
+// Cada lugar con su recuadro, como en Patios (logo, foto o el dibujo de su tipo), y
+// su campana en la esquina, como superíndice; con muchos, las letras a la derecha,
+// como Patios (Parco, 18 dic 2026). Sin flecha en la fila: Apple pide no poner
+// flechas junto a las letras (HIG, «Lists and tables») y el lugar se abre ahí mismo.
+// Debajo del nombre, la opción en palabras: se probó solo con la campana y Parco la
+// quiso «con info» (18 dic 2026).
 const MODES: PatioNotifyMode[] = ['every', 'digest', 'off'];
 const MODE_ICON = PATIO_NOTIFY_ICONS;
+const isServerId = (id: string) => /^[0-9a-f-]{36}$/i.test(id);
+
 export default function AvisosLugaresScreen() {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
-  const sc = settingsColors(theme);
-  const [places, setPlaces] = useState<Place[] | null>(null);
+  const [places, setPlaces] = useState<Patio[] | null>(null);
   const [modes, setModes] = useState<Map<string, PatioNotifyMode>>(new Map());
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const rowRefs = useRef(new Map<string, RefObject<View | null>>());
@@ -35,26 +43,45 @@ export default function AvisosLugaresScreen() {
   };
   const modeOf = (id: string): PatioNotifyMode => modes.get(id) ?? 'digest';
   const [failed, setFailed] = useState(false);
+  // Dónde empieza cada letra: la caja en la lista y su primera fila en la caja.
+  const scrollRef = useRef<ScrollView>(null);
+  const groupTop = useRef(0);
+  const letterTops = useRef<Record<string, number>>({});
+  const [activeLetter, setActiveLetter] = useState('');
 
   useFocusEffect(useCallback(() => {
     let active = true;
     setFailed(false);
     (async () => {
-      const ids = (await getFavoritePatioIds()).filter((id) => /^[0-9a-f-]{36}$/i.test(id));
-      const [rows, current] = await Promise.all([
-        ids.length ? supabase.from('negocios').select('id,nombre').in('id', ids) : Promise.resolve({ data: [], error: null }),
+      const followed = await getFavoritePatioIds();
+      // Los mismos lugares de Patios, con su logo o su foto. En la app de desarrollo también
+      // salen los de ejemplo (Parco, 18 dic 2026: «mete ahí lugares sintéticos»); su campana
+      // se queda en el teléfono (lib/community-notifications.ts).
+      const examples = __DEV__ ? followed.filter((id) => !isServerId(id)) : [];
+      const [found, current] = await Promise.all([
+        Promise.all([
+          ...followed.filter(isServerId).map((id) => fetchFonditaById(id, { throwOnError: true })),
+          ...examples.map((id) => fetchFonditaById(id).catch(() => null)),
+        ]),
         getPatioNotificationModes(),
       ]);
-      if (rows.error) throw rows.error;
       if (!active) return;
-      setPlaces(((rows.data ?? []) as { id: string; nombre: string | null }[])
-        .filter((row) => row.nombre?.trim())
-        .map((row) => ({ id: row.id, name: row.nombre!.trim() }))
-        .sort((a, b) => a.name.localeCompare(b.name, 'es')));
+      setPlaces(found.filter((patio): patio is Patio => !!patio?.name.trim()));
       setModes(current);
     })().catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, []));
+
+  const sections = useMemo(() => alphabeticalSections(places ?? []), [places]);
+  const letters = sections.map((section) => section.letter);
+  const showAlphabet = showsAlphabetIndex(places?.length ?? 0);
+  const letterStarts = () => Object.fromEntries(letters.map((letter) => [letter, groupTop.current + (letterTops.current[letter] ?? Infinity)]));
+  const jumpToLetter = (letter: string) => {
+    const top = letterTops.current[letter];
+    if (top === undefined) return;
+    setActiveLetter(letter);
+    scrollRef.current?.scrollTo({ y: groupTop.current + top, animated: false });
+  };
 
   const choose = async (id: string, mode: PatioNotifyMode) => {
     const before = modeOf(id);
@@ -73,33 +100,57 @@ export default function AvisosLugaresScreen() {
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Elegir lugares" onBack={() => router.back()} />
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
-        {places === null && !failed ? (
-          <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
-        ) : failed ? (
-          <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('No pudimos cargar tus lugares. Revisa tu conexión.')}</Text>
-        ) : !places?.length ? (
-          <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('Todavía no sigues ningún lugar.')}</Text>
-        ) : (
-          <SettingsGroup c={sc} label="Lugares que sigues">
-            {places.map((place) => (
-              <SettingsRow
-                key={place.id}
-                rowRef={refFor(place.id)}
-                c={sc}
-                icon={MODE_ICON[modeOf(place.id)]}
-                title={place.name}
-                sub={PATIO_NOTIFY_LABELS[modeOf(place.id)]}
-                onPress={() => setMenuFor(place.id)}
-              />
-            ))}
-          </SettingsGroup>
+      <View style={s.list}>
+        <ScrollView
+          ref={scrollRef}
+          scrollEventThrottle={16}
+          onScroll={(event) => {
+            if (!showAlphabet) return;
+            const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
+            const letter = letterAtScroll(letterStarts(), letters, contentOffset.y, contentOffset.y + layoutMeasurement.height >= contentSize.height - 4);
+            if (letter) setActiveLetter(letter);
+          }}
+          contentContainerStyle={[s.content, showAlphabet && { paddingRight: ALPHABET_RAIL }, { paddingBottom: insets.bottom + Layout.end }]}>
+          {places === null && !failed ? (
+            <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
+          ) : failed ? (
+            <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('No pudimos cargar tus lugares. Revisa tu conexión.')}</Text>
+          ) : !places?.length ? (
+            <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('Todavía no sigues ningún lugar.')}</Text>
+          ) : (
+            <>
+              <GroupLabel>Lugares que sigues</GroupLabel>
+              <Group onLayout={(event) => { groupTop.current = event.nativeEvent.layout.y; }}>
+                {sections.flatMap((section) => section.items.map((place, at) => {
+                  const mode = modeOf(place.id);
+                  return (
+                    <Row
+                      key={place.id}
+                      rowRef={refFor(place.id)}
+                      lead={<PatioIdentityIcon patio={place} status={false} mark={{ icon: MODE_ICON[mode], muted: mode === 'off' }} />}
+                      title={place.name.trim()}
+                      sub={PATIO_NOTIFY_LABELS[mode]}
+                      strong
+                      top
+                      onPress={() => setMenuFor(place.id)}
+                      onLayout={at === 0 ? (event) => { letterTops.current[section.letter] = event.nativeEvent.layout.y; } : undefined}
+                    />
+                  );
+                }))}
+              </Group>
+            </>
+          )}
+        </ScrollView>
+        {showAlphabet && (
+          <View pointerEvents="box-none" style={[StyleSheet.absoluteFillObject, { bottom: insets.bottom }]}>
+            <AlphabetIndex letters={INDEX_LETTERS as string[]} activeLetter={activeLetter || letters[0]} onSelect={(letter) => { const target = sectionForLetter(letter, letters); if (target) jumpToLetter(target); }} />
+          </View>
         )}
-      </ScrollView>
+      </View>
       <ActionSheet
         visible={!!menuPlace}
         anchorRef={menuPlace ? refFor(menuPlace.id) : { current: null }}
-        title={menuPlace ? `Notificaciones de ${menuPlace.name}` : undefined}
+        title={menuPlace ? `Notificaciones de ${menuPlace.name.trim()}` : undefined}
         onDismiss={() => setMenuFor(null)}
         options={menuPlace ? MODES.map((mode) => ({
           label: PATIO_NOTIFY_LABELS[mode],
@@ -116,6 +167,7 @@ export default function AvisosLugaresScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
+  list: { flex: 1 },
   content: { paddingHorizontal: Layout.screen },
   help: { ...Type.body },
 });

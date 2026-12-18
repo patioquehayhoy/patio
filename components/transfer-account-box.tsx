@@ -12,8 +12,10 @@ import { noWidow } from '@/lib/typography';
 // La cuenta para pagar por transferencia: se despliega en la ficha al tocar «Transferencia ⌄», al
 // centro del renglón de datos, como el horario (Parco, 17 y 18 dic 2026). Como un dato de Contactos o Wallet, el dato es la fila y lo
 // único que se toca es «Copiar».
-// Arriba qué es, en grande el número, abajo a nombre de quién. «Copiado» se queda hasta que la
-// ficha se cierra (nada se apaga solo) y el teléfono da un golpecito.
+// Arriba qué es, en grande el número, abajo a nombre de quién. Al copiar, el aviso va en el
+// botón mismo y por tres vías, como pide Apple (HIG, Feedback: junto a lo que describe y
+// accesible): «Copiado» con palomita, la vibración de éxito y VoiceOver. Se queda hasta que la
+// cuenta se cierra: Apple no dice cuánto dura y en Patio nada se apaga solo.
 // Con letra grande, «Copiar» baja a su renglón; el número nunca se parte: si no cabe, baja de
 // tamaño.
 export function TransferAccountBox({ account, titular, style }: {
@@ -31,7 +33,9 @@ export function TransferAccountBox({ account, titular, style }: {
     const how = await copyText(account);
     if (how !== 'copied') return;
     setCopied(true);
-    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
+    // La vibración de «terminó bien» (Notification · Success), la que Apple documenta para el
+    // resultado de una acción y la misma de Patio al enviar o guardar; «Impact» es para lo que embona.
+    void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     AccessibilityInfo.announceForAccessibility('Cuenta copiada');
   };
   return (

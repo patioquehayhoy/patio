@@ -12,6 +12,7 @@ import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { SwipeRow } from '@/components/swipe-row';
 import { VerifiedMark } from '@/components/verified-mark';
 import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
+import { openFriendsPanel } from '@/components/friend-faces';
 import { friendsSpoken, refreshFriendsByPlace, useFriendsAt } from '@/lib/friends-by-place';
 import { formatDistance } from '@/lib/geo';
 import { getPatioCardInfo, patioCardAccessibilityLabel } from '@/lib/patio-card-info';
@@ -160,9 +161,10 @@ export function PlaceRow({ patio, where, dish, peek, note, inList = false, actio
       accessibilityLabel={dish
         ? [dish.name, dishPrice, `en ${patio.name}`, area, distanceLabel].filter(Boolean).join(', ')
         : [patioCardAccessibilityLabel(patio, { area, distanceLabel, friendsLabel: inList ? '' : friendsSpoken(friends) }), note ? `Nota: ${note}` : ''].filter(Boolean).join('. ')}
-      accessibilityActions={[{ name: 'more', label: 'Más acciones' }, ...(removal ? [{ name: 'remove', label: removal.label }] : [])]}
+      accessibilityActions={[{ name: 'more', label: 'Más acciones' }, ...(!inList && !dish && friends.length ? [{ name: 'friends', label: 'Ver quiénes lo siguen' }] : []), ...(removal ? [{ name: 'remove', label: removal.label }] : [])]}
       onAccessibilityAction={(event: AccessibilityActionEvent) => {
         if (event.nativeEvent.actionName === 'more') actions.open(patio);
+        if (event.nativeEvent.actionName === 'friends') openFriendsPanel([patio.id], patio.name);
         if (event.nativeEvent.actionName === 'remove') actions.confirmRemove(patio);
       }}
       onPress={onPress}

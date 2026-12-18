@@ -4,7 +4,9 @@ import { Alert, Keyboard, Share, type TextInput } from 'react-native';
 import type { Region } from 'react-native-maps';
 
 import { noWidow } from '@/lib/typography';
-import { fetchAiSearchIntent } from '@/lib/aiSearch';
+import { fetchAiSearchIntent, type AiSearchOrder } from '@/lib/aiSearch';
+import { isFlagOn } from '@/lib/flags';
+import { localReviewTerms, searchReviews, type ReviewHit } from '@/lib/review-search';
 import { getFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
 import { offerLunchReminderOnce } from '@/lib/first-save-offer';
 import { estaAbiertoAhora } from '@/lib/horario';
@@ -14,7 +16,7 @@ import { getFonditaId } from '@/lib/menu-store';
 import { rememberVisitPlaces } from '@/lib/visits';
 import { getSavedMapCategories, setSavedMapCategories } from '@/lib/saved-map-filters';
 import { distanceKm } from '@/lib/geo';
-import { inRegion, placeWhere, searchOrigin } from '@/lib/place-map';
+import { inRegion, placeAreas, placeWhere, searchOrigin } from '@/lib/place-map';
 import type { Coordinates } from '@/lib/puntos';
 import { useKnownLocation } from '@/lib/use-known-location';
 import { setAnalyticsZone, track } from '@/lib/analytics';
@@ -40,10 +42,15 @@ function interpretAiQuery(text: string) {
   if (/barat|econom|menos de/.test(value)) signals.push('precio accesible');
   const openNow = /abiert|ahora/.test(value);
   if (openNow) signals.push('abierto ahora');
-  if (!terms.size) {
-    value.split(/\s+/).filter((word) => word.length > 3 && !['quiero', 'tengo', 'antoja', 'algo', 'comer', 'busco', 'cerca', 'donde'].includes(word)).forEach((word) => terms.add(word));
+  // Lo que se le pide al lugar y no al platillo (16 dic 2026): las palabras de las reseñas,
+  // el orden y «de mis favoritos». Sin red, con estas reglas; con la IA, con lo que entienda.
+  const reviews = localReviewTerms(value);
+  const order: AiSearchOrder = /mejor|recomend|calificad/.test(value) ? 'mejor' : /mas cerca|cercan/.test(value) ? 'cerca' : 'relevancia';
+  const savedOnly = /favorit|guardad|que sigo/.test(value);
+  if (!terms.size && !reviews.length) {
+    value.split(/\s+/).filter((word) => word.length > 3 && !['quiero', 'tengo', 'antoja', 'algo', 'comer', 'busco', 'cerca', 'donde', 'mejor', 'lugar', 'lugares', 'favoritos', 'guardados'].includes(word)).forEach((word) => terms.add(word));
   }
-  return { terms: [...terms].slice(0, 8), signals, openNow };
+  return { terms: [...terms].slice(0, 8), signals, openNow, reviews, order, savedOnly };
 }
 
 export const FOODIE_INITIAL_REGION: Region = {
@@ -61,6 +68,9 @@ export function useFoodieExploreController() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showHeader, setShowHeader] = useState(false);
   const [savedIds, setSavedIds] = useState<string[]>([]);
+  // «De mis favoritos» filtra con los que sigues en ese momento, sin volver a buscar al seguir uno.
+  const savedIdsRef = useRef<string[]>([]);
+  useEffect(() => { savedIdsRef.current = savedIds; }, [savedIds]);
   const [activeSavedCategories, setActiveSavedCategories] = useState<string[]>([]);
   const [sheetMode, setSheetMode] = useState<FoodieSheetMode>(null);
   const [searchActive, setSearchActive] = useState(false);
@@ -97,6 +107,8 @@ export function useFoodieExploreController() {
   const [liveResults, setLiveResults] = useState<PatioDishMatch[]>([]);
   const [searchPending, setSearchPending] = useState(false);
   const [aiNote, setAiNote] = useState('');
+  // «El mejor lugar de la Portales»: con la IA, el orden lo pide la persona (16 dic 2026).
+  const [aiOrder, setAiOrder] = useState<AiSearchOrder>('relevancia');
   const searchInputRef = useRef<TextInput>(null);
 
   useEffect(() => {
@@ -104,6 +116,7 @@ export function useFoodieExploreController() {
       setLiveResults([]);
       setSearchPending(false);
       setAiNote('');
+      setAiOrder('relevancia');
       return;
     }
 
@@ -120,27 +133,57 @@ export function useFoodieExploreController() {
       // tarda (sin red, función caída), la búsqueda sigue con la heurística
       // local en vez de quedarse sin resultados.
       const localIntent = interpretAiQuery(submittedQuery);
-      let terms = aiMode && localIntent.terms.length ? localIntent.terms : [submittedQuery.trim()];
+      let terms = aiMode && (localIntent.terms.length || localIntent.reviews.length) ? localIntent.terms : [submittedQuery.trim()];
       let openNow = localIntent.openNow;
+      let reviewTerms = aiMode ? localIntent.reviews : [];
+      let zone = '';
+      let order: AiSearchOrder = aiMode ? localIntent.order : 'relevancia';
+      let savedOnly = aiMode && localIntent.savedOnly;
       let note = '';
       if (aiMode) {
         const aiIntent = await fetchAiSearchIntent(submittedQuery);
         if (cancelled) return;
-        if (aiIntent && aiIntent.terminos.length) {
+        if (aiIntent && (aiIntent.terminos.length || aiIntent.resenas.length || aiIntent.zona || aiIntent.soloGuardados || aiIntent.orden !== 'relevancia')) {
           terms = aiIntent.terminos;
+          reviewTerms = aiIntent.resenas;
+          zone = aiIntent.zona;
+          order = aiIntent.orden;
+          savedOnly = aiIntent.soloGuardados;
           openNow = aiIntent.abiertoAhora;
           note = aiIntent.nota;
         }
       }
-      const groups = await Promise.all(terms.map((term) => searchLiveMenus(term, allPatios)));
+      const [groups, reviewHits] = await Promise.all([
+        Promise.all(terms.map((term) => searchLiveMenus(term, allPatios))),
+        // Lo que dicen las reseñas, solo con la IA (lib/review-search.ts).
+        aiMode && reviewTerms.length && isFlagOn('busqueda_en_resenas') ? searchReviews(reviewTerms) : Promise.resolve(new Map<string, ReviewHit>()),
+      ]);
       if (!cancelled) {
         const merged = new Map<string, PatioDishMatch>();
+        const wantedZone = normalizeIntent(zone).trim();
+        const keep = (patio: Patio) => !(aiMode && openNow && (!patio.weeklyHours || !estaAbiertoAhora(patio.weeklyHours)))
+          && (!wantedZone || normalizeIntent(placeAreas(patio)).includes(wantedZone))
+          && (!savedOnly || savedIdsRef.current.includes(patio.id));
         groups.flat().forEach((result) => {
-          if (aiMode && openNow && (!result.patio.weeklyHours || !estaAbiertoAhora(result.patio.weeklyHours))) return;
+          if (!keep(result.patio)) return;
           const key = `${result.patio.id}-${result.section}-${result.item.name}`;
           const previous = merged.get(key);
           if (!previous || result.score > previous.score) merged.set(key, result);
         });
+        // Un lugar que sus reseñas describen así entra con su fila de siempre; sin platillo
+        // pedido («el mejor lugar de la Portales»), todos los de la zona o los que sigues.
+        const placeMatch = (patio: Patio, score: number): PatioDishMatch => ({
+          patio, section: 'LUGAR', item: { name: patio.name, description: patio.categories[0] ?? 'Fondita', price: patio.price }, score,
+        });
+        const byId = new Map(allPatios.map((patio) => [patio.id, patio]));
+        reviewHits.forEach((hit) => {
+          const patio = byId.get(hit.negocioId);
+          if (!patio || !keep(patio) || merged.has(`${patio.id}-LUGAR-${patio.name}`)) return;
+          merged.set(`${patio.id}-LUGAR-${patio.name}`, placeMatch(patio, 70 + Math.min(9, hit.matches)));
+        });
+        if (aiMode && !terms.length && !reviewTerms.length && (wantedZone || savedOnly || order !== 'relevancia')) {
+          allPatios.filter(keep).forEach((patio) => merged.set(`${patio.id}-LUGAR-${patio.name}`, placeMatch(patio, 60)));
+        }
         setLiveResults([...merged.values()]);
         // Qué se busca, cuándo y en qué zona (lib/analytics): la materia de las
         // recomendaciones al negocio («buscaron mole los viernes cerca de ti»).
@@ -153,6 +196,7 @@ export function useFoodieExploreController() {
           open_now: openNow,
         });
         setAiNote(note);
+        setAiOrder(order);
         setSearchPending(false);
       }
     })().catch(() => {
@@ -250,17 +294,21 @@ export function useFoodieExploreController() {
       return [patio.id, Number.isFinite(km) ? km : Number.MAX_VALUE];
     }));
     return [...liveResults].sort((a, b) => {
+      const ratingA = Number.parseFloat(a.patio.rating ?? '') || 0;
+      const ratingB = Number.parseFloat(b.patio.rating ?? '') || 0;
+      const nearer = far.get(a.patio.id)! - far.get(b.patio.id)!;
+      // Lo que pidió la persona con la IA: «el mejor…» o «lo más cerca…» (16 dic 2026).
+      if (aiMode && aiOrder === 'mejor') return ratingB - ratingA || nearer || b.score - a.score;
+      if (aiMode && aiOrder === 'cerca') return nearer || b.score - a.score;
       // Relevance decides the tier; distance from where the search started
       // (`searchFrom`) orders equivalent matches. This prevents a nearby weak
       // tag from outranking an exact dish while keeping useful results walkable.
       const relevanceTierA = Math.floor(a.score / 20);
       const relevanceTierB = Math.floor(b.score / 20);
       if (relevanceTierA !== relevanceTierB) return relevanceTierB - relevanceTierA;
-      const ratingA = Number.parseFloat(a.patio.rating ?? '') || 0;
-      const ratingB = Number.parseFloat(b.patio.rating ?? '') || 0;
-      return (aiMode ? ratingB - ratingA : 0) || far.get(a.patio.id)! - far.get(b.patio.id)! || b.score - a.score;
+      return (aiMode ? ratingB - ratingA : 0) || nearer || b.score - a.score;
     });
-  }, [aiMode, liveResults, searchFrom, submittedQuery]);
+  }, [aiMode, aiOrder, liveResults, searchFrom, submittedQuery]);
 
   const matchingPatioIds = useMemo(() => new Set(searchResults.map((result) => result.patio.id)), [searchResults]);
   const isFiltering = submittedQuery.trim().length > 0;

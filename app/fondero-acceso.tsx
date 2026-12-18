@@ -15,12 +15,14 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
+  useWindowDimensions,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmailCodeForm } from '@/components/email-code-form';
 import { PrivacyConsentLine } from '@/components/privacy-consent-line';
+import { confirmOtherAccount, hasSocialMethods, SocialSignIn, useLastSignIn, useSocialMethods } from '@/components/social-sign-in';
 import { AgentSpinner } from '@/components/agent-spinner';
 import { LOGIN_CALLBACK_URL } from '@/lib/auth';
 import { isValidEmail } from '@/lib/auth-links';
@@ -34,6 +36,10 @@ import { noWidow } from '@/lib/typography';
 // Botánica full-bleed (idioma del onboarding), logo + par de marca al centro
 // de la pantalla, texto y campo en glass abajo. Siempre oscura.
 // Lógica de auth intacta (magic link vía Supabase).
+// 16 dic 2026 (Parco y Jev): el texto va a la izquierda, como el acceso del comensal (centrado
+// seguía al logo, pero en varios renglones cada uno empieza en otro lado y se lee peor), y es
+// una sola línea: «Publica tu menú del día y apareces en el mapa.» (57 % se anima más con ella
+// que con la larga; sin texto, 10 %). Los botones ya dicen con qué se entra.
 const HERO = require('../assets/hero/botanica-3.jpg');
 const LOGO_BLANCO = require('../assets/images/logo-blanco.png');
 
@@ -62,11 +68,18 @@ function showAuthError(err: { message?: string; code?: string } | null) {
 
 export default function FonderoAccesoScreen() {
   const insets = useSafeAreaInsets();
-  const [email, setEmail] = useState('');
+  const [typed, setTyped] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
   const sending = useRef(false);
+  const methods = useSocialMethods();
+  const social = hasSocialMethods(methods);
+  // El correo de la última vez ya escrito (lib/last-sign-in.ts); lo que escribas manda.
+  const last = useLastSignIn();
+  const email = typed ?? (last?.method === 'email' ? last.email ?? '' : '');
+  const { height: screenHeight } = useWindowDimensions();
+  const [actionTop, setActionTop] = useState<number | null>(null);
   const brandFade = useRef(new Animated.Value(1)).current;
 
   // Quien llega por «¿Tienes un negocio?» y se regresa sin pedir su código
@@ -93,22 +106,19 @@ export default function FonderoAccesoScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const handleSend = async () => {
+  const sendCode = async (address: string) => {
     if (sending.current) return false;
-    const trimmed = email.trim().toLowerCase();
-    if (!isValidEmail(trimmed)) { setError('Escribe un correo válido.'); return false; }
-    setError('');
     sending.current = true;
     setLoading(true);
     try {
       await saveUserRole('fondero');
       const { error: err } = await supabase.auth.signInWithOtp({
-        email: trimmed,
+        email: address,
         options: { emailRedirectTo: LOGIN_CALLBACK_URL, shouldCreateUser: true },
       });
       if (err) { showAuthError(err); return false; }
       askedCode.current = true;
-      setEmail(trimmed);
+      setTyped(address);
       setSent(true);
       return true;
     } catch {
@@ -118,6 +128,16 @@ export default function FonderoAccesoScreen() {
       sending.current = false;
       setLoading(false);
     }
+  };
+
+  const handleSend = async () => {
+    if (sending.current) return;
+    const trimmed = email.trim().toLowerCase();
+    if (!isValidEmail(trimmed)) { setError('Escribe un correo válido.'); return; }
+    setError('');
+    // Otro correo que el de la última vez es otra cuenta: se pregunta antes (Jev, 88 %).
+    if (!(await confirmOtherAccount(last, trimmed))) return;
+    await sendCode(trimmed);
   };
 
   const handleBack = () => {
@@ -156,7 +176,9 @@ export default function FonderoAccesoScreen() {
 
       {/* Logo en el centro EXACTO de la pantalla (overlay fuera del teclado);
           el par de marca cuelga debajo sin mover el ancla */}
-      <Animated.View style={[s.brandOverlay, { opacity: sent ? 0 : brandFade }]} pointerEvents="none">
+      {/* Con Apple o Google arriba del correo, el bloque de abajo crece: la marca se centra en
+          el espacio libre de arriba para no encimarse (16 dic 2026); solo con correo, al centro exacto. */}
+      <Animated.View style={[s.brandOverlay, social && actionTop !== null ? { bottom: Math.max(0, screenHeight - actionTop) } : null, { opacity: sent ? 0 : brandFade }]} pointerEvents="none">
         <View>
           <Image source={LOGO_BLANCO} style={s.logo} resizeMode="contain" />
           <View style={s.pairBelow}>
@@ -174,11 +196,11 @@ export default function FonderoAccesoScreen() {
           <View style={{ flex: 1 }} />
 
           {!sent ? (
-            <View style={s.actionArea}>
-              <Text style={s.title} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{noWidow('Que te encuentren hoy.')}</Text>
-              <Text style={s.sub} allowFontScaling={true} maxFontSizeMultiplier={1.7}>
-                {noWidow('Publica lo que preparas y aparece en el mapa de quien busca dónde comer cerca. Entras con tu correo, sin contraseñas.')}
-              </Text>
+            <View style={s.actionArea} onLayout={(event) => setActionTop(event.nativeEvent.layout.y)}>
+              <Text style={s.title} accessibilityRole="header" allowFontScaling={true} maxFontSizeMultiplier={1.4}>{noWidow('Que te encuentren hoy.')}</Text>
+              <Text style={s.sub} allowFontScaling={true} maxFontSizeMultiplier={1.7}>{noWidow('Publica tu menú del día y apareces en el mapa.')}</Text>
+              {/* Apple primero y al menos igual de visible que el correo (App Store 4.8). */}
+              {social && <View style={s.social}><SocialSignIn role="fondero" methods={methods} last={last} /></View>}
               <View style={[s.field, error ? { borderColor: '#E5484D' } : null]}>
                 <BlurView intensity={16} tint="dark" style={s.fieldInner}>
                   <TextInput
@@ -186,7 +208,7 @@ export default function FonderoAccesoScreen() {
                     placeholder="tu@correo.com"
                     placeholderTextColor={DARK.textMute}
                     value={email}
-                    onChangeText={(v) => { setEmail(v); setError(''); }}
+                    onChangeText={(v) => { setTyped(v); setError(''); }}
                     autoCapitalize="none"
                     keyboardType="email-address"
                     autoComplete="email"
@@ -215,19 +237,19 @@ export default function FonderoAccesoScreen() {
             </View>
           ) : (
             <View style={s.actionArea}>
-              <Text style={s.title} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{noWidow('Revisa tu correo.')}</Text>
+              <Text style={s.title} accessibilityRole="header" allowFontScaling={true} maxFontSizeMultiplier={1.4}>{noWidow('Revisa tu correo.')}</Text>
               <Text style={[s.sub, s.sentLead]} allowFontScaling={true} maxFontSizeMultiplier={1.7}>{noWidow('Te mandamos un código y un enlace a')}</Text>
               <Text style={s.emailHi} allowFontScaling={true} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.4}>{email}</Text>
               <Text style={s.sentHint} allowFontScaling={true} maxFontSizeMultiplier={1.7}>{noWidow('Revisa spam si el correo no aparece.')}</Text>
-              <EmailCodeForm email={email} role="fondero" onResend={handleSend} />
+              <EmailCodeForm email={email} role="fondero" onResend={() => sendCode(email)} />
               <TouchableOpacity
                 style={s.changeLink}
                 onPress={() => setSent(false)}
                 activeOpacity={0.7}
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 accessibilityRole="button"
-                accessibilityLabel="Cambiar correo">
-                <Text style={s.changeText} allowFontScaling={true} numberOfLines={1} maxFontSizeMultiplier={1.3}>{noWidow('Cambiar correo')}</Text>
+                accessibilityLabel="Usar otro correo">
+                <Text style={s.changeText} allowFontScaling={true} numberOfLines={1} maxFontSizeMultiplier={1.3}>{noWidow('Usar otro correo')}</Text>
               </TouchableOpacity>
             </View>
           )}
@@ -267,13 +289,16 @@ const s = StyleSheet.create({
   claim: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: '#F8F8F5' },
   tagline: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: 'rgba(248,248,245,0.7)' },
 
-  actionArea: { alignItems: 'center' },
-  title: { ...Type.title, color: '#F8F8F5', textAlign: 'center', marginBottom: 8 },
-  sub: { fontSize: 15, fontWeight: '400', lineHeight: 20, color: 'rgba(248,248,245,0.7)', textAlign: 'center', marginBottom: 16, maxWidth: 320 },
+  // Texto a la izquierda, como el acceso del comensal (16 dic 2026); los vínculos chicos bajo
+  // los botones a lo ancho, al centro.
+  actionArea: { alignSelf: 'stretch' },
+  title: { ...Type.title, color: '#F8F8F5', marginBottom: 8 },
+  sub: { ...Type.body, color: 'rgba(248,248,245,0.7)', marginBottom: 16 },
   sentLead: { marginBottom: 4 },
-  emailHi: { maxWidth: 320, fontSize: 15, lineHeight: 20, fontWeight: '700', color: '#F8F8F5', textAlign: 'center' },
-  sentHint: { marginTop: 8, maxWidth: 320, fontSize: 15, fontWeight: '400', lineHeight: 20, color: 'rgba(248,248,245,0.7)', textAlign: 'center' },
+  emailHi: { ...Type.body, fontWeight: '700', color: '#F8F8F5' },
+  sentHint: { ...Type.body, marginTop: 8, color: 'rgba(248,248,245,0.7)' },
 
+  social: { alignSelf: 'stretch', marginBottom: 12 },
   field: { alignSelf: 'stretch', borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)' },
   fieldInner: { minHeight: Layout.field, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 16, paddingRight: 4 },
   input: { flex: 1, minHeight: 40, fontSize: 16, fontWeight: '400', color: '#F8F8F5', paddingVertical: 0 },
@@ -281,9 +306,9 @@ const s = StyleSheet.create({
   // en CLAUDE.md) — mismo tratamiento que su gemela Foodie en comunidad-acceso.tsx.
   sendBtn: { width: 40, height: 40, borderRadius: Radius.filter, borderCurve: 'continuous', backgroundColor: Colors.accent, alignItems: 'center', justifyContent: 'center' },
   sendBtnOff: { opacity: 0.4 },
-  errorText: { marginTop: 8, fontSize: 13, lineHeight: 18, fontWeight: '400', color: '#FF8A8E', textAlign: 'center' },
+  errorText: { ...Type.note, marginTop: 8, color: '#FF8A8E' },
 
-  changeLink: { marginTop: 6 },
+  changeLink: { marginTop: 6, alignSelf: 'center' },
   changeText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: '#F8F8F5', textDecorationLine: 'underline' },
 
   footer: { alignItems: 'center', paddingTop: 24 },

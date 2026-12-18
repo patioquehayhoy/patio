@@ -9,13 +9,15 @@ import { CompactButton } from '@/components/compact-button';
  * cada fila: lo que pide «Seguir también». Así la columna queda derecha y el botón no cambia
  * de tamaño al tocarlo. En el perfil va a lo ancho.
  */
-export function FollowButton({ status, followsYou = false, name, place = false, busy, disabled, onPress, style }: {
+export function FollowButton({ status, followsYou = false, name, place = false, post = false, busy, disabled, onPress, style }: {
   status: 'none' | 'pending' | 'accepted';
   /** Esa persona ya te sigue: «Seguir también». */
   followsYou?: boolean;
   /** Para VoiceOver: a quién (o qué lugar) sigue el botón. */
   name: string;
   place?: boolean;
+  /** En la cabeza de un post de «Hoy»: de 32 y del ancho de su palabra. */
+  post?: boolean;
   busy?: boolean;
   disabled?: boolean;
   onPress: () => void;
@@ -27,7 +29,8 @@ export function FollowButton({ status, followsYou = false, name, place = false, 
   const label = status === 'accepted' ? 'Siguiendo' : status === 'pending' ? 'Solicitado' : followsYou ? 'Seguir también' : 'Seguir';
   return (
     <CompactButton
-      style={[{ minWidth: Math.ceil(WIDEST * scale) + SIDES }, style]}
+      style={[!post && { minWidth: Math.ceil(WIDEST * scale) + SIDES }, style]}
+      post={post}
       tone={status === 'none' ? 'accent' : 'neutral'}
       label={label}
       busy={busy}

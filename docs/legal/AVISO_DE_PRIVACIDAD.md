@@ -1,6 +1,7 @@
 # Aviso de privacidad integral — Patio
 
-> **Borrador para revisión legal (actualizado 2026-12-15).** Responsable y domicilio tomados
+> **Borrador para revisión legal (actualizado 2026-12-16: entrar con Apple o Google, correos,
+> invitaciones y sugerencias de personas).** Responsable y domicilio tomados
 > de su constancia de situación fiscal; falta la fecha de publicación.
 > Se redactó contra la nueva LFPDPPP (DOF 20 de marzo de 2025) y contra lo que la app
 > recoge hoy, revisado en el código (tablas, funciones y eventos). Si cambia lo que
@@ -21,7 +22,10 @@ quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
 
 ### Si usas Patio para descubrir dónde comer
 
-- **Cuenta:** tu correo electrónico, para crear tu cuenta y entrar con un código.
+- **Cuenta:** tu correo electrónico, para crear tu cuenta y entrar con un código. Si entras
+  con Apple o con Google, ellos nos dan un identificador de tu cuenta, tu correo (con Apple
+  puede ser una dirección de relevo, si eliges ocultar el tuyo) y, si lo compartes, tu
+  nombre; Google también la dirección de tu foto de perfil. Nunca recibimos tu contraseña.
 - **Perfil:** nombre y primer apellido, nombre de usuario (@usuario), foto y «Sobre
   ti». En Patio se muestran tu nombre con la inicial del apellido («Valeria M.»), tu
   @usuario, tu foto y «Sobre ti»; tu apellido completo y tu correo nunca se muestran.
@@ -29,14 +33,17 @@ quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
   escribes en ellas y quién puede verlas; las personas que sigues, las que te siguen,
   las solicitudes que aceptas y las cuentas que bloqueas; tus reseñas, calificaciones,
   fotos, cuánto gastaste por persona (si lo contestas al reseñar), comentarios y los
-  «me gusta» que das; los reportes que envías.
-- **Preferencias:** si tu perfil es público o privado, qué avisos quieres recibir y el
-  identificador de notificaciones de tu teléfono.
+  «me gusta» que das; los reportes que envías; las personas que quitas de tus sugerencias.
+- **Invitaciones:** tu código para invitar, el código con el que llegaste (si usaste uno)
+  y quiénes llegaron con el tuyo.
+- **Preferencias:** si tu perfil es público o privado, qué avisos y qué correos quieres
+  recibir y el identificador de notificaciones de tu teléfono. También guardamos qué correos
+  te mandamos y cuándo, para no repetirlos.
 
 ### Si usas Patio para publicar tu negocio
 
-- **Cuenta:** tu correo electrónico y, si trabajas con un equipo, el correo de las
-  personas que invitas.
+- **Cuenta:** tu correo electrónico (o lo que nos dan Apple o Google si entras con ellos) y,
+  si trabajas con un equipo, el correo de las personas que invitas.
 - **Tu negocio** (público por naturaleza: sirve para que la gente te encuentre): nombre,
   giro, descripción, dirección y ubicación en el mapa, la colonia (Patio la toma del
   punto que marcas), horario, formas de pago, logo, foto del lugar y, si los agregas,
@@ -46,7 +53,8 @@ quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
   nombre y la descripción de cada platillo para marcar con una hojita los que no llevan
   carne; tú puedes quitarla o ponerla.
 - **Plan Pro:** si lo contratas, la tienda (Apple o Google) nos confirma la compra y su
-  vigencia. No recibimos los datos de tu tarjeta.
+  vigencia. No recibimos los datos de tu tarjeta. Si ganas meses de Pro por invitar o por
+  llegar con un código, guardamos cuántos días ganaste y cuándo se aplican.
 
 ### De tu teléfono
 
@@ -75,6 +83,8 @@ registramos lo que pasa en la app:
   qué personas sigues y qué listas guardas o compartes;
 - si tienes un negocio: cuándo publicas o actualizas tu menú, mandas un aviso o
   compartes la imagen de tu menú;
+- cómo entras (correo, Apple o Google), si compartes o usas un código de invitación, a
+  quién sigues desde tus sugerencias y si Patio te pidió calificarla en la tienda;
 - cuándo abres la app o una notificación.
 
 Cada registro lleva un identificador aleatorio de la instalación de la app, el sistema
@@ -92,21 +102,31 @@ sexuales, datos biométricos ni financieros).
 
 ### Finalidades necesarias (sin ellas no podemos darte el servicio)
 
-1. Crear y administrar tu cuenta e identificarte.
+1. Crear y administrar tu cuenta e identificarte, también si entras con Apple o con Google.
 2. Mostrar lugares, menús, reseñas y perfiles, y permitirte seguir, guardar, organizar,
    reseñar y compartir.
 3. Publicar la ficha, los menús y los avisos de tu negocio.
 4. Leer automáticamente la foto de tu menú, marcar los platillos sin carne, ayudarte a
-   dar de alta tu negocio y entender lo que buscas.
-5. Enviarte los avisos que activaste.
+   dar de alta tu negocio y entender lo que buscas, también en lo que dicen las reseñas
+   publicadas.
+5. Enviarte los avisos y los correos que tienes encendidos: lo que pasó con tus reseñas,
+   quién llegó con tu código y, si tienes un negocio, consejos para tus primeros días.
+   Cada correo trae su enlace para dejar de recibirlo.
 6. Mostrar qué tan lleno suele estar un lugar y si hay gente ahora, con las visitas de
    quienes activaron «Tus visitas», sin decir quién, y preguntarte qué te pareció un
    lugar después de visitarlo.
 7. Mostrar a cada negocio cómo le va a su ficha (vistas, seguidores, «me gusta»,
    reseñas), sin decirle quién la vio.
-8. Cuidar la seguridad de la comunidad: atender reportes, prevenir abusos y spam.
-9. Saber qué funciona y qué falla en la app para corregirlo.
-10. Responder tus solicitudes de soporte.
+8. Sugerirte personas que quizá conozcas («Sugerencias para ti») por quién te invitó o
+   llegó con tu código, quién te sigue, a quién siguen las personas que sigues y los
+   lugares que siguen en común (estos, solo de perfiles públicos). Por esas mismas razones
+   tu nombre y tu foto pueden salir en las sugerencias de otras personas. Nunca usamos los
+   contactos de tu teléfono y nunca sugerimos a alguien que bloqueaste.
+9. Llevar las invitaciones y dar los meses de Patio Pro que se ganan con ellas.
+10. Cuidar la seguridad de la comunidad: atender reportes, prevenir abusos y spam.
+11. Saber qué funciona y qué falla en la app para corregirlo, y probar funciones nuevas
+    con una parte de las personas antes de dárselas a todos.
+12. Responder tus solicitudes de soporte.
 
 ### Finalidades adicionales (puedes negarte sin perder el servicio)
 
@@ -116,8 +136,10 @@ sexuales, datos biométricos ni financieros).
 2. **Reportes agregados para terceros** (por ejemplo marcas, empresas de alimentos o
    estudios de mercado). Siempre son cifras de muchas personas juntas, que no permiten
    saber quién eres; nunca tu nombre, tu correo, tu cuenta ni lo que hiciste tú.
-3. **Novedades o promociones de Patio.** Hoy no enviamos este tipo de avisos; cuando
-   existan, solo te llegarán si los activas en Ajustes → Notificaciones.
+3. **Novedades de Patio por correo:** lo nuevo de la app, de vez en cuando. Puedes dejar
+   de recibirlas con el enlace de cada correo o en Ajustes → Notificaciones → Correo,
+   sin perder nada más. Las promociones de Patio en notificaciones del teléfono solo te
+   llegarán si las activas.
 
 Para negarte a cualquiera de estas, escribe a quehayhoy.patio@gmail.com desde el correo
 de tu cuenta con el asunto «No usar mis datos para finalidades adicionales». Desde ese
@@ -134,7 +156,8 @@ aviso:
 | Supabase | Base de datos, cuentas, correos de acceso y almacenamiento de fotos |
 | Anthropic | Leer la foto y los platillos de tu menú, ayudarte a dar de alta tu negocio y entender búsquedas |
 | Expo | Entregar notificaciones a tu teléfono |
-| Apple y Google | Notificaciones del sistema, mapas y cobro del plan Pro |
+| Resend | Enviar los correos de Patio |
+| Apple y Google | Notificaciones del sistema, mapas, cobro del plan Pro y, si lo eliges, entrar con tu cuenta de Apple o de Google |
 
 Algunos de estos proveedores tratan los datos fuera de México, por ejemplo en Estados
 Unidos, siempre por nuestra cuenta.
@@ -163,8 +186,8 @@ Te respondemos en un máximo de 20 días hábiles y, si procede, lo aplicamos en
 días hábiles siguientes. Es gratis.
 
 **Desde la app puedes, sin escribirnos:** cambiar tu perfil (Editar perfil), hacerlo
-privado, apagar avisos (Ajustes → Notificaciones), bloquear cuentas, borrar tus
-comentarios y listas, y eliminar tu cuenta.
+privado, apagar avisos y correos (Ajustes → Notificaciones), quitar a alguien de tus
+sugerencias, bloquear cuentas, borrar tus comentarios y listas, y eliminar tu cuenta.
 
 **Eliminar tu cuenta:** en Perfil → Ajustes → Eliminar cuenta, o siguiendo
 [estas instrucciones](ELIMINAR_CUENTA.md).
@@ -178,6 +201,7 @@ Anticorrupción y Buen Gobierno, autoridad en protección de datos personales.
   borramos, salvo lo que la ley nos obligue a conservar por un tiempo determinado.
 - **Registro de uso:** al eliminar tu cuenta deja de estar ligado a ti; lo que queda
   solo sirve como estadística y no lleva tu cuenta, tu nombre ni tu correo.
+- **Invitaciones y correos enviados:** mientras tengas una cuenta; se borran con ella.
 - **Visitas («Tus visitas»):** nunca están ligadas a tu cuenta. Se borran a las 12
   semanas; la de alguien que está ahora en un lugar, a los 2 días.
 

@@ -19,6 +19,8 @@ expo-env.d.ts
 *.mobileprovision
 credentials.json
 /credentials/android/
+/credentials/google/
+client_secret_*.json
 
 # Metro
 .metro-health-check*
@@ -56,3 +58,4 @@ design-source/fuentes-prueba/paquetes/
 
 # Fotos de terceros para estudio interno (docs/research/menus_gmaps_*.py)
 docs/research/menus-gmaps/
+__pycache__/

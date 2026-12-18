@@ -31,6 +31,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     },
     useCallback: (fn) => fn,
     useMemo: (fn) => fn(),
+    useEffect() {},
   };
   const jsx = (type, props) => ({ type, props: props ?? {} });
   const theme = { bg: 'white', text: 'black', textSecondary: 'gray', textMute: 'gray', accent: 'orange', surface: 'white', border: 'gray' };
@@ -97,6 +98,10 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     ...pieces,
     '@/lib/typography': { noWidow: (value) => value },
     '@/components/content-safety-menu': { ContentSafetyMenu: 'ContentSafetyMenu' },
+    // Listas como índice de revista y gente que sigues (16 dic 2026): tienen su prueba.
+    '@/components/list-editorial': { ListEditorial: 'ListEditorial' },
+    '@/components/friend-faces': { FriendsLine: 'FriendsLine' },
+    '@/lib/friends-by-place': { friendsAcross: () => [], friendsNames: () => '', refreshFriendsByPlace: async () => {}, useFriendsByPlace: () => ({}) },
     // Seguir pasa por lib/profile-privacy (perfil privado y solicitudes).
     '@/lib/profile-privacy': {
       getProfileStats: async () => { if (failRead) throw new Error('Network failed'); return { reviews: 0, likes: 0, followers: 0, following: 0 }; },
@@ -215,13 +220,15 @@ test('collection: the list offers no follow button', async () => {
 test('collection: someone’s list is saved with its code, says so, and taking it out is the same button', async () => {
   const screen = screenFixture('collection');
   await screen.mount();
-  const button = () => screen.nodes().find((node) => node.type === 'Button');
+  // Arriba, junto a compartir (16 dic 2026): el círculo de vidrio, lleno en acento al guardar.
+  const button = () => screen.nodes().find((node) => node.type === 'GlassIcon' && /bookmark/.test(node.props.name));
   assert.equal(button().props.label, 'Guardar lista');
-  assert.equal(button().props.tone, 'accent');
+  assert.equal(button().props.name, 'bookmark-outline');
   await button().props.onPress();
   screen.render();
-  assert.equal(button().props.label, 'Guardada');
-  assert.equal(button().props.tone, 'neutral');
+  assert.equal(button().props.label, 'Quitar de tus listas guardadas');
+  assert.equal(button().props.name, 'bookmark');
+  assert.equal(button().props.color, 'orange');
   await button().props.onPress();
   assert.deepEqual(screen.writes, [['saved_list', 'Ab3dE6gH9k', true], ['saved_list', 'Ab3dE6gH9k', false]]);
   assert.deepEqual(screen.routes, [], 'saving never asks for an account');
@@ -230,7 +237,7 @@ test('collection: someone’s list is saved with its code, says so, and taking i
 test('collection: a list that could not be saved goes back to «Guardar lista» and says it', async () => {
   const screen = screenFixture('collection', { failWrite: true });
   await screen.mount();
-  const button = () => screen.nodes().find((node) => node.type === 'Button');
+  const button = () => screen.nodes().find((node) => node.type === 'GlassIcon' && /bookmark/.test(node.props.name));
   await button().props.onPress();
   await new Promise(setImmediate);
   screen.render();
@@ -242,7 +249,7 @@ test('collection: your own list shows how many saved it, never who, and no save 
   const screen = screenFixture('collection', { own: true });
   await screen.mount();
   assert.match(screen.text(), /24 personas la guardaron/);
-  assert.equal(screen.nodes().find((node) => node.type === 'Button'), undefined);
+  assert.equal(screen.nodes().find((node) => node.type === 'GlassIcon' && /bookmark/.test(node.props.name)), undefined);
 });
 
 test('collection: a list that is gone leaves your saved lists', async () => {

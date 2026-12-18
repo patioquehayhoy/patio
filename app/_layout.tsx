@@ -135,6 +135,7 @@ function RootStack() {
         <Stack.Screen name="perfil-comunidad" options={{ headerShown: false }} />
         <Stack.Screen name="avisos" options={{ headerShown: false }} />
         <Stack.Screen name="cuenta" options={{ headerShown: false }} />
+        <Stack.Screen name="lo-de-hoy" options={{ headerShown: false }} />
         <Stack.Screen name="explorar" options={{ headerShown: false }} />
         <Stack.Screen name="actividad" options={{ headerShown: false }} />
         <Stack.Screen name="coleccion/[id]" options={{ headerShown: false }} />
@@ -147,6 +148,11 @@ function RootStack() {
         <Stack.Screen name="coleccion-publica/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         {/* Comentarios de un post: una hoja encima de lo que se comenta (ella misma sube y baja). */}
         <Stack.Screen name="aviso/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        {/* Personas que sigues (16 dic 2026): panel completo con ✕, como los comentarios. */}
+        <Stack.Screen name="amigos" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="personas" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="codigo" options={{ headerShown: false }} />
+        <Stack.Screen name="invita/[code]" options={{ headerShown: false }} />
         <Stack.Screen name="comentarios/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="privacidad" options={{ headerShown: false }} />
         <Stack.Screen name="tu-cuenta" options={{ headerShown: false }} />

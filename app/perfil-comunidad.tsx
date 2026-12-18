@@ -60,8 +60,9 @@ export default function CommunityProfileScreen() {
         setBio(DEMO_ME.bio);
         return;
       }
-      setFirstName(data.user?.user_metadata?.first_name ?? '');
-      setLastName(data.user?.user_metadata?.last_name ?? '');
+      // Sin nombre guardado, el que dio Apple o Google al entrar se propone (16 dic 2026).
+      setFirstName(data.user?.user_metadata?.first_name ?? data.user?.user_metadata?.given_name ?? '');
+      setLastName(data.user?.user_metadata?.last_name ?? data.user?.user_metadata?.family_name ?? '');
       setHasName(!!data.user?.user_metadata?.first_name);
       setAvatarUri(data.user?.user_metadata?.avatar_url ?? null);
       if (data.user) {

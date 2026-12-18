@@ -35,6 +35,7 @@ import { cartaByHeading, cartaSignature, isCartaHeading, isCartaName, joinCarta,
 import { compareDishNames, dishKey } from '@/lib/dish-identity';
 import { declineDishPair, getDeclinedDishPairs, isDeclinedPair } from '@/lib/dish-links';
 import { track } from '@/lib/analytics';
+import { afterMenuPublished } from '@/lib/store-review';
 
 /** Sugerencia de unir un platillo nuevo con uno parecido que ya tiene fotos. */
 export type DishLinkSuggestion = {
@@ -964,6 +965,8 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
       });
       const cartaSaved = await saveCartaIfChanged(clean);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+      // El tercer día con menú: calificar Patio en la tienda, una vez (lib/store-review.ts).
+      if (!live) void afterMenuPublished(schedule?.fecha ?? localMenuDate()).catch(() => {});
       // Publicar publica y regresa a Menús con el aviso arriba (Parco, 24 nov:
       // antes se abría el póster con «Publicado» y se veía otra vez). Cambiar
       // el de hoy no vuelve a avisar a quienes te siguen (el servidor avisa una

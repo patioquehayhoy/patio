@@ -616,21 +616,37 @@
   body.ov .ovh{display:flex;grid-column:1/-1;align-items:baseline;gap:12px;margin:24px 0 -16px;font:800 28px/34px var(--brand)}
   body.ov .ovh small{font:400 15px/20px var(--ui);color:var(--mute)}
   /* Materiales */
-  .stack .ly{position:absolute;left:40px;width:340px;height:236px;border-radius:26px;transform:rotateX(56deg) rotateZ(-40deg);transform-origin:50% 50%}
-  .stack .l1{top:330px;background:#DEDCD5;box-shadow:0 0 0 1px rgba(17,18,20,.1)}
-  .stack .l2{top:170px;background:rgba(248,248,245,.45);box-shadow:inset 0 0 0 1px rgba(17,18,20,.1)}
-  .stack .l3{top:10px;background:rgba(248,248,245,.45);box-shadow:inset 0 0 0 1px rgba(17,18,20,.1)}
+  .stack{}
+  .st3{position:absolute;left:70px;top:262px;width:340px;height:236px;transform-style:preserve-3d;transform:rotateX(55deg) rotateZ(-42deg);pointer-events:none;will-change:transform}
+  .stack .ly{position:absolute;inset:0;border-radius:26px;transform-style:preserve-3d}
+  .stack .ly:before,.stack .ly:after{content:"";position:absolute;inset:0;border-radius:26px}
+  .stack .l1{transform:translateZ(0)} .stack .l2{transform:translateZ(172px)} .stack .l3{transform:translateZ(344px)}
+  .stack .l1:before{transform:translateZ(-3px);background:#D6D3CC}
+  .stack .l1:after{display:none}
+  .stack .l2:before{transform:translateZ(-3px);background:#E6E4DE}
+  .stack .l2:after{display:none}
+  .stack .l3:before{display:none}
+  .stack .l3:after{display:none}
+  .st3 .floor{position:absolute;inset:-90px;border-radius:50%;transform:translateZ(-40px);background:radial-gradient(closest-side,rgba(255,106,61,.16),rgba(255,176,120,.1) 45%,rgba(255,214,170,0) 100%)}
+  .st3 .gd{position:absolute;width:0;height:344px;border-left:1px dashed rgba(17,18,20,.22);transform-origin:0 0;transform:rotateX(90deg)}
   .stack .lyin{position:absolute;inset:0;border-radius:26px;overflow:hidden}
-  .g-map{position:absolute;inset:0;background:linear-gradient(90deg,transparent 30%,#F3F2EE 30%,#F3F2EE 33%,transparent 33%),linear-gradient(0deg,transparent 56%,#F3F2EE 56%,#F3F2EE 59%,transparent 59%),#DEDCD5}
-  .g-card{position:absolute;left:16px;right:16px;height:48px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px var(--line);padding:10px 12px}
-  .g-card:nth-child(2){top:120px} .g-card:nth-child(3){top:176px}
-  .g-card b,.g-sheet b,.d-sheet b,.n-sheet b,.blk{display:block;height:7px;border-radius:4px;background:rgba(17,18,20,.16);width:62%;margin-bottom:6px}
-  .g-card b.s,.g-sheet b.s,.d-sheet b.s,.n-sheet b.s,.blk.s{width:38%;background:rgba(17,18,20,.09)}
-  .g-sheet{position:absolute;left:0;right:0;bottom:0;height:150px;background:#fff;border-radius:26px 26px 0 0;padding:10px 20px;box-shadow:0 0 0 1px rgba(17,18,20,.08)}
-  .g-sheet i,.d-sheet i,.n-sheet i{display:block;width:36px;height:4px;border-radius:2px;background:rgba(17,18,20,.16);margin:0 auto 14px}
-  .g-search{position:absolute;left:16px;right:16px;top:16px;height:40px;border-radius:20px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 4px 12px rgba(0,0,0,.08);display:flex;align-items:center;gap:8px;padding:0 14px;font:400 13px/18px var(--ui);color:var(--soft)}
-  .g-tab{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);height:44px;padding:0 18px;border-radius:22px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2),0 4px 12px rgba(0,0,0,.08);display:flex;align-items:center;gap:26px;font-size:20px;color:var(--soft)}
-  .g-tab i:first-child{color:var(--accent)}
+  .l1 .lyin{background:#E9E7E1;box-shadow:inset 0 0 0 1px rgba(17,18,20,.08)}
+  .l1 svg{position:absolute;inset:0;width:100%;height:100%}
+  .l1 .pn2{width:24px;height:24px;border-radius:12px 12px 12px 0}
+  .l1 .pn2 .gir{font-size:13px}
+  .l2 .lyin{background:linear-gradient(160deg,rgba(255,255,255,.5),rgba(255,255,255,.18))}
+  .g-sheet{position:absolute;left:0;right:0;bottom:0;height:168px;background:linear-gradient(170deg,#fff 40%,#F7F6F2);border-radius:26px 26px 0 0;padding:8px 16px 0;box-shadow:0 0 0 1px rgba(17,18,20,.08)}
+  .g-sheet>i{display:block;width:36px;height:5px;border-radius:3px;background:rgba(17,18,20,.18);margin:0 auto 10px}
+  .g-row{display:flex;align-items:center;gap:10px;height:44px}
+  .g-row img{width:32px;height:32px;border-radius:8px;object-fit:cover;flex:none}
+  .g-row b{display:block;font:600 11px/14px var(--ui);color:var(--ink)}
+  .g-row small{display:block;font:400 9px/12px var(--ui);color:var(--mute)}
+  .l3 .lyin{background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(246,245,241,.16) 55%,rgba(255,255,255,.4));box-shadow:inset 0 0 0 1px rgba(17,18,20,.1)}
+  .l3 .lyin:before{display:none}
+  .g-search{position:absolute;left:16px;right:16px;top:16px;height:36px;border-radius:18px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(0,0,0,.14),0 6px 14px rgba(0,0,0,.1);display:flex;align-items:center;gap:8px;padding:0 12px;font:400 11px/14px var(--ui);color:var(--soft)}
+  .g-tab{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);height:42px;padding:0 4px;border-radius:21px;background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(0,0,0,.14),0 6px 14px rgba(0,0,0,.1);display:flex;align-items:center;gap:2px;font-size:17px;color:var(--soft)}
+  .g-tab span{width:52px;height:34px;border-radius:17px;display:grid;place-items:center}
+  .g-tab span:first-child{color:var(--accent);background:var(--fill)}
   .lyl{position:absolute;left:520px;width:300px;font:400 15px/22px var(--ui);color:var(--soft);border-top:.5px solid rgba(17,18,20,.14);padding-top:12px}
   .lyl b{display:block;font-weight:600;color:var(--ink)}
   /* Movimiento: demos que se repiten */
@@ -753,6 +769,20 @@
   .calle .dim2 b{display:block}
   .calle>div:last-child{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
   .calle .rl{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-bottom:56px}
+
+  /* Hoy: un post del lugar y una lista de alguien (17 dic 2026) */
+  .hp-h{display:flex;align-items:center;gap:12px;padding:12px 16px}
+  .hp-h .lg{width:32px;height:32px;border-radius:8px;overflow:hidden;flex:none}.hp-h .lg img{width:100%;height:100%;object-fit:cover}
+  .hp-h .nm{flex:1;min-width:0}.hp-h .nm b{display:block;font:600 15px/20px var(--ui);color:var(--ink)}.hp-h .nm b i{font:11px "Ionicons";color:var(--accent);font-style:normal}
+  .hp-h .nm small{display:block;font:400 13px/18px var(--ui);color:var(--soft)}
+  .hp-h .s32{height:32px;padding:0 12px;border-radius:8px;background:var(--accent);color:#fff;font:600 15px/20px var(--ui);display:flex;align-items:center;flex:none}
+  .hp-ph{width:390px;height:390px;background:center/cover}
+  .hp-ac{display:flex;gap:16px;padding:12px 16px 4px;color:var(--ink)}.hp-ac span{display:flex;align-items:center;gap:4px;font:400 13px/18px var(--ui)}.hp-ac i{font:20px "Ionicons";font-style:normal}
+  .hp-tx{padding:4px 16px 0;font:400 15px/20px var(--ui);color:var(--ink)}
+  .hp-ls{padding:24px 16px 0}.hp-ls h4{font:21px/26px var(--brand);color:var(--ink);margin:0}
+  .hp-ls p{font:400 15px/20px var(--ui);color:var(--soft);margin-top:4px}
+  .hp-ls .au{white-space:nowrap}.hp-ls .au img{display:inline-block;width:20px;height:20px;border-radius:10px;vertical-align:-4px}.hp-ls .au b{color:var(--ink);font-weight:600}
+  .hp-ls .th{display:flex;gap:2px;margin-top:12px}.hp-ls .th span{flex:1;height:118px;background:center/cover}.hp-ls .th span:first-child{border-radius:12px 0 0 12px}.hp-ls .th span:last-child{border-radius:0 12px 12px 0}
   /* Aviso a pantalla completa */
   .strip{margin:0 16px;border-radius:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;gap:11px;align-items:center;padding:13px 14px}
   .strip img{width:38px;height:38px;border-radius:9px;flex:none}
@@ -760,6 +790,110 @@
   .strip .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
   .strip .hd b{font:600 15px/20px var(--ui)} .strip .hd small{font:400 13px/18px var(--ui);color:var(--mute)}
   .strip p{font:400 15px/20px var(--ui)}
+  /* Listas y amigos (16 dic 2026) */
+  .ls{color:var(--ink)}
+  .ls-nav{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:22px}
+  .ls-r{display:flex;align-items:center;gap:8px}
+  .ls-m{font-size:22px;width:44px;text-align:center}
+  .ls-g{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+  .ls-g.on{color:var(--accent)}
+  .ls-tt{font:600 17px/22px var(--ui);flex:1;text-align:center}
+  .ls-sub{text-align:center;font:400 13px/18px var(--ui);color:var(--soft);margin:-4px 0 8px}
+  .ls-pad{padding:0 16px}
+  .ls-t{font:32px/39px var(--brand);margin:4px 0 0}
+  .ls-d{font:400 15px/20px var(--ui);margin:4px 0 0}
+  .ls-by{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}
+  .ls-au{display:flex;align-items:center;gap:8px;font:400 15px/20px var(--ui);color:var(--soft)}
+  .ls-av{width:24px;height:24px;border-radius:50%;background:rgba(118,118,128,.12);display:grid;place-items:center;font:600 11px var(--ui);color:var(--soft)}
+  .ls-fl{display:flex;align-items:center;gap:8px;font:400 13px/18px var(--ui);color:var(--soft)}
+  .ls-fc{display:flex;flex:none}.ls-fc img{width:16px;height:16px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--bg);margin-left:-4px}.ls-fc img:first-child{margin-left:0}
+  .ls-box{margin-top:24px;background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+  .ls-row{display:flex;gap:12px;padding:12px}
+  .ls-row b{display:block;font:600 16px/21px var(--ui)}.ls-row b em{font-style:normal;color:var(--accent);font-size:13px}
+  .ls-row small{display:block;font:400 13px/18px var(--ui);color:var(--soft)}.ls-row small .ion{font-size:11px}
+  .ls-row p{font:400 15px/20px var(--ui);margin:4px 0 0}
+  .ls-tile{width:44px;height:44px;border-radius:11px;flex:none;display:grid;place-items:center;background:rgba(118,118,128,.12);color:var(--soft);font-size:22px}
+  .ls-tile.lg{background:#2b4c7e;color:#fff;font:600 17px var(--ui)}
+  .ls-prof{display:flex;align-items:center;gap:16px;margin-top:4px}.ls-prof b{font:600 17px/22px var(--ui);display:block}.ls-prof small{font:400 15px/20px var(--ui);color:var(--soft)}
+  .ls-big{width:80px;height:80px;border-radius:50%;background:rgba(118,118,128,.12);display:grid;place-items:center;font:600 32px var(--ui);color:var(--soft)}
+  .ls-btn{height:44px;border-radius:11px;background:rgba(118,118,128,.12);display:grid;place-items:center;font:600 15px var(--ui);margin-top:12px}
+  .ls-tabs{display:flex;justify-content:space-around;margin-top:8px;font-size:24px;color:var(--mute)}.ls-tabs i{padding:10px 24px}.ls-tabs i.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+  .ls-ed{padding:16px 0}.ls-ed>small{font:400 13px/18px var(--ui);color:var(--mute)}
+  .ls-st{font:21px/26px var(--brand);margin:4px 0 0}
+  .ls-d2{font:400 15px/20px var(--ui);color:var(--soft);margin:4px 0 0}
+  .ls-pl{display:flex;align-items:center;gap:8px;margin-top:8px;font:400 13px/18px var(--ui);color:var(--soft)}
+  .ls-ed .ls-fl{margin-top:8px}
+  .ls-th{display:flex;flex:none}.ls-th img,.ls-th span{width:24px;height:24px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 1px var(--bg);margin-left:-6px;background:#2b4c7e;color:#fff;font:600 9px/24px var(--ui);text-align:center}.ls-th>:first-child{margin-left:0}
+  .ls-pp{display:flex;align-items:center;gap:12px;padding:12px 0}.ls-pp img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+  .ls-pp div{flex:1;min-width:0}.ls-pp b{display:block;font:600 16px/21px var(--ui)}.ls-pp small{font:400 13px/18px var(--ui);color:var(--soft)}
+  .ls-pp span{height:32px;padding:0 12px;border-radius:8px;background:rgba(118,118,128,.12);display:grid;place-items:center;font:600 13px var(--ui);flex:none}
+  /* ── Crecimiento: entrar, invitaciones, sugerencias y correos (16 dic 2026) ── */
+  .gr-acc{position:absolute;inset:0;background-size:cover;background-position:center;color:#fff}
+  .gr-acc:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.3) 46%,rgba(0,0,0,.82))}
+  .gr-acc.biz:before{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.1) 40%,rgba(0,0,0,.78))}
+  .gr-acc .sb{position:relative;color:#fff}
+  .gr-back{position:absolute;left:14px;top:62px;width:44px;height:44px;border-radius:22px;background:rgba(0,0,0,.22);display:grid;place-items:center;font-size:20px;color:#fff;z-index:2}
+  .gr-acc.biz .gr-back{top:64px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+  .gr-col{position:absolute;left:16px;right:16px;bottom:66px;display:flex;flex-direction:column;z-index:1}
+  .gr-mark{width:64px;height:64px;margin:0 0 16px -6px;object-fit:contain}
+  .gr-tt{font:800 32px/39px var(--brand);max-width:350px}
+  .gr-bd{font:400 15px/20px var(--ui);color:rgba(255,255,255,.76);margin-top:8px;max-width:350px}
+  .gr-soc{display:flex;flex-direction:column;gap:12px;margin-top:24px;align-self:stretch}
+  .gr-ap,.gr-go{height:50px;border-radius:12.5px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px}
+  .gr-ap{font:600 19px/24px var(--sys);color:#000;letter-spacing:-.2px} .gr-ap .ion{font-size:20px;margin-top:-4px}
+  .gr-go{gap:8px;font:600 17px/22px var(--ui);color:#1F1F1F;box-shadow:inset 0 0 0 1px #747775} .gr-go img{width:20px;height:20px}
+  .gr-lb{font:600 13px/18px var(--ui);color:rgba(255,255,255,.76);margin-top:24px}
+  .gr-in{height:50px;margin-top:6px;border-radius:12.5px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);display:flex;align-items:center;padding:0 16px;font:400 16px/21px var(--ui);color:rgba(255,255,255,.55)}
+  .gr-send{height:50px;margin-top:16px;border-radius:12.5px;background:var(--accent);display:grid;place-items:center;font:600 16px/21px var(--ui);color:#fff}
+  .gr-pv{margin-top:12px;text-align:center;font:400 12px/16px var(--ui);color:rgba(248,248,245,.62)} .gr-pv u{color:rgba(248,248,245,.86)}
+  .gr-biz{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px 66px;z-index:1}
+  .gr-brand{flex:1;display:grid;place-items:center}
+  .gr-logo{position:relative} .gr-logo img{width:230px;height:86px;object-fit:contain}
+  .gr-pair{position:absolute;top:100%;left:-60px;right:-60px;margin-top:12px;text-align:center;font:800 15px/20px var(--brand);color:#F8F8F5} .gr-pair p+p{color:rgba(248,248,245,.7)}
+  .gr-act{display:flex;flex-direction:column;align-items:stretch}
+  .gr-act .gr-soc{margin:0 0 12px}
+  .gr-t2{font:800 26px/32px var(--brand);color:#F8F8F5;margin-bottom:8px}
+  .gr-sub{font:400 15px/20px var(--ui);color:rgba(248,248,245,.7);margin-bottom:16px}
+  .gr-hint{font:400 13px/18px var(--ui);color:rgba(255,255,255,.76);margin:24px 0 -16px}
+  .gr-act .gr-hint{margin:0 0 8px}
+  .gr-gf{align-self:stretch;height:50px;border-radius:12.5px;border:1px solid rgba(255,255,255,.2);background:rgba(16,16,16,.32);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;align-items:center;gap:8px;padding:0 4px 0 16px;font:400 16px/21px var(--ui);color:rgba(248,248,245,.45)}
+  .gr-gf span{flex:1} .gr-gf .ion{width:40px;height:40px;border-radius:10px;background:var(--accent);display:grid;place-items:center;font-size:20px;color:#fff}
+  .gr-ft{padding-top:24px;text-align:center;font:400 13px/18px var(--ui);color:rgba(248,248,245,.45)} .gr-ft b{font-weight:600;color:rgba(248,248,245,.7)}
+  .ut.p img{width:100%;height:100%;object-fit:cover}
+  .ug.pl{margin:0 16px;background:none;border-radius:0} .ug.pl:after{display:none} .ug.pl .ur{padding-left:0} .ug.pl .ub{padding-right:0} .ug.pl .ur:before{inset:6px -6px}
+  .ul.pl{padding-left:0;padding-right:0}
+  .ul .va{flex:none;display:flex;align-items:center;gap:2px;color:var(--accent)} .ul .va .ion{font-size:12px}
+  .b36.w{min-width:135px;padding:0 12px}
+  .dkm .tg.off{background:rgba(255,255,255,.22)}
+  .gr-tabs{display:flex;margin:0 16px} .gr-tabs span{flex:1;position:relative;height:44px;display:grid;place-items:center;font:600 15px/20px var(--ui);color:var(--mute)}
+  .gr-tabs .on{color:var(--ink)} .gr-tabs .on:after{content:"";position:absolute;left:32px;right:32px;bottom:0;height:2px;border-radius:1px;background:var(--ink)}
+  .gr-ch{height:52px;display:flex;align-items:center;gap:10px;padding:0 16px;font-size:22px;box-shadow:inset 0 -1px var(--line)}
+  .gr-ch .ut{width:36px;height:36px;margin:0;font:600 15px/20px var(--ui)} .gr-ch b{font:600 16px/21px var(--ui)}
+  .gr-chat{padding:16px}
+  .gr-day{text-align:center;font:400 12px/16px var(--ui);color:var(--mute);margin-bottom:12px}
+  .gr-bub{margin-left:auto;max-width:304px;background:var(--fill);border-radius:18px;border-bottom-right-radius:6px;padding:10px 14px 8px;font:400 15px/20px var(--ui);overflow-wrap:anywhere}
+  .gr-bub u{text-decoration-color:rgba(17,18,20,.4)} .gr-bub small{display:block;text-align:right;font:400 11px/14px var(--ui);color:var(--mute);margin-top:4px}
+  .gr-mail{background:#fff;color:#1D1D1F;font-family:var(--sys)}
+  .gr-mh{padding:8px 24px 16px;box-shadow:inset 0 -1px #D2D2D7}
+  .gr-ms{font:600 20px/25px var(--sys);color:#1D1D1F}
+  .gr-mf{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .gr-mf img{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px #E5E5E0} .gr-mf div{flex:1} .gr-mf b{display:block;font:600 15px/20px var(--sys)} .gr-mf small{font:400 13px/18px var(--sys);color:#6E6E73} .gr-mf span{font:400 13px/18px var(--sys);color:#6E6E73}
+  .gr-eb{padding:28px 24px 0}
+  .gr-el{width:48px;height:48px;border:1px solid #E5E5E0;border-radius:11px;margin-bottom:32px}
+  .gr-et{font:600 24px/30px var(--sys);margin-bottom:8px}
+  .gr-ep{font:400 17px/24px var(--sys);margin-bottom:16px} .gr-ep.l{margin-bottom:24px}
+  .gr-eo{display:inline-block;padding:15px 24px;border-radius:12.5px;background:#F2612F;color:#fff;font:600 17px/20px var(--sys);margin-bottom:32px}
+  .gr-epl{display:flex;justify-content:space-between;font:600 15px/20px var(--sys)} .gr-epl a{color:#0066CC}
+  .gr-epr{display:flex;align-items:center;gap:12px;margin-top:12px}
+  .gr-epr img,.gr-epr i{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+  .gr-epr i{background:#EFEFF0;display:grid;place-items:center;font:600 17px/22px var(--sys);font-style:normal;color:#6E6E73}
+  .gr-epr div{flex:1;min-width:0} .gr-epr b{display:block;font:600 15px/20px var(--sys)} .gr-epr small{display:block;font:400 13px/18px var(--sys);color:#6E6E73}
+  .gr-epr span{padding:8px 16px;border-radius:9px;background:#EFEFF0;font:600 15px/20px var(--sys);white-space:nowrap}
+  .gr-ef{margin-top:32px;padding-top:16px;border-top:1px solid #D2D2D7;font:400 12px/16px var(--sys);color:#6E6E73} .gr-ef a{color:#0066CC}
+  .gr-tb{position:absolute;display:grid;grid-template-columns:1.45fr 1.25fr .8fr .7fr;column-gap:16px}
+  .gr-tb>*{padding:8px 0;border-top:.5px solid rgba(17,18,20,.14);font:400 13px/18px var(--ui);color:var(--soft)}
+  .gr-tb .h{font:600 13px/18px var(--ui);color:var(--ink);border-top:0;padding-top:0}
+  .gr-tb .k{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -1078,12 +1212,15 @@
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey"></p><h2 class="hl"><b>Materiales.</b> El vidrio es para navegar; el contenido va sobre papel.</h2></div>
   <div class="a stack" style="left:120px;top:232px;width:820px;height:600px">
-    <div class="ly l3"><div class="lyin"><span class="g-search"><i class="ion">&#xf55f;</i>¿Qué se te antoja?</span><span class="g-tab"><i class="ion">&#xf443;</i><i class="gir">&#xe007;</i><i class="ion">&#xf4ac;</i></span></div></div>
-    <div class="ly l2"><div class="lyin"><span class="g-sheet"><i></i><b></b><b class="s"></b><b></b><b class="s"></b></span></div></div>
-    <div class="ly l1"><div class="lyin"><span class="g-map"></span><span class="g-card"><b></b><b class="s"></b></span><span class="g-card"><b></b><b class="s"></b></span></div></div>
+    <div class="st3">
+      <i class="floor"></i><i class="gd" style="left:7.6px;top:7.6px"></i><i class="gd" style="left:332.4px;top:7.6px"></i><i class="gd" style="left:7.6px;top:228.4px"></i><i class="gd" style="left:332.4px;top:228.4px"></i>
+      <div class="ly l1"><div class="lyin"><svg viewBox="0 0 340 236" preserveAspectRatio="none"><rect width="340" height="236" fill="#E9E7E1"/><path d="M196 -10 Q230 60 214 120 T250 250" fill="none" stroke="#D3DBE3" stroke-width="16"/><rect x="34" y="128" width="86" height="62" rx="10" fill="#DCE2D2"/><g stroke="#FBFAF7" fill="none" stroke-linecap="round"><path d="M-10 64H350M-10 118H350M-10 200H350" stroke-width="5"/><path d="M60 -10V250M138 -10V250M282 -10V250" stroke-width="5"/><path d="M-10 30H350M-10 162H350M100 -10V250M246 -10V250" stroke-width="2.5" opacity=".9"/><path d="M-10 236L340 6" stroke-width="9"/></g><path d="M-10 236L340 6" stroke="#F2E7CF" stroke-width="5" fill="none"/></svg><i class="pn2 on" style="left:84px;top:84px"><i class="gir">&#xe006;</i></i><i class="pn2" style="left:176px;top:132px"><i class="gir">&#xe002;</i></i><i class="pn2 on" style="left:258px;top:176px"><i class="gir">&#xe004;</i></i><i class="pn2" style="left:226px;top:40px"><i class="gir">&#xe003;</i></i></div></div>
+      <div class="ly l2"><div class="lyin"><div class="g-sheet"><i></i><div class="g-row"><img src="img/listas/lugar-1.jpg" alt=""><div><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div></div><div class="g-row"><img src="img/listas/lugar-2.jpg" alt=""><div><b>Cocina Doña Mary</b><small>San Pedro de los Pinos · 1.1 km</small></div></div><div class="g-row"><img src="img/listas/lugar-3.jpg" alt=""><div><b>Pozolería La Güera</b><small>Portales Norte · 2 km</small></div></div></div></div></div>
+      <div class="ly l3"><div class="lyin"><span class="g-search"><i class="ion">&#xf55f;</i>¿Qué se te antoja?</span><span class="g-tab"><span><i class="ion">&#xf443;</i></span><span><i class="gir">&#xe007;</i></span><span><i class="ion">&#xf4ac;</i></span></span></div></div>
+    </div>
     <p class="lyl" style="top:96px"><b>Controles</b>Vidrio: 20 de blur en claro, 16 en oscuro, con su filo de 20 %.</p>
-    <p class="lyl" style="top:276px"><b>Hoja</b>Superficie lisa, esquina 26 arriba y sin sombra.</p>
-    <p class="lyl" style="top:456px"><b>Contenido</b>Lienzo, mapa y cajas. Nunca vidrio.</p>
+    <p class="lyl" style="top:246px"><b>Hoja</b>Superficie lisa, esquina 26 arriba y sin sombra.</p>
+    <p class="lyl" style="top:400px"><b>Contenido</b>Lienzo, mapa y cajas. Nunca vidrio.</p>
   </div>
   <ul class="a rl" style="left:1010px;top:254px;width:470px">
     <li><b>Vidrio</b>Solo en lo que flota: buscador, filtros, barra de abajo, círculos de la ficha y menús.</li>
@@ -1326,6 +1463,55 @@
     <li><b>Dirección</b>Un renglón, con la letra de los datos. Sin negritas, sin minutos ni km.</li>
     <li><b>Sucursales</b>La tiendita dice cuántas más hay y abre el Mapa con todas.</li>
     <li><b>Flechas</b>De 12 junto a un texto y de 16 en una fila. La que baja abre ahí mismo; la que va a la derecha lleva a otro lado.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="n-lis" data-part="4">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Listas y amigos.</b> Una lista se lee como revista; las caras dicen quién de los que sigues.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px">
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv ls">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="ls-nav"><i class="ion">&#xf229;</i><span class="ls-r"><i class="ion ls-m">&#xf2ce;</i><span class="ls-g ion">&#xf1a9;</span><span class="ls-g ion">&#xf13d;</span></span></div>
+      <div class="ls-pad"><p class="ls-t">Tacos que sí valen la pena</p><p class="ls-d">Pastor, suadero y campechanos, de la Narvarte a la Doctores.</p>
+      <div class="ls-by"><span class="ls-au"><span class="ls-av">C</span>Caro M.</span><span class="ls-fl"><span class="ls-fc"><img src="img/listas/cara-1.jpg" alt=""><img src="img/listas/cara-2.jpg" alt=""><img src="img/listas/cara-3.jpg" alt=""></span>Ana, Luis y 3 más</span></div>
+      <div class="ls-box"><div class="ls-row"><span class="ls-tile lg">FD</span><div><b>Fondita Dev <em>✓</em></b><small>Narvarte · <i class="ion">&#xf595;</i> 4.8 (126) · Menú $95</small><p>«La gringa de pastor con piña. Llega antes de la una o se acaba el suadero.»</p></div></div><div class="ls-row"><span class="ls-tile"><i class="ion">&#xf536;</i></span><div><b>Cocina Grande Dev 6 <em>✓</em></b><small>Unidad Habitacional Vicente Guerrero · <i class="ion">&#xf595;</i> 4.5 (312)</small><p>«En temporada, los chiles en nogada; el resto del año, las enchiladas.»</p></div></div></div></div>
+    </div></div></div><p class="cap2"><b>De un amigo</b> · guardar arriba</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv ls">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="ls-nav"><i class="ion">&#xf229;</i><span class="ls-r"><span class="ls-g ion">&#xf13d;</span></span></div>
+      <div class="ls-pad"><p class="ls-t">Comida corrida de menos de $100</p><p class="ls-d">Donde como entre semana sin gastar de más.</p>
+      <div class="ls-by"><span class="ls-au"><span class="ls-av">V</span>Valeria M.</span><span class="ls-fl">24 personas la guardaron</span></div>
+      <div class="ls-box"><div class="ls-row"><span class="ls-tile lg">FD</span><div><b>Fondita Dev <em>✓</em></b><small>Narvarte · <i class="ion">&#xf595;</i> 4.8 (126) · Menú $95</small></div></div><div class="ls-row"><span class="ls-tile"><i class="ion">&#xf536;</i></span><div><b>Cocina Carmelita</b><small>Doctores · <i class="ion">&#xf595;</i> 4.6 (58)</small><p>«Te sirven doble arroz si pides. Las tortitas de los viernes.»</p></div></div></div></div>
+    </div></div></div><p class="cap2"><b>La tuya</b> · cuántos, nunca quién</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv ls">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="ls-nav"><i class="ion">&#xf229;</i></div>
+      <div class="ls-pad"><div class="ls-prof"><span class="ls-big">C</span><div><b>Caro M.</b><small>2 reseñas · 6 seguidores · 4 seguidos</small></div></div>
+      <div class="ls-btn">Siguiendo</div>
+      <div class="ls-tabs"><i class="ion">&#xf356;</i><i class="ion">&#xf599;</i><i class="ion on">&#xf3bb;</i></div>
+      <div class="ls-ed"><small>3 lugares</small><p class="ls-st">Tacos que sí valen la pena</p><p class="ls-d2">Pastor, suadero y campechanos, de la Narvarte a la Doctores.</p><div class="ls-pl"><span class="ls-th"><img src="img/listas/lugar-1.jpg" alt=""><img src="img/listas/lugar-2.jpg" alt=""><img src="img/listas/lugar-3.jpg" alt=""></span>Fondita Dev, Cocina Grande Dev 6 y Burgers Charly</div><div class="ls-fl"><span class="ls-fc"><img src="img/listas/cara-1.jpg" alt=""><img src="img/listas/cara-2.jpg" alt=""><img src="img/listas/cara-3.jpg" alt=""></span>Ana, Luis y 3 más siguen estos lugares</div></div>
+      <div class="ls-ed"><small>12 lugares</small><p class="ls-st">Comida corrida para la semana entera cerca de la oficina en Polanco</p><p class="ls-d2">Lo que como de lunes a viernes sin gastar más de $120.</p><div class="ls-pl"><span class="ls-th"><img src="img/listas/lugar-3.jpg" alt=""><span>FD</span><img src="img/listas/lugar-1.jpg" alt=""></span>Fondita Dev, Cocina Grande Dev 6 y 10 más</div><div class="ls-fl"><span class="ls-fc"><img src="img/listas/cara-4.jpg" alt=""></span>Toño sigue 4 de estos lugares</div></div></div>
+    </div></div></div><p class="cap2"><b>Perfil › Listas</b> · índice de revista</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv ls">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="ls-nav"><i class="ion">&#xf24a;</i><span class="ls-tt">Personas que sigues</span><i class="ion" style="visibility:hidden">&#xf24a;</i></div>
+      <p class="ls-sub">Siguen estos lugares</p>
+      <div class="ls-pad">
+        <div class="ls-pp"><img src="img/listas/cara-1.jpg" alt=""><div><b>Ana Ruiz</b><small>Sigue todos</small></div><span>Siguiendo</span></div>
+        <div class="ls-pp"><img src="img/listas/cara-2.jpg" alt=""><div><b>Luis Ortega</b><small>Sigue 2 de 3</small></div><span>Siguiendo</span></div>
+        <div class="ls-pp"><img src="img/listas/cara-3.jpg" alt=""><div><b>Mariana del Pedregal de San Ángel</b><small>Sigue 1 de 3</small></div><span>Siguiendo</span></div>
+        <div class="ls-pp"><img src="img/listas/cara-4.jpg" alt=""><div><b>Toño</b><small>Sigue 1 de 3</small></div><span>Siguiendo</span></div>
+        <div class="ls-pp"><img src="img/listas/cara-5.jpg" alt=""><div><b>Pau G.</b><small>Sigue 1 de 3</small></div><span>Siguiendo</span></div>
+      </div>
+    </div></div></div><p class="cap2"><b>Al tocar las caras</b> · panel completo con ✕</p></div>
+  </div>
+  <ul class="a rl" style="left:1216px;top:236px;width:264px">
+    <li><b>Cuadrado lugar, redondo persona</b>Las fotitos de 24 son sus lugares (logo, foto o dibujo, salen solas); las caras, gente que sigues.</li>
+    <li><b>Las caras se tocan</b>En una fila de lugar, en una lista o en el perfil: abren «Personas que sigues». La fila enseña tres; el panel, a todos.</li>
+    <li><b>Privado</b>Quién guardó una lista no sale nunca, ni para quien la armó: solo cuántos.</li>
+    <li><b>Sin botón grande</b>Guardar va arriba en vidrio, junto a compartir; guardada, llena en naranja.</li>
   </ul>
   <span class="pn"></span>
 </section>
@@ -1708,6 +1894,307 @@
   <span class="pn">23</span>
 </section>
 
+<section class="pg" id="n-ent" data-part="5">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Entrar.</b> Con Apple, con Google o con tu correo; al terminar, a donde ibas.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:32px">
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp dark">
+      <div class="gr-acc" style="background-image:url('../assets/hero/botanica-5.jpg')">
+        <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+        <span class="gr-back ion">&#xf229;</span>
+        <div class="gr-col">
+          <img class="gr-mark" src="../assets/images/p-icon-transparent-blanco.png" alt="">
+          <p class="gr-tt">Entra a Patio.</p>
+          <p class="gr-bd">Para avisarte cuando tus lugares publiquen.</p>
+          <p class="gr-hint">La última vez entraste con Google.</p>
+          <div class="gr-soc"><div class="gr-ap"><i class="ion">&#xf3d8;</i>Continuar con Apple</div><div class="gr-go"><img src="../assets/images/google-g@2x.png" alt="">Continuar con Google</div></div>
+          <p class="gr-lb">Correo</p>
+          <div class="gr-in">tu@correo.com</div>
+          <div class="gr-send">Enviar código</div>
+          <p class="gr-pv">Al continuar aceptas el <u>Aviso de privacidad</u>.</p>
+        </div>
+      </div>
+    </div></div></div><p class="cap2"><b>Comensal</b> · caso largo: los tres caminos y la última vez</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp dark">
+      <div class="gr-acc biz" style="background-image:url('../assets/hero/botanica-3.jpg')">
+        <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+        <span class="gr-back ion">&#xf229;</span>
+        <div class="gr-biz">
+          <div class="gr-brand"><div class="gr-logo"><img src="../assets/images/logo-blanco.png" alt="Patio"><div class="gr-pair"><p>¿Qué hay hoy?</p><p>Saaaaaaabes.</p></div></div></div>
+          <div class="gr-act">
+            <p class="gr-t2">Que te encuentren hoy.</p>
+            <p class="gr-sub">Publica tu menú del día y apareces en el&nbsp;mapa.</p>
+            <div class="gr-soc"><div class="gr-ap"><i class="ion">&#xf3d8;</i>Continuar con Apple</div><div class="gr-go"><img src="../assets/images/google-g@2x.png" alt="">Continuar con Google</div></div>
+            <div class="gr-gf"><span>tu@correo.com</span><i class="ion">&#xf133;</i></div>
+            <p class="gr-pv">Al continuar aceptas el <u>Aviso de privacidad</u>.</p>
+          </div>
+          <p class="gr-ft">¿Solo buscas algo rico? <b>Ver lo de hoy →</b></p>
+        </div>
+      </div>
+    </div></div></div><p class="cap2"><b>Negocio</b> · el texto a la izquierda; la marca, en lo que queda libre</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp dark">
+      <div class="gr-acc" style="background-image:url('../assets/hero/botanica-5.jpg')">
+        <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+        <span class="gr-back ion">&#xf229;</span>
+        <div class="gr-col">
+          <img class="gr-mark" src="../assets/images/p-icon-transparent-blanco.png" alt="">
+          <p class="gr-tt">Entra a Patio.</p>
+          <p class="gr-bd">Para comentar.</p>
+          <div class="gr-soc"><div class="gr-ap"><i class="ion">&#xf3d8;</i>Continuar con Apple</div></div>
+          <p class="gr-lb">Correo</p>
+          <div class="gr-in">tu@correo.com</div>
+          <div class="gr-send">Enviar código</div>
+          <p class="gr-pv">Al continuar aceptas el <u>Aviso de privacidad</u>.</p>
+        </div>
+      </div>
+    </div></div></div><p class="cap2"><b>Caso corto</b> · solo Apple, para comentar</p></div>
+  </div>
+  <ul class="a rl" style="left:1000px;top:236px;width:480px">
+    <li><b>Apple primero</b>Su botón oficial, en blanco sobre la foto, del alto y la esquina de nuestro botón (50 y 12.5). Arriba del correo, nunca más chico.</li>
+    <li><b>Google, como lo dibuja Google</b>Su tema claro tal cual: blanco, filo de 1 pt #747775, texto #1F1F1F y la «G» de colores; la única excepción a la paleta. En iPhone sale solo junto a Apple.</li>
+    <li><b>El título y una línea</b>Los dos accesos igual y a la izquierda: para qué entras («Para comentar», «Para guardar esta lista») o, en el negocio, «Publica tu menú del día y apareces en el mapa.» (Jev: 57&nbsp;% se anima más que con la&nbsp;larga). Con qué se entra lo dicen los botones.</li>
+    <li><b>La última vez</b>Arriba de los botones, con qué entró este teléfono («La última vez entraste con Google.»); con correo, ya viene escrito. Si escribe otro, «¿Entrar con otra cuenta?» antes de mandar el código (Jev:&nbsp;88&nbsp;%).</li>
+    <li><b>El mismo destino</b>Con Apple, con Google o con el código del correo se llega al mismo lugar: el comensal a lo que iba a hacer, el negocio a su alta o a Hoy.</li>
+    <li><b>El nombre de Apple</b>Llega una sola vez: se propone en «Tu perfil» para que la persona lo confirme. Con «Ocultar mi correo», los correos llegan igual.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="n-inv" data-part="5">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Invitaciones.</b> Un código por cuenta; entre negocios, un mes de Pro para los dos.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px">
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Ajustes</span><span class="bx"></span></div>
+      <div class="ul"><span>Negocio</span></div>
+      <div class="ug">
+        <div class="ur"><span class="ut"><i class="ion">&#xf4a3;</i></span><div class="ub"><div class="uc"><span>Equipo</span><small>Quién más publica en tu negocio</small></div><i class="ion uh">&#xf23b;</i></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf548;</i></span><div class="ub"><div class="uc"><span>Plan</span><small>Patio Gratis para negocios</small></div><i class="ion uh">&#xf23b;</i></div></div>
+      </div>
+      <div class="ul"><span>Invitaciones</span></div>
+      <div class="ug">
+        <div class="ur"><span class="ut"><i class="ion">&#xf4a7;</i></span><div class="ub"><div class="uc"><span>Invita al negocio de al lado</span><small>Llevas 30 días de Pro por invitar</small></div><i class="ion uh">&#xf23b;</i></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf5db;</i></span><div class="ub"><div class="uc"><span>Tengo un código</span><small>Si otro negocio te invitó</small></div><i class="ion uh">&#xf23b;</i></div></div>
+      </div>
+      <div class="ul"><span>Preferencias</span></div>
+      <div class="ug">
+        <div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas, respuestas y recordatorio</small></div><i class="ion uh">&#xf23b;</i></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf5ae;</i></span><div class="ub"><div class="uc"><span>Apariencia</span><small>Clara</small></div><span class="tg off"></span></div></div>
+      </div>
+    </div></div></div><p class="cap2"><b>Ajustes del negocio</b> · solo el dueño principal invita</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="gr-ch"><span class="ion">&#xf229;</span><span class="ut p">D</span><b>Cocina Doña Mary</b></div>
+      <div class="gr-chat">
+        <p class="gr-day">Hoy</p>
+        <div class="gr-bub">Publico mi menú del día en Patio y la gente de la colonia lo ve. Entra con mi código K7M2QX: cuando publiques tu menú tres días, los dos ganamos un mes de Patio Pro.<br><br>iPhone: <u>https://apps.apple.com/mx/app/id6760884735</u><br>Android: <u>https://play.google.com/store/apps/details?id=com.parcomx.patio</u><br><br>Al abrir Patio, toca «Tengo un código».<br><br>— Fonda Doña Rosa<small>13:18</small></div>
+      </div>
+    </div></div></div><p class="cap2"><b>El mensaje</b> · a un negocio, firmado</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp dark">
+      <div class="gr-acc biz" style="background-image:url('../assets/hero/botanica-5.jpg')">
+        <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+        <div class="gr-biz" style="padding:0 28px 40px">
+          <div class="gr-brand"><div class="gr-logo"><img src="../assets/images/logo-blanco.png" alt="Patio"><div class="gr-pair" style="margin-top:16px"><p>¿Qué hay hoy?</p><p>Saaaaaaabes.</p></div></div></div>
+          <div class="btn gl">Entrar a Patio</div>
+          <div class="btn tx" style="margin-top:4px">¿Tienes un negocio?</div>
+          <div class="btn tx" style="margin-top:4px">Tengo un código</div>
+        </div>
+      </div>
+    </div></div></div><p class="cap2"><b>Bienvenida</b> · el código, al abrir Patio</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt"></span><span class="bx"></span></div>
+      <p class="t-screen" style="margin:4px 16px 0">Ajustes</p>
+      <div class="ul"><span>Perfil</span></div>
+      <div class="ug">
+        <div class="ur"><span class="ut"><i class="ion">&#xf4ac;</i></span><div class="ub"><div class="uc"><span>Editar perfil</span><small>Nombre, foto y descripción</small></div><i class="ion uh">&#xf23b;</i></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf3c8;</i></span><div class="ub"><div class="uc"><span>Perfil privado</span><small>Solo tus seguidores aprobados ven tus listas</small></div><span class="tg"></span></div></div>
+      </div>
+      <div class="ul"><span>Invitaciones</span></div>
+      <div class="ug">
+        <div class="ur"><span class="ut"><i class="ion">&#xf4a7;</i></span><div class="ub"><div class="uc"><span>Invita a tus amigos</span><small>2 personas llegaron con tu código</small></div><i class="ion uh">&#xf23b;</i></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf536;</i></span><div class="ub"><div class="uc"><span>Invita a tu fonda</span><small>Para ver su menú del día en Patio</small></div><i class="ion uh">&#xf23b;</i></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf5db;</i></span><div class="ub"><div class="uc"><span>Tengo un código</span><small>Si alguien te invitó a Patio</small></div><i class="ion uh">&#xf23b;</i></div></div>
+      </div>
+      <div style="height:24px"></div>
+      <div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf5a8;</i></span><div class="ub"><div class="uc"><span>¿Tienes un negocio?</span><small>Publica tu menú gratis</small></div><i class="ion uh">&#xf23b;</i></div></div></div>
+    </div></div></div><p class="cap2"><b>Ajustes del comensal</b> · amigos y su fonda</p></div>
+  </div>
+  <ul class="a rl" style="left:1216px;top:236px;width:264px">
+    <li><b>Seis letras y números</b>Sin 0, O, 1 ni I: se dicta por teléfono sin dudas.</li>
+    <li><b>Un mes de Pro</b>El negocio que llega con un código lo gana al publicar su menú tres días distintos; si lo invitó otro negocio, ese también (hasta 12 al año).</li>
+    <li><b>Comensales</b>Invitan a sus amigos y a su fonda. No ganan Pro: quien llega sale primero en sus sugerencias.</li>
+    <li><b>Dónde va</b>«Tengo un código» al abrir Patio (Jev: 71&nbsp;% sin batallar) y en Ajustes los primeros 30 días. Sin cuenta, se guarda y se usa al entrar.</li>
+    <li><b>Firmado</b>A un negocio, el mensaje largo con el nombre de quien invita (confía 53&nbsp;% contra 19&nbsp;%); a los amigos, corto y sin firma: WhatsApp ya dice quién lo manda.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="n-sug" data-part="5">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Sugerencias para ti.</b> Personas que quizá conozcas, cada una con su porqué.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:32px">
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Actividad</span><span class="bx"></span></div>
+      <div class="ul f"><span>Hoy</span></div>
+      <div class="ug">
+        <div class="ur t"><span class="ut p"><img src="img/listas/cara-2.jpg" alt=""></span><div class="ub"><div class="uc"><span class="act">A <b>Luis Ortega</b> le gustó tu reseña de <b>Fonda Poblana</b></span><small>Hoy</small></div><i class="ion" style="font-size:16px;color:var(--accent);flex:none">&#xf36a;</i></div></div>
+      </div>
+      <div class="ul"><span>Esta semana</span></div>
+      <div class="ug">
+        <div class="ur t"><span class="ut p"><img src="img/listas/cara-4.jpg" alt=""></span><div class="ub"><div class="uc"><span class="act"><b>Toño</b> comentó tu reseña de <b>Tacos El Güero</b></span><small>«Tienes razón con el pastor, mañana regreso.»</small><small>Hace 3 días</small></div><i class="ion" style="font-size:16px;color:var(--accent);flex:none">&#xf211;</i></div></div>
+      </div>
+      <div class="ul"><span>Sugerencias para ti</span><span class="va">Ver todo<i class="ion">&#xf23b;</i></span></div>
+      <div class="ug">
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-1.jpg" alt=""></span><div class="ub"><div class="uc"><b>Caro Méndez</b><small>Te invitó a Patio</small></div><span class="b36 or w">Seguir</span></div></div>
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-3.jpg" alt=""></span><div class="ub"><div class="uc"><b>Sofía Ramírez</b><small>Te sigue</small></div><span class="b36 or w">Seguir también</span></div></div>
+        <div class="ur"><span class="ut p">P</span><div class="ub"><div class="uc"><b>Pau G.</b><small>Caro y 2 más en común</small></div><span class="b36 or w">Seguir</span></div></div>
+      </div>
+    </div></div></div><p class="cap2"><b>Actividad</b> · tres al final y «Ver todo»</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Ana Ruiz</span><span class="bx"></span></div>
+      <div class="gr-tabs"><span>128 seguidores</span><span class="on">64 seguidos</span></div>
+      <div class="usearch"><i class="ion">&#xf55f;</i><span>Buscar</span></div>
+      <div class="ug pl" style="margin-top:8px">
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-2.jpg" alt=""></span><div class="ub"><div class="uc"><b>Luis Ortega</b><small>@luiso</small></div><span class="b36 gy w">Siguiendo</span></div></div>
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-4.jpg" alt=""></span><div class="ub"><div class="uc"><b>Toño</b><small>@tono.come</small></div><span class="b36 gy w">Siguiendo</span></div></div>
+      </div>
+      <div class="ul pl"><span>Sugerencias para ti</span><span class="va">Ver todo<i class="ion">&#xf23b;</i></span></div>
+      <div class="ug pl">
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-1.jpg" alt=""></span><div class="ub"><div class="uc"><b>Caro Méndez</b><small>Te invitó a Patio</small></div><span class="b36 or w">Seguir</span></div></div>
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-3.jpg" alt=""></span><div class="ub"><div class="uc"><b>Sofía Ramírez</b><small>Te sigue</small></div><span class="b36 or w">Seguir también</span></div></div>
+        <div class="ur"><span class="ut p">P</span><div class="ub"><div class="uc"><b>Pau G.</b><small>Caro y 2 más en común</small></div><span class="b36 or w">Seguir</span></div></div>
+      </div>
+    </div></div></div><p class="cap2"><b>Tus seguidos</b> · las mismas filas, sin caja</p></div>
+    <div class="z8"><div class="phone"><div class="screen dkm"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="nav"><span class="bx ion">&#xf24a;</span><span class="tt">Sugerencias para ti</span><span class="bx"></span></div>
+      <div class="ug pl" style="margin-top:4px">
+        <div class="ur"><span class="ut ac"><i class="ion">&#xf4a7;</i></span><div class="ub"><div class="uc"><b>Invita a tus amigos</b><small>2 personas llegaron con tu código</small></div><i class="ion uh">&#xf23b;</i></div></div>
+      </div>
+      <div class="ug pl">
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-1.jpg" alt=""></span><div class="ub"><div class="uc"><b>Caro Méndez</b><small>Te invitó a Patio</small></div><span class="b36 or w">Seguir</span></div></div>
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-3.jpg" alt=""></span><div class="ub"><div class="uc"><b>Sofía Ramírez</b><small>Te sigue</small></div><span class="b36 or w">Seguir también</span></div></div>
+        <div class="ur"><span class="ut p">M</span><div class="ub"><div class="uc"><b>Mariana del Pedregal de San Ángel</b><small>Sofía y 2 más en común</small></div><span class="b36 or w">Seguir</span></div></div>
+        <div class="ur"><span class="ut p"><img src="img/listas/cara-5.jpg" alt=""></span><div class="ub"><div class="uc"><b>Pau G.</b><small>3 lugares en común</small></div><span class="b36 gy w">Siguiendo</span></div></div>
+        <div class="ur"><span class="ut p">R</span><div class="ub"><div class="uc"><b>Rodrigo Ávila</b><small>2 lugares en común</small></div><span class="b36 or w">Seguir</span></div></div>
+      </div>
+    </div></div></div><p class="cap2"><b>Ver todo</b> · panel completo, en oscuro y con casos largos</p></div>
+  </div>
+  <ul class="a rl" style="left:1000px;top:236px;width:480px">
+    <li><b>Cada una con su porqué</b>Primero quien te invitó o llegó con tu código; luego quien te sigue («Seguir también»), a quien siguen las personas que sigues y quien sigue dos o más de tus lugares.</li>
+    <li><b>Nunca los contactos</b>Patio no pide la agenda del teléfono ni otras redes. Nunca sale alguien bloqueado, a quien ya sigues ni a quien quitaste.</li>
+    <li><b>Las filas de Seguidores</b>Foto, nombre, porqué y el botón de seguir en naranja, del mismo ancho en todas. Tocar la fila abre su perfil.</li>
+    <li><b>Quitar</b>Mantener presionada la fila la quita de tus sugerencias, con su confirmación. A nadie se le avisa.</li>
+    <li><b>Dónde</b>Tres al final de Actividad y de tus seguidos; «Ver todo» abre el panel completo, el mismo al que llegas al usar un código.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="n-cor" data-part="5">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Correos.</b> Pocos y útiles, con la forma de la app y su salida en cada uno.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px">
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp gr-mail">
+      <div class="sb"><span>11:02</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="gr-mh"><p class="gr-ms">Caro, Sofía y más personas en Patio</p><div class="gr-mf"><img src="../assets/images/p-icon-correo.png" alt=""><div><b>Patio</b><small>Para: ana@correo.com</small></div><span>11:00</span></div></div>
+      <div class="gr-eb">
+        <img class="gr-el" src="../assets/images/p-icon-correo.png" alt="Patio">
+        <p class="gr-et">Ana, mira quién está en Patio</p>
+        <p class="gr-ep l">Síguelas para ver los lugares que guardan y lo que opinan.</p>
+        <span class="gr-eo">Abrir Patio</span>
+        <div class="gr-epl"><span>Sugerencias para ti</span><a>Ver todo</a></div>
+        <div class="gr-epr"><img src="img/listas/cara-1.jpg" alt=""><div><b>Caro Méndez</b><small>Te invitó a Patio</small></div><span>Ver perfil</span></div>
+        <div class="gr-epr"><img src="img/listas/cara-3.jpg" alt=""><div><b>Sofía Ramírez</b><small>Te sigue</small></div><span>Ver perfil</span></div>
+        <div class="gr-epr"><i>M</i><div><b>Mariana del Pedregal de San Ángel</b><small>Luis y 2 más en común</small></div><span>Ver perfil</span></div>
+        <p class="gr-ef">Te llegó porque tienes un perfil en Patio.<br>Enviado a ana@correo.com | <a>Dejar de recibir estos correos</a><br><a>Ayuda</a> | Patio, Ciudad de México</p>
+      </div>
+    </div></div></div><p class="cap2"><b>Comensal</b> · los lunes, si no abrió Patio en 7 días</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp gr-mail">
+      <div class="sb"><span>11:02</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="gr-mh"><p class="gr-ms">Tu primer menú en Patio, en un minuto</p><div class="gr-mf"><img src="../assets/images/p-icon-correo.png" alt=""><div><b>Patio</b><small>Para: maria@correo.com</small></div><span>11:00</span></div></div>
+      <div class="gr-eb">
+        <img class="gr-el" src="../assets/images/p-icon-correo.png" alt="Patio">
+        <p class="gr-et">Tu primer menú, en un minuto</p>
+        <p class="gr-ep">Toma una foto del pizarrón o de la hoja de Fonda Poblana y Patio escribe cada platillo con su precio. Revisas, cambias lo que no hay y publicas.</p>
+        <p class="gr-ep l">Al publicarlo, lo ve quien te sigue y quien busca comer cerca.</p>
+        <span class="gr-eo">Publicar el menú</span>
+        <p class="gr-ef" style="margin-top:0">Te llegó porque abriste tu negocio en Patio esta semana.<br>Enviado a maria@correo.com | <a>Dejar de recibir estos correos</a><br><a>Ayuda</a> | Patio, Ciudad de México</p>
+      </div>
+    </div></div></div><p class="cap2"><b>Negocio</b> · día 1, si aún no publica</p></div>
+    <div class="z8"><div class="phone"><div class="screen dkm"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Notificaciones</span><span class="bx"></span></div>
+      <div class="ul"><span>Tu negocio</span></div>
+      <div class="ug">
+        <div class="ur"><span class="ut"><i class="ion">&#xf599;</i></span><div class="ub"><div class="uc"><span>Reseñas nuevas</span><small>Cuando alguien opina sobre tu Patio</small></div><span class="tg"></span></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf213;</i></span><div class="ub"><div class="uc"><span>Respuestas</span><small>Cuando alguien responde lo que comentaste</small></div><span class="tg"></span></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf59c;</i></span><div class="ub"><div class="uc"><span>Resumen de ayer</span><small>En la mañana: cuántas personas vieron tu menú ayer</small></div><span class="tg"></span></div></div>
+      </div>
+      <div class="ul"><span>Correo</span></div>
+      <div class="ug">
+        <div class="ur"><span class="ut"><i class="ion">&#xf434;</i></span><div class="ub"><div class="uc"><span>Novedades de Patio</span><small>Lo nuevo de Patio, de vez en cuando</small></div><span class="tg"></span></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf4a3;</i></span><div class="ub"><div class="uc"><span>Amigos y sugerencias</span><small>Lo que pasó con tus reseñas y a quién quizá conozcas</small></div><span class="tg"></span></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf1c1;</i></span><div class="ub"><div class="uc"><span>Consejos para tu negocio</span><small>Tus primeros días en Patio y lo que ganas por invitar</small></div><span class="tg off"></span></div></div>
+      </div>
+    </div></div></div><p class="cap2"><b>Notificaciones › Correo</b> · una llave por tipo, en oscuro</p></div>
+  </div>
+  <div class="gr-tb" style="left:940px;top:236px;width:540px">
+    <p class="h">Correo</p><p class="h">A quién</p><p class="h">Cuándo</p><p class="h">Llave</p>
+    <p class="k">Tu primer menú, en un minuto</p><p>Negocio que no ha publicado</p><p>Día 1</p><p>Consejos</p>
+    <p class="k">Que tus clientes te sigan</p><p>Negocio</p><p>Día 3</p><p>Consejos</p>
+    <p class="k">Avisa cuando algo cambie</p><p>Negocio</p><p>Día 7</p><p>Consejos</p>
+    <p class="k">Ganaste un mes de Patio Pro</p><p>Quien ganó por invitar</p><p>Al ganarlo</p><p>Consejos</p>
+    <p class="k">Fonda Poblana se unió con tu invitación</p><p>Quien invitó</p><p>Al usarse su código</p><p>Amigos</p>
+    <p class="k">Esta semana en tus reseñas</p><p>Quien recibió me gusta o comentarios</p><p>Lunes</p><p>Amigos</p>
+    <p class="k">Ana, mira quién está en Patio</p><p>Perfil que no abrió Patio en 7 días</p><p>Lunes</p><p>Amigos</p>
+    <p class="k">Novedades</p><p>Todos o un grupo</p><p>Cuando se programe</p><p>Novedades</p>
+  </div>
+  <ul class="a rl" style="left:940px;top:668px;width:540px;display:grid;grid-template-columns:1fr 1fr;column-gap:24px">
+    <li><b>Anatomía</b>Logo, título, texto y un botón naranja; si hay, «Sugerencias para ti». Ninguna palabra sola.</li>
+    <li><b>Salida</b>Cada uno trae su enlace para dejar de recibirlo. A las 11 am, una vez cada uno.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="n-hoy" data-part="5">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Hoy.</b> Lo que publicaron los lugares y las personas que sigues, como un post de&nbsp;Instagram.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:32px">
+    <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="nav"><span class="bx"></span><span class="tt">Hoy</span><span class="bx"></span></div>
+      <div class="hp-h"><span class="lg"><img src="img/listas/lugar-2.jpg" alt=""></span><div class="nm"><b>Cocina Doña&nbsp;Mary&nbsp;<i>&#xf21e;</i></b><small>Narvarte · 450 m</small></div><span class="s32">Seguir</span></div>
+      <div class="hp-ph" style="background-image:url(img/listas/lugar-1.jpg)"></div>
+      <div class="hp-ac"><span><i>&#xf377;</i>24</span><span><i>&#xf215;</i>3</span><span><i>&#xf13d;</i></span></div>
+      <p class="hp-tx">Hoy: mole poblano, arroz y agua de&nbsp;jamaica.</p>
+      <div class="hp-ls"><h4>Tacos que sí valen la&nbsp;pena</h4><p>Pastor, suadero y campechanos, de la Narvarte a la Doctores. <span class="au"><img src="img/listas/cara-1.jpg" alt=""> <b>caro.mtz</b></span></p>
+      <div class="th"><span style="background-image:url(img/listas/lugar-1.jpg)"></span><span style="background-image:url(img/listas/lugar-2.jpg)"></span><span style="background-image:url(img/listas/lugar-3.jpg)"></span></div></div>
+    </div></div></div><p class="cap2"><b>Un lugar</b> · su menú de hoy y una lista de alguien</p></div>
+    <div class="z8"><div class="phone"><div class="screen dkm"><div class="vp uiv">
+      <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
+      <div class="nav"><span class="bx"></span><span class="tt">Hoy</span><span class="bx"></span></div>
+      <div class="hp-h"><span class="lg"><img src="img/listas/lugar-2.jpg" alt=""></span><div class="nm"><b>Cocina Doña&nbsp;Mary&nbsp;<i>&#xf21e;</i></b><small>Narvarte · 450 m</small></div><span class="s32">Seguir</span></div>
+      <div class="hp-ph" style="background-image:url(img/listas/lugar-1.jpg)"></div>
+      <div class="hp-ac"><span><i>&#xf377;</i>24</span><span><i>&#xf215;</i>3</span><span><i>&#xf13d;</i></span></div>
+      <p class="hp-tx">Hoy: mole poblano, arroz y agua de&nbsp;jamaica.</p>
+      <div class="hp-ls"><h4>Tacos que sí valen la&nbsp;pena</h4><p>Pastor, suadero y campechanos, de la Narvarte a la Doctores. <span class="au"><img src="img/listas/cara-1.jpg" alt=""> <b>caro.mtz</b></span></p>
+      <div class="th"><span style="background-image:url(img/listas/lugar-1.jpg)"></span><span style="background-image:url(img/listas/lugar-2.jpg)"></span><span style="background-image:url(img/listas/lugar-3.jpg)"></span></div></div>
+    </div></div></div><p class="cap2"><b>En oscuro</b> · las mismas piezas</p></div>
+  </div>
+  <ul class="a rl" style="left:820px;top:236px;width:660px">
+    <li><b>Cabeza del lugar</b>Logo de 32, nombre con su sello y, abajo, colonia · distancia (Jev: 49 % y 74 % de negocios). Un nombre de hasta 30 letras cabe en un renglón.</li>
+    <li><b>«Seguir» de 32</b>Naranja, más chico que el de 36: la única excepción de alto, anotada en la prueba (Jev: 75 % sigue más fácil). Al tocarlo, «Siguiendo» en gris.</li>
+    <li><b>Autor de una lista</b>Su circulito de 20 y su usuario en negritas, pegados al final de lo que escribió; su nombre si no tiene usuario. VoiceOver dice su nombre.</li>
+    <li><b>Sin repetir</b>Me gusta · comentar · compartir, como en las reseñas. Sin feed aparte ni historias: lo de hoy de quien sigues.</li>
+    <li><b>Límites</b>Negocio 30, usuario 24, nombre y apellido 40 cada uno: el 90 % de las fondas de la CDMX cabe en 30 (DENUE).</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
 <section class="pg dk" id="p-i" data-part="6">
   <div class="photo" style="background-image:url('../assets/hero/botanica-8.jpg')"></div>
   <span class="rt r1">Parte 4</span><span class="rt r2">Patio · Sistema</span>
@@ -1729,6 +2216,8 @@
 <script>
   const STATUS = { app: ['En la app', 's-app'], dis: ['Diseñado', 's-dis'], falta: ['Falta', 's-falta'], ren: ['Renovar', 's-ren'] };
   const ITEMS = [
+    ['Listas', 'Lista editorial y Personas que sigues', 'app'],
+    ['Crecimiento', 'Entrar con Apple y Google', 'dis'], ['Crecimiento', 'Invitaciones con código', 'app'], ['Crecimiento', 'Sugerencias para ti', 'app'], ['Crecimiento', 'Correos', 'dis'], ['Crecimiento', 'Calificar Patio en la tienda', 'dis'],
     ['Interfaz', 'Caja, fila y recuadro', 'app'], ['Interfaz', 'Barra, hoja y menú', 'app'], ['Interfaz', 'Gestos de lista', 'app'], ['Interfaz', 'Elegir: opciones y días', 'app'], ['Interfaz', 'Botones y campos', 'app'], ['Interfaz', 'Esquinas y contorno', 'app'], ['Interfaz', 'Vacío y «Reintentar»', 'app'], ['Interfaz', 'Prueba de medidas', 'app'],
     ['Marca', 'Logotipo y la P', 'app'], ['Marca', 'Ícono de la app', 'app'], ['Marca', 'Pantalla de arranque', 'app'], ['Marca', 'Tipografía con licencia', 'ren'], ['Marca', 'Iconos de giros', 'app'], ['Marca', 'Ícono de Mi Patio', 'app'],
     ['Entrada', 'Fotos botánicas', 'app'], ['Entrada', 'Onboarding', 'app'], ['Entrada', 'Portadas de artistas', 'falta'],
@@ -1911,7 +2400,8 @@
       const text = node.nodeValue;
       if (!/\S\s+\S/.test(text)) continue;
       const lead = text.match(/^\s*/)[0], tail = text.match(/\s*$/)[0];
-      const parts = text.trim().split(/\s+/);
+      // Los espacios duros que ya trae el texto («71 %») se quedan: se parte solo en los normales.
+      const parts = text.trim().split(/[^\S\u00a0]+/);
       const joined = parts.length <= 2 ? parts.join(' ') : [...parts.slice(0, -2), parts.slice(-2).join(' ')].join(' ');
       node.nodeValue = lead + joined + tail;
       const box = host.closest('p,div,li,h1,h2,h3,h4,figcaption') || host;

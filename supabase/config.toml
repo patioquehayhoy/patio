@@ -55,3 +55,11 @@ verify_jwt = false
 
 [functions.review-login]
 verify_jwt = true
+
+# Correos de Patio: los llama solo pg_cron con el secreto de Vault (20261216100000).
+[functions.send-lifecycle-emails]
+verify_jwt = false
+
+# «Dejar de recibir estos correos»: se toca desde el correo, sin sesión; el enlace va firmado.
+[functions.email-unsubscribe]
+verify_jwt = false

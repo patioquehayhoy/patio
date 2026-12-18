@@ -1,4 +1,3 @@
-import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -8,12 +7,14 @@ import { NavBar } from '@/components/nav-bar';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
+import { FriendsLine } from '@/components/friend-faces';
 import { GlassIcon } from '@/components/glass-icon';
+import { friendsAcross, friendsNames, refreshFriendsByPlace, useFriendsByPlace } from '@/lib/friends-by-place';
 import { supabase } from '@/lib/supabase';
 import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -56,6 +57,11 @@ function PublicCollection() {
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<LoadState>('loading');
   const [saved, setSaved] = useState(false);
+  // Gente que sigues y que sigue estos lugares, para el renglón del autor (16 dic 2026).
+  const allFriends = useFriendsByPlace();
+  const placeIds = useMemo(() => places.map((place) => place.id), [places]);
+  const friends = useMemo(() => friendsAcross(allFriends, placeIds), [allFriends, placeIds]);
+  useEffect(() => { if (placeIds.length) void refreshFriendsByPlace(); }, [placeIds.length]);
   const requestRef = useRef(0);
   const openedRef = useRef<string | null>(null);
 
@@ -153,6 +159,12 @@ function PublicCollection() {
         // Como en la ficha (6 dic 2026): «···» y, a la orilla, compartir en su círculo de vidrio.
         <View style={s.navActions}>
           {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.ownerId} authorName={ownerName || undefined} onBlocked={blocked} />}
+          {/* Guardar arriba, junto a compartir (Parco, 16 dic 2026): sin botón grande en la lista.
+              Guardada, el ícono lleno en acento. */}
+          {!own && (
+            <GlassIcon name={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? theme.accent : undefined} selected={saved}
+              label={saved ? 'Quitar de tus listas guardadas' : 'Guardar lista'} onPress={() => { void toggleSaved(); }} />
+          )}
           <GlassIcon name="arrow-redo-outline" label="Compartir lista" onPress={share} />
         </View>
       ) : undefined} />
@@ -164,25 +176,18 @@ function PublicCollection() {
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
           {!!item.description && <Text style={[s.desc, { color: theme.text }]}>{noWidow(item.description)}</Text>}
-          <TouchableOpacity activeOpacity={Press.control} style={s.author} hitSlop={AUTHOR_SLOP} onPress={openAuthor} accessibilityRole="link"
-            accessibilityLabel={ownerName ? `De ${ownerName}. Ver su perfil` : 'Ver el perfil de quien la armó'}>
-            <AvatarCircle name={ownerName || '?'} avatarUrl={ownerAvatar} size={IconSize.control} backgroundColor={theme.fill} textColor={theme.textSecondary} />
-            <Text style={[s.authorName, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
-          </TouchableOpacity>
-          {/* Su lista, viva y con su nombre (Parco, 8 dic 2026). En la tuya, cuántos la guardaron: nunca quién. */}
-          {own
-            ? !!savesLine(item.saves) && <Text style={[s.saves, { color: theme.textSecondary }]}>{noWidow(savesLine(item.saves)!)}</Text>
-            : (
-              <Button
-                label={saved ? 'Guardada' : 'Guardar lista'}
-                icon={saved ? 'bookmark' : 'bookmark-outline'}
-                tone={saved ? 'neutral' : 'accent'}
-                style={s.save}
-                onPress={() => { void toggleSaved(); }}
-                accessibilityLabel={saved ? 'Quitar de tus listas guardadas' : 'Guardar lista'}
-                accessibilityHint={saved ? undefined : 'La encuentras en Listas, en Patios y en el mapa'}
-              />
-            )}
+          {/* Un renglón: quien la armó a la izquierda y, a la derecha, gente que sigues y que
+              sigue estos lugares (16 dic 2026). En la tuya, cuántos la guardaron: nunca quién. */}
+          <View style={s.byline}>
+            <TouchableOpacity activeOpacity={Press.control} style={s.author} hitSlop={AUTHOR_SLOP} onPress={openAuthor} accessibilityRole="link"
+              accessibilityLabel={ownerName ? `De ${ownerName}. Ver su perfil` : 'Ver el perfil de quien la armó'}>
+              <AvatarCircle name={ownerName || '?'} avatarUrl={ownerAvatar} size={IconSize.control} backgroundColor={theme.fill} textColor={theme.textSecondary} />
+              <Text style={[s.authorName, { color: theme.textSecondary }]} allowFontScaling>{noWidow(ownerName || 'Quien la armó')}</Text>
+            </TouchableOpacity>
+            {own
+              ? !!savesLine(item.saves) && <Text style={[s.saves, { color: theme.textSecondary }]} allowFontScaling>{noWidow(savesLine(item.saves)!)}</Text>
+              : <FriendsLine friends={friends} text={friendsNames(friends)} placeIds={placeIds} about={item.title} style={s.friends} />}
+          </View>
           {/* Los lugares, en la caja y la fila de toda la app: nombre, una línea gris y la
               nota de quien la armó. */}
           {!!places.length && (
@@ -216,11 +221,12 @@ const s = StyleSheet.create({
   feedback: { alignItems: 'center', marginTop: 48 },
   title: { ...Type.screen, marginTop: 4 },
   // Quien la armó, como en la referencia: su círculo de 20 y su nombre en gris, a 8.
-  author: { alignSelf: 'flex-start', maxWidth: '100%', marginTop: 12, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  byline: { marginTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 16, rowGap: 8 },
+  author: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  friends: { flexShrink: 1 },
   authorName: { ...Type.body, flexShrink: 1 },
   desc: { ...Type.body, marginTop: 4 },
   places: { marginTop: 24 },
-  save: { marginTop: 16 },
-  saves: { ...Type.note, marginTop: 12 },
+  saves: { ...Type.note, flexShrink: 1 },
   empty: { ...Type.body, marginTop: 24 },
 });

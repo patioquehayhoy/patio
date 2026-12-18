@@ -174,6 +174,7 @@ export const Layout = {
   button: 50,      // botón principal y su compañero
   field: 50,       // campo de texto
   compact: 36,     // botón compacto (con área de 44)
+  postButton: 32,  // «Seguir» en la cabeza de un post de Hoy (Parco y Jev, 17 dic 2026; excepción)
   touchTarget: 44,
 } as const;
 

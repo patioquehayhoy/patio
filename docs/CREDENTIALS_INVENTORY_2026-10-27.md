@@ -171,3 +171,12 @@ actual a tiendas.
 - CLI de lectura: `eas build:list`, `eas env:list` (valores ocultos),
   `supabase projects list`, `supabase functions list`, `supabase secrets list`
   (solo nombres), con salidas filtradas.
+
+## Entrar con Apple y Google (17 dic 2026)
+
+| Pieza | Dónde vive | Estado |
+|---|---|---|
+| Apple en Supabase | Authentication → Providers → Apple, Client ID `com.parcomx.patio`, sin Secret Key (solo iPhone) | Prendido; interruptor `entrar_apple` prendido |
+| Google en Google Cloud | Proyecto «Patio Maps», Google Auth Platform: marca, público externo y cliente web «Patio Supabase» (redirección `https://gjfjsjlrgycrgmcbjrus.supabase.co/auth/v1/callback`) | Creado por Parco |
+| Google en Supabase | Authentication → Providers → Google con el ID y el secreto del cliente | Prendido; interruptor `entrar_google` prendido |
+| Respaldo del secreto de Google | `credentials/google/client_secret_….json` (permisos 600, fuera de git por `.gitignore`) | Si se pierde, se crea otro secreto en el cliente |

@@ -21,6 +21,7 @@ function load({ dev = false, values = new Map(), rpc } = {}) {
   };
   const listeners = [];
   const calls = [];
+  const flagContext = [];
   const mocks = {
     '@react-native-async-storage/async-storage': storage,
     'react-native': {
@@ -28,6 +29,8 @@ function load({ dev = false, values = new Map(), rpc } = {}) {
       AppState: { addEventListener: (_event, listener) => { listeners.push(listener); return { remove() {} }; } },
     },
     'expo-constants': { default: { expoConfig: { version: '1.4.0' } } },
+    // El rol y la zona también van a las funciones por grupos (growth.test.cjs).
+    './flags': { setFlagContext(next) { flagContext.push(next); } },
     './supabase': {
       supabase: {
         async rpc(name, args) {
@@ -45,7 +48,7 @@ function load({ dev = false, values = new Map(), rpc } = {}) {
   // El envío programado (20 s) no corre en la prueba: se manda a mano con flushEvents.
   const noTimer = () => 0;
   new Function('require', 'module', 'exports', '__DEV__', 'setTimeout', source)(requireModule, module, module.exports, dev, noTimer);
-  return { api: module.exports, values, calls, listeners };
+  return { api: module.exports, values, calls, listeners, flagContext };
 }
 
 const queued = (values) => JSON.parse(values.get('@patio_event_queue') ?? '[]');
@@ -85,6 +88,7 @@ test('events go in batches of 50 with role, rounded zone, platform and version; 
   assert.equal(first.role, 'comensal');
   assert.equal(first.zone, f.api.geohash(19.4326, -99.1332, 6));
   assert.equal(first.zone.length, 6);
+  assert.deepEqual(f.flagContext, [{ role: 'comensal' }, { zone: first.zone }], 'the same role and zone decide the flags');
   assert.equal(first.platform, 'ios');
   assert.equal(first.app_version, '1.4.0');
   assert.equal(first.negocio_id, 'b992e8c0-290e-4e17-a65f-bfd89d6e849c');

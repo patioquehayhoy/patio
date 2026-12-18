@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AppState, Platform } from 'react-native';
 
+import { setFlagContext } from './flags';
+
 // Registro de uso desde el primer día (2 dic 2026, migración 20261202110000): qué se
 // busca, qué se abre, qué se sigue, qué gusta y qué publica cada negocio. La app solo
 // manda un identificador de la instalación (aleatorio) y la zona del mapa redondeada a
@@ -14,7 +16,8 @@ export type EventName =
   | 'app_open' | 'search' | 'open_place' | 'follow_place' | 'unfollow_place' | 'like_dish'
   | 'review_published' | 'open_profile' | 'follow_person' | 'list_saved'
   | 'list_opened' | 'list_followed' | 'list_unfollowed' | 'list_shared' | 'place_shared' | 'menu_published' | 'menu_updated' | 'notice_sent'
-  | 'poster_shared' | 'notification_open' | 'notice_liked' | 'notice_shared' | 'notice_commented';
+  | 'poster_shared' | 'notification_open' | 'notice_liked' | 'notice_shared' | 'notice_commented'
+  | 'invite_shared' | 'invite_claimed' | 'suggestion_followed' | 'sign_in' | 'review_prompt';
 
 type Props = Record<string, string | number | boolean | null | undefined>;
 type QueuedEvent = {
@@ -53,13 +56,20 @@ function appVersion(): string | undefined {
   return version;
 }
 
+// El rol y la zona también deciden qué funciones ve cada quien (lib/flags.ts): se prenden por
+// rol o por zona con las mismas dos piezas que ya se registran aquí.
+
 /** El rol con que se usa la app ahora (lo pone el arranque y el cambio de modo). */
-export function setAnalyticsRole(next: 'comensal' | 'negocio') { role = next; }
+export function setAnalyticsRole(next: 'comensal' | 'negocio') {
+  role = next;
+  setFlagContext({ role: next });
+}
 
 /** Zona redondeada desde el centro del mapa: una colonia (geohash de 6), nunca el punto exacto. */
 export const ZONE_PRECISION = 6;
 export function setAnalyticsZone(point: { latitude: number; longitude: number } | null) {
   zone = point ? geohash(point.latitude, point.longitude, ZONE_PRECISION) : undefined;
+  setFlagContext({ zone });
 }
 
 const BASE32 = '0123456789bcdefghjkmnpqrstuvwxyz';

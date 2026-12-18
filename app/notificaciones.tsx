@@ -8,6 +8,7 @@ import { CompactButton } from '@/components/compact-button';
 import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
+import { PeopleSuggestions } from '@/components/people-suggestions';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
@@ -168,6 +169,8 @@ export default function NotificacionesScreen() {
         ) : (
           <EmptyState icon="heart-outline" title="Todavía nada por aquí" body="Cuando a alguien le guste tu reseña o la comente, aquí te enteras." />
         )}
+        {/* Como la Actividad de Instagram: al final, «Sugerencias para ti». */}
+        <PeopleSuggestions plain={false} />
       </ScrollView>
       <BottomTabBar variant="foodie" />
     </View>

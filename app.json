@@ -11,6 +11,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.parcomx.patio",
+      "usesAppleSignIn": true,
       "privacyManifests": {
         "NSPrivacyTracking": false
       },
@@ -100,7 +101,8 @@
       ],
       "expo-font",
       "expo-web-browser",
-      "expo-iap"
+      "expo-iap",
+      "expo-apple-authentication"
     ],
     "experiments": {
       "typedRoutes": true,

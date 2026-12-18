@@ -1,0 +1,6705 @@
+{
+ "estudio": {
+  "nombre": "parecidos-regreso",
+  "app": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas. Buscas en un mapa y abres la página de un lugar (menú del día, reseñas, dirección). Al final de cada página sale «Parecidos cerca»: hasta 3 lugares parecidos, primero los que ya publicaron su menú de hoy. Tocar uno abre su página encima de la anterior.",
+  "preguntas": [
+   {
+    "id": "pasa",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto te pasaría abrir un lugar, luego uno de «Parecidos cerca», luego otro y otro, cuatro o más seguidos?"
+   },
+   {
+    "id": "volver_inicio",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "uno": "Regresas de uno en uno: la flecha de arriba o deslizar desde la orilla izquierda te regresa al lugar anterior. Si abriste 6 lugares, son 6 regresos para volver al mapa.",
+     "cerrar": "La flecha de arriba regresa al lugar anterior y, además, jalar la página hacia abajo la cierra toda y te deja en el mapa o la búsqueda donde empezaste, de un gesto. Un gesto más que aprender.",
+     "mantener": "La flecha de arriba regresa al lugar anterior; si la mantienes presionada, sale la lista de los lugares que abriste y el mapa, y tocas a cuál volver. Un gesto escondido que hay que descubrir.",
+     "reemplaza": "El lugar nuevo reemplaza al anterior en lugar de abrirse encima: la flecha siempre te regresa al mapa o la búsqueda de un toque, pero ya no puedes volver al lugar anterior sin buscarlo otra vez."
+    },
+    "texto": "Abriste 6 lugares seguidos desde «Parecidos cerca» y ya quieres volver al mapa. ¿Con cuál de las `opciones` vuelves más rápido?"
+   },
+   {
+    "id": "volver_uno",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "uno": "Regresas de uno en uno: la flecha de arriba o deslizar desde la orilla izquierda te regresa al lugar anterior. Si abriste 6 lugares, son 6 regresos para volver al mapa.",
+     "cerrar": "La flecha de arriba regresa al lugar anterior y, además, jalar la página hacia abajo la cierra toda y te deja en el mapa o la búsqueda donde empezaste, de un gesto. Un gesto más que aprender.",
+     "mantener": "La flecha de arriba regresa al lugar anterior; si la mantienes presionada, sale la lista de los lugares que abriste y el mapa, y tocas a cuál volver. Un gesto escondido que hay que descubrir.",
+     "reemplaza": "El lugar nuevo reemplaza al anterior en lugar de abrirse encima: la flecha siempre te regresa al mapa o la búsqueda de un toque, pero ya no puedes volver al lugar anterior sin buscarlo otra vez."
+    },
+    "texto": "Abriste 6 lugares seguidos y te acordaste de que el segundo era el bueno. ¿Con cuál de las `opciones` vuelves a él con menos trabajo?"
+   },
+   {
+    "id": "sin_perderse",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "uno": "Regresas de uno en uno: la flecha de arriba o deslizar desde la orilla izquierda te regresa al lugar anterior. Si abriste 6 lugares, son 6 regresos para volver al mapa.",
+     "cerrar": "La flecha de arriba regresa al lugar anterior y, además, jalar la página hacia abajo la cierra toda y te deja en el mapa o la búsqueda donde empezaste, de un gesto. Un gesto más que aprender.",
+     "mantener": "La flecha de arriba regresa al lugar anterior; si la mantienes presionada, sale la lista de los lugares que abriste y el mapa, y tocas a cuál volver. Un gesto escondido que hay que descubrir.",
+     "reemplaza": "El lugar nuevo reemplaza al anterior en lugar de abrirse encima: la flecha siempre te regresa al mapa o la búsqueda de un toque, pero ya no puedes volver al lugar anterior sin buscarlo otra vez."
+    },
+    "texto": "¿Con cuál de las `opciones` te equivocas menos y sabes siempre dónde estás?"
+   },
+   {
+    "id": "explorar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "uno": "Regresas de uno en uno: la flecha de arriba o deslizar desde la orilla izquierda te regresa al lugar anterior. Si abriste 6 lugares, son 6 regresos para volver al mapa.",
+     "cerrar": "La flecha de arriba regresa al lugar anterior y, además, jalar la página hacia abajo la cierra toda y te deja en el mapa o la búsqueda donde empezaste, de un gesto. Un gesto más que aprender.",
+     "mantener": "La flecha de arriba regresa al lugar anterior; si la mantienes presionada, sale la lista de los lugares que abriste y el mapa, y tocas a cuál volver. Un gesto escondido que hay que descubrir.",
+     "reemplaza": "El lugar nuevo reemplaza al anterior en lugar de abrirse encima: la flecha siempre te regresa al mapa o la búsqueda de un toque, pero ya no puedes volver al lugar anterior sin buscarlo otra vez."
+    },
+    "texto": "¿Con cuál de las `opciones` te animarías a abrir más lugares parecidos, sin miedo a perderte?"
+   },
+   {
+    "id": "negocio_sirve",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Tu negocio sale en «Parecidos cerca» al final de la página de otros lugares, más arriba si ya publicaste tu menú de hoy. ¿Qué tanto te anima eso a publicar tu menú temprano?"
+   },
+   {
+    "id": "negocio_opcion",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "uno": "Regresas de uno en uno: la flecha de arriba o deslizar desde la orilla izquierda te regresa al lugar anterior. Si abriste 6 lugares, son 6 regresos para volver al mapa.",
+     "cerrar": "La flecha de arriba regresa al lugar anterior y, además, jalar la página hacia abajo la cierra toda y te deja en el mapa o la búsqueda donde empezaste, de un gesto. Un gesto más que aprender.",
+     "mantener": "La flecha de arriba regresa al lugar anterior; si la mantienes presionada, sale la lista de los lugares que abriste y el mapa, y tocas a cuál volver. Un gesto escondido que hay que descubrir.",
+     "reemplaza": "El lugar nuevo reemplaza al anterior en lugar de abrirse encima: la flecha siempre te regresa al mapa o la búsqueda de un toque, pero ya no puedes volver al lugar anterior sin buscarlo otra vez."
+    },
+    "texto": "Quieres que la gente llegue a tu página desde «Parecidos cerca» de otros lugares. ¿Cuál de las `opciones` te conviene más?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.495,
+      "mantener": 0.02,
+      "reemplaza": 0.48
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.07,
+      "cerrar": 0.02,
+      "mantener": 0.9099999999999999,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "reemplaza",
+       "mantener",
+       "cerrar",
+       "uno"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.355,
+      "cerrar": 0.25,
+      "mantener": 0.049999999999999996,
+      "reemplaza": 0.345
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.35,
+      "cerrar": 0.33999999999999997,
+      "mantener": 0.275,
+      "reemplaza": 0.035
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.08
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.0,
+      "cerrar": 0.52,
+      "mantener": 0.02,
+      "reemplaza": 0.46
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "reemplaza",
+       "mantener",
+       "cerrar",
+       "uno"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.12,
+      "cerrar": 0.05,
+      "mantener": 0.8300000000000001,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.405,
+      "cerrar": 0.245,
+      "mantener": 0.06999999999999999,
+      "reemplaza": 0.28
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.07500000000000001,
+      "cerrar": 0.625,
+      "mantener": 0.1,
+      "reemplaza": 0.2
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.95
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.48,
+      "mantener": 0.030000000000000002,
+      "reemplaza": 0.48
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.07,
+      "cerrar": 0.02,
+      "mantener": 0.905,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.41500000000000004,
+      "cerrar": 0.14,
+      "mantener": 0.135,
+      "reemplaza": 0.31
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.27,
+      "cerrar": 0.32999999999999996,
+      "mantener": 0.29000000000000004,
+      "reemplaza": 0.11
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.44
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.435,
+      "mantener": 0.04,
+      "reemplaza": 0.52
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.15,
+      "cerrar": 0.075,
+      "mantener": 0.765,
+      "reemplaza": 0.01
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.38,
+      "cerrar": 0.19,
+      "mantener": 0.10500000000000001,
+      "reemplaza": 0.325
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.095,
+      "cerrar": 0.5800000000000001,
+      "mantener": 0.16499999999999998,
+      "reemplaza": 0.16
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.15
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.63,
+      "mantener": 0.015,
+      "reemplaza": 0.35
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.14500000000000002,
+      "cerrar": 0.03,
+      "mantener": 0.825,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.38,
+      "cerrar": 0.32,
+      "mantener": 0.085,
+      "reemplaza": 0.215
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.08,
+      "cerrar": 0.485,
+      "mantener": 0.22500000000000003,
+      "reemplaza": 0.21000000000000002
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.74
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.46499999999999997,
+      "mantener": 0.07500000000000001,
+      "reemplaza": 0.45
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.14,
+      "cerrar": 0.155,
+      "mantener": 0.69,
+      "reemplaza": 0.015
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.265,
+      "cerrar": 0.32,
+      "mantener": 0.02,
+      "reemplaza": 0.395
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.07,
+      "cerrar": 0.48,
+      "mantener": 0.17,
+      "reemplaza": 0.28
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.38
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.0,
+      "cerrar": 0.635,
+      "mantener": 0.03,
+      "reemplaza": 0.335
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.035,
+      "cerrar": 0.035,
+      "mantener": 0.9299999999999999,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.285,
+      "cerrar": 0.22000000000000003,
+      "mantener": 0.095,
+      "reemplaza": 0.4
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.29000000000000004,
+      "cerrar": 0.525,
+      "mantener": 0.155,
+      "reemplaza": 0.03
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.55
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.605,
+      "mantener": 0.14,
+      "reemplaza": 0.245
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.055,
+      "cerrar": 0.01,
+      "mantener": 0.935,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.44000000000000006,
+      "cerrar": 0.18,
+      "mantener": 0.06,
+      "reemplaza": 0.32
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.2,
+      "cerrar": 0.45999999999999996,
+      "mantener": 0.24,
+      "reemplaza": 0.1
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.51
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.29000000000000004,
+      "mantener": 0.07500000000000001,
+      "reemplaza": 0.625
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.21000000000000002,
+      "cerrar": 0.07,
+      "mantener": 0.71,
+      "reemplaza": 0.01
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.565,
+      "cerrar": 0.045,
+      "mantener": 0.01,
+      "reemplaza": 0.38
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.15,
+      "cerrar": 0.345,
+      "mantener": 0.095,
+      "reemplaza": 0.41000000000000003
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.27
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.505,
+      "mantener": 0.02,
+      "reemplaza": 0.47000000000000003
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.25,
+      "cerrar": 0.05,
+      "mantener": 0.69,
+      "reemplaza": 0.01
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "reemplaza",
+       "mantener",
+       "cerrar",
+       "uno"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.39,
+      "cerrar": 0.18,
+      "mantener": 0.02,
+      "reemplaza": 0.41000000000000003
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.35,
+      "cerrar": 0.41500000000000004,
+      "mantener": 0.07,
+      "reemplaza": 0.165
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.54
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.46,
+      "mantener": 0.02,
+      "reemplaza": 0.51
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "reemplaza",
+       "mantener",
+       "cerrar",
+       "uno"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.215,
+      "cerrar": 0.04,
+      "mantener": 0.74,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.45,
+      "cerrar": 0.16999999999999998,
+      "mantener": 0.01,
+      "reemplaza": 0.37
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.15000000000000002,
+      "cerrar": 0.49,
+      "mantener": 0.055,
+      "reemplaza": 0.30500000000000005
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.46
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.5,
+      "mantener": 0.02,
+      "reemplaza": 0.47
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.16,
+      "cerrar": 0.060000000000000005,
+      "mantener": 0.7749999999999999,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.595,
+      "cerrar": 0.12,
+      "mantener": 0.01,
+      "reemplaza": 0.275
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.425,
+      "cerrar": 0.28500000000000003,
+      "mantener": 0.10500000000000001,
+      "reemplaza": 0.185
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.61
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.335,
+      "mantener": 0.025,
+      "reemplaza": 0.635
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.19,
+      "cerrar": 0.1,
+      "mantener": 0.7,
+      "reemplaza": 0.01
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.645,
+      "cerrar": 0.045,
+      "mantener": 0.01,
+      "reemplaza": 0.3
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.27,
+      "cerrar": 0.29000000000000004,
+      "mantener": 0.14,
+      "reemplaza": 0.3
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.54
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.48,
+      "mantener": 0.015,
+      "reemplaza": 0.495
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.14500000000000002,
+      "cerrar": 0.035,
+      "mantener": 0.8200000000000001,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.4,
+      "cerrar": 0.175,
+      "mantener": 0.030000000000000002,
+      "reemplaza": 0.395
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.09,
+      "cerrar": 0.51,
+      "mantener": 0.13,
+      "reemplaza": 0.27
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.07
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.0,
+      "cerrar": 0.55,
+      "mantener": 0.055,
+      "reemplaza": 0.395
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.09,
+      "cerrar": 0.065,
+      "mantener": 0.8300000000000001,
+      "reemplaza": 0.015
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.23,
+      "cerrar": 0.305,
+      "mantener": 0.015,
+      "reemplaza": 0.45
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.07500000000000001,
+      "cerrar": 0.45,
+      "mantener": 0.295,
+      "reemplaza": 0.18
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.22
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.0,
+      "cerrar": 0.605,
+      "mantener": 0.02,
+      "reemplaza": 0.375
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.07,
+      "cerrar": 0.035,
+      "mantener": 0.885,
+      "reemplaza": 0.01
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.31,
+      "cerrar": 0.21500000000000002,
+      "mantener": 0.06,
+      "reemplaza": 0.415
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.24,
+      "cerrar": 0.555,
+      "mantener": 0.13,
+      "reemplaza": 0.075
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.55
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.625,
+      "mantener": 0.115,
+      "reemplaza": 0.255
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.07500000000000001,
+      "cerrar": 0.015,
+      "mantener": 0.91,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.4,
+      "cerrar": 0.225,
+      "mantener": 0.02,
+      "reemplaza": 0.355
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.25,
+      "cerrar": 0.42500000000000004,
+      "mantener": 0.215,
+      "reemplaza": 0.11
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.89
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.45,
+      "mantener": 0.07500000000000001,
+      "reemplaza": 0.46499999999999997
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.13,
+      "cerrar": 0.04,
+      "mantener": 0.8200000000000001,
+      "reemplaza": 0.01
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.605,
+      "cerrar": 0.1,
+      "mantener": 0.1,
+      "reemplaza": 0.195
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.11000000000000001,
+      "cerrar": 0.605,
+      "mantener": 0.12,
+      "reemplaza": 0.165
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.82
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.605,
+      "mantener": 0.06999999999999999,
+      "reemplaza": 0.31999999999999995
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.145,
+      "cerrar": 0.07,
+      "mantener": 0.78,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.41,
+      "cerrar": 0.19,
+      "mantener": 0.11499999999999999,
+      "reemplaza": 0.28500000000000003
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.18,
+      "cerrar": 0.53,
+      "mantener": 0.16499999999999998,
+      "reemplaza": 0.125
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.55
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.41000000000000003,
+      "mantener": 0.025,
+      "reemplaza": 0.56
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "reemplaza",
+       "mantener",
+       "cerrar",
+       "uno"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.19,
+      "cerrar": 0.035,
+      "mantener": 0.77,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.43,
+      "cerrar": 0.18,
+      "mantener": 0.115,
+      "reemplaza": 0.275
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.2,
+      "cerrar": 0.485,
+      "mantener": 0.095,
+      "reemplaza": 0.22
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.21
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.555,
+      "mantener": 0.06,
+      "reemplaza": 0.375
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.07,
+      "cerrar": 0.01,
+      "mantener": 0.9199999999999999,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.48,
+      "cerrar": 0.16999999999999998,
+      "mantener": 0.11499999999999999,
+      "reemplaza": 0.23500000000000001
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.24,
+      "cerrar": 0.345,
+      "mantener": 0.375,
+      "reemplaza": 0.04
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.69
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.42000000000000004,
+      "mantener": 0.015,
+      "reemplaza": 0.56
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.09,
+      "cerrar": 0.09999999999999999,
+      "mantener": 0.8049999999999999,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.47,
+      "cerrar": 0.15,
+      "mantener": 0.10500000000000001,
+      "reemplaza": 0.275
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.09,
+      "cerrar": 0.6,
+      "mantener": 0.18,
+      "reemplaza": 0.13
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.79
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.64,
+      "mantener": 0.02,
+      "reemplaza": 0.335
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.095,
+      "cerrar": 0.02,
+      "mantener": 0.885,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.42500000000000004,
+      "cerrar": 0.215,
+      "mantener": 0.145,
+      "reemplaza": 0.21500000000000002
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.045,
+      "cerrar": 0.545,
+      "mantener": 0.29500000000000004,
+      "reemplaza": 0.11499999999999999
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.81
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.41500000000000004,
+      "mantener": 0.055,
+      "reemplaza": 0.52
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.16,
+      "cerrar": 0.08,
+      "mantener": 0.75,
+      "reemplaza": 0.01
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.26,
+      "cerrar": 0.255,
+      "mantener": 0.01,
+      "reemplaza": 0.475
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.06,
+      "cerrar": 0.51,
+      "mantener": 0.15000000000000002,
+      "reemplaza": 0.28
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.85
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.645,
+      "mantener": 0.035,
+      "reemplaza": 0.315
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.04,
+      "cerrar": 0.02,
+      "mantener": 0.94,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.125,
+      "cerrar": 0.32,
+      "mantener": 0.11,
+      "reemplaza": 0.44499999999999995
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.24,
+      "cerrar": 0.47,
+      "mantener": 0.20500000000000002,
+      "reemplaza": 0.085
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.29
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.565,
+      "mantener": 0.11499999999999999,
+      "reemplaza": 0.31000000000000005
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.035,
+      "cerrar": 0.02,
+      "mantener": 0.945,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.32999999999999996,
+      "cerrar": 0.27,
+      "mantener": 0.02,
+      "reemplaza": 0.38
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.13,
+      "cerrar": 0.485,
+      "mantener": 0.19,
+      "reemplaza": 0.195
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.97
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.44,
+      "mantener": 0.08,
+      "reemplaza": 0.47
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.095,
+      "cerrar": 0.025,
+      "mantener": 0.875,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.495,
+      "cerrar": 0.125,
+      "mantener": 0.045,
+      "reemplaza": 0.335
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.07,
+      "cerrar": 0.53,
+      "mantener": 0.18,
+      "reemplaza": 0.22000000000000003
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.86
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.6,
+      "mantener": 0.07,
+      "reemplaza": 0.325
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.105,
+      "cerrar": 0.12,
+      "mantener": 0.77,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.25,
+      "cerrar": 0.225,
+      "mantener": 0.12,
+      "reemplaza": 0.405
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.075,
+      "cerrar": 0.675,
+      "mantener": 0.11000000000000001,
+      "reemplaza": 0.14
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.13
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.0,
+      "cerrar": 0.5549999999999999,
+      "mantener": 0.01,
+      "reemplaza": 0.435
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.060000000000000005,
+      "cerrar": 0.1,
+      "mantener": 0.835,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.28500000000000003,
+      "cerrar": 0.22,
+      "mantener": 0.055,
+      "reemplaza": 0.44
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.095,
+      "cerrar": 0.6,
+      "mantener": 0.15,
+      "reemplaza": 0.155
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.47
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.595,
+      "mantener": 0.025,
+      "reemplaza": 0.37
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.12,
+      "cerrar": 0.035,
+      "mantener": 0.8400000000000001,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.495,
+      "cerrar": 0.1,
+      "mantener": 0.03,
+      "reemplaza": 0.375
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.325,
+      "cerrar": 0.41500000000000004,
+      "mantener": 0.12,
+      "reemplaza": 0.14
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.0
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.385,
+      "mantener": 0.055,
+      "reemplaza": 0.55
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.14500000000000002,
+      "cerrar": 0.04,
+      "mantener": 0.815,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.645,
+      "cerrar": 0.11,
+      "mantener": 0.08499999999999999,
+      "reemplaza": 0.16
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.185,
+      "cerrar": 0.41500000000000004,
+      "mantener": 0.28500000000000003,
+      "reemplaza": 0.115
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.98
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.625,
+      "mantener": 0.025,
+      "reemplaza": 0.33999999999999997
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.10500000000000001,
+      "cerrar": 0.02,
+      "mantener": 0.87,
+      "reemplaza": 0.005
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.365,
+      "cerrar": 0.2,
+      "mantener": 0.09000000000000001,
+      "reemplaza": 0.345
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.05,
+      "cerrar": 0.43,
+      "mantener": 0.3,
+      "reemplaza": 0.22
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.45
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.45499999999999996,
+      "mantener": 0.049999999999999996,
+      "reemplaza": 0.485
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.14500000000000002,
+      "cerrar": 0.12000000000000001,
+      "mantener": 0.725,
+      "reemplaza": 0.01
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.17,
+      "cerrar": 0.405,
+      "mantener": 0.04,
+      "reemplaza": 0.385
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.08499999999999999,
+      "cerrar": 0.365,
+      "mantener": 0.19,
+      "reemplaza": 0.36
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.66
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.005,
+      "cerrar": 0.55,
+      "mantener": 0.025,
+      "reemplaza": 0.42000000000000004
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "mantener",
+       "uno",
+       "reemplaza"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.045,
+      "cerrar": 0.025,
+      "mantener": 0.9299999999999999,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.415,
+      "cerrar": 0.175,
+      "mantener": 0.16999999999999998,
+      "reemplaza": 0.24
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.25,
+      "cerrar": 0.455,
+      "mantener": 0.275,
+      "reemplaza": 0.02
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.3
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.615,
+      "mantener": 0.1,
+      "reemplaza": 0.275
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ],
+      [
+       "mantener",
+       "uno",
+       "cerrar",
+       "reemplaza"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.05,
+      "cerrar": 0.03,
+      "mantener": 0.9199999999999999,
+      "reemplaza": 0.0
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.43,
+      "cerrar": 0.24,
+      "mantener": 0.015,
+      "reemplaza": 0.315
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.16999999999999998,
+      "cerrar": 0.56,
+      "mantener": 0.14,
+      "reemplaza": 0.13
+     },
+     "elige": "cerrar",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 2.59
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "volver_inicio": {
+     "probabilidades": {
+      "uno": 0.01,
+      "cerrar": 0.28500000000000003,
+      "mantener": 0.045,
+      "reemplaza": 0.6599999999999999
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "mantener",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    },
+    "volver_uno": {
+     "probabilidades": {
+      "uno": 0.285,
+      "cerrar": 0.09,
+      "mantener": 0.61,
+      "reemplaza": 0.015
+     },
+     "elige": "mantener",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    },
+    "sin_perderse": {
+     "probabilidades": {
+      "uno": 0.49,
+      "cerrar": 0.07500000000000001,
+      "mantener": 0.005,
+      "reemplaza": 0.43000000000000005
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    },
+    "explorar": {
+     "probabilidades": {
+      "uno": 0.22999999999999998,
+      "cerrar": 0.2,
+      "mantener": 0.08499999999999999,
+      "reemplaza": 0.485
+     },
+     "elige": "reemplaza",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": {
+     "score": 1.75
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.615,
+      "cerrar": 0.12,
+      "mantener": 0.08499999999999999,
+      "reemplaza": 0.18
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "uno",
+       "reemplaza",
+       "cerrar",
+       "mantener"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.93
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.53,
+      "cerrar": 0.2,
+      "mantener": 0.1,
+      "reemplaza": 0.17
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.73
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.43000000000000005,
+      "cerrar": 0.21500000000000002,
+      "mantener": 0.060000000000000005,
+      "reemplaza": 0.29500000000000004
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.54
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.43,
+      "cerrar": 0.19,
+      "mantener": 0.195,
+      "reemplaza": 0.185
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "reemplaza",
+       "uno",
+       "mantener"
+      ],
+      [
+       "mantener",
+       "uno",
+       "reemplaza",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.84
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.39,
+      "cerrar": 0.27999999999999997,
+      "mantener": 0.08,
+      "reemplaza": 0.25
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "reemplaza",
+       "uno",
+       "mantener"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.8
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.435,
+      "cerrar": 0.24,
+      "mantener": 0.14,
+      "reemplaza": 0.185
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.77
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.53,
+      "cerrar": 0.14,
+      "mantener": 0.145,
+      "reemplaza": 0.185
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "cerrar",
+       "uno",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.81
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.45999999999999996,
+      "cerrar": 0.14500000000000002,
+      "mantener": 0.185,
+      "reemplaza": 0.21000000000000002
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "reemplaza",
+       "cerrar"
+      ],
+      [
+       "reemplaza",
+       "mantener",
+       "cerrar",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.78
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.365,
+      "cerrar": 0.245,
+      "mantener": 0.18,
+      "reemplaza": 0.21000000000000002
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.01
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.55,
+      "cerrar": 0.125,
+      "mantener": 0.08,
+      "reemplaza": 0.245
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "uno",
+       "reemplaza",
+       "cerrar",
+       "mantener"
+      ],
+      [
+       "reemplaza",
+       "uno",
+       "cerrar",
+       "mantener"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.8
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.5549999999999999,
+      "cerrar": 0.115,
+      "mantener": 0.13,
+      "reemplaza": 0.2
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.81
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.495,
+      "cerrar": 0.16499999999999998,
+      "mantener": 0.10500000000000001,
+      "reemplaza": 0.235
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.76
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.45999999999999996,
+      "cerrar": 0.185,
+      "mantener": 0.195,
+      "reemplaza": 0.16
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "reemplaza",
+       "uno",
+       "mantener"
+      ],
+      [
+       "mantener",
+       "uno",
+       "reemplaza",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.8
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.405,
+      "cerrar": 0.285,
+      "mantener": 0.07500000000000001,
+      "reemplaza": 0.235
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "reemplaza",
+       "uno",
+       "mantener"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.93
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.42,
+      "cerrar": 0.215,
+      "mantener": 0.14,
+      "reemplaza": 0.225
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.92
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.35,
+      "cerrar": 0.2,
+      "mantener": 0.185,
+      "reemplaza": 0.265
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "mantener",
+       "cerrar",
+       "uno",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.87
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.34,
+      "cerrar": 0.22999999999999998,
+      "mantener": 0.2,
+      "reemplaza": 0.22999999999999998
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "uno",
+       "reemplaza",
+       "cerrar"
+      ],
+      [
+       "reemplaza",
+       "mantener",
+       "cerrar",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.86
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.39,
+      "cerrar": 0.20500000000000002,
+      "mantener": 0.22,
+      "reemplaza": 0.185
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ],
+      [
+       "mantener",
+       "reemplaza",
+       "uno",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.77
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.5,
+      "cerrar": 0.21000000000000002,
+      "mantener": 0.07,
+      "reemplaza": 0.22
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "uno",
+       "reemplaza",
+       "cerrar",
+       "mantener"
+      ],
+      [
+       "cerrar",
+       "uno",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.44
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.46499999999999997,
+      "cerrar": 0.19,
+      "mantener": 0.12000000000000001,
+      "reemplaza": 0.225
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "cerrar",
+       "mantener",
+       "uno"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.71
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.52,
+      "cerrar": 0.175,
+      "mantener": 0.13,
+      "reemplaza": 0.175
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "reemplaza",
+       "uno",
+       "mantener",
+       "cerrar"
+      ],
+      [
+       "uno",
+       "reemplaza",
+       "mantener",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.7
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.42000000000000004,
+      "cerrar": 0.165,
+      "mantener": 0.2,
+      "reemplaza": 0.215
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "reemplaza",
+       "uno",
+       "mantener"
+      ],
+      [
+       "mantener",
+       "uno",
+       "reemplaza",
+       "cerrar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.53
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.505,
+      "cerrar": 0.185,
+      "mantener": 0.09,
+      "reemplaza": 0.22
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "reemplaza",
+       "uno",
+       "mantener"
+      ],
+      [
+       "uno",
+       "cerrar",
+       "mantener",
+       "reemplaza"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.75
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "negocio_opcion": {
+     "probabilidades": {
+      "uno": 0.395,
+      "cerrar": 0.245,
+      "mantener": 0.115,
+      "reemplaza": 0.245
+     },
+     "elige": "uno",
+     "ordenes": [
+      [
+       "cerrar",
+       "uno",
+       "reemplaza",
+       "mantener"
+      ],
+      [
+       "mantener",
+       "cerrar",
+       "reemplaza",
+       "uno"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": {
+     "score": 2.85
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "sin_perderse": {
+     "uno": [
+      0.4023611111111111,
+      0.4023611111111111
+     ],
+     "cerrar": [
+      0.1963888888888889,
+      0.1963888888888889
+     ],
+     "mantener": [
+      0.06375,
+      0.06375
+     ],
+     "reemplaza": [
+      0.3375,
+      0.3375
+     ]
+    },
+    "negocio_opcion": {
+     "uno": [
+      0.468235294117647,
+      0.45645833333333335
+     ],
+     "cerrar": [
+      0.19245098039215686,
+      0.19458333333333333
+     ],
+     "mantener": [
+      0.1257843137254902,
+      0.134375
+     ],
+     "reemplaza": [
+      0.21352941176470588,
+      0.21458333333333335
+     ]
+    },
+    "explorar": {
+     "uno": [
+      0.17388888888888887,
+      0.17388888888888887
+     ],
+     "cerrar": [
+      0.4669444444444444,
+      0.4669444444444444
+     ],
+     "mantener": [
+      0.17958333333333332,
+      0.17958333333333332
+     ],
+     "reemplaza": [
+      0.17958333333333332,
+      0.17958333333333332
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.11944444444444444,
+      0.11944444444444444
+     ],
+     "cerrar": [
+      0.051805555555555556,
+      0.051805555555555556
+     ],
+     "mantener": [
+      0.82375,
+      0.82375
+     ],
+     "reemplaza": [
+      0.005,
+      0.005
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.006805555555555555,
+      0.006805555555555555
+     ],
+     "cerrar": [
+      0.5118055555555556,
+      0.5118055555555556
+     ],
+     "mantener": [
+      0.04694444444444444,
+      0.04694444444444444
+     ],
+     "reemplaza": [
+      0.43444444444444447,
+      0.43444444444444447
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.17,
+     2.17
+    ],
+    "negocio_sirve": [
+     2.740392156862745,
+     2.7379166666666666
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.17388888888888887,
+      0.17388888888888887
+     ],
+     "cerrar": [
+      0.4669444444444444,
+      0.4669444444444444
+     ],
+     "mantener": [
+      0.17958333333333332,
+      0.17958333333333332
+     ],
+     "reemplaza": [
+      0.17958333333333332,
+      0.17958333333333332
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.11944444444444444,
+      0.11944444444444444
+     ],
+     "cerrar": [
+      0.051805555555555556,
+      0.051805555555555556
+     ],
+     "mantener": [
+      0.82375,
+      0.82375
+     ],
+     "reemplaza": [
+      0.005,
+      0.005
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.4023611111111111,
+      0.4023611111111111
+     ],
+     "cerrar": [
+      0.1963888888888889,
+      0.1963888888888889
+     ],
+     "mantener": [
+      0.06375,
+      0.06375
+     ],
+     "reemplaza": [
+      0.3375,
+      0.3375
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.006805555555555555,
+      0.006805555555555555
+     ],
+     "cerrar": [
+      0.5118055555555556,
+      0.5118055555555556
+     ],
+     "mantener": [
+      0.04694444444444444,
+      0.04694444444444444
+     ],
+     "reemplaza": [
+      0.43444444444444447,
+      0.43444444444444447
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.17,
+     2.17
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.468235294117647,
+      0.45645833333333335
+     ],
+     "cerrar": [
+      0.19245098039215686,
+      0.19458333333333333
+     ],
+     "mantener": [
+      0.1257843137254902,
+      0.134375
+     ],
+     "reemplaza": [
+      0.21352941176470588,
+      0.21458333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.740392156862745,
+     2.7379166666666666
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.22999999999999998,
+      0.22999999999999998
+     ],
+     "cerrar": [
+      0.2,
+      0.2
+     ],
+     "mantener": [
+      0.08499999999999999,
+      0.08499999999999999
+     ],
+     "reemplaza": [
+      0.485,
+      0.485
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.285,
+      0.285
+     ],
+     "cerrar": [
+      0.09,
+      0.09
+     ],
+     "mantener": [
+      0.61,
+      0.61
+     ],
+     "reemplaza": [
+      0.015,
+      0.015
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.49,
+      0.49
+     ],
+     "cerrar": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "mantener": [
+      0.005,
+      0.005
+     ],
+     "reemplaza": [
+      0.43000000000000005,
+      0.43000000000000005
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.01,
+      0.01
+     ],
+     "cerrar": [
+      0.28500000000000003,
+      0.28500000000000003
+     ],
+     "mantener": [
+      0.045,
+      0.045
+     ],
+     "reemplaza": [
+      0.6599999999999999,
+      0.6599999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     1.75,
+     1.75
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.1,
+      0.1
+     ],
+     "cerrar": [
+      0.5075000000000001,
+      0.5075000000000001
+     ],
+     "mantener": [
+      0.185,
+      0.185
+     ],
+     "reemplaza": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.065,
+      0.065
+     ],
+     "cerrar": [
+      0.0225,
+      0.0225
+     ],
+     "mantener": [
+      0.9099999999999999,
+      0.9099999999999999
+     ],
+     "reemplaza": [
+      0.0025,
+      0.0025
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.4125,
+      0.4125
+     ],
+     "cerrar": [
+      0.1975,
+      0.1975
+     ],
+     "mantener": [
+      0.0325,
+      0.0325
+     ],
+     "reemplaza": [
+      0.35750000000000004,
+      0.35750000000000004
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.01,
+      0.01
+     ],
+     "cerrar": [
+      0.5025,
+      0.5025
+     ],
+     "mantener": [
+      0.0975,
+      0.0975
+     ],
+     "reemplaza": [
+      0.39,
+      0.39
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     1.915,
+     1.915
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.255,
+      0.255
+     ],
+     "cerrar": [
+      0.41500000000000004,
+      0.41500000000000004
+     ],
+     "mantener": [
+      0.2025,
+      0.2025
+     ],
+     "reemplaza": [
+      0.1275,
+      0.1275
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.1325,
+      0.1325
+     ],
+     "cerrar": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "mantener": [
+      0.8275,
+      0.8275
+     ],
+     "reemplaza": [
+      0.0025,
+      0.0025
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "cerrar": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "mantener": [
+      0.057499999999999996,
+      0.057499999999999996
+     ],
+     "reemplaza": [
+      0.2675,
+      0.2675
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.01,
+      0.01
+     ],
+     "cerrar": [
+      0.49,
+      0.49
+     ],
+     "mantener": [
+      0.04,
+      0.04
+     ],
+     "reemplaza": [
+      0.46,
+      0.46
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     1.99,
+     1.99
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.16,
+      0.16
+     ],
+     "cerrar": [
+      0.4875,
+      0.4875
+     ],
+     "mantener": [
+      0.1975,
+      0.1975
+     ],
+     "reemplaza": [
+      0.15500000000000003,
+      0.15500000000000003
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.09375000000000001,
+      0.09375000000000001
+     ],
+     "cerrar": [
+      0.0575,
+      0.0575
+     ],
+     "mantener": [
+      0.845,
+      0.845
+     ],
+     "reemplaza": [
+      0.00375,
+      0.00375
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.3425,
+      0.3425
+     ],
+     "cerrar": [
+      0.26,
+      0.26
+     ],
+     "mantener": [
+      0.065,
+      0.065
+     ],
+     "reemplaza": [
+      0.3325,
+      0.3325
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.00625,
+      0.00625
+     ],
+     "cerrar": [
+      0.58375,
+      0.58375
+     ],
+     "mantener": [
+      0.065,
+      0.065
+     ],
+     "reemplaza": [
+      0.345,
+      0.345
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.545,
+     2.545
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.21,
+      0.21
+     ],
+     "cerrar": [
+      0.5075000000000001,
+      0.5075000000000001
+     ],
+     "mantener": [
+      0.20750000000000002,
+      0.20750000000000002
+     ],
+     "reemplaza": [
+      0.075,
+      0.075
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.0475,
+      0.0475
+     ],
+     "cerrar": [
+      0.0275,
+      0.0275
+     ],
+     "mantener": [
+      0.9249999999999999,
+      0.9249999999999999
+     ],
+     "reemplaza": [
+      0.0,
+      0.0
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.4225,
+      0.4225
+     ],
+     "cerrar": [
+      0.2075,
+      0.2075
+     ],
+     "mantener": [
+      0.0925,
+      0.0925
+     ],
+     "reemplaza": [
+      0.27749999999999997,
+      0.27749999999999997
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.0075,
+      0.0075
+     ],
+     "cerrar": [
+      0.5825,
+      0.5825
+     ],
+     "mantener": [
+      0.0625,
+      0.0625
+     ],
+     "reemplaza": [
+      0.34750000000000003,
+      0.34750000000000003
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.445,
+     2.445
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.125,
+      0.125
+     ],
+     "cerrar": [
+      0.49666666666666665,
+      0.49666666666666665
+     ],
+     "mantener": [
+      0.2833333333333334,
+      0.2833333333333334
+     ],
+     "reemplaza": [
+      0.09499999999999999,
+      0.09499999999999999
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.085,
+      0.085
+     ],
+     "cerrar": [
+      0.043333333333333335,
+      0.043333333333333335
+     ],
+     "mantener": [
+      0.87,
+      0.87
+     ],
+     "reemplaza": [
+      0.0016666666666666668,
+      0.0016666666666666668
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.4583333333333333,
+      0.4583333333333333
+     ],
+     "cerrar": [
+      0.17833333333333332,
+      0.17833333333333332
+     ],
+     "mantener": [
+      0.12166666666666666,
+      0.12166666666666666
+     ],
+     "reemplaza": [
+      0.2416666666666667,
+      0.2416666666666667
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "cerrar": [
+      0.5383333333333334,
+      0.5383333333333334
+     ],
+     "mantener": [
+      0.03166666666666667,
+      0.03166666666666667
+     ],
+     "reemplaza": [
+      0.42333333333333334,
+      0.42333333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.763333333333333,
+     2.763333333333333
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.16333333333333333,
+      0.16333333333333333
+     ],
+     "cerrar": [
+      0.54,
+      0.54
+     ],
+     "mantener": [
+      0.12666666666666668,
+      0.12666666666666668
+     ],
+     "reemplaza": [
+      0.17,
+      0.17
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.155,
+      0.155
+     ],
+     "cerrar": [
+      0.04833333333333334,
+      0.04833333333333334
+     ],
+     "mantener": [
+      0.79,
+      0.79
+     ],
+     "reemplaza": [
+      0.006666666666666667,
+      0.006666666666666667
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.48166666666666663,
+      0.48166666666666663
+     ],
+     "cerrar": [
+      0.15666666666666665,
+      0.15666666666666665
+     ],
+     "mantener": [
+      0.11,
+      0.11
+     ],
+     "reemplaza": [
+      0.2516666666666667,
+      0.2516666666666667
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "cerrar": [
+      0.48833333333333334,
+      0.48833333333333334
+     ],
+     "mantener": [
+      0.05666666666666667,
+      0.05666666666666667
+     ],
+     "reemplaza": [
+      0.4483333333333333,
+      0.4483333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.526666666666667,
+     2.526666666666667
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.2575,
+      0.2575
+     ],
+     "cerrar": [
+      0.3975,
+      0.3975
+     ],
+     "mantener": [
+      0.11750000000000001,
+      0.11750000000000001
+     ],
+     "reemplaza": [
+      0.2275,
+      0.2275
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.15250000000000002,
+      0.15250000000000002
+     ],
+     "cerrar": [
+      0.0475,
+      0.0475
+     ],
+     "mantener": [
+      0.7975,
+      0.7975
+     ],
+     "reemplaza": [
+      0.0025,
+      0.0025
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.4975,
+      0.4975
+     ],
+     "cerrar": [
+      0.1475,
+      0.1475
+     ],
+     "mantener": [
+      0.02,
+      0.02
+     ],
+     "reemplaza": [
+      0.335,
+      0.335
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.01,
+      0.01
+     ],
+     "cerrar": [
+      0.49,
+      0.49
+     ],
+     "mantener": [
+      0.0175,
+      0.0175
+     ],
+     "reemplaza": [
+      0.4825,
+      0.4825
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     1.8399999999999999,
+     1.8399999999999999
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.27,
+      0.27
+     ],
+     "cerrar": [
+      0.29000000000000004,
+      0.29000000000000004
+     ],
+     "mantener": [
+      0.14,
+      0.14
+     ],
+     "reemplaza": [
+      0.3,
+      0.3
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.19,
+      0.19
+     ],
+     "cerrar": [
+      0.1,
+      0.1
+     ],
+     "mantener": [
+      0.7,
+      0.7
+     ],
+     "reemplaza": [
+      0.01,
+      0.01
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.645,
+      0.645
+     ],
+     "cerrar": [
+      0.045,
+      0.045
+     ],
+     "mantener": [
+      0.01,
+      0.01
+     ],
+     "reemplaza": [
+      0.3,
+      0.3
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.005,
+      0.005
+     ],
+     "cerrar": [
+      0.335,
+      0.335
+     ],
+     "mantener": [
+      0.025,
+      0.025
+     ],
+     "reemplaza": [
+      0.635,
+      0.635
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     1.54,
+     1.54
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.18833333333333332,
+      0.18833333333333332
+     ],
+     "cerrar": [
+      0.47666666666666674,
+      0.47666666666666674
+     ],
+     "mantener": [
+      0.21333333333333335,
+      0.21333333333333335
+     ],
+     "reemplaza": [
+      0.12166666666666666,
+      0.12166666666666666
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.07833333333333334,
+      0.07833333333333334
+     ],
+     "cerrar": [
+      0.03833333333333334,
+      0.03833333333333334
+     ],
+     "mantener": [
+      0.875,
+      0.875
+     ],
+     "reemplaza": [
+      0.008333333333333333,
+      0.008333333333333333
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.31333333333333335,
+      0.31333333333333335
+     ],
+     "cerrar": [
+      0.24833333333333332,
+      0.24833333333333332
+     ],
+     "mantener": [
+      0.03166666666666667,
+      0.03166666666666667
+     ],
+     "reemplaza": [
+      0.4066666666666667,
+      0.4066666666666667
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.0016666666666666668,
+      0.0016666666666666668
+     ],
+     "cerrar": [
+      0.5933333333333334,
+      0.5933333333333334
+     ],
+     "mantener": [
+      0.06333333333333334,
+      0.06333333333333334
+     ],
+     "reemplaza": [
+      0.3416666666666666,
+      0.3416666666666666
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.22,
+     2.22
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.15,
+      0.15
+     ],
+     "cerrar": [
+      0.49,
+      0.49
+     ],
+     "mantener": [
+      0.17750000000000002,
+      0.17750000000000002
+     ],
+     "reemplaza": [
+      0.18250000000000002,
+      0.18250000000000002
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.1,
+      0.1
+     ],
+     "cerrar": [
+      0.05,
+      0.05
+     ],
+     "mantener": [
+      0.845,
+      0.845
+     ],
+     "reemplaza": [
+      0.005,
+      0.005
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.1925,
+      0.1925
+     ],
+     "cerrar": [
+      0.2875,
+      0.2875
+     ],
+     "mantener": [
+      0.06,
+      0.06
+     ],
+     "reemplaza": [
+      0.45999999999999996,
+      0.45999999999999996
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.0075,
+      0.0075
+     ],
+     "cerrar": [
+      0.53,
+      0.53
+     ],
+     "mantener": [
+      0.045,
+      0.045
+     ],
+     "reemplaza": [
+      0.4175,
+      0.4175
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.0700000000000003,
+     2.0700000000000003
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.1975,
+      0.1975
+     ],
+     "cerrar": [
+      0.46875,
+      0.46875
+     ],
+     "mantener": [
+      0.20750000000000002,
+      0.20750000000000002
+     ],
+     "reemplaza": [
+      0.12625,
+      0.12625
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "cerrar": [
+      0.04125,
+      0.04125
+     ],
+     "mantener": [
+      0.8525,
+      0.8525
+     ],
+     "reemplaza": [
+      0.00375,
+      0.00375
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.38875000000000004,
+      0.38875000000000004
+     ],
+     "cerrar": [
+      0.20625,
+      0.20625
+     ],
+     "mantener": [
+      0.09,
+      0.09
+     ],
+     "reemplaza": [
+      0.315,
+      0.315
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.005,
+      0.005
+     ],
+     "cerrar": [
+      0.4825,
+      0.4825
+     ],
+     "mantener": [
+      0.0275,
+      0.0275
+     ],
+     "reemplaza": [
+      0.485,
+      0.485
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.155,
+     2.155
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.08499999999999999,
+      0.08499999999999999
+     ],
+     "cerrar": [
+      0.6375,
+      0.6375
+     ],
+     "mantener": [
+      0.13,
+      0.13
+     ],
+     "reemplaza": [
+      0.14750000000000002,
+      0.14750000000000002
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.0825,
+      0.0825
+     ],
+     "cerrar": [
+      0.11,
+      0.11
+     ],
+     "mantener": [
+      0.8025,
+      0.8025
+     ],
+     "reemplaza": [
+      0.005,
+      0.005
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.2675,
+      0.2675
+     ],
+     "cerrar": [
+      0.2225,
+      0.2225
+     ],
+     "mantener": [
+      0.0875,
+      0.0875
+     ],
+     "reemplaza": [
+      0.4225,
+      0.4225
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.0025,
+      0.0025
+     ],
+     "cerrar": [
+      0.5774999999999999,
+      0.5774999999999999
+     ],
+     "mantener": [
+      0.04,
+      0.04
+     ],
+     "reemplaza": [
+      0.38,
+      0.38
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.3,
+     2.3
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.21666666666666667,
+      0.21666666666666667
+     ],
+     "cerrar": [
+      0.4166666666666667,
+      0.4166666666666667
+     ],
+     "mantener": [
+      0.07333333333333333,
+      0.07333333333333333
+     ],
+     "reemplaza": [
+      0.2933333333333334,
+      0.2933333333333334
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.225,
+      0.225
+     ],
+     "cerrar": [
+      0.05333333333333334,
+      0.05333333333333334
+     ],
+     "mantener": [
+      0.7133333333333333,
+      0.7133333333333333
+     ],
+     "reemplaza": [
+      0.008333333333333333,
+      0.008333333333333333
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.4683333333333333,
+      0.4683333333333333
+     ],
+     "cerrar": [
+      0.13166666666666665,
+      0.13166666666666665
+     ],
+     "mantener": [
+      0.013333333333333334,
+      0.013333333333333334
+     ],
+     "reemplaza": [
+      0.3866666666666667,
+      0.3866666666666667
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.008333333333333333,
+      0.008333333333333333
+     ],
+     "cerrar": [
+      0.4183333333333334,
+      0.4183333333333334
+     ],
+     "mantener": [
+      0.03833333333333334,
+      0.03833333333333334
+     ],
+     "reemplaza": [
+      0.535,
+      0.535
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     1.4233333333333331,
+     1.4233333333333331
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "explorar": {
+     "uno": [
+      0.0675,
+      0.0675
+     ],
+     "cerrar": [
+      0.39749999999999996,
+      0.39749999999999996
+     ],
+     "mantener": [
+      0.245,
+      0.245
+     ],
+     "reemplaza": [
+      0.29,
+      0.29
+     ]
+    },
+    "volver_uno": {
+     "uno": [
+      0.125,
+      0.125
+     ],
+     "cerrar": [
+      0.07,
+      0.07
+     ],
+     "mantener": [
+      0.7975,
+      0.7975
+     ],
+     "reemplaza": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "sin_perderse": {
+     "uno": [
+      0.2675,
+      0.2675
+     ],
+     "cerrar": [
+      0.3025,
+      0.3025
+     ],
+     "mantener": [
+      0.065,
+      0.065
+     ],
+     "reemplaza": [
+      0.365,
+      0.365
+     ]
+    },
+    "volver_inicio": {
+     "uno": [
+      0.01,
+      0.01
+     ],
+     "cerrar": [
+      0.54,
+      0.54
+     ],
+     "mantener": [
+      0.0375,
+      0.0375
+     ],
+     "reemplaza": [
+      0.4125,
+      0.4125
+     ]
+    }
+   },
+   "escalas": {
+    "pasa": [
+     2.055,
+     2.055
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.4825,
+      0.4825
+     ],
+     "cerrar": [
+      0.2,
+      0.2
+     ],
+     "mantener": [
+      0.095,
+      0.095
+     ],
+     "reemplaza": [
+      0.2225,
+      0.2225
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.575,
+     2.575
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.385,
+      0.385
+     ],
+     "cerrar": [
+      0.20750000000000002,
+      0.20750000000000002
+     ],
+     "mantener": [
+      0.1625,
+      0.1625
+     ],
+     "reemplaza": [
+      0.245,
+      0.245
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.895,
+     2.895
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.5249999999999999,
+      0.5249999999999999
+     ],
+     "cerrar": [
+      0.13999999999999999,
+      0.13999999999999999
+     ],
+     "mantener": [
+      0.11750000000000001,
+      0.11750000000000001
+     ],
+     "reemplaza": [
+      0.21750000000000003,
+      0.2175
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.785,
+     2.785
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.4516666666666666,
+      0.45166666666666666
+     ],
+     "cerrar": [
+      0.22,
+      0.21999999999999997
+     ],
+     "mantener": [
+      0.12166666666666666,
+      0.12166666666666666
+     ],
+     "reemplaza": [
+      0.20666666666666667,
+      0.20666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.7933333333333334,
+     2.793333333333333
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.5012500000000001,
+      0.50125
+     ],
+     "cerrar": [
+      0.18125000000000002,
+      0.18125000000000002
+     ],
+     "mantener": [
+      0.11,
+      0.11
+     ],
+     "reemplaza": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.76,
+     2.76
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.45,
+      0.45
+     ],
+     "cerrar": [
+      0.215,
+      0.215
+     ],
+     "mantener": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "reemplaza": [
+      0.23249999999999998,
+      0.23249999999999998
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.8,
+     2.8
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.47000000000000003,
+      0.47000000000000003
+     ],
+     "cerrar": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "mantener": [
+      0.165,
+      0.165
+     ],
+     "reemplaza": [
+      0.195,
+      0.195
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.615,
+     2.615
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.365,
+      0.365
+     ],
+     "cerrar": [
+      0.2175,
+      0.2175
+     ],
+     "mantener": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "reemplaza": [
+      0.2075,
+      0.2075
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.815,
+     2.815
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.4583333333333333,
+      0.4583333333333333
+     ],
+     "cerrar": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "mantener": [
+      0.14833333333333334,
+      0.14833333333333334
+     ],
+     "reemplaza": [
+      0.22166666666666668,
+      0.22166666666666668
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.53,
+     2.53
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_opcion": {
+     "uno": [
+      0.4325,
+      0.4325
+     ],
+     "cerrar": [
+      0.235,
+      0.235
+     ],
+     "mantener": [
+      0.135,
+      0.135
+     ],
+     "reemplaza": [
+      0.1975,
+      0.1975
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_sirve": [
+     2.865,
+     2.865
+    ]
+   }
+  }
+ }
+}

@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountSettings } from '@/components/account-settings';
+import { InviteSettings } from '@/components/invite-settings';
 import { NavBar } from '@/components/nav-bar';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { fonderoPalette } from '@/lib/fondero-palette';
@@ -41,6 +42,7 @@ export default function PerfilScreen() {
             <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
             {principal && <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub="Patio Gratis para negocios" onPress={() => router.push('/plan')} />}
           </SettingsGroup>
+          <InviteSettings role="fondero" canInvite={principal} />
           <AccountSettings role="fondero" />
         </View>
       </ScrollView>

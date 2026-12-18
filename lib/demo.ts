@@ -88,6 +88,8 @@ export function makeDevPublishedPatio(data: MenuData): Patio {
     area: 'Irrigación',
     price: '$90–$125',
     address: 'Presa Salinillas 24',
+    phone: '5512345678',
+    whatsapp: true,
     open: '8am-5pm',
     rating: 'Nuevo',
     reason: 'Comida corrida de casa: sopa, guisado del día, agua fresca y tortillas hechas a mano.',

@@ -1,14 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
-import { FriendFaces } from '@/components/friend-faces';
+import { FriendFaces, openFriendsPanel } from '@/components/friend-faces';
 import { VerifiedMark } from '@/components/verified-mark';
-import { useFriendsAt } from '@/lib/friends-by-place';
+import { friendsSpoken, useFriendsAt } from '@/lib/friends-by-place';
 import { getPatioCardInfo, patioCardPrice } from '@/lib/patio-card-info';
 import { publicCurrency } from '@/lib/prices';
 import type { Patio } from '@/lib/patios';
-import { IconSize, useTheme, type Theme } from '@/lib/theme';
+import { IconSize, Press, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 /** El nombre del lugar, 16/21; el sello mide con él. */
@@ -90,7 +90,13 @@ export function PatioCardInfo({
           <View style={s.icon}><Ionicons name="star" size={12} color={ratedByMe ? theme.accent : theme.textSecondary} /></View>
           <Text style={[s.meta, s.numeric]} allowFontScaling>{grid ? info.publicRatingValue?.toFixed(1) ?? '—' : info.publicRating}</Text>
         </View>
-        <FriendFaces friends={friends} max={maxFaces} />
+        {/* Tocar las caras abre quiénes son (16 dic 2026); el resto de la fila abre la ficha. */}
+        {!!friends.length && (
+          <TouchableOpacity activeOpacity={Press.control} hitSlop={FACES_SLOP} onPress={() => openFriendsPanel([patio.id], patio.name)}
+            accessibilityRole="button" accessibilityLabel={friendsSpoken(friends)} accessibilityHint="Ver quiénes son">
+            <FriendFaces friends={friends} max={maxFaces} />
+          </TouchableOpacity>
+        )}
         {!!info.rowClosingLabel && <Text style={[s.meta, s.numeric, s.closing, stackPrice && s.stackedClosing]} accessibilityLabel={info.closingAccessibilityLabel ?? undefined} allowFontScaling>{noWidow(info.rowClosingLabel)}</Text>}
       </View>
     </View>
@@ -216,3 +222,6 @@ function makeStyles(t: Theme) {
     missingPrice: { fontSize: 12, lineHeight: 16, fontWeight: '400', color: t.textSecondary },
   });
 }
+
+// Las caras miden 18: el toque llega a 44 de alto sin mover la fila.
+const FACES_SLOP = { top: 13, bottom: 13, left: 4, right: 4 };

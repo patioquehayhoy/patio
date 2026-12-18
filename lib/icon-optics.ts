@@ -34,7 +34,6 @@ export const ICON_OPTICS: Readonly<Record<string, readonly [number, number]>> = 
   'cafe-outline': [0, 8],
   'calendar-outline': [0, 0],
   'camera-outline': [0, 0],
-  'car': [0, 0],
   'card-outline': [0, 0],
   'cash-outline': [0, 0],
   'chatbubble': [0, 0],
@@ -94,7 +93,6 @@ export const ICON_OPTICS: Readonly<Record<string, readonly [number, number]>> = 
   'megaphone-outline': [0, 0],
   'moon': [0, 0],
   'moon-outline': [0, 0],
-  'navigate': [0, 0],
   'navigate-outline': [0, 0],
   'notifications': [0, 0],
   'notifications-off-outline': [0, 0],
@@ -135,11 +133,11 @@ export const ICON_OPTICS: Readonly<Record<string, readonly [number, number]>> = 
   'storefront-outline': [0, 0],
   'sunny-outline': [0, 0],
   'text-outline': [0, 0],
+  'ticket-outline': [0, 0],
   'time-outline': [0, 0],
   'today': [0, 0],
   'today-outline': [0, 0],
   'trash-outline': [0, 0],
-  'walk': [0, 0],
   'wine-outline': [0, 0],
 };
 

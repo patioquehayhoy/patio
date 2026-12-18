@@ -43,6 +43,9 @@ const MI_PATIO_IMAGE: { off: PatioGiroGlyph; on: PatioGiroGlyph } = {
 
 const FOODIE_TABS: Tab[] = [
   { path: '/explorar',  label: 'Mapa',      icon: 'map-outline',      selectedIcon: 'map' },
+  // «Hoy», como Instagram (17 dic 2026): solo en desarrollo, para verla en el teléfono antes
+  // de decidir; va después del lanzamiento (app/lo-de-hoy.tsx).
+  ...(__DEV__ ? [{ path: '/lo-de-hoy', label: 'Hoy', icon: 'today-outline', selectedIcon: 'today' } as Tab] : []),
   { path: '/favoritos', label: 'Patios', icon: 'storefront-outline', selectedIcon: 'storefront', image: MI_PATIO_IMAGE },
   { path: '/cuenta',    label: 'Perfil',    icon: 'person-outline',   selectedIcon: 'person' },
 ];

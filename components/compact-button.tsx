@@ -15,8 +15,10 @@ import { noWidow } from '@/lib/typography';
  * `glass`, la secundaria que flota sobre el mapa, del mismo vidrio que el buscador.
  * Apagado, gris con el texto tenue, como el botón grande.
  */
-export function CompactButton({ label, tone = 'accent', icon, busy = false, disabled = false, selected, onPress, accessibilityLabel, accessibilityHint, maxFontSizeMultiplier, style }: {
+export function CompactButton({ label, tone = 'accent', icon, busy = false, disabled = false, selected, onPress, accessibilityLabel, accessibilityHint, maxFontSizeMultiplier, post = false, style }: {
   label: string;
+  /** De 32, en la cabeza de un post de «Hoy» (Parco y Jev, 17 dic 2026): pesa menos junto a la foto. */
+  post?: boolean;
   tone?: 'accent' | 'ink' | 'neutral' | 'glass';
   icon?: keyof typeof Ionicons.glyphMap;
   busy?: boolean;
@@ -36,9 +38,9 @@ export function CompactButton({ label, tone = 'accent', icon, busy = false, disa
   const background = glass ? (theme.isDark ? 'rgba(20,21,24,0.55)' : 'rgba(255,255,255,0.78)') : idle || tone === 'neutral' ? theme.fill : tone === 'accent' ? theme.accent : theme.text;
   return (
     <TouchableOpacity
-      style={[s.button, { backgroundColor: background }, glass && [s.glass, floatingEdge(theme), floatingSurfaceShadow(theme.isDark)], style]}
+      style={[s.button, post && s.post, { backgroundColor: background }, glass && [s.glass, floatingEdge(theme), floatingSurfaceShadow(theme.isDark)], style]}
       activeOpacity={quiet ? Press.control : Press.filled}
-      hitSlop={4}
+      hitSlop={post ? 6 : 4}
       disabled={disabled || busy}
       onPress={onPress}
       accessibilityRole="button"
@@ -58,6 +60,7 @@ export function CompactButton({ label, tone = 'accent', icon, busy = false, disa
 
 const s = StyleSheet.create({
   button: { minWidth: 112, minHeight: Layout.compact, paddingHorizontal: 16, borderRadius: Radius.compact, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
+  post: { minWidth: 0, minHeight: Layout.postButton, paddingHorizontal: 12, borderRadius: Radius.section, borderCurve: 'continuous' },
   glass: { overflow: 'hidden' },
   text: { ...Type.body, fontWeight: '700' },
 });

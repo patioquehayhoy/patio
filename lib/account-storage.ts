@@ -164,6 +164,8 @@ async function removeAccountData(userId: string): Promise<void> {
     await AsyncStorage.multiRemove([
       ...ACCOUNT_DATA_KEYS, OWNER_KEY,
       '@patio_user_role', '@patio_community_return_to',
+      // Con qué entró la última vez (lib/last-sign-in.ts): sin cuenta, ya no hay a qué volver.
+      '@patio_last_sign_in',
     ]);
     if (guest?.length) await AsyncStorage.multiSet(guest);
     resetMenuStore();

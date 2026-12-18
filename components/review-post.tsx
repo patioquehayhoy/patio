@@ -1,20 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
-import { Image } from 'expo-image';
-import { LinearGradient } from 'expo-linear-gradient';
 import { useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
 
 import { AvatarCircle } from '@/components/avatar-circle';
 import { LikeBurst, useDoubleTap, useLikeBurst } from '@/components/like-burst';
 import { PostActions } from '@/components/post-actions';
-import { photoPlaceholder } from '@/lib/photo-hash';
+import { PostPhotos } from '@/components/post-photos';
 import type { AuthorReview } from '@/lib/ratings';
 import { Layout, Press, useTheme, type Theme } from '@/lib/theme';
 import type { PostLike } from '@/lib/use-review-posts';
 
-/** Las fotos de un post, verticales como en Instagram (4:5). */
-export const POST_PHOTO_RATIO = 5 / 4;
+export { POST_PHOTO_RATIO } from '@/components/post-photos';
 
 type Props = {
   review: AuthorReview;
@@ -39,6 +36,8 @@ type Props = {
   photoRef?: (view: View | null) => void;
   /** Cuál foto se ve ahora (para regresar a su cuadro). */
   onPhotoChange?: (index: number) => void;
+  /** En «Hoy» todo es de hoy: sin fecha. */
+  showDate?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
@@ -49,12 +48,10 @@ type Props = {
  * abre la ficha en él), me gusta · comentar · compartir, las estrellas y lo que escribió
  * (dos renglones y «más»), «Ver los 2 comentarios» y la fecha. Sin caja.
  */
-export function ReviewPost({ review, author, width, initialPhoto = 0, loadPhotos, like, comments, onToggleLike, onComment, onShare, onOpenPlace, onOpenDish, photoRef, onPhotoChange, style }: Props) {
+export function ReviewPost({ review, author, width, initialPhoto = 0, loadPhotos, like, comments, onToggleLike, onComment, onShare, onOpenPlace, onOpenDish, photoRef, onPhotoChange, showDate = true, style }: Props) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const photos = review.photos ?? [];
-  const many = photos.length > 1;
-  const height = Math.round(width * POST_PHOTO_RATIO);
   const { burst, show } = useLikeBurst();
   // Dos toques: me gusta (nunca lo quita). Un toque no hace nada, como en Instagram.
   const tapPhoto = useDoubleTap(() => {
@@ -63,7 +60,6 @@ export function ReviewPost({ review, author, width, initialPhoto = 0, loadPhotos
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     show();
   });
-  const start = Math.min(Math.max(0, initialPhoto), Math.max(0, photos.length - 1));
 
   const actions = (
     <PostActions
@@ -98,71 +94,19 @@ export function ReviewPost({ review, author, width, initialPhoto = 0, loadPhotos
         </View>
       </TouchableOpacity>
       {!!photos.length && (
-        <View ref={photoRef} collapsable={false} style={{ width, height }}>
-          <FlatList
-            data={photos}
-            horizontal
-            pagingEnabled
-            nestedScrollEnabled
-            showsHorizontalScrollIndicator={false}
-            initialScrollIndex={start}
-            initialNumToRender={start + 1}
-            windowSize={3}
-            getItemLayout={(_, index) => ({ length: width, offset: width * index, index })}
-            keyExtractor={(photo, index) => `${photo.id ?? photo.url}-${index}`}
-            onMomentumScrollEnd={(event) => onPhotoChange?.(Math.round(event.nativeEvent.contentOffset.x / width))}
-            renderItem={({ item: photo, index }) => (
-              <Pressable
-                onPress={tapPhoto}
-                accessibilityRole="image"
-                accessibilityLabel={`${photo.dish ? `Foto de ${photo.dish}` : 'Foto de la visita'}${many ? `. ${index + 1} de ${photos.length}` : ''}`}
-                accessibilityActions={[
-                  ...(onToggleLike ? [{ name: 'like', label: like.mine ? 'Quitar me gusta' : 'Me gusta' }] : []),
-                  ...(onOpenDish && photo.dish ? [{ name: 'dish', label: `Ver ${photo.dish} en ${review.placeName}` }] : []),
-                ]}
-                onAccessibilityAction={(event) => {
-                  if (event.nativeEvent.actionName === 'dish' && photo.dish) onOpenDish?.(photo.dish);
-                  else onToggleLike?.(!like.mine);
-                }}>
-                <Image
-                  source={loadPhotos ? { uri: photo.url } : null}
-                  placeholder={photoPlaceholder(photo.hash)}
-                  placeholderContentFit="cover"
-                  style={{ width, height, backgroundColor: theme.border }}
-                  contentFit="cover"
-                  cachePolicy="memory-disk"
-                  priority={index === start ? 'high' : 'low'}
-                  transition={120}
-                  accessibilityIgnoresInvertColors
-                />
-                {/* De qué platillo es y cuál de cuántas, fundidos dentro de la foto (como las
-                    fotos de un platillo en la ficha): viajan con ella. El platillo, con su
-                    flecha, abre la ficha en él. */}
-                {(!!photo.dish || many) && (
-                  <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.5)']} style={s.fade} pointerEvents="box-none">
-                    <View style={s.dishSlot} pointerEvents="box-none">
-                      {!!photo.dish && (onOpenDish ? (
-                        <Pressable style={s.dishLink} hitSlop={{ top: 13, bottom: 13, left: 12, right: 12 }} onPress={() => onOpenDish(photo.dish!)}
-                          accessibilityRole="link" accessibilityLabel={`Ver ${photo.dish} en ${review.placeName}`}>
-                          <Text style={s.dishText} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{photo.dish}</Text>
-                          <Ionicons name="chevron-forward" size={12} color="#FFFFFF" style={s.dishChevron} />
-                        </Pressable>
-                      ) : (
-                        <Text style={s.dishText} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{photo.dish}</Text>
-                      ))}
-                    </View>
-                    {many && (
-                      <Text style={s.counter} allowFontScaling={true} maxFontSizeMultiplier={1.4}>
-                        {`${(index + 1).toLocaleString('es-MX')}/${photos.length.toLocaleString('es-MX')}`}
-                      </Text>
-                    )}
-                  </LinearGradient>
-                )}
-              </Pressable>
-            )}
-          />
+        <PostPhotos
+          photos={photos}
+          width={width}
+          initialPhoto={initialPhoto}
+          loadPhotos={loadPhotos}
+          placeName={review.placeName}
+          onTap={tapPhoto}
+          like={onToggleLike ? { mine: like.mine, onToggle: () => onToggleLike(!like.mine) } : undefined}
+          onOpenDish={onOpenDish}
+          photoRef={photoRef}
+          onPhotoChange={onPhotoChange}>
           {!!onToggleLike && <LikeBurst burst={burst} />}
-        </View>
+        </PostPhotos>
       )}
       {photos.length ? <>{actions}{stars}</> : stars}
       {!!review.note && <Caption name={author.name} note={review.note} theme={theme} />}
@@ -174,7 +118,7 @@ export function ReviewPost({ review, author, width, initialPhoto = 0, loadPhotos
           </Text>
         </TouchableOpacity>
       )}
-      <Text style={s.date} allowFontScaling={true}>{postDate(review.timestamp)}</Text>
+      {showDate && <Text style={s.date} allowFontScaling={true}>{postDate(review.timestamp)}</Text>}
     </View>
   );
 }
@@ -183,7 +127,7 @@ export function ReviewPost({ review, author, width, initialPhoto = 0, loadPhotos
  * Lo que escribió, después de su nombre en negritas, como el pie de un post: dos renglones y
  * «más»; tocarlo lo abre completo ahí mismo. El texto completo se mide sin verse.
  */
-function Caption({ name, note, theme }: { name: string; note: string; theme: Theme }) {
+export function Caption({ name, note, theme }: { name: string; note: string; theme: Theme }) {
   const s = makeStyles(theme);
   const [lines, setLines] = useState<string[] | null>(null);
   const [open, setOpen] = useState(false);
@@ -218,7 +162,7 @@ function Caption({ name, note, theme }: { name: string; note: string; theme: The
 }
 
 /** «Hace 5 horas» el mismo día; después, «1 de diciembre» (con año si es de otro). */
-function postDate(timestamp: number) {
+export function postDate(timestamp: number) {
   const minutes = Math.floor((Date.now() - timestamp) / 60_000);
   if (minutes < 1) return 'Hace un momento';
   if (minutes < 60) return `Hace ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
@@ -228,19 +172,16 @@ function postDate(timestamp: number) {
   return date.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', ...(date.getFullYear() === new Date().getFullYear() ? null : { year: 'numeric' }) });
 }
 
+export function postStyles(t: Theme) {
+  return makeStyles(t);
+}
+
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     head: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: Layout.screen, paddingVertical: 8 },
     headText: { flex: 1, minWidth: 0 },
     author: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
     place: { fontSize: 13, lineHeight: 18, color: t.text },
-    // Velo abajo de la foto: el platillo y «2/3» se leen sobre cualquier foto.
-    fade: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 32, paddingBottom: 12, paddingHorizontal: 12, flexDirection: 'row', alignItems: 'flex-end', gap: 12 },
-    dishSlot: { flex: 1, minWidth: 0, alignItems: 'flex-start' },
-    dishLink: { flexDirection: 'row', alignItems: 'center', gap: 2, maxWidth: '100%' },
-    dishText: { flexShrink: 1, color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '600', textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
-    dishChevron: { textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
-    counter: { color: '#FFFFFF', fontSize: 13, lineHeight: 18, fontWeight: '500', fontVariant: ['tabular-nums'], textShadowColor: 'rgba(0,0,0,0.35)', textShadowRadius: 4 },
     // La fila de acciones mide 36 (el ícono de 20 con 8 arriba y abajo).
     actions: { paddingHorizontal: Layout.screen, paddingTop: 4 },
     stars: { flexDirection: 'row', gap: 4, paddingHorizontal: Layout.screen, marginTop: 4 },

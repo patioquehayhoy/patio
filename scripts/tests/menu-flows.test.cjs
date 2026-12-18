@@ -39,6 +39,8 @@ function fixture({ dev = false, overrides = {} } = {}) {
     '@/lib/community-notifications': { announceMenuPublication: async () => {} },
     '@/lib/typography': { noWidow: (text) => text },
     '@/lib/analytics': { track() {}, setAnalyticsRole() {}, setAnalyticsZone() {} },
+    // Calificar Patio en la tienda (lib/store-review.ts) se prueba en growth.test.cjs.
+    '@/lib/store-review': { afterMenuPublished: async () => false, afterReviewPublished: async () => false },
     ...overrides,
   };
   const cache = new Map();

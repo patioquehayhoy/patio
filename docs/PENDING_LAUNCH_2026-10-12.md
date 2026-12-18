@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-16
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-17
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -14,6 +14,17 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Licencia de fuentes · aviso de privacidad · build · reenvío a Apple · prueba cerrada
   de Play (12 personas, 14 días) con los primeros negocios.
 
+
+## Corte 2026-12-17 (Claude)
+
+- [x] Hoy como Instagram: cabeza con colonia · distancia, «Seguir» de 32, autor de lista por usuario.
+- [x] Límites de nombres: negocio 30, usuario 24, nombre y apellido 40, en app y servidor.
+- [x] Entrar con Apple y Google: proveedores en Supabase e interruptores prendidos.
+- [x] Página «Hoy» en el brandbook; Materiales sin parpadeo.
+- [ ] Parco: comprar `quehayhoy.mx` (enlace de invitación, páginas legales, Resend, enlaces a la app).
+- [ ] Build de EAS (Apple entra con este build) · licencias de fuentes · reenvío a Apple · prueba de Play.
+- [ ] Barrido de copy de toda la app al final, con la voz de Parco.
+- [ ] Después del lanzamiento: pagar con transferencia (letrero con QR y «Copiar»).
 
 ## Corte 2026-12-16 (Claude)
 

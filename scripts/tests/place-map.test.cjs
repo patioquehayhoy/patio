@@ -105,3 +105,15 @@ test('the mapita: you and the place when you are near; only the place when you a
   assert.equal(placeMap.miniMapPoints(near, mark).length, 2, 'near: you and the place');
   assert.equal(placeMap.miniMapPoints(far, mark).length, 1, 'far: only the place');
 });
+
+test('pulling a chained ficha down closes every ficha opened in a row, «‹» still goes back one', () => {
+  const { fichasOnTop } = load('lib/ficha-chain.ts');
+  const ficha = { name: 'patio/[id]' };
+  assert.equal(fichasOnTop([{ name: '(tabs)' }, ficha, ficha, ficha]), 3);
+  assert.equal(fichasOnTop([{ name: '(tabs)' }, ficha, { name: 'foodie/[id]' }, ficha]), 1, 'a profile in between stays');
+  assert.equal(fichasOnTop([{ name: '(tabs)' }]), 0);
+  assert.equal(fichasOnTop(undefined), 0);
+  const screen = fs.readFileSync(path.join(root, 'app/patio/[id].tsx'), 'utf8');
+  assert.match(screen, /StackActions\.pop\(count\)/);
+  assert.match(screen, /closeChain\(\);/);
+});

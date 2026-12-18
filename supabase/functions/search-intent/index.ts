@@ -11,8 +11,13 @@ function text(value: unknown): string {
 function normalizeResult(value: unknown) {
   const raw = value && typeof value === 'object' ? value as UnknownRecord : {};
   const rawTerms = Array.isArray(raw.terminos) ? raw.terminos : [];
+  const rawReviews = Array.isArray(raw.resenas) ? raw.resenas : [];
   return {
     terminos: rawTerms.map((term) => text(term)).filter(Boolean).slice(0, 8),
+    resenas: rawReviews.map((term) => text(term)).filter((term) => term && term.length <= 60).slice(0, 6),
+    zona: text(raw.zona).slice(0, 60),
+    orden: raw.orden === 'mejor' || raw.orden === 'cerca' ? raw.orden : 'relevancia',
+    soloGuardados: raw.soloGuardados === true,
     abiertoAhora: raw.abiertoAhora === true,
     menuDeHoy: raw.menuDeHoy === true,
     nota: text(raw.nota),
@@ -43,24 +48,47 @@ esté abierto en este momento. "menuDeHoy" es true si pidió comida del día/de 
 especificó (el menú del día es el caso por defecto en Patio). Si pidió carta/antojo sin
 relación al día, deja "menuDeHoy" en false.
 
-REGLA HONESTIDAD: No afirmes que un platillo existe hoy en algún lugar — eso lo decide la
-búsqueda real contra el inventario, no tú. Tu única salida son términos de búsqueda y dos
-banderas de tiempo.
+REGLA HONESTIDAD: No afirmes que un platillo existe hoy en algún lugar ni que un lugar es
+bueno — eso lo deciden la búsqueda real contra el inventario y las reseñas reales, no tú. Tu
+única salida son términos de búsqueda, palabras de reseña, una zona, un orden y banderas.
 
 REGLA NOTA: "nota" es una frase breve (máximo 12 palabras), en español natural, que resume
 lo que entendiste del antojo — se le muestra a la persona como confirmación, no como
-resultado. Ejemplo: "Algo caldoso tipo birria, ligero".`;
+resultado. Ejemplo: "Algo caldoso tipo birria, ligero".
+
+REGLA RESEÑAS: "resenas" son las palabras con que la gente describe un LUGAR en sus reseñas,
+solo cuando la persona pide una cualidad del lugar y no un platillo. Ejemplos: "atascado" →
+["porciones grandes", "abundante", "llenador"]; "barato" → ["barato", "buen precio",
+"económico"]; "rápido" → ["rápido", "atienden rápido"]; "para ir con niños" → ["niños",
+"familiar"]. Máximo 6, cada una de 1 a 3 palabras. Vacío si solo pidió platillos.
+
+REGLA ZONA: "zona" es la colonia, barrio o lugar de la ciudad que nombró ("de la Portales" →
+"Portales"; "por el metro Zapata" → "Zapata"; "en la Roma" → "Roma"). Solo el nombre, sin
+"colonia" ni "metro". Vacío si no nombró ninguno; "cerca de mí" no es zona.
+
+REGLA ORDEN: "orden" es "mejor" si pidió lo mejor, lo más recomendado o lo mejor calificado;
+"cerca" si pidió lo más cercano; si no, "relevancia".
+
+REGLA GUARDADOS: "soloGuardados" es true solo si pidió buscar entre sus lugares guardados,
+sus favoritos o los que sigue ("de mis favoritos", "de los que sigo").
+
+REGLA SIN PLATILLO: si la persona no pidió ningún platillo ("el mejor lugar de la Portales",
+"algo atascado y barato"), "terminos" va vacío: la búsqueda usa zona, reseñas y orden.`;
 
 const INTENT_SCHEMA = {
   type: 'object',
   additionalProperties: false,
   properties: {
     terminos: { type: 'array', items: { type: 'string' } },
+    resenas: { type: 'array', items: { type: 'string' } },
+    zona: { type: 'string' },
+    orden: { type: 'string', enum: ['relevancia', 'mejor', 'cerca'] },
+    soloGuardados: { type: 'boolean' },
     abiertoAhora: { type: 'boolean' },
     menuDeHoy: { type: 'boolean' },
     nota: { type: 'string' },
   },
-  required: ['terminos', 'abiertoAhora', 'menuDeHoy', 'nota'],
+  required: ['terminos', 'resenas', 'zona', 'orden', 'soloGuardados', 'abiertoAhora', 'menuDeHoy', 'nota'],
 } as const;
 
 Deno.serve(async (request) => {
@@ -91,7 +119,7 @@ Deno.serve(async (request) => {
       },
       body: JSON.stringify({
         model: 'claude-sonnet-4-6',
-        max_tokens: 400,
+        max_tokens: 600,
         output_config: {
           format: {
             type: 'json_schema',

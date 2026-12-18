@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image as PhotoImage } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
@@ -16,8 +16,11 @@ import { AvatarCircle } from '@/components/avatar-circle';
 import { AvatarViewer } from '@/components/avatar-viewer';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { ReviewPost } from '@/components/review-post';
-import { Group, IconTile, Row } from '@/components/group';
+import { Group } from '@/components/group';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
+import { ListEditorial, type EditorialList } from '@/components/list-editorial';
+import { refreshFriendsByPlace } from '@/lib/friends-by-place';
+import { fetchPublicFonditas, type Patio } from '@/lib/patios';
 import { changeProfileAvatar } from '@/lib/avatar';
 import { supabase } from '@/lib/supabase';
 import { followProfile, getFollowsMe, getFollowStatus, getProfileStats, unfollowProfile, type FollowStatus, type ProfileStats } from '@/lib/profile-privacy';
@@ -34,7 +37,7 @@ import { noWidow } from '@/lib/typography';
 import { track } from '@/lib/analytics';
 
 type Profile = { user_id: string; display_name: string; handle?: string; avatar_url?: string; bio?: string; visibility?: string };
-type PublicCollection = { id: string; title: string; description: string; count?: number };
+type PublicCollection = EditorialList;
 type LoadState = 'loading' | 'ready' | 'missing' | 'error';
 // Secciones del perfil (2026-11-16), como en las redes: una fila para cambiar
 // entre lo que comió (fotos), lo que contó (reseñas) y lo que recomienda
@@ -77,6 +80,16 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const ins = useSafeAreaInsets();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [lists, setLists] = useState<PublicCollection[]>([]);
+  // Los lugares de sus listas (nombre y fotito), una vez, cuando ya hay listas.
+  const [placesById, setPlacesById] = useState<ReadonlyMap<string, Patio>>(new Map());
+  const hasLists = lists.length > 0;
+  useEffect(() => {
+    if (!hasLists) return;
+    let active = true;
+    void refreshFriendsByPlace();
+    fetchPublicFonditas().then((all) => { if (active) setPlacesById(new Map(all.map((patio) => [patio.id, patio]))); }).catch(() => {});
+    return () => { active = false; };
+  }, [hasLists]);
   // Sus fotos y sus reseñas (2026-11-15): lo que comió y lo que contó.
   const [activity, setActivity] = useState<AuthorReview[]>([]);
   const { width: screenWidth } = useWindowDimensions();
@@ -118,7 +131,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           ? { user_id: id, display_name: DEMO_ME.name, handle: DEMO_ME.handle, bio: DEMO_ME.bio, visibility: 'public' }
           : { user_id: id, display_name: demoName || people.find((person) => person.userId === id)?.name || 'Persona de prueba', visibility: 'public' });
         setActivity(reviews);
-        setLists(demoListsOf(id).map(({ id: listId, title, description, placeIds }) => ({ id: listId, title, description, count: placeIds.length })));
+        setLists(demoListsOf(id).map(({ id: listId, title, description, placeIds }) => ({ id: listId, title, description, placeIds })));
         setOwn(mine);
         setFollow(!mine && isDemoFollowing(id) ? 'accepted' : 'none');
         setFollowsMe(!mine && demoFollowList(DEMO_ME.id, 'seguidores', people).some((person) => person.userId === id));
@@ -135,7 +148,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       // servidor las filtra; aquí solo se explica por qué no se ven.
       const [person, collections, auth, followCounts, relation, reviews, followers] = await Promise.all([
         supabase.from('user_profiles').select('user_id,display_name,handle,avatar_url,bio,visibility').eq('user_id', id).maybeSingle(),
-        supabase.from('collections').select('id,title,description,collection_places(count)').eq('owner_id', id).eq('visibility', 'public'),
+        supabase.from('collections').select('id,title,description,collection_places(negocio_id,sort_order)').eq('owner_id', id).eq('visibility', 'public'),
         supabase.auth.getUser(),
         getProfileStats(id),
         getFollowStatus(id),
@@ -148,7 +161,10 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       if (auth.data.user?.id !== id) track('open_profile');
       const user = auth.data.user;
       setProfile(person.data);
-      setLists((collections.data ?? []).map((list: any) => ({ id: list.id, title: list.title, description: list.description, count: Number(list.collection_places?.[0]?.count ?? 0) })));
+      setLists((collections.data ?? []).map((list: any) => ({
+        id: list.id, title: list.title, description: list.description ?? '',
+        placeIds: [...(list.collection_places ?? [])].sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map((place: any) => place.negocio_id as string),
+      })));
       setActivity(reviews);
       setOwn(user?.id === id);
       setFollow(relation);
@@ -483,16 +499,12 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
             {/* Lo que recomienda: sus listas (2 dic 2026, Parco: «ahí deberían estar las
                 listas de Caro»). Cada una abre sus lugares con lo que escribió de cada uno. */}
             {section === 'listas' && (lists.length ? (
+              // Como índice de revista (16 dic 2026): sin caja, sin recuadro y sin flecha.
               <View style={s.lists}>
-                <Group>
-                  {lists.map((list) => (
-                    <Row key={list.id} top lead={<IconTile icon="list-outline" />} title={list.title} strong
-                      sub={list.description || undefined}
-                      detail={list.count ? `${list.count.toLocaleString('es-MX')} ${list.count === 1 ? 'lugar' : 'lugares'}` : undefined}
-                      chevron accessibilityLabel={`Abrir ${list.title}${list.count ? `, ${list.count} lugares` : ''}`}
-                      onPress={() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.id } })} />
-                  ))}
-                </Group>
+                {lists.map((list) => (
+                  <ListEditorial key={list.id} list={list} places={placesById}
+                    onPress={() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.id } })} />
+                ))}
               </View>
             ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Todavía no hay listas públicas.')}</Text>)}
           </>}

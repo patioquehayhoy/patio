@@ -4,7 +4,9 @@ import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-nativ
 import { Button } from './button';
 import { EMAIL_CODE_LENGTH, verifyEmailCode } from '@/lib/auth-email-code';
 import { signedInDestination } from '@/lib/auth-destination';
+import { rememberSignIn } from '@/lib/last-sign-in';
 import { withSessionLock } from '@/lib/session-queue';
+import { track } from '@/lib/analytics';
 import { Radius } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
@@ -37,6 +39,8 @@ export function EmailCodeForm({ email, role, onResend }: {
     try {
       await withSessionLock(async () => {
         const session = await verifyEmailCode(email, code);
+        track('sign_in', { method: 'email' });
+        await rememberSignIn('email', email).catch(() => {});
         const destination = await signedInDestination(session, role);
         if (mounted.current) router.replace(destination as never);
       });

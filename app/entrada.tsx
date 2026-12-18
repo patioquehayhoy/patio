@@ -41,6 +41,11 @@ export default function EntradaScreen() {
   // (Parco, 5 dic 2026): va directo al acceso y al alta del negocio.
   const handleBusiness = () => { void openBusinessDoor(); };
 
+  // Quien llega por una invitación escribe su código aquí, al abrir Patio (Jev, 16 dic 2026:
+  // 71 % lo usa sin batallar al inicio; 1 % en Ajustes). Sin cuenta se guarda y se usa al
+  // entrar; nadie está obligado a pasar por aquí.
+  const handleCode = () => { router.push('/codigo'); };
+
   const handleDevFoodie = async () => {
     await saveUserRole('foodie').catch(() => {});
     router.replace('/explorar');
@@ -85,6 +90,7 @@ export default function EntradaScreen() {
         <View style={s.actions}>
           <Button tone="glass" label="Entrar a Patio" onPress={handleStart} style={s.cta} />
           <TextButton label="¿Tienes un negocio?" onPress={handleBusiness} accessibilityLabel="¿Tienes un negocio? Publica tu menú" />
+          <TextButton label="Tengo un código" onPress={handleCode} accessibilityLabel="Tengo un código de invitación" />
 
           {__DEV__ && (
             <>

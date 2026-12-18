@@ -16,7 +16,13 @@ export type NotificationPreferences = {
   socialActivity: boolean;
   dailySummary: boolean;
   paused: boolean;
+  /** Correos (16 dic 2026, migración 20261216100000): cada uno con su enlace para dejar de recibirlos. */
+  emailNews: boolean;
+  emailSocial: boolean;
+  emailTips: boolean;
 };
+
+const EMAIL_KEYS: (keyof NotificationPreferences)[] = ['emailNews', 'emailSocial', 'emailTips'];
 
 const PREFERENCE_COLUMNS: Record<keyof NotificationPreferences, string> = {
   patioPublications: 'patio_publications',
@@ -27,6 +33,9 @@ const PREFERENCE_COLUMNS: Record<keyof NotificationPreferences, string> = {
   socialActivity: 'social_activity',
   dailySummary: 'daily_summary',
   paused: 'paused',
+  emailNews: 'email_news',
+  emailSocial: 'email_social',
+  emailTips: 'email_tips',
 };
 
 export class CommunitySignInRequiredError extends Error {
@@ -154,6 +163,9 @@ export async function getRemoteNotificationPreferences(): Promise<NotificationPr
     socialActivity: data?.social_activity ?? true,
     dailySummary: data?.daily_summary ?? true,
     paused: data?.paused ?? false,
+    emailNews: data?.email_news ?? true,
+    emailSocial: data?.email_social ?? true,
+    emailTips: data?.email_tips ?? true,
   };
 }
 
@@ -170,7 +182,10 @@ export async function updateRemoteNotificationPreferences(
   }
   const { error } = await supabase.from('notification_preferences').upsert(payload, { onConflict: 'user_id' });
   if (error) throw error;
-  if (Object.values(patch).some(Boolean)) await registerCurrentDeviceForPush().catch(() => false);
+  // Prender un aviso registra el teléfono; un correo no lo necesita.
+  const pushOn = (Object.entries(patch) as [keyof NotificationPreferences, boolean | undefined][])
+    .some(([key, value]) => value && !EMAIL_KEYS.includes(key));
+  if (pushOn) await registerCurrentDeviceForPush().catch(() => false);
   return getRemoteNotificationPreferences();
 }
 

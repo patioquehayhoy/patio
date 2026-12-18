@@ -72,7 +72,7 @@ export function refreshFriendsByPlace(): Promise<void> {
   return pending;
 }
 
-/** Las personas que sigues y que siguen este lugar, hasta tres. */
+/** Las personas que sigues y que siguen este lugar (la fila enseña tres; el panel, todas). */
 export function useFriendsAt(placeId: string): Friend[] {
   return useStore(store, (all) => all[placeId] ?? NONE);
 }
@@ -87,6 +87,47 @@ export function friendsSpoken(friends: Friend[] | undefined): string {
   if (!friends?.length) return '';
   const names = friends.map((friend) => friend.name);
   if (names.length === 1) return `Lo sigue ${names[0]}`;
+  // Desde el 16 dic llegan todos (el panel los enseña): VoiceOver dice tres y cuántos más.
+  if (names.length > 3) return `Lo siguen ${names.slice(0, 3).join(', ')} y ${names.length - 3} más`;
   const last = names[names.length - 1];
   return `Lo siguen ${names.slice(0, -1).join(', ')} ${/^(i|í|hi)(?!e)/i.test(last) ? 'e' : 'y'} ${last}`;
+}
+
+export type FriendAcross = Friend & { places: number };
+
+/**
+ * Las personas que sigues y que siguen uno o varios lugares (16 dic 2026: la lista editorial
+ * y el panel «Personas que sigues»). Una sola vez cada quien, primero quien sigue más de esos
+ * lugares; a la par, en el orden en que llegaron.
+ */
+export function friendsAcross(all: FriendsByPlace, placeIds: readonly string[]): FriendAcross[] {
+  const byId = new Map<string, FriendAcross>();
+  for (const placeId of placeIds) {
+    for (const friend of all[placeId] ?? NONE) {
+      const known = byId.get(friend.id);
+      if (known) known.places += 1;
+      else byId.set(friend.id, { ...friend, places: 1 });
+    }
+  }
+  return [...byId.values()].sort((a, b) => b.places - a.places);
+}
+
+const and = (last: string) => (/^(i|í|hi)(?!e)/i.test(last) ? 'e' : 'y');
+
+/** «Ana», «Ana y Luis», «Ana, Luis y 3 más»: nunca más de dos nombres. */
+export function friendsNames(friends: readonly Friend[]): string {
+  const [first, second] = friends;
+  if (!first) return '';
+  if (!second) return first.name;
+  if (friends.length === 2) return `${first.name} ${and(second.name)} ${second.name}`;
+  return `${first.name}, ${second.name} y ${friends.length - 2} más`;
+}
+
+/** El renglón de una lista: «Ana sigue 2 de estos lugares», «Ana y Luis siguen estos lugares». */
+export function friendsListLine(friends: readonly FriendAcross[], total: number): string {
+  if (!friends.length) return '';
+  if (friends.length > 1) return `${friendsNames(friends)} siguen estos lugares`;
+  const [only] = friends;
+  if (total <= 1) return `${only.name} sigue este lugar`;
+  return only.places >= total ? `${only.name} sigue estos lugares` : `${only.name} sigue ${only.places === 1 ? 'uno' : only.places} de estos lugares`;
 }

@@ -19,7 +19,13 @@ import { useTheme } from '@/lib/theme';
  * y nunca sobre el glifo (contrato del 10–12 oct). Es decorativo: el estado y
  * el nombre los dice la fila completa.
  */
-export function PatioIdentityIcon({ patio }: { patio: Patio }) {
+export function PatioIdentityIcon({ patio, size: fixedSize, status = true }: {
+  patio: Patio;
+  /** Sin medida ocupa el recuadro de su fila (44, crece con la letra); 32 en la cabeza de un post. */
+  size?: number;
+  /** El punto de abierto: solo en las filas. */
+  status?: boolean;
+}) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
   const candidates = placeTileCandidates(patio);
@@ -28,7 +34,7 @@ export function PatioIdentityIcon({ patio }: { patio: Patio }) {
   const [failure, setFailure] = useState({ key, count: 0 });
   const failures = failure.key === key ? failure.count : 0;
   const tile = candidates[Math.min(failures, candidates.length - 1)];
-  const size = tileSize(fontScale);
+  const size = fixedSize ?? tileSize(fontScale);
   return (
     <View style={{ width: size, height: size, flexShrink: 0 }}>
       <View style={[s.frame, { borderRadius: size / 4, borderColor: theme.border, backgroundColor: tile.kind === 'logo' ? '#FFFFFF' : theme.iconBg }]} accessible={false}>
@@ -50,7 +56,7 @@ export function PatioIdentityIcon({ patio }: { patio: Patio }) {
           />
         )}
       </View>
-      <PatioStatusIndicator patio={patio} />
+      {status && <PatioStatusIndicator patio={patio} />}
     </View>
   );
 }

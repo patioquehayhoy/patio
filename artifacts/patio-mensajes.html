@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patio · Lo que Patio manda</title>
+<style>
+  :root { color-scheme: light; --ink: #1D1D1F; --gray: #6E6E73; --line: rgba(0,0,0,0.12); --fill: #EFEFF0; --bg: #F5F5F7; --accent: #F2612F; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 32px 96px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  h1 { font-size: 40px; line-height: 48px; font-weight: 700; margin: 0 0 8px; }
+  .lead { font-size: 17px; line-height: 24px; color: var(--gray); margin: 0; max-width: 760px; }
+  nav { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+  nav a { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--ink); text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; }
+  .seg { display: inline-flex; background: var(--fill); border-radius: 11px; padding: 2px; }
+  .seg button { font: inherit; font-size: 15px; line-height: 20px; font-weight: 600; border: 0; background: transparent; color: var(--ink); padding: 10px 16px; border-radius: 9px; cursor: pointer; }
+  .seg button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+  h2 { font-size: 32px; line-height: 39px; font-weight: 700; margin: 80px 0 8px; }
+  h2 + .lead { margin-bottom: 32px; }
+  .label { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--gray); margin: 48px 0 8px 12px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; }
+  ul.rules { margin: 0; padding: 16px 16px 16px 36px; font-size: 15px; line-height: 22px; }
+  ul.rules li + li { margin-top: 8px; }
+  /* Invitaciones */
+  .chats { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
+  .chat { margin: 0; }
+  .chat figcaption { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--gray); margin: 0 0 8px 12px; }
+  .wa { background: #EFEAE2; border-radius: 18px; padding: 16px 12px 16px 48px; min-height: 100%; }
+  .bubble { background: #D9FDD3; border-radius: 12px 2px 12px 12px; padding: 8px 12px 20px; font-size: 15px; line-height: 21px; position: relative; box-shadow: 0 1px 1px rgba(0,0,0,0.08); overflow-wrap: anywhere; }
+  .bubble .link { color: #027EB5; }
+  .bubble .time { position: absolute; right: 10px; bottom: 4px; font-size: 11px; line-height: 14px; color: #667781; }
+  table.list { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 20px; }
+  table.list td { padding: 12px; vertical-align: top; }
+  table.list tr + tr td { border-top: 1px solid var(--line); }
+  table.list td:first-child { width: 34%; font-weight: 600; }
+  table.list .sub { color: var(--gray); font-size: 13px; line-height: 18px; }
+  /* Correos */
+  .inbox { max-width: 420px; overflow: hidden; }
+  .inbox .row { display: block; padding: 12px 16px; color: inherit; text-decoration: none; }
+  .inbox .row + .row { border-top: 1px solid var(--line); }
+  .inbox .row:hover { background: var(--fill); }
+  .inbox .from { display: flex; justify-content: space-between; font-size: 17px; line-height: 22px; }
+  .inbox .from span { font-size: 15px; color: var(--gray); }
+  .inbox .subject { font-size: 15px; line-height: 20px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .inbox .preview { font-size: 15px; line-height: 20px; color: var(--gray); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bandeja { display: grid; grid-template-columns: 420px 1fr; gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .bandeja { grid-template-columns: 1fr; } }
+  .mailcard { display: grid; grid-template-columns: 300px 1fr; gap: 32px; padding: 32px 0; border-top: 1px solid var(--line); }
+  .mailcard:first-of-type { border-top: 0; }
+  @media (max-width: 900px) { .mailcard { grid-template-columns: 1fr; } }
+  .meta .n { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--accent); margin: 0 0 4px; }
+  .meta h3 { font-size: 21px; line-height: 26px; margin: 0 0 8px; }
+  .meta .note { font-size: 15px; line-height: 20px; color: var(--gray); margin: 0 0 16px; }
+  .meta dl { margin: 0; font-size: 15px; line-height: 20px; }
+  .meta dt { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--gray); margin-top: 12px; }
+  .meta dd { margin: 2px 0 0; }
+  .screen { display: flex; justify-content: center; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px 0; }
+  iframe.mail { border: 0; width: 390px; height: 900px; display: block; background: #fff; }
+  body.desk iframe.mail { width: 680px; }
+  .reasons { counter-reset: r; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Lo que Patio manda</h1>
+      <p class="lead">Las invitaciones, los correos y las sugerencias como le llegan a cada persona. Sale del código de verdad, con datos de ejemplo y casos largos. Los textos son provisionales: la voz la pones&nbsp;tú.</p>
+      <nav><a href="#invitaciones">Invitaciones</a><a href="#correos">Correos</a><a href="#largos">Casos largos</a><a href="#entrar">El de entrar</a><a href="#sugerencias">Sugerencias</a></nav>
+    </div>
+    <div class="seg" role="tablist" aria-label="Ver los correos">
+      <button class="on" data-mode="phone" role="tab">En el teléfono</button><button data-mode="desk" role="tab">En la computadora</button>
+    </div>
+  </header>
+
+  <h2 id="invitaciones">Invitaciones</h2>
+  <p class="lead">Se comparten con la hoja del sistema (WhatsApp primero). Cada cuenta tiene su código de seis letras y números, sin 0, O, 1 ni I. Aquí, K7M2QX. A un negocio le llega el mensaje largo firmado con el nombre de quien invita (Jev: confía 53 % contra 19 % sin nombre); a los amigos, el corto y sin firma, porque WhatsApp ya dice quién lo&nbsp;manda.</p>
+  <div class="chats">
+    
+  <figure class="chat">
+    <figcaption>Un negocio invita al de al lado (Ajustes del negocio, solo el dueño&nbsp;principal)</figcaption>
+    <div class="wa"><div class="bubble">Publico mi menú del día en Patio y la gente de la colonia lo ve. Entra con mi código K7M2QX: cuando publiques tu menú tres días, los dos ganamos un mes de Patio Pro.<br><br>iPhone: <span class="link">https://apps.apple.com/mx/app/id6760884735</span><br>Android: <span class="link">https://play.google.com/store/apps/details?id=com.parcomx.patio</span><br><br>Al abrir Patio, toca «Tengo un código».<br><br>— Fonda Doña Rosa<span class="time">12:41</span></div></div>
+  </figure>
+    
+  <figure class="chat">
+    <figcaption>Un comensal invita a su&nbsp;fonda</figcaption>
+    <div class="wa"><div class="bubble">Te busqué en Patio para ver tu menú del día. Ahí publicas gratis lo que hay hoy y te encuentra la gente de la colonia. Entra con mi código K7M2QX: cuando publiques tu menú tres días, ganas un mes de Patio Pro.<br><br>iPhone: <span class="link">https://apps.apple.com/mx/app/id6760884735</span><br>Android: <span class="link">https://play.google.com/store/apps/details?id=com.parcomx.patio</span><br><br>Al abrir Patio, toca «Tengo un código».<br><br>— Ana R.<span class="time">12:41</span></div></div>
+  </figure>
+    
+  <figure class="chat">
+    <figcaption>Un comensal invita a sus&nbsp;amigos</figcaption>
+    <div class="wa"><div class="bubble">Ando en Patio viendo qué hay hoy para comer cerca. Entra con mi código K7M2QX y nos seguimos.<br><br>iPhone: <span class="link">https://apps.apple.com/mx/app/id6760884735</span><br>Android: <span class="link">https://play.google.com/store/apps/details?id=com.parcomx.patio</span><br><br>Al abrir Patio, toca «Tengo un código».<span class="time">12:41</span></div></div>
+  </figure>
+  </div>
+
+  <p class="label">en ajustes</p>
+  <div class="card"><table class="list">
+    <tr><td>Invita al negocio de al lado</td><td>Un mes de Pro para los dos cuando publique tres días<div class="sub">Después: «Llevas 30 días de Pro por invitar» o «Una persona llegó con tu&nbsp;código».</div></td></tr>
+    <tr><td>Invita a tus amigos</td><td>Para ver los lugares que recomiendan</td></tr>
+    <tr><td>Invita a tu fonda</td><td>Para ver su menú del día en Patio</td></tr>
+    <tr><td>Tengo un código</td><td>También en la bienvenida, abajo de «¿Tienes un negocio?»: ahí lo busca quien llega con el mensaje. En Ajustes, negocio: «Si otro negocio te invitó». Comensal: «Si alguien te invitó a Patio». Se ve los primeros 30 días de la cuenta, que es cuando un código&nbsp;sirve.</td></tr>
+  </table></div>
+
+  <p class="label">lo que dice «código de invitación»</p>
+  <div class="card"><table class="list">
+    <tr><td>Un negocio lo usa</td><td>«Listo» · Cuando publiques tu menú tres días distintos, ganas un mes de Patio Pro.</td></tr>
+    <tr><td>Un comensal lo usa</td><td>Se abre «Sugerencias para ti» con quien lo invitó primero, para&nbsp;seguirlo.</td></tr>
+    <tr><td>Sin cuenta</td><td>«Guardamos tu código» · Se usa solo en cuanto entres a tu cuenta. Regresa a donde&nbsp;estabas.</td></tr>
+    <tr><td>No existe</td><td>Ese código no existe. Revisa las letras.</td></tr><tr><td>Es el suyo</td><td>Ese es tu propio código: compártelo.</td></tr><tr><td>Ya usó uno</td><td>Tu cuenta ya usó un código.</td></tr><tr><td>Pasaron 30 días</td><td>Los códigos se usan en los primeros 30 días de tu cuenta.</td></tr><tr><td>Sin conexión</td><td>Revisa tu conexión e inténtalo otra vez.</td></tr>
+  </table></div>
+
+  <h2 id="correos">Correos</h2>
+  <p class="lead">Salen a las 11 de la mañana, de «Patio &lt;hola@quehayhoy.mx&gt;», una sola vez cada uno y solo con su interruptor encendido. Todos traen «Dejar de recibir estos correos» y el botón de baja de Gmail y Apple Mail. Mientras no exista la página de Patio, los botones abren la&nbsp;tienda.</p>
+  <div class="bandeja">
+    <div><p class="label" style="margin-top:0">así se ven en la bandeja</p><div class="inbox card">
+    <a class="row" href="#correo-1">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Tu primer menú en Patio, en un minuto</div>
+      <div class="preview">Tómale foto a tu pizarrón y Patio lo escribe por ti.</div>
+    </a>
+    <a class="row" href="#correo-2">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Que tus clientes te sigan en Patio</div>
+      <div class="preview">Comparte tu ficha y te encuentran cada día.</div>
+    </a>
+    <a class="row" href="#correo-3">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Avisa cuando algo cambie</div>
+      <div class="preview">Hoy no abres, se acabó algo o tienes promoción: avísalo de un toque.</div>
+    </a>
+    <a class="row" href="#correo-4">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Fonda Lupita se unió a Patio con tu invitación</div>
+      <div class="preview">Cuando publique su menú tres días, ganan un mes de Pro.</div>
+    </a>
+    <a class="row" href="#correo-5">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Tacos El Güero se unió a Patio con tu invitación</div>
+      <div class="preview">Cuando publique su menú tres días, gana un mes de Pro.</div>
+    </a>
+    <a class="row" href="#correo-6">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Caro Méndez se unió a Patio con tu invitación</div>
+      <div class="preview">Ya pueden seguirse.</div>
+    </a>
+    <a class="row" href="#correo-7">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Ganaste un mes de Patio Pro</div>
+      <div class="preview">Publicaste tu menú tres días: el mes es tuyo.</div>
+    </a>
+    <a class="row" href="#correo-8">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Ganaste un mes de Patio Pro</div>
+      <div class="preview">Gracias por traer a otro negocio a Patio.</div>
+    </a>
+    <a class="row" href="#correo-9">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Esta semana en tus reseñas</div>
+      <div class="preview">A 3 personas les gustó lo que escribiste y tienes 1 comentario nuevo</div>
+    </a>
+    <a class="row" href="#correo-10">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Sofía, Lupita y más personas en Patio</div>
+      <div class="preview">Mira qué lugares recomiendan.</div>
+    </a>
+    <a class="row" href="#correo-11">
+      <div class="from"><b>Patio</b><span>11:00</span></div>
+      <div class="subject">Ya puedes invitar a tu fonda</div>
+      <div class="preview">Si tu fonda de siempre todavía no está en Patio, invítala desde Ajustes: le llega tu código por WhatsApp.</div>
+    </a>
+  </div></div>
+    <div class="card"><ul class="rules">
+      <li>Tres interruptores en Notificaciones › Correo: Novedades de Patio, Amigos y sugerencias y Consejos para tu negocio. Empiezan&nbsp;encendidos.</li>
+      <li>El diseño es el de los correos para entrar: columna de 600, letra del sistema, título 24/30, texto 17/24, un solo botón naranja de 50 con esquina 12.5 y el pie en&nbsp;gris.</li>
+      <li>Como Instagram: título, texto, el botón y, si hay, «Sugerencias para ti» con «Ver todo» y «Ver perfil» en&nbsp;gris.</li>
+      <li>Ninguna palabra sola en el último renglón, igual que en la&nbsp;app.</li>
+      <li>Máximo 800 por corrida. Sin la llave de Resend, cada día cuenta lo que mandaría y no manda&nbsp;nada.</li>
+    </ul></div>
+  </div>
+  <div class="mails">
+  <article class="mailcard" id="correo-1">
+    <div class="meta">
+      <p class="n">1</p>
+      <h3>Al negocio, el día siguiente de abrir su&nbsp;ficha</h3>
+      <p class="note">Solo si todavía no publica su primer&nbsp;menú.</p>
+      <dl>
+        <dt>asunto</dt><dd>Tu primer menú en Patio, en un minuto</dd>
+        <dt>junto al asunto</dt><dd>Tómale foto a tu pizarrón y Patio lo escribe por ti.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Consejos para tu negocio, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Tómale foto a tu pizarrón y Patio lo escribe por ti.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Tu primer menú, en un&amp;nbsp;minuto
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 16px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Toma una foto del pizarrón o de la hoja de Cocina Doña Mary y Patio escribe cada platillo con su precio. Revisas, cambias lo que no hay y&amp;nbsp;publicas.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Al publicarlo, lo ve quien te sigue y quien busca comer&amp;nbsp;cerca.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Publicar el&amp;nbsp;menú</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque abriste tu negocio en Patio esta&amp;nbsp;semana.<br>
+              Enviado a&amp;nbsp;cocinadonamary@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=11111111-1111-4111-8111-111111111111&amp;amp;t=tips&amp;amp;s=aDmhW_lsJc4jzPXY3sXg4KgLe_yErbxj&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-2">
+    <div class="meta">
+      <p class="n">2</p>
+      <h3>Al negocio, al tercer&nbsp;día</h3>
+      <p class="note">Publique o&nbsp;no.</p>
+      <dl>
+        <dt>asunto</dt><dd>Que tus clientes te sigan en Patio</dd>
+        <dt>junto al asunto</dt><dd>Comparte tu ficha y te encuentran cada día.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Consejos para tu negocio, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Comparte tu ficha y te encuentran cada día.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Que tus clientes te&amp;nbsp;sigan
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Comparte la ficha de La Esquina por WhatsApp o pon la imagen de tu menú en tus estados. Quien te sigue sabe qué hay hoy sin&amp;nbsp;preguntarte.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Compartir mi&amp;nbsp;ficha</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque abriste tu negocio en Patio esta&amp;nbsp;semana.<br>
+              Enviado a&amp;nbsp;laesquina.coyoacan@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=22222222-2222-4222-8222-222222222222&amp;amp;t=tips&amp;amp;s=Z-MV2gpeiJvA04L-rBw9tuIAy2sNPczp&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-3">
+    <div class="meta">
+      <p class="n">3</p>
+      <h3>Al negocio, a la&nbsp;semana</h3>
+      <p class="note">Publique o&nbsp;no.</p>
+      <dl>
+        <dt>asunto</dt><dd>Avisa cuando algo cambie</dd>
+        <dt>junto al asunto</dt><dd>Hoy no abres, se acabó algo o tienes promoción: avísalo de un toque.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Consejos para tu negocio, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Hoy no abres, se acabó algo o tienes promoción: avísalo de un toque.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Avisa cuando algo&amp;nbsp;cambie
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Si hoy no abres, si se acabó un platillo o si tienes una promoción, avísalo desde el «+». Les llega a quienes te&amp;nbsp;siguen.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Abrir&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque abriste tu negocio en Patio hace una&amp;nbsp;semana.<br>
+              Enviado a&amp;nbsp;tortasdonpolo@hotmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=33333333-3333-4333-8333-333333333333&amp;amp;t=tips&amp;amp;s=9KdX6q02-pkFeJNxDNLou5QwpIhwYGlG&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-4">
+    <div class="meta">
+      <p class="n">4</p>
+      <h3>A quien invitó, cuando otro negocio usa su&nbsp;código</h3>
+      <p class="note">«Los dos ganan» solo si quien invita es dueño principal de un&nbsp;negocio.</p>
+      <dl>
+        <dt>asunto</dt><dd>Fonda Lupita se unió a Patio con tu invitación</dd>
+        <dt>junto al asunto</dt><dd>Cuando publique su menú tres días, ganan un mes de Pro.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Amigos y sugerencias, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Cuando publique su menú tres días, ganan un mes de Pro.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Fonda Lupita se unió con tu&amp;nbsp;invitación
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Cuando publique su menú tres días distintos, los dos ganan un mes de Patio&amp;nbsp;Pro.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Abrir&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque compartiste tu código de&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;rosa.fonda@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=44444444-4444-4444-8444-444444444444&amp;amp;t=social&amp;amp;s=c1LsEuw_6WT9SBPxBUbZOZen9g1o6ET0&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-5">
+    <div class="meta">
+      <p class="n">5</p>
+      <h3>A un comensal, cuando su fonda usa su&nbsp;código</h3>
+      <p class="note">Un comensal no gana Pro: solo la&nbsp;fonda.</p>
+      <dl>
+        <dt>asunto</dt><dd>Tacos El Güero se unió a Patio con tu invitación</dd>
+        <dt>junto al asunto</dt><dd>Cuando publique su menú tres días, gana un mes de Pro.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Amigos y sugerencias, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Cuando publique su menú tres días, gana un mes de Pro.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Tacos El Güero se unió con tu&amp;nbsp;invitación
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Cuando publique su menú tres días distintos, gana un mes de Patio&amp;nbsp;Pro.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Abrir&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque compartiste tu código de&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;andres.lopez@icloud.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=66666666-6666-4666-8666-666666666666&amp;amp;t=social&amp;amp;s=3G9EZk7cM3Ua3lawfS7hGDRs7P9QWGQo&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-6">
+    <div class="meta">
+      <p class="n">6</p>
+      <h3>A quien invitó, cuando una amiga usa su&nbsp;código</h3>
+      <p class="note">Sin negocio de por medio, no se habla de&nbsp;Pro.</p>
+      <dl>
+        <dt>asunto</dt><dd>Caro Méndez se unió a Patio con tu invitación</dd>
+        <dt>junto al asunto</dt><dd>Ya pueden seguirse.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Amigos y sugerencias, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Ya pueden seguirse.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Caro Méndez se unió con tu&amp;nbsp;invitación
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Ya pueden seguirse y ver los lugares que cada quien&amp;nbsp;recomienda.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Abrir&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque compartiste tu código de&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;andres.lopez@icloud.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=66666666-6666-4666-8666-666666666666&amp;amp;t=social&amp;amp;s=3G9EZk7cM3Ua3lawfS7hGDRs7P9QWGQo&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-7">
+    <div class="meta">
+      <p class="n">7</p>
+      <h3>Al negocio invitado, cuando publica su tercer&nbsp;día</h3>
+      <p class="note">El mes se aplica solo; si paga en la tienda, espera a que&nbsp;termine.</p>
+      <dl>
+        <dt>asunto</dt><dd>Ganaste un mes de Patio Pro</dd>
+        <dt>junto al asunto</dt><dd>Publicaste tu menú tres días: el mes es tuyo.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Consejos para tu negocio, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Publicaste tu menú tres días: el mes es tuyo.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Ganaste un mes de Patio&amp;nbsp;Pro
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Publicaste tu menú tres días con el código que te compartieron. Tienes 30 días de Pro: cuándo hay más interés, más lecturas con foto y tus estadísticas&amp;nbsp;completas.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Ver mi&amp;nbsp;plan</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque usaste un código de&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;fondalupita@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=55555555-5555-4555-8555-555555555555&amp;amp;t=tips&amp;amp;s=eudd8B6qRd7e07kNFIVv93CUBpkMiiHu&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-8">
+    <div class="meta">
+      <p class="n">8</p>
+      <h3>A quien lo invitó, el mismo&nbsp;día</h3>
+      <p class="note">Hasta 12 al&nbsp;año.</p>
+      <dl>
+        <dt>asunto</dt><dd>Ganaste un mes de Patio Pro</dd>
+        <dt>junto al asunto</dt><dd>Gracias por traer a otro negocio a Patio.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Consejos para tu negocio, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Gracias por traer a otro negocio a Patio.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Ganaste un mes de Patio&amp;nbsp;Pro
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Un negocio que llegó con tu código ya publica su menú. Tienes 30 días de Pro: cuándo hay más interés, más lecturas con foto y tus estadísticas&amp;nbsp;completas.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Ver mi&amp;nbsp;plan</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque compartiste tu código de&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;rosa.fonda@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=44444444-4444-4444-8444-444444444444&amp;amp;t=tips&amp;amp;s=opP0yamQ_mi9nxV5UriFahkwIqDFDRQE&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-9">
+    <div class="meta">
+      <p class="n">9</p>
+      <h3>Los lunes, si a alguien le gustó o comentó su&nbsp;reseña</h3>
+      <p class="note">Solo a quien no abrió Patio en tres días; sin novedades, no&nbsp;sale.</p>
+      <dl>
+        <dt>asunto</dt><dd>Esta semana en tus reseñas</dd>
+        <dt>junto al asunto</dt><dd>A 3 personas les gustó lo que escribiste y tienes 1 comentario nuevo</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Amigos y sugerencias, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>A 3 personas les gustó lo que escribiste y tienes 1 comentario nuevo&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Esta semana en tus&amp;nbsp;reseñas
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              A 3 personas les gustó lo que escribiste y tienes 1 comentario&amp;nbsp;nuevo.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Ver en&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque escribiste reseñas en&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;caro.mendez@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=88888888-8888-4888-8888-888888888888&amp;amp;t=social&amp;amp;s=X8e3w-5ElIiqWfCe78SaU1VzjhF77H-t&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-10">
+    <div class="meta">
+      <p class="n">10</p>
+      <h3>Los lunes, con personas que quizá&nbsp;conozca</h3>
+      <p class="note">Solo a quien no abrió Patio en una semana; sin sugerencias, no&nbsp;sale.</p>
+      <dl>
+        <dt>asunto</dt><dd>Sofía, Lupita y más personas en Patio</dd>
+        <dt>junto al asunto</dt><dd>Mira qué lugares recomiendan.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Amigos y sugerencias, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Mira qué lugares recomiendan.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Caro, mira quién está en&amp;nbsp;Patio
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Síguelas para ver los lugares que guardan y lo que&amp;nbsp;opinan.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Abrir&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;>Sugerencias para&amp;nbsp;ti</td><td align=&quot;right&quot; style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ver todo</a></td></tr></table><table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;margin-top:12px;&quot;><tr><td width=&quot;44&quot; valign=&quot;middle&quot; style=&quot;width:44px;&quot;><table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td width=&quot;44&quot; height=&quot;44&quot; align=&quot;center&quot; valign=&quot;middle&quot; style=&quot;width:44px;height:44px;border-radius:22px;background:#EFEFF0;font-size:17px;line-height:22px;font-weight:600;color:#6E6E73;&quot;>S</td></tr></table></td><td valign=&quot;middle&quot; style=&quot;padding:0 12px;&quot;><div style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;>Sofía Ramírez</div><div style=&quot;font-size:13px;line-height:18px;font-weight:400;color:#6E6E73;&quot;>Te&amp;nbsp;sigue</div></td><td align=&quot;right&quot; valign=&quot;middle&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:8px 16px;border-radius:9px;background:#EFEFF0;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;text-decoration:none;white-space:nowrap;&quot;>Ver perfil</a></td></tr></table><table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;margin-top:12px;&quot;><tr><td width=&quot;44&quot; valign=&quot;middle&quot; style=&quot;width:44px;&quot;><table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td width=&quot;44&quot; height=&quot;44&quot; align=&quot;center&quot; valign=&quot;middle&quot; style=&quot;width:44px;height:44px;border-radius:22px;background:#EFEFF0;font-size:17px;line-height:22px;font-weight:600;color:#6E6E73;&quot;>L</td></tr></table></td><td valign=&quot;middle&quot; style=&quot;padding:0 12px;&quot;><div style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;>Lupita Hernández</div><div style=&quot;font-size:13px;line-height:18px;font-weight:400;color:#6E6E73;&quot;>Sofía y 2 más en&amp;nbsp;común</div></td><td align=&quot;right&quot; valign=&quot;middle&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:8px 16px;border-radius:9px;background:#EFEFF0;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;text-decoration:none;white-space:nowrap;&quot;>Ver perfil</a></td></tr></table><table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;margin-top:12px;&quot;><tr><td width=&quot;44&quot; valign=&quot;middle&quot; style=&quot;width:44px;&quot;><table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td width=&quot;44&quot; height=&quot;44&quot; align=&quot;center&quot; valign=&quot;middle&quot; style=&quot;width:44px;height:44px;border-radius:22px;background:#EFEFF0;font-size:17px;line-height:22px;font-weight:600;color:#6E6E73;&quot;>B</td></tr></table></td><td valign=&quot;middle&quot; style=&quot;padding:0 12px;&quot;><div style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;>Beto Cruz</div><div style=&quot;font-size:13px;line-height:18px;font-weight:400;color:#6E6E73;&quot;>3 lugares en&amp;nbsp;común</div></td><td align=&quot;right&quot; valign=&quot;middle&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:8px 16px;border-radius:9px;background:#EFEFF0;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;text-decoration:none;white-space:nowrap;&quot;>Ver perfil</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque tienes un perfil en&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;caro.mendez@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=88888888-8888-4888-8888-888888888888&amp;amp;t=social&amp;amp;s=X8e3w-5ElIiqWfCe78SaU1VzjhF77H-t&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="correo-11">
+    <div class="meta">
+      <p class="n">11</p>
+      <h3>Cuando programamos una&nbsp;novedad</h3>
+      <p class="note">Para todos, comensales o negocios, y si va con una función, a quien ya la ve. El texto de ejemplo es&nbsp;mío.</p>
+      <dl>
+        <dt>asunto</dt><dd>Ya puedes invitar a tu fonda</dd>
+        <dt>junto al asunto</dt><dd>Si tu fonda de siempre todavía no está en Patio, invítala desde Ajustes: le llega tu código por WhatsApp.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Novedades de Patio, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Si tu fonda de siempre todavía no está en Patio, invítala desde Ajustes: le llega tu código por WhatsApp.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Invita a tu fonda a&amp;nbsp;Patio
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 16px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Si tu fonda de siempre todavía no está en Patio, invítala desde Ajustes: le llega tu código por&amp;nbsp;WhatsApp.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Cuando publique su menú tres días, gana un mes de Patio Pro, y tú sabes qué hay hoy sin&amp;nbsp;preguntar.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Invitar a mi&amp;nbsp;fonda</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque tienes cuenta en Patio y las novedades&amp;nbsp;encendidas.<br>
+              Enviado a&amp;nbsp;caro.mendez@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=88888888-8888-4888-8888-888888888888&amp;amp;t=news&amp;amp;s=wrD7WXC2pT5xoLw04VyHulzSSw9FVEC8&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article></div>
+
+  <h2 id="largos">Casos largos</h2>
+  <p class="lead">Nombres de negocio y de persona largos y números grandes. El asunto se corta en la bandeja como en cualquier correo; adentro, todo se lee&nbsp;completo.</p>
+  <div class="mails">
+  <article class="mailcard" id="largo-1">
+    <div class="meta">
+      <p class="n">1</p>
+      <h3>Al negocio, el día siguiente de abrir su&nbsp;ficha</h3>
+      <p class="note">Solo si todavía no publica su primer&nbsp;menú.</p>
+      <dl>
+        <dt>asunto</dt><dd>Tu primer menú en Patio, en un minuto</dd>
+        <dt>junto al asunto</dt><dd>Tómale foto a tu pizarrón y Patio lo escribe por ti.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Consejos para tu negocio, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Tómale foto a tu pizarrón y Patio lo escribe por ti.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Tu primer menú, en un&amp;nbsp;minuto
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 16px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Toma una foto del pizarrón o de la hoja de Cocina Económica Jardines del Pedregal de San Ángel y Patio escribe cada platillo con su precio. Revisas, cambias lo que no hay y&amp;nbsp;publicas.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Al publicarlo, lo ve quien te sigue y quien busca comer&amp;nbsp;cerca.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Publicar el&amp;nbsp;menú</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque abriste tu negocio en Patio esta&amp;nbsp;semana.<br>
+              Enviado a&amp;nbsp;cocinadonamary@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=11111111-1111-4111-8111-111111111111&amp;amp;t=tips&amp;amp;s=aDmhW_lsJc4jzPXY3sXg4KgLe_yErbxj&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="largo-2">
+    <div class="meta">
+      <p class="n">2</p>
+      <h3>A quien invitó, cuando otro negocio usa su&nbsp;código</h3>
+      <p class="note">«Los dos ganan» solo si quien invita es dueño principal de un&nbsp;negocio.</p>
+      <dl>
+        <dt>asunto</dt><dd>Antojitos y Comida Corrida La Esperanza de Tlalpan se unió a Patio con tu invitación</dd>
+        <dt>junto al asunto</dt><dd>Cuando publique su menú tres días, ganan un mes de Pro.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Amigos y sugerencias, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Cuando publique su menú tres días, ganan un mes de Pro.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Antojitos y Comida Corrida La Esperanza de Tlalpan se unió con tu&amp;nbsp;invitación
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Cuando publique su menú tres días distintos, los dos ganan un mes de Patio&amp;nbsp;Pro.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Abrir&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque compartiste tu código de&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;rosa.fonda@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=44444444-4444-4444-8444-444444444444&amp;amp;t=social&amp;amp;s=c1LsEuw_6WT9SBPxBUbZOZen9g1o6ET0&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="largo-3">
+    <div class="meta">
+      <p class="n">3</p>
+      <h3>Los lunes, si a alguien le gustó o comentó su&nbsp;reseña</h3>
+      <p class="note">Solo a quien no abrió Patio en tres días; sin novedades, no&nbsp;sale.</p>
+      <dl>
+        <dt>asunto</dt><dd>Esta semana en tus reseñas</dd>
+        <dt>junto al asunto</dt><dd>A 12,480 personas les gustó lo que escribiste y tienes 236 comentarios nuevos</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Amigos y sugerencias, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>A 12,480 personas les gustó lo que escribiste y tienes 236 comentarios nuevos&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Esta semana en tus&amp;nbsp;reseñas
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              A 12,480 personas les gustó lo que escribiste y tienes 236 comentarios&amp;nbsp;nuevos.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Ver en&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque escribiste reseñas en&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;caro.mendez@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=88888888-8888-4888-8888-888888888888&amp;amp;t=social&amp;amp;s=X8e3w-5ElIiqWfCe78SaU1VzjhF77H-t&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article>
+  <article class="mailcard" id="largo-4">
+    <div class="meta">
+      <p class="n">4</p>
+      <h3>Los lunes, con personas que quizá&nbsp;conozca</h3>
+      <p class="note">Solo a quien no abrió Patio en una semana; sin sugerencias, no&nbsp;sale.</p>
+      <dl>
+        <dt>asunto</dt><dd>María, José y más personas en Patio</dd>
+        <dt>junto al asunto</dt><dd>Mira qué lugares recomiendan.</dd>
+        <dt>se apaga en</dt><dd>Notificaciones › Correo › Amigos y sugerencias, o con el enlace del pie</dd>
+      </dl>
+    </div>
+    <div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>Mira qué lugares recomiendan.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;color:#1D1D1F;&quot;>
+              Ximena, mira quién está en&amp;nbsp;Patio
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 24px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Síguelas para ver los lugares que guardan y lo que&amp;nbsp;opinan.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;background:#F2612F;border-radius:12.5px;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:15px 24px;font-size:17px;line-height:20px;font-weight:600;color:#FFFFFF;text-decoration:none;&quot;>Abrir&amp;nbsp;Patio</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;>Sugerencias para&amp;nbsp;ti</td><td align=&quot;right&quot; style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ver todo</a></td></tr></table><table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;margin-top:12px;&quot;><tr><td width=&quot;44&quot; valign=&quot;middle&quot; style=&quot;width:44px;&quot;><table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td width=&quot;44&quot; height=&quot;44&quot; align=&quot;center&quot; valign=&quot;middle&quot; style=&quot;width:44px;height:44px;border-radius:22px;background:#EFEFF0;font-size:17px;line-height:22px;font-weight:600;color:#6E6E73;&quot;>M</td></tr></table></td><td valign=&quot;middle&quot; style=&quot;padding:0 12px;&quot;><div style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;>María Fernanda de la Garza Villaseñor</div><div style=&quot;font-size:13px;line-height:18px;font-weight:400;color:#6E6E73;&quot;>Alejandra y 12 más en&amp;nbsp;común</div></td><td align=&quot;right&quot; valign=&quot;middle&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:8px 16px;border-radius:9px;background:#EFEFF0;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;text-decoration:none;white-space:nowrap;&quot;>Ver perfil</a></td></tr></table><table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;margin-top:12px;&quot;><tr><td width=&quot;44&quot; valign=&quot;middle&quot; style=&quot;width:44px;&quot;><table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td width=&quot;44&quot; height=&quot;44&quot; align=&quot;center&quot; valign=&quot;middle&quot; style=&quot;width:44px;height:44px;border-radius:22px;background:#EFEFF0;font-size:17px;line-height:22px;font-weight:600;color:#6E6E73;&quot;>J</td></tr></table></td><td valign=&quot;middle&quot; style=&quot;padding:0 12px;&quot;><div style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;>José Guadalupe Hernández Domínguez</div><div style=&quot;font-size:13px;line-height:18px;font-weight:400;color:#6E6E73;&quot;>Se unió con tu&amp;nbsp;invitación</div></td><td align=&quot;right&quot; valign=&quot;middle&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:8px 16px;border-radius:9px;background:#EFEFF0;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;text-decoration:none;white-space:nowrap;&quot;>Ver perfil</a></td></tr></table><table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;margin-top:12px;&quot;><tr><td width=&quot;44&quot; valign=&quot;middle&quot; style=&quot;width:44px;&quot;><table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td width=&quot;44&quot; height=&quot;44&quot; align=&quot;center&quot; valign=&quot;middle&quot; style=&quot;width:44px;height:44px;border-radius:22px;background:#EFEFF0;font-size:17px;line-height:22px;font-weight:600;color:#6E6E73;&quot;>B</td></tr></table></td><td valign=&quot;middle&quot; style=&quot;padding:0 12px;&quot;><div style=&quot;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;&quot;>Beto Cruz</div><div style=&quot;font-size:13px;line-height:18px;font-weight:400;color:#6E6E73;&quot;>14 lugares en&amp;nbsp;común</div></td><td align=&quot;right&quot; valign=&quot;middle&quot;><a href=&quot;https://apps.apple.com/mx/app/id6760884735&quot; style=&quot;display:inline-block;padding:8px 16px;border-radius:9px;background:#EFEFF0;font-size:15px;line-height:20px;font-weight:600;color:#1D1D1F;text-decoration:none;white-space:nowrap;&quot;>Ver perfil</a></td></tr></table>
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Te llegó porque tienes un perfil en&amp;nbsp;Patio.<br>
+              Enviado a&amp;nbsp;caro.mendez@gmail.com<br>
+              <a href=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/functions/v1/email-unsubscribe?u=88888888-8888-4888-8888-888888888888&amp;amp;t=social&amp;amp;s=X8e3w-5ElIiqWfCe78SaU1VzjhF77H-t&quot; style=&quot;color:#0066CC;text-decoration:none;white-space:nowrap;&quot;>Dejar de recibir estos correos</a><br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div>
+  </article></div>
+
+  <h2 id="entrar">El correo para entrar</h2>
+  <p class="lead">Ya sale hoy (Supabase). Los nuevos usan su mismo&nbsp;diseño.</p>
+  <div class="mails"><article class="mailcard"><div class="meta"><h3>Tu código para entrar</h3><p class="note">Al pedir entrar con tu correo. El código sirve una&nbsp;vez.</p></div><div class="screen"><iframe class="mail" title="Correo" srcdoc="<html>
+<head>
+<meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;>
+<meta name=&quot;color-scheme&quot; content=&quot;light only&quot;>
+<meta name=&quot;supported-color-schemes&quot; content=&quot;light&quot;>
+</head>
+<!--
+  Acceso por código (Magic Link y Confirm signup). Asunto: «[código] es tu código para entrar a Patio».
+  Generado por supabase/templates/generar.py: no editar a mano.
+-->
+<body style=&quot;margin:0;padding:0;background:#FFFFFF;-webkit-text-size-adjust:100%;&quot;>
+  <div style=&quot;display:none;max-height:0;overflow:hidden;opacity:0;color:#FFFFFF;&quot;>482913 es tu código para entrar a Patio.&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;&amp;#8199;&amp;#847;</div>
+  <table width=&quot;100%&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;background:#FFFFFF;&quot;>
+    <tr>
+      <td align=&quot;center&quot; style=&quot;padding:40px 24px 40px 24px;&quot;>
+        <!--[if mso]><table width=&quot;600&quot; cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot;><tr><td><![endif]-->
+        <table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; role=&quot;presentation&quot; style=&quot;width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',Helvetica,Arial,sans-serif;color:#1D1D1F;text-align:left;&quot;>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;&quot;>
+              <img src=&quot;https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/Patio%20ID/p-icon-correo.png&quot; width=&quot;48&quot; height=&quot;48&quot; alt=&quot;Patio&quot; style=&quot;display:block;border:1px solid #E5E5E0;border-radius:11px;&quot; />
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:24px;line-height:30px;font-weight:600;letter-spacing:-0.2px;color:#1D1D1F;&quot;>
+              Tu código para entrar a&amp;nbsp;Patio
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 16px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Escríbelo en la&amp;nbsp;app:
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 16px 0;font-size:34px;line-height:40px;font-weight:600;letter-spacing:3px;color:#1D1D1F;&quot;>
+              482913
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 8px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              Si abriste este correo en tu celular, puedes <a href=&quot;#&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>entrar con un&amp;nbsp;toque</a>.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;padding:0 0 32px 0;font-size:17px;line-height:24px;font-weight:400;color:#1D1D1F;&quot;>
+              No lo compartas: nadie de Patio te lo va a pedir. Si no lo pediste, ignora este&amp;nbsp;correo.
+            </td>
+          </tr>
+          <tr>
+            <td style=&quot;border-top:1px solid #D2D2D7;padding:16px 0 0 0;font-size:12px;line-height:16px;font-weight:400;color:#6E6E73;&quot;>
+              Enviado a&amp;nbsp;caro.mendez@gmail.com<br>
+              <a href=&quot;mailto:quehayhoy.patio@gmail.com&quot; style=&quot;color:#0066CC;text-decoration:none;&quot;>Ayuda</a>&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;Patio, Ciudad de&amp;nbsp;México
+            </td>
+          </tr>
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+"></iframe></div></article></div>
+
+  <h2 id="sugerencias">Sugerencias para ti</h2>
+  <p class="lead">Por qué sale cada persona, en este orden. Nunca tus contactos, nunca alguien bloqueado de un lado u otro, ni a quien ya sigues o&nbsp;quitaste.</p>
+  <div class="card"><table class="list">
+    <tr><td>Se unió con tu invitación</td><td>Usó tu&nbsp;código.</td></tr>
+    <tr><td>Te invitó a Patio</td><td>Usaste su&nbsp;código.</td></tr>
+    <tr><td>Te sigue</td><td>Te sigue y tú todavía&nbsp;no.</td></tr>
+    <tr><td>Caro en común</td><td>La sigue alguien que tú sigues (el nombre de pila de quien la&nbsp;sigue).</td></tr>
+    <tr><td>Caro y 2 más en común</td><td>La siguen varias personas que tú&nbsp;sigues.</td></tr>
+    <tr><td>3 lugares en común</td><td>Sigue dos o más de tus lugares. Solo perfiles&nbsp;públicos.</td></tr>
+  </table></div>
+</div>
+<script>
+  // Cada correo mide lo que mide: se encoge a 1 px y se lee el alto de su contenido.
+  const fit = (frame) => {
+    const doc = frame.contentDocument;
+    if (!doc || !doc.body) return;
+    frame.style.height = '1px';
+    frame.style.height = (doc.scrollingElement || doc.documentElement).scrollHeight + 'px';
+  };
+  const frames = [...document.querySelectorAll('iframe.mail')];
+  frames.forEach((frame) => {
+    frame.addEventListener('load', () => fit(frame));
+    if (frame.contentDocument && frame.contentDocument.readyState === 'complete') fit(frame);
+  });
+  window.addEventListener('load', () => frames.forEach(fit));
+  document.querySelectorAll('.seg button').forEach((button) => button.addEventListener('click', () => {
+    document.querySelectorAll('.seg button').forEach((other) => other.classList.toggle('on', other === button));
+    document.body.classList.toggle('desk', button.dataset.mode === 'desk');
+    requestAnimationFrame(() => frames.forEach(fit));
+  }));
+</script>
+</body>
+</html>

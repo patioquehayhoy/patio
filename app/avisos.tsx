@@ -61,6 +61,9 @@ export default function AvisosScreen() {
     socialActivity: true,
     dailySummary: true,
     paused: false,
+    emailNews: true,
+    emailSocial: true,
+    emailTips: true,
   });
 
   useFocusEffect(useCallback(() => {
@@ -201,6 +204,15 @@ export default function AvisosScreen() {
               <SettingsRow c={sc} icon="chatbubble-ellipses-outline" title="Comentarios y seguidores" sub="Cuando comentan tus reseñas, te siguen o guardan tus listas" trailing={toggle('socialActivity', 'Comentarios y seguidores')} />
             </SettingsGroup>
           </>
+        )}
+
+        {/* Los correos (16 dic 2026): cada uno trae también su enlace para dejar de recibirlo. */}
+        {signedIn && (
+          <SettingsGroup c={sc} label="Correo">
+            <SettingsRow c={sc} icon="mail-outline" title="Novedades de Patio" sub="Lo nuevo de Patio, de vez en cuando" trailing={toggle('emailNews', 'Novedades de Patio')} />
+            <SettingsRow c={sc} icon="people-outline" title="Amigos y sugerencias" sub="Lo que pasó con tus reseñas y a quién quizá conozcas" trailing={toggle('emailSocial', 'Amigos y sugerencias')} />
+            {fondero && <SettingsRow c={sc} icon="bulb-outline" title="Consejos para tu negocio" sub="Tus primeros días en Patio y lo que ganas por invitar" trailing={toggle('emailTips', 'Consejos para tu negocio')} />}
+          </SettingsGroup>
         )}
 
         {/* Los programa el teléfono: funcionan con o sin cuenta. */}

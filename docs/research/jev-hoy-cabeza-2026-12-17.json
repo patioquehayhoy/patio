@@ -1,0 +1,3774 @@
+{
+ "estudio": {
+  "nombre": "hoy-cabeza",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican su menú del día y la gente cercana lo ve en un mapa y en una pestaña «Hoy» como Instagram, con fotos de lo de hoy de lo que sigue.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas; tiene un mapa y una pestaña «Hoy» como Instagram, con fotos de lo de hoy de los lugares y personas que sigues."
+  },
+  "preguntas": [
+   {
+    "id": "decido_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "solo_nombre": "Arriba de la foto, el logo y solo el nombre del lugar («Fondita Doña Rosa»), como Instagram. Dónde está lo ves al tocarlo o en el mapa.",
+     "colonia_distancia": "Arriba de la foto, el logo, el nombre del lugar y abajo, más chico, su colonia y qué tan lejos está («Narvarte · 1.2 km»).",
+     "solo_distancia": "Arriba de la foto, el logo, el nombre del lugar y abajo, más chico, solo qué tan lejos está («1.2 km»)."
+    },
+    "texto": "Es la 1 de la tarde y en «Hoy» ves la foto del menú de un lugar que ya sigues. ¿Con cuál de las `opciones` decides más rápido si vas?"
+   },
+   {
+    "id": "limpio_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "solo_nombre": "Arriba de la foto, el logo y solo el nombre del lugar («Fondita Doña Rosa»), como Instagram. Dónde está lo ves al tocarlo o en el mapa.",
+     "colonia_distancia": "Arriba de la foto, el logo, el nombre del lugar y abajo, más chico, su colonia y qué tan lejos está («Narvarte · 1.2 km»).",
+     "solo_distancia": "Arriba de la foto, el logo, el nombre del lugar y abajo, más chico, solo qué tan lejos está («1.2 km»)."
+    },
+    "texto": "Vas pasando muchas fotos en «Hoy». ¿Con cuál de las `opciones` se siente menos cargado?"
+   },
+   {
+    "id": "conviene_n",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "solo_nombre": "Arriba de la foto, el logo y solo el nombre del lugar («Fondita Doña Rosa»), como Instagram. Dónde está lo ves al tocarlo o en el mapa.",
+     "colonia_distancia": "Arriba de la foto, el logo, el nombre del lugar y abajo, más chico, su colonia y qué tan lejos está («Narvarte · 1.2 km»).",
+     "solo_distancia": "Arriba de la foto, el logo, el nombre del lugar y abajo, más chico, solo qué tan lejos está («1.2 km»)."
+    },
+    "texto": "Tu menú de hoy sale en «Hoy» a quienes te siguen. ¿Con cuál de las `opciones` te conviene más para que vengan?"
+   },
+   {
+    "id": "falta_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Si arriba de la foto de un lugar que ya sigues solo dice su nombre, ¿qué tanto extrañarías ver qué tan lejos está?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.02,
+      "colonia_distancia": 0.44,
+      "solo_distancia": 0.54
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.625,
+      "colonia_distancia": 0.08,
+      "solo_distancia": 0.295
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.57
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.02,
+      "colonia_distancia": 0.355,
+      "solo_distancia": 0.625
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.675,
+      "colonia_distancia": 0.125,
+      "solo_distancia": 0.2
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.58
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.025,
+      "colonia_distancia": 0.23500000000000001,
+      "solo_distancia": 0.74
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.74,
+      "colonia_distancia": 0.085,
+      "solo_distancia": 0.175
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.47
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.01,
+      "colonia_distancia": 0.6100000000000001,
+      "solo_distancia": 0.38
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.73,
+      "colonia_distancia": 0.13,
+      "solo_distancia": 0.14
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.7
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.04,
+      "colonia_distancia": 0.445,
+      "solo_distancia": 0.515
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.8500000000000001,
+      "colonia_distancia": 0.075,
+      "solo_distancia": 0.075
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.72
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.33,
+      "solo_distancia": 0.655
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.7949999999999999,
+      "colonia_distancia": 0.10500000000000001,
+      "solo_distancia": 0.1
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.92
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.02,
+      "colonia_distancia": 0.465,
+      "solo_distancia": 0.515
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.935,
+      "colonia_distancia": 0.02,
+      "solo_distancia": 0.045000000000000005
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.69
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.025,
+      "colonia_distancia": 0.39,
+      "solo_distancia": 0.585
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.755,
+      "colonia_distancia": 0.095,
+      "solo_distancia": 0.15
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.47
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.585,
+      "solo_distancia": 0.4
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.935,
+      "colonia_distancia": 0.02,
+      "solo_distancia": 0.045
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.39
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.04,
+      "colonia_distancia": 0.5,
+      "solo_distancia": 0.46
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.78,
+      "colonia_distancia": 0.085,
+      "solo_distancia": 0.135
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.56
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.31,
+      "solo_distancia": 0.675
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.91,
+      "colonia_distancia": 0.025,
+      "solo_distancia": 0.065
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.55
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.115,
+      "colonia_distancia": 0.63,
+      "solo_distancia": 0.255
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.685,
+      "colonia_distancia": 0.255,
+      "solo_distancia": 0.060000000000000005
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.49
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.03,
+      "colonia_distancia": 0.71,
+      "solo_distancia": 0.26
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.8049999999999999,
+      "colonia_distancia": 0.155,
+      "solo_distancia": 0.04
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.83
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.055,
+      "colonia_distancia": 0.71,
+      "solo_distancia": 0.235
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.9299999999999999,
+      "colonia_distancia": 0.045,
+      "solo_distancia": 0.025
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.6
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.565,
+      "solo_distancia": 0.42000000000000004
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.605,
+      "colonia_distancia": 0.21000000000000002,
+      "solo_distancia": 0.185
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.74
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.01,
+      "colonia_distancia": 0.585,
+      "solo_distancia": 0.405
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.605,
+      "colonia_distancia": 0.225,
+      "solo_distancia": 0.17
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 3.05
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.025,
+      "colonia_distancia": 0.6799999999999999,
+      "solo_distancia": 0.29500000000000004
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.54,
+      "colonia_distancia": 0.28500000000000003,
+      "solo_distancia": 0.175
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.64
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.395,
+      "solo_distancia": 0.5900000000000001
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.815,
+      "colonia_distancia": 0.125,
+      "solo_distancia": 0.06
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.73
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.175,
+      "colonia_distancia": 0.57,
+      "solo_distancia": 0.255
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.845,
+      "colonia_distancia": 0.095,
+      "solo_distancia": 0.06
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.7
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.10500000000000001,
+      "colonia_distancia": 0.22,
+      "solo_distancia": 0.675
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.8600000000000001,
+      "colonia_distancia": 0.045000000000000005,
+      "solo_distancia": 0.095
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 1.88
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.11000000000000001,
+      "colonia_distancia": 0.405,
+      "solo_distancia": 0.485
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.905,
+      "colonia_distancia": 0.035,
+      "solo_distancia": 0.06
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.72
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.045000000000000005,
+      "colonia_distancia": 0.5700000000000001,
+      "solo_distancia": 0.385
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.8600000000000001,
+      "colonia_distancia": 0.055,
+      "solo_distancia": 0.08499999999999999
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.49
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.05500000000000001,
+      "colonia_distancia": 0.565,
+      "solo_distancia": 0.38
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.81,
+      "colonia_distancia": 0.13,
+      "solo_distancia": 0.06
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.65
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.43999999999999995,
+      "solo_distancia": 0.5449999999999999
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.505,
+      "colonia_distancia": 0.24,
+      "solo_distancia": 0.255
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.9
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.44,
+      "solo_distancia": 0.545
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.76,
+      "colonia_distancia": 0.05,
+      "solo_distancia": 0.19
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 3.13
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.035,
+      "colonia_distancia": 0.31,
+      "solo_distancia": 0.655
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.625,
+      "colonia_distancia": 0.11,
+      "solo_distancia": 0.265
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.68
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.01,
+      "colonia_distancia": 0.505,
+      "solo_distancia": 0.485
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.6799999999999999,
+      "colonia_distancia": 0.125,
+      "solo_distancia": 0.195
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.6
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.41,
+      "solo_distancia": 0.575
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.7,
+      "colonia_distancia": 0.115,
+      "solo_distancia": 0.185
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.92
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.405,
+      "solo_distancia": 0.5800000000000001
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.715,
+      "colonia_distancia": 0.035,
+      "solo_distancia": 0.25
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 3.01
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.055,
+      "colonia_distancia": 0.365,
+      "solo_distancia": 0.5800000000000001
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.765,
+      "colonia_distancia": 0.12,
+      "solo_distancia": 0.115
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.34
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.71,
+      "solo_distancia": 0.275
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.87,
+      "colonia_distancia": 0.05500000000000001,
+      "solo_distancia": 0.075
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.24
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.04,
+      "colonia_distancia": 0.575,
+      "solo_distancia": 0.385
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.815,
+      "colonia_distancia": 0.115,
+      "solo_distancia": 0.07
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.38
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.01,
+      "colonia_distancia": 0.71,
+      "solo_distancia": 0.28
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.56,
+      "colonia_distancia": 0.31,
+      "solo_distancia": 0.13
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 3.18
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.025,
+      "colonia_distancia": 0.5900000000000001,
+      "solo_distancia": 0.385
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.935,
+      "colonia_distancia": 0.015,
+      "solo_distancia": 0.05
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.46
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.045,
+      "colonia_distancia": 0.29000000000000004,
+      "solo_distancia": 0.665
+     },
+     "elige": "solo_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.8200000000000001,
+      "colonia_distancia": 0.05,
+      "solo_distancia": 0.13
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.35
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "decido_c": {
+     "probabilidades": {
+      "solo_nombre": 0.015,
+      "colonia_distancia": 0.645,
+      "solo_distancia": 0.33999999999999997
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    },
+    "limpio_c": {
+     "probabilidades": {
+      "solo_nombre": 0.905,
+      "colonia_distancia": 0.06,
+      "solo_distancia": 0.035
+     },
+     "elige": "solo_nombre",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": {
+     "score": 2.42
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.055,
+      "colonia_distancia": 0.7749999999999999,
+      "solo_distancia": 0.17
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.02,
+      "colonia_distancia": 0.89,
+      "solo_distancia": 0.09
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.095,
+      "colonia_distancia": 0.75,
+      "solo_distancia": 0.15500000000000003
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.035,
+      "colonia_distancia": 0.76,
+      "solo_distancia": 0.205
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.07500000000000001,
+      "colonia_distancia": 0.61,
+      "solo_distancia": 0.315
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.03,
+      "colonia_distancia": 0.7749999999999999,
+      "solo_distancia": 0.195
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.03,
+      "colonia_distancia": 0.875,
+      "solo_distancia": 0.095
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.08499999999999999,
+      "colonia_distancia": 0.595,
+      "solo_distancia": 0.32
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.085,
+      "colonia_distancia": 0.655,
+      "solo_distancia": 0.26
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.07,
+      "colonia_distancia": 0.625,
+      "solo_distancia": 0.30500000000000005
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.025,
+      "colonia_distancia": 0.815,
+      "solo_distancia": 0.16
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.06,
+      "colonia_distancia": 0.6799999999999999,
+      "solo_distancia": 0.26
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.035,
+      "colonia_distancia": 0.7150000000000001,
+      "solo_distancia": 0.25
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.065,
+      "colonia_distancia": 0.815,
+      "solo_distancia": 0.12000000000000001
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.115,
+      "colonia_distancia": 0.59,
+      "solo_distancia": 0.295
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.035,
+      "colonia_distancia": 0.8200000000000001,
+      "solo_distancia": 0.14500000000000002
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.07,
+      "colonia_distancia": 0.735,
+      "solo_distancia": 0.195
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.14500000000000002,
+      "colonia_distancia": 0.605,
+      "solo_distancia": 0.25
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.035,
+      "colonia_distancia": 0.7050000000000001,
+      "solo_distancia": 0.26
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.025,
+      "colonia_distancia": 0.76,
+      "solo_distancia": 0.21500000000000002
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ],
+      [
+       "colonia_distancia",
+       "solo_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.1,
+      "colonia_distancia": 0.6699999999999999,
+      "solo_distancia": 0.23
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "solo_nombre",
+       "colonia_distancia"
+      ],
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.04,
+      "colonia_distancia": 0.69,
+      "solo_distancia": 0.27
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.035,
+      "colonia_distancia": 0.775,
+      "solo_distancia": 0.19
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_nombre",
+       "colonia_distancia",
+       "solo_distancia"
+      ],
+      [
+       "solo_nombre",
+       "solo_distancia",
+       "colonia_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "conviene_n": {
+     "probabilidades": {
+      "solo_nombre": 0.045,
+      "colonia_distancia": 0.8400000000000001,
+      "solo_distancia": 0.11499999999999999
+     },
+     "elige": "colonia_distancia",
+     "ordenes": [
+      [
+       "solo_distancia",
+       "colonia_distancia",
+       "solo_nombre"
+      ],
+      [
+       "colonia_distancia",
+       "solo_nombre",
+       "solo_distancia"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.7680555555555555,
+      0.7680555555555555
+     ],
+     "colonia_distancia": [
+      0.10847222222222223,
+      0.10847222222222223
+     ],
+     "solo_distancia": [
+      0.12347222222222223,
+      0.12347222222222223
+     ]
+    },
+    "conviene_n": {
+     "solo_nombre": [
+      0.05372549019607844,
+      0.058750000000000004
+     ],
+     "colonia_distancia": [
+      0.7425490196078431,
+      0.7302083333333332
+     ],
+     "solo_distancia": [
+      0.20372549019607844,
+      0.21104166666666668
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.03638888888888889,
+      0.03638888888888889
+     ],
+     "colonia_distancia": [
+      0.49069444444444443,
+      0.49069444444444443
+     ],
+     "solo_distancia": [
+      0.4729166666666667,
+      0.4729166666666667
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.6319444444444446,
+     2.6319444444444446
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.7680555555555555,
+      0.7680555555555555
+     ],
+     "colonia_distancia": [
+      0.10847222222222223,
+      0.10847222222222223
+     ],
+     "solo_distancia": [
+      0.12347222222222223,
+      0.12347222222222223
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.03638888888888889,
+      0.03638888888888889
+     ],
+     "colonia_distancia": [
+      0.49069444444444443,
+      0.49069444444444443
+     ],
+     "solo_distancia": [
+      0.4729166666666667,
+      0.4729166666666667
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.6319444444444446,
+     2.6319444444444446
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.05372549019607844,
+      0.058750000000000004
+     ],
+     "colonia_distancia": [
+      0.7425490196078431,
+      0.7302083333333332
+     ],
+     "solo_distancia": [
+      0.20372549019607844,
+      0.21104166666666668
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.905,
+      0.905
+     ],
+     "colonia_distancia": [
+      0.06,
+      0.06
+     ],
+     "solo_distancia": [
+      0.035,
+      0.035
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.015,
+      0.015
+     ],
+     "colonia_distancia": [
+      0.645,
+      0.645
+     ],
+     "solo_distancia": [
+      0.33999999999999997,
+      0.33999999999999997
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.42,
+     2.42
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.6525,
+      0.6525
+     ],
+     "colonia_distancia": [
+      0.1175,
+      0.1175
+     ],
+     "solo_distancia": [
+      0.23,
+      0.23
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.022500000000000003,
+      0.022500000000000003
+     ],
+     "colonia_distancia": [
+      0.4075,
+      0.4075
+     ],
+     "solo_distancia": [
+      0.5700000000000001,
+      0.5700000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.64,
+     2.64
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.8175,
+      0.8175
+     ],
+     "colonia_distancia": [
+      0.0875,
+      0.0875
+     ],
+     "solo_distancia": [
+      0.095,
+      0.095
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.035,
+      0.035
+     ],
+     "colonia_distancia": [
+      0.5375,
+      0.5375
+     ],
+     "solo_distancia": [
+      0.42750000000000005,
+      0.42750000000000005
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.29,
+     2.29
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.83375,
+      0.83375
+     ],
+     "colonia_distancia": [
+      0.07375,
+      0.07375
+     ],
+     "solo_distancia": [
+      0.0925,
+      0.0925
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.025,
+      0.025
+     ],
+     "colonia_distancia": [
+      0.40750000000000003,
+      0.40750000000000003
+     ],
+     "solo_distancia": [
+      0.5675,
+      0.5675
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.7,
+     2.7
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.8775000000000001,
+      0.8775000000000001
+     ],
+     "colonia_distancia": [
+      0.0325,
+      0.0325
+     ],
+     "solo_distancia": [
+      0.09,
+      0.09
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.035,
+      0.035
+     ],
+     "colonia_distancia": [
+      0.44000000000000006,
+      0.44000000000000006
+     ],
+     "solo_distancia": [
+      0.525,
+      0.525
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.4050000000000002,
+     2.4050000000000002
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.8583333333333334,
+      0.8583333333333334
+     ],
+     "colonia_distancia": [
+      0.07333333333333333,
+      0.07333333333333333
+     ],
+     "solo_distancia": [
+      0.06833333333333333,
+      0.06833333333333333
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.07,
+      0.07
+     ],
+     "colonia_distancia": [
+      0.5133333333333333,
+      0.5133333333333333
+     ],
+     "solo_distancia": [
+      0.4166666666666667,
+      0.4166666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.62,
+     2.62
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.84,
+      0.84
+     ],
+     "colonia_distancia": [
+      0.08833333333333333,
+      0.08833333333333333
+     ],
+     "solo_distancia": [
+      0.07166666666666667,
+      0.07166666666666667
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.09833333333333333,
+      0.09833333333333333
+     ],
+     "colonia_distancia": [
+      0.395,
+      0.395
+     ],
+     "solo_distancia": [
+      0.5066666666666667,
+      0.5066666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.436666666666667,
+     2.436666666666667
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.8075,
+      0.8075
+     ],
+     "colonia_distancia": [
+      0.15,
+      0.15
+     ],
+     "solo_distancia": [
+      0.0425,
+      0.0425
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.085,
+      0.085
+     ],
+     "colonia_distancia": [
+      0.6699999999999999,
+      0.6699999999999999
+     ],
+     "solo_distancia": [
+      0.245,
+      0.245
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.545,
+     2.545
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.8049999999999999,
+      0.8049999999999999
+     ],
+     "colonia_distancia": [
+      0.155,
+      0.155
+     ],
+     "solo_distancia": [
+      0.04,
+      0.04
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.03,
+      0.03
+     ],
+     "colonia_distancia": [
+      0.71,
+      0.71
+     ],
+     "solo_distancia": [
+      0.26,
+      0.26
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.83,
+     2.83
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.5833333333333334,
+      0.5833333333333334
+     ],
+     "colonia_distancia": [
+      0.24000000000000002,
+      0.24000000000000002
+     ],
+     "solo_distancia": [
+      0.17666666666666667,
+      0.17666666666666667
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "colonia_distancia": [
+      0.61,
+      0.61
+     ],
+     "solo_distancia": [
+      0.37333333333333335,
+      0.37333333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.81,
+     2.81
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.6325000000000001,
+      0.6325000000000001
+     ],
+     "colonia_distancia": [
+      0.145,
+      0.145
+     ],
+     "solo_distancia": [
+      0.2225,
+      0.2225
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.015,
+      0.015
+     ],
+     "colonia_distancia": [
+      0.43999999999999995,
+      0.43999999999999995
+     ],
+     "solo_distancia": [
+      0.5449999999999999,
+      0.5449999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     3.0149999999999997,
+     3.0149999999999997
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.6925,
+      0.6925
+     ],
+     "colonia_distancia": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "solo_distancia": [
+      0.2025,
+      0.2025
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.01875,
+      0.01875
+     ],
+     "colonia_distancia": [
+      0.41000000000000003,
+      0.41000000000000003
+     ],
+     "solo_distancia": [
+      0.57125,
+      0.57125
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.58,
+     2.58
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.7075,
+      0.7075
+     ],
+     "colonia_distancia": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "solo_distancia": [
+      0.2175,
+      0.2175
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.015,
+      0.015
+     ],
+     "colonia_distancia": [
+      0.4075,
+      0.4075
+     ],
+     "solo_distancia": [
+      0.5775,
+      0.5775
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.965,
+     2.965
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.875,
+      0.875
+     ],
+     "colonia_distancia": [
+      0.043333333333333335,
+      0.043333333333333335
+     ],
+     "solo_distancia": [
+      0.08166666666666667,
+      0.08166666666666667
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.023333333333333334,
+      0.023333333333333334
+     ],
+     "colonia_distancia": [
+      0.465,
+      0.465
+     ],
+     "solo_distancia": [
+      0.5116666666666667,
+      0.5116666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.5,
+     2.5
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "limpio_c": {
+     "solo_nombre": [
+      0.6875,
+      0.6875
+     ],
+     "colonia_distancia": [
+      0.2125,
+      0.2125
+     ],
+     "solo_distancia": [
+      0.1,
+      0.1
+     ]
+    },
+    "decido_c": {
+     "solo_nombre": [
+      0.025,
+      0.025
+     ],
+     "colonia_distancia": [
+      0.6425,
+      0.6425
+     ],
+     "solo_distancia": [
+      0.3325,
+      0.3325
+     ]
+    }
+   },
+   "escalas": {
+    "falta_c": [
+     2.7800000000000002,
+     2.7800000000000002
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "colonia_distancia": [
+      0.7325,
+      0.7325
+     ],
+     "solo_distancia": [
+      0.23750000000000002,
+      0.23750000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "colonia_distancia": [
+      0.7050000000000001,
+      0.7050000000000001
+     ],
+     "solo_distancia": [
+      0.22,
+      0.22
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.0425,
+      0.042499999999999996
+     ],
+     "colonia_distancia": [
+      0.7474999999999999,
+      0.7474999999999999
+     ],
+     "solo_distancia": [
+      0.21,
+      0.21000000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.045000000000000005,
+      0.045000000000000005
+     ],
+     "colonia_distancia": [
+      0.7533333333333333,
+      0.7533333333333333
+     ],
+     "solo_distancia": [
+      0.20166666666666666,
+      0.20166666666666666
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.05125,
+      0.051250000000000004
+     ],
+     "colonia_distancia": [
+      0.7937500000000001,
+      0.79375
+     ],
+     "solo_distancia": [
+      0.155,
+      0.155
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.04,
+      0.04
+     ],
+     "colonia_distancia": [
+      0.8075000000000001,
+      0.8075000000000001
+     ],
+     "solo_distancia": [
+      0.1525,
+      0.1525
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.07,
+      0.07
+     ],
+     "colonia_distancia": [
+      0.6799999999999999,
+      0.6799999999999999
+     ],
+     "solo_distancia": [
+      0.25,
+      0.25
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "colonia_distancia": [
+      0.6699999999999999,
+      0.6699999999999999
+     ],
+     "solo_distancia": [
+      0.2225,
+      0.2225
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.08,
+      0.08
+     ],
+     "colonia_distancia": [
+      0.625,
+      0.625
+     ],
+     "solo_distancia": [
+      0.295,
+      0.295
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "conviene_n": {
+     "solo_nombre": [
+      0.05,
+      0.05
+     ],
+     "colonia_distancia": [
+      0.765,
+      0.765
+     ],
+     "solo_distancia": [
+      0.185,
+      0.185
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

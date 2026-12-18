@@ -196,7 +196,27 @@ test('search-intent: signed in request reaches provider and returns structured i
   const response = await handler(request({ query: 'Algo caldoso' }));
   assert.equal(response.status, 200);
   assert.equal(requested, 1);
-  assert.deepEqual(await response.json(), intent);
+  // Lo que el modelo no dijo sale con su valor neutro (16 dic 2026: reseñas, zona y orden).
+  assert.deepEqual(await response.json(), { ...intent, resenas: [], zona: '', orden: 'relevancia', soloGuardados: false });
+});
+
+test('search-intent: review words, zone, order and «my places» pass through, and nothing else does', async () => {
+  const { admin } = makeAdmin();
+  const intent = {
+    terminos: [], resenas: ['porciones grandes', 'barato', 'x'.repeat(61)], zona: 'Roma', orden: 'mejor',
+    soloGuardados: true, abiertoAhora: true, menuDeHoy: false, nota: 'Porciones grandes en la Roma',
+  };
+  const handler = loadEdge('search-intent', admin, async () => Response.json({ content: [{ type: 'text', text: JSON.stringify({ ...intent, orden: 'mejor', extra: 'no' }) }] }));
+  const body = await (await handler(request({ query: 'los mejores lugares con porciones grandes en la roma de mis guardados' }))).json();
+  assert.deepEqual(body.resenas, ['porciones grandes', 'barato'], 'a review word longer than 60 is dropped');
+  assert.equal(body.zona, 'Roma');
+  assert.equal(body.orden, 'mejor');
+  assert.equal(body.soloGuardados, true);
+  assert.equal(Object.hasOwn(body, 'extra'), false);
+  const odd = loadEdge('search-intent', admin, async () => Response.json({ content: [{ type: 'text', text: JSON.stringify({ ...intent, orden: 'baratos', soloGuardados: 'sí' }) }] }));
+  const fallback = await (await odd(request({ query: 'baratos' }))).json();
+  assert.equal(fallback.orden, 'relevancia');
+  assert.equal(fallback.soloGuardados, false);
 });
 
 // Abierto a toda hora (abre y cierra a las 00:00 cuenta como turno que cruza la

@@ -26,6 +26,7 @@ import { SPEND_OPTIONS, type SpendBucket } from '@/lib/spend';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { supabase } from '@/lib/supabase';
 import { offerVisitsOnce } from '@/lib/visits-offer';
+import { afterReviewPublished } from '@/lib/store-review';
 import { noWidow } from '@/lib/typography';
 import { TEXT_LIMITS } from '@/lib/text-limits';
 import { track } from '@/lib/analytics';
@@ -182,6 +183,9 @@ function ResenaContent() {
       track('review_published', { negocio_id: cleanId, stars, photos: photos.length, note: !!note?.trim() });
       // La primera reseña: ofrecer «Tus visitas» (al salir te preguntamos; cuenta en «Qué tan lleno»).
       void offerVisitsOnce();
+      // Desde la segunda y contento (4 o 5 estrellas): calificar Patio en la tienda, una vez
+      // (lib/store-review.ts).
+      void afterReviewPublished(stars).catch(() => {});
       const suggestions = patio
         ? await Promise.all([fetchPublicFonditas(), getRatedPatioIds()])
           .then(([all, rated]) => similarPlaces(patio, all, rated))

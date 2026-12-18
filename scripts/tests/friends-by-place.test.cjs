@@ -69,7 +69,30 @@ test('the Dev places show faces while developing, and never in the published app
 
 test('the faces sit beside the stars and never in a list someone wrote', () => {
   const card = read('components/patio-card-info.tsx');
-  assert.match(card, /info\.publicRating\}<\/Text>\s+<\/View>\s+<FriendFaces /);
+  // Tocarlas abre «Personas que sigues» (16 dic 2026): siguen junto a las estrellas.
+  assert.match(card, /info\.publicRating\}<\/Text>\s+<\/View>\s+\{\/\*[^]*?\*\/\}\s+\{!!friends\.length && \(\s+<TouchableOpacity [^]*?onPress=\{\(\) => openFriendsPanel\(\[patio\.id\], patio\.name\)\}[^]*?<FriendFaces /);
   assert.equal(card.match(/<FriendFaces /g).length, 1);
   assert.match(read('components/place-list.tsx'), /friendsLabel: inList \? '' : friendsSpoken\(friends\)/);
+});
+
+test('people you follow: one panel for a place or a whole list, never who saved a list', () => {
+  const { friendsAcross, friendsNames, friendsListLine, friendsSpoken } = load(null);
+  const ana = { id: 'a', name: 'Ana', avatarUrl: 'x' };
+  const luis = { id: 'l', name: 'Luis', avatarUrl: 'y' };
+  const ivan = { id: 'i', name: 'Iván', avatarUrl: 'z' };
+  const all = { p1: [ana, luis], p2: [ana], p3: [ivan] };
+  const across = friendsAcross(all, ['p1', 'p2', 'p3']);
+  assert.deepEqual(across.map((f) => [f.name, f.places]), [['Ana', 2], ['Luis', 1], ['Iván', 1]]);
+  assert.equal(friendsNames(across), 'Ana, Luis y 1 más');
+  assert.equal(friendsNames(across.slice(0, 2)), 'Ana y Luis');
+  assert.equal(friendsNames([ana, ivan]), 'Ana e Iván');
+  assert.equal(friendsListLine(across, 3), 'Ana, Luis y 1 más siguen estos lugares');
+  assert.equal(friendsListLine(friendsAcross(all, ['p1', 'p2']).slice(0, 1), 2), 'Ana sigue estos lugares');
+  assert.equal(friendsListLine([{ ...ivan, places: 1 }], 3), 'Iván sigue uno de estos lugares');
+  assert.equal(friendsSpoken([ana, luis, ivan, { id: 'm', name: 'Mar', avatarUrl: 'w' }]), 'Lo siguen Ana, Luis, Iván y 1 más');
+  const panel = read('app/amigos.tsx');
+  assert.match(panel, /title="Personas que sigues" icon="close"/);
+  assert.doesNotMatch(panel, /saved-lists|saved_lists|setListSaved/, 'who saved a list stays private (12 dic)');
+  assert.match(read('app/_layout.tsx'), /name="amigos" options=\{\{ headerShown: false, presentation: 'fullScreenModal'/);
+  assert.match(read('supabase/migrations/20261216090000_personas_que_sigues.sql'), /place_rank <= 50/);
 });

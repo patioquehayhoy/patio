@@ -58,7 +58,8 @@ test('a review is a post like Instagram: who and the place on top, the photo edg
   assert.match(screen, /onOpenDish=\{\(dish\) => router\.push\(\{ pathname: '\/patio\/\[id\]', params: \{ id: review\.placeId, platillo: dish \} \}\)\}/);
   // Lo propio no se da «me gusta».
   assert.match(screen, /onToggleLike=\{own \? undefined :/);
-  const post = read('components/review-post.tsx');
+  // Las fotos viven en su pieza (components/post-photos), la misma del menú de hoy en «Hoy».
+  const post = read('components/review-post.tsx') + read('components/post-photos.tsx');
   assert.match(post, /style=\{s\.head\} onPress=\{onOpenPlace\}/);
   assert.match(post, /<AvatarCircle name=\{author\.name\}/);
   assert.doesNotMatch(post, /<Group|<Row/);

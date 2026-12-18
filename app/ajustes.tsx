@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { NavBar } from '@/components/nav-bar';
 import { AccountSettings } from '@/components/account-settings';
+import { InviteSettings } from '@/components/invite-settings';
 import { getFollowRequests, getMyProfilePrivacy, setProfilePrivate } from '@/lib/profile-privacy';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
@@ -83,6 +84,8 @@ export default function AjustesScreen() {
               trailing={<ToggleSwitch value={isPrivate} disabled={savingPrivacy} onValueChange={(value) => { void changePrivacy(value); }} accessibilityLabel="Perfil privado" />}
             />}
           </SettingsGroup>
+
+          <InviteSettings role="foodie" />
 
           {/* El Foodie no tiene planes: la única puerta es registrar un negocio. */}
           <SettingsGroup c={sc}>

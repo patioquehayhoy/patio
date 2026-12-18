@@ -1,5 +1,9 @@
 # Patio — Identidad Verbal (Base v1)
 
+> Al día: 16 dic 2026. Lo decidido después de la base vive en §3 («De barrio», 5 dic) y en
+> §10 (entrar e invitar, 16 dic). La prosa de marca la escribe Parco; lo demás se propone y
+> se marca como provisional.
+
 > La **identidad verbal** es el equivalente textual de la identidad visual: cómo
 > escribe Patio. Abarca tres capas:
 > - **Voz** — la personalidad estable (Patio siempre suena a Patio).
@@ -129,6 +133,15 @@ claridad funcional.
 > qué pasa, no lo adorna. Ver §5.
 - Botón (sobrio): *"Ver el menú de hoy"*
 
+### «De barrio», decidido el 5 dic 2026 (Parco)
+
+La bienvenida, los vacíos y los avisos suenan **de barrio**, con mesura (Jev: más ganas, 58 %;
+38 % lo sintió forzado y aun así se eligió). Botones y etiquetas se quedan sobrios.
+Muestras aprobadas: «La fondita de la esquina, en tu cel» · «Uy, por aquí no hay chilaquiles»
+· «Doña Mary · ¡Ya hay menú! Hoy toca pozolito rojo». Con mesura quiere decir: sin
+diminutivos armados por código, sin «¿te lo vas a perder?» cuando no se sabe el género y sin
+jerga pesada.
+
 ---
 
 ## 4) Reglas de redacción
@@ -140,8 +153,8 @@ claridad funcional.
 - **Habla de tú.** Nunca "usted", nunca "el usuario".
 - **Emoji con cuentagotas.** Permitido en momentos de marca/sabor (🌿 en un
   platillo). Prohibido en UI funcional, errores y botones.
-- **Mayúsculas:** solo en labels utilitarios cortos (ver `IDENTITY_AND_TYPE.md`).
-  Nunca frases enteras en mayúsculas para "dar énfasis".
+- **Mayúsculas:** nunca en la interfaz (29 nov 2026; títulos de grupo en minúsculas, como
+  Apple). Solo los títulos del menú van como los escribe el negocio («MENÚ DEL DÍA»).
 - **Cifras y horarios** como los diría la gente: "13–16 h", "a 2 cuadras",
   "hace 12 min".
 - **Cero viudas, sin excepción.** Ningún título, subtítulo, párrafo, ayuda,
@@ -273,3 +286,49 @@ Antes de cerrar cualquier copy:
 6. ¿La pantalla se entiende sin haber leído una conversación previa?
 7. ¿Quedó alguna palabra sola en la última línea, incluido al cambiar el tamaño
    de texto?
+8. ¿Bajo cada título hay una sola línea? Si hacen falta dos, sobra una (§10).
+
+---
+
+## 10) Entrar e invitar (16 dic 2026)
+
+Parco: «que se lea lo primero y no un desmadre de info». Jev, dos vueltas con 60 personas
+(24 negocios): `docs/research/jev-entrar-invitar-2026-12-16.json` y
+`docs/research/jev-invitacion-firma-2026-12-16.json`.
+
+**Entrar: el título y una línea, a la izquierda, en los dos accesos.**
+
+| Pantalla | Título | La línea |
+|---|---|---|
+| Negocio | «Que te encuentren hoy.» | «Publica tu menú del día y apareces en el mapa.» |
+| Comensal | «Entra a Patio.» | «Para guardar lugares, seguirlos y opinar.» o lo que iba a hacer: «Para publicar tu reseña.», «Para comentar.», «Para guardar esta lista.» |
+| Ya enviado (los dos) | «Revisa tu correo.» | «Te mandamos un código y un enlace a» + el correo · «Revisa spam si el correo no aparece.» · «Usar otro correo» |
+
+- Con qué se entra lo dicen los botones («Continuar con Apple», «Continuar con Google»); la
+  línea no lo repite. Con la línea corta se anima 57 % de los negocios; con la larga, 33 %;
+  sin texto, 10 %.
+- Centrado solo para una línea corta (el par de marca). En varios renglones, a la izquierda:
+  centrado, cada renglón empieza en otro lado.
+- Quien vuelve: «La última vez entraste con Google.» arriba de los botones; con correo, ya
+  viene escrito. Si escribe otro: «¿Entrar con otra cuenta?» · «La última vez entraste con
+  ana@correo.com. Con otro correo entras a otra cuenta.» · Cancelar / Otra cuenta (88 %).
+
+**Invitar: las filas, como habla la gente.**
+
+| Quién | Fila | Por qué |
+|---|---|---|
+| Comensal | «Invita a tus amigos» | La entiende 82 % («compas» 15 %, «tu patio» 2 %) |
+| Comensal | «Invita a tu fonda» | Decisión de Parco: en posesivo, como habla quien come de su lugar de siempre. No es un genérico para todos los negocios (§2) |
+| Negocio | «Invita al negocio de al lado» | 36 % la entiende mejor que «Invita a otro negocio» (29 %). Entre fondas gana «la fonda de al lado» (51 %), pero no todo negocio es fonda |
+| Los dos | «Tengo un código» | El mismo nombre en la bienvenida (al abrir Patio: 71 % sin batallar) y en Ajustes |
+
+**El mensaje que se manda (provisional: la voz la pone Parco).**
+
+- Siempre las dos tiendas con su nombre («iPhone:», «Android:») y dónde va el código: «Al abrir
+  Patio, toca «Tengo un código».». Un solo enlace de un dominio que nadie conoce da 2–4 % de
+  confianza; vuelve cuando exista quehayhoy.mx.
+- A un negocio, el largo y firmado con el nombre de quien invita («— Ana R.» o «— Fonda Doña
+  Rosa»): no siempre tiene guardado ese número (confía 53 % contra 19 % sin nombre).
+- A los amigos, el corto y sin firma: WhatsApp ya dice quién lo manda; firmado se ve falso y
+  así lo mandarían tal cual (47 % contra 22 %).
+- Nunca firmado por la marca («— Patio»): baja la confianza.

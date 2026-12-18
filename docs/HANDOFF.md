@@ -1,5 +1,12 @@
 # HANDOFF
 
+## Cierre 2026-12-17 (Claude) · Hoy, entrar con Apple y Google, límites
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). Hoy como Instagram (cabeza con colonia · distancia,
+«Seguir» de 32, autor de lista por usuario), entrar con Apple y Google prendido, límites de nombres
+iguales en app y servidor, crecimiento del 16 dic y página «Hoy» en el brandbook. Siguiente:
+dominio, fuentes, build y QA de Parco.
+
 ## Cierre 2026-12-16 (Claude) · brandbook
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). Brandbook 2.0: seis partes como la HIG de Apple

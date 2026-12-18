@@ -176,7 +176,7 @@ test('every icon sits in the center of its box: the table comes from the fonts a
 
 test('pressing answers the same everywhere: a row lights up, 0.7 on controls, 0.85 on filled buttons', () => {
   // Sin bajar de opacidad: lo que se ilumina (fila, caja y renglón de menú) y el fondo que cierra una hoja.
-  const LIGHTS = new Set(['components/group.tsx', 'components/action-sheet.tsx', 'components/library-sheet.tsx', 'components/foodie-filter-bar.tsx']);
+  const LIGHTS = new Set(['components/group.tsx', 'components/action-sheet.tsx', 'components/library-sheet.tsx', 'components/foodie-filter-bar.tsx', 'components/list-editorial.tsx']); // la lista editorial se ilumina como fila (16 dic 2026)
   const wrong = [];
   visit((context) => {
     const jsx = jsxOf(context);
@@ -264,9 +264,11 @@ test('an outline is 1 point, in the line of Apple, and only on what it belongs t
     'app/explorar.tsx clusterPin', 'app/patio/[id].tsx mapMarker', 'app/patio/[id].tsx ring', // mapa (ring: cada lugar de un tianguis, 4 dic 2026)
     'app/perfil-comunidad.tsx avatar', 'components/bottom-tab-bar.tsx dot', // persona y punto
     'components/patio-identity-icon.tsx frame', 'components/business-logo-picker.tsx tile', // el filo de un logo o una foto
+    'components/list-editorial.tsx thumb', // las fotitos encimadas de una lista se separan con el filo del lienzo, como las caras (16 dic 2026)
     'app/foto-menu.tsx pageThumb', 'app/foto-menu.tsx shutterOuter', 'app/onboarding.tsx shutter', // cámara
     'components/foodie-loading.tsx arc', // el arco que gira
     'components/choice.tsx gridFrame', // el ícono de la cuadrícula (Ionicons no lo trae), con el trazo de sus íconos
+    'components/social-sign-in.tsx google', // el botón de Google con el filo de su guía de marca (#747775), 16 dic 2026
   ]);
   const wrong = [];
   visit((context) => {
@@ -376,6 +378,12 @@ test('what you touch takes a quarter of its height; what contains, one inside th
   assert.equal(radius.compact, layout.compact / 4);
   assert.equal(radius.filter, 40 / 4);
   assert.equal(radius.section, 32 / 4);
+  // Excepción (Parco y Jev, 17 dic 2026): «Seguir» en la cabeza de un post de «Hoy» mide 32,
+  // no 36: junto a la foto pesaba de más, y el naranja hace seguir (75 % de comensales, 76 % de
+  // negocios; docs/research/jev-hoy-seguir-boton-2026-12-17.json). Solo ahí.
+  assert.equal(radius.section, layout.postButton / 4);
+  const posts = sources.filter(({ sf }) => /<FollowButton[^>]*\spost[\s/>]/.test(sf.text)).map(({ rel }) => rel);
+  assert.deepEqual(posts, ['components/today-post.tsx']);
   assert.equal(radius.tag, 24 / 4);
   // La de afuera menos el hueco (concéntricas, WWDC25 356): lo iluminado en
   // su caja, el botón de adentro del buscador y la pestaña elegida en su riel.

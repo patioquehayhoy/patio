@@ -11,6 +11,7 @@ import { FollowButton } from '@/components/follow-button';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { LoadError } from '@/components/load-error';
 import { NavBar } from '@/components/nav-bar';
+import { PeopleSuggestions } from '@/components/people-suggestions';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { SearchField } from '@/components/search-field';
 import { getPatioFollowers } from '@/lib/business-stats';
@@ -268,6 +269,8 @@ function FollowListScreen() {
             </>
           )}
         </>)}
+        {/* Tus seguidores y seguidos terminan con «Sugerencias para ti», como Instagram. */}
+        {mine && !searched && people !== null && !failed && <PeopleSuggestions />}
       </ScrollView>
     </View>
   );

@@ -1,0 +1,5259 @@
+{
+ "estudio": {
+  "nombre": "pagar-transferencia",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican su menú del día y la gente cercana lo ve. Muchos clientes te pagan por transferencia al terminar de comer.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y puestos cercanos. A veces pagas por transferencia al terminar de comer."
+  },
+  "preguntas": [
+   {
+    "id": "usaria_n",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "sin_aviso": "La app solo muestra la cuenta para copiarla de un toque. Nadie avisa nada: el negocio revisa su banco como siempre.",
+     "aviso_por_confirmar": "La app muestra la cuenta para copiarla y el cliente toca «Ya transferí» con cuánto pagó. Al negocio le llega «Juan · $85 · por confirmar» y lo marca como «Llegó» cuando lo ve en su banco.",
+     "confirma_banxico": "La app muestra la cuenta para copiarla; el cliente pega la clave de rastreo que le da su banco y la app la revisa con Banxico. Al negocio le llega «Juan · $85 · Llegó ✓» solo si Banxico lo confirma (puede tardar unos minutos)."
+    },
+    "texto": "En un puesto de tacos de guisado, varios terminan a la vez y quieren pagar por transferencia. Hoy la señora pasa un papelito con el número de cuenta de mano en mano, los números se leen mal, y ella revisa su banco para cada pago mientras cobra al siguiente. ¿Cuál de las `opciones` usarías en tu negocio?"
+   },
+   {
+    "id": "confia_n",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "sin_aviso": "La app solo muestra la cuenta para copiarla de un toque. Nadie avisa nada: el negocio revisa su banco como siempre.",
+     "aviso_por_confirmar": "La app muestra la cuenta para copiarla y el cliente toca «Ya transferí» con cuánto pagó. Al negocio le llega «Juan · $85 · por confirmar» y lo marca como «Llegó» cuando lo ve en su banco.",
+     "confirma_banxico": "La app muestra la cuenta para copiarla; el cliente pega la clave de rastreo que le da su banco y la app la revisa con Banxico. Al negocio le llega «Juan · $85 · Llegó ✓» solo si Banxico lo confirma (puede tardar unos minutos)."
+    },
+    "texto": "En un puesto de tacos de guisado, varios terminan a la vez y quieren pagar por transferencia. Hoy la señora pasa un papelito con el número de cuenta de mano en mano, los números se leen mal, y ella revisa su banco para cada pago mientras cobra al siguiente. ¿Con cuál de las `opciones` confiarías en que sí te pagaron sin revisar tu banco?"
+   },
+   {
+    "id": "haria_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "sin_aviso": "La app solo muestra la cuenta para copiarla de un toque. Nadie avisa nada: el negocio revisa su banco como siempre.",
+     "aviso_por_confirmar": "La app muestra la cuenta para copiarla y el cliente toca «Ya transferí» con cuánto pagó. Al negocio le llega «Juan · $85 · por confirmar» y lo marca como «Llegó» cuando lo ve en su banco.",
+     "confirma_banxico": "La app muestra la cuenta para copiarla; el cliente pega la clave de rastreo que le da su banco y la app la revisa con Banxico. Al negocio le llega «Juan · $85 · Llegó ✓» solo si Banxico lo confirma (puede tardar unos minutos)."
+    },
+    "texto": "En un puesto de tacos de guisado, varios terminan a la vez y quieren pagar por transferencia. Hoy la señora pasa un papelito con el número de cuenta de mano en mano, los números se leen mal, y ella revisa su banco para cada pago mientras cobra al siguiente. Tú eres quien paga. ¿Cuál de las `opciones` sí harías cada vez?"
+   },
+   {
+    "id": "letrero_n",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "qr": "Un letrero con código QR en el mostrador: cada quien lo escanea con su cámara y ve la cuenta con «Copiar». No necesita tener la app.",
+     "ficha": "Sin letrero: el cliente busca el lugar en la app y en su ficha toca «Pagar con transferencia».",
+     "papel": "Como hoy: un papel con el número de cuenta escrito."
+    },
+    "texto": "En un puesto de tacos de guisado, varios terminan a la vez y quieren pagar por transferencia. Hoy la señora pasa un papelito con el número de cuenta de mano en mano, los números se leen mal, y ella revisa su banco para cada pago mientras cobra al siguiente. ¿Cuál de las `opciones` pondrías en tu puesto?"
+   },
+   {
+    "id": "letrero_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "qr": "Un letrero con código QR en el mostrador: cada quien lo escanea con su cámara y ve la cuenta con «Copiar». No necesita tener la app.",
+     "ficha": "Sin letrero: el cliente busca el lugar en la app y en su ficha toca «Pagar con transferencia».",
+     "papel": "Como hoy: un papel con el número de cuenta escrito."
+    },
+    "texto": "En un puesto de tacos de guisado, varios terminan a la vez y quieren pagar por transferencia. Hoy la señora pasa un papelito con el número de cuenta de mano en mano, los números se leen mal, y ella revisa su banco para cada pago mientras cobra al siguiente. ¿Con cuál de las `opciones` pagas más rápido?"
+   },
+   {
+    "id": "clave_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tan dispuesto estarías a copiar la clave de rastreo de tu banco y pegarla en otra app para que el negocio vea que sí pagaste?"
+   },
+   {
+    "id": "datos_n",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tan a gusto pondrías tu CLABE y el nombre del titular en una app para que tus clientes la copien?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.05500000000000001,
+      "aviso_por_confirmar": 0.32499999999999996,
+      "confirma_banxico": 0.62
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.945,
+      "ficha": 0.055,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.51
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.045,
+      "aviso_por_confirmar": 0.195,
+      "confirma_banxico": 0.76
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.89,
+      "ficha": 0.10500000000000001,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ],
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.5
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.03,
+      "aviso_por_confirmar": 0.345,
+      "confirma_banxico": 0.625
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.935,
+      "ficha": 0.065,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.5
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.065,
+      "aviso_por_confirmar": 0.30000000000000004,
+      "confirma_banxico": 0.635
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.89,
+      "ficha": 0.10500000000000001,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.51
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.04,
+      "aviso_por_confirmar": 0.475,
+      "confirma_banxico": 0.485
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.94,
+      "ficha": 0.06,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 2.17
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.07500000000000001,
+      "aviso_por_confirmar": 0.5,
+      "confirma_banxico": 0.425
+     },
+     "elige": "aviso_por_confirmar",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.965,
+      "ficha": 0.03,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.84
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.06,
+      "aviso_por_confirmar": 0.41000000000000003,
+      "confirma_banxico": 0.53
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.9299999999999999,
+      "ficha": 0.07,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.72
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.03,
+      "aviso_por_confirmar": 0.375,
+      "confirma_banxico": 0.595
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.92,
+      "ficha": 0.08,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.89
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.10500000000000001,
+      "aviso_por_confirmar": 0.39,
+      "confirma_banxico": 0.505
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.895,
+      "ficha": 0.08499999999999999,
+      "papel": 0.02
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 0.73
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.095,
+      "aviso_por_confirmar": 0.45999999999999996,
+      "confirma_banxico": 0.445
+     },
+     "elige": "aviso_por_confirmar",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.92,
+      "ficha": 0.055,
+      "papel": 0.025
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 0.81
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.115,
+      "aviso_por_confirmar": 0.52,
+      "confirma_banxico": 0.365
+     },
+     "elige": "aviso_por_confirmar",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.81,
+      "ficha": 0.13,
+      "papel": 0.060000000000000005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ],
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.12
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.055,
+      "aviso_por_confirmar": 0.335,
+      "confirma_banxico": 0.6100000000000001
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.855,
+      "ficha": 0.125,
+      "papel": 0.02
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.08
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.13,
+      "aviso_por_confirmar": 0.38,
+      "confirma_banxico": 0.49
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.81,
+      "ficha": 0.1,
+      "papel": 0.09
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 0.45
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.075,
+      "aviso_por_confirmar": 0.26,
+      "confirma_banxico": 0.665
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.865,
+      "ficha": 0.11,
+      "papel": 0.025
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 0.6
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.04,
+      "aviso_por_confirmar": 0.37,
+      "confirma_banxico": 0.5900000000000001
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.93,
+      "ficha": 0.07,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.32
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.055,
+      "aviso_por_confirmar": 0.32499999999999996,
+      "confirma_banxico": 0.62
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.8899999999999999,
+      "ficha": 0.10500000000000001,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.77
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.04,
+      "aviso_por_confirmar": 0.29000000000000004,
+      "confirma_banxico": 0.67
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.905,
+      "ficha": 0.09,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.57
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.03,
+      "aviso_por_confirmar": 0.4,
+      "confirma_banxico": 0.5700000000000001
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.895,
+      "ficha": 0.1,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.56
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.04,
+      "aviso_por_confirmar": 0.46499999999999997,
+      "confirma_banxico": 0.495
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.905,
+      "ficha": 0.09,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.76
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.035,
+      "aviso_por_confirmar": 0.29000000000000004,
+      "confirma_banxico": 0.675
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.87,
+      "ficha": 0.12,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ],
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.62
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.03,
+      "aviso_por_confirmar": 0.33999999999999997,
+      "confirma_banxico": 0.63
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.94,
+      "ficha": 0.060000000000000005,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.62
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.04,
+      "aviso_por_confirmar": 0.31,
+      "confirma_banxico": 0.6499999999999999
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.925,
+      "ficha": 0.07500000000000001,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.64
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.05,
+      "aviso_por_confirmar": 0.31,
+      "confirma_banxico": 0.64
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.92,
+      "ficha": 0.075,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.92
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.075,
+      "aviso_por_confirmar": 0.43999999999999995,
+      "confirma_banxico": 0.485
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.97,
+      "ficha": 0.03,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.49
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.08,
+      "aviso_por_confirmar": 0.305,
+      "confirma_banxico": 0.615
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.895,
+      "ficha": 0.1,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.56
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.055,
+      "aviso_por_confirmar": 0.355,
+      "confirma_banxico": 0.59
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.91,
+      "ficha": 0.08,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.85
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.055,
+      "aviso_por_confirmar": 0.33499999999999996,
+      "confirma_banxico": 0.61
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.9,
+      "ficha": 0.095,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.39
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.03,
+      "aviso_por_confirmar": 0.355,
+      "confirma_banxico": 0.615
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.9299999999999999,
+      "ficha": 0.06,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.5
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.05,
+      "aviso_por_confirmar": 0.375,
+      "confirma_banxico": 0.575
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.935,
+      "ficha": 0.060000000000000005,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.62
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.045,
+      "aviso_por_confirmar": 0.375,
+      "confirma_banxico": 0.5800000000000001
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.9450000000000001,
+      "ficha": 0.05,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.36
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.045,
+      "aviso_por_confirmar": 0.37,
+      "confirma_banxico": 0.585
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.92,
+      "ficha": 0.08,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.62
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.05,
+      "aviso_por_confirmar": 0.41,
+      "confirma_banxico": 0.54
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.925,
+      "ficha": 0.065,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ],
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.73
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.05,
+      "aviso_por_confirmar": 0.395,
+      "confirma_banxico": 0.555
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.895,
+      "ficha": 0.095,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 0.99
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.04,
+      "aviso_por_confirmar": 0.29000000000000004,
+      "confirma_banxico": 0.6699999999999999
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.9299999999999999,
+      "ficha": 0.065,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.37
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.025,
+      "aviso_por_confirmar": 0.39,
+      "confirma_banxico": 0.585
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.9199999999999999,
+      "ficha": 0.08,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 1.61
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "haria_c": {
+     "probabilidades": {
+      "sin_aviso": 0.215,
+      "aviso_por_confirmar": 0.29500000000000004,
+      "confirma_banxico": 0.49
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_c": {
+     "probabilidades": {
+      "qr": 0.8049999999999999,
+      "ficha": 0.025,
+      "papel": 0.16999999999999998
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": {
+     "score": 0.21
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.015,
+      "aviso_por_confirmar": 0.365,
+      "confirma_banxico": 0.62
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.03,
+      "confirma_banxico": 0.97
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.9550000000000001,
+      "ficha": 0.04,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.85
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.02,
+      "aviso_por_confirmar": 0.45,
+      "confirma_banxico": 0.53
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.025,
+      "confirma_banxico": 0.975
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.92,
+      "ficha": 0.07500000000000001,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.57
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.045,
+      "aviso_por_confirmar": 0.52,
+      "confirma_banxico": 0.435
+     },
+     "elige": "aviso_por_confirmar",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.005,
+      "aviso_por_confirmar": 0.065,
+      "confirma_banxico": 0.9299999999999999
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.87,
+      "ficha": 0.095,
+      "papel": 0.035
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.45
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.025,
+      "aviso_por_confirmar": 0.445,
+      "confirma_banxico": 0.53
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.025,
+      "confirma_banxico": 0.975
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.9099999999999999,
+      "ficha": 0.08,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 2.12
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.015,
+      "aviso_por_confirmar": 0.375,
+      "confirma_banxico": 0.6100000000000001
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.035,
+      "confirma_banxico": 0.965
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.935,
+      "ficha": 0.055,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.94
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.02,
+      "aviso_por_confirmar": 0.41500000000000004,
+      "confirma_banxico": 0.565
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.025,
+      "confirma_banxico": 0.975
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.965,
+      "ficha": 0.030000000000000002,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.92
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.035,
+      "aviso_por_confirmar": 0.33,
+      "confirma_banxico": 0.635
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.035,
+      "confirma_banxico": 0.965
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.935,
+      "ficha": 0.06,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.62
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.035,
+      "aviso_por_confirmar": 0.485,
+      "confirma_banxico": 0.48
+     },
+     "elige": "aviso_por_confirmar",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.045,
+      "confirma_banxico": 0.955
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.94,
+      "ficha": 0.055,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.96
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.060000000000000005,
+      "aviso_por_confirmar": 0.43,
+      "confirma_banxico": 0.51
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.060000000000000005,
+      "confirma_banxico": 0.94
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.915,
+      "ficha": 0.035,
+      "papel": 0.05
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.22
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.02,
+      "aviso_por_confirmar": 0.41000000000000003,
+      "confirma_banxico": 0.5700000000000001
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.07,
+      "confirma_banxico": 0.9299999999999999
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.9550000000000001,
+      "ficha": 0.04,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 2.09
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.02,
+      "aviso_por_confirmar": 0.405,
+      "confirma_banxico": 0.575
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.02,
+      "confirma_banxico": 0.98
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.945,
+      "ficha": 0.05,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.89
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.06,
+      "aviso_por_confirmar": 0.435,
+      "confirma_banxico": 0.505
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.034999999999999996,
+      "confirma_banxico": 0.965
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.9199999999999999,
+      "ficha": 0.065,
+      "papel": 0.015
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 2.04
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.055,
+      "aviso_por_confirmar": 0.45,
+      "confirma_banxico": 0.495
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.04,
+      "confirma_banxico": 0.96
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.95,
+      "ficha": 0.04,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.93
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.02,
+      "aviso_por_confirmar": 0.37,
+      "confirma_banxico": 0.61
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.03,
+      "confirma_banxico": 0.97
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.95,
+      "ficha": 0.045,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.78
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.015,
+      "aviso_por_confirmar": 0.335,
+      "confirma_banxico": 0.65
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.01,
+      "confirma_banxico": 0.99
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.96,
+      "ficha": 0.04,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.98
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.025,
+      "aviso_por_confirmar": 0.395,
+      "confirma_banxico": 0.5800000000000001
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.015,
+      "confirma_banxico": 0.985
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.95,
+      "ficha": 0.05,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.82
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.02,
+      "aviso_por_confirmar": 0.42000000000000004,
+      "confirma_banxico": 0.56
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.03,
+      "confirma_banxico": 0.97
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.92,
+      "ficha": 0.07500000000000001,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.94
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.02,
+      "aviso_por_confirmar": 0.37,
+      "confirma_banxico": 0.61
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.025,
+      "confirma_banxico": 0.975
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.94,
+      "ficha": 0.05500000000000001,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ],
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.67
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.03,
+      "aviso_por_confirmar": 0.44,
+      "confirma_banxico": 0.53
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.025,
+      "confirma_banxico": 0.975
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.94,
+      "ficha": 0.04,
+      "papel": 0.02
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ],
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 2.06
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.025,
+      "aviso_por_confirmar": 0.48,
+      "confirma_banxico": 0.495
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ],
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.03,
+      "confirma_banxico": 0.97
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.94,
+      "ficha": 0.05,
+      "papel": 0.01
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "qr",
+       "ficha"
+      ],
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.8
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.035,
+      "aviso_por_confirmar": 0.45999999999999996,
+      "confirma_banxico": 0.505
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.034999999999999996,
+      "confirma_banxico": 0.965
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.94,
+      "ficha": 0.055,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.84
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.035,
+      "aviso_por_confirmar": 0.415,
+      "confirma_banxico": 0.55
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "aviso_por_confirmar",
+       "confirma_banxico",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.035,
+      "confirma_banxico": 0.965
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.915,
+      "ficha": 0.08499999999999999,
+      "papel": 0.0
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "qr",
+       "ficha",
+       "papel"
+      ],
+      [
+       "qr",
+       "papel",
+       "ficha"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 2.18
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.02,
+      "aviso_por_confirmar": 0.4,
+      "confirma_banxico": 0.5800000000000001
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "sin_aviso",
+       "aviso_por_confirmar"
+      ],
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.03,
+      "confirma_banxico": 0.97
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.96,
+      "ficha": 0.035,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "papel",
+       "ficha",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.92
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "usaria_n": {
+     "probabilidades": {
+      "sin_aviso": 0.015,
+      "aviso_por_confirmar": 0.37,
+      "confirma_banxico": 0.615
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "confirma_banxico",
+       "aviso_por_confirmar",
+       "sin_aviso"
+      ],
+      [
+       "aviso_por_confirmar",
+       "sin_aviso",
+       "confirma_banxico"
+      ]
+     ]
+    },
+    "confia_n": {
+     "probabilidades": {
+      "sin_aviso": 0.0,
+      "aviso_por_confirmar": 0.015,
+      "confirma_banxico": 0.985
+     },
+     "elige": "confirma_banxico",
+     "ordenes": [
+      [
+       "sin_aviso",
+       "aviso_por_confirmar",
+       "confirma_banxico"
+      ],
+      [
+       "sin_aviso",
+       "confirma_banxico",
+       "aviso_por_confirmar"
+      ]
+     ]
+    },
+    "letrero_n": {
+     "probabilidades": {
+      "qr": 0.9550000000000001,
+      "ficha": 0.04,
+      "papel": 0.005
+     },
+     "elige": "qr",
+     "ordenes": [
+      [
+       "ficha",
+       "papel",
+       "qr"
+      ],
+      [
+       "ficha",
+       "qr",
+       "papel"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": {
+     "score": 1.87
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "confia_n": {
+     "sin_aviso": [
+      0.0002941176470588235,
+      0.00020833333333333335
+     ],
+     "aviso_por_confirmar": [
+      0.03382352941176471,
+      0.03291666666666667
+     ],
+     "confirma_banxico": [
+      0.9658823529411764,
+      0.9668749999999999
+     ]
+    },
+    "letrero_n": {
+     "qr": [
+      0.9352941176470588,
+      0.936875
+     ],
+     "ficha": [
+      0.05431372549019608,
+      0.05375
+     ],
+     "papel": [
+      0.010392156862745099,
+      0.009375
+     ]
+    },
+    "haria_c": {
+     "sin_aviso": [
+      0.05972222222222222,
+      0.05972222222222222
+     ],
+     "aviso_por_confirmar": [
+      0.3627777777777778,
+      0.3627777777777778
+     ],
+     "confirma_banxico": [
+      0.5775,
+      0.5775
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.9063888888888889,
+      0.9063888888888889
+     ],
+     "ficha": [
+      0.07902777777777778,
+      0.07902777777777778
+     ],
+     "papel": [
+      0.014583333333333334,
+      0.014583333333333334
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.02892156862745098,
+      0.02854166666666667
+     ],
+     "aviso_por_confirmar": [
+      0.4173529411764706,
+      0.4154166666666667
+     ],
+     "confirma_banxico": [
+      0.5537254901960784,
+      0.5560416666666667
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.8409803921568628,
+     1.8525
+    ],
+    "clave_c": [
+     1.4308333333333332,
+     1.4308333333333332
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.05972222222222222,
+      0.05972222222222222
+     ],
+     "aviso_por_confirmar": [
+      0.3627777777777778,
+      0.3627777777777778
+     ],
+     "confirma_banxico": [
+      0.5775,
+      0.5775
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.9063888888888889,
+      0.9063888888888889
+     ],
+     "ficha": [
+      0.07902777777777778,
+      0.07902777777777778
+     ],
+     "papel": [
+      0.014583333333333334,
+      0.014583333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.4308333333333332,
+     1.4308333333333332
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.9352941176470588,
+      0.936875
+     ],
+     "ficha": [
+      0.05431372549019608,
+      0.05375
+     ],
+     "papel": [
+      0.010392156862745099,
+      0.009375
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0002941176470588235,
+      0.00020833333333333335
+     ],
+     "aviso_por_confirmar": [
+      0.03382352941176471,
+      0.03291666666666667
+     ],
+     "confirma_banxico": [
+      0.9658823529411764,
+      0.9668749999999999
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.02892156862745098,
+      0.02854166666666667
+     ],
+     "aviso_por_confirmar": [
+      0.4173529411764706,
+      0.4154166666666667
+     ],
+     "confirma_banxico": [
+      0.5537254901960784,
+      0.5560416666666667
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.8409803921568628,
+     1.8525
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.215,
+      0.215
+     ],
+     "aviso_por_confirmar": [
+      0.29500000000000004,
+      0.29500000000000004
+     ],
+     "confirma_banxico": [
+      0.49,
+      0.49
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.8049999999999999,
+      0.8049999999999999
+     ],
+     "ficha": [
+      0.025,
+      0.025
+     ],
+     "papel": [
+      0.16999999999999998,
+      0.16999999999999998
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     0.21,
+     0.21
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.055,
+      0.055
+     ],
+     "aviso_por_confirmar": [
+      0.345,
+      0.345
+     ],
+     "confirma_banxico": [
+      0.6,
+      0.6
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.905,
+      0.905
+     ],
+     "ficha": [
+      0.0875,
+      0.0875
+     ],
+     "papel": [
+      0.0075,
+      0.0075
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.62,
+     1.62
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.045,
+      0.045
+     ],
+     "aviso_por_confirmar": [
+      0.3725,
+      0.3725
+     ],
+     "confirma_banxico": [
+      0.5825,
+      0.5825
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.9325000000000001,
+      0.9325000000000001
+     ],
+     "ficha": [
+      0.065,
+      0.065
+     ],
+     "papel": [
+      0.0025,
+      0.0025
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.4900000000000002,
+     1.4900000000000002
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.051250000000000004,
+      0.051250000000000004
+     ],
+     "aviso_por_confirmar": [
+      0.44,
+      0.44
+     ],
+     "confirma_banxico": [
+      0.50875,
+      0.50875
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.93875,
+      0.93875
+     ],
+     "ficha": [
+      0.06,
+      0.06
+     ],
+     "papel": [
+      0.00125,
+      0.00125
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.905,
+     1.905
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.0325,
+      0.0325
+     ],
+     "aviso_por_confirmar": [
+      0.34,
+      0.34
+     ],
+     "confirma_banxico": [
+      0.6275,
+      0.6275
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.9249999999999999,
+      0.9249999999999999
+     ],
+     "ficha": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "papel": [
+      0.0025,
+      0.0025
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.4900000000000002,
+     1.4900000000000002
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.04,
+      0.04
+     ],
+     "aviso_por_confirmar": [
+      0.32,
+      0.32
+     ],
+     "confirma_banxico": [
+      0.64,
+      0.64
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.9283333333333333,
+      0.9283333333333333
+     ],
+     "ficha": [
+      0.07,
+      0.07
+     ],
+     "papel": [
+      0.0016666666666666668,
+      0.0016666666666666668
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.7266666666666666,
+     1.7266666666666666
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.035,
+      0.035
+     ],
+     "aviso_por_confirmar": [
+      0.385,
+      0.385
+     ],
+     "confirma_banxico": [
+      0.5800000000000001,
+      0.5800000000000001
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.89,
+      0.89
+     ],
+     "ficha": [
+      0.10333333333333333,
+      0.10333333333333333
+     ],
+     "papel": [
+      0.006666666666666667,
+      0.006666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.6466666666666667,
+     1.6466666666666667
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.065,
+      0.065
+     ],
+     "aviso_por_confirmar": [
+      0.2975,
+      0.2975
+     ],
+     "confirma_banxico": [
+      0.6375000000000001,
+      0.6375000000000001
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.86,
+      0.86
+     ],
+     "ficha": [
+      0.1175,
+      0.1175
+     ],
+     "papel": [
+      0.0225,
+      0.0225
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     0.8400000000000001,
+     0.8400000000000001
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.13,
+      0.13
+     ],
+     "aviso_por_confirmar": [
+      0.38,
+      0.38
+     ],
+     "confirma_banxico": [
+      0.49,
+      0.49
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.81,
+      0.81
+     ],
+     "ficha": [
+      0.1,
+      0.1
+     ],
+     "papel": [
+      0.09,
+      0.09
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     0.45,
+     0.45
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.045000000000000005,
+      0.045000000000000005
+     ],
+     "aviso_por_confirmar": [
+      0.3283333333333333,
+      0.3283333333333333
+     ],
+     "confirma_banxico": [
+      0.6266666666666667,
+      0.6266666666666667
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.9083333333333333,
+      0.9083333333333333
+     ],
+     "ficha": [
+      0.08833333333333333,
+      0.08833333333333333
+     ],
+     "papel": [
+      0.0033333333333333335,
+      0.0033333333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.5533333333333335,
+     1.5533333333333335
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.0775,
+      0.0775
+     ],
+     "aviso_por_confirmar": [
+      0.37249999999999994,
+      0.37249999999999994
+     ],
+     "confirma_banxico": [
+      0.55,
+      0.55
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.9325,
+      0.9325
+     ],
+     "ficha": [
+      0.065,
+      0.065
+     ],
+     "papel": [
+      0.0025,
+      0.0025
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.525,
+     1.525
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.04875,
+      0.04875
+     ],
+     "aviso_por_confirmar": [
+      0.29125,
+      0.29125
+     ],
+     "confirma_banxico": [
+      0.66,
+      0.66
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.915,
+      0.915
+     ],
+     "ficha": [
+      0.0825,
+      0.0825
+     ],
+     "papel": [
+      0.0025,
+      0.0025
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.505,
+     1.505
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.04,
+      0.04
+     ],
+     "aviso_por_confirmar": [
+      0.365,
+      0.365
+     ],
+     "confirma_banxico": [
+      0.595,
+      0.595
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.9325,
+      0.9325
+     ],
+     "ficha": [
+      0.06,
+      0.06
+     ],
+     "papel": [
+      0.0075,
+      0.0075
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.56,
+     1.56
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.105,
+      0.105
+     ],
+     "aviso_por_confirmar": [
+      0.4566666666666667,
+      0.4566666666666667
+     ],
+     "confirma_banxico": [
+      0.4383333333333333,
+      0.4383333333333333
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.875,
+      0.875
+     ],
+     "ficha": [
+      0.09000000000000001,
+      0.09000000000000001
+     ],
+     "papel": [
+      0.035,
+      0.035
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     0.8866666666666667,
+     0.8866666666666667
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "haria_c": {
+     "sin_aviso": [
+      0.05,
+      0.05
+     ],
+     "aviso_por_confirmar": [
+      0.40249999999999997,
+      0.40249999999999997
+     ],
+     "confirma_banxico": [
+      0.5475000000000001,
+      0.5475000000000001
+     ]
+    },
+    "letrero_c": {
+     "qr": [
+      0.91,
+      0.91
+     ],
+     "ficha": [
+      0.08,
+      0.08
+     ],
+     "papel": [
+      0.01,
+      0.01
+     ]
+    }
+   },
+   "escalas": {
+    "clave_c": [
+     1.3599999999999999,
+     1.3599999999999999
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.94,
+      0.94
+     ],
+     "ficha": [
+      0.045,
+      0.045
+     ],
+     "papel": [
+      0.015,
+      0.015
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.0275,
+      0.0275
+     ],
+     "confirma_banxico": [
+      0.9724999999999999,
+      0.9724999999999999
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.0275,
+      0.0275
+     ],
+     "aviso_por_confirmar": [
+      0.45999999999999996,
+      0.45999999999999996
+     ],
+     "confirma_banxico": [
+      0.5125,
+      0.5125
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.9300000000000002,
+     1.9300000000000002
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.955,
+      0.955
+     ],
+     "ficha": [
+      0.045,
+      0.045
+     ],
+     "papel": [
+      0.0,
+      0.0
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.0125,
+      0.0125
+     ],
+     "confirma_banxico": [
+      0.9875,
+      0.9875
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.02,
+      0.02
+     ],
+     "aviso_por_confirmar": [
+      0.365,
+      0.365
+     ],
+     "confirma_banxico": [
+      0.615,
+      0.615
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.9,
+     1.9
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.9325,
+      0.9324999999999999
+     ],
+     "ficha": [
+      0.0575,
+      0.0575
+     ],
+     "papel": [
+      0.01,
+      0.01
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.027499999999999997,
+      0.027499999999999997
+     ],
+     "confirma_banxico": [
+      0.9725,
+      0.9724999999999999
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.04,
+      0.04
+     ],
+     "aviso_por_confirmar": [
+      0.42,
+      0.42000000000000004
+     ],
+     "confirma_banxico": [
+      0.54,
+      0.54
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.9649999999999999,
+     1.9649999999999999
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.9450000000000001,
+      0.945
+     ],
+     "ficha": [
+      0.04833333333333333,
+      0.04833333333333333
+     ],
+     "papel": [
+      0.006666666666666666,
+      0.006666666666666667
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.03166666666666667,
+      0.03166666666666667
+     ],
+     "confirma_banxico": [
+      0.9683333333333333,
+      0.9683333333333333
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.023333333333333334,
+      0.023333333333333334
+     ],
+     "aviso_por_confirmar": [
+      0.37333333333333335,
+      0.37333333333333335
+     ],
+     "confirma_banxico": [
+      0.6033333333333333,
+      0.6033333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.8266666666666669,
+     1.8266666666666669
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.91375,
+      0.9137500000000001
+     ],
+     "ficha": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "papel": [
+      0.01375,
+      0.013750000000000002
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.00125,
+      0.00125
+     ],
+     "aviso_por_confirmar": [
+      0.036250000000000004,
+      0.036250000000000004
+     ],
+     "confirma_banxico": [
+      0.9625,
+      0.9624999999999999
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.02625,
+      0.02625
+     ],
+     "aviso_por_confirmar": [
+      0.445,
+      0.445
+     ],
+     "confirma_banxico": [
+      0.5287499999999999,
+      0.52875
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.7474999999999998,
+     1.7475
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.9575,
+      0.9575
+     ],
+     "ficha": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "papel": [
+      0.005,
+      0.005
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.0225,
+      0.0225
+     ],
+     "confirma_banxico": [
+      0.9775,
+      0.9775
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.0175,
+      0.0175
+     ],
+     "aviso_por_confirmar": [
+      0.385,
+      0.385
+     ],
+     "confirma_banxico": [
+      0.5975,
+      0.5975
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.895,
+     1.895
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.9275,
+      0.9275
+     ],
+     "ficha": [
+      0.06999999999999999,
+      0.06999999999999999
+     ],
+     "papel": [
+      0.0025,
+      0.0025
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.035,
+      0.035
+     ],
+     "confirma_banxico": [
+      0.965,
+      0.965
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.035,
+      0.035
+     ],
+     "aviso_por_confirmar": [
+      0.4375,
+      0.4375
+     ],
+     "confirma_banxico": [
+      0.5275000000000001,
+      0.5275000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     2.0100000000000002,
+     2.0100000000000002
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.9299999999999999,
+      0.9299999999999999
+     ],
+     "ficha": [
+      0.065,
+      0.065
+     ],
+     "papel": [
+      0.005,
+      0.005
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.0275,
+      0.0275
+     ],
+     "confirma_banxico": [
+      0.9724999999999999,
+      0.9724999999999999
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.02,
+      0.02
+     ],
+     "aviso_por_confirmar": [
+      0.395,
+      0.395
+     ],
+     "confirma_banxico": [
+      0.585,
+      0.585
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.805,
+     1.805
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.9366666666666666,
+      0.9366666666666666
+     ],
+     "ficha": [
+      0.043333333333333335,
+      0.043333333333333335
+     ],
+     "papel": [
+      0.02,
+      0.02
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.05833333333333334,
+      0.05833333333333334
+     ],
+     "confirma_banxico": [
+      0.9416666666666665,
+      0.9416666666666665
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.03833333333333334,
+      0.03833333333333334
+     ],
+     "aviso_por_confirmar": [
+      0.44166666666666665,
+      0.44166666666666665
+     ],
+     "confirma_banxico": [
+      0.52,
+      0.52
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.7566666666666666,
+     1.7566666666666666
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "letrero_n": {
+     "qr": [
+      0.95,
+      0.95
+     ],
+     "ficha": [
+      0.042499999999999996,
+      0.042499999999999996
+     ],
+     "papel": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "confia_n": {
+     "sin_aviso": [
+      0.0,
+      0.0
+     ],
+     "aviso_por_confirmar": [
+      0.035,
+      0.035
+     ],
+     "confirma_banxico": [
+      0.965,
+      0.965
+     ]
+    },
+    "usaria_n": {
+     "sin_aviso": [
+      0.0375,
+      0.0375
+     ],
+     "aviso_por_confirmar": [
+      0.41000000000000003,
+      0.41000000000000003
+     ],
+     "confirma_banxico": [
+      0.5525,
+      0.5525
+     ]
+    }
+   },
+   "escalas": {
+    "datos_n": [
+     1.855,
+     1.855
+    ]
+   }
+  }
+ }
+}

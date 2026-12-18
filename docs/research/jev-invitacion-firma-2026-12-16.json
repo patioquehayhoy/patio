@@ -1,0 +1,5942 @@
+{
+ "estudio": {
+  "nombre": "invitacion-firma",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican su menú del día y la gente cercana lo ve en un mapa. Se puede invitar a otros con un código.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas, y seguir los lugares y a las personas que te gustan. Se puede invitar a otros con un código."
+  },
+  "preguntas": [
+   {
+    "id": "confio_n",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "largo": "Te busqué en Patio para ver tu menú del día. Ahí publicas gratis lo que hay hoy y te encuentra la gente de la colonia. Entra con mi código K7M2QX: cuando publiques tu menú tres días, ganas un mes de Patio Pro. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "largo_nombre": "Te busqué en Patio para ver tu menú del día. Ahí publicas gratis lo que hay hoy y te encuentra la gente de la colonia. Entra con mi código K7M2QX: cuando publiques tu menú tres días, ganas un mes de Patio Pro. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana",
+     "corto": "Te busqué en Patio para ver tu menú del día. Publícalo gratis ahí y te encuentra la colonia. Con mi código K7M2QX ganas un mes de Patio Pro. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "corto_nombre": "Te busqué en Patio para ver tu menú del día. Publícalo gratis ahí y te encuentra la colonia. Con mi código K7M2QX ganas un mes de Patio Pro. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana"
+    },
+    "texto": "Una clienta te manda este mensaje por WhatsApp. ¿Con cuál de las `opciones` confías más en que no es un engaño?"
+   },
+   {
+    "id": "entiendo_n",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "largo": "Te busqué en Patio para ver tu menú del día. Ahí publicas gratis lo que hay hoy y te encuentra la gente de la colonia. Entra con mi código K7M2QX: cuando publiques tu menú tres días, ganas un mes de Patio Pro. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "largo_nombre": "Te busqué en Patio para ver tu menú del día. Ahí publicas gratis lo que hay hoy y te encuentra la gente de la colonia. Entra con mi código K7M2QX: cuando publiques tu menú tres días, ganas un mes de Patio Pro. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana",
+     "corto": "Te busqué en Patio para ver tu menú del día. Publícalo gratis ahí y te encuentra la colonia. Con mi código K7M2QX ganas un mes de Patio Pro. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "corto_nombre": "Te busqué en Patio para ver tu menú del día. Publícalo gratis ahí y te encuentra la colonia. Con mi código K7M2QX ganas un mes de Patio Pro. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana"
+    },
+    "texto": "Una clienta te manda este mensaje por WhatsApp. ¿Con cuál de las `opciones` entiendes mejor qué hacer?"
+   },
+   {
+    "id": "confio_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "largo": "Estoy en Patio: ahí veo qué hay hoy para comer cerca y los lugares que recomiendan mis amigos. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "largo_nombre": "Estoy en Patio: ahí veo qué hay hoy para comer cerca y los lugares que recomiendan mis amigos. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana",
+     "corto": "Ando en Patio viendo qué hay hoy para comer cerca. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "corto_nombre": "Ando en Patio viendo qué hay hoy para comer cerca. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana"
+    },
+    "texto": "Un conocido te manda este mensaje por WhatsApp. ¿Con cuál de las `opciones` confías más en que no es un engaño?"
+   },
+   {
+    "id": "entiendo_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "largo": "Estoy en Patio: ahí veo qué hay hoy para comer cerca y los lugares que recomiendan mis amigos. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "largo_nombre": "Estoy en Patio: ahí veo qué hay hoy para comer cerca y los lugares que recomiendan mis amigos. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana",
+     "corto": "Ando en Patio viendo qué hay hoy para comer cerca. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "corto_nombre": "Ando en Patio viendo qué hay hoy para comer cerca. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana"
+    },
+    "texto": "Un conocido te manda este mensaje por WhatsApp. ¿Con cuál de las `opciones` entiendes mejor qué hacer?"
+   },
+   {
+    "id": "mando_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "largo": "Estoy en Patio: ahí veo qué hay hoy para comer cerca y los lugares que recomiendan mis amigos. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "largo_nombre": "Estoy en Patio: ahí veo qué hay hoy para comer cerca y los lugares que recomiendan mis amigos. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana",
+     "corto": "Ando en Patio viendo qué hay hoy para comer cerca. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código».",
+     "corto_nombre": "Ando en Patio viendo qué hay hoy para comer cerca. Entra con mi código K7M2QX y nos seguimos. iPhone: https://apps.apple.com/mx/app/id6760884735 Android: https://play.google.com/store/apps/details?id=com.parcomx.patio Al abrir Patio, toca «Tengo un código». — Ana"
+    },
+    "texto": "La app arma el mensaje y tú lo mandas desde tu WhatsApp a tus amigos. ¿Cuál de las `opciones` mandarías sin cambiarle nada?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.185,
+      "largo_nombre": 0.595,
+      "corto": 0.035,
+      "corto_nombre": 0.185
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto_nombre",
+       "corto",
+       "largo_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.29000000000000004,
+      "largo_nombre": 0.12,
+      "corto": 0.505,
+      "corto_nombre": 0.08499999999999999
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.175,
+      "largo_nombre": 0.1,
+      "corto": 0.43,
+      "corto_nombre": 0.29500000000000004
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.125,
+      "largo_nombre": 0.6299999999999999,
+      "corto": 0.035,
+      "corto_nombre": 0.21000000000000002
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.26,
+      "largo_nombre": 0.10500000000000001,
+      "corto": 0.45999999999999996,
+      "corto_nombre": 0.175
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.14,
+      "largo_nombre": 0.11499999999999999,
+      "corto": 0.525,
+      "corto_nombre": 0.21999999999999997
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.19,
+      "largo_nombre": 0.385,
+      "corto": 0.10500000000000001,
+      "corto_nombre": 0.32
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.36,
+      "largo_nombre": 0.15,
+      "corto": 0.43,
+      "corto_nombre": 0.06
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.185,
+      "largo_nombre": 0.09,
+      "corto": 0.485,
+      "corto_nombre": 0.24
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.18,
+      "largo_nombre": 0.7,
+      "corto": 0.02,
+      "corto_nombre": 0.1
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.345,
+      "largo_nombre": 0.14500000000000002,
+      "corto": 0.4,
+      "corto_nombre": 0.11000000000000001
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.195,
+      "largo_nombre": 0.125,
+      "corto": 0.505,
+      "corto_nombre": 0.175
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.065,
+      "largo_nombre": 0.45999999999999996,
+      "corto": 0.105,
+      "corto_nombre": 0.37
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.29000000000000004,
+      "largo_nombre": 0.12,
+      "corto": 0.49,
+      "corto_nombre": 0.1
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.14500000000000002,
+      "largo_nombre": 0.08,
+      "corto": 0.495,
+      "corto_nombre": 0.28
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.11,
+      "largo_nombre": 0.48,
+      "corto": 0.08,
+      "corto_nombre": 0.33
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.22,
+      "largo_nombre": 0.05,
+      "corto": 0.62,
+      "corto_nombre": 0.11
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.075,
+      "largo_nombre": 0.07500000000000001,
+      "corto": 0.585,
+      "corto_nombre": 0.265
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.055,
+      "largo_nombre": 0.485,
+      "corto": 0.045,
+      "corto_nombre": 0.415
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.125,
+      "largo_nombre": 0.195,
+      "corto": 0.5,
+      "corto_nombre": 0.18
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.195,
+      "largo_nombre": 0.08,
+      "corto": 0.53,
+      "corto_nombre": 0.195
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.125,
+      "largo_nombre": 0.495,
+      "corto": 0.05500000000000001,
+      "corto_nombre": 0.325
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.32,
+      "largo_nombre": 0.09,
+      "corto": 0.505,
+      "corto_nombre": 0.08499999999999999
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.095,
+      "largo_nombre": 0.135,
+      "corto": 0.495,
+      "corto_nombre": 0.275
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.12,
+      "largo_nombre": 0.56,
+      "corto": 0.08,
+      "corto_nombre": 0.24
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.385,
+      "largo_nombre": 0.125,
+      "corto": 0.4,
+      "corto_nombre": 0.09
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.11499999999999999,
+      "largo_nombre": 0.07,
+      "corto": 0.6499999999999999,
+      "corto_nombre": 0.165
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.2,
+      "largo_nombre": 0.43000000000000005,
+      "corto": 0.14,
+      "corto_nombre": 0.22999999999999998
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto_nombre",
+       "corto",
+       "largo_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.265,
+      "largo_nombre": 0.08499999999999999,
+      "corto": 0.5,
+      "corto_nombre": 0.15000000000000002
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.155,
+      "largo_nombre": 0.05,
+      "corto": 0.63,
+      "corto_nombre": 0.16499999999999998
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.15000000000000002,
+      "largo_nombre": 0.44500000000000006,
+      "corto": 0.08,
+      "corto_nombre": 0.325
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.175,
+      "largo_nombre": 0.065,
+      "corto": 0.62,
+      "corto_nombre": 0.14
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.060000000000000005,
+      "largo_nombre": 0.025,
+      "corto": 0.75,
+      "corto_nombre": 0.165
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.12,
+      "largo_nombre": 0.5700000000000001,
+      "corto": 0.03,
+      "corto_nombre": 0.27999999999999997
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.49,
+      "largo_nombre": 0.225,
+      "corto": 0.215,
+      "corto_nombre": 0.07
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.24,
+      "largo_nombre": 0.2,
+      "corto": 0.28,
+      "corto_nombre": 0.28
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.185,
+      "largo_nombre": 0.685,
+      "corto": 0.03,
+      "corto_nombre": 0.1
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.405,
+      "largo_nombre": 0.31,
+      "corto": 0.18,
+      "corto_nombre": 0.10500000000000001
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.26,
+      "largo_nombre": 0.155,
+      "corto": 0.43,
+      "corto_nombre": 0.155
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.055,
+      "largo_nombre": 0.595,
+      "corto": 0.045,
+      "corto_nombre": 0.305
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.4,
+      "largo_nombre": 0.135,
+      "corto": 0.395,
+      "corto_nombre": 0.07
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.31,
+      "largo_nombre": 0.135,
+      "corto": 0.385,
+      "corto_nombre": 0.17
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.16999999999999998,
+      "largo_nombre": 0.5900000000000001,
+      "corto": 0.03,
+      "corto_nombre": 0.21
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.385,
+      "largo_nombre": 0.215,
+      "corto": 0.255,
+      "corto_nombre": 0.14500000000000002
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.19,
+      "largo_nombre": 0.21500000000000002,
+      "corto": 0.28500000000000003,
+      "corto_nombre": 0.31000000000000005
+     },
+     "elige": "corto_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.065,
+      "largo_nombre": 0.675,
+      "corto": 0.03,
+      "corto_nombre": 0.23
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.16,
+      "largo_nombre": 0.245,
+      "corto": 0.46499999999999997,
+      "corto_nombre": 0.13
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.355,
+      "largo_nombre": 0.10500000000000001,
+      "corto": 0.395,
+      "corto_nombre": 0.14500000000000002
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.095,
+      "largo_nombre": 0.515,
+      "corto": 0.04,
+      "corto_nombre": 0.35
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.395,
+      "largo_nombre": 0.09,
+      "corto": 0.44,
+      "corto_nombre": 0.075
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.19,
+      "largo_nombre": 0.155,
+      "corto": 0.475,
+      "corto_nombre": 0.18
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.115,
+      "largo_nombre": 0.61,
+      "corto": 0.065,
+      "corto_nombre": 0.21000000000000002
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.28500000000000003,
+      "largo_nombre": 0.215,
+      "corto": 0.42,
+      "corto_nombre": 0.08
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.13,
+      "largo_nombre": 0.135,
+      "corto": 0.515,
+      "corto_nombre": 0.22
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.12,
+      "largo_nombre": 0.56,
+      "corto": 0.035,
+      "corto_nombre": 0.285
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.265,
+      "largo_nombre": 0.16,
+      "corto": 0.485,
+      "corto_nombre": 0.09
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.135,
+      "largo_nombre": 0.175,
+      "corto": 0.29500000000000004,
+      "corto_nombre": 0.395
+     },
+     "elige": "corto_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.13,
+      "largo_nombre": 0.64,
+      "corto": 0.025,
+      "corto_nombre": 0.20500000000000002
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.475,
+      "largo_nombre": 0.20500000000000002,
+      "corto": 0.215,
+      "corto_nombre": 0.10500000000000001
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.3,
+      "largo_nombre": 0.135,
+      "corto": 0.445,
+      "corto_nombre": 0.12
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.15000000000000002,
+      "largo_nombre": 0.54,
+      "corto": 0.055,
+      "corto_nombre": 0.255
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.41500000000000004,
+      "largo_nombre": 0.275,
+      "corto": 0.22499999999999998,
+      "corto_nombre": 0.085
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.245,
+      "largo_nombre": 0.225,
+      "corto": 0.235,
+      "corto_nombre": 0.29500000000000004
+     },
+     "elige": "corto_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.195,
+      "largo_nombre": 0.67,
+      "corto": 0.025,
+      "corto_nombre": 0.11000000000000001
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.405,
+      "largo_nombre": 0.16,
+      "corto": 0.29000000000000004,
+      "corto_nombre": 0.14500000000000002
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.22500000000000003,
+      "largo_nombre": 0.21,
+      "corto": 0.395,
+      "corto_nombre": 0.17
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.075,
+      "largo_nombre": 0.495,
+      "corto": 0.07500000000000001,
+      "corto_nombre": 0.355
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.38,
+      "largo_nombre": 0.14500000000000002,
+      "corto": 0.41000000000000003,
+      "corto_nombre": 0.065
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.30000000000000004,
+      "largo_nombre": 0.09,
+      "corto": 0.425,
+      "corto_nombre": 0.185
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.125,
+      "largo_nombre": 0.47,
+      "corto": 0.11499999999999999,
+      "corto_nombre": 0.29
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.2,
+      "largo_nombre": 0.045,
+      "corto": 0.6499999999999999,
+      "corto_nombre": 0.105
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.07,
+      "largo_nombre": 0.07,
+      "corto": 0.645,
+      "corto_nombre": 0.215
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.09,
+      "largo_nombre": 0.5,
+      "corto": 0.08499999999999999,
+      "corto_nombre": 0.32499999999999996
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.08,
+      "largo_nombre": 0.09000000000000001,
+      "corto": 0.735,
+      "corto_nombre": 0.095
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.125,
+      "largo_nombre": 0.03,
+      "corto": 0.7,
+      "corto_nombre": 0.14500000000000002
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.1,
+      "largo_nombre": 0.41000000000000003,
+      "corto": 0.11499999999999999,
+      "corto_nombre": 0.375
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.21,
+      "largo_nombre": 0.04,
+      "corto": 0.63,
+      "corto_nombre": 0.12000000000000001
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.055,
+      "largo_nombre": 0.055,
+      "corto": 0.655,
+      "corto_nombre": 0.23500000000000001
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.16999999999999998,
+      "largo_nombre": 0.55,
+      "corto": 0.07,
+      "corto_nombre": 0.21000000000000002
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.4,
+      "largo_nombre": 0.17,
+      "corto": 0.37,
+      "corto_nombre": 0.060000000000000005
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.18,
+      "largo_nombre": 0.135,
+      "corto": 0.505,
+      "corto_nombre": 0.18
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.095,
+      "largo_nombre": 0.565,
+      "corto": 0.035,
+      "corto_nombre": 0.305
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.23,
+      "largo_nombre": 0.14500000000000002,
+      "corto": 0.515,
+      "corto_nombre": 0.11
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.12,
+      "largo_nombre": 0.125,
+      "corto": 0.385,
+      "corto_nombre": 0.37
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.155,
+      "largo_nombre": 0.5,
+      "corto": 0.1,
+      "corto_nombre": 0.245
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.245,
+      "largo_nombre": 0.035,
+      "corto": 0.635,
+      "corto_nombre": 0.085
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.13,
+      "largo_nombre": 0.095,
+      "corto": 0.5449999999999999,
+      "corto_nombre": 0.22999999999999998
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.155,
+      "largo_nombre": 0.46499999999999997,
+      "corto": 0.06,
+      "corto_nombre": 0.32
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.44500000000000006,
+      "largo_nombre": 0.21,
+      "corto": 0.26,
+      "corto_nombre": 0.08499999999999999
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.20500000000000002,
+      "largo_nombre": 0.16,
+      "corto": 0.345,
+      "corto_nombre": 0.29000000000000004
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.20500000000000002,
+      "largo_nombre": 0.675,
+      "corto": 0.02,
+      "corto_nombre": 0.1
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.45999999999999996,
+      "largo_nombre": 0.185,
+      "corto": 0.235,
+      "corto_nombre": 0.12
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.295,
+      "largo_nombre": 0.23,
+      "corto": 0.33999999999999997,
+      "corto_nombre": 0.135
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.08,
+      "largo_nombre": 0.5700000000000001,
+      "corto": 0.055,
+      "corto_nombre": 0.295
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.47,
+      "largo_nombre": 0.135,
+      "corto": 0.33999999999999997,
+      "corto_nombre": 0.055
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.255,
+      "largo_nombre": 0.135,
+      "corto": 0.35,
+      "corto_nombre": 0.26
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.1,
+      "largo_nombre": 0.725,
+      "corto": 0.02,
+      "corto_nombre": 0.15500000000000003
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.495,
+      "largo_nombre": 0.31999999999999995,
+      "corto": 0.115,
+      "corto_nombre": 0.07
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.3,
+      "largo_nombre": 0.22,
+      "corto": 0.28500000000000003,
+      "corto_nombre": 0.195
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.135,
+      "largo_nombre": 0.59,
+      "corto": 0.05,
+      "corto_nombre": 0.22499999999999998
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "largo",
+       "largo_nombre",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.27,
+      "largo_nombre": 0.23,
+      "corto": 0.42000000000000004,
+      "corto_nombre": 0.08
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.265,
+      "largo_nombre": 0.11,
+      "corto": 0.46499999999999997,
+      "corto_nombre": 0.16
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.060000000000000005,
+      "largo_nombre": 0.375,
+      "corto": 0.09,
+      "corto_nombre": 0.475
+     },
+     "elige": "corto_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "corto",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.135,
+      "largo_nombre": 0.04,
+      "corto": 0.72,
+      "corto_nombre": 0.10500000000000001
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.035,
+      "largo_nombre": 0.05,
+      "corto": 0.595,
+      "corto_nombre": 0.32
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "confio_c": {
+     "probabilidades": {
+      "largo": 0.11499999999999999,
+      "largo_nombre": 0.6,
+      "corto": 0.05,
+      "corto_nombre": 0.235
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_c": {
+     "probabilidades": {
+      "largo": 0.48,
+      "largo_nombre": 0.24,
+      "corto": 0.23,
+      "corto_nombre": 0.05
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "mando_c": {
+     "probabilidades": {
+      "largo": 0.16,
+      "largo_nombre": 0.12,
+      "corto": 0.57,
+      "corto_nombre": 0.15
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.225,
+      "largo_nombre": 0.625,
+      "corto": 0.05,
+      "corto_nombre": 0.1
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.315,
+      "largo_nombre": 0.245,
+      "corto": 0.33999999999999997,
+      "corto_nombre": 0.1
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.17,
+      "largo_nombre": 0.495,
+      "corto": 0.09,
+      "corto_nombre": 0.245
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.43500000000000005,
+      "largo_nombre": 0.165,
+      "corto": 0.3,
+      "corto_nombre": 0.1
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.22,
+      "largo_nombre": 0.475,
+      "corto": 0.13999999999999999,
+      "corto_nombre": 0.165
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.33999999999999997,
+      "largo_nombre": 0.13,
+      "corto": 0.45,
+      "corto_nombre": 0.08
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.195,
+      "largo_nombre": 0.575,
+      "corto": 0.055,
+      "corto_nombre": 0.17500000000000002
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.285,
+      "largo_nombre": 0.20500000000000002,
+      "corto": 0.35,
+      "corto_nombre": 0.16
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.2,
+      "largo_nombre": 0.38,
+      "corto": 0.13,
+      "corto_nombre": 0.29
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.22,
+      "largo_nombre": 0.125,
+      "corto": 0.55,
+      "corto_nombre": 0.10500000000000001
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.14500000000000002,
+      "largo_nombre": 0.5,
+      "corto": 0.11,
+      "corto_nombre": 0.245
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.38,
+      "largo_nombre": 0.165,
+      "corto": 0.335,
+      "corto_nombre": 0.12
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo",
+       "corto_nombre",
+       "largo_nombre",
+       "corto"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.195,
+      "largo_nombre": 0.665,
+      "corto": 0.06,
+      "corto_nombre": 0.08
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo",
+       "corto_nombre",
+       "largo_nombre",
+       "corto"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.415,
+      "largo_nombre": 0.175,
+      "corto": 0.3,
+      "corto_nombre": 0.11
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.335,
+      "largo_nombre": 0.45999999999999996,
+      "corto": 0.07,
+      "corto_nombre": 0.135
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.425,
+      "largo_nombre": 0.095,
+      "corto": 0.4,
+      "corto_nombre": 0.08
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.185,
+      "largo_nombre": 0.59,
+      "corto": 0.09,
+      "corto_nombre": 0.135
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.245,
+      "largo_nombre": 0.22,
+      "corto": 0.35,
+      "corto_nombre": 0.185
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto_nombre",
+       "largo",
+       "corto"
+      ],
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.16999999999999998,
+      "largo_nombre": 0.5800000000000001,
+      "corto": 0.095,
+      "corto_nombre": 0.155
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.25,
+      "largo_nombre": 0.215,
+      "corto": 0.41000000000000003,
+      "corto_nombre": 0.125
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.18,
+      "largo_nombre": 0.54,
+      "corto": 0.095,
+      "corto_nombre": 0.185
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.405,
+      "largo_nombre": 0.16,
+      "corto": 0.35,
+      "corto_nombre": 0.08499999999999999
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.215,
+      "largo_nombre": 0.5700000000000001,
+      "corto": 0.08,
+      "corto_nombre": 0.135
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.29,
+      "largo_nombre": 0.16,
+      "corto": 0.42,
+      "corto_nombre": 0.13
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.25,
+      "largo_nombre": 0.525,
+      "corto": 0.08499999999999999,
+      "corto_nombre": 0.14
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.385,
+      "largo_nombre": 0.135,
+      "corto": 0.41500000000000004,
+      "corto_nombre": 0.065
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.20500000000000002,
+      "largo_nombre": 0.45999999999999996,
+      "corto": 0.075,
+      "corto_nombre": 0.26
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.4,
+      "largo_nombre": 0.32,
+      "corto": 0.21000000000000002,
+      "corto_nombre": 0.07
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.12,
+      "largo_nombre": 0.485,
+      "corto": 0.105,
+      "corto_nombre": 0.29000000000000004
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.43499999999999994,
+      "largo_nombre": 0.25,
+      "corto": 0.21500000000000002,
+      "corto_nombre": 0.1
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo",
+       "corto_nombre",
+       "largo_nombre",
+       "corto"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.21000000000000002,
+      "largo_nombre": 0.6499999999999999,
+      "corto": 0.055,
+      "corto_nombre": 0.085
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo",
+       "corto_nombre",
+       "largo_nombre",
+       "corto"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.605,
+      "largo_nombre": 0.215,
+      "corto": 0.13,
+      "corto_nombre": 0.05
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.275,
+      "largo_nombre": 0.505,
+      "corto": 0.065,
+      "corto_nombre": 0.155
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo_nombre",
+       "corto",
+       "largo"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.515,
+      "largo_nombre": 0.195,
+      "corto": 0.22,
+      "corto_nombre": 0.07
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.185,
+      "largo_nombre": 0.66,
+      "corto": 0.045,
+      "corto_nombre": 0.11
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto_nombre",
+       "largo",
+       "corto",
+       "largo_nombre"
+      ],
+      [
+       "largo",
+       "corto_nombre",
+       "corto",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.31,
+      "largo_nombre": 0.39,
+      "corto": 0.16999999999999998,
+      "corto_nombre": 0.13
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto_nombre",
+       "largo",
+       "corto"
+      ],
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.14,
+      "largo_nombre": 0.56,
+      "corto": 0.085,
+      "corto_nombre": 0.215
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto_nombre",
+       "largo",
+       "corto"
+      ],
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.25,
+      "largo_nombre": 0.08499999999999999,
+      "corto": 0.51,
+      "corto_nombre": 0.155
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "corto_nombre",
+       "largo",
+       "corto"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.175,
+      "largo_nombre": 0.435,
+      "corto": 0.14,
+      "corto_nombre": 0.25
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ],
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.345,
+      "largo_nombre": 0.1,
+      "corto": 0.46499999999999997,
+      "corto_nombre": 0.09
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.16999999999999998,
+      "largo_nombre": 0.61,
+      "corto": 0.07,
+      "corto_nombre": 0.15
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo_nombre",
+       "largo",
+       "corto_nombre"
+      ],
+      [
+       "largo",
+       "largo_nombre",
+       "corto_nombre",
+       "corto"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.31,
+      "largo_nombre": 0.21500000000000002,
+      "corto": 0.365,
+      "corto_nombre": 0.11
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.185,
+      "largo_nombre": 0.53,
+      "corto": 0.085,
+      "corto_nombre": 0.2
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto_nombre",
+       "corto"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo",
+       "largo_nombre"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.36,
+      "largo_nombre": 0.15,
+      "corto": 0.39,
+      "corto_nombre": 0.1
+     },
+     "elige": "corto",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.21500000000000002,
+      "largo_nombre": 0.47,
+      "corto": 0.08499999999999999,
+      "corto_nombre": 0.23
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "largo_nombre",
+       "largo",
+       "corto",
+       "corto_nombre"
+      ],
+      [
+       "corto",
+       "corto_nombre",
+       "largo_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.44,
+      "largo_nombre": 0.27,
+      "corto": 0.225,
+      "corto_nombre": 0.065
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "confio_n": {
+     "probabilidades": {
+      "largo": 0.09,
+      "largo_nombre": 0.525,
+      "corto": 0.065,
+      "corto_nombre": 0.32
+     },
+     "elige": "largo_nombre",
+     "ordenes": [
+      [
+       "corto",
+       "largo",
+       "corto_nombre",
+       "largo_nombre"
+      ],
+      [
+       "corto",
+       "largo_nombre",
+       "corto_nombre",
+       "largo"
+      ]
+     ]
+    },
+    "entiendo_n": {
+     "probabilidades": {
+      "largo": 0.375,
+      "largo_nombre": 0.29000000000000004,
+      "corto": 0.225,
+      "corto_nombre": 0.11000000000000001
+     },
+     "elige": "largo",
+     "ordenes": [
+      [
+       "largo",
+       "corto_nombre",
+       "largo_nombre",
+       "corto"
+      ],
+      [
+       "corto_nombre",
+       "largo",
+       "largo_nombre",
+       "corto"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "confio_c": {
+     "largo": [
+      0.12680555555555556,
+      0.12680555555555556
+     ],
+     "largo_nombre": [
+      0.5501388888888888,
+      0.5501388888888888
+     ],
+     "corto": [
+      0.059166666666666666,
+      0.059166666666666666
+     ],
+     "corto_nombre": [
+      0.2638888888888889,
+      0.2638888888888889
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.3226388888888889,
+      0.3226388888888889
+     ],
+     "largo_nombre": [
+      0.15319444444444444,
+      0.15319444444444444
+     ],
+     "corto": [
+      0.4244444444444444,
+      0.4244444444444444
+     ],
+     "corto_nombre": [
+      0.09972222222222223,
+      0.09972222222222223
+     ]
+    },
+    "mando_c": {
+     "largo": [
+      0.1836111111111111,
+      0.1836111111111111
+     ],
+     "largo_nombre": [
+      0.1226388888888889,
+      0.1226388888888889
+     ],
+     "corto": [
+      0.47291666666666665,
+      0.47291666666666665
+     ],
+     "corto_nombre": [
+      0.22083333333333333,
+      0.22083333333333333
+     ]
+    },
+    "confio_n": {
+     "largo": [
+      0.19431372549019607,
+      0.19395833333333334
+     ],
+     "largo_nombre": [
+      0.5318627450980392,
+      0.53625
+     ],
+     "corto": [
+      0.08696078431372549,
+      0.08437499999999999
+     ],
+     "corto_nombre": [
+      0.1868627450980392,
+      0.18541666666666667
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.35333333333333333,
+      0.36395833333333333
+     ],
+     "largo_nombre": [
+      0.18558823529411764,
+      0.19479166666666667
+     ],
+     "corto": [
+      0.35480392156862745,
+      0.3372916666666667
+     ],
+     "corto_nombre": [
+      0.10627450980392157,
+      0.10395833333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.1836111111111111,
+      0.1836111111111111
+     ],
+     "largo_nombre": [
+      0.1226388888888889,
+      0.1226388888888889
+     ],
+     "corto": [
+      0.47291666666666665,
+      0.47291666666666665
+     ],
+     "corto_nombre": [
+      0.22083333333333333,
+      0.22083333333333333
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.3226388888888889,
+      0.3226388888888889
+     ],
+     "largo_nombre": [
+      0.15319444444444444,
+      0.15319444444444444
+     ],
+     "corto": [
+      0.4244444444444444,
+      0.4244444444444444
+     ],
+     "corto_nombre": [
+      0.09972222222222223,
+      0.09972222222222223
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.12680555555555556,
+      0.12680555555555556
+     ],
+     "largo_nombre": [
+      0.5501388888888888,
+      0.5501388888888888
+     ],
+     "corto": [
+      0.059166666666666666,
+      0.059166666666666666
+     ],
+     "corto_nombre": [
+      0.2638888888888889,
+      0.2638888888888889
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.19431372549019607,
+      0.19395833333333334
+     ],
+     "largo_nombre": [
+      0.5318627450980392,
+      0.53625
+     ],
+     "corto": [
+      0.08696078431372549,
+      0.08437499999999999
+     ],
+     "corto_nombre": [
+      0.1868627450980392,
+      0.18541666666666667
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.35333333333333333,
+      0.36395833333333333
+     ],
+     "largo_nombre": [
+      0.18558823529411764,
+      0.19479166666666667
+     ],
+     "corto": [
+      0.35480392156862745,
+      0.3372916666666667
+     ],
+     "corto_nombre": [
+      0.10627450980392157,
+      0.10395833333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.16,
+      0.16
+     ],
+     "largo_nombre": [
+      0.12,
+      0.12
+     ],
+     "corto": [
+      0.57,
+      0.57
+     ],
+     "corto_nombre": [
+      0.15,
+      0.15
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.48,
+      0.48
+     ],
+     "largo_nombre": [
+      0.24,
+      0.24
+     ],
+     "corto": [
+      0.23,
+      0.23
+     ],
+     "corto_nombre": [
+      0.05,
+      0.05
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "largo_nombre": [
+      0.6,
+      0.6
+     ],
+     "corto": [
+      0.05,
+      0.05
+     ],
+     "corto_nombre": [
+      0.235,
+      0.235
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.1175,
+      0.1175
+     ],
+     "largo_nombre": [
+      0.095,
+      0.095
+     ],
+     "corto": [
+      0.5800000000000001,
+      0.5800000000000001
+     ],
+     "corto_nombre": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.305,
+      0.305
+     ],
+     "largo_nombre": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "corto": [
+      0.5,
+      0.5
+     ],
+     "corto_nombre": [
+      0.09000000000000001,
+      0.09000000000000001
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.135,
+      0.135
+     ],
+     "largo_nombre": [
+      0.48000000000000004,
+      0.48000000000000004
+     ],
+     "corto": [
+      0.0925,
+      0.0925
+     ],
+     "corto_nombre": [
+      0.2925,
+      0.2925
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.25,
+      0.25
+     ],
+     "largo_nombre": [
+      0.195,
+      0.195
+     ],
+     "corto": [
+      0.34249999999999997,
+      0.34249999999999997
+     ],
+     "corto_nombre": [
+      0.21250000000000002,
+      0.21250000000000002
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.4525,
+      0.4525
+     ],
+     "largo_nombre": [
+      0.1975,
+      0.1975
+     ],
+     "corto": [
+      0.2475,
+      0.2475
+     ],
+     "corto_nombre": [
+      0.1025,
+      0.1025
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.18,
+      0.18
+     ],
+     "largo_nombre": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "corto": [
+      0.04,
+      0.04
+     ],
+     "corto_nombre": [
+      0.21000000000000002,
+      0.21000000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.1275,
+      0.1275
+     ],
+     "largo_nombre": [
+      0.0925,
+      0.0925
+     ],
+     "corto": [
+      0.52625,
+      0.52625
+     ],
+     "corto_nombre": [
+      0.25375000000000003,
+      0.25375000000000003
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.23875000000000002,
+      0.23875000000000002
+     ],
+     "largo_nombre": [
+      0.11375,
+      0.11375
+     ],
+     "corto": [
+      0.52875,
+      0.52875
+     ],
+     "corto_nombre": [
+      0.11875,
+      0.11875
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.08875,
+      0.08875
+     ],
+     "largo_nombre": [
+      0.48,
+      0.48
+     ],
+     "corto": [
+      0.07125000000000001,
+      0.07125000000000001
+     ],
+     "corto_nombre": [
+      0.36,
+      0.36
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "largo_nombre": [
+      0.08,
+      0.08
+     ],
+     "corto": [
+      0.53,
+      0.53
+     ],
+     "corto_nombre": [
+      0.24,
+      0.24
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.2025,
+      0.2025
+     ],
+     "largo_nombre": [
+      0.135,
+      0.135
+     ],
+     "corto": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "corto_nombre": [
+      0.0925,
+      0.0925
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.0975,
+      0.0975
+     ],
+     "largo_nombre": [
+      0.4825,
+      0.4825
+     ],
+     "corto": [
+      0.07,
+      0.07
+     ],
+     "corto_nombre": [
+      0.35,
+      0.35
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.25666666666666665,
+      0.25666666666666665
+     ],
+     "largo_nombre": [
+      0.17500000000000002,
+      0.17500000000000002
+     ],
+     "corto": [
+      0.3516666666666666,
+      0.3516666666666666
+     ],
+     "corto_nombre": [
+      0.21666666666666667,
+      0.21666666666666667
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.4000000000000001,
+      0.4000000000000001
+     ],
+     "largo_nombre": [
+      0.19333333333333336,
+      0.19333333333333336
+     ],
+     "corto": [
+      0.30833333333333335,
+      0.30833333333333335
+     ],
+     "corto_nombre": [
+      0.09833333333333334,
+      0.09833333333333334
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.14,
+      0.14
+     ],
+     "largo_nombre": [
+      0.5683333333333334,
+      0.5683333333333334
+     ],
+     "corto": [
+      0.05166666666666667,
+      0.05166666666666667
+     ],
+     "corto_nombre": [
+      0.24,
+      0.24
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.18833333333333332,
+      0.18833333333333332
+     ],
+     "largo_nombre": [
+      0.14833333333333334,
+      0.14833333333333334
+     ],
+     "corto": [
+      0.4183333333333334,
+      0.4183333333333334
+     ],
+     "corto_nombre": [
+      0.245,
+      0.245
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.3416666666666666,
+      0.3416666666666666
+     ],
+     "largo_nombre": [
+      0.19333333333333336,
+      0.19333333333333336
+     ],
+     "corto": [
+      0.3733333333333333,
+      0.3733333333333333
+     ],
+     "corto_nombre": [
+      0.09166666666666667,
+      0.09166666666666667
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.12166666666666666,
+      0.12166666666666666
+     ],
+     "largo_nombre": [
+      0.6033333333333334,
+      0.6033333333333334
+     ],
+     "corto": [
+      0.041666666666666664,
+      0.041666666666666664
+     ],
+     "corto_nombre": [
+      0.2333333333333333,
+      0.2333333333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.275,
+      0.275
+     ],
+     "largo_nombre": [
+      0.1675,
+      0.1675
+     ],
+     "corto": [
+      0.3325,
+      0.3325
+     ],
+     "corto_nombre": [
+      0.22500000000000003,
+      0.22500000000000003
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.445,
+      0.445
+     ],
+     "largo_nombre": [
+      0.18,
+      0.18
+     ],
+     "corto": [
+      0.305,
+      0.305
+     ],
+     "corto_nombre": [
+      0.07,
+      0.07
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.0875,
+      0.0875
+     ],
+     "largo_nombre": [
+      0.5825,
+      0.5825
+     ],
+     "corto": [
+      0.0375,
+      0.0375
+     ],
+     "corto_nombre": [
+      0.2925,
+      0.2925
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.26,
+      0.26
+     ],
+     "largo_nombre": [
+      0.155,
+      0.155
+     ],
+     "corto": [
+      0.43,
+      0.43
+     ],
+     "corto_nombre": [
+      0.155,
+      0.155
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.405,
+      0.405
+     ],
+     "largo_nombre": [
+      0.31,
+      0.31
+     ],
+     "corto": [
+      0.18,
+      0.18
+     ],
+     "corto_nombre": [
+      0.10500000000000001,
+      0.10500000000000001
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.185,
+      0.185
+     ],
+     "largo_nombre": [
+      0.685,
+      0.685
+     ],
+     "corto": [
+      0.03,
+      0.03
+     ],
+     "corto_nombre": [
+      0.1,
+      0.1
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.245,
+      0.245
+     ],
+     "largo_nombre": [
+      0.15833333333333335,
+      0.15833333333333335
+     ],
+     "corto": [
+      0.385,
+      0.385
+     ],
+     "corto_nombre": [
+      0.21166666666666667,
+      0.21166666666666667
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.31333333333333335,
+      0.31333333333333335
+     ],
+     "largo_nombre": [
+      0.18333333333333335,
+      0.18333333333333335
+     ],
+     "corto": [
+      0.38666666666666666,
+      0.38666666666666666
+     ],
+     "corto_nombre": [
+      0.11666666666666668,
+      0.11666666666666668
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.10999999999999999,
+      0.10999999999999999
+     ],
+     "largo_nombre": [
+      0.5933333333333334,
+      0.5933333333333334
+     ],
+     "corto": [
+      0.03333333333333333,
+      0.03333333333333333
+     ],
+     "corto_nombre": [
+      0.26333333333333336,
+      0.26333333333333336
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.0975,
+      0.0975
+     ],
+     "largo_nombre": [
+      0.05,
+      0.05
+     ],
+     "corto": [
+      0.6725,
+      0.6725
+     ],
+     "corto_nombre": [
+      0.18,
+      0.18
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.14,
+      0.14
+     ],
+     "largo_nombre": [
+      0.0675,
+      0.0675
+     ],
+     "corto": [
+      0.6924999999999999,
+      0.6924999999999999
+     ],
+     "corto_nombre": [
+      0.1,
+      0.1
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.1075,
+      0.1075
+     ],
+     "largo_nombre": [
+      0.485,
+      0.485
+     ],
+     "corto": [
+      0.09999999999999999,
+      0.09999999999999999
+     ],
+     "corto_nombre": [
+      0.3075,
+      0.3075
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.17375000000000002,
+      0.17375000000000002
+     ],
+     "largo_nombre": [
+      0.1075,
+      0.1075
+     ],
+     "corto": [
+      0.48625,
+      0.48625
+     ],
+     "corto_nombre": [
+      0.23249999999999998,
+      0.23249999999999998
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.31375,
+      0.31375
+     ],
+     "largo_nombre": [
+      0.13,
+      0.13
+     ],
+     "corto": [
+      0.44875,
+      0.44875
+     ],
+     "corto_nombre": [
+      0.1075,
+      0.1075
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "largo_nombre": [
+      0.5774999999999999,
+      0.5774999999999999
+     ],
+     "corto": [
+      0.04875,
+      0.04875
+     ],
+     "corto_nombre": [
+      0.20375000000000001,
+      0.20375000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.125,
+      0.125
+     ],
+     "largo_nombre": [
+      0.11,
+      0.11
+     ],
+     "corto": [
+      0.46499999999999997,
+      0.46499999999999997
+     ],
+     "corto_nombre": [
+      0.3,
+      0.3
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.2375,
+      0.2375
+     ],
+     "largo_nombre": [
+      0.09000000000000001,
+      0.09000000000000001
+     ],
+     "corto": [
+      0.575,
+      0.575
+     ],
+     "corto_nombre": [
+      0.0975,
+      0.0975
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.125,
+      0.125
+     ],
+     "largo_nombre": [
+      0.5325,
+      0.5325
+     ],
+     "corto": [
+      0.0675,
+      0.0675
+     ],
+     "corto_nombre": [
+      0.275,
+      0.275
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.11,
+      0.11
+     ],
+     "largo_nombre": [
+      0.04833333333333334,
+      0.04833333333333334
+     ],
+     "corto": [
+      0.6766666666666666,
+      0.6766666666666666
+     ],
+     "corto_nombre": [
+      0.165,
+      0.165
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.27499999999999997,
+      0.27499999999999997
+     ],
+     "largo_nombre": [
+      0.09166666666666667,
+      0.09166666666666667
+     ],
+     "corto": [
+      0.5066666666666667,
+      0.5066666666666667
+     ],
+     "corto_nombre": [
+      0.12666666666666668,
+      0.12666666666666668
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.15666666666666668,
+      0.15666666666666668
+     ],
+     "largo_nombre": [
+      0.47833333333333333,
+      0.47833333333333333
+     ],
+     "corto": [
+      0.10000000000000002,
+      0.10000000000000002
+     ],
+     "corto_nombre": [
+      0.26499999999999996,
+      0.26499999999999996
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "mando_c": {
+     "largo": [
+      0.27749999999999997,
+      0.27749999999999997
+     ],
+     "largo_nombre": [
+      0.1775,
+      0.1775
+     ],
+     "corto": [
+      0.3175,
+      0.3175
+     ],
+     "corto_nombre": [
+      0.2275,
+      0.2275
+     ]
+    },
+    "entiendo_c": {
+     "largo": [
+      0.4825,
+      0.4825
+     ],
+     "largo_nombre": [
+      0.22749999999999998,
+      0.22749999999999998
+     ],
+     "corto": [
+      0.22749999999999998,
+      0.22749999999999998
+     ],
+     "corto_nombre": [
+      0.0625,
+      0.0625
+     ]
+    },
+    "confio_c": {
+     "largo": [
+      0.09,
+      0.09
+     ],
+     "largo_nombre": [
+      0.6475,
+      0.6475
+     ],
+     "corto": [
+      0.0375,
+      0.0375
+     ],
+     "corto_nombre": [
+      0.225,
+      0.225
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.1575,
+      0.1575
+     ],
+     "largo_nombre": [
+      0.49750000000000005,
+      0.49750000000000005
+     ],
+     "corto": [
+      0.11250000000000002,
+      0.11250000000000002
+     ],
+     "corto_nombre": [
+      0.23249999999999998,
+      0.23249999999999998
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.2975,
+      0.2975
+     ],
+     "largo_nombre": [
+      0.0925,
+      0.0925
+     ],
+     "corto": [
+      0.4875,
+      0.4875
+     ],
+     "corto_nombre": [
+      0.1225,
+      0.1225
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.165,
+      0.165
+     ],
+     "largo_nombre": [
+      0.5674999999999999,
+      0.5674999999999999
+     ],
+     "corto": [
+      0.08,
+      0.08
+     ],
+     "corto_nombre": [
+      0.18750000000000003,
+      0.18750000000000003
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.52,
+      0.52
+     ],
+     "largo_nombre": [
+      0.23249999999999998,
+      0.23249999999999998
+     ],
+     "corto": [
+      0.17250000000000001,
+      0.17250000000000001
+     ],
+     "corto_nombre": [
+      0.07500000000000001,
+      0.07500000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.1975,
+      0.1975
+     ],
+     "largo_nombre": [
+      0.555,
+      0.555
+     ],
+     "corto": [
+      0.08750000000000001,
+      0.0875
+     ],
+     "corto_nombre": [
+      0.16,
+      0.16
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.3475,
+      0.34750000000000003
+     ],
+     "largo_nombre": [
+      0.16,
+      0.16
+     ],
+     "corto": [
+      0.38499999999999995,
+      0.385
+     ],
+     "corto_nombre": [
+      0.1075,
+      0.1075
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.18000000000000002,
+      0.18000000000000002
+     ],
+     "largo_nombre": [
+      0.515,
+      0.515
+     ],
+     "corto": [
+      0.1,
+      0.09999999999999999
+     ],
+     "corto_nombre": [
+      0.20499999999999996,
+      0.205
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.3383333333333333,
+      0.3383333333333333
+     ],
+     "largo_nombre": [
+      0.155,
+      0.155
+     ],
+     "corto": [
+      0.395,
+      0.395
+     ],
+     "corto_nombre": [
+      0.11166666666666668,
+      0.11166666666666668
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.2025,
+      0.2025
+     ],
+     "largo_nombre": [
+      0.5425,
+      0.5425
+     ],
+     "corto": [
+      0.08374999999999999,
+      0.08374999999999999
+     ],
+     "corto_nombre": [
+      0.17125,
+      0.17125
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.34375,
+      0.34375
+     ],
+     "largo_nombre": [
+      0.18625,
+      0.18625
+     ],
+     "corto": [
+      0.36000000000000004,
+      0.36
+     ],
+     "corto_nombre": [
+      0.11,
+      0.11
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.15250000000000002,
+      0.15250000000000002
+     ],
+     "largo_nombre": [
+      0.4975,
+      0.4975
+     ],
+     "corto": [
+      0.075,
+      0.075
+     ],
+     "corto_nombre": [
+      0.275,
+      0.275
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.4075,
+      0.4075
+     ],
+     "largo_nombre": [
+      0.28,
+      0.28
+     ],
+     "corto": [
+      0.225,
+      0.225
+     ],
+     "corto_nombre": [
+      0.08750000000000001,
+      0.08750000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.1775,
+      0.1775
+     ],
+     "largo_nombre": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "corto": [
+      0.07750000000000001,
+      0.07750000000000001
+     ],
+     "corto_nombre": [
+      0.175,
+      0.175
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.33499999999999996,
+      0.33499999999999996
+     ],
+     "largo_nombre": [
+      0.1825,
+      0.1825
+     ],
+     "corto": [
+      0.3775,
+      0.3775
+     ],
+     "corto_nombre": [
+      0.10500000000000001,
+      0.10500000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.23,
+      0.23
+     ],
+     "largo_nombre": [
+      0.5825,
+      0.5825
+     ],
+     "corto": [
+      0.055,
+      0.055
+     ],
+     "corto_nombre": [
+      0.1325,
+      0.1325
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.4125,
+      0.4125
+     ],
+     "largo_nombre": [
+      0.2925,
+      0.2925
+     ],
+     "corto": [
+      0.195,
+      0.195
+     ],
+     "corto_nombre": [
+      0.1,
+      0.1
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.22999999999999998,
+      0.22999999999999998
+     ],
+     "largo_nombre": [
+      0.5433333333333333,
+      0.5433333333333333
+     ],
+     "corto": [
+      0.085,
+      0.085
+     ],
+     "corto_nombre": [
+      0.1416666666666667,
+      0.1416666666666667
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.30666666666666664,
+      0.30666666666666664
+     ],
+     "largo_nombre": [
+      0.17666666666666667,
+      0.17666666666666667
+     ],
+     "corto": [
+      0.3866666666666667,
+      0.3866666666666667
+     ],
+     "corto_nombre": [
+      0.13,
+      0.13
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "confio_n": {
+     "largo": [
+      0.2275,
+      0.2275
+     ],
+     "largo_nombre": [
+      0.4925,
+      0.4925
+     ],
+     "corto": [
+      0.07999999999999999,
+      0.07999999999999999
+     ],
+     "corto_nombre": [
+      0.2,
+      0.2
+     ]
+    },
+    "entiendo_n": {
+     "largo": [
+      0.3925,
+      0.3925
+     ],
+     "largo_nombre": [
+      0.2275,
+      0.2275
+     ],
+     "corto": [
+      0.3125,
+      0.3125
+     ],
+     "corto_nombre": [
+      0.0675,
+      0.0675
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

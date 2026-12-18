@@ -8,6 +8,7 @@ import { Button } from '@/components/button';
 import { signedInDestination } from '@/lib/auth-destination';
 import { resolveLoginSession } from '@/lib/auth-callback';
 import { getUserRole } from '@/lib/entry-flow';
+import { onlyMethodOf, rememberSignIn } from '@/lib/last-sign-in';
 import { useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { withSessionLock } from '@/lib/session-queue';
@@ -41,6 +42,9 @@ export default function LoginCallback() {
       if (!rawUrl) throw new Error('No pudimos recuperar el enlace. Solicita uno nuevo.');
       const session = await resolveLoginSession(rawUrl);
       if (cancelled) return;
+      // El enlace no dice con qué se entró: si la cuenta tiene una sola forma de entrar, es esa.
+      const method = onlyMethodOf(session.user);
+      if (method) await rememberSignIn(method, session.user.email).catch(() => {});
       const destination = await signedInDestination(session, role);
       if (!cancelled) router.replace(destination as never);
     };

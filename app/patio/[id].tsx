@@ -3,6 +3,7 @@ import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
+import { StackActions, useNavigation } from '@react-navigation/native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, findNodeHandle, useWindowDimensions, type ScrollView } from 'react-native';
@@ -52,6 +53,7 @@ import { hoursRange, untilHour } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { Fonts, Layout, Motion, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
+import { fichasOnTop } from '@/lib/ficha-chain';
 import { noWidow } from '@/lib/typography';
 import { menuPricesAccessibilityLabel } from '@/lib/menu-prices';
 import { sectionDisplayName } from '@/lib/section-names';
@@ -374,6 +376,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   const [businessStats, setBusinessStats] = useState<BusinessStats | null>(null);
   const [saveSheetVisible, setSaveSheetVisible] = useState(false);
   const pullDismissed = useRef(false);
+  const navigation = useNavigation();
   const heroPullY = useRef(new Animated.Value(0)).current;
 
   const {
@@ -398,6 +401,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
     soldOut,
     userReview,
   } = usePatioDetailController(id);
+  // Jalar hacia abajo cierra todas las fichas abiertas seguidas («Parecidos cerca»); «‹» regresa
+  // de una en una (lib/ficha-chain.ts).
+  const closeChain = useCallback(() => {
+    const count = fichasOnTop(navigation.getState()?.routes);
+    if (count > 1) navigation.dispatch(StackActions.pop(count));
+    else handleBack();
+  }, [navigation, handleBack]);
   // Filtro por estrellas de la lista de reseñas: lo pide al servidor por partes.
   const ratingFilter = reviewsPaged.filter;
   const setRatingFilter = reviewsPaged.setFilter;
@@ -1424,7 +1434,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
               if (!own && y < -PULL_TO_DISMISS_THRESHOLD && !pullDismissed.current) {
                 pullDismissed.current = true;
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
-                handleBack();
+                closeChain();
               }
             },
           }

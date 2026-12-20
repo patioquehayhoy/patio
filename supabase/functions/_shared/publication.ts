@@ -73,8 +73,13 @@ export async function announcePublication(
   if (devicesResult.error) throw devicesResult.error;
   const prefs = prefsResult.data;
   const devices = devicesResult.data;
-  // «Pausar todo» silencia también los menús.
-  const allowed = new Set((prefs ?? []).filter((pref) => pref.patio_publications && pref.paused !== true).map((pref) => pref.user_id));
+  // «Menú de hoy» viene prendido: sin fila de preferencias, se avisa
+  // (20261220090000). «Pausar todo» silencia también los menús.
+  const prefByUser = new Map((prefs ?? []).map((pref) => [pref.user_id, pref]));
+  const allowed = new Set(followerIds.filter((userId) => {
+    const pref = prefByUser.get(userId);
+    return (pref?.patio_publications ?? true) === true && pref?.paused !== true;
+  }));
   // Tope contra la fatiga de avisos: cada persona recibe como máximo
   // DAILY_CAP menús publicados al día, sin importar cuántos lugares siga.
   const { data: todaySent, error: todayError } = await admin.from('notification_deliveries')

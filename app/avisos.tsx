@@ -53,7 +53,7 @@ export default function AvisosScreen() {
   }, [fondero]);
   const reminderKind = fondero ? 'publish' : 'lunch';
   const [remote, setRemote] = useState<NotificationPreferences>({
-    patioPublications: false,
+    patioPublications: true,
     businessActivity: true,
     productUpdates: false,
     specialNotices: false,

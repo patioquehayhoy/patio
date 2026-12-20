@@ -155,7 +155,7 @@ export async function getRemoteNotificationPreferences(): Promise<NotificationPr
     .maybeSingle();
   if (error) throw error;
   return {
-    patioPublications: data?.patio_publications ?? false,
+    patioPublications: data?.patio_publications ?? true,
     businessActivity: data?.business_activity ?? true,
     productUpdates: data?.product_updates ?? false,
     specialNotices: data?.special_notices ?? false,

@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-20 (Claude) · «Menú de hoy» prendido
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md). «Menú de hoy» viene prendido para todos (Parco, 19 dic):
+cada lugar que sigues nace en «Personalizadas» y, sin fila de preferencias, el servidor también
+avisa. Migración 20261220090000 aplicada y funciones de publicar desplegadas. Siguiente: QA de Parco.
+
 ## Cierre 2026-12-18 (Claude) · «Elegir lugares» y letras como iOS
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md). «Elegir lugares» con foto y campana en la esquina,

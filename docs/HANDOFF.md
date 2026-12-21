@@ -1,12 +1,26 @@
 # HANDOFF
 
-## Cierre 2026-12-20 (Claude) · Hoy del negocio, en diseño — retomar aquí
+## Cierre 2026-12-20 (Claude) · Hoy nuevo y el «+» con «Lo de hoy» — retomar aquí
 
-Leer [HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md). Hoy del negocio se rehace desde cero (HIG de
-gráficas, Jev 24 negocios): Parco eligió «El día en una frase», ya con número grande, menú en
-fotos por tipo de negocio, «Para hoy» y usuarios. Sin construir. Decidido con Jev: gráfica toda
-gratis en el arranque y «Se acabó» también en la carta (vuelve solo al otro día). Falta la lista de segmentos del negocio y revisar
-Crear y Menús con el mismo criterio. «Menú de hoy» prendido por defecto, en producción.
+Leer [HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md) (decisiones, Jev y stills 7 a 11 en
+`docs/design/hoy-negocio-2026-12-20/`). **Construido y subido (ddee9a2), espera QA de Parco:**
+- **Hoy** (`app/hoy.tsx`, still 7): «N personas · abrieron tu ficha hoy» contra un día igual;
+  menú en fotos con «Se acabó algo» o, sin publicar, «Partir del último» y «Hoy no abro»; «Hoy
+  cierras»; «Para hoy» (reseñas por contestar, compartir el menú la primera semana, dejar listo
+  lo de mañana); «Lo de hoy» con usuarios; «A qué hora te abren» y «Cuándo hay más interés»,
+  gratis en el arranque. RPC `business_today` nueva (migración 20261220120000, aplicada).
+- **El «+»** abre el menú anclado: Lo de hoy · Foto del menú · Aviso · Promoción.
+- **Lo de hoy** (`app/menu-hoy.tsx`, `lib/dish-library.ts`): tus platillos de los menús
+  publicados, por sección, con lo de la última vez palomeado; Publicar, o Programar con
+  `para=manana`; «Algo nuevo» abre el editor. Sin menús todavía, va a Crear.
+- Segmentos por trabajo del negocio en [USER_TYPES](USER_TYPES.md).
+
+**Siguiente, después del QA y con el sí de Parco:** pestaña «Platillos» en lugar de Menús
+(still 9, teléfonos 3 y 4), «Se acabó» en la carta (vuelve solo mañana; deroga «la carta no se
+acaba»), Hoy para carta fija («Tu carta») y la primera vez como «Lo de hoy · Tu primer menú»
+(still 11; hoy sigue siendo Crear). Diferencias con los stills: el día normal en la gráfica va
+como raya por hora (sin SVG); Promoción siempre en el «+» (su pantalla maneja Pro); las líneas de
+guía de la gráfica son excepción escrita en `interface-system.test.cjs`.
 
 ## Cierre 2026-12-20 (Claude) · «Menú de hoy» prendido
 

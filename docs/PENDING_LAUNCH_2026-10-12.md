@@ -21,10 +21,15 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Hoy del negocio: concepto elegido y tercera vuelta con Jev ([HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md)).
 - [x] Gráfica de Hoy toda gratis en el arranque; la comparación y la mejor hora vuelven a Pro cuando Parco diga (Jev: 56 % publicaría más).
 - [x] «Se acabó» también en la carta, y vuelve solo al día siguiente (Jev: 81 % de negocios).
-- [ ] Aplicar al still las correcciones del cotejo (Partir del último, Hoy no abro, personas, Pro, casos).
-- [ ] Segmentos por trabajo del negocio en `USER_TYPES.md` (cambia diario/a veces/fijo, dónde vende, equipo, plan, etapa).
-- [ ] Revisar Crear («+») y Menús con el mismo criterio y hacer sus stills.
-- [ ] Construir Hoy, Editar Hoy y sus migraciones (vistas por hora desde `patio_views`, usuario en `business_today`).
+- [x] Still de Hoy con el cotejo (7), aprobado por Parco.
+- [x] Segmentos por trabajo del negocio en `USER_TYPES.md`.
+- [x] Crear y Menús desde cero: el recetario (Jev 54 % diario, 84 % carta fija; stills 9 a 11).
+- [x] Construidos Hoy, el «+» con menú anclado y «Lo de hoy»; migración 20261220120000 aplicada.
+- [ ] **QA de Parco:** Hoy (claro, oscuro, letra grande), el «+», Lo de hoy (palomear, Publicar, Algo nuevo), Deja listo lo de mañana.
+- [ ] Pestaña «Platillos» en lugar de Menús (still 9).
+- [ ] «Se acabó» en la carta, que vuelve solo mañana.
+- [ ] Hoy para carta fija («Tu carta») y primera vez como «Lo de hoy · Tu primer menú» (still 11).
+- [ ] Editar Hoy (elegir y ordenar tarjetas): sin decidir, no se construyó.
 
 ## Corte 2026-12-18 (Claude)
 

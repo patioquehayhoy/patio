@@ -2,8 +2,9 @@
 
 > **Corte vigente — 2026-12-20 (Claude).** Lado difícil hoy: el negocio que publica su menú
 > diario. MVP congelado ([CIERRE_MVP](CIERRE_MVP_2026-12-02.md)); producción con migraciones
-> hasta `20261220090000`. En curso: rediseño de Hoy del negocio ([HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md)),
-> después segmentos del negocio y revisión de Crear y Menús. Bloquea la salida: QA de Parco,
+> hasta `20261220120000`. Hoy del negocio y el «+» con «Lo de hoy» construidos, esperan QA de
+> Parco ([HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md)); después, la pestaña «Platillos» y «Se acabó»
+> en la carta. Bloquea la salida: QA de Parco,
 > licencias de fuentes, dominio `quehayhoy.mx`, build de EAS, reenvío a Apple y prueba
 > cerrada de Play. Retomar por [HANDOFF](HANDOFF.md) y [Pendientes](PENDING_LAUNCH_2026-10-12.md).
 > Los cortes de abajo son historia.

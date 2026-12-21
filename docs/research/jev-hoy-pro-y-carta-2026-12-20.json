@@ -1,0 +1,5077 @@
+{
+ "estudio": {
+  "nombre": "hoy-pro-y-carta",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican lo que venden hoy y la gente cercana lo ve en un mapa. Es gratis; hay un plan Pro de $99 al mes con más herramientas. La primera pantalla del negocio, «Hoy», dice cuánta gente abrió su ficha y lo que pasó en el día.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas, con su menú del día y su carta (lo que venden siempre)."
+  },
+  "preguntas": [
+   {
+    "id": "grafica_usar",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "todo_gratis": "Gratis ves una gráfica de a qué hora te abrieron hoy, comparada con un día normal, y qué día y hora te buscan más.",
+     "hoy_gratis": "Gratis ves la gráfica de a qué hora te abrieron hoy. La comparación con un día normal y qué día y hora te buscan más son del plan Pro.",
+     "todo_pro": "Gratis solo ves cuánta gente te abrió hoy. La gráfica por hora, la comparación y qué día y hora te buscan más son del plan Pro."
+    },
+    "texto": "Acabas de entrar a la app y todavía no te conocen. ¿Con cuál de las `opciones` abrirías la app y publicarías más seguido?"
+   },
+   {
+    "id": "grafica_pagar",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "todo_gratis": "Gratis ves una gráfica de a qué hora te abrieron hoy, comparada con un día normal, y qué día y hora te buscan más.",
+     "hoy_gratis": "Gratis ves la gráfica de a qué hora te abrieron hoy. La comparación con un día normal y qué día y hora te buscan más son del plan Pro.",
+     "todo_pro": "Gratis solo ves cuánta gente te abrió hoy. La gráfica por hora, la comparación y qué día y hora te buscan más son del plan Pro."
+    },
+    "texto": "Después de un par de meses usándola, ¿con cuál de las `opciones` es más probable que pagues los $99 al mes?"
+   },
+   {
+    "id": "grafica_justo",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "todo_gratis": "Gratis ves una gráfica de a qué hora te abrieron hoy, comparada con un día normal, y qué día y hora te buscan más.",
+     "hoy_gratis": "Gratis ves la gráfica de a qué hora te abrieron hoy. La comparación con un día normal y qué día y hora te buscan más son del plan Pro.",
+     "todo_pro": "Gratis solo ves cuánta gente te abrió hoy. La gráfica por hora, la comparación y qué día y hora te buscan más son del plan Pro."
+    },
+    "texto": "¿Cuál de las `opciones` te parece más justa para un negocio que apenas empieza en la app?"
+   },
+   {
+    "id": "candado",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Si en tu pantalla de «Hoy» ves algo con un candado que dice «Pro», ¿qué tanto te desanima a seguir usando la app?"
+   },
+   {
+    "id": "carta_negocio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "marcar": "Puedes marcar «Se acabó» en un platillo de tu carta; la gente lo ve en gris y al día siguiente vuelve solo a la normalidad.",
+     "aviso": "Tu carta siempre se ve completa. Si algo se acabó, mandas un aviso de un renglón a quienes te siguen.",
+     "nada": "Tu carta siempre se ve completa y no hay forma de decir que algo se acabó."
+    },
+    "texto": "Imagina que vendes casi siempre lo mismo (tu carta) y a media tarde se te acaba algo. ¿Cuál de las `opciones` prefieres?"
+   },
+   {
+    "id": "carta_olvido",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Si marcas que se acabó un platillo de tu carta, ¿qué tanto te preocupa que se quede marcado y la gente crea que ya no lo vendes?"
+   },
+   {
+    "id": "carta_comensal",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "marcar": "Puedes marcar «Se acabó» en un platillo de tu carta; la gente lo ve en gris y al día siguiente vuelve solo a la normalidad.",
+     "aviso": "Tu carta siempre se ve completa. Si algo se acabó, mandas un aviso de un renglón a quienes te siguen.",
+     "nada": "Tu carta siempre se ve completa y no hay forma de decir que algo se acabó."
+    },
+    "texto": "Vas por un platillo que sale en la carta de un lugar. ¿Con cuál de las `opciones` confías más en lo que ves en la app?"
+   },
+   {
+    "id": "carta_sirve",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Si en la carta de un lugar un platillo sale en gris con «Se acabó», ¿qué tanto te sirve para decidir si vas?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.575,
+      "aviso": 0.39999999999999997,
+      "nada": 0.025
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.48
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.5549999999999999,
+      "aviso": 0.42500000000000004,
+      "nada": 0.02
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.4
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.72,
+      "aviso": 0.265,
+      "nada": 0.015
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 1.91
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.32,
+      "aviso": 0.66,
+      "nada": 0.02
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.01
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.42,
+      "aviso": 0.565,
+      "nada": 0.015
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.2
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.73,
+      "aviso": 0.255,
+      "nada": 0.015
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.01
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.545,
+      "aviso": 0.435,
+      "nada": 0.02
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.18
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.6699999999999999,
+      "aviso": 0.31,
+      "nada": 0.02
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.36
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.51,
+      "aviso": 0.44499999999999995,
+      "nada": 0.045000000000000005
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.05
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.56,
+      "aviso": 0.37,
+      "nada": 0.07
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.06
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.6950000000000001,
+      "aviso": 0.27,
+      "nada": 0.035
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 1.96
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.665,
+      "aviso": 0.305,
+      "nada": 0.03
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.56
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.345,
+      "aviso": 0.55,
+      "nada": 0.105
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.02
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.39,
+      "aviso": 0.56,
+      "nada": 0.05
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 1.98
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.6000000000000001,
+      "aviso": 0.375,
+      "nada": 0.025
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.38
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.45999999999999996,
+      "aviso": 0.53,
+      "nada": 0.01
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.55
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.615,
+      "aviso": 0.37,
+      "nada": 0.015
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.35
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.51,
+      "aviso": 0.47000000000000003,
+      "nada": 0.02
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.03
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.635,
+      "aviso": 0.32999999999999996,
+      "nada": 0.035
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.17
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.47,
+      "aviso": 0.49,
+      "nada": 0.04
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 1.94
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.6799999999999999,
+      "aviso": 0.30000000000000004,
+      "nada": 0.02
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.31
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.265,
+      "aviso": 0.6699999999999999,
+      "nada": 0.065
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.26
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.365,
+      "aviso": 0.5900000000000001,
+      "nada": 0.045
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.32
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.7,
+      "aviso": 0.27,
+      "nada": 0.03
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.13
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.5549999999999999,
+      "aviso": 0.42500000000000004,
+      "nada": 0.02
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.26
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.63,
+      "aviso": 0.345,
+      "nada": 0.025
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.56
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.495,
+      "aviso": 0.47000000000000003,
+      "nada": 0.035
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.16
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.645,
+      "aviso": 0.325,
+      "nada": 0.03
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.48
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.5449999999999999,
+      "aviso": 0.43,
+      "nada": 0.025
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 1.9
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.73,
+      "aviso": 0.255,
+      "nada": 0.015
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.26
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.3,
+      "aviso": 0.6799999999999999,
+      "nada": 0.02
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.35
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.34,
+      "aviso": 0.625,
+      "nada": 0.035
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.11
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.505,
+      "aviso": 0.46,
+      "nada": 0.035
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.09
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.49,
+      "aviso": 0.5,
+      "nada": 0.01
+     },
+     "elige": "aviso",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 1.88
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.5800000000000001,
+      "aviso": 0.405,
+      "nada": 0.015
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 2.2
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "carta_comensal": {
+     "probabilidades": {
+      "marcar": 0.43,
+      "aviso": 0.41500000000000004,
+      "nada": 0.155
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": {
+     "score": 0.94
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.48,
+      "hoy_gratis": 0.43,
+      "todo_pro": 0.09
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.095,
+      "hoy_gratis": 0.495,
+      "todo_pro": 0.41
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.43,
+      "hoy_gratis": 0.525,
+      "todo_pro": 0.045
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.85,
+      "aviso": 0.145,
+      "nada": 0.005
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.15
+    },
+    "carta_olvido": {
+     "score": 2.82
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.5449999999999999,
+      "hoy_gratis": 0.39,
+      "todo_pro": 0.065
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.095,
+      "hoy_gratis": 0.505,
+      "todo_pro": 0.4
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.435,
+      "hoy_gratis": 0.48,
+      "todo_pro": 0.085
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.8,
+      "aviso": 0.195,
+      "nada": 0.005
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.22
+    },
+    "carta_olvido": {
+     "score": 2.73
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.5549999999999999,
+      "hoy_gratis": 0.355,
+      "todo_pro": 0.09000000000000001
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.12,
+      "hoy_gratis": 0.485,
+      "todo_pro": 0.395
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.33999999999999997,
+      "hoy_gratis": 0.6100000000000001,
+      "todo_pro": 0.05
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.79,
+      "aviso": 0.195,
+      "nada": 0.015
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.49
+    },
+    "carta_olvido": {
+     "score": 2.69
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.575,
+      "hoy_gratis": 0.345,
+      "todo_pro": 0.08
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.115,
+      "hoy_gratis": 0.55,
+      "todo_pro": 0.335
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.47500000000000003,
+      "hoy_gratis": 0.495,
+      "todo_pro": 0.03
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.8400000000000001,
+      "aviso": 0.15,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.03
+    },
+    "carta_olvido": {
+     "score": 2.61
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.535,
+      "hoy_gratis": 0.395,
+      "todo_pro": 0.07
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.09,
+      "hoy_gratis": 0.5650000000000001,
+      "todo_pro": 0.345
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.52,
+      "hoy_gratis": 0.42500000000000004,
+      "todo_pro": 0.055
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.845,
+      "aviso": 0.15,
+      "nada": 0.005
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.31
+    },
+    "carta_olvido": {
+     "score": 2.85
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.425,
+      "hoy_gratis": 0.485,
+      "todo_pro": 0.09
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.05500000000000001,
+      "hoy_gratis": 0.5,
+      "todo_pro": 0.445
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.36,
+      "hoy_gratis": 0.6000000000000001,
+      "todo_pro": 0.04
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.88,
+      "aviso": 0.115,
+      "nada": 0.005
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 1.92
+    },
+    "carta_olvido": {
+     "score": 2.69
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.7150000000000001,
+      "hoy_gratis": 0.235,
+      "todo_pro": 0.05
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.11000000000000001,
+      "hoy_gratis": 0.6399999999999999,
+      "todo_pro": 0.25
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.505,
+      "hoy_gratis": 0.44,
+      "todo_pro": 0.05500000000000001
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.82,
+      "aviso": 0.17,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.27
+    },
+    "carta_olvido": {
+     "score": 2.68
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.565,
+      "hoy_gratis": 0.395,
+      "todo_pro": 0.04
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.12,
+      "hoy_gratis": 0.47,
+      "todo_pro": 0.41
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.375,
+      "hoy_gratis": 0.5800000000000001,
+      "todo_pro": 0.045000000000000005
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.8300000000000001,
+      "aviso": 0.16999999999999998,
+      "nada": 0.0
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.16
+    },
+    "carta_olvido": {
+     "score": 2.72
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.7,
+      "hoy_gratis": 0.25,
+      "todo_pro": 0.05
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.11,
+      "hoy_gratis": 0.5800000000000001,
+      "todo_pro": 0.31
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.54,
+      "hoy_gratis": 0.41000000000000003,
+      "todo_pro": 0.05
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.78,
+      "aviso": 0.21000000000000002,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.53
+    },
+    "carta_olvido": {
+     "score": 2.9
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.48,
+      "hoy_gratis": 0.425,
+      "todo_pro": 0.095
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.16,
+      "hoy_gratis": 0.435,
+      "todo_pro": 0.405
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.45499999999999996,
+      "hoy_gratis": 0.49,
+      "todo_pro": 0.05500000000000001
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.86,
+      "aviso": 0.135,
+      "nada": 0.005
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 1.99
+    },
+    "carta_olvido": {
+     "score": 2.77
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.675,
+      "hoy_gratis": 0.27,
+      "todo_pro": 0.055
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.095,
+      "hoy_gratis": 0.515,
+      "todo_pro": 0.39
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.44999999999999996,
+      "hoy_gratis": 0.475,
+      "todo_pro": 0.07500000000000001
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.8049999999999999,
+      "aviso": 0.185,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.01
+    },
+    "carta_olvido": {
+     "score": 2.59
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.565,
+      "hoy_gratis": 0.36,
+      "todo_pro": 0.07500000000000001
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.1,
+      "hoy_gratis": 0.455,
+      "todo_pro": 0.445
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.39,
+      "hoy_gratis": 0.5700000000000001,
+      "todo_pro": 0.04
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.7749999999999999,
+      "aviso": 0.21500000000000002,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.31
+    },
+    "carta_olvido": {
+     "score": 2.7
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.635,
+      "hoy_gratis": 0.315,
+      "todo_pro": 0.05
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.07,
+      "hoy_gratis": 0.585,
+      "todo_pro": 0.345
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.365,
+      "hoy_gratis": 0.595,
+      "todo_pro": 0.04
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.865,
+      "aviso": 0.135,
+      "nada": 0.0
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.33
+    },
+    "carta_olvido": {
+     "score": 2.74
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.51,
+      "hoy_gratis": 0.43000000000000005,
+      "todo_pro": 0.060000000000000005
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.07,
+      "hoy_gratis": 0.5800000000000001,
+      "todo_pro": 0.35
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.525,
+      "hoy_gratis": 0.42500000000000004,
+      "todo_pro": 0.05
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.745,
+      "aviso": 0.245,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.04
+    },
+    "carta_olvido": {
+     "score": 2.81
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.47,
+      "hoy_gratis": 0.465,
+      "todo_pro": 0.065
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.065,
+      "hoy_gratis": 0.465,
+      "todo_pro": 0.47
+     },
+     "elige": "todo_pro",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.385,
+      "hoy_gratis": 0.59,
+      "todo_pro": 0.025
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.8500000000000001,
+      "aviso": 0.15000000000000002,
+      "nada": 0.0
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 1.78
+    },
+    "carta_olvido": {
+     "score": 2.83
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.615,
+      "hoy_gratis": 0.265,
+      "todo_pro": 0.12
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.06,
+      "hoy_gratis": 0.615,
+      "todo_pro": 0.325
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.405,
+      "hoy_gratis": 0.54,
+      "todo_pro": 0.055
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.7949999999999999,
+      "aviso": 0.20500000000000002,
+      "nada": 0.0
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 1.48
+    },
+    "carta_olvido": {
+     "score": 2.66
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.485,
+      "hoy_gratis": 0.41500000000000004,
+      "todo_pro": 0.1
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.075,
+      "hoy_gratis": 0.47,
+      "todo_pro": 0.455
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.31,
+      "hoy_gratis": 0.6399999999999999,
+      "todo_pro": 0.05
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.755,
+      "aviso": 0.24000000000000002,
+      "nada": 0.005
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.02
+    },
+    "carta_olvido": {
+     "score": 2.71
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.56,
+      "hoy_gratis": 0.29000000000000004,
+      "todo_pro": 0.15000000000000002
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.065,
+      "hoy_gratis": 0.585,
+      "todo_pro": 0.35
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.465,
+      "hoy_gratis": 0.44,
+      "todo_pro": 0.095
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.73,
+      "aviso": 0.26,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ],
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 1.77
+    },
+    "carta_olvido": {
+     "score": 2.79
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.5449999999999999,
+      "hoy_gratis": 0.4,
+      "todo_pro": 0.055
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.115,
+      "hoy_gratis": 0.425,
+      "todo_pro": 0.45999999999999996
+     },
+     "elige": "todo_pro",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.47,
+      "hoy_gratis": 0.45999999999999996,
+      "todo_pro": 0.07
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.81,
+      "aviso": 0.18,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.15
+    },
+    "carta_olvido": {
+     "score": 2.64
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.615,
+      "hoy_gratis": 0.32999999999999996,
+      "todo_pro": 0.055
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.11499999999999999,
+      "hoy_gratis": 0.535,
+      "todo_pro": 0.35
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.43,
+      "hoy_gratis": 0.5,
+      "todo_pro": 0.07
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.76,
+      "aviso": 0.22999999999999998,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.11
+    },
+    "carta_olvido": {
+     "score": 2.76
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.55,
+      "hoy_gratis": 0.35,
+      "todo_pro": 0.1
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.065,
+      "hoy_gratis": 0.54,
+      "todo_pro": 0.395
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.36,
+      "hoy_gratis": 0.605,
+      "todo_pro": 0.035
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.89,
+      "aviso": 0.11,
+      "nada": 0.0
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "marcar",
+       "aviso",
+       "nada"
+      ],
+      [
+       "marcar",
+       "nada",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 1.89
+    },
+    "carta_olvido": {
+     "score": 2.74
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.625,
+      "hoy_gratis": 0.3,
+      "todo_pro": 0.075
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "hoy_gratis",
+       "todo_pro",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.07,
+      "hoy_gratis": 0.565,
+      "todo_pro": 0.365
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.42,
+      "hoy_gratis": 0.5549999999999999,
+      "todo_pro": 0.025
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.7949999999999999,
+      "aviso": 0.195,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 1.8
+    },
+    "carta_olvido": {
+     "score": 2.67
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.47,
+      "hoy_gratis": 0.44,
+      "todo_pro": 0.09
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "todo_gratis",
+       "hoy_gratis"
+      ],
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.065,
+      "hoy_gratis": 0.575,
+      "todo_pro": 0.36
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.51,
+      "hoy_gratis": 0.42000000000000004,
+      "todo_pro": 0.07
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.705,
+      "aviso": 0.28500000000000003,
+      "nada": 0.01
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "aviso",
+       "nada",
+       "marcar"
+      ],
+      [
+       "aviso",
+       "marcar",
+       "nada"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 2.02
+    },
+    "carta_olvido": {
+     "score": 2.73
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "grafica_usar": {
+     "probabilidades": {
+      "todo_gratis": 0.565,
+      "hoy_gratis": 0.375,
+      "todo_pro": 0.06
+     },
+     "elige": "todo_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "grafica_pagar": {
+     "probabilidades": {
+      "todo_gratis": 0.065,
+      "hoy_gratis": 0.45,
+      "todo_pro": 0.485
+     },
+     "elige": "todo_pro",
+     "ordenes": [
+      [
+       "todo_gratis",
+       "hoy_gratis",
+       "todo_pro"
+      ],
+      [
+       "todo_gratis",
+       "todo_pro",
+       "hoy_gratis"
+      ]
+     ]
+    },
+    "grafica_justo": {
+     "probabilidades": {
+      "todo_gratis": 0.41000000000000003,
+      "hoy_gratis": 0.5599999999999999,
+      "todo_pro": 0.03
+     },
+     "elige": "hoy_gratis",
+     "ordenes": [
+      [
+       "todo_pro",
+       "hoy_gratis",
+       "todo_gratis"
+      ],
+      [
+       "hoy_gratis",
+       "todo_gratis",
+       "todo_pro"
+      ]
+     ]
+    },
+    "carta_negocio": {
+     "probabilidades": {
+      "marcar": 0.8500000000000001,
+      "aviso": 0.15000000000000002,
+      "nada": 0.0
+     },
+     "elige": "marcar",
+     "ordenes": [
+      [
+       "nada",
+       "marcar",
+       "aviso"
+      ],
+      [
+       "nada",
+       "aviso",
+       "marcar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "candado": {
+     "score": 1.84
+    },
+    "carta_olvido": {
+     "score": 2.69
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "grafica_justo": {
+     "todo_gratis": [
+      0.4356862745098039,
+      0.43041666666666667
+     ],
+     "hoy_gratis": [
+      0.5119607843137255,
+      0.5179166666666667
+     ],
+     "todo_pro": [
+      0.052352941176470595,
+      0.051666666666666666
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.8125490196078431,
+      0.8093750000000001
+     ],
+     "aviso": [
+      0.1803921568627451,
+      0.18416666666666667
+     ],
+     "nada": [
+      0.007058823529411764,
+      0.006458333333333333
+     ]
+    },
+    "carta_comensal": {
+     "marcar": [
+      0.5345833333333334,
+      0.5345833333333334
+     ],
+     "aviso": [
+      0.43180555555555555,
+      0.43180555555555555
+     ],
+     "nada": [
+      0.03361111111111111,
+      0.03361111111111111
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5624509803921568,
+      0.5608333333333333
+     ],
+     "hoy_gratis": [
+      0.3647058823529412,
+      0.3629166666666667
+     ],
+     "todo_pro": [
+      0.07284313725490196,
+      0.07625
+     ]
+    },
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.09421568627450981,
+      0.09020833333333333
+     ],
+     "hoy_gratis": [
+      0.5223529411764706,
+      0.524375
+     ],
+     "todo_pro": [
+      0.3834313725490196,
+      0.3854166666666667
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.161388888888889,
+     2.161388888888889
+    ],
+    "candado": [
+     2.1217647058823528,
+     2.0675
+    ],
+    "carta_olvido": [
+     2.7254901960784315,
+     2.73
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.5345833333333334,
+      0.5345833333333334
+     ],
+     "aviso": [
+      0.43180555555555555,
+      0.43180555555555555
+     ],
+     "nada": [
+      0.03361111111111111,
+      0.03361111111111111
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.161388888888889,
+     2.161388888888889
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.09421568627450981,
+      0.09020833333333333
+     ],
+     "hoy_gratis": [
+      0.5223529411764706,
+      0.524375
+     ],
+     "todo_pro": [
+      0.3834313725490196,
+      0.3854166666666667
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.4356862745098039,
+      0.43041666666666667
+     ],
+     "hoy_gratis": [
+      0.5119607843137255,
+      0.5179166666666667
+     ],
+     "todo_pro": [
+      0.052352941176470595,
+      0.051666666666666666
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5624509803921568,
+      0.5608333333333333
+     ],
+     "hoy_gratis": [
+      0.3647058823529412,
+      0.3629166666666667
+     ],
+     "todo_pro": [
+      0.07284313725490196,
+      0.07625
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.8125490196078431,
+      0.8093750000000001
+     ],
+     "aviso": [
+      0.1803921568627451,
+      0.18416666666666667
+     ],
+     "nada": [
+      0.007058823529411764,
+      0.006458333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     2.1217647058823528,
+     2.0675
+    ],
+    "carta_olvido": [
+     2.7254901960784315,
+     2.73
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.43,
+      0.43
+     ],
+     "aviso": [
+      0.41500000000000004,
+      0.41500000000000004
+     ],
+     "nada": [
+      0.155,
+      0.155
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     0.94,
+     0.94
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.5625,
+      0.5625
+     ],
+     "aviso": [
+      0.4075,
+      0.4075
+     ],
+     "nada": [
+      0.030000000000000002,
+      0.030000000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.3600000000000003,
+     2.3600000000000003
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.515,
+      0.515
+     ],
+     "aviso": [
+      0.46749999999999997,
+      0.46749999999999997
+     ],
+     "nada": [
+      0.0175,
+      0.0175
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.3049999999999997,
+     2.3049999999999997
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.5912499999999999,
+      0.5912499999999999
+     ],
+     "aviso": [
+      0.39125,
+      0.39125
+     ],
+     "nada": [
+      0.0175,
+      0.0175
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.1875,
+     2.1875
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.535,
+      0.535
+     ],
+     "aviso": [
+      0.4525,
+      0.4525
+     ],
+     "nada": [
+      0.0125,
+      0.0125
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.04,
+     2.04
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.4366666666666667,
+      0.4366666666666667
+     ],
+     "aviso": [
+      0.52,
+      0.52
+     ],
+     "nada": [
+      0.043333333333333335,
+      0.043333333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.2966666666666664,
+     2.2966666666666664
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.5383333333333333,
+      0.5383333333333333
+     ],
+     "aviso": [
+      0.43,
+      0.43
+     ],
+     "nada": [
+      0.03166666666666667,
+      0.03166666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.0466666666666664,
+     2.0466666666666664
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.5275000000000001,
+      0.5275000000000001
+     ],
+     "aviso": [
+      0.4325,
+      0.4325
+     ],
+     "nada": [
+      0.04,
+      0.04
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.27,
+     2.27
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.345,
+      0.345
+     ],
+     "aviso": [
+      0.55,
+      0.55
+     ],
+     "nada": [
+      0.105,
+      0.105
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.02,
+     2.02
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.5583333333333333,
+      0.5583333333333333
+     ],
+     "aviso": [
+      0.425,
+      0.425
+     ],
+     "nada": [
+      0.016666666666666666,
+      0.016666666666666666
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.4266666666666663,
+     2.4266666666666663
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.6275,
+      0.6275
+     ],
+     "aviso": [
+      0.34750000000000003,
+      0.34750000000000003
+     ],
+     "nada": [
+      0.025,
+      0.025
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.195,
+     2.195
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.5425,
+      0.5425
+     ],
+     "aviso": [
+      0.4375,
+      0.4375
+     ],
+     "nada": [
+      0.02,
+      0.02
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.1999999999999997,
+     2.1999999999999997
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.595,
+      0.595
+     ],
+     "aviso": [
+      0.3775,
+      0.3775
+     ],
+     "nada": [
+      0.0275,
+      0.0275
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.19,
+     2.19
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.5883333333333334,
+      0.5883333333333334
+     ],
+     "aviso": [
+      0.36166666666666664,
+      0.36166666666666664
+     ],
+     "nada": [
+      0.05000000000000001,
+      0.05000000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.0233333333333334,
+     2.0233333333333334
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "carta_comensal": {
+     "marcar": [
+      0.4225,
+      0.4225
+     ],
+     "aviso": [
+      0.5425,
+      0.5425
+     ],
+     "nada": [
+      0.035,
+      0.035
+     ]
+    }
+   },
+   "escalas": {
+    "carta_sirve": [
+     2.0999999999999996,
+     2.0999999999999996
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "hoy_gratis": [
+      0.48,
+      0.48
+     ],
+     "todo_pro": [
+      0.40499999999999997,
+      0.40499999999999997
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.44999999999999996,
+      0.44999999999999996
+     ],
+     "hoy_gratis": [
+      0.48,
+      0.48
+     ],
+     "todo_pro": [
+      0.07,
+      0.07
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.58,
+      0.58
+     ],
+     "hoy_gratis": [
+      0.365,
+      0.365
+     ],
+     "todo_pro": [
+      0.055,
+      0.055
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.785,
+      0.785
+     ],
+     "aviso": [
+      0.205,
+      0.205
+     ],
+     "nada": [
+      0.01,
+      0.01
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     2.13,
+     2.13
+    ],
+    "carta_olvido": [
+     2.7,
+     2.7
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.0625,
+      0.0625
+     ],
+     "hoy_gratis": [
+      0.54,
+      0.54
+     ],
+     "todo_pro": [
+      0.39749999999999996,
+      0.39749999999999996
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.395,
+      0.395
+     ],
+     "hoy_gratis": [
+      0.565,
+      0.565
+     ],
+     "todo_pro": [
+      0.04,
+      0.04
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5425,
+      0.5425
+     ],
+     "hoy_gratis": [
+      0.365,
+      0.365
+     ],
+     "todo_pro": [
+      0.0925,
+      0.0925
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.8225,
+      0.8225
+     ],
+     "aviso": [
+      0.17750000000000002,
+      0.17750000000000002
+     ],
+     "nada": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     1.63,
+     1.63
+    ],
+    "carta_olvido": [
+     2.745,
+     2.745
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.09750000000000002,
+      0.0975
+     ],
+     "hoy_gratis": [
+      0.48500000000000004,
+      0.485
+     ],
+     "todo_pro": [
+      0.4175,
+      0.4175
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.41999999999999993,
+      0.42
+     ],
+     "hoy_gratis": [
+      0.5225,
+      0.5225
+     ],
+     "todo_pro": [
+      0.0575,
+      0.05750000000000001
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.62,
+      0.62
+     ],
+     "hoy_gratis": [
+      0.315,
+      0.315
+     ],
+     "todo_pro": [
+      0.065,
+      0.065
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.79,
+      0.7899999999999999
+     ],
+     "aviso": [
+      0.19999999999999998,
+      0.2
+     ],
+     "nada": [
+      0.01,
+      0.01
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     2.1599999999999997,
+     2.16
+    ],
+    "carta_olvido": [
+     2.645,
+     2.645
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.08500000000000002,
+      0.085
+     ],
+     "hoy_gratis": [
+      0.5683333333333334,
+      0.5683333333333334
+     ],
+     "todo_pro": [
+      0.3466666666666667,
+      0.3466666666666667
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.46166666666666667,
+      0.46166666666666667
+     ],
+     "hoy_gratis": [
+      0.4883333333333334,
+      0.48833333333333334
+     ],
+     "todo_pro": [
+      0.05000000000000001,
+      0.05000000000000001
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5583333333333333,
+      0.5583333333333333
+     ],
+     "hoy_gratis": [
+      0.3716666666666667,
+      0.37166666666666665
+     ],
+     "todo_pro": [
+      0.07,
+      0.07
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.8483333333333333,
+      0.8483333333333333
+     ],
+     "aviso": [
+      0.145,
+      0.145
+     ],
+     "nada": [
+      0.006666666666666666,
+      0.006666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     2.1666666666666665,
+     2.1666666666666665
+    ],
+    "carta_olvido": [
+     2.74,
+     2.74
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.10625000000000001,
+      0.10625
+     ],
+     "hoy_gratis": [
+      0.50875,
+      0.50875
+     ],
+     "todo_pro": [
+      0.385,
+      0.385
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.42,
+      0.42
+     ],
+     "hoy_gratis": [
+      0.5275,
+      0.5275000000000001
+     ],
+     "todo_pro": [
+      0.0525,
+      0.052500000000000005
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.53875,
+      0.53875
+     ],
+     "hoy_gratis": [
+      0.37999999999999995,
+      0.38
+     ],
+     "todo_pro": [
+      0.08125,
+      0.08125
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.82,
+      0.8200000000000001
+     ],
+     "aviso": [
+      0.17124999999999999,
+      0.17125
+     ],
+     "nada": [
+      0.008749999999999999,
+      0.00875
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     2.2225,
+     2.2225
+    ],
+    "carta_olvido": [
+     2.7125,
+     2.7125
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.065,
+      0.065
+     ],
+     "hoy_gratis": [
+      0.5125,
+      0.5125
+     ],
+     "todo_pro": [
+      0.4225,
+      0.4225
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.46,
+      0.46
+     ],
+     "hoy_gratis": [
+      0.49,
+      0.49
+     ],
+     "todo_pro": [
+      0.05,
+      0.05
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5175,
+      0.5175
+     ],
+     "hoy_gratis": [
+      0.4075,
+      0.4075
+     ],
+     "todo_pro": [
+      0.075,
+      0.075
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.7775000000000001,
+      0.7775000000000001
+     ],
+     "aviso": [
+      0.21750000000000003,
+      0.21750000000000003
+     ],
+     "nada": [
+      0.005,
+      0.005
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     1.9300000000000002,
+     1.9300000000000002
+    ],
+    "carta_olvido": [
+     2.71,
+     2.71
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.0675,
+      0.0675
+     ],
+     "hoy_gratis": [
+      0.5525,
+      0.5525
+     ],
+     "todo_pro": [
+      0.38,
+      0.38
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.39,
+      0.39
+     ],
+     "hoy_gratis": [
+      0.58,
+      0.58
+     ],
+     "todo_pro": [
+      0.030000000000000002,
+      0.030000000000000002
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5875,
+      0.5875
+     ],
+     "hoy_gratis": [
+      0.32499999999999996,
+      0.32499999999999996
+     ],
+     "todo_pro": [
+      0.0875,
+      0.0875
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.8425,
+      0.8425
+     ],
+     "aviso": [
+      0.1525,
+      0.1525
+     ],
+     "nada": [
+      0.005,
+      0.005
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     1.845,
+     1.845
+    ],
+    "carta_olvido": [
+     2.705,
+     2.705
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.07,
+      0.07
+     ],
+     "hoy_gratis": [
+      0.5275,
+      0.5275
+     ],
+     "todo_pro": [
+      0.40249999999999997,
+      0.40249999999999997
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.3875,
+      0.3875
+     ],
+     "hoy_gratis": [
+      0.5399999999999999,
+      0.5399999999999999
+     ],
+     "todo_pro": [
+      0.07250000000000001,
+      0.07250000000000001
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5225,
+      0.5225
+     ],
+     "hoy_gratis": [
+      0.35250000000000004,
+      0.35250000000000004
+     ],
+     "todo_pro": [
+      0.125,
+      0.125
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.7424999999999999,
+      0.7424999999999999
+     ],
+     "aviso": [
+      0.25,
+      0.25
+     ],
+     "nada": [
+      0.0075,
+      0.0075
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     1.895,
+     1.895
+    ],
+    "carta_olvido": [
+     2.75,
+     2.75
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.13,
+      0.13
+     ],
+     "hoy_gratis": [
+      0.49500000000000005,
+      0.49500000000000005
+     ],
+     "todo_pro": [
+      0.375,
+      0.375
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.4566666666666667,
+      0.4566666666666667
+     ],
+     "hoy_gratis": [
+      0.49333333333333335,
+      0.49333333333333335
+     ],
+     "todo_pro": [
+      0.05000000000000001,
+      0.05000000000000001
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5816666666666667,
+      0.5816666666666667
+     ],
+     "hoy_gratis": [
+      0.3566666666666667,
+      0.3566666666666667
+     ],
+     "todo_pro": [
+      0.06166666666666667,
+      0.06166666666666667
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.8233333333333334,
+      0.8233333333333334
+     ],
+     "aviso": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "nada": [
+      0.005,
+      0.005
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     2.2266666666666666,
+     2.2266666666666666
+    ],
+    "carta_olvido": [
+     2.796666666666667,
+     2.796666666666667
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "grafica_pagar": {
+     "todo_gratis": [
+      0.07,
+      0.07
+     ],
+     "hoy_gratis": [
+      0.5825,
+      0.5825
+     ],
+     "todo_pro": [
+      0.3475,
+      0.3475
+     ]
+    },
+    "grafica_justo": {
+     "todo_gratis": [
+      0.445,
+      0.445
+     ],
+     "hoy_gratis": [
+      0.51,
+      0.51
+     ],
+     "todo_pro": [
+      0.045,
+      0.045
+     ]
+    },
+    "grafica_usar": {
+     "todo_gratis": [
+      0.5725,
+      0.5725
+     ],
+     "hoy_gratis": [
+      0.37250000000000005,
+      0.37250000000000005
+     ],
+     "todo_pro": [
+      0.05500000000000001,
+      0.05500000000000001
+     ]
+    },
+    "carta_negocio": {
+     "marcar": [
+      0.8049999999999999,
+      0.8049999999999999
+     ],
+     "aviso": [
+      0.19,
+      0.19
+     ],
+     "nada": [
+      0.005,
+      0.005
+     ]
+    }
+   },
+   "escalas": {
+    "candado": [
+     2.185,
+     2.185
+    ],
+    "carta_olvido": [
+     2.7750000000000004,
+     2.7750000000000004
+    ]
+   }
+  }
+ }
+}

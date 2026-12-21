@@ -62,11 +62,22 @@ los pasa a PNG).
 - Hoy = lo de hoy y lo que falta; Actividad = historial; cada renglón abre su lugar.
 - Vistas por hora: se pueden sacar de `patio_views.created_at` (migración nueva).
 
-## Preguntas abiertas (esperan el sí de Parco)
-1. ¿Gratis ve la gráfica solo de hoy y la comparación con un día normal y «Cuándo hay más
-   interés» quedan en Pro? (Si no, la gráfica regala lo de Pro.)
-2. ¿«Se acabó» también en platillos de la carta? Reabre «la carta no se acaba»
-   (`components/CLAUDE.md`, Seleccionar). Jev: 60 % de los de carta fija lo pide.
+## Gráfica y carta: decididas (Parco, 20 dic: «lo que nos dé más adopción en el arranque»
+## y «sí, o pregúntale a Jev»)
+Jev, segundo estudio (`docs/research/jev_hoy_pro_y_carta_2026-12-20.py` y su JSON; 24
+negocios con peso 51 y 36 comensales):
+1. **Gráfica: toda gratis en el arranque.** Abrirían y publicarían más: todo gratis 56 %,
+   solo hoy gratis 36 %, todo Pro 7 %. Un candado de Pro en Hoy desanima 2.1 de 4. Igual
+   en todos los giros (52 a 58 %). Para cobrar después, lo que más convierte es «solo hoy
+   gratis» (52 % pagaría; todo gratis 9 %) y es lo más justo (51 %). Por eso: gratis la
+   gráfica de hoy, la comparación con un día normal y «Cuándo hay más interés» mientras
+   dure el arranque; cuando Patio tenga negocios suficientes, la comparación y la mejor hora
+   vuelven a Pro. Cuándo cambia lo decide Parco; no se construye candado en Hoy por ahora.
+2. **«Se acabó» también en la carta: sí.** Negocios 81 % (aviso 18 %, nada 1 %), parejo
+   por giro (fonda 82, taquería 82, cocina económica 85, restaurante 74). Les preocupa que
+   se quede marcado (2.7 de 4): **vuelve solo al día siguiente**. Comensales confían más
+   así (53 % contra 43 % del aviso). Deroga «la carta no se acaba» (`components/CLAUDE.md`,
+   Seleccionar y deslizar) al construirlo.
 
 ## Siguiente (Parco, 20 dic: «me sigues»)
 1. Lista de **segmentos por trabajo** del negocio (Jobs to be Done, como `USER_TYPES.md`):

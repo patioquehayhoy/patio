@@ -4,8 +4,8 @@
 
 Leer [HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md). Hoy del negocio se rehace desde cero (HIG de
 gráficas, Jev 24 negocios): Parco eligió «El día en una frase», ya con número grande, menú en
-fotos por tipo de negocio, «Para hoy» y usuarios. Sin construir. Faltan dos síes de Parco
-(Pro de la gráfica y «Se acabó» en la carta), la lista de segmentos del negocio y revisar
+fotos por tipo de negocio, «Para hoy» y usuarios. Sin construir. Decidido con Jev: gráfica toda
+gratis en el arranque y «Se acabó» también en la carta (vuelve solo al otro día). Falta la lista de segmentos del negocio y revisar
 Crear y Menús con el mismo criterio. «Menú de hoy» prendido por defecto, en producción.
 
 ## Cierre 2026-12-20 (Claude) · «Menú de hoy» prendido

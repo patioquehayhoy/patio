@@ -1,0 +1,3157 @@
+{
+ "estudio": {
+  "nombre": "crear-y-menus",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican lo que venden hoy y la gente cercana lo ve en un mapa. Abajo tiene tres pestañas (Hoy, Menús y Mi Patio) y un botón «+» para crear.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas."
+  },
+  "preguntas": [
+   {
+    "id": "diario",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "lista": "El «+» abre una pantalla con opciones: arriba «Partir del último» (tu último menú con fotos, cambias lo que no hay y publicas), luego tomar foto o escribir a mano, y abajo avisos y promociones. La pestaña Menús es la lista de tus menús por fecha, con tu carta en su propio grupo.",
+     "recetario": "La pestaña Menús se vuelve «Tus platillos»: todos los que has hecho alguna vez, con su foto y su precio. Para lo de hoy, el «+» abre esa lista con lo de ayer ya palomeado: palomeas lo que hay, quitas lo que no y publicas; lo nuevo lo escribes o le tomas foto. Tu carta son los platillos marcados «siempre».",
+     "modos": "El «+» abre directo tu último menú listo para cambiar y publicar, y abajo cambias entre Menú, Aviso y Promoción, como Instagram cambia entre publicación, historia y reel. La pestaña Menús es la lista de tus menús por fecha."
+    },
+    "texto": "Son las 11 de la mañana y tienes que poner lo de hoy en la app antes de que llegue la gente. ¿Con cuál de las `opciones` lo harías más rápido todos los días?"
+   },
+   {
+    "id": "entiendo",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "lista": "El «+» abre una pantalla con opciones: arriba «Partir del último» (tu último menú con fotos, cambias lo que no hay y publicas), luego tomar foto o escribir a mano, y abajo avisos y promociones. La pestaña Menús es la lista de tus menús por fecha, con tu carta en su propio grupo.",
+     "recetario": "La pestaña Menús se vuelve «Tus platillos»: todos los que has hecho alguna vez, con su foto y su precio. Para lo de hoy, el «+» abre esa lista con lo de ayer ya palomeado: palomeas lo que hay, quitas lo que no y publicas; lo nuevo lo escribes o le tomas foto. Tu carta son los platillos marcados «siempre».",
+     "modos": "El «+» abre directo tu último menú listo para cambiar y publicar, y abajo cambias entre Menú, Aviso y Promoción, como Instagram cambia entre publicación, historia y reel. La pestaña Menús es la lista de tus menús por fecha."
+    },
+    "texto": "Es tu primera vez en la app y nadie te explica nada. ¿Cuál de las `opciones` entiendes sin ayuda?"
+   },
+   {
+    "id": "carta",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "lista": "El «+» abre una pantalla con opciones: arriba «Partir del último» (tu último menú con fotos, cambias lo que no hay y publicas), luego tomar foto o escribir a mano, y abajo avisos y promociones. La pestaña Menús es la lista de tus menús por fecha, con tu carta en su propio grupo.",
+     "recetario": "La pestaña Menús se vuelve «Tus platillos»: todos los que has hecho alguna vez, con su foto y su precio. Para lo de hoy, el «+» abre esa lista con lo de ayer ya palomeado: palomeas lo que hay, quitas lo que no y publicas; lo nuevo lo escribes o le tomas foto. Tu carta son los platillos marcados «siempre».",
+     "modos": "El «+» abre directo tu último menú listo para cambiar y publicar, y abajo cambias entre Menú, Aviso y Promoción, como Instagram cambia entre publicación, historia y reel. La pestaña Menús es la lista de tus menús por fecha."
+    },
+    "texto": "Piensa en un negocio que vende casi siempre lo mismo (una carta) y a veces un especial. ¿Cuál de las `opciones` le sirve más?"
+   },
+   {
+    "id": "recetario_util",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto te serviría ver juntos todos los platillos que has hecho alguna vez, con su foto y su precio, para armar el menú de cada día?"
+   },
+   {
+    "id": "modos_confunde",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Si al tocar «+» se abre directo tu menú y para mandar un aviso tienes que cambiar abajo a «Aviso», ¿qué tanto te confundiría?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.08,
+      "recetario": 0.81,
+      "modos": 0.11
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.35500000000000004,
+      "recetario": 0.56,
+      "modos": 0.08499999999999999
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ],
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.27,
+      "recetario": 0.68,
+      "modos": 0.05
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.04
+    },
+    "modos_confunde": {
+     "score": 2.63
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.125,
+      "recetario": 0.5349999999999999,
+      "modos": 0.34
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ],
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.15000000000000002,
+      "recetario": 0.79,
+      "modos": 0.06
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.1,
+      "recetario": 0.875,
+      "modos": 0.025
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.01
+    },
+    "modos_confunde": {
+     "score": 2.69
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.09,
+      "recetario": 0.56,
+      "modos": 0.35
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.41000000000000003,
+      "recetario": 0.495,
+      "modos": 0.095
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.105,
+      "recetario": 0.875,
+      "modos": 0.02
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.73
+    },
+    "modos_confunde": {
+     "score": 2.91
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.11499999999999999,
+      "recetario": 0.48,
+      "modos": 0.405
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.3,
+      "recetario": 0.665,
+      "modos": 0.035
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.105,
+      "recetario": 0.87,
+      "modos": 0.025
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.07
+    },
+    "modos_confunde": {
+     "score": 2.5
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.08499999999999999,
+      "recetario": 0.69,
+      "modos": 0.22499999999999998
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.405,
+      "recetario": 0.485,
+      "modos": 0.11
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.12,
+      "recetario": 0.81,
+      "modos": 0.07
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.92
+    },
+    "modos_confunde": {
+     "score": 2.59
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.13,
+      "recetario": 0.485,
+      "modos": 0.385
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.265,
+      "recetario": 0.485,
+      "modos": 0.25
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.14,
+      "recetario": 0.815,
+      "modos": 0.045
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.97
+    },
+    "modos_confunde": {
+     "score": 2.38
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.115,
+      "recetario": 0.45999999999999996,
+      "modos": 0.42500000000000004
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.41000000000000003,
+      "recetario": 0.5,
+      "modos": 0.09
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.1,
+      "recetario": 0.865,
+      "modos": 0.035
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.81
+    },
+    "modos_confunde": {
+     "score": 2.67
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.125,
+      "recetario": 0.535,
+      "modos": 0.34
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.43,
+      "recetario": 0.395,
+      "modos": 0.17500000000000002
+     },
+     "elige": "lista",
+     "ordenes": [
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.13,
+      "recetario": 0.855,
+      "modos": 0.015
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.98
+    },
+    "modos_confunde": {
+     "score": 2.6
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.18,
+      "recetario": 0.495,
+      "modos": 0.325
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.27,
+      "recetario": 0.6950000000000001,
+      "modos": 0.035
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.115,
+      "recetario": 0.855,
+      "modos": 0.03
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.49
+    },
+    "modos_confunde": {
+     "score": 2.92
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.09,
+      "recetario": 0.62,
+      "modos": 0.29000000000000004
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.33499999999999996,
+      "recetario": 0.435,
+      "modos": 0.22999999999999998
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ],
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.11000000000000001,
+      "recetario": 0.825,
+      "modos": 0.065
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.09
+    },
+    "modos_confunde": {
+     "score": 2.52
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.07500000000000001,
+      "recetario": 0.375,
+      "modos": 0.55
+     },
+     "elige": "modos",
+     "ordenes": [
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ],
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.215,
+      "recetario": 0.59,
+      "modos": 0.195
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.1,
+      "recetario": 0.815,
+      "modos": 0.08499999999999999
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.19
+    },
+    "modos_confunde": {
+     "score": 2.57
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.075,
+      "recetario": 0.5,
+      "modos": 0.42500000000000004
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.385,
+      "recetario": 0.51,
+      "modos": 0.105
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.12000000000000001,
+      "recetario": 0.86,
+      "modos": 0.02
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.08
+    },
+    "modos_confunde": {
+     "score": 2.82
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.08499999999999999,
+      "recetario": 0.485,
+      "modos": 0.43000000000000005
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.33,
+      "recetario": 0.625,
+      "modos": 0.045
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.095,
+      "recetario": 0.88,
+      "modos": 0.025
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.09
+    },
+    "modos_confunde": {
+     "score": 2.74
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.07,
+      "recetario": 0.755,
+      "modos": 0.175
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.45,
+      "recetario": 0.45999999999999996,
+      "modos": 0.09
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.11,
+      "recetario": 0.87,
+      "modos": 0.02
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.05
+    },
+    "modos_confunde": {
+     "score": 2.73
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.125,
+      "recetario": 0.43,
+      "modos": 0.445
+     },
+     "elige": "modos",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.2,
+      "recetario": 0.26,
+      "modos": 0.54
+     },
+     "elige": "modos",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.1,
+      "recetario": 0.835,
+      "modos": 0.065
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.9
+    },
+    "modos_confunde": {
+     "score": 2.47
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.13,
+      "recetario": 0.36,
+      "modos": 0.51
+     },
+     "elige": "modos",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.505,
+      "recetario": 0.24000000000000002,
+      "modos": 0.255
+     },
+     "elige": "lista",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.085,
+      "recetario": 0.86,
+      "modos": 0.055
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.93
+    },
+    "modos_confunde": {
+     "score": 2.46
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.14500000000000002,
+      "recetario": 0.525,
+      "modos": 0.33
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.515,
+      "recetario": 0.365,
+      "modos": 0.12000000000000001
+     },
+     "elige": "lista",
+     "ordenes": [
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.13,
+      "recetario": 0.855,
+      "modos": 0.015
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.94
+    },
+    "modos_confunde": {
+     "score": 2.55
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.13,
+      "recetario": 0.4,
+      "modos": 0.47000000000000003
+     },
+     "elige": "modos",
+     "ordenes": [
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.42500000000000004,
+      "recetario": 0.505,
+      "modos": 0.07
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.15,
+      "recetario": 0.825,
+      "modos": 0.025
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.95
+    },
+    "modos_confunde": {
+     "score": 2.67
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.08,
+      "recetario": 0.685,
+      "modos": 0.235
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.21000000000000002,
+      "recetario": 0.665,
+      "modos": 0.125
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.1,
+      "recetario": 0.835,
+      "modos": 0.065
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 2.85
+    },
+    "modos_confunde": {
+     "score": 2.66
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.13,
+      "recetario": 0.39,
+      "modos": 0.48
+     },
+     "elige": "modos",
+     "ordenes": [
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ],
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.265,
+      "recetario": 0.565,
+      "modos": 0.16999999999999998
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.095,
+      "recetario": 0.8300000000000001,
+      "modos": 0.075
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.0
+    },
+    "modos_confunde": {
+     "score": 2.59
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.095,
+      "recetario": 0.44000000000000006,
+      "modos": 0.465
+     },
+     "elige": "modos",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.32,
+      "recetario": 0.52,
+      "modos": 0.16
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.11,
+      "recetario": 0.875,
+      "modos": 0.015
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.13
+    },
+    "modos_confunde": {
+     "score": 2.42
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.095,
+      "recetario": 0.345,
+      "modos": 0.56
+     },
+     "elige": "modos",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "recetario",
+       "modos",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.29500000000000004,
+      "recetario": 0.42000000000000004,
+      "modos": 0.28500000000000003
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.1,
+      "recetario": 0.8300000000000001,
+      "modos": 0.07
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.22
+    },
+    "modos_confunde": {
+     "score": 2.5
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.09,
+      "recetario": 0.625,
+      "modos": 0.285
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "lista",
+       "recetario"
+      ],
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.46499999999999997,
+      "recetario": 0.4,
+      "modos": 0.135
+     },
+     "elige": "lista",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.12,
+      "recetario": 0.815,
+      "modos": 0.065
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.17
+    },
+    "modos_confunde": {
+     "score": 2.55
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "diario": {
+     "probabilidades": {
+      "lista": 0.175,
+      "recetario": 0.485,
+      "modos": 0.34
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    },
+    "entiendo": {
+     "probabilidades": {
+      "lista": 0.235,
+      "recetario": 0.63,
+      "modos": 0.135
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "lista",
+       "recetario",
+       "modos"
+      ],
+      [
+       "lista",
+       "modos",
+       "recetario"
+      ]
+     ]
+    },
+    "carta": {
+     "probabilidades": {
+      "lista": 0.095,
+      "recetario": 0.875,
+      "modos": 0.030000000000000002
+     },
+     "elige": "recetario",
+     "ordenes": [
+      [
+       "modos",
+       "recetario",
+       "lista"
+      ],
+      [
+       "recetario",
+       "lista",
+       "modos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": {
+     "score": 3.18
+    },
+    "modos_confunde": {
+     "score": 2.41
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.10666666666666667,
+      0.10979166666666666
+     ],
+     "recetario": [
+      0.5359803921568628,
+      0.5195833333333334
+     ],
+     "modos": [
+      0.3573529411764706,
+      0.370625
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.3318627450980392,
+      0.339375
+     ],
+     "recetario": [
+      0.5350980392156862,
+      0.5108333333333334
+     ],
+     "modos": [
+      0.13303921568627453,
+      0.14979166666666668
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.11950980392156864,
+      0.116875
+     ],
+     "recetario": [
+      0.8383333333333334,
+      0.8410416666666666
+     ],
+     "modos": [
+      0.042156862745098035,
+      0.042083333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     2.9868627450980396,
+     2.9912500000000004
+    ],
+    "modos_confunde": [
+     2.623333333333333,
+     2.6062499999999997
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {},
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.10666666666666667,
+      0.10979166666666666
+     ],
+     "recetario": [
+      0.5359803921568628,
+      0.5195833333333334
+     ],
+     "modos": [
+      0.3573529411764706,
+      0.370625
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.3318627450980392,
+      0.339375
+     ],
+     "recetario": [
+      0.5350980392156862,
+      0.5108333333333334
+     ],
+     "modos": [
+      0.13303921568627453,
+      0.14979166666666668
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.11950980392156864,
+      0.116875
+     ],
+     "recetario": [
+      0.8383333333333334,
+      0.8410416666666666
+     ],
+     "modos": [
+      0.042156862745098035,
+      0.042083333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     2.9868627450980396,
+     2.9912500000000004
+    ],
+    "modos_confunde": [
+     2.623333333333333,
+     2.6062499999999997
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "recetario": [
+      0.5375000000000001,
+      0.5375000000000001
+     ],
+     "modos": [
+      0.3575,
+      0.3575
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.23750000000000002,
+      0.23750000000000002
+     ],
+     "recetario": [
+      0.615,
+      0.615
+     ],
+     "modos": [
+      0.1475,
+      0.1475
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.0975,
+      0.0975
+     ],
+     "recetario": [
+      0.8325,
+      0.8325
+     ],
+     "modos": [
+      0.07,
+      0.07
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     2.925,
+     2.925
+    ],
+    "modos_confunde": [
+     2.625,
+     2.625
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.1275,
+      0.1275
+     ],
+     "recetario": [
+      0.395,
+      0.395
+     ],
+     "modos": [
+      0.47750000000000004,
+      0.47750000000000004
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.35250000000000004,
+      0.35250000000000004
+     ],
+     "recetario": [
+      0.25,
+      0.25
+     ],
+     "modos": [
+      0.3975,
+      0.3975
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.0925,
+      0.0925
+     ],
+     "recetario": [
+      0.8474999999999999,
+      0.8474999999999999
+     ],
+     "modos": [
+      0.06,
+      0.06
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     2.915,
+     2.915
+    ],
+    "modos_confunde": [
+     2.465,
+     2.465
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.075,
+      0.07500000000000001
+     ],
+     "recetario": [
+      0.4375,
+      0.4375
+     ],
+     "modos": [
+      0.48750000000000004,
+      0.48750000000000004
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.3,
+      0.3
+     ],
+     "recetario": [
+      0.5499999999999999,
+      0.55
+     ],
+     "modos": [
+      0.15,
+      0.15
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.11000000000000003,
+      0.11000000000000001
+     ],
+     "recetario": [
+      0.8375,
+      0.8374999999999999
+     ],
+     "modos": [
+      0.0525,
+      0.0525
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     3.1350000000000002,
+     3.135
+    ],
+    "modos_confunde": [
+     2.695,
+     2.695
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.11,
+      0.11
+     ],
+     "recetario": [
+      0.5449999999999999,
+      0.5449999999999999
+     ],
+     "modos": [
+      0.345,
+      0.34500000000000003
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.36000000000000004,
+      0.36000000000000004
+     ],
+     "recetario": [
+      0.49,
+      0.49
+     ],
+     "modos": [
+      0.15000000000000002,
+      0.15
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.12000000000000001,
+      0.12
+     ],
+     "recetario": [
+      0.83,
+      0.8300000000000001
+     ],
+     "modos": [
+      0.05000000000000001,
+      0.05000000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     2.9000000000000004,
+     2.9
+    ],
+    "modos_confunde": [
+     2.5466666666666664,
+     2.5466666666666664
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.1025,
+      0.1025
+     ],
+     "recetario": [
+      0.5962500000000001,
+      0.59625
+     ],
+     "modos": [
+      0.30124999999999996,
+      0.30125
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.30375,
+      0.30375
+     ],
+     "recetario": [
+      0.6275000000000001,
+      0.6275000000000001
+     ],
+     "modos": [
+      0.06875,
+      0.06875
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "recetario": [
+      0.8250000000000001,
+      0.825
+     ],
+     "modos": [
+      0.030000000000000002,
+      0.030000000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     2.9625,
+     2.9625
+    ],
+    "modos_confunde": [
+     2.6824999999999997,
+     2.6825
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.1325,
+      0.1325
+     ],
+     "recetario": [
+      0.5549999999999999,
+      0.5549999999999999
+     ],
+     "modos": [
+      0.3125,
+      0.3125
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.35,
+      0.35
+     ],
+     "recetario": [
+      0.515,
+      0.515
+     ],
+     "modos": [
+      0.135,
+      0.135
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.1075,
+      0.1075
+     ],
+     "recetario": [
+      0.845,
+      0.845
+     ],
+     "modos": [
+      0.0475,
+      0.0475
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     3.175,
+     3.175
+    ],
+    "modos_confunde": [
+     2.48,
+     2.48
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.095,
+      0.095
+     ],
+     "recetario": [
+      0.3925,
+      0.3925
+     ],
+     "modos": [
+      0.5125000000000001,
+      0.5125000000000001
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.3075,
+      0.3075
+     ],
+     "recetario": [
+      0.47000000000000003,
+      0.47000000000000003
+     ],
+     "modos": [
+      0.22250000000000003,
+      0.22250000000000003
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "recetario": [
+      0.8525,
+      0.8525
+     ],
+     "modos": [
+      0.0425,
+      0.0425
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     3.175,
+     3.175
+    ],
+    "modos_confunde": [
+     2.46,
+     2.46
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.1375,
+      0.1375
+     ],
+     "recetario": [
+      0.4625,
+      0.4625
+     ],
+     "modos": [
+      0.4,
+      0.4
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.47000000000000003,
+      0.47000000000000003
+     ],
+     "recetario": [
+      0.435,
+      0.435
+     ],
+     "modos": [
+      0.095,
+      0.095
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.14,
+      0.14
+     ],
+     "recetario": [
+      0.84,
+      0.84
+     ],
+     "modos": [
+      0.02,
+      0.02
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     2.9450000000000003,
+     2.9450000000000003
+    ],
+    "modos_confunde": [
+     2.61,
+     2.61
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.13166666666666668,
+      0.13166666666666668
+     ],
+     "recetario": [
+      0.5499999999999999,
+      0.5499999999999999
+     ],
+     "modos": [
+      0.31833333333333336,
+      0.31833333333333336
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.345,
+      0.345
+     ],
+     "recetario": [
+      0.5083333333333334,
+      0.5083333333333334
+     ],
+     "modos": [
+      0.14666666666666667,
+      0.14666666666666667
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.11833333333333335,
+      0.11833333333333335
+     ],
+     "recetario": [
+      0.8450000000000001,
+      0.8450000000000001
+     ],
+     "modos": [
+      0.03666666666666667,
+      0.03666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     2.8533333333333335,
+     2.8533333333333335
+    ],
+    "modos_confunde": [
+     2.6799999999999997,
+     2.6799999999999997
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "diario": {
+     "lista": [
+      0.0775,
+      0.0775
+     ],
+     "recetario": [
+      0.62,
+      0.62
+     ],
+     "modos": [
+      0.3025,
+      0.3025
+     ]
+    },
+    "entiendo": {
+     "lista": [
+      0.39,
+      0.39
+     ],
+     "recetario": [
+      0.5425,
+      0.5425
+     ],
+     "modos": [
+      0.0675,
+      0.0675
+     ]
+    },
+    "carta": {
+     "lista": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "recetario": [
+      0.875,
+      0.875
+     ],
+     "modos": [
+      0.0225,
+      0.0225
+     ]
+    }
+   },
+   "escalas": {
+    "recetario_util": [
+     3.07,
+     3.07
+    ],
+    "modos_confunde": [
+     2.7350000000000003,
+     2.7350000000000003
+    ]
+   }
+  }
+ }
+}

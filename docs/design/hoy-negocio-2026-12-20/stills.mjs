@@ -366,3 +366,73 @@ const phoneOn = (fn, d, c, cap, tab) => {
 };
 writeFileSync('k-crear-menus.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}</style></head><body>
 ${phoneOn(crearHoy, TYPICAL, LIGHT, 'Crear (el «+») · la comida del día\nPartir del último arriba, con fotos', 'crear')}${phoneOn(crearCarta, TYPICAL, LIGHT, 'Crear (el «+») · la carta fija\nLa carta arriba; el especial aparte', 'crear')}${phoneOn(menusHoy, TYPICAL, LIGHT, 'Pestaña Menús · la comida del día\nLa carta en su propio grupo', 'menus')}${phoneOn(menusCarta, TYPICAL, LIGHT, 'Pestaña Menús · la carta fija\nLa carta primero; especiales abajo', 'menus')}${phoneOn(crearHoy, TYPICAL, DARK, 'Crear (el «+») · la comida del día\noscuro', 'crear')}</body></html>`);
+
+// ───────── Crear y Menús desde cero: el recetario (Jev 20 dic: 54 % diario, 84 % carta) ─────────
+const photoTile = (i, c, on) => `<div style="position:relative;width:44px;height:44px"><img src="${DISH[i % 3]}" style="width:44px;height:44px;border-radius:11px;object-fit:cover;display:block">${on === undefined ? '' : `<div style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:${on ? c.accent : c.surface};border:${on ? 'none' : `1.5px solid ${c.mute}`};display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px ${c.surface}">${on ? ic('checkmark', 14, '#fff') : ''}</div>`}</div>`;
+const emptyTile = (c, on) => `<div style="position:relative;width:44px;height:44px"><div style="width:44px;height:44px;border-radius:11px;background:${c.iconBg};display:flex;align-items:center;justify-content:center">${ic('camera-outline', 20, c.mute)}</div>${on === undefined ? '' : `<div style="position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:${on ? c.accent : c.surface};border:${on ? 'none' : `1.5px solid ${c.mute}`};display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px ${c.surface}">${on ? ic('checkmark', 14, '#fff') : ''}</div>`}</div>`;
+const dish = (i, name, meta, c, on, opts = {}) => row(i === null ? emptyTile(c, on) : photoTile(i, c, on), `<div class="t" style="color:${opts.out ? c.mute : c.text}${opts.out ? ';text-decoration:line-through' : ''}">${name}</div>${sub(meta, c)}`, c, { right: opts.price ? `<div class="s" style="color:${opts.out ? c.mute : c.text};margin-left:8px">${opts.out ? 'Se acabó' : opts.price}</div>` : '' });
+const navBar = (left, title, right, c) => `<div style="height:44px;display:flex;align-items:center;justify-content:space-between"><div style="width:44px;height:44px;border-radius:50%;background:${c.glass};border:1px solid ${c.edge};display:flex;align-items:center;justify-content:center">${ic(left, 22, c.text)}</div><div class="t" style="color:${c.text};font-size:17px">${title}</div>${right}</div>`;
+const search = (c, t = 'Buscar en tus platillos') => `<div style="height:44px;border-radius:11px;background:${c.fill};display:flex;align-items:center;gap:8px;padding:0 12px;margin-top:12px">${ic('search', 17, c.mute)}<span class="s" style="color:${c.mute}">${t}</span></div>`;
+// 1 · El «+» abre un menú anclado (el de iOS, `action-sheet.tsx`), sin pantalla de en medio.
+function plusMenu(d, c) {
+  const base = head4(d, c) + menuCard4(d, c, 'diario') + pend4(d, c, 'diario');
+  const item = (t, i, s) => `<div style="display:flex;align-items:center;justify-content:space-between;padding:11px 16px;gap:16px"><div><div class="s" style="color:${c.text}">${t}</div>${s ? `<div class="note" style="color:${c.sec}">${s}</div>` : ''}</div>${ic(i, 20, c.text)}</div>`;
+  const menu = `<div style="position:absolute;right:16px;bottom:112px;width:270px;border-radius:18px;background:${c.glass};backdrop-filter:blur(20px);border:1px solid ${c.edge};box-shadow:0 4px 12px rgba(0,0,0,.14);overflow:hidden">${item('Lo de hoy', 'checkmark-circle-outline', 'Palomea lo que hay')}${item('Foto del menú', 'camera-outline', 'Patio lo escribe')}<div style="height:8px;background:${c.fill}"></div>${item('Aviso', 'notifications-outline')}${item('Promoción', 'megaphone-outline', 'Te quedan 8 de 8')}</div>`;
+  return `<div style="opacity:.35">${base}</div>${menu}`;
+}
+// 2 · Lo de hoy: tus platillos con lo de ayer palomeado.
+function loDeHoy(d, c, long) {
+  const nm = long ? ['Chiles en nogada con crema de nuez de Castilla', 'Pozole rojo de Guerrero estilo jueves'] : ['Mole con pollo', 'Chiles rellenos'];
+  return navBar('close', 'Lo de hoy', `<div style="height:36px;padding:0 14px;border-radius:9px;background:${c.accent};color:#fff;font:700 15px/36px N">Publicar</div>`, c)
+    + `<div class="note" style="color:${c.sec};margin:12px 12px 0">Ya están palomeados los del jueves. Quita lo que no hay y agrega lo&nbsp;nuevo.</div>`
+    + search(c)
+    + lab('Menú del día · $120', c) + group([
+      dish(0, 'Sopa de fideo', 'La hiciste 31 veces', c, true),
+      dish(null, 'Consomé de pollo', 'La última vez, hace 9 días', c, false),
+      dish(1, 'Arroz rojo', 'La hiciste 40 veces', c, true),
+    ].join(''), c)
+    + lab('Guisados', c) + group([
+      dish(2, nm[0], 'La hiciste 22 veces · 412 me gusta', c, true),
+      dish(0, nm[1], 'La hiciste 18 veces', c, true),
+      dish(1, 'Enchiladas verdes', 'La última vez, hace 3 semanas', c, false),
+    ].join(''), c)
+    + `<div style="margin-top:12px">${group(row(tile(ic('camera-outline', 22, c.accent), c), `<div class="t" style="color:${c.text}">Algo nuevo</div>${sub('Tómale foto o escríbelo', c)}`, c, { chevron: true }), c)}</div>`;
+}
+// 3 · Pestaña Platillos (antes Menús): todo lo que has hecho, por sección.
+function platillosTab(d, c) {
+  return `<div style="font:32px/39px M;color:${c.text};margin:4px 0 0">Platillos</div>` + search(c)
+    + lab('Lo ven hoy · 9', c) + group([
+      dish(0, 'Sopa de fideo', 'Menú del día · 31 veces', c, undefined, { price: '' }),
+      dish(2, 'Mole con pollo', 'Guisados · 22 veces · 412 me gusta', c, undefined, { price: '' }),
+      `<div class="row"><div class="lead"></div><div class="body note" style="color:${c.accent};font-weight:700">Ver los 9</div></div>`,
+    ].join(''), c)
+    + lab('Tu carta · la ven siempre', c) + group([
+      dish(1, 'Agua de jamaica', 'Bebidas', c, undefined, { price: '$25' }),
+      dish(null, 'Flan napolitano', 'Postres', c, undefined, { price: '$35' }),
+    ].join(''), c)
+    + lab('Los que más haces', c) + group([
+      dish(1, 'Arroz rojo', 'Menú del día · 40 veces', c),
+      dish(0, 'Chiles rellenos', 'Guisados · 18 veces', c),
+    ].join(''), c);
+}
+// 4 · Carta fija: la carta es la pestaña; lo de hoy es marcar lo que se acabó.
+function platillosCarta(d, c) {
+  return `<div style="font:32px/39px M;color:${c.text};margin:4px 0 0">Platillos</div>` + search(c)
+    + lab('Tacos · la ven siempre', c) + group([
+      dish(0, 'Pastor', 'Orden de 5', c, undefined, { price: '$85' }),
+      dish(1, 'Suadero', 'Orden de 5', c, undefined, { price: '$85', out: true }),
+      dish(2, 'Campechano', 'Orden de 5', c, undefined, { price: '$90' }),
+    ].join(''), c)
+    + lab('Especial de hoy', c) + group(dish(0, 'Pozole de los domingos', 'Solo hoy · vuelve a tu lista mañana', c, undefined, { price: '$95' }), c)
+    + `<div class="note" style="color:${c.sec};margin:8px 12px 0">Desliza un platillo para marcar que se acabó. Mañana vuelve&nbsp;solo.</div>`;
+}
+const phoneTab = (fn, d, c, cap, tab) => {
+  let html = phone(fn, d, c, cap);
+  if (tab === 'none') return html.replace(/<div style="height:120px"><\/div>\s*<div class="tabs">[\s\S]*<\/div><\/div><\/div>$/, '<div style="height:32px"></div></div></div>');
+  html = html.replace('<span style="color:' + c.text + '">Menús</span>', '<span style="color:' + c.text + '">Platillos</span>');
+  if (tab === 'platillos') html = html.replace('class="tb on" style="background:' + c.fill + '">' + ic('calendar', 24, c.accent) + '<span style="color:' + c.accent + '">Hoy</span>', 'class="tb">' + ic('calendar-outline', 24, c.text) + '<span style="color:' + c.text + '">Hoy</span>')
+    .replace('class="tb">' + ic('book-outline', 24, c.text) + '<span style="color:' + c.text + '">Platillos</span>', 'class="tb on" style="background:' + c.fill + '">' + ic('book', 24, c.accent) + '<span style="color:' + c.accent + '">Platillos</span>');
+  return html;
+};
+writeFileSync('l-recetario.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}</style></head><body>
+${phoneTab(plusMenu, T4, LIGHT, '1 · Tocas «+»\nun menú anclado, sin pantalla de en medio', 'hoy')}${phoneTab((d, c) => loDeHoy(d, c), T4, LIGHT, '2 · «Lo de hoy» (fonda)\nlo del jueves ya palomeado', 'none')}${phoneTab(platillosTab, T4, LIGHT, '3 · Pestaña Platillos (antes Menús)\nla comida del día', 'platillos')}${phoneTab(platillosCarta, T4, LIGHT, '4 · Pestaña Platillos\ntaquería con carta fija', 'platillos')}${phoneTab((d, c) => loDeHoy(d, c, true), T4, DARK, '5 · «Lo de hoy» · nombres largos\noscuro', 'none')}</body></html>`);

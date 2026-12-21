@@ -96,6 +96,37 @@ negocios con peso 51 y 36 comensales):
   El segmento se deduce (menús en los últimos 14 días frente a solo carta); nunca se
   pregunta.
 
+## Crear y Menús desde cero: el recetario (20 dic; Parco: «confío en ti»)
+Parco pidió el mismo criterio que con Hoy (desde cero, frontera, Jev) en vez de la vuelta de
+la imagen 8. Tres conceptos completos a Jev (`docs/research/jev_crear_y_menus_2026-12-20.py`,
+24 negocios):
+- **lista** (la imagen 8), **recetario** (Square, Uber Eats) y **modos** (el «+» de Instagram).
+- Más rápido a diario: recetario 54 %, modos 36 %, lista 11 %. Lo entiende sin ayuda:
+  recetario 54 %, lista 33 %, modos 13 %. Para la carta fija: recetario 84 %. Ver todos sus
+  platillos juntos sirve 3.0 de 4; los modos confunden 2.6 de 4. Igual en todos los giros
+  (la cafetería es la única que reparte entre recetario y modos).
+- Frontera: Square arma los menús con artículos de su biblioteca y «Agotado» vuelve solo al
+  cerrar el día ([Square 6424](https://squareup.com/help/us/en/article/6424-create-menus-with-square-for-restaurants),
+  [Square 6425](https://squareup.com/help/us/en/article/6425-managing-items-with-square-for-restaurants));
+  Uber Eats marca «agotado» hasta el día siguiente
+  ([Uber Eats Orders](https://merchants.ubereats.com/ie/en/resources/learning-center/uber-eats-orders-app)).
+
+**Decisión (`9-recetario-crear-y-platillos.png`):**
+1. El «+» abre el menú anclado de siempre (`action-sheet.tsx`): Lo de hoy · Foto del menú ·
+   Aviso · Promoción. Se va la pantalla Crear.
+2. **Lo de hoy:** tus platillos por sección con lo de la última vez ya palomeado; quitas lo
+   que no hay, palomeas lo que vuelve, «Algo nuevo» (foto o a mano) y «Publicar». Nunca se
+   publica sin pasar por aquí (regla del 21 nov).
+3. **La pestaña Menús pasa a «Platillos»:** lo que ven hoy, tu carta y todos los que has hecho
+   («los que más haces»), con buscador. Sale de la identidad del platillo (`dishKey`) y de los
+   menús de 60 días: el negocio no captura nada nuevo.
+4. **Carta fija:** la pestaña es su carta; deslizar marca «Se acabó» y vuelve solo mañana;
+   el especial de hoy va aparte y se va solo.
+5. El editor se queda para escribir y acomodar (lo abre «Algo nuevo» o tocar un platillo).
+Reabre: Menús como colección por fecha (6 dic; los menús por fecha quedan como historial
+dentro de Platillos), la pantalla Crear (24 nov) y «Partir del último» (lo absorbe el
+palomeado). Guardados↔Menús comparten piezas: Platillos sigue usando `Group`, `Row` y `Tile`.
+
 ## Siguiente (Parco, 20 dic: «me sigues»)
 1. ✅ Hecho en `USER_TYPES.md`. Lista de **segmentos por trabajo** del negocio (Jobs to be Done, como `USER_TYPES.md`):
    ejes cada cuánto cambia lo que vende (diario / a veces / fijo), dónde vende (local,

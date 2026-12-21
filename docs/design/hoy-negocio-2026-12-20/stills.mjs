@@ -449,3 +449,21 @@ ${step('D', 'Regresas a Hoy', 'Ya publicado: ves tu menú, quién te abre y lo q
 <div style="width:2px;background:#999;margin:60px 8px 0"></div>
 ${step('Aparte', 'Pestaña «Platillos»', 'Lo que hoy se llama «Menús». Todos tus platillos, para consultarlos o corregirlos.', phoneTab(platillosTab, T4, LIGHT, '', 'platillos'))}
 </body></html>`);
+
+// ───────── «Lo de hoy» sin platillos todavía (negocio nuevo) ─────────
+function loDeHoyVacio(d, c) {
+  return navBar('close', 'Lo de hoy', `<div style="height:36px;padding:0 14px;border-radius:9px;background:${c.fill};color:${c.mute};font:700 15px/36px N">Publicar</div>`, c)
+    + `<div style="font:700 21px/26px N;color:${c.text};margin:24px 12px 0">Tu primer menú</div><div class="note" style="color:${c.sec};margin:4px 12px 0">Después de este, tus platillos se guardan aquí y cada día solo&nbsp;palomeas.</div>`
+    + `<div style="margin-top:24px">${hero('camera-outline', 'Tómale foto a tu menú', 'El pizarrón, una hoja o la carta. Patio lo escribe&nbsp;solo.', c)}</div>`
+    + pair(['images-outline', 'Elegir de Fotos', 'Una o varias hojas'], ['create-outline', 'Escribir a mano', 'Platillo por platillo'], c);
+}
+function homeNuevo(d, c) {
+  return head4({ ...d, isNew: true, views: 0 }, c).replace('0</span><span class="unit" style="color:' + c.sec + '">personas', '0</span><span class="unit" style="color:' + c.sec + '">personas')
+    + box(`<div class="t" style="color:${c.text}">Todavía no publicas lo de&nbsp;hoy</div><div class="note" style="color:${c.sec};margin-bottom:12px">Publica tu primer menú y quienes están cerca te&nbsp;encuentran.</div>${cbtn('Publicar mi primer menú', c, 'accent')}`, c, 'margin-top:24px')
+    + label('Para hoy', c) + group(row(tile(ic('arrow-redo-outline', 22, c.sec), c), `<div class="s" style="color:${c.text}">Comparte tu&nbsp;ficha</div>${sub('Mándala por WhatsApp o&nbsp;Instagram', c)}`, c, { chevron: true }), c);
+}
+writeFileSync('n-vacio.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}body{gap:20px}</style></head><body>
+${step('A', 'Negocio nuevo: Hoy', 'Todavía no hay platillos ni personas.', phoneTab(homeNuevo, { ...TYPICAL, followers: [] }, LIGHT, '', 'hoy'))}${arrow}
+${step('B', '«Lo de hoy» la primera vez', 'Nada que palomear: foto, Fotos o a mano. Desde mañana ya palomeas.', phoneTab(loDeHoyVacio, TYPICAL, LIGHT, '', 'none'))}
+${step('B', 'Oscuro', '', phoneTab(loDeHoyVacio, TYPICAL, DARK, '', 'none'))}
+</body></html>`);

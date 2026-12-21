@@ -27,6 +27,15 @@ export type BusinessToday = {
   likedDishCount: number;
   /** La última reseña de hoy que se puede mostrar; cuántas fueron lo dice `reviewsToday`. */
   latestReview: TodayReview | null;
+  /** Personas que abrieron tu ficha hoy, hora por hora (0 a 23, Ciudad de México); null sin el servidor nuevo. */
+  viewsHours: number[] | null;
+  /** Un día igual, hora por hora (promedio de cuatro semanas); null sin historia. */
+  viewsHoursUsual: number[] | null;
+  /** Cuándo hay más interés (90 días, con 20 vistas o más): gratis en el arranque (20 dic 2026). */
+  peak: { weekday: number; hour: number } | null;
+  /** Reseñas sin respuesta del negocio (30 días) y la más reciente: van en «Para hoy». */
+  unansweredReviews: number;
+  latestUnanswered: TodayReview | null;
 };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -48,6 +57,17 @@ function reviewOf(raw: any): TodayReview | null {
   const avatar = text(raw?.avatar);
   const note = text(raw?.text);
   return { id, authorId: text(raw?.author_id), name, stars, ...(avatar ? { avatarUrl: avatar } : {}), ...(note ? { text: note } : {}) };
+}
+
+function hoursOf(raw: unknown): number[] | null {
+  if (!Array.isArray(raw) || raw.length !== 24) return null;
+  return raw.map((value) => Math.max(0, Number(value) || 0));
+}
+
+function peakOf(raw: any): BusinessToday['peak'] {
+  const weekday = Number(raw?.weekday);
+  const hour = Number(raw?.hour);
+  return Number.isInteger(weekday) && weekday >= 0 && weekday <= 6 && Number.isInteger(hour) && hour >= 0 && hour <= 23 ? { weekday, hour } : null;
 }
 
 export async function getBusinessToday(negocioId: string): Promise<BusinessToday | null> {
@@ -73,6 +93,11 @@ export async function getBusinessToday(negocioId: string): Promise<BusinessToday
     likedDishes: (Array.isArray(row.liked_dishes) ? row.liked_dishes.map(text) : topDishes.map((dish) => dish.name)).filter(Boolean).slice(0, 3),
     likedDishCount: row.liked_dish_count === null || row.liked_dish_count === undefined ? topDishes.length : Number(row.liked_dish_count),
     latestReview: reviewOf(row.latest_review),
+    viewsHours: hoursOf(row.views_hours),
+    viewsHoursUsual: hoursOf(row.views_hours_usual),
+    peak: peakOf(row.peak),
+    unansweredReviews: Number(row.unanswered_reviews ?? 0),
+    latestUnanswered: reviewOf(row.latest_unanswered),
   };
 }
 
@@ -175,4 +200,24 @@ const label = (sentence: RichSegment[], detail?: string) => [spoken(sentence), d
 /** Lo de hoy, en este orden: quién te siguió, qué gustó y quién te reseñó. Solo lo que pasó. */
 export function todayActivity(today: BusinessToday): TodayActivity[] {
   return [followersRow(today), likesRow(today), reviewsRow(today)].filter((row): row is TodayActivity => !!row);
+}
+
+const PLURAL_DAYS = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
+
+/** «Los domingos de 13:00 a 14:00» (reloj de 24 horas, como toda la app). */
+export function peakLabel(peak: { weekday: number; hour: number }): string {
+  return `Los ${PLURAL_DAYS[peak.weekday]} de ${peak.hour}:00 a ${(peak.hour + 1) % 24}:00`;
+}
+
+/**
+ * Las horas que enseña la gráfica: de las 9 a las 18 por lo menos, y más si hubo gente antes o
+ * después (hoy o en un día igual). Las horas que aún no llegan van vacías.
+ */
+export function chartHours(today: number[], usual: number[] | null): number[] {
+  const busy = (index: number) => (today[index] ?? 0) > 0 || (usual?.[index] ?? 0) > 0;
+  let first = 9;
+  let last = 18;
+  for (let hour = 0; hour < 24; hour++) if (busy(hour)) { first = Math.min(first, hour); break; }
+  for (let hour = 23; hour >= 0; hour--) if (busy(hour)) { last = Math.max(last, hour); break; }
+  return Array.from({ length: last - first + 1 }, (_, index) => first + index);
 }

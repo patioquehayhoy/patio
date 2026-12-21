@@ -45,8 +45,14 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
       // Los 8 «me gusta» de hoy, repartidos: suman lo mismo que el renglón de arriba.
       topDishes: dishes.map((dish, index) => ({ name: dish.displayName, likes: [4, 3, 1][index] })),
       followersTotal: followers.length,
-      newFollowers: [{ id: 'demo-dev1-1', name: 'Caro M.' }, { id: 'demo-dev1-2', name: 'Iván R.' }],
+      newFollowers: [{ id: 'demo-dev1-1', name: 'caro.mtz' }, { id: 'demo-dev1-2', name: 'ivan.rmz' }],
       likedDishes: dishes.map((dish) => dish.displayName), likedDishCount: dishes.length,
-      latestReview: { id: 'demo-review-today', authorId: 'demo-established-3', name: 'Pilar N.', stars: 5, text: 'La sopa de fideo como la de mi abuela' } },
+      latestReview: { id: 'demo-review-today', authorId: 'demo-established-3', name: 'pilar.nav', stars: 5, text: 'La sopa de fideo como la de mi abuela' },
+      // Las 86 de hoy, hora por hora (hasta las 14), y un domingo normal.
+      viewsHours: [0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 9, 17, 29, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      viewsHoursUsual: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 5, 10, 16, 13, 7, 4, 3, 1, 0, 0, 0, 0, 0],
+      peak: { weekday: 0, hour: 13 },
+      unansweredReviews: 1,
+      latestUnanswered: { id: 'demo-review-today', authorId: 'demo-established-3', name: 'pilar.nav', stars: 5, text: 'La sopa de fideo como la de mi abuela' } },
   };
 }

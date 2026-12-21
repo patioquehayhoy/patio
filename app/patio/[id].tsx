@@ -1287,7 +1287,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   const openOwnMenu = async (target: 'edit' | 'image') => {
     const menus = await loadMenuHistory().catch(() => []);
     const live = menus.find((menu) => menuPublicationState(menu) === 'live');
-    if (!live) { router.push('/crear'); return; }
+    if (!live) { router.push('/menu-hoy'); return; }
     setMenuData(editorSeed(live));
     router.push(target === 'edit' ? { pathname: '/menu-editar', params: { reuse: '1' } } : '/preview');
   };

@@ -127,6 +127,16 @@ Reabre: Menús como colección por fecha (6 dic; los menús por fecha quedan com
 dentro de Platillos), la pantalla Crear (24 nov) y «Partir del último» (lo absorbe el
 palomeado). Guardados↔Menús comparten piezas: Platillos sigue usando `Group`, `Row` y `Tile`.
 
+## Construido (20 dic, Parco: «dale con el + y Hoy»)
+- Auditoría antes de construir: con un menú de 9 platillos donde cambian 3, antes eran «+» →
+  Crear → Partir del último → borrar 3 renglones y escribir 3 → Publicar; ahora «+» → Lo de hoy →
+  6 toques → Publicar, y solo se escribe lo que nunca se había hecho. Mismo menú publicado
+  (`publishMenuNow`), así que la ficha, el póster y los avisos no cambian.
+- Hoy (still 7), el «+» con menú anclado y «Lo de hoy» (still 9 y 10). Migración 20261220120000
+  aplicada. Pruebas: `scripts/tests/dish-library.test.cjs`.
+- Falta: la pestaña «Platillos» (still 9, teléfonos 3 y 4), «Se acabó» en la carta (vuelve solo
+  mañana) y la variante de carta fija en Hoy («Tu carta»). Crear sigue como la primera vez.
+
 ## Siguiente (Parco, 20 dic: «me sigues»)
 1. ✅ Hecho en `USER_TYPES.md`. Lista de **segmentos por trabajo** del negocio (Jobs to be Done, como `USER_TYPES.md`):
    ejes cada cuánto cambia lo que vende (diario / a veces / fijo), dónde vende (local,

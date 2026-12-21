@@ -290,6 +290,7 @@ test('there are no lines between rows', () => {
     'app/foodie/seguidores.tsx tabs', // orilla de las pestañas fijas de seguidores y seguidos (la lista pasa por debajo), como Instagram
     'components/notice-compose.tsx strip', // orilla de la tira fija del aviso (Aviso y Promoción): lo que se elige corre por debajo (still aprobado, 8 dic)
     'app/explorar.tsx pinPointer', // la punta de un pin
+    'app/hoy.tsx grid', // las líneas de guía de la gráfica por hora (HIG, Charts: gridlines), no entre filas (20 dic 2026)
   ]);
   const wrong = [];
   visit((context) => {

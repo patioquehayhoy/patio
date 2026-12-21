@@ -7,7 +7,8 @@ import type { PatioGiroGlyph } from '@/lib/business-category-icons';
 import { Animated, Keyboard, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { ActionSheet } from '@/components/action-sheet';
 
 import { hasUnseenActivity, hasUnseenFoodieActivity } from '@/lib/activity-feed';
 import { iconCentering } from '@/lib/icon-optics';
@@ -63,6 +64,8 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
   const { theme } = useTheme();
   const styles = useMemo(() => makeStyles(theme), [theme]);
   const { translateY, reveal } = useTabBarTranslate();
+  const createRef = useRef<View>(null);
+  const [creating, setCreating] = useState(false);
   useEffect(() => {
     reveal();
   }, [pathname, reveal]);
@@ -137,13 +140,16 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
         <Edge radius={BOTTOM_TAB_HEIGHT / 2} />
       </View>
       {variant === 'fondero' && (
-        // «Crear» abre su pantalla completa (foto del menú, Fotos, a mano, avisos).
+        // El «+» abre el menú anclado de siempre (20 dic 2026, docs/HOY_NEGOCIO_2026-12-20.md):
+        // lo de hoy (palomear tus platillos), foto del menú, aviso y promoción. Sin pantalla de
+        // en medio (Jev: el recetario, 54 % más rápido a diario).
         <TouchableOpacity
+          ref={createRef}
           style={styles.create}
           activeOpacity={0.7}
-          onPress={() => { Keyboard.dismiss(); router.push('/crear'); }}
+          onPress={() => { Keyboard.dismiss(); setCreating(true); }}
           accessibilityRole="button"
-          accessibilityLabel="Crear: menú de hoy o un aviso">
+          accessibilityLabel="Crear: lo de hoy, foto del menú, aviso o promoción">
           {/* El vidrio se recorta adentro; la sombra queda afuera para que se vea el relieve. */}
           <View style={styles.createGlass} pointerEvents="none">
             <BlurView intensity={isDark ? 16 : 20} tint={isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
@@ -153,6 +159,19 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
         </TouchableOpacity>
       )}
       </View>
+      {variant === 'fondero' && (
+        <ActionSheet
+          visible={creating}
+          anchorRef={createRef}
+          onDismiss={() => setCreating(false)}
+          options={[
+            { label: 'Lo de hoy', sectionLabel: 'Menú', description: 'Palomea lo que hay', icon: 'checkmark-circle-outline', afterDismiss: true, onPress: () => router.push('/menu-hoy') },
+            { label: 'Foto del menú', description: 'Patio lo escribe', icon: 'camera-outline', afterDismiss: true, onPress: () => router.push({ pathname: '/foto-menu', params: { source: 'camera' } }) },
+            { label: 'Aviso', icon: 'notifications-outline', sectionLabel: 'Avisos', afterDismiss: true, onPress: () => router.push('/avisar') },
+            { label: 'Promoción', icon: 'megaphone-outline', afterDismiss: true, onPress: () => router.push('/aviso-especial') },
+          ]}
+        />
+      )}
     </Animated.View>
   );
 }

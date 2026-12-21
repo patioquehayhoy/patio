@@ -171,14 +171,18 @@ que salta. Solo en promociones (`promo`); la vista previa no dibuja controles.
 
 Decisión y datos: `docs/NAVEGACION_NEGOCIO_2026-12-01.md` (Jev, 24 negocios; Airbnb
 anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin vueltas:
-- **Hoy** (`app/hoy.tsx`, primera pestaña y donde aterriza el negocio; **en rediseño desde el 20 dic 2026**, ver `docs/HOY_NEGOCIO_2026-12-20.md`; lo de abajo es lo construido): «Lo que ven hoy»
-  (tocar edita) o, sin publicar, el estado + el beneficio en gris («Al publicarlo, lo ven
-  quienes te siguen y quien busca comer cerca») + «Publicar el menú» (encaje
-  lenguaje/mercado, `docs/LENGUAJE_NEGOCIO_2026-12-01.md`); vistas del día con la semana; «Lo de hoy»
-  (Hoy C, 8 dic: frases como la Actividad de Instagram, con caras y lo que escribieron en la
-  reseña, hasta tres renglones; si no ha pasado nada, lo dice); lo que más
-  gustó y, con Pro, cuándo hay más interés. Cada renglón abre lo suyo (la lista de
-  seguidores, Actividad), nunca otra pestaña encima.
+- **Hoy** (`app/hoy.tsx`, primera pestaña; rehecha desde cero el 20 dic 2026, still 7 de
+  `docs/design/hoy-negocio-2026-12-20/`, decisión en `docs/HOY_NEGOCIO_2026-12-20.md`): arriba el
+  número grande («86 personas · abrieron tu ficha hoy») contra un día igual; tu menú en fotos
+  («Se acabó algo») o, sin publicar, lo de la última vez con «Partir del último» y «Hoy no abro»;
+  «Hoy cierras» si avisaste; «Para hoy» (contestar reseñas, compartir el menú la primera semana,
+  dejar listo lo de mañana con `nextPublishSlot`); «Lo de hoy» con usuarios; «A qué hora te
+  abren» (barras por hora contra un día igual y «Cuándo hay más interés», gratis en el arranque;
+  RPC `business_today`, migración 20261220120000).
+- **El «+»** abre el menú anclado (`ActionSheet`): Lo de hoy · Foto del menú · Aviso · Promoción.
+  **Lo de hoy** (`app/menu-hoy.tsx`, `lib/dish-library.ts`): tus platillos de los menús
+  publicados, por sección, con lo de la última vez palomeado; «Publicar» (o «Programar» con
+  `para=manana`) y «Algo nuevo» (abre el editor con lo palomeado). Sin menús, va a Crear.
 - **Menús**: solo la colección. El que ven hoy va solo, en el primer grupo («Lo que ven
   hoy», 6 dic 2026), y los demás por periodo; el «···» de organizar es uno para toda la
   lista y va en la etiqueta del primer grupo. Lo de cada menú, en su fila (deslizar o

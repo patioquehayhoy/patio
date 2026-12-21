@@ -79,8 +79,25 @@ negocios con peso 51 y 36 comensales):
    así (53 % contra 43 % del aviso). Deroga «la carta no se acaba» (`components/CLAUDE.md`,
    Seleccionar y deslizar) al construirlo.
 
+## Cuarta vuelta y Crear/Menús (20 dic, esperan el sí de Parco)
+- `7-cotejo-con-la-app.png`: Hoy con todas las correcciones, en siete casos (fonda publicada,
+  sin publicar con 3 reseñas, carta fija, hoy cierra, negocio nuevo, límite, oscuro). La
+  gráfica y «Cuándo hay más interés» van en un solo grupo «A qué hora te abren», gratis.
+- `8-crear-y-menus-por-segmento.png`, revisión con los segmentos de `USER_TYPES.md`:
+  1. **Crear, la comida del día:** «Partir del último» pasa arriba y grande, con fotos (es
+     lo que más usa quien publica diario; Jev 49 %). Foto y a mano debajo; «Elegir de Fotos»
+     y «Para mañana» (`nextPublishSlot`) en filas.
+  2. **Crear, la carta fija:** arriba «Editar tu carta»; «Foto de la carta» y «Especial de
+     hoy» (lo que no está en la carta). Sin «Menú de hoy», que no es su trabajo.
+  3. **Avisos:** el renglón ya no dice «se acabó» (eso se marca en el platillo, Jev 81 %);
+     dice «cambio de horario».
+  4. **Menús:** la carta deja de vivir escondida al final de cada menú y tiene su grupo
+     «Tu carta». En la carta fija va primero y los especiales abajo.
+  El segmento se deduce (menús en los últimos 14 días frente a solo carta); nunca se
+  pregunta.
+
 ## Siguiente (Parco, 20 dic: «me sigues»)
-1. Lista de **segmentos por trabajo** del negocio (Jobs to be Done, como `USER_TYPES.md`):
+1. ✅ Hecho en `USER_TYPES.md`. Lista de **segmentos por trabajo** del negocio (Jobs to be Done, como `USER_TYPES.md`):
    ejes cada cuánto cambia lo que vende (diario / a veces / fijo), dónde vende (local,
    domicilio, tianguis o mercado, carrito), quién opera (solo, equipo, sucursales), plan
    (Gratis, Pro, Fundador) y etapa (nuevo, creciendo, establecido). Va como sección de

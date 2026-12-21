@@ -276,3 +276,86 @@ function opt3b(d, c, kind = 'diario', answered = false) {
 }
 writeFileSync('i-frase-3b.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}</style></head><body>
 ${phone((d, c) => opt3b(d, c), { ...TYPICAL, ...H_TYP }, LIGHT, 'Con usuarios\nReseña por contestar · claro')}${phone((d, c) => opt3b(d, c, 'diario', true), { ...TYPICAL, ...H_TYP }, LIGHT, 'Con usuarios\nReseña ya contestada · claro')}${phone((d, c) => opt3b(d, c), { ...LIMIT, ...H_LIM }, LIGHT, 'Con usuarios\nCaso límite (usuarios de 22 a 24)')}${phone((d, c) => opt3b(d, c, 'diario', true), { ...TYPICAL, ...H_TYP }, DARK, 'Con usuarios\nReseña ya contestada · oscuro')}</body></html>`);
+
+// ───────── cuarta vuelta: correcciones del cotejo con toda la app (20 dic) ─────────
+// Personas que abrieron la ficha; «Partir del último»; «Hoy cierras»; negocio nuevo; varias
+// reseñas; mañana según `nextPublishSlot`; gráfica y mejor hora gratis (Jev); «Se acabó» en carta.
+const faces4 = (k, c, start = 0) => {
+  if (k === 1) return `<img src="${FACES[start % 5]}" style="width:44px;height:44px;border-radius:50%;object-fit:cover;display:block">`;
+  return `<div class="avs">${[0, 1].map((i) => `<img src="${FACES[(start + i) % 5]}" class="av av${i}" style="object-fit:cover;box-shadow:0 0 0 2px ${c.surface}">`).join('')}</div>`;
+};
+function head4(d, c) {
+  const diff = d.views - d.usual, up = diff >= 0;
+  const cmp = d.isNew ? `<div class="note" style="color:${c.sec};margin-top:2px">Tu primera semana: la comparación llega en&nbsp;7&nbsp;días</div>`
+    : `<div class="cmp" style="color:${c.sec};font-weight:400">${ic(up ? 'arrow-up' : 'arrow-down', 15, up ? c.accent : c.sec, 'margin-right:4px')}${n(Math.abs(diff))} ${up ? 'más' : 'menos'} que un ${d.weekday}&nbsp;normal</div>`;
+  return `<div style="padding:4px 12px 0"><div class="kick" style="color:${c.sec}">Domingo 20 de diciembre</div><div style="display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap"><span style="font:44px/54px M;color:${c.text}">${n(d.views)}</span><span class="unit" style="color:${c.sec}">${d.views === 1 ? 'persona' : 'personas'}</span></div><div class="s" style="color:${c.text};margin-top:-2px">abrieron tu ficha&nbsp;hoy</div>${cmp}</div>`;
+}
+function menuCard4(d, c, kind) {
+  const box = (inner) => `<div class="group padded" style="background:${c.surface};border-color:${c.line};margin-top:24px">${inner}</div>`;
+  const top = (t, s) => `<div class="ph" style="margin-bottom:10px"><div><div class="t" style="color:${c.text}">${t}</div><div class="note" style="color:${c.sec}">${s}</div></div>${chev(c)}</div>`;
+  if (kind === 'cerrado') return box(`<div class="ph"><div><div class="t" style="color:${c.text}">Hoy cierras</div><div class="note" style="color:${c.sec}">Avisaste «Hoy no abrimos» a tus 48&nbsp;seguidores</div></div>${chev(c)}</div>`);
+  if (kind === 'carta') return box(top('Tu carta', 'La ven siempre · 14&nbsp;platillos') + photoStrip(c, '+11') + `<div style="display:flex;gap:8px;margin-top:12px">${cbtn('Se acabó algo', c)}${cbtn('Hoy no abro', c)}</div>`);
+  if (kind === 'nuevo') return box(top('Menú del día · $120', 'Lo ven hoy · 9&nbsp;platillos') + photoStrip(c) + `<div style="display:flex;gap:8px;margin-top:12px">${cbtn('Se acabó algo', c)}</div>`);
+  if (!d.published) return box(`<div class="t" style="color:${c.text}">Todavía no publicas lo de&nbsp;hoy</div><div class="note" style="color:${c.sec};margin-bottom:10px">La última vez: Menú del día · jueves 17 · 9&nbsp;platillos</div>${photoStrip(c)}<div style="display:flex;gap:8px;margin-top:12px;align-items:center">${cbtn('Partir del último', c, 'accent')}${cbtn('Hoy no abro', c)}</div>`);
+  return box(top('Menú del día · $120', 'Lo ven hoy · 9&nbsp;platillos') + photoStrip(c) + `<div style="display:flex;gap:8px;margin-top:12px">${cbtn('Se acabó algo', c)}</div>`);
+}
+function pend4(d, c, kind) {
+  const rows = [];
+  if (kind === 'nuevo') rows.push(row(tile(ic('arrow-redo-outline', 22, c.sec), c), `<div class="s" style="color:${c.text}">Comparte tu&nbsp;menú</div>${sub('Mándalo por WhatsApp o&nbsp;Instagram', c)}`, c, { chevron: true }));
+  if (d.reviews > 1) rows.push(row(faces4(2, c, 2), `<div class="s" style="color:${c.text}">Contesta ${d.reviews}&nbsp;reseñas</div>${sub(`La última, de <b>${d.review.name}</b>: «${d.review.text}»`, c, true)}`, c, { chevron: true }));
+  else if (d.reviews === 1) rows.push(row(faces4(1, c, 2), `<div class="s" style="color:${c.text}">Contesta a <b>${d.review.name}</b></div>${sub(`${d.review.stars} estrellas · «${d.review.text}»`, c, true)}`, c, { chevron: true }));
+  if (d.tomorrow) rows.push(row(tile(ic('calendar-outline', 22, c.sec), c), `<div class="s" style="color:${c.text}">Deja listo lo de&nbsp;mañana</div>${sub(`Sale solo mañana a las ${d.tomorrow}`, c)}`, c, { chevron: true }));
+  return rows.length ? label('Para hoy', c) + group(rows.join(''), c) : '';
+}
+function people4(d, c) {
+  if (!d.followers.length) return '';
+  return label('Lo de hoy', c) + group([
+    row(faces4(d.followers.length, c), `<div class="s" style="color:${c.text}">${d.followers.length > 1 ? `<b>${d.followers[0]}</b> y <b>${d.followers[1]}</b> empezaron` : `<b>${d.followers[0]}</b> empezó`} a&nbsp;seguirte</div>${sub(`${n(d.followersTotal)} ${d.followersTotal === 1 ? 'seguidor' : 'seguidores'}`, c)}`, c, { chevron: true }),
+    d.likes ? row(tile(ic('heart', 22, c.accent), c), `<div class="s" style="color:${c.text}">${n(d.likes)} me gusta en tus&nbsp;platillos</div>${sub(d.liked.map(([x, l]) => `${x} ${n(l)}`).join(' · '), c)}`, c, { chevron: true }) : '',
+  ].join(''), c);
+}
+function chart4(d, c) {
+  if (d.isNew) return label('A qué hora te abren', c) + group(hourChart({ ...d, weekday: 'día' }, c, 90).replace(/<span style="color:[^"]+;display:flex;align-items:center;gap:6px"><i style="width:14px;border-top[^]*?<\/span>/, ''), c, true);
+  return label('A qué hora te abren', c) + group(`<div style="padding:12px">${hourChart(d, c, 90)}</div>` + row(tile(ic('time-outline', 22, c.sec), c), `<div class="t" style="color:${c.text}">Cuándo hay más interés</div>${sub(d.peak, c)}`, c, { chevron: true }), c);
+}
+function opt4(d, c, kind = 'diario') {
+  if (kind === 'cerrado') return head4(d, c) + menuCard4(d, c, kind) + people4(d, c);
+  return head4(d, c) + menuCard4(d, c, kind) + pend4(d, c, kind) + people4(d, c) + chart4(d, c);
+}
+const T4 = { ...TYPICAL, ...H_TYP, reviews: 1, tomorrow: '8:00' };
+const L4 = { ...LIMIT, ...H_LIM, reviews: 3, tomorrow: '10:30' };
+const NEW4 = { ...TYPICAL, views: 7, isNew: true, followers: ['caro.mtz'], followersTotal: 1, likes: 0, reviews: 0, tomorrow: '8:00' };
+writeFileSync('j-cotejo.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}</style></head><body>
+${phone((d, c) => opt4(d, c), T4, LIGHT, 'Fonda que cambia diario\nYa publicó · claro')}${phone((d, c) => opt4({ ...d, published: false }, c), { ...T4, reviews: 3 }, LIGHT, 'Fonda · todavía no publica\n3 reseñas por contestar')}${phone((d, c) => opt4(d, c, 'carta'), { ...T4, views: 212, usual: 190, tomorrow: null }, LIGHT, 'Taquería o restaurante con carta\n(sin «mañana»: la carta no se programa)')}${phone((d, c) => opt4(d, c, 'cerrado'), { ...T4, views: 9, usual: 61 }, LIGHT, 'Hoy cierra\n(mandó «Hoy no abro»)')}${phone((d, c) => opt4(d, c, 'nuevo'), NEW4, LIGHT, 'Negocio nuevo\nprimera semana')}${phone((d, c) => opt4({ ...d, published: false }, c), L4, LIGHT, 'Caso límite\n12,480 personas, usuarios largos')}${phone((d, c) => opt4(d, c), T4, DARK, 'Fonda · ya publicó\noscuro')}</body></html>`);
+
+// ───────── Crear y Menús por segmento (20 dic) ─────────
+const screen = (title, inner, c, close = true) => `${close ? `<div style="height:44px;display:flex;align-items:center"><div style="width:44px;height:44px;border-radius:50%;background:${c.glass};border:1px solid ${c.edge};display:flex;align-items:center;justify-content:center">${ic('close', 22, c.text)}</div></div>` : ''}<div style="font:32px/39px M;color:${c.text};margin:4px 0 0">${title}</div>${inner}`;
+const box = (inner, c, extra = '') => `<div class="group padded" style="background:${c.surface};border-color:${c.line};${extra}">${inner}</div>`;
+const lab = (t, c, top = 24) => `<div class="label" style="color:${c.sec};margin-top:${top}px">${t}</div>`;
+const iconT = (name, c, color) => tile(ic(name, 22, color ?? c.sec), c);
+const hero = (icon, t, s, c, h = 160) => box(`<div style="min-height:${h - 24}px;display:flex;flex-direction:column;justify-content:flex-end">${iconT(icon, c, c.accent)}<div style="font:700 21px/26px N;color:${c.text};margin-top:16px">${t}</div><div class="note" style="color:${c.sec};margin-top:4px">${s}</div></div>`, c);
+const pair = (a, b, c) => `<div style="display:flex;gap:12px;margin-top:12px">${[a, b].map(([i, t, s]) => box(`<div style="min-height:88px;display:flex;flex-direction:column;justify-content:flex-end">${ic(i, 20, c.text)}<div class="t" style="color:${c.text};margin-top:8px">${t}</div><div class="note" style="color:${c.sec}">${s}</div></div>`, c, 'flex:1')).join('')}</div>`;
+const lastHero = (c) => box(`<div class="ph" style="margin-bottom:10px"><div><div style="font:700 21px/26px N;color:${c.text}">Partir del último</div><div class="note" style="color:${c.sec};margin-top:2px">Menú del día · jueves 17 · 9&nbsp;platillos</div></div>${chev(c)}</div>${photoStrip(c)}<div class="note" style="color:${c.sec};margin-top:10px">Cambias lo que no hay y&nbsp;publicas.</div>`, c);
+function crearHoy(d, c) {
+  return screen('Crear', lab('Menú de hoy', c, 16) + lastHero(c) + pair(['camera-outline', 'Tomar foto', 'El pizarrón o una hoja'], ['create-outline', 'Escribir a mano', 'Platillo por platillo'], c)
+    + `<div style="margin-top:12px">${group(row(iconT('images-outline', c), `<div class="t" style="color:${c.text}">Elegir de Fotos</div>${sub('Una o varias hojas', c)}`, c, { chevron: true }) + row(iconT('calendar-outline', c), `<div class="t" style="color:${c.text}">Para mañana</div>${sub('Sale solo mañana a las 8:00', c)}`, c, { chevron: true }), c)}</div>`
+    + lab('Avisos', c) + group(row(iconT('notifications-outline', c), `<div class="t" style="color:${c.text}">Avisar a quienes te siguen</div>${sub('Abrimos tarde, hoy no abrimos, cambio de&nbsp;horario', c)}`, c, { chevron: true }) + row(iconT('megaphone-outline', c), `<div class="t" style="color:${c.text}">Promoción</div>${sub('24 horas en tu ficha · te quedan 8 de 8', c)}`, c, { chevron: true }), c), c);
+}
+function crearCarta(d, c) {
+  return screen('Crear', lab('Tu carta', c, 16) + box(`<div class="ph" style="margin-bottom:10px"><div><div style="font:700 21px/26px N;color:${c.text}">Editar tu carta</div><div class="note" style="color:${c.sec};margin-top:2px">La ven siempre · 14&nbsp;platillos</div></div>${chev(c)}</div>${photoStrip(c, '+11')}`, c)
+    + pair(['camera-outline', 'Foto de la carta', 'Si cambió completa'], ['sparkles-outline', 'Especial de hoy', 'Algo que no está en la&nbsp;carta'], c)
+    + lab('Avisos', c) + group(row(iconT('notifications-outline', c), `<div class="t" style="color:${c.text}">Avisar a quienes te siguen</div>${sub('Abrimos tarde, hoy no abrimos, cambio de&nbsp;horario', c)}`, c, { chevron: true }) + row(iconT('megaphone-outline', c), `<div class="t" style="color:${c.text}">Promoción</div>${sub('24 horas en tu ficha · te quedan 8 de 8', c)}`, c, { chevron: true }), c), c);
+}
+const dtile = (m, dd, c, on) => `<div class="date" style="background:${on ? c.accent : c.iconBg};color:${on ? '#fff' : c.text}"><span>${m}</span><b>${dd}</b></div>`;
+const mrow = (lead, t, s, c) => row(lead, `<div class="t" style="color:${c.text}">${t}</div>${sub(s, c)}`, c);
+function menusHoy(d, c) {
+  return screen('Menús', lab('Lo que ven hoy', c, 16) + group(mrow(dtile('DIC', 20, c, true), 'Menú del día', 'Lo ven hoy · 9 platillos · $120', c), c)
+    + lab('Tu carta', c) + group(mrow(iconT('book-outline', c), 'Carta', 'La ven siempre, abajo del menú del día · 6&nbsp;platillos', c), c)
+    + lab('Esta semana', c) + group([mrow(dtile('DIC', 19, c), 'Menú del día', '9 platillos · $120', c), mrow(dtile('DIC', 18, c), 'Menú del día', '8 platillos · $120', c), mrow(dtile('DIC', 17, c), 'Menú navideño', '11 platillos · $180', c)].join(''), c), c, false);
+}
+function menusCarta(d, c) {
+  return screen('Menús', lab('Tu carta', c, 16) + group(mrow(iconT('book-outline', c, c.accent), 'Carta', 'La ven siempre · 14 platillos · 1 se acabó hoy', c), c)
+    + lab('Especiales', c) + group([mrow(dtile('DIC', 20, c, true), 'Pozole de los domingos', 'Lo ven hoy · 1 platillo · $95', c), mrow(dtile('DIC', 13, c), 'Pozole de los domingos', '1 platillo · $95', c)].join(''), c), c, false);
+}
+writeFileSync('k-crear-menus.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}</style></head><body>
+${phone(crearHoy, TYPICAL, LIGHT, 'Crear · la comida del día\nPartir del último arriba, con fotos')}${phone(crearCarta, TYPICAL, LIGHT, 'Crear · la carta fija\nLa carta arriba; el especial aparte')}${phone(menusHoy, TYPICAL, LIGHT, 'Menús · la comida del día\nLa carta en su propio grupo')}${phone(menusCarta, TYPICAL, LIGHT, 'Menús · la carta fija\nLa carta primero; especiales abajo')}${phone(crearHoy, TYPICAL, DARK, 'Crear · la comida del día\noscuro')}</body></html>`);

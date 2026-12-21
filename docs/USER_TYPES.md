@@ -69,6 +69,45 @@ Aquí solo se describe lo que existe en la app.
   persona. El sello Fundador aún no existe. En Planes ve Pro a $0 «como
   Fundador» con su fecha, y ya no ve la invitación.
 
+### Segmentos por trabajo del negocio (20 dic 2026)
+
+Gratis, Pro y Fundador dicen lo que **paga** un negocio. Los segmentos dicen **qué trabajo
+contrata a Patio para hacer**, y deciden qué ve en Hoy, en Crear y en Menús. Se agrupa por
+trabajo y no por giro: una taquería y un restaurante con carta hacen el mismo trabajo, y una
+fonda y un puesto de tianguis no. Método: Jobs to be Done (Christensen, Hall, Dillon y
+Duncan, «Know Your Customers' Jobs to Be Done», Harvard Business Review, sep 2016; Intercom,
+«Intercom on Jobs-to-be-Done», 2016). No es una práctica del CDF; es la que ya usa este
+documento con Visitante y Foodie. Los subgrupos de Jev (`docs/research/jev_panel.py`: fonda,
+cocina económica, taquería, antojitos, restaurante, cafetería, mariscos, tianguis…) son los
+giros que caen en cada segmento.
+
+**Ejes** (un negocio tiene un valor en cada uno):
+- **Cada cuánto cambia lo que vende:** diario · a veces · fijo (la carta).
+- **Dónde vende:** local fijo · tianguis o sobre ruedas (cambia de lugar por día) · solo a
+  domicilio · carrito o puesto.
+- **Quién lo opera:** una persona · equipo · sucursales.
+- **Etapa en Patio:** nuevo (primera semana, sin comparación) · creciendo · establecido.
+- **Plan:** Gratis · Pro · Fundador (arriba).
+
+**Segmentos:**
+
+| Segmento | Giros típicos | Trabajo («quiero que…») | Lo que hace cada día en Patio |
+|---|---|---|---|
+| La comida del día | fonda, cocina económica, comida corrida | sepan qué hay hoy antes de la hora de comer | publicar el menú partiendo del último, «Se acabó», «Hoy no abro» |
+| La carta fija | taquería, restaurante, cafetería, antojitos | me encuentren y vuelvan | «Se acabó» en la carta, «Hoy no abro», contestar reseñas, promociones |
+| El que se mueve | tianguis, sobre ruedas, carrito | sepan dónde estoy hoy y qué traigo | lo de la carta fija más dónde se pone hoy |
+| La cocina en casa | solo a domicilio | me pidan por WhatsApp | publicar y compartir el menú; sin mapa ni distancia |
+| El equipo o la cadena | negocio con empleados, sucursales | publique quien esté, sin depender de mí | un solo Hoy; lo que hace uno sale de los pendientes de todos |
+
+**La etapa cambia lo que se ve, no el segmento:** el nuevo ve «Comparte tu menú» y no ve
+comparación (no hay días normales todavía); el establecido ve la comparación y la mejor hora
+(gratis en el arranque, Pro después: `docs/HOY_NEGOCIO_2026-12-20.md`).
+
+**Lado difícil:** que el negocio publique o actualice cada día. Para «La comida del día» es
+publicar; para la carta fija y el que se mueve es marcar lo que se acabó, decir que hoy no
+abre o dónde se pone. Toda pantalla de negocio se revisa con los cinco segmentos y con las
+tres etapas.
+
 ## Reglas
 
 - La privacidad vive en cada lista, no en el perfil. Lo que se administra:

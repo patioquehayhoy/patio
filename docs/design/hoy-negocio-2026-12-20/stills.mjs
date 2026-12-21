@@ -357,5 +357,12 @@ function menusCarta(d, c) {
   return screen('Menús', lab('Tu carta', c, 16) + group(mrow(iconT('book-outline', c, c.accent), 'Carta', 'La ven siempre · 14 platillos · 1 se acabó hoy', c), c)
     + lab('Especiales', c) + group([mrow(dtile('DIC', 20, c, true), 'Pozole de los domingos', 'Lo ven hoy · 1 platillo · $95', c), mrow(dtile('DIC', 13, c), 'Pozole de los domingos', '1 platillo · $95', c)].join(''), c), c, false);
 }
+// Crear se abre a pantalla completa, sin barra; Menús lleva su pestaña elegida.
+const phoneOn = (fn, d, c, cap, tab) => {
+  const html = phone(fn, d, c, cap);
+  if (tab === 'crear') return html.replace(/<div style="height:120px"><\/div>\s*<div class="tabs">[\s\S]*<\/div><\/div><\/div>$/, '<div style="height:32px"></div></div></div>');
+  return html.replace('class="tb on" style="background:' + c.fill + '">' + ic('calendar', 24, c.accent) + '<span style="color:' + c.accent + '">Hoy</span>', 'class="tb">' + ic('calendar-outline', 24, c.text) + '<span style="color:' + c.text + '">Hoy</span>')
+    .replace('class="tb">' + ic('book-outline', 24, c.text) + '<span style="color:' + c.text + '">Menús</span>', 'class="tb on" style="background:' + c.fill + '">' + ic('book', 24, c.accent) + '<span style="color:' + c.accent + '">Menús</span>');
+};
 writeFileSync('k-crear-menus.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}</style></head><body>
-${phone(crearHoy, TYPICAL, LIGHT, 'Crear · la comida del día\nPartir del último arriba, con fotos')}${phone(crearCarta, TYPICAL, LIGHT, 'Crear · la carta fija\nLa carta arriba; el especial aparte')}${phone(menusHoy, TYPICAL, LIGHT, 'Menús · la comida del día\nLa carta en su propio grupo')}${phone(menusCarta, TYPICAL, LIGHT, 'Menús · la carta fija\nLa carta primero; especiales abajo')}${phone(crearHoy, TYPICAL, DARK, 'Crear · la comida del día\noscuro')}</body></html>`);
+${phoneOn(crearHoy, TYPICAL, LIGHT, 'Crear (el «+») · la comida del día\nPartir del último arriba, con fotos', 'crear')}${phoneOn(crearCarta, TYPICAL, LIGHT, 'Crear (el «+») · la carta fija\nLa carta arriba; el especial aparte', 'crear')}${phoneOn(menusHoy, TYPICAL, LIGHT, 'Pestaña Menús · la comida del día\nLa carta en su propio grupo', 'menus')}${phoneOn(menusCarta, TYPICAL, LIGHT, 'Pestaña Menús · la carta fija\nLa carta primero; especiales abajo', 'menus')}${phoneOn(crearHoy, TYPICAL, DARK, 'Crear (el «+») · la comida del día\noscuro', 'crear')}</body></html>`);

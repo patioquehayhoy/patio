@@ -80,7 +80,7 @@ negocios con peso 51 y 36 comensales):
    Seleccionar y deslizar) al construirlo.
 
 ## Cuarta vuelta y Crear/Menús (20 dic, esperan el sí de Parco)
-- `7-cotejo-con-la-app.png`: Hoy con todas las correcciones, en siete casos (fonda publicada,
+- `7-cotejo-con-la-app.png` (**aprobado por Parco, 20 dic**, con avisos y promoción): Hoy con todas las correcciones, en siete casos (fonda publicada,
   sin publicar con 3 reseñas, carta fija, hoy cierra, negocio nuevo, límite, oscuro). La
   gráfica y «Cuándo hay más interés» van en un solo grupo «A qué hora te abren», gratis.
 - `8-crear-y-menus-por-segmento.png`, revisión con los segmentos de `USER_TYPES.md`:

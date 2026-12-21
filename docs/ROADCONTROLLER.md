@@ -1,6 +1,14 @@
 # ROADCONTROLLER — Patio
 
-> **Corte vigente — 2026-11-09 (Claude).** Lado difícil hoy: el negocio que
+> **Corte vigente — 2026-12-20 (Claude).** Lado difícil hoy: el negocio que publica su menú
+> diario. MVP congelado ([CIERRE_MVP](CIERRE_MVP_2026-12-02.md)); producción con migraciones
+> hasta `20261220090000`. En curso: rediseño de Hoy del negocio ([HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md)),
+> después segmentos del negocio y revisión de Crear y Menús. Bloquea la salida: QA de Parco,
+> licencias de fuentes, dominio `quehayhoy.mx`, build de EAS, reenvío a Apple y prueba
+> cerrada de Play. Retomar por [HANDOFF](HANDOFF.md) y [Pendientes](PENDING_LAUNCH_2026-10-12.md).
+> Los cortes de abajo son historia.
+
+> **Corte 2026-11-09 (Claude), historia.** Lado difícil hoy: el negocio que
 > publica su menú diario. Rama `main` con push directo. **Producción al día**
 > (verificado 16:42 UTC): migraciones hasta `20261109120000` y funciones del
 > 9 nov — foto del lugar, avisos de operación gratis, «Hoy» con vistas

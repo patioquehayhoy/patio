@@ -1,0 +1,5906 @@
+{
+ "estudio": {
+  "nombre": "hoy-negocio",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican lo que venden hoy y la gente cercana lo ve en un mapa y en una pestaña con fotos, como Instagram. La primera pantalla del negocio se llama «Hoy» y es la que ve cada vez que abre la app."
+  },
+  "preguntas": [
+   {
+    "id": "cambia",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "diario": "Cada día vendo cosas distintas.",
+     "semana": "Cambio algunas cosas en la semana, no todos los días.",
+     "fijo": "Vendo casi siempre lo mismo."
+    },
+    "texto": "¿Cuál de las `opciones` se parece más a tu negocio?"
+   },
+   {
+    "id": "cabeza_rapido",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "frase": "Arriba, en letra muy grande, una frase completa: «86 personas vieron tu menú». Debajo, chico: «22 más que un domingo normal». Ocupa tres renglones grandes.",
+     "numero": "Arriba, un número muy grande, «86», y a su lado «vistas hoy». Debajo, chico: «22 más que un domingo normal». Ocupa un renglón grande.",
+     "tres_numeros": "Arriba, tres números en fila, cada uno con su palabra: «86 vistas · 2 seguidores nuevos · 8 me gusta». Sin comparación. Ocupa un renglón."
+    },
+    "texto": "Abres la app a la 1 de la tarde, con prisa. ¿Con cuál de las `opciones` entiendes más rápido cómo te va hoy?"
+   },
+   {
+    "id": "cabeza_diario",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "frase": "Arriba, en letra muy grande, una frase completa: «86 personas vieron tu menú». Debajo, chico: «22 más que un domingo normal». Ocupa tres renglones grandes.",
+     "numero": "Arriba, un número muy grande, «86», y a su lado «vistas hoy». Debajo, chico: «22 más que un domingo normal». Ocupa un renglón grande.",
+     "tres_numeros": "Arriba, tres números en fila, cada uno con su palabra: «86 vistas · 2 seguidores nuevos · 8 me gusta». Sin comparación. Ocupa un renglón."
+    },
+    "texto": "Vas a ver esta pantalla todos los días. ¿Cuál de las `opciones` te cansaría menos de ver diario?"
+   },
+   {
+    "id": "volver",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "cuantos": "Cuánta gente vio lo tuyo hoy.",
+     "comparacion": "Si hoy te vieron más o menos que un día normal.",
+     "personas": "Quién te empezó a seguir y qué te escribieron, con su foto y su nombre.",
+     "platillos": "Cuáles de tus platillos gustaron más.",
+     "hora": "A qué hora te buscan más.",
+     "pendientes": "Lo que te falta hacer: contestar una reseña, dejar listo lo de mañana."
+    },
+    "texto": "De las `opciones`, ¿cuál es la que más te haría abrir la app todos los días?"
+   },
+   {
+    "id": "publicar",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "boton": "Arriba, «Todavía no publicas el menú de hoy» en letra grande y un botón naranja ancho que dice «Publicar el menú».",
+     "hueco": "Arriba, un recuadro vacío del tamaño de tus fotos que dice «Aquí va lo de hoy»; tocarlo abre para publicar. Sin botón naranja.",
+     "renglon": "Un solo renglón arriba, «Publica lo de hoy ›», del tamaño de los demás, y debajo todo lo de siempre (cómo te fue ayer, tus seguidores).",
+     "ayer": "Arriba, lo que publicaste la última vez con sus fotos y «Usar de nuevo»: se abre ya lleno para que cambies solo lo que no hay hoy."
+    },
+    "texto": "Son las 11 y todavía no subes lo de hoy. ¿Con cuál de las `opciones` es más probable que lo subas en ese momento?"
+   },
+   {
+    "id": "publicar_molesta",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "boton": "Arriba, «Todavía no publicas el menú de hoy» en letra grande y un botón naranja ancho que dice «Publicar el menú».",
+     "hueco": "Arriba, un recuadro vacío del tamaño de tus fotos que dice «Aquí va lo de hoy»; tocarlo abre para publicar. Sin botón naranja.",
+     "renglon": "Un solo renglón arriba, «Publica lo de hoy ›», del tamaño de los demás, y debajo todo lo de siempre (cómo te fue ayer, tus seguidores).",
+     "ayer": "Arriba, lo que publicaste la última vez con sus fotos y «Usar de nuevo»: se abre ya lleno para que cambies solo lo que no hay hoy."
+    },
+    "texto": "Hay días que no vas a subir nada nuevo. ¿Cuál de las `opciones` te molestaría menos ver esos días?"
+   },
+   {
+    "id": "fijo_arriba",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "fotos": "Tus platillos en fotos, como los ve la gente.",
+     "se_acabo": "Marcar rápido lo que se acabó hoy o si hoy no abres.",
+     "aviso": "Mandar un aviso o una promoción de hoy a quienes te siguen.",
+     "numeros": "Cuánta gente te vio y si fue más que un día normal."
+    },
+    "texto": "Imagina que lo que vendes casi no cambia. ¿Cuál de las `opciones` te sirve más arriba en «Hoy»?"
+   },
+   {
+    "id": "frase_larga",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Si lo primero que ves cada día es una frase grande de tres renglones («86 personas vieron tu menú»), ¿qué tanto te estorba?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "n01": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.955,
+      "semana": 0.045,
+      "fijo": 0.0
+     },
+     "elige": "diario",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.13,
+      "numero": 0.845,
+      "tres_numeros": 0.025
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ],
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.04,
+      "numero": 0.6799999999999999,
+      "tres_numeros": 0.28
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.185,
+      "comparacion": 0.03,
+      "personas": 0.32,
+      "platillos": 0.135,
+      "hora": 0.02,
+      "pendientes": 0.31
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "pendientes",
+       "platillos",
+       "cuantos",
+       "comparacion",
+       "personas",
+       "hora"
+      ],
+      [
+       "cuantos",
+       "personas",
+       "hora",
+       "platillos",
+       "pendientes",
+       "comparacion"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.395,
+      "hueco": 0.01,
+      "renglon": 0.015,
+      "ayer": 0.5800000000000001
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "boton",
+       "renglon",
+       "ayer"
+      ],
+      [
+       "renglon",
+       "ayer",
+       "hueco",
+       "boton"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.03,
+      "hueco": 0.05,
+      "renglon": 0.14500000000000002,
+      "ayer": 0.7749999999999999
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.4,
+      "se_acabo": 0.505,
+      "aviso": 0.095,
+      "numeros": 0.0
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "fotos",
+       "numeros",
+       "se_acabo",
+       "aviso"
+      ],
+      [
+       "numeros",
+       "fotos",
+       "se_acabo",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.61
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.25,
+      "semana": 0.36,
+      "fijo": 0.39
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ],
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.1,
+      "numero": 0.885,
+      "tres_numeros": 0.015
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.07,
+      "numero": 0.555,
+      "tres_numeros": 0.375
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.225,
+      "comparacion": 0.03,
+      "personas": 0.245,
+      "platillos": 0.08,
+      "hora": 0.015,
+      "pendientes": 0.405
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "comparacion",
+       "pendientes",
+       "personas",
+       "cuantos",
+       "hora",
+       "platillos"
+      ],
+      [
+       "comparacion",
+       "hora",
+       "platillos",
+       "pendientes",
+       "personas",
+       "cuantos"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.38,
+      "hueco": 0.01,
+      "renglon": 0.005,
+      "ayer": 0.605
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.035,
+      "hueco": 0.02,
+      "renglon": 0.125,
+      "ayer": 0.8200000000000001
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "boton",
+       "ayer",
+       "hueco",
+       "renglon"
+      ],
+      [
+       "ayer",
+       "boton",
+       "hueco",
+       "renglon"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.25,
+      "se_acabo": 0.7,
+      "aviso": 0.045000000000000005,
+      "numeros": 0.005
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "numeros",
+       "se_acabo",
+       "aviso",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "numeros",
+       "aviso",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.71
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.29,
+      "semana": 0.275,
+      "fijo": 0.435
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "diario",
+       "semana",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.31,
+      "numero": 0.665,
+      "tres_numeros": 0.025
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.055,
+      "numero": 0.67,
+      "tres_numeros": 0.275
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.345,
+      "comparacion": 0.07,
+      "personas": 0.22,
+      "platillos": 0.025,
+      "hora": 0.01,
+      "pendientes": 0.33
+     },
+     "elige": "cuantos",
+     "ordenes": [
+      [
+       "personas",
+       "cuantos",
+       "hora",
+       "pendientes",
+       "platillos",
+       "comparacion"
+      ],
+      [
+       "pendientes",
+       "platillos",
+       "personas",
+       "comparacion",
+       "cuantos",
+       "hora"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.585,
+      "hueco": 0.01,
+      "renglon": 0.01,
+      "ayer": 0.395
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "boton",
+       "ayer",
+       "hueco",
+       "renglon"
+      ],
+      [
+       "ayer",
+       "boton",
+       "hueco",
+       "renglon"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.05,
+      "hueco": 0.05500000000000001,
+      "renglon": 0.135,
+      "ayer": 0.76
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "hueco",
+       "renglon",
+       "boton"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.35,
+      "se_acabo": 0.5900000000000001,
+      "aviso": 0.05,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "numeros",
+       "fotos",
+       "aviso",
+       "se_acabo"
+      ],
+      [
+       "fotos",
+       "numeros",
+       "aviso",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.59
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.29000000000000004,
+      "semana": 0.195,
+      "fijo": 0.515
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "diario",
+       "semana",
+       "fijo"
+      ],
+      [
+       "semana",
+       "fijo",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.155,
+      "numero": 0.8300000000000001,
+      "tres_numeros": 0.015
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.05,
+      "numero": 0.63,
+      "tres_numeros": 0.32
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.23500000000000001,
+      "comparacion": 0.075,
+      "personas": 0.28500000000000003,
+      "platillos": 0.075,
+      "hora": 0.025,
+      "pendientes": 0.30500000000000005
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "cuantos",
+       "pendientes",
+       "comparacion",
+       "platillos",
+       "personas",
+       "hora"
+      ],
+      [
+       "platillos",
+       "hora",
+       "comparacion",
+       "cuantos",
+       "pendientes",
+       "personas"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.505,
+      "hueco": 0.025,
+      "renglon": 0.01,
+      "ayer": 0.45999999999999996
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "ayer",
+       "hueco",
+       "renglon",
+       "boton"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.04,
+      "hueco": 0.04,
+      "renglon": 0.10500000000000001,
+      "ayer": 0.815
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.225,
+      "se_acabo": 0.665,
+      "aviso": 0.095,
+      "numeros": 0.015
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "se_acabo",
+       "numeros",
+       "fotos",
+       "aviso"
+      ],
+      [
+       "aviso",
+       "fotos",
+       "numeros",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.32
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.315,
+      "semana": 0.175,
+      "fijo": 0.51
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.155,
+      "numero": 0.8049999999999999,
+      "tres_numeros": 0.04
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.03,
+      "numero": 0.645,
+      "tres_numeros": 0.325
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.2,
+      "comparacion": 0.035,
+      "personas": 0.145,
+      "platillos": 0.09,
+      "hora": 0.08499999999999999,
+      "pendientes": 0.445
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "hora",
+       "platillos",
+       "comparacion",
+       "pendientes",
+       "personas",
+       "cuantos"
+      ],
+      [
+       "hora",
+       "personas",
+       "cuantos",
+       "platillos",
+       "comparacion",
+       "pendientes"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.495,
+      "hueco": 0.015,
+      "renglon": 0.01,
+      "ayer": 0.48
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.04,
+      "hueco": 0.025,
+      "renglon": 0.135,
+      "ayer": 0.8
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.18,
+      "se_acabo": 0.75,
+      "aviso": 0.07,
+      "numeros": 0.0
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "se_acabo",
+       "numeros",
+       "fotos",
+       "aviso"
+      ],
+      [
+       "fotos",
+       "se_acabo",
+       "aviso",
+       "numeros"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.57
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.31,
+      "semana": 0.35,
+      "fijo": 0.33999999999999997
+     },
+     "elige": "semana",
+     "ordenes": [
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ],
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.02,
+      "numero": 0.94,
+      "tres_numeros": 0.04
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.04,
+      "numero": 0.625,
+      "tres_numeros": 0.33499999999999996
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.185,
+      "comparacion": 0.06,
+      "personas": 0.1,
+      "platillos": 0.07,
+      "hora": 0.035,
+      "pendientes": 0.55
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "personas",
+       "cuantos",
+       "hora",
+       "platillos",
+       "pendientes",
+       "comparacion"
+      ],
+      [
+       "personas",
+       "cuantos",
+       "pendientes",
+       "platillos",
+       "comparacion",
+       "hora"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.315,
+      "hueco": 0.015,
+      "renglon": 0.02,
+      "ayer": 0.65
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.02,
+      "hueco": 0.015,
+      "renglon": 0.07500000000000001,
+      "ayer": 0.89
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "boton",
+       "hueco",
+       "renglon",
+       "ayer"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.24,
+      "se_acabo": 0.665,
+      "aviso": 0.08,
+      "numeros": 0.015
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "se_acabo",
+       "fotos",
+       "numeros",
+       "aviso"
+      ],
+      [
+       "aviso",
+       "se_acabo",
+       "numeros",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.13
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.4,
+      "semana": 0.18,
+      "fijo": 0.42000000000000004
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "diario",
+       "semana",
+       "fijo"
+      ],
+      [
+       "diario",
+       "fijo",
+       "semana"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.265,
+      "numero": 0.71,
+      "tres_numeros": 0.025
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.10500000000000001,
+      "numero": 0.57,
+      "tres_numeros": 0.325
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.255,
+      "comparacion": 0.045,
+      "personas": 0.35,
+      "platillos": 0.075,
+      "hora": 0.03,
+      "pendientes": 0.245
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "pendientes",
+       "cuantos",
+       "platillos",
+       "hora",
+       "comparacion",
+       "personas"
+      ],
+      [
+       "pendientes",
+       "personas",
+       "hora",
+       "cuantos",
+       "platillos",
+       "comparacion"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.665,
+      "hueco": 0.02,
+      "renglon": 0.01,
+      "ayer": 0.30500000000000005
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "boton",
+       "hueco",
+       "renglon",
+       "ayer"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.02,
+      "hueco": 0.025,
+      "renglon": 0.095,
+      "ayer": 0.86
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "boton",
+       "ayer",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.385,
+      "se_acabo": 0.5,
+      "aviso": 0.11,
+      "numeros": 0.005
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "numeros",
+       "fotos",
+       "aviso",
+       "se_acabo"
+      ],
+      [
+       "aviso",
+       "se_acabo",
+       "fotos",
+       "numeros"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.77
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.23,
+      "semana": 0.225,
+      "fijo": 0.545
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ],
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.16,
+      "numero": 0.815,
+      "tres_numeros": 0.025
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.05,
+      "numero": 0.61,
+      "tres_numeros": 0.33999999999999997
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.275,
+      "comparacion": 0.035,
+      "personas": 0.395,
+      "platillos": 0.045,
+      "hora": 0.015,
+      "pendientes": 0.235
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "platillos",
+       "hora",
+       "pendientes",
+       "cuantos",
+       "comparacion",
+       "personas"
+      ],
+      [
+       "hora",
+       "comparacion",
+       "cuantos",
+       "personas",
+       "pendientes",
+       "platillos"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.43,
+      "hueco": 0.02,
+      "renglon": 0.02,
+      "ayer": 0.53
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "boton",
+       "ayer",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.03,
+      "hueco": 0.02,
+      "renglon": 0.055,
+      "ayer": 0.895
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "boton",
+       "ayer"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.19,
+      "se_acabo": 0.735,
+      "aviso": 0.07,
+      "numeros": 0.005
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "aviso",
+       "fotos",
+       "numeros",
+       "se_acabo"
+      ],
+      [
+       "numeros",
+       "aviso",
+       "se_acabo",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.53
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.09,
+      "semana": 0.11,
+      "fijo": 0.8
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "semana",
+       "fijo",
+       "diario"
+      ],
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.38,
+      "numero": 0.615,
+      "tres_numeros": 0.005
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.05500000000000001,
+      "numero": 0.5800000000000001,
+      "tres_numeros": 0.365
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.275,
+      "comparacion": 0.05,
+      "personas": 0.435,
+      "platillos": 0.035,
+      "hora": 0.02,
+      "pendientes": 0.185
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "hora",
+       "platillos",
+       "comparacion",
+       "cuantos",
+       "personas",
+       "pendientes"
+      ],
+      [
+       "comparacion",
+       "platillos",
+       "hora",
+       "personas",
+       "pendientes",
+       "cuantos"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.645,
+      "hueco": 0.015,
+      "renglon": 0.005,
+      "ayer": 0.335
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "boton",
+       "ayer"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.05,
+      "hueco": 0.065,
+      "renglon": 0.115,
+      "ayer": 0.77
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ],
+      [
+       "ayer",
+       "renglon",
+       "hueco",
+       "boton"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.33,
+      "se_acabo": 0.6000000000000001,
+      "aviso": 0.065,
+      "numeros": 0.005
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "aviso",
+       "se_acabo",
+       "numeros",
+       "fotos"
+      ],
+      [
+       "aviso",
+       "numeros",
+       "fotos",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.92
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.225,
+      "semana": 0.14500000000000002,
+      "fijo": 0.63
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.09,
+      "numero": 0.89,
+      "tres_numeros": 0.02
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ],
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.035,
+      "numero": 0.71,
+      "tres_numeros": 0.255
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.245,
+      "comparacion": 0.07,
+      "personas": 0.41500000000000004,
+      "platillos": 0.055,
+      "hora": 0.03,
+      "pendientes": 0.185
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "pendientes",
+       "platillos",
+       "cuantos",
+       "comparacion",
+       "personas",
+       "hora"
+      ],
+      [
+       "cuantos",
+       "personas",
+       "hora",
+       "platillos",
+       "pendientes",
+       "comparacion"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.41500000000000004,
+      "hueco": 0.02,
+      "renglon": 0.02,
+      "ayer": 0.5449999999999999
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "boton",
+       "renglon",
+       "ayer"
+      ],
+      [
+       "renglon",
+       "ayer",
+       "hueco",
+       "boton"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.02,
+      "hueco": 0.035,
+      "renglon": 0.08499999999999999,
+      "ayer": 0.86
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.18,
+      "se_acabo": 0.745,
+      "aviso": 0.07,
+      "numeros": 0.005
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "fotos",
+       "numeros",
+       "se_acabo",
+       "aviso"
+      ],
+      [
+       "numeros",
+       "fotos",
+       "se_acabo",
+       "aviso"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.3
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.5349999999999999,
+      "semana": 0.36,
+      "fijo": 0.105
+     },
+     "elige": "diario",
+     "ordenes": [
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ],
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.07,
+      "numero": 0.905,
+      "tres_numeros": 0.025
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.04,
+      "numero": 0.5549999999999999,
+      "tres_numeros": 0.40499999999999997
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.19,
+      "comparacion": 0.015,
+      "personas": 0.495,
+      "platillos": 0.03,
+      "hora": 0.005,
+      "pendientes": 0.265
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "comparacion",
+       "pendientes",
+       "personas",
+       "cuantos",
+       "hora",
+       "platillos"
+      ],
+      [
+       "comparacion",
+       "hora",
+       "platillos",
+       "pendientes",
+       "personas",
+       "cuantos"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.365,
+      "hueco": 0.035,
+      "renglon": 0.01,
+      "ayer": 0.5900000000000001
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.04,
+      "hueco": 0.045,
+      "renglon": 0.225,
+      "ayer": 0.69
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "boton",
+       "ayer",
+       "hueco",
+       "renglon"
+      ],
+      [
+       "ayer",
+       "boton",
+       "hueco",
+       "renglon"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.365,
+      "se_acabo": 0.43,
+      "aviso": 0.195,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "numeros",
+       "se_acabo",
+       "aviso",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "numeros",
+       "aviso",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.14
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.425,
+      "semana": 0.29500000000000004,
+      "fijo": 0.28
+     },
+     "elige": "diario",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "diario",
+       "semana",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.215,
+      "numero": 0.765,
+      "tres_numeros": 0.02
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.075,
+      "numero": 0.63,
+      "tres_numeros": 0.29500000000000004
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.2,
+      "comparacion": 0.03,
+      "personas": 0.32,
+      "platillos": 0.025,
+      "hora": 0.015,
+      "pendientes": 0.41
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "personas",
+       "cuantos",
+       "hora",
+       "pendientes",
+       "platillos",
+       "comparacion"
+      ],
+      [
+       "pendientes",
+       "platillos",
+       "personas",
+       "comparacion",
+       "cuantos",
+       "hora"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.47,
+      "hueco": 0.025,
+      "renglon": 0.02,
+      "ayer": 0.485
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "boton",
+       "ayer",
+       "hueco",
+       "renglon"
+      ],
+      [
+       "ayer",
+       "boton",
+       "hueco",
+       "renglon"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.035,
+      "hueco": 0.045,
+      "renglon": 0.075,
+      "ayer": 0.845
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "hueco",
+       "renglon",
+       "boton"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.39,
+      "se_acabo": 0.45999999999999996,
+      "aviso": 0.14500000000000002,
+      "numeros": 0.005
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "numeros",
+       "fotos",
+       "aviso",
+       "se_acabo"
+      ],
+      [
+       "fotos",
+       "numeros",
+       "aviso",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.47
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.405,
+      "semana": 0.185,
+      "fijo": 0.41000000000000003
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "diario",
+       "semana",
+       "fijo"
+      ],
+      [
+       "semana",
+       "fijo",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.155,
+      "numero": 0.8300000000000001,
+      "tres_numeros": 0.015
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.04,
+      "numero": 0.66,
+      "tres_numeros": 0.30000000000000004
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.30500000000000005,
+      "comparacion": 0.065,
+      "personas": 0.29000000000000004,
+      "platillos": 0.045000000000000005,
+      "hora": 0.015,
+      "pendientes": 0.28
+     },
+     "elige": "cuantos",
+     "ordenes": [
+      [
+       "cuantos",
+       "pendientes",
+       "comparacion",
+       "platillos",
+       "personas",
+       "hora"
+      ],
+      [
+       "platillos",
+       "hora",
+       "comparacion",
+       "cuantos",
+       "pendientes",
+       "personas"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.49,
+      "hueco": 0.02,
+      "renglon": 0.01,
+      "ayer": 0.48
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "ayer",
+       "hueco",
+       "renglon",
+       "boton"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.035,
+      "hueco": 0.035,
+      "renglon": 0.12,
+      "ayer": 0.81
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.20500000000000002,
+      "se_acabo": 0.65,
+      "aviso": 0.135,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "se_acabo",
+       "numeros",
+       "fotos",
+       "aviso"
+      ],
+      [
+       "aviso",
+       "fotos",
+       "numeros",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.49
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.375,
+      "semana": 0.27,
+      "fijo": 0.355
+     },
+     "elige": "diario",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.245,
+      "numero": 0.725,
+      "tres_numeros": 0.03
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.04,
+      "numero": 0.64,
+      "tres_numeros": 0.32
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.23,
+      "comparacion": 0.03,
+      "personas": 0.46499999999999997,
+      "platillos": 0.045000000000000005,
+      "hora": 0.005,
+      "pendientes": 0.225
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "hora",
+       "platillos",
+       "comparacion",
+       "pendientes",
+       "personas",
+       "cuantos"
+      ],
+      [
+       "hora",
+       "personas",
+       "cuantos",
+       "platillos",
+       "comparacion",
+       "pendientes"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.62,
+      "hueco": 0.015,
+      "renglon": 0.01,
+      "ayer": 0.355
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.035,
+      "hueco": 0.03,
+      "renglon": 0.11,
+      "ayer": 0.825
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.305,
+      "se_acabo": 0.615,
+      "aviso": 0.07,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "se_acabo",
+       "numeros",
+       "fotos",
+       "aviso"
+      ],
+      [
+       "fotos",
+       "se_acabo",
+       "aviso",
+       "numeros"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.5
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.295,
+      "semana": 0.31,
+      "fijo": 0.395
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ],
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.035,
+      "numero": 0.91,
+      "tres_numeros": 0.055
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.045,
+      "numero": 0.605,
+      "tres_numeros": 0.35
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.195,
+      "comparacion": 0.065,
+      "personas": 0.22999999999999998,
+      "platillos": 0.060000000000000005,
+      "hora": 0.03,
+      "pendientes": 0.42000000000000004
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "personas",
+       "cuantos",
+       "hora",
+       "platillos",
+       "pendientes",
+       "comparacion"
+      ],
+      [
+       "personas",
+       "cuantos",
+       "pendientes",
+       "platillos",
+       "comparacion",
+       "hora"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.355,
+      "hueco": 0.025,
+      "renglon": 0.02,
+      "ayer": 0.6000000000000001
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.025,
+      "hueco": 0.015,
+      "renglon": 0.08,
+      "ayer": 0.88
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "boton",
+       "hueco",
+       "renglon",
+       "ayer"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.255,
+      "se_acabo": 0.53,
+      "aviso": 0.20500000000000002,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "se_acabo",
+       "fotos",
+       "numeros",
+       "aviso"
+      ],
+      [
+       "aviso",
+       "se_acabo",
+       "numeros",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.45
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.22999999999999998,
+      "semana": 0.32,
+      "fijo": 0.44999999999999996
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "diario",
+       "semana",
+       "fijo"
+      ],
+      [
+       "diario",
+       "fijo",
+       "semana"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.060000000000000005,
+      "numero": 0.88,
+      "tres_numeros": 0.06
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.060000000000000005,
+      "numero": 0.45,
+      "tres_numeros": 0.49
+     },
+     "elige": "tres_numeros",
+     "ordenes": [
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.18,
+      "comparacion": 0.095,
+      "personas": 0.22000000000000003,
+      "platillos": 0.04,
+      "hora": 0.025,
+      "pendientes": 0.44000000000000006
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "pendientes",
+       "cuantos",
+       "platillos",
+       "hora",
+       "comparacion",
+       "personas"
+      ],
+      [
+       "pendientes",
+       "personas",
+       "hora",
+       "cuantos",
+       "platillos",
+       "comparacion"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.395,
+      "hueco": 0.025,
+      "renglon": 0.025,
+      "ayer": 0.5549999999999999
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "boton",
+       "hueco",
+       "renglon",
+       "ayer"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.015,
+      "hueco": 0.02,
+      "renglon": 0.065,
+      "ayer": 0.9
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "boton",
+       "ayer",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.265,
+      "se_acabo": 0.455,
+      "aviso": 0.235,
+      "numeros": 0.045000000000000005
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "numeros",
+       "fotos",
+       "aviso",
+       "se_acabo"
+      ],
+      [
+       "aviso",
+       "se_acabo",
+       "fotos",
+       "numeros"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.26
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.29500000000000004,
+      "semana": 0.395,
+      "fijo": 0.31
+     },
+     "elige": "semana",
+     "ordenes": [
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ],
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.16,
+      "numero": 0.8,
+      "tres_numeros": 0.04
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.04,
+      "numero": 0.515,
+      "tres_numeros": 0.445
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.13,
+      "comparacion": 0.025,
+      "personas": 0.2,
+      "platillos": 0.04,
+      "hora": 0.02,
+      "pendientes": 0.585
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "platillos",
+       "hora",
+       "pendientes",
+       "cuantos",
+       "comparacion",
+       "personas"
+      ],
+      [
+       "hora",
+       "comparacion",
+       "cuantos",
+       "personas",
+       "pendientes",
+       "platillos"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.37,
+      "hueco": 0.01,
+      "renglon": 0.02,
+      "ayer": 0.6000000000000001
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "boton",
+       "ayer",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.04,
+      "hueco": 0.025,
+      "renglon": 0.055,
+      "ayer": 0.88
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "boton",
+       "ayer"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.22499999999999998,
+      "se_acabo": 0.6950000000000001,
+      "aviso": 0.07,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "aviso",
+       "fotos",
+       "numeros",
+       "se_acabo"
+      ],
+      [
+       "numeros",
+       "aviso",
+       "se_acabo",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.42
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.155,
+      "semana": 0.29000000000000004,
+      "fijo": 0.5549999999999999
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "semana",
+       "fijo",
+       "diario"
+      ],
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.16499999999999998,
+      "numero": 0.815,
+      "tres_numeros": 0.02
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.045,
+      "numero": 0.46499999999999997,
+      "tres_numeros": 0.49
+     },
+     "elige": "tres_numeros",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.13,
+      "comparacion": 0.025,
+      "personas": 0.28,
+      "platillos": 0.015,
+      "hora": 0.01,
+      "pendientes": 0.54
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "hora",
+       "platillos",
+       "comparacion",
+       "cuantos",
+       "personas",
+       "pendientes"
+      ],
+      [
+       "comparacion",
+       "platillos",
+       "hora",
+       "personas",
+       "pendientes",
+       "cuantos"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.48,
+      "hueco": 0.01,
+      "renglon": 0.01,
+      "ayer": 0.5
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "boton",
+       "ayer"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.03,
+      "hueco": 0.02,
+      "renglon": 0.085,
+      "ayer": 0.865
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ],
+      [
+       "ayer",
+       "renglon",
+       "hueco",
+       "boton"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.305,
+      "se_acabo": 0.54,
+      "aviso": 0.115,
+      "numeros": 0.04
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "aviso",
+       "se_acabo",
+       "numeros",
+       "fotos"
+      ],
+      [
+       "aviso",
+       "numeros",
+       "fotos",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.3
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.10500000000000001,
+      "semana": 0.09,
+      "fijo": 0.8049999999999999
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.1,
+      "numero": 0.885,
+      "tres_numeros": 0.015
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.075,
+      "numero": 0.7,
+      "tres_numeros": 0.22499999999999998
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.33999999999999997,
+      "comparacion": 0.035,
+      "personas": 0.25,
+      "platillos": 0.075,
+      "hora": 0.125,
+      "pendientes": 0.175
+     },
+     "elige": "cuantos",
+     "ordenes": [
+      [
+       "cuantos",
+       "personas",
+       "platillos",
+       "hora",
+       "comparacion",
+       "pendientes"
+      ],
+      [
+       "comparacion",
+       "personas",
+       "hora",
+       "pendientes",
+       "cuantos",
+       "platillos"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.565,
+      "hueco": 0.02,
+      "renglon": 0.015,
+      "ayer": 0.4
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ],
+      [
+       "ayer",
+       "renglon",
+       "hueco",
+       "boton"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.035,
+      "hueco": 0.04,
+      "renglon": 0.085,
+      "ayer": 0.8400000000000001
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ],
+      [
+       "renglon",
+       "ayer",
+       "boton",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.27,
+      "se_acabo": 0.64,
+      "aviso": 0.08,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "fotos",
+       "numeros",
+       "se_acabo",
+       "aviso"
+      ],
+      [
+       "se_acabo",
+       "fotos",
+       "aviso",
+       "numeros"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.44
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.045,
+      "semana": 0.065,
+      "fijo": 0.89
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ],
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.07500000000000001,
+      "numero": 0.905,
+      "tres_numeros": 0.02
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.035,
+      "numero": 0.56,
+      "tres_numeros": 0.40499999999999997
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.395,
+      "comparacion": 0.06,
+      "personas": 0.125,
+      "platillos": 0.07500000000000001,
+      "hora": 0.115,
+      "pendientes": 0.22999999999999998
+     },
+     "elige": "cuantos",
+     "ordenes": [
+      [
+       "comparacion",
+       "pendientes",
+       "personas",
+       "cuantos",
+       "hora",
+       "platillos"
+      ],
+      [
+       "comparacion",
+       "hora",
+       "platillos",
+       "pendientes",
+       "personas",
+       "cuantos"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.44,
+      "hueco": 0.02,
+      "renglon": 0.01,
+      "ayer": 0.53
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ],
+      [
+       "renglon",
+       "hueco",
+       "ayer",
+       "boton"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.03,
+      "hueco": 0.025,
+      "renglon": 0.13,
+      "ayer": 0.815
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "boton",
+       "ayer",
+       "hueco",
+       "renglon"
+      ],
+      [
+       "ayer",
+       "boton",
+       "hueco",
+       "renglon"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.13,
+      "se_acabo": 0.7949999999999999,
+      "aviso": 0.07,
+      "numeros": 0.005
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "numeros",
+       "se_acabo",
+       "aviso",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "numeros",
+       "aviso",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.32
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.325,
+      "semana": 0.27,
+      "fijo": 0.405
+     },
+     "elige": "fijo",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "diario",
+       "semana",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.175,
+      "numero": 0.785,
+      "tres_numeros": 0.04
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "numero",
+       "tres_numeros",
+       "frase"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.05,
+      "numero": 0.52,
+      "tres_numeros": 0.43
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.195,
+      "comparacion": 0.035,
+      "personas": 0.355,
+      "platillos": 0.08499999999999999,
+      "hora": 0.02,
+      "pendientes": 0.31
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "personas",
+       "cuantos",
+       "hora",
+       "pendientes",
+       "platillos",
+       "comparacion"
+      ],
+      [
+       "pendientes",
+       "platillos",
+       "personas",
+       "comparacion",
+       "cuantos",
+       "hora"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.46,
+      "hueco": 0.015,
+      "renglon": 0.01,
+      "ayer": 0.515
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "boton",
+       "ayer",
+       "hueco",
+       "renglon"
+      ],
+      [
+       "ayer",
+       "boton",
+       "hueco",
+       "renglon"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.03,
+      "hueco": 0.04,
+      "renglon": 0.09,
+      "ayer": 0.84
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "hueco",
+       "renglon",
+       "boton"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.335,
+      "se_acabo": 0.56,
+      "aviso": 0.105,
+      "numeros": 0.0
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "numeros",
+       "fotos",
+       "aviso",
+       "se_acabo"
+      ],
+      [
+       "fotos",
+       "numeros",
+       "aviso",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.59
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.585,
+      "semana": 0.30000000000000004,
+      "fijo": 0.115
+     },
+     "elige": "diario",
+     "ordenes": [
+      [
+       "diario",
+       "semana",
+       "fijo"
+      ],
+      [
+       "semana",
+       "fijo",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.10500000000000001,
+      "numero": 0.87,
+      "tres_numeros": 0.025
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "frase",
+       "numero"
+      ],
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.045,
+      "numero": 0.585,
+      "tres_numeros": 0.37
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.1,
+      "comparacion": 0.015,
+      "personas": 0.64,
+      "platillos": 0.02,
+      "hora": 0.005,
+      "pendientes": 0.22
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "cuantos",
+       "pendientes",
+       "comparacion",
+       "platillos",
+       "personas",
+       "hora"
+      ],
+      [
+       "platillos",
+       "hora",
+       "comparacion",
+       "cuantos",
+       "pendientes",
+       "personas"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.52,
+      "hueco": 0.055,
+      "renglon": 0.01,
+      "ayer": 0.41500000000000004
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "ayer",
+       "hueco",
+       "renglon",
+       "boton"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.05,
+      "hueco": 0.07500000000000001,
+      "renglon": 0.155,
+      "ayer": 0.72
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.455,
+      "se_acabo": 0.33499999999999996,
+      "aviso": 0.20500000000000002,
+      "numeros": 0.005
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "se_acabo",
+       "numeros",
+       "fotos",
+       "aviso"
+      ],
+      [
+       "aviso",
+       "fotos",
+       "numeros",
+       "se_acabo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.42
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.585,
+      "semana": 0.23500000000000001,
+      "fijo": 0.18
+     },
+     "elige": "diario",
+     "ordenes": [
+      [
+       "fijo",
+       "diario",
+       "semana"
+      ],
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.14,
+      "numero": 0.835,
+      "tres_numeros": 0.025
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.03,
+      "numero": 0.625,
+      "tres_numeros": 0.34500000000000003
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.28500000000000003,
+      "comparacion": 0.035,
+      "personas": 0.36,
+      "platillos": 0.045,
+      "hora": 0.05,
+      "pendientes": 0.22499999999999998
+     },
+     "elige": "personas",
+     "ordenes": [
+      [
+       "hora",
+       "platillos",
+       "comparacion",
+       "pendientes",
+       "personas",
+       "cuantos"
+      ],
+      [
+       "hora",
+       "personas",
+       "cuantos",
+       "platillos",
+       "comparacion",
+       "pendientes"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.555,
+      "hueco": 0.015,
+      "renglon": 0.01,
+      "ayer": 0.42
+     },
+     "elige": "boton",
+     "ordenes": [
+      [
+       "ayer",
+       "boton",
+       "renglon",
+       "hueco"
+      ],
+      [
+       "boton",
+       "ayer",
+       "renglon",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.035,
+      "hueco": 0.025,
+      "renglon": 0.09,
+      "ayer": 0.85
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.27,
+      "se_acabo": 0.62,
+      "aviso": 0.1,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "se_acabo",
+       "numeros",
+       "fotos",
+       "aviso"
+      ],
+      [
+       "fotos",
+       "se_acabo",
+       "aviso",
+       "numeros"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.38
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "cambia": {
+     "probabilidades": {
+      "diario": 0.505,
+      "semana": 0.28500000000000003,
+      "fijo": 0.21000000000000002
+     },
+     "elige": "diario",
+     "ordenes": [
+      [
+       "fijo",
+       "semana",
+       "diario"
+      ],
+      [
+       "semana",
+       "diario",
+       "fijo"
+      ]
+     ]
+    },
+    "cabeza_rapido": {
+     "probabilidades": {
+      "frase": 0.060000000000000005,
+      "numero": 0.9,
+      "tres_numeros": 0.04
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "frase",
+       "numero",
+       "tres_numeros"
+      ],
+      [
+       "frase",
+       "tres_numeros",
+       "numero"
+      ]
+     ]
+    },
+    "cabeza_diario": {
+     "probabilidades": {
+      "frase": 0.065,
+      "numero": 0.605,
+      "tres_numeros": 0.32999999999999996
+     },
+     "elige": "numero",
+     "ordenes": [
+      [
+       "tres_numeros",
+       "numero",
+       "frase"
+      ],
+      [
+       "numero",
+       "frase",
+       "tres_numeros"
+      ]
+     ]
+    },
+    "volver": {
+     "probabilidades": {
+      "cuantos": 0.185,
+      "comparacion": 0.035,
+      "personas": 0.255,
+      "platillos": 0.055,
+      "hora": 0.02,
+      "pendientes": 0.45
+     },
+     "elige": "pendientes",
+     "ordenes": [
+      [
+       "personas",
+       "cuantos",
+       "hora",
+       "platillos",
+       "pendientes",
+       "comparacion"
+      ],
+      [
+       "personas",
+       "cuantos",
+       "pendientes",
+       "platillos",
+       "comparacion",
+       "hora"
+      ]
+     ]
+    },
+    "publicar": {
+     "probabilidades": {
+      "boton": 0.385,
+      "hueco": 0.02,
+      "renglon": 0.015,
+      "ayer": 0.5800000000000001
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "renglon",
+       "boton",
+       "ayer",
+       "hueco"
+      ]
+     ]
+    },
+    "publicar_molesta": {
+     "probabilidades": {
+      "boton": 0.025,
+      "hueco": 0.015,
+      "renglon": 0.065,
+      "ayer": 0.895
+     },
+     "elige": "ayer",
+     "ordenes": [
+      [
+       "hueco",
+       "ayer",
+       "boton",
+       "renglon"
+      ],
+      [
+       "boton",
+       "hueco",
+       "renglon",
+       "ayer"
+      ]
+     ]
+    },
+    "fijo_arriba": {
+     "probabilidades": {
+      "fotos": 0.315,
+      "se_acabo": 0.54,
+      "aviso": 0.135,
+      "numeros": 0.01
+     },
+     "elige": "se_acabo",
+     "ordenes": [
+      [
+       "se_acabo",
+       "fotos",
+       "numeros",
+       "aviso"
+      ],
+      [
+       "aviso",
+       "se_acabo",
+       "numeros",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": {
+     "score": 2.46
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.3593137254901961,
+      0.3425
+     ],
+     "semana": [
+      0.2315686274509804,
+      0.23875000000000002
+     ],
+     "fijo": [
+      0.4091176470588236,
+      0.41875
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.1523529411764706,
+      0.146875
+     ],
+     "numero": [
+      0.8217647058823531,
+      0.8254166666666666
+     ],
+     "tres_numeros": [
+      0.02588235294117647,
+      0.027708333333333335
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.033529411764705884,
+      0.033125
+     ],
+     "hueco": [
+      0.034019607843137255,
+      0.03354166666666667
+     ],
+     "renglon": [
+      0.10950980392156863,
+      0.10416666666666667
+     ],
+     "ayer": [
+      0.8229411764705882,
+      0.8291666666666666
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.051960784313725486,
+      0.050625
+     ],
+     "numero": [
+      0.6117647058823529,
+      0.5995833333333334
+     ],
+     "tres_numeros": [
+      0.33627450980392154,
+      0.34979166666666667
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.2859803921568628,
+      0.2841666666666667
+     ],
+     "se_acabo": [
+      0.6037254901960785,
+      0.5966666666666667
+     ],
+     "aviso": [
+      0.1015686274509804,
+      0.10895833333333334
+     ],
+     "numeros": [
+      0.008725490196078432,
+      0.010208333333333333
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.47441176470588237,
+      0.4708333333333334
+     ],
+     "hueco": [
+      0.018921568627450983,
+      0.019583333333333335
+     ],
+     "renglon": [
+      0.012843137254901962,
+      0.013333333333333334
+     ],
+     "ayer": [
+      0.49382352941176477,
+      0.49625
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.23647058823529413,
+      0.22854166666666667
+     ],
+     "comparacion": [
+      0.04431372549019608,
+      0.044375
+     ],
+     "personas": [
+      0.3008823529411765,
+      0.30812500000000004
+     ],
+     "platillos": [
+      0.059313725490196076,
+      0.05583333333333334
+     ],
+     "hora": [
+      0.031764705882352945,
+      0.031041666666666665
+     ],
+     "pendientes": [
+      0.32725490196078433,
+      0.33208333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.4715686274509805,
+     2.462083333333333
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.3593137254901961,
+      0.3425
+     ],
+     "semana": [
+      0.2315686274509804,
+      0.23875000000000002
+     ],
+     "fijo": [
+      0.4091176470588236,
+      0.41875
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.1523529411764706,
+      0.146875
+     ],
+     "numero": [
+      0.8217647058823531,
+      0.8254166666666666
+     ],
+     "tres_numeros": [
+      0.02588235294117647,
+      0.027708333333333335
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.033529411764705884,
+      0.033125
+     ],
+     "hueco": [
+      0.034019607843137255,
+      0.03354166666666667
+     ],
+     "renglon": [
+      0.10950980392156863,
+      0.10416666666666667
+     ],
+     "ayer": [
+      0.8229411764705882,
+      0.8291666666666666
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.051960784313725486,
+      0.050625
+     ],
+     "numero": [
+      0.6117647058823529,
+      0.5995833333333334
+     ],
+     "tres_numeros": [
+      0.33627450980392154,
+      0.34979166666666667
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.2859803921568628,
+      0.2841666666666667
+     ],
+     "se_acabo": [
+      0.6037254901960785,
+      0.5966666666666667
+     ],
+     "aviso": [
+      0.1015686274509804,
+      0.10895833333333334
+     ],
+     "numeros": [
+      0.008725490196078432,
+      0.010208333333333333
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.47441176470588237,
+      0.4708333333333334
+     ],
+     "hueco": [
+      0.018921568627450983,
+      0.019583333333333335
+     ],
+     "renglon": [
+      0.012843137254901962,
+      0.013333333333333334
+     ],
+     "ayer": [
+      0.49382352941176477,
+      0.49625
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.23647058823529413,
+      0.22854166666666667
+     ],
+     "comparacion": [
+      0.04431372549019608,
+      0.044375
+     ],
+     "personas": [
+      0.3008823529411765,
+      0.30812500000000004
+     ],
+     "platillos": [
+      0.059313725490196076,
+      0.05583333333333334
+     ],
+     "hora": [
+      0.031764705882352945,
+      0.031041666666666665
+     ],
+     "pendientes": [
+      0.32725490196078433,
+      0.33208333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.4715686274509805,
+     2.462083333333333
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "semana": [
+      0.0775,
+      0.0775
+     ],
+     "fijo": [
+      0.8474999999999999,
+      0.8474999999999999
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.08750000000000001,
+      0.08750000000000001
+     ],
+     "numero": [
+      0.895,
+      0.895
+     ],
+     "tres_numeros": [
+      0.0175,
+      0.0175
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.0325,
+      0.0325
+     ],
+     "hueco": [
+      0.0325,
+      0.0325
+     ],
+     "renglon": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "ayer": [
+      0.8275,
+      0.8275
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.055,
+      0.055
+     ],
+     "numero": [
+      0.63,
+      0.63
+     ],
+     "tres_numeros": [
+      0.31499999999999995,
+      0.31499999999999995
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.2,
+      0.2
+     ],
+     "se_acabo": [
+      0.7175,
+      0.7175
+     ],
+     "aviso": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "numeros": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.5025,
+      0.5025
+     ],
+     "hueco": [
+      0.02,
+      0.02
+     ],
+     "renglon": [
+      0.0125,
+      0.0125
+     ],
+     "ayer": [
+      0.465,
+      0.465
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.3675,
+      0.3675
+     ],
+     "comparacion": [
+      0.0475,
+      0.0475
+     ],
+     "personas": [
+      0.1875,
+      0.1875
+     ],
+     "platillos": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "hora": [
+      0.12,
+      0.12
+     ],
+     "pendientes": [
+      0.20249999999999999,
+      0.20249999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.38,
+     2.38
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.26249999999999996,
+      0.26249999999999996
+     ],
+     "semana": [
+      0.315,
+      0.315
+     ],
+     "fijo": [
+      0.4225,
+      0.4225
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.0475,
+      0.0475
+     ],
+     "numero": [
+      0.895,
+      0.895
+     ],
+     "tres_numeros": [
+      0.057499999999999996,
+      0.057499999999999996
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.02,
+      0.02
+     ],
+     "hueco": [
+      0.0175,
+      0.0175
+     ],
+     "renglon": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "ayer": [
+      0.89,
+      0.89
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.052500000000000005,
+      0.052500000000000005
+     ],
+     "numero": [
+      0.5275,
+      0.5275
+     ],
+     "tres_numeros": [
+      0.42,
+      0.42
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.26,
+      0.26
+     ],
+     "se_acabo": [
+      0.49250000000000005,
+      0.49250000000000005
+     ],
+     "aviso": [
+      0.22,
+      0.22
+     ],
+     "numeros": [
+      0.027500000000000004,
+      0.027500000000000004
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.375,
+      0.375
+     ],
+     "hueco": [
+      0.025,
+      0.025
+     ],
+     "renglon": [
+      0.0225,
+      0.0225
+     ],
+     "ayer": [
+      0.5775,
+      0.5775
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.1875,
+      0.1875
+     ],
+     "comparacion": [
+      0.08,
+      0.08
+     ],
+     "personas": [
+      0.225,
+      0.225
+     ],
+     "platillos": [
+      0.05,
+      0.05
+     ],
+     "hora": [
+      0.0275,
+      0.0275
+     ],
+     "pendientes": [
+      0.43000000000000005,
+      0.43000000000000005
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.355,
+     2.355
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.48,
+      0.48
+     ],
+     "semana": [
+      0.32750000000000007,
+      0.3275
+     ],
+     "fijo": [
+      0.1925,
+      0.1925
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.1425,
+      0.14250000000000002
+     ],
+     "numero": [
+      0.835,
+      0.835
+     ],
+     "tres_numeros": [
+      0.022500000000000003,
+      0.0225
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.0375,
+      0.037500000000000006
+     ],
+     "hueco": [
+      0.045000000000000005,
+      0.045
+     ],
+     "renglon": [
+      0.15,
+      0.15
+     ],
+     "ayer": [
+      0.7675000000000001,
+      0.7675
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.057499999999999996,
+      0.057499999999999996
+     ],
+     "numero": [
+      0.5924999999999999,
+      0.5925
+     ],
+     "tres_numeros": [
+      0.35000000000000003,
+      0.35
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.37749999999999995,
+      0.3775
+     ],
+     "se_acabo": [
+      0.445,
+      0.44499999999999995
+     ],
+     "aviso": [
+      0.17,
+      0.17
+     ],
+     "numeros": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.4175,
+      0.4175
+     ],
+     "hueco": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "renglon": [
+      0.015,
+      0.015
+     ],
+     "ayer": [
+      0.5375000000000001,
+      0.5375000000000001
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.19500000000000003,
+      0.195
+     ],
+     "comparacion": [
+      0.022500000000000003,
+      0.0225
+     ],
+     "personas": [
+      0.4075,
+      0.4075
+     ],
+     "platillos": [
+      0.0275,
+      0.0275
+     ],
+     "hora": [
+      0.01,
+      0.01
+     ],
+     "pendientes": [
+      0.33749999999999997,
+      0.3375
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.305,
+     2.305
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.3416666666666667,
+      0.3416666666666666
+     ],
+     "semana": [
+      0.235,
+      0.235
+     ],
+     "fijo": [
+      0.4233333333333334,
+      0.42333333333333334
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.14666666666666667,
+      0.14666666666666667
+     ],
+     "numero": [
+      0.8183333333333334,
+      0.8183333333333334
+     ],
+     "tres_numeros": [
+      0.035,
+      0.035
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.026666666666666665,
+      0.02666666666666667
+     ],
+     "hueco": [
+      0.021666666666666667,
+      0.021666666666666667
+     ],
+     "renglon": [
+      0.10166666666666667,
+      0.10166666666666668
+     ],
+     "ayer": [
+      0.8500000000000001,
+      0.85
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.058333333333333334,
+      0.05833333333333334
+     ],
+     "numero": [
+      0.6133333333333333,
+      0.6133333333333333
+     ],
+     "tres_numeros": [
+      0.32833333333333337,
+      0.3283333333333333
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.2683333333333333,
+      0.2683333333333333
+     ],
+     "se_acabo": [
+      0.6383333333333333,
+      0.6383333333333333
+     ],
+     "aviso": [
+      0.08666666666666667,
+      0.08666666666666667
+     ],
+     "numeros": [
+      0.006666666666666666,
+      0.006666666666666667
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.49166666666666664,
+      0.4916666666666667
+     ],
+     "hueco": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "renglon": [
+      0.013333333333333332,
+      0.013333333333333334
+     ],
+     "ayer": [
+      0.4783333333333334,
+      0.47833333333333333
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.21333333333333332,
+      0.21333333333333335
+     ],
+     "comparacion": [
+      0.04666666666666667,
+      0.04666666666666667
+     ],
+     "personas": [
+      0.1983333333333333,
+      0.19833333333333333
+     ],
+     "platillos": [
+      0.07833333333333334,
+      0.07833333333333332
+     ],
+     "hora": [
+      0.05,
+      0.049999999999999996
+     ],
+     "pendientes": [
+      0.41333333333333333,
+      0.41333333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.49,
+     2.4899999999999998
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.44625,
+      0.44625
+     ],
+     "semana": [
+      0.21875,
+      0.21875
+     ],
+     "fijo": [
+      0.33499999999999996,
+      0.335
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.17375,
+      0.17375000000000002
+     ],
+     "numero": [
+      0.80625,
+      0.80625
+     ],
+     "tres_numeros": [
+      0.02,
+      0.02
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.03875,
+      0.03875
+     ],
+     "hueco": [
+      0.04125,
+      0.04125
+     ],
+     "renglon": [
+      0.12750000000000003,
+      0.1275
+     ],
+     "ayer": [
+      0.7925,
+      0.7925
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.05375,
+      0.053750000000000006
+     ],
+     "numero": [
+      0.63375,
+      0.63375
+     ],
+     "tres_numeros": [
+      0.3125,
+      0.3125
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.30624999999999997,
+      0.30625
+     ],
+     "se_acabo": [
+      0.615,
+      0.615
+     ],
+     "aviso": [
+      0.07125000000000001,
+      0.07125000000000001
+     ],
+     "numeros": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.46625000000000005,
+      0.46625
+     ],
+     "hueco": [
+      0.01375,
+      0.01375
+     ],
+     "renglon": [
+      0.01,
+      0.01
+     ],
+     "ayer": [
+      0.51,
+      0.51
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.24749999999999997,
+      0.2475
+     ],
+     "comparacion": [
+      0.05125,
+      0.051250000000000004
+     ],
+     "personas": [
+      0.2675,
+      0.2675
+     ],
+     "platillos": [
+      0.07875,
+      0.07875
+     ],
+     "hora": [
+      0.0175,
+      0.0175
+     ],
+     "pendientes": [
+      0.33749999999999997,
+      0.3375
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.5574999999999997,
+     2.5575
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.5449999999999999,
+      0.5449999999999999
+     ],
+     "semana": [
+      0.26,
+      0.26
+     ],
+     "fijo": [
+      0.195,
+      0.195
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.1,
+      0.1
+     ],
+     "numero": [
+      0.8674999999999999,
+      0.8674999999999999
+     ],
+     "tres_numeros": [
+      0.0325,
+      0.0325
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "hueco": [
+      0.02,
+      0.02
+     ],
+     "renglon": [
+      0.0775,
+      0.0775
+     ],
+     "ayer": [
+      0.8725,
+      0.8725
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.0475,
+      0.0475
+     ],
+     "numero": [
+      0.615,
+      0.615
+     ],
+     "tres_numeros": [
+      0.3375,
+      0.3375
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.2925,
+      0.2925
+     ],
+     "se_acabo": [
+      0.5800000000000001,
+      0.5800000000000001
+     ],
+     "aviso": [
+      0.11750000000000001,
+      0.11750000000000001
+     ],
+     "numeros": [
+      0.01,
+      0.01
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.47000000000000003,
+      0.47000000000000003
+     ],
+     "hueco": [
+      0.0175,
+      0.0175
+     ],
+     "renglon": [
+      0.0125,
+      0.0125
+     ],
+     "ayer": [
+      0.5,
+      0.5
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.23500000000000001,
+      0.23500000000000001
+     ],
+     "comparacion": [
+      0.035,
+      0.035
+     ],
+     "personas": [
+      0.3075,
+      0.3075
+     ],
+     "platillos": [
+      0.05,
+      0.05
+     ],
+     "hora": [
+      0.035,
+      0.035
+     ],
+     "pendientes": [
+      0.3375,
+      0.3375
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.42,
+     2.42
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.45499999999999996,
+      0.45499999999999996
+     ],
+     "semana": [
+      0.28500000000000003,
+      0.28500000000000003
+     ],
+     "fijo": [
+      0.26,
+      0.26
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.14,
+      0.14
+     ],
+     "numero": [
+      0.8275,
+      0.8275
+     ],
+     "tres_numeros": [
+      0.0325,
+      0.0325
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.04,
+      0.04
+     ],
+     "hueco": [
+      0.05750000000000001,
+      0.05750000000000001
+     ],
+     "renglon": [
+      0.1225,
+      0.1225
+     ],
+     "ayer": [
+      0.78,
+      0.78
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.0475,
+      0.0475
+     ],
+     "numero": [
+      0.5525,
+      0.5525
+     ],
+     "tres_numeros": [
+      0.4,
+      0.4
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.395,
+      0.395
+     ],
+     "se_acabo": [
+      0.4475,
+      0.4475
+     ],
+     "aviso": [
+      0.155,
+      0.155
+     ],
+     "numeros": [
+      0.0025,
+      0.0025
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.49,
+      0.49
+     ],
+     "hueco": [
+      0.035,
+      0.035
+     ],
+     "renglon": [
+      0.01,
+      0.01
+     ],
+     "ayer": [
+      0.465,
+      0.465
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.14750000000000002,
+      0.14750000000000002
+     ],
+     "comparacion": [
+      0.025,
+      0.025
+     ],
+     "personas": [
+      0.4975,
+      0.4975
+     ],
+     "platillos": [
+      0.0525,
+      0.0525
+     ],
+     "hora": [
+      0.0125,
+      0.0125
+     ],
+     "pendientes": [
+      0.265,
+      0.265
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.505,
+     2.505
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.22500000000000003,
+      0.22500000000000003
+     ],
+     "semana": [
+      0.3425,
+      0.3425
+     ],
+     "fijo": [
+      0.4325,
+      0.4325
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.16249999999999998,
+      0.16249999999999998
+     ],
+     "numero": [
+      0.8075,
+      0.8075
+     ],
+     "tres_numeros": [
+      0.03,
+      0.03
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.035,
+      0.035
+     ],
+     "hueco": [
+      0.0225,
+      0.0225
+     ],
+     "renglon": [
+      0.07,
+      0.07
+     ],
+     "ayer": [
+      0.8725,
+      0.8725
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.042499999999999996,
+      0.042499999999999996
+     ],
+     "numero": [
+      0.49,
+      0.49
+     ],
+     "tres_numeros": [
+      0.4675,
+      0.4675
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.265,
+      0.265
+     ],
+     "se_acabo": [
+      0.6175,
+      0.6175
+     ],
+     "aviso": [
+      0.0925,
+      0.0925
+     ],
+     "numeros": [
+      0.025,
+      0.025
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.425,
+      0.425
+     ],
+     "hueco": [
+      0.01,
+      0.01
+     ],
+     "renglon": [
+      0.015,
+      0.015
+     ],
+     "ayer": [
+      0.55,
+      0.55
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.13,
+      0.13
+     ],
+     "comparacion": [
+      0.025,
+      0.025
+     ],
+     "personas": [
+      0.24000000000000002,
+      0.24000000000000002
+     ],
+     "platillos": [
+      0.0275,
+      0.0275
+     ],
+     "hora": [
+      0.015,
+      0.015
+     ],
+     "pendientes": [
+      0.5625,
+      0.5625
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.36,
+     2.36
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.18166666666666667,
+      0.18166666666666667
+     ],
+     "semana": [
+      0.16,
+      0.16
+     ],
+     "fijo": [
+      0.6583333333333333,
+      0.6583333333333333
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.21,
+      0.21
+     ],
+     "numero": [
+      0.7733333333333333,
+      0.7733333333333333
+     ],
+     "tres_numeros": [
+      0.016666666666666666,
+      0.016666666666666666
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.03333333333333333,
+      0.03333333333333333
+     ],
+     "hueco": [
+      0.04,
+      0.04
+     ],
+     "renglon": [
+      0.085,
+      0.085
+     ],
+     "ayer": [
+      0.8416666666666667,
+      0.8416666666666667
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.04666666666666667,
+      0.04666666666666667
+     ],
+     "numero": [
+      0.6333333333333333,
+      0.6333333333333333
+     ],
+     "tres_numeros": [
+      0.32,
+      0.32
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.2333333333333333,
+      0.2333333333333333
+     ],
+     "se_acabo": [
+      0.6933333333333334,
+      0.6933333333333334
+     ],
+     "aviso": [
+      0.06833333333333334,
+      0.06833333333333334
+     ],
+     "numeros": [
+      0.005,
+      0.005
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.49666666666666665,
+      0.49666666666666665
+     ],
+     "hueco": [
+      0.018333333333333333,
+      0.018333333333333333
+     ],
+     "renglon": [
+      0.015,
+      0.015
+     ],
+     "ayer": [
+      0.47,
+      0.47
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.265,
+      0.265
+     ],
+     "comparacion": [
+      0.05166666666666667,
+      0.05166666666666667
+     ],
+     "personas": [
+      0.41500000000000004,
+      0.41500000000000004
+     ],
+     "platillos": [
+      0.045000000000000005,
+      0.045000000000000005
+     ],
+     "hora": [
+      0.021666666666666667,
+      0.021666666666666667
+     ],
+     "pendientes": [
+      0.20166666666666666,
+      0.20166666666666666
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.5833333333333335,
+     2.5833333333333335
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "cambia": {
+     "diario": [
+      0.39,
+      0.39
+     ],
+     "semana": [
+      0.2275,
+      0.2275
+     ],
+     "fijo": [
+      0.3825,
+      0.3825
+     ]
+    },
+    "cabeza_rapido": {
+     "frase": [
+      0.2,
+      0.2
+     ],
+     "numero": [
+      0.7775000000000001,
+      0.7775000000000001
+     ],
+     "tres_numeros": [
+      0.0225,
+      0.0225
+     ]
+    },
+    "publicar_molesta": {
+     "boton": [
+      0.035,
+      0.035
+     ],
+     "hueco": [
+      0.0325,
+      0.0325
+     ],
+     "renglon": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "ayer": [
+      0.8175,
+      0.8175
+     ]
+    },
+    "cabeza_diario": {
+     "frase": [
+      0.04,
+      0.04
+     ],
+     "numero": [
+      0.65,
+      0.65
+     ],
+     "tres_numeros": [
+      0.31000000000000005,
+      0.31000000000000005
+     ]
+    },
+    "fijo_arriba": {
+     "fotos": [
+      0.255,
+      0.255
+     ],
+     "se_acabo": [
+      0.6325000000000001,
+      0.6325000000000001
+     ],
+     "aviso": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "numeros": [
+      0.01,
+      0.01
+     ]
+    },
+    "publicar": {
+     "boton": [
+      0.5549999999999999,
+      0.5549999999999999
+     ],
+     "hueco": [
+      0.0175,
+      0.0175
+     ],
+     "renglon": [
+      0.01,
+      0.01
+     ],
+     "ayer": [
+      0.4175,
+      0.4175
+     ]
+    },
+    "volver": {
+     "cuantos": [
+      0.2675,
+      0.2675
+     ],
+     "comparacion": [
+      0.0475,
+      0.0475
+     ],
+     "personas": [
+      0.3775,
+      0.3775
+     ],
+     "platillos": [
+      0.045000000000000005,
+      0.045000000000000005
+     ],
+     "hora": [
+      0.01,
+      0.01
+     ],
+     "pendientes": [
+      0.2525,
+      0.2525
+     ]
+    }
+   },
+   "escalas": {
+    "frase_larga": [
+     2.495,
+     2.495
+    ]
+   }
+  }
+ }
+}

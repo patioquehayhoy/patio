@@ -171,7 +171,7 @@ que salta. Solo en promociones (`promo`); la vista previa no dibuja controles.
 
 Decisión y datos: `docs/NAVEGACION_NEGOCIO_2026-12-01.md` (Jev, 24 negocios; Airbnb
 anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin vueltas:
-- **Hoy** (`app/hoy.tsx`, primera pestaña y donde aterriza el negocio): «Lo que ven hoy»
+- **Hoy** (`app/hoy.tsx`, primera pestaña y donde aterriza el negocio; **en rediseño desde el 20 dic 2026**, ver `docs/HOY_NEGOCIO_2026-12-20.md`; lo de abajo es lo construido): «Lo que ven hoy»
   (tocar edita) o, sin publicar, el estado + el beneficio en gris («Al publicarlo, lo ven
   quienes te siguen y quien busca comer cerca») + «Publicar el menú» (encaje
   lenguaje/mercado, `docs/LENGUAJE_NEGOCIO_2026-12-01.md`); vistas del día con la semana; «Lo de hoy»

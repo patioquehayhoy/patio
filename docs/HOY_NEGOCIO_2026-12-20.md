@@ -1,0 +1,81 @@
+# Hoy del negocio, rediseño (20 dic 2026) — en curso, sin construir
+
+Parco: la pantalla Hoy del negocio «queda horrible, la jerarquía». Pidió rehacerla desde cero
+con la HIG de gráficas de Apple y lo que hacen las empresas de frontera, pensando en que el
+negocio la ve todos los días y en empujar el lado difícil (que publique a diario).
+
+**Estado:** concepto elegido (1, tercera vuelta), con correcciones aprobadas en el chat y
+**sin construir**. Código actual: `app/hoy.tsx`. Stills: `docs/design/hoy-negocio-2026-12-20/`
+(generador `stills.mjs`: `node stills.mjs` desde esa carpeta crea los HTML; Chrome sin ventana
+los pasa a PNG).
+
+## Fuentes leídas
+- Apple: WWDC22 *Design app experiences with charts* (110342, el video que dio Parco) y
+  *Design an effective chart* (110340), transcripciones completas; HIG *Charts* y *Charting
+  data*; WWDC21 10122, WWDC23 10037, *Hello Swift Charts*, *Raise the bar*, WWDC24 10155,
+  WWDC25 313 (por encima). Su ejemplo es el food truck: ventas recientes, lo más popular y
+  el mejor día, lo mismo que vistas, lo que más gustó y cuándo hay más interés.
+- Lo que más pesa: «only the most important information should become a chart»; la
+  descripción resume («Total sales: 1,234 pancakes»); sin abreviaturas; no solo color;
+  gráficas chicas sin ejes que llevan a la grande; formas conocidas (barras, líneas).
+- Frontera: Airbnb Hoy (pendientes y alertas arriba), Uber Eats Manager (resumen del día y
+  pendientes), Shopify (métricas elegibles; se quejan cuando no abre en «hoy»), Instagram
+  (número principal), Apple Salud/Clima/Tiempo en pantalla (frase o número que resume y
+  destacados con mini gráfica).
+
+## Recorrido de opciones
+1. A/B/C reacomodando lo de hoy: **descartadas** (Parco: «lo hiciste pensando en lo que ya
+   tenemos»). `0-como-esta.png` es la pantalla actual.
+2. Tres conceptos desde cero: 1 «El día en una frase», 2 «Tu menú como lo ve la gente»,
+   3 «Tablero y pendientes». **Parco eligió el 1** (`1-…png`, `2-…png`, `3-…png`).
+3. Segunda vuelta (`4-…png`): menú arriba y visual con fotos; «Editar Hoy» para prender,
+   apagar y ordenar tarjetas (mantener presionado, sin manijas). Sin carrusel lateral
+   (Salud apila; casi nadie desliza; la ficha ya no acepta carruseles nuevos).
+4. Jev, 24 negocios (`research/jev_hoy_negocio_2026-12-20.py`, `jev-hoy-negocio-2026-12-20.json`):
+   - Número grande en vez de frase: 82 % lo entiende más rápido (frase 15 %); para verlo
+     diario 61 % (frase 5 %); la frase grande estorba 2.5/4. Parco ya lo sentía.
+   - Lo que hace volver: pendientes 33 %, quién siguió y qué escribió 30 %, cuántos 24 %;
+     comparación 4 %, hora 3 %.
+   - Sin publicar: «lo de la última vez con fotos + usarlo» 49 % ≈ botón naranja 47 %; los
+     días sin nada nuevo molesta menos (82 %). Recuadro vacío 2 %.
+   - Si casi no cambia lo que vende: marcar lo que se acabó / hoy no abro 60 %, fotos 29 %.
+5. Tercera vuelta (`5-…png`, `6-…png`): número grande; el menú en fotos según el negocio
+   (publicado: «Se acabó algo»; sin publicar: lo de la última vez + usarlo + «Hoy no abro»;
+   carta fija: «Tu carta» + «Se acabó algo» + «Hoy no abro»); «Para hoy» (pendientes);
+   «Lo de hoy» (personas y me gusta; la reseña contestada baja aquí); vistas por hora al
+   final. Personas por su **usuario** (como la lista, 17 dic), nombre solo si no tiene.
+
+## Correcciones del cotejo con toda la app (Parco: «sí», 20 dic) — falta aplicarlas al still
+- «Usar de nuevo» → **«Partir del último»**, el mismo camino que Crear y el aviso de publicar
+  (`latestMenuSeed`). Nunca publica solo.
+- «Hoy no abro» → el camino que ya existe (`/avisar?auto=1`, `lib/closed-days.ts`); enviado,
+  Hoy dice «Hoy cierras» y no pide publicar.
+- «Se acabó algo» → abre el menú de hoy en Seleccionar.
+- El número son **personas** que abrieron la ficha (`patio_views`, una por teléfono al día),
+  no vistas del menú: «86 personas · abrieron tu ficha hoy», igual que el aviso de la mañana.
+- «Deja listo lo de mañana»: la hora sale de `nextPublishSlot` (no siempre 9:00); no sale si
+  mañana cierra o ya hay algo programado.
+- Negocio nuevo (0, sin cuatro semanas de datos): sin comparación y el pendiente es
+  «Comparte tu menú» (la imagen que ya existe).
+- Muchas reseñas: una → ella; dos o más → «Contesta N reseñas» (abre Actividad).
+- Equipo: lo que hace uno se quita de los pendientes de todos. Sucursales: un solo Hoy.
+- Hoy = lo de hoy y lo que falta; Actividad = historial; cada renglón abre su lugar.
+- Vistas por hora: se pueden sacar de `patio_views.created_at` (migración nueva).
+
+## Preguntas abiertas (esperan el sí de Parco)
+1. ¿Gratis ve la gráfica solo de hoy y la comparación con un día normal y «Cuándo hay más
+   interés» quedan en Pro? (Si no, la gráfica regala lo de Pro.)
+2. ¿«Se acabó» también en platillos de la carta? Reabre «la carta no se acaba»
+   (`components/CLAUDE.md`, Seleccionar). Jev: 60 % de los de carta fija lo pide.
+
+## Siguiente (Parco, 20 dic: «me sigues»)
+1. Lista de **segmentos por trabajo** del negocio (Jobs to be Done, como `USER_TYPES.md`):
+   ejes cada cuánto cambia lo que vende (diario / a veces / fijo), dónde vende (local,
+   domicilio, tianguis o mercado, carrito), quién opera (solo, equipo, sucursales), plan
+   (Gratis, Pro, Fundador) y etapa (nuevo, creciendo, establecido). Va como sección de
+   `USER_TYPES.md`, con fuentes del CDF.
+2. Revisar **Crear («+») y Menús** con los mismos criterios (arquitectura de información,
+   HIG de gráficas, lado difícil, segmentos): qué choca, qué se repite, qué falta.
+3. Stills de Hoy (con las correcciones), Crear y Menús por segmento; Jev solo donde haya duda.
+4. Construir lo aprobado: Hoy, Editar Hoy, migraciones (vistas por hora, usuarios en
+   `business_today`), pruebas, claro, oscuro y letra grande.

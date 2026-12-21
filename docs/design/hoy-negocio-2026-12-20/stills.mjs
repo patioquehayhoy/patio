@@ -436,3 +436,16 @@ const phoneTab = (fn, d, c, cap, tab) => {
 };
 writeFileSync('l-recetario.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}</style></head><body>
 ${phoneTab(plusMenu, T4, LIGHT, '1 · Tocas «+»\nun menú anclado, sin pantalla de en medio', 'hoy')}${phoneTab((d, c) => loDeHoy(d, c), T4, LIGHT, '2 · «Lo de hoy» (fonda)\nlo del jueves ya palomeado', 'none')}${phoneTab(platillosTab, T4, LIGHT, '3 · Pestaña Platillos (antes Menús)\nla comida del día', 'platillos')}${phoneTab(platillosCarta, T4, LIGHT, '4 · Pestaña Platillos\ntaquería con carta fija', 'platillos')}${phoneTab((d, c) => loDeHoy(d, c, true), T4, DARK, '5 · «Lo de hoy» · nombres largos\noscuro', 'none')}</body></html>`);
+
+// ───────── Recorrido completo, para explicarlo (20 dic) ─────────
+const arrow = `<div style="align-self:center;font:700 40px N;color:#555;margin-top:-120px">→</div>`;
+const step = (n, title, desc, html) => `<div class="col"><div style="font:700 22px/28px N;color:#111;margin:0 0 4px 4px">${n} · ${title}</div><div style="font:400 16px/21px N;color:#444;margin:0 0 12px 4px;min-height:42px">${desc}</div>${html.replace(/<div class="cap">[\s\S]*?<\/div>/, '')}</div>`;
+const published = (d, c) => opt4(d, c);
+writeFileSync('m-recorrido.html', `<!doctype html><html><head><meta charset="utf-8"><style>${css}${css2}body{gap:20px}</style></head><body>
+${step('A', 'Abres la app: pestaña Hoy', 'Ya quedó (la imagen 7). Todavía no publicas: «Partir del último» o el «+» llevan a C.', phoneTab((d, c) => opt4({ ...d, published: false }, c), T4, LIGHT, '', 'hoy'))}${arrow}
+${step('B', 'Tocas el «+» (abajo a la derecha)', 'Sale un menú chico encima. Tocas «Lo de hoy».', phoneTab(plusMenu, T4, LIGHT, '', 'hoy'))}${arrow}
+${step('C', '«Lo de hoy»', 'Tus platillos, con los de la última vez ya palomeados. Quitas o pones palomitas y tocas Publicar.', phoneTab((d, c) => loDeHoy(d, c), T4, LIGHT, '', 'none'))}${arrow}
+${step('D', 'Regresas a Hoy', 'Ya publicado: ves tu menú, quién te abre y lo que falta.', phoneTab(published, T4, LIGHT, '', 'hoy'))}
+<div style="width:2px;background:#999;margin:60px 8px 0"></div>
+${step('Aparte', 'Pestaña «Platillos»', 'Lo que hoy se llama «Menús». Todos tus platillos, para consultarlos o corregirlos.', phoneTab(platillosTab, T4, LIGHT, '', 'platillos'))}
+</body></html>`);

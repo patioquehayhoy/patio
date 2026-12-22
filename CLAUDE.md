@@ -70,7 +70,7 @@ medidas. Manda sobre cualquier otra medida de este archivo. Números en
 `lib/theme.tsx` (`Layout`, `Radius`, `Type`, `IconSize`, `Press`, `Motion`); piezas en
 `components/` (`group`, `button`, `compact-button`, `choice`, `field`, `edge`,
 `nav-bar`, `empty-state`, `load-error`, `place-list`, `sheet-grabber`, `glass-icon`,
-`verified-mark`, `action-bar`); lo cuida
+`verified-mark`, `action-bar`, `hour-chart`); lo cuida
 `scripts/tests/interface-system.test.cjs`, que falla si una pantalla usa otra
 medida. Se ve en el brandbook (`artifacts/patio-sistema.html`, partes 2 a 4: Fundamentos, Patrones y Componentes).
 Decisiones y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial de

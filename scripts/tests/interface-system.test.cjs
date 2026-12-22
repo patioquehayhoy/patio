@@ -291,7 +291,7 @@ test('there are no lines between rows', () => {
     'components/notice-compose.tsx strip', // orilla de la tira fija del aviso (Aviso y Promoción): lo que se elige corre por debajo (still aprobado, 8 dic)
     'components/action-bar.tsx bar', // orilla de la barra fija de abajo, la de toda pantalla con su acción abajo (21 dic 2026: lo que no cabe se corta ahí)
     'app/explorar.tsx pinPointer', // la punta de un pin
-    'app/hoy.tsx grid', // las líneas de guía de la gráfica por hora (HIG, Charts: gridlines), no entre filas (20 dic 2026)
+    'components/hour-chart.tsx grid', // las guías de la gráfica por hora (HIG, Charts: grid lines con su número), no entre filas (20 y 22 dic 2026)
   ]);
   const wrong = [];
   visit((context) => {

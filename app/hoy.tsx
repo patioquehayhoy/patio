@@ -2,19 +2,21 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, Text, View, type LayoutChangeEvent } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { CompactButton } from '@/components/compact-button';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { HourChart } from '@/components/hour-chart';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
-import { chartHours, dishesLine, getBusinessToday, peakLabel, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
+import { dishesLine, getBusinessToday, peakLabel, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getClosedDays } from '@/lib/closed-days';
 import { editorSeed, menuPublicationState, openLatestMenu, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { isDishPhotoUrl } from '@/lib/dish-photo-url';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
+import { hasHourChart, headlineRepeatsPeak, usualDay, usualSoFar } from '@/lib/hour-chart';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { isCartaHeading } from '@/lib/menu-carta';
 import { localMenuDate } from '@/lib/menu-date';
@@ -73,8 +75,17 @@ export default function HoyScreen() {
 
   const weekday = dateOf(day).getDay();
   const views = today?.viewsToday ?? 0;
-  const comparison = today ? viewsComparison(views, today.viewsUsual, weekday) : null;
-  const up = !!today && views >= (today.viewsUsual ?? 0);
+  // Contra un día igual a esta misma hora (22 dic 2026): contra el día completo, cada mañana
+  // decía «menos» aunque fueras arriba. Sin las horas, el día completo, como antes.
+  const usualHours = today ? usualDay(today.viewsHoursUsual) : null;
+  const usualNow = today?.viewsUsual == null ? null : usualHours ? usualSoFar(usualHours, now) : today.viewsUsual;
+  const comparison = today ? viewsComparison(views, usualNow, weekday, !!usualHours) : null;
+  const up = !!today && views >= (usualNow ?? 0);
+  const [scrubbing, setScrubbing] = useState(false);
+  const chartInput = today?.viewsHours ? { hours: today.viewsHours, usual: today.viewsHoursUsual, nowHour: now.getHours(), weekday } : null;
+  const showChart = !!chartInput && hasHourChart(chartInput);
+  // La fila de la hora con más interés no repite el titular de la gráfica.
+  const peak = today?.peak && !(showChart && chartInput && headlineRepeatsPeak(chartInput, today.peak)) ? today.peak : null;
   const liveMenu = menus.find((menu) => menuPublicationState(menu) === 'live');
   const lastMenu = menus.find((menu) => menu.published && menu.fecha < day);
   const slot = nextPublishSlot(getFonditaHorarioSemanal(), now);
@@ -103,6 +114,7 @@ export default function HoyScreen() {
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
         onScroll={onScroll}
         scrollEventThrottle={16}
+        scrollEnabled={!scrubbing}
         contentContainerStyle={[s.content, { paddingBottom: bottomTabClearance(insets.bottom) }]}
         showsVerticalScrollIndicator={false}>
 
@@ -248,13 +260,13 @@ export default function HoyScreen() {
           </>
         )}
 
-        {!!today?.viewsHours && (
+        {!!today && (showChart || !!peak) && (
           <>
             <GroupLabel>A qué hora te abren</GroupLabel>
             <Group>
-              <HourChart hours={today.viewsHours} usual={today.viewsHoursUsual} nowHour={now.getHours()} weekday={WEEKDAYS[weekday]} c={c} />
-              {!!today.peak && (
-                <Row lead={<IconTile icon="time-outline" />} title="Cuándo hay más interés" strong sub={peakLabel(today.peak)} />
+              {showChart && <HourChart hours={today.viewsHours!} usual={today.viewsHoursUsual} now={now} weekday={weekday} c={c} onScrub={setScrubbing} />}
+              {!!peak && (
+                <Row lead={<IconTile icon="time-outline" />} title="Cuándo hay más interés" strong sub={peakLabel(peak)} />
               )}
             </Group>
           </>
@@ -291,48 +303,6 @@ function DishStrip({ menu, c }: { menu: PublishedMenu; c: FonderoColors }) {
   );
 }
 
-/**
- * Personas por hora hoy (barras) contra un día igual (una raya por hora), como las gráficas de
- * Salud y Tiempo en pantalla (HIG, Charts: una sola medida, la hora actual en acento, el resto
- * en tinta; las horas por llegar, vacías). Eje cada 3 horas, sin la primera ni la última.
- */
-function HourChart({ hours, usual, nowHour, weekday, c }: { hours: number[]; usual: number[] | null; nowHour: number; weekday: string; c: FonderoColors }) {
-  const s = makeStyles(c);
-  const [width, setWidth] = useState(0);
-  const shown = chartHours(hours, usual);
-  const top = Math.max(1, ...shown.map((hour) => Math.max(hours[hour] ?? 0, usual?.[hour] ?? 0))) * 1.1;
-  const peakHour = shown.reduce((best, hour) => ((hours[hour] ?? 0) > (hours[best] ?? 0) ? hour : best), shown[0]);
-  const label = `Personas por hora hoy. La hora con más: ${peakHour}:00, ${count(hours[peakHour] ?? 0, 'persona', 'personas')}.${usual ? ` Un ${weekday} normal, a esa hora: ${Math.round(usual[peakHour] ?? 0)}.` : ''}`;
-  return (
-    <View style={s.chart} accessible accessibilityLabel={label} onLayout={(event: LayoutChangeEvent) => setWidth(event.nativeEvent.layout.width)}>
-      <View style={s.plot}>
-        {[0.5, 1].map((f) => <View key={f} style={[s.grid, { bottom: `${f * 90}%` as `${number}%` }]} />)}
-        <View style={[s.grid, { bottom: 0 }]} />
-        {shown.map((hour) => {
-          const future = hour > nowHour;
-          const value = future ? 0 : hours[hour] ?? 0;
-          const normal = usual?.[hour] ?? 0;
-          return (
-            <View key={hour} style={s.column}>
-              {!!value && <View style={[s.bar, { height: `${(value / top) * 100}%` as `${number}%`, backgroundColor: hour === nowHour ? c.accent : c.text }]} />}
-              {!!usual && normal > 0 && <View style={[s.usual, { bottom: `${(normal / top) * 100}%` as `${number}%` }]} />}
-            </View>
-          );
-        })}
-      </View>
-      <View style={s.axis}>
-        {!!width && shown.map((hour, index) => (hour % 3 === 0 && index > 0 && index < shown.length - 1 ? (
-          <Text key={hour} style={[s.axisText, { left: ((index + 0.5) / shown.length) * (width - 24) - 24 }]} numberOfLines={1} allowFontScaling={false}>{`${hour}:00`}</Text>
-        ) : null))}
-      </View>
-      <View style={s.legend}>
-        <View style={s.legendItem}><View style={s.legendBar} /><Text style={s.legendText}>Hoy</Text></View>
-        {!!usual && <View style={s.legendItem}><View style={s.legendUsual} /><Text style={s.legendText}>{`Un ${weekday} normal`}</Text></View>}
-      </View>
-    </View>
-  );
-}
-
 const makeStyles = (c: FonderoColors) => StyleSheet.create({
   root: { flex: 1, backgroundColor: c.bg },
   content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
@@ -360,17 +330,4 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   sentence: { ...Type.row, fontWeight: '400', color: c.text },
   name: { fontWeight: '700' },
   detail: { ...Type.note, marginTop: 2, color: c.textSecondary },
-  chart: { padding: 12 },
-  plot: { height: 96, flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
-  grid: { position: 'absolute', left: 0, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.border },
-  column: { flex: 1, height: '100%', justifyContent: 'flex-end' },
-  bar: { width: '100%', borderRadius: 3, borderCurve: 'continuous' },
-  usual: { position: 'absolute', left: 0, right: 0, height: 2, borderRadius: 1, backgroundColor: c.textSecondary },
-  axis: { marginTop: 6, height: 14 },
-  axisText: { position: 'absolute', width: 48, fontSize: 11, lineHeight: 14, color: c.textMute, textAlign: 'center' },
-  legend: { marginTop: 8, flexDirection: 'row', gap: 16 },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  legendBar: { width: 10, height: 10, borderRadius: 2, backgroundColor: c.text },
-  legendUsual: { width: 14, height: 2, borderRadius: 1, backgroundColor: c.textSecondary },
-  legendText: { ...Type.note, color: c.textSecondary },
 });

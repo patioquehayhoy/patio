@@ -97,6 +97,10 @@ const demoBusinessPromo = (): PatioNotice => ({
   createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000),
   likes: 186,
 });
+/** La promoción de ejemplo para Actividad y si sigue en la ficha (la tapa un aviso que mandes). */
+export function getDemoBusinessPromo(): { notice: PatioNotice; onFicha: boolean } {
+  return { notice: demoBusinessPromo(), onFicha: !demoOwnNotice };
+}
 
 // Lo que este teléfono ya likeó cuenta aunque no haya cuenta (como los platillos).
 async function withMyLike(notice: PatioNotice | null): Promise<PatioNotice | null> {

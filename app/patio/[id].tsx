@@ -364,7 +364,7 @@ export default function PatioDetailScreen() {
 
 // `own`: la pestaña «Mi Patio» del negocio. Es la misma ficha que ve la gente,
 // sin regresar, guardar, reportar ni reseñar, y con la barra del negocio.
-export function PatioDetailView({ id, own = false, focusDish, focusReview, openBranch }: { id?: string; own?: boolean; focusDish?: string; focusReview?: string; openBranch?: string }) {
+export function PatioDetailView({ id, own = false, focusDish, focusReview, focusNotice, openBranch }: { id?: string; own?: boolean; focusDish?: string; focusReview?: string; focusNotice?: string; openBranch?: string }) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
@@ -972,7 +972,27 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   const menuFrame = useRef({ cardY: 0, menuY: 0, menuHeight: 0 });
   const groupY = useRef<number[]>([]);
   const reviewsY = useRef(0);
+  const noticesY = useRef(0);
   const barHeight = insets.top + 52;
+  // Llegaste desde un «me gusta» a tu promoción (Actividad, 22 dic 2026): la ficha sube a ella, como
+  // abrir el post desde la actividad de Instagram. Mi Patio lo suelta al irse.
+  const focusedNotice = useRef<string | null>(null);
+  useEffect(() => {
+    if (!focusNotice) { focusedNotice.current = null; return; }
+    if (focusedNotice.current === focusNotice || !highlights.notice) return;
+    focusedNotice.current = focusNotice;
+    let tries = 0;
+    const goThere = () => {
+      if (!menuFrame.current.cardY) {
+        if (tries++ < 10) setTimeout(goThere, 150);
+        return;
+      }
+      scrollRef.current?.scrollTo({ y: Math.max(0, menuFrame.current.cardY + noticesY.current - insets.top - 8), animated: true });
+    };
+    const timer = setTimeout(goThere, 350);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focusNotice, highlights.notice]);
   const [barVisible, setBarVisible] = useState(false);
   const barVisibleRef = useRef(false);
   const barOpacity = useRef(new Animated.Value(0)).current;
@@ -1615,7 +1635,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
               acabó por hoy» con la misma caja, ícono y columna de texto; juntos, a 8. El de Patio va
               en gris (Jev: sirve 2.7 de 4 y 94 % lo distingue así del naranja del negocio). */}
           {(!!highlights.notice || soldOut) && (
-            <View style={s.notices}>
+            <View style={s.notices} onLayout={(event) => { noticesY.current = event.nativeEvent.layout.y; }}>
               {!!highlights.notice && (
                 <NoticeCard
                   notice={highlights.notice}

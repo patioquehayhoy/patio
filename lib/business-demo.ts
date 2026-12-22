@@ -6,7 +6,7 @@ import { localMenuDate } from './menu-date';
 export const DEMO_BUSINESS_ID = 'demo-mi-patio';
 
 /** Solo DEV, sin crear sesión ni escribir cuentas o cifras en el servidor. */
-export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
+export function getDemoBusinessSnapshot(id: string, day = localMenuDate(), now = new Date()): {
   today: BusinessToday; stats: BusinessStats; insights: BusinessInsights;
   dishes: DishLikeCount[]; followers: FollowListPerson[];
 } | null {
@@ -39,7 +39,12 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
     { dishName: 'CHILAQUILES ROJOS CON POLLO', displayName: 'Chilaquiles rojos con pollo', likes: 118 },
     { dishName: 'PASTEL DE FRUTOS ROJOS', displayName: 'Pastel de frutos rojos', likes: 96 },
   ];
-  const views = [151, 209, 256, 227, 324, 374, 310];
+  // Hoy, hora por hora, como un día con más gente que uno normal (393), cortado a la hora de ahora:
+  // lo que no ha pasado no cuenta (22 dic 2026; antes a las 10 ya decía 310 y la gráfica salía vacía).
+  const fullDay = [0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 22, 33, 61, 104, 76, 40, 22, 15, 6, 0, 0, 0, 0, 0];
+  const viewsHours = fullDay.map((value, hour) => (hour < now.getHours() ? value : hour === now.getHours() ? Math.round((value * now.getMinutes()) / 60) : 0));
+  const viewsToday = viewsHours.reduce((sum, value) => sum + value, 0);
+  const views = [151, 209, 256, 227, 324, 374, viewsToday];
   const week = views.map((value, index) => {
     const date = new Date(`${day}T12:00:00Z`);
     date.setUTCDate(date.getUTCDate() - (6 - index));
@@ -50,15 +55,15 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
     stats: { saves: followers.length, dishLikes, reviews: 11 },
     insights: { saves: followers.length, savesWeek: 63, dishLikes, dishLikesWeek: 164 },
     followers, dishes,
-    today: { viewsToday: 310, viewsUsual: 231, week, followersToday: 9, dishLikesToday: 46, reviewsToday: 3,
+    today: { viewsToday, viewsUsual: 231, week, followersToday: 9, dishLikesToday: 46, reviewsToday: 3,
       // Los 46 «me gusta» de hoy, repartidos en lo de hoy: suman lo mismo que el renglón de arriba.
       topDishes: dishes.slice(0, 3).map((dish, index) => ({ name: dish.displayName, likes: [21, 15, 10][index] })),
       followersTotal: followers.length,
       newFollowers: [{ id: 'demo-dev1-1', name: 'caro.mtz' }, { id: 'demo-dev1-2', name: 'ivan.rmz' }],
       likedDishes: dishes.slice(0, 3).map((dish) => dish.displayName), likedDishCount: 3,
       latestReview: { id: 'demo-review-today', authorId: 'demo-established-3', name: 'pilar.nav', stars: 5, text: 'La sopa de fideo como la de mi abuela' },
-      // Las 310 de hoy, hora por hora (hasta las 14), y un domingo normal (231).
-      viewsHours: [0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 22, 33, 61, 104, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      // Las de hoy hasta ahora y un día igual (231).
+      viewsHours,
       viewsHoursUsual: [0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 11, 18, 36, 58, 47, 25, 14, 11, 4, 0, 0, 0, 0, 0],
       peak: { weekday: 0, hour: 13 },
       unansweredReviews: 2,

@@ -1,12 +1,15 @@
 # HANDOFF
 
-## Cierre 2026-12-22 (Claude) · «me gusta» bajo el corazón y Actividad como Instagram — retomar aquí
+## Cierre 2026-12-22 (Claude) · «me gusta» bajo el corazón, la gráfica como Apple y quién le dio «me gusta» a tu promoción — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 22 dic, junta del 20 al 22). Con Jev
 (Parco: «no quiero decidir»): el número del «me gusta» debajo del corazón en una columna para
 todo el menú; Actividad con la foto del platillo, que abre tu ficha en él o el panel «Me gusta»;
-lo nuevo iluminado y responder ahí mismo; la app ya no se cierra con 4 «me gusta». Nada que
-aplicar en Supabase. **Siguiente:** QA de Parco en su iPhone (con «Fondero») y su sí o no a «Platillos».
+lo nuevo iluminado y responder ahí mismo; la app ya no se cierra con 4 «me gusta». Después, con
+stills que Parco aprobó: la gráfica «A qué hora te abren» como Apple (opción A, el dedo como
+Bolsa) y quién le dio «me gusta» a tu promoción en Actividad, con la campana y las caras sin «+N»
+(la cuenta corta va en la frase). Migración 20261222120000 aplicada. **Siguiente:** QA de Parco en
+su iPhone (con «Fondero») y su sí o no a «Platillos».
 
 ## Cierre 2026-12-21 (Claude) · el menú de hoy parte del último, sin palomear
 

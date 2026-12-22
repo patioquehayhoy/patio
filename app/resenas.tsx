@@ -15,6 +15,7 @@ import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { formatLikeAuthors, markActivitySeen } from '@/lib/activity-feed';
 import { getDishLikeEvents, type DishLikeEvent } from '@/lib/dish-likes';
+import { demoNoticeLikeEvents, getNoticeLikeEvents, type NoticeLikeEvent } from '@/lib/notice-like-events';
 import { fonderoPalette } from '@/lib/fondero-palette';
 import { menuPublicationState, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
 import { demoPatioReviews } from '@/lib/controllers/usePatioDetailController';
@@ -34,11 +35,14 @@ import { noWidow } from '@/lib/typography';
 // y el botón Responder por evento; un like a un platillo (lib/dish-likes.ts)
 // SÍ se fusiona, mismo criterio que usa Instagram (agrupa likes, nunca
 // comentarios). Las dos conviven en una sola línea de tiempo, igual que en
-// la pestaña de actividad real de Instagram.
+// la pestaña de actividad real de Instagram. Los «me gusta» de tu promoción (`promo`, 22 dic 2026)
+// se juntan igual, uno por promoción.
 type ActivityItem = {
   key: string;
-  kind: 'review' | 'like';
+  kind: 'review' | 'like' | 'promo';
   author: string;
+  /** Lo mismo para VoiceOver, con el número completo. */
+  spokenAuthor?: string;
   avatarUrl?: string;
   stars: number;
   note?: string;
@@ -51,6 +55,9 @@ type ActivityItem = {
   dishName?: string;
   likeCount?: number;
   likeAuthors?: { name: string; avatarUrl?: string }[];
+  noticeId?: string;
+  image?: string | null;
+  onFicha?: boolean;
 };
 
 // Actividad del negocio (1 dic 2026): la abre la campana de Mi Patio, como la del
@@ -65,6 +72,7 @@ export default function ResenasScreen() {
   const { menus } = useMenuHistoryController();
   const [reviews, setReviews] = useState<PublicPatioReview[]>([]);
   const [dishLikes, setDishLikes] = useState<DishLikeEvent[]>([]);
+  const [promoLikes, setPromoLikes] = useState<NoticeLikeEvent[]>([]);
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [reply, setReply] = useState('');
   const [demo, setDemo] = useState<PatioStatsSnapshot | null>(null);
@@ -76,11 +84,13 @@ export default function ResenasScreen() {
     if (!fonditaId) {
       setReviews([]);
       setDishLikes([]);
+      setPromoLikes(demoNoticeLikeEvents());
       return Promise.resolve();
     }
     return Promise.all([
       getPublicPatioReviews(fonditaId).then(setReviews).catch(() => setReviews([])),
       getDishLikeEvents(fonditaId).then(setDishLikes).catch(() => setDishLikes([])),
+      getNoticeLikeEvents(fonditaId).then(setPromoLikes).catch(() => setPromoLikes([])),
     ]);
   }, []);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
@@ -134,8 +144,33 @@ export default function ResenasScreen() {
     if (onToday(name)) router.dismissTo({ pathname: '/mi-patio', params: { platillo: name } });
     else router.push({ pathname: '/me-gusta', params: { platillo: name } });
   };
+  // Tu promoción, igual (still aprobado del 22 dic 2026): mientras dura (24 horas) y ningún aviso
+  // más nuevo la tapa, tu ficha en ella; después, el panel «Me gusta» con quién.
+  const openLikedPromo = (item: ActivityItem) => {
+    if (!item.noticeId) return;
+    if (item.onFicha) router.dismissTo({ pathname: '/mi-patio', params: { aviso: item.noticeId } });
+    else router.push({ pathname: '/me-gusta', params: { aviso: item.noticeId } });
+  };
+  // Igual con cuenta y en el negocio de ejemplo. La llave cambia con cada «me gusta» nuevo: el
+  // renglón se vuelve a iluminar, como Instagram.
+  const promoItems = promoLikes.map((event): ActivityItem => ({
+    key: `promo-${event.noticeId}-${event.count}`,
+    kind: 'promo',
+    author: formatLikeAuthors(event.authors.map((a) => a.name), event.count),
+    spokenAuthor: formatLikeAuthors(event.authors.map((a) => a.name), event.count, true),
+    avatarUrl: event.authors[0]?.avatarUrl,
+    stars: 0,
+    tags: [],
+    daysAgo: event.daysAgo,
+    canReply: false,
+    likeCount: event.count,
+    likeAuthors: event.authors,
+    noticeId: event.noticeId,
+    image: event.image,
+    onFicha: event.onFicha,
+  }));
 
-  const hasReal = reviews.length > 0 || dishLikes.length > 0;
+  const hasReal = !!getFonditaId() && (reviews.length > 0 || dishLikes.length > 0 || promoItems.length > 0);
   const items: ActivityItem[] = hasReal
     ? [
         ...reviews.map((review, index): ActivityItem => ({
@@ -152,10 +187,12 @@ export default function ResenasScreen() {
           businessReply: review.businessReply,
           canReply: true,
         })),
+        ...promoItems,
         ...dishLikes.map((event, index): ActivityItem => ({
           key: `like-${event.dishName}-${index}`,
           kind: 'like',
-          author: formatLikeAuthors(event.authors.map((a) => a.name)),
+          author: formatLikeAuthors(event.authors.map((a) => a.name), event.count),
+          spokenAuthor: formatLikeAuthors(event.authors.map((a) => a.name), event.count, true),
           avatarUrl: event.authors[0]?.avatarUrl,
           stars: 0,
           tags: [],
@@ -181,10 +218,12 @@ export default function ResenasScreen() {
           businessReply: review.businessReply ?? demoReplies[review.userId],
           canReply: true,
         })),
+        ...promoItems,
         ...demo.dishLikes.map((event, index): ActivityItem => ({
           key: `like-${event.dishName}-${index}`,
           kind: 'like',
           author: formatLikeAuthors(event.authors),
+          spokenAuthor: formatLikeAuthors(event.authors, event.authors.length, true),
           stars: 0,
           tags: [],
           daysAgo: event.daysAgo,
@@ -205,36 +244,44 @@ export default function ResenasScreen() {
 
   const renderItem = (item: ActivityItem) => {
     const answered = !!item.businessReply;
-    const fresh = !opened.has(item.key) && (item.kind === 'like' ? item.daysAgo === 0 : item.canReply && !answered);
-    const onPress = item.kind === 'like'
+    const isLike = item.kind !== 'review';
+    const fresh = !opened.has(item.key) && (isLike ? item.daysAgo === 0 : item.canReply && !answered);
+    const onPress = item.kind === 'promo'
+      ? () => { open(item.key); openLikedPromo(item); }
+      : item.kind === 'like'
       ? () => { open(item.key); if (item.dishName) openLikedDish(item.dishName); }
       : () => { open(item.key); if (item.canReply && !answered && replyingTo !== item.userId) { setReplyingTo(item.userId ?? null); setReply(''); } };
     const time = item.daysAgo === 0 ? 'Hoy' : `${item.daysAgo}d`;
-    const liked = item.kind === 'like' ? `${item.likeCount === 1 ? 'le dio' : 'le dieron'} me gusta a` : '';
-    const photo = item.kind === 'like' && item.dishName ? likedDishPhoto(item.dishName, photoSources) : undefined;
+    const spokenTime = item.daysAgo === 0 ? 'hoy' : item.daysAgo === 1 ? 'hace 1 día' : `hace ${item.daysAgo} días`;
+    const liked = isLike ? `${item.likeCount === 1 ? 'le dio' : 'le dieron'} me gusta a` : '';
+    const photo = item.kind === 'promo' ? item.image ?? undefined : item.kind === 'like' && item.dishName ? likedDishPhoto(item.dishName, photoSources) : undefined;
     return (
     <Row
       key={item.key}
       top
       lit={fresh}
       onPress={onPress}
-      accessibilityLabel={item.kind === 'like' ? `${item.author} ${liked} ${item.dishName}, ${time}` : undefined}
-      accessibilityHint={item.kind === 'like'
+      accessibilityLabel={isLike ? `${item.spokenAuthor ?? item.author} ${liked} ${item.kind === 'promo' ? 'tu promoción' : item.dishName}, ${spokenTime}` : undefined}
+      accessibilityHint={item.kind === 'promo'
+        ? (item.onFicha ? 'Abre tu ficha en la promoción' : 'Abre quién le dio me gusta')
+        : item.kind === 'like'
         ? (item.dishName && onToday(item.dishName) ? 'Abre tu ficha en ese platillo' : 'Abre quién le dio me gusta')
         : item.canReply && !answered ? 'Toca para responder' : undefined}
       right={photo ? <Tile><Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : undefined}
-      lead={item.kind === 'like' ? (
+      lead={isLike ? (
         <LikeAvatarStack authors={item.likeAuthors ?? []} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} accent={c.accent} />
       ) : (
         <AvatarCircle name={item.author} avatarUrl={item.avatarUrl} backgroundColor={c.iconBg} textColor={c.textSecondary} />
       )}>
         {/* Como Instagram, cuándo va al final del texto, en gris y pegado a la última palabra. */}
         <Text style={[s.rowText, { color: c.text }]}>
-          <Text style={s.rowAuthor}>{item.author}</Text>{item.kind === 'like'
+          <Text style={s.rowAuthor}>{item.author}</Text>{item.kind === 'promo'
+            ? ` ${liked} tu promoción`
+            : item.kind === 'like'
             ? <> {liked} <Text style={s.rowAuthor}>{item.dishName}</Text></>
             : ' calificó tu menú'}{'\u00A0'}<Text style={{ color: c.textMute }}>{time}</Text>
         </Text>
-        {item.kind !== 'like' && (
+        {!isLike && (
           <View style={s.starsRow}>
             {[1, 2, 3, 4, 5].map((n) => (
               <Ionicons key={n} name={n <= item.stars ? 'star' : 'star-outline'} size={12} color={n <= item.stars ? c.accent : c.textMute} />

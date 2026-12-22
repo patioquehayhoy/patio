@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { compactCount } from '@/lib/compact-count';
+import { latestNoticeLikeAt } from '@/lib/notice-like-events';
 import { supabase } from '@/lib/supabase';
 
 const SEEN_KEY = '@patio_activity_seen_at';
@@ -19,14 +21,24 @@ async function getLatestAt(table: 'reviews' | 'dish_likes', fonditaId: string): 
   return data ? new Date((data as any).created_at).getTime() : 0;
 }
 
+// El negocio de ejemplo (desarrollo, sin cuenta) amanece con «me gusta» nuevos cada vez que se abre
+// la app: la campana se prende hasta que abres Actividad, como con una cuenta real.
+const DEMO_ACTIVITY_AT = Date.now();
+
 export async function hasUnseenActivity(fonditaId: string | null): Promise<boolean> {
+  if (!fonditaId && typeof __DEV__ !== 'undefined' && __DEV__) {
+    const seenRaw = await AsyncStorage.getItem(SEEN_KEY);
+    return DEMO_ACTIVITY_AT > (seenRaw ? Number(seenRaw) : 0);
+  }
   if (!fonditaId || !/^[0-9a-f-]{36}$/i.test(fonditaId)) return false;
-  const [latestReview, latestLike, seenRaw] = await Promise.all([
+  // Reseñas, «me gusta» de platillos y de tus promociones (22 dic 2026).
+  const [latestReview, latestLike, latestPromoLike, seenRaw] = await Promise.all([
     getLatestAt('reviews', fonditaId),
     getLatestAt('dish_likes', fonditaId),
+    latestNoticeLikeAt(fonditaId).catch(() => 0),
     AsyncStorage.getItem(SEEN_KEY),
   ]);
-  const latest = Math.max(latestReview, latestLike);
+  const latest = Math.max(latestReview, latestLike, latestPromoLike);
   if (latest === 0) return false;
   return latest > (seenRaw ? Number(seenRaw) : 0);
 }
@@ -92,8 +104,14 @@ export async function markReviewLikesSeen(): Promise<void> {
 // like no tiene contenido propio, así que varias personas se fusionan en un
 // solo texto — mismo criterio que usa Instagram para likes (nunca para
 // comentarios/reseñas, que sí llevan texto único).
-export function formatLikeAuthors(names: string[]): string {
-  if (names.length <= 1) return names[0] ?? '';
-  if (names.length === 2) return `${names[0]} y ${names[1]}`;
-  return `${names[0]}, ${names[1]} y ${names.length - 2} más`;
+// `total` cuenta también a quien no tiene nombre público. Los demás van con la cuenta corta de la
+// app (Parco, 22 dic 2026: «sintetizado», como Instagram y YouTube): «y 184 más», «y 12.5k más».
+// VoiceOver (`spoken`) dice el número completo.
+export function formatLikeAuthors(names: string[], total = names.length, spoken = false): string {
+  const shown = names.slice(0, 2);
+  const rest = Math.max(0, total - shown.length);
+  if (!shown.length) return '';
+  if (!rest) return shown.length === 1 ? shown[0] : `${shown[0]} y ${shown[1]}`;
+  const more = `${spoken ? rest.toLocaleString('es-MX') : compactCount(rest)} más`;
+  return shown.length === 1 ? `${shown[0]} y ${more}` : `${shown[0]}, ${shown[1]} y ${more}`;
 }

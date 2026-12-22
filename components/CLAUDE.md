@@ -112,7 +112,42 @@ se puso «Lo que más gusta». Parco pidió verlo con todos los casos y que Jev 
   56 %); si no está o lo quitaste, abre el panel «Me gusta» (`app/me-gusta.tsx`, pantalla completa
   como Comentarios; se borró la hoja de vidrio): el platillo arriba y quién le dio «me gusta» en qué
   menú. El aviso se queda aunque lo quites (Jev empató 48–52): el platillo vuelve otro día.
-Lo cuida `scripts/tests/dish-likes-menu.test.cjs`.
+- **Tu promoción en Actividad** (22 dic 2026, `docs/design/actividad-promocion-sintetizado-2026-12-22.png`):
+  «Ximena R., Paola H. y 184 más le dieron me gusta a tu promoción Hoy», con su imagen a la derecha,
+  iluminado hasta que lo tocas (cada «me gusta» nuevo lo vuelve a iluminar), y la campana se prende.
+  Tocarlo abre tu ficha en la promoción mientras dura (24 horas, si ningún aviso más nuevo la tapa;
+  `/mi-patio?aviso=`); después, el panel «Me gusta» con quién (`/me-gusta?aviso=`). RPC
+  `notice_like_events` (migración 20261222120000), solo para quien opera el negocio. El corazón de tu
+  ficha se queda gris: el naranja quiere decir «le diste me gusta» (HIG, Color).
+- **Las caras sin «+N»** (`LikeAvatarStack`): hasta tres; dos van en la otra diagonal para que el
+  corazón no tape la segunda. «+184» no cabe en un círculo de 25 ni a 11, lo mínimo de Apple: cuántos
+  lo dice la frase con la cuenta corta, «y 184 más», «y 1.2k más», «y 12.5k más» (`formatLikeAuthors`,
+  que cuenta también a quien no tiene nombre público; VoiceOver dice el número completo). Igual en
+  los platillos.
+Lo cuidan `scripts/tests/dish-likes-menu.test.cjs` y `scripts/tests/notice-likes.test.cjs`.
+
+## La gráfica «A qué hora te abren», como Apple (Parco, 22 dic 2026, opción A)
+
+Auditada con la HIG («Charts» y «Charting data», leídas de developer.apple.com) y elegida en
+`docs/design/grafica-hoy-opciones-2026-12-22.png` (casos en `…-casos-2026-12-22.png`). Pieza
+`components/hour-chart.tsx`; reglas en `lib/hour-chart.ts`:
+- **Titular** con lo importante (Apple: «Summarize the main message»): antes de la hora pico,
+  «Los martes, tu hora pico es de 13:00 a 14:00»; ya pasada, «Hoy tu hora pico fue…» con cuántos
+  y un día igual. «Cuándo hay más interés» no se dibuja si dice lo mismo (`headlineRepeatsPeak`).
+- Barras de hoy en tinta (24 como máximo, esquinas de 4 arriba) y la hora actual en acento. Un día
+  igual es una línea continua de 2 con orilla de 5 del color de la caja, nunca rayitas sueltas; su
+  gris va opaco (`opaque`) para que las uniones no se aclaren.
+- Guías de un filo con su número a la derecha (Apple: «on its trailing side»), en pasos que se leen
+  solos (`niceTicks`: 0 · 20 · 40 · 60; nunca media persona); las horas, cada tres. La leyenda
+  nombra solo lo dibujado: Hoy, Ahora y un día igual (nunca solo el color).
+- **El dedo, como Bolsa:** deslizar de lado, o mantener 0.5 s y mover, cambia el titular a esa hora,
+  con el golpecito de selección (HIG, Playing haptics); lo demás baja a 35 % y la lista se queda
+  quieta. Sin acercar con dos dedos: son diez horas. Se puede tocar, nunca hace falta (Apple).
+- VoiceOver: un solo elemento ajustable con el tipo de gráfica, sus ejes y su tope; deslizar arriba
+  o abajo dice cada hora. Los números de los ejes crecen con la letra hasta 1.5.
+- El número grande compara contra un día igual **a esta hora** (`usualSoFar`): contra el día
+  completo, cada mañana decía «menos». El ejemplo de desarrollo sigue el reloj.
+- Sin SVG: cajas y tramos girados, sin build nuevo. Lo cuida `scripts/tests/hour-chart.test.cjs`.
 
 ## Llegar a un platillo (Parco, 7 dic 2026, opción A)
 
@@ -193,8 +228,9 @@ que salta. Solo en promociones (`promo`); la vista previa no dibuja controles.
   perfil. Comenta quien tiene perfil; el negocio responde con su nombre y puede quitar
   comentarios de su aviso. Al negocio le llega «Comentó tu aviso» y la notificación abre el
   panel.
-- «Me gusta» sin cuenta se queda en el teléfono, como los platillos (`lib/notice-likes.ts`);
-  el servidor solo cuenta (nadie ve quién). Compartir manda la imagen con el texto y el
+- «Me gusta» sin cuenta se queda en el teléfono, como los platillos (`lib/notice-likes.ts`).
+  Con cuenta cuenta en el servidor y, desde el 22 dic 2026, el negocio ve quién en Actividad,
+  como en Instagram (ver «Me gusta en el menú y en Actividad»). Compartir manda la imagen con el texto y el
   enlace (`lib/share-notice.ts`; en Android, la imagen sola). Sin «volver a publicar» (sin
   feed, 2 nov); las historias quedan para después del lanzamiento.
 
@@ -208,7 +244,7 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   («Se acabó algo») o, sin publicar, lo de la última vez con «Partir del último» y «Hoy no abro»;
   «Hoy cierras» si avisaste; «Para hoy» (contestar reseñas, compartir el menú la primera semana,
   dejar listo lo de mañana con `nextPublishSlot`); «Lo de hoy» con usuarios; «A qué hora te
-  abren» (barras por hora contra un día igual y «Cuándo hay más interés», gratis en el arranque;
+  abren» (la gráfica de arriba, 22 dic, y «Cuándo hay más interés», gratis en el arranque;
   RPC `business_today`, migración 20261220120000).
 - **El «+»** abre el menú anclado (`ActionSheet`): Menú de hoy · Foto del menú · Aviso · Promoción.
 - **El menú de hoy parte del último, en el editor** (Parco, 21 dic 2026; Jev: 77 % cambia así un

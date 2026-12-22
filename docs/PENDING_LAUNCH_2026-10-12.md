@@ -21,8 +21,16 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Actividad con la foto del platillo: abre tu ficha en ese platillo o el panel «Me gusta».
 - [x] Actividad: lo nuevo iluminado hasta tocarlo y responder ahí mismo con el campo de comentario.
 - [x] La app ya no se cierra en Actividad con 4 «me gusta» o más (`LikeAvatarStack`).
+- [x] «A qué hora te abren» como Apple (opción A): titular, guías con número, línea de un día igual,
+  deslizar el dedo como Bolsa y VoiceOver por hora; el número grande compara a esta hora.
+- [x] Quién le dio «me gusta» a tu promoción, en Actividad, con su imagen, y la campana se prende
+  (migración 20261222120000 aplicada). Las caras sin «+N» y la cuenta corta en la frase (1.2k).
+- [ ] **QA de Parco:** la campana con su punto en el negocio de ejemplo; en Actividad, la fila de la
+  promoción (186): tocarla sube tu ficha a la promoción. Con letra grande y en claro.
 - [ ] **QA de Parco:** el menú con números (la gente, tu ficha, letra grande) y tocar un «me gusta»
   en Actividad: uno de hoy (Enchiladas verdes) y uno que hoy no está (Pozole rojo); responder dos reseñas.
+- [ ] **QA de Parco:** la gráfica de Hoy: deslizar el dedo (y mantener y mover), el golpecito, oscuro
+  y claro, letra grande y VoiceOver.
 
 ## Corte 2026-12-21 (Claude)
 

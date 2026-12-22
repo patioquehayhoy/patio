@@ -104,10 +104,11 @@ export async function getBusinessToday(negocioId: string): Promise<BusinessToday
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 
 /** «8 más que un viernes normal», «Igual que un viernes normal». null sin historia. */
-export function viewsComparison(today: number, usual: number | null, weekday: number): string | null {
+export function viewsComparison(today: number, usual: number | null, weekday: number, atThisHour = false): string | null {
   if (usual === null) return null;
   const diff = Math.round(today - usual);
-  const day = `un ${WEEKDAYS[weekday]} normal`;
+  // Con las horas de un día igual se compara contra lo que llevaba a esta hora (22 dic 2026).
+  const day = `un ${WEEKDAYS[weekday]} normal${atThisHour ? ' a esta hora' : ''}`;
   if (diff === 0) return `Igual que ${day}`;
   return `${Math.abs(diff).toLocaleString('es-MX')} ${diff > 0 ? 'más' : 'menos'} que ${day}`;
 }

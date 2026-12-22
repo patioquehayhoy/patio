@@ -145,6 +145,15 @@ Auditada con la HIG («Charts» y «Charting data», leídas de developer.apple.
 - Guías de un filo con su número a la derecha (Apple: «on its trailing side»), en pasos que se leen
   solos (`niceTicks`: 0 · 20 · 40 · 60; nunca media persona); las horas, cada tres. La leyenda
   nombra solo lo dibujado: Hoy, Ahora y un día igual (nunca solo el color).
+- **Con pocas personas, sin números** (Parco, 22 dic 2026, opción B de
+  `docs/design/grafica-eje-pocas-personas-2026-12-22.png`; él proponía un eje desde 10): con menos de
+  10 personas en la hora más alta (`chartScale`, `FEW_PEOPLE`) no hay números ni guías, solo la línea
+  de base, la gráfica usa todo el ancho y lo más alto llega arriba (Apple, Charts: el tope de Pasos
+  en Salud). Un «0 · 1 · 2» hacía sentir que nadie te ve y un eje hasta 10 dejaba las barras bajitas;
+  cuántas son lo dicen el titular y el dedo. Desde 10, las guías de siempre.
+- **Colores** (medidos con el validador de gráficas, claro y oscuro): tinta, lo de hoy; el gris opaco
+  de un día igual, lo de costumbre; el acento, ahora. Los tres pasan 3:1 contra la tarjeta y se
+  distinguen con daltonismo. Lo mismo en «Qué tan lleno».
 - **El dedo, como Bolsa:** deslizar de lado, o mantener 0.5 s y mover, cambia el titular a esa hora,
   con el golpecito de selección (HIG, Playing haptics): «De 10:00 a 11:00 te abrieron **22
   personas**», «De 12:00 a 13:00 van **53 personas**» (debajo, «36 en toda la hora») o «De 14:00 a
@@ -163,6 +172,20 @@ Auditada con la HIG («Charts» y «Charting data», leídas de developer.apple.
 - El número grande compara contra un día igual **a esta hora** (`usualSoFar`): contra el día
   completo, cada mañana decía «menos». El ejemplo de desarrollo sigue el reloj.
 - Sin SVG: cajas y tramos girados, sin build nuevo. Lo cuida `scripts/tests/hour-chart.test.cjs`.
+
+**«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
+`docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
+línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y
+VoiceOver por hora salen de las mismas funciones que Hoy. Lo suyo: sin números (relativo, como
+Google), 72 de alto, sin leyenda, y el dedo llega a todas las horas. Titular (`busyHeadline`, las
+palabras de siempre en dos renglones): «Con lugar antes de las **13:00**» · «Se llena de 13:00 a
+15:00»; «Se llena de **13:00 a 15:00**» si se llena desde que abre; «Suele estar lleno hasta las
+**15:00**»; «Ya pasó lo más lleno» · «Suele ser de…»; en vivo, «En vivo:» en acento. Con el dedo
+(`busyReadout`): «De 14:00 a 15:00 suele estar **lleno**» desde 3/4 de la hora más llena (la vara de
+«se llena»), si no «suele haber **lugar**». Las barras de costumbre van en el gris de un día igual de
+Hoy: el gris de las cajas (`fill`) quedaba a 1.15:1 de la tarjeta en claro y 1.33:1 en oscuro y casi
+no se veía. Mientras el dedo está en ella, la ficha no se desplaza. Lo cuidan
+`scripts/tests/hour-chart.test.cjs` y `scripts/tests/visits.test.cjs`.
 
 ## La ficha abre completa (Parco, 22 dic 2026)
 
@@ -334,8 +357,8 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Reseñas:** las barras de 5 a 1 llevan cuántas tiene cada una (Jev, 4 dic: 97 % decide
   más rápido con el número), con el riel en el gris del sistema. Tu propia reseña cierra
   con los 12 de la caja (no lleva Me gusta · Comentar · Compartir).
-- **«Qué tan lleno»:** barras en el gris del sistema; el eje, cada 3 horas
-  («9:00 · 12:00 · 15:00»), centrado bajo su barra y sin la primera ni la última.
+- **«Qué tan lleno»:** desde el 22 dic 2026, la pieza de «A qué hora te abren» (ver arriba); el eje,
+  cada 3 horas («9:00 · 12:00 · 15:00»), centrado bajo su barra y sin la primera ni la última.
 - **Tianguis:** al abrir el horario, bajo cada día va dónde se pone; el día sin lugar dice
   «No sale».
 - **Renglón de datos:** horario a la izquierda, pagos al centro, «Abrió en» a la derecha

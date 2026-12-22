@@ -206,18 +206,35 @@ test('busyness: bars inside opening hours, when it fills up and live only with e
   const day = [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23].map((hour) => ({ hour }));
   assert.deepEqual(day.filter((_, i) => B.axisLabelAt(day, i)).map((h) => B.axisHour(h.hour)), ['9:00', '12:00', '15:00', '18:00', '21:00'].map((x) => x.replace(' ', N)));
 
-  // Sin dato en vivo, cuándo ir: antes, durante y después de que se llena.
-  assert.deepEqual(B.usualLine({ ...shaped, currentHour: 12 }), { lead: 'Con lugar antes de las 14:00', rest: 'se llena de 14:00 a 15:00' });
-  assert.deepEqual(B.usualLine(shaped), { lead: 'Suele estar lleno hasta las 15:00', rest: null });
-  assert.deepEqual(B.usualLine({ ...shaped, currentHour: 16 }), { lead: 'Ya pasó lo más lleno', rest: 'suele ser de 14:00 a 15:00' });
-  assert.deepEqual(B.usualLine({ ...shaped, peak: { from: 13, to: 15 }, currentHour: 11 }), { lead: 'Se llena de 13:00 a 15:00', rest: null }, 'full from opening: no «before»');
-  const morning = { ...shaped, hours: [9, 10, 11, 12, 13].map((hour) => ({ hour, level: 50 })), peak: { from: 11, to: 13 }, currentHour: 9 };
-  assert.deepEqual(B.usualLine(morning), { lead: 'Con lugar antes de las 11:00', rest: 'se llena de 11:00 a 13:00' });
-  assert.deepEqual(B.usualLine({ ...morning, peak: { from: 13, to: 14 } }).lead, 'Con lugar antes de las 13:00');
+  // El titular, como el de «A qué hora te abren» (22 dic 2026): el dato en seminegrita (**) o en
+  // acento ([]) y, debajo, cuándo se llena. Sin dato en vivo, cuándo ir: antes, durante y después.
+  const said = (text) => ({
+    title: text.title.map((part) => (typeof part === 'string' ? part : part.accent ? `[${part.b}]` : `**${part.b}**`)).join('').replace(/\u00A0/g, ' '),
+    detail: text.detail.replace(/\u00A0/g, ' '),
+  });
+  assert.deepEqual(said(B.busyHeadline(shaped)), { title: '[En vivo:] más lleno que de costumbre', detail: 'Se llena de 14:00 a 15:00' });
+  assert.deepEqual(said(B.busyHeadline({ ...unknown, currentHour: 12 })), { title: 'Con lugar antes de las **14:00**', detail: 'Se llena de 14:00 a 15:00' });
+  assert.deepEqual(said(B.busyHeadline(unknown)), { title: 'Suele estar lleno hasta las **15:00**', detail: '' });
+  assert.deepEqual(said(B.busyHeadline({ ...unknown, currentHour: 16 })), { title: 'Ya pasó lo más lleno', detail: 'Suele ser de 14:00 a 15:00' });
+  const opening = B.busyHeadline({ ...unknown, peak: { from: 13, to: 15 }, currentHour: 11 });
+  assert.deepEqual(said(opening), { title: 'Se llena de **13:00 a 15:00**', detail: '' }, 'full from opening: no «before»');
+  assert.equal(opening.title[1].b, '13:00\u00A0a\u00A015:00', 'a range of hours never breaks across lines');
+  const morning = { ...unknown, hours: [9, 10, 11, 12, 13].map((hour) => ({ hour, level: 50 })), peak: { from: 11, to: 13 }, currentHour: 9 };
+  assert.deepEqual(said(B.busyHeadline(morning)), { title: 'Con lugar antes de las **11:00**', detail: 'Se llena de 11:00 a 13:00' });
+  assert.equal(said(B.busyHeadline({ ...morning, peak: { from: 13, to: 14 } })).title, 'Con lugar antes de las **13:00**');
+  assert.equal(said(B.busyHeadline({ ...morning, hours: [0, 1, 2].map((hour) => ({ hour, level: 50 })), peak: { from: 1, to: 2 }, currentHour: 0 })).title, 'Con lugar antes de la **1:00**');
+
+  // Con el dedo en una hora: lleno desde 3/4 de la más llena (la vara de «se llena»); si no, lugar.
+  assert.deepEqual(said(B.busyReadout(unknown, 14)), { title: 'De 14:00 a 15:00 suele estar **lleno**', detail: 'Se llena de 14:00 a 15:00' });
+  assert.deepEqual(said(B.busyReadout(unknown, 13)), { title: 'De 13:00 a 14:00 suele haber **lugar**', detail: 'Se llena de 14:00 a 15:00' });
+  assert.equal(said(B.busyReadout(unknown, 16)).title, 'De 16:00 a 17:00 suele haber **lugar**', 'open and empty');
+  assert.equal(B.busyChartLabel(unknown), 'Gráfica de barras: qué tan lleno suele estar cada hora, de 13:00 a 17:00.');
 
   // «Se llena»: la hora más llena y sus vecinas con al menos 3/4 de ella, hasta 3 horas.
   const wide = B.shapeBusyness([20, 80, 100, 90, 30].map((level, i) => ({ weekday: 5, hour_of_day: 12 + i, level, present_now: null, usual_present: null })), now, null);
   assert.deepEqual(wide.peak, { from: 13, to: 16 });
+  assert.equal(said(B.busyReadout(wide, 15)).title, 'De 15:00 a 16:00 suele estar **lleno**', '90 of 100');
+  assert.equal(said(B.busyReadout(wide, 12)).title, 'De 12:00 a 13:00 suele haber **lugar**');
 });
 
 test('a place you are at almost every day stops counting and asking', async () => {

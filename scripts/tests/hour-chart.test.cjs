@@ -44,6 +44,44 @@ test('the grid lines step in numbers that read at a glance, from zero', () => {
   assert.deepEqual(ticks(0), [0, 1]);
 });
 
+test('with fewer than 10 people at the top hour, no numbers or guides: the bars fill the chart (Parco, option B)', () => {
+  assert.deepEqual(chart.chartScale(2), { top: 2, ticks: [0], bare: true });
+  assert.deepEqual(chart.chartScale(6), { top: 6, ticks: [0], bare: true });
+  assert.deepEqual(chart.chartScale(9.4), { top: 9.4, ticks: [0], bare: true });
+  assert.deepEqual(chart.chartScale(9.6), { top: 10, ticks: [0, 5, 10], bare: false }, 'it reads as 10 people');
+  assert.deepEqual(chart.chartScale(14), { top: 15, ticks: [0, 5, 10, 15], bare: false });
+  assert.deepEqual(chart.chartScale(104), { top: 150, ticks: [0, 50, 100, 150], bare: false });
+  assert.deepEqual(chart.chartScale(0.3), { top: 0.3, ticks: [0], bare: true }, 'a usual day of few still reaches the top');
+  assert.deepEqual(chart.chartScale(0), { top: 1, ticks: [0], bare: true });
+  const piece = read('components/hour-chart.tsx');
+  assert.match(piece, /const \{ top, ticks, bare \} = chartScale\(max\);/);
+  assert.match(piece, /const plotWidth = bare \? width : labelWidth/, 'without numbers the chart takes the whole width');
+  assert.match(piece, /\{!bare && ticks\.map\(\(tick\) => \(\n\s+<Text key=\{`tick-/, 'no numbers');
+  assert.match(piece, /\{!bare && \(\n\s+<View style=\{s\.measure\}/);
+});
+
+test('«Qué tan lleno» is the same piece: stacked headline, bar width, hour axis, the finger with its tap, VoiceOver per hour', () => {
+  const piece = read('components/hour-chart.tsx');
+  assert.match(piece, /export function BusyChart\(/);
+  assert.match(piece, /\[busyHeadline\(busyness\), \.\.\.reach\.map\(\(hour\) => busyReadout\(busyness, hour\)\)\]/, 'every case laid out at once, like Hoy');
+  const count = (pattern) => (piece.match(pattern) || []).length;
+  assert.equal(count(/<Headline texts=\{texts\} visible=\{visible\} s=\{s\} \/>/g), 2, 'one headline for both charts');
+  assert.equal(count(/useHourScrub\(shown, reach, slot, onScrub\)/g), 2, 'one finger for both charts');
+  assert.equal(count(/const bar = barWidth\(slot\);/g), 2, 'the same bar width');
+  assert.equal(count(/<HourAxis /g), 2, 'the same hours');
+  assert.equal(count(/accessibilityRole="adjustable"/g), 2, 'VoiceOver says each hour in both');
+  assert.match(piece, /const usualColor = opaque\(c\.textMute, c\.surface\);/, 'the usual in the gray of a usual day: 3:1 against the card, the gray of boxes was 1.15:1');
+  assert.match(piece, /backgroundColor: now && live === null \? c\.accent : usualColor/, 'this hour in accent');
+  assert.match(piece, /live !== null && <View style=\{\[s\.bar, \{ left, width: bar, height: height\(live\), backgroundColor: c\.accent \}\]\} \/>/, 'live on top, the same width');
+  assert.match(piece, /labelAt=\{\(index\) => axisLabelAt\(busyness\.hours, index\)\}/, 'every three hours, without the first or the last');
+  assert.match(piece, /part\.accent && s\.accent/, '«En vivo:» in accent');
+  assert.match(piece, /const BUSY_PLOT = 72;/);
+  const ficha = read('app/patio/[id].tsx');
+  assert.match(ficha, /<BusyChart busyness=\{busyness\} c=\{theme\} onScrub=\{setScrubbing\} \/>/);
+  assert.match(ficha, /scrollEnabled=\{!scrubbing\}/, 'the ficha does not scroll while the finger is on the chart');
+  assert.doesNotMatch(ficha, /busyBar|busyLine|busyAxis|usualLine/, 'the ficha draws no chart of its own');
+});
+
 test('the headline says the peak hour like the sentences of Hoy: the usual one before it, today’s once it passed', () => {
   const at = (hour, minutes, hours = TODAY, usual = USUAL) => said(chart.hourHeadline({ hours: cut(hours, hour, minutes), usual, nowHour: hour, weekday: 2 }));
   const before = { title: 'Los martes, tu hora pico es de **13:00 a 14:00**', detail: 'Un martes normal, 58 personas' };

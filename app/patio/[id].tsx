@@ -13,6 +13,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
 import { Contour, Group, Lit } from '@/components/group';
+import { BusyChart } from '@/components/hour-chart';
 import { NoticeCard } from '@/components/notice-card';
 import { PostActions } from '@/components/post-actions';
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
@@ -50,7 +51,7 @@ import { supabase } from '@/lib/supabase';
 import { setFeaturedDish } from '@/lib/business-pro';
 import { setNoticeLike } from '@/lib/notice-likes';
 import { shareNotice } from '@/lib/share-notice';
-import { axisHour, axisLabelAt, getPlaceBusyness, liveStatus, usualLine, type Busyness } from '@/lib/busyness';
+import { getPlaceBusyness, type Busyness } from '@/lib/busyness';
 import { hoursRange, untilHour } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { Fonts, Layout, Motion, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
@@ -319,8 +320,7 @@ function makeStyles(t: Theme) {
     badgeMeasure: { position: 'absolute', top: 0, left: 0, right: 0, opacity: 0 },
     badgeInlineTitle: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text, textAlign: 'left' },
     badgeInlineText: { marginTop: 1, fontSize: 12, lineHeight: 16, color: t.textSecondary, textAlign: 'left' },
-    // «Qué tan lleno»: tarjeta como el horario; barras del color de las
-    // líneas y la hora actual en naranja, como las calificaciones.
+    // «Qué tan lleno»: la pieza de las gráficas por hora (components/hour-chart, `BusyChart`).
     busySection: { marginBottom: 16 },
     // Volver arriba: círculo de vidrio al centro que sube desde el borde de
     // abajo, como una pestaña (capa de control, decisión de Parco).
@@ -332,22 +332,6 @@ function makeStyles(t: Theme) {
       ...floatingEdge(t),
     },
     returnPillText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: t.text },
-    // «En vivo:» en acento y negritas; lo demás del renglón, en texto normal (Google Maps).
-    busyLine: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
-    busyLive: { fontWeight: '700', color: t.accent },
-    busyRest: { color: t.textSecondary },
-    busyBars: { height: 72, marginTop: 12, flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
-    // Cada hora es una columna del alto de la gráfica: la barra en vivo se mide contra ella, no contra la de costumbre.
-    busyColumn: { flex: 1, height: '100%', justifyContent: 'flex-end' },
-    busyBar: { width: '100%', borderTopLeftRadius: 4, borderTopRightRadius: 4, backgroundColor: t.fill },
-    busyBarNow: { backgroundColor: t.accent },
-    busyBarLive: { position: 'absolute', left: 0, bottom: 0, backgroundColor: t.accent },
-    // La base de la gráfica, como Google: la línea de lo que contiene (1 pt).
-    busyBase: { height: 1, backgroundColor: t.line },
-    busyAxis: { height: 14, flexDirection: 'row', gap: 4, marginTop: 6 },
-    // Cada etiqueta, centrada bajo su barra aunque sea más ancha que ella.
-    busyAxisCell: { flex: 1, alignItems: 'center' },
-    busyAxisText: { position: 'absolute', width: 48, fontSize: 11, lineHeight: 14, fontWeight: '400', color: t.textMute, textAlign: 'center' },
     mapPanel: { height: 92, borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: t.isDark ? '#191A1B' : '#D8D6D0', overflow: 'hidden' },
     mapView: { ...StyleSheet.absoluteFillObject },
   });
@@ -1040,6 +1024,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // ubicación «Siempre», lib/visits). Sin visitas suficientes no aparece, como en Google
   // (Parco, 4 dic 2026; Jev y CDF en docs/QUE_TAN_LLENO_2026-12-01.md). Sin preguntas.
   const [busyness, setBusyness] = useState<Busyness | null>(null);
+  // Mientras el dedo recorre sus horas, la ficha no se desplaza (como Hoy).
+  const [scrubbing, setScrubbing] = useState(false);
   useEffect(() => {
     if (!patio?.id) return;
     let active = true;
@@ -1478,6 +1464,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       <Animated.ScrollView
         ref={scrollRef}
         style={shown ? undefined : s.unmeasured}
+        scrollEnabled={!scrubbing}
         accessibilityElementsHidden={!shown}
         importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}
         contentInsetAdjustmentBehavior="never"
@@ -1965,54 +1952,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 </Group>
               )}
             </View>
-            {!!busyness && (() => {
-              // Como «Horas concurridas» de Google Maps (Parco, 5 dic 2026): «En vivo:» en
-              // acento con cómo está ahora; sin dato en vivo, cuándo ir. En la barra de
-              // esta hora, lo de costumbre en gris y lo de ahora encima en naranja, del
-              // mismo ancho y sin contorno; sin dato en vivo, esa barra va en naranja.
-              const live = liveStatus(busyness);
-              const usual = usualLine(busyness);
-              const spoken = live ? `En vivo: ${live}` : usual ? [usual.lead, usual.rest].filter(Boolean).join(', ') : 'Qué tan lleno suele estar';
-              return (
-                <View style={s.busySection}>
-                  {/* Sin título (8 nov): la primera línea ya dice de qué se trata. */}
-                  <Group padded accessible accessibilityLabel={spoken}>
-                    {live ? (
-                      <Text style={s.busyLine} allowFontScaling={true}>
-                        <Text style={s.busyLive}>En vivo:</Text>{` ${noWidow(live)}`}
-                      </Text>
-                    ) : usual ? (
-                      <Text style={s.busyLine} allowFontScaling={true}>
-                        {noWidow(usual.lead)}
-                        {!!usual.rest && <Text style={s.busyRest}>{`\u00A0· ${noWidow(usual.rest)}`}</Text>}
-                      </Text>
-                    ) : (
-                      <Text style={s.busyLine} allowFontScaling={true}>{noWidow('Qué tan lleno suele estar')}</Text>
-                    )}
-                    <View style={s.busyBars}>
-                      {busyness.hours.map((item) => {
-                        const now = item.hour === busyness.currentHour;
-                        const liveLevel = now ? busyness.liveLevel : null;
-                        return (
-                          <View key={item.hour} style={s.busyColumn}>
-                            <View style={[s.busyBar, { height: `${Math.max(4, item.level)}%` as `${number}%` }, now && liveLevel === null && s.busyBarNow]} />
-                            {liveLevel !== null && <View style={[s.busyBar, s.busyBarLive, { height: `${liveLevel}%` as `${number}%` }]} />}
-                          </View>
-                        );
-                      })}
-                    </View>
-                    <View style={s.busyBase} />
-                    <View style={s.busyAxis}>
-                      {busyness.hours.map((item, index) => (
-                        <View key={item.hour} style={s.busyAxisCell}>
-                          {axisLabelAt(busyness.hours, index) && <Text style={s.busyAxisText} allowFontScaling={false}>{axisHour(item.hour)}</Text>}
-                        </View>
-                      ))}
-                    </View>
-                  </Group>
-                </View>
-              );
-            })()}
+            {/* «Qué tan lleno» con los fundamentos de «A qué hora te abren» (Parco, 22 dic 2026). Sin título (8 nov): el titular ya dice de qué se trata. */}
+            {!!busyness && (
+              <View style={s.busySection}>
+                <Group>
+                  <BusyChart busyness={busyness} c={theme} onScrub={setScrubbing} />
+                </Group>
+              </View>
+            )}
             {/* Solo a domicilio: sin mapa; abajo, su colonia (Parco, 4 dic 2026). */}
             {!!mapMark && !!mapRegion && (
               <TouchableOpacity

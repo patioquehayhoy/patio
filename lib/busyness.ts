@@ -1,4 +1,5 @@
-import { ahoraCDMX, hourLabel, hourSpan, theHour, untilHour, type HorarioSemanal } from './horario';
+import type { HourText } from './hour-chart';
+import { ahoraCDMX, hourLabel, type HorarioSemanal } from './horario';
 import { supabase } from './supabase';
 
 // «Qué tan lleno» en la ficha (DECISIONES §17 y §19), como «Horas concurridas» de
@@ -116,23 +117,60 @@ export function liveStatus(busyness: Busyness): string | null {
   return null;
 }
 
+const NB = '\u00A0';
+/** «13:00 a 15:00»: un rango de horas nunca se parte, como en «A qué hora te abren». */
+const spanOf = (from: number, to: number) => `${hourLabel(from * 60)}${NB}a${NB}${hourLabel(to * 60)}`;
+/** El artículo de una hora: «las 13:00», «la 1:00». */
+const article = (hour: number) => (/^1:/.test(hourLabel(hour * 60)) ? 'la' : 'las');
+
+/** Suele estar lleno: al menos 3/4 de la hora más llena, la misma vara de «se llena». */
+function fullAt(busyness: Busyness, hour: number): boolean {
+  const top = Math.max(0, ...busyness.hours.map((item) => item.level));
+  const level = busyness.hours.find((item) => item.hour === hour)?.level ?? 0;
+  return top > 0 && level >= top * PEAK_SHARE;
+}
+
 /**
- * Sin dato en vivo, cuándo ir: «Con lugar antes de las 13:00» y, en gris, «se llena de
- * 13:00 a 15:00». A la hora en que se llena, «Suele estar lleno hasta las 15:00»; ya pasada,
- * «Ya pasó lo más lleno» y «suele ser de 13:00 a 15:00».
+ * El titular de «Qué tan lleno», con los fundamentos de «A qué hora te abren» (Parco, 22 dic 2026,
+ * docs/design/que-tan-lleno-homologar-2026-12-22.png): la frase con el dato en seminegrita y, debajo
+ * en gris, cuándo se llena. Las palabras de siempre: en vivo, «En vivo:» en acento; si no, cuándo
+ * ir: «Con lugar antes de las **13:00**» · «Se llena de 13:00 a 15:00»; si se llena desde que abre,
+ * «Se llena de **13:00 a 15:00**»; a esa hora, «Suele estar lleno hasta las **15:00**»; ya pasada,
+ * «Ya pasó lo más lleno» · «Suele ser de 13:00 a 15:00».
  */
-export function usualLine(busyness: Busyness): { lead: string; rest: string | null } | null {
+export function busyHeadline(busyness: Busyness): HourText {
   const { peak, currentHour, hours } = busyness;
-  if (!peak) return null;
-  const span = hourSpan(peak.from, peak.to);
+  const fills = peak ? `Se llena de ${spanOf(peak.from, peak.to)}` : '';
+  const live = liveStatus(busyness);
+  if (live) return { title: [{ b: 'En vivo:', accent: true }, ` ${live}`], detail: fills };
+  if (!peak) return { title: ['Qué tan lleno suele estar'], detail: '' };
   if (currentHour < peak.from) {
     // Si se llena desde que abre, no hay «antes».
     return peak.from > (hours[0]?.hour ?? peak.from)
-      ? { lead: `Con lugar antes de ${theHour(peak.from * 60)}`, rest: `se llena ${span}` }
-      : { lead: `Se llena ${span}`, rest: null };
+      ? { title: [`Con lugar antes de ${article(peak.from)} `, { b: hourLabel(peak.from * 60) }], detail: fills }
+      : { title: ['Se llena de ', { b: spanOf(peak.from, peak.to) }], detail: '' };
   }
-  if (currentHour < peak.to) return { lead: `Suele estar lleno ${untilHour(peak.to * 60)}`, rest: null };
-  return { lead: 'Ya pasó lo más lleno', rest: `suele ser ${span}` };
+  if (currentHour < peak.to) return { title: [`Suele estar lleno hasta ${article(peak.to)} `, { b: hourLabel(peak.to * 60) }], detail: '' };
+  return { title: ['Ya pasó lo más lleno'], detail: `Suele ser de ${spanOf(peak.from, peak.to)}` };
+}
+
+/**
+ * Con el dedo en una hora, como en «A qué hora te abren»: «De 14:00 a 15:00 suele estar **lleno**»
+ * o «suele haber **lugar**», y debajo cuándo se llena. Es lo de costumbre: el dedo llega a todas.
+ */
+export function busyReadout(busyness: Busyness, hour: number): HourText {
+  const from = `De ${spanOf(hour, hour + 1)} `;
+  return {
+    title: fullAt(busyness, hour) ? [`${from}suele estar `, { b: 'lleno' }] : [`${from}suele haber `, { b: 'lugar' }],
+    detail: busyness.peak ? `Se llena de ${spanOf(busyness.peak.from, busyness.peak.to)}` : '',
+  };
+}
+
+/** VoiceOver (Apple, Charts: el tipo de gráfica y lo que dice cada eje). Cada hora se oye al deslizar arriba o abajo. */
+export function busyChartLabel(busyness: Busyness): string {
+  const first = busyness.hours[0]?.hour ?? busyness.currentHour;
+  const last = busyness.hours[busyness.hours.length - 1]?.hour ?? first;
+  return `Gráfica de barras: qué tan lleno suele estar cada hora, de ${hourLabel(first * 60)} a ${hourLabel((last + 1) * 60)}.`;
 }
 
 // ─── «Ahora»: «¿Hay lugar ahorita?» (2 dic 2026) ──────────────────────────────

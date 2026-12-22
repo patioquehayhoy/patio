@@ -1,6 +1,6 @@
 # HANDOFF
 
-## Cierre 2026-12-22 (Claude) · «me gusta» bajo el corazón, la gráfica como Apple, quién le dio «me gusta» a tu promoción y la ficha que abre completa — retomar aquí
+## Cierre 2026-12-22 (Claude) · «me gusta» bajo el corazón, la gráfica como Apple, quién le dio «me gusta» a tu promoción, la ficha que abre completa y «Qué tan lleno» con la misma pieza — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 22 dic, junta del 20 al 22). Con Jev
 (Parco: «no quiero decidir»): el número del «me gusta» debajo del corazón en una columna para
@@ -10,8 +10,10 @@ stills que Parco aprobó: la gráfica «A qué hora te abren» como Apple (opci�
 Bolsa) y quién le dio «me gusta» a tu promoción en Actividad, con la campana y las caras sin «+N»
 (la cuenta corta va en la frase). Al final, el titular de la gráfica como las frases de «Lo de
 hoy» (opción B: nada brinca ni se oscurece) y la ficha que abre completa: todo llega junto y se ve
-de una vez, ya medida (tres videos de Parco). Migración 20261222120000 aplicada. **Siguiente:** QA
-de Parco en su iPhone (con «Fondero») y su sí o no a «Platillos».
+de una vez, ya medida (tres videos de Parco). Por último, la gráfica sin números con menos de 10
+personas (opción B) y «Qué tan lleno» con la misma pieza que la de Hoy (titular, dedo, VoiceOver;
+sus barras en el gris de un día igual: el de las cajas casi no se veía). Migración 20261222120000
+aplicada. **Siguiente:** QA de Parco en su iPhone (con «Fondero») y su sí o no a «Platillos».
 
 ## Cierre 2026-12-21 (Claude) · el menú de hoy parte del último, sin palomear
 

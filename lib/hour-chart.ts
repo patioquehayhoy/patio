@@ -61,6 +61,22 @@ export function niceTicks(max: number): { top: number; ticks: number[] } {
   return { top, ticks: Array.from({ length: Math.round(top / step) + 1 }, (_, index) => index * step) };
 }
 
+/** Desde cuántas personas en la hora más alta la gráfica lleva números a la derecha. */
+export const FEW_PEOPLE = 10;
+
+/**
+ * La escala (Parco, 22 dic 2026, opción B de docs/design/grafica-eje-pocas-personas-2026-12-22.png):
+ * con menos de 10 personas en la hora más alta, sin números ni guías, solo la línea de base, y lo
+ * más alto llega arriba (Apple, Charts: en Pasos de Salud el tope cambia «so that the largest number
+ * of steps… is close to the top»; y si la gráfica se toca, menos guías). Un «0 · 1 · 2» o un eje
+ * hasta 10 con barras bajitas hacía sentir que nadie te ve; cuántas son lo dicen el titular y el
+ * dedo. Desde 10, las guías de siempre.
+ */
+export function chartScale(max: number): { top: number; ticks: number[]; bare: boolean } {
+  if (Math.round(max) < FEW_PEOPLE) return { top: max > 0 ? max : 1, ticks: [0], bare: true };
+  return { ...niceTicks(max), bare: false };
+}
+
 /** Hay qué dibujar: alguien abrió tu ficha hoy o hay un día igual con qué comparar. */
 export function hasHourChart(input: HourChartInput): boolean {
   return !!usualDay(input.usual) || input.hours.some((_, hour) => todayAt(input, hour) > 0);

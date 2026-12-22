@@ -1,45 +1,57 @@
 import * as Haptics from 'expo-haptics';
-import { useMemo, useRef, useState } from 'react';
+import { Fragment, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 import { chartHours } from '@/lib/business-today';
+import { axisLabelAt, busyChartLabel, busyHeadline, busyReadout, type Busyness } from '@/lib/busyness';
 import type { FonderoColors } from '@/lib/fondero-palette';
-import { formatCount, hourChartLabel, hourHeadline, hourReadout, hourSpoken, hourTextSpoken, niceTicks, opaque, todayAt, usualDay, type HourChartInput, type HourText } from '@/lib/hour-chart';
+import { chartScale, formatCount, hourChartLabel, hourHeadline, hourReadout, hourSpoken, hourTextSpoken, opaque, todayAt, usualDay, type HourChartInput, type HourText } from '@/lib/hour-chart';
 import { Type } from '@/lib/theme';
-import { noWidow, noWidowSegments } from '@/lib/typography';
+import { noWidowSegments } from '@/lib/typography';
 
-// «A qué hora te abren» (Parco, 22 dic 2026: la gráfica, opción A de
-// docs/design/grafica-hoy-opciones-2026-12-22.png; el titular, opción B de
-// docs/design/grafica-hoy-titular-opciones-2026-12-22.png; reglas en lib/hour-chart.ts).
-// Arriba el titular, como las frases de «Lo de hoy»: frase normal con el dato en seminegrita y
-// el detalle en gris. Las barras de hoy con la hora actual en acento; un día igual como línea;
-// guías con números a la derecha (Apple, Charts: «display the label for each vertical grid line
-// on its trailing side») y las horas cada tres. Todo con cajas: sin SVG ni build nuevo.
-// Deslizar el dedo, o mantenerlo medio segundo y moverlo, cambia el titular a esa hora, como
-// Bolsa (HIG, Charts: «drag a vertical indicator through the line graph, revealing the value at
-// the selected time») y con el golpecito de selección (HIG, Playing haptics: «Selection haptics
-// provide feedback while the values of a UI element are changing»). Nada se oscurece: la raya y
-// el punto marcan la hora. Y nada se mueve: el titular mide siempre lo que su caso más alto.
-// Sin acercar con dos dedos: son diez horas y cada una ya se lee al deslizar.
+// Las gráficas por hora (Parco, 22 dic 2026), una pieza con los mismos fundamentos:
+// - «A qué hora te abren» en Hoy (`HourChart`): la gráfica, opción A de
+//   docs/design/grafica-hoy-opciones-2026-12-22.png; el titular, opción B de
+//   docs/design/grafica-hoy-titular-opciones-2026-12-22.png; con pocas personas, opción B de
+//   docs/design/grafica-eje-pocas-personas-2026-12-22.png. Reglas en lib/hour-chart.ts.
+// - «Qué tan lleno» en la ficha (`BusyChart`, docs/design/que-tan-lleno-homologar-2026-12-22.png).
+//   Reglas en lib/busyness.ts.
+// Arriba el titular, como las frases de «Lo de hoy»: frase normal con el dato en seminegrita y el
+// detalle en gris; todos sus casos encimados, así nada se mueve. Barras del mismo ancho con esquinas
+// de 4 arriba, sobre su línea de base, y las horas cada tres. Deslizar el dedo, o mantenerlo medio
+// segundo y moverlo, cambia el titular a esa hora, como Bolsa (HIG, Charts: «drag a vertical
+// indicator through the line graph, revealing the value at the selected time») y con el golpecito
+// de selección (HIG, Playing haptics: «Selection haptics provide feedback while the values of a UI
+// element are changing»). Nada se oscurece: la raya marca la hora. VoiceOver: un elemento ajustable
+// que dice cada hora. Los colores dicen lo mismo en las dos: tinta, lo de hoy; el gris opaco de un
+// día igual, lo de costumbre; el acento, ahora. Todo con cajas: sin SVG ni build nuevo. Sin acercar
+// con dos dedos: son pocas horas y cada una ya se lee al deslizar.
 
-const PLOT = 112;
+const PLOT = 112;        // Hoy
+const BUSY_PLOT = 72;    // la ficha: el alto de siempre
 const BAR_MAX = 24;      // una barra nunca llena su lugar: el aire entre barras también se lee
 const AXIS_SCALE = 1.5;  // los números de los ejes crecen con la letra, hasta aquí
 const HOLD_MS = 500;     // mantener presionado: el medio segundo de iOS
 
-type Props = {
-  hours: number[];
-  usual: number[] | null;
-  now: Date;
-  /** 0 = domingo. */
-  weekday: number;
-  c: FonderoColors;
-  /** Mientras el dedo está en la gráfica, la lista no se desplaza. */
-  onScrub?: (active: boolean) => void;
-};
+/** Los colores de las gráficas: los del tema, que el negocio comparte (`FonderoColors`). */
+type ChartColors = Pick<FonderoColors, 'surface' | 'border' | 'text' | 'textSecondary' | 'textMute' | 'accent'>;
+type Styles = ReturnType<typeof makeStyles>;
 
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+
+/** El ancho de una barra en su lugar. */
+const barWidth = (slot: number) => Math.min(BAR_MAX, Math.round(slot * 0.58));
+
+/** Un texto con sus dos últimas palabras juntas, sin soltar los espacios duros que ya trae (una hora nunca se parte). */
+const glued = (text: string) => noWidowSegments([text])[0] as string;
+
+/** VoiceOver: deslizar arriba o abajo pasa a la hora siguiente o a la anterior. */
+function step(reach: number[], focus: number, action: string): number {
+  const index = reach.indexOf(focus);
+  if (index < 0) return focus;
+  return reach[action === 'increment' ? Math.min(reach.length - 1, index + 1) : Math.max(0, index - 1)];
+}
 
 /** Un tramo de línea: una caja girada que se alarga medio grosor por lado (uniones redondas). */
 function Segment({ from, to, style, thickness }: { from: [number, number]; to: [number, number]; style: StyleProp<ViewStyle>; thickness: number }) {
@@ -48,31 +60,12 @@ function Segment({ from, to, style, thickness }: { from: [number, number]; to: [
   return <View style={[style, { left: (from[0] + to[0]) / 2 - length / 2, top: (from[1] + to[1]) / 2 - thickness / 2, width: length, transform: [{ rotate: `${angle}rad` }] }]} />;
 }
 
-export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
-  const s = makeStyles(c);
-  const { fontScale } = useWindowDimensions();
-  const input: HourChartInput = { hours, usual, nowHour: now.getHours(), weekday };
-  const normal = usualDay(usual);
-  const shown = chartHours(hours, usual);
-  const max = Math.max(0, ...shown.map((hour) => Math.max(todayAt(input, hour), normal?.[hour] ?? 0)));
-  const { top, ticks } = niceTicks(max);
-  const lineColor = opaque(c.textMute, c.surface);
-
-  const [width, setWidth] = useState(0);
-  const [labelWidth, setLabelWidth] = useState(0);
+/**
+ * El dedo, como Bolsa: la hora bajo el dedo, hasta la última que alcanza, con el golpecito de
+ * selección. El gesto se crea una vez y llama a lo de este momento por un ref.
+ */
+function useHourScrub(shown: number[], reach: number[], slot: number, onScrub?: (active: boolean) => void) {
   const [selected, setSelected] = useState<number | null>(null);
-  const [spoken, setSpoken] = useState<number | null>(null);
-
-  const plotWidth = labelWidth ? Math.max(0, width - labelWidth - 8) : 0;
-  const slot = plotWidth / shown.length;
-  const bar = Math.min(BAR_MAX, Math.round(slot * 0.58));
-  const y = (value: number) => PLOT - (value / top) * PLOT;
-  const center = (index: number) => (index + 0.5) * slot;
-  // Las horas que alcanza el dedo: todas con un día igual; sin él, hasta ahora (de lo que no ha
-  // llegado no hay nada que decir).
-  const reach = normal ? shown : shown.filter((hour) => hour <= input.nowHour);
-
-  // El dedo: el gesto se crea una vez y llama a lo de este momento por un ref.
   const live = useRef({ pick: (_x: number) => {}, begin: () => {}, end: () => {} });
   const current = useRef<number | null>(null);
   const active = useRef(false);
@@ -107,16 +100,88 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
       follow(Gesture.Pan().activateAfterLongPress(HOLD_MS)),
     );
   }, []);
+  return { selected, gesture };
+}
 
-  // Todos los casos del titular: sin tocar y cada hora que alcanza el dedo. Van encimados y se
-  // ve uno, así el titular mide lo que el más alto y la gráfica y lo de abajo nunca se mueven.
+/** El titular: sin tocar y cada hora que alcanza el dedo, encimados; se ve uno y mide lo que el más alto. */
+function Headline({ texts, visible, s }: { texts: (HourText | null)[]; visible: number; s: Styles }) {
+  const head = texts[visible];
+  return (
+    <View style={s.head} accessible={!!head} accessibilityLabel={head ? hourTextSpoken(head) : undefined}>
+      {texts.map((text, index) => (
+        <View key={index} style={[s.state, index > 0 && s.stacked, index !== visible && s.hidden]}>
+          {!!text && (
+            <>
+              <Text style={s.title}>
+                {noWidowSegments(text.title).map((part, at) => (typeof part === 'string' ? part : <Text key={at} style={[s.strong, part.accent && s.accent]}>{part.b}</Text>))}
+              </Text>
+              {!!text.detail && <Text style={s.detail}>{glued(text.detail)}</Text>}
+            </>
+          )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** Las horas, cada tres, centradas bajo su barra; crecen con la letra hasta 1.5. */
+function HourAxis({ shown, slot, labelAt, s }: { shown: number[]; slot: number; labelAt: (index: number) => boolean; s: Styles }) {
+  const { fontScale } = useWindowDimensions();
+  return (
+    <View style={[s.axis, { height: Math.ceil(14 * Math.min(fontScale, AXIS_SCALE)) }]}>
+      {!!slot && shown.map((hour, index) => (labelAt(index) ? (
+        <Text key={hour} style={[s.axisText, s.axisLabel, { left: (index + 0.5) * slot - 24 }]} numberOfLines={1} maxFontSizeMultiplier={AXIS_SCALE}>{`${hour}:00`}</Text>
+      ) : null))}
+    </View>
+  );
+}
+
+type Props = {
+  hours: number[];
+  usual: number[] | null;
+  now: Date;
+  /** 0 = domingo. */
+  weekday: number;
+  c: ChartColors;
+  /** Mientras el dedo está en la gráfica, la lista no se desplaza. */
+  onScrub?: (active: boolean) => void;
+};
+
+/**
+ * «A qué hora te abren» (Hoy): las barras de hoy en tinta con la hora actual en acento, un día
+ * igual como línea, y guías con números a la derecha (Apple, Charts: «display the label for each
+ * vertical grid line on its trailing side»). Con menos de 10 personas, sin números ni guías.
+ */
+export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
+  const s = makeStyles(c);
+  const { fontScale } = useWindowDimensions();
+  const input: HourChartInput = { hours, usual, nowHour: now.getHours(), weekday };
+  const normal = usualDay(usual);
+  const shown = chartHours(hours, usual);
+  const max = Math.max(0, ...shown.map((hour) => Math.max(todayAt(input, hour), normal?.[hour] ?? 0)));
+  const { top, ticks, bare } = chartScale(max);
+  const lineColor = opaque(c.textMute, c.surface);
+
+  const [width, setWidth] = useState(0);
+  const [labelWidth, setLabelWidth] = useState(0);
+  const [spoken, setSpoken] = useState<number | null>(null);
+
+  // Sin números la gráfica usa todo el ancho; con números, les deja su columna a la derecha.
+  const plotWidth = bare ? width : labelWidth ? Math.max(0, width - labelWidth - 8) : 0;
+  const slot = plotWidth / shown.length;
+  const bar = barWidth(slot);
+  const y = (value: number) => PLOT - (value / top) * PLOT;
+  const center = (index: number) => (index + 0.5) * slot;
+  // Las horas que alcanza el dedo: todas con un día igual; sin él, hasta ahora (de lo que no ha
+  // llegado no hay nada que decir).
+  const reach = normal ? shown : shown.filter((hour) => hour <= input.nowHour);
+  const { selected, gesture } = useHourScrub(shown, reach, slot, onScrub);
+
   const texts: (HourText | null)[] = [hourHeadline(input), ...reach.map((hour) => hourReadout(input, hour))];
   const visible = selected === null ? 0 : 1 + reach.indexOf(selected);
-  const head = texts[visible];
   const focus = spoken !== null && reach.includes(spoken) ? spoken : reach.includes(input.nowHour) ? input.nowHour : reach[reach.length - 1] ?? shown[shown.length - 1];
   const past = shown.some((hour) => hour < input.nowHour && todayAt(input, hour) > 0);
   const currentBar = shown.includes(input.nowHour) && todayAt(input, input.nowHour) > 0;
-  const axisHeight = Math.ceil(14 * Math.min(fontScale, AXIS_SCALE));
   // Cada número de la derecha va centrado en su guía.
   const tickTop = (tick: number) => y(tick) - (14 * Math.min(fontScale, AXIS_SCALE)) / 2;
   const selectedIndex = selected === null ? -1 : shown.indexOf(selected);
@@ -124,20 +189,7 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
 
   return (
     <View style={s.root}>
-      <View style={s.head} accessible={!!head} accessibilityLabel={head ? hourTextSpoken(head) : undefined}>
-        {texts.map((text, index) => (
-          <View key={index} style={[s.state, index > 0 && s.stacked, index !== visible && s.hidden]}>
-            {!!text && (
-              <>
-                <Text style={s.title}>
-                  {noWidowSegments(text.title).map((part, at) => (typeof part === 'string' ? part : <Text key={at} style={s.strong}>{part.b}</Text>))}
-                </Text>
-                {!!text.detail && <Text style={s.detail}>{noWidow(text.detail)}</Text>}
-              </>
-            )}
-          </View>
-        ))}
-      </View>
+      <Headline texts={texts} visible={visible} s={s} />
 
       <GestureDetector gesture={gesture}>
         <View
@@ -148,23 +200,21 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
           accessibilityLabel={hourChartLabel(input, shown, top)}
           accessibilityValue={{ text: hourSpoken(input, focus) }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
-          onAccessibilityAction={(event) => {
-            const index = reach.indexOf(focus);
-            if (index < 0) return;
-            const next = event.nativeEvent.actionName === 'increment' ? Math.min(reach.length - 1, index + 1) : Math.max(0, index - 1);
-            setSpoken(reach[next]);
-          }}>
+          onAccessibilityAction={(event) => setSpoken(step(reach, focus, event.nativeEvent.actionName))}>
           <View style={s.plot}>
             {/* La columna de números mide lo que mide su número más ancho, con cualquier letra. */}
-            <View style={s.measure} onLayout={(event) => setLabelWidth(Math.ceil(event.nativeEvent.layout.width))}>
-              {ticks.map((tick) => <Text key={tick} style={s.axisText} maxFontSizeMultiplier={AXIS_SCALE}>{formatCount(tick)}</Text>)}
-            </View>
+            {!bare && (
+              <View style={s.measure} onLayout={(event) => setLabelWidth(Math.ceil(event.nativeEvent.layout.width))}>
+                {ticks.map((tick) => <Text key={tick} style={s.axisText} maxFontSizeMultiplier={AXIS_SCALE}>{formatCount(tick)}</Text>)}
+              </View>
+            )}
             {!!plotWidth && (
               <>
+                {/* Sin números queda solo la del cero: la línea de base. */}
                 {ticks.map((tick) => (
                   <View key={`grid-${tick}`} style={[s.grid, { width: plotWidth, top: Math.min(y(tick), PLOT - StyleSheet.hairlineWidth) }]} />
                 ))}
-                {ticks.map((tick) => (
+                {!bare && ticks.map((tick) => (
                   <Text key={`tick-${tick}`} style={[s.axisText, s.tick, { top: tickTop(tick), left: plotWidth + 8 }]} numberOfLines={1} maxFontSizeMultiplier={AXIS_SCALE}>{formatCount(tick)}</Text>
                 ))}
                 {selectedIndex >= 0 && <View style={[s.indicator, { left: center(selectedIndex) - 0.5 }]} />}
@@ -194,11 +244,7 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
               </>
             )}
           </View>
-          <View style={[s.axis, { height: axisHeight }]}>
-            {!!plotWidth && shown.map((hour, index) => (hour % 3 === 0 ? (
-              <Text key={hour} style={[s.axisText, s.axisLabel, { left: center(index) - 24 }]} numberOfLines={1} maxFontSizeMultiplier={AXIS_SCALE}>{`${hour}:00`}</Text>
-            ) : null))}
-          </View>
+          <HourAxis shown={shown} slot={slot} labelAt={(index) => shown[index] % 3 === 0} s={s} />
         </View>
       </GestureDetector>
 
@@ -212,7 +258,78 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
   );
 }
 
-const makeStyles = (c: FonderoColors) => StyleSheet.create({
+type BusyProps = {
+  busyness: Busyness;
+  c: ChartColors;
+  /** Mientras el dedo está en la gráfica, la ficha no se desplaza. */
+  onScrub?: (active: boolean) => void;
+};
+
+/**
+ * «Qué tan lleno» (la ficha), relativo como en Google: sin números. Lo de costumbre en el gris de
+ * un día igual de Hoy: el gris de las cajas (`fill`) quedaba a 1.15:1 de la tarjeta en claro y a
+ * 1.33:1 en oscuro, casi no se veía; este pasa de 3:1 en los dos. Esta hora en acento y, en vivo,
+ * lo de ahora encima en acento, del mismo ancho. Una hora abierta y vacía se ve como un filo de 3.
+ */
+export function BusyChart({ busyness, c, onScrub }: BusyProps) {
+  const s = makeStyles(c);
+  const shown = busyness.hours.map((item) => item.hour);
+  const usualColor = opaque(c.textMute, c.surface);
+  const [width, setWidth] = useState(0);
+  const [spoken, setSpoken] = useState<number | null>(null);
+  const slot = shown.length ? width / shown.length : 0;
+  const bar = barWidth(slot);
+  const center = (index: number) => (index + 0.5) * slot;
+  const height = (level: number) => Math.max(3, (Math.min(100, level) / 100) * BUSY_PLOT);
+  // Es lo de costumbre: el dedo llega a todas las horas.
+  const reach = shown;
+  const { selected, gesture } = useHourScrub(shown, reach, slot, onScrub);
+  const texts: HourText[] = [busyHeadline(busyness), ...reach.map((hour) => busyReadout(busyness, hour))];
+  const visible = selected === null ? 0 : 1 + reach.indexOf(selected);
+  const focus = spoken !== null && reach.includes(spoken) ? spoken : reach.includes(busyness.currentHour) ? busyness.currentHour : reach[0];
+  const selectedIndex = selected === null ? -1 : shown.indexOf(selected);
+
+  return (
+    <View style={s.root}>
+      <Headline texts={texts} visible={visible} s={s} />
+
+      <GestureDetector gesture={gesture}>
+        <View
+          style={s.frame}
+          onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+          accessible
+          accessibilityRole="adjustable"
+          accessibilityLabel={busyChartLabel(busyness)}
+          accessibilityValue={{ text: hourTextSpoken(busyReadout(busyness, focus)) }}
+          accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
+          onAccessibilityAction={(event) => setSpoken(step(reach, focus, event.nativeEvent.actionName))}>
+          <View style={s.busyPlot}>
+            {!!slot && (
+              <>
+                <View style={[s.grid, { width, top: BUSY_PLOT - StyleSheet.hairlineWidth }]} />
+                {selectedIndex >= 0 && <View style={[s.indicator, { left: center(selectedIndex) - 0.5 }]} />}
+                {busyness.hours.map((item, index) => {
+                  const now = item.hour === busyness.currentHour;
+                  const live = now ? busyness.liveLevel : null;
+                  const left = center(index) - bar / 2;
+                  return (
+                    <Fragment key={item.hour}>
+                      <View style={[s.bar, { left, width: bar, height: height(item.level), backgroundColor: now && live === null ? c.accent : usualColor }]} />
+                      {live !== null && <View style={[s.bar, { left, width: bar, height: height(live), backgroundColor: c.accent }]} />}
+                    </Fragment>
+                  );
+                })}
+              </>
+            )}
+          </View>
+          <HourAxis shown={shown} slot={slot} labelAt={(index) => axisLabelAt(busyness.hours, index)} s={s} />
+        </View>
+      </GestureDetector>
+    </View>
+  );
+}
+
+const makeStyles = (c: ChartColors) => StyleSheet.create({
   root: { padding: 12 },
   // Encimados como en una celda: cada caso a todo lo ancho y, del segundo en adelante, corrido
   // hacia atrás lo mismo. La fila mide lo que el más alto.
@@ -222,9 +339,11 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   hidden: { opacity: 0 },
   title: { ...Type.row, fontWeight: '400', color: c.text },
   strong: { fontWeight: '600' },
+  accent: { color: c.accent },
   detail: { ...Type.note, marginTop: 2, color: c.textSecondary },
   frame: { marginTop: 16 },
   plot: { height: PLOT },
+  busyPlot: { height: BUSY_PLOT },
   measure: { position: 'absolute', opacity: 0, alignItems: 'flex-start' },
   grid: { position: 'absolute', left: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.border },
   tick: { position: 'absolute' },

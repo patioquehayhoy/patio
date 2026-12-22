@@ -28,6 +28,11 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] El titular de la gráfica como las frases de «Lo de hoy» (opción B): no brinca ni oscurece barras.
 - [x] La ficha abre completa: todo llega junto (calificación, precio al día, promoción, «me gusta»)
   y se ve de una vez, con el encabezado ya medido.
+- [x] La gráfica de Hoy sin números con menos de 10 personas en su mejor hora (opción B).
+- [x] «Qué tan lleno» con la misma pieza que la de Hoy: titular, el dedo con su golpecito, VoiceOver
+  por hora y sus barras en el gris de un día igual.
+- [ ] **QA de Parco:** «Qué tan lleno» en una ficha de ejemplo: deslizar el dedo (y mantener y
+  mover), que la ficha no se desplace, en vivo, oscuro y claro, letra grande y VoiceOver.
 - [ ] **QA de Parco:** abrir Mi Patio y varias fichas (con y sin promoción, nombre largo, letra
   grande): que nada se mueva al abrir.
 - [ ] **QA de Parco:** la campana con su punto en el negocio de ejemplo; en Actividad, la fila de la

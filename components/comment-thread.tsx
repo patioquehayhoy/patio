@@ -81,10 +81,12 @@ type CommentComposerProps = {
   /** «Publicar comentario» o «Publicar respuesta». */
   sendLabel?: string;
   autoFocus?: boolean;
+  /** 280 en un comentario; la respuesta del negocio a una reseña, 600. */
+  maxLength?: number;
   style?: StyleProp<ViewStyle>;
 };
 
-export function CommentComposer({ value, onChangeText, placeholder, sending, onSend, sendLabel = 'Publicar comentario', autoFocus, style }: CommentComposerProps) {
+export function CommentComposer({ value, onChangeText, placeholder, sending, onSend, sendLabel = 'Publicar comentario', autoFocus, maxLength = 280, style }: CommentComposerProps) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const { fontScale } = useWindowDimensions();
@@ -94,7 +96,7 @@ export function CommentComposer({ value, onChangeText, placeholder, sending, onS
   const height = Math.max(Layout.compact, Math.ceil(20 * fontScale + 16));
   return (
     <View style={[s.composer, style]}>
-      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={theme.textMute} style={[s.input, { height }]} maxLength={280} autoFocus={autoFocus} accessibilityLabel={placeholder} />
+      <TextInput value={value} onChangeText={onChangeText} placeholder={placeholder} placeholderTextColor={theme.textMute} style={[s.input, { height }]} maxLength={maxLength} autoFocus={autoFocus} accessibilityLabel={placeholder} />
       <TouchableOpacity activeOpacity={0.85}
         // Apagado, en el gris (un solo sistema), no el naranja deslavado.
         style={[s.send, off && { backgroundColor: theme.fill }]}

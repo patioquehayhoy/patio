@@ -154,6 +154,7 @@ function RootStack() {
         <Stack.Screen name="codigo" options={{ headerShown: false }} />
         <Stack.Screen name="invita/[code]" options={{ headerShown: false }} />
         <Stack.Screen name="comentarios/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="me-gusta" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="privacidad" options={{ headerShown: false }} />
         <Stack.Screen name="tu-cuenta" options={{ headerShown: false }} />
         <Stack.Screen name="eliminar-cuenta" options={{ headerShown: false }} />
@@ -166,7 +167,6 @@ function RootStack() {
         <Stack.Screen name="login-callback" options={{ headerShown: false }} />
         {/* «Crear» ocupa toda la pantalla (Parco, 24 nov): sin hoja que sube desde abajo. */}
         <Stack.Screen name="crear" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="menu-hoy" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="foto-menu" options={{ headerShown: false }} />
         <Stack.Screen name="menu-editar" options={{ headerShown: false }} />
         <Stack.Screen name="historial" options={{ headerShown: false }} />

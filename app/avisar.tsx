@@ -5,11 +5,12 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
 import { Group } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
-import { NoticeActions, NoticePreview, NoticeSent, NoticeStrip } from '@/components/notice-compose';
+import { NoticePreview, NoticeSent, NoticeStrip } from '@/components/notice-compose';
 import { setDemoOwnNotice } from '@/lib/business-pro';
 import { getBusinessStats } from '@/lib/business-stats';
 import { getFonditaId, getFonditaName } from '@/lib/menu-store';
@@ -154,12 +155,12 @@ export default function AvisarScreen() {
         </>}
       </ScrollView>
 
-      <NoticeActions>
+      <ActionBar>
         {!!error && <Text accessibilityLiveRegion="polite" style={s.error}>{noWidow(error)}</Text>}
         {state === 'sent'
           ? <Button label="Ver en tu ficha" onPress={() => router.push('/mi-patio')} />
           : <Button label={sendLabel} busy={state === 'sending'} disabled={!text || over > 0} onPress={() => { void send(); }} />}
-      </NoticeActions>
+      </ActionBar>
     </KeyboardAvoidingView>
   );
 }

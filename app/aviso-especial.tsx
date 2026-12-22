@@ -4,10 +4,11 @@ import { useCallback, useRef, useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Group, IconTile, Row, Tile } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
-import { NoticeActions, NoticeField, NoticePreview, NoticeSent, NoticeStrip } from '@/components/notice-compose';
+import { NoticeField, NoticePreview, NoticeSent, NoticeStrip } from '@/components/notice-compose';
 import { getProStatus, sendSpecialNotice, setDemoOwnNotice } from '@/lib/business-pro';
 import { getFonditaId, getFonditaName } from '@/lib/menu-store';
 import { uploadNoticeImage } from '@/lib/notice-image';
@@ -139,12 +140,12 @@ export default function PromotionScreen() {
         <NoticePreview placeName={name} notice={{ body: line, details: more, kind: 'promo', image: image?.uri ?? null }} />
       </ScrollView>
 
-      <NoticeActions>
+      <ActionBar>
         {!!error && <Text accessibilityLiveRegion="polite" style={[s.note, { color: theme.accent }]}>{noWidow(error)}</Text>}
         {state === 'sent'
           ? <Button label="Ver en tu ficha" onPress={() => router.push('/mi-patio')} />
           : <Button label={label} busy={state === 'sending'} disabled={!!missing} onPress={() => { void send(); }} />}
-      </NoticeActions>
+      </ActionBar>
     </KeyboardAvoidingView>
   );
 }

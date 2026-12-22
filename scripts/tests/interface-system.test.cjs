@@ -289,6 +289,7 @@ test('there are no lines between rows', () => {
     'components/comments-panel.tsx bar', // orilla de la barra fija del campo de comentario (sobre el teclado)
     'app/foodie/seguidores.tsx tabs', // orilla de las pestañas fijas de seguidores y seguidos (la lista pasa por debajo), como Instagram
     'components/notice-compose.tsx strip', // orilla de la tira fija del aviso (Aviso y Promoción): lo que se elige corre por debajo (still aprobado, 8 dic)
+    'components/action-bar.tsx bar', // orilla de la barra fija de abajo, la de toda pantalla con su acción abajo (21 dic 2026: lo que no cabe se corta ahí)
     'app/explorar.tsx pinPointer', // la punta de un pin
     'app/hoy.tsx grid', // las líneas de guía de la gráfica por hora (HIG, Charts: gridlines), no entre filas (20 dic 2026)
   ]);
@@ -431,3 +432,17 @@ test('arriving at a dish: a third down, lit in the system gray, gone with your f
   // VoiceOver lee ese platillo.
   assert.match(ficha, /AccessibilityInfo\.setAccessibilityFocus\(tag\)/);
 });
+
+test('the bar fixed at the bottom is one piece, with its edge (Parco, 21 dic 2026: «no me gusta cómo se corta»)', () => {
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  const bar = read('components/action-bar.tsx');
+  assert.match(bar, /borderTopWidth: StyleSheet\.hairlineWidth/);
+  assert.match(bar, /borderTopColor: theme\.border/);
+  assert.match(bar, /paddingBottom: keyboardVisible \? Layout\.screen : insets\.bottom \+ Layout\.screen/);
+  const users = ['app/avisar.tsx', 'app/aviso-especial.tsx', 'app/codigo.tsx', 'app/punto-editar.tsx', 'app/preview.tsx', 'app/resena/[id].tsx', 'components/dish-photo-fix.tsx'];
+  assert.doesNotMatch(bar, /position: 'absolute'/, 'the bar goes below the list, never over it');
+  for (const file of users) assert.match(read(file), /<ActionBar>/, file);
+  const wrong = sources.filter(({ rel, sf }) => /\bctaWrap\b|NoticeActions|ScrollEdgeFade/.test(sf.getFullText()) && rel !== 'components/action-bar.tsx').map(({ rel }) => rel);
+  assert.deepEqual(wrong, [], 'no screen draws its own bottom bar or fades what goes under it');
+});
+

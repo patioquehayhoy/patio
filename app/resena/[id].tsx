@@ -5,10 +5,10 @@ import { createRef, useEffect, useRef, useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
-import { ScrollEdgeFade } from '@/components/scroll-edge-fade';
 import { GlassIconButton } from '@/components/glass-button';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
@@ -62,8 +62,6 @@ function makeStyles(t: Theme) {
 
     // Las fotos elegidas: una caja, una fila por foto (foto, su platillo).
     photos: { marginBottom: 8 },
-
-    ctaWrap: { paddingHorizontal: Layout.screen, paddingTop: 12 },
 
     // Confirmación (vacío homologado: ícono de 32 en caja de 68).
     doneContent: { paddingHorizontal: Layout.screen, paddingTop: 48 },
@@ -221,9 +219,9 @@ function ResenaContent() {
             ))}
           </Group>
         </ScrollView>
-        <View style={[s.ctaWrap, { paddingBottom: insets.bottom + 16 }]}>
+        <ActionBar>
           <Button label="Listo" onPress={() => router.back()} />
-        </View>
+        </ActionBar>
         {similarActions.element}
       </View>
     );
@@ -332,16 +330,14 @@ function ResenaContent() {
       {edges.top && (
         <LinearGradient pointerEvents="none" colors={[theme.bg, `${theme.bg}00`]} style={[s.statusFade, { height: insets.top + 16 }]} />
       )}
-      {/* Sobre el botón de abajo, lo que sigue se desvanece suave. */}
-      <ScrollEdgeFade top={false} bottom={edges.bottom} height={24} />
       <View style={[s.floatingBack, { top: insets.top + 8 }]}>
         <GlassIconButton icon="chevron-back" accessibilityLabel="Regresar" onPress={() => router.back()} />
       </View>
       </View>
 
-      <View style={[s.ctaWrap, { paddingBottom: insets.bottom + 16 }]}>
+      <ActionBar>
         <Button label={stars === 0 ? 'Elige las estrellas' : 'Publicar reseña'} busy={saving} disabled={stars === 0} onPress={submit} accessibilityLabel={saving ? 'Publicando reseña' : stars === 0 ? 'Elige las estrellas' : 'Publicar reseña'} />
-      </View>
+      </ActionBar>
       <ActionSheet
         visible={menuFor !== null}
         anchorRef={menuFor === 'add' || menuFor === null ? addRef : itemRefs[menuFor]}

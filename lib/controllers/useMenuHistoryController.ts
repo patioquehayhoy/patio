@@ -97,11 +97,33 @@ export async function loadMenuHistory(): Promise<PublishedMenu[]> {
  * el último menú publicado, como borrador nuevo (o el de hoy, si ya salió).
  * Sin ninguno publicado, el borrador más reciente; si no hay nada, null.
  */
-export function latestMenuSeed(menus: PublishedMenu[], today = localMenuDate()): MenuData | null {
+export function latestMenuSeed(menus: PublishedMenu[], today = localMenuDate(), forDay?: { fecha: string; publishAt: string }): MenuData | null {
   // Lo de hoy o lo último publicado antes; uno programado para otro día no es «lo de hoy».
   const current = menus.filter((menu) => menu.fecha <= today);
   const latest = current.find((menu) => menu.published) ?? current[0];
-  return latest ? editorSeed(latest, today) : null;
+  if (!latest) return null;
+  const seed = editorSeed(latest, today);
+  // Lo de mañana parte del último como copia con su día y su hora: el de hoy no se toca y el
+  // editor lo programa (`keptSchedule`).
+  return forDay ? { ...menuCopy(seed), localFecha: forDay.fecha, localPublishAt: forDay.publishAt } : seed;
+}
+
+/** Una copia para otro día: sin «Se acabó» y sin ser el menú publicado ni un borrador guardado. */
+export function menuCopy(data: MenuData): MenuData {
+  const { localDraftId: _id, localLive: _live, localFecha: _day, localPublishAt: _at, ...copy } = withoutSoldOut(data);
+  return copy;
+}
+
+/**
+ * El menú de hoy parte del último (Parco, 21 dic 2026; Jev: 77 % cambia así un precio y un
+ * guisado): el editor con tu último menú, donde quitas lo que no hay, corriges un precio o un
+ * nombre ahí mismo y escribes lo nuevo. Si hoy ya publicaste, es el de hoy y se cambia en su
+ * lugar. `para: 'manana'` abre una copia para el siguiente día que abres, con «Programar». Lo usan el «+», Hoy y tu
+ * ficha, igual que Crear y el aviso de publicar (`desde=ultimo`). Sin ningún menú, el editor
+ * abre vacío, como «Escribir a mano». Reemplaza la lista para palomear (no dejaba corregir).
+ */
+export function openLatestMenu(para?: 'manana'): void {
+  router.push({ pathname: '/menu-editar', params: { desde: 'ultimo', ...(para ? { para } : {}) } });
 }
 
 export function useMenuHistoryController() {

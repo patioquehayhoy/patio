@@ -130,7 +130,6 @@ function fixture(file, overrides = {}) {
     '@/components/library-sheet': { LibrarySheet: function LibrarySheet() {} },
     '@/components/library-list-row': { LibraryListRow: (props) => ({ type: 'TouchableOpacity', props: { ...props, accessibilityRole: 'checkbox', accessibilityLabel: `${props.title}, ${props.count} ${props.count === 1 ? props.unit : props.unit === 'lugar' ? 'lugares' : 'menús'}`, accessibilityState: { checked: props.checked }, children: [] } }) },
     '@/components/rename-dialog': { RenameDialog: 'RenameDialog' },
-    '@/components/scroll-edge-fade': { ScrollEdgeFade: 'ScrollEdgeFade' },
     '@/lib/use-scroll-edges': { useScrollEdges: () => ({ top: false, bottom: false, onScroll() {}, onLayout() {}, onContentSizeChange() {} }) },
     '@/lib/use-pull-refresh': { usePullRefresh: () => ({ refreshing: false, onRefresh() {} }) },
     '@/lib/use-known-location': { useKnownLocation: () => [null, () => {}] },

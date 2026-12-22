@@ -1,8 +1,9 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Field } from '@/components/field';
 import { Group } from '@/components/group';
@@ -74,7 +75,7 @@ export default function CodigoScreen() {
     <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar style={{ marginTop: insets.top }} onBack={close} />
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.floor }]} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         <Text style={s.title} accessibilityRole="header">{noWidow('Código de invitación')}</Text>
         <Text style={s.help}>{noWidow(business ? 'Si otro negocio te invitó, escribe aquí su código.' : 'Si alguien te invitó a Patio, escribe aquí su código.')}</Text>
         <Group padded>
@@ -94,9 +95,9 @@ export default function CodigoScreen() {
         </Group>
         {error ? <Text style={s.error} accessibilityRole="alert">{noWidow(error)}</Text> : null}
       </ScrollView>
-      <View style={[s.ctaWrap, { paddingBottom: insets.bottom + 16 }]}>
+      <ActionBar>
         <Button label="Usar código" busy={busy} disabled={!code} onPress={() => { void submit(); }} />
-      </View>
+      </ActionBar>
     </KeyboardAvoidingView>
   );
 }
@@ -104,10 +105,9 @@ export default function CodigoScreen() {
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
+    content: { paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: Layout.section },
     title: { ...Type.title, color: t.text },
     help: { ...Type.body, marginTop: 8, marginBottom: 16, color: t.textSecondary },
     error: { ...Type.note, marginTop: 8, paddingHorizontal: Layout.inset, color: t.danger },
-    ctaWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: Layout.screen, paddingTop: 12, backgroundColor: t.bg },
   });
 }

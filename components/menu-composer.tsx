@@ -158,6 +158,10 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   const toolsRef = useRef<View>(null);
   // Un menú programado que se abre para cambiarlo: dice cuándo sale.
   const scheduledFor = live && initialData.localFecha && initialData.localPublishAt && Date.parse(initialData.localPublishAt) > Date.now() ? scheduledLabel(initialData.localPublishAt) : null;
+  // Un menú nuevo para otro día («Deja listo lo de mañana», 21 dic 2026): el botón destacado lo
+  // programa para ese día y esa hora, y arriba dice cuándo sale; el de hoy no se toca.
+  const plannedFor = !live && initialData.localFecha && initialData.localPublishAt && Date.parse(initialData.localPublishAt) > Date.now() ? scheduledLabel(initialData.localPublishAt) : null;
+  const comesOut = scheduledFor ?? plannedFor;
   const dataRef = useRef(data);
   dataRef.current = data;
   // Solo se anima lo que llega o se va (un platillo, una sección), en la
@@ -1251,14 +1255,14 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           {!selecting && !menuEmpty && <View ref={toolsRef} collapsable={false}>
             <GlassIconButton icon="ellipsis-horizontal" accessibilityLabel="Más: vista previa y seleccionar platillos" onPress={() => { Keyboard.dismiss(); setToolsMenu(true); }} />
           </View>}
-          {!live && <View ref={scheduleRef} collapsable={false}>
+          {!live && !plannedFor && <View ref={scheduleRef} collapsable={false}>
             <CompactButton tone="neutral" icon="time-outline" label="Programar" disabled={menuEmpty || publishing} maxFontSizeMultiplier={1.2} onPress={() => { Keyboard.dismiss(); setScheduleMenu('hold'); }} accessibilityLabel="Programar menú" />
           </View>}
           {(() => {
             // Apagado únicamente si no hay un platillo de hoy.
             // El detector informa; no impide enviar el contenido visible.
             const idle = menuEmpty;
-            const label = live ? 'Actualizar' : 'Publicar';
+            const label = live ? 'Actualizar' : plannedFor ? 'Programar' : 'Publicar';
             return (
               <View collapsable={false}>
               <CompactButton
@@ -1267,7 +1271,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                 disabled={idle}
                 maxFontSizeMultiplier={1.2}
                 onPress={onPublishPress}
-                accessibilityLabel={publishing ? (live ? 'Actualizando menú' : 'Publicando menú') : `${label} menú`}
+                accessibilityLabel={publishing ? (live ? 'Actualizando menú' : plannedFor ? 'Programando menú' : 'Publicando menú') : `${label} menú`}
                 accessibilityHint={menuEmpty ? 'Escribe al menos un platillo de hoy.' : live ? 'Guarda este menú en tu ficha.' : undefined}
               />
               </View>
@@ -1353,11 +1357,11 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                 accessibilityLabel="Nombre del menú"
               />
             </View>
-            {/* Menú programado: cuándo sale. */}
-            {!!scheduledFor && (
-              <View style={s.retake} accessible accessibilityLabel={`Programado: sale solo ${scheduledFor.toLowerCase()}`}>
+            {/* Menú programado, o para otro día: cuándo sale. */}
+            {!!comesOut && (
+              <View style={s.retake} accessible accessibilityLabel={`${scheduledFor ? 'Programado: sale' : 'Sale'} solo ${comesOut.toLowerCase()}`}>
                 <Ionicons name="time-outline" size={16} color={c.textSecondary} />
-                <Text style={s.retakeText}>{noWidow(`Sale solo ${scheduledFor.charAt(0).toLowerCase()}${scheduledFor.slice(1)}`)}</Text>
+                <Text style={s.retakeText}>{noWidow(`Sale solo ${comesOut.charAt(0).toLowerCase()}${comesOut.slice(1)}`)}</Text>
               </View>
             )}
             {/* Menú leído de una foto: si salió mal, otra foto. */}

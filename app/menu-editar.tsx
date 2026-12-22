@@ -3,17 +3,20 @@ import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { emptyMenu, MenuComposer } from '@/components/menu-composer';
-import { latestMenuSeed, loadMenuHistory, withoutSoldOut } from '@/lib/controllers/useMenuHistoryController';
+import { latestMenuSeed, loadMenuHistory, menuCopy } from '@/lib/controllers/useMenuHistoryController';
 import { localMenuDate } from '@/lib/menu-date';
-import { clearMenuExtractionSnapshot, getMenuData, type MenuData } from '@/lib/menu-store';
+import { clearMenuExtractionSnapshot, getFonditaHorarioSemanal, getMenuData, type MenuData } from '@/lib/menu-store';
+import { nextPublishSlot } from '@/lib/publish-timing';
 import { useTheme } from '@/lib/theme';
 
 export default function MenuEditarScreen() {
-  const { reuse, desde } = useLocalSearchParams<{ reuse?: string; desde?: string }>();
+  const { reuse, desde, para } = useLocalSearchParams<{ reuse?: string; desde?: string; para?: string }>();
   const { theme } = useTheme();
-  // Desde el aviso «¿Ya publicaste lo de hoy?»: el último menú ya listo para
-  // cambiar lo que no hay y publicar (sin pasar por la lista de Menús).
+  // Desde el «+», Hoy, Crear o el aviso de publicar: el último menú ya listo para cambiar lo
+  // que no hay y publicar (`openLatestMenu`); con `para=manana`, una copia para el siguiente día
+  // que abres (la misma hora que dice Hoy en «Deja listo lo de mañana»), que se programa.
   const fromLatest = desde === 'ultimo';
+  const tomorrow = para === 'manana';
   const [seed, setSeed] = useState<{ data: MenuData; revision: number } | null>(null);
   useEffect(() => {
     clearMenuExtractionSnapshot();
@@ -22,16 +25,16 @@ export default function MenuEditarScreen() {
     let active = true;
     const open = (data: MenuData) => { if (active) setSeed((previous) => ({ data, revision: (previous?.revision ?? 0) + 1 })); };
     if (fromLatest) {
-      loadMenuHistory().then((menus) => open(latestMenuSeed(menus) ?? emptyMenu())).catch(() => open(emptyMenu()));
+      const slot = tomorrow ? nextPublishSlot(getFonditaHorarioSemanal()) : null;
+      const forDay = slot ? { fecha: slot.fecha, publishAt: slot.at.toISOString() } : undefined;
+      loadMenuHistory().then((menus) => open(latestMenuSeed(menus, localMenuDate(), forDay) ?? emptyMenu())).catch(() => open(emptyMenu()));
     } else {
       const incoming = reuse === '1' ? getMenuData() ?? emptyMenu() : emptyMenu();
-      if (incoming.localLive && incoming.localFecha && incoming.localFecha < localMenuDate()) {
-        const { localDraftId: _id, localLive: _live, localFecha: _day, localPublishAt: _at, ...copy } = withoutSoldOut(incoming);
-        open(copy);
-      } else open(incoming);
+      if (incoming.localLive && incoming.localFecha && incoming.localFecha < localMenuDate()) open(menuCopy(incoming));
+      else open(incoming);
     }
     return () => { active = false; };
-  }, [fromLatest, reuse]));
+  }, [fromLatest, tomorrow, reuse]));
   if (!seed) return <View style={{ flex: 1, backgroundColor: theme.bg }} />;
   return (
     <MenuComposer

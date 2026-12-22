@@ -1,6 +1,7 @@
 import { ahoraCDMX, atHour, estaAbiertoAhora, hhmmToMin, hourLabel, minutosParaCerrar, type DiaHorario } from './horario';
 import type { Patio } from './patios';
 import { SPEND_MIN_REPORTS, spendLabel, spendShortLabel, spendSpoken, spendValue } from './spend';
+import { compactCount } from './compact-count';
 
 export type PatioCardPrice = {
   label: string;
@@ -214,12 +215,6 @@ function validRating(value: string | number | undefined | null): number | null {
   return Number.isFinite(rating) && rating >= 1 && rating <= 5 ? rating : null;
 }
 
-function compactReviewCount(count: number): string {
-  if (count >= 1_000_000) return `${(count / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
-  if (count >= 1_000) return `${(count / 1_000).toFixed(1).replace(/\.0$/, '')}k`;
-  return String(count);
-}
-
 export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {}): PatioCardInfoData {
   const now = options.now ?? new Date();
   const current = ahoraCDMX(now);
@@ -258,7 +253,7 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
     openLabel: open === true ? (closingSoon ? 'Cierra pronto' : 'Abierto') : open === false ? 'Cerrado' : 'Sin horario',
     menuLabel: patio.hasTodayMenu === true ? 'Menú de hoy' : patio.hasTodayMenu === false ? 'Sin menú hoy' : 'Menú sin datos',
     price: patioCardPrice(patio),
-    publicRating: rating === null ? '—' : `${rating.toFixed(1)}${count === null ? '' : ` (${compactReviewCount(count)})`}`,
+    publicRating: rating === null ? '—' : `${rating.toFixed(1)}${count === null ? '' : ` (${compactCount(count)})`}`,
     publicRatingValue: rating,
     publicRatingAccessibilityLabel: rating === null ? 'Sin calificaciones públicas'
       : `Calificación pública, ${rating.toFixed(1)} de 5${count === null ? '' : `, ${count} ${count === 1 ? 'reseña' : 'reseñas'}`}`,

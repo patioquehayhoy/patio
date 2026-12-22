@@ -11,8 +11,9 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
   dishes: DishLikeCount[]; followers: FollowListPerson[];
 } | null {
   if (!__DEV__ || id !== DEMO_BUSINESS_ID) return null;
-  // Seguidores con historia (1 dic): primero la gente de las reseñas de ejemplo (sus
-  // perfiles se abren con lo suyo) y luego más vecinos, hasta 48.
+  // Un negocio con movimiento (Parco, 21 dic 2026: «como si ya tuviera muchas visitas, likes y
+  // comentarios»): 312 seguidores, primero la gente de las reseñas de ejemplo (sus perfiles se
+  // abren con lo suyo) y luego vecinos. La lista entera, para que el número y la lista cuadren.
   const known = [
     ['demo-review-sofia', 'Sofía R.'], ['demo-review-diego', 'Diego M.'], ['demo-review-mariana', 'Mariana L.'],
     ['demo-dev1-1', 'Caro M.'], ['demo-dev1-2', 'Iván R.'], ['demo-dev1-5', 'Sofía P.'], ['demo-dev1-7', 'Daniela F.'],
@@ -21,38 +22,46 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate()): {
     ['demo-dev1-me', 'Valeria M.'],
   ];
   const NAMES = ['Adriana', 'Beto', 'Claudia', 'Emilio', 'Fabiola', 'Gerardo', 'Hilda', 'Ignacio', 'Jazmín', 'Kevin', 'Lourdes', 'Mauricio', 'Nayeli', 'Óscar', 'Paola', 'Quique', 'Rocío', 'Samuel', 'Tania', 'Ulises', 'Vanesa', 'Wendy', 'Ximena', 'Yahir', 'Zaira', 'Alonso', 'Brenda', 'César', 'Dulce', 'Esteban', 'Frida', 'Gael', 'Itzel'];
-  const INITIALS = 'ABCDGHLMNPRST';
+  const INITIALS = 'ABCDEFGHIJLMNOPRSTUVZ';
   const followers = [
     ...known.map(([userId, name]) => ({ userId, name })),
-    ...NAMES.map((first, index) => ({ userId: `demo-vecino-${index + 1}`, name: `${first} ${INITIALS[(index * 5) % INITIALS.length]}.` })),
+    ...Array.from({ length: 312 - known.length }, (_, index) => ({
+      userId: `demo-vecino-${index + 1}`,
+      name: `${NAMES[index % NAMES.length]} ${INITIALS[(Math.floor(index / NAMES.length) * 7 + index) % INITIALS.length]}.`,
+    })),
   ];
+  // Los corazones de la ficha, de los platillos que sí están en su menú.
   const dishes = [
-    { dishName: 'MOLE CON POLLO', displayName: 'Mole con pollo', likes: 34 },
-    { dishName: 'CHILES RELLENOS', displayName: 'Chiles rellenos', likes: 23 },
-    { dishName: 'ENCHILADAS VERDES', displayName: 'Enchiladas verdes', likes: 17 },
+    { dishName: 'MOLE CON POLLO', displayName: 'Mole con pollo', likes: 412 },
+    { dishName: 'ENCHILADAS VERDES', displayName: 'Enchiladas verdes', likes: 287 },
+    { dishName: 'POLLO A LA MEXICANA', displayName: 'Pollo a la mexicana', likes: 196 },
+    { dishName: 'ARRACHERA', displayName: 'Arrachera', likes: 143 },
+    { dishName: 'CHILAQUILES ROJOS CON POLLO', displayName: 'Chilaquiles rojos con pollo', likes: 118 },
+    { dishName: 'PASTEL DE FRUTOS ROJOS', displayName: 'Pastel de frutos rojos', likes: 96 },
   ];
-  const views = [42, 58, 71, 63, 90, 104, 86];
+  const views = [151, 209, 256, 227, 324, 374, 310];
   const week = views.map((value, index) => {
     const date = new Date(`${day}T12:00:00Z`);
     date.setUTCDate(date.getUTCDate() - (6 - index));
     return { day: date.toISOString().slice(0, 10), views: value };
   });
+  const dishLikes = dishes.reduce((sum, dish) => sum + dish.likes, 0);
   return {
-    stats: { saves: followers.length, dishLikes: 74, reviews: 11 },
-    insights: { saves: followers.length, savesWeek: 5, dishLikes: 74, dishLikesWeek: 26 },
+    stats: { saves: followers.length, dishLikes, reviews: 11 },
+    insights: { saves: followers.length, savesWeek: 63, dishLikes, dishLikesWeek: 164 },
     followers, dishes,
-    today: { viewsToday: 86, viewsUsual: 64, week, followersToday: 2, dishLikesToday: 8, reviewsToday: 1,
-      // Los 8 «me gusta» de hoy, repartidos: suman lo mismo que el renglón de arriba.
-      topDishes: dishes.map((dish, index) => ({ name: dish.displayName, likes: [4, 3, 1][index] })),
+    today: { viewsToday: 310, viewsUsual: 231, week, followersToday: 9, dishLikesToday: 46, reviewsToday: 3,
+      // Los 46 «me gusta» de hoy, repartidos en lo de hoy: suman lo mismo que el renglón de arriba.
+      topDishes: dishes.slice(0, 3).map((dish, index) => ({ name: dish.displayName, likes: [21, 15, 10][index] })),
       followersTotal: followers.length,
       newFollowers: [{ id: 'demo-dev1-1', name: 'caro.mtz' }, { id: 'demo-dev1-2', name: 'ivan.rmz' }],
-      likedDishes: dishes.map((dish) => dish.displayName), likedDishCount: dishes.length,
+      likedDishes: dishes.slice(0, 3).map((dish) => dish.displayName), likedDishCount: 3,
       latestReview: { id: 'demo-review-today', authorId: 'demo-established-3', name: 'pilar.nav', stars: 5, text: 'La sopa de fideo como la de mi abuela' },
-      // Las 86 de hoy, hora por hora (hasta las 14), y un domingo normal.
-      viewsHours: [0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 6, 9, 17, 29, 21, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      viewsHoursUsual: [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 3, 5, 10, 16, 13, 7, 4, 3, 1, 0, 0, 0, 0, 0],
+      // Las 310 de hoy, hora por hora (hasta las 14), y un domingo normal (231).
+      viewsHours: [0, 0, 0, 0, 0, 0, 0, 0, 0, 14, 22, 33, 61, 104, 76, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      viewsHoursUsual: [0, 0, 0, 0, 0, 0, 0, 0, 0, 7, 11, 18, 36, 58, 47, 25, 14, 11, 4, 0, 0, 0, 0, 0],
       peak: { weekday: 0, hour: 13 },
-      unansweredReviews: 1,
+      unansweredReviews: 2,
       latestUnanswered: { id: 'demo-review-today', authorId: 'demo-established-3', name: 'pilar.nav', stars: 5, text: 'La sopa de fideo como la de mi abuela' } },
   };
 }

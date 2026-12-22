@@ -84,6 +84,36 @@ los ve en su propia ficha. Sin parecidos, no se dibuja. Sin historias para el la
   tabla se genera de las fuentes (`node scripts/design/icon-optics.mjs`; un ícono nuevo la pide)
   y `interface-system.test.cjs` falla si un ícono queda a medio punto o más de su centro.
 
+## Me gusta en el menú y en Actividad (Parco y Jev, 22 dic 2026)
+
+El 21 dic se quitaron los números («$95 118 ♥» se leía como otro precio y los precios se corrían) y
+se puso «Lo que más gusta». Parco pidió verlo con todos los casos y que Jev decidiera
+(`docs/design/likes-menu-c-casos-2026-12-22.png`, `docs/research/jev_likes_menu_3_2026-12-22.py`,
+36 comensales y 24 negocios). Queda la opción C:
+- **El número debajo del corazón**, como TikTok (`components/dish-like.tsx`): 79 % lo prefiere a no
+  ver números (negocios 82 %). El corazón va en el renglón del nombre y la cuenta en el de la
+  descripción (12/16, a 2), así el precio es el único número de su renglón. Sin «me gusta», sin
+  número. Cuenta corta de la app (`lib/compact-count.ts`): 7 · 412 · 1.3k · 12.5k · 1.2M.
+- **Siempre debajo** (63 %), también en un platillo sin descripción, aunque crezca un renglón: ese
+  aire molesta poco (1.7 de 4). Nunca junto al precio.
+- **Una columna para todo el menú** (`DishLikeMeasure`): mide la cuenta más ancha; con menos de mil
+  por platillo mide 21, lo de siempre, y los precios no se mueven. El corazón de las fotos de un
+  platillo cae en la misma (`DishGallery heartWidth`).
+- Con tu «me gusta», corazón y número en naranja (57 %), como en las publicaciones.
+- **Tu ficha** (77 % de los negocios): el número con el corazón lleno en gris que no se toca, como
+  en tu aviso. Sin ningún «me gusta», sin columna: los precios van a la orilla.
+- Se quitó «Lo que más gusta»: el número ya lo dice. **«Recomendado»** va bajo la descripción, en
+  gris con su estrella de 12 (Parco: la leyenda naranja arriba del nombre «es horrible»; un solo
+  naranja por pantalla). VoiceOver lo dice con el nombre.
+- **Actividad**, como Instagram: «Sofía R. y 16 más le dieron me gusta a Enchiladas verdes Hoy»
+  (antes «like a tu»), la hora al final en gris y pegada a la última palabra, y la foto del platillo
+  a la derecha (87 %; sin foto, sin miniatura; `lib/liked-dish.ts` la busca por su identidad en tus
+  menús). Tocarlo, si hoy está en tu ficha, la abre en ese platillo iluminado (`/mi-patio?platillo=`,
+  56 %); si no está o lo quitaste, abre el panel «Me gusta» (`app/me-gusta.tsx`, pantalla completa
+  como Comentarios; se borró la hoja de vidrio): el platillo arriba y quién le dio «me gusta» en qué
+  menú. El aviso se queda aunque lo quites (Jev empató 48–52): el platillo vuelve otro día.
+Lo cuida `scripts/tests/dish-likes-menu.test.cjs`.
+
 ## Llegar a un platillo (Parco, 7 dic 2026, opción A)
 
 Desde buscar un platillo o la flecha del platillo en una reseña, la ficha baja hasta él y lo
@@ -126,7 +156,8 @@ cargan en `useFonts` y `lib/dev-fonts.ts` se borra. Lo cuidan
 
 `components/notice-compose.tsx`, igual en «Aviso» (`app/avisar.tsx`) y en «Promoción»
 (`app/aviso-especial.tsx`): arriba, fija, la tira como llega la notificación, y ahí mismo se
-escribe; en medio, lo que se elige; abajo, fijo sobre el teclado, el botón. Nada se corta: lo
+escribe; en medio, lo que se elige; abajo, fijo sobre el teclado, el botón (`ActionBar`, con su
+filo: lo de en medio se corta en él). Nada se corta: lo
 que pasa de 40 (detalles, 140) va en `danger` sobre `dangerSoft` y el botón dice «Quita N
 letras». Repaso del 12 dic 2026 (Parco):
 - **Nada viene elegido.** «Tu aviso» en gris arriba y el botón dice «Elige un aviso»; el
@@ -179,10 +210,18 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   dejar listo lo de mañana con `nextPublishSlot`); «Lo de hoy» con usuarios; «A qué hora te
   abren» (barras por hora contra un día igual y «Cuándo hay más interés», gratis en el arranque;
   RPC `business_today`, migración 20261220120000).
-- **El «+»** abre el menú anclado (`ActionSheet`): Lo de hoy · Foto del menú · Aviso · Promoción.
-  **Lo de hoy** (`app/menu-hoy.tsx`, `lib/dish-library.ts`): tus platillos de los menús
-  publicados, por sección, con lo de la última vez palomeado; «Publicar» (o «Programar» con
-  `para=manana`) y «Algo nuevo» (abre el editor con lo palomeado). Sin menús, va a Crear.
+- **El «+»** abre el menú anclado (`ActionSheet`): Menú de hoy · Foto del menú · Aviso · Promoción.
+- **El menú de hoy parte del último, en el editor** (Parco, 21 dic 2026; Jev: 77 % cambia así un
+  precio y un guisado). Una sola puerta, `openLatestMenu` (`/menu-editar?desde=ultimo`,
+  `latestMenuSeed`): «Menú de hoy» del «+», «Partir del último» de Hoy y de Crear, tu ficha sin
+  menú de hoy y el aviso de publicar. Quitas lo que no hay, corriges un precio o un nombre ahí
+  mismo y escribes lo nuevo; si hoy ya publicaste, se cambia en su lugar. «Deja listo lo de
+  mañana» abre una copia del de hoy para el siguiente día que abres (`para=manana`, `menuCopy`,
+  la hora de `nextPublishSlot`): arriba «Sale solo mañana…» y el botón en acento dice
+  «Programar», así nunca se publica encima del de hoy. Sin ningún
+  menú, el editor abre vacío; «Publicar mi primer menú» lleva a Crear. Se quitó la lista para
+  palomear (`app/menu-hoy.tsx`, `lib/dish-library.ts`; en git, commit ddee9a2): no dejaba
+  corregir nada. Lo cuida `scripts/tests/hoy-negocio.test.cjs`.
 - **Menús**: solo la colección. El que ven hoy va solo, en el primer grupo («Lo que ven
   hoy», 6 dic 2026), y los demás por periodo; el «···» de organizar es uno para toda la
   lista y va en la etiqueta del primer grupo. Lo de cada menú, en su fila (deslizar o
@@ -294,7 +333,8 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 ## Editor: todo arriba, en una sola barra (Parco, 2026-12-01)
 
 «‹» · «···» · Programar · Publicar. «···» trae Vista previa y Seleccionar platillos (con
-dos o más). Ya no hay renglón «Guardando… / Guardado / Sin publicar»: el borrador se
+dos o más). Un menú nuevo para otro día (lo de mañana) lleva un solo botón, «Programar», en
+acento (21 dic 2026). Ya no hay renglón «Guardando… / Guardado / Sin publicar»: el borrador se
 guarda solo y no se anuncia (Parco: «que no exista guardar»). Solo se dice lo que importa:
 «Lo ven hoy», «Cambios sin publicar», «Programado · …» o «No se pudo guardar el borrador».
 La etiqueta «Nombre del menú (opcional)» se queda por ahora (Parco: «déjalo»).
@@ -315,6 +355,11 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
   Lo que no es `Row` y también se ilumina usa `usePressed` + `Lit` (`MenuRow`).
 - `Button` es el único botón de 50: `accent`, `ink`, `neutral` (gris), `danger`, `glass`
   (solo entrada y bienvenida); `disabled` con el texto de lo que falta; `dark` sobre foto.
+- `ActionBar` (21 dic 2026; Parco: «no me gusta cómo se corta»): la barra fija de abajo con el
+  botón de la pantalla. Va abajo de la lista, nunca encima, y su orilla lleva el filo de barra
+  fija, así que lo que no cabe se corta en ese filo; la lista termina a 24. Adentro, 12 arriba y
+  16 abajo, sobre el teclado o el área segura. Ninguna pantalla arma la suya (`ctaWrap`) ni
+  desvanece lo de abajo. «Editar perfil» conserva su barra de vidrio (ya tenía filo).
 - `Field` (adentro de `Group padded`): etiqueta, a 6 lo que se escribe, `first` el
   primero. El toque es de 44 con relleno y margen negativo (`fieldTouch`): no abre aire.
 - `Edge` va al final y encima, en todo lo que flota (hoja: `sheet`); `floatingEdge(theme)`
@@ -514,7 +559,8 @@ visual en simulador ni darla por aprobada con pruebas de código.
   nombre tachado y de menor énfasis, igual que la ficha. Mantener legibles
   descripción, estado y controles; no bajar la opacidad de la fila completa.
   Refrescar publicación antes de habilitar compartir.
-- Conteos positivos junto al corazón también para público. La hojita del
+- (22 dic 2026: el número de «me gusta» va debajo del corazón; ver «Me gusta en el menú y en
+  Actividad».) La hojita del
   platillo conserva su significado vegetariano; no reservar casillas vacías
   para atributos que aún no existen.
 - Segunda revisión de Parco (22 nov): nombre editable a todo el ancho al
@@ -851,8 +897,9 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
 
 ## «Crear» y publicar (crear.tsx, 2026-11-24, segunda vuelta)
 
-- Sin hoja de abajo y sin cámara de golpe (Parco). «＋» abre `app/crear.tsx`
-  a pantalla completa: foto del menú (grande), Fotos (varias hojas), a mano,
+- Sin hoja de abajo y sin cámara de golpe (Parco). `app/crear.tsx`, a pantalla
+  completa, es la primera vez («Publicar mi primer menú» en Hoy, «Nuevo menú» en
+  Menús vacío; desde el 20 dic el «＋» abre su menú anclado): foto del menú (grande), Fotos (varias hojas), a mano,
   «Partir del último menú» y avisos. La cámara se pide al tocar la foto.
 - Cámara: Fotos, tomar foto y «Leer» con las hojas tomadas (hasta 6).
 - «Publicar» publica de una vez y regresa a Menús (`router.dismissTo`) con el
@@ -907,10 +954,10 @@ Auditoría y casos pendientes: `docs/QA_Y_FLUJOS_2026-11-22.md`.
     primero (la tuya: Corregir platillo, Quitar; la de otro: «No es de este
     platillo», Reportar). Dos toques: me gusta. Mantenerla presionada abre
     lo mismo.
-  - El corazón va en la MISMA columna que el de cada platillo del menú: caja
+  - El corazón de la foto va en la MISMA columna que el de cada platillo del menú: caja
     de 21 pegada al borde derecho, ícono de 16, y el número a su izquierda
-    («10 ♡»). Igual en la vista del negocio («3 ♥»). Un corazón fuera de esa
-    columna se nota de inmediato (Parco, 2026-11-15).
+    («10 ♡»). Un corazón fuera de esa columna se nota de inmediato (Parco, 2026-11-15).
+    Con cuentas de 10 mil o más la columna del menú se abre y la de la foto se abre igual (22 dic 2026).
   - Lo tuyo lleva tu nombre, nunca «Tú» (como Facebook o Instagram): en tus
     fotos, tu reseña y tus comentarios. Se sabe que es tuyo por tu nombre y
     porque sus opciones son corregir o quitar. Las respuestas del negocio

@@ -1,0 +1,111 @@
+import { Image } from 'expo-image';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AvatarCircle } from '@/components/avatar-circle';
+import { EmptyState } from '@/components/empty-state';
+import { Group, IconTile, Row, Tile } from '@/components/group';
+import { LoadError } from '@/components/load-error';
+import { NavBar } from '@/components/nav-bar';
+import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
+import { dateLabel, defaultHistoryTitle, menuPublicationState, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
+import { getDishLikeDetail } from '@/lib/dish-likes';
+import { hasDish, likedDishPhoto } from '@/lib/liked-dish';
+import { localMenuDate } from '@/lib/menu-date';
+import { getCartaData, getFonditaId } from '@/lib/menu-store';
+import { getDemoPatioStats } from '@/lib/patio-stats';
+import { Layout, useTheme } from '@/lib/theme';
+import { noWidow } from '@/lib/typography';
+
+type Person = { name: string; avatarUrl?: string; fecha: string };
+
+// «Me gusta» de un platillo (Parco y Jev, 22 dic 2026), desde Actividad cuando ese platillo hoy no
+// está en tu ficha o ya lo quitaste: el panel completo de Comentarios (nunca la hoja de vidrio a
+// media pantalla), con el platillo arriba y quién le dio «me gusta» y en qué menú. El aviso se queda
+// aunque lo quites: el platillo vuelve otro día y sus «me gusta» lo siguen.
+export default function DishLikesScreen() {
+  const insets = useSafeAreaInsets();
+  const { theme } = useTheme();
+  const { platillo = '' } = useLocalSearchParams<{ platillo?: string }>();
+  const { menus } = useMenuHistoryController();
+  const [people, setPeople] = useState<Person[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  const load = useCallback(async () => {
+    setFailed(false);
+    const fonditaId = getFonditaId();
+    if (fonditaId) {
+      try {
+        const detail = await getDishLikeDetail(fonditaId, platillo);
+        setPeople(detail.authors);
+      } catch {
+        setFailed(true);
+      }
+      return;
+    }
+    // El negocio de ejemplo: sus «me gusta» de las últimas semanas, cada uno en el menú de ese día.
+    const day = (daysAgo: number) => { const date = new Date(); date.setDate(date.getDate() - daysAgo); return localMenuDate(date); };
+    setPeople((getDemoPatioStats(DEMO_BUSINESS_ID)?.dishLikes ?? [])
+      .filter((event) => event.dishName === platillo)
+      .sort((a, b) => a.daysAgo - b.daysAgo)
+      .flatMap((event) => event.authors.map((name) => ({ name, fecha: day(event.daysAgo) }))));
+  }, [platillo]);
+  useEffect(() => { void load(); }, [load]);
+
+  const carta = getCartaData();
+  const photo = useMemo(() => likedDishPhoto(platillo, [...menus.map((menu) => menu.secciones), carta]), [menus, carta, platillo]);
+  const live = menus.find((menu) => menuPublicationState(menu) === 'live');
+  const onToday = hasDish(live?.secciones, platillo) || hasDish(carta, platillo);
+  // En qué menú: su nombre, o el del día; sin menú guardado, la fecha.
+  const menuOf = (fecha: string) => {
+    const menu = menus.find((entry) => entry.fecha === fecha && entry.published);
+    return menu ? (menu.nombre || defaultHistoryTitle(menu)) : dateLabel(fecha);
+  };
+  const count = people?.length ?? 0;
+  const summary = `${count.toLocaleString('es-MX')} me gusta${onToday ? '' : ' · hoy no está en tu menú'}`;
+
+  return (
+    <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <NavBar title="Me gusta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/resenas'))} icon="close" backLabel="Cerrar" />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+        <Group plain>
+          <Row
+            lead={photo ? <Tile><Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : <IconTile icon="restaurant-outline" />}
+            title={platillo}
+            strong
+            sub={people ? summary : undefined}
+            accessibilityLabel={people ? `${platillo}, ${summary}` : platillo}
+          />
+        </Group>
+        {failed ? (
+          <LoadError title="No pudimos cargar quién le dio «me gusta»" onRetry={() => { setPeople(null); void load(); }} minHeight={280} />
+        ) : people === null ? (
+          <ActivityIndicator style={s.loading} color={theme.textSecondary} accessibilityLabel="Cargando" />
+        ) : !people.length ? (
+          <EmptyState icon="heart-outline" title={noWidow('Todavía nadie le da «me gusta»')} minHeight={280} />
+        ) : (
+          <Group plain style={s.people}>
+            {people.map((person, index) => (
+              <Row
+                key={`${person.name}-${person.fecha}-${index}`}
+                lead={<AvatarCircle name={person.name} avatarUrl={person.avatarUrl} backgroundColor={theme.surface2} textColor={theme.textSecondary} />}
+                title={person.name}
+                strong
+                sub={menuOf(person.fecha)}
+              />
+            ))}
+          </Group>
+        )}
+      </ScrollView>
+    </View>
+  );
+}
+
+const s = StyleSheet.create({
+  root: { flex: 1 },
+  loading: { marginTop: 48 },
+  people: { marginTop: Layout.labelGap },
+});

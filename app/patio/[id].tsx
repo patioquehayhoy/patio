@@ -34,8 +34,9 @@ import { patioCardPrice } from '@/lib/patio-card-info';
 import { usePatioDetailController } from '@/lib/controllers/usePatioDetailController';
 import { getLikedDishNames, toggleDishLike } from '@/lib/dish-likes';
 import { getFonditaId, canonicalDishName, setMenuData } from '@/lib/menu-store';
-import { editorSeed, loadMenuHistory, menuPublicationState } from '@/lib/controllers/useMenuHistoryController';
+import { editorSeed, loadMenuHistory, menuPublicationState, openLatestMenu } from '@/lib/controllers/useMenuHistoryController';
 import { dishKey, dishKeysOf } from '@/lib/dish-identity';
+import { DISH_LIKE_MIN_WIDTH, DishLike, DishLikeMeasure } from '@/components/dish-like';
 import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/review-likes';
 import { CommentSignInRequiredError, commentTimeLabel, deleteReviewComment, getReviewComments, isRealReviewId, postReviewComment, setCommentLike } from '@/lib/review-comments';
 import { reportContent, writeErrorMessage, type ReportReason } from '@/lib/content-safety';
@@ -211,8 +212,6 @@ function makeStyles(t: Theme) {
     // es la de la hoja menos esos 16 (concéntrica, WWDC25 356; Parco, 1 dic 2026).
     // La tarjeta del aviso (components/notice-card) se traslapa con la hoja como lo demás.
     notices: { marginTop: Layout.screen - 24, marginBottom: 24, gap: 8 },
-    featuredLabel: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
-    featuredLabelText: { ...Type.label, color: t.accent },
     // ── Menú agrupado ──
     // Jerarquía del menú (2026-11-08): la sección manda (marca, 21), el
     // platillo después (16 Semibold) y la descripción al final (13, gris).
@@ -240,9 +239,11 @@ function makeStyles(t: Theme) {
     groupItemPrice: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
     soldOutName: { color: t.textSecondary, textDecorationLine: 'line-through' },
     soldOutPrice: { fontWeight: '500', color: t.textSecondary },
-    dishLikeCount: { minWidth: 21, height: 21, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
-    dishLikeCountText: { fontSize: 12, lineHeight: 16, fontWeight: '500', color: t.textSecondary, fontVariant: ['tabular-nums'] },
-    dishHeartBox: { width: 21, height: 21, alignItems: 'center', justifyContent: 'center' },
+    dishStar: { minWidth: 21, height: 21, alignItems: 'center', justifyContent: 'center' },
+    // «Recomendado», bajo la descripción y en gris (Parco, 21 dic 2026: la leyenda en naranja arriba
+    // del nombre «es horrible»; un solo naranja por pantalla).
+    dishNote: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 2 },
+    dishNoteText: { fontSize: 12, lineHeight: 16, fontWeight: '400', color: t.textSecondary },
     reviewSection: { paddingTop: 32, marginBottom: 24 },
     reviewsSummary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
     reviewsSummaryAlone: { marginBottom: 0 },
@@ -681,7 +682,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
     Animated.timing(arrivedFade, { toValue: 0, duration: Motion.ms, useNativeDriver: true }).start(() => setArrivedDish(null));
   };
   useEffect(() => {
-    if (!focusDish || !menuGroups.length || focusedDish.current === focusDish) return;
+    // Sin platillo (Mi Patio lo suelta al irse), la próxima llegada al mismo vuelve a bajar.
+    if (!focusDish) { focusedDish.current = null; return; }
+    if (!menuGroups.length || focusedDish.current === focusDish) return;
     const target = dishTarget(focusDish);
     if (!target) return;
     focusedDish.current = focusDish;
@@ -1028,6 +1031,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
     Object.entries(dishLikeCounts).forEach(([name, count]) => byKey.set(dishKey(name), (byKey.get(dishKey(name)) ?? 0) + count));
     return byKey;
   }, [dishLikeCounts]);
+  // Cuántos «me gusta» tiene cada platillo, con todos sus nombres: va debajo de su corazón
+  // (components/dish-like.tsx, Parco y Jev, 22 dic 2026). La columna mide lo que la cuenta más ancha
+  // del menú; en tu ficha, si nadie ha dado «me gusta», no hay columna y los precios van a la orilla.
+  const likesOf = useCallback((item: { name: string; aliases?: string[] }) => dishKeysOf(item).reduce((sum, key) => sum + (likeCountByKey.get(key) ?? 0), 0), [likeCountByKey]);
+  const menuLikeCounts = useMemo(() => menuGroups.flatMap((section) => section.items.map(likesOf)), [menuGroups, likesOf]);
+  const [likeWidth, setLikeWidth] = useState(DISH_LIKE_MIN_WIDTH);
+  const likeColumn = !own || menuLikeCounts.some((count) => count > 0);
   const featuredKey = highlights.featuredDish ? dishKey(highlights.featuredDish) : null;
   const handleFeatureDish = async (item: { name: string; aliases?: string[] }) => {
     if (!patio?.id) return;
@@ -1287,7 +1297,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
   const openOwnMenu = async (target: 'edit' | 'image') => {
     const menus = await loadMenuHistory().catch(() => []);
     const live = menus.find((menu) => menuPublicationState(menu) === 'live');
-    if (!live) { router.push('/menu-hoy'); return; }
+    if (!live) { openLatestMenu(); return; }
     setMenuData(editorSeed(live));
     router.push(target === 'edit' ? { pathname: '/menu-editar', params: { reuse: '1' } } : '/preview');
   };
@@ -1630,6 +1640,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
               atenúa: el aviso de arriba ya lo dice, sin caja ni etiqueta extra. */}
           <View onLayout={(event) => { menuFrame.current.menuY = event.nativeEvent.layout.y; menuFrame.current.menuHeight = event.nativeEvent.layout.height; }}>
             <View style={soldOut ? { opacity: 0.42 } : undefined}>
+              <DishLikeMeasure counts={menuLikeCounts} onWidth={setLikeWidth} />
               {/* Precios del menú de hoy: cómo se cobra el menú completo
                   («Completo $95», «Solo guisado $70»). */}
               {!!menuPrices.length && (
@@ -1680,7 +1691,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                   {section.items.map((item) => {
                     const itemKeys = dishKeysOf(item);
                     const dishLiked = itemKeys.some((key) => likedKeys.has(key));
-                    const dishLikes = itemKeys.reduce((sum, key) => sum + (likeCountByKey.get(key) ?? 0), 0);
+                    const likes = likesOf(item);
                     const featured = !!featuredKey && itemKeys.includes(featuredKey);
                     const dishKey = `${sectionIndex}-${item.name}`;
                     const photos = dishPhotosByKey.get(dishKey) ?? [];
@@ -1704,18 +1715,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                         onPressOut={() => peekStore.set((current) => (current && !current.sticky ? null : current))}
                         accessible={false}>
                         <View style={{ flex: 1 }}>
-                          {featured && (
-                            <View style={s.featuredLabel}>
-                              <Ionicons name="star" size={12} color={theme.accent} />
-                              <Text style={s.featuredLabelText} allowFontScaling={true}>Recomendado</Text>
-                            </View>
-                          )}
                           {/* Con VoiceOver la foto se abre con una acción del nombre. */}
                           <Text
                             ref={(node) => { dishNameNodes.current[dishKey] = node; }}
                             style={[s.groupItemName, item.soldOut && s.soldOutName]}
                             allowFontScaling={true}
-                            accessibilityLabel={item.soldOut || item.vegetarian ? `${item.name}${item.vegetarian ? ', vegetariano' : ''}${item.soldOut ? ', se acabó hoy' : ''}` : undefined}
+                            accessibilityLabel={item.soldOut || item.vegetarian || featured ? `${item.name}${item.vegetarian ? ', vegetariano' : ''}${featured ? ', recomendado' : ''}${item.soldOut ? ', se acabó hoy' : ''}` : undefined}
                             accessibilityHint={photos.length ? `${photos.length === 1 ? 'Tiene una foto' : `Tiene ${photos.length} fotos`}. Usa la acción Ver fotos para abrirlas o cerrarlas.` : undefined}
                             accessibilityActions={photos.length ? [{ name: 'activate', label: 'Ver fotos' }] : undefined}
                             onAccessibilityAction={() => toggleDish(dishKey)}>
@@ -1737,6 +1742,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                           {!!item.description && (
                             <Text style={s.groupItemDescription} allowFontScaling={true}>{noWidow(item.description)}</Text>
                           )}
+                          {featured && (
+                            <View style={s.dishNote} accessible={false}>
+                              <Ionicons name="star" size={12} color={theme.textMute} />
+                              <Text style={s.dishNoteText} allowFontScaling={true}>Recomendado</Text>
+                            </View>
+                          )}
                         </View>
                         {/* Se acabó hoy: lo dice en la columna del precio (el negocio lo marcó deslizando). */}
                         {item.soldOut
@@ -1750,30 +1761,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                             accessibilityRole="button"
                             accessibilityLabel={featured ? `Quitar ${item.name} como recomendado` : `Recomendar ${item.name}`}
                             accessibilityState={{ selected: featured }}
-                            style={s.dishLikeCount}>
+                            style={s.dishStar}>
                             <Ionicons name={featured ? 'star' : 'star-outline'} size={16} color={featured ? theme.accent : theme.textMute} />
                           </TouchableOpacity>
                         )}
-                        {own ? (
-                          !!dishLikes && (
-                            <View style={s.dishLikeCount} accessible accessibilityLabel={`${dishLikes} me gusta`}>
-                              {/* El número a la izquierda: el corazón queda en la columna de todos. */}
-                              <Text style={s.dishLikeCountText}>{dishLikes}</Text>
-                              <View style={s.dishHeartBox}><Ionicons name="heart" size={14} color={theme.accent} /></View>
-                            </View>
-                          )
-                        ) : (
-                          <TouchableOpacity
-                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
-                            onPress={() => handleToggleDishLike(item)}
-                            activeOpacity={0.7}
-                            accessibilityRole="button"
-                            accessibilityLabel={`${dishLiked ? 'Quitar me gusta a' : 'Me gusta'} ${item.name}${dishLikes ? `, ${dishLikes} me gusta` : ''}`}
-                            accessibilityState={{ selected: dishLiked }}
-                            style={s.dishLikeCount}>
-                            {dishLikes > 0 && <Text style={s.dishLikeCountText}>{dishLikes}</Text>}
-                            <Ionicons name={dishLiked ? 'heart' : 'heart-outline'} size={16} color={dishLiked ? theme.accent : theme.textMute} />
-                          </TouchableOpacity>
+                        {/* El corazón y, debajo, cuántos. Lo propio no se da «me gusta»: el negocio ve
+                            cuántos, con el corazón gris que no se toca. */}
+                        {likeColumn && (
+                          <DishLike name={item.name} count={likes} width={likeWidth} own={own} liked={dishLiked} onPress={() => handleToggleDishLike(item)} />
                         )}
                       </Pressable>
                       {!!photos.length && (
@@ -1782,6 +1777,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, openB
                           dishName={item.name}
                           photos={photos}
                           initialWidth={windowWidth - Layout.screen * 2}
+                          heartWidth={likeColumn ? likeWidth : DISH_LIKE_MIN_WIDTH}
                           authorFor={(photo) => (photo.by
                             ? {
                               name: shownName(photo.by, photo.mine) ?? photo.by,

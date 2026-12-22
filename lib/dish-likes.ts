@@ -2,6 +2,7 @@ import { withStorageLock } from './storage-queue';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { canonicalDishName } from '@/lib/menu-store';
+import { localMenuDate } from '@/lib/menu-date';
 import { supabase } from '@/lib/supabase';
 import { queueOutbox } from './sync-outbox';
 
@@ -142,7 +143,8 @@ export async function getDishLikeDetail(fonditaId: string, dishName: string): Pr
     return [{
       name,
       avatarUrl: profile?.avatar_url || undefined,
-      fecha: new Date(row.created_at).toISOString().split('T')[0],
+      // El día del negocio (CDMX), no el de UTC: un «me gusta» de las 8 de la noche es del menú de ese día.
+      fecha: localMenuDate(new Date(row.created_at)),
     }];
   });
   return { dishName, authors };

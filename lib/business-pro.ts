@@ -85,6 +85,18 @@ export function noticeImageUrl(path: string | null | undefined): string | null {
 // ficha, para probar de punta a punta qué pasa al avisar.
 let demoOwnNotice: PatioNotice | null = null;
 export function setDemoOwnNotice(notice: PatioNotice) { demoOwnNotice = { id: `demo-own-${notice.createdAt.getTime()}`, likes: 0, ...notice }; }
+// Mientras no mandes otra, ya trae una promoción de hace dos horas con sus «me gusta» y su
+// conversación (Parco, 21 dic 2026: «como si ya tuviera muchas visitas, likes y comentarios»).
+export const DEMO_BUSINESS_PROMO_ID = 'demo-own-promo';
+const demoBusinessPromo = (): PatioNotice => ({
+  id: DEMO_BUSINESS_PROMO_ID,
+  kind: 'promo',
+  body: 'Agua de jamaica gratis con tu comida',
+  details: 'De 1 a 4 de la tarde, con cualquier comida corrida. Una por persona.',
+  image: 'https://images.unsplash.com/photo-1534352956036-cd81e27dd615?w=1080&q=75',
+  createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000),
+  likes: 186,
+});
 
 // Lo que este teléfono ya likeó cuenta aunque no haya cuenta (como los platillos).
 async function withMyLike(notice: PatioNotice | null): Promise<PatioNotice | null> {
@@ -109,7 +121,8 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
     };
   }
   if (typeof __DEV__ !== 'undefined' && __DEV__ && negocioId === 'demo-mi-patio') {
-    return { featuredDish: null, notice: demoOwnNotice && { ...demoOwnNotice, comments: demoNoticeCommentCount(demoOwnNotice.id ?? '') } };
+    const notice = demoOwnNotice ?? demoBusinessPromo();
+    return { featuredDish: null, notice: { ...notice, comments: demoNoticeCommentCount(notice.id ?? '') } };
   }
   if (!UUID.test(negocioId)) return { featuredDish: null, notice: null };
   const { data, error } = await supabase.rpc('patio_highlights', { target: negocioId });

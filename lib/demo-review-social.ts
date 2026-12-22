@@ -18,7 +18,10 @@ export function demoReviewLikes(review: { userId: string; stars: number; photos?
   if (review.photos?.[0]?.url.endsWith('v=dev6-0')) return 12480;
   if (review.userId === 'demo-critical-1') return 14;
   if (review.userId === 'demo-critical-2') return 6;
-  return isDemoAuthor(review.userId) ? Math.max(1, review.stars * 2) : 0;
+  if (!isDemoAuthor(review.userId)) return 0;
+  // Muchos «me gusta» en las buenas y pocos en las demás (21 dic 2026), siempre los mismos por persona.
+  const hash = [...review.userId].reduce((sum, char) => sum + char.charCodeAt(0), 0);
+  return review.stars >= 4 ? 18 + (hash % 47) : 2 + (hash % 9);
 }
 
 const SYNTHETIC_THREAD_NAMES = ['Mariana L.', 'Diego M.', 'Sofía R.', 'Carlos N.', 'Pilar N.', 'Jorge A.'];

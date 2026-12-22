@@ -17,6 +17,7 @@ import { useTheme, type Theme } from '@/lib/theme';
 import { useTabBarTranslate } from '@/lib/tab-bar-visibility';
 import { BOTTOM_TAB_HEIGHT, bottomTabOffset } from '@/lib/layout-metrics';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
+import { openLatestMenu } from '@/lib/controllers/useMenuHistoryController';
 
 // Destinos raíz por tarea, con la Ley de Jakob (Nielsen): inicio a la
 // izquierda y Perfil (o Mi Patio) a la derecha, como en las apps que la gente ya usa.
@@ -141,15 +142,15 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
       </View>
       {variant === 'fondero' && (
         // El «+» abre el menú anclado de siempre (20 dic 2026, docs/HOY_NEGOCIO_2026-12-20.md):
-        // lo de hoy (palomear tus platillos), foto del menú, aviso y promoción. Sin pantalla de
-        // en medio (Jev: el recetario, 54 % más rápido a diario).
+        // menú de hoy (parte del último, `openLatestMenu`, 21 dic), foto del menú, aviso y
+        // promoción. Sin pantalla de en medio.
         <TouchableOpacity
           ref={createRef}
           style={styles.create}
           activeOpacity={0.7}
           onPress={() => { Keyboard.dismiss(); setCreating(true); }}
           accessibilityRole="button"
-          accessibilityLabel="Crear: lo de hoy, foto del menú, aviso o promoción">
+          accessibilityLabel="Crear: menú de hoy, foto del menú, aviso o promoción">
           {/* El vidrio se recorta adentro; la sombra queda afuera para que se vea el relieve. */}
           <View style={styles.createGlass} pointerEvents="none">
             <BlurView intensity={isDark ? 16 : 20} tint={isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
@@ -165,7 +166,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
           anchorRef={createRef}
           onDismiss={() => setCreating(false)}
           options={[
-            { label: 'Lo de hoy', sectionLabel: 'Menú', description: 'Palomea lo que hay', icon: 'checkmark-circle-outline', afterDismiss: true, onPress: () => router.push('/menu-hoy') },
+            { label: 'Menú de hoy', sectionLabel: 'Menú', description: 'Parte del último', icon: 'copy-outline', afterDismiss: true, onPress: () => openLatestMenu() },
             { label: 'Foto del menú', description: 'Patio lo escribe', icon: 'camera-outline', afterDismiss: true, onPress: () => router.push({ pathname: '/foto-menu', params: { source: 'camera' } }) },
             { label: 'Aviso', icon: 'notifications-outline', sectionLabel: 'Avisos', afterDismiss: true, onPress: () => router.push('/avisar') },
             { label: 'Promoción', icon: 'megaphone-outline', afterDismiss: true, onPress: () => router.push('/aviso-especial') },

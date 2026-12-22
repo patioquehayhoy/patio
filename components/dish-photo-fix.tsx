@@ -1,8 +1,8 @@
 import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
 import { GlassIconButton } from '@/components/glass-button';
@@ -23,7 +23,6 @@ export function DishPhotoFix({ photo, dish, dishOptions, onClose, onSave }: {
 }) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
-  const insets = useSafeAreaInsets();
   const [picked, setPicked] = useState(dish);
   const [busy, setBusy] = useState(false);
 
@@ -51,7 +50,7 @@ export function DishPhotoFix({ photo, dish, dishOptions, onClose, onSave }: {
           <View style={s.navSpacer} />
           <GlassIconButton icon="close" accessibilityLabel="Cerrar" onPress={onClose} />
         </View>
-        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 120 }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow('Corregir platillo')}</Text>
           {!!photo && <Image source={{ uri: photo.url }} style={s.thumb} contentFit="cover" accessibilityIgnoresInvertColors />}
           <Text style={s.label} allowFontScaling={true}>{noWidow('¿De qué platillo es?')}</Text>
@@ -59,9 +58,9 @@ export function DishPhotoFix({ photo, dish, dishOptions, onClose, onSave }: {
             {dishOptions.map((name) => <Chip key={name} label={name} selected={picked === name} onPress={() => setPicked(name)} />)}
           </View>
         </ScrollView>
-        <View style={[s.ctaWrap, { paddingBottom: insets.bottom + 20 }]}>
+        <ActionBar>
           <Button label="Guardar" busy={busy} disabled={!picked} onPress={save} />
-        </View>
+        </ActionBar>
       </KeyboardAvoidingView>
     </Modal>
   );
@@ -72,11 +71,10 @@ function makeStyles(t: Theme) {
     root: { flex: 1, backgroundColor: t.bg },
     nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Layout.navSide, paddingTop: 16, paddingBottom: 8 },
     navSpacer: { width: 40, height: 40 },
-    content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
+    content: { paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: Layout.section },
     title: { ...Type.section, color: t.text },
     thumb: { width: 96, height: 96, borderRadius: Radius.row, borderCurve: 'continuous', marginTop: 16, backgroundColor: t.border },
     label: { marginTop: 24, marginBottom: 6, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-    ctaWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: Layout.screen, paddingTop: 12, backgroundColor: t.bg },
   });
 }

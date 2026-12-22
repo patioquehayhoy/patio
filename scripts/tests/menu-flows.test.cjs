@@ -395,6 +395,11 @@ test('business demo has consistent followers and totals, and is unavailable in p
   assert.equal(snapshot.stats.dishLikes, snapshot.dishes.reduce((sum, dish) => sum + dish.likes, 0));
   assert.equal(snapshot.today.week.length, 7);
   assert.deepEqual(snapshot.today.week.at(-1), { day: '2026-11-22', views: snapshot.today.viewsToday });
+  const sum = (values) => values.reduce((total, value) => total + value, 0);
+  assert.equal(sum(snapshot.today.viewsHours), snapshot.today.viewsToday);
+  assert.equal(sum(snapshot.today.viewsHoursUsual), snapshot.today.viewsUsual);
+  assert.equal(sum(snapshot.today.topDishes.map((dish) => dish.likes)), snapshot.today.dishLikesToday);
+  assert.equal(new Set(snapshot.followers.map((person) => person.name)).size, snapshot.followers.length);
   assert.equal(demo.getDemoBusinessSnapshot('11111111-1111-4111-8111-111111111111'), null);
   const production = fixture().load('lib/business-demo.ts');
   assert.equal(production.getDemoBusinessSnapshot(production.DEMO_BUSINESS_ID), null);

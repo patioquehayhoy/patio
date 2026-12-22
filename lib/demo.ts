@@ -5,64 +5,27 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { setFavoritePatioIds, getFavoritePatioIds } from './favorites';
-import { makePlatilloId, makeSectionId, type MenuData } from './menu-store';
+import type { MenuData } from './menu-store';
 import { registerPatioView, getViewedPatioIds } from './stats';
 import type { Patio, PatioMenuSection } from './patios';
 import { ahoraCDMX } from './horario';
 import { demoPhotoHash } from './demo-photo-hashes';
 import { menuDataToSections } from './menu';
+import { makeDemoTodayMenu, resetDemoBusinessHistory } from './menu-history';
 
 export const DEV_MY_PATIO_ID = 'demo-mi-patio';
 const DEV_PUBLISHED_MENU_KEY = '@patio_demo_published_menu';
 const DEV_PUBLISHED_MENU_VERSION_KEY = '@patio_demo_published_menu_version';
-const DEV_PUBLISHED_MENU_VERSION = '2-long-profile';
+const DEV_PUBLISHED_MENU_VERSION = '3-fonda-con-fotos';
 
 function menuToSections(data: MenuData): PatioMenuSection[] {
   return menuDataToSections(data);
 }
 
+// El negocio de ejemplo publica como una fonda (21 dic 2026): comida corrida, carta y aguas, con
+// fotos, igual que su historial (lib/menu-history.ts).
 function makeDemoMenu(): MenuData {
-  const section = (nombre: string, platillos: [string, string, string][]) => ({
-    id: makeSectionId(),
-    nombre,
-    precio: '',
-    platillos: platillos.map(([nombrePlatillo, descripcion, precio]) => ({
-      id: makePlatilloId(),
-      nombre: nombrePlatillo,
-      descripcion,
-      precio,
-    })),
-  });
-
-  return {
-    secciones: [
-      section('MENÚ DEL DÍA', [
-        ['Sopa de tortilla', 'Aguacate, queso fresco y un toque de chile pasilla', '45'],
-        ['Arroz rojo de la casa', 'Preparado cada mañana con verduras', '35'],
-      ]),
-      section('GUISADOS · ELIGE UNO', [
-        ['Mole rojo con pollo', 'Con arroz rojo, frijoles y tortillas recién hechas', '110'],
-        ['Enchiladas verdes', 'Rellenas de pollo, con crema, queso y cebolla', '105'],
-        ['Chile relleno de queso', 'Capeado, en caldillo de jitomate y acompañado de arroz', '115'],
-        ['Albóndigas en chipotle', 'Carne de res, arroz blanco y frijoles de la olla', '110'],
-        ['Tinga de pollo', 'Con tostadas, crema, queso y salsa de la casa', '100'],
-      ]),
-      section('A LA CARTA', [
-        ['Milanesa de pollo', 'Con ensalada, papas y tortillas', '125'],
-        ['Enfrijoladas', 'Rellenas de queso, con crema y cebolla morada', '95'],
-        ['Tostadas de pata', 'Orden de tres con lechuga, crema y queso', '90'],
-      ]),
-      section('BEBIDAS', [
-        ['Agua de jamaica', 'Vaso grande', '25'],
-        ['Agua de horchata', 'Vaso grande', '25'],
-        ['Refresco', '355 ml', '30'],
-      ]),
-      section('POSTRES', [
-        ['Flan napolitano', 'Hecho en casa', '40'],
-        ['Arroz con leche', 'Con canela', '35'],
-      ]),
-    ],
-  };
+  return makeDemoTodayMenu();
 }
 
 export async function saveDevPublishedMenu(data: MenuData): Promise<void> {
@@ -123,7 +86,6 @@ export async function seedDemoBusiness(): Promise<void> {
   const menu = makeDemoMenu();
   await saveDevPublishedMenu(menu);
   await AsyncStorage.setItem(DEV_PUBLISHED_MENU_VERSION_KEY, DEV_PUBLISHED_MENU_VERSION);
-  const { resetDemoBusinessHistory } = await import('./menu-history');
   await resetDemoBusinessHistory(menu);
 }
 

@@ -1,6 +1,38 @@
 # HANDOFF
 
-## Cierre 2026-12-20 (Claude) · Hoy nuevo y el «+» con «Lo de hoy» — retomar aquí
+## Cierre 2026-12-22 (Claude) · «me gusta» bajo el corazón y Actividad como Instagram — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 22 dic, junta del 20 al 22). Con Jev
+(Parco: «no quiero decidir»): el número del «me gusta» debajo del corazón en una columna para
+todo el menú; Actividad con la foto del platillo, que abre tu ficha en él o el panel «Me gusta»;
+lo nuevo iluminado y responder ahí mismo; la app ya no se cierra con 4 «me gusta». Nada que
+aplicar en Supabase. **Siguiente:** QA de Parco en su iPhone (con «Fondero») y su sí o no a «Platillos».
+
+## Cierre 2026-12-21 (Claude) · el menú de hoy parte del último, sin palomear
+
+Leer el final de [HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md). Parco vio «Lo de hoy» y no le vio
+sentido: solo palomeas y no corriges nada. Jev con el costo de cada manera
+(`research/jev_palomear_2026-12-21.py`): cambiar un precio y un guisado, editar el último 77 %,
+palomear 3 %; las fondas repiten igual 1.6 de 4. Hecho, con una sola puerta al menú de hoy
+(`openLatestMenu`, la de Crear y del aviso de publicar): el editor con tu último menú.
+- «+» → «Menú de hoy · Parte del último»; Hoy → «Partir del último»; tu ficha sin menú de hoy,
+  igual. «Deja listo lo de mañana» abre una copia del de hoy con su día y un solo botón,
+  «Programar» (nunca se publica encima del de hoy).
+- Se borraron `app/menu-hoy.tsx` y `lib/dish-library.ts` (en git, ddee9a2).
+- Negocio de ejemplo («Fondero» en la entrada): una semana de fonda con precios y fotos (en
+  desarrollo, `isDishPhotoUrl` deja pasar las de Unsplash). Con movimiento (Parco: «como si ya
+  tuviera muchas visitas, likes y comentarios»): 310 personas hoy, 312 seguidores, 1,252 «me
+  gusta» en sus platillos, una promoción de hace dos horas con 186 «me gusta» y 9 comentarios, y
+  más «me gusta» en Actividad y en las reseñas. Solo en desarrollo y nunca en una cuenta real.
+- La barra fija de abajo es una sola pieza, `ActionBar` (Parco, con Promoción y el teclado: «no
+  me gusta cómo se corta»): su orilla lleva el filo de toda barra fija y va abajo de la lista,
+  nunca encima, así que lo que no cabe se corta en ese filo. La usan Aviso, Promoción, Código,
+  Sucursal o lugar, Corregir platillo, Reseña y Póster. Se borró `scroll-edge-fade` (la reseña se
+  desvanecía arriba del botón). «Editar perfil» conserva su barra de vidrio, que ya tenía filo.
+- Nada que aplicar en Supabase. **Siguiente:** QA de Parco y su sí o no a la pestaña «Platillos»,
+  que salía de la lista de platillos.
+
+## Cierre 2026-12-20 (Claude) · Hoy nuevo y el «+» con «Lo de hoy»
 
 Leer [HOY_NEGOCIO](HOY_NEGOCIO_2026-12-20.md) (decisiones, Jev y stills 7 a 11 en
 `docs/design/hoy-negocio-2026-12-20/`). **Construido y subido (ddee9a2), espera QA de Parco:**

@@ -1,11 +1,13 @@
-# Hoy del negocio, rediseño (20 dic 2026) — en curso, sin construir
+# Hoy del negocio, rediseño (20 dic 2026)
 
 Parco: la pantalla Hoy del negocio «queda horrible, la jerarquía». Pidió rehacerla desde cero
 con la HIG de gráficas de Apple y lo que hacen las empresas de frontera, pensando en que el
 negocio la ve todos los días y en empujar el lado difícil (que publique a diario).
 
-**Estado:** concepto elegido (1, tercera vuelta), con correcciones aprobadas en el chat y
-**sin construir**. Código actual: `app/hoy.tsx`. Stills: `docs/design/hoy-negocio-2026-12-20/`
+**Estado (21 dic):** Hoy y el «+» construidos (`app/hoy.tsx`, `components/bottom-tab-bar.tsx`),
+esperan QA de Parco. «Lo de hoy» para palomear se quitó el 21 dic: el menú de hoy parte del
+último en el editor (ver el final). La pestaña «Platillos» y la carta fija salían del recetario y
+esperan a Parco. Stills: `docs/design/hoy-negocio-2026-12-20/`
 (generador `stills.mjs`: `node stills.mjs` desde esa carpeta crea los HTML; Chrome sin ventana
 los pasa a PNG).
 
@@ -123,6 +125,10 @@ la imagen 8. Tres conceptos completos a Jev (`docs/research/jev_crear_y_menus_20
 4. **Carta fija:** la pestaña es su carta; deslizar marca «Se acabó» y vuelve solo mañana;
    el especial de hoy va aparte y se va solo.
 5. El editor se queda para escribir y acomodar (lo abre «Algo nuevo» o tocar un platillo).
+
+> **21 dic:** el punto 2 se quitó (Parco: «no creo que funcione lo de palomear»; Jev abajo). El
+> menú de hoy vuelve a partir del último en el editor, y Crear y «Partir del último» se quedan.
+> Los puntos 3 y 4 salían de la lista de platillos: esperan a Parco.
 Reabre: Menús como colección por fecha (6 dic; los menús por fecha quedan como historial
 dentro de Platillos), la pantalla Crear (24 nov) y «Partir del último» (lo absorbe el
 palomeado). Guardados↔Menús comparten piezas: Platillos sigue usando `Group`, `Row` y `Tile`.
@@ -133,7 +139,7 @@ palomeado). Guardados↔Menús comparten piezas: Platillos sigue usando `Group`,
   6 toques → Publicar, y solo se escribe lo que nunca se había hecho. Mismo menú publicado
   (`publishMenuNow`), así que la ficha, el póster y los avisos no cambian.
 - Hoy (still 7), el «+» con menú anclado y «Lo de hoy» (still 9 y 10). Migración 20261220120000
-  aplicada. Pruebas: `scripts/tests/dish-library.test.cjs`.
+  aplicada. Pruebas: `scripts/tests/dish-library.test.cjs` (desde el 21 dic, `hoy-negocio.test.cjs`).
 - Falta: la pestaña «Platillos» (still 9, teléfonos 3 y 4), «Se acabó» en la carta (vuelve solo
   mañana) y la variante de carta fija en Hoy («Tu carta»). Crear sigue como la primera vez.
 
@@ -148,3 +154,29 @@ palomeado). Guardados↔Menús comparten piezas: Platillos sigue usando `Group`,
 3. Stills de Hoy (con las correcciones), Crear y Menús por segmento; Jev solo donde haya duda.
 4. Construir lo aprobado: Hoy, Editar Hoy, migraciones (vistas por hora, usuarios en
    `business_today`), pruebas, claro, oscuro y letra grande.
+
+## 21 dic · ¿sirve palomear? (Jev, solo negocios, con el costo de cada manera)
+
+Parco, al ver «Lo de hoy»: solo palomeas y no corriges un platillo. Jev
+(`research/jev_palomear_2026-12-21.py`), cuatro maneras con lo que cuesta cada una:
+
+| | palomear | editar el último | foto del pizarrón | mensaje o voz |
+|---|---|---|---|---|
+| más rápido | 35 % | 11 % | 18 % | 37 % |
+| lo seguiría usando al mes | 26 % | 16 % | 25 % | 34 % |
+| se equivoca menos | 55 % | 20 % | 19 % | 6 % |
+| cambiar un precio y un guisado | 3 % | 77 % | 2 % | 19 % |
+
+Fondas: repiten igual de una semana a otra 1.6 de 4 y cambian 3.0 de 4. La lectura del 20 dic
+(recetario 54 %) no decía que corregir te saca de la lista; con el costo, palomear deja de ganar.
+Lectura: palomear sirve para no publicar algo viejo y falla en cuanto algo cambia, que en una
+fonda es casi diario.
+
+**Hecho el mismo día** (Parco: «pero sale palomear»; «panorámicos y que tengan coherencia»): una
+sola puerta al menú de hoy, `openLatestMenu`, la misma de Crear y del aviso de publicar: el
+editor con tu último menú (el de hoy, si ya publicaste, se cambia en su lugar). El «+» dice
+«Menú de hoy · Parte del último»; Hoy, «Partir del último»; «Deja listo lo de mañana» abre una
+copia del de hoy con su día: arriba «Sale solo mañana…» y un solo botón, «Programar», para que
+nunca se publique encima del de hoy. Se borraron `app/menu-hoy.tsx` y `lib/dish-library.ts` (en git,
+ddee9a2). El negocio de ejemplo trae una semana de fonda con precios y fotos. Pruebas:
+`scripts/tests/hoy-negocio.test.cjs`.

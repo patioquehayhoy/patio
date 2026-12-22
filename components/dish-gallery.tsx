@@ -32,8 +32,10 @@ const GAP = 8;
 //   «me gusta». Responde al instante; la ficha se pone al día después.
 // · Carga: la foto en pantalla primero (prioridad alta) y la vecina después;
 //   mientras bajan se ve su vista previa difuminada (ThumbHash).
-export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor, onToggleLike, menuFor }: {
+export function DishGallery({ dishName, photos, initialWidth, heartWidth = 21, authorFor, likeFor, onToggleLike, menuFor }: {
   dishName: string;
+  /** El ancho de la columna del corazón del menú (components/dish-like.tsx): el de la foto cae en la misma. */
+  heartWidth?: number;
   photos: DishPhoto[];
   /** Ancho ya conocido: la galería se pinta en el primer cuadro, sin medir antes. */
   initialWidth?: number;
@@ -140,7 +142,7 @@ export function DishGallery({ dishName, photos, initialWidth, authorFor, likeFor
             {!!state.count && (
               <Text style={[s.heartCount, state.mine && { color: theme.accent }]} allowFontScaling={true}>{state.count.toLocaleString('es-MX')}</Text>
             )}
-            <View style={s.heartBox}>
+            <View style={[s.heartBox, { width: heartWidth }]}>
               <Ionicons name={state.mine ? 'heart' : 'heart-outline'} size={16} color={state.mine ? theme.accent : theme.textMute} />
             </View>
           </TouchableOpacity>

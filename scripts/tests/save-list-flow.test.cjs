@@ -120,7 +120,6 @@ function fixture({ patioIds = ['shared'], sourceCollectionIds = [] } = {}) {
     '@/lib/use-sheet-keyboard': { useSheetKeyboard: () => ({ viewportHeight: 844, keyboardInset: 0, keyboardVisible: false }) },
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, text: '#111', accent: '#f60', border: '#eee' } }) },
     '@/lib/typography': { noWidow: (value) => value },
-    '@/components/scroll-edge-fade': { ScrollEdgeFade: 'ScrollEdgeFade' },
     '@/lib/use-scroll-edges': { useScrollEdges: () => ({ top: false, bottom: false, onScroll() {}, onLayout() {}, onContentSizeChange() {} }) },
   };
   const cache = new Map();

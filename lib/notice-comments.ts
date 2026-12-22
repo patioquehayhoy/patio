@@ -27,20 +27,35 @@ export const isRealNotice = (id?: string): id is string => !!id && UUID.test(id)
 // ── Desarrollo: los avisos de ejemplo traen conversación y lo que escribes se queda aquí.
 const demo = new Map<string, NoticeComment[]>();
 const ago = (minutes: number) => new Date(Date.now() - minutes * 60_000).toISOString();
+function demoSeed(noticeId: string, placeName: string): NoticeComment[] {
+  const say = (id: string, userId: string, author: string, body: string, minutes: number, likes: number, parentId?: string): NoticeComment => (
+    { id, ...(parentId ? { parentId } : {}), userId, author, body, createdAt: ago(minutes), likes, liked: false, mine: false, byPatio: userId === 'demo-patio' });
+  // La promoción del negocio de ejemplo (lib/business-pro.ts): preguntas, el negocio que contesta
+  // y un nombre larguísimo.
+  if (noticeId === 'demo-own-promo') return [
+    say('dp-1', 'demo-review-mariana', 'Mariana L.', '¿Aplica también para llevar?', 112, 6),
+    say('dp-2', 'demo-patio', placeName, 'Sí, también para llevar.', 104, 4, 'dp-1'),
+    say('dp-3', 'demo-jorge', 'Jorge Alberto Hernández de la Garza', 'Fuimos hoy y el mole estaba buenísimo; la jamaica, bien fría. ¿Mañana sigue la promoción o solo es hoy?', 75, 9),
+    say('dp-4', 'demo-patio', placeName, 'Solo hoy, Jorge. Gracias por venir.', 70, 3, 'dp-3'),
+    say('dp-5', 'demo-review-diego', 'Diego M.', '¿Hay de horchata también?', 52, 2),
+    say('dp-6', 'demo-patio', placeName, 'Hoy solo jamaica.', 49, 1, 'dp-5'),
+    say('dp-7', 'demo-established-3', 'Pilar N.', 'Las enchiladas verdes, de lo mejor de la colonia.', 33, 11),
+    say('dp-8', 'demo-review-sofia', 'Sofía R.', 'Vamos a las dos.', 18, 1),
+    say('dp-9', 'demo-carlos', 'Carlos N.', 'Ya llegamos, hay buena fila.', 4, 0),
+  ];
+  return noticeId === 'demo-notice-demo-dev-1' ? [
+    { id: 'dn-1', userId: 'demo-mariana', author: 'Mariana L.', body: '¿Aplica también para llevar?', createdAt: ago(95), likes: 3, liked: false, mine: false, byPatio: false },
+    { id: 'dn-2', parentId: 'dn-1', userId: 'demo-patio', author: placeName, body: 'Sí, también para llevar. Te esperamos.', createdAt: ago(80), likes: 1, liked: false, mine: false, byPatio: true },
+    { id: 'dn-3', userId: 'demo-jorge', author: 'Jorge Alberto Hernández de la Garza', body: 'Fuimos el martes y el pastor estaba buenísimo: tortillas hechas a mano y la salsa de la casa pica rico. ¿Mañana también hay 2×1 o solo hoy?', createdAt: ago(40), likes: 12, liked: false, mine: false, byPatio: false },
+    { id: 'dn-4', userId: 'demo-sofia', author: 'Sofía R.', body: 'Vamos hoy.', createdAt: ago(6), likes: 0, liked: false, mine: false, byPatio: false },
+  ] : [];
+}
 function demoThread(noticeId: string, placeName: string): NoticeComment[] {
-  if (!demo.has(noticeId)) {
-    const seed: NoticeComment[] = noticeId === 'demo-notice-demo-dev-1' ? [
-      { id: 'dn-1', userId: 'demo-mariana', author: 'Mariana L.', body: '¿Aplica también para llevar?', createdAt: ago(95), likes: 3, liked: false, mine: false, byPatio: false },
-      { id: 'dn-2', parentId: 'dn-1', userId: 'demo-patio', author: placeName, body: 'Sí, también para llevar. Te esperamos.', createdAt: ago(80), likes: 1, liked: false, mine: false, byPatio: true },
-      { id: 'dn-3', userId: 'demo-jorge', author: 'Jorge Alberto Hernández de la Garza', body: 'Fuimos el martes y el pastor estaba buenísimo: tortillas hechas a mano y la salsa de la casa pica rico. ¿Mañana también hay 2×1 o solo hoy?', createdAt: ago(40), likes: 12, liked: false, mine: false, byPatio: false },
-      { id: 'dn-4', userId: 'demo-sofia', author: 'Sofía R.', body: 'Vamos hoy.', createdAt: ago(6), likes: 0, liked: false, mine: false, byPatio: false },
-    ] : [];
-    demo.set(noticeId, seed);
-  }
+  if (!demo.has(noticeId)) demo.set(noticeId, demoSeed(noticeId, placeName));
   return demo.get(noticeId)!;
 }
 export function demoNoticeCommentCount(noticeId: string): number {
-  return demo.get(noticeId)?.length ?? (noticeId === 'demo-notice-demo-dev-1' ? 4 : 0);
+  return demo.get(noticeId)?.length ?? demoSeed(noticeId, '').length;
 }
 
 /** El aviso que se comenta (al llegar desde una notificación solo se sabe su id). */

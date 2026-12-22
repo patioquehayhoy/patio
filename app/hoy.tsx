@@ -12,7 +12,7 @@ import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { chartHours, dishesLine, getBusinessToday, peakLabel, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getClosedDays } from '@/lib/closed-days';
-import { editorSeed, menuPublicationState, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
+import { editorSeed, menuPublicationState, openLatestMenu, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { isDishPhotoUrl } from '@/lib/dish-photo-url';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { bottomTabClearance } from '@/lib/layout-metrics';
@@ -159,8 +159,8 @@ export default function HoyScreen() {
                 <View style={s.menuBody}>
                   <DishStrip menu={lastMenu} c={c} />
                   <View style={s.actions}>
-                    <CompactButton label="Partir del último" onPress={() => router.push('/menu-hoy')}
-                      accessibilityHint="Tus platillos, con los de la última vez ya palomeados" />
+                    <CompactButton label="Partir del último" onPress={() => openLatestMenu()}
+                      accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
                     <CompactButton label="Hoy no abro" tone="neutral" onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
                       accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
                   </View>
@@ -171,7 +171,7 @@ export default function HoyScreen() {
                 <Text style={s.cardTitle}>{noWidow('Todavía no publicas lo de hoy')}</Text>
                 <Text style={s.cardSub}>{noWidow('Publica tu primer menú y quienes están cerca te encuentran.')}</Text>
                 <View style={s.actions}>
-                  <CompactButton label="Publicar mi primer menú" onPress={() => router.push('/menu-hoy')} />
+                  <CompactButton label="Publicar mi primer menú" onPress={() => router.push('/crear')} />
                 </View>
               </View>
             )}
@@ -209,7 +209,8 @@ export default function HoyScreen() {
               )}
               {showTomorrow && (
                 <Row lead={<IconTile icon="calendar-outline" />} title="Deja listo lo de mañana" sub={`Sale solo ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`} chevron
-                  onPress={() => router.push({ pathname: '/menu-hoy', params: { para: 'manana' } })} />
+                  onPress={() => openLatestMenu('manana')}
+                  accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla" />
               )}
             </Group>
           </>

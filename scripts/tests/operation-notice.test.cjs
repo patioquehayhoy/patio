@@ -144,7 +144,7 @@ test('the field takes everything typed or pasted and paints what is over; the st
 test('Aviso and Promoción share the strip on top, where you write, and the button fixed at the bottom', () => {
   for (const screen of ['app/avisar.tsx', 'app/aviso-especial.tsx']) {
     const source = fs.readFileSync(path.join(root, screen), 'utf8');
-    assert.match(source, /<NavBar title="(Aviso|Promoción)"[\s\S]*<NoticeStrip [\s\S]*<ScrollView[\s\S]*<\/ScrollView>[\s\S]*<NoticeActions>/, `${screen}: strip, options, button`);
+    assert.match(source, /<NavBar title="(Aviso|Promoción)"[\s\S]*<NoticeStrip [\s\S]*<ScrollView[\s\S]*<\/ScrollView>[\s\S]*<ActionBar>/, `${screen}: strip, options, button`);
     // Enviado: se quita lo que se elegía, queda la confirmación y un solo botón (12 dic 2026).
     assert.match(source, /state === 'sent' \? <NoticeSent /, `${screen}: the confirmation takes the place of the options`);
     assert.match(source, /state === 'sent'\s+\? <Button label="Ver en tu ficha"/, `${screen}: one button after sending`);

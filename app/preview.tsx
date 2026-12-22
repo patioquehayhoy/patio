@@ -9,6 +9,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useMenuPreviewController } from '@/lib/controllers/useMenuPreviewController';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
+import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { GlassIconButton } from '@/components/glass-button';
 import { PosterCard } from '@/components/menu-poster-card';
@@ -72,13 +73,13 @@ export default function PreviewScreen() {
         <View style={s.navBtn} />
       </View>
 
-      <ScrollView contentContainerStyle={[s.posterWrap, { paddingTop: insets.top + 74, paddingBottom: insets.bottom + 132 }]} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={[s.posterWrap, { paddingTop: insets.top + 74, paddingBottom: Layout.section }]} showsVerticalScrollIndicator={false}>
         <PosterCard ref={posterRef} fecha={fecha} businessName={businessName} priceLabel={priceLabel} priceName={priceName} menuPrices={menuPrices} sections={sections} carta={carta} />
       </ScrollView>
 
       {/* El póster es un objeto compartible real: la acción principal genera
           un JPG y abre la hoja nativa de iOS. */}
-      <View style={[s.ctaWrap, { paddingBottom: (insets.bottom || 10) + 24 }]}>
+      <ActionBar>
         <Button label="Compartir como imagen" icon="arrow-redo-outline" busy={sharing || refreshing} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'} />
         <TouchableOpacity
           style={s.shareLink}
@@ -90,7 +91,7 @@ export default function PreviewScreen() {
           accessibilityState={{ disabled: !patioId }}>
           <Text style={[s.shareLinkText, { color: c.textSecondary }]} allowFontScaling={true}>{noWidow('Ver en mi perfil')}</Text>
         </TouchableOpacity>
-      </View>
+      </ActionBar>
     </View>
   );
 }
@@ -110,7 +111,6 @@ function makeStyles(c: FonderoColors) {
   topTitle: { fontSize: 17, fontWeight: '700', color: c.text, lineHeight: 22 },
 
   posterWrap: { alignItems: 'center', paddingHorizontal: Layout.screen },
-  ctaWrap: { paddingHorizontal: Layout.screen, paddingTop: 12 },
   shareLink: { minHeight: 44, marginTop: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   shareLinkText: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
   });

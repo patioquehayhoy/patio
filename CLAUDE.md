@@ -70,7 +70,7 @@ medidas. Manda sobre cualquier otra medida de este archivo. Números en
 `lib/theme.tsx` (`Layout`, `Radius`, `Type`, `IconSize`, `Press`, `Motion`); piezas en
 `components/` (`group`, `button`, `compact-button`, `choice`, `field`, `edge`,
 `nav-bar`, `empty-state`, `load-error`, `place-list`, `sheet-grabber`, `glass-icon`,
-`verified-mark`); lo cuida
+`verified-mark`, `action-bar`); lo cuida
 `scripts/tests/interface-system.test.cjs`, que falla si una pantalla usa otra
 medida. Se ve en el brandbook (`artifacts/patio-sistema.html`, partes 2 a 4: Fundamentos, Patrones y Componentes).
 Decisiones y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial de
@@ -97,8 +97,8 @@ Apple, `docs/BOTONES_Y_ESQUINAS_2026-11-29.md`.
 - Un solo gris, `theme.fill`: segundo botón, riel, lo iluminado, la sección y la
   pestaña elegidas, el campo adentro de una caja y el botón apagado.
 - Ninguna pantalla dibuja su propia caja, fila, línea, opción, botón, campo, vacío,
-  sello de verificado, círculo de vidrio ni «Reintentar»: se usa la pieza o se le
-  agrega a la pieza.
+  sello de verificado, círculo de vidrio, barra del botón de abajo ni «Reintentar»: se
+  usa la pieza o se le agrega a la pieza.
 - Una excepción nueva se escribe en la prueba con su motivo y se le dice a Parco.
 
 ## Campos de texto agrupados

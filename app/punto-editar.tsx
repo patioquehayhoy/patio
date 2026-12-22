@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { DayDots } from '@/components/choice';
 import { Field } from '@/components/field';
@@ -125,9 +126,9 @@ export default function PuntoEditarScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar style={{ marginTop: insets.top }} onBack={() => router.back()} />
       {loading ? (
-        <ActivityIndicator style={{ marginTop: 48 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
+        <View style={s.loading}><ActivityIndicator color={theme.textSecondary} accessibilityLabel="Cargando" /></View>
       ) : (
-        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.floor }]} keyboardShouldPersistTaps="handled">
+        <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
           <Text style={s.title} accessibilityRole="header">{noWidow(id ? (dia ? 'Lugar' : 'Sucursal') : dia ? 'Agregar lugar' : 'Agregar sucursal')}</Text>
           <Text style={s.help}>{noWidow(dia ? 'Dónde te encuentran esos días. Ese día, tu pin del mapa se pone aquí.' : 'Otro lugar donde vendes lo mismo. Sale en el mapa y en tu ficha.')}</Text>
 
@@ -176,9 +177,9 @@ export default function PuntoEditarScreen() {
           )}
         </ScrollView>
       )}
-      <View style={[s.ctaWrap, { paddingBottom: insets.bottom + 16 }]}>
+      <ActionBar>
         <Button label={blockedBy ?? 'Guardar'} busy={saving} disabled={!!blockedBy} onPress={() => { void save(); }} />
-      </View>
+      </ActionBar>
     </KeyboardAvoidingView>
   );
 }
@@ -186,13 +187,14 @@ export default function PuntoEditarScreen() {
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
+    content: { paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: Layout.section },
+    // Mientras carga, el espacio de la lista: la barra de abajo se queda abajo.
+    loading: { flex: 1, paddingTop: 48 },
     title: { ...Type.title, color: t.text },
     help: { ...Type.body, marginTop: 8, marginBottom: 16, color: t.textSecondary },
     status: { marginTop: 8, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },
     statusText: { fontSize: 13, lineHeight: 18, color: t.textSecondary },
     delete: { marginTop: 32, minHeight: 44, justifyContent: 'center' },
     deleteText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: t.danger },
-    ctaWrap: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: Layout.screen, paddingTop: 12, backgroundColor: t.bg },
   });
 }

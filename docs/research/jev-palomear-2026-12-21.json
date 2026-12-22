@@ -1,0 +1,4430 @@
+{
+ "estudio": {
+  "nombre": "palomear",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican lo que venden hoy y la gente cercana lo ve en un mapa.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas."
+  },
+  "preguntas": [
+   {
+    "id": "rapidez",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "palomear": "Ves la lista de todos los platillos que has hecho, con lo de la última vez ya palomeado; tocas cada uno para ponerlo o quitarlo y publicas. Para cambiar un precio o un nombre, o poner algo que nunca has hecho, tienes que abrir otra pantalla y escribirlo ahí.",
+     "editar": "Se abre tu último menú tal como lo publicaste; borras lo que no hay, tocas un precio o un nombre para cambiarlo y escribes lo nuevo en un renglón vacío, todo en la misma pantalla. Cada cambio lo tecleas.",
+     "foto": "Le tomas foto al pizarrón o la hoja donde ya escribes el menú del día y la app lo convierte en menú en unos 20 segundos; revisas lo que leyó, corriges si se equivocó y publicas. Primero tienes que tener el pizarrón escrito.",
+     "mensaje": "Escribes o dices en voz alta lo de hoy como un mensaje de WhatsApp («hoy hay sopa de fideo, arroz, mole con pollo, comida a 85») y la app lo acomoda en menú; revisas lo que entendió, corriges y publicas."
+    },
+    "texto": "Son las 11 de la mañana y tienes que poner lo de hoy antes de que llegue la gente. ¿Con cuál de las `opciones` lo harías más rápido todos los días?"
+   },
+   {
+    "id": "sin_error",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "palomear": "Ves la lista de todos los platillos que has hecho, con lo de la última vez ya palomeado; tocas cada uno para ponerlo o quitarlo y publicas. Para cambiar un precio o un nombre, o poner algo que nunca has hecho, tienes que abrir otra pantalla y escribirlo ahí.",
+     "editar": "Se abre tu último menú tal como lo publicaste; borras lo que no hay, tocas un precio o un nombre para cambiarlo y escribes lo nuevo en un renglón vacío, todo en la misma pantalla. Cada cambio lo tecleas.",
+     "foto": "Le tomas foto al pizarrón o la hoja donde ya escribes el menú del día y la app lo convierte en menú en unos 20 segundos; revisas lo que leyó, corriges si se equivocó y publicas. Primero tienes que tener el pizarrón escrito.",
+     "mensaje": "Escribes o dices en voz alta lo de hoy como un mensaje de WhatsApp («hoy hay sopa de fideo, arroz, mole con pollo, comida a 85») y la app lo acomoda en menú; revisas lo que entendió, corriges y publicas."
+    },
+    "texto": "Lo que más te importa es no publicar algo que hoy no hay o un precio viejo. ¿Con cuál de las `opciones` te equivocas menos?"
+   },
+   {
+    "id": "precio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "palomear": "Ves la lista de todos los platillos que has hecho, con lo de la última vez ya palomeado; tocas cada uno para ponerlo o quitarlo y publicas. Para cambiar un precio o un nombre, o poner algo que nunca has hecho, tienes que abrir otra pantalla y escribirlo ahí.",
+     "editar": "Se abre tu último menú tal como lo publicaste; borras lo que no hay, tocas un precio o un nombre para cambiarlo y escribes lo nuevo en un renglón vacío, todo en la misma pantalla. Cada cambio lo tecleas.",
+     "foto": "Le tomas foto al pizarrón o la hoja donde ya escribes el menú del día y la app lo convierte en menú en unos 20 segundos; revisas lo que leyó, corriges si se equivocó y publicas. Primero tienes que tener el pizarrón escrito.",
+     "mensaje": "Escribes o dices en voz alta lo de hoy como un mensaje de WhatsApp («hoy hay sopa de fideo, arroz, mole con pollo, comida a 85») y la app lo acomoda en menú; revisas lo que entendió, corriges y publicas."
+    },
+    "texto": "Hoy subiste la comida de 85 a 90 pesos y cambiaste un guisado. ¿Con cuál de las `opciones` haces esos dos cambios más fácil?"
+   },
+   {
+    "id": "usaria",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "palomear": "Ves la lista de todos los platillos que has hecho, con lo de la última vez ya palomeado; tocas cada uno para ponerlo o quitarlo y publicas. Para cambiar un precio o un nombre, o poner algo que nunca has hecho, tienes que abrir otra pantalla y escribirlo ahí.",
+     "editar": "Se abre tu último menú tal como lo publicaste; borras lo que no hay, tocas un precio o un nombre para cambiarlo y escribes lo nuevo en un renglón vacío, todo en la misma pantalla. Cada cambio lo tecleas.",
+     "foto": "Le tomas foto al pizarrón o la hoja donde ya escribes el menú del día y la app lo convierte en menú en unos 20 segundos; revisas lo que leyó, corriges si se equivocó y publicas. Primero tienes que tener el pizarrón escrito.",
+     "mensaje": "Escribes o dices en voz alta lo de hoy como un mensaje de WhatsApp («hoy hay sopa de fideo, arroz, mole con pollo, comida a 85») y la app lo acomoda en menú; revisas lo que entendió, corriges y publicas."
+    },
+    "texto": "Piensa en tu negocio tal como es. ¿Cuál de las `opciones` seguirías usando después de un mes?"
+   },
+   {
+    "id": "cambia",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto cambia lo que vendes de un día a otro (guisados, precios, especiales)?"
+   },
+   {
+    "id": "repite",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto repites los mismos platillos de una semana a otra, con el mismo nombre y precio?"
+   },
+   {
+    "id": "ya_escribe",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto ya escribes cada día tu menú en un pizarrón, una hoja o un mensaje para tus clientes?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.16,
+      "editar": 0.115,
+      "foto": 0.30500000000000005,
+      "mensaje": 0.42000000000000004
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.545,
+      "editar": 0.21500000000000002,
+      "foto": 0.19,
+      "mensaje": 0.05
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ],
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.095,
+      "editar": 0.5800000000000001,
+      "foto": 0.035,
+      "mensaje": 0.29000000000000004
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ],
+      [
+       "palomear",
+       "editar",
+       "mensaje",
+       "foto"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.185,
+      "editar": 0.155,
+      "foto": 0.295,
+      "mensaje": 0.365
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 3.72
+    },
+    "repite": {
+     "score": 0.65
+    },
+    "ya_escribe": {
+     "score": 2.2
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.43500000000000005,
+      "editar": 0.09,
+      "foto": 0.20500000000000002,
+      "mensaje": 0.27
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ],
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.635,
+      "editar": 0.14500000000000002,
+      "foto": 0.18,
+      "mensaje": 0.04
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ],
+      [
+       "palomear",
+       "editar",
+       "mensaje",
+       "foto"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.03,
+      "editar": 0.76,
+      "foto": 0.015,
+      "mensaje": 0.195
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.32,
+      "editar": 0.125,
+      "foto": 0.32,
+      "mensaje": 0.235
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.9
+    },
+    "repite": {
+     "score": 1.37
+    },
+    "ya_escribe": {
+     "score": 2.33
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.47,
+      "editar": 0.085,
+      "foto": 0.165,
+      "mensaje": 0.28
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ],
+      [
+       "palomear",
+       "editar",
+       "mensaje",
+       "foto"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.65,
+      "editar": 0.155,
+      "foto": 0.16499999999999998,
+      "mensaje": 0.03
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.02,
+      "editar": 0.785,
+      "foto": 0.025,
+      "mensaje": 0.17
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.39,
+      "editar": 0.14500000000000002,
+      "foto": 0.23500000000000001,
+      "mensaje": 0.23
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.49
+    },
+    "repite": {
+     "score": 2.36
+    },
+    "ya_escribe": {
+     "score": 2.22
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.38,
+      "editar": 0.095,
+      "foto": 0.22999999999999998,
+      "mensaje": 0.29500000000000004
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.455,
+      "editar": 0.24,
+      "foto": 0.25,
+      "mensaje": 0.05500000000000001
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.02,
+      "editar": 0.7849999999999999,
+      "foto": 0.01,
+      "mensaje": 0.185
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.25,
+      "editar": 0.175,
+      "foto": 0.355,
+      "mensaje": 0.22
+     },
+     "elige": "foto",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.69
+    },
+    "repite": {
+     "score": 2.08
+    },
+    "ya_escribe": {
+     "score": 2.49
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.315,
+      "editar": 0.09,
+      "foto": 0.14500000000000002,
+      "mensaje": 0.44999999999999996
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.575,
+      "editar": 0.25,
+      "foto": 0.14500000000000002,
+      "mensaje": 0.03
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.02,
+      "editar": 0.84,
+      "foto": 0.015,
+      "mensaje": 0.125
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.23500000000000001,
+      "editar": 0.22000000000000003,
+      "foto": 0.23,
+      "mensaje": 0.315
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 3.0
+    },
+    "repite": {
+     "score": 2.24
+    },
+    "ya_escribe": {
+     "score": 2.02
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.415,
+      "editar": 0.1,
+      "foto": 0.175,
+      "mensaje": 0.31
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.52,
+      "editar": 0.21,
+      "foto": 0.22499999999999998,
+      "mensaje": 0.045
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.01,
+      "editar": 0.795,
+      "foto": 0.01,
+      "mensaje": 0.185
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.26,
+      "editar": 0.29000000000000004,
+      "foto": 0.23,
+      "mensaje": 0.22
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.63
+    },
+    "repite": {
+     "score": 2.18
+    },
+    "ya_escribe": {
+     "score": 2.21
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.37,
+      "editar": 0.16,
+      "foto": 0.195,
+      "mensaje": 0.275
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.505,
+      "editar": 0.20500000000000002,
+      "foto": 0.19,
+      "mensaje": 0.1
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.02,
+      "editar": 0.88,
+      "foto": 0.01,
+      "mensaje": 0.09
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.33999999999999997,
+      "editar": 0.09,
+      "foto": 0.23,
+      "mensaje": 0.33999999999999997
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.87
+    },
+    "repite": {
+     "score": 1.69
+    },
+    "ya_escribe": {
+     "score": 1.63
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.39,
+      "editar": 0.16499999999999998,
+      "foto": 0.15000000000000002,
+      "mensaje": 0.295
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.57,
+      "editar": 0.195,
+      "foto": 0.16999999999999998,
+      "mensaje": 0.065
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.015,
+      "editar": 0.765,
+      "foto": 0.01,
+      "mensaje": 0.21
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.30000000000000004,
+      "editar": 0.1,
+      "foto": 0.27,
+      "mensaje": 0.32999999999999996
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "palomear",
+       "editar",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.93
+    },
+    "repite": {
+     "score": 1.65
+    },
+    "ya_escribe": {
+     "score": 2.27
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.3,
+      "editar": 0.14,
+      "foto": 0.295,
+      "mensaje": 0.265
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.55,
+      "editar": 0.165,
+      "foto": 0.22999999999999998,
+      "mensaje": 0.05500000000000001
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.06,
+      "editar": 0.44500000000000006,
+      "foto": 0.07500000000000001,
+      "mensaje": 0.42000000000000004
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "palomear",
+       "editar",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.20500000000000002,
+      "editar": 0.09,
+      "foto": 0.42,
+      "mensaje": 0.28500000000000003
+     },
+     "elige": "foto",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.14
+    },
+    "repite": {
+     "score": 2.34
+    },
+    "ya_escribe": {
+     "score": 1.8
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.35,
+      "editar": 0.11000000000000001,
+      "foto": 0.16499999999999998,
+      "mensaje": 0.375
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.555,
+      "editar": 0.20500000000000002,
+      "foto": 0.175,
+      "mensaje": 0.065
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ],
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.034999999999999996,
+      "editar": 0.75,
+      "foto": 0.015,
+      "mensaje": 0.2
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ],
+      [
+       "palomear",
+       "editar",
+       "mensaje",
+       "foto"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.29,
+      "editar": 0.1,
+      "foto": 0.16,
+      "mensaje": 0.45
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.75
+    },
+    "repite": {
+     "score": 2.04
+    },
+    "ya_escribe": {
+     "score": 2.23
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.28500000000000003,
+      "editar": 0.12000000000000001,
+      "foto": 0.095,
+      "mensaje": 0.5
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ],
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.595,
+      "editar": 0.18000000000000002,
+      "foto": 0.14500000000000002,
+      "mensaje": 0.08
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ],
+      [
+       "palomear",
+       "editar",
+       "mensaje",
+       "foto"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.015,
+      "editar": 0.725,
+      "foto": 0.01,
+      "mensaje": 0.25
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.18,
+      "editar": 0.12,
+      "foto": 0.10500000000000001,
+      "mensaje": 0.595
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.95
+    },
+    "repite": {
+     "score": 1.71
+    },
+    "ya_escribe": {
+     "score": 2.74
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.27,
+      "editar": 0.08,
+      "foto": 0.11499999999999999,
+      "mensaje": 0.535
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ],
+      [
+       "palomear",
+       "editar",
+       "mensaje",
+       "foto"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.51,
+      "editar": 0.185,
+      "foto": 0.22,
+      "mensaje": 0.08499999999999999
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.025,
+      "editar": 0.7949999999999999,
+      "foto": 0.015,
+      "mensaje": 0.16499999999999998
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.185,
+      "editar": 0.095,
+      "foto": 0.075,
+      "mensaje": 0.645
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.95
+    },
+    "repite": {
+     "score": 1.82
+    },
+    "ya_escribe": {
+     "score": 2.87
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.345,
+      "editar": 0.1,
+      "foto": 0.2,
+      "mensaje": 0.355
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.485,
+      "editar": 0.23500000000000001,
+      "foto": 0.20500000000000002,
+      "mensaje": 0.07500000000000001
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.015,
+      "editar": 0.78,
+      "foto": 0.01,
+      "mensaje": 0.195
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.235,
+      "editar": 0.18,
+      "foto": 0.39,
+      "mensaje": 0.195
+     },
+     "elige": "foto",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 3.21
+    },
+    "repite": {
+     "score": 1.72
+    },
+    "ya_escribe": {
+     "score": 2.23
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.34,
+      "editar": 0.095,
+      "foto": 0.16999999999999998,
+      "mensaje": 0.395
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.5700000000000001,
+      "editar": 0.21000000000000002,
+      "foto": 0.19,
+      "mensaje": 0.03
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.025,
+      "editar": 0.76,
+      "foto": 0.025,
+      "mensaje": 0.19
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.265,
+      "editar": 0.18,
+      "foto": 0.32499999999999996,
+      "mensaje": 0.23
+     },
+     "elige": "foto",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.95
+    },
+    "repite": {
+     "score": 1.47
+    },
+    "ya_escribe": {
+     "score": 2.28
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.435,
+      "editar": 0.135,
+      "foto": 0.095,
+      "mensaje": 0.335
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.515,
+      "editar": 0.22999999999999998,
+      "foto": 0.21000000000000002,
+      "mensaje": 0.045
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.01,
+      "editar": 0.895,
+      "foto": 0.0,
+      "mensaje": 0.095
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.185,
+      "editar": 0.45999999999999996,
+      "foto": 0.135,
+      "mensaje": 0.22
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.42
+    },
+    "repite": {
+     "score": 1.3
+    },
+    "ya_escribe": {
+     "score": 2.33
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.25,
+      "editar": 0.155,
+      "foto": 0.21,
+      "mensaje": 0.385
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.545,
+      "editar": 0.29000000000000004,
+      "foto": 0.10500000000000001,
+      "mensaje": 0.060000000000000005
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.01,
+      "editar": 0.915,
+      "foto": 0.0,
+      "mensaje": 0.075
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.32999999999999996,
+      "editar": 0.18,
+      "foto": 0.145,
+      "mensaje": 0.345
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.85
+    },
+    "repite": {
+     "score": 1.44
+    },
+    "ya_escribe": {
+     "score": 2.18
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.33499999999999996,
+      "editar": 0.165,
+      "foto": 0.21,
+      "mensaje": 0.29000000000000004
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.63,
+      "editar": 0.16,
+      "foto": 0.165,
+      "mensaje": 0.045000000000000005
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.045,
+      "editar": 0.69,
+      "foto": 0.015,
+      "mensaje": 0.25
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.3,
+      "editar": 0.095,
+      "foto": 0.33999999999999997,
+      "mensaje": 0.265
+     },
+     "elige": "foto",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "palomear",
+       "editar",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.94
+    },
+    "repite": {
+     "score": 2.0
+    },
+    "ya_escribe": {
+     "score": 2.3
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.315,
+      "editar": 0.2,
+      "foto": 0.235,
+      "mensaje": 0.25
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.545,
+      "editar": 0.20500000000000002,
+      "foto": 0.21500000000000002,
+      "mensaje": 0.035
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.025,
+      "editar": 0.74,
+      "foto": 0.02,
+      "mensaje": 0.215
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "palomear",
+       "editar",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.30000000000000004,
+      "editar": 0.155,
+      "foto": 0.33499999999999996,
+      "mensaje": 0.21000000000000002
+     },
+     "elige": "foto",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.9
+    },
+    "repite": {
+     "score": 1.89
+    },
+    "ya_escribe": {
+     "score": 2.2
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.425,
+      "editar": 0.060000000000000005,
+      "foto": 0.125,
+      "mensaje": 0.39
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.495,
+      "editar": 0.14500000000000002,
+      "foto": 0.24,
+      "mensaje": 0.12
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "mensaje",
+       "palomear",
+       "foto"
+      ],
+      [
+       "palomear",
+       "editar",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.015,
+      "editar": 0.755,
+      "foto": 0.02,
+      "mensaje": 0.21
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.185,
+      "editar": 0.13,
+      "foto": 0.195,
+      "mensaje": 0.49
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.04
+    },
+    "repite": {
+     "score": 2.02
+    },
+    "ya_escribe": {
+     "score": 2.18
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.345,
+      "editar": 0.095,
+      "foto": 0.1,
+      "mensaje": 0.46
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ],
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.595,
+      "editar": 0.155,
+      "foto": 0.185,
+      "mensaje": 0.065
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ],
+      [
+       "palomear",
+       "editar",
+       "mensaje",
+       "foto"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.015,
+      "editar": 0.695,
+      "foto": 0.02,
+      "mensaje": 0.27
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.29,
+      "editar": 0.12,
+      "foto": 0.135,
+      "mensaje": 0.455
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.29
+    },
+    "repite": {
+     "score": 2.72
+    },
+    "ya_escribe": {
+     "score": 2.17
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.37,
+      "editar": 0.08,
+      "foto": 0.18,
+      "mensaje": 0.37
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "editar",
+       "palomear",
+       "mensaje"
+      ],
+      [
+       "palomear",
+       "editar",
+       "mensaje",
+       "foto"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.63,
+      "editar": 0.21,
+      "foto": 0.14,
+      "mensaje": 0.02
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.025,
+      "editar": 0.885,
+      "foto": 0.01,
+      "mensaje": 0.08
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.345,
+      "editar": 0.18,
+      "foto": 0.2,
+      "mensaje": 0.275
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.92
+    },
+    "repite": {
+     "score": 1.39
+    },
+    "ya_escribe": {
+     "score": 2.28
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.22999999999999998,
+      "editar": 0.13,
+      "foto": 0.10500000000000001,
+      "mensaje": 0.535
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "mensaje",
+       "foto"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "palomear",
+       "editar"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.46,
+      "editar": 0.355,
+      "foto": 0.08,
+      "mensaje": 0.105
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.01,
+      "editar": 0.895,
+      "foto": 0.0,
+      "mensaje": 0.095
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.125,
+      "editar": 0.27,
+      "foto": 0.14,
+      "mensaje": 0.46499999999999997
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.64
+    },
+    "repite": {
+     "score": 1.25
+    },
+    "ya_escribe": {
+     "score": 2.31
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.32,
+      "editar": 0.10500000000000001,
+      "foto": 0.155,
+      "mensaje": 0.42000000000000004
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "editar",
+       "palomear",
+       "foto",
+       "mensaje"
+      ],
+      [
+       "foto",
+       "mensaje",
+       "editar",
+       "palomear"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.52,
+      "editar": 0.22999999999999998,
+      "foto": 0.22,
+      "mensaje": 0.03
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.02,
+      "editar": 0.835,
+      "foto": 0.015,
+      "mensaje": 0.13
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.21500000000000002,
+      "editar": 0.16499999999999998,
+      "foto": 0.305,
+      "mensaje": 0.315
+     },
+     "elige": "mensaje",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 3.28
+    },
+    "repite": {
+     "score": 1.39
+    },
+    "ya_escribe": {
+     "score": 1.98
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "rapidez": {
+     "probabilidades": {
+      "palomear": 0.39,
+      "editar": 0.08499999999999999,
+      "foto": 0.16,
+      "mensaje": 0.365
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "foto",
+       "palomear",
+       "mensaje",
+       "editar"
+      ],
+      [
+       "foto",
+       "editar",
+       "mensaje",
+       "palomear"
+      ]
+     ]
+    },
+    "sin_error": {
+     "probabilidades": {
+      "palomear": 0.505,
+      "editar": 0.185,
+      "foto": 0.25,
+      "mensaje": 0.06
+     },
+     "elige": "palomear",
+     "ordenes": [
+      [
+       "palomear",
+       "mensaje",
+       "editar",
+       "foto"
+      ],
+      [
+       "mensaje",
+       "palomear",
+       "editar",
+       "foto"
+      ]
+     ]
+    },
+    "precio": {
+     "probabilidades": {
+      "palomear": 0.01,
+      "editar": 0.875,
+      "foto": 0.01,
+      "mensaje": 0.10500000000000001
+     },
+     "elige": "editar",
+     "ordenes": [
+      [
+       "mensaje",
+       "editar",
+       "foto",
+       "palomear"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    },
+    "usaria": {
+     "probabilidades": {
+      "palomear": 0.22999999999999998,
+      "editar": 0.22,
+      "foto": 0.355,
+      "mensaje": 0.195
+     },
+     "elige": "foto",
+     "ordenes": [
+      [
+       "mensaje",
+       "palomear",
+       "foto",
+       "editar"
+      ],
+      [
+       "palomear",
+       "mensaje",
+       "foto",
+       "editar"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "cambia": {
+     "score": 2.97
+    },
+    "repite": {
+     "score": 1.35
+    },
+    "ya_escribe": {
+     "score": 1.99
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.3459803921568627,
+      0.3433333333333333
+     ],
+     "editar": [
+      0.10941176470588236,
+      0.11479166666666667
+     ],
+     "foto": [
+      0.1757843137254902,
+      0.17437499999999997
+     ],
+     "mensaje": [
+      0.36882352941176477,
+      0.3675
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.2558823529411765,
+      0.25604166666666667
+     ],
+     "editar": [
+      0.1599019607843137,
+      0.16833333333333333
+     ],
+     "foto": [
+      0.24764705882352941,
+      0.24687499999999998
+     ],
+     "mensaje": [
+      0.3365686274509804,
+      0.32875
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5487254901960784,
+      0.5483333333333333
+     ],
+     "editar": [
+      0.20107843137254902,
+      0.20666666666666667
+     ],
+     "foto": [
+      0.19166666666666668,
+      0.18708333333333335
+     ],
+     "mensaje": [
+      0.058529411764705885,
+      0.05791666666666667
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.025686274509803923,
+      0.024583333333333332
+     ],
+     "editar": [
+      0.7681372549019607,
+      0.7760416666666666
+     ],
+     "foto": [
+      0.017254901960784313,
+      0.01625
+     ],
+     "mensaje": [
+      0.18892156862745096,
+      0.183125
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.235098039215686,
+     2.2266666666666666
+    ],
+    "repite": [
+     1.7837254901960784,
+     1.7529166666666667
+    ],
+    "cambia": [
+     2.8311764705882356,
+     2.8095833333333338
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {},
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.3459803921568627,
+      0.3433333333333333
+     ],
+     "editar": [
+      0.10941176470588236,
+      0.11479166666666667
+     ],
+     "foto": [
+      0.1757843137254902,
+      0.17437499999999997
+     ],
+     "mensaje": [
+      0.36882352941176477,
+      0.3675
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.2558823529411765,
+      0.25604166666666667
+     ],
+     "editar": [
+      0.1599019607843137,
+      0.16833333333333333
+     ],
+     "foto": [
+      0.24764705882352941,
+      0.24687499999999998
+     ],
+     "mensaje": [
+      0.3365686274509804,
+      0.32875
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5487254901960784,
+      0.5483333333333333
+     ],
+     "editar": [
+      0.20107843137254902,
+      0.20666666666666667
+     ],
+     "foto": [
+      0.19166666666666668,
+      0.18708333333333335
+     ],
+     "mensaje": [
+      0.058529411764705885,
+      0.05791666666666667
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.025686274509803923,
+      0.024583333333333332
+     ],
+     "editar": [
+      0.7681372549019607,
+      0.7760416666666666
+     ],
+     "foto": [
+      0.017254901960784313,
+      0.01625
+     ],
+     "mensaje": [
+      0.18892156862745096,
+      0.183125
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.235098039215686,
+     2.2266666666666666
+    ],
+    "repite": [
+     1.7837254901960784,
+     1.7529166666666667
+    ],
+    "cambia": [
+     2.8311764705882356,
+     2.8095833333333338
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.385,
+      0.385
+     ],
+     "editar": [
+      0.0775,
+      0.0775
+     ],
+     "foto": [
+      0.1125,
+      0.1125
+     ],
+     "mensaje": [
+      0.42500000000000004,
+      0.42500000000000004
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.2375,
+      0.2375
+     ],
+     "editar": [
+      0.125,
+      0.125
+     ],
+     "foto": [
+      0.165,
+      0.165
+     ],
+     "mensaje": [
+      0.47250000000000003,
+      0.47250000000000003
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5449999999999999,
+      0.5449999999999999
+     ],
+     "editar": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "foto": [
+      0.2125,
+      0.2125
+     ],
+     "mensaje": [
+      0.0925,
+      0.0925
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.015,
+      0.015
+     ],
+     "editar": [
+      0.725,
+      0.725
+     ],
+     "foto": [
+      0.02,
+      0.02
+     ],
+     "mensaje": [
+      0.24,
+      0.24
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.175,
+     2.175
+    ],
+    "repite": [
+     2.37,
+     2.37
+    ],
+    "cambia": [
+     2.165,
+     2.165
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.3425,
+      0.3425
+     ],
+     "editar": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "foto": [
+      0.1525,
+      0.1525
+     ],
+     "mensaje": [
+      0.36,
+      0.36
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.25749999999999995,
+      0.25749999999999995
+     ],
+     "editar": [
+      0.31999999999999995,
+      0.31999999999999995
+     ],
+     "foto": [
+      0.14,
+      0.14
+     ],
+     "mensaje": [
+      0.2825,
+      0.2825
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.53,
+      0.53
+     ],
+     "editar": [
+      0.26,
+      0.26
+     ],
+     "foto": [
+      0.15750000000000003,
+      0.15750000000000003
+     ],
+     "mensaje": [
+      0.052500000000000005,
+      0.052500000000000005
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.01,
+      0.01
+     ],
+     "editar": [
+      0.905,
+      0.905
+     ],
+     "foto": [
+      0.0,
+      0.0
+     ],
+     "mensaje": [
+      0.08499999999999999,
+      0.08499999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.255,
+     2.255
+    ],
+    "repite": [
+     1.37,
+     1.37
+    ],
+    "cambia": [
+     2.635,
+     2.635
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.2775,
+      0.2775
+     ],
+     "editar": [
+      0.10000000000000002,
+      0.1
+     ],
+     "foto": [
+      0.105,
+      0.105
+     ],
+     "mensaje": [
+      0.5175,
+      0.5175000000000001
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.1825,
+      0.1825
+     ],
+     "editar": [
+      0.1075,
+      0.1075
+     ],
+     "foto": [
+      0.09000000000000001,
+      0.09
+     ],
+     "mensaje": [
+      0.62,
+      0.62
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5525,
+      0.5525
+     ],
+     "editar": [
+      0.1825,
+      0.1825
+     ],
+     "foto": [
+      0.18250000000000002,
+      0.1825
+     ],
+     "mensaje": [
+      0.0825,
+      0.08249999999999999
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.02,
+      0.02
+     ],
+     "editar": [
+      0.7599999999999999,
+      0.76
+     ],
+     "foto": [
+      0.012499999999999999,
+      0.0125
+     ],
+     "mensaje": [
+      0.2075,
+      0.2075
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.8049999999999997,
+     2.805
+    ],
+    "repite": [
+     1.765,
+     1.7650000000000001
+    ],
+    "cambia": [
+     2.9500000000000006,
+     2.95
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.36666666666666664,
+      0.3666666666666667
+     ],
+     "editar": [
+      0.11666666666666667,
+      0.11666666666666665
+     ],
+     "foto": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "mensaje": [
+      0.345,
+      0.345
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.2783333333333333,
+      0.2783333333333333
+     ],
+     "editar": [
+      0.20000000000000004,
+      0.20000000000000004
+     ],
+     "foto": [
+      0.23000000000000004,
+      0.23
+     ],
+     "mensaje": [
+      0.2916666666666667,
+      0.2916666666666667
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5333333333333333,
+      0.5333333333333333
+     ],
+     "editar": [
+      0.22166666666666668,
+      0.22166666666666668
+     ],
+     "foto": [
+      0.18666666666666668,
+      0.18666666666666668
+     ],
+     "mensaje": [
+      0.058333333333333334,
+      0.05833333333333333
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "editar": [
+      0.8383333333333334,
+      0.8383333333333334
+     ],
+     "foto": [
+      0.011666666666666665,
+      0.011666666666666667
+     ],
+     "mensaje": [
+      0.13333333333333333,
+      0.13333333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     1.9533333333333331,
+     1.9533333333333331
+    ],
+    "repite": [
+     2.036666666666667,
+     2.0366666666666666
+    ],
+    "cambia": [
+     2.8333333333333335,
+     2.8333333333333335
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.36125,
+      0.36125
+     ],
+     "editar": [
+      0.09625,
+      0.09625
+     ],
+     "foto": [
+      0.22624999999999998,
+      0.22625
+     ],
+     "mensaje": [
+      0.31625000000000003,
+      0.31625000000000003
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.28624999999999995,
+      0.28625
+     ],
+     "editar": [
+      0.15,
+      0.15
+     ],
+     "foto": [
+      0.30125,
+      0.30125
+     ],
+     "mensaje": [
+      0.2625,
+      0.2625
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.57125,
+      0.57125
+     ],
+     "editar": [
+      0.18875,
+      0.18875
+     ],
+     "foto": [
+      0.19625,
+      0.19624999999999998
+     ],
+     "mensaje": [
+      0.043750000000000004,
+      0.043750000000000004
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.04125,
+      0.04125
+     ],
+     "editar": [
+      0.7275,
+      0.7275
+     ],
+     "foto": [
+      0.02125,
+      0.02125
+     ],
+     "mensaje": [
+      0.21,
+      0.21000000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.31,
+     2.31
+    ],
+    "repite": [
+     1.6150000000000002,
+     1.615
+    ],
+    "cambia": [
+     2.9499999999999997,
+     2.95
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.355,
+      0.355
+     ],
+     "editar": [
+      0.095,
+      0.095
+     ],
+     "foto": [
+      0.1575,
+      0.1575
+     ],
+     "mensaje": [
+      0.3925,
+      0.3925
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.2225,
+      0.2225
+     ],
+     "editar": [
+      0.1925,
+      0.1925
+     ],
+     "foto": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "mensaje": [
+      0.255,
+      0.255
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5125,
+      0.5125
+     ],
+     "editar": [
+      0.2075,
+      0.2075
+     ],
+     "foto": [
+      0.235,
+      0.235
+     ],
+     "mensaje": [
+      0.045,
+      0.045
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.015,
+      0.015
+     ],
+     "editar": [
+      0.855,
+      0.855
+     ],
+     "foto": [
+      0.0125,
+      0.0125
+     ],
+     "mensaje": [
+      0.11750000000000001,
+      0.11750000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     1.9849999999999999,
+     1.9849999999999999
+    ],
+    "repite": [
+     1.37,
+     1.37
+    ],
+    "cambia": [
+     3.125,
+     3.125
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.3,
+      0.3
+     ],
+     "editar": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "foto": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "mensaje": [
+      0.4525,
+      0.4525
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.235,
+      0.235
+     ],
+     "editar": [
+      0.225,
+      0.225
+     ],
+     "foto": [
+      0.17,
+      0.17
+     ],
+     "mensaje": [
+      0.37,
+      0.37
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.545,
+      0.545
+     ],
+     "editar": [
+      0.2825,
+      0.2825
+     ],
+     "foto": [
+      0.11000000000000001,
+      0.11000000000000001
+     ],
+     "mensaje": [
+      0.0625,
+      0.0625
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.0175,
+      0.0175
+     ],
+     "editar": [
+      0.89,
+      0.89
+     ],
+     "foto": [
+      0.005,
+      0.005
+     ],
+     "mensaje": [
+      0.0875,
+      0.0875
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.295,
+     2.295
+    ],
+    "repite": [
+     1.3199999999999998,
+     1.3199999999999998
+    ],
+    "cambia": [
+     2.7800000000000002,
+     2.7800000000000002
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.32499999999999996,
+      0.32499999999999996
+     ],
+     "editar": [
+      0.1825,
+      0.1825
+     ],
+     "foto": [
+      0.22249999999999998,
+      0.22249999999999998
+     ],
+     "mensaje": [
+      0.27,
+      0.27
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.30000000000000004,
+      0.30000000000000004
+     ],
+     "editar": [
+      0.125,
+      0.125
+     ],
+     "foto": [
+      0.33749999999999997,
+      0.33749999999999997
+     ],
+     "mensaje": [
+      0.23750000000000002,
+      0.23750000000000002
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5875,
+      0.5875
+     ],
+     "editar": [
+      0.1825,
+      0.1825
+     ],
+     "foto": [
+      0.19,
+      0.19
+     ],
+     "mensaje": [
+      0.04000000000000001,
+      0.04000000000000001
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.035,
+      0.035
+     ],
+     "editar": [
+      0.715,
+      0.715
+     ],
+     "foto": [
+      0.0175,
+      0.0175
+     ],
+     "mensaje": [
+      0.23249999999999998,
+      0.23249999999999998
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.25,
+     2.25
+    ],
+    "repite": [
+     1.9449999999999998,
+     1.9449999999999998
+    ],
+    "cambia": [
+     2.92,
+     2.92
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.3466666666666667,
+      0.3466666666666667
+     ],
+     "editar": [
+      0.13833333333333334,
+      0.13833333333333334
+     ],
+     "foto": [
+      0.20333333333333334,
+      0.20333333333333334
+     ],
+     "mensaje": [
+      0.3116666666666667,
+      0.3116666666666667
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.265,
+      0.265
+     ],
+     "editar": [
+      0.09666666666666668,
+      0.09666666666666668
+     ],
+     "foto": [
+      0.2833333333333333,
+      0.2833333333333333
+     ],
+     "mensaje": [
+      0.355,
+      0.355
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5583333333333333,
+      0.5583333333333333
+     ],
+     "editar": [
+      0.18833333333333335,
+      0.18833333333333335
+     ],
+     "foto": [
+      0.19166666666666665,
+      0.19166666666666665
+     ],
+     "mensaje": [
+      0.06166666666666667,
+      0.06166666666666667
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.03666666666666666,
+      0.03666666666666666
+     ],
+     "editar": [
+      0.6533333333333333,
+      0.6533333333333333
+     ],
+     "foto": [
+      0.03333333333333333,
+      0.03333333333333333
+     ],
+     "mensaje": [
+      0.27666666666666667,
+      0.27666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.1,
+     2.1
+    ],
+    "repite": [
+     2.01,
+     2.01
+    ],
+    "cambia": [
+     2.606666666666667,
+     2.606666666666667
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "rapidez": {
+     "palomear": [
+      0.3425,
+      0.3425
+     ],
+     "editar": [
+      0.0975,
+      0.0975
+     ],
+     "foto": [
+      0.185,
+      0.185
+     ],
+     "mensaje": [
+      0.375,
+      0.375
+     ]
+    },
+    "usaria": {
+     "palomear": [
+      0.25,
+      0.25
+     ],
+     "editar": [
+      0.18,
+      0.18
+     ],
+     "foto": [
+      0.3575,
+      0.3575
+     ],
+     "mensaje": [
+      0.21250000000000002,
+      0.21250000000000002
+     ]
+    },
+    "sin_error": {
+     "palomear": [
+      0.5275000000000001,
+      0.5275000000000001
+     ],
+     "editar": [
+      0.22250000000000003,
+      0.22250000000000003
+     ],
+     "foto": [
+      0.1975,
+      0.1975
+     ],
+     "mensaje": [
+      0.052500000000000005,
+      0.052500000000000005
+     ]
+    },
+    "precio": {
+     "palomear": [
+      0.02,
+      0.02
+     ],
+     "editar": [
+      0.77,
+      0.77
+     ],
+     "foto": [
+      0.0175,
+      0.0175
+     ],
+     "mensaje": [
+      0.1925,
+      0.1925
+     ]
+    }
+   },
+   "escalas": {
+    "ya_escribe": [
+     2.255,
+     2.255
+    ],
+    "repite": [
+     1.595,
+     1.595
+    ],
+    "cambia": [
+     3.08,
+     3.08
+    ]
+   }
+  }
+ }
+}

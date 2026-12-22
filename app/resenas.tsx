@@ -1,28 +1,31 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
-import { Group, GroupLabel, Row } from '@/components/group';
+import { Group, GroupLabel, Row, Tile } from '@/components/group';
 import { AvatarCircle } from '@/components/avatar-circle';
+import { CommentComposer } from '@/components/comment-thread';
 import { NavBar } from '@/components/nav-bar';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
-import { DishLikeDetailSheet, type DishLikeAuthor } from '@/components/dish-like-detail-sheet';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { formatLikeAuthors, markActivitySeen } from '@/lib/activity-feed';
-import { getDishLikeDetail, getDishLikeEvents, type DishLikeEvent } from '@/lib/dish-likes';
+import { getDishLikeEvents, type DishLikeEvent } from '@/lib/dish-likes';
 import { fonderoPalette } from '@/lib/fondero-palette';
-import { dateLabel, defaultHistoryTitle, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
+import { menuPublicationState, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
 import { demoPatioReviews } from '@/lib/controllers/usePatioDetailController';
-import { getFonditaId } from '@/lib/menu-store';
+import { hasDish, likedDishPhoto } from '@/lib/liked-dish';
+import { getCartaData, getFonditaId, getFonditaName } from '@/lib/menu-store';
 import { PERIOD_LABELS, periodFromDaysAgo } from '@/lib/menu-tile';
 import { getPublicPatioReviews, replyToReview, type PublicPatioReview } from '@/lib/ratings';
 import { writeErrorMessage } from '@/lib/content-safety';
 import { getDemoPatioStats, type PatioStatsSnapshot } from '@/lib/patio-stats';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
-import { Layout, Radius, Type, useTheme } from '@/lib/theme';
+import { Layout, Radius, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Una reseña trae texto y calificación propios — a diferencia de un "like"
@@ -53,6 +56,8 @@ type ActivityItem = {
 // Actividad del negocio (1 dic 2026): la abre la campana de Mi Patio, como la del
 // perfil del comensal. Solo lo que pasó (reseñas y me gusta), cada renglón con lo suyo;
 // los números del día viven en Hoy. Sin pestañas encima ni vueltas a otra pantalla.
+const OPENED_KEY = 'patio.activity.opened';
+
 export default function ResenasScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
@@ -80,8 +85,22 @@ export default function ResenasScreen() {
   }, []);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   const pull = usePullRefresh(load);
+  // Lo nuevo va iluminado, como la actividad de Instagram (Parco, 21 dic 2026): las reseñas sin
+  // contestar y los «me gusta» de hoy. Al tocarlo se apaga y se queda apagado.
+  const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    AsyncStorage.getItem(OPENED_KEY).then((raw) => { if (raw) setOpened(new Set(JSON.parse(raw) as string[])); }).catch(() => {});
+  }, []);
+  const open = (key: string) => {
+    if (opened.has(key)) return;
+    const next = new Set(opened).add(key);
+    setOpened(next);
+    AsyncStorage.setItem(OPENED_KEY, JSON.stringify([...next].slice(-500))).catch(() => {});
+  };
+  const placeName = getFonditaName().trim() || (getFonditaId() ? 'Tu negocio' : 'Fonda Doña Rosa');
   // Negocio de ejemplo: la respuesta se queda en el teléfono (no hay servidor).
   const [demoReplies, setDemoReplies] = useState<Record<string, string>>({});
+  const [sendingReply, setSendingReply] = useState(false);
   const sendReply = async (item: ActivityItem) => {
     if (!getFonditaId() && item.userId && reply.trim()) {
       setDemoReplies((current) => ({ ...current, [item.userId!]: reply.trim() }));
@@ -89,7 +108,8 @@ export default function ResenasScreen() {
       setReplyingTo(null);
       return;
     }
-    if (!item.reviewId || !reply.trim()) return;
+    if (!item.reviewId || !reply.trim() || sendingReply) return;
+    setSendingReply(true);
     try {
       await replyToReview(item.reviewId, reply);
       setReply('');
@@ -97,40 +117,22 @@ export default function ResenasScreen() {
       load();
     } catch (error) {
       Alert.alert(noWidow('No se pudo responder'), noWidow(writeErrorMessage(error, 'Intenta nuevamente cuando tengas conexión.')));
+    } finally {
+      setSendingReply(false);
     }
   };
 
-  // Nombre del MENÚ (no de la fecha en crudo) donde vivía el platillo ese
-  // día — buscado fresco cada vez, nunca guardado: si renombras el menú
-  // después, el detalle ya muestra el nombre nuevo solo, sin copia vieja.
-  const menuLabelForFecha = (fecha: string) => {
-    const menu = menus.find((m) => m.fecha === fecha);
-    return menu ? (menu.nombre || defaultHistoryTitle(menu)) : dateLabel(fecha);
-  };
-
-  const [detailDish, setDetailDish] = useState<{ name: string; authors: DishLikeAuthor[] } | null>(null);
-  const openDishLikeDetail = async (dishName: string) => {
-    const fonditaId = getFonditaId();
-    if (fonditaId) {
-      const detail = await getDishLikeDetail(fonditaId, dishName).catch(() => null);
-      if (detail) {
-        setDetailDish({
-          name: detail.dishName,
-          authors: detail.authors.map((author) => ({ name: author.name, avatarUrl: author.avatarUrl, label: menuLabelForFecha(author.fecha) })),
-        });
-        return;
-      }
-    }
-    // Demo/sin cuenta: junta todos los eventos de ejemplo de ese platillo
-    // (puede haber más de uno) en vez de solo el grupo del día que se tocó.
-    // No hay menú real que cruzar aquí — es texto relativo, no una fecha real.
-    const authors = (demo?.dishLikes ?? [])
-      .filter((event) => event.dishName === dishName)
-      .flatMap((event) => event.authors.map((name) => ({
-        name,
-        label: event.daysAgo === 0 ? 'Hoy' : `Hace ${event.daysAgo} ${event.daysAgo === 1 ? 'día' : 'días'}`,
-      })));
-    setDetailDish({ name: dishName, authors });
+  // El platillo de cada «me gusta» (Parco y Jev, 22 dic 2026), como Instagram: su foto a la derecha
+  // (87 % de los negocios entiende así más rápido cuál es) y tocarlo lleva a tu ficha en ese platillo,
+  // iluminado, si hoy está (56 %); si hoy no está o lo quitaste, al panel de quién le dio «me gusta» y
+  // en qué menú. El aviso se queda aunque lo quites: el platillo vuelve otro día.
+  const carta = getCartaData();
+  const live = menus.find((menu) => menuPublicationState(menu) === 'live');
+  const photoSources = useMemo(() => [...menus.map((menu) => menu.secciones), carta], [menus, carta]);
+  const onToday = (name: string) => hasDish(live?.secciones, name) || hasDish(carta, name);
+  const openLikedDish = (name: string) => {
+    if (onToday(name)) router.dismissTo({ pathname: '/mi-patio', params: { platillo: name } });
+    else router.push({ pathname: '/me-gusta', params: { platillo: name } });
   };
 
   const hasReal = reviews.length > 0 || dishLikes.length > 0;
@@ -201,24 +203,37 @@ export default function ResenasScreen() {
     .filter((group) => group.items.length > 0);
   const showGroupLabels = groups.length > 1;
 
-  const renderItem = (item: ActivityItem) => (
+  const renderItem = (item: ActivityItem) => {
+    const answered = !!item.businessReply;
+    const fresh = !opened.has(item.key) && (item.kind === 'like' ? item.daysAgo === 0 : item.canReply && !answered);
+    const onPress = item.kind === 'like'
+      ? () => { open(item.key); if (item.dishName) openLikedDish(item.dishName); }
+      : () => { open(item.key); if (item.canReply && !answered && replyingTo !== item.userId) { setReplyingTo(item.userId ?? null); setReply(''); } };
+    const time = item.daysAgo === 0 ? 'Hoy' : `${item.daysAgo}d`;
+    const liked = item.kind === 'like' ? `${item.likeCount === 1 ? 'le dio' : 'le dieron'} me gusta a` : '';
+    const photo = item.kind === 'like' && item.dishName ? likedDishPhoto(item.dishName, photoSources) : undefined;
+    return (
     <Row
       key={item.key}
       top
-      onPress={item.kind === 'like' ? () => { if (item.dishName) openDishLikeDetail(item.dishName); } : undefined}
+      lit={fresh}
+      onPress={onPress}
+      accessibilityLabel={item.kind === 'like' ? `${item.author} ${liked} ${item.dishName}, ${time}` : undefined}
+      accessibilityHint={item.kind === 'like'
+        ? (item.dishName && onToday(item.dishName) ? 'Abre tu ficha en ese platillo' : 'Abre quién le dio me gusta')
+        : item.canReply && !answered ? 'Toca para responder' : undefined}
+      right={photo ? <Tile><Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : undefined}
       lead={item.kind === 'like' ? (
         <LikeAvatarStack authors={item.likeAuthors ?? []} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} accent={c.accent} />
       ) : (
         <AvatarCircle name={item.author} avatarUrl={item.avatarUrl} backgroundColor={c.iconBg} textColor={c.textSecondary} />
       )}>
-        <View style={s.rowHead}>
-          <Text style={[s.rowText, { color: c.text }]}>
-            <Text style={s.rowAuthor}>{item.author}</Text>{item.kind === 'like'
-              ? <> {item.likeCount === 1 ? 'le dio' : 'le dieron'} like a tu <Text style={s.rowAuthor}>{item.dishName}</Text></>
-              : ' calificó tu menú'}
-          </Text>
-          <Text style={[s.rowTime, { color: c.textMute }]}>{item.daysAgo === 0 ? 'Hoy' : `${item.daysAgo}d`}</Text>
-        </View>
+        {/* Como Instagram, cuándo va al final del texto, en gris y pegado a la última palabra. */}
+        <Text style={[s.rowText, { color: c.text }]}>
+          <Text style={s.rowAuthor}>{item.author}</Text>{item.kind === 'like'
+            ? <> {liked} <Text style={s.rowAuthor}>{item.dishName}</Text></>
+            : ' calificó tu menú'}{'\u00A0'}<Text style={{ color: c.textMute }}>{time}</Text>
+        </Text>
         {item.kind !== 'like' && (
           <View style={s.starsRow}>
             {[1, 2, 3, 4, 5].map((n) => (
@@ -237,25 +252,18 @@ export default function ResenasScreen() {
           </View>
         )}
         {item.canReply && (
-          !!item.businessReply ? (
-            <View style={[s.replyBox, { borderLeftColor: c.accent }]}>
-              <Text style={[s.replyLabel, { color: c.accent }]}>{noWidow('Tu respuesta')}</Text>
-              <Text style={[s.reviewNote, { color: c.textSecondary }]}>{item.businessReply}</Text>
-            </View>
+          answered ? (
+            <Text style={[s.reply, { color: c.textSecondary }]}><Text style={[s.rowAuthor, { color: c.text }]}>{placeName}</Text> {item.businessReply}</Text>
           ) : replyingTo === item.userId ? (
-            <View style={[s.replyComposer, { backgroundColor: c.fill }]}>
-              <TextInput autoFocus multiline maxLength={600} value={reply} onChangeText={setReply} placeholder="Responde con claridad y respeto…" placeholderTextColor={c.textMute} style={[s.replyInput, { color: c.text }]} />
-              <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Publicar respuesta" accessibilityState={{ disabled: !reply.trim() }} style={{ minHeight: 44, justifyContent: 'center' }} onPress={() => sendReply(item)} disabled={!reply.trim()}><Text style={[s.replyAction, { color: reply.trim() ? c.accent : c.textMute }]}>{noWidow('Publicar respuesta')}</Text></TouchableOpacity>
-            </View>
-          ) : (
-            <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Responder reseña" style={s.replyButton} onPress={() => { setReplyingTo(item.userId ?? null); setReply(''); }}>
-              <Ionicons name="return-down-forward-outline" size={16} color={c.accent} />
-              <Text style={[s.replyAction, { color: c.accent }]}>Responder</Text>
-            </TouchableOpacity>
-          )
+            // El mismo campo de los comentarios, con su botón de enviar (Parco, 21 dic 2026: un
+            // botón y no «Publicar respuesta» escrito).
+            <CommentComposer value={reply} onChangeText={setReply} placeholder={`Responder a ${item.author}`} sending={sendingReply}
+              onSend={() => { void sendReply(item); }} sendLabel="Publicar respuesta" autoFocus maxLength={600} />
+          ) : null
         )}
     </Row>
-  );
+    );
+  };
 
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
@@ -273,12 +281,6 @@ export default function ResenasScreen() {
           <EmptyState icon="heart-outline" title="Todavía nada por aquí" body="Cuando alguien te deje una reseña, aquí la ves." minHeight={280} />
         )}
       </ScrollView>
-      <DishLikeDetailSheet
-        visible={!!detailDish}
-        onClose={() => setDetailDish(null)}
-        dishName={detailDish?.name ?? ''}
-        authors={detailDish?.authors ?? []}
-      />
     </View>
   );
 }
@@ -287,20 +289,14 @@ const s = StyleSheet.create({
   root: { flex: 1 },
 
   proSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400' },
-  rowHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  rowText: { flex: 1, fontSize: 15, lineHeight: 20, fontWeight: '400' },
+  rowText: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
   rowAuthor: { fontWeight: '700' },
-  rowTime: { fontSize: 12, lineHeight: 16, fontWeight: '400' },
   starsRow: { flexDirection: 'row', gap: 4, marginTop: 6 },
   tagsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 8 },
   tag: { paddingHorizontal: 8, paddingVertical: 5, borderRadius: Radius.tag, borderCurve: 'continuous' },
   tagText: { fontSize: 11, lineHeight: 14, fontWeight: '500' },
   reviewNote: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400' },
-  replyButton: { minHeight: 44, marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
-  replyAction: { fontSize: 13, lineHeight: 18, fontWeight: '700' },
-  replyBox: { marginTop: 12, paddingLeft: 12, borderLeftWidth: 2 },
-  replyLabel: { ...Type.label },
-  replyComposer: { marginTop: 12, paddingHorizontal: 12, paddingTop: 12, borderRadius: Radius.control, borderCurve: 'continuous' },
-  replyInput: { minHeight: 70, fontSize: 15, lineHeight: 20, textAlignVertical: 'top' },
+  // La respuesta, como en la ficha: el nombre del negocio y lo que contestó.
+  reply: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400' },
 
 });

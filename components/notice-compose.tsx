@@ -1,6 +1,5 @@
 import { useEffect, useRef, type ReactNode, type Ref } from 'react';
 import { AccessibilityInfo, Image, StyleSheet, Text, TextInput, View, type TextInputProps, type ViewProps } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { NoticeCard } from '@/components/notice-card';
@@ -12,8 +11,9 @@ import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 // Escribir y mandar un aviso, igual en «Aviso» y en «Promoción» (still aprobado por Parco,
 // 8 dic 2026): arriba, fijo, cómo queda (la tira como llega la notificación, donde también se
 // escribe, y en «Aviso» cómo se ve en la ficha); en medio, lo que se elige; abajo, fijo sobre
-// el teclado, el botón. Elegir o escribir nunca mueve lo que tocas: lo de arriba mide igual
-// vacío que lleno. Ya enviado se quita lo que se elegía y queda la confirmación (12 dic 2026).
+// el teclado, el botón (`ActionBar`, la barra de abajo de toda la app). Elegir o escribir nunca
+// mueve lo que tocas: lo de arriba mide igual vacío que lleno. Ya enviado se quita lo que se
+// elegía y queda la confirmación (12 dic 2026).
 
 const EMPTY_NOTICE = 'Tu aviso';
 // Con el teclado arriba, lo mínimo para que quepan la tira, la ficha y el botón.
@@ -110,7 +110,11 @@ export function NoticeStrip({ placeName, text, write, children }: { placeName: s
   );
 }
 
-/** Un texto más largo, en su caja: los detalles de la promoción (140, cuatro renglones). */
+/**
+ * Un texto más largo, en su caja: los detalles de la promoción. Mide tres renglones, donde caben
+ * sus 140 letras: con el teclado arriba, «Agregar imagen» se ve completa debajo (Parco, 21 dic
+ * 2026: con cuatro quedaba cortada y había que desplazar).
+ */
 export function NoticeField({ label, max, value, onLayout, first = false, ...input }: Written & { label: string; first?: boolean; onLayout?: ViewProps['onLayout'] }) {
   return (
     <View onLayout={onLayout}>
@@ -153,26 +157,13 @@ export function NoticeSent({ title, sub }: { title: string; sub?: string }) {
   );
 }
 
-/** El botón, fijo abajo; con el teclado, justo encima. `children`: el error y los botones. */
-export function NoticeActions({ children }: { children: ReactNode }) {
-  const { theme } = useTheme();
-  const insets = useSafeAreaInsets();
-  const { keyboardVisible } = useSheetKeyboard();
-  return (
-    <View style={[s.actions, { backgroundColor: theme.bg, paddingBottom: keyboardVisible ? Layout.screen : insets.bottom + Layout.screen }]}>
-      {children}
-    </View>
-  );
-}
-
 const s = StyleSheet.create({
   input: { fontSize: 15, lineHeight: 20, fontWeight: '400', paddingTop: 0, paddingBottom: 0, paddingHorizontal: 0 },
-  area: { minHeight: 90, textAlignVertical: 'top' },
+  area: { minHeight: 60, textAlignVertical: 'top' },
   // Lo escrito, con la misma letra del campo (lo que sobra solo cambia de color).
   typed: { ...Type.body },
   counter: { alignSelf: 'flex-end', marginTop: 4, fontSize: 11, lineHeight: 14, fontVariant: ['tabular-nums'] },
   counterOver: { fontWeight: '700' },
-  actions: { paddingTop: 8, paddingHorizontal: Layout.screen },
 });
 
 function makeStyles(t: Theme) {

@@ -61,6 +61,19 @@ function seedHash(seed: string): number {
 
 const DEV_FOLLOWERS: Record<string, number> = { 'demo-dev-3': 0, 'demo-dev-5': 12480, 'demo-dev-6': 3215 };
 
+// El negocio de ejemplo (`demo-mi-patio`) con movimiento (Parco, 21 dic 2026): «me gusta» de las
+// últimas semanas en los platillos de su menú, de mucha gente a la vez.
+const BUSINESS_LIKES: [string, number, number][] = [
+  ['Mole con pollo', 18, 0], ['Enchiladas verdes', 12, 0], ['Pollo a la mexicana', 9, 1], ['Arrachera', 7, 2],
+  ['Mole con pollo', 21, 4], ['Pastel de frutos rojos', 6, 6], ['Chilaquiles rojos con pollo', 11, 9],
+  ['Enchiladas verdes', 16, 13], ['Mole con pollo', 24, 18], ['Pozole rojo', 14, 26],
+];
+const LIKE_PEOPLE = ['Adriana G.', 'Beto L.', 'Claudia M.', 'Emilio R.', 'Fabiola S.', 'Gerardo T.', 'Hilda V.', 'Ignacio P.', 'Jazmín C.', 'Kevin D.', 'Lourdes N.', 'Mauricio B.', 'Nayeli O.', 'Óscar F.', 'Paola H.', 'Rocío A.', 'Samuel I.', 'Tania J.', 'Ulises E.', 'Vanesa Z.', 'Wendy U.', 'Ximena R.', 'Yahir M.', 'Zaira L.', 'Alonso T.', 'Brenda S.'];
+const businessLikes = (): DemoDishLike[] => BUSINESS_LIKES.map(([dishName, people, daysAgo], index) => ({
+  dishName, daysAgo,
+  authors: Array.from({ length: people }, (_, person) => LIKE_PEOPLE[(index * 5 + person) % LIKE_PEOPLE.length]),
+}));
+
 export function getDemoPatioStats(seed: string): PatioStatsSnapshot | null {
   if (!__DEV__ || !seed) return null;
   const hash = seedHash(seed);
@@ -81,7 +94,7 @@ export function getDemoPatioStats(seed: string): PatioStatsSnapshot | null {
   // 1-3 platillos con like, cada uno de 1-3 personas — para que se vea la
   // fusión real de la fila agrupada, no solo un caso trivial de una persona.
   const likeEventCount = 1 + (hash % 3);
-  const dishLikes: DemoDishLike[] = Array.from({ length: likeEventCount }, (_, i) => {
+  const dishLikes: DemoDishLike[] = seed === 'demo-mi-patio' ? businessLikes() : Array.from({ length: likeEventCount }, (_, i) => {
     const h = seedHash(`${seed}-like-${i}`);
     const authorCount = 1 + (h % 3);
     const authors = [...new Set(Array.from({ length: authorCount }, (_, j) =>

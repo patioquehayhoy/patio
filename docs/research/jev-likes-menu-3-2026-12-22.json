@@ -1,0 +1,6903 @@
+{
+ "estudio": {
+  "nombre": "likes-menu-3",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican lo que venden hoy y la gente cercana lo ve en un mapa. En el menú de cada lugar, la gente puede darle «me gusta» a un platillo, y el negocio ve en su pantalla de Actividad a quién le gustó qué.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas. En el menú de cada lugar puedes darle «me gusta» a un platillo."
+  },
+  "preguntas": [
+   {
+    "id": "menu",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "sin_numero": "A la derecha de cada platillo va el precio y un corazón para darle «me gusta», sin número. Los dos o tres que más gustan llevan abajo, chico y en gris, «Lo que más gusta». Todos los renglones miden parejo, pero no sabes cuántos «me gusta» tiene cada platillo.",
+     "numero_debajo": "A la derecha va el precio y el corazón; el número de «me gusta» va chico y en gris justo debajo del corazón, como en TikTok: «$95 ♡» y debajo «412». Sin «me gusta», no sale número. Si el platillo no tiene descripción («Arroz rojo»), el número le agrega un renglón y queda más aire debajo de él."
+    },
+    "texto": "Piensa en un menú de verdad: platillos con y sin descripción, nombres cortos y largos, alguno que se acabó, precios de $25 a $1,250 y platillos con 0, 7, 412 o 12.5k «me gusta». Pensando en todo (leer rápido qué hay y cuánto cuesta, y saber qué gusta), ¿cuál de las `opciones` prefieres?"
+   },
+   {
+    "id": "sin_descripcion",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "debajo_siempre": "El número va siempre debajo del corazón, también en «Arroz rojo», aunque ese platillo quede con un renglón de aire. Todos los números están en el mismo lugar.",
+     "junto_si_no_hay": "Si el platillo no tiene descripción, el número va junto al corazón, en el renglón del precio: «Arroz rojo  $45  7 ♡»; si tiene descripción, debajo. No queda aire, pero el número cambia de lugar."
+    },
+    "texto": "Si el número de «me gusta» va debajo del corazón, ¿qué prefieres en un platillo sin descripción como «Arroz rojo», que tiene 7? Escoge entre las `opciones`."
+   },
+   {
+    "id": "tu_ficha",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "con_numero": "En tu ficha ves tu menú como lo ve la gente, con el número de «me gusta» de cada platillo debajo de un corazón gris que no se toca (tú no te das «me gusta»).",
+     "sin_numero": "En tu ficha ves tu menú solo con nombres y precios, sin corazones ni números; cuántos «me gusta» tiene cada platillo lo ves en Hoy y en Actividad."
+    },
+    "texto": "Abres tu propia ficha para ver cómo la ve la gente. ¿Cuál de las `opciones` prefieres?"
+   },
+   {
+    "id": "mio",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "numero_naranja": "Cuando ya le diste «me gusta», el corazón se pone naranja y el número también.",
+     "numero_gris": "Cuando ya le diste «me gusta», el corazón se pone naranja y el número se queda gris, como los demás."
+    },
+    "texto": "Le diste «me gusta» al mole y ahora ves «♥ 412» debajo. ¿Cuál de las `opciones` prefieres?"
+   },
+   {
+    "id": "fila",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "sin_foto": "Las caras de quienes le dieron «me gusta» y el texto «Sofía R., Diego M. y 16 más le dieron like a tu Enchiladas verdes · Hoy». No ves la foto del platillo.",
+     "con_foto": "Como en Instagram: las caras, el texto «Sofía R., Diego M. y 16 más le dieron me gusta a Enchiladas verdes · Hoy» y la foto del platillo chiquita a la derecha. Si el platillo no tiene foto, va sin ella."
+    },
+    "texto": "En Actividad te avisan que a varias personas les gustó un platillo. ¿Con cuál de las `opciones` entiendes más rápido de qué platillo se trata?"
+   },
+   {
+    "id": "toque",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre_lista": "Tocarlo siempre abre la lista de quiénes le dieron «me gusta» a ese platillo y en qué menú (por ejemplo, «Menú del martes · 15 dic»).",
+     "ficha_si_esta": "Si ese platillo está hoy en tu menú, tocarlo abre tu ficha justo en ese platillo, iluminado; si hoy no está o lo borraste, abre la lista de quiénes le dieron «me gusta» y en qué menú."
+    },
+    "texto": "Tocas ese aviso de «me gusta» en Actividad. ¿Cuál de las `opciones` te sirve más?"
+   },
+   {
+    "id": "borrado",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "se_queda": "El aviso se queda en Actividad: el platillo puede volver otro día y sus «me gusta» lo siguen. Tocarlo abre quiénes le dieron «me gusta» y en qué menú.",
+     "se_quita": "El aviso desaparece de Actividad, como en Instagram cuando borras una foto. Si el platillo vuelve otro día, sus «me gusta» de antes ya no se ven ahí."
+    },
+    "texto": "Quitaste las enchiladas de tu menú y tenían «me gusta» de la semana. ¿Qué prefieres que pase con ese aviso en Actividad? Escoge entre las `opciones`."
+   },
+   {
+    "id": "aire_molesta",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "En un menú, «Sopa de fideo» y «Arroz rojo» no tienen descripción. «Arroz rojo» tiene 7 «me gusta» y su número va chico debajo del corazón, así que debajo de él queda un renglón más de aire que debajo de «Sopa de fideo». ¿Qué tanto te molesta ese aire desigual?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.15500000000000003,
+      "numero_debajo": 0.845
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.625,
+      "junto_si_no_hay": 0.375
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.52,
+      "numero_gris": 0.48
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.26
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.25,
+      "numero_debajo": 0.75
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.41000000000000003,
+      "junto_si_no_hay": 0.59
+     },
+     "elige": "junto_si_no_hay",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.425,
+      "numero_gris": 0.575
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.73
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.235,
+      "numero_debajo": 0.7649999999999999
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.69,
+      "junto_si_no_hay": 0.31
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.565,
+      "numero_gris": 0.435
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 2.17
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.205,
+      "numero_debajo": 0.7949999999999999
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.58,
+      "junto_si_no_hay": 0.42
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.52,
+      "numero_gris": 0.48000000000000004
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.64
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.1,
+      "numero_debajo": 0.9
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.485,
+      "junto_si_no_hay": 0.515
+     },
+     "elige": "junto_si_no_hay",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.685,
+      "numero_gris": 0.315
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.24
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.33999999999999997,
+      "numero_debajo": 0.6599999999999999
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.515,
+      "junto_si_no_hay": 0.485
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.69,
+      "numero_gris": 0.31
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.1
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.2,
+      "numero_debajo": 0.8
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.66,
+      "junto_si_no_hay": 0.34
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.46499999999999997,
+      "numero_gris": 0.535
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.55
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.22000000000000003,
+      "numero_debajo": 0.78
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.63,
+      "junto_si_no_hay": 0.37
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.41000000000000003,
+      "numero_gris": 0.59
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.47
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.41000000000000003,
+      "numero_debajo": 0.59
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.72,
+      "junto_si_no_hay": 0.28
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.495,
+      "numero_gris": 0.505
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.33
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.295,
+      "numero_debajo": 0.7050000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.615,
+      "junto_si_no_hay": 0.385
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.655,
+      "numero_gris": 0.345
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.14
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.39,
+      "numero_debajo": 0.61
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.485,
+      "junto_si_no_hay": 0.515
+     },
+     "elige": "junto_si_no_hay",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.505,
+      "numero_gris": 0.495
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.36
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.325,
+      "numero_debajo": 0.675
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.785,
+      "junto_si_no_hay": 0.215
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.6299999999999999,
+      "numero_gris": 0.37
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.69
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.32999999999999996,
+      "numero_debajo": 0.6699999999999999
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.81,
+      "junto_si_no_hay": 0.19
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.655,
+      "numero_gris": 0.345
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 2.06
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.28500000000000003,
+      "numero_debajo": 0.715
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.78,
+      "junto_si_no_hay": 0.22
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.75,
+      "numero_gris": 0.25
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.72
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.29500000000000004,
+      "numero_debajo": 0.7050000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.685,
+      "junto_si_no_hay": 0.315
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.63,
+      "numero_gris": 0.37
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.3
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.25,
+      "numero_debajo": 0.75
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.51,
+      "junto_si_no_hay": 0.49
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.47,
+      "numero_gris": 0.53
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.38
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.29500000000000004,
+      "numero_debajo": 0.705
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.645,
+      "junto_si_no_hay": 0.355
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.41500000000000004,
+      "numero_gris": 0.585
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.42
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.225,
+      "numero_debajo": 0.775
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.73,
+      "junto_si_no_hay": 0.27
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.59,
+      "numero_gris": 0.41000000000000003
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.37
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.095,
+      "numero_debajo": 0.905
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.75,
+      "junto_si_no_hay": 0.25
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.6950000000000001,
+      "numero_gris": 0.30500000000000005
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.52
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.27,
+      "numero_debajo": 0.73
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.72,
+      "junto_si_no_hay": 0.28
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.615,
+      "numero_gris": 0.385
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.49
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.15,
+      "numero_debajo": 0.8500000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.7050000000000001,
+      "junto_si_no_hay": 0.29500000000000004
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.62,
+      "numero_gris": 0.38
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.92
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.2,
+      "numero_debajo": 0.8
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.635,
+      "junto_si_no_hay": 0.365
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.525,
+      "numero_gris": 0.47500000000000003
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.76
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.105,
+      "numero_debajo": 0.895
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.63,
+      "junto_si_no_hay": 0.37
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.545,
+      "numero_gris": 0.45499999999999996
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.67
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.33999999999999997,
+      "numero_debajo": 0.6599999999999999
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.56,
+      "junto_si_no_hay": 0.44
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.61,
+      "numero_gris": 0.39
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.23
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.24,
+      "numero_debajo": 0.76
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.455,
+      "junto_si_no_hay": 0.545
+     },
+     "elige": "junto_si_no_hay",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.45999999999999996,
+      "numero_gris": 0.54
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.45
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.31000000000000005,
+      "numero_debajo": 0.69
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.38,
+      "junto_si_no_hay": 0.62
+     },
+     "elige": "junto_si_no_hay",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.53,
+      "numero_gris": 0.47
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.45
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.29000000000000004,
+      "numero_debajo": 0.71
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.6499999999999999,
+      "junto_si_no_hay": 0.35
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.5549999999999999,
+      "numero_gris": 0.445
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.62
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.15000000000000002,
+      "numero_debajo": 0.85
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.615,
+      "junto_si_no_hay": 0.385
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.455,
+      "numero_gris": 0.5449999999999999
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.48
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.16999999999999998,
+      "numero_debajo": 0.8300000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.64,
+      "junto_si_no_hay": 0.36
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.665,
+      "numero_gris": 0.33499999999999996
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.35
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.23,
+      "numero_debajo": 0.77
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.71,
+      "junto_si_no_hay": 0.29000000000000004
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.59,
+      "numero_gris": 0.41000000000000003
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.56
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.195,
+      "numero_debajo": 0.8049999999999999
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.75,
+      "junto_si_no_hay": 0.25
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.465,
+      "numero_gris": 0.535
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.8
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.18,
+      "numero_debajo": 0.8200000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.74,
+      "junto_si_no_hay": 0.26
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.5800000000000001,
+      "numero_gris": 0.42000000000000004
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.3
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.355,
+      "numero_debajo": 0.645
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.765,
+      "junto_si_no_hay": 0.235
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.6799999999999999,
+      "numero_gris": 0.32
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_naranja",
+       "numero_gris"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.8
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.255,
+      "numero_debajo": 0.745
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.74,
+      "junto_si_no_hay": 0.26
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.45999999999999996,
+      "numero_gris": 0.54
+     },
+     "elige": "numero_gris",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 2.61
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.16499999999999998,
+      "numero_debajo": 0.835
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.69,
+      "junto_si_no_hay": 0.31
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.645,
+      "numero_gris": 0.355
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_gris",
+       "numero_naranja"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.66
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.385,
+      "numero_debajo": 0.615
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.76,
+      "junto_si_no_hay": 0.24
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "mio": {
+     "probabilidades": {
+      "numero_naranja": 0.6799999999999999,
+      "numero_gris": 0.32
+     },
+     "elige": "numero_naranja",
+     "ordenes": [
+      [
+       "numero_naranja",
+       "numero_gris"
+      ],
+      [
+       "numero_gris",
+       "numero_naranja"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.71
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.175,
+      "numero_debajo": 0.825
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.6799999999999999,
+      "junto_si_no_hay": 0.32
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.6699999999999999,
+      "sin_numero": 0.32999999999999996
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "con_numero",
+       "sin_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.095,
+      "con_foto": 0.905
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.47,
+      "ficha_si_esta": 0.53
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.475,
+      "se_quita": 0.525
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_queda",
+       "se_quita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.69
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.245,
+      "numero_debajo": 0.755
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.7,
+      "junto_si_no_hay": 0.3
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.745,
+      "sin_numero": 0.255
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.17,
+      "con_foto": 0.8300000000000001
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.495,
+      "ficha_si_esta": 0.505
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.38,
+      "se_quita": 0.62
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.92
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.27,
+      "numero_debajo": 0.73
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.69,
+      "junto_si_no_hay": 0.31
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.6799999999999999,
+      "sin_numero": 0.32
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.13,
+      "con_foto": 0.87
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "sin_foto",
+       "con_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.595,
+      "ficha_si_esta": 0.405
+     },
+     "elige": "siempre_lista",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.36,
+      "se_quita": 0.64
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.53
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.195,
+      "numero_debajo": 0.8049999999999999
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.5449999999999999,
+      "junto_si_no_hay": 0.45499999999999996
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.8200000000000001,
+      "sin_numero": 0.18
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "sin_numero",
+       "con_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.125,
+      "con_foto": 0.875
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.39,
+      "ficha_si_esta": 0.61
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.595,
+      "se_quita": 0.40499999999999997
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.65
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.24,
+      "numero_debajo": 0.76
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.54,
+      "junto_si_no_hay": 0.45999999999999996
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.72,
+      "sin_numero": 0.28
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "con_numero",
+       "sin_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.12,
+      "con_foto": 0.88
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.365,
+      "ficha_si_esta": 0.635
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.545,
+      "se_quita": 0.455
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_queda",
+       "se_quita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.71
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.13,
+      "numero_debajo": 0.87
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.53,
+      "junto_si_no_hay": 0.47
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.82,
+      "sin_numero": 0.18
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "sin_numero",
+       "con_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.16,
+      "con_foto": 0.84
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.44499999999999995,
+      "ficha_si_esta": 0.5549999999999999
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.51,
+      "se_quita": 0.49
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.56
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.16999999999999998,
+      "numero_debajo": 0.8300000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.625,
+      "junto_si_no_hay": 0.375
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.83,
+      "sin_numero": 0.17
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "sin_numero",
+       "con_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.08,
+      "con_foto": 0.92
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "sin_foto",
+       "con_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.45999999999999996,
+      "ficha_si_esta": 0.54
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.6,
+      "se_quita": 0.4
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_queda",
+       "se_quita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.77
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.11499999999999999,
+      "numero_debajo": 0.885
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.61,
+      "junto_si_no_hay": 0.39
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.785,
+      "sin_numero": 0.21500000000000002
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.155,
+      "con_foto": 0.845
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.375,
+      "ficha_si_esta": 0.625
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.375,
+      "se_quita": 0.625
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.67
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.185,
+      "numero_debajo": 0.815
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.625,
+      "junto_si_no_hay": 0.375
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.72,
+      "sin_numero": 0.28
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "con_numero",
+       "sin_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.14500000000000002,
+      "con_foto": 0.855
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "sin_foto",
+       "con_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.525,
+      "ficha_si_esta": 0.475
+     },
+     "elige": "siempre_lista",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.32499999999999996,
+      "se_quita": 0.675
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.58
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.19,
+      "numero_debajo": 0.81
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.565,
+      "junto_si_no_hay": 0.435
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.745,
+      "sin_numero": 0.255
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "con_numero",
+       "sin_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.14500000000000002,
+      "con_foto": 0.855
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.445,
+      "ficha_si_esta": 0.5549999999999999
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.44,
+      "se_quita": 0.56
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_queda",
+       "se_quita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.52
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.155,
+      "numero_debajo": 0.845
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.645,
+      "junto_si_no_hay": 0.355
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.75,
+      "sin_numero": 0.25
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.165,
+      "con_foto": 0.835
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.43,
+      "ficha_si_esta": 0.5700000000000001
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.375,
+      "se_quita": 0.625
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.53
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.21000000000000002,
+      "numero_debajo": 0.79
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.665,
+      "junto_si_no_hay": 0.33499999999999996
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.735,
+      "sin_numero": 0.265
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.07500000000000001,
+      "con_foto": 0.925
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "sin_foto",
+       "con_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.39,
+      "ficha_si_esta": 0.61
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.4,
+      "se_quita": 0.6
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.82
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.18,
+      "numero_debajo": 0.8200000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.56,
+      "junto_si_no_hay": 0.44
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.865,
+      "sin_numero": 0.135
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "sin_numero",
+       "con_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.14,
+      "con_foto": 0.86
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.525,
+      "ficha_si_esta": 0.475
+     },
+     "elige": "siempre_lista",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.5900000000000001,
+      "se_quita": 0.41
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.67
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.185,
+      "numero_debajo": 0.815
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.655,
+      "junto_si_no_hay": 0.345
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.775,
+      "sin_numero": 0.22499999999999998
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "con_numero",
+       "sin_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.085,
+      "con_foto": 0.915
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.485,
+      "ficha_si_esta": 0.515
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.73,
+      "se_quita": 0.27
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_queda",
+       "se_quita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.97
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.16499999999999998,
+      "numero_debajo": 0.835
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.75,
+      "junto_si_no_hay": 0.25
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.8,
+      "sin_numero": 0.2
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "sin_numero",
+       "con_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.085,
+      "con_foto": 0.915
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.33999999999999997,
+      "ficha_si_esta": 0.66
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.475,
+      "se_quita": 0.525
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.85
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.235,
+      "numero_debajo": 0.765
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.72,
+      "junto_si_no_hay": 0.28
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.9,
+      "sin_numero": 0.1
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "sin_numero",
+       "con_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.1,
+      "con_foto": 0.9
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "sin_foto",
+       "con_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.43,
+      "ficha_si_esta": 0.5700000000000001
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.49,
+      "se_quita": 0.51
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_queda",
+       "se_quita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.82
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.135,
+      "numero_debajo": 0.865
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.59,
+      "junto_si_no_hay": 0.41000000000000003
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.745,
+      "sin_numero": 0.255
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.11,
+      "con_foto": 0.89
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.42000000000000004,
+      "ficha_si_esta": 0.5800000000000001
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.35,
+      "se_quita": 0.65
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.75
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.14,
+      "numero_debajo": 0.86
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.7749999999999999,
+      "junto_si_no_hay": 0.22499999999999998
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.79,
+      "sin_numero": 0.21000000000000002
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "con_numero",
+       "sin_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.115,
+      "con_foto": 0.885
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "sin_foto",
+       "con_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.39,
+      "ficha_si_esta": 0.61
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.385,
+      "se_quita": 0.615
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.79
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.175,
+      "numero_debajo": 0.825
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.645,
+      "junto_si_no_hay": 0.355
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.825,
+      "sin_numero": 0.175
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.2,
+      "con_foto": 0.8
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.405,
+      "ficha_si_esta": 0.595
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.595,
+      "se_quita": 0.405
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_queda",
+       "se_quita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.64
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.18,
+      "numero_debajo": 0.8200000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.485,
+      "junto_si_no_hay": 0.515
+     },
+     "elige": "junto_si_no_hay",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.76,
+      "sin_numero": 0.24
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.245,
+      "con_foto": 0.755
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.385,
+      "ficha_si_esta": 0.615
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.265,
+      "se_quita": 0.735
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.56
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.21000000000000002,
+      "numero_debajo": 0.79
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "sin_numero",
+       "numero_debajo"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.625,
+      "junto_si_no_hay": 0.375
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.755,
+      "sin_numero": 0.245
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.09,
+      "con_foto": 0.91
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "sin_foto",
+       "con_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.41000000000000003,
+      "ficha_si_esta": 0.5900000000000001
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.33,
+      "se_quita": 0.67
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_quita",
+       "se_queda"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 2.01
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.14500000000000002,
+      "numero_debajo": 0.855
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.59,
+      "junto_si_no_hay": 0.41000000000000003
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.865,
+      "sin_numero": 0.135
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "sin_numero",
+       "con_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.065,
+      "con_foto": 0.935
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.48,
+      "ficha_si_esta": 0.52
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.355,
+      "se_quita": 0.645
+     },
+     "elige": "se_quita",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.7
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.15,
+      "numero_debajo": 0.8500000000000001
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "sin_numero",
+       "numero_debajo"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.605,
+      "junto_si_no_hay": 0.395
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ],
+      [
+       "junto_si_no_hay",
+       "debajo_siempre"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.745,
+      "sin_numero": 0.255
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "con_numero",
+       "sin_numero"
+      ],
+      [
+       "con_numero",
+       "sin_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.165,
+      "con_foto": 0.835
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "con_foto",
+       "sin_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.395,
+      "ficha_si_esta": 0.605
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "ficha_si_esta",
+       "siempre_lista"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.725,
+      "se_quita": 0.275
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_queda",
+       "se_quita"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.79
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "menu": {
+     "probabilidades": {
+      "sin_numero": 0.155,
+      "numero_debajo": 0.845
+     },
+     "elige": "numero_debajo",
+     "ordenes": [
+      [
+       "numero_debajo",
+       "sin_numero"
+      ],
+      [
+       "numero_debajo",
+       "sin_numero"
+      ]
+     ]
+    },
+    "sin_descripcion": {
+     "probabilidades": {
+      "debajo_siempre": 0.665,
+      "junto_si_no_hay": 0.33499999999999996
+     },
+     "elige": "debajo_siempre",
+     "ordenes": [
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ],
+      [
+       "debajo_siempre",
+       "junto_si_no_hay"
+      ]
+     ]
+    },
+    "tu_ficha": {
+     "probabilidades": {
+      "con_numero": 0.8400000000000001,
+      "sin_numero": 0.16
+     },
+     "elige": "con_numero",
+     "ordenes": [
+      [
+       "sin_numero",
+       "con_numero"
+      ],
+      [
+       "sin_numero",
+       "con_numero"
+      ]
+     ]
+    },
+    "fila": {
+     "probabilidades": {
+      "sin_foto": 0.125,
+      "con_foto": 0.875
+     },
+     "elige": "con_foto",
+     "ordenes": [
+      [
+       "sin_foto",
+       "con_foto"
+      ],
+      [
+       "con_foto",
+       "sin_foto"
+      ]
+     ]
+    },
+    "toque": {
+     "probabilidades": {
+      "siempre_lista": 0.395,
+      "ficha_si_esta": 0.605
+     },
+     "elige": "ficha_si_esta",
+     "ordenes": [
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ],
+      [
+       "siempre_lista",
+       "ficha_si_esta"
+      ]
+     ]
+    },
+    "borrado": {
+     "probabilidades": {
+      "se_queda": 0.54,
+      "se_quita": 0.45999999999999996
+     },
+     "elige": "se_queda",
+     "ordenes": [
+      [
+       "se_queda",
+       "se_quita"
+      ],
+      [
+       "se_quita",
+       "se_queda"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": {
+     "score": 1.86
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6321264367816092,
+      0.6389999999999999
+     ],
+     "junto_si_no_hay": [
+      0.3678735632183908,
+      0.361
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.7702941176470588,
+      0.7785416666666666
+     ],
+     "sin_numero": [
+      0.22970588235294118,
+      0.22145833333333334
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.44039215686274513,
+      0.43520833333333336
+     ],
+     "ficha_si_esta": [
+      0.5596078431372549,
+      0.5647916666666667
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.21057471264367816,
+      0.22041666666666665
+     ],
+     "numero_debajo": [
+      0.7894252873563219,
+      0.7795833333333333
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5680555555555555,
+      0.5680555555555555
+     ],
+     "numero_gris": [
+      0.43194444444444446,
+      0.43194444444444446
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.13205882352941178,
+      0.12875
+     ],
+     "con_foto": [
+      0.8679411764705882,
+      0.87125
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.4759803921568627,
+      0.46708333333333335
+     ],
+     "se_quita": [
+      0.5240196078431373,
+      0.5329166666666667
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.6470114942528735,
+     1.6278333333333335
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6459722222222222,
+      0.6459722222222222
+     ],
+     "junto_si_no_hay": [
+      0.35402777777777783,
+      0.35402777777777783
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.24694444444444447,
+      0.24694444444444447
+     ],
+     "numero_debajo": [
+      0.7530555555555556,
+      0.7530555555555556
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5680555555555555,
+      0.5680555555555555
+     ],
+     "numero_gris": [
+      0.43194444444444446,
+      0.43194444444444446
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.5641666666666667,
+     1.5641666666666667
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6223529411764706,
+      0.6285416666666667
+     ],
+     "junto_si_no_hay": [
+      0.3776470588235294,
+      0.3714583333333333
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.7702941176470588,
+      0.7785416666666666
+     ],
+     "sin_numero": [
+      0.22970588235294118,
+      0.22145833333333334
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.44039215686274513,
+      0.43520833333333336
+     ],
+     "ficha_si_esta": [
+      0.5596078431372549,
+      0.5647916666666667
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.18490196078431373,
+      0.180625
+     ],
+     "numero_debajo": [
+      0.8150980392156862,
+      0.819375
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.13205882352941178,
+      0.12875
+     ],
+     "con_foto": [
+      0.8679411764705882,
+      0.87125
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.4759803921568627,
+      0.46708333333333335
+     ],
+     "se_quita": [
+      0.5240196078431373,
+      0.5329166666666667
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.7054901960784314,
+     1.7233333333333334
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.76,
+      0.76
+     ],
+     "junto_si_no_hay": [
+      0.24,
+      0.24
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.385,
+      0.385
+     ],
+     "numero_debajo": [
+      0.615,
+      0.615
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.6799999999999999,
+      0.6799999999999999
+     ],
+     "numero_gris": [
+      0.32,
+      0.32
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.71,
+     1.71
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.5149999999999999,
+      0.5149999999999999
+     ],
+     "junto_si_no_hay": [
+      0.485,
+      0.485
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.30000000000000004,
+      0.30000000000000004
+     ],
+     "numero_debajo": [
+      0.7,
+      0.7
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5425,
+      0.5425
+     ],
+     "numero_gris": [
+      0.4575,
+      0.4575
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.5350000000000001,
+     1.5350000000000001
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.73,
+      0.73
+     ],
+     "junto_si_no_hay": [
+      0.27,
+      0.27
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.21250000000000002,
+      0.21250000000000002
+     ],
+     "numero_debajo": [
+      0.7875,
+      0.7875
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5275,
+      0.5275
+     ],
+     "numero_gris": [
+      0.47250000000000003,
+      0.47250000000000003
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.6800000000000002,
+     1.6800000000000002
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.5725,
+      0.5725
+     ],
+     "junto_si_no_hay": [
+      0.4275,
+      0.4275
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.215,
+      0.215
+     ],
+     "numero_debajo": [
+      0.785,
+      0.785
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5625,
+      0.5625
+     ],
+     "numero_gris": [
+      0.4375,
+      0.4375
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.34,
+     1.34
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.715,
+      0.715
+     ],
+     "junto_si_no_hay": [
+      0.28500000000000003,
+      0.28500000000000003
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.21,
+      0.21
+     ],
+     "numero_debajo": [
+      0.79,
+      0.79
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5525,
+      0.5525
+     ],
+     "numero_gris": [
+      0.4475,
+      0.4475
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     2.135,
+     2.135
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6566666666666667,
+      0.6566666666666667
+     ],
+     "junto_si_no_hay": [
+      0.3433333333333333,
+      0.3433333333333333
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.15166666666666667,
+      0.15166666666666667
+     ],
+     "numero_debajo": [
+      0.8483333333333333,
+      0.8483333333333333
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5633333333333334,
+      0.5633333333333334
+     ],
+     "numero_gris": [
+      0.4366666666666667,
+      0.4366666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.7833333333333332,
+     1.7833333333333332
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.7333333333333334,
+      0.7333333333333334
+     ],
+     "junto_si_no_hay": [
+      0.26666666666666666,
+      0.26666666666666666
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.19666666666666668,
+      0.19666666666666668
+     ],
+     "numero_debajo": [
+      0.8033333333333333,
+      0.8033333333333333
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.6333333333333333,
+      0.6333333333333333
+     ],
+     "numero_gris": [
+      0.3666666666666667,
+      0.3666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.46,
+     1.46
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.7825,
+      0.7825
+     ],
+     "junto_si_no_hay": [
+      0.2175,
+      0.2175
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.30500000000000005,
+      0.30500000000000005
+     ],
+     "numero_debajo": [
+      0.6950000000000001,
+      0.6950000000000001
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.69,
+      0.69
+     ],
+     "numero_gris": [
+      0.31,
+      0.31
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.705,
+     1.705
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.81,
+      0.81
+     ],
+     "junto_si_no_hay": [
+      0.19,
+      0.19
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "numero_debajo": [
+      0.6699999999999999,
+      0.6699999999999999
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.655,
+      0.655
+     ],
+     "numero_gris": [
+      0.345,
+      0.345
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     2.06,
+     2.06
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6133333333333334,
+      0.6133333333333334
+     ],
+     "junto_si_no_hay": [
+      0.38666666666666666,
+      0.38666666666666666
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.28,
+      0.28
+     ],
+     "numero_debajo": [
+      0.7200000000000001,
+      0.7200000000000001
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.505,
+      0.505
+     ],
+     "numero_gris": [
+      0.49499999999999994,
+      0.49499999999999994
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.3666666666666665,
+     1.3666666666666665
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.5075000000000001,
+      0.5075000000000001
+     ],
+     "junto_si_no_hay": [
+      0.49250000000000005,
+      0.49250000000000005
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.29,
+      0.29
+     ],
+     "numero_debajo": [
+      0.71,
+      0.71
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5349999999999999,
+      0.5349999999999999
+     ],
+     "numero_gris": [
+      0.465,
+      0.465
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.3399999999999999,
+     1.3399999999999999
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.5762499999999999,
+      0.5762499999999999
+     ],
+     "junto_si_no_hay": [
+      0.42374999999999996,
+      0.42374999999999996
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.21125,
+      0.21125
+     ],
+     "numero_debajo": [
+      0.78875,
+      0.78875
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5075,
+      0.5075
+     ],
+     "numero_gris": [
+      0.4925,
+      0.4925
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.7,
+     1.7
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6275,
+      0.6275
+     ],
+     "junto_si_no_hay": [
+      0.3725,
+      0.3725
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.16,
+      0.16
+     ],
+     "numero_debajo": [
+      0.8400000000000001,
+      0.8400000000000001
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.56,
+      0.56
+     ],
+     "numero_gris": [
+      0.43999999999999995,
+      0.43999999999999995
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.415,
+     1.415
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6066666666666666,
+      0.6066666666666666
+     ],
+     "junto_si_no_hay": [
+      0.39333333333333337,
+      0.39333333333333337
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.365,
+      0.365
+     ],
+     "numero_debajo": [
+      0.635,
+      0.635
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.5516666666666666,
+      0.5516666666666666
+     ],
+     "numero_gris": [
+      0.4483333333333333,
+      0.4483333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.2766666666666666,
+     1.2766666666666666
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.7525,
+      0.7525
+     ],
+     "junto_si_no_hay": [
+      0.2475,
+      0.2475
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.26749999999999996,
+      0.26749999999999996
+     ],
+     "numero_debajo": [
+      0.7325,
+      0.7325
+     ]
+    },
+    "mio": {
+     "numero_naranja": [
+      0.63,
+      0.63
+     ],
+     "numero_gris": [
+      0.37,
+      0.37
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.55,
+     1.55
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.565,
+      0.565
+     ],
+     "junto_si_no_hay": [
+      0.435,
+      0.435
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.7925,
+      0.7925
+     ],
+     "sin_numero": [
+      0.2075,
+      0.2075
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.395,
+      0.395
+     ],
+     "ficha_si_esta": [
+      0.605,
+      0.605
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.1775,
+      0.1775
+     ],
+     "numero_debajo": [
+      0.8225,
+      0.8225
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.2225,
+      0.2225
+     ],
+     "con_foto": [
+      0.7775000000000001,
+      0.7775000000000001
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.43,
+      0.43
+     ],
+     "se_quita": [
+      0.5700000000000001,
+      0.5700000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.6,
+     1.6
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.735,
+      0.735
+     ],
+     "junto_si_no_hay": [
+      0.265,
+      0.265
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.8500000000000001,
+      0.8500000000000001
+     ],
+     "sin_numero": [
+      0.15000000000000002,
+      0.15000000000000002
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.385,
+      0.385
+     ],
+     "ficha_si_esta": [
+      0.615,
+      0.615
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.19999999999999998,
+      0.19999999999999998
+     ],
+     "numero_debajo": [
+      0.8,
+      0.8
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.0925,
+      0.0925
+     ],
+     "con_foto": [
+      0.9075,
+      0.9075
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.4825,
+      0.4825
+     ],
+     "se_quita": [
+      0.5175000000000001,
+      0.5175000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.835,
+     1.835
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.655,
+      0.655
+     ],
+     "junto_si_no_hay": [
+      0.345,
+      0.345
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.7425,
+      0.7424999999999999
+     ],
+     "sin_numero": [
+      0.2575,
+      0.2575
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.41,
+      0.41000000000000003
+     ],
+     "ficha_si_esta": [
+      0.59,
+      0.5900000000000001
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.18250000000000002,
+      0.1825
+     ],
+     "numero_debajo": [
+      0.8175,
+      0.8175
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.12,
+      0.12000000000000001
+     ],
+     "con_foto": [
+      0.88,
+      0.88
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.3875,
+      0.3875
+     ],
+     "se_quita": [
+      0.6124999999999999,
+      0.6125
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.675,
+     1.675
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.565,
+      0.5650000000000001
+     ],
+     "junto_si_no_hay": [
+      0.435,
+      0.435
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.7899999999999999,
+      0.79
+     ],
+     "sin_numero": [
+      0.21000000000000002,
+      0.21
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.4233333333333333,
+      0.42333333333333334
+     ],
+     "ficha_si_esta": [
+      0.5766666666666667,
+      0.5766666666666667
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.18000000000000002,
+      0.18000000000000002
+     ],
+     "numero_debajo": [
+      0.8200000000000001,
+      0.82
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.12000000000000001,
+      0.12
+     ],
+     "con_foto": [
+      0.88,
+      0.88
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.5516666666666666,
+      0.5516666666666666
+     ],
+     "se_quita": [
+      0.44833333333333336,
+      0.4483333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.6800000000000002,
+     1.68
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6537499999999999,
+      0.6537499999999999
+     ],
+     "junto_si_no_hay": [
+      0.34624999999999995,
+      0.34625
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.7287499999999999,
+      0.72875
+     ],
+     "sin_numero": [
+      0.27125,
+      0.27125
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.4875,
+      0.4875
+     ],
+     "ficha_si_esta": [
+      0.5125000000000001,
+      0.5125
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.22124999999999997,
+      0.22125
+     ],
+     "numero_debajo": [
+      0.7787499999999999,
+      0.7787499999999999
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.13,
+      0.13
+     ],
+     "con_foto": [
+      0.87,
+      0.87
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.45249999999999996,
+      0.4525
+     ],
+     "se_quita": [
+      0.5475,
+      0.5475
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.6974999999999998,
+     1.6975
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.635,
+      0.635
+     ],
+     "junto_si_no_hay": [
+      0.365,
+      0.365
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.7925,
+      0.7925
+     ],
+     "sin_numero": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.395,
+      0.395
+     ],
+     "ficha_si_esta": [
+      0.605,
+      0.605
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.1525,
+      0.1525
+     ],
+     "numero_debajo": [
+      0.8475,
+      0.8475
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "con_foto": [
+      0.855,
+      0.855
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.6325000000000001,
+      0.6325000000000001
+     ],
+     "se_quita": [
+      0.3675,
+      0.3675
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.8250000000000002,
+     1.8250000000000002
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6074999999999999,
+      0.6074999999999999
+     ],
+     "junto_si_no_hay": [
+      0.3925,
+      0.3925
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.81,
+      0.81
+     ],
+     "sin_numero": [
+      0.19,
+      0.19
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.445,
+      0.445
+     ],
+     "ficha_si_esta": [
+      0.555,
+      0.555
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.17750000000000002,
+      0.17750000000000002
+     ],
+     "numero_debajo": [
+      0.8225,
+      0.8225
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.0775,
+      0.0775
+     ],
+     "con_foto": [
+      0.9225000000000001,
+      0.9225000000000001
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.3425,
+      0.3425
+     ],
+     "se_quita": [
+      0.6575,
+      0.6575
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.855,
+     1.855
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6824999999999999,
+      0.6824999999999999
+     ],
+     "junto_si_no_hay": [
+      0.3175,
+      0.3175
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.7675000000000001,
+      0.7675000000000001
+     ],
+     "sin_numero": [
+      0.2325,
+      0.2325
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.405,
+      0.405
+     ],
+     "ficha_si_esta": [
+      0.595,
+      0.595
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.1375,
+      0.1375
+     ],
+     "numero_debajo": [
+      0.8625,
+      0.8625
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.1125,
+      0.1125
+     ],
+     "con_foto": [
+      0.8875,
+      0.8875
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.3675,
+      0.3675
+     ],
+     "se_quita": [
+      0.6325000000000001,
+      0.6325000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.77,
+     1.77
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6,
+      0.6
+     ],
+     "junto_si_no_hay": [
+      0.39999999999999997,
+      0.39999999999999997
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.75,
+      0.75
+     ],
+     "sin_numero": [
+      0.25,
+      0.25
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.4483333333333333,
+      0.4483333333333333
+     ],
+     "ficha_si_esta": [
+      0.5516666666666666,
+      0.5516666666666666
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.16333333333333333,
+      0.16333333333333333
+     ],
+     "numero_debajo": [
+      0.8366666666666666,
+      0.8366666666666666
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.14833333333333334,
+      0.14833333333333334
+     ],
+     "con_foto": [
+      0.8516666666666666,
+      0.8516666666666666
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.37999999999999995,
+      0.37999999999999995
+     ],
+     "se_quita": [
+      0.62,
+      0.62
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.5899999999999999,
+     1.5899999999999999
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "sin_descripcion": {
+     "debajo_siempre": [
+      0.6075,
+      0.6075
+     ],
+     "junto_si_no_hay": [
+      0.39249999999999996,
+      0.39249999999999996
+     ]
+    },
+    "tu_ficha": {
+     "con_numero": [
+      0.8200000000000001,
+      0.8200000000000001
+     ],
+     "sin_numero": [
+      0.18,
+      0.18
+     ]
+    },
+    "toque": {
+     "siempre_lista": [
+      0.505,
+      0.505
+     ],
+     "ficha_si_esta": [
+      0.495,
+      0.495
+     ]
+    },
+    "menu": {
+     "sin_numero": [
+      0.1825,
+      0.1825
+     ],
+     "numero_debajo": [
+      0.8175,
+      0.8175
+     ]
+    },
+    "fila": {
+     "sin_foto": [
+      0.11250000000000002,
+      0.11250000000000002
+     ],
+     "con_foto": [
+      0.8875,
+      0.8875
+     ]
+    },
+    "borrado": {
+     "se_queda": [
+      0.66,
+      0.66
+     ],
+     "se_quita": [
+      0.33999999999999997,
+      0.33999999999999997
+     ]
+    }
+   },
+   "escalas": {
+    "aire_molesta": [
+     1.8199999999999998,
+     1.8199999999999998
+    ]
+   }
+  }
+ }
+}

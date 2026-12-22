@@ -137,28 +137,73 @@ export async function getLatestLocalMenu(): Promise<MenuData | null> {
 // Siembra menús de ejemplo en días pasados para poder recorrer historial /
 // "usar menú anterior" sin depender de la imaginación. No corre en producción.
 
-function demoMenu(platillos: [string, string][], bebidas: [string, string][]): MenuData {
-  const seccion = (nombre: string, items: [string, string][]) => ({
-    id: makeSectionId(),
-    nombre,
-    precio: '',
-    platillos: items.map(([n, d]) => ({ id: makePlatilloId(), nombre: n, descripcion: d, precio: '' })),
-  });
-  return { secciones: [seccion('MENÚ DEL DÍA', platillos), seccion('BEBIDAS', bebidas)] };
+// Fotos de muestra (Unsplash, uso libre): en desarrollo `isDishPhotoUrl` las deja pasar para que
+// Hoy, el editor y la ficha se vean como un negocio que ya publica (Parco, 21 dic 2026).
+const foto = (id: string) => `https://images.unsplash.com/photo-${id}?w=900&q=75`;
+const FOTO = {
+  enchiladas: foto('1534352956036-cd81e27dd615'),
+  chilaquiles: foto('1640719028782-8230f1bdc42a'),
+  bistec: foto('1600891964092-4316c288032e'),
+  arrachera: foto('1504674900247-0877df9cc836'),
+  pechuga: foto('1547592180-85f173990554'),
+  pollo: foto('1604908176997-125f25cc6f3d'),
+  ensalada: foto('1625944230945-1b7dd3b949ab'),
+  camaron: foto('1611250188496-e966043a0629'),
+  pastel: foto('1565958011703-44f9829ba187'),
+};
+
+type DemoDish = [nombre: string, descripcion: string, foto?: string];
+
+/** Como lo publica una fonda: la comida corrida con un precio, la carta con el suyo y las aguas. */
+function demoMenu(comida: DemoDish[], carta: [string, string, string, string?][], bebidas: string[]): MenuData {
+  const dish = ([nombre, descripcion, f]: DemoDish, precio = '') => ({ id: makePlatilloId(), nombre, descripcion, precio, ...(f ? { foto: f } : {}) });
+  return {
+    secciones: [
+      { id: makeSectionId(), nombre: 'COMIDA CORRIDA', precio: '85', platillos: comida.map((d) => dish(d)) },
+      { id: makeSectionId(), nombre: 'A LA CARTA', precio: '', platillos: carta.map(([n, d, precio, f]) => dish([n, d, f], precio)) },
+      { id: makeSectionId(), nombre: 'AGUAS', precio: '25', platillos: bebidas.map((n) => dish([n, 'Vaso de medio litro'])) },
+    ],
+  };
+}
+
+// Una semana de una fonda: la sopa y el arroz cambian poco, los guisados rotan y la carta se repite.
+const CARTA: [string, string, string, string?][] = [
+  ['Bistec con papas', 'Con ensalada, frijoles y tortillas', '120', FOTO.bistec],
+  ['Chilaquiles rojos con pollo', 'Con aguacate, crema y queso', '95', FOTO.chilaquiles],
+  ['Arrachera', 'Con nopal asado, guacamole y frijoles', '155', FOTO.arrachera],
+];
+/** El menú de hoy del negocio de ejemplo: casi el de antier, con un guisado nuevo y otro de vuelta. */
+export function makeDemoTodayMenu(): MenuData {
+  return demoMenu(
+    [['Sopa de fideo', 'Caldillo de jitomate'], ['Arroz rojo', ''], ['Mole con pollo', 'Pierna o muslo, con tortillas'], ['Enchiladas verdes', 'Pollo, crema y queso', FOTO.enchiladas], ['Pollo a la mexicana', 'Jitomate, cebolla y chile serrano', FOTO.pollo]],
+    [...CARTA, ['Pastel de frutos rojos', 'Rebanada', '45', FOTO.pastel]], ['Jamaica', 'Horchata'],
+  );
 }
 
 const DEMO_MENUS: [number, MenuData][] = [
   [1, demoMenu(
-    [['Mole con pollo', 'Pierna o muslo, arroz rojo y tortillas'], ['Chiles rellenos', 'De queso, caldillo de jitomate'], ['Sopa de fideo', '']],
-    [['Agua de jamaica', ''], ['Agua de horchata', '']],
+    [['Sopa de fideo', 'Caldillo de jitomate'], ['Arroz rojo', ''], ['Mole con pollo', 'Pierna o muslo, con tortillas'], ['Chiles rellenos', 'De queso, en caldillo de jitomate'], ['Pollo a la mexicana', 'Jitomate, cebolla y chile serrano', FOTO.pollo]],
+    CARTA, ['Jamaica', 'Horchata'],
   )],
   [2, demoMenu(
-    [['Milanesa de res', 'Con ensalada y frijoles'], ['Enchiladas verdes', 'Pollo, crema y queso'], ['Consomé de pollo', '']],
-    [['Agua de limón con chía', '']],
+    [['Consomé de pollo', 'Con arroz y garbanzo'], ['Arroz blanco', ''], ['Milanesa de res', 'Con ensalada y frijoles'], ['Enchiladas verdes', 'Pollo, crema y queso', FOTO.enchiladas], ['Tinga de pollo', 'Con tostadas']],
+    CARTA, ['Limón con chía', 'Jamaica'],
+  )],
+  [3, demoMenu(
+    [['Sopa de fideo', 'Caldillo de jitomate'], ['Arroz rojo', ''], ['Pechuga asada', 'Con verduras al vapor', FOTO.pechuga], ['Chiles rellenos', 'De queso, en caldillo de jitomate'], ['Albóndigas en chipotle', 'De res, con arroz']],
+    CARTA, ['Horchata', 'Tamarindo'],
   )],
   [4, demoMenu(
-    [['Pozole rojo', 'Con tostadas, crema y lechuga'], ['Tacos dorados', 'De papa o pollo, 4 piezas'], ['Arroz con huevo', '']],
-    [['Agua de tamarindo', ''], ['Café de olla', '']],
+    [['Crema de elote', ''], ['Arroz rojo', ''], ['Mole con pollo', 'Pierna o muslo, con tortillas'], ['Bistec en salsa verde', 'Con frijoles de la olla'], ['Ensalada de la casa', 'Con queso fresco y aceitunas', FOTO.ensalada]],
+    [...CARTA, ['Tacos de camarón', 'Orden de tres, con col y chipotle', '120', FOTO.camaron]], ['Jamaica', 'Pepino con limón'],
+  )],
+  [5, demoMenu(
+    [['Sopa de tortilla', 'Con aguacate y chile pasilla'], ['Arroz blanco', ''], ['Pollo a la mexicana', 'Jitomate, cebolla y chile serrano', FOTO.pollo], ['Enchiladas verdes', 'Pollo, crema y queso', FOTO.enchiladas], ['Tacos dorados', 'De papa, cuatro piezas']],
+    CARTA, ['Horchata', 'Jamaica'],
+  )],
+  [6, demoMenu(
+    [['Sopa de fideo', 'Caldillo de jitomate'], ['Arroz rojo', ''], ['Pozole rojo', 'Con tostadas, crema y lechuga'], ['Chiles rellenos', 'De queso, en caldillo de jitomate'], ['Milanesa de res', 'Con ensalada y frijoles']],
+    [...CARTA, ['Pastel de frutos rojos', 'Rebanada', '45', FOTO.pastel]], ['Tamarindo', 'Horchata'],
   )],
 ];
 
@@ -169,11 +214,11 @@ export async function resetDemoBusinessHistory(today: MenuData): Promise<void> {
   if (!__DEV__) return;
   const day = (offset: number) => { const d = new Date(); d.setDate(d.getDate() + offset); return localMenuDate(d); };
   const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1); tomorrow.setHours(8, 0, 0, 0);
-  const [, past2, past4] = DEMO_MENUS.map(([, secciones]) => secciones);
+  const [, scheduled, draft] = DEMO_MENUS.map(([, secciones]) => secciones);
   const entries: LocalMenuEntry[] = [
-    { id: day(1), fecha: day(1), secciones: past2, nombre: 'Menú del día', published: true, publishAt: tomorrow.toISOString() },
+    { id: day(1), fecha: day(1), secciones: scheduled, nombre: 'Menú del día', published: true, publishAt: tomorrow.toISOString() },
     { id: day(0), fecha: day(0), secciones: today, nombre: 'Menú del día', published: true },
-    { id: newMenuDraftId(), fecha: day(0), secciones: past4, nombre: 'Comida corrida del sábado', published: false },
+    { id: newMenuDraftId(), fecha: day(0), secciones: draft, nombre: 'Comida corrida del sábado', published: false },
     ...DEMO_MENUS.map(([daysAgo, secciones]) => ({ id: day(-daysAgo), fecha: day(-daysAgo), secciones, published: true })),
   ];
   try {

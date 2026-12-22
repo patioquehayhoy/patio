@@ -38,10 +38,13 @@ export function LikeAvatarStack({ authors, backgroundColor, textColor, ringColor
   // Posiciones por clúster (esquinas del cuadrado, no una fila) — igual de
   // ancho sea 1, 2 o 3. La esquina inferior derecha se deja más libre a
   // propósito: ahí vive el corazón.
+  // Con más de tres, el «+N» ocupa el tercer lugar: se acomodan tres (antes buscaba un tercer
+  // lugar en el acomodo de dos y la app se cerraba en Actividad con 4 «me gusta» o más).
+  const slots = hasOverflow ? MAX_VISIBLE : avatarCount;
   const layout: { left: number; top: number; circle: number }[] =
-    avatarCount <= 1
+    slots <= 1
       ? [{ left: 0, top: 0, circle: size }]
-      : avatarCount === 2
+      : slots === 2
       ? (() => { const c = size * 0.68; return [{ left: 0, top: 0, circle: c }, { left: size - c, top: size - c, circle: c }]; })()
       : (() => { const c = size * 0.58; return [{ left: 0, top: 0, circle: c }, { left: size - c, top: 0, circle: c }, { left: 0, top: size - c, circle: c }]; })();
 

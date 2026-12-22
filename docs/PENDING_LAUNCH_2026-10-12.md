@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-20
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-22
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -15,6 +15,29 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-22 (Claude)
+
+- [x] «Me gusta» con el número debajo del corazón, en una columna para todo el menú (Jev 3, 22 dic).
+- [x] Actividad con la foto del platillo: abre tu ficha en ese platillo o el panel «Me gusta».
+- [x] Actividad: lo nuevo iluminado hasta tocarlo y responder ahí mismo con el campo de comentario.
+- [x] La app ya no se cierra en Actividad con 4 «me gusta» o más (`LikeAvatarStack`).
+- [ ] **QA de Parco:** el menú con números (la gente, tu ficha, letra grande) y tocar un «me gusta»
+  en Actividad: uno de hoy (Enchiladas verdes) y uno que hoy no está (Pozole rojo); responder dos reseñas.
+
+## Corte 2026-12-21 (Claude)
+
+- [x] Jev: palomear contra editar el último, la foto y un mensaje, con el costo de cada uno.
+- [x] El menú de hoy parte del último en el editor, por una sola puerta (`openLatestMenu`): el «+»
+  («Menú de hoy»), Hoy, la ficha, Crear y el aviso de publicar. Lo de mañana, copia con su día y
+  un solo botón, «Programar».
+- [x] Fuera la lista para palomear (`app/menu-hoy.tsx`, `lib/dish-library.ts`).
+- [x] Negocio de ejemplo con una semana de fonda, precios y fotos.
+- [x] Una sola barra fija abajo (`ActionBar`), con su filo y abajo de la lista: Aviso, Promoción,
+  Código, Sucursal, Corregir platillo, Reseña y Póster.
+- [ ] **QA de Parco:** «+» → Menú de hoy, Partir del último, Deja listo lo de mañana y la ficha;
+  la barra de abajo en esas siete pantallas, con el teclado abierto en Promoción.
+- [ ] Parco: ¿sigue la pestaña «Platillos»? Salía de la lista de platillos (still 9).
+
 ## Corte 2026-12-20 (Claude)
 
 - [x] «Menú de hoy» prendido por defecto (migración 20261220090000, funciones de publicar desplegadas).
@@ -25,10 +48,10 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Segmentos por trabajo del negocio en `USER_TYPES.md`.
 - [x] Crear y Menús desde cero: el recetario (Jev 54 % diario, 84 % carta fija; stills 9 a 11).
 - [x] Construidos Hoy, el «+» con menú anclado y «Lo de hoy»; migración 20261220120000 aplicada.
-- [ ] **QA de Parco:** Hoy (claro, oscuro, letra grande), el «+», Lo de hoy (palomear, Publicar, Algo nuevo), Deja listo lo de mañana.
-- [ ] Pestaña «Platillos» en lugar de Menús (still 9).
+- [ ] **QA de Parco:** Hoy (claro, oscuro, letra grande), el «+» y Deja listo lo de mañana. (Lo de hoy para palomear se quitó el 21 dic.)
+- [ ] Pestaña «Platillos» en lugar de Menús (still 9): espera a Parco desde el 21 dic.
 - [ ] «Se acabó» en la carta, que vuelve solo mañana.
-- [ ] Hoy para carta fija («Tu carta») y primera vez como «Lo de hoy · Tu primer menú» (still 11).
+- [ ] Hoy para carta fija («Tu carta»). La primera vez se queda en Crear (21 dic; el still 11 salía de palomear).
 - [ ] Editar Hoy (elegir y ordenar tarjetas): sin decidir, no se construyó.
 
 ## Corte 2026-12-18 (Claude)
@@ -518,7 +541,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   última pestaña del negocio se llama «Ajustes» (Jev)
   ([navegación](NAVEGACION_Y_PERFILES_2026-11-16.md) §0).
 - [ ] Estadísticas de «me gusta» por platillo (Actividad) por identidad del
-  platillo; hoy separan nombres.
+  platillo; hoy separan nombres. (La foto y el destino de cada «me gusta» ya van por identidad,
+  22 dic; los grupos todavía no.)
 
 ## Corte 2026-11-15 (Claude)
 

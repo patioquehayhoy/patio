@@ -40,14 +40,14 @@ import { DISH_LIKE_MIN_WIDTH, DishLike, DishLikeMeasure } from '@/components/dis
 import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/review-likes';
 import { CommentSignInRequiredError, commentTimeLabel, deleteReviewComment, getReviewComments, isRealReviewId, postReviewComment, setCommentLike } from '@/lib/review-comments';
 import { reportContent, writeErrorMessage, type ReportReason } from '@/lib/content-safety';
-import { businessStatsLabel, getBusinessStats, getDishLikeCounts, type BusinessStats } from '@/lib/business-stats';
+import { businessStatsLabel } from '@/lib/business-stats';
 import { mainMark, markAddress, markDistance, miniMapPoints, placeMarks, spotWhen } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
 import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
-import { getPatioHighlights, getProStatus, setFeaturedDish, type PatioHighlights } from '@/lib/business-pro';
+import { setFeaturedDish } from '@/lib/business-pro';
 import { setNoticeLike } from '@/lib/notice-likes';
 import { shareNotice } from '@/lib/share-notice';
 import { axisHour, axisLabelAt, getPlaceBusyness, liveStatus, usualLine, type Busyness } from '@/lib/busyness';
@@ -176,6 +176,7 @@ function makeStyles(t: Theme) {
     // Con letra muy grande, los seguidores en su renglón, sobre el botón.
     followersAlone: { marginTop: 8 },
     metaMeasure: { position: 'absolute', left: 0, top: 0, width: 10000, alignItems: 'flex-start', opacity: 0 },
+    unmeasured: { opacity: 0 },
     title: { color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 8 },
     heroBio: { marginTop: 2 },
     heroFacts: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
@@ -393,7 +394,6 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const [replyingToComment, setReplyingToComment] = useState<{ reviewKey: string; parentId: string; author: string } | null>(null);
   const [replyDraft, setReplyDraft] = useState('');
   const [sendingComment, setSendingComment] = useState(false);
-  const [businessStats, setBusinessStats] = useState<BusinessStats | null>(null);
   const [saveSheetVisible, setSaveSheetVisible] = useState(false);
   const pullDismissed = useRef(false);
   const navigation = useNavigation();
@@ -411,6 +411,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     loading,
     patio,
     patioId,
+    businessStats,
     proxTexto,
     rangoHoy,
     reviews: fetchedReviews,
@@ -420,7 +421,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     carta,
     soldOut,
     userReview,
-  } = usePatioDetailController(id);
+    highlights,
+    setHighlights,
+    dishLikeCounts,
+    setDishLikeCounts,
+    ownPro,
+  } = usePatioDetailController(id, { own });
   // Jalar hacia abajo cierra todas las fichas abiertas seguidas («Parecidos cerca»); «‹» regresa
   // de una en una (lib/ficha-chain.ts).
   const closeChain = useCallback(() => {
@@ -858,15 +864,34 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // como la bio de un perfil. Una antigua más larga se corta en dos renglones.
   const description = patio?.reason.trim() ?? '';
   // La foto crece si la identidad (nombre largo + descripción abierta) no cabe
-  // debajo de volver y compartir: nunca se enciman.
-  const [identityHeight, setIdentityHeight] = useState(0);
+  // debajo de volver y compartir: nunca se enciman. Su alto se guarda con la forma que tenía al
+  // medirse (`identityShape`), así se sabe si ya es el de lo que se ve.
+  const [identityLayout, setIdentityLayout] = useState<{ shape: string; height: number } | null>(null);
+  const identityHeight = identityLayout?.height ?? 0;
+  // Con qué tamaño cupo el nombre (baja de tamaño si no cabe en dos renglones).
+  const [titleFit, setTitleFit] = useState<string | null>(null);
   // Datos junto a seguidores (ViewThatFits de Apple): el ancho del renglón de «Seguir»
   // y, medidos aparte y sin ancho, lo que piden la línea completa y los seguidores solos.
   // Antes se contaban los renglones del texto ya acomodado en la fila y, en un iPhone, la
   // línea se cortaba bajo «Editar perfil» («$100–20…»; Parco, 6 dic 2026).
-  const [metaRowWidth, setMetaRowWidth] = useState(0);
-  const [metaLineWidth, setMetaLineWidth] = useState(0);
-  const [followersWidth, setFollowersWidth] = useState(0);
+  const [metaRowWidth, setMetaRowWidth] = useState<number | null>(null);
+  const [metaLineWidth, setMetaLineWidth] = useState<number | null>(null);
+  const [followersWidth, setFollowersWidth] = useState<number | null>(null);
+  // La ficha se ve completa y ya acomodada, nunca por partes (Parco, 22 dic 2026: «que
+  // simplemente abra en la posición que es»; en sus videos el nombre bajaba 12 y la promoción
+  // empujaba el menú). Mientras se mide su encabezado con la forma que va a tener, el nombre con
+  // el tamaño que cabe, la columna de «me gusta» y el renglón de datos, sigue la rueda. Ya a la
+  // vista, se queda.
+  const shownFor = useRef<string | null>(null);
+  const [likeMeasuredFor, setLikeMeasuredFor] = useState<string | null>(null);
+  // Por si algo no se llegara a medir, nunca se queda en la rueda: al segundo se ve igual.
+  const [settleGaveUp, setSettleGaveUp] = useState<string | null>(null);
+  useEffect(() => {
+    if (!patio?.id) return;
+    const placeId = patio.id;
+    const timer = setTimeout(() => { if (shownFor.current !== placeId) setSettleGaveUp(placeId); }, 1000);
+    return () => clearTimeout(timer);
+  }, [patio?.id]);
   // Cuenta la vista para «Hoy» del negocio (anónima, una al día); el dueño no.
   useEffect(() => {
     if (!patio?.id || own) return;
@@ -904,29 +929,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     getLikedDishNames(patio.id).then(setLikedDishNames).catch(() => {});
   }, [patio?.id]);
 
-  // El conteo positivo acompaña al corazón tanto en Mi Patio como en la ficha pública.
-  const [dishLikeCounts, setDishLikeCounts] = useState<Record<string, number>>({});
-  useEffect(() => {
-    if (!patio?.id) return;
-    let active = true;
-    getDishLikeCounts(patio.id).then((counts) => {
-      if (active) setDishLikeCounts(Object.fromEntries(counts.map((dish) => [dish.dishName, dish.likes])));
-    }).catch(() => {});
-    return () => { active = false; };
-  }, [patio?.id]);
-
-  // Pro: aviso especial de las últimas 24 horas y platillo destacado. En Mi
-  // Patio, con Pro, la estrella de cada platillo elige cuál se destaca.
-  const [highlights, setHighlights] = useState<PatioHighlights>({ featuredDish: null, notice: null });
-  const [ownPro, setOwnPro] = useState(false);
-  // Al volver a la ficha se lee otra vez: en Mi Patio, el aviso recién mandado ya se ve.
-  useFocusEffect(useCallback(() => {
-    if (!patio?.id) return;
-    let active = true;
-    getPatioHighlights(patio.id).then((value) => { if (active) setHighlights(value); }).catch(() => {});
-    if (own) getProStatus(patio.id).then((status) => { if (active) setOwnPro(!!status?.proUntil); }).catch(() => {});
-    return () => { active = false; };
-  }, [own, patio?.id]));
+  // El conteo de «me gusta» de cada platillo (con el corazón, en Mi Patio y en la ficha pública), el
+  // aviso especial de las últimas 24 horas, el platillo destacado y, en Mi Patio con Pro, la
+  // estrella de cada platillo llegan del controlador junto con la ficha: abre ya con ellos.
   // Dónde está (Parco, 5 y 13 dic 2026): su local con la gota de Explorar; con varias
   // sucursales, una sola, la que tocaste en el Mapa o la que te queda más cerca; en un
   // tianguis, donde se pone hoy (o el siguiente día que sale), con el doble círculo. Si en el
@@ -1199,15 +1204,6 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     return () => { active = false; };
   }, [reviews, patio?.id, patio?.name]);
 
-  // Seguidores y «me gusta» del lugar; se vuelven a contar cuando la persona
-  // lo sigue o deja de seguir, para que el número no se quede atrás.
-  useEffect(() => {
-    if (!patio?.id) return;
-    let active = true;
-    getBusinessStats(patio.id).then((stats) => { if (active) setBusinessStats(stats); }).catch(() => {});
-    return () => { active = false; };
-  }, [patio?.id, isSaved]);
-
   const appendReply = (reviewKey: string, reply: ReviewThreadReply) => {
     setReviewReplies((current) => ({ ...current, [reviewKey]: [...(current[reviewKey] ?? []), reply] }));
     setExpandedThreads((current) => ({ ...current, [reviewKey]: true }));
@@ -1322,16 +1318,22 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     router.push(target === 'edit' ? { pathname: '/menu-editar', params: { reuse: '1' } } : '/preview');
   };
 
+  // La rueda, en el mismo lugar mientras llega la ficha y mientras se acomoda (ver `shown`).
+  const loadingBody = (
+    <>
+      {!own && (
+        <View style={{ paddingHorizontal: Layout.screen }}>
+          <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />
+        </View>
+      )}
+      <AgentSpinner color={theme.text} size={22} style={{ alignSelf: 'center', marginTop: 48 }} />
+    </>
+  );
   if (loading) {
     return (
       <View style={[s.container, { paddingTop: insets.top + 8 }]}>
         <Stack.Screen options={{ headerShown: false }} />
-        {!own && (
-          <View style={{ paddingHorizontal: Layout.screen }}>
-            <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />
-          </View>
-        )}
-        <AgentSpinner color={theme.text} size={22} style={{ alignSelf: 'center', marginTop: 48 }} />
+        {loadingBody}
         {own && <BottomTabBar variant="fondero" />}
       </View>
     );
@@ -1429,9 +1431,17 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const metaLead = businessStats ? followersCount : heroFacts;
   // Si la línea no cabe junto al botón, los datos bajan a su renglón; si ni los
   // seguidores caben (letra muy grande), también bajan y el botón queda solo.
-  const metaRoom = metaRowWidth - FOLLOW_PILL_WIDTH - HERO_META_GAP - 4;
-  const metaStacked = metaRowWidth > 0 && metaLineWidth > metaRoom;
-  const followersStacked = metaStacked && !!businessStats && followersWidth > metaRoom;
+  const metaRoom = (metaRowWidth ?? 0) - FOLLOW_PILL_WIDTH - HERO_META_GAP - 4;
+  const metaStacked = !!metaRowWidth && (metaLineWidth ?? 0) > metaRoom;
+  const followersStacked = metaStacked && !!businessStats && (followersWidth ?? 0) > metaRoom;
+  // La forma de la identidad: lo que le cambia renglones. Con otra forma se vuelve a montar (su
+  // `key`), así siempre se mide otra vez y su alto es el de lo que se ve.
+  const identityShape = [metaStacked, followersStacked, titleStep, titleClamped, !!heroFacts, !!description, !!businessStats].join('|');
+  const titleShape = `${patio.name}|${titleStep}|${titleClamped}`;
+  const metaKnown = metaRowWidth !== null && metaLineWidth !== null && (!businessStats || followersWidth !== null);
+  const settled = metaKnown && identityLayout?.shape === identityShape && titleFit === titleShape && likeMeasuredFor === patio.id && !!facts;
+  if (settled || settleGaveUp === patio.id) shownFor.current = patio.id;
+  const shown = shownFor.current === patio.id;
   const followersNode = businessStats ? (
     <><Text style={s.followersValue}>{followersCount}</Text>{` ${businessStats.saves === 1 ? 'seguidor' : 'seguidores'}`}</>
   ) : null;
@@ -1458,6 +1468,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             { translateY: heroPullY.interpolate({ inputRange: [-300, 0], outputRange: [150, 0], extrapolateRight: 'clamp' }) },
             { scale: heroPullY.interpolate({ inputRange: [-300, 0], outputRange: [1 + 300 / backdropHeight, 1], extrapolateRight: 'clamp' }) },
           ] : [{ scale: heroPullY.interpolate({ inputRange: [-120, 0], outputRange: [1.045, 1], extrapolate: 'clamp' }) }] },
+          !shown && s.unmeasured,
         ]}
         resizeMode="cover"
       />
@@ -1466,6 +1477,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           se estira con él (ver heroBackdrop). */}
       <Animated.ScrollView
         ref={scrollRef}
+        style={shown ? undefined : s.unmeasured}
+        accessibilityElementsHidden={!shown}
+        importantForAccessibility={shown ? 'auto' : 'no-hide-descendants'}
         contentInsetAdjustmentBehavior="never"
         contentContainerStyle={[s.scrollContent, own && { paddingBottom: bottomTabClearance(insets.bottom) }]}
         showsVerticalScrollIndicator={false}
@@ -1511,7 +1525,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               «N seguidores» a la izquierda y «Seguir» a la derecha, como el
               encabezado de un perfil en X. El estado del día vive en la
               tarjeta, no en la foto. */}
-          <View style={s.heroIdentity} onLayout={(event) => setIdentityHeight(event.nativeEvent.layout.height)}>
+          <View key={identityShape} style={s.heroIdentity} onLayout={(event) => {
+            const height = event.nativeEvent.layout.height;
+            setIdentityLayout((current) => (current?.shape === identityShape && current.height === height ? current : { shape: identityShape, height }));
+          }}>
             <Text
               accessibilityRole="header"
               accessibilityLabel={patio.isVerifiedBusiness ? `${patio.name}, negocio verificado` : patio.name}
@@ -1521,9 +1538,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               numberOfLines={titleClamped ? 3 : undefined}
               onTextLayout={(event) => {
                 const last = titleStep === TITLE_STEPS.length - 1;
-                if (event.nativeEvent.lines.length <= (last ? 3 : 2)) return;
+                // Cupo, o ya no hay tamaño más chico: con este se queda.
+                if (event.nativeEvent.lines.length <= (last ? 3 : 2) || titleClamped) { setTitleFit(titleShape); return; }
                 if (!last) setTitleStep(titleStep + 1);
-                else if (!titleClamped) setTitleClamped(true);
+                else setTitleClamped(true);
               }}
               allowFontScaling={true}>
               {noWidow(patio.name)}
@@ -1660,7 +1678,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               atenúa: el aviso de arriba ya lo dice, sin caja ni etiqueta extra. */}
           <View onLayout={(event) => { menuFrame.current.menuY = event.nativeEvent.layout.y; menuFrame.current.menuHeight = event.nativeEvent.layout.height; }}>
             <View style={soldOut ? { opacity: 0.42 } : undefined}>
-              <DishLikeMeasure counts={menuLikeCounts} onWidth={setLikeWidth} />
+              <DishLikeMeasure counts={menuLikeCounts} onWidth={(width) => { setLikeWidth(width); setLikeMeasuredFor(patio.id); }} />
               {/* Precios del menú de hoy: cómo se cobra el menú completo
                   («Completo $95», «Solo guisado $70»). */}
               {!!menuPrices.length && (
@@ -2282,6 +2300,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
 
         </View>
       </Animated.ScrollView>
+      {/* Encima, la rueda de la carga hasta que la ficha se ve completa (y nada se toca a ciegas). */}
+      {!shown && <View style={[StyleSheet.absoluteFill, s.container, { paddingTop: insets.top + 8 }]}>{loadingBody}</View>}
       {menuGroups.length >= 4 && barVisible && (
         <Animated.View style={[s.sectionBar, { opacity: barOpacity.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 1, 1] }), transform: [{ translateY: barOpacity.interpolate({ inputRange: [0, 1], outputRange: [-barHeight, 0] }) }] }]} pointerEvents={barVisibleRef.current ? 'auto' : 'none'}>
           <SectionBar

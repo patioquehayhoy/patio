@@ -131,9 +131,14 @@ Lo cuidan `scripts/tests/dish-likes-menu.test.cjs` y `scripts/tests/notice-likes
 Auditada con la HIG («Charts» y «Charting data», leídas de developer.apple.com) y elegida en
 `docs/design/grafica-hoy-opciones-2026-12-22.png` (casos en `…-casos-2026-12-22.png`). Pieza
 `components/hour-chart.tsx`; reglas en `lib/hour-chart.ts`:
-- **Titular** con lo importante (Apple: «Summarize the main message»): antes de la hora pico,
-  «Los martes, tu hora pico es de 13:00 a 14:00»; ya pasada, «Hoy tu hora pico fue…» con cuántos
-  y un día igual. «Cuándo hay más interés» no se dibuja si dice lo mismo (`headlineRepeatsPeak`).
+- **Titular** con lo importante (Apple: «Summarize the main message»), como las frases de «Lo de
+  hoy» (opción B de `docs/design/grafica-hoy-titular-opciones-2026-12-22.png`, casos en
+  `…-titular-casos-2026-12-22.png`): frase en regular con el dato en seminegrita y, debajo, el
+  detalle en gris (Apple: «the data itself to be most prominent… without competing with the
+  data»). Antes de la hora pico, «Los martes, tu hora pico es de **13:00 a 14:00**» · «Un martes
+  normal, 58 personas»; ya pasada, «Hoy tu hora pico fue de…» con cuántos y un día igual. Una hora
+  («13:00 a 14:00») y una cuenta («53 personas») nunca se parten. «Cuándo hay más interés» no se
+  dibuja si dice lo mismo (`headlineRepeatsPeak`).
 - Barras de hoy en tinta (24 como máximo, esquinas de 4 arriba) y la hora actual en acento. Un día
   igual es una línea continua de 2 con orilla de 5 del color de la caja, nunca rayitas sueltas; su
   gris va opaco (`opaque`) para que las uniones no se aclaren.
@@ -141,13 +146,39 @@ Auditada con la HIG («Charts» y «Charting data», leídas de developer.apple.
   solos (`niceTicks`: 0 · 20 · 40 · 60; nunca media persona); las horas, cada tres. La leyenda
   nombra solo lo dibujado: Hoy, Ahora y un día igual (nunca solo el color).
 - **El dedo, como Bolsa:** deslizar de lado, o mantener 0.5 s y mover, cambia el titular a esa hora,
-  con el golpecito de selección (HIG, Playing haptics); lo demás baja a 35 % y la lista se queda
-  quieta. Sin acercar con dos dedos: son diez horas. Se puede tocar, nunca hace falta (Apple).
+  con el golpecito de selección (HIG, Playing haptics): «De 10:00 a 11:00 te abrieron **22
+  personas**», «De 12:00 a 13:00 van **53 personas**» (debajo, «36 en toda la hora») o «De 14:00 a
+  15:00 suelen abrirte **47 personas**» («todavía no son las 14:00»); con uno, «te abrió **1
+  persona**»; con cero, «no te abrió **nadie**». Un día igual es un promedio: lo que no es cero
+  cuenta al menos una persona. Sin un día igual, el dedo llega hasta ahora.
+- **Nada se mueve ni se oscurece** (Parco, 22 dic: «la información y los paneles se desplazan…
+  esto se ve mal»): todos los casos del titular van encimados (sin tocar y cada hora que alcanza el
+  dedo) y se ve uno, así mide lo que el más alto y la gráfica, la leyenda y «Cuándo hay más
+  interés» se quedan quietas. Las barras no bajan de tono: la raya y el punto marcan la hora (Apple
+  documenta el indicador de Bolsa, no oscurecer lo demás; el 35 % volvía café el naranja). La lista
+  no se desplaza mientras el dedo está en la gráfica. Sin acercar con dos dedos: son diez horas. Se
+  puede tocar, nunca hace falta (Apple).
 - VoiceOver: un solo elemento ajustable con el tipo de gráfica, sus ejes y su tope; deslizar arriba
   o abajo dice cada hora. Los números de los ejes crecen con la letra hasta 1.5.
 - El número grande compara contra un día igual **a esta hora** (`usualSoFar`): contra el día
   completo, cada mañana decía «menos». El ejemplo de desarrollo sigue el reloj.
 - Sin SVG: cajas y tramos girados, sin build nuevo. Lo cuida `scripts/tests/hour-chart.test.cjs`.
+
+## La ficha abre completa (Parco, 22 dic 2026)
+
+«Que simplemente abra en la posición que es.» En sus videos la calificación llegaba después de los
+seguidores y bajaba los datos a su renglón, el nombre se veía antes de que la foto creciera con él
+(bajaba 12) y la promoción llegaba después, empujando el menú:
+- El controlador (`usePatioDetailController`) pide todo junto y la ficha lo espera, hasta medio
+  segundo después de llegar ella: el lugar al día (en desarrollo, con su menú publicado), seguidores,
+  calificación, distancia, menú, promoción y recomendado, «me gusta» por platillo y la estrella de
+  Pro. Lo que ya se sabía de ese lugar (seguidores, reseñas) sale de una vez; al volver, se pone al
+  día en su lugar.
+- Sigue la rueda, en su mismo lugar, mientras se mide el encabezado con la forma que va a tener (la
+  identidad se vuelve a montar con cada forma, así su alto es el de lo que se ve), el nombre con el
+  tamaño que cabe, la columna de «me gusta» y el renglón de datos; luego se ve todo de una vez. Si
+  algo no se midiera, al segundo se ve igual.
+Lo cuida `scripts/tests/interface-system.test.cjs`.
 
 ## Llegar a un platillo (Parco, 7 dic 2026, opción A)
 

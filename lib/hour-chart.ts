@@ -1,15 +1,25 @@
-// La gráfica «A qué hora te abren» de Hoy (Parco, 22 dic 2026, opción A de
-// docs/design/grafica-hoy-opciones-2026-12-22.png): las reglas, sin pantalla. La dibuja
+// La gráfica «A qué hora te abren» de Hoy (Parco, 22 dic 2026: la gráfica, opción A de
+// docs/design/grafica-hoy-opciones-2026-12-22.png; el titular, opción B de
+// docs/design/grafica-hoy-titular-opciones-2026-12-22.png): las reglas, sin pantalla. La dibuja
 // components/hour-chart.tsx. Sale de las páginas «Charts» y «Charting data» de la HIG:
 // un titular con lo importante, guías con números que se leen solos, la hora actual
 // nombrada en la leyenda (no solo por su color) y VoiceOver con el tipo de gráfica, sus
 // ejes y cada hora.
 
+import type { RichSegment } from '@/lib/typography';
+
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const PLURAL_DAYS = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
+const NB = '\u00A0';
 const fmt = (value: number) => Math.round(value).toLocaleString('es-MX');
-const people = (value: number) => `${fmt(value)} ${Math.round(value) === 1 ? 'persona' : 'personas'}`;
-const span = (hour: number) => `de ${hour}:00 a ${(hour + 1) % 24}:00`;
+/** Personas en una hora. Un día igual es un promedio (0.3, 1.5): lo que no es cero cuenta al menos una. */
+const whole = (value: number) => (value > 0 ? Math.max(1, Math.round(value)) : 0);
+/** «58 personas», «1 persona»; en el titular van con espacio duro y nunca se parten. */
+const people = (value: number, glue = ' ') => `${whole(value).toLocaleString('es-MX')}${glue}${whole(value) === 1 ? 'persona' : 'personas'}`;
+/** Lo de un día igual junto a otro dato: el número o, si nadie, «nadie». */
+const usualCount = (value: number) => (whole(value) ? whole(value).toLocaleString('es-MX') : 'nadie');
+/** «13:00 a 14:00»: una hora nunca se parte. */
+const span = (hour: number) => `${hour}:00${NB}a${NB}${(hour + 1) % 24}:00`;
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase('es-MX') + text.slice(1);
 
 export type HourChartInput = {
@@ -72,18 +82,28 @@ function headlinePeak(input: HourChartInput): { hour: number; today: boolean } |
 }
 
 /**
+ * Lo que dice el titular, como las frases de «Lo de hoy» (Parco, 22 dic 2026, opción B): una frase
+ * normal con el dato en seminegrita (`{ b }`) y, debajo, el detalle en gris.
+ */
+export type HourText = { title: RichSegment[]; detail: string };
+
+/**
  * El titular (Apple, Charts: «Summarize the main message of your chart»): a qué hora te abren
  * más. Antes de esa hora, la de un día igual; ya pasada, la de hoy con cuántos fueron.
  */
-export function hourHeadline(input: HourChartInput): { title: string; detail?: string } | null {
+export function hourHeadline(input: HourChartInput): HourText | null {
   const peak = headlinePeak(input);
   if (!peak) return null;
-  if (!peak.today) return { title: `Los ${PLURAL_DAYS[input.weekday]}, tu hora pico es ${span(peak.hour)}` };
   const usual = usualDay(input.usual);
-  if (!usual) return { title: `Tu hora pico de hoy, hasta ahora: ${span(peak.hour)}`, detail: people(todayAt(input, peak.hour)) };
+  const normal = `un ${WEEKDAYS[input.weekday]} normal`;
+  if (!peak.today && usual) {
+    return { title: [`Los ${PLURAL_DAYS[input.weekday]}, tu hora pico es de `, { b: span(peak.hour) }], detail: capitalize(`${normal}, ${people(usual[peak.hour] ?? 0)}`) };
+  }
+  const today = people(todayAt(input, peak.hour));
+  if (!usual) return { title: ['Tu hora pico de hoy, hasta ahora, es de ', { b: span(peak.hour) }], detail: today };
   return {
-    title: `Hoy tu hora pico ${peak.hour === input.nowHour ? 'es' : 'fue'} ${span(peak.hour)}`,
-    detail: `${people(todayAt(input, peak.hour))} · un ${WEEKDAYS[input.weekday]} normal, ${fmt(usual[peak.hour] ?? 0)}`,
+    title: [`Hoy tu hora pico ${peak.hour === input.nowHour ? 'es' : 'fue'} de `, { b: span(peak.hour) }],
+    detail: `${today} · ${normal}, ${usualCount(usual[peak.hour] ?? 0)}`,
   };
 }
 
@@ -93,14 +113,38 @@ export function headlineRepeatsPeak(input: HourChartInput, peak: { weekday: numb
   return !!said && !said.today && peak.weekday === input.weekday && peak.hour === said.hour;
 }
 
-/** Lo que dice el titular mientras el dedo está en una hora (Apple, Charts: como Bolsa). */
-export function hourReadout(input: HourChartInput, hour: number): { title: string; detail?: string } {
+/**
+ * Lo que dice el titular mientras el dedo está en una hora (Apple, Charts: como Bolsa): lo que
+ * pasó, lo que va de esta hora o lo que suele pasar, con un día igual debajo.
+ */
+export function hourReadout(input: HourChartInput, hour: number): HourText {
   const usual = usualDay(input.usual);
-  const parts: string[] = [];
-  if (hour < input.nowHour) parts.push(people(todayAt(input, hour)));
-  else if (hour === input.nowHour) parts.push(`${people(todayAt(input, hour))} hasta ahora`);
-  if (usual) parts.push(`un ${WEEKDAYS[input.weekday]} normal, ${fmt(usual[hour] ?? 0)}`);
-  return { title: capitalize(span(hour)), ...(parts.length ? { detail: capitalize(parts.join(' · ')) } : {}) };
+  const usualAt = usual ? usual[hour] ?? 0 : null;
+  const from = `De ${span(hour)} `;
+  const normal = `Un ${WEEKDAYS[input.weekday]} normal`;
+  if (hour > input.nowHour) {
+    const notYet = hour === 1 ? 'todavía no es la 1:00' : `todavía no son las ${hour}:00`;
+    // Sin un día igual no hay nada que decir de lo que no ha llegado (el dedo no llega ahí).
+    if (usualAt === null) return { title: [`De ${span(hour)}`], detail: capitalize(notYet) };
+    const usually = whole(usualAt);
+    return {
+      title: usually ? [`${from}${usually === 1 ? 'suele' : 'suelen'} abrirte `, { b: people(usually, NB) }] : [`${from}no suele abrirte `, { b: 'nadie' }],
+      detail: `${normal} · ${notYet}`,
+    };
+  }
+  const now = hour === input.nowHour;
+  const today = whole(todayAt(input, hour));
+  const verb = now ? (today === 1 ? 'va' : 'van') : today === 1 ? 'te abrió' : 'te abrieron';
+  return {
+    title: today ? [`${from}${verb} `, { b: people(today, NB) }] : [`${from}${now ? 'todavía no te abre' : 'no te abrió'} `, { b: 'nadie' }],
+    detail: usualAt === null ? '' : `${normal}, ${usualCount(usualAt)}${now ? ' en toda la hora' : ''}`,
+  };
+}
+
+/** Un titular de corrido, para VoiceOver: «De 12:00 a 13:00 te abrieron 61 personas. Un martes normal, 36». */
+export function hourTextSpoken(text: HourText): string {
+  const title = text.title.map((part) => (typeof part === 'string' ? part : part.b)).join('');
+  return (text.detail ? `${title}. ${text.detail}` : title).replace(/\u00A0/g, ' ');
 }
 
 /**
@@ -113,10 +157,9 @@ export function hourChartLabel(input: HourChartInput, shown: number[], top: numb
   return `Gráfica de barras: personas que abrieron tu ficha cada hora hoy, de ${shown[0]}:00 a ${(last + 1) % 24}:00${usual ? `, con una línea de un ${WEEKDAYS[input.weekday]} normal` : ''}. Va de 0 a ${people(top)}.`;
 }
 
-/** Lo que se oye de una hora: «De 12:00 a 13:00: 61 personas · Un martes normal, 36». */
+/** Lo que se oye de una hora al deslizar arriba o abajo con VoiceOver. */
 export function hourSpoken(input: HourChartInput, hour: number): string {
-  const readout = hourReadout(input, hour);
-  return readout.detail ? `${readout.title}: ${readout.detail}` : readout.title;
+  return hourTextSpoken(hourReadout(input, hour));
 }
 
 /**

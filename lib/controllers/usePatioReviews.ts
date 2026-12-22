@@ -29,6 +29,13 @@ type Paged = {
   summary: ReviewSummary;
 };
 
+// Lo último que se bajó de cada lugar (sin filtro): al volver a abrir su ficha se ve de una vez,
+// con su calificación, y se pone al día en su lugar (Parco, 22 dic 2026).
+const lastLoaded = new Map<string, { paged: Paged | null; all: PublicPatioReview[] | null }>();
+
+/** Ya se bajaron las reseñas de ese lugar: su ficha no tiene que esperarlas. */
+export const hasLoadedReviews = (patioId: string) => lastLoaded.has(patioId);
+
 /**
  * Reseñas de la ficha por partes (2026-11-16): 20 y «Ver más», con el promedio,
  * el total y las estrellas calculados en el servidor. Las fotos de clientes se
@@ -41,12 +48,14 @@ export function usePatioReviews(
   patioId: string | undefined,
   withExtras: (patioId: string, reviews: PublicPatioReview[]) => PublicPatioReview[],
 ) {
-  const [all, setAll] = useState<PublicPatioReview[] | null>(null);
+  const [all, setAll] = useState<PublicPatioReview[] | null>(() => (patioId ? lastLoaded.get(patioId)?.all ?? null : null));
   const [shown, setShown] = useState(REVIEW_PAGE_SIZE);
-  const [paged, setPaged] = useState<Paged | null>(null);
+  const [paged, setPaged] = useState<Paged | null>(() => (patioId ? lastLoaded.get(patioId)?.paged ?? null : null));
   const [filter, setFilterState] = useState<number | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
   const request = useRef(0);
+  // Una sola carga a la vez: la ficha la espera al abrir y volver a ella no la cancela.
+  const inflight = useRef<Promise<void> | null>(null);
   const filterRef = useRef<number | null>(null);
   const loadedCount = useRef(REVIEW_PAGE_SIZE);
   const extras = useRef(withExtras);
@@ -54,17 +63,26 @@ export function usePatioReviews(
 
   useEffect(() => {
     request.current += 1;
-    setAll(null);
-    setPaged(null);
+    const last = patioId ? lastLoaded.get(patioId) : undefined;
+    setAll(last?.all ?? null);
+    setPaged(last?.paged ?? null);
     setShown(REVIEW_PAGE_SIZE);
     setFilterState(null);
     filterRef.current = null;
     loadedCount.current = REVIEW_PAGE_SIZE;
+    inflight.current = null;
   }, [patioId]);
 
-  /** Vuelve a pedir lo que ya se veía (al regresar a la ficha, tras reseñar). */
-  const refresh = useCallback(async () => {
-    if (!patioId) return;
+  /** Vuelve a pedir lo que ya se veía (al abrir la ficha, al regresar a ella, tras reseñar). */
+  const refresh = useCallback((): Promise<void> => {
+    if (!patioId) return Promise.resolve();
+    if (inflight.current) return inflight.current;
+    const run = load(patioId).finally(() => { if (inflight.current === run) inflight.current = null; });
+    inflight.current = run;
+    return run;
+  }, [patioId]);
+
+  async function load(patioId: string): Promise<void> {
     const id = ++request.current;
     const stars = filterRef.current;
     const limit = Math.max(REVIEW_PAGE_SIZE, loadedCount.current);
@@ -75,15 +93,18 @@ export function usePatioReviews(
     ]).catch(() => [null, null, null] as const);
     if (id !== request.current) return;
     if (summary && page && photos) {
+      const next = { list: page.reviews, cursor: page.nextCursor, photos: photos.reviews, summary };
+      if (stars === null && limit === REVIEW_PAGE_SIZE) lastLoaded.set(patioId, { paged: next, all: null });
       setAll(null);
-      setPaged({ list: page.reviews, cursor: page.nextCursor, photos: photos.reviews, summary });
+      setPaged(next);
       return;
     }
     const everything = extras.current(patioId, await getPublicPatioReviews(patioId).catch(() => []));
     if (id !== request.current) return;
+    lastLoaded.set(patioId, { paged: null, all: everything });
     setPaged(null);
     setAll(everything);
-  }, [patioId]);
+  }
 
   const setFilter = useCallback((stars: number | null) => {
     filterRef.current = stars;
@@ -161,5 +182,8 @@ export function usePatioReviews(
   // Todo lo que la ficha conoce: la lista y las reseñas con foto del menú.
   const known = useMemo(() => all ?? union(paged?.list ?? [], paged?.photos ?? []), [all, paged]);
 
-  return { summary, list, known, hasMore, loadMore, loadingMore, filter, setFilter, refresh, ensureListed };
+  // Ya se sabe cuántas hay y su promedio (aunque sean cero): la ficha abre con su calificación.
+  const ready = !!paged || !!all;
+
+  return { summary, list, known, hasMore, loadMore, loadingMore, filter, setFilter, refresh, ensureListed, ready };
 }

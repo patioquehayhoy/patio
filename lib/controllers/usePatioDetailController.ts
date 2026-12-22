@@ -1,9 +1,11 @@
 import { patioCardOpenState } from '@/lib/patio-card-info';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Linking } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
+import { getPatioHighlights, getProStatus, type PatioHighlights } from '@/lib/business-pro';
+import { getBusinessStats, getDishLikeCounts, peekBusinessStats, type BusinessStats, type DishLikeCount } from '@/lib/business-stats';
 import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
 import { offerLunchReminderOnce } from '@/lib/first-save-offer';
 import {
@@ -19,13 +21,36 @@ import { publicCurrency, publicPrice } from '@/lib/prices';
 import { getPatioRating, type AuthorReview, type PatioRating, type PublicPatioReview } from '@/lib/ratings';
 import { sharePatio } from '@/lib/share-patio';
 import { registerPatioView } from '@/lib/stats';
-import { usePatioReviews } from '@/lib/controllers/usePatioReviews';
+import { refreshKnownLocation } from '@/lib/use-known-location';
+import { hasLoadedReviews, usePatioReviews } from '@/lib/controllers/usePatioReviews';
 import { demoPhotoHash } from '@/lib/demo-photo-hashes';
 import { DEMO_ME } from '@/lib/demo-community';
 import { noWidow } from '@/lib/typography';
 import { phoneCallUrl, whatsappUrl } from '@/lib/business-contact';
 
 type PatioParam = string | string[] | undefined;
+
+// Lo más que la ficha espera, después de llegar ella, a lo que dibuja al abrir (seguidores,
+// calificación, distancia, su menú, su promoción y los «me gusta»): casi siempre llega todo junto;
+// si algo tarda más, abre y eso llega después.
+const HERO_WAIT_MS = 500;
+const NO_HIGHLIGHTS: PatioHighlights = { featuredDish: null, notice: null };
+const likesByDish = (counts: DishLikeCount[]) => Object.fromEntries(counts.map((dish) => [dish.dishName, dish.likes]));
+const wait = (ms: number) => new Promise<void>((resolve) => { setTimeout(resolve, ms); });
+
+// El menú vigente de un lugar (el de hoy o, sin él, la carta); sin platillos, ninguno.
+async function loadLiveMenu(id: string): Promise<FonditaPublicMenu | null> {
+  const menu = await fetchMenuForFondita(id);
+  return menu.sections.length ? menu : null;
+}
+
+// El lugar como lo ve la gente. En desarrollo, los de ejemplo traen su menú publicado (Mi Patio,
+// el tuyo): el de muestra sin menú salía primero y luego cambiaba el precio. En la tienda, los de
+// muestra no existen en el servidor y salen al momento.
+function loadPlace(id: string): Promise<Patio | null> {
+  const sample = __DEV__ ? null : getPatioById(id);
+  return sample ? Promise.resolve(sample) : fetchFonditaById(id).then((found) => found ?? getPatioById(id));
+}
 
 const DEMO_PROFILE_REVIEWS: PublicPatioReview[] = [
   {
@@ -223,7 +248,7 @@ function patioStatus(patio: Patio): boolean | null {
   return patioCardOpenState(patio);
 }
 
-export function usePatioDetailController(id: PatioParam) {
+export function usePatioDetailController(id: PatioParam, { own = false }: { own?: boolean } = {}) {
   const [patio, setPatio] = useState<Patio | null>(null);
   const [loading, setLoading] = useState(true);
   const [liveMenu, setLiveMenu] = useState<FonditaPublicMenu | null>(null);
@@ -232,9 +257,20 @@ export function usePatioDetailController(id: PatioParam) {
   // «Seguir» en naranja y medio segundo después cambiaba a «Siguiendo».
   const [savedKnown, setSavedKnown] = useState(() => peekFavoritePatioIds() !== null);
   const [userReview, setUserReview] = useState<PatioRating | null>(null);
+  // Seguidores y «me gusta» del lugar: llegan con la ficha (ver abajo).
+  const [stats, setStats] = useState<BusinessStats | null>(() => {
+    const clean = cleanParam(id);
+    return clean ? peekBusinessStats(clean) ?? null : null;
+  });
+  // Lo que va arriba y en el menú también llega con la ficha: su promoción y su platillo
+  // recomendado, los «me gusta» de cada platillo y, en la tuya, la estrella de Pro. Antes los pedía
+  // la ficha ya abierta y la promoción aparecía después, empujando el menú (Parco, 22 dic 2026).
+  const [highlights, setHighlights] = useState<PatioHighlights>(NO_HIGHLIGHTS);
+  const [dishLikeCounts, setDishLikeCounts] = useState<Record<string, number>>({});
+  const [ownPro, setOwnPro] = useState(false);
   const cleanId = cleanParam(id);
   const patioId = patio?.id;
-  const reviewsPaged = usePatioReviews(patioId, withDemoProfileReviews);
+  const reviewsPaged = usePatioReviews(cleanId, withDemoProfileReviews);
   const refreshReviews = reviewsPaged.refresh;
 
   useEffect(() => {
@@ -242,30 +278,55 @@ export function usePatioDetailController(id: PatioParam) {
     setPatio(null);
     setLiveMenu(null);
     setUserReview(null);
+    setHighlights(NO_HIGHLIGHTS);
+    setDishLikeCounts({});
+    setOwnPro(false);
     // Con la copia en memoria se sabe de inmediato; si no, se espera al disco.
     const known = peekFavoritePatioIds();
     setIsSaved(!!cleanId && !!known?.includes(cleanId));
     setSavedKnown(known !== null);
     setLoading(true);
     if (!cleanId) {
+      setStats(null);
       setLoading(false);
       return;
     }
 
-    const mock = getPatioById(cleanId);
-    if (mock) {
-      setPatio(mock);
-      setLoading(false);
-      return;
-    }
-
-    fetchFonditaById(cleanId).then((found) => {
+    // Todo se pide junto con la ficha y ella lo espera: así abre ya con sus seguidores, su
+    // calificación, la distancia y su menú, y nada se reacomoda enfrente (Parco, 22 dic 2026:
+    // «se reacomodan los seguidores»; en su video la calificación llegaba después y bajaba los
+    // datos a su renglón). Los seguidores y las reseñas que ya se sabían de ese lugar se ven de
+    // una vez y se ponen al día; el menú siempre se espera, para no enseñar uno viejo.
+    const knownStats = peekBusinessStats(cleanId);
+    setStats(knownStats ?? null);
+    const statsLoad = getBusinessStats(cleanId).then((value) => { if (active) setStats(value); }).catch(() => {});
+    const reviewsLoad = refreshReviews();
+    const menuArrived = loadLiveMenu(cleanId).then((menu) => { if (active) setLiveMenu(menu); }).catch(() => {});
+    const highlightsArrived = getPatioHighlights(cleanId).then((value) => { if (active) setHighlights(value); }).catch(() => {});
+    const likesArrived = getDishLikeCounts(cleanId).then((counts) => { if (active) setDishLikeCounts(likesByDish(counts)); }).catch(() => {});
+    const proArrived = own ? getProStatus(cleanId).then((status) => { if (active) setOwnPro(!!status?.proUntil); }).catch(() => {}) : null;
+    const statsArrived = knownStats === undefined ? statsLoad : null;
+    const reviewsArrived = hasLoadedReviews(cleanId) ? null : reviewsLoad;
+    loadPlace(cleanId).then(async (found) => {
+      if (!active) return;
+      if (found) await Promise.race([Promise.all([statsArrived, reviewsArrived, menuArrived, highlightsArrived, likesArrived, proArrived, refreshKnownLocation()]), wait(HERO_WAIT_MS)]);
       if (!active) return;
       setPatio(found);
       setLoading(false);
     }).catch(() => { if (active) setLoading(false); });
     return () => { active = false; };
-  }, [cleanId]);
+  }, [cleanId, own, refreshReviews]);
+
+  // Se vuelven a contar cuando la persona lo sigue o deja de seguir, para que el número no se
+  // quede atrás.
+  const statsSaved = useRef(isSaved);
+  useEffect(() => {
+    if (!cleanId || statsSaved.current === isSaved) return;
+    statsSaved.current = isSaved;
+    let active = true;
+    getBusinessStats(cleanId).then((value) => { if (active) setStats(value); }).catch(() => {});
+    return () => { active = false; };
+  }, [cleanId, isSaved]);
 
   useEffect(() => {
     if (!patioId) return;
@@ -278,29 +339,36 @@ export function usePatioDetailController(id: PatioParam) {
     return () => { active = false; };
   }, [patioId]);
 
+  const focusedOnce = useRef<string | undefined>(undefined);
   useFocusEffect(
     useCallback(() => {
-      if (!patioId) return undefined;
+      if (!cleanId) return undefined;
       let active = true;
-      void refreshReviews();
-      // Volver del editor debe traer la disponibilidad actual, incluso si la
-      // pestaña Mi Patio siguió montada. DEV usa la misma conversión pública.
-      fetchMenuForFondita(patioId).then((menu) => {
-        if (active) setLiveMenu(menu.sections.length ? menu : null);
-      }).catch(() => {});
-      fetchFonditaById(patioId).then((found) => {
-        if (active && found) setPatio(found);
-      }).catch(() => {});
-      Promise.all([getPatioRating(patioId), getFavoritePatioIds()]).then(([rating, favoriteIds]) => {
+      // Al abrirla ya se pidió todo junto (arriba). Al volver a ella, se pone al día: volver del
+      // editor debe traer la disponibilidad actual, incluso si la pestaña Mi Patio siguió
+      // montada. DEV usa la misma conversión pública.
+      const back = focusedOnce.current === cleanId;
+      focusedOnce.current = cleanId;
+      if (back) {
+        void refreshReviews();
+        loadLiveMenu(cleanId).then((menu) => { if (active) setLiveMenu(menu); }).catch(() => {});
+        loadPlace(cleanId).then((found) => {
+          if (active && found) setPatio(found);
+        }).catch(() => {});
+        // En Mi Patio, la promoción recién mandada ya se ve al volver.
+        getPatioHighlights(cleanId).then((value) => { if (active) setHighlights(value); }).catch(() => {});
+        if (own) getProStatus(cleanId).then((status) => { if (active) setOwnPro(!!status?.proUntil); }).catch(() => {});
+      }
+      Promise.all([getPatioRating(cleanId), getFavoritePatioIds()]).then(([rating, favoriteIds]) => {
         if (active) {
           setUserReview(rating);
-          setIsSaved(favoriteIds.includes(patioId));
+          setIsSaved(favoriteIds.includes(cleanId));
         }
       }).catch(() => {});
       return () => {
         active = false;
       };
-    }, [patioId, refreshReviews]),
+    }, [cleanId, own, refreshReviews]),
   );
 
   const status = useMemo(() => (patio ? patioStatus(patio) : null), [patio]);
@@ -401,6 +469,12 @@ export function usePatioDetailController(id: PatioParam) {
     loading,
     patio,
     patioId,
+    businessStats: stats,
+    highlights,
+    setHighlights,
+    dishLikeCounts,
+    setDishLikeCounts,
+    ownPro,
     priceLabel,
     menuPrices,
     carta,

@@ -413,9 +413,35 @@ test('swiping: the row carries its own margin, so nothing touches the buttons mi
 test('the ficha decides the meta line by measuring, never by cutting it under the button', () => {
   const ficha = fs.readFileSync(path.join(root, 'app/patio/[id].tsx'), 'utf8');
   assert.doesNotMatch(ficha, /heroMeta: \{ height:/, 'the row grows instead of cutting');
-  assert.match(ficha, /const metaStacked = metaRowWidth > 0 && metaLineWidth > metaRoom;/);
+  assert.match(ficha, /const metaStacked = !!metaRowWidth && \(metaLineWidth \?\? 0\) > metaRoom;/);
   assert.match(ficha, /metaMeasure: \{ position: 'absolute'/);
   assert.doesNotMatch(ficha, /setMetaStacked/);
+  // Al abrir nada se mueve (Parco, 22 dic 2026: «se reacomodan los seguidores» y «que
+  // simplemente abra en la posición que es»). En su tercer video el nombre se veía antes de que la
+  // foto creciera con él (bajaba 12) y la promoción llegaba después, empujando el menú: la ficha
+  // sigue en la rueda hasta medir su encabezado con la forma que va a tener (se vuelve a montar
+  // con cada forma, así su alto siempre es el de lo que se ve), el nombre que cabe, la columna de
+  // «me gusta» y el renglón de datos; y se ve completa de una vez.
+  assert.match(ficha, /<View key=\{identityShape\} style=\{s\.heroIdentity\} onLayout=\{\(event\) => \{/);
+  assert.match(ficha, /setIdentityLayout\(\(current\) => \(current\?\.shape === identityShape && current\.height === height \? current : \{ shape: identityShape, height \}\)\);/);
+  assert.match(ficha, /const settled = metaKnown && identityLayout\?\.shape === identityShape && titleFit === titleShape && likeMeasuredFor === patio\.id && !!facts;/);
+  assert.match(ficha, /style=\{shown \? undefined : s\.unmeasured\}/, 'the whole list, not only the name');
+  assert.match(ficha, /!shown && s\.unmeasured,\n {8}\]\}/, 'the photo behind too');
+  assert.match(ficha, /\{!shown && <View style=\{\[StyleSheet\.absoluteFill, s\.container, \{ paddingTop: insets\.top \+ 8 \}\]\}>\{loadingBody\}<\/View>\}/, 'the same spinner in the same place until then');
+  assert.match(ficha, /if \(shownFor\.current !== placeId\) setSettleGaveUp\(placeId\); \}, 1000\)/, 'never stuck on the spinner');
+  assert.doesNotMatch(ficha, /getBusinessStats|getPatioHighlights|getDishLikeCounts|getProStatus/, 'the controller brings them with the place');
+  // Todo lo que se dibuja al abrir llega con la ficha: seguidores, calificación, distancia, menú,
+  // promoción y platillo recomendado, «me gusta» por platillo y la estrella de Pro.
+  const controller = fs.readFileSync(path.join(root, 'lib/controllers/usePatioDetailController.ts'), 'utf8');
+  assert.match(controller, /if \(found\) await Promise\.race\(\[Promise\.all\(\[statsArrived, reviewsArrived, menuArrived, highlightsArrived, likesArrived, proArrived, refreshKnownLocation\(\)\]\), wait\(HERO_WAIT_MS\)\]\);/);
+  assert.match(controller, /const reviewsPaged = usePatioReviews\(cleanId, withDemoProfileReviews\);/, 'reviews start with the place, not after it');
+  assert.match(controller, /const back = focusedOnce\.current === cleanId;/, 'coming back refreshes in place; opening already asked for everything');
+  // En el segundo video, Mi Patio salía con el precio del lugar de muestra («$90–125») y luego
+  // cambiaba a «Menú $85»: en desarrollo la ficha se lee con su menú publicado desde el principio.
+  assert.match(controller, /const sample = __DEV__ \? null : getPatioById\(id\);/);
+  assert.match(controller, /loadPlace\(cleanId\)\.then\(async \(found\) => \{/);
+  assert.match(fs.readFileSync(path.join(root, 'lib/controllers/usePatioReviews.ts'), 'utf8'), /if \(inflight\.current\) return inflight\.current;/, 'one load at a time: coming back never cancels the one the ficha waits for');
+  assert.match(fs.readFileSync(path.join(root, 'lib/business-stats.ts'), 'utf8'), /known\.set\(negocioId, stats\);/);
 });
 
 test('arriving at a dish: a third down, lit in the system gray, gone with your first gesture, never by time', () => {

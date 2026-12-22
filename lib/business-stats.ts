@@ -8,7 +8,15 @@ import { getDemoBusinessSnapshot } from './business-demo';
 // 2026-11-02). Los «me gusta» no se muestran como número público.
 export type BusinessStats = { saves: number; dishLikes: number; reviews: number };
 
-export async function getBusinessStats(negocioId: string): Promise<BusinessStats | null> {
+// Lo último que se supo de cada lugar: la ficha abre con sus seguidores ya puestos y no se
+// reacomoda cuando llegan (Parco, 22 dic 2026).
+const known = new Map<string, BusinessStats | null>();
+
+/**
+ * Los números de un lugar sin esperar: los de ejemplo, o los últimos que se pidieron.
+ * `undefined` si todavía no se saben.
+ */
+export function peekBusinessStats(negocioId: string): BusinessStats | null | undefined {
   const snapshot = getDemoBusinessSnapshot(negocioId);
   if (snapshot) return snapshot.stats;
   if (!/^[0-9a-f-]{36}$/i.test(negocioId)) {
@@ -17,10 +25,17 @@ export async function getBusinessStats(negocioId: string): Promise<BusinessStats
     const demo = getDemoPatioStats(negocioId);
     return demo ? { saves: demo.followers, dishLikes: demo.dishLikes.length, reviews: demo.ratingCount } : null;
   }
+  return known.get(negocioId);
+}
+
+export async function getBusinessStats(negocioId: string): Promise<BusinessStats | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(negocioId) || getDemoBusinessSnapshot(negocioId)) return peekBusinessStats(negocioId) ?? null;
   const { data, error } = await supabase.rpc('business_stats', { target: negocioId });
   if (error) throw error;
   const row = Array.isArray(data) ? data[0] : data;
-  return { saves: Number(row?.saves ?? 0), dishLikes: Number(row?.dish_likes ?? 0), reviews: Number(row?.reviews ?? 0) };
+  const stats = { saves: Number(row?.saves ?? 0), dishLikes: Number(row?.dish_likes ?? 0), reviews: Number(row?.reviews ?? 0) };
+  known.set(negocioId, stats);
+  return stats;
 }
 
 /** «128 seguidores»; «0 seguidores» también, como Instagram. */

@@ -25,6 +25,11 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   deslizar el dedo como Bolsa y VoiceOver por hora; el número grande compara a esta hora.
 - [x] Quién le dio «me gusta» a tu promoción, en Actividad, con su imagen, y la campana se prende
   (migración 20261222120000 aplicada). Las caras sin «+N» y la cuenta corta en la frase (1.2k).
+- [x] El titular de la gráfica como las frases de «Lo de hoy» (opción B): no brinca ni oscurece barras.
+- [x] La ficha abre completa: todo llega junto (calificación, precio al día, promoción, «me gusta»)
+  y se ve de una vez, con el encabezado ya medido.
+- [ ] **QA de Parco:** abrir Mi Patio y varias fichas (con y sin promoción, nombre largo, letra
+  grande): que nada se mueva al abrir.
 - [ ] **QA de Parco:** la campana con su punto en el negocio de ejemplo; en Actividad, la fila de la
   promoción (186): tocarla sube tu ficha a la promoción. Con letra grande y en claro.
 - [ ] **QA de Parco:** el menú con números (la gente, tu ficha, letra grande) y tocar un «me gusta»

@@ -43,13 +43,17 @@ type Profile = { user_id: string; display_name: string; handle?: string; avatar_
 type PublicCollection = EditorialList;
 type LoadState = 'loading' | 'ready' | 'missing' | 'error';
 // Secciones del perfil (2026-11-16), como en las redes: una fila para cambiar
-// entre lo que comió (fotos), lo que contó (reseñas) y lo que recomienda
-// (sus lugares y sus listas).
+// entre lo que contó (reseñas), lo que comió (fotos) y lo que recomienda (sus listas).
+// Reseñas primero (Parco y Jev, 22 dic 2026; docs/design/perfil-pestanas-2026-12-22.png):
+// cada foto sale de una reseña y la foto es opcional, así que una reseña sin foto no
+// sale en Fotos; quien abre un perfil quiere ver primero sus reseñas (Jev: 80 % desde
+// una reseña, 73 % el de un amigo, 83 % los negocios). Instagram abre en la cuadrícula
+// porque ahí toda publicación lleva foto.
 type ProfileSection = 'fotos' | 'resenas' | 'listas';
 const SECTIONS = [
+  { key: 'resenas', label: 'Reseñas', icon: 'star-outline', iconOn: 'star' },
   // Fotos: la cuadrícula de 3 de Instagram (components/choice, `GridGlyph`).
   { key: 'fotos', label: 'Fotos', icon: 'cuadricula', iconOn: 'cuadricula' },
-  { key: 'resenas', label: 'Reseñas', icon: 'star-outline', iconOn: 'star' },
   { key: 'listas', label: 'Listas', icon: 'list-outline', iconOn: 'list' },
 ] as const satisfies readonly { key: ProfileSection; label: string; icon: TabIcon; iconOn: TabIcon }[];
 
@@ -268,8 +272,9 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const tileHeight = tileWidth * TILE_RATIO;
   const rows = Array.from({ length: Math.ceil(photos.length / 3) }, (_, row) => photos.slice(row * 3, row * 3 + 3));
   const locked = !!profile && profile.visibility === 'private' && !own && follow !== 'accepted';
-  // Abre en la primera sección que tiene algo.
-  const section: ProfileSection = picked ?? (photos.length ? 'fotos' : activity.length ? 'resenas' : 'listas');
+  // Abre en la primera sección que tiene algo; sin nada, en la primera.
+  const filled: Record<ProfileSection, boolean> = { resenas: activity.length > 0, fotos: photos.length > 0, listas: lists.length > 0 };
+  const section: ProfileSection = picked ?? SECTIONS.find(({ key }) => filled[key])?.key ?? SECTIONS[0].key;
   const isMine = own || root;
   const author = { name: profile?.display_name || 'Sin nombre', avatarUrl: profile?.avatar_url };
   const { likes, comments, toggleLike } = useReviewPosts(section === 'resenas' ? activity : null, profile?.user_id ?? '');
@@ -514,7 +519,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                     onPress={() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.id } })} />
                 ))}
               </View>
-            ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Todavía no hay listas públicas.')}</Text>)}
+            ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(isMine ? 'Las listas que agregues a tu perfil se ven aquí.' : 'Todavía no hay listas públicas.')}</Text>)}
           </>}
         </ScrollView>
       )}

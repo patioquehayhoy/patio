@@ -22,9 +22,24 @@ demás:
   `removeFollower` (`lib/profile-privacy.ts`).
 - Sus tres números con el mismo aire entre ellos y el último a la orilla del botón
   (`space-between`); con columnas iguales quedaban 35 y 13 entre ellos.
-- Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Fotos (la cuadrícula
-  de 3 de Instagram, `'cuadricula'`, dibujada con el trazo de Ionicons porque Ionicons no la
-  trae; `apps` es de nueve puntos y parecía un teclado), Reseñas (estrella), Listas.
+- Pestañas con ícono y rayita (`IconTabs` en `components/choice.tsx`): Reseñas (estrella), Fotos
+  (la cuadrícula de 3 de Instagram, `'cuadricula'`, dibujada con el trazo de Ionicons porque
+  Ionicons no la trae; `apps` es de nueve puntos y parecía un teclado) y Listas.
+- **Reseñas primero** (Parco y Jev, 22 dic 2026; `docs/design/perfil-pestanas-2026-12-22.png`,
+  `docs/research/jev_perfil_pestanas_2026-12-22.py`, 36 comensales y 24 negocios): cada foto sale
+  de una reseña y la foto es opcional, así que una reseña sin foto no sale en Fotos y, al salir,
+  un perfil con tres reseñas y una foto abría en un solo cuadro. Quien abre un perfil quiere ver
+  primero sus reseñas: 80 % desde una reseña, 73 % el de un amigo, 50 % el propio y 83 % de los
+  negocios (Fotos 18, 14, 32 y 16 %; Listas 2, 14, 18 y 1 %). Instagram abre en la cuadrícula
+  porque ahí toda publicación lleva foto. Abre en la primera que tiene algo y, sin nada, en
+  Reseñas; mientras carga, la forma enseña una reseña (`ProfileShape`).
+- **Sus listas son las que puso en su perfil** («Agregar al perfil» / «Quitar del perfil», como
+  Spotify, en el «···» de la lista y en el de Listas del mapa; `setCollectionOnProfile`): la lista
+  queda pública para quien puede ver su perfil (perfil privado y bloqueos, `resolve_list`).
+  Quitarla no la hace privada: su enlace sigue abriendo; «Hacer privada» la saca también del
+  perfil y lo dice. Antes ningún perfil real tenía listas: nacían privadas y compartir las dejaba
+  «con enlace». Jev: armar una lista es tan probable como reseñar (2.2 de 4) y más que subir una
+  foto (1.9); es lo que tendrán muchos que no reseñan.
 - «Guardar lista» (12 dic; `docs/LISTAS_VIRALES_2026-12-06.md` §3.5): la acción en acento de la
   lista de alguien; guardada, «Guardada» en gris. Sigue siendo de su autor y cambia con él.
   Vive en «Guardadas» (`components/saved-lists-group.tsx`, `lib/saved-lists.ts`). El autor ve
@@ -32,8 +47,10 @@ demás:
 - Una lista de alguien (`app/coleccion-publica/[id].tsx`) no repite nada: «Seguir» solo si no
   la seguías al abrir (como el autor de un post en Instagram), sin «Lugares 3» encima (la fila
   del perfil ya lo dijo) y su foto en el mismo gris que en su perfil.
+- Reseñas: las mismas publicaciones que se abren desde una foto.
 - Fotos: cuadrícula de 3 de orilla a orilla, 2 entre cuadros, verticales de 3:4, sin esquinas.
-- Reseñas: las mismas publicaciones que se abren desde una foto. Listas: como antes.
+- Listas: como índice de revista (16 dic); en tu perfil vacío, «Las listas que agregues a tu
+  perfil se ven aquí.»
 
 Cada reseña es un post (`components/review-post.tsx`), sin caja: arriba quién y, debajo, el
 lugar (tocarlo abre la ficha arriba, la ficha nunca abre con foto grande); las fotos de orilla

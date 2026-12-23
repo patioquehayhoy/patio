@@ -391,6 +391,21 @@ test('«Hacer privada» is the last word: a change on its way never opens the li
   assert.equal((await collections.getCollection('local-1')).visibility, 'private');
 });
 
+// «Agregar al perfil» / «Quitar del perfil» (Spotify; Parco y Jev, 22 dic 2026): la lista sale en la
+// pestaña «Listas» de tu perfil; quitarla no la hace privada (su enlace sigue abriendo).
+test('a list goes on your profile as public and comes off with its link still working', async () => {
+  const f = fixture();
+  const collections = f.load('lib/collections.ts');
+  f.server.state.rpc = publishOk;
+  f.values.set('patio:collections:v1', JSON.stringify([ownList({ visibility: 'private', remoteId: undefined })]));
+  const added = await collections.setCollectionOnProfile(await collections.getCollection('local-1'), true);
+  assert.equal(added.visibility, 'public');
+  const removed = await collections.setCollectionOnProfile(added, false);
+  assert.equal(removed.visibility, 'unlisted');
+  assert.deepEqual(f.server.sent.filter(([name]) => name === 'publish_collection').map(([, params]) => params.p_visibility), ['public', 'unlisted']);
+  assert.equal((await collections.getCollection('local-1')).visibility, 'unlisted');
+});
+
 test('sharing asks the server for the link; no screen builds it with the id of the list', async () => {
   const f = fixture();
   const collections = f.load('lib/collections.ts');

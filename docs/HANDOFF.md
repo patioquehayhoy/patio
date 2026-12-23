@@ -1,6 +1,15 @@
 # HANDOFF
 
-## Cierre 2026-12-22, noche (Claude) · QA de Parco y «Cargar» — retomar aquí
+## Cierre 2026-12-22, última (Claude) · el perfil abre en Reseñas y «Agregar al perfil» — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 22 dic, cierre). Parco me dejó el orden de
+las pestañas del perfil: con Jev, Reseñas · Fotos · Listas (abre en la primera con algo; sin nada,
+en Reseñas). «Agregar al perfil» / «Quitar del perfil» en el «···» de la lista y en Listas del mapa:
+la pestaña «Listas» ya no sale vacía en perfiles reales. Página 36 del sistema. Nada que aplicar en
+Supabase. **Siguiente:** QA de Parco en su iPhone, su ajuste a las licencias de fuentes y los pasos
+de salida.
+
+## Cierre 2026-12-22, noche (Claude) · QA de Parco y «Cargar»
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 22 dic, noche). De la QA de Parco: el
 contorno encima del vidrio (círculos y cápsulas se veían cortados), el buscador del mapa como una

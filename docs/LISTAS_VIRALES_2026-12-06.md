@@ -11,6 +11,8 @@
 > **Estado al 12 dic:** construido el cierre del hueco (§2) y «Guardar lista» como §3.5
 > (migraciones 20261212090000 y 20261212100000). Faltan el dominio y la página (§7), la lista
 > entre todos (§3.3) y «Agregar al perfil».
+>
+> **22 dic:** construido «Agregar al perfil» / «Quitar del perfil» (hueco 4 cerrado).
 
 **Lado difícil hoy: el negocio que publica su menú diario.** Estos bucles crecen el lado
 fácil (comensales) y ayudan al difícil porque cada lista manda gente a los negocios. Nada de
@@ -186,7 +188,7 @@ build de tienda. App Store `ascAppId 6760884735` (`eas.json`), equipo `JK2N262L7
 2. **El enlace no se puede cortar**: usa el id de la lista; no hay código que cambie.
 3. **Bloqueo a medias**: quien te bloqueó sigue abriendo tus listas por enlace; sin sesión no
    aplica ningún bloqueo.
-4. **Nadie puede poner una lista en su perfil**: no hay control para `public`, así que la
+4. **Nadie puede poner una lista en su perfil** (cerrado el 22 dic con «Agregar al perfil»): no hay control para `public`, así que la
    pestaña «Listas» de un perfil real y «armó la lista…» en «De quienes sigues» quedan vacías.
 5. **Descripción**: la app deja 300 letras y la base 240; con más de 240, compartir falla con
    «Revisa tu conexión».

@@ -17,7 +17,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Animated, Keyboard, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 import { ActionSheet, MenuRow, menuWidthFor, type ActionSheetOption } from '@/components/action-sheet';
-import { createCollection, deleteCollection, movePatiosToCollection, makeCollectionPrivate, normalizeCollectionTitle, renameCollection, setCollectionsPinned, shareableCollection, type PatioCollection } from '@/lib/collections';
+import { createCollection, deleteCollection, movePatiosToCollection, makeCollectionPrivate, normalizeCollectionTitle, renameCollection, setCollectionOnProfile, setCollectionsPinned, shareableCollection, type PatioCollection } from '@/lib/collections';
 import { ahoraCDMX, atHour, DIA_CORTO, DIAS_ORDEN_LUNES, estaAbiertoAhora, hhmmToDate, minutosAHHMM, type HorarioSemanal } from '@/lib/horario';
 import { LibrarySheet } from '@/components/library-sheet';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
@@ -431,7 +431,13 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   const makePrivate = (collection: PatioCollection) => confirmMakePrivate(() => void runListAction(async () => {
     onCollectionUpdated?.(await makeCollectionPrivate(collection));
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-  }));
+  }), collection.visibility === 'public');
+
+  // «Agregar al perfil» / «Quitar del perfil» (Spotify), igual que en la lista.
+  const toggleProfile = (collection: PatioCollection) => void runListAction(async () => {
+    onCollectionUpdated?.(await setCollectionOnProfile(collection, collection.visibility !== 'public'));
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+  });
 
   const removeCollection = (collection: PatioCollection) => {
     Alert.alert(
@@ -502,6 +508,17 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
     );
   };
 
+  // Lo de cada lista, en su «···»; el alto del menú se calcula con estas mismas opciones.
+  const listMenuFor = (collection: PatioCollection): ActionSheetOption[] => [
+    { label: 'Compartir', icon: 'arrow-redo-outline', onPress: () => shareCollection(collection) },
+    ...(collection.visibility === 'public'
+      ? [{ label: 'Quitar del perfil', icon: 'person-remove-outline' as const, onPress: () => toggleProfile(collection) }]
+      : collection.patioIds.length ? [{ label: 'Agregar al perfil', icon: 'person-add-outline' as const, onPress: () => toggleProfile(collection) }] : []),
+    { label: 'Renombrar', icon: 'pencil', onPress: () => startRename(collection) },
+    ...(collection.visibility !== 'private' ? [{ label: 'Hacer privada', icon: 'lock-closed-outline' as const, onPress: () => makePrivate(collection) }] : []),
+    { label: 'Seleccionar varias', icon: 'checkmark-circle-outline', onPress: () => beginListSelection(collection.id) },
+    { label: 'Eliminar', icon: 'trash-outline', destructive: true, onPress: () => removeCollection(collection) },
+  ];
   const openListActions = (collection: PatioCollection) => {
     Haptics.selectionAsync().catch(() => {});
     const anchor = moreRefs.current.get(collection.id);
@@ -515,7 +532,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       const spaceBelow = bottomEdge - below;
       const spaceAbove = above - topEdge;
       const left = Math.min(Math.max(insets.left + 8, x + width - menuWidth), viewport.width - insets.right - menuWidth - 8);
-      const estimatedHeight = 34 * viewport.fontScale + (collection.visibility === 'private' ? 4 : 5) * Math.max(46, 23 * viewport.fontScale + 16);
+      const estimatedHeight = 34 * viewport.fontScale + listMenuFor(collection).length * Math.max(46, 23 * viewport.fontScale + 16);
       setActionsLayout(spaceBelow >= estimatedHeight || spaceBelow >= spaceAbove
         ? { top: below, left, width: menuWidth, maxHeight: spaceBelow }
         : { bottom: viewport.height - above, left, width: menuWidth, maxHeight: spaceAbove });
@@ -529,13 +546,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
     setActionsTarget(null);
   };
   const closeListMenu = () => { setActionsTarget(null); };
-  const listMenuOptions: ActionSheetOption[] = actionsTarget ? [
-    { label: 'Compartir', icon: 'arrow-redo-outline', onPress: () => shareCollection(actionsTarget) },
-    { label: 'Renombrar', icon: 'pencil', onPress: () => startRename(actionsTarget) },
-    ...(actionsTarget.visibility !== 'private' ? [{ label: 'Hacer privada', icon: 'lock-closed-outline' as const, onPress: () => makePrivate(actionsTarget) }] : []),
-    { label: 'Seleccionar varias', icon: 'checkmark-circle-outline', onPress: () => beginListSelection(actionsTarget.id) },
-    { label: 'Eliminar', icon: 'trash-outline', destructive: true, onPress: () => removeCollection(actionsTarget) },
-  ] : [];
+  const listMenuOptions: ActionSheetOption[] = actionsTarget ? listMenuFor(actionsTarget) : [];
 
 
   const selectedLists = collections.filter((item) => selectedListIds.includes(item.id));

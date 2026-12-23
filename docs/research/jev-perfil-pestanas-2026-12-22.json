@@ -1,0 +1,5774 @@
+{
+ "estudio": {
+  "nombre": "perfil-pestanas",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas. Cada persona tiene un perfil, como en Instagram: su foto, su nombre, cuántas reseñas tiene y cuántos la siguen; debajo, tres pestañas con lo que ha hecho en la app.",
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican lo que venden hoy y la gente cercana lo ve en un mapa. La gente puede reseñar los lugares (estrellas, unas palabras y fotos opcionales) y armar listas de sus lugares favoritos."
+  },
+  "preguntas": [
+   {
+    "id": "hace_resena",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Comiste en una fonda nueva y la app te pregunta qué tal estuvo. ¿Qué tan probable es que escribas una reseña con estrellas y unas palabras?"
+   },
+   {
+    "id": "sube_foto",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tan probable es que le tomes foto a tu platillo y la subas a la app?"
+   },
+   {
+    "id": "arma_lista",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tan probable es que armes una lista con tus lugares favoritos (por ejemplo «Para comer cerca de la oficina») y la pongas en tu perfil para que la vean quienes te siguen?"
+   },
+   {
+    "id": "desde_resena",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "fotos": "Sus fotos de platillos en cuadrícula, nueve por pantalla, como en Instagram. Solo salen las reseñas que llevan foto; tocar una foto abre su reseña.",
+     "resenas": "Sus reseñas, una debajo de otra: el lugar, las estrellas, lo que escribió y su foto si subió. Caben una o dos por pantalla.",
+     "listas": "Sus listas de lugares: el nombre de cada lista, cuántos lugares tiene y cuáles. Solo si armó listas y las puso en su perfil."
+    },
+    "texto": "En una fonda lees la reseña de alguien que no conoces y tocas su nombre: se abre su perfil. Para decidir si le crees, ¿cuál de las `opciones` te sirve más ver primero?"
+   },
+   {
+    "id": "amigo",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "fotos": "Sus fotos de platillos en cuadrícula, nueve por pantalla, como en Instagram. Solo salen las reseñas que llevan foto; tocar una foto abre su reseña.",
+     "resenas": "Sus reseñas, una debajo de otra: el lugar, las estrellas, lo que escribió y su foto si subió. Caben una o dos por pantalla.",
+     "listas": "Sus listas de lugares: el nombre de cada lista, cuántos lugares tiene y cuáles. Solo si armó listas y las puso en su perfil."
+    },
+    "texto": "Abres el perfil de un amigo que sigues porque quieres saber a dónde ir a comer hoy. ¿Cuál de las `opciones` te sirve más ver primero?"
+   },
+   {
+    "id": "propio",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "fotos": "Sus fotos de platillos en cuadrícula, nueve por pantalla, como en Instagram. Solo salen las reseñas que llevan foto; tocar una foto abre su reseña.",
+     "resenas": "Sus reseñas, una debajo de otra: el lugar, las estrellas, lo que escribió y su foto si subió. Caben una o dos por pantalla.",
+     "listas": "Sus listas de lugares: el nombre de cada lista, cuántos lugares tiene y cuáles. Solo si armó listas y las puso en su perfil."
+    },
+    "texto": "Abres tu propio perfil. ¿Cuál de las `opciones` prefieres ver primero?"
+   },
+   {
+    "id": "trae_clientes",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "fotos": "Que la gente suba fotos de tus platillos (también salen en tu menú, en ese platillo).",
+     "resenas": "Que la gente escriba reseñas de tu negocio con estrellas y unas palabras.",
+     "listas": "Que la gente meta tu lugar en sus listas de favoritos y las comparta por WhatsApp."
+    },
+    "texto": "Pensando en tu negocio, ¿cuál de las `opciones` crees que te trae más clientes nuevos?"
+   },
+   {
+    "id": "perfil_cliente",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "fotos": "Sus fotos de platillos en cuadrícula, nueve por pantalla, como en Instagram. Solo salen las reseñas que llevan foto; tocar una foto abre su reseña.",
+     "resenas": "Sus reseñas, una debajo de otra: el lugar, las estrellas, lo que escribió y su foto si subió. Caben una o dos por pantalla.",
+     "listas": "Sus listas de lugares: el nombre de cada lista, cuántos lugares tiene y cuáles. Solo si armó listas y las puso en su perfil."
+    },
+    "texto": "Alguien dejó una reseña de tu negocio y tocas su nombre: se abre su perfil. ¿Cuál de las `opciones` te sirve más ver primero para saber quién es?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.105,
+      "resenas": 0.89,
+      "listas": 0.005
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.105,
+      "resenas": 0.8049999999999999,
+      "listas": 0.09
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.305,
+      "resenas": 0.395,
+      "listas": 0.3
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.44
+    },
+    "sube_foto": {
+     "score": 1.98
+    },
+    "arma_lista": {
+     "score": 2.09
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.14,
+      "resenas": 0.845,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.12000000000000001,
+      "resenas": 0.685,
+      "listas": 0.195
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.215,
+      "resenas": 0.625,
+      "listas": 0.16
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.96
+    },
+    "sube_foto": {
+     "score": 1.39
+    },
+    "arma_lista": {
+     "score": 2.18
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.24,
+      "resenas": 0.745,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.155,
+      "resenas": 0.7350000000000001,
+      "listas": 0.11000000000000001
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.365,
+      "resenas": 0.405,
+      "listas": 0.22999999999999998
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.46
+    },
+    "sube_foto": {
+     "score": 2.29
+    },
+    "arma_lista": {
+     "score": 2.76
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.08,
+      "resenas": 0.91,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.03,
+      "resenas": 0.83,
+      "listas": 0.14
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.08,
+      "resenas": 0.665,
+      "listas": 0.255
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.13
+    },
+    "sube_foto": {
+     "score": 1.53
+    },
+    "arma_lista": {
+     "score": 2.22
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.215,
+      "resenas": 0.775,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.19,
+      "resenas": 0.645,
+      "listas": 0.165
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.45999999999999996,
+      "resenas": 0.41500000000000004,
+      "listas": 0.125
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.78
+    },
+    "sube_foto": {
+     "score": 2.9
+    },
+    "arma_lista": {
+     "score": 2.88
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.275,
+      "resenas": 0.72,
+      "listas": 0.005
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.12,
+      "resenas": 0.8300000000000001,
+      "listas": 0.05
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.365,
+      "resenas": 0.46499999999999997,
+      "listas": 0.16999999999999998
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.17
+    },
+    "sube_foto": {
+     "score": 2.13
+    },
+    "arma_lista": {
+     "score": 2.48
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.16999999999999998,
+      "resenas": 0.8200000000000001,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.21000000000000002,
+      "resenas": 0.71,
+      "listas": 0.08
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.7050000000000001,
+      "resenas": 0.24,
+      "listas": 0.055
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.77
+    },
+    "sube_foto": {
+     "score": 2.93
+    },
+    "arma_lista": {
+     "score": 2.73
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.11499999999999999,
+      "resenas": 0.875,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.11,
+      "resenas": 0.7150000000000001,
+      "listas": 0.175
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.29000000000000004,
+      "resenas": 0.5,
+      "listas": 0.21
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.45
+    },
+    "sube_foto": {
+     "score": 2.49
+    },
+    "arma_lista": {
+     "score": 2.65
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.165,
+      "resenas": 0.825,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.065,
+      "resenas": 0.845,
+      "listas": 0.09
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.22,
+      "resenas": 0.73,
+      "listas": 0.05
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.14
+    },
+    "sube_foto": {
+     "score": 0.8
+    },
+    "arma_lista": {
+     "score": 1.16
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.21000000000000002,
+      "resenas": 0.78,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.2,
+      "resenas": 0.7050000000000001,
+      "listas": 0.095
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.42,
+      "resenas": 0.475,
+      "listas": 0.10500000000000001
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.02
+    },
+    "sube_foto": {
+     "score": 0.69
+    },
+    "arma_lista": {
+     "score": 1.04
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.16999999999999998,
+      "resenas": 0.825,
+      "listas": 0.005
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.095,
+      "resenas": 0.715,
+      "listas": 0.19
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.16,
+      "resenas": 0.76,
+      "listas": 0.08
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.35
+    },
+    "sube_foto": {
+     "score": 1.02
+    },
+    "arma_lista": {
+     "score": 1.48
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.175,
+      "resenas": 0.815,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.075,
+      "resenas": 0.865,
+      "listas": 0.06
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.22999999999999998,
+      "resenas": 0.645,
+      "listas": 0.125
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.69
+    },
+    "sube_foto": {
+     "score": 1.29
+    },
+    "arma_lista": {
+     "score": 1.66
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.135,
+      "resenas": 0.86,
+      "listas": 0.005
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.06,
+      "resenas": 0.815,
+      "listas": 0.125
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.13,
+      "resenas": 0.83,
+      "listas": 0.04
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.07
+    },
+    "sube_foto": {
+     "score": 0.77
+    },
+    "arma_lista": {
+     "score": 1.06
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.275,
+      "resenas": 0.7150000000000001,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.18,
+      "resenas": 0.725,
+      "listas": 0.095
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.305,
+      "resenas": 0.65,
+      "listas": 0.045
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.65
+    },
+    "sube_foto": {
+     "score": 1.31
+    },
+    "arma_lista": {
+     "score": 1.36
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.175,
+      "resenas": 0.815,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.07500000000000001,
+      "resenas": 0.88,
+      "listas": 0.045
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.255,
+      "resenas": 0.64,
+      "listas": 0.10500000000000001
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.49
+    },
+    "sube_foto": {
+     "score": 1.92
+    },
+    "arma_lista": {
+     "score": 2.35
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.11,
+      "resenas": 0.88,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.075,
+      "resenas": 0.825,
+      "listas": 0.1
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.185,
+      "resenas": 0.49,
+      "listas": 0.325
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.39
+    },
+    "sube_foto": {
+     "score": 2.01
+    },
+    "arma_lista": {
+     "score": 2.44
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.1,
+      "resenas": 0.89,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.12,
+      "resenas": 0.7050000000000001,
+      "listas": 0.175
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.2,
+      "resenas": 0.575,
+      "listas": 0.22499999999999998
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.25
+    },
+    "sube_foto": {
+     "score": 1.73
+    },
+    "arma_lista": {
+     "score": 2.1
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.18,
+      "resenas": 0.7949999999999999,
+      "listas": 0.025
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.13,
+      "resenas": 0.735,
+      "listas": 0.135
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.475,
+      "resenas": 0.32,
+      "listas": 0.20500000000000002
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.91
+    },
+    "sube_foto": {
+     "score": 2.98
+    },
+    "arma_lista": {
+     "score": 2.91
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.28500000000000003,
+      "resenas": 0.6699999999999999,
+      "listas": 0.045
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.22,
+      "resenas": 0.56,
+      "listas": 0.22000000000000003
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.53,
+      "resenas": 0.29,
+      "listas": 0.18
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.86
+    },
+    "sube_foto": {
+     "score": 2.93
+    },
+    "arma_lista": {
+     "score": 3.13
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.18,
+      "resenas": 0.81,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.25,
+      "resenas": 0.525,
+      "listas": 0.225
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.43000000000000005,
+      "resenas": 0.46499999999999997,
+      "listas": 0.10500000000000001
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.54
+    },
+    "sube_foto": {
+     "score": 2.31
+    },
+    "arma_lista": {
+     "score": 2.57
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.165,
+      "resenas": 0.7050000000000001,
+      "listas": 0.13
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.05,
+      "resenas": 0.345,
+      "listas": 0.605
+     },
+     "elige": "listas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.16,
+      "resenas": 0.060000000000000005,
+      "listas": 0.78
+     },
+     "elige": "listas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 3.35
+    },
+    "sube_foto": {
+     "score": 3.31
+    },
+    "arma_lista": {
+     "score": 3.2
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.09,
+      "resenas": 0.9,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.08499999999999999,
+      "resenas": 0.815,
+      "listas": 0.1
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.185,
+      "resenas": 0.645,
+      "listas": 0.16999999999999998
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 3.32
+    },
+    "sube_foto": {
+     "score": 2.84
+    },
+    "arma_lista": {
+     "score": 2.88
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.235,
+      "resenas": 0.69,
+      "listas": 0.07500000000000001
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.175,
+      "resenas": 0.665,
+      "listas": 0.16
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.385,
+      "resenas": 0.44999999999999996,
+      "listas": 0.165
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.96
+    },
+    "sube_foto": {
+     "score": 2.86
+    },
+    "arma_lista": {
+     "score": 2.94
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.28500000000000003,
+      "resenas": 0.7050000000000001,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.11499999999999999,
+      "resenas": 0.85,
+      "listas": 0.035
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.385,
+      "resenas": 0.54,
+      "listas": 0.07500000000000001
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.83
+    },
+    "sube_foto": {
+     "score": 1.43
+    },
+    "arma_lista": {
+     "score": 1.69
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.195,
+      "resenas": 0.8,
+      "listas": 0.005
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.14500000000000002,
+      "resenas": 0.77,
+      "listas": 0.085
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.32,
+      "resenas": 0.33499999999999996,
+      "listas": 0.345
+     },
+     "elige": "listas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.17
+    },
+    "sube_foto": {
+     "score": 1.74
+    },
+    "arma_lista": {
+     "score": 2.51
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.26,
+      "resenas": 0.73,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.195,
+      "resenas": 0.66,
+      "listas": 0.14500000000000002
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.33499999999999996,
+      "resenas": 0.465,
+      "listas": 0.2
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.8
+    },
+    "sube_foto": {
+     "score": 1.24
+    },
+    "arma_lista": {
+     "score": 2.1
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.135,
+      "resenas": 0.8400000000000001,
+      "listas": 0.025
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.1,
+      "resenas": 0.75,
+      "listas": 0.15
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.16999999999999998,
+      "resenas": 0.675,
+      "listas": 0.155
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.8
+    },
+    "sube_foto": {
+     "score": 1.28
+    },
+    "arma_lista": {
+     "score": 1.97
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.16,
+      "resenas": 0.835,
+      "listas": 0.005
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.12,
+      "resenas": 0.7250000000000001,
+      "listas": 0.155
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.29000000000000004,
+      "resenas": 0.515,
+      "listas": 0.195
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.4
+    },
+    "sube_foto": {
+     "score": 1.92
+    },
+    "arma_lista": {
+     "score": 2.5
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.185,
+      "resenas": 0.8049999999999999,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.15,
+      "resenas": 0.79,
+      "listas": 0.060000000000000005
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.3,
+      "resenas": 0.37,
+      "listas": 0.33
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.83
+    },
+    "sube_foto": {
+     "score": 1.86
+    },
+    "arma_lista": {
+     "score": 2.5
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.255,
+      "resenas": 0.73,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.135,
+      "resenas": 0.825,
+      "listas": 0.04
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.325,
+      "resenas": 0.52,
+      "listas": 0.155
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.5
+    },
+    "sube_foto": {
+     "score": 1.65
+    },
+    "arma_lista": {
+     "score": 2.33
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.07500000000000001,
+      "resenas": 0.915,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.07500000000000001,
+      "resenas": 0.735,
+      "listas": 0.19
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.13,
+      "resenas": 0.73,
+      "listas": 0.14
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.77
+    },
+    "sube_foto": {
+     "score": 2.2
+    },
+    "arma_lista": {
+     "score": 2.43
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.215,
+      "resenas": 0.77,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.095,
+      "resenas": 0.77,
+      "listas": 0.135
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.275,
+      "resenas": 0.555,
+      "listas": 0.17
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.44
+    },
+    "sube_foto": {
+     "score": 2.39
+    },
+    "arma_lista": {
+     "score": 1.99
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.115,
+      "resenas": 0.875,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.03,
+      "resenas": 0.885,
+      "listas": 0.08499999999999999
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.10500000000000001,
+      "resenas": 0.69,
+      "listas": 0.20500000000000002
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 1.46
+    },
+    "sube_foto": {
+     "score": 0.99
+    },
+    "arma_lista": {
+     "score": 1.4
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.14500000000000002,
+      "resenas": 0.845,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.155,
+      "resenas": 0.71,
+      "listas": 0.135
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.525,
+      "resenas": 0.355,
+      "listas": 0.12
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.41
+    },
+    "sube_foto": {
+     "score": 2.27
+    },
+    "arma_lista": {
+     "score": 2.57
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.46499999999999997,
+      "resenas": 0.5249999999999999,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.715,
+      "resenas": 0.19,
+      "listas": 0.095
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.905,
+      "resenas": 0.07500000000000001,
+      "listas": 0.02
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 2.78
+    },
+    "sube_foto": {
+     "score": 3.0
+    },
+    "arma_lista": {
+     "score": 3.06
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "desde_resena": {
+     "probabilidades": {
+      "fotos": 0.155,
+      "resenas": 0.835,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "amigo": {
+     "probabilidades": {
+      "fotos": 0.045,
+      "resenas": 0.7849999999999999,
+      "listas": 0.16999999999999998
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "propio": {
+     "probabilidades": {
+      "fotos": 0.32999999999999996,
+      "resenas": 0.6,
+      "listas": 0.07
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": {
+     "score": 0.33
+    },
+    "sube_foto": {
+     "score": 0.08
+    },
+    "arma_lista": {
+     "score": 0.38
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.645,
+      "resenas": 0.295,
+      "listas": 0.06
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.1,
+      "resenas": 0.885,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.385,
+      "resenas": 0.44,
+      "listas": 0.175
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.11,
+      "resenas": 0.88,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.375,
+      "resenas": 0.45999999999999996,
+      "listas": 0.165
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.065,
+      "resenas": 0.925,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.38,
+      "resenas": 0.41000000000000003,
+      "listas": 0.21
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.195,
+      "resenas": 0.79,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.47,
+      "resenas": 0.355,
+      "listas": 0.175
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.21999999999999997,
+      "resenas": 0.77,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.44999999999999996,
+      "resenas": 0.33499999999999996,
+      "listas": 0.215
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.095,
+      "resenas": 0.88,
+      "listas": 0.025
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.375,
+      "resenas": 0.505,
+      "listas": 0.12
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.08,
+      "resenas": 0.905,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.47,
+      "resenas": 0.33,
+      "listas": 0.2
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.14500000000000002,
+      "resenas": 0.845,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.505,
+      "resenas": 0.335,
+      "listas": 0.16
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.29,
+      "resenas": 0.7,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.46499999999999997,
+      "resenas": 0.26,
+      "listas": 0.275
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.20500000000000002,
+      "resenas": 0.78,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.5,
+      "resenas": 0.23500000000000001,
+      "listas": 0.265
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.135,
+      "resenas": 0.845,
+      "listas": 0.02
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.53,
+      "resenas": 0.21000000000000002,
+      "listas": 0.26
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.14,
+      "resenas": 0.85,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.485,
+      "resenas": 0.28,
+      "listas": 0.235
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.18,
+      "resenas": 0.8049999999999999,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.385,
+      "resenas": 0.43,
+      "listas": 0.185
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.25,
+      "resenas": 0.74,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.55,
+      "resenas": 0.22,
+      "listas": 0.23
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.14,
+      "resenas": 0.8300000000000001,
+      "listas": 0.03
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.33499999999999996,
+      "resenas": 0.36,
+      "listas": 0.30500000000000005
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.06,
+      "resenas": 0.8999999999999999,
+      "listas": 0.04
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.395,
+      "resenas": 0.375,
+      "listas": 0.22999999999999998
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.095,
+      "resenas": 0.89,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.385,
+      "resenas": 0.41000000000000003,
+      "listas": 0.20500000000000002
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.15000000000000002,
+      "resenas": 0.825,
+      "listas": 0.025
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.54,
+      "resenas": 0.28500000000000003,
+      "listas": 0.175
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.22999999999999998,
+      "resenas": 0.76,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.37,
+      "resenas": 0.365,
+      "listas": 0.265
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.175,
+      "resenas": 0.81,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.675,
+      "resenas": 0.175,
+      "listas": 0.15000000000000002
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ],
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.125,
+      "resenas": 0.855,
+      "listas": 0.02
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.78,
+      "resenas": 0.07500000000000001,
+      "listas": 0.14500000000000002
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "listas",
+       "resenas",
+       "fotos"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.32,
+      "resenas": 0.655,
+      "listas": 0.025
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.565,
+      "resenas": 0.31,
+      "listas": 0.125
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ],
+      [
+       "fotos",
+       "listas",
+       "resenas"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.23,
+      "resenas": 0.76,
+      "listas": 0.01
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "trae_clientes": {
+     "probabilidades": {
+      "fotos": 0.51,
+      "resenas": 0.32999999999999996,
+      "listas": 0.16
+     },
+     "elige": "fotos",
+     "ordenes": [
+      [
+       "fotos",
+       "resenas",
+       "listas"
+      ],
+      [
+       "resenas",
+       "listas",
+       "fotos"
+      ]
+     ]
+    },
+    "perfil_cliente": {
+     "probabilidades": {
+      "fotos": 0.13,
+      "resenas": 0.855,
+      "listas": 0.015
+     },
+     "elige": "resenas",
+     "ordenes": [
+      [
+       "resenas",
+       "fotos",
+       "listas"
+      ],
+      [
+       "listas",
+       "fotos",
+       "resenas"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.15647058823529414,
+      0.16104166666666667
+     ],
+     "resenas": [
+      0.828529411764706,
+      0.8224999999999999
+     ],
+     "listas": [
+      0.015,
+      0.016458333333333335
+     ]
+    },
+    "amigo": {
+     "fotos": [
+      0.13805555555555554,
+      0.13805555555555554
+     ],
+     "resenas": [
+      0.7256944444444444,
+      0.7256944444444444
+     ],
+     "listas": [
+      0.13625,
+      0.13625
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.18430555555555556,
+      0.18430555555555556
+     ],
+     "resenas": [
+      0.7990277777777778,
+      0.7990277777777778
+     ],
+     "listas": [
+      0.016666666666666666,
+      0.016666666666666666
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.47137254901960784,
+      0.48020833333333335
+     ],
+     "resenas": [
+      0.3372549019607843,
+      0.324375
+     ],
+     "listas": [
+      0.19137254901960785,
+      0.19541666666666668
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.31805555555555554,
+      0.31805555555555554
+     ],
+     "resenas": [
+      0.5044444444444445,
+      0.5044444444444445
+     ],
+     "listas": [
+      0.1775,
+      0.1775
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.185277777777778,
+     2.185277777777778
+    ],
+    "arma_lista": [
+     2.213888888888889,
+     2.213888888888889
+    ],
+    "sube_foto": [
+     1.9016666666666664,
+     1.9016666666666664
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.13805555555555554,
+      0.13805555555555554
+     ],
+     "resenas": [
+      0.7256944444444444,
+      0.7256944444444444
+     ],
+     "listas": [
+      0.13625,
+      0.13625
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.18430555555555556,
+      0.18430555555555556
+     ],
+     "resenas": [
+      0.7990277777777778,
+      0.7990277777777778
+     ],
+     "listas": [
+      0.016666666666666666,
+      0.016666666666666666
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.31805555555555554,
+      0.31805555555555554
+     ],
+     "resenas": [
+      0.5044444444444445,
+      0.5044444444444445
+     ],
+     "listas": [
+      0.1775,
+      0.1775
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.185277777777778,
+     2.185277777777778
+    ],
+    "arma_lista": [
+     2.213888888888889,
+     2.213888888888889
+    ],
+    "sube_foto": [
+     1.9016666666666664,
+     1.9016666666666664
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.15647058823529414,
+      0.16104166666666667
+     ],
+     "resenas": [
+      0.828529411764706,
+      0.8224999999999999
+     ],
+     "listas": [
+      0.015,
+      0.016458333333333335
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.47137254901960784,
+      0.48020833333333335
+     ],
+     "resenas": [
+      0.3372549019607843,
+      0.324375
+     ],
+     "listas": [
+      0.19137254901960785,
+      0.19541666666666668
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.045,
+      0.045
+     ],
+     "resenas": [
+      0.7849999999999999,
+      0.7849999999999999
+     ],
+     "listas": [
+      0.16999999999999998,
+      0.16999999999999998
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.155,
+      0.155
+     ],
+     "resenas": [
+      0.835,
+      0.835
+     ],
+     "listas": [
+      0.01,
+      0.01
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "resenas": [
+      0.6,
+      0.6
+     ],
+     "listas": [
+      0.07,
+      0.07
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     0.33,
+     0.33
+    ],
+    "arma_lista": [
+     0.38,
+     0.38
+    ],
+    "sube_foto": [
+     0.08,
+     0.08
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.14750000000000002,
+      0.14750000000000002
+     ],
+     "resenas": [
+      0.7050000000000001,
+      0.7050000000000001
+     ],
+     "listas": [
+      0.14750000000000002,
+      0.14750000000000002
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.1975,
+      0.1975
+     ],
+     "resenas": [
+      0.785,
+      0.785
+     ],
+     "listas": [
+      0.0175,
+      0.0175
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.25249999999999995,
+      0.25249999999999995
+     ],
+     "resenas": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "listas": [
+      0.1775,
+      0.1775
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     1.8,
+     1.8
+    ],
+    "arma_lista": [
+     2.035,
+     2.035
+    ],
+    "sube_foto": [
+     1.26,
+     1.26
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "resenas": [
+      0.78,
+      0.78
+     ],
+     "listas": [
+      0.115,
+      0.115
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.165,
+      0.165
+     ],
+     "resenas": [
+      0.8225,
+      0.8225
+     ],
+     "listas": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.2275,
+      0.2275
+     ],
+     "resenas": [
+      0.625,
+      0.625
+     ],
+     "listas": [
+      0.14750000000000002,
+      0.14750000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.635,
+     2.635
+    ],
+    "arma_lista": [
+     2.38,
+     2.38
+    ],
+    "sube_foto": [
+     1.925,
+     1.925
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.1575,
+      0.1575
+     ],
+     "resenas": [
+      0.7250000000000001,
+      0.7250000000000001
+     ],
+     "listas": [
+      0.1175,
+      0.1175
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.19375,
+      0.19375
+     ],
+     "resenas": [
+      0.7975,
+      0.7975
+     ],
+     "listas": [
+      0.00875,
+      0.00875
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.455,
+      0.455
+     ],
+     "resenas": [
+      0.405,
+      0.405
+     ],
+     "listas": [
+      0.13999999999999999,
+      0.13999999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.5425,
+     2.5425
+    ],
+    "arma_lista": [
+     2.685,
+     2.685
+    ],
+    "sube_foto": [
+     2.6125,
+     2.6125
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.435,
+      0.435
+     ],
+     "resenas": [
+      0.44999999999999996,
+      0.44999999999999996
+     ],
+     "listas": [
+      0.115,
+      0.115
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.305,
+      0.305
+     ],
+     "resenas": [
+      0.6849999999999999,
+      0.6849999999999999
+     ],
+     "listas": [
+      0.01,
+      0.01
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.7150000000000001,
+      0.7150000000000001
+     ],
+     "resenas": [
+      0.215,
+      0.215
+     ],
+     "listas": [
+      0.06999999999999999,
+      0.06999999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.5949999999999998,
+     2.5949999999999998
+    ],
+    "arma_lista": [
+     2.815,
+     2.815
+    ],
+    "sube_foto": [
+     2.635,
+     2.635
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.10333333333333333,
+      0.10333333333333333
+     ],
+     "resenas": [
+      0.6083333333333333,
+      0.6083333333333333
+     ],
+     "listas": [
+      0.28833333333333333,
+      0.28833333333333333
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.16333333333333333,
+      0.16333333333333333
+     ],
+     "resenas": [
+      0.765,
+      0.765
+     ],
+     "listas": [
+      0.07166666666666667,
+      0.07166666666666667
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.24333333333333332,
+      0.24333333333333332
+     ],
+     "resenas": [
+      0.385,
+      0.385
+     ],
+     "listas": [
+      0.37166666666666665,
+      0.37166666666666665
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     3.2099999999999995,
+     3.2099999999999995
+    ],
+    "arma_lista": [
+     3.0066666666666664,
+     3.0066666666666664
+    ],
+    "sube_foto": [
+     3.0033333333333334,
+     3.0033333333333334
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.19999999999999998,
+      0.19999999999999998
+     ],
+     "resenas": [
+      0.6066666666666667,
+      0.6066666666666667
+     ],
+     "listas": [
+      0.19333333333333336,
+      0.19333333333333336
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.215,
+      0.215
+     ],
+     "resenas": [
+      0.7583333333333333,
+      0.7583333333333333
+     ],
+     "listas": [
+      0.02666666666666667,
+      0.02666666666666667
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.47833333333333333,
+      0.47833333333333333
+     ],
+     "resenas": [
+      0.35833333333333334,
+      0.35833333333333334
+     ],
+     "listas": [
+      0.16333333333333333,
+      0.16333333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.77,
+     2.77
+    ],
+    "arma_lista": [
+     2.8699999999999997,
+     2.8699999999999997
+    ],
+    "sube_foto": [
+     2.74,
+     2.74
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.1275,
+      0.1275
+     ],
+     "resenas": [
+      0.7949999999999999,
+      0.7949999999999999
+     ],
+     "listas": [
+      0.0775,
+      0.0775
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.225,
+      0.225
+     ],
+     "resenas": [
+      0.765,
+      0.765
+     ],
+     "listas": [
+      0.01,
+      0.01
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.26749999999999996,
+      0.26749999999999996
+     ],
+     "resenas": [
+      0.6475,
+      0.6475
+     ],
+     "listas": [
+      0.08499999999999999,
+      0.08499999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     1.67,
+     1.67
+    ],
+    "arma_lista": [
+     1.51,
+     1.51
+    ],
+    "sube_foto": [
+     1.3,
+     1.3
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.06,
+      0.06
+     ],
+     "resenas": [
+      0.815,
+      0.815
+     ],
+     "listas": [
+      0.125,
+      0.125
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.135,
+      0.135
+     ],
+     "resenas": [
+      0.86,
+      0.86
+     ],
+     "listas": [
+      0.005,
+      0.005
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.13,
+      0.13
+     ],
+     "resenas": [
+      0.83,
+      0.83
+     ],
+     "listas": [
+      0.04,
+      0.04
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     1.07,
+     1.07
+    ],
+    "arma_lista": [
+     1.06,
+     1.06
+    ],
+    "sube_foto": [
+     0.77,
+     0.77
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.09000000000000001,
+      0.09000000000000001
+     ],
+     "resenas": [
+      0.8033333333333333,
+      0.8033333333333333
+     ],
+     "listas": [
+      0.10666666666666667,
+      0.10666666666666667
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.12833333333333333,
+      0.12833333333333333
+     ],
+     "resenas": [
+      0.8616666666666667,
+      0.8616666666666667
+     ],
+     "listas": [
+      0.01,
+      0.01
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.21333333333333335,
+      0.21333333333333335
+     ],
+     "resenas": [
+      0.5683333333333334,
+      0.5683333333333334
+     ],
+     "listas": [
+      0.21833333333333335,
+      0.21833333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.376666666666667,
+     2.376666666666667
+    ],
+    "arma_lista": [
+     2.296666666666667,
+     2.296666666666667
+    ],
+    "sube_foto": [
+     1.8866666666666667,
+     1.8866666666666667
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.13,
+      0.13
+     ],
+     "resenas": [
+      0.81,
+      0.81
+     ],
+     "listas": [
+      0.060000000000000005,
+      0.060000000000000005
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.24000000000000002,
+      0.24000000000000002
+     ],
+     "resenas": [
+      0.7525000000000001,
+      0.7525000000000001
+     ],
+     "listas": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.35250000000000004,
+      0.35250000000000004
+     ],
+     "resenas": [
+      0.4375,
+      0.4375
+     ],
+     "listas": [
+      0.21,
+      0.21
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.0,
+     2.0
+    ],
+    "arma_lista": [
+     2.0999999999999996,
+     2.0999999999999996
+    ],
+    "sube_foto": [
+     1.585,
+     1.585
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "resenas": [
+      0.76375,
+      0.76375
+     ],
+     "listas": [
+      0.13375,
+      0.13375
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.14125,
+      0.14125
+     ],
+     "resenas": [
+      0.8475,
+      0.8475
+     ],
+     "listas": [
+      0.01125,
+      0.01125
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.24125,
+      0.24125
+     ],
+     "resenas": [
+      0.5225,
+      0.5225
+     ],
+     "listas": [
+      0.23625,
+      0.23625
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.2475,
+     2.2475
+    ],
+    "arma_lista": [
+     2.3125,
+     2.3125
+    ],
+    "sube_foto": [
+     1.7974999999999999,
+     1.7974999999999999
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.135,
+      0.135
+     ],
+     "resenas": [
+      0.7575000000000001,
+      0.7575000000000001
+     ],
+     "listas": [
+      0.1075,
+      0.1075
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.1725,
+      0.1725
+     ],
+     "resenas": [
+      0.82,
+      0.82
+     ],
+     "listas": [
+      0.0075,
+      0.0075
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.29500000000000004,
+      0.29500000000000004
+     ],
+     "resenas": [
+      0.4425,
+      0.4425
+     ],
+     "listas": [
+      0.2625,
+      0.2625
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     2.115,
+     2.115
+    ],
+    "arma_lista": [
+     2.5,
+     2.5
+    ],
+    "sube_foto": [
+     1.8900000000000001,
+     1.8900000000000001
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.12,
+      0.12
+     ],
+     "resenas": [
+      0.755,
+      0.755
+     ],
+     "listas": [
+      0.125,
+      0.125
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.18166666666666667,
+      0.18166666666666667
+     ],
+     "resenas": [
+      0.8099999999999999,
+      0.8099999999999999
+     ],
+     "listas": [
+      0.008333333333333333,
+      0.008333333333333333
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.26666666666666666,
+      0.26666666666666666
+     ],
+     "resenas": [
+      0.6549999999999999,
+      0.6549999999999999
+     ],
+     "listas": [
+      0.07833333333333334,
+      0.07833333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     1.17,
+     1.17
+    ],
+    "arma_lista": [
+     1.2266666666666666,
+     1.2266666666666666
+    ],
+    "sube_foto": [
+     0.8366666666666666,
+     0.8366666666666666
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "amigo": {
+     "fotos": [
+      0.0625,
+      0.0625
+     ],
+     "resenas": [
+      0.8275,
+      0.8275
+     ],
+     "listas": [
+      0.11,
+      0.11
+     ]
+    },
+    "desde_resena": {
+     "fotos": [
+      0.165,
+      0.165
+     ],
+     "resenas": [
+      0.8225,
+      0.8225
+     ],
+     "listas": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "propio": {
+     "fotos": [
+      0.19,
+      0.19
+     ],
+     "resenas": [
+      0.6225,
+      0.6225
+     ],
+     "listas": [
+      0.1875,
+      0.1875
+     ]
+    }
+   },
+   "escalas": {
+    "hace_resena": [
+     1.95,
+     1.95
+    ],
+    "arma_lista": [
+     1.6949999999999998,
+     1.6949999999999998
+    ],
+    "sube_foto": [
+     1.69,
+     1.69
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.20249999999999999,
+      0.20249999999999999
+     ],
+     "resenas": [
+      0.785,
+      0.785
+     ],
+     "listas": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.455,
+      0.455
+     ],
+     "resenas": [
+      0.325,
+      0.325
+     ],
+     "listas": [
+      0.22,
+      0.22
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.1,
+      0.1
+     ],
+     "resenas": [
+      0.865,
+      0.865
+     ],
+     "listas": [
+      0.035,
+      0.035
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.4425,
+      0.4425
+     ],
+     "resenas": [
+      0.29,
+      0.29
+     ],
+     "listas": [
+      0.2675,
+      0.2675
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.1375,
+      0.1375
+     ],
+     "resenas": [
+      0.8475,
+      0.8474999999999999
+     ],
+     "listas": [
+      0.015,
+      0.015
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.515,
+      0.515
+     ],
+     "resenas": [
+      0.22250000000000003,
+      0.22250000000000003
+     ],
+     "listas": [
+      0.2625,
+      0.2625
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.13166666666666668,
+      0.13166666666666665
+     ],
+     "resenas": [
+      0.8516666666666667,
+      0.8516666666666667
+     ],
+     "listas": [
+      0.01666666666666667,
+      0.016666666666666666
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.43166666666666664,
+      0.43166666666666664
+     ],
+     "resenas": [
+      0.3983333333333333,
+      0.39833333333333326
+     ],
+     "listas": [
+      0.16999999999999998,
+      0.17
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.11750000000000001,
+      0.11750000000000001
+     ],
+     "resenas": [
+      0.8700000000000001,
+      0.87
+     ],
+     "listas": [
+      0.012499999999999999,
+      0.0125
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.44625000000000004,
+      0.44625000000000004
+     ],
+     "resenas": [
+      0.40124999999999994,
+      0.40125
+     ],
+     "listas": [
+      0.1525,
+      0.1525
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.18,
+      0.18
+     ],
+     "resenas": [
+      0.8075,
+      0.8075
+     ],
+     "listas": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.5375,
+      0.5375
+     ],
+     "resenas": [
+      0.31999999999999995,
+      0.31999999999999995
+     ],
+     "listas": [
+      0.14250000000000002,
+      0.14250000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.2225,
+      0.2225
+     ],
+     "resenas": [
+      0.755,
+      0.755
+     ],
+     "listas": [
+      0.0225,
+      0.0225
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.7275,
+      0.7275
+     ],
+     "resenas": [
+      0.125,
+      0.125
+     ],
+     "listas": [
+      0.14750000000000002,
+      0.14750000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.12250000000000001,
+      0.12250000000000001
+     ],
+     "resenas": [
+      0.8574999999999999,
+      0.8574999999999999
+     ],
+     "listas": [
+      0.02,
+      0.02
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.39,
+      0.39
+     ],
+     "resenas": [
+      0.3925,
+      0.3925
+     ],
+     "listas": [
+      0.2175,
+      0.2175
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.21333333333333335,
+      0.21333333333333335
+     ],
+     "resenas": [
+      0.775,
+      0.775
+     ],
+     "listas": [
+      0.011666666666666667,
+      0.011666666666666667
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.48,
+      0.48
+     ],
+     "resenas": [
+      0.30833333333333335,
+      0.30833333333333335
+     ],
+     "listas": [
+      0.21166666666666667,
+      0.21166666666666667
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "perfil_cliente": {
+     "fotos": [
+      0.215,
+      0.215
+     ],
+     "resenas": [
+      0.7725,
+      0.7725
+     ],
+     "listas": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "trae_clientes": {
+     "fotos": [
+      0.435,
+      0.435
+     ],
+     "resenas": [
+      0.355,
+      0.355
+     ],
+     "listas": [
+      0.21,
+      0.21
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

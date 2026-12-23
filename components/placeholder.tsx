@@ -217,10 +217,8 @@ export function FormShape({ fields = 3, title = false }: { fields?: number; titl
   );
 }
 
-/** Un perfil, como lo dibuja `app/foodie/[id].tsx`: foto de 80, nombre, tres números, botón y cuadrícula. */
+/** Un perfil, como lo dibuja `app/foodie/[id].tsx`: foto de 80, nombre, tres números, botón y su primera reseña. */
 export function ProfileShape() {
-  const { width } = useWindowDimensions();
-  const tile = (width - 4) / 3;
   return (
     <View>
       <View style={s.profileHead}>
@@ -244,13 +242,8 @@ export function ProfileShape() {
       <View style={s.profileTabs}>
         {[0, 1, 2].map((index) => <View key={index} style={s.profileTab}><Bone width={20} height={20} /></View>)}
       </View>
-      <View style={s.grid}>
-        {[0, 1].map((row) => (
-          <View key={row} style={s.gridRow}>
-            {[0, 1, 2].map((index) => <Bone key={index} width={tile} height={tile * (4 / 3)} radius={0} />)}
-          </View>
-        ))}
-      </View>
+      {/* Reseñas, la primera pestaña: una publicación. */}
+      <View style={s.profilePosts}><PostShape /></View>
     </View>
   );
 }
@@ -380,8 +373,7 @@ const s = StyleSheet.create({
   profileButton: { marginTop: 12 },
   profileTabs: { marginTop: 16, height: 44, flexDirection: 'row' },
   profileTab: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-  grid: { marginTop: 2, gap: 2 },
-  gridRow: { flexDirection: 'row', gap: 2 },
+  profilePosts: { paddingTop: 8 },
   nextPost: { marginTop: 16 },
   postHead: { minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: Layout.screen, paddingVertical: 8 },
   postWho: { flex: 1, minWidth: 0 },

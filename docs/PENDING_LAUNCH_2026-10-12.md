@@ -32,9 +32,13 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   y la de un platillo.
 - [ ] **QA de Parco:** los círculos de vidrio, «Siguiendo», «Editar perfil» y el buscador sobre
   foto y mapa (sin cortes); la tiendita de sucursales; Ajustes.
-- [ ] **Parco:** el orden de las pestañas del perfil (Fotos · Reseñas · Listas) con el arranque en frío.
-- [ ] «Listas» del perfil sale vacía en cuentas reales: falta «Agregar al perfil» / «Quitar del
-  perfil» ([LISTAS_VIRALES](LISTAS_VIRALES_2026-12-06.md) §3.2).
+- [x] El perfil abre en Reseñas: Reseñas · Fotos · Listas (Parco me lo dejó a mí; Jev 80 % desde una
+  reseña, 73 % el de un amigo, 83 % los negocios; still `docs/design/perfil-pestanas-2026-12-22.png`).
+- [x] «Agregar al perfil» / «Quitar del perfil» en el «···» de la lista y en Listas del mapa: «Listas»
+  del perfil ya no sale vacía en cuentas reales ([LISTAS_VIRALES](LISTAS_VIRALES_2026-12-06.md) §3.2).
+- [x] Página 36 del sistema: las pestañas en el orden nuevo y «En tu perfil».
+- [ ] **QA de Parco:** un perfil con reseñas abre en Reseñas; agrega una lista a tu perfil, ábrela desde
+  tu perfil y desde otra cuenta, quítala y hazla privada.
 
 ## Corte 2026-12-22 (Claude)
 

@@ -16,7 +16,7 @@ import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row'
 import { ActionSheet } from '@/components/action-sheet';
 import { confirmMakePrivate } from '@/components/make-list-private';
 import { RenameDialog } from '@/components/rename-dialog';
-import { deleteCollection, getCollection, makeCollectionPrivate, setPatiosInCollection, shareableCollection, updateCollection, type PatioCollection } from '@/lib/collections';
+import { deleteCollection, getCollection, makeCollectionPrivate, setCollectionOnProfile, setPatiosInCollection, shareableCollection, SIGN_IN_FOR_PROFILE, updateCollection, type PatioCollection } from '@/lib/collections';
 import { openSharedList, savesLine } from '@/lib/saved-lists';
 import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
@@ -127,6 +127,28 @@ export default function CollectionDetail() {
     { label: (patio) => (itemRef.current?.notes?.[patio.id] ? 'Cambiar nota' : 'Escribir nota'), icon: 'create-outline', onPress: (patio) => { setNoteDraft(itemRef.current?.notes?.[patio.id] ?? ''); setNoteFor(patio); } },
   ]);
   const [actionsOpen, setActionsOpen] = useState(false);
+  // «Agregar al perfil» / «Quitar del perfil» (Spotify): se ve en la pestaña «Listas» de tu perfil.
+  const toggleProfile = async () => {
+    const current = itemRef.current;
+    if (!current || actionPending.current) return;
+    const adding = current.visibility !== 'public';
+    actionPending.current = true;
+    setBusy(true);
+    try {
+      const next = await setCollectionOnProfile(current, adding);
+      setItem(next);
+      itemRef.current = next;
+      confirmedItem.current = next;
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+    } catch (error) {
+      Alert.alert(noWidow(adding ? 'No pudimos ponerla en tu perfil' : 'No pudimos quitarla de tu perfil'), noWidow(
+        error instanceof Error && error.message === SIGN_IN_FOR_PROFILE ? error.message : 'Revisa tu conexión e inténtalo de nuevo.',
+      ));
+    } finally {
+      actionPending.current = false;
+      setBusy(false);
+    }
+  };
   const confirmPrivate = () => confirmMakePrivate(async () => {
     const current = itemRef.current;
     if (!current || actionPending.current) return;
@@ -145,7 +167,7 @@ export default function CollectionDetail() {
       actionPending.current = false;
       setBusy(false);
     }
-  });
+  }, itemRef.current?.visibility === 'public');
   const moreRef = useRef<View | null>(null);
 
   const confirmDelete = () => {
@@ -250,6 +272,9 @@ export default function CollectionDetail() {
         onDismiss={() => setActionsOpen(false)}
         options={[
           { label: 'Compartir', icon: 'arrow-redo-outline', onPress: share },
+          ...(item.visibility === 'public'
+            ? [{ label: 'Quitar del perfil', icon: 'person-remove-outline' as const, onPress: toggleProfile }]
+            : patios.length ? [{ label: 'Agregar al perfil', icon: 'person-add-outline' as const, onPress: toggleProfile }] : []),
           ...(item.visibility !== 'private' ? [{ label: 'Hacer privada', icon: 'lock-closed-outline' as const, afterDismiss: true, onPress: confirmPrivate }] : []),
           { label: 'Eliminar lista', icon: 'trash-outline', destructive: true, onPress: confirmDelete },
         ]}

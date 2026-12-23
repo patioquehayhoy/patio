@@ -221,6 +221,10 @@ export async function saveSavedPatioMeta(meta: SavedPatioMeta) {
   });
 }
 
+// Lo que dice una lista que necesita cuenta para salir del teléfono.
+const SIGN_IN_TO_SHARE = 'Inicia sesión para compartir esta lista.';
+export const SIGN_IN_FOR_PROFILE = 'Inicia sesión para ponerla en tu perfil.';
+
 // Un envío a la vez, en orden: un cambio que iba saliendo nunca llega después de «Hacer
 // privada» y la vuelve a abrir.
 let sending: Promise<unknown> = Promise.resolve();
@@ -247,7 +251,7 @@ async function sendCollection(item: PatioCollection): Promise<void> {
 // Privado: solo se llama dentro del lock. No anidar locks de la misma clave.
 async function publishCollectionUnlocked(collection: PatioCollection): Promise<PatioCollection> {
   const { data: auth, error: authError } = await supabase.auth.getUser();
-  if (authError || !auth.user || auth.user.is_anonymous) throw new Error('Inicia sesión para compartir esta lista.');
+  if (authError || !auth.user || auth.user.is_anonymous) throw new Error(SIGN_IN_TO_SHARE);
   const current = await readCollections();
   const target = current.find((item) => item.id === collection.id);
   if (!target) throw new Error('Esta lista ya no está disponible.');
@@ -281,6 +285,20 @@ export async function collectionLink(collection: PatioCollection): Promise<strin
 export async function shareableCollection(collection: PatioCollection): Promise<{ collection: PatioCollection; link: string }> {
   const ready = await publishCollection(collection.visibility === 'private' ? { ...collection, visibility: 'unlisted' } : collection);
   return { collection: ready, link: await collectionLink(ready) };
+}
+
+/**
+ * «Agregar al perfil» / «Quitar del perfil» (Spotify; Parco, 22 dic 2026): la lista se ve en la
+ * pestaña «Listas» de tu perfil para quien puede ver tu perfil. Quitarla no la hace privada: su
+ * enlace sigue abriendo, como en Spotify; para cortarlo está «Hacer privada».
+ */
+export async function setCollectionOnProfile(collection: PatioCollection, onProfile: boolean): Promise<PatioCollection> {
+  try {
+    return await publishCollection({ ...collection, visibility: onProfile ? 'public' : 'unlisted' });
+  } catch (error) {
+    if (error instanceof Error && error.message === SIGN_IN_TO_SHARE) throw new Error(SIGN_IN_FOR_PROFILE);
+    throw error;
+  }
 }
 
 /** «Hacer privada»: el enlace deja de abrir y la lista se quita a quienes la guardaron. */

@@ -29,6 +29,21 @@ test('the profile is laid out like Instagram: photo beside the numbers, icon tab
   // Un ícono por sección con su rayita, y la cuadrícula de orilla a orilla con cuadros de 3:4.
   assert.match(profile, /<IconTabs style=\{s\.sections\} value=\{section\} onChange=\{setPicked\} options=\{SECTIONS\} \/>/);
   assert.match(profile, /key: 'fotos', label: 'Fotos', icon: 'cuadricula', iconOn: 'cuadricula'/, 'Fotos: the 3×3 grid icon, like Instagram');
+  // Reseñas primero (Parco y Jev, 22 dic 2026): una reseña sin foto no sale en Fotos. Abre en la
+  // primera que tiene algo y, sin nada, en la primera.
+  const order = [...profile.matchAll(/\{ key: '(resenas|fotos|listas)', label:/g)].map((match) => match[1]);
+  assert.deepEqual(order, ['resenas', 'fotos', 'listas']);
+  assert.match(profile, /picked \?\? SECTIONS\.find\(\(\{ key \}\) => filled\[key\]\)\?\.key \?\? SECTIONS\[0\]\.key/);
+  // Sus listas son las que puso en su perfil («Agregar al perfil», como Spotify), en las dos listas.
+  assert.match(profile, /\.eq\('visibility', 'public'\)/);
+  for (const file of ['app/coleccion/[id].tsx', 'components/foodie-filter-bar.tsx']) {
+    const menu = read(file);
+    assert.match(menu, /label: 'Agregar al perfil', icon: 'person-add-outline'/, file);
+    assert.match(menu, /label: 'Quitar del perfil', icon: 'person-remove-outline'/, file);
+    assert.match(menu, /setCollectionOnProfile\(/, file);
+  }
+  // Mientras carga, la forma enseña una reseña, la primera pestaña.
+  assert.match(read('components/placeholder.tsx'), /<View style=\{s\.profilePosts\}><PostShape \/><\/View>/);
   // Los tres números juntos bajo el nombre, sin estirarse a lo ancho, en 15 sobre 13 (Parco,
   // 3 dic 2026: repartidos y en 17/15 eran «columnotas numerotes»).
   assert.match(profile, /name: \{ \.\.\.Type\.row \}/);

@@ -101,6 +101,8 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     // Listas como índice de revista y gente que sigues (16 dic 2026): tienen su prueba.
     '@/components/list-editorial': { ListEditorial: 'ListEditorial' },
     '@/components/friend-faces': { FriendsLine: 'FriendsLine' },
+    // El aviso de abajo al guardar (22 dic 2026), la pieza de todos.
+    '@/components/toast': { Toast: 'Toast' },
     '@/lib/friends-by-place': { friendsAcross: () => [], friendsNames: () => '', refreshFriendsByPlace: async () => {}, useFriendsByPlace: () => ({}) },
     // Seguir pasa por lib/profile-privacy (perfil privado y solicitudes).
     '@/lib/profile-privacy': {
@@ -229,7 +231,13 @@ test('collection: someone’s list is saved with its code, says so, and taking i
   assert.equal(button().props.label, 'Quitar de tus listas guardadas');
   assert.equal(button().props.name, 'bookmark');
   assert.equal(button().props.color, 'orange');
+  // Dice a dónde fue (Parco, 22 dic 2026: «¿se guarda en…?»), con el aviso de cuando sigues un lugar.
+  const toast = () => screen.nodes().find((node) => node.type === 'Toast');
+  assert.equal(toast().props.text, 'Guardada en tus listas');
+  assert.equal(toast().props.icon, 'bookmark-outline');
   await button().props.onPress();
+  screen.render();
+  assert.equal(toast(), undefined, 'taking it out says nothing');
   assert.deepEqual(screen.writes, [['saved_list', 'Ab3dE6gH9k', true], ['saved_list', 'Ab3dE6gH9k', false]]);
   assert.deepEqual(screen.routes, [], 'saving never asks for an account');
 });

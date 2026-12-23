@@ -141,8 +141,9 @@ test('a normal day is compared at this hour, not against the whole day', () => {
 });
 
 test('the normal-day line is one solid color, so its joints never look lighter', () => {
-  assert.equal(chart.opaque('rgba(248,248,245,0.5)', '#1B1C20'), '#8a8a8b');
-  assert.equal(chart.opaque('#8A8A85', '#FFFFFF'), '#8a8a85');
+  const { opaque } = load('lib/colors.ts');
+  assert.equal(opaque('rgba(248,248,245,0.5)', '#1B1C20'), '#8a8a8b');
+  assert.equal(opaque('#8A8A85', '#FFFFFF'), '#8a8a85');
 });
 
 test('the piece follows Apple: one chart, labeled grid, named current hour, VoiceOver per hour, finger like Stocks', () => {

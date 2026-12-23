@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { FriendsLine } from '@/components/friend-faces';
 import { GlassIcon } from '@/components/glass-icon';
+import { Toast } from '@/components/toast';
 import { friendsAcross, friendsNames, refreshFriendsByPlace, useFriendsByPlace } from '@/lib/friends-by-place';
 import { supabase } from '@/lib/supabase';
 import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
@@ -59,6 +60,10 @@ function PublicCollection() {
   const [own, setOwn] = useState(false);
   const [state, setState] = useState<LoadState>('loading');
   const [saved, setSaved] = useState(false);
+  // Al guardarla, un aviso dice a dónde fue (Parco, 22 dic 2026: «no se sabe qué hace… ¿se guarda
+  // en…?»): el mismo de cuando sigues un lugar. Se va al cerrarlo o al desplazarte.
+  const [savedToast, setSavedToast] = useState(false);
+  const toastScrollY = useRef<number | null>(null);
   // Gente que sigues y que sigue estos lugares, para el renglón del autor (16 dic 2026).
   const allFriends = useFriendsByPlace();
   const placeIds = useMemo(() => places.map((place) => place.id), [places]);
@@ -145,11 +150,14 @@ function PublicCollection() {
     if (!item) return;
     const next = !saved;
     setSaved(next);
+    toastScrollY.current = null;
+    setSavedToast(next);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     try {
       await setListSaved({ id: item.id, ref: item.ref, title: item.title, ownerId: item.ownerId, ownerName, count: places.length }, next);
     } catch {
       setSaved(!next);
+      setSavedToast(false);
       Alert.alert(noWidow(next ? 'No pudimos guardar la lista' : 'No pudimos quitar la lista'), noWidow('Inténtalo otra vez.'));
     }
   };
@@ -175,7 +183,12 @@ function PublicCollection() {
           ? <LoadError title="No pudimos cargar esta lista" onRetry={() => { void load(); }} />
           : <EmptyState icon="list-outline" title="Esta lista no está disponible" />
       ) : item && (
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
+        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }} scrollEventThrottle={16}
+          onScroll={savedToast ? (event) => {
+            const y = event.nativeEvent.contentOffset.y;
+            if (toastScrollY.current === null) toastScrollY.current = y;
+            else if (Math.abs(y - toastScrollY.current) > 48) setSavedToast(false);
+          } : undefined}>
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
           {!!item.description && <Text style={[s.desc, { color: theme.text }]}>{noWidow(item.description)}</Text>}
           {/* Un renglón: quien la armó a la izquierda y, a la derecha, gente que sigues y que
@@ -208,6 +221,7 @@ function PublicCollection() {
           {!places.length && <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
         </ScrollView>
       )}
+      {savedToast && <Toast icon="bookmark-outline" text="Guardada en tus listas" bottom={insets.bottom + 16} onClose={() => setSavedToast(false)} />}
       {placeActions.element}
     </View>
   );

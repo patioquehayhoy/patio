@@ -38,3 +38,23 @@ export const Colors = {
   glassDark:         'rgba(20,20,22,0.55)',
   buttonDark:        '#F8F8F5',
 };
+
+/**
+ * Un color sin transparencia: `color` encima de `under`. Para lo que se encima consigo mismo:
+ * los tramos de la línea de un día igual (con un gris translúcido cada unión salía más clara)
+ * y las fotitos de una lista (se veía una a través de la otra; QA de Parco, 22 dic 2026).
+ */
+export function opaque(color: string, under: string): string {
+  const parse = (value: string): [number, number, number, number] => {
+    const hex = value.match(/^#([0-9a-f]{6})$/i);
+    if (hex) return [0, 2, 4].map((at) => parseInt(hex[1].slice(at, at + 2), 16)).concat(1) as [number, number, number, number];
+    const rgba = value.match(/^rgba?\(([^)]+)\)$/i);
+    if (!rgba) return [0, 0, 0, 1];
+    const [r, g, b, a = '1'] = rgba[1].split(',').map((part) => part.trim());
+    return [Number(r), Number(g), Number(b), Number(a)];
+  };
+  const [r, g, b, a] = parse(color);
+  const [br, bg, bb] = parse(under);
+  const mix = (top: number, bottom: number) => Math.round(top * a + bottom * (1 - a)).toString(16).padStart(2, '0');
+  return `#${mix(r, br)}${mix(g, bg)}${mix(b, bb)}`;
+}

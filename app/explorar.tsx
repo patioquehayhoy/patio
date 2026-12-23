@@ -1,6 +1,8 @@
 import { Edge } from '@/components/edge';
 import { Chip } from '@/components/choice';
 import { Group } from '@/components/group';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { DishPeek, type DishPeekItem } from '@/components/dish-peek';
 import { publicCurrency } from '@/lib/prices';
@@ -15,13 +17,13 @@ import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, Keyboard, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { Animated, Easing, Keyboard, Platform, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import MapView, { Marker, type Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
-import { SearchField, INSET } from '@/components/search-field';
+import { SearchField } from '@/components/search-field';
 import { FoodieFilterBar, matchesFoodieFilters } from '@/components/foodie-filter-bar';
 import { FOODIE_INITIAL_REGION, useFoodieExploreController } from '@/lib/controllers/useFoodieExploreController';
 import { useFoodieFilters } from '@/lib/foodie-filters-context';
@@ -138,8 +140,6 @@ function makeStyles(t: Theme) {
     // de la gota delicada de los pines individuales de cerca.
     clusterPin: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: t.isDark ? 'rgba(18,19,22,0.94)' : 'rgba(255,255,255,0.96)', borderWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.12)', shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: t.isDark ? 0.28 : 0.15, shadowRadius: 7, elevation: 4 },
     bottomControls: { flexDirection: 'row', alignItems: 'stretch', gap: 8 },
-    aiProButton: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: Radius.control - INSET, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.accentSoft },
-    aiProText: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.accent },
     // Edge-to-edge (sin margen lateral): mismo criterio que el sheet de
     // Filtros/Listas de FoodieFilterBar — ancho completo, borde solo arriba
     // (decisión 2026-08-20). Las esquinas inferiores siguen redondeándose en
@@ -152,8 +152,6 @@ function makeStyles(t: Theme) {
     grabberTouch: { height: 20, alignItems: 'center', justifyContent: 'flex-start' },
     listHeader: { paddingHorizontal: Layout.label, paddingTop: 4, paddingBottom: Layout.labelGap, flexDirection: 'row', alignItems: 'center' },
     listTitle: { ...Type.label, color: t.textSecondary },
-    aiNoteRow: { paddingHorizontal: Layout.label, paddingBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
-    aiNoteText: { fontSize: 13, lineHeight: 18, fontWeight: '300', color: t.textSecondary, flexShrink: 1 },
     listContent: { paddingBottom: SHEET_LIST_BOTTOM_PADDING },
     // Solo en modo filtrado el sheet tiene una altura acotada de verdad
     // (`top`/`bottom` explícitos, ver JSX) — ahí SÍ hace falta `flex: 1`
@@ -280,8 +278,6 @@ export default function ExplorarScreen() {
   }, [pressedPinId, getSelectedPinAnim]);
   const {
     activeSavedCategories,
-    aiMode,
-    aiNote,
     allPatios,
     clearSavedMapFilter,
     closeSheet,
@@ -304,7 +300,7 @@ export default function ExplorarScreen() {
     searchFrom,
     searchInputRef,
     searchPending,
-    setAiMode,
+    searchUnanswered,
     setVisibleRegion,
     sheetMode,
     topMatchPerPatio,
@@ -595,15 +591,21 @@ export default function ExplorarScreen() {
     }
     return keys;
   }, []);
+  // Una búsqueda nueva espera su respuesta, y la primera también a los lugares: nunca «Sin
+  // resultados» antes de tiempo ni lo de antes como si fuera lo nuevo («Cargar»).
+  const searchWaiting = isFiltering && (searchUnanswered || (initialLoading && filteredMatches.length === 0));
   const {
-    activateSheetHandle, dismissSheet, reopenSheet, sheetDetent, sheetPanResponder,
+    activateSheetHandle, dismissSheet, late: searchLate, reopenSheet, sheetDetent, sheetPanResponder,
     sheetTopExtra, sheetTranslateY, sheetView, sheetVisibleHeightRef, showNavigation, showSheet,
   } = useExploreSheet({
     isFiltering, sheetMode, searchActive, keyboardVisible, windowHeight, mediumGap,
-    // Mientras llegan los lugares, una búsqueda espera: nunca «Sin resultados» antes de tiempo.
-    emptyResults: isFiltering && !searchPending && !initialLoading && filteredMatches.length === 0,
+    emptyResults: isFiltering && !searchWaiting && filteredMatches.length === 0,
+    waiting: searchWaiting,
     closeSheet, revealNavigation,
   });
+  // Lo que viene todavía no llega: sin nada que enseñar en su lugar o, pasado medio segundo,
+  // la forma de sus filas.
+  const resultsComing = searchWaiting && (searchLate || filteredMatches.length === 0);
   const placeActions = usePlaceActions();
   const scrollViewKey = `${sheetView.mounted}:${sheetView.filtering}`;
   const edges = useScrollEdges(scrollViewKey);
@@ -949,22 +951,6 @@ export default function ExplorarScreen() {
               onSubmitEditing={() => { cancelLocation(); frameNextSearch(); reopenSheet(); handleSubmitSearch(); }}
               onFocus={reopenSheet}
               onCancel={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); closeSearch(); }}
-              // La búsqueda con IA sigue en prueba: solo existe en desarrollo.
-              trailingAction={__DEV__ ? (
-              <TouchableOpacity activeOpacity={0.85}
-                style={[s.aiProButton, aiMode && { backgroundColor: theme.accent }]}
-                onPress={() => {
-                  setAiMode((active) => !active);
-                  requestAnimationFrame(() => searchInputRef.current?.focus());
-                }}
-                hitSlop={{ top: 7, bottom: 7, left: 6, right: 6 }}
-                accessibilityRole="button"
-                accessibilityState={{ selected: aiMode }}
-                accessibilityLabel="Búsqueda con inteligencia artificial">
-                <Ionicons name="sparkles" size={14} color={aiMode ? theme.bg : theme.accent} />
-                <Text style={[s.aiProText, aiMode && { color: theme.bg }]}>IA</Text>
-              </TouchableOpacity>
-              ) : undefined}
             />
           </View>
         </View>
@@ -989,18 +975,15 @@ export default function ExplorarScreen() {
             // `FILTERING_SHEET_TOP_OFFSET` es el borde real donde termina
             // la barra de filtros — antes el sheet empezaba justo ahí y la
             // hubiera tapado. `sheetTopExtra` encoge el sheet en el detent
-            // medio sin tocar `bottom` — por eso nunca puede quedar detrás
-            // del teclado, a diferencia de mover el sheet completo con
-            // transform (lo que sí desplazaba el borde inferior detrás del
-            // teclado). `bottom` usa el valor animado, sincronizado con la
-            // duración real de la animación del teclado — y ya no deja
-            // aire extra: llega hasta el margen inferior real (el inset o
-            // el teclado), así el radio inferior siempre queda a ras del
-            // borde, nunca flotando con un hueco debajo.
+            // medio. El panel sigue por debajo del teclado hasta la orilla
+            // (mismo cuerpo, mismo vidrio), como Filtros y Listas: lo que
+            // sube con el teclado es su relleno de abajo. Antes terminaba
+            // sobre el teclado y sus esquinas redondeadas dejaban ver el
+            // mapa como un filo (QA de Parco, 22 dic 2026).
             top: Animated.add(insets.top + FILTERING_SHEET_TOP_OFFSET, sheetTopExtra),
-            bottom: keyboardHeightAnim,
+            bottom: 0,
             maxHeight: undefined,
-            paddingBottom: 4,
+            paddingBottom: Animated.add(keyboardHeightAnim, 4),
             borderBottomLeftRadius: 0,
             borderBottomRightRadius: 0,
           } : {
@@ -1017,7 +1000,8 @@ export default function ExplorarScreen() {
             accessibilityRole="button"
             accessibilityLabel={isFiltering ? (sheetDetent === 'medium' ? 'Expandir resultados' : 'Reducir resultados') : 'Ocultar lugares'}
             accessibilityValue={{ text: isFiltering
-              ? `${filteredMatches.length} resultado${filteredMatches.length !== 1 ? 's' : ''}${aiMode && aiNote ? `. ${aiNote}` : ''}`
+              ? resultsComing ? 'Buscando'
+                : `${filteredMatches.length} resultado${filteredMatches.length !== 1 ? 's' : ''}`
               : sheetMode === 'saved' ? 'Patios' : 'Cerca de ti' }}
             accessibilityState={isFiltering ? { expanded: sheetDetent === 'large' } : undefined}
             onAccessibilityTap={activateSheetHandle}
@@ -1032,8 +1016,10 @@ export default function ExplorarScreen() {
 
             <View style={s.listHeader}>
               {isFiltering ? (
+                // Mientras llega, el renglón guarda su lugar sin decir nada.
                 <Text style={s.listTitle} allowFontScaling={true}>
-                  {filteredMatches.length > 0
+                  {resultsComing ? ' '
+                    : filteredMatches.length > 0
                     ? `${filteredMatches.length} resultado${filteredMatches.length !== 1 ? 's' : ''}`
                     : 'Sin resultados'}
                 </Text>
@@ -1042,12 +1028,6 @@ export default function ExplorarScreen() {
               )}
             </View>
 
-            {aiMode && isFiltering && !!aiNote && (
-              <View style={s.aiNoteRow}>
-                <Ionicons name="sparkles" size={12} color={theme.accent} />
-                <Text style={s.aiNoteText} allowFontScaling={true}>{aiNote}</Text>
-              </View>
-            )}
           </View>
 
           <View style={sheetView.filtering ? s.listFiltering : { flexShrink: 1 }}>
@@ -1068,8 +1048,11 @@ export default function ExplorarScreen() {
               setPressedPinId(null);
             }}>
             {isFiltering ? (
-              filteredMatches.length === 0 ? (
-                searchPending || initialLoading ? null : (
+              resultsComing ? (
+                // El panel sube con la forma solo pasado el medio segundo: se ve de una vez.
+                searchLate ? <Loading label="Buscando" since={0} style={s.results}
+                  shape={<ListShape rows={SHEET_MEDIUM_ROWS} label={false} right="value" />} /> : null
+              ) : filteredMatches.length === 0 ? (
                 <View style={s.emptyResults}>
                   <View style={s.emptyIconCircle}>
                     <Ionicons name="search" size={32} color={theme.textSecondary} />
@@ -1088,7 +1071,6 @@ export default function ExplorarScreen() {
                     </>
                   )}
                 </View>
-                )
               ) : (
                 <Group style={s.results}>
                   {filteredMatches.map((match, index) => {

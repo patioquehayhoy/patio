@@ -28,6 +28,21 @@ test('profiles, followers and lists enter from the right and go back from the ed
   assert.match(read('app/foodie/publicaciones.tsx'), /EDGE_BACK\.distance/, 'the same edge numbers as the zoom');
 });
 
+// Con el desvanecido de las pestañas, al tocar el engrane se veían Ajustes y el perfil a la vez
+// (QA de Parco, 22 dic 2026): lo que abre con «‹» entra desde la derecha, el push del sistema.
+test('screens with «‹» push from the right; tabs keep their fade', () => {
+  const layout = read('app/_layout.tsx');
+  assert.match(layout, /const PUSHED_OPTIONS = \{ headerShown: false, animation: 'slide_from_right' \} as const;/);
+  assert.match(layout, /\{PUSHED\.map\(\(name\) => <Stack\.Screen key=\{name\} name=\{name\} options=\{PUSHED_OPTIONS\} \/>\)\}/);
+  const pushed = layout.slice(layout.indexOf('const PUSHED = ['), layout.indexOf('] as const;'));
+  for (const route of ['ajustes', 'perfil', 'resenas', 'notificaciones', 'tu-cuenta', 'equipo', 'plan', 'avisos', 'perfil-editar']) {
+    assert.ok(pushed.includes(`'${route}'`), route);
+    assert.ok(!layout.includes(`<Stack.Screen name="${route}"`), `${route} is declared once, with the push`);
+  }
+  for (const tab of ['explorar', 'hoy', 'favoritos', 'cuenta', 'historial', 'mi-patio']) assert.ok(!pushed.includes(`'${tab}'`), `${tab} is a tab`);
+  assert.match(layout, /animation: 'fade',\n {10}animationDuration: 160,/, 'tabs switch with a fade');
+});
+
 test('in development the real fonts load from the dev server; never in a build', () => {
   const dev = read('lib/dev-fonts.ts');
   assert.match(dev, /if \(!__DEV__\) return;/);

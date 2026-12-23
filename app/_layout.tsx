@@ -44,6 +44,20 @@ const HERO_ASSETS = [
   require('../assets/hero/botanica-5.jpg'),
 ];
 
+/**
+ * Las pantallas con «‹» (Ajustes, Actividad y lo que se abre desde ellas) entran como en iOS:
+ * desde la derecha, con el push del sistema (en iOS, `slide_from_right` es el de
+ * UINavigationController; Apple no publica sus números). Con el desvanecido de las pestañas,
+ * al tocar el engrane se veían las dos pantallas a la vez (QA de Parco, 22 dic 2026). Las
+ * pestañas siguen con su desvanecido; personas y listas, con `PushScreen`.
+ */
+const PUSHED = [
+  'ajustes', 'perfil', 'resenas', 'notificaciones', 'tu-cuenta', 'privacidad', 'eliminar-cuenta', 'plan',
+  'equipo', 'registro-actividad', 'codigo', 'soporte', 'manifiesto', 'avisos', 'avisos-lugares',
+  'perfil-editar', 'perfil-comunidad', 'punto-editar', 'patio-smart', 'preview',
+] as const;
+const PUSHED_OPTIONS = { headerShown: false, animation: 'slide_from_right' } as const;
+
 function RootStack() {
   const { theme } = useTheme();
   const pathname = usePathname();
@@ -140,8 +154,6 @@ function RootStack() {
         <Stack.Screen name="entrada" options={{ headerShown: false }} />
         <Stack.Screen name="fondero-acceso" options={{ headerShown: false }} />
         <Stack.Screen name="comunidad-acceso" options={{ headerShown: false }} />
-        <Stack.Screen name="perfil-comunidad" options={{ headerShown: false }} />
-        <Stack.Screen name="avisos" options={{ headerShown: false }} />
         <Stack.Screen name="cuenta" options={{ headerShown: false }} />
         <Stack.Screen name="lo-de-hoy" options={{ headerShown: false }} />
         <Stack.Screen name="explorar" options={{ headerShown: false }} />
@@ -159,14 +171,9 @@ function RootStack() {
         {/* Personas que sigues (16 dic 2026): panel completo con ✕, como los comentarios. */}
         <Stack.Screen name="amigos" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="personas" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="codigo" options={{ headerShown: false }} />
         <Stack.Screen name="invita/[code]" options={{ headerShown: false }} />
         <Stack.Screen name="comentarios/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="me-gusta" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="privacidad" options={{ headerShown: false }} />
-        <Stack.Screen name="tu-cuenta" options={{ headerShown: false }} />
-        <Stack.Screen name="eliminar-cuenta" options={{ headerShown: false }} />
-        <Stack.Screen name="plan" options={{ headerShown: false }} />
         <Stack.Screen name="avisar" options={{ headerShown: false }} />
         <Stack.Screen name="hoy" options={{ headerShown: false }} />
         <Stack.Screen name="favoritos" options={{ headerShown: false }} />
@@ -178,17 +185,11 @@ function RootStack() {
         <Stack.Screen name="foto-menu" options={{ headerShown: false }} />
         <Stack.Screen name="menu-editar" options={{ headerShown: false }} />
         <Stack.Screen name="historial" options={{ headerShown: false }} />
-        <Stack.Screen name="manifiesto" options={{ headerShown: false }} />
-        <Stack.Screen name="soporte" options={{ headerShown: false }} />
-        <Stack.Screen name="preview" options={{ headerShown: false }} />
-        <Stack.Screen name="perfil" options={{ headerShown: false }} />
-        <Stack.Screen name="perfil-editar" options={{ headerShown: false }} />
-        <Stack.Screen name="punto-editar" options={{ headerShown: false }} />
-        <Stack.Screen name="resenas" options={{ headerShown: false }} />
-        <Stack.Screen name="patio-smart" options={{ headerShown: false }} />
         <Stack.Screen name="patio/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'slide_from_bottom', animationDuration: 220, contentStyle: { backgroundColor: 'transparent' } }} />
         {/* La reseña ocupa toda la pantalla (Parco, 21 nov): sin hoja encima de la ficha. */}
         <Stack.Screen name="resena/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
+        {/* Lo que abre con «‹» entra desde la derecha y regresa a ella: el push del sistema. */}
+        {PUSHED.map((name) => <Stack.Screen key={name} name={name} options={PUSHED_OPTIONS} />)}
       </Stack>
       <StatusBar style={theme.isDark ? 'light' : 'dark'} />
     </>

@@ -6,6 +6,7 @@ import { AvatarCircle } from '@/components/avatar-circle';
 import { FriendsLine } from '@/components/friend-faces';
 import { Lit, usePressed } from '@/components/group';
 import { friendsAcross, friendsListLine, useFriendsByPlace } from '@/lib/friends-by-place';
+import { opaque } from '@/lib/colors';
 import { placeTileCandidates } from '@/lib/place-tile';
 import type { Patio } from '@/lib/patios';
 import { Radius, Type, useTheme } from '@/lib/theme';
@@ -103,7 +104,8 @@ function PlaceThumb({ patio, first }: { patio: Patio; first: boolean }) {
   const { theme } = useTheme();
   const [best] = placeTileCandidates(patio);
   return (
-    <View style={[s.thumb, { backgroundColor: theme.fill, borderColor: theme.bg }, !first && s.thumbNext]}>
+    // El gris de siempre, pero opaco: encimadas, una no se ve a través de la otra.
+    <View style={[s.thumb, { backgroundColor: opaque(theme.fill, theme.bg), borderColor: theme.bg }, !first && s.thumbNext]}>
       {best.kind === 'icon'
         ? <Ionicons name={best.icon as keyof typeof Ionicons.glyphMap} size={14} color={theme.textSecondary} />
         : <Image source={{ uri: best.uri }} style={s.thumbImage} contentFit="cover" />}

@@ -1,3 +1,4 @@
+import { menuChanged } from './menu-changes';
 import { isModalidad, type Modalidad, type Punto } from './puntos';
 import { isRitmo, type Ritmo } from './ritmo';
 import { supabase } from './supabase';
@@ -81,6 +82,7 @@ export async function saveRitmo(negocioId: string, ritmo: Ritmo): Promise<void> 
 
 /** «Siguen igual»: los precios de la carta se dan por revisados hoy. */
 export async function confirmCartaPrices(): Promise<void> {
+  menuChanged();
   const { error } = await supabase.rpc('confirm_carta_prices');
   if (error) throw error;
 }

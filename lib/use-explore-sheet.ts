@@ -5,6 +5,10 @@ import * as Haptics from 'expo-haptics';
 import { SHEET_DISMISS_MS, SHEET_DRAG_ACTIVATION, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
 
 const SHEET_SPRING_JS = { ...SHEET_SPRING, useNativeDriver: false } as const;
+/** Lo que el teclado tarda en subir o bajar: el panel lo acompaña igual (`keyboardHeightAnim`). */
+const KEYBOARD_MS = 250;
+/** Lo más que una búsqueda espera antes de subir con su forma (`Motion.wait`, «Cargar»). */
+const SEARCH_WAIT_MS = 500;
 type Detent = 'medium' | 'large';
 type Options = {
   isFiltering: boolean;
@@ -14,6 +18,8 @@ type Options = {
   windowHeight: number;
   mediumGap: number;
   emptyResults: boolean;
+  /** Una búsqueda nueva que todavía no contesta. */
+  waiting?: boolean;
   closeSheet: () => void;
   revealNavigation?: () => void;
 };
@@ -25,12 +31,20 @@ export function useExploreSheet(options: Options) {
   latest.current = options;
   const [hidden, setHidden] = useState(false);
   const [presentation, setPresentation] = useState(0);
-  const showSheet = (options.isFiltering && !hidden) || options.sheetMode !== null;
+  const visible = useRef(false);
+  // Una búsqueda abre completa («Cargar»): si el panel no estaba arriba, espera su respuesta
+  // hasta medio segundo y sube una sola vez con lo que llegó, o con la forma de sus filas si
+  // tarda (`late`). Antes subía alto con «Sin resultados», bajaba a una fila y crecía a tres
+  // (QA de Parco, 22 dic 2026). Si ya estaba arriba, se queda con lo de antes mientras tanto.
+  const waiting = options.isFiltering && !!options.waiting;
+  const [waitedOut, setWaitedOut] = useState(false);
+  const late = waiting && waitedOut;
+  const held = waiting && !late && !visible.current;
+  const showSheet = ((options.isFiltering && !hidden) || options.sheetMode !== null) && !held;
   // Navigation never sits behind the cards: it returns only when no sheet is up
-  // and the search keyboard is closed.
-  const showNavigation = !showSheet && !(options.searchActive && options.keyboardVisible);
+  // and the search keyboard is closed, nor while a search waits for its sheet.
+  const showNavigation = !showSheet && !held && !(options.searchActive && options.keyboardVisible);
   const revealNavigation = options.revealNavigation;
-  const visible = useRef(showSheet);
   visible.current = showSheet;
   const [sheetView, setSheetView] = useState({ mounted: showSheet, filtering: options.isFiltering });
   const [sheetDetent, setSheetDetent] = useState<Detent>('medium');
@@ -47,6 +61,9 @@ export function useExploreSheet(options: Options) {
   const sheetVisibleHeightRef = useRef(options.windowHeight);
 
   const reopenSheet = useCallback(() => {
+    // Ya arriba, se queda donde está: volver a subirla desde abajo en cada toque al buscador
+    // y en cada búsqueda era otro brinco (QA de Parco, 22 dic 2026).
+    if (visible.current && !dismissing.current) return;
     // Also handles focus/submit before a pending dismissal has rendered.
     transition.current += 1;
     sheetTranslateY.stopAnimation();
@@ -143,6 +160,12 @@ export function useExploreSheet(options: Options) {
   }, [options.isFiltering]);
 
   useEffect(() => {
+    if (!waiting) { setWaitedOut(false); return; }
+    const timer = setTimeout(() => setWaitedOut(true), SEARCH_WAIT_MS);
+    return () => clearTimeout(timer);
+  }, [waiting]);
+
+  useEffect(() => {
     if (showNavigation) revealNavigation?.();
   }, [showNavigation, revealNavigation]);
 
@@ -178,14 +201,23 @@ export function useExploreSheet(options: Options) {
     };
   }, [showSheet, options.isFiltering, presentation, sheetTopExtra, sheetTranslateY]);
 
+  // Con el teclado, el panel medio sube o baja con él, en su mismo tiempo; con un resorte
+  // propio se aplastaba y luego crecía.
+  const keyboardWas = useRef(options.keyboardVisible);
   useEffect(() => {
+    const withKeyboard = keyboardWas.current !== options.keyboardVisible;
+    keyboardWas.current = options.keyboardVisible;
     if (!showSheet || !options.isFiltering || sheetDetent !== 'medium' || dragging.current || dismissing.current) return;
+    // Lo de antes no encontró nada (alto): se queda así hasta que la nueva conteste.
+    if (waiting && restY.current === 0) return;
     restY.current = options.emptyResults ? 0 : options.mediumGap;
-    Animated.spring(sheetTopExtra, { toValue: restY.current, ...SHEET_SPRING_JS }).start();
-  }, [options.mediumGap, options.emptyResults, options.isFiltering, showSheet, sheetDetent, sheetTopExtra]);
+    (withKeyboard
+      ? Animated.timing(sheetTopExtra, { toValue: restY.current, duration: KEYBOARD_MS, useNativeDriver: false })
+      : Animated.spring(sheetTopExtra, { toValue: restY.current, ...SHEET_SPRING_JS })).start();
+  }, [options.mediumGap, options.emptyResults, options.isFiltering, options.keyboardVisible, waiting, showSheet, sheetDetent, sheetTopExtra]);
 
   return {
-    activateSheetHandle, dismissSheet, reopenSheet, sheetDetent, sheetPanResponder,
+    activateSheetHandle, dismissSheet, late, reopenSheet, sheetDetent, sheetPanResponder,
     sheetTopExtra, sheetTranslateY, sheetView, sheetVisibleHeightRef, showNavigation, showSheet,
   };
 }

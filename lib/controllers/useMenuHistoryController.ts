@@ -10,6 +10,7 @@ import { supabase } from '@/lib/supabase';
 import { getFonditaId } from '@/lib/user-store';
 import { menuNameForDate } from '@/lib/menu-title';
 import { saveDevPublishedMenu } from '@/lib/demo';
+import { menuChanged } from '@/lib/menu-changes';
 
 export type PublishedMenu = LocalMenuEntry;
 type RemoteMenu = { fecha: string; secciones: MenuData; publishAt?: string };
@@ -191,6 +192,7 @@ export function useMenuHistoryController() {
     try {
       const id = getFonditaId();
       if (id && fechas.length) {
+        menuChanged();
         const { error } = await supabase.from('menus').delete().eq('negocio_id', id).in('fecha', fechas);
         if (error) throw error;
       }

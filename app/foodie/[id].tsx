@@ -321,6 +321,14 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     setTimeout(() => { opening.current = false; }, 400);
   };
 
+  // Tocar «reseñas» en sus números abre esa pestaña y baja hasta ella, como «publicaciones» en
+  // Instagram (Parco, 22 dic 2026: «así como en seguidores»).
+  const tabsY = useRef(0);
+  const showReviews = () => {
+    setPicked('resenas');
+    scrollRef.current?.scrollTo({ y: tabsY.current, animated: true });
+  };
+
   // En la pestaña Reseñas, las fotos bajan conforme te acercas (dos pantallas adelante).
   const postsY = useRef(0);
   const [loadUntil, setLoadUntil] = useState(3);
@@ -411,7 +419,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                 {/* Los números del perfil se ven aunque sea privado. */}
                 <View style={s.stats} accessibilityRole="summary">
                   {([
-                    [counts.reviews, counts.reviews === 1 ? 'reseña' : 'reseñas', null],
+                    [counts.reviews, counts.reviews === 1 ? 'reseña' : 'reseñas', 'resenas'],
                     [counts.followers, counts.followers === 1 ? 'seguidor' : 'seguidores', 'seguidores'],
                     [counts.following, counts.following === 1 ? 'seguido' : 'seguidos', 'siguiendo'],
                   ] as const).map(([value, label, list]) => {
@@ -419,11 +427,11 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                       <Text style={[s.statValue, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} allowFontScaling={true}>{value.toLocaleString('es-MX')}</Text>
                       <Text style={[s.statLabel, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} allowFontScaling={true}>{label}</Text>
                     </>;
-                    // Tocar seguidores o seguidos abre la lista, salvo en un perfil privado
-                    // que todavía no sigues.
-                    return list && !locked && value > 0 ? (
-                      <TouchableOpacity activeOpacity={0.7} key={label} style={s.stat} accessibilityRole="button" accessibilityLabel={`${value} ${label}. Ver lista`}
-                        onPress={() => router.push({ pathname: '/foodie/seguidores', params: { id: profile.user_id, tipo: list, name: author.name, seguidores: String(counts.followers), seguidos: String(counts.following) } })}>
+                    // Tocar reseñas baja a sus reseñas, como «publicaciones» en Instagram; seguidores
+                    // o seguidos abre la lista. Nada de eso en un perfil privado que todavía no sigues.
+                    return !locked && value > 0 ? (
+                      <TouchableOpacity activeOpacity={0.7} key={label} style={s.stat} accessibilityRole="button" accessibilityLabel={`${value} ${label}. ${list === 'resenas' ? 'Ver reseñas' : 'Ver lista'}`}
+                        onPress={list === 'resenas' ? showReviews : () => router.push({ pathname: '/foodie/seguidores', params: { id: profile.user_id, tipo: list, name: author.name, seguidores: String(counts.followers), seguidos: String(counts.following) } })}>
                         {content}
                       </TouchableOpacity>
                     ) : (
@@ -448,7 +456,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
             </Group>
           ) : <>
             {/* Un ícono por sección, con su rayita, como Instagram. */}
-            <IconTabs style={s.sections} value={section} onChange={setPicked} options={SECTIONS} />
+            <IconTabs style={s.sections} value={section} onChange={setPicked} options={SECTIONS} onLayout={(event) => { tabsY.current = event.nativeEvent.layout.y; }} />
 
             {/* Lo que comió: tocar una foto la abre en su reseña, creciendo desde su cuadro. */}
             {section === 'fotos' && (photos.length ? (

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
-import type { ReactNode, Ref } from 'react';
+import type { Ref } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions, type StyleProp, type TextInputProps, type ViewStyle } from 'react-native';
 
 import { Contour } from '@/components/group';
@@ -18,7 +18,6 @@ type Props = Omit<TextInputProps, 'style' | 'ref'> & {
    * 22 dic 2026: el de reposo tenía otra orilla, otra sombra y el texto 3 más a la izquierda).
    */
   onOpen?: () => void;
-  trailingAction?: ReactNode;
 };
 
 /** Lo de adentro del buscador queda a 3 de su orilla (1 del contorno y 2 de aire), por los cuatro lados. */
@@ -26,8 +25,9 @@ export const INSET = 3;
 
 // Both discovery surfaces share geometry, focus, clear and text behavior. El contorno va encima
 // (`Contour`), nunca en la vista que recorta: ahí el vidrio y lo de adentro quedaban a 1 más de la
-// orilla, y el botón de la derecha a 4 de un lado y a 3 de arriba.
-export function SearchField({ inputRef, style, onClear, onCancel, onOpen, trailingAction, ...input }: Props) {
+// orilla, y el botón de la derecha a 4 de un lado y a 3 de arriba. Sin botón propio a la derecha:
+// el de «IA» se quitó hasta que haya un agente que converse (Parco, 23 dic 2026).
+export function SearchField({ inputRef, style, onClear, onCancel, onOpen, ...input }: Props) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
   const height = Math.max(Layout.field, Math.ceil(20 * fontScale + 20));
@@ -60,7 +60,6 @@ export function SearchField({ inputRef, style, onClear, onCancel, onOpen, traili
     {!!input.value?.length && <TouchableOpacity activeOpacity={Press.control} style={s.control} onPress={() => { if (onClear) onClear(); else input.onChangeText?.(''); }} accessibilityRole="button" accessibilityLabel="Borrar búsqueda">
       <Ionicons name="close-circle" size={20} color={theme.textSecondary} />
     </TouchableOpacity>}
-    {trailingAction}
     <Contour radius={Radius.control} />
   </View>;
 }

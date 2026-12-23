@@ -1,6 +1,18 @@
 # HANDOFF
 
-## Cierre 2026-12-22, última (Claude) · el perfil abre en Reseñas y «Agregar al perfil» — retomar aquí
+## Cierre 2026-12-23 (Claude) · QA de Parco: el Mapa y Mi Patio al momento, los pagos al centro y sin IA — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 23 dic). De la QA de Parco del 22 en la
+noche: Filtros y Listas bajan sin brincar, el panel de resultados sigue bajo el teclado, una búsqueda
+abre completa, las fotitos opacas, Ajustes y Actividad entran desde la derecha, «Guardada en tus
+listas» (el aviso flotante como pieza, `components/toast.tsx`) y «reseñas» del perfil baja a sus
+reseñas. El 23: los pagos con la palabra al centro exacto, el Mapa con sus puntos al volver y Mi
+Patio al momento (lo que se sabía sale de una vez y se pone al día), y sin botón de IA hasta el
+agente, después del lanzamiento. Nada que aplicar en Supabase. **Siguiente:** QA de Parco en su
+iPhone; la publicación fantasma de Caro M. si vuelve (pedir video); licencias de fuentes y pasos de
+salida.
+
+## Cierre 2026-12-22, última (Claude) · el perfil abre en Reseñas y «Agregar al perfil»
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 22 dic, cierre). Parco me dejó el orden de
 las pestañas del perfil: con Jev, Reseñas · Fotos · Listas (abre en la primera con algo; sin nada,

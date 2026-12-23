@@ -915,6 +915,25 @@ test('selection header keeps its title and one explicit cancel action without a 
   assert.equal(nodes(tree).filter((node) => node.type === 'Icon' && node.props?.name === 'close').length, 1);
 });
 
+// QA de Parco (22 dic 2026): al cerrar Filtros, el panel pasaba a Listas (otro título, otro
+// contenido, otro alto) uno o dos cuadros mientras bajaba, y la lista volvía arriba.
+test('closing keeps what the sheet showed: Filtros never turns into Listas on its way down', () => {
+  const f = fixture('components/library-sheet.tsx');
+  const open = { visible: true, onClose() {}, title: 'Filtros', viewKey: 'filters', preferredHeight: 300, theme: {}, children: 'Filter rows' };
+  let tree = f.render(f.exports.LibrarySheet, open);
+  const frame = () => nodes(tree).find((node) => node.type === 'Animated.View' && node.props.accessibilityViewIsModal).props.style[1].height;
+  const openHeight = frame();
+  tree = f.render(f.exports.LibrarySheet, { ...open, visible: false, title: 'Listas', viewKey: 'lists', preferredHeight: 500, children: 'List rows' });
+  assert.ok(nodes(tree).some((node) => node.props?.accessibilityRole === 'header' && node.props.children === 'Filtros'), 'its own title on the way down');
+  const body = nodes(tree).find((node) => node.type === 'ScrollView' && node.props.contentContainerStyle);
+  assert.ok([body.props.children].flat().includes('Filter rows'), 'its own rows on the way down');
+  assert.ok(![body.props.children].flat().includes('List rows'));
+  assert.equal(frame(), openHeight, 'its own height on the way down');
+  const source = fs.readFileSync(path.resolve(__dirname, '../../components/library-sheet.tsx'), 'utf8');
+  assert.match(source, /const scrollKey = `\$\{openings\.current\}:\$\{viewKey\}`;/, 'each opening starts at the top; closing does not remount the list');
+  assert.match(source, /<ScrollView key=\{scrollKey\}/);
+});
+
 test('pin and unpin use thumbtacks on native symbols and fallback, never a saved bookmark', () => {
   const f = fixture('components/pin-icon.tsx');
   for (const remove of [false, true]) {

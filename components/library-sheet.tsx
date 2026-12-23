@@ -37,18 +37,34 @@ function sheetStyles(t: Theme) {
   });
 }
 
-export function LibrarySheet({ visible, onClose, onClosed, title, viewKey: viewKeyProp, onClear, onBack, hideTitle, hideClose, onCreate, leadingAction, headerActions, footer, dismissDisabled, editing, preserveBrowsingHeight, stabilizeEditor, editor, preferredHeight, children, overlay, onOverlayClose, theme }: {
+type LibrarySheetProps = {
   visible: boolean; onClose: () => boolean | void; /** Ya no se ve: momento de abrir otra pantalla. */ onClosed?: () => void; title: string; viewKey?: string; onClear?: () => void; onBack?: () => void;
   preferredHeight: number; hideTitle?: boolean; hideClose?: boolean; onCreate?: () => void; leadingAction?: React.ReactNode; headerActions?: React.ReactNode; footer?: React.ReactNode; dismissDisabled?: boolean; editing?: boolean; preserveBrowsingHeight?: boolean; stabilizeEditor?: boolean; editor?: React.ReactNode;
   children: React.ReactNode; overlay?: React.ReactNode; onOverlayClose?: () => void; theme: ReturnType<typeof useTheme>['theme'];
-}) {
+};
+
+export function LibrarySheet(props: LibrarySheetProps) {
+  const { visible, onClose, onClosed, dismissDisabled, overlay, onOverlayClose, theme } = props;
+  // Baja con lo último que enseñó. Quien la abre ya cambió su estado al
+  // cerrarla (Filtros pasaba a Listas, con otro alto) y ese cambio se asomaba
+  // uno o dos cuadros mientras bajaba: el «brinco» (QA de Parco, 22 dic 2026).
+  const shown = useRef(props);
+  if (visible) shown.current = props;
+  const { title, viewKey: viewKeyProp, onClear, onBack, hideTitle, hideClose, onCreate, leadingAction, headerActions, footer, editing, preserveBrowsingHeight, stabilizeEditor, editor, preferredHeight, children } = shown.current;
+  // Cada vez que abre empieza arriba y se mide de nuevo; al cerrarse no se
+  // remonta (antes volvía arriba mientras bajaba).
+  const openings = useRef(0);
+  const wasVisible = useRef(false);
+  if (visible && !wasVisible.current) openings.current += 1;
+  wasVisible.current = visible;
   const s = sheetStyles(theme);
-  const edges = useScrollEdges(`${visible}:${viewKeyProp ?? title}`);
-  useHideTabBarWhile(visible);
-  const insets = useSafeAreaInsets();
   // El título puede cambiar dentro de la misma vista ("2 seleccionadas"); la
   // vista, no el título, decide cuándo se remonta el scroll y se re-mide.
   const viewKey = viewKeyProp ?? title;
+  const scrollKey = `${openings.current}:${viewKey}`;
+  const edges = useScrollEdges(scrollKey);
+  useHideTabBarWhile(visible);
+  const insets = useSafeAreaInsets();
   const { width: screenWidth, height: screenHeight, fontScale } = useWindowDimensions();
   const { keyboardInset, keyboardVisible, viewportHeight } = useSheetKeyboard();
   const [leadingMeasures, setLeadingMeasures] = useState<Record<string, number>>({});
@@ -199,7 +215,7 @@ export function LibrarySheet({ visible, onClose, onClosed, title, viewKey: viewK
             </View>
           </View>
           <View style={{ flex: 1, minHeight: 0 }}>
-            <ScrollView key={`${visible}:${viewKey}`} style={{ flex: 1 }} onLayout={edges.onLayout} onScroll={edges.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}
+            <ScrollView key={scrollKey} style={{ flex: 1 }} onLayout={edges.onLayout} onScroll={edges.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}
             onContentSizeChange={(width, height) => { edges.onContentSizeChange(width, height); setContentSizes((current) => current[viewKey] === height ? current : { ...current, [viewKey]: height }); }}
             contentContainerStyle={{ paddingBottom: footer ? Math.min(footerHeight, footerMaxHeight) + 16 : 16 + bottomPadding }}>
               {editor}

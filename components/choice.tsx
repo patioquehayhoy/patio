@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View, type LayoutChangeEvent, type StyleProp, type ViewStyle } from 'react-native';
 
 import { iconCentering } from '@/lib/icon-optics';
 import { IconSize, Layout, Press, Radius, Type, useTheme } from '@/lib/theme';
@@ -113,15 +113,17 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
 /** Un ícono de Ionicons o la cuadrícula de 3 (`'cuadricula'`), que Ionicons no trae. */
 export type TabIcon = keyof typeof Ionicons.glyphMap | 'cuadricula';
 
-export function IconTabs<K extends string>({ options, value, onChange, style }: {
+export function IconTabs<K extends string>({ options, value, onChange, style, onLayout }: {
   options: readonly { key: K; label: string; icon?: TabIcon; iconOn?: TabIcon }[];
   value: K;
   onChange: (key: K) => void;
   style?: StyleProp<ViewStyle>;
+  /** Dónde quedaron: para bajar a ellas (tocar «reseñas» en un perfil, como Instagram). */
+  onLayout?: (event: LayoutChangeEvent) => void;
 }) {
   const { theme } = useTheme();
   return (
-    <View style={[s.iconTabs, style]} accessibilityRole="tablist">
+    <View style={[s.iconTabs, style]} onLayout={onLayout} accessibilityRole="tablist">
       {options.map((option) => {
         const on = option.key === value;
         return (

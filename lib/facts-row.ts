@@ -9,9 +9,11 @@
  *
  * Reglas, en orden:
  * - Nada se parte: ni el horario, ni los pagos, ni el año.
- * - Los pagos van al centro y miden al menos un tercio, a 8 de lo de los lados.
- * - Los lados se reparten lo que queda por igual; si el horario o el año piden más, se lo
- *   dan primero los lados y luego lo que le sobra al centro.
+ * - La palabra de los pagos va en el centro exacto de la ficha y su flecha cuelga a la derecha
+ *   (Parco, 23 dic 2026, `docs/design/pagos-al-centro-2026-12-22.png`): antes se centraba junto
+ *   con su flecha y «Transferencia ⌄» quedaba 8 a la izquierda. A 8 de lo de los lados.
+ * - Si el horario o el año no le dejan su centro exacto, se corre lo mínimo (medio punto en un SE
+ *   con lo más largo); sin pagos, el centro guarda su tercio.
  * - Si los tres no caben en un renglón (letra grande), cada uno va en su renglón, como
  *   Apple en los tamaños de accesibilidad.
  */
@@ -22,8 +24,10 @@ export type FactsNatural = {
   row: number;
   /** Reloj, horario y flecha. */
   hours: number;
-  /** Los pagos y su flecha, sin el aire de los lados; 0 si no hay. */
+  /** La palabra de los pagos, sin su flecha ni el aire de los lados; 0 si no hay. */
   payments: number;
+  /** Lo que cuelga a la derecha de la palabra: la flecha y su aire (`FACTS_CHEVRON`), o 0. */
+  chevron?: number;
   /** Calendario y «Abrió en»; 0 si no hay. */
   year: number;
 };
@@ -35,23 +39,32 @@ export type FactsLayout =
 /** Aire del centro a cada lado: lo de los lados nunca toca los pagos. */
 export const FACTS_CENTER_GAP = 8;
 
-export function factsLayout({ row, hours, payments, year }: FactsNatural): FactsLayout {
-  const center = payments > 0 ? payments + FACTS_CENTER_GAP * 2 : 0;
-  if (hours + center + year > row) return { mode: 'stack' };
+/** La flecha de los pagos (12) y su aire (4), colgando a la derecha de la palabra. */
+export const FACTS_CHEVRON = 16;
 
-  let middle = Math.max(row / 3, center);
-  let left = (row - middle) / 2;
-  let right = left;
+export function factsLayout({ row, hours, payments, chevron = 0, year }: FactsNatural): FactsLayout {
+  if (payments > 0) {
+    // La columna de los pagos: 8, la palabra, la flecha y 8. Su lugar ideal deja la palabra en el
+    // centro exacto; el horario la empuja a la derecha y el año a la izquierda, lo mínimo.
+    const middle = payments + chevron + FACTS_CENTER_GAP * 2;
+    const most = row - middle - year;
+    if (hours > most) return { mode: 'stack' };
+    const left = Math.min(Math.max(row / 2 - payments / 2 - FACTS_CENTER_GAP, hours), most);
+    return { mode: 'row', hours: left, payments: middle, year: row - left - middle };
+  }
+
+  // Sin pagos, el centro vacío guarda su tercio y el horario no se mueve.
+  if (hours + year > row) return { mode: 'stack' };
+  let middle = row / 3;
+  let left = middle;
+  let right = middle;
   // El horario nunca se parte: toma del lado del año lo que le falte.
   if (left < hours) { right -= hours - left; left = hours; }
-  // El año tampoco: toma lo que le sobre al horario y luego lo que le sobre al centro.
+  // El año tampoco: toma lo que le sobre al horario y luego el centro.
   if (right < year) {
     const fromLeft = Math.min(left - hours, year - right);
     left -= fromLeft; right += fromLeft;
   }
-  if (right < year) {
-    const fromMiddle = Math.min(middle - center, year - right);
-    middle -= fromMiddle; right += fromMiddle;
-  }
+  if (right < year) { middle -= year - right; right = year; }
   return { mode: 'row', hours: left, payments: middle, year: row - left - middle };
 }

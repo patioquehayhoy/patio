@@ -22,6 +22,7 @@ import { getPatioRating, type AuthorReview, type PatioRating, type PublicPatioRe
 import { sharePatio } from '@/lib/share-patio';
 import { registerPatioView } from '@/lib/stats';
 import { refreshKnownLocation } from '@/lib/use-known-location';
+import { menuVersion } from '@/lib/menu-changes';
 import { hasLoadedReviews, usePatioReviews } from '@/lib/controllers/usePatioReviews';
 import { demoPhotoHash } from '@/lib/demo-photo-hashes';
 import { DEMO_ME } from '@/lib/demo-community';
@@ -248,10 +249,32 @@ function patioStatus(patio: Patio): boolean | null {
   return patioCardOpenState(patio);
 }
 
+// Tu ficha tal como quedó (Parco, 23 dic 2026: Mi Patio se iba a negro medio segundo en cada cambio
+// de pestaña). Al volver sale de una vez y se pone al día en su lugar, como recomienda Google para lo
+// que ya se cargó (Android, «Build an offline-first app»: «Present users with local data immediately
+// instead of waiting for the first network call»). Solo vale si en este teléfono no cambió el menú
+// desde que se leyó (`lib/menu-changes`): nunca enseña un menú viejo. La ficha de otro negocio
+// sigue esperando su menú: pudo publicar desde otro teléfono.
+type RememberedFicha = {
+  menuVersion: number;
+  patio: Patio;
+  liveMenu: FonditaPublicMenu | null;
+  highlights: PatioHighlights;
+  dishLikeCounts: Record<string, number>;
+  ownPro: boolean;
+};
+const rememberedFichas = new Map<string, RememberedFicha>();
+function rememberedFicha(id: string | undefined, own: boolean): RememberedFicha | undefined {
+  const found = own && id ? rememberedFichas.get(id) : undefined;
+  return found && found.menuVersion === menuVersion() ? found : undefined;
+}
+
 export function usePatioDetailController(id: PatioParam, { own = false }: { own?: boolean } = {}) {
-  const [patio, setPatio] = useState<Patio | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [liveMenu, setLiveMenu] = useState<FonditaPublicMenu | null>(null);
+  const [patio, setPatio] = useState<Patio | null>(() => rememberedFicha(cleanParam(id), own)?.patio ?? null);
+  const [loading, setLoading] = useState(() => !rememberedFicha(cleanParam(id), own));
+  const [liveMenu, setLiveMenu] = useState<FonditaPublicMenu | null>(() => rememberedFicha(cleanParam(id), own)?.liveMenu ?? null);
+  // La versión de los menús con la que se leyó el menú que se ve (`lib/menu-changes`).
+  const menuSeen = useRef(rememberedFicha(cleanParam(id), own)?.menuVersion ?? -1);
   const [isSaved, setIsSaved] = useState(() => !!cleanParam(id) && !!peekFavoritePatioIds()?.includes(cleanParam(id)!));
   // Hasta saber si ya lo sigues, el botón no se muestra: antes salía
   // «Seguir» en naranja y medio segundo después cambiaba a «Siguiendo».
@@ -265,9 +288,9 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
   // Lo que va arriba y en el menú también llega con la ficha: su promoción y su platillo
   // recomendado, los «me gusta» de cada platillo y, en la tuya, la estrella de Pro. Antes los pedía
   // la ficha ya abierta y la promoción aparecía después, empujando el menú (Parco, 22 dic 2026).
-  const [highlights, setHighlights] = useState<PatioHighlights>(NO_HIGHLIGHTS);
-  const [dishLikeCounts, setDishLikeCounts] = useState<Record<string, number>>({});
-  const [ownPro, setOwnPro] = useState(false);
+  const [highlights, setHighlights] = useState<PatioHighlights>(() => rememberedFicha(cleanParam(id), own)?.highlights ?? NO_HIGHLIGHTS);
+  const [dishLikeCounts, setDishLikeCounts] = useState<Record<string, number>>(() => rememberedFicha(cleanParam(id), own)?.dishLikeCounts ?? {});
+  const [ownPro, setOwnPro] = useState(() => rememberedFicha(cleanParam(id), own)?.ownPro ?? false);
   const cleanId = cleanParam(id);
   const patioId = patio?.id;
   const reviewsPaged = usePatioReviews(cleanId, withDemoProfileReviews);
@@ -275,17 +298,19 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
 
   useEffect(() => {
     let active = true;
-    setPatio(null);
-    setLiveMenu(null);
+    const remembered = rememberedFicha(cleanId, own);
+    setPatio(remembered?.patio ?? null);
+    setLiveMenu(remembered?.liveMenu ?? null);
+    menuSeen.current = remembered?.menuVersion ?? -1;
     setUserReview(null);
-    setHighlights(NO_HIGHLIGHTS);
-    setDishLikeCounts({});
-    setOwnPro(false);
+    setHighlights(remembered?.highlights ?? NO_HIGHLIGHTS);
+    setDishLikeCounts(remembered?.dishLikeCounts ?? {});
+    setOwnPro(remembered?.ownPro ?? false);
     // Con la copia en memoria se sabe de inmediato; si no, se espera al disco.
     const known = peekFavoritePatioIds();
     setIsSaved(!!cleanId && !!known?.includes(cleanId));
     setSavedKnown(known !== null);
-    setLoading(true);
+    setLoading(!remembered);
     if (!cleanId) {
       setStats(null);
       setLoading(false);
@@ -301,7 +326,8 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     setStats(knownStats ?? null);
     const statsLoad = getBusinessStats(cleanId).then((value) => { if (active) setStats(value); }).catch(() => {});
     const reviewsLoad = refreshReviews();
-    const menuArrived = loadLiveMenu(cleanId).then((menu) => { if (active) setLiveMenu(menu); }).catch(() => {});
+    const menuAsked = menuVersion();
+    const menuArrived = loadLiveMenu(cleanId).then((menu) => { if (active) { menuSeen.current = menuAsked; setLiveMenu(menu); } }).catch(() => {});
     const highlightsArrived = getPatioHighlights(cleanId).then((value) => { if (active) setHighlights(value); }).catch(() => {});
     const likesArrived = getDishLikeCounts(cleanId).then((counts) => { if (active) setDishLikeCounts(likesByDish(counts)); }).catch(() => {});
     const proArrived = own ? getProStatus(cleanId).then((status) => { if (active) setOwnPro(!!status?.proUntil); }).catch(() => {}) : null;
@@ -309,13 +335,20 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     const reviewsArrived = hasLoadedReviews(cleanId) ? null : reviewsLoad;
     loadPlace(cleanId).then(async (found) => {
       if (!active) return;
-      if (found) await Promise.race([Promise.all([statsArrived, reviewsArrived, menuArrived, highlightsArrived, likesArrived, proArrived, refreshKnownLocation()]), wait(HERO_WAIT_MS)]);
+      // Recordada, ya se ve: lo nuevo se pone en su lugar conforme llega.
+      if (found && !remembered) await Promise.race([Promise.all([statsArrived, reviewsArrived, menuArrived, highlightsArrived, likesArrived, proArrived, refreshKnownLocation()]), wait(HERO_WAIT_MS)]);
       if (!active) return;
-      setPatio(found);
+      if (found || !remembered) setPatio(found);
       setLoading(false);
     }).catch(() => { if (active) setLoading(false); });
     return () => { active = false; };
   }, [cleanId, own, refreshReviews]);
+
+  // Lo que se ve de tu ficha queda recordado para la próxima vez (ver `rememberedFichas`).
+  useEffect(() => {
+    if (!own || !cleanId || !patio || loading) return;
+    rememberedFichas.set(cleanId, { menuVersion: menuSeen.current, patio, liveMenu, highlights, dishLikeCounts, ownPro });
+  }, [own, cleanId, patio, loading, liveMenu, highlights, dishLikeCounts, ownPro]);
 
   // Se vuelven a contar cuando la persona lo sigue o deja de seguir, para que el número no se
   // quede atrás.
@@ -351,7 +384,8 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
       focusedOnce.current = cleanId;
       if (back) {
         void refreshReviews();
-        loadLiveMenu(cleanId).then((menu) => { if (active) setLiveMenu(menu); }).catch(() => {});
+        const menuAsked = menuVersion();
+        loadLiveMenu(cleanId).then((menu) => { if (active) { menuSeen.current = menuAsked; setLiveMenu(menu); } }).catch(() => {});
         loadPlace(cleanId).then((found) => {
           if (active && found) setPatio(found);
         }).catch(() => {});

@@ -194,7 +194,7 @@ test('every corner comes from the scale and has the curve of Apple', () => {
   const CAPSULE = new Set([
     'components/bottom-tab-bar.tsx pill', 'components/bottom-tab-bar.tsx tab', 'components/bottom-tab-bar.tsx create', 'components/bottom-tab-bar.tsx createGlass', // la barra de abajo, su pestaña elegida y «Crear» a su lado
     'components/selection-actions.tsx bar', 'components/menu-composer.tsx undoBar', // barra de selección y «Deshacer»
-    'app/patio/[id].tsx followToast', 'app/patio/[id].tsx followToastInner', 'app/patio/[id].tsx returnPill', 'app/patio/[id].tsx returnPillShadow', // avisos que flotan
+    'components/toast.tsx toast', 'components/toast.tsx inner', 'app/patio/[id].tsx returnPill', 'app/patio/[id].tsx returnPillShadow', // avisos que flotan
     'components/toggle-switch.tsx track', // el interruptor
     'components/foodie-filter-bar.tsx activeCount', // la cuenta de una insignia
     'app/entrada.tsx devBtn', // solo en desarrollo
@@ -373,7 +373,14 @@ test('launch: the launch screen stays until the first real screen, without the b
   const explore = fs.readFileSync(path.join(root, 'app/explorar.tsx'), 'utf8');
   assert.match(explore, /onMapReady=\{launchReady\}/);
   assert.doesNotMatch(explore, /loadingEnabled|loadingOverlay/);
-  assert.match(explore, /emptyResults: isFiltering && !searchPending && !initialLoading && filteredMatches\.length === 0,/, 'never «Sin resultados» before the places arrive');
+  // Una búsqueda espera su respuesta, y la primera a los lugares: nunca «Sin resultados» antes
+  // de tiempo; mientras llega, el renglón no dice nada y, pasado medio segundo, la forma de sus filas.
+  assert.match(explore, /const searchWaiting = isFiltering && \(searchUnanswered \|\| \(initialLoading && filteredMatches\.length === 0\)\);/, 'never «Sin resultados» before the places arrive');
+  assert.match(explore, /emptyResults: isFiltering && !searchWaiting && filteredMatches\.length === 0,/);
+  assert.match(explore, /\{resultsComing \? ' '/, 'the header waits without saying anything');
+  assert.match(explore, /searchLate \? <Loading label="Buscando" since=\{0\} style=\{s\.results\}/, 'after half a second, the shape of its rows');
+  const controller = fs.readFileSync(path.join(root, 'lib/controllers/useFoodieExploreController.ts'), 'utf8');
+  assert.match(controller, /const searchUnanswered = submittedQuery\.trim\(\)\.length > 0 && answeredQuery !== submittedQuery;/, 'pending from the first frame, before its effect runs');
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'lib/controllers/useFoodieExploreController.ts'), 'utf8'), /minDelay|setTimeout\(resolve, 900\)/);
   assert.match(fs.readFileSync(path.join(root, 'app/hoy.tsx'), 'utf8'), /useEffect\(\(\) => \{ if \(ready\) launchReady\(\); \}, \[ready\]\);/);
 });
@@ -537,10 +544,11 @@ test('what you touch takes a quarter of its height; what contains, one inside th
   assert.deepEqual(posts, ['components/today-post.tsx']);
   assert.equal(radius.tag, 24 / 4);
   // La de afuera menos el hueco (concéntricas, WWDC25 356): lo iluminado en
-  // su caja, el botón de adentro del buscador y la pestaña elegida en su riel.
+  // su caja y la pestaña elegida en su riel.
   assert.equal(radius.row, radius.card - layout.lit);
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
-  assert.match(read('app/explorar.tsx'), /aiProButton: \{[^}]*borderRadius: Radius\.control - INSET/);
+  // Sin botón de «IA» en el buscador hasta que haya un agente que converse (Parco, 23 dic 2026).
+  assert.doesNotMatch(read('app/explorar.tsx'), /trailingAction|aiProButton|Búsqueda con inteligencia artificial/);
   // El aviso, concéntrico con la hoja de la ficha (components/notice-card, se traslapa desde la ficha).
   assert.match(read('app/patio/[id].tsx'), /notices: \{[^}]*marginTop: Layout\.screen - 24/);
   assert.match(read('components/notice-card.tsx'), /notice: \{[^}]*borderRadius: Radius\.sheet - Layout\.screen/);
@@ -585,7 +593,17 @@ test('the ficha decides the meta line by measuring, never by cutting it under th
   // Todo lo que se dibuja al abrir llega con la ficha: seguidores, calificación, distancia, menú,
   // promoción y platillo recomendado, «me gusta» por platillo y la estrella de Pro.
   const controller = fs.readFileSync(path.join(root, 'lib/controllers/usePatioDetailController.ts'), 'utf8');
-  assert.match(controller, /if \(found\) await Promise\.race\(\[Promise\.all\(\[statsArrived, reviewsArrived, menuArrived, highlightsArrived, likesArrived, proArrived, refreshKnownLocation\(\)\]\), wait\(HERO_WAIT_MS\)\]\);/);
+  assert.match(controller, /if \(found && !remembered\) await Promise\.race\(\[Promise\.all\(\[statsArrived, reviewsArrived, menuArrived, highlightsArrived, likesArrived, proArrived, refreshKnownLocation\(\)\]\), wait\(HERO_WAIT_MS\)\]\);/);
+  // Mi Patio al volver (23 dic 2026): tu ficha sale como la dejaste y se pone al día en su lugar,
+  // solo si en este teléfono no cambió ningún menú desde que se leyó. La de otro negocio espera.
+  assert.match(controller, /const found = own && id \? rememberedFichas\.get\(id\) : undefined;\n {2}return found && found\.menuVersion === menuVersion\(\) \? found : undefined;/);
+  assert.match(controller, /if \(!own \|\| !cleanId \|\| !patio \|\| loading\) return;\n\s*rememberedFichas\.set\(cleanId, \{ menuVersion: menuSeen\.current,/, 'only your own ficha, once it is complete');
+  const db = fs.readFileSync(path.join(root, 'lib/db.ts'), 'utf8');
+  for (const write of ['saveMenuHoy', 'deleteMenuHoy', 'deleteCarta', 'saveCarta']) {
+    const body = db.slice(db.indexOf(`export async function ${write}(`));
+    assert.match(body.slice(0, body.indexOf('\n}\n')), /menuChanged\(\);/, `${write} marks the menus as changed`);
+  }
+  assert.match(fs.readFileSync(path.join(root, 'lib/controllers/useMenuHistoryController.ts'), 'utf8'), /menuChanged\(\);/, 'deleting from Menús too');
   assert.match(controller, /const reviewsPaged = usePatioReviews\(cleanId, withDemoProfileReviews\);/, 'reviews start with the place, not after it');
   assert.match(controller, /const back = focusedOnce\.current === cleanId;/, 'coming back refreshes in place; opening already asked for everything');
   // En el segundo video, Mi Patio salía con el precio del lugar de muestra («$90–125») y luego
@@ -624,3 +642,17 @@ test('the bar fixed at the bottom is one piece, with its edge (Parco, 21 dic 202
   assert.deepEqual(wrong, [], 'no screen draws its own bottom bar or fades what goes under it');
 });
 
+
+test('the notice that floats at the bottom is one piece: following a place and saving someone’s list', () => {
+  // Parco, 22 dic 2026: guardar una lista «no se sabe qué hace… ¿se guarda en…?». El aviso de
+  // cuando sigues un lugar pasó a components/toast y dice a dónde fue; se va al cerrarlo o al
+  // desplazarte, nunca por tiempo.
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  const ficha = read('app/patio/[id].tsx');
+  assert.match(ficha, /<Toast icon="notifications-outline"/);
+  assert.doesNotMatch(ficha, /followToastInner|followToastText/, 'the ficha no longer draws its own');
+  const list = read('app/coleccion-publica/[id].tsx');
+  assert.match(list, /<Toast icon="bookmark-outline" text="Guardada en tus listas"/);
+  assert.match(list, /Math\.abs\(y - toastScrollY\.current\) > 48\) setSavedToast\(false\)/);
+  assert.doesNotMatch(read('components/toast.tsx'), /setTimeout/);
+});

@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-22
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-23
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -14,6 +14,29 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Licencia de fuentes · aviso de privacidad · build · reenvío a Apple · prueba cerrada
   de Play (12 personas, 14 días) con los primeros negocios.
 
+
+## Corte 2026-12-23 (Claude)
+
+- [x] Filtros y Listas bajan con lo que enseñaban; el panel de resultados sigue bajo el teclado; una
+  búsqueda abre completa y la barra de abajo no se asoma.
+- [x] Las fotitos encimadas de una lista, opacas.
+- [x] Ajustes, Actividad y lo que abren entran desde la derecha (`PUSHED`).
+- [x] «Guardada en tus listas» al guardar la lista de alguien (el aviso flotante como pieza,
+  `components/toast.tsx`).
+- [x] Tocar «reseñas» en un perfil baja a sus reseñas.
+- [x] Los pagos con la palabra en el centro exacto y la flecha colgando.
+- [x] El Mapa con sus puntos al volver, con una sola petición por visita.
+- [x] Mi Patio sale como la dejaste (mientras no cambie ningún menú en este teléfono).
+- [x] Sin botón de «IA» en el buscador, tampoco en desarrollo.
+- [ ] **QA de Parco:** cambiar Mapa ↔ Patios ↔ tu perfil varias veces (los puntos ya están);
+  Mi Patio ↔ Hoy ↔ Menús sin negro (publica o marca «Se acabó» y vuelve: sale lo nuevo); abrir y
+  cerrar Filtros y Listas; buscar con el teclado arriba; el engrane y la campana entran desde la
+  derecha; guardar la lista de alguien; tocar «reseñas» en un perfil; los pagos en una ficha con
+  transferencia.
+- [ ] La publicación fantasma de Caro M. (~1.2 s al pasar de Patios al Mapa): sin reproducir; si
+  vuelve, un video.
+- [ ] **Después del lanzamiento:** un agente en el buscador que conteste, pregunte y converse
+  (Parco, 23 dic). El motor de la búsqueda con IA sigue en el controlador, apagado.
 
 ## Corte 2026-12-22, noche (Claude)
 

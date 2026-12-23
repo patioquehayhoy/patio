@@ -207,11 +207,84 @@ test('unmounting during dismissal cancels animations and ignores late native com
   assert.equal(f.writesAfterUnmount, 0);
 });
 
+// Una búsqueda abre completa (QA de Parco, 22 dic 2026): antes subía alta con «Sin resultados»,
+// bajaba a una fila y crecía a tres.
+test('a first search waits for its answer, then rises once; no tabs in between', () => {
+  const f = sheetFixture();
+  f.options.isFiltering = false; f.options.searchActive = true;
+  let sheet = f.render();
+  assert.equal(sheet.showSheet, false);
+  f.options.isFiltering = true; f.options.waiting = true;
+  sheet = f.render();
+  assert.equal(sheet.showSheet, false, 'nothing rises before the answer');
+  assert.equal(sheet.showNavigation, false, 'the tabs do not flash while the keyboard goes down');
+  assert.equal(sheet.sheetView.mounted, false);
+  const before = f.animations.length;
+  f.options.waiting = false;
+  sheet = f.render();
+  assert.equal(sheet.showSheet, true);
+  const rises = f.animations.slice(before).filter((a) => a.value === sheet.sheetTranslateY && a.kind === 'spring');
+  assert.equal(rises.length, 1, 'it rises once');
+  assert.equal(sheet.sheetTopExtra.value, 400, 'straight at the medium detent');
+  f.unmount();
+});
+
+test('a slow search rises after half a second with the shape of its rows', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  const f = sheetFixture();
+  f.options.isFiltering = true; f.options.waiting = true;
+  let sheet = f.render();
+  assert.equal(sheet.showSheet, false);
+  assert.equal(sheet.late, false);
+  t.mock.timers.tick(499); sheet = f.render();
+  assert.equal(sheet.showSheet, false);
+  t.mock.timers.tick(1); sheet = f.render();
+  assert.equal(sheet.late, true, 'the screen draws the shape');
+  assert.equal(sheet.showSheet, true);
+  f.options.waiting = false; sheet = f.render();
+  assert.equal(sheet.late, false);
+  assert.equal(sheet.showSheet, true);
+  f.unmount();
+});
+
+test('a new search keeps the sheet that is already up: no second rise, no wait', () => {
+  const f = sheetFixture(); let sheet = f.render();
+  assert.equal(sheet.showSheet, true);
+  const before = f.animations.length;
+  sheet.reopenSheet(); sheet = f.render();
+  f.options.waiting = true; sheet = f.render();
+  assert.equal(sheet.showSheet, true, 'it stays with what it had');
+  assert.equal(f.animations.slice(before).filter((a) => a.value === sheet.sheetTranslateY).length, 0, 'it does not rise again');
+  f.unmount();
+});
+
+test('the medium sheet follows the keyboard in its own time, not with a spring of its own', () => {
+  const f = sheetFixture(); let sheet = f.render();
+  f.options.keyboardVisible = true; f.options.mediumGap = 64; sheet = f.render();
+  const move = f.animations.findLast((a) => a.value === sheet.sheetTopExtra);
+  assert.equal(move.kind, 'timing');
+  assert.equal(move.config.duration, 250);
+  assert.equal(move.config.toValue, 64);
+  f.options.mediumGap = 80; sheet = f.render();
+  assert.equal(f.animations.findLast((a) => a.value === sheet.sheetTopExtra).kind, 'spring', 'rows measured: its usual spring');
+  f.unmount();
+});
+
 function nodes(node) {
   if (Array.isArray(node)) return node.flatMap(nodes);
   if (!node || typeof node !== 'object') return [];
   return [node, ...nodes(node.props?.children)];
 }
+
+test('the map opens with the places, the followed and the filters it already knew; it asks once per visit', () => {
+  const controller = fs.readFileSync(path.resolve(__dirname, '../../lib/controllers/useFoodieExploreController.ts'), 'utf8');
+  assert.match(controller, /useState<Patio\[\]>\(\(\) => knownPublicPlaces\(\) \?\? \[\]\)/);
+  assert.match(controller, /const \[initialLoading, setInitialLoading\] = useState\(\(\) => !knownPublicPlaces\(\)\)/);
+  assert.match(controller, /useState<string\[\]>\(\(\) => peekFavoritePatioIds\(\) \?\? \[\]\)/);
+  assert.match(controller, /useState<string\[\]>\(\(\) => peekSavedMapCategories\(\) \?\? \[\]\)/);
+  assert.equal(controller.match(/fetchPublicFonditas\(/g).length, 1, 'one request per visit: before, the mount and the focus both asked');
+  assert.match(controller, /\.catch\(\(\) => \{\}\)\n\s*\.finally\(\(\) => \{ if \(alive\.current\) setInitialLoading\(false\); \}\)/, 'a failed request keeps the places it had');
+});
 
 test('the real map screen restores its tabs after swipe and reopens results on submit/focus', () => {
   const patios = [{ id: 'mole-place', name: 'Cocina del Barrio', categories: ['Fondita'], latitude: 19.4, longitude: -99.2 }, { id: 'other', name: 'Elotes', categories: ['Elotes'], latitude: 19.4, longitude: -99.2 }];

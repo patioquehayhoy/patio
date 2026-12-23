@@ -74,7 +74,7 @@ test('the ficha says payments in words and takes cash for granted', () => {
 
 test('«Transferencia ⌄» in the data row unfolds the account in place, like the hours', () => {
   const ficha = read('app/patio/[id].tsx');
-  assert.match(ficha, /factColumnPayments: \{ justifyContent: 'center', paddingHorizontal: 8 \}/, 'the payments keep 8 from the sides; their width comes from lib/facts-row.ts');
+  assert.match(ficha, /factColumnPayments: \{ justifyContent: 'flex-start', paddingHorizontal: 8 \}/, 'the word starts where lib/facts-row.ts centers it and the arrow hangs after it (Parco, 23 dic 2026)');
   assert.doesNotMatch(read('lib/payment-summary.ts'), /label: [^}]*Transferir/, 'the row names the method; «Copiar» is the only action');
   assert.match(ficha, /paymentSummary\(patio\.payments, !!transferAccount\)/);
   assert.match(ficha, /setShowSchedule\(false\); setShowTransfer/, 'opening one closes the other');

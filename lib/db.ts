@@ -5,6 +5,7 @@ import { localMenuDate } from './menu-date';
 import { dishKey } from './dish-identity';
 import { autoVegetarian } from './dish-diet';
 import { myBusinessId } from './team';
+import { menuChanged } from './menu-changes';
 
 export const FONDITA_ID_KEY = '@lafondita_fondita_id';
 
@@ -62,6 +63,7 @@ export async function saveMenuHoy(
   debugLog('[db] saveMenuHoy →', { fonditaId, fecha });
   const row: Record<string, unknown> = { negocio_id: fonditaId, secciones: data, fecha };
   if (!options.keepSchedule) row.publish_at = options.schedule?.publishAt ?? null;
+  menuChanged();
   const { error } = await supabase
     .from('menus')
     .upsert(row, { onConflict: 'negocio_id,fecha' });
@@ -74,6 +76,7 @@ export async function deleteMenuHoy(fonditaId: string): Promise<void> {
     throw new Error('No se pudo identificar tu Patio para retirar el menú.');
   }
   const fecha = hoy();
+  menuChanged();
   const { error } = await supabase.from('menus').delete().eq('negocio_id', fonditaId).eq('fecha', fecha);
   if (error) throw error;
 }
@@ -132,6 +135,7 @@ export async function deleteCarta(fonditaId: string): Promise<void> {
   if (!isUuid(fonditaId)) {
     throw new Error('No se pudo identificar tu Patio para retirar la carta.');
   }
+  menuChanged();
   const { error } = await supabase.from('cartas').delete().eq('negocio_id', fonditaId);
   if (error) throw error;
 }
@@ -141,6 +145,7 @@ export async function saveCarta(fonditaId: string, data: MenuData): Promise<void
     throw new Error(`fonditaId inválido para UUID: ${fonditaId}`);
   }
   debugLog('[db] saveCarta →', { fonditaId });
+  menuChanged();
   const { error } = await supabase
     .from('cartas')
     .upsert(

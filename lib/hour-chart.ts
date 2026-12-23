@@ -177,22 +177,3 @@ export function hourChartLabel(input: HourChartInput, shown: number[], top: numb
 export function hourSpoken(input: HourChartInput, hour: number): string {
   return hourTextSpoken(hourReadout(input, hour));
 }
-
-/**
- * Un color sin transparencia: `color` encima de `under`. La línea se dibuja en tramos que se
- * enciman en sus uniones; con un gris translúcido, cada unión saldría más clara.
- */
-export function opaque(color: string, under: string): string {
-  const parse = (value: string): [number, number, number, number] => {
-    const hex = value.match(/^#([0-9a-f]{6})$/i);
-    if (hex) return [0, 2, 4].map((at) => parseInt(hex[1].slice(at, at + 2), 16)).concat(1) as [number, number, number, number];
-    const rgba = value.match(/^rgba?\(([^)]+)\)$/i);
-    if (!rgba) return [0, 0, 0, 1];
-    const [r, g, b, a = '1'] = rgba[1].split(',').map((part) => part.trim());
-    return [Number(r), Number(g), Number(b), Number(a)];
-  };
-  const [r, g, b, a] = parse(color);
-  const [br, bg, bb] = parse(under);
-  const mix = (top: number, bottom: number) => Math.round(top * a + bottom * (1 - a)).toString(16).padStart(2, '0');
-  return `#${mix(r, br)}${mix(g, bg)}${mix(b, bb)}`;
-}

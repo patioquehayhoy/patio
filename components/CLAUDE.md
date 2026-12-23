@@ -246,6 +246,64 @@ Lo cuida `scripts/tests/interface-system.test.cjs`.
   y `AccountSettings` ya no piden nada: reciben `state`.
 Lo cuida `scripts/tests/interface-system.test.cjs`.
 
+## Volver a una pestaña abre como la dejaste (Parco, 23 dic 2026)
+
+- **El Mapa sale con sus puntos** («¿es cuestión de que carguen bien o es porque es lenta la
+  app?»): las pestañas se vuelven a montar al cambiar (`router.replace`) y el Mapa empezaba sin
+  ningún lugar y los pedía dos veces. Ahora los que ya se sabían salen de una vez y se ponen al día
+  en su lugar, como piden Android («Build an offline-first app»: «Present users with local data
+  immediately instead of waiting for the first network call to complete or fail») y Apple (HIG,
+  Loading: «Show something as soon as possible»); web.dev lo llama stale-while-revalidate.
+  `fetchPublicFonditas` (`lib/patios.ts`) recuerda la última respuesta (`knownPublicPlaces`),
+  comparte una sola petición entre quienes piden a la vez y, si la respuesta es igual, deja los
+  mismos lugares: los pines no se vuelven a dibujar. El Mapa parte de ellos, de los que sigues
+  (`peekFavoritePatioIds`) y de sus filtros (`peekSavedMapCategories`), y pide una sola vez por
+  visita; si la petición falla, se quedan los que había.
+- **Mi Patio sale como la dejaste**: tu ficha se recuerda (`rememberedFichas` en
+  `usePatioDetailController`) y se pone al día en su lugar, solo si en este teléfono no cambió
+  ningún menú desde que se leyó (`lib/menu-changes.ts`: lo marcan publicar, actualizar, «Se
+  acabó», programar, borrar, la carta y «Siguen igual»). La ficha de otro negocio sigue esperando
+  su menú: pudo publicar desde otro teléfono.
+- **Sin botón de «IA» en el buscador**, tampoco en desarrollo (Parco: «quítalo hasta que sí
+  metamos un agente que conteste, pregunte y puedas conversar con él»). El motor de la búsqueda
+  con IA se queda apagado en el controlador; el agente es para después del lanzamiento.
+Lo cuidan `scripts/tests/patio-menu-availability.test.cjs`, `explore-sheet.test.cjs` e
+`interface-system.test.cjs`.
+
+## QA de Parco del 22 dic 2026, noche: brincos del mapa, engrane y fotitos
+
+- **Filtros y Listas bajan con lo que enseñaban** (`LibrarySheet`): al cerrar, quien la abre ya
+  cambió su estado y el panel pasaba a Listas (otro título, contenido y alto) uno o dos cuadros
+  mientras bajaba. Ahora, al cerrarse, dibuja lo último que enseñó (`shown`); siguen vivos
+  `visible`, `onClose`, `onClosed`, `dismissDisabled`, `overlay` y el tema. Cada vez que abre
+  empieza arriba (`openings`); al cerrarse ya no se remonta ni vuelve arriba.
+- **El panel de resultados sigue bajo el teclado** hasta la orilla, como Filtros y Listas: lo que
+  sube con el teclado es su relleno de abajo. Terminaba sobre el teclado y sus esquinas redondeadas
+  dejaban ver el mapa. El panel medio sube y baja con el teclado en su mismo tiempo (250 ms); con
+  un resorte propio se aplastaba a una fila y luego crecía.
+- **Una búsqueda abre completa** («Cargar»): la búsqueda que se pidió espera desde su primer
+  cuadro (`searchUnanswered`), así nunca dice «Sin resultados» ni encuadra lo de antes. Si el
+  panel no estaba arriba, espera la respuesta hasta medio segundo y sube una vez, ya en su altura;
+  si tarda, sube con la forma de tres filas. La barra de abajo no se asoma mientras tanto. Si ya
+  estaba arriba, se queda con lo de antes medio segundo y luego enseña la forma; tocar el buscador
+  o buscar otra vez ya no lo vuelve a subir desde abajo. Lo que no encontró nada se queda alto
+  hasta que la nueva conteste.
+- **Las fotitos de una lista** encimadas van en el gris de siempre, opaco (`opaque` de
+  `lib/colors.ts`, el mismo de la línea de un día igual): una se veía a través de la otra.
+- **Guardar la lista de alguien dice a dónde fue** («no se sabe qué hace… ¿se guarda en…?»):
+  «Guardada en tus listas», con el aviso de cuando sigues un lugar, que ahora es pieza
+  (`components/toast.tsx`: ícono, frase, a lo mucho una acción y la ✕; VoiceOver lo dice). Se va al
+  cerrarlo o al desplazarte, nunca por tiempo; quitarla no dice nada.
+- **Tocar «reseñas» en un perfil baja a sus reseñas**, como «publicaciones» en Instagram; seguidores
+  y seguidos siguen abriendo su lista. Nada de eso en un perfil privado que no sigues.
+- **Lo que abre con «‹» entra desde la derecha** (`PUSHED` en `app/_layout.tsx`: Ajustes,
+  Actividad y lo que se abre desde ellos): el push del sistema. Con el desvanecido de las
+  pestañas, al tocar el engrane se veían las dos pantallas a la vez. Las pestañas siguen con su
+  desvanecido; personas y listas, con `PushScreen`; comentarios y reseñas suben desde abajo.
+Lo cuidan `scripts/tests/library-controls.test.cjs`, `explore-sheet.test.cjs`,
+`push-navigation.test.cjs`, `community-flows.test.cjs`, `profile-posts.test.cjs` e
+`interface-system.test.cjs`.
+
 ## Cargar: abre completa, su forma si tarda y la rueda donde tocaste (Parco, 22 dic 2026)
 
 Todas las ruedas en `docs/design/ruedas-2026-12-22.png`; la luz aprobada («Brillo · nuevo») en
@@ -444,19 +502,22 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Tianguis:** al abrir el horario, bajo cada día va dónde se pone; el día sin lugar dice
   «No sale».
 - **Renglón de datos:** horario a la izquierda, pagos al centro, «Abrió en» a la derecha
-  (Parco, 4 dic), en tercios. Lugares fijos: con el horario anclado, lo que falta solo
-  acorta el renglón. Los pagos van con palabra, sin íconos y sin el efectivo, que se da por
+  (Parco, 4 dic). Lugares fijos: con el horario anclado, lo que falta solo acorta el
+  renglón. Los pagos van con palabra, sin íconos y sin el efectivo, que se da por
   hecho (Parco, 17 dic 2026; `lib/payment-summary.ts`): «Tarjeta», «Transferencia», «Tarjeta y
   transferencia» o «Solo efectivo»; nunca «Sin efectivo» (un negocio que no marcó efectivo casi
   siempre lo olvidó). Sin marcas de tarjeta (Jev: 1.9 de 4). Los filtros del mapa tampoco traen
   «Efectivo». El horario va con el reloj de 24 horas (Parco, 18 dic
   2026: sin am/pm, para que todo quepa; `lib/horario.ts`). **Nada se parte** y los anchos son
-  fijos (`lib/facts-row.ts`): una copia invisible mide cada dato sin partirse y el centro mide al
-  menos un tercio, a 8 de los lados, y crece lo que pidan los pagos; los lados se reparten lo
-  demás. Nunca `flex` con mínimos: Yoga le suma a una columna flexible su mínimo y luego su parte,
+  fijos (`lib/facts-row.ts`): una copia invisible mide cada dato sin partirse. **La palabra de
+  los pagos va en el centro exacto de la ficha y su flecha cuelga a la derecha** (Parco, 23 dic
+  2026, `docs/design/pagos-al-centro-2026-12-22.png`: antes se centraba junto con su flecha y
+  «Transferencia ⌄» quedaba 8 a la izquierda), a 8 de lo de los lados; si el horario o el año no
+  le dejan su centro, se corre lo mínimo (medio punto en un SE con lo más largo). Sin pagos, el
+  centro guarda su tercio. Nunca `flex` con mínimos: Yoga le suma a una columna flexible su mínimo y luego su parte,
   así que en el iPhone el horario se comía el renglón y los pagos y el año bajaban de renglón
   (QA de Parco, 18 dic; en web se veía bien). En un iPhone de 390 y en un SE, aun «10:30 – 23:30 ⌄
-  · Tarjeta y transferencia ⌄ · Abrió en 2014» cabe en un renglón y centrado. Si con letra grande
+  · Tarjeta y transferencia ⌄ · Abrió en 2014» cabe en un renglón con la palabra al centro. Si con letra grande
   no caben, cada dato va en su renglón, a la izquierda, como Apple. Lo cuida
   `scripts/tests/facts-row.test.cjs`.
 - **Pagar con transferencia** (Parco, 17 dic 2026, tras muchas vueltas de stills en

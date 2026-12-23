@@ -318,7 +318,9 @@ test('invites: the reward is a month for the invited business, and for its invit
 
 test('invites: the link and «Tengo un código» are real screens', () => {
   const layout = read('app/_layout.tsx');
-  for (const name of ['personas', 'codigo', 'invita/[code]']) assert.ok(layout.includes(`<Stack.Screen name="${name}"`), name);
+  // «Tengo un código» tiene «‹»: se declara con las que entran desde la derecha (`PUSHED`).
+  const pushed = layout.slice(layout.indexOf('const PUSHED = ['), layout.indexOf('] as const;'));
+  for (const name of ['personas', 'codigo', 'invita/[code]']) assert.ok(layout.includes(`<Stack.Screen name="${name}"`) || pushed.includes(`'${name}'`), name);
   assert.match(read('app/invita/[code].tsx'), /export \{ default \} from '\.\.\/codigo';/);
   assert.ok(fs.existsSync(path.join(root, 'app/personas.tsx')));
   // Sin cuenta, el código se guarda y se regresa a donde estabas: nadie tiene que entrar ahí.

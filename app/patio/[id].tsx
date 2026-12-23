@@ -34,6 +34,7 @@ import { paymentSummary, paymentsSpoken } from '@/lib/payment-summary';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
+import { Toast } from '@/components/toast';
 import { patioCardPrice } from '@/lib/patio-card-info';
 import { usePatioDetailController } from '@/lib/controllers/usePatioDetailController';
 import { getLikedDishNames, toggleDishLike } from '@/lib/dish-likes';
@@ -48,7 +49,7 @@ import { businessStatsLabel } from '@/lib/business-stats';
 import { mainMark, markAddress, markDistance, miniMapPoints, placeMarks, spotWhen } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
-import { floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
+import { floatingSurfaceShadow } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { setFeaturedDish } from '@/lib/business-pro';
@@ -81,7 +82,7 @@ import { demoReviewLikes, demoReviewThread } from '@/lib/demo-review-social';
 import { shareReview } from '@/lib/share-review';
 import { SimilarPlaces } from '@/components/similar-places';
 import { VerifiedMark } from '@/components/verified-mark';
-import { factsLayout, type FactsNatural } from '@/lib/facts-row';
+import { FACTS_CHEVRON, factsLayout, type FactsNatural } from '@/lib/facts-row';
 
 // Lo que se toca en el renglón de la dirección mide 16: con esto, 44.
 const ADDRESS_SLOP = { top: 14, bottom: 14, left: 6, right: 6 };
@@ -201,12 +202,6 @@ function makeStyles(t: Theme) {
     heroBioText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: '#FFFFFF', textShadowColor: 'rgba(0,0,0,0.25)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
     followersText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)' },
     followersValue: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: '#FFFFFF' },
-    followToast: { position: 'absolute', left: 16, right: 16, borderRadius: 28, borderCurve: 'continuous' },
-    followToastInner: { minHeight: 56, paddingLeft: 16, paddingRight: 4, borderRadius: 28, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 8 },
-    followToastText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
-    followToastAction: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
-    followToastActionText: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.accent },
-    followToastClose: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     // Ancho fijo en sus dos estados, como el botón de Instagram: al seguir no
     // cambia de tamaño ni mueve el nombre.
     followPill: { width: FOLLOW_PILL_WIDTH, height: Layout.compact, borderRadius: Radius.compact, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
@@ -315,7 +310,8 @@ function makeStyles(t: Theme) {
     factRight: { textAlign: 'right' },
     factCenter: { flexShrink: 1, textAlign: 'center' },
     // Los pagos al centro, siempre a 8 de lo de los lados (`FACTS_CENTER_GAP`).
-    factColumnPayments: { justifyContent: 'center', paddingHorizontal: 8 },
+    // La palabra en el centro exacto de la ficha y la flecha colgando a la derecha (`lib/facts-row.ts`).
+    factColumnPayments: { justifyContent: 'flex-start', paddingHorizontal: 8 },
     badgeInline: { minHeight: 48, alignItems: 'flex-start', justifyContent: 'center' },
     badgeOverlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, zIndex: 1 },
     badgeMeasure: { position: 'absolute', top: 0, left: 0, right: 0, opacity: 0 },
@@ -1397,9 +1393,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const paymentLine = paymentSummary(patio.payments, !!transferAccount);
   // Hasta medir todo, el renglón no se ve (así no brinca de tercios a su ancho).
   const facts = factsSize.row && factsSize.hours && (!paymentLine || factsSize.payments) && (!businessOpeningLabel || factsSize.year)
-    ? factsLayout({ row: factsSize.row, hours: factsSize.hours, payments: paymentLine ? factsSize.payments ?? 0 : 0, year: businessOpeningLabel ? factsSize.year ?? 0 : 0 })
+    ? factsLayout({ row: factsSize.row, hours: factsSize.hours, payments: paymentLine ? factsSize.payments ?? 0 : 0, chevron: paymentLine?.opensAccount ? FACTS_CHEVRON : 0, year: businessOpeningLabel ? factsSize.year ?? 0 : 0 })
     : null;
   const stacked = facts?.mode === 'stack';
+  // En su renglón, la palabra mide lo que se midió y va centrada ahí: su centro cae en el de la ficha.
+  const paymentWord = facts?.mode === 'row' && factsSize.payments ? { width: factsSize.payments } : null;
   const factWidth = (width: number | undefined) => (facts?.mode === 'row' && width !== undefined ? { width, flexGrow: 0, flexShrink: 0, flexBasis: 'auto' as const } : stacked ? null : s.factThird);
   // La ficha es una hoja encima del Mapa: se cierra y el Mapa busca el lugar (`dismissTo`). Con
   // `navigate` se abría otro Mapa encima de la hoja, enmarcado como tarjeta y sin buscador (QA de
@@ -1898,7 +1896,6 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   {!!paymentLine && (
                     <View style={s.factMeasure} onLayout={measureFact('payments')}>
                       <Text style={s.historyMetaText}>{noWidow(paymentLine.label)}</Text>
-                      {paymentLine.opensAccount && <Ionicons name="chevron-down" size={12} color={theme.textMute} />}
                     </View>
                   )}
                   {!!businessOpeningLabel && (
@@ -1925,12 +1922,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                     accessibilityRole="button" accessibilityLabel={paymentsSpoken(patio.payments)}
                     accessibilityHint={showTransfer ? 'Oculta la cuenta para transferir' : 'Muestra la cuenta para transferir'}
                     accessibilityState={{ expanded: showTransfer }}>
-                    <Text style={[s.historyMetaText, !stacked && s.factCenter]}>{noWidow(paymentLine.label)}</Text>
+                    <Text style={[s.historyMetaText, !stacked && s.factCenter, paymentWord]}>{noWidow(paymentLine.label)}</Text>
                     <Ionicons name={showTransfer ? 'chevron-up' : 'chevron-down'} size={12} color={theme.textMute} />
                   </TouchableOpacity>
                 ) : (
                   <View style={[s.factColumn, !stacked && s.factColumnPayments, factWidth(facts?.mode === 'row' ? facts.payments : undefined)]} accessible accessibilityLabel={paymentsSpoken(patio.payments)}>
-                    <Text style={[s.historyMetaText, !stacked && s.factCenter]}>{noWidow(paymentLine.label)}</Text>
+                    <Text style={[s.historyMetaText, !stacked && s.factCenter, paymentWord]}>{noWidow(paymentLine.label)}</Text>
                   </View>
                 )}
                 {businessOpeningLabel ? (
@@ -2310,20 +2307,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         }}
       />
       {followToast && (
-        <View style={[s.followToast, { bottom: insets.bottom + 16 }, floatingSurfaceShadow(theme.isDark)]} accessibilityLiveRegion="polite">
-          <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={[s.followToastInner, { backgroundColor: sheetSurfaceTint(theme.isDark) }]}>
-            <Ionicons name="notifications-outline" size={20} color={theme.text} />
-            <Text style={s.followToastText} allowFontScaling={true}>{noWidow(notifyMode === 'every' ? 'Te avisaremos cuando publique' : 'Saldrá en tu resumen del día')}</Text>
-            <TouchableOpacity style={s.followToastAction} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cambiar avisos de este lugar"
-              onPress={() => { setFollowToast(false); setFollowMenu(true); }}>
-              <Text style={s.followToastActionText}>Cambiar</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={s.followToastClose} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cerrar" onPress={() => setFollowToast(false)}>
-              <Ionicons name="close" size={16} color={theme.textSecondary} />
-            </TouchableOpacity>
-            <Edge radius={28} />
-          </BlurView>
-        </View>
+        <Toast icon="notifications-outline" bottom={insets.bottom + 16}
+          text={notifyMode === 'every' ? 'Te avisaremos cuando publique' : 'Saldrá en tu resumen del día'}
+          action={{ label: 'Cambiar', accessibilityLabel: 'Cambiar avisos de este lugar', onPress: () => { setFollowToast(false); setFollowMenu(true); } }}
+          onClose={() => setFollowToast(false)} />
       )}
       <ActionSheet
         visible={ownShareMenu}

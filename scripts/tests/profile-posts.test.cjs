@@ -27,7 +27,12 @@ test('the profile is laid out like Instagram: photo beside the numbers, icon tab
   assert.match(profile, /<AvatarCircle name=\{author\.name\} avatarUrl=\{photoPreview \?\? profile\.avatar_url\} size=\{AVATAR\}/);
   assert.match(profile, /identity: \{ flexDirection: 'row', alignItems: 'center', gap: 16 \}/);
   // Un ícono por sección con su rayita, y la cuadrícula de orilla a orilla con cuadros de 3:4.
-  assert.match(profile, /<IconTabs style=\{s\.sections\} value=\{section\} onChange=\{setPicked\} options=\{SECTIONS\} \/>/);
+  assert.match(profile, /<IconTabs style=\{s\.sections\} value=\{section\} onChange=\{setPicked\} options=\{SECTIONS\} onLayout=/);
+  // Tocar «reseñas» en sus números baja a sus reseñas, como «publicaciones» en Instagram; seguidores
+  // y seguidos abren la lista (Parco, 22 dic 2026).
+  assert.match(profile, /\[counts\.reviews, counts\.reviews === 1 \? 'reseña' : 'reseñas', 'resenas'\]/);
+  assert.match(profile, /onPress=\{list === 'resenas' \? showReviews : \(\) => router\.push\(\{ pathname: '\/foodie\/seguidores'/);
+  assert.match(profile, /setPicked\('resenas'\);\s+scrollRef\.current\?\.scrollTo\(\{ y: tabsY\.current, animated: true \}\);/);
   assert.match(profile, /key: 'fotos', label: 'Fotos', icon: 'cuadricula', iconOn: 'cuadricula'/, 'Fotos: the 3×3 grid icon, like Instagram');
   // Reseñas primero (Parco y Jev, 22 dic 2026): una reseña sin foto no sale en Fotos. Abre en la
   // primera que tiene algo y, sin nada, en la primera.

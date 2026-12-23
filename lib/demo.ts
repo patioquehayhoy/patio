@@ -12,6 +12,7 @@ import { ahoraCDMX } from './horario';
 import { demoPhotoHash } from './demo-photo-hashes';
 import { menuDataToSections } from './menu';
 import { makeDemoTodayMenu, resetDemoBusinessHistory } from './menu-history';
+import { menuChanged } from './menu-changes';
 
 export const DEV_MY_PATIO_ID = 'demo-mi-patio';
 const DEV_PUBLISHED_MENU_KEY = '@patio_demo_published_menu';
@@ -30,6 +31,7 @@ function makeDemoMenu(): MenuData {
 
 export async function saveDevPublishedMenu(data: MenuData): Promise<void> {
   if (!__DEV__) return;
+  menuChanged();
   await AsyncStorage.setItem(DEV_PUBLISHED_MENU_KEY, JSON.stringify(data));
 }
 

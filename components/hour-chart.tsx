@@ -6,7 +6,8 @@ import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { chartHours } from '@/lib/business-today';
 import { axisLabelAt, busyChartLabel, busyHeadline, busyReadout, type Busyness } from '@/lib/busyness';
 import type { FonderoColors } from '@/lib/fondero-palette';
-import { chartScale, formatCount, hourChartLabel, hourHeadline, hourReadout, hourSpoken, hourTextSpoken, opaque, todayAt, usualDay, type HourChartInput, type HourText } from '@/lib/hour-chart';
+import { opaque } from '@/lib/colors';
+import { chartScale, formatCount, hourChartLabel, hourHeadline, hourReadout, hourSpoken, hourTextSpoken, todayAt, usualDay, type HourChartInput, type HourText } from '@/lib/hour-chart';
 import { Type } from '@/lib/theme';
 import { noWidowSegments } from '@/lib/typography';
 

@@ -524,7 +524,33 @@ async function fetchPublicMenus(ids: string[]): Promise<Map<string, PublicMenuEn
   return result;
 }
 
-export async function fetchPublicFonditas(options: { throwOnError?: boolean } = {}): Promise<Patio[]> {
+// Los lugares públicos que ya se leyeron (Parco, 23 dic 2026: los puntos del Mapa tardaban en salir
+// cada vez que volvías a él). Como recomienda Google (Android, «Build an offline-first app»: «Present
+// users with local data immediately instead of waiting for the first network call»; web.dev,
+// «stale-while-revalidate»), lo que ya se sabía sale de una vez y se pone al día en su lugar.
+// Quien los pide al mismo tiempo comparte una sola petición, y si la respuesta no cambió se
+// devuelve la misma lista: nada se vuelve a dibujar.
+let knownPlaces: { places: Patio[]; json: string } | null = null;
+let placesRequest: Promise<Patio[]> | null = null;
+
+/** Los lugares de la última respuesta, o `null` si todavía no llega ninguna. */
+export function knownPublicPlaces(): Patio[] | null {
+  return knownPlaces?.places ?? null;
+}
+
+export function fetchPublicFonditas(options: { throwOnError?: boolean } = {}): Promise<Patio[]> {
+  placesRequest ??= readPublicPlaces({ throwOnError: true })
+    .then((places) => {
+      const json = JSON.stringify(places);
+      if (knownPlaces?.json === json) return knownPlaces.places;
+      knownPlaces = { places, json };
+      return places;
+    })
+    .finally(() => { placesRequest = null; });
+  return options.throwOnError ? placesRequest : placesRequest.catch(() => withDevPatios([]));
+}
+
+async function readPublicPlaces(options: { throwOnError?: boolean } = {}): Promise<Patio[]> {
   // `categorias` es una columna nueva (migración 20260816). Si todavía no se
   // aplicó en el proyecto de Supabase, el select con ella falla; reintenta
   // sin la columna para no tumbar el mapa de Foodie mientras se aplica.

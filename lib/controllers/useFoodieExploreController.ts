@@ -7,14 +7,14 @@ import { noWidow } from '@/lib/typography';
 import { fetchAiSearchIntent, type AiSearchOrder } from '@/lib/aiSearch';
 import { isFlagOn } from '@/lib/flags';
 import { localReviewTerms, searchReviews, type ReviewHit } from '@/lib/review-search';
-import { getFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
+import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
 import { offerLunchReminderOnce } from '@/lib/first-save-offer';
 import { estaAbiertoAhora } from '@/lib/horario';
 import { searchLiveMenus } from '@/lib/menu';
-import { fetchPublicFonditas, type Patio, type PatioDishMatch } from '@/lib/patios';
+import { fetchPublicFonditas, knownPublicPlaces, type Patio, type PatioDishMatch } from '@/lib/patios';
 import { getFonditaId } from '@/lib/menu-store';
 import { rememberVisitPlaces } from '@/lib/visits';
-import { getSavedMapCategories, setSavedMapCategories } from '@/lib/saved-map-filters';
+import { getSavedMapCategories, peekSavedMapCategories, setSavedMapCategories } from '@/lib/saved-map-filters';
 import { distanceKm } from '@/lib/geo';
 import { inRegion, placeAreas, placeWhere, searchOrigin } from '@/lib/place-map';
 import type { Coordinates } from '@/lib/puntos';
@@ -63,20 +63,23 @@ export const FOODIE_INITIAL_REGION: Region = {
 export function useFoodieExploreController() {
   // selectedId: which pin is highlighted. showHeader: user explicitly tapped a pin/row.
   // These two are always moved together via selectPatio/deselect.
-  const [allPatios, setAllPatios] = useState<Patio[]>([]);
-  const [initialLoading, setInitialLoading] = useState(true);
+  // Los lugares que ya se sabían salen de una vez (23 dic 2026; ver `knownPublicPlaces`).
+  const [allPatios, setAllPatios] = useState<Patio[]>(() => knownPublicPlaces() ?? []);
+  const [initialLoading, setInitialLoading] = useState(() => !knownPublicPlaces());
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showHeader, setShowHeader] = useState(false);
-  const [savedIds, setSavedIds] = useState<string[]>([]);
+  const [savedIds, setSavedIds] = useState<string[]>(() => peekFavoritePatioIds() ?? []);
   // «De mis favoritos» filtra con los que sigues en ese momento, sin volver a buscar al seguir uno.
   const savedIdsRef = useRef<string[]>([]);
   useEffect(() => { savedIdsRef.current = savedIds; }, [savedIds]);
-  const [activeSavedCategories, setActiveSavedCategories] = useState<string[]>([]);
+  const [activeSavedCategories, setActiveSavedCategories] = useState<string[]>(() => peekSavedMapCategories() ?? []);
   const [sheetMode, setSheetMode] = useState<FoodieSheetMode>(null);
   const [searchActive, setSearchActive] = useState(false);
   // El teclado sale solo cuando la persona toca el buscador; cuando la app busca por ella (la
   // tiendita de una ficha, una sugerencia), el buscador se ve con lo buscado y sin teclado.
   const [searchAutoFocus, setSearchAutoFocus] = useState(true);
+  // Sin botón desde el 23 dic 2026 (Parco): la búsqueda con IA vuelve con un agente que conteste,
+  // pregunte y converse, después del lanzamiento. El motor se queda aquí, apagado.
   const [aiMode, setAiMode] = useState(false);
   const [query, setQuery] = useState('');
   // `query` es lo que se ve en el campo de texto, vivo con cada tecla.
@@ -108,7 +111,13 @@ export function useFoodieExploreController() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [submittedQuery]);
   const [liveResults, setLiveResults] = useState<PatioDishMatch[]>([]);
-  const [searchPending, setSearchPending] = useState(false);
+  const [searchRunning, setSearchRunning] = useState(false);
+  // La búsqueda que ya contestó. Lo pedido espera desde el primer cuadro, antes de que su
+  // efecto corra: así nunca se ve «Sin resultados» ni se encuadra lo de antes mientras llega
+  // (QA de Parco, 22 dic 2026).
+  const [answeredQuery, setAnsweredQuery] = useState('');
+  const searchUnanswered = submittedQuery.trim().length > 0 && answeredQuery !== submittedQuery;
+  const searchPending = searchRunning || searchUnanswered;
   const [aiNote, setAiNote] = useState('');
   // «El mejor lugar de la Portales»: con la IA, el orden lo pide la persona (16 dic 2026).
   const [aiOrder, setAiOrder] = useState<AiSearchOrder>('relevancia');
@@ -117,14 +126,15 @@ export function useFoodieExploreController() {
   useEffect(() => {
     if (!submittedQuery.trim()) {
       setLiveResults([]);
-      setSearchPending(false);
+      setSearchRunning(false);
+      setAnsweredQuery('');
       setAiNote('');
       setAiOrder('relevancia');
       return;
     }
 
     let cancelled = false;
-    setSearchPending(true);
+    setSearchRunning(true);
     // Ya no hace falta un debounce de 300ms — antes existía para no
     // recalcular en cada tecla; ahora esto solo corre una vez, al
     // confirmar la búsqueda.
@@ -200,11 +210,13 @@ export function useFoodieExploreController() {
         });
         setAiNote(note);
         setAiOrder(order);
-        setSearchPending(false);
+        setAnsweredQuery(submittedQuery);
+        setSearchRunning(false);
       }
     })().catch(() => {
       if (cancelled) return;
-      setSearchPending(false);
+      setAnsweredQuery(submittedQuery);
+      setSearchRunning(false);
       Alert.alert(noWidow('No se pudo completar la búsqueda'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     });
 
@@ -215,27 +227,11 @@ export function useFoodieExploreController() {
 
   // Los lugares llegan cuando llegan (22 dic 2026): antes el Mapa se tapaba al menos 0.9 s con
   // una rueda aunque ya estuvieran. Los pines aparecen sobre el mapa, como en Apple Maps.
-  useEffect(() => {
-    let cancelled = false;
-    const prepare = __DEV__
-      ? import('@/lib/demo').then((demo) => demo.seedDemoFoodie()).then(() => fetchPublicFonditas())
-      : fetchPublicFonditas();
-
-    prepare
-      .then((db) => {
-        if (cancelled) return;
-        setAllPatios(db as Patio[]);
-        setInitialLoading(false);
-      })
-      .catch(() => {
-        if (!cancelled) setInitialLoading(false);
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
+  // Al volver al Mapa (23 dic 2026; Parco: «¿es cuestión de que carguen bien o es porque es lenta la
+  // app?»), los que ya se sabían salen de una vez y se piden una sola vez por visita (antes dos, y
+  // cada visita empezaba sin ninguno). Si la petición falla, se quedan los que había.
+  const alive = useRef(true);
+  useEffect(() => () => { alive.current = false; }, []);
   useFocusEffect(
     useCallback(() => {
       let mounted = true;
@@ -244,16 +240,11 @@ export function useFoodieExploreController() {
         setSavedIds(ids);
         setActiveSavedCategories(categories);
       }).catch(() => {});
-      {
-        const refresh = __DEV__
-          ? import('@/lib/demo').then((demo) => demo.seedDemoFoodie()).then(() => fetchPublicFonditas())
-          : fetchPublicFonditas();
-        refresh
-          .then((patios) => {
-            if (mounted) setAllPatios(patios);
-          })
-          .catch(() => {});
-      }
+      const ask = () => fetchPublicFonditas({ throwOnError: true });
+      (__DEV__ ? import('@/lib/demo').then((demo) => demo.seedDemoFoodie()).then(ask) : ask())
+        .then((patios) => { if (alive.current) setAllPatios(patios); })
+        .catch(() => {})
+        .finally(() => { if (alive.current) setInitialLoading(false); });
       return () => {
         mounted = false;
       };
@@ -484,6 +475,7 @@ export function useFoodieExploreController() {
     searchFrom,
     searchInputRef,
     searchPending,
+    searchUnanswered,
     setAiMode,
     selectPatio,
     selectedId,

@@ -94,3 +94,22 @@ test('an unavailable today-menu read preserves places and permanent content with
   assert.equal(saved.hasTodayMenu, false);
   assert.equal(saved.menu[0].items[0].name, 'Tacos de carta');
 });
+
+// Al volver al Mapa (Parco, 23 dic 2026: «¿es cuestión de que carguen bien o es porque es lenta la
+// app?»): los lugares que ya se sabían salen de una vez y se ponen al día en su lugar (Android,
+// «Build an offline-first app»: «Present users with local data immediately»; web.dev,
+// stale-while-revalidate). Dos pantallas que piden a la vez comparten una sola petición y una
+// respuesta igual deja los mismos lugares, así los pines no se vuelven a dibujar.
+test('the map starts from the places it already knew; one request at a time; an equal answer keeps the same places', async () => {
+  const f = fixture({ permanent: [{ negocio_id: 'permanent', secciones: menu('Tacos de carta') }] });
+  const { fetchPublicFonditas, knownPublicPlaces } = f.load('lib/patios.ts');
+  const placeQueries = () => f.queries.filter((query) => query.table === 'negocios').length;
+  assert.equal(knownPublicPlaces(), null, 'nothing is known before the first answer');
+  const [first, second] = await Promise.all([fetchPublicFonditas(), fetchPublicFonditas({ throwOnError: true })]);
+  assert.equal(first, second, 'two screens asking at once share one request');
+  assert.equal(placeQueries(), 1);
+  assert.equal(knownPublicPlaces(), first, 'the answer is remembered for the next visit');
+  const again = await fetchPublicFonditas();
+  assert.equal(placeQueries(), 2, 'every visit still asks');
+  assert.equal(again, first, 'the same answer keeps the same places');
+});

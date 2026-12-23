@@ -1,5 +1,17 @@
 # HANDOFF
 
+## Cierre 2026-12-22, noche (Claude) · QA de Parco y «Cargar» — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 22 dic, noche). De la QA de Parco: el
+contorno encima del vidrio (círculos y cápsulas se veían cortados), el buscador del mapa como una
+sola pieza, la tiendita de sucursales regresa al Mapa de abajo y Ajustes abre completo. Después,
+«Cargar» con Apple: una pantalla abre completa; si tarda más de medio segundo, la forma de lo que
+viene con la luz aprobada; una sola rueda, en lo que tocaste; el velo de la foto que sube; Hoy,
+Actividad y la ficha completas, y el arranque sin negro (la P hasta el Mapa listo, 1.5 s como
+máximo). Página 29 del sistema. Nada que aplicar en Supabase. **Siguiente:** QA de Parco en su
+iPhone y su decisión sobre el orden de las pestañas del perfil; «Listas» sale vacía en cuentas
+reales (falta «Agregar al perfil»).
+
 ## Cierre 2026-12-22 (Claude) · «me gusta» bajo el corazón, la gráfica como Apple, quién le dio «me gusta» a tu promoción, la ficha que abre completa y «Qué tan lleno» con la misma pieza — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 22 dic, junta del 20 al 22). Con Jev

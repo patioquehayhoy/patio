@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
@@ -8,6 +8,8 @@ import { Group, IconTile, Row } from '@/components/group';
 import { LoadError } from '@/components/load-error';
 import { NavBar } from '@/components/nav-bar';
 import { SuggestionRows, usePeopleSuggestions } from '@/components/people-suggestions';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { useFlag } from '@/lib/flags';
 import { getMyReferrals, referralLine, shareInvite, type ReferralSummary } from '@/lib/invites';
 import { Layout, useTheme } from '@/lib/theme';
@@ -57,7 +59,7 @@ export default function PeoplePanel() {
           </Group>
         )}
         {state.people === null ? (
-          <ActivityIndicator style={s.loading} color={theme.textSecondary} accessibilityLabel="Cargando" />
+          <Loading label="Cargando personas" shape={<ListShape rows={6} lead="round" right="button" label={false} plain />} />
         ) : state.failed && !state.people.length ? (
           <LoadError title="No pudimos cargar las sugerencias" onRetry={() => { void state.reload(); }} />
         ) : !state.people.length ? (
@@ -72,5 +74,4 @@ export default function PeoplePanel() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  loading: { marginTop: 48 },
 });

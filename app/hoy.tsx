@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,6 +10,8 @@ import { CompactButton } from '@/components/compact-button';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { HourChart } from '@/components/hour-chart';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
+import { Loading } from '@/components/loading';
+import { HoyShape } from '@/components/placeholder';
 import { dishesLine, getBusinessToday, peakLabel, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getClosedDays } from '@/lib/closed-days';
@@ -17,6 +19,7 @@ import { editorSeed, menuPublicationState, openLatestMenu, useMenuHistoryControl
 import { isDishPhotoUrl } from '@/lib/dish-photo-url';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { hasHourChart, headlineRepeatsPeak, usualDay, usualSoFar } from '@/lib/hour-chart';
+import { launchReady } from '@/lib/launch';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { isCartaHeading } from '@/lib/menu-carta';
 import { localMenuDate } from '@/lib/menu-date';
@@ -63,15 +66,24 @@ export default function HoyScreen() {
   const { menus, loading, reuse } = useMenuHistoryController();
   const [today, setToday] = useState<BusinessToday | null>(null);
   const [closedToday, setClosedToday] = useState(false);
+  // Hoy abre completo (22 dic 2026): el número, tu menú y lo que falta llegan juntos. Antes el
+  // número salía en 0 y brincaba, y la tarjeta del menú llegaba después y bajaba lo demás.
+  const [todayReady, setTodayReady] = useState(false);
   const businessId = getFonditaId() || (__DEV__ ? DEMO_BUSINESS_ID : null);
   const day = localMenuDate(now);
 
   const load = useCallback(async () => {
-    getClosedDays().then((days) => setClosedToday(days.has(localMenuDate()))).catch(() => {});
-    if (businessId) await getBusinessToday(businessId).then(setToday).catch(() => setToday(null));
+    await Promise.all([
+      getClosedDays().then((days) => setClosedToday(days.has(localMenuDate()))).catch(() => {}),
+      businessId ? getBusinessToday(businessId).then(setToday).catch(() => setToday(null)) : null,
+    ]);
+    setTodayReady(true);
   }, [businessId]);
   useFocusEffect(useCallback(() => { load().catch(() => {}); }, [load]));
   const pull = usePullRefresh(load);
+  const ready = !loading && todayReady;
+  // La primera pantalla del negocio: el arranque se queda hasta que Hoy está completo (lib/launch).
+  useEffect(() => { if (ready) launchReady(); }, [ready]);
 
   const weekday = dateOf(day).getDay();
   const views = today?.viewsToday ?? 0;
@@ -118,6 +130,7 @@ export default function HoyScreen() {
         contentContainerStyle={[s.content, { paddingBottom: bottomTabClearance(insets.bottom) }]}
         showsVerticalScrollIndicator={false}>
 
+        {!ready ? <Loading label="Cargando lo de hoy" shape={<HoyShape />} /> : <>
         {/* Cuántas personas abrieron tu ficha: el número grande y, debajo, contra un día igual. */}
         <View
           style={s.head}
@@ -139,56 +152,54 @@ export default function HoyScreen() {
         </View>
 
         {/* Tu menú: lo que ven hoy, en fotos; o lo de la última vez para partir de ahí. */}
-        {!loading && (
-          <Group style={s.menuCard}>
-            {closedToday && !liveMenu ? (
-              <Row title="Hoy cierras" strong sub="Avisaste «Hoy no abrimos» a quienes te siguen" chevron onPress={() => router.push('/historial')} />
-            ) : liveMenu ? (
-              <>
-                <Row
-                  title={[named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · ')}
-                  strong
-                  sub={`Lo ven hoy · ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`}
-                  chevron
-                  onPress={() => reuse(liveMenu)}
-                  accessibilityLabel={`Editar el menú que ven hoy: ${named(liveMenu)}, ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`}
-                />
-                <View style={s.menuBody}>
-                  <DishStrip menu={liveMenu} c={c} />
-                  <View style={s.actions}>
-                    <CompactButton label="Se acabó algo" tone="neutral" onPress={() => reuse(liveMenu)}
-                      accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
-                  </View>
-                </View>
-              </>
-            ) : lastMenu ? (
-              <>
-                <Row
-                  title="Todavía no publicas lo de hoy"
-                  strong
-                  sub={`La última vez: ${named(lastMenu)} · ${WEEKDAYS[dateOf(lastMenu.fecha).getDay()]} ${dateOf(lastMenu.fecha).getDate()} · ${count(dishesOf(lastMenu).length, 'platillo', 'platillos')}`}
-                />
-                <View style={s.menuBody}>
-                  <DishStrip menu={lastMenu} c={c} />
-                  <View style={s.actions}>
-                    <CompactButton label="Partir del último" onPress={() => openLatestMenu()}
-                      accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
-                    <CompactButton label="Hoy no abro" tone="neutral" onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
-                      accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
-                  </View>
-                </View>
-              </>
-            ) : (
-              <View style={s.padded}>
-                <Text style={s.cardTitle}>{noWidow('Todavía no publicas lo de hoy')}</Text>
-                <Text style={s.cardSub}>{noWidow('Publica tu primer menú y quienes están cerca te encuentran.')}</Text>
+        <Group style={s.menuCard}>
+          {closedToday && !liveMenu ? (
+            <Row title="Hoy cierras" strong sub="Avisaste «Hoy no abrimos» a quienes te siguen" chevron onPress={() => router.push('/historial')} />
+          ) : liveMenu ? (
+            <>
+              <Row
+                title={[named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · ')}
+                strong
+                sub={`Lo ven hoy · ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`}
+                chevron
+                onPress={() => reuse(liveMenu)}
+                accessibilityLabel={`Editar el menú que ven hoy: ${named(liveMenu)}, ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`}
+              />
+              <View style={s.menuBody}>
+                <DishStrip menu={liveMenu} c={c} />
                 <View style={s.actions}>
-                  <CompactButton label="Publicar mi primer menú" onPress={() => router.push('/crear')} />
+                  <CompactButton label="Se acabó algo" tone="neutral" onPress={() => reuse(liveMenu)}
+                    accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
                 </View>
               </View>
-            )}
-          </Group>
-        )}
+            </>
+          ) : lastMenu ? (
+            <>
+              <Row
+                title="Todavía no publicas lo de hoy"
+                strong
+                sub={`La última vez: ${named(lastMenu)} · ${WEEKDAYS[dateOf(lastMenu.fecha).getDay()]} ${dateOf(lastMenu.fecha).getDate()} · ${count(dishesOf(lastMenu).length, 'platillo', 'platillos')}`}
+              />
+              <View style={s.menuBody}>
+                <DishStrip menu={lastMenu} c={c} />
+                <View style={s.actions}>
+                  <CompactButton label="Partir del último" onPress={() => openLatestMenu()}
+                    accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
+                  <CompactButton label="Hoy no abro" tone="neutral" onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
+                    accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
+                </View>
+              </View>
+            </>
+          ) : (
+            <View style={s.padded}>
+              <Text style={s.cardTitle}>{noWidow('Todavía no publicas lo de hoy')}</Text>
+              <Text style={s.cardSub}>{noWidow('Publica tu primer menú y quienes están cerca te encuentran.')}</Text>
+              <View style={s.actions}>
+                <CompactButton label="Publicar mi primer menú" onPress={() => router.push('/crear')} />
+              </View>
+            </View>
+          )}
+        </Group>
 
         {(!!pendingReviews || showShare || showTomorrow) && (
           <>
@@ -271,6 +282,7 @@ export default function HoyScreen() {
             </Group>
           </>
         )}
+        </>}
       </ScrollView>
       <BottomTabBar variant="fondero" />
     </View>

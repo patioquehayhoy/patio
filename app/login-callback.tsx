@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 
-import { AgentSpinner } from '@/components/agent-spinner';
+import { Busy } from '@/components/busy';
 import { Button } from '@/components/button';
 import { signedInDestination } from '@/lib/auth-destination';
 import { resolveLoginSession } from '@/lib/auth-callback';
@@ -55,7 +55,8 @@ export default function LoginCallback() {
   }, [callbackUrl, router]);
 
   return <View style={[s.root, { backgroundColor: theme.bg }]}>
-    {!error && <AgentSpinner variant="arc" size={30} color={theme.accent} />}
+    {/* Sola, porque no hay qué dibujar: la del sistema (components/busy); lo que pasa lo dice el texto. */}
+    {!error && <Busy color={theme.textSecondary} />}
     <Text style={[s.message, { color: theme.textSecondary }]} accessibilityLiveRegion="polite">
       {noWidow(error ?? 'Abriendo tu cuenta…')}
     </Text>

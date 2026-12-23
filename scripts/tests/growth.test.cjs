@@ -228,7 +228,7 @@ test('invites: each message says who gains what, with both stores and where the 
   assert.equal(invites.normalizeInviteCode('patio://invita/K7M2QX'), 'K7M2QX');
   assert.equal(JSON.parse(read('app.json')).expo.scheme, 'patio', 'the link opens Patio');
   assert.match(read('components/invite-settings.tsx'), /signedIn && canInvite && business &&/);
-  assert.match(read('app/perfil.tsx'), /<InviteSettings role="fondero" canInvite=\{principal\} \/>/);
+  assert.match(read('app/perfil.tsx'), /<InviteSettings role="fondero" canInvite=\{settings\.principal\} state=\{settings\} \/>/);
 });
 
 test('invites: the business signs with its name, a person with their public name, friends with none', async () => {

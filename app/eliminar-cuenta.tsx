@@ -1,12 +1,14 @@
 import { router, Stack } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { LoadError } from '@/components/load-error';
 import { NavBar } from '@/components/nav-bar';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { deleteAccount } from '@/lib/account-session';
 import { openStoreSubscriptions } from '@/lib/billing';
 import { getMyPlan } from '@/lib/business-pro';
@@ -86,9 +88,7 @@ export default function DeleteAccountScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Eliminar cuenta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/tu-cuenta'))} />
       {!scope ? (
-        <View style={s.center}>
-          {failed ? <LoadError title="No pudimos cargar tu cuenta" onRetry={load} /> : <ActivityIndicator color={theme.textSecondary} accessibilityLabel="Cargando" />}
-        </View>
+        failed ? <View style={s.center}><LoadError title="No pudimos cargar tu cuenta" onRetry={load} /></View> : <Loading label="Cargando tu cuenta" shape={<ListShape rows={4} label={false} intro={1} />} style={s.content} />
       ) : (
         <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
           <Text style={s.lead} allowFontScaling={true}>{noWidow('Se borra para siempre, y con ella:')}</Text>

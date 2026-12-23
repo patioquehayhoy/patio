@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Linking, StyleSheet, Text, View } from 'react-native';
+import { Alert, Linking, StyleSheet, Text, View } from 'react-native';
 
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { Button } from '@/components/button';
@@ -123,7 +123,7 @@ export function BusinessLogoPicker({ negocioId, logoUrl, name, onChange }: {
           rowRef={row}
           lead={logoUrl ? image(logoUrl, 44) : <IconTile icon="add" />}
           title={logoUrl ? 'Cambiar logo' : 'Añadir logo'}
-          right={busy ? <ActivityIndicator color={theme.textSecondary} /> : undefined}
+          busy={busy}
           disabled={busy}
           onPress={() => setMenu(true)}
           accessibilityLabel={logoUrl ? 'Cambiar o quitar el logo' : 'Añadir logo'}

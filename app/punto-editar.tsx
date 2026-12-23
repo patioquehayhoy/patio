@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionBar } from '@/components/action-bar';
@@ -11,6 +11,8 @@ import { DayDots } from '@/components/choice';
 import { Field } from '@/components/field';
 import { NavBar } from '@/components/nav-bar';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { Loading } from '@/components/loading';
+import { FormShape } from '@/components/placeholder';
 import { deletePunto, loadWhereTheySell, savePunto } from '@/lib/business-places';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -126,7 +128,7 @@ export default function PuntoEditarScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar style={{ marginTop: insets.top }} onBack={() => router.back()} />
       {loading ? (
-        <View style={s.loading}><ActivityIndicator color={theme.textSecondary} accessibilityLabel="Cargando" /></View>
+        <Loading label="Cargando el lugar" shape={<FormShape title fields={3} />} style={s.content} />
       ) : (
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
           <Text style={s.title} accessibilityRole="header">{noWidow(id ? (dia ? 'Lugar' : 'Sucursal') : dia ? 'Agregar lugar' : 'Agregar sucursal')}</Text>
@@ -189,7 +191,6 @@ function makeStyles(t: Theme) {
     root: { flex: 1, backgroundColor: t.bg },
     content: { paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: Layout.section },
     // Mientras carga, el espacio de la lista: la barra de abajo se queda abajo.
-    loading: { flex: 1, paddingTop: 48 },
     title: { ...Type.title, color: t.text },
     help: { ...Type.body, marginTop: 8, marginBottom: 16, color: t.textSecondary },
     status: { marginTop: 8, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },

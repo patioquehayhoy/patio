@@ -23,7 +23,8 @@ test('the profile is laid out like Instagram: photo beside the numbers, icon tab
   const profile = read('app/foodie/[id].tsx');
   // Su foto a la izquierda (80, sin verse tosca) y, a su lado, su nombre y sus números.
   assert.match(profile, /const AVATAR = 80;/);
-  assert.match(profile, /<AvatarCircle name=\{author\.name\} avatarUrl=\{profile\.avatar_url\} size=\{AVATAR\}/);
+  // Mientras sube tu foto, la que elegiste con el velo (components/busy).
+  assert.match(profile, /<AvatarCircle name=\{author\.name\} avatarUrl=\{photoPreview \?\? profile\.avatar_url\} size=\{AVATAR\}/);
   assert.match(profile, /identity: \{ flexDirection: 'row', alignItems: 'center', gap: 16 \}/);
   // Un ícono por sección con su rayita, y la cuadrícula de orilla a orilla con cuadros de 3:4.
   assert.match(profile, /<IconTabs style=\{s\.sections\} value=\{section\} onChange=\{setPicked\} options=\{SECTIONS\} \/>/);

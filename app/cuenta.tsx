@@ -1,12 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useCallback, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { hasUnseenFoodieActivity } from '@/lib/activity-feed';
+import { prefetchSettings } from '@/lib/settings-state';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Button } from '@/components/button';
+import { Loading } from '@/components/loading';
+import { ProfileShape } from '@/components/placeholder';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
@@ -35,6 +38,8 @@ export default function CuentaScreen() {
       .then(({ data }) => { if (active) setUserId(data.user && !data.user.is_anonymous ? data.user.id : DEV_PROFILE); })
       .catch(() => { if (active) setUserId(DEV_PROFILE); });
     hasUnseenFoodieActivity().then((value) => { if (active) setHasNews(value); }).catch(() => {});
+    // Ajustes (el engrane) se pide antes de tocarlo: así abre de una vez.
+    prefetchSettings('foodie');
     return () => { active = false; };
   }, []));
 
@@ -58,7 +63,7 @@ export default function CuentaScreen() {
           </View>
         </View>
       ) : (
-        <ActivityIndicator style={{ marginTop: insets.top + 80 }} color={theme.textSecondary} accessibilityLabel="Cargando perfil" />
+        <Loading label="Cargando perfil" shape={<ProfileShape />} top={insets.top + Layout.nav} />
       )}
       <BottomTabBar variant="foodie" />
     </View>

@@ -2,11 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { CameraView } from 'expo-camera';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Image, InteractionManager, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, InteractionManager, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AgentSpinner } from '@/components/agent-spinner';
+import { Busy } from '@/components/busy';
 import { MenuComposer } from '@/components/menu-composer';
 import { MAX_PAGES, useFotoMenuController } from '@/lib/controllers/useFotoMenuController';
 import { fonderoPalette } from '@/lib/fondero-palette';
@@ -139,7 +139,8 @@ export default function FotoMenuScreen() {
     return (
       <SafeAreaView style={[s.root, s.center]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <AgentSpinner variant="dots" size={34} color={c.accent} />
+        {/* Sola, porque no hay qué dibujar: la del sistema (components/busy); lo que pasa lo dice el título. */}
+        <Busy color={c.textSecondary} />
         <Text style={s.processingTitle}>{noWidow('Leyendo tu menú…')}</Text>
         <Text style={s.processingBody}>{noWidow(slowRead ? 'Está tardando más de lo esperado. Puedes cancelar y continuar a mano.' : 'Detectando cada platillo.')}</Text>
         <TouchableOpacity style={s.cancelBtn} onPress={cancelRead} accessibilityRole="button" accessibilityLabel="Cancelar lectura" activeOpacity={0.7}>
@@ -192,7 +193,7 @@ export default function FotoMenuScreen() {
         />
       ) : (
         <View style={[StyleSheet.absoluteFill, s.cameraLoading]}>
-          <ActivityIndicator color="#fff" />
+          <Busy color="#FFFFFF" label="Abriendo la cámara" />
         </View>
       )}
 

@@ -18,7 +18,8 @@ import { confirmMakePrivate } from '@/components/make-list-private';
 import { RenameDialog } from '@/components/rename-dialog';
 import { deleteCollection, getCollection, makeCollectionPrivate, setPatiosInCollection, shareableCollection, updateCollection, type PatioCollection } from '@/lib/collections';
 import { openSharedList, savesLine } from '@/lib/saved-lists';
-import { FoodieLoading } from '@/components/foodie-loading';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { fetchPublicFonditas, type Patio } from '@/lib/patios';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -180,7 +181,7 @@ export default function CollectionDetail() {
   if (!item || loadState !== 'ready') return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
     <Stack.Screen options={{ headerShown: false }} />
     <View style={s.nav}><TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={() => router.canGoBack() ? router.back() : router.replace('/favoritos')}><Ionicons name="chevron-back" size={20} color={theme.text} /></TouchableOpacity></View>
-    {loadState === 'loading' ? <FoodieLoading label="Cargando lista" /> : loadState === 'error'
+    {loadState === 'loading' ? <Loading label="Cargando lista" shape={<ListShape rows={5} first={false} />} /> : loadState === 'error'
       ? <LoadError title="No pudimos cargar la lista" onRetry={() => { void load(); }} />
       : <EmptyState icon="list-outline" title="Esta lista no está disponible" />}
   </View>;

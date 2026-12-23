@@ -1,6 +1,5 @@
 import Constants from 'expo-constants';
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { router } from 'expo-router';
 import { Alert, StyleSheet, Text } from 'react-native';
 
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
@@ -8,29 +7,19 @@ import { ToggleSwitch } from '@/components/toggle-switch';
 import { signOutAccount } from '@/lib/account-session';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ONBOARDING_DONE_KEY, saveUserRole } from '@/lib/entry-flow';
-import { supabase } from '@/lib/supabase';
+import type { SettingsState } from '@/lib/settings-state';
 import { Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Ajustes en un solo nivel, al final de Perfil, como Claude y la mayoría de
 // apps: Perfil → Notificaciones, nunca Perfil → Ajustes → Notificaciones.
-// Lo comparten los dos roles; lo que casi nadie usa queda al final.
-export function AccountSettings({ role }: { role: 'foodie' | 'fondero' }) {
+// Lo comparten los dos roles; lo que casi nadie usa queda al final. La sesión llega con lo demás de
+// Ajustes (`useSettings`, lib/settings-state.ts): «Tu cuenta» ya no aparece después.
+export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; state: Pick<SettingsState, 'hasSession' | 'email'> }) {
   const fondero = role === 'fondero';
   const { theme, toggleTheme } = useTheme();
   const sc = settingsColors(theme);
-  const [hasSession, setHasSession] = useState(false);
-  const [email, setEmail] = useState<string | null>(null);
-
-  useFocusEffect(useCallback(() => {
-    let active = true;
-    supabase.auth.getSession().then(({ data }) => {
-      if (!active) return;
-      setHasSession(!!data.session);
-      setEmail(data.session?.user.email ?? null);
-    }).catch(() => {});
-    return () => { active = false; };
-  }, []));
+  const { hasSession, email } = state;
 
   const signOut = async () => {
     try {

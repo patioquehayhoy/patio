@@ -10,7 +10,8 @@ import { NavBar } from '@/components/nav-bar';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { noWidow } from '@/lib/typography';
 import { LibraryListRow } from '@/components/library-list-row';
-import { FoodieLoading } from '@/components/foodie-loading';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 
 import {
   createCollection,
@@ -103,7 +104,7 @@ export default function SavePlaceScreen() {
       <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
         <Text style={[s.heroBody, { color: theme.textSecondary }]}>{noWidow('Elige una o varias. Sigues el lugar aunque no elijas ninguna.')}</Text>
 
-        {loading ? <FoodieLoading label="Cargando listas" /> : loadError ? <RetryLine text="No pudimos cargar tus listas" onRetry={reload} /> : <Group style={s.listCard}>
+        {loading ? <Loading label="Cargando listas" shape={<ListShape rows={3} sub={false} label={false} />} style={s.listCard} /> : loadError ? <RetryLine text="No pudimos cargar tus listas" onRetry={reload} /> : <Group style={s.listCard}>
           {[...collections].sort((a, b) => a.title.localeCompare(b.title, 'es')).map((collection) => {
             const selected = collection.patioIds.includes(patioId);
             return (

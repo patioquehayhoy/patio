@@ -68,7 +68,6 @@ function fixture(file, overrides = {}) {
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => ({ hide: () => { tabBar.push('hide'); }, reveal: () => { tabBar.push('reveal'); } }) },
     '@/lib/typography': { noWidow: x => x },
     'expo-image-picker': { launchImageLibraryAsync: async () => ({ canceled: true }) },
-    '@/components/agent-spinner': { AgentSpinner: 'AgentSpinner' },
     '@/components/menu-composer': { MenuComposer: 'MenuComposer' },
     // «Crear» del negocio lee si tiene Pro para ofrecer el aviso especial.
     '@/lib/business-pro': { getProStatus: async () => null },
@@ -137,7 +136,7 @@ test('A photo chosen in Nuevo menú is read directly, without reopening Photos o
   assert.equal(picked, 0);
   assert.deepEqual(analyzed, [['file:///menu.jpg', 1200, 1600]]);
   assert.equal(nodes(tree).some(n => n.type === 'CameraView'), false);
-  assert.equal(nodes(tree).some(n => n.type === 'AgentSpinner'), true, 'enters straight into reading');
+  assert.equal(nodes(tree).some(n => n.type === 'Busy'), true, 'enters straight into reading, with the system spinner');
 });
 
 test('Photos entry opens the library and never renders camera controls, even with camera permission already granted', () => {

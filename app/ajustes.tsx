@@ -1,21 +1,24 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { NavBar } from '@/components/nav-bar';
 import { AccountSettings } from '@/components/account-settings';
 import { InviteSettings } from '@/components/invite-settings';
-import { getFollowRequests, getMyProfilePrivacy, setProfilePrivate } from '@/lib/profile-privacy';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
+import { getFollowRequests, setProfilePrivate } from '@/lib/profile-privacy';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { openBusinessDoor } from '@/lib/business-door';
-import { useFoodieAccountController } from '@/lib/controllers/useFoodieAccountController';
+import { patchSettings, useSettings } from '@/lib/settings-state';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Ajustes del Foodie (2026-11-16): lo que antes era la pestaña Perfil. La
-// pestaña ahora es tu perfil público; esto se abre con su engrane.
+// pestaña ahora es tu perfil público; esto se abre con su engrane. Abre completo (22 dic 2026): lo
+// que dibuja llega junto (`useSettings`) y, mientras, el título y la rueda en su lugar.
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
@@ -29,23 +32,19 @@ export default function AjustesScreen() {
   const s = makeStyles(theme);
   const sc = settingsColors(theme);
   const insets = useSafeAreaInsets();
-  const { hasSession } = useFoodieAccountController();
+  const settings = useSettings('foodie');
+  const hasSession = !!settings?.hasSession;
   // Perfil privado, como Instagram: null mientras no hay perfil de Foodie.
-  const [isPrivate, setIsPrivate] = useState<boolean | null>(null);
+  const isPrivate = settings?.privacy ?? null;
   const [savingPrivacy, setSavingPrivacy] = useState(false);
-  useFocusEffect(useCallback(() => {
-    let active = true;
-    getMyProfilePrivacy().then((value) => { if (active) setIsPrivate(value); }).catch(() => {});
-    return () => { active = false; };
-  }, []));
 
   const applyPrivacy = async (next: boolean) => {
     setSavingPrivacy(true);
-    setIsPrivate(next);
+    patchSettings('foodie', { privacy: next });
     try {
       await setProfilePrivate(next);
     } catch {
-      setIsPrivate(!next);
+      patchSettings('foodie', { privacy: !next });
       Alert.alert(noWidow('No se guardó el cambio'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
     } finally {
       setSavingPrivacy(false);
@@ -73,7 +72,7 @@ export default function AjustesScreen() {
       <NavBar onBack={() => { if (router.canGoBack()) router.back(); else router.replace('/cuenta'); }} />
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Text style={s.title} accessibilityRole="header">Ajustes</Text>
-        <View style={s.body}>
+        {settings ? <View style={s.body}>
           <SettingsGroup c={sc} label="Perfil">
             <SettingsRow c={sc} icon="person-outline" title={hasSession ? 'Editar perfil' : 'Iniciar sesión'} sub={hasSession ? 'Nombre, foto y descripción' : 'Entra para reseñar y compartir listas'} onPress={() => router.push(hasSession ? '/perfil-comunidad' : '/comunidad-acceso')} />
             {isPrivate !== null && <SettingsRow
@@ -85,15 +84,15 @@ export default function AjustesScreen() {
             />}
           </SettingsGroup>
 
-          <InviteSettings role="foodie" />
+          <InviteSettings role="foodie" state={settings} />
 
           {/* El Foodie no tiene planes: la única puerta es registrar un negocio. */}
           <SettingsGroup c={sc}>
             <SettingsRow c={sc} icon="storefront-outline" title="¿Tienes un negocio?" sub="Publica tu menú gratis" onPress={() => { void openBusinessDoor(); }} />
           </SettingsGroup>
 
-          <AccountSettings role="foodie" />
-        </View>
+          <AccountSettings role="foodie" state={settings} />
+        </View> : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={s.body} />}
       </ScrollView>
     </View>
   );

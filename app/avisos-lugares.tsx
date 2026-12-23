@@ -1,6 +1,6 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { createRef, useCallback, useMemo, useRef, useState, type RefObject } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet } from '@/components/action-sheet';
@@ -8,6 +8,8 @@ import { AlphabetIndex } from '@/components/alphabet-index';
 import { Group, GroupLabel, Row } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { PatioIdentityIcon } from '@/components/patio-identity-icon';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { getPatioNotificationModes, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
 import { getFavoritePatioIds } from '@/lib/favorites';
 import { ALPHABET_RAIL, alphabeticalSections, INDEX_LETTERS, letterAtScroll, sectionForLetter, showsAlphabetIndex } from '@/lib/library-index';
@@ -112,7 +114,7 @@ export default function AvisosLugaresScreen() {
           }}
           contentContainerStyle={[s.content, showAlphabet && { paddingRight: ALPHABET_RAIL }, { paddingBottom: insets.bottom + Layout.end }]}>
           {places === null && !failed ? (
-            <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando" />
+            <Loading label="Cargando lugares" shape={<ListShape rows={6} first={false} />} />
           ) : failed ? (
             <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('No pudimos cargar tus lugares. Revisa tu conexión.')}</Text>
           ) : !places?.length ? (

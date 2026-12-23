@@ -124,7 +124,6 @@ function fixture(file, overrides = {}) {
     '@/lib/prices': { publicCurrency: (price) => (price ? (String(price).startsWith('$') ? price : `$${price}`) : '') },
     '@/lib/geo': { distanceKm: () => 0, formatDistance: () => '0 m' },
     '@/lib/typography': { noWidow: (value) => value },
-    '@/components/foodie-loading': { FoodieLoading: 'FoodieLoading' },
     '@/components/search-field': { SearchField: 'SearchField' },
     '@/components/action-sheet': { menuWidthFor: () => 240, ActionSheet: 'ActionSheet', MenuRow: 'MenuRow' },
     '@/components/library-sheet': { LibrarySheet: function LibrarySheet() {} },
@@ -369,7 +368,8 @@ test('map location uses the shared trailing control slot and exposes pending fee
   tree = f.render(f.exports.FoodieFilterBar, props);
   assert.equal(findLocation(tree).props.disabled, true);
   assert.deepEqual(findLocation(tree).props.accessibilityState, { busy: true, disabled: true });
-  assert.ok(nodes(findLocation(tree)).some((node) => node.type === 'ActivityIndicator'));
+  // La rueda en el lugar de la flecha y de su tamaño (components/busy, 22 dic 2026).
+  assert.ok(nodes(findLocation(tree)).some((node) => node.type === 'BusySwap' && node.props.busy === true));
 
   tree = f.render(f.exports.FoodieFilterBar, { ...props, viewMode: 'list', onViewModeChange() {} });
   assert.equal(findLocation(tree), undefined);

@@ -9,17 +9,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Location from 'expo-location';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import {
-  ActivityIndicator,
-  Alert,
-  Image,
-  Keyboard,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { Alert, Image, Keyboard, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BusinessPaymentSelector } from '@/components/business-payment-selector';
@@ -501,7 +491,7 @@ export default function PatioSmartScreen() {
 
             <Group style={s.locationAction}>
               <Row
-                lead={locating ? <Tile background={colors.iconBg}><ActivityIndicator size="small" color={colors.text} /></Tile> : <IconTile icon={hasCoordinates ? 'checkmark' : 'navigate-outline'} color={colors.text} />}
+                lead={<IconTile icon={hasCoordinates ? 'checkmark' : 'navigate-outline'} color={colors.text} background={colors.iconBg} busy={locating} />}
                 title={hasCoordinates ? 'Ubicación guardada' : 'Usar mi ubicación actual'}
                 sub={hasCoordinates ? 'Puedes ajustar la dirección abajo.' : 'La forma más rápida de aparecer en el mapa.'}
                 chevron

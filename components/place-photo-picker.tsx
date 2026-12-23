@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
+import { PhotoBusy } from '@/components/busy';
 import { Contour } from '@/components/group';
 import { PlacePhotoPermissionError, pickPlacePhoto, removePlacePhoto, uploadPlacePhoto, type PlacePhotoSource } from '@/lib/place-photo';
 import { Radius } from '@/lib/theme';
@@ -24,6 +25,8 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
   const frame = useRef<View>(null);
   const [menu, setMenu] = useState(false);
   const [busy, setBusy] = useState(false);
+  // Mientras sube, la foto que elegiste, con el velo y la rueda blanca (components/busy).
+  const [preview, setPreview] = useState<string | null>(null);
 
   const choose = async (source: PlacePhotoSource) => {
     setMenu(false);
@@ -35,6 +38,7 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
       const asset = await pickPlacePhoto(source);
       if (!asset) return;
       setBusy(true);
+      setPreview(asset.uri);
       onChange(await uploadPlacePhoto(negocioId, asset));
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } catch (error) {
@@ -49,6 +53,7 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
       }
     } finally {
       setBusy(false);
+      setPreview(null);
     }
   };
 
@@ -85,19 +90,15 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
         accessibilityLabel={photoUrl ? 'Cambiar la foto de tu lugar' : 'Tomar foto o elegir de Fotos'}
         accessibilityState={{ busy }}
         style={[s.frame, { backgroundColor: colors.surface }]}>
-        {photoUrl ? (
-          <Image source={{ uri: photoUrl }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
+        {preview ?? photoUrl ? (
+          <Image source={{ uri: preview ?? photoUrl ?? undefined }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
         ) : (
           <View style={s.empty}>
             <Ionicons name="camera-outline" size={32} color={colors.textSecondary} />
             <Text style={[s.emptyText, { color: colors.text }]} allowFontScaling={true}>{noWidow('Tomar foto o elegir de Fotos')}</Text>
           </View>
         )}
-        {busy && (
-          <View style={s.busy}>
-            <ActivityIndicator color="#FFFFFF" />
-          </View>
-        )}
+        {busy && <PhotoBusy />}
         <Contour />
       </TouchableOpacity>
       <ActionSheet visible={menu} anchorRef={frame} title="Foto de tu lugar" options={options} onDismiss={() => setMenu(false)} />
@@ -109,5 +110,4 @@ const s = StyleSheet.create({
   frame: { width: '100%', aspectRatio: 16 / 9, borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden' },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 16 },
   emptyText: { fontSize: 15, lineHeight: 20, fontWeight: '600', textAlign: 'center' },
-  busy: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.32)' },
 });

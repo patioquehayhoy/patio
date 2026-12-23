@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LoadError } from '@/components/load-error';
@@ -12,6 +12,9 @@ import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
+import { Loading } from '@/components/loading';
+import { BusySwap } from '@/components/busy';
+import { ListShape } from '@/components/placeholder';
 import { getFonditaName } from '@/lib/menu-store';
 import {
   cancelInvite, getMyRole, getTeam, inviteMessage, inviteToTeam, isValidEmail, removeFromTeam,
@@ -142,7 +145,7 @@ export default function EquipoScreen() {
         showsVerticalScrollIndicator={false}>
         <Text style={s.lead}>{noWidow('Cada persona entra con su propio correo. Nadie comparte su cuenta.')}</Text>
 
-        {loading ? <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando el equipo" /> : failed ? (
+        {loading ? <Loading label="Cargando el equipo" shape={<ListShape rows={3} lead="round" />} /> : failed ? (
           <LoadError title="No pudimos cargar tu equipo" onRetry={() => { setLoading(true); void load(); }} minHeight={320} />
         ) : (
           <>
@@ -161,8 +164,8 @@ export default function EquipoScreen() {
                     detail={entry.email && entry.email !== entry.name ? entry.email : undefined}
                     right={removable ? (
                       <TouchableOpacity activeOpacity={0.7} onPress={() => remove(entry, false)} disabled={busy !== null} hitSlop={8}
-                        accessibilityRole="button" accessibilityLabel={`Quitar a ${entry.name} del equipo`} style={s.rowAction}>
-                        {busy === entry.id ? <ActivityIndicator color={theme.danger} /> : <Text style={[s.rowActionText, { color: theme.danger }]}>Quitar</Text>}
+                        accessibilityRole="button" accessibilityLabel={`Quitar a ${entry.name} del equipo`} accessibilityState={{ disabled: busy !== null, busy: busy === entry.id }} style={s.rowAction}>
+                        <BusySwap busy={busy === entry.id} color={theme.danger}><Text style={[s.rowActionText, { color: theme.danger }]}>Quitar</Text></BusySwap>
                       </TouchableOpacity>
                     ) : undefined}
                   />
@@ -183,7 +186,8 @@ export default function EquipoScreen() {
                     strong
                     sub={`${ROLE_LABEL[entry.role]} · invitación pendiente`}
                     detail={`Vence en ${days} ${days === 1 ? 'día' : 'días'}`}
-                    right={busy === entry.id ? <ActivityIndicator color={theme.textSecondary} /> : <Ionicons name="ellipsis-horizontal" size={20} color={theme.textMute} />}
+                    right={<Ionicons name="ellipsis-horizontal" size={20} color={theme.textMute} />}
+                    busy={busy === entry.id}
                     onPress={() => inviteActions(entry)}
                     disabled={busy !== null}
                     accessibilityLabel={`Invitación pendiente para ${entry.email}`}

@@ -20,7 +20,6 @@ import MapView, { Marker, type Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
-import { FoodieLoading } from '@/components/foodie-loading';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { SearchField, INSET } from '@/components/search-field';
 import { FoodieFilterBar, matchesFoodieFilters } from '@/components/foodie-filter-bar';
@@ -35,8 +34,10 @@ import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { createCollection, getCollections, type PatioCollection } from '@/lib/collections';
 import { PATIO_CATEGORIES } from '@/lib/patio-categories';
 import { pinId, placeHref, placePins, placeWhere, type PlacePin } from '@/lib/place-map';
+import type { Coordinates } from '@/lib/puntos';
+import { launchReady } from '@/lib/launch';
 import { bottomTabClearance } from '@/lib/layout-metrics';
-import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
+import { sheetSurfaceTint } from '@/lib/surface-styles';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 import { setKnownLocation } from '@/lib/use-known-location';
 import { useMapLocation } from '@/lib/use-map-location';
@@ -103,7 +104,7 @@ const SHEET_LIST_BOTTOM_PADDING = 12;
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     container: { flex: 1, backgroundColor: t.bg },
-    loadingOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: t.bg, zIndex: 50 },
+    // Lo que tapa el mapa al abrir: la rueda del sistema en medio, como al abrir Patio.
     map: { ...StyleSheet.absoluteFillObject, backgroundColor: t.isDark ? '#191A1B' : '#D8D6D0' },
     mapView: { ...StyleSheet.absoluteFillObject },
     // Deja aire para que la sombra no se recorte en la captura del marcador.
@@ -136,7 +137,6 @@ function makeStyles(t: Theme) {
     // simple para cuando hay muchos agrupados lejos; a propósito distinto
     // de la gota delicada de los pines individuales de cerca.
     clusterPin: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: t.isDark ? 'rgba(18,19,22,0.94)' : 'rgba(255,255,255,0.96)', borderWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.12)', shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: t.isDark ? 0.28 : 0.15, shadowRadius: 7, elevation: 4 },
-    searchPill: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, height: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: t.isDark ? 'rgba(20,21,24,0.55)' : 'rgba(255,255,255,0.78)', ...floatingEdge(t), ...floatingSurfaceShadow(t.isDark) },
     bottomControls: { flexDirection: 'row', alignItems: 'stretch', gap: 8 },
     aiProButton: { minHeight: 44, minWidth: 44, paddingHorizontal: 8, borderRadius: Radius.control - INSET, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.accentSoft },
     aiProText: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.accent },
@@ -178,7 +178,7 @@ function makeStyles(t: Theme) {
 }
 
 export default function ExplorarScreen() {
-  const params = useLocalSearchParams<{ collection?: string; saved?: string; buscar?: string }>();
+  const params = useLocalSearchParams<{ collection?: string; saved?: string; buscar?: string; vez?: string }>();
   const { theme } = useTheme();
   const s = useMemo(() => makeStyles(theme), [theme]);
   const accentTransparent = useMemo(() => accentToTransparentRgba(theme.accent), [theme.accent]);
@@ -300,6 +300,7 @@ export default function ExplorarScreen() {
     mapFilteredPatios,
     markMapMoved,
     searchActive,
+    searchAutoFocus,
     searchFrom,
     searchInputRef,
     searchPending,
@@ -323,16 +324,6 @@ export default function ExplorarScreen() {
       }, 360));
     }, 145));
   }, []);
-  // Las sucursales de un lugar, desde la tiendita de su ficha (15 dic 2026): se busca su nombre y
-  // el mapa enseña todas, como al escribirlo en el buscador.
-  const askedSearch = useRef<string | null>(null);
-  useEffect(() => {
-    const wanted = params.buscar?.trim();
-    if (!wanted || askedSearch.current === wanted) return;
-    askedSearch.current = wanted;
-    frameNextSearch();
-    searchFor(wanted);
-  }, [params.buscar, searchFor]);
   const { filters, setFilters } = useFoodieFilters();
   const [collections, setCollections] = useState<PatioCollection[]>([]);
   useEffect(() => {
@@ -453,9 +444,13 @@ export default function ExplorarScreen() {
   // alto y la cámara volvía a encuadrar, sin parar (Parco, 3 dic 2026).
   const fitBottom = filteringSheetBottom + mediumSheetHeight;
   const framedSearch = useRef<{ key: string; bottom: number; settled: boolean } | null>(null);
-  const frameNextSearch = () => {
+  // Desde la tiendita de una ficha se encuadran todas sus sucursales (Parco, 22 dic 2026: llegaba
+  // acercado a una sola); al escribir, la de la zona que buscas.
+  const frameBranches = useRef(false);
+  const frameNextSearch = (branches = false) => {
     manualMapPosition.current = false;
     framedSearch.current = null;
+    frameBranches.current = branches;
   };
   useEffect(() => {
     if (!isFiltering) { framedSearch.current = null; return; }
@@ -469,7 +464,7 @@ export default function ExplorarScreen() {
     framedSearch.current = { key: matchedResultIdsKey, bottom: fitBottom, settled: sameResults };
     const found = filteredMatches
       .filter(({ patio }) => !patio.offMap)
-      .map(({ patio }) => matchWhere.get(patio.id)!)
+      .flatMap(({ patio }): Coordinates[] => (frameBranches.current ? placePins(patio) : [matchWhere.get(patio.id)!]))
       .filter((point) => point.latitude !== 0 && point.longitude !== 0);
     if (found.length === 0) {
       // Cero resultados: no mover el mapa. Ni Airbnb reposiciona el mapa sin
@@ -605,7 +600,8 @@ export default function ExplorarScreen() {
     sheetTopExtra, sheetTranslateY, sheetView, sheetVisibleHeightRef, showNavigation, showSheet,
   } = useExploreSheet({
     isFiltering, sheetMode, searchActive, keyboardVisible, windowHeight, mediumGap,
-    emptyResults: isFiltering && !searchPending && filteredMatches.length === 0,
+    // Mientras llegan los lugares, una búsqueda espera: nunca «Sin resultados» antes de tiempo.
+    emptyResults: isFiltering && !searchPending && !initialLoading && filteredMatches.length === 0,
     closeSheet, revealNavigation,
   });
   const placeActions = usePlaceActions();
@@ -619,6 +615,21 @@ export default function ExplorarScreen() {
     dismissSheet();
     mapRef.current?.animateToRegion({ ...point, latitudeDelta: 0.009, longitudeDelta: 0.009 }, 420);
   });
+  // Las sucursales de un lugar, desde la tiendita de su ficha (15 dic 2026): la ficha se cierra y
+  // el Mapa busca su nombre, con el buscador a la vista y todas sus sucursales encuadradas, como
+  // al escribirlo (22 dic 2026). `vez` deja volver a pedir el mismo lugar.
+  const askedSearch = useRef<string | null>(null);
+  useEffect(() => {
+    const wanted = params.buscar?.trim();
+    const asked = `${wanted}|${params.vez ?? ''}`;
+    if (!wanted || askedSearch.current === asked) return;
+    askedSearch.current = asked;
+    cancelLocation();
+    frameNextSearch(true);
+    reopenSheet();
+    searchFor(wanted);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.buscar, params.vez]);
   const listPatios = (activeSavedCategories.length ? mapFilteredPatios : allPatios).filter((patio) => matchesFoodieFilters(filters, {
     patioId: patio.id,
     weeklyHours: patio.weeklyHours ?? null,
@@ -773,7 +784,9 @@ export default function ExplorarScreen() {
           ref={mapRef}
           initialRegion={FOODIE_INITIAL_REGION}
           customMapStyle={theme.isDark ? MAP_STYLE_DARK : MAP_STYLE_LIGHT}
-          loadingEnabled
+          // Sin la rueda de react-native-maps (tapaba el mapa en blanco): el mapa enseña su retícula
+          // mientras llegan las calles, como Apple Maps. Listo el mapa, se quita el arranque.
+          onMapReady={launchReady}
           mapType="mutedStandard"
           pitchEnabled={false}
           rotateEnabled={false}
@@ -912,13 +925,8 @@ export default function ExplorarScreen() {
             { opacity: idleLayerOpacity },
           ]}>
           <View style={s.bottomControls}>
-            <TouchableOpacity accessibilityRole="button" accessibilityLabel="Buscar comida o un lugar" activeOpacity={0.7} onPress={openSearch} style={[s.searchPill, { flex: 1 }]}>
-              <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
-              <Ionicons name="search-outline" size={20} color={theme.textSecondary} />
-              <Text style={{ fontSize: 16, lineHeight: 21, fontWeight: '400', color: theme.textSecondary }}>
-                {noWidow('¿Qué se te antoja?')}
-              </Text>
-            </TouchableOpacity>
+            {/* El mismo buscador que el de escribir: al tocarlo, nada se recorre. */}
+            <SearchField onOpen={openSearch} placeholder="¿Qué se te antoja?" accessibilityLabel="Buscar comida o un lugar" style={{ flex: 1 }} />
           </View>
         </Animated.View>
       )}
@@ -936,7 +944,7 @@ export default function ExplorarScreen() {
               value={query}
               onChangeText={handleQueryChange}
               placeholder="¿Qué se te antoja?"
-              autoFocus
+              autoFocus={searchAutoFocus}
               blurOnSubmit={false}
               onSubmitEditing={() => { cancelLocation(); frameNextSearch(); reopenSheet(); handleSubmitSearch(); }}
               onFocus={reopenSheet}
@@ -1061,7 +1069,7 @@ export default function ExplorarScreen() {
             }}>
             {isFiltering ? (
               filteredMatches.length === 0 ? (
-                searchPending ? null : (
+                searchPending || initialLoading ? null : (
                 <View style={s.emptyResults}>
                   <View style={s.emptyIconCircle}>
                     <Ionicons name="search" size={32} color={theme.textSecondary} />
@@ -1125,7 +1133,7 @@ export default function ExplorarScreen() {
                   })}
                 </Group>
               )
-            ) : listPatios.length === 0 ? (
+            ) : listPatios.length === 0 ? (initialLoading ? null :
               <View style={s.emptyResults}>
                 <View style={s.emptyIconCircle}>
                   <PatioGiros name="patio-mipatio" size={32} color={theme.textSecondary} />
@@ -1146,11 +1154,6 @@ export default function ExplorarScreen() {
           <Edge radius={Radius.sheet} sheet={sheetView.filtering} />
         </Animated.View>
         </Animated.View>
-      )}
-      {initialLoading && (
-        <View style={s.loadingOverlay}>
-          <FoodieLoading />
-        </View>
       )}
       {placeActions.element}
       {showNavigation && <BottomTabBar variant="foodie" fade={false} />}

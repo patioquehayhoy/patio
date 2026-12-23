@@ -228,6 +228,156 @@ test('every corner comes from the scale and has the curve of Apple', () => {
   assert.deepEqual(wrong, []);
 });
 
+test('glass fills its whole shape: the contour goes on top, never on the view that clips it', () => {
+  // QA de Parco, 22 dic 2026 («los botones quedan mal, vienen cortados»): React Native acomoda a los
+  // hijos de una vista adentro de su contorno, así que con el contorno en la vista que recorta, el
+  // vidrio de adentro quedaba a 1 de la orilla: el círculo de la ficha se veía cortado arriba, abajo y
+  // a los lados, y el botón «IA» del buscador quedaba a 4 de un lado y a 3 de arriba. El contorno va
+  // encima: `Edge` en lo que flota, `Contour` en buscador, filtros y campos.
+  const glass = new Set(sources.filter(({ sf }) => /<BlurView/.test(sf.getFullText())).map(({ rel }) => rel));
+  const wrong = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || !glass.has(context.rel) || style.props.overflow !== "'hidden'") return;
+    const text = context.node.getText(context.sf);
+    if (/floatingEdge\(/.test(text) || (style.props.borderWidth && style.props.borderWidth !== '0')) wrong.push(`${context.at(context.node)} ${style.name}`);
+  });
+  assert.deepEqual(wrong, []);
+  // `floatingEdge` en el estilo solo donde nada de adentro se recorta: su pieza, el anillo que ya va
+  // en su propia vista encima del vidrio y dos que flotan con fondo propio.
+  const EDGE_IN_STYLE = new Set([
+    'components/edge.tsx', 'components/glass-button.tsx',
+    'components/collapsing-header.tsx', 'components/rename-dialog.tsx',
+  ]);
+  assert.deepEqual(sources.filter(({ rel, sf }) => /floatingEdge\(/.test(sf.getFullText()) && !EDGE_IN_STYLE.has(rel)).map(({ rel }) => rel), []);
+  const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
+  // El círculo de vidrio: el contorno encima, con la curva del círculo que lo recorta.
+  assert.match(read('components/glass-icon.tsx'), /<Edge radius=\{22\} round \/>\n {4}<\/TouchableOpacity>/);
+  assert.match(read('components/edge.tsx'), /borderCurve: round \? 'circular' : 'continuous'/);
+  // El buscador: lo de adentro a 3 de la orilla por los cuatro lados (50 − 44 = 6).
+  const search = read('components/search-field.tsx');
+  assert.equal((search.match(/<Contour radius=\{Radius\.control\} \/>/g) ?? []).length, 2, 'both forms of the search field');
+  assert.match(search, /paddingHorizontal: INSET \}/);
+  assert.match(search, /export const INSET = 3;/);
+  // Los filtros del Mapa: su contorno, encima del vidrio y debajo de su cuenta.
+  assert.equal((read('components/foodie-filter-bar.tsx').match(/<Contour radius=\{Radius\.filter\} \/>/g) ?? []).length, 5);
+  assert.doesNotMatch(read('components/foodie-filter-bar.tsx'), /organizer: \{[^}]*borderWidth/);
+});
+
+test('the map search at rest is the same piece as the one you type in: nothing moves when you tap it', () => {
+  // QA de Parco, 22 dic 2026 («el que se te antoja está descuadrado»): el de reposo tenía otro
+  // contorno, otra sombra y el texto 3 más a la izquierda que el de escribir.
+  const explore = fs.readFileSync(path.join(root, 'app/explorar.tsx'), 'utf8');
+  assert.match(explore, /<SearchField onOpen=\{openSearch\} placeholder="¿Qué se te antoja\?" accessibilityLabel="Buscar comida o un lugar" style=\{\{ flex: 1 \}\} \/>/);
+  assert.match(explore, /placeholder="¿Qué se te antoja\?"\n\s+autoFocus=\{searchAutoFocus\}/);
+  assert.doesNotMatch(explore, /searchPill/);
+  const search = fs.readFileSync(path.join(root, 'components/search-field.tsx'), 'utf8');
+  // Mismo lugar para la lupa (el recuadro de 44) y para el texto (a 47 de la orilla).
+  assert.match(search, /\{glass\}\n\s+\{magnifier\}\n\s+<Text style=\{\[s\.placeholder/);
+  assert.match(search, /\{onCancel \? <TouchableOpacity activeOpacity=\{Press\.control\} style=\{s\.control\}/);
+});
+
+test('loading a screen: nothing for half a second, then the shape of what comes, never a lone wheel', () => {
+  // Parco, 22 dic 2026 («los spinners hay que auditarlos»; «Cargar» en el sistema, still «Brillo ·
+  // nuevo»). Apple (HIG, Loading): «Show something as soon as possible… placeholder text, graphics,
+  // or animations as content loads»; Progress indicators: «Avoid vague terms like loading». Había
+  // letras que cambiaban (⠋⠙⠹), un arco naranja (`FoodieLoading`), «Cargando…» escrito, ruedas a 8,
+  // 32, 48 u 80 y 24 pantallas que abrían con una rueda sola.
+  assert.equal(fs.existsSync(path.join(root, 'components/agent-spinner.tsx')), false);
+  assert.equal(fs.existsSync(path.join(root, 'components/foodie-loading.tsx')), false);
+  assert.match(theme, /export const Motion = \{ ms: 200, wait: 500 \} as const;/);
+  const loading = fs.readFileSync(path.join(root, 'components/loading.tsx'), 'utf8');
+  assert.match(loading, /Math\.max\(0, start \+ Motion\.wait - Date\.now\(\)\)/, 'nothing in between if it arrives in half a second');
+  assert.match(loading, /Animated\.timing\(opacity, \{ toValue: 1, duration: Motion\.ms, useNativeDriver: true \}\)/, 'the shape comes in 200 ms');
+  assert.match(loading, /accessibilityLabel=\{label\} accessibilityState=\{\{ busy: true \}\}/, 'VoiceOver says what loads and that it is busy');
+  assert.match(loading, /<Shine>\{shape\}<\/Shine>/);
+  assert.doesNotMatch(loading, /ActivityIndicator|Busy/);
+  // Toda pantalla que carga dibuja la forma de lo suyo.
+  const bare = [];
+  visit((context) => {
+    const jsx = jsxOf(context);
+    if (jsx?.tag === 'Loading' && !jsx.attrs.shape) bare.push(context.at(context.node));
+  });
+  assert.deepEqual(bare, []);
+  // La luz: una franja de 246 inclinada 20°, 1.1 s y 0.4 s de descanso, en el hilo nativo y sin
+  // dibujarse con Reducir movimiento (HIG, Motion: «Make motion optional»). Las formas no cambian de gris.
+  const placeholder = fs.readFileSync(path.join(root, 'components/placeholder.tsx'), 'utf8');
+  assert.match(placeholder, /const BAND = 246;\nconst TILT = Math\.tan\(\(20 \* Math\.PI\) \/ 180\);\nconst SWEEP_MS = 1100;\nconst REST_MS = 400;/);
+  assert.match(placeholder, /useNativeDriver: true \}\)\);/);
+  assert.match(placeholder, /reduce \|\| !size \? null/);
+  assert.match(placeholder, /backgroundColor: theme\.fill/);
+  // Lo único que se repite solo es esa luz: ninguna pieza hace girar su propio dibujo.
+  assert.deepEqual(sources.filter(({ sf }) => /Animated\.loop\(|withRepeat\(/.test(sf.getFullText())).map(({ rel }) => rel), ['components/placeholder.tsx']);
+  // Hoy, Actividad y la ficha abren completas: nada brinca ni dice «nada por aquí» antes de tiempo.
+  const hoy = fs.readFileSync(path.join(root, 'app/hoy.tsx'), 'utf8');
+  assert.match(hoy, /const ready = !loading && todayReady;/);
+  assert.match(hoy, /\{!ready \? <Loading label="Cargando lo de hoy" shape=\{<HoyShape \/>\} \/> : <>/);
+  assert.doesNotMatch(hoy, /\{!loading && \(/);
+  const activity = fs.readFileSync(path.join(root, 'app/resenas.tsx'), 'utf8');
+  assert.match(activity, /const ready = loaded && openedRead && !menusLoading;/);
+  assert.match(activity, /\{!ready \? \(\n\s+<Loading label="Cargando tu actividad"/);
+  // Ninguna pantalla vuelve a escribir «Cargando…» ni a dibujar su propia rueda de cargar.
+  assert.deepEqual(sources.filter(({ sf }) => /AgentSpinner|FoodieLoading|accessibilityLabel="Cargando"|'Cargando…'/.test(sf.getFullText())).map(({ rel }) => rel), []);
+});
+
+test('the wheel goes where you touched: the system one, in place, the size of what it replaces, and busy', () => {
+  // Apple (HIG, Feedback): «integrating status feedback into your interface… near the items it
+  // describes»; Progress indicators: la del sistema, «in a consistent location». Una sola
+  // `ActivityIndicator`, en `components/busy`.
+  const wheels = [];
+  visit((context) => {
+    if (jsxOf(context)?.tag === 'ActivityIndicator' && context.rel !== 'components/busy.tsx') wheels.push(context.at(context.node));
+  });
+  assert.deepEqual(wheels, []);
+  assert.deepEqual(sources.filter(({ rel, sf }) => rel !== 'components/busy.tsx' && /\bActivityIndicator\b/.test(sf.getFullText())).map(({ rel }) => rel), []);
+  const busy = fs.readFileSync(path.join(root, 'components/busy.tsx'), 'utf8');
+  // Adentro de lo que tocaste no se lee aparte; sola, con su nombre.
+  assert.match(busy, /<ActivityIndicator size="small" color=\{color\} accessibilityElementsHidden importantForAccessibility="no" \/>/);
+  // Del tamaño de lo que reemplaza: nada se recorre.
+  assert.match(busy, /<View style=\{s\.hidden\} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">\{children\}<\/View>/);
+  assert.match(busy, /export const PHOTO_VEIL = 'rgba\(0,0,0,0\.32\)';/);
+  assert.match(busy, /<Busy color="#FFFFFF" \/>/);
+  // La fila dice «ocupado» y deja la rueda en el lugar de lo suyo.
+  const group = fs.readFileSync(path.join(root, 'components/group.tsx'), 'utf8');
+  assert.match(group, /if \(busy\) a11y\.accessibilityState = \{ \.\.\.a11y\.accessibilityState, busy: true \};/);
+  assert.match(group, /\{busy \? <Busy color=\{tint\} \/> : <Ionicons/);
+  // «Ver más» y «Ver anteriores»: la rueda en el acento de su palabra.
+  const more = fs.readFileSync(path.join(root, 'components/more-button.tsx'), 'utf8');
+  assert.match(more, /<BusySwap busy=\{busy\} color=\{theme\.accent\}>/);
+  assert.match(more, /accessibilityState=\{\{ disabled: busy, busy \}\}/);
+  for (const file of ['app/patio/[id].tsx', 'app/registro-actividad.tsx']) assert.match(fs.readFileSync(path.join(root, file), 'utf8'), /<MoreButton label="Ver (más|anteriores)"/, file);
+  // Una foto que sube: la que elegiste, con el velo y la rueda blanca, en los tres lugares.
+  for (const file of ['app/foodie/[id].tsx', 'components/place-photo-picker.tsx', 'components/menu-composer.tsx']) assert.match(fs.readFileSync(path.join(root, file), 'utf8'), /<PhotoBusy/, file);
+  // Los que no avisaban «ocupado»: Quitar del equipo, Google y tu foto.
+  assert.match(fs.readFileSync(path.join(root, 'app/equipo.tsx'), 'utf8'), /accessibilityState=\{\{ disabled: busy !== null, busy: busy === entry\.id \}\}/);
+  assert.match(fs.readFileSync(path.join(root, 'components/social-sign-in.tsx'), 'utf8'), /busy=\{busy === 'google'\} busyColor="#1F1F1F"/);
+  assert.match(fs.readFileSync(path.join(root, 'app/foodie/[id].tsx'), 'utf8'), /accessibilityState=\{\{ disabled: photoBusy, busy: photoBusy \}\}/);
+});
+
+test('launch: the launch screen stays until the first real screen, without the black wheel in between', () => {
+  // Apple (HIG, Launching): «Design a launch screen that's nearly identical to the first screen…
+  // an unpleasant flash». Antes: el arranque, una pantalla negra con rueda, otra negra y el Mapa
+  // tapado al menos 0.9 s con otra rueda.
+  const launch = fs.readFileSync(path.join(root, 'lib/launch.ts'), 'utf8');
+  assert.match(launch, /export const LAUNCH_CAP_MS = 1500;/);
+  assert.match(launch, /export const LAUNCH_WAITERS = \['\/explorar', '\/hoy'\];/);
+  const layout = fs.readFileSync(path.join(root, 'app/_layout.tsx'), 'utf8');
+  assert.match(layout, /herosLoaded && devFontsTried\) armLaunchFallback\(\);/);
+  assert.match(layout, /if \(LAUNCH_PASSING\.includes\(pathname\) \|\| LAUNCH_WAITERS\.includes\(pathname\)\) return;\n {4}launchReady\(\);/);
+  assert.doesNotMatch(layout, /hideAsync/);
+  for (const file of ['app/index.tsx', 'app/warmup.tsx']) {
+    const screen = fs.readFileSync(path.join(root, file), 'utf8');
+    assert.doesNotMatch(screen, /ActivityIndicator|#0B0B0C/, file);
+    assert.match(screen, /backgroundColor: theme\.bg/, file);
+  }
+  const explore = fs.readFileSync(path.join(root, 'app/explorar.tsx'), 'utf8');
+  assert.match(explore, /onMapReady=\{launchReady\}/);
+  assert.doesNotMatch(explore, /loadingEnabled|loadingOverlay/);
+  assert.match(explore, /emptyResults: isFiltering && !searchPending && !initialLoading && filteredMatches\.length === 0,/, 'never «Sin resultados» before the places arrive');
+  assert.doesNotMatch(fs.readFileSync(path.join(root, 'lib/controllers/useFoodieExploreController.ts'), 'utf8'), /minDelay|setTimeout\(resolve, 900\)/);
+  assert.match(fs.readFileSync(path.join(root, 'app/hoy.tsx'), 'utf8'), /useEffect\(\(\) => \{ if \(ready\) launchReady\(\); \}, \[ready\]\);/);
+});
+
 test('the box, its outline and the big button are drawn only by their pieces', () => {
   // Cada excepción con su motivo. Lo demás: Group, BoxButton, Contour y Button.
   const BOX = new Set([
@@ -256,17 +406,16 @@ test('an outline is 1 point, in the line of Apple, and only on what it belongs t
   // Edge o floatingEdge. Cada otro borde, con su motivo.
   const OK = new Set([
     'components/choice.tsx chip', 'components/choice.tsx day', 'components/foodie-filter-bar.tsx pickerDayChip', // opciones
-    'components/search-field.tsx field', 'app/perfil-comunidad.tsx input', // campos sueltos
-    'components/foodie-filter-bar.tsx organizer', 'app/historial.tsx control', // filtros de 40
-    'app/comunidad-acceso.tsx input', 'app/fondero-acceso.tsx field', 'app/fondero-acceso.tsx backBtn', 'components/email-code-form.tsx input', 'components/button.tsx glass', // en vidrio, sobre foto
-    'app/onboarding.tsx role', 'app/onboarding.tsx artCardWrap', // en vidrio, sobre foto
+    'app/perfil-comunidad.tsx input', // campos sueltos
+    'app/historial.tsx control', // filtros de 40
+    'app/comunidad-acceso.tsx input', 'app/fondero-acceso.tsx backBtn', 'components/email-code-form.tsx input', // en vidrio, sobre foto
+    'app/onboarding.tsx role', // en vidrio, sobre foto
     'app/patio/[id].tsx earnedBadge', // insignia redonda
     'app/explorar.tsx clusterPin', 'app/patio/[id].tsx mapMarker', 'app/patio/[id].tsx ring', // mapa (ring: cada lugar de un tianguis, 4 dic 2026)
     'app/perfil-comunidad.tsx avatar', 'components/bottom-tab-bar.tsx dot', // persona y punto
     'components/patio-identity-icon.tsx frame', 'components/business-logo-picker.tsx tile', // el filo de un logo o una foto
     'components/list-editorial.tsx thumb', // las fotitos encimadas de una lista se separan con el filo del lienzo, como las caras (16 dic 2026)
     'app/foto-menu.tsx pageThumb', 'app/foto-menu.tsx shutterOuter', 'app/onboarding.tsx shutter', // cámara
-    'components/foodie-loading.tsx arc', // el arco que gira
     'components/choice.tsx gridFrame', // el ícono de la cuadrícula (Ionicons no lo trae), con el trazo de sus íconos
     'components/social-sign-in.tsx google', // el botón de Google con el filo de su guía de marca (#747775), 16 dic 2026
   ]);
@@ -427,7 +576,10 @@ test('the ficha decides the meta line by measuring, never by cutting it under th
   assert.match(ficha, /const settled = metaKnown && identityLayout\?\.shape === identityShape && titleFit === titleShape && likeMeasuredFor === patio\.id && !!facts;/);
   assert.match(ficha, /style=\{shown \? undefined : s\.unmeasured\}/, 'the whole list, not only the name');
   assert.match(ficha, /!shown && s\.unmeasured,\n {8}\]\}/, 'the photo behind too');
-  assert.match(ficha, /\{!shown && <View style=\{\[StyleSheet\.absoluteFill, s\.container, \{ paddingTop: insets\.top \+ 8 \}\]\}>\{loadingBody\}<\/View>\}/, 'the same spinner in the same place until then');
+  // Mientras llega y mientras se acomoda, la misma espera (components/loading): nada en medio si
+  // tarda menos de medio segundo y, si no, la forma de la ficha, que no se apaga al pasar de una a otra.
+  assert.match(ficha, /\{!shown && <View style=\{\[StyleSheet\.absoluteFill, s\.container\]\}>\{loadingBody\}<\/View>\}/, 'the same wait in the same place until then');
+  assert.match(ficha, /<Loading label="Cargando el lugar" shape=\{<FichaShape \/>\} since=\{openedAt\} \/>/);
   assert.match(ficha, /if \(shownFor\.current !== placeId\) setSettleGaveUp\(placeId\); \}, 1000\)/, 'never stuck on the spinner');
   assert.doesNotMatch(ficha, /getBusinessStats|getPatioHighlights|getDishLikeCounts|getProStatus/, 'the controller brings them with the place');
   // Todo lo que se dibuja al abrir llega con la ficha: seguidores, calificación, distancia, menú,

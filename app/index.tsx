@@ -2,12 +2,12 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 
-import { AgentSpinner } from '@/components/agent-spinner';
 import { initializeSignedInUser } from '@/lib/auth';
 import { activateLocalAccount } from '@/lib/account-storage';
 import { withSessionLock } from '@/lib/session-queue';
 import { getUserRole, hasCompletedOnboarding } from '@/lib/entry-flow';
 import { supabase } from '@/lib/supabase';
+import { useTheme } from '@/lib/theme';
 
 // Boot puro: decide a dónde mandar a la persona (sesión guardada o /entrada
 // si no hay nada que resolver) y SIEMPRE pasa por /warmup antes de mostrar
@@ -31,6 +31,7 @@ function goVia(destination: { pathname: string; params?: Record<string, string> 
 }
 
 export default function BootScreen() {
+  const { theme } = useTheme();
   useEffect(() => {
     let active = true;
     void withSessionLock(async () => {
@@ -75,9 +76,7 @@ export default function BootScreen() {
     return () => { active = false; };
   }, []);
 
-  return (
-    <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#0B0B0C' }}>
-      <AgentSpinner variant="arc" size={28} color="#F8F8F5" />
-    </View>
-  );
+  // Nunca se ve: la pantalla de arranque la tapa hasta la primera pantalla de verdad (lib/launch).
+  // Antes era negra con una rueda y se veía entre el arranque y el Mapa.
+  return <View style={{ flex: 1, backgroundColor: theme.bg }} />;
 }

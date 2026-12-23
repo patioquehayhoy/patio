@@ -10,7 +10,8 @@ import { Group } from '@/components/group';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row';
 import { CollapsingHeader, CollapsingTitle } from '@/components/collapsing-header';
-import { FoodieLoading } from '@/components/foodie-loading';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { useViewedPatiosController } from '@/lib/controllers/useViewedPatiosController';
 import { Layout, type Theme, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -66,7 +67,7 @@ export default function VistosScreen() {
           subtitle={noWidow('Las cocinas que abriste, lo más reciente primero')}
         />
 
-        {loading && !patios.length ? <FoodieLoading label="Cargando lugares" /> : loadError ? <LoadError title="No pudimos cargar los lugares" onRetry={reload} /> : patios.length === 0 ? (
+        {loading && !patios.length ? <Loading label="Cargando lugares" shape={<ListShape rows={6} label={false} />} style={s.list} /> : loadError ? <LoadError title="No pudimos cargar los lugares" onRetry={reload} /> : patios.length === 0 ? (
           <EmptyState icon="eye-outline" title="Aún no has visto nada" body="Lo que abras en el mapa se queda aquí, para regresar rápido." action="Ver qué hay hoy" onAction={() => router.replace('/explorar')} />
         ) : (
           <Group style={s.list}>

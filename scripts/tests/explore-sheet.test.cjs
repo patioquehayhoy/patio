@@ -225,7 +225,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
   };
   const filters = {}; const filterContext = { filters, setFilters() {} };
   const tabScroll = { onScroll() {}, reveal() {} };
-  const components = Object.fromEntries(['PatioIdentityIcon', 'PatioCardInfo', 'FoodieLoading', 'BottomTabBar', 'SearchField'].map((name) => [name, name]));
+  const components = Object.fromEntries(['PatioIdentityIcon', 'PatioCardInfo', 'BottomTabBar', 'SearchField'].map((name) => [name, name]));
   const f = fixture({
     'expo-router': { router: { push() {} }, Stack: { Screen: 'Stack.Screen' }, useLocalSearchParams: () => ({}) },
     'react-native-maps': { __esModule: true, default: 'MapView', Marker: 'Marker' },
@@ -238,7 +238,9 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     ...pieces,
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { accent: '#F2612F', isDark: false } }) },
     '@/lib/map-style': { MAP_STYLE_DARK: [], MAP_STYLE_LIGHT: [] },
-    '@/components/patio-identity-icon': components, '@/components/patio-card-info': components, '@/components/foodie-loading': components,
+    // Listo el mapa, se quita la pantalla de arranque (lib/launch).
+    '@/lib/launch': { launchReady() {} },
+    '@/components/patio-identity-icon': components, '@/components/patio-card-info': components,
     '@/components/bottom-tab-bar': components, '@/components/search-field': components,
     '@/components/dish-peek': { DishPeek: 'DishPeek' },
     '@/components/foodie-filter-bar': { FoodieFilterBar: 'FoodieFilterBar', matchesFoodieFilters: () => true },
@@ -264,13 +266,15 @@ test('the real map screen restores its tabs after swipe and reopens results on s
   assert.ok(items.some((n) => n.type === 'BottomTabBar'));
   const closingLayer = items.find((n) => n.type === 'Animated.View' && n.props.style?.transform);
   assert.equal(closingLayer.props.pointerEvents, 'none', 'The closing overlay must not swallow navigation touches');
-  items.find((n) => n.type === 'SearchField').props.onSubmitEditing();
+  // El buscador en reposo es la misma pieza (`onOpen`, 22 dic 2026); este es el de escribir.
+  const typing = () => items.find((n) => n.type === 'SearchField' && !n.props.onOpen);
+  typing().props.onSubmitEditing();
   tree = f.render(screen); items = nodes(tree);
   assert.ok(!items.some((n) => n.type === 'BottomTabBar'));
   assert.ok(items.some((n) => n.props.accessibilityLabel === 'Expandir resultados'));
   items.find((n) => n.props.accessibilityLabel === 'Expandir resultados').props.onAccessibilityEscape();
   f.render(screen);
-  items.find((n) => n.type === 'SearchField').props.onFocus();
+  typing().props.onFocus();
   tree = f.render(screen);
   assert.ok(!nodes(tree).some((n) => n.type === 'BottomTabBar'));
   const zoom = (delta) => {

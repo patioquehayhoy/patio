@@ -24,6 +24,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { Contour } from '@/components/group';
 import { TextButton } from '@/components/text-button';
 import { getSystemNotificationStatus, requestSystemNotificationPermission } from '@/lib/community-notifications';
 import { completeOnboarding } from '@/lib/entry-flow';
@@ -355,6 +356,7 @@ function ArtCard({ children }: { children: ReactNode }) {
   return (
     <View style={s.artCardWrap}>
       <BlurView intensity={20} tint="dark" style={s.artCard}>{children}</BlurView>
+      <Contour radius={Radius.card} color="rgba(255,255,255,0.20)" />
     </View>
   );
 }
@@ -395,7 +397,8 @@ const s = StyleSheet.create({
   pinHalo: { position: 'absolute', width: 24, height: 24, borderRadius: 12, backgroundColor: 'rgba(242,97,47,0.28)', alignItems: 'center', justifyContent: 'center' },
   pin: { width: 12, height: 12, borderRadius: 6, backgroundColor: Colors.accent },
   // La tarjeta va a 8 de la foto: 26 − 8 = 18, una adentro de la otra.
-  artCardWrap: { position: 'absolute', left: 8, right: 8, bottom: 8, borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)' },
+  // El contorno va encima del vidrio (`Contour`), como en todo lo de vidrio.
+  artCardWrap: { position: 'absolute', left: 8, right: 8, bottom: 8, borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden' },
   artCard: { padding: Layout.inset, backgroundColor: 'rgba(20,20,22,0.35)' },
   artTitle: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: '#FFFFFF' },
   artSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(255,255,255,0.72)' },

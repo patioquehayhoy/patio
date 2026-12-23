@@ -74,6 +74,9 @@ export function useFoodieExploreController() {
   const [activeSavedCategories, setActiveSavedCategories] = useState<string[]>([]);
   const [sheetMode, setSheetMode] = useState<FoodieSheetMode>(null);
   const [searchActive, setSearchActive] = useState(false);
+  // El teclado sale solo cuando la persona toca el buscador; cuando la app busca por ella (la
+  // tiendita de una ficha, una sugerencia), el buscador se ve con lo buscado y sin teclado.
+  const [searchAutoFocus, setSearchAutoFocus] = useState(true);
   const [aiMode, setAiMode] = useState(false);
   const [query, setQuery] = useState('');
   // `query` es lo que se ve en el campo de texto, vivo con cada tecla.
@@ -210,15 +213,16 @@ export function useFoodieExploreController() {
     };
   }, [submittedQuery, allPatios, aiMode]);
 
+  // Los lugares llegan cuando llegan (22 dic 2026): antes el Mapa se tapaba al menos 0.9 s con
+  // una rueda aunque ya estuvieran. Los pines aparecen sobre el mapa, como en Apple Maps.
   useEffect(() => {
     let cancelled = false;
-    const minDelay = new Promise((resolve) => setTimeout(resolve, 900));
     const prepare = __DEV__
       ? import('@/lib/demo').then((demo) => demo.seedDemoFoodie()).then(() => fetchPublicFonditas())
       : fetchPublicFonditas();
 
-    Promise.all([prepare, minDelay])
-      .then(([db]) => {
+    prepare
+      .then((db) => {
         if (cancelled) return;
         setAllPatios(db as Patio[]);
         setInitialLoading(false);
@@ -399,6 +403,7 @@ export function useFoodieExploreController() {
     // Maps, que no mueven el mapa ni comprometen resultados solo por
     // escribir.
     setSheetMode(null);
+    setSearchAutoFocus(true);
     setSearchActive(true);
     setTimeout(() => searchInputRef.current?.focus(), 80);
   }, []);
@@ -430,15 +435,21 @@ export function useFoodieExploreController() {
     setSubmittedQuery(query);
   }, [query]);
 
-  // Para las pills de sugerencia rápida ("mole", "pozole"…): tocar una debe
-  // buscar de inmediato, como si se hubiera escrito y confirmado en un solo
-  // gesto — no basta con `handleQueryChange` porque ya no dispara la
-  // búsqueda por sí sola (ver `submittedQuery` arriba).
+  // Para las pills de sugerencia rápida ("mole", "pozole"…) y la tiendita de una ficha: busca de
+  // inmediato, como si se hubiera escrito y confirmado en un solo gesto — no basta con
+  // `handleQueryChange` porque ya no dispara la búsqueda por sí sola (ver `submittedQuery`
+  // arriba). Lo buscado siempre se ve en el buscador, como en Mapas, y sin teclado: antes la
+  // tiendita dejaba los resultados sin buscador y los filtros flotando más abajo (QA de Parco,
+  // 22 dic 2026).
   const searchFor = useCallback((text: string) => {
     Keyboard.dismiss();
+    setSheetMode(null);
+    setSearchAutoFocus(false);
+    setSearchActive(true);
     setQuery(text);
     setSubmittedQuery(text);
-  }, []);
+    deselect();
+  }, [deselect]);
 
   return {
     activeSavedCategories,
@@ -453,6 +464,7 @@ export function useFoodieExploreController() {
     handleQueryChange,
     handleSubmitSearch,
     searchFor,
+    searchAutoFocus,
     handleShareSelected,
     here,
     idleMode,

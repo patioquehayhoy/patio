@@ -1,7 +1,10 @@
 import { useIsFocused } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Text, TouchableOpacity, View } from 'react-native';
 import { RetryLine } from '@/components/load-error';
+import { Loading } from '@/components/loading';
+import { BusySwap } from '@/components/busy';
+import { ListShape } from '@/components/placeholder';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { Group, Row } from '@/components/group';
 import { getBlockedUsers, unblockUser, type BlockedProfile } from '@/lib/content-safety';
@@ -43,8 +46,9 @@ export function BlockedAccounts() {
     } finally { setBusy(null); }
   };
   if (!signedIn && !__DEV__) return null;
+  if (loading) return <Loading label="Cargando cuentas bloqueadas" shape={<ListShape rows={2} lead="round" sub={false} right="value" label={false} />} style={{ marginTop: 8 }} />;
   return <View style={{ marginTop: 8, gap: 8 }}>
-    {loading ? <ActivityIndicator color={theme.textSecondary} accessibilityLabel="Cargando cuentas bloqueadas" /> : error ?
+    {error ?
       <RetryLine text="No pudimos cargar las cuentas" onRetry={() => setRetry((value) => value + 1)} /> : profiles.length ? (
         <Group>
           {profiles.map((profile) => (
@@ -52,7 +56,7 @@ export function BlockedAccounts() {
               right={<TouchableOpacity activeOpacity={0.7} disabled={busy !== null} onPress={() => void unblock(profile.user_id)} accessibilityRole="button"
                 accessibilityState={{ disabled: busy !== null, busy: busy === profile.user_id }}
                 accessibilityLabel={`Desbloquear ${profile.display_name || 'cuenta'}`} style={{ minHeight: 44, justifyContent: 'center' }}>
-                {busy === profile.user_id ? <ActivityIndicator color={theme.accent} /> : <Text style={{ ...Type.body, color: theme.accent, fontWeight: '700' }}>Desbloquear</Text>}
+                <BusySwap busy={busy === profile.user_id} color={theme.accent}><Text style={{ ...Type.body, color: theme.accent, fontWeight: '700' }}>Desbloquear</Text></BusySwap>
               </TouchableOpacity>} />
           ))}
         </Group>

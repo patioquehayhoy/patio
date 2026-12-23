@@ -1,12 +1,14 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, FlatList, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
+import { FlatList, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { EmptyState } from '@/components/empty-state';
 import { ReviewPost } from '@/components/review-post';
 import { TodayPostView } from '@/components/today-post';
+import { Loading } from '@/components/loading';
+import { PostShape } from '@/components/placeholder';
 import { getFavoritePatioIds } from '@/lib/favorites';
 import { useFriendsByPlace } from '@/lib/friends-by-place';
 import { bottomTabClearance } from '@/lib/layout-metrics';
@@ -77,7 +79,7 @@ export default function LoDeHoyScreen() {
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false, presentation: 'card' }} />
       {!posts ? (
-        <ActivityIndicator style={s.loading} color={theme.textSecondary} accessibilityLabel="Cargando lo de hoy" />
+        <Loading label="Cargando lo de hoy" shape={<PostShape count={2} />} />
       ) : (
         <FlatList
           data={posts}
@@ -123,5 +125,4 @@ function Separator() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  loading: { marginTop: 48 },
 });

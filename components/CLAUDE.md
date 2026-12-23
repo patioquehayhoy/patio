@@ -197,10 +197,75 @@ seguidores y bajaba los datos a su renglón, el nombre se veía antes de que la 
   calificación, distancia, menú, promoción y recomendado, «me gusta» por platillo y la estrella de
   Pro. Lo que ya se sabía de ese lugar (seguidores, reseñas) sale de una vez; al volver, se pone al
   día en su lugar.
-- Sigue la rueda, en su mismo lugar, mientras se mide el encabezado con la forma que va a tener (la
-  identidad se vuelve a montar con cada forma, así su alto es el de lo que se ve), el nombre con el
-  tamaño que cabe, la columna de «me gusta» y el renglón de datos; luego se ve todo de una vez. Si
-  algo no se midiera, al segundo se ve igual.
+- Mientras llega y mientras se mide el encabezado con la forma que va a tener (la identidad se
+  vuelve a montar con cada forma, así su alto es el de lo que se ve), el nombre con el tamaño que
+  cabe, la columna de «me gusta» y el renglón de datos, la misma espera de «Cargar»: nada en medio
+  si tarda menos de medio segundo y, si no, la forma de la ficha (`FichaShape`), que no se apaga al
+  pasar de llegar a acomodarse (`since`). Luego se ve todo de una vez. Si algo no se midiera, al
+  segundo se ve igual.
+Lo cuida `scripts/tests/interface-system.test.cjs`.
+
+## QA de Parco del 22 dic 2026: vidrio, buscador, ruedas y Ajustes
+
+- **El contorno va encima del vidrio** («los botones vienen cortados»). Yoga mete a los hijos
+  absolutos (el `BlurView`, el tinte) adentro del borde: con `overflow: 'hidden'` y el borde en la
+  misma vista, el vidrio empezaba 1 pt adentro y en círculos y cápsulas se veían cortes planos con
+  la foto atrás. Ahora el contorno es una vista al final y encima: `Edge` en lo que flota (`round`
+  en círculos, `borderCurve: 'circular'`) y `Contour` en buscador, filtros y campos. Así van
+  `GlassIcon`, `CompactButton` y `Button` de vidrio, «Siguiendo», «Editar perfil», «Volver a…» y
+  el aviso de seguir de la ficha, el buscador, los filtros, el correo del negocio y la tarjeta de
+  la bienvenida. `floatingEdge` solo donde la vista no recorta.
+- **El buscador del mapa es una sola pieza**: «¿Qué se te antoja?» en reposo es `SearchField` con
+  `onOpen`, con el mismo vidrio, contorno, lupa y letra que al escribir; al tocarlo nada se mueve
+  (antes era otra cápsula con sombra, orilla al 20 % y el texto en otro lugar). Sin sombra, como
+  los filtros. El botón de la derecha va a 3 de la orilla por los cuatro lados (`INSET`): cuadrado.
+- **Una sola rueda**, la del sistema (`components/busy`), y nunca sola en una pantalla que va a
+  llenarse: ver «Cargar». Se borraron `AgentSpinner` (letras que cambiaban) y `FoodieLoading` (un
+  arco naranja).
+- **Ajustes abre completo**, como la ficha: «Tu cuenta», «Perfil privado», «Invita» y el Plan
+  llegaban cada uno por su lado y bajaban lo demás. `lib/settings-state.ts` pide todo junto y la
+  pantalla lo espera hasta medio segundo, con el título y, si tarda, su forma; se recuerda, se pide antes
+  desde tu perfil y Mi Patio, y se pide otra vez al entrar o salir de una cuenta. `InviteSettings`
+  y `AccountSettings` ya no piden nada: reciben `state`.
+Lo cuida `scripts/tests/interface-system.test.cjs`.
+
+## Cargar: abre completa, su forma si tarda y la rueda donde tocaste (Parco, 22 dic 2026)
+
+Todas las ruedas en `docs/design/ruedas-2026-12-22.png`; la luz aprobada («Brillo · nuevo») en
+`docs/design/cargar-brillo-2026-12-22.png`; la página «Cargar» del sistema. Apple (HIG, Loading,
+Feedback, Progress indicators y Launching, leídas de developer.apple.com). Sin librería de ruedas:
+la del sistema alcanza (Apple deja lo propio para los juegos).
+- **Una pantalla abre completa** (`Loading`, `components/loading.tsx`): si lo que falta llega en menos
+  de medio segundo (`Motion.wait`; número de Patio, Apple no da uno) no se ve nada en medio; si
+  tarda, aparece en 200 ms la forma de lo que viene y lo que llega la reemplaza de una vez. `shape`
+  es obligatorio: ninguna pantalla se queda con una rueda sola. VoiceOver dice qué se carga y
+  «ocupado»; nada dice «Cargando…» escrito.
+- **La forma** (`components/placeholder.tsx`): renglones (3/4 de su letra, al centro de su
+  interlineado), recuadros, círculos y fotos en el gris de siempre (`theme.fill`) y con las medidas
+  de lo que va a llegar: `ListShape` (filas en cajas, con etiqueta o sin caja, con párrafo o
+  buscador), `FormShape`, `ProfileShape`, `PostShape`, `CommentsShape`, `FichaShape` y `HoyShape`.
+  Una luz angosta (246, inclinada 20°) la cruza en 1.1 s y descansa 0.4 s, en el hilo nativo; con
+  Reducir movimiento no se dibuja. Es lo único de Patio que se repite solo.
+- **Hoy, Actividad y la ficha abren completas.** Hoy espera tus menús, el día y si hoy cierras (antes
+  el número salía en 0 y brincaba, y la tarjeta del menú llegaba después). Actividad junta reseñas y
+  «me gusta» (antes decía «Todavía nada por aquí» y luego llegaba todo por partes). La ficha comparte
+  su espera al llegar y al acomodarse.
+- **La rueda va donde tocaste** (`components/busy.tsx`, la única `ActivityIndicator`): `BusySwap` en
+  el lugar de un texto o un ícono y de su tamaño (Quitar, Desbloquear, «···», tu ubicación, enviar
+  el código), `Row busy`, `IconTile busy`, `Button busyColor` (Google) y `MoreButton` para «Ver más»
+  y «Ver anteriores», con la rueda en el acento de su palabra. Todas dicen «ocupado» (antes no:
+  Quitar y «···» del equipo, Ver más, Ver anteriores, tu foto y Google).
+- **Una foto que sube** (`PhotoBusy`): la que elegiste, con un velo al 32 % y la rueda blanca; igual en
+  tu perfil, tu lugar y un platillo.
+- **Sola, solo si no hay qué dibujar**: la lectura del menú (con su aviso si tarda y «Cancelar»), la
+  cámara al abrir y la entrada por enlace.
+- **El arranque** (`lib/launch.ts`): la pantalla de arranque se queda hasta la primera pantalla de
+  verdad (el Mapa al estar listo, Hoy al estar completo, las demás al dibujarse) y a los 1.5 s se
+  quita sola. El arranque y el puente ya no son negros con rueda; el Mapa ya no se tapa 0.9 s ni
+  lleva la rueda de react-native-maps (enseña su retícula, como Apple Maps) y una búsqueda espera a
+  los lugares antes de decir «Sin resultados». Lleva la P por decisión de Patio (Apple pide no poner
+  logo).
+- Jalar para actualizar sigue siendo el del sistema, sin título.
 Lo cuida `scripts/tests/interface-system.test.cjs`.
 
 ## Llegar a un platillo (Parco, 7 dic 2026, opción A)
@@ -409,7 +474,10 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   negritas.
 - Tocar el mapita abre Mapas (Google Maps en Android) directo, sin escoger a pie o en auto
   (`openInMaps`): la app de mapas usa el modo de la persona, como Google Maps.
-- La tiendita abre el Mapa principal buscando el lugar (`buscar`): ahí salen todas.
+- La tiendita regresa al Mapa de abajo buscando el lugar (`router.dismissTo` con `buscar` y `vez`;
+  con `navigate` se abría otro Mapa encima de la ficha, enmarcado y sin buscador, QA del 22 dic
+  2026): el buscador a la vista con el nombre y sin teclado, y el mapa encuadra todas sus
+  sucursales. Desde tu ficha (Mi Patio es pestaña), el Mapa entra encima.
 - Sin mapa en grande dentro de Patio ni ruta dibujada (16 dic 2026): Parco sintió esa pantalla a
   medias; se borraron `app/mapa/[id]`, `lib/route.ts`, `lib/travel.ts` y `modules/patio-rutas`
   (siguen en git, commit 71d58db).
@@ -433,7 +501,7 @@ La etiqueta «Nombre del menú (opcional)» se queda por ahora (Parco: «déjalo
 
 Decisión, medidas y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial
 de Apple (aire, esquinas, contorno, botones, sin líneas),
-`docs/BOTONES_Y_ESQUINAS_2026-11-29.md`. Se ve en el brandbook
+`docs/BOTONES_Y_ESQUINAS_2026-11-29.md`. Se ve en el sistema
 (`artifacts/patio-sistema.html`, partes 2 a 4). Reglas al usarlas:
 
 - `Group` dibuja el fondo y el contorno (encima, sin mover nada): `padded` si adentro no
@@ -452,8 +520,8 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
   desvanece lo de abajo. «Editar perfil» conserva su barra de vidrio (ya tenía filo).
 - `Field` (adentro de `Group padded`): etiqueta, a 6 lo que se escribe, `first` el
   primero. El toque es de 44 con relleno y margen negativo (`fieldTouch`): no abre aire.
-- `Edge` va al final y encima, en todo lo que flota (hoja: `sheet`); `floatingEdge(theme)`
-  si el borde puede ir en el mismo estilo.
+- `Edge` va al final y encima, en todo lo que flota (hoja: `sheet`; círculo: `round`);
+  `floatingEdge(theme)` solo si la vista no recorta (ver «El contorno va encima del vidrio»).
 - Esquinas solo de `Radius` y con `borderCurve: 'continuous'`; un gris, `theme.fill`.
 - Viven con margen de 16: en un contenedor con `paddingHorizontal: Layout.screen`
   o con `marginHorizontal` propio (Menús y Patios, por la barra de letras).
@@ -479,6 +547,8 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
   (LU…DO, igual en el alta y en un día de tianguis), `Segmented` (`tab` para secciones, `radio` en un
   formulario), `CompactButton` (`accent`, `ink`, `neutral`).
 - `LoadError` si la pantalla quedó vacía; `RetryLine` si ya hay contenido.
+- `Loading` con la forma de lo suyo (`components/placeholder`) y la rueda en lo que tocaste
+  (`components/busy`, `MoreButton`): ver «Cargar».
 - El alto de una hoja sale de sus filas (`SHEET_CHROME` + filas en
   `foodie-filter-bar`): con un número fijo, Filtros escondía su tercera fila.
 - Prueba: `scripts/tests/interface-system.test.cjs`. En pruebas de pantallas, las

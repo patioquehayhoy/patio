@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, type StyleProp, type ViewStyle } from 'react-native';
 
+import { Busy } from '@/components/busy';
+import { Edge } from '@/components/edge';
 import { iconCentering } from '@/lib/icon-optics';
-import { floatingEdge, floatingSurfaceShadow } from '@/lib/surface-styles';
+import { floatingSurfaceShadow } from '@/lib/surface-styles';
 import { IconSize, Layout, Press, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
@@ -38,7 +40,7 @@ export function CompactButton({ label, tone = 'accent', icon, busy = false, disa
   const background = glass ? (theme.isDark ? 'rgba(20,21,24,0.55)' : 'rgba(255,255,255,0.78)') : idle || tone === 'neutral' ? theme.fill : tone === 'accent' ? theme.accent : theme.text;
   return (
     <TouchableOpacity
-      style={[s.button, post && s.post, { backgroundColor: background }, glass && [s.glass, floatingEdge(theme), floatingSurfaceShadow(theme.isDark)], style]}
+      style={[s.button, post && s.post, { backgroundColor: background }, glass && [s.glass, floatingSurfaceShadow(theme.isDark)], style]}
       activeOpacity={quiet ? Press.control : Press.filled}
       hitSlop={post ? 6 : 4}
       disabled={disabled || busy}
@@ -48,12 +50,14 @@ export function CompactButton({ label, tone = 'accent', icon, busy = false, disa
       accessibilityHint={accessibilityHint}
       accessibilityState={{ disabled: disabled || busy, busy, ...(selected === undefined ? null : { selected }) }}>
       {glass && <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />}
-      {busy ? <ActivityIndicator size="small" color={color} /> : (
+      {busy ? <Busy color={color} /> : (
         <>
           {!!icon && <Ionicons name={icon} size={IconSize.inline} color={quiet && !idle ? theme.accent : color} style={iconCentering(icon, IconSize.inline)} />}
           <Text style={[s.text, { color }]} allowFontScaling={true} maxFontSizeMultiplier={maxFontSizeMultiplier}>{noWidow(label)}</Text>
         </>
       )}
+      {/* El contorno, encima del vidrio: en el mismo botón, el vidrio quedaba a 1 de la orilla. */}
+      {glass && <Edge radius={post ? Radius.section : Radius.compact} />}
     </TouchableOpacity>
   );
 }

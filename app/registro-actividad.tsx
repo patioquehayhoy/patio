@@ -1,6 +1,6 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LoadError } from '@/components/load-error';
@@ -8,6 +8,9 @@ import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { AvatarCircle } from '@/components/avatar-circle';
+import { Loading } from '@/components/loading';
+import { MoreButton } from '@/components/more-button';
+import { ListShape } from '@/components/placeholder';
 import { localMenuDate } from '@/lib/menu-date';
 import { activityDay, activityTime, describeActivity, getActivity, type ActivityEntry } from '@/lib/team';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
@@ -83,7 +86,7 @@ export default function RegistroActividadScreen() {
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
         contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}
         showsVerticalScrollIndicator={false}>
-        {loading ? <ActivityIndicator style={{ marginTop: 32 }} color={theme.textSecondary} accessibilityLabel="Cargando el registro" /> : failed ? (
+        {loading ? <Loading label="Cargando el registro" shape={<ListShape rows={[3, 4]} lead="round" />} /> : failed ? (
           <LoadError title="No pudimos cargar el registro" onRetry={() => { setLoading(true); void load(); }} />
         ) : groups.length === 0 ? (
           <EmptyState icon="time-outline" title="Todavía no hay cambios" body="Cuando alguien del equipo publique, marque lo que se acabó o cambie algo, aparecerá aquí con su nombre y la hora." />
@@ -107,9 +110,7 @@ export default function RegistroActividadScreen() {
               </View>
             ))}
             {more && (
-              <TouchableOpacity activeOpacity={0.7} style={s.more} onPress={() => { void loadMore(); }} disabled={loadingMore} accessibilityRole="button" accessibilityLabel="Ver anteriores">
-                {loadingMore ? <ActivityIndicator color={theme.textSecondary} /> : <Text style={{ color: theme.accent, fontSize: 15, lineHeight: 20, fontWeight: '500' }}>Ver anteriores</Text>}
-              </TouchableOpacity>
+              <MoreButton label="Ver anteriores" busy={loadingMore} onPress={() => { void loadMore(); }} style={s.more} />
             )}
             <Text style={s.footnote}>{noWidow('Se guardan los últimos 180 días.')}</Text>
           </>
@@ -125,7 +126,7 @@ function makeStyles(t: Theme) {
     rowText: { ...Type.body, color: t.text },
     rowAuthor: { fontWeight: '700' },
     rowTime: { ...Type.caption, marginTop: 2, color: t.textSecondary },
-    more: { marginTop: 16, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+    more: { marginTop: 16 },
     footnote: { marginTop: 16, fontSize: 12, lineHeight: 16, color: t.textSecondary, textAlign: 'center' },
   });
 }

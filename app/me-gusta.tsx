@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -9,6 +9,8 @@ import { EmptyState } from '@/components/empty-state';
 import { Group, IconTile, Row, Tile } from '@/components/group';
 import { LoadError } from '@/components/load-error';
 import { NavBar } from '@/components/nav-bar';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { dateLabel, defaultHistoryTitle, menuPublicationState, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
 import { getDishLikeDetail } from '@/lib/dish-likes';
@@ -103,7 +105,7 @@ export default function DishLikesScreen() {
         {failed ? (
           <LoadError title="No pudimos cargar quién le dio «me gusta»" onRetry={() => { setPeople(null); void load(); }} minHeight={280} />
         ) : people === null ? (
-          <ActivityIndicator style={s.loading} color={theme.textSecondary} accessibilityLabel="Cargando" />
+          <Loading label="Cargando quién le dio me gusta" shape={<ListShape rows={5} lead="round" label={false} plain />} />
         ) : !people.length ? (
           <EmptyState icon="heart-outline" title={noWidow('Todavía nadie le da «me gusta»')} minHeight={280} />
         ) : (
@@ -126,6 +128,5 @@ export default function DishLikesScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  loading: { marginTop: 48 },
   people: { marginTop: Layout.labelGap },
 });

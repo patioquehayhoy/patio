@@ -4,8 +4,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PlaceIcon } from '@/components/place-icon';
 import { PaymentIcon } from '@/components/payment-icon';
 import { Button } from '@/components/button';
+import { BusySwap } from '@/components/busy';
 import { Edge } from '@/components/edge';
-import { CheckTile, Group, IconTile, Row, Tile } from '@/components/group';
+import { CheckTile, Contour, Group, IconTile, Row, Tile } from '@/components/group';
 import { LibraryListRow } from '@/components/library-list-row';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
@@ -13,7 +14,7 @@ import { router } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Animated, Keyboard, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { Alert, Animated, Keyboard, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 import { ActionSheet, MenuRow, menuWidthFor, type ActionSheetOption } from '@/components/action-sheet';
 import { createCollection, deleteCollection, movePatiosToCollection, makeCollectionPrivate, normalizeCollectionTitle, renameCollection, setCollectionsPinned, shareableCollection, type PatioCollection } from '@/lib/collections';
@@ -107,7 +108,8 @@ function styles(t: Theme) {
     openChip: {},
     scopeScroll: { flex: 1, minWidth: 0 },
     scopeGroup: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    organizer: { minHeight: 40, paddingHorizontal: 6, paddingVertical: 4, borderRadius: Radius.filter, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: t.line, backgroundColor: t.glass },
+    // El contorno va encima del vidrio (`Contour`): en el mismo filtro, el vidrio quedaba a 1 de su orilla.
+    organizer: { minHeight: 40, paddingHorizontal: 6, paddingVertical: 4, borderRadius: Radius.filter, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.glass },
     organizerCompact: { flexShrink: 0, width: 40, paddingHorizontal: 0, justifyContent: 'center' },
     headerTextAction: { minWidth: 44, minHeight: 44, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
     headerActionText: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
@@ -584,7 +586,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         hitSlop={SCOPE_HIT_SLOP}
         onPress={() => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, openAt: filters.openAt ? null : { ahora: true } }); }}
         onLongPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {}); setOpenPickerVisible(true); }}
-        style={[s.organizer, s.scopeControl, s.openChip, { backgroundColor: filters.openAt ? theme.accent : pillBg, borderColor: filters.openAt ? theme.accent : theme.line }]}
+        style={[s.organizer, s.scopeControl, s.openChip, { backgroundColor: filters.openAt ? theme.accent : pillBg }]}
         activeOpacity={0.85}
         accessibilityRole="button"
         accessibilityLabel={`Abierto${!openMoment ? (filters.openAt ? ' ahora' : '') : otroDiaActivo ? ` el ${DIA_CORTO[openMoment.dia]} ${openAt}` : ` hoy ${openAt}`}`}
@@ -593,6 +595,8 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         {!filters.openAt && floating && <View style={s.pillBlurClip}>
           <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
         </View>}
+        {/* En color, sin contorno. */}
+        {!filters.openAt && <Contour radius={Radius.filter} />}
         {/* Mismo tamaño y misma caja de 20 que los íconos de Filtros y Listas (1 dic 2026). */}
         <View style={s.controlIcon}>
           <Ionicons name={otroDiaActivo ? 'calendar-outline' : 'time-outline'} size={20} color={filters.openAt ? '#FFFFFF' : theme.text} />
@@ -611,6 +615,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         {floating && <View style={s.pillBlurClip}>
           <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
         </View>}
+        <Contour radius={Radius.filter} />
         <View style={s.controlIcon}>
           <Ionicons name="options-outline" size={20} color={theme.text} />
         </View>
@@ -629,6 +634,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         {floating && <View style={s.pillBlurClip}>
           <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
         </View>}
+        <Contour radius={Radius.filter} />
         <View style={s.controlIcon}>
           <Ionicons name="list-outline" size={20} color={theme.text} />
         </View>
@@ -651,7 +657,8 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       {floating && <View style={s.pillBlurClip}>
         <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
       </View>}
-      {locationAction.busy ? <ActivityIndicator size="small" color={theme.text} /> : <Ionicons name="navigate-outline" size={20} color={theme.text} />}
+      <Contour radius={Radius.filter} />
+      <BusySwap busy={locationAction.busy} color={theme.text}><Ionicons name="navigate-outline" size={20} color={theme.text} /></BusySwap>
     </TouchableOpacity> : <View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={s.organizerCompact} />)}
     {isLibrary && <>
       <TouchableOpacity
@@ -667,6 +674,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         {floating && <View style={s.pillBlurClip}>
           <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
         </View>}
+        <Contour radius={Radius.filter} />
         <Ionicons name="ellipsis-horizontal" size={20} color={theme.text} />
       </TouchableOpacity>
       <ActionSheet

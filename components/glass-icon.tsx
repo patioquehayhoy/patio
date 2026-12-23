@@ -3,14 +3,17 @@ import { BlurView } from 'expo-blur';
 import { forwardRef } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 
+import { Edge } from '@/components/edge';
 import { iconCentering } from '@/lib/icon-optics';
-import { floatingEdge } from '@/lib/surface-styles';
 import { IconSize, Press, useTheme } from '@/lib/theme';
 
 /**
  * El círculo de vidrio de la ficha: «‹», compartir, la campana y el engrane de arriba.
  * Una sola pieza desde el 6 dic 2026 (Parco: «que el botón de compartir dentro de una
  * lista esté igual que en el de ficha»): la ficha y las listas comparten este botón.
+ * El vidrio llena todo el círculo y el contorno va encima (`Edge`): con el contorno en el mismo
+ * botón que recorta, el vidrio quedaba a 1 de la orilla y el círculo se veía cortado arriba, abajo
+ * y a los lados (QA de Parco, 22 dic 2026).
  */
 export const GlassIcon = forwardRef<View, {
   name: keyof typeof Ionicons.glyphMap;
@@ -24,7 +27,7 @@ export const GlassIcon = forwardRef<View, {
   return (
     <TouchableOpacity
       ref={ref}
-      style={[styles.glass, floatingEdge(theme)]}
+      style={styles.glass}
       onPress={onPress}
       disabled={disabled}
       activeOpacity={Press.control}
@@ -34,6 +37,7 @@ export const GlassIcon = forwardRef<View, {
       <BlurView intensity={theme.isDark ? 24 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
       <View style={[StyleSheet.absoluteFillObject, { backgroundColor: theme.glass }]} />
       <Ionicons name={name} size={IconSize.control} color={disabled ? theme.textMute : color ?? theme.text} style={iconCentering(name, IconSize.control)} />
+      <Edge radius={22} round />
     </TouchableOpacity>
   );
 });

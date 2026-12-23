@@ -4,6 +4,8 @@ import { useCallback, useState } from 'react';
 import { Alert, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { Row } from '@/components/group';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { ToggleSwitch } from '@/components/toggle-switch';
 import { loadWhereTheySell, saveModalidad, savePedidosHasta, type WhereTheySell } from '@/lib/business-places';
@@ -79,7 +81,8 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
     return <Text style={s.help}>{noWidow('Guarda tu negocio primero para elegir dónde vendes.')}</Text>;
   }
   if (!where) {
-    return <Text style={s.help}>{noWidow(failed ? 'No pudimos cargar dónde vendes. Revisa tu conexión.' : 'Cargando…')}</Text>;
+    if (!failed) return <Loading label="Cargando dónde vendes" shape={<ListShape rows={[2, 3]} label={false} />} />;
+    return <Text style={s.help}>{noWidow('No pudimos cargar dónde vendes. Revisa tu conexión.')}</Text>;
   }
   const itinerante = where.modalidad === 'itinerante';
   return (

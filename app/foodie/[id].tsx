@@ -3,7 +3,7 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image as PhotoImage } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
@@ -19,6 +19,9 @@ import { ReviewPost } from '@/components/review-post';
 import { Group } from '@/components/group';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { ListEditorial, type EditorialList } from '@/components/list-editorial';
+import { Loading } from '@/components/loading';
+import { PhotoBusy } from '@/components/busy';
+import { ProfileShape } from '@/components/placeholder';
 import { refreshFriendsByPlace } from '@/lib/friends-by-place';
 import { fetchPublicFonditas, type Patio } from '@/lib/patios';
 import { changeProfileAvatar } from '@/lib/avatar';
@@ -106,6 +109,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const [photoMenu, setPhotoMenu] = useState(false);
   const [viewing, setViewing] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
+  // Mientras sube, la foto que elegiste, con el velo y la rueda blanca (components/busy).
+  const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   const avatarAnchor = useRef<View>(null);
   const requestRef = useRef(0);
   const savingRef = useRef(false);
@@ -231,6 +236,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     // De prueba: solo cambia aquí, sin servidor.
     if (demo) { setProfile({ ...profile, avatar_url: uri ?? undefined }); return; }
     setPhotoBusy(true);
+    setPhotoPreview(uri);
     try {
       const url = await changeProfileAvatar(uri);
       setProfile((current) => current && { ...current, avatar_url: url ?? undefined });
@@ -238,6 +244,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       Alert.alert(noWidow(uri ? 'No pudimos cambiar tu foto' : 'No pudimos eliminar tu foto'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setPhotoBusy(false);
+      setPhotoPreview(null);
     }
   };
   const pickAvatar = async () => {
@@ -355,7 +362,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           {root ? rootActions : profile && !own && <ContentSafetyMenu targetType="profile" targetId={profile.user_id} authorId={profile.user_id} authorName={author.name} followsYou={followsMe} onBlocked={blocked} onRemovedFollower={removedFollower} />}
         </View>
       </View>
-      {state === 'loading' ? <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando perfil" /> : state !== 'ready' ? (
+      {state === 'loading' ? <Loading label="Cargando perfil" shape={<ProfileShape />} /> : state !== 'ready' ? (
         root && state === 'missing' ? (
           // Tu perfil todavía no tiene nombre: el primer paso es ponérselo.
           <View style={s.head}>
@@ -387,10 +394,11 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                 <TouchableOpacity activeOpacity={0.7} disabled={photoBusy || (!isMine && !profile.avatar_url)}
                   onPress={() => (isMine ? setPhotoMenu(true) : setViewing(true))}
                   accessibilityRole="button"
-                  accessibilityLabel={isMine ? 'Tu foto de perfil' : `Ver foto de perfil de ${author.name}`}
-                  accessibilityHint={isMine ? 'Ver, cambiar o eliminar' : undefined}>
-                  <AvatarCircle name={author.name} avatarUrl={profile.avatar_url} size={AVATAR} backgroundColor={theme.fill} textColor={theme.textSecondary} />
-                  {photoBusy && <View style={[s.avatarBusy, { backgroundColor: theme.glass }]}><ActivityIndicator color={theme.text} accessibilityLabel="Guardando tu foto" /></View>}
+                  accessibilityLabel={photoBusy ? 'Guardando tu foto' : isMine ? 'Tu foto de perfil' : `Ver foto de perfil de ${author.name}`}
+                  accessibilityHint={isMine && !photoBusy ? 'Ver, cambiar o eliminar' : undefined}
+                  accessibilityState={{ disabled: photoBusy, busy: photoBusy }}>
+                  <AvatarCircle name={author.name} avatarUrl={photoPreview ?? profile.avatar_url} size={AVATAR} backgroundColor={theme.fill} textColor={theme.textSecondary} />
+                  {photoBusy && <PhotoBusy size={AVATAR} />}
                 </TouchableOpacity>
               </View>
               <View style={s.who}>
@@ -534,7 +542,6 @@ const TILE_RATIO = 4 / 3;
 
 const s = StyleSheet.create({
   emptyAvatar: { width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center' },
-  avatarBusy: { position: 'absolute', top: 0, left: 0, width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center' },
   root: { flex: 1 },
   nav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center' },
   navTitle: { ...Type.headline, flex: 1, textAlign: 'center' },
@@ -542,7 +549,6 @@ const s = StyleSheet.create({
   navActions: { flexDirection: 'row', alignItems: 'center' },
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: { position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: 4 },
-  feedback: { alignItems: 'center', marginTop: 48 },
   head: { paddingHorizontal: Layout.screen, paddingTop: 8 },
   identity: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   who: { flex: 1, minWidth: 0 },

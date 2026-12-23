@@ -1,51 +1,46 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { router, Stack } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountSettings } from '@/components/account-settings';
 import { InviteSettings } from '@/components/invite-settings';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { NavBar } from '@/components/nav-bar';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { fonderoPalette } from '@/lib/fondero-palette';
-import { getFonditaId } from '@/lib/user-store';
-import { getMyRole } from '@/lib/team';
+import { useSettings } from '@/lib/settings-state';
 import { Layout, useTheme } from '@/lib/theme';
 
 // Ajustes del negocio (1 dic 2026): lo abre el engrane de Mi Patio, como el del perfil
 // del comensal. Solo ajustes: quién publica contigo, tu plan, avisos, apariencia, ayuda
 // y la cuenta. Lo demás tiene su lugar: Hoy, Menús y Mi Patio (con «Editar perfil»);
-// aquí no se repiten (Parco: «no seas redundante»).
+// aquí no se repiten (Parco: «no seas redundante»). Abre completo (22 dic 2026): lo que dibuja llega
+// junto (`useSettings`) y, mientras, la rueda en su lugar.
 export default function PerfilScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
-  // El plan lo ve y lo paga solo el propietario principal (Equipo, fase 1).
-  const [principal, setPrincipal] = useState(true);
-
-  useFocusEffect(useCallback(() => {
-    let active = true;
-    const actualId = getFonditaId();
-    if (actualId) getMyRole(actualId).then((role) => { if (active && role) setPrincipal(role.principal); }).catch(() => {});
-    return () => { active = false; };
-  }, []));
-
+  const settings = useSettings('fondero');
   const sc = settingsColors(theme);
 
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Ajustes" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
-      <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
-        <View>
-          <SettingsGroup c={sc} label="Negocio">
-            <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
-            {principal && <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub="Patio Gratis para negocios" onPress={() => router.push('/plan')} />}
-          </SettingsGroup>
-          <InviteSettings role="fondero" canInvite={principal} />
-          <AccountSettings role="fondero" />
-        </View>
-      </ScrollView>
+      {settings ? (
+        <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+          <View>
+            <SettingsGroup c={sc} label="Negocio">
+              <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
+              {/* El plan lo ve y lo paga solo el propietario principal (Equipo, fase 1). */}
+              {settings.principal && <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub="Patio Gratis para negocios" onPress={() => router.push('/plan')} />}
+            </SettingsGroup>
+            <InviteSettings role="fondero" canInvite={settings.principal} state={settings} />
+            <AccountSettings role="fondero" state={settings} />
+          </View>
+        </ScrollView>
+      ) : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={{ paddingHorizontal: Layout.screen }} />}
     </View>
   );
 }

@@ -2,6 +2,8 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 
+import { useTheme } from '@/lib/theme';
+
 // Pantalla puente invisible. Ver index.tsx: el primer montaje nativo de
 // CUALQUIER pantalla tras un cold start no entrega touches; un SEGUNDO
 // montaje de una pantalla DISTINTA sí funciona (confirmado en simulador
@@ -12,6 +14,7 @@ import { View } from 'react-native';
 // solo el camino a /entrada — el bug es del PRIMER montaje tras cold start,
 // no de una ruta en particular.
 export default function WarmupScreen() {
+  const { theme } = useTheme();
   const { to } = useLocalSearchParams<{ to?: string }>();
 
   useEffect(() => {
@@ -23,5 +26,6 @@ export default function WarmupScreen() {
     }
   }, [to]);
 
-  return <View style={{ flex: 1, backgroundColor: '#0B0B0C' }} />;
+  // Del color de la app y tapado por el arranque (lib/launch): antes, negro.
+  return <View style={{ flex: 1, backgroundColor: theme.bg }} />;
 }

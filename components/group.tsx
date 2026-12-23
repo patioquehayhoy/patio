@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Children, createContext, isValidElement, useCallback, useContext, useLayoutEffect, useState, type ReactNode, type Ref } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type AccessibilityActionEvent, type AccessibilityActionInfo, type AccessibilityRole, type AccessibilityState, type AccessibilityValue, type LayoutChangeEvent, type StyleProp, type TextStyle, type TouchableOpacityProps, type ViewProps, type ViewStyle, type GestureResponderEvent } from 'react-native';
 
+import { Busy, BusySwap } from '@/components/busy';
 import { iconCentering } from '@/lib/icon-optics';
 import { tileSize } from '@/lib/menu-tile';
 import { IconSize, Layout, Radius, Type, useTheme } from '@/lib/theme';
@@ -144,12 +145,16 @@ export function Tile({ children, background }: { children: ReactNode; background
   return <View style={[s.tile, { width: size, height: size, borderRadius: size / 4, backgroundColor: background ?? theme.iconBg }]}>{children}</View>;
 }
 
-/** Recuadro con un ícono: ajustes y acciones. El dibujo, en el centro (`lib/icon-optics`). */
-export function IconTile({ icon, color, background }: { icon: keyof typeof Ionicons.glyphMap; color?: string; background?: string }) {
+/**
+ * Recuadro con un ícono: ajustes y acciones. El dibujo, en el centro (`lib/icon-optics`). `busy`:
+ * mientras hace lo suyo (buscar tu ubicación), la rueda en el lugar del ícono y de su color.
+ */
+export function IconTile({ icon, color, background, busy = false }: { icon: keyof typeof Ionicons.glyphMap; color?: string; background?: string; busy?: boolean }) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
   const size = Math.round(tileSize(fontScale) / 2);
-  return <Tile background={background}><Ionicons name={icon} size={size} color={color ?? theme.textSecondary} style={iconCentering(icon, size)} /></Tile>;
+  const tint = color ?? theme.textSecondary;
+  return <Tile background={background}>{busy ? <Busy color={tint} /> : <Ionicons name={icon} size={size} color={tint} style={iconCentering(icon, size)} />}</Tile>;
 }
 
 /** El círculo de elegir, en la columna del recuadro. */
@@ -181,6 +186,12 @@ export type RowProps = {
   /** Cuerpo propio en lugar de título y segundo renglón. */
   children?: ReactNode;
   right?: ReactNode;
+  /**
+   * Mientras hace lo que tocaste: la rueda en el lugar de `right`, de su tamaño y en `busyColor`
+   * (el gris de su ícono si no se dice), y VoiceOver dice «ocupado».
+   */
+  busy?: boolean;
+  busyColor?: string;
   /** Control propio a la derecha («···»): se toca y lo lee VoiceOver aparte de la fila. */
   accessory?: ReactNode;
   chevron?: boolean;
@@ -208,7 +219,7 @@ export type RowProps = {
 };
 
 /** La fila: 12, recuadro de 44, 12 y el texto en 84; 12 arriba y 12 abajo. Sin líneas: se ilumina al tocarla. */
-export function Row({ lead, title, value, sub, detail, strong = false, color, titleStyle, children, right, accessory, chevron = false, selected = false, lit = false, top = false, disabled, onPress, onLongPress, onPressIn, onPressOut, rowRef, ...a11y }: RowProps) {
+export function Row({ lead, title, value, sub, detail, strong = false, color, titleStyle, children, right, busy = false, busyColor, accessory, chevron = false, selected = false, lit = false, top = false, disabled, onPress, onLongPress, onPressIn, onPressOut, rowRef, ...a11y }: RowProps) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
   const size = tileSize(fontScale);
@@ -246,12 +257,13 @@ export function Row({ lead, title, value, sub, detail, strong = false, color, ti
             </>
           )}
         </View>
-        {right}
+        {busy ? (right ? <BusySwap busy color={busyColor ?? theme.textSecondary}>{right}</BusySwap> : <Busy color={busyColor ?? theme.textSecondary} />) : right}
         {!!accessory && <View style={{ width: Math.max(0, accessoryWidth - Layout.inset + 4) }} />}
         {chevron && <Ionicons name="chevron-forward" size={IconSize.inline} color={theme.textMute} style={[iconCentering('chevron-forward', IconSize.inline), s.chevron]} />}
       </View>
     </View>
   );
+  if (busy) a11y.accessibilityState = { ...a11y.accessibilityState, busy: true };
   if (!onPress && !onLongPress) return rowRef ? <View ref={rowRef} {...a11y} accessible={!!a11y.accessibilityLabel}>{content}</View> : a11y.accessibilityLabel ? <View accessible {...a11y}>{content}</View> : content;
   const row = (
     <TouchableOpacity

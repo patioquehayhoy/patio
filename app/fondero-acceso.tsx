@@ -3,27 +3,14 @@ import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import {
-  Alert,
-  Animated,
-  Image,
-  Keyboard,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  useWindowDimensions,
-  View,
-} from 'react-native';
+import { Alert, Animated, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmailCodeForm } from '@/components/email-code-form';
+import { BusySwap } from '@/components/busy';
 import { PrivacyConsentLine } from '@/components/privacy-consent-line';
 import { confirmOtherAccount, hasSocialMethods, SocialSignIn, useLastSignIn, useSocialMethods } from '@/components/social-sign-in';
-import { AgentSpinner } from '@/components/agent-spinner';
+import { Contour } from '@/components/group';
 import { LOGIN_CALLBACK_URL } from '@/lib/auth';
 import { isValidEmail } from '@/lib/auth-links';
 import { completeOnboarding, getUserRole, saveUserRole, type UserRole } from '@/lib/entry-flow';
@@ -201,7 +188,7 @@ export default function FonderoAccesoScreen() {
               <Text style={s.sub} allowFontScaling={true} maxFontSizeMultiplier={1.7}>{noWidow('Publica tu menú del día y apareces en el mapa.')}</Text>
               {/* Apple primero y al menos igual de visible que el correo (App Store 4.8). */}
               {social && <View style={s.social}><SocialSignIn role="fondero" methods={methods} last={last} /></View>}
-              <View style={[s.field, error ? { borderColor: '#E5484D' } : null]}>
+              <View style={s.field}>
                 <BlurView intensity={16} tint="dark" style={s.fieldInner}>
                   <TextInput
                     style={s.input}
@@ -226,11 +213,10 @@ export default function FonderoAccesoScreen() {
                     accessibilityLabel="Enviar código"
                     accessibilityState={{ disabled: loading, busy: loading }}
                     activeOpacity={0.85}>
-                    {loading
-                      ? <AgentSpinner variant="dots" size={18} color="#FFFFFF" />
-                      : <Ionicons name="arrow-forward" size={20} color="#FFFFFF" />}
+                    <BusySwap busy={loading} color="#FFFFFF"><Ionicons name="arrow-forward" size={20} color="#FFFFFF" /></BusySwap>
                   </TouchableOpacity>
                 </BlurView>
+                <Contour radius={Radius.control} color={error ? '#E5484D' : 'rgba(255,255,255,0.20)'} />
               </View>
               {error ? <Text style={s.errorText} allowFontScaling={true}>{error}</Text> : null}
               <PrivacyConsentLine />
@@ -299,7 +285,8 @@ const s = StyleSheet.create({
   sentHint: { ...Type.body, marginTop: 8, color: 'rgba(248,248,245,0.7)' },
 
   social: { alignSelf: 'stretch', marginBottom: 12 },
-  field: { alignSelf: 'stretch', borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)' },
+  // El contorno va encima del vidrio (`Contour`): en el mismo campo, el vidrio quedaba a 1 de la orilla y el campo medía 52.
+  field: { alignSelf: 'stretch', borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden' },
   fieldInner: { minHeight: Layout.field, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 16, paddingRight: 4 },
   input: { flex: 1, minHeight: 40, fontSize: 16, fontWeight: '400', color: '#F8F8F5', paddingVertical: 0 },
   // Única acción prominente de esta pantalla (regla homologada 2026-08-16

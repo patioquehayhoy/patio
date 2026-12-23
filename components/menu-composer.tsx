@@ -3,27 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { Stack } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import {
-  AccessibilityInfo,
-  ActivityIndicator,
-  Alert,
-  AppState,
-  BackHandler,
-  InputAccessoryView,
-  Keyboard,
-  KeyboardAvoidingView,
-  LayoutAnimation,
-  Linking,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { AccessibilityInfo, Alert, AppState, BackHandler, InputAccessoryView, Keyboard, KeyboardAvoidingView, LayoutAnimation, Linking, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { ScrollView as GestureScrollView } from 'react-native-gesture-handler';
 import ReAnimated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -36,6 +16,7 @@ import { nextPublishSlots, scheduledLabel } from '@/lib/publish-timing';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { ActionSheet } from '@/components/action-sheet';
 import { Button } from '@/components/button';
+import { PhotoBusy } from '@/components/busy';
 import { CompactButton } from '@/components/compact-button';
 import { Edge } from '@/components/edge';
 import { GlassIconButton } from '@/components/glass-button';
@@ -255,7 +236,8 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     photoMenuRef.current = null;
     setPhotoMenu(null);
   };
-  const [photoBusy, setPhotoBusy] = useState<Record<string, boolean>>({});
+  // La foto que sube, por platillo: la que elegiste, con el velo y la rueda blanca (components/busy).
+  const [photoBusy, setPhotoBusy] = useState<Record<string, string>>({});
   const photoTarget = photoMenu
     ? data.secciones.find((section) => section.id === photoMenu.sectionId)?.platillos.find((dish) => dish.id === photoMenu.dishId) ?? null
     : null;
@@ -268,7 +250,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     try {
       const asset = await pickDishPhoto(from);
       if (!asset) return;
-      setPhotoBusy((current) => ({ ...current, [dish.id]: true }));
+      setPhotoBusy((current) => ({ ...current, [dish.id]: asset.uri }));
       const uploaded = await uploadDishPhoto(asset, dish.nombre);
       setDishPhoto(sectionId, dish.id, { foto: uploaded.url, ...(uploaded.hash ? { fotoHash: uploaded.hash } : {}) });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -283,7 +265,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
         Alert.alert(noWidow('No pudimos subir la foto'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
       }
     } finally {
-      setPhotoBusy((current) => ({ ...current, [dish.id]: false }));
+      setPhotoBusy(({ [dish.id]: _done, ...rest }) => rest);
     }
   };
   const photoOptions = photoMenu && photoTarget ? [
@@ -880,7 +862,8 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
 
   const renderDish = (section: Seccion, dish: Platillo, index: number) => {
     const nameKey = `n-${dish.id}`;
-    const busy = !!photoBusy[dish.id];
+    const uploading = photoBusy[dish.id];
+    const busy = uploading !== undefined;
     // Una sugerencia a la vez por platillo (Parco, 27 nov: tantas avisos
     // abrumaban): primero si es el mismo que otro, luego partir el nombre.
     // Vegetariano no se pregunta (Parco, 5 dic): Patio lo lee solo al
@@ -926,7 +909,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           {selecting
             ? <Ionicons name={selectedIds.has(dish.id) ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={selectedIds.has(dish.id) ? c.accent : c.textMute} />
             : busy
-            ? <ActivityIndicator size="small" color={c.textSecondary} />
+            ? <>{!!uploading && <Image source={{ uri: uploading }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />}<PhotoBusy /></>
             : dish.foto
               ? <Image source={{ uri: dish.foto }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
               : <Ionicons name="camera-outline" size={22} color={c.textMute} />}

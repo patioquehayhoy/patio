@@ -1,12 +1,14 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, BackHandler, FlatList, PanResponder, Platform, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
+import { Animated, BackHandler, FlatList, PanResponder, Platform, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
 import { NavBar } from '@/components/nav-bar';
 import { ReviewPost } from '@/components/review-post';
 import { useZoomFlight, ZoomFlight, type Flight } from '@/components/zoom-flight';
+import { Loading } from '@/components/loading';
+import { PostShape } from '@/components/placeholder';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { isDemoProfileId } from '@/lib/demo-community';
 import { peekProfilePosts } from '@/lib/profile-posts';
@@ -192,7 +194,7 @@ export default function ProfilePostsScreen() {
       <Animated.View style={[s.root, { paddingTop: insets.top, opacity: contentOpacity, transform: [{ translateX: dragX }] }]}>
         <NavBar title="Reseñas" onBack={() => { void dismiss(); }} />
         {!reviews ? (
-          <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando reseñas" />
+          <Loading label="Cargando reseñas" shape={<PostShape count={2} />} />
         ) : !reviews.length ? (
           <EmptyState icon="star-outline" title="Todavía no hay reseñas" />
         ) : (
@@ -248,6 +250,5 @@ function Separator() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  feedback: { marginTop: 48 },
   edge: { position: 'absolute', left: 0, top: 0, bottom: 0, width: EDGE_BACK.edge },
 });

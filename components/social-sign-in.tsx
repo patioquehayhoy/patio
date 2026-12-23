@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Alert, Image, Platform, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
 import { signedInDestination } from '@/lib/auth-destination';
@@ -110,13 +110,9 @@ export function SocialSignIn({ role, methods, last = null }: { role: 'foodie' | 
           />
         )}
         {methods.google && (
-          <Button label="Continuar con Google" disabled={!!busy} dark onPress={() => { void run('google'); }} style={s.google}>
-            {busy === 'google' ? <ActivityIndicator size="small" color="#1F1F1F" accessibilityLabel="Entrando" /> : (
-              <>
-                <Image source={GOOGLE_G} style={s.g} accessibilityIgnoresInvertColors />
-                <Text style={s.googleText} allowFontScaling={true}>Continuar con Google</Text>
-              </>
-            )}
+          <Button label="Continuar con Google" busy={busy === 'google'} busyColor="#1F1F1F" disabled={!!busy} dark onPress={() => { void run('google'); }} style={s.google}>
+            <Image source={GOOGLE_G} style={s.g} accessibilityIgnoresInvertColors />
+            <Text style={s.googleText} allowFontScaling={true}>Continuar con Google</Text>
           </Button>
         )}
       </View>

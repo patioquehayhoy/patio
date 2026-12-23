@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, usePathname } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ActivityIndicator, Alert, TouchableOpacity, View } from 'react-native';
+import { Alert, TouchableOpacity, View } from 'react-native';
 import { blockUser, reportContent, type ReportReason, type ReportTarget } from '@/lib/content-safety';
 import { removeFollower } from '@/lib/profile-privacy';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
+import { BusySwap } from '@/components/busy';
 import { noWidow } from '@/lib/typography';
 import { ActionSheet } from './action-sheet';
 
@@ -52,7 +53,7 @@ export function ContentSafetyMenu({ targetType, targetId, authorId, authorName, 
   return <View ref={anchor} collapsable={false}>
     <TouchableOpacity activeOpacity={0.7} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
       accessibilityState={{ disabled: busy, busy }} disabled={busy} onPress={() => setMenu('actions')} accessibilityRole="button" accessibilityLabel="Reportar o bloquear contenido">
-      {busy ? <ActivityIndicator color={theme.textSecondary} /> : <Ionicons name="ellipsis-horizontal" size={20} color={theme.textSecondary} />}
+      <BusySwap busy={busy} color={theme.textSecondary}><Ionicons name="ellipsis-horizontal" size={20} color={theme.textSecondary} /></BusySwap>
     </TouchableOpacity>
     <ActionSheet visible={menu !== null} anchorRef={anchor} title={menu === 'reasons' ? 'Motivo del reporte' : 'Seguridad'} onDismiss={() => setMenu(null)}
       options={menu === 'reasons' ? [

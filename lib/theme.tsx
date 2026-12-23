@@ -187,7 +187,10 @@ export const Press = { control: 0.7, filled: 0.85 } as const;
 
 // Movimiento: 200 ms y el resorte de las hojas (lib/sheet-motion.ts). Lo que sigue al
 // dedo (deslizar, arrastrar) va con los tiempos de iOS (components/swipe-row.tsx).
-export const Motion = { ms: 200 } as const;
+// `wait`: lo que una pantalla espera sin dibujar nada en medio antes de enseñar la forma de lo
+// que viene (components/loading; 22 dic 2026). Número de Patio: Apple no da uno y, según
+// Nielsen Norman, abajo de un segundo no hace falta ninguna señal.
+export const Motion = { ms: 200, wait: 500 } as const;
 
 // ─── Context ──────────────────────────────────────────────────────────────────
 type ThemeCtx = {

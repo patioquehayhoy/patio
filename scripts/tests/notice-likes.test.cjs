@@ -264,7 +264,9 @@ test('the faces go without «+N» (it does not fit in the circle) and two never 
 
 test('Actividad shows the promotion with its image and takes you to your ficha or to who liked it', () => {
   const activity = read('app/resenas.tsx');
-  assert.match(activity, /getNoticeLikeEvents\(fonditaId\)\.then\(setPromoLikes\)/);
+  // Llega junto con las reseñas y los «me gusta» de platillos: Actividad abre completa.
+  assert.match(activity, /getNoticeLikeEvents\(fonditaId\)\.catch\(\(\) => \[\]\),\n {4}\]\)\.then\(\(\[nextReviews, nextDishLikes, nextPromoLikes\]\) => \{/);
+  assert.match(activity, /setPromoLikes\(nextPromoLikes\);/);
   assert.match(activity, /setPromoLikes\(demoNoticeLikeEvents\(\)\)/);
   assert.match(activity, /key: `promo-\$\{event\.noticeId\}-\$\{event\.count\}`/, 'a new like lights the row again');
   assert.match(activity, /author: formatLikeAuthors\(event\.authors\.map\(\(a\) => a\.name\), event\.count\)/);

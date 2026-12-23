@@ -1,7 +1,7 @@
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -14,6 +14,8 @@ import { NavBar } from '@/components/nav-bar';
 import { PeopleSuggestions } from '@/components/people-suggestions';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { SearchField } from '@/components/search-field';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { getPatioFollowers } from '@/lib/business-stats';
 import { demoPeople } from '@/lib/controllers/usePatioDetailController';
 import { DEMO_ME, demoFollowList, isDemoFollowing, isDemoProfileId, setDemoFollow } from '@/lib/demo-community';
@@ -239,7 +241,7 @@ function FollowListScreen() {
       )}
       <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
         {people === null && !failed ? (
-          <ActivityIndicator style={s.loading} color={theme.textSecondary} accessibilityLabel="Cargando" />
+          <Loading label="Cargando personas" shape={<ListShape rows={6} lead="round" right="button" label={false} plain search />} />
         ) : failed ? (
           <LoadError title="No pudimos cargar la lista" onRetry={() => setAttempt((current) => current + 1)} />
         ) : !people?.length && !places.length ? (
@@ -281,7 +283,6 @@ const s = StyleSheet.create({
   // Orilla de la barra fija: la lista pasa por debajo de las pestañas.
   tabs: { borderBottomWidth: StyleSheet.hairlineWidth },
   search: { marginTop: 12, marginBottom: 4 },
-  loading: { marginTop: 48 },
   // A 12 de la orilla de la fila: 16 de la pantalla, como el margen.
   followButton: { marginRight: Layout.inset },
 });

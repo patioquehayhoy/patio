@@ -70,9 +70,9 @@ medidas. Manda sobre cualquier otra medida de este archivo. Números en
 `lib/theme.tsx` (`Layout`, `Radius`, `Type`, `IconSize`, `Press`, `Motion`); piezas en
 `components/` (`group`, `button`, `compact-button`, `choice`, `field`, `edge`,
 `nav-bar`, `empty-state`, `load-error`, `place-list`, `sheet-grabber`, `glass-icon`,
-`verified-mark`, `action-bar`, `hour-chart`); lo cuida
+`verified-mark`, `action-bar`, `hour-chart`, `loading`, `placeholder`, `busy`, `more-button`); lo cuida
 `scripts/tests/interface-system.test.cjs`, que falla si una pantalla usa otra
-medida. Se ve en el brandbook (`artifacts/patio-sistema.html`, partes 2 a 4: Fundamentos, Patrones y Componentes).
+medida. Se ve en el sistema (`artifacts/patio-sistema.html`, «Patio — Sistema»; ya no es solo un brandbook: partes 2 a 4, Fundamentos, Patrones y Componentes).
 Decisiones y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial de
 Apple, `docs/BOTONES_Y_ESQUINAS_2026-11-29.md`.
 
@@ -97,8 +97,9 @@ Apple, `docs/BOTONES_Y_ESQUINAS_2026-11-29.md`.
 - Un solo gris, `theme.fill`: segundo botón, riel, lo iluminado, la sección y la
   pestaña elegidas, el campo adentro de una caja y el botón apagado.
 - Ninguna pantalla dibuja su propia caja, fila, línea, opción, botón, campo, vacío,
-  sello de verificado, círculo de vidrio, barra del botón de abajo ni «Reintentar»: se
-  usa la pieza o se le agrega a la pieza.
+  sello de verificado, círculo de vidrio, barra del botón de abajo, «Reintentar» ni rueda:
+  se usa la pieza o se le agrega a la pieza. Una pantalla abre completa: si tarda más de
+  medio segundo, la forma de lo que viene; la rueda va solo en lo que tocaste.
 - Una excepción nueva se escribe en la prueba con su motivo y se le dice a Parco.
 
 ## Campos de texto agrupados

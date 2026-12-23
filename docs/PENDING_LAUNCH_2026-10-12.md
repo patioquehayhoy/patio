@@ -15,6 +15,27 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-22, noche (Claude)
+
+- [x] El contorno encima del vidrio (`Edge`, `Contour`): círculos y cápsulas ya no se ven cortados.
+- [x] El buscador del mapa, una sola pieza (`SearchField` con `onOpen`): nada se mueve al tocarlo.
+- [x] La tiendita de sucursales regresa al Mapa de abajo (`router.dismissTo`).
+- [x] Ajustes abre completo (`lib/settings-state.ts`).
+- [x] Cargar: abre completa; si tarda, su forma con la luz; la rueda en lo que tocaste (`busy`,
+  `MoreButton`); el velo de la foto que sube (`PhotoBusy`); Hoy, Actividad y la ficha completas.
+- [x] El arranque sin negro: la P hasta la primera pantalla de verdad, 1.5 s como máximo
+  (`lib/launch.ts`); el Mapa sin tapa ni rueda.
+- [x] Página 29 del sistema, «Cargar».
+- [ ] **QA de Parco:** abrir Patio (sin negro, el Mapa sin tapa); Hoy y Actividad completas; la
+  forma solo si tarda (claro, oscuro y con Reducir movimiento); la rueda en Quitar, Desbloquear,
+  «Ver más», «Ver anteriores», Google y enviar el código; el velo al subir tu foto, la de tu lugar
+  y la de un platillo.
+- [ ] **QA de Parco:** los círculos de vidrio, «Siguiendo», «Editar perfil» y el buscador sobre
+  foto y mapa (sin cortes); la tiendita de sucursales; Ajustes.
+- [ ] **Parco:** el orden de las pestañas del perfil (Fotos · Reseñas · Listas) con el arranque en frío.
+- [ ] «Listas» del perfil sale vacía en cuentas reales: falta «Agregar al perfil» / «Quitar del
+  perfil» ([LISTAS_VIRALES](LISTAS_VIRALES_2026-12-06.md) §3.2).
+
 ## Corte 2026-12-22 (Claude)
 
 - [x] «Me gusta» con el número debajo del corazón, en una columna para todo el menú (Jev 3, 22 dic).

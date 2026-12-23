@@ -5,7 +5,8 @@ import { BottomContentFade } from '@/components/bottom-content-fade';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { patioTypicalPrice, sortPatiosByMetric, type PatioSortMode } from '@/lib/patio-sort';
 import { placeAreas, placeWhere } from '@/lib/place-map';
-import { FoodieLoading } from '@/components/foodie-loading';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -500,7 +501,7 @@ export default function FavoritosScreen() {
           }} />
         </>}
         {loadError && patios.length > 0 && <RetryLine style={s.retry} text="No pudimos actualizar" onRetry={reload} />}
-        {loading && patios.length === 0 ? <View style={{ minHeight: 240 }}><FoodieLoading label="Cargando lugares que sigues" /></View> : loadError && patios.length === 0 ? <LoadError title="No pudimos cargar los lugares que sigues" onRetry={reload} /> : patios.length === 0 ? (
+        {loading && patios.length === 0 ? <Loading label="Cargando lugares que sigues" shape={<ListShape rows={6} />} style={s.side} /> : loadError && patios.length === 0 ? <LoadError title="No pudimos cargar los lugares que sigues" onRetry={reload} /> : patios.length === 0 ? (
           <>
             <EmptyState icon={<PatioGiros name="patio-mipatio" size={32} color={theme.textSecondary} />} title="Todavía no sigues ningún lugar" action="Buscar algo rico" onAction={() => router.replace('/explorar')} />
             {/* Guardar la lista de alguien no sigue sus lugares: sin ninguno, aquí se encuentran. */}

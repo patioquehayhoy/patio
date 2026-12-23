@@ -8,7 +8,7 @@ import { PushScreen, usePushBack } from '@/components/push-screen';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
@@ -21,6 +21,8 @@ import { noWidow } from '@/lib/typography';
 import { DEMO_ME, demoList, isDemoProfileId } from '@/lib/demo-community';
 import { fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
 import { PlaceName, PlaceNote, PlaceRow, usePlaceActions } from '@/components/place-list';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { track } from '@/lib/analytics';
@@ -168,7 +170,7 @@ function PublicCollection() {
           <GlassIcon name="arrow-redo-outline" label="Compartir lista" onPress={share} />
         </View>
       ) : undefined} />
-      {state === 'loading' ? <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando lista" /> : state !== 'ready' ? (
+      {state === 'loading' ? <Loading label="Cargando lista" shape={<ListShape rows={5} label={false} />} style={s.places} /> : state !== 'ready' ? (
         state === 'error'
           ? <LoadError title="No pudimos cargar esta lista" onRetry={() => { void load(); }} />
           : <EmptyState icon="list-outline" title="Esta lista no está disponible" />
@@ -218,7 +220,6 @@ const s = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Layout.screen },
   nav: { marginHorizontal: -Layout.screen },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  feedback: { alignItems: 'center', marginTop: 48 },
   title: { ...Type.screen, marginTop: 4 },
   // Quien la armó, como en la referencia: su círculo de 20 y su nombre en gris, a 8.
   byline: { marginTop: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 16, rowGap: 8 },

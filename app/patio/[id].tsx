@@ -6,7 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StackActions, useNavigation } from '@react-navigation/native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, findNodeHandle, useWindowDimensions, type LayoutChangeEvent, type ScrollView } from 'react-native';
+import { AccessibilityInfo, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, findNodeHandle, useWindowDimensions, type LayoutChangeEvent, type ScrollView } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -25,7 +25,10 @@ import { PlaceDrop, SpotMark } from '@/components/place-marks';
 import { hasUnseenActivity } from '@/lib/activity-feed';
 import { DEMO_ME } from '@/lib/demo-community';
 import { recordPatioView } from '@/lib/patio-views';
-import { AgentSpinner } from '@/components/agent-spinner';
+import { Edge } from '@/components/edge';
+import { Loading } from '@/components/loading';
+import { FichaShape } from '@/components/placeholder';
+import { MoreButton } from '@/components/more-button';
 import { TransferAccountBox } from '@/components/transfer-account-box';
 import { paymentSummary, paymentsSpoken } from '@/lib/payment-summary';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
@@ -45,7 +48,7 @@ import { businessStatsLabel } from '@/lib/business-stats';
 import { mainMark, markAddress, markDistance, miniMapPoints, placeMarks, spotWhen } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
-import { floatingEdge, floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
+import { floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { setFeaturedDish } from '@/lib/business-pro';
@@ -199,7 +202,7 @@ function makeStyles(t: Theme) {
     followersText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.86)' },
     followersValue: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: '#FFFFFF' },
     followToast: { position: 'absolute', left: 16, right: 16, borderRadius: 28, borderCurve: 'continuous' },
-    followToastInner: { minHeight: 56, paddingLeft: 16, paddingRight: 4, borderRadius: 28, borderCurve: 'continuous', ...floatingEdge(t), overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 8 },
+    followToastInner: { minHeight: 56, paddingLeft: 16, paddingRight: 4, borderRadius: 28, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 8 },
     followToastText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
     followToastAction: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
     followToastActionText: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.accent },
@@ -207,7 +210,6 @@ function makeStyles(t: Theme) {
     // Ancho fijo en sus dos estados, como el botón de Instagram: al seguir no
     // cambia de tamaño ni mueve el nombre.
     followPill: { width: FOLLOW_PILL_WIDTH, height: Layout.compact, borderRadius: Radius.compact, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4 },
-    followPillGlass: floatingEdge(t),
     followPillText: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
     // En color no hace falta contorno.
     // El aviso queda en la esquina de la hoja: a 16 de arriba y del lado, y su esquina
@@ -270,8 +272,7 @@ function makeStyles(t: Theme) {
     reviewCard: { paddingBottom: 4 },
     reviewCardOwn: { paddingBottom: Layout.inset },
     reviewCardGap: { marginTop: 8 },
-    moreReviews: { marginTop: 8, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-    moreReviewsText: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: t.accent },
+    moreReviews: { marginTop: 8 },
     reviewAuthorRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginBottom: 8 },
     reviewAuthor: { flex: 1, fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
     reviewDate: { fontSize: 12, lineHeight: 16, color: t.textMute },
@@ -329,7 +330,6 @@ function makeStyles(t: Theme) {
     returnPillShadow: { borderRadius: 100 },
     returnPill: {
       minHeight: 40, paddingHorizontal: 16, borderRadius: 100, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 6,
-      ...floatingEdge(t),
     },
     returnPillText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: t.text },
     mapPanel: { height: 92, borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: t.isDark ? '#191A1B' : '#D8D6D0', overflow: 'hidden' },
@@ -353,6 +353,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
+  // Desde cuándo espera la ficha: lo comparten la carga y el acomodo (components/loading).
+  const openedAt = useRef(Date.now()).current;
   const [here] = useKnownLocation();
   const branch = openBranch ?? null;
   const [showSchedule, setShowSchedule] = useState(false);
@@ -1304,20 +1306,22 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     router.push(target === 'edit' ? { pathname: '/menu-editar', params: { reuse: '1' } } : '/preview');
   };
 
-  // La rueda, en el mismo lugar mientras llega la ficha y mientras se acomoda (ver `shown`).
+  // Mientras llega la ficha y mientras se acomoda (ver `shown`), la misma espera: nada en medio
+  // si tarda menos de medio segundo y, si no, la forma de la ficha con su luz (components/loading).
+  // `since`: la espera empezó al abrir; al pasar de llegar a acomodarse, la forma no se apaga.
   const loadingBody = (
     <>
+      <Loading label="Cargando el lugar" shape={<FichaShape />} since={openedAt} />
       {!own && (
-        <View style={{ paddingHorizontal: Layout.screen }}>
+        <View style={[StyleSheet.absoluteFill, { paddingTop: insets.top + 8, paddingHorizontal: Layout.screen }]} pointerEvents="box-none">
           <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />
         </View>
       )}
-      <AgentSpinner color={theme.text} size={22} style={{ alignSelf: 'center', marginTop: 48 }} />
     </>
   );
   if (loading) {
     return (
-      <View style={[s.container, { paddingTop: insets.top + 8 }]}>
+      <View style={s.container}>
         <Stack.Screen options={{ headerShown: false }} />
         {loadingBody}
         {own && <BottomTabBar variant="fondero" />}
@@ -1397,8 +1401,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     : null;
   const stacked = facts?.mode === 'stack';
   const factWidth = (width: number | undefined) => (facts?.mode === 'row' && width !== undefined ? { width, flexGrow: 0, flexShrink: 0, flexBasis: 'auto' as const } : stacked ? null : s.factThird);
+  // La ficha es una hoja encima del Mapa: se cierra y el Mapa busca el lugar (`dismissTo`). Con
+  // `navigate` se abría otro Mapa encima de la hoja, enmarcado como tarjeta y sin buscador (QA de
+  // Parco, 22 dic 2026). Tu ficha (Mi Patio) es una pestaña: el Mapa se abre encima y regresas.
   const showBranches = () => {
-    router.navigate({ pathname: '/explorar', params: { buscar: patio.name } });
+    const href = { pathname: '/explorar' as const, params: { buscar: patio.name, vez: String(Date.now()) } };
+    if (own) router.push(href);
+    else router.dismissTo(href);
   };
 
   // Qué tan al día están los precios de la carta (2026-11-21): el mes en que
@@ -1567,7 +1576,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               )}
               {own && (
                 <TouchableOpacity
-                  style={[s.followPill, s.followPillGlass]}
+                  style={s.followPill}
                   activeOpacity={0.7}
                   hitSlop={{ top: 6, bottom: 6 }}
                   onPress={() => router.push('/perfil-editar')}
@@ -1576,12 +1585,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   <BlurView intensity={theme.isDark ? 24 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
                   <View style={[StyleSheet.absoluteFillObject, { backgroundColor: theme.glass }]} />
                   <Text style={[s.followPillText, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit allowFontScaling={true}>Editar perfil</Text>
+                  <Edge radius={Radius.compact} />
                 </TouchableOpacity>
               )}
               {!own && (
                 <View ref={followAnchor} collapsable={false} style={{ opacity: savedKnown ? 1 : 0 }} pointerEvents={savedKnown ? 'auto' : 'none'}>
                   <TouchableOpacity
-                    style={[s.followPill, isSaved ? s.followPillGlass : { backgroundColor: theme.accent }]}
+                    style={[s.followPill, !isSaved && { backgroundColor: theme.accent }]}
                     activeOpacity={isSaved ? 0.7 : 0.85}
                     hitSlop={{ top: 6, bottom: 6 }}
                     onPress={() => { void handleFollowPress(); }}
@@ -1593,6 +1603,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                     <Text style={[s.followPillText, { color: isSaved ? theme.text : '#FFFFFF' }]} numberOfLines={1} adjustsFontSizeToFit allowFontScaling={true}>{isSaved ? 'Siguiendo' : 'Seguir'}</Text>
                     {/* La campana dice cómo te llegan sus notificaciones (Todas, Personalizadas o Ninguna), como el «Suscrito» de YouTube. */}
                     {isSaved && <Ionicons name={PATIO_NOTIFY_ICONS[notifyMode ?? 'digest']} size={14} color={muted ? theme.textSecondary : theme.text} />}
+                    {isSaved && <Edge radius={Radius.compact} />}
                   </TouchableOpacity>
                 </View>
               )}
@@ -2226,17 +2237,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               </Group>
             ))}
             {reviewsPaged.hasMore && (
-              <TouchableOpacity
-                style={s.moreReviews}
-                onPress={reviewsPaged.loadMore}
-                disabled={reviewsPaged.loadingMore}
-                activeOpacity={0.7}
-                accessibilityRole="button"
-                accessibilityLabel="Ver más reseñas">
-                {reviewsPaged.loadingMore
-                  ? <ActivityIndicator size="small" color={theme.textSecondary} />
-                  : <Text style={s.moreReviewsText}>Ver más</Text>}
-              </TouchableOpacity>
+              <MoreButton label="Ver más" busy={reviewsPaged.loadingMore} onPress={reviewsPaged.loadMore} accessibilityLabel="Ver más reseñas" style={s.moreReviews} />
             )}
             {!reviewTotal && userReview && (
               <Text style={s.reviewNote}>{noWidow('Tu reseña será la primera experiencia compartida sobre este Patio.')}</Text>
@@ -2247,8 +2248,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
 
         </View>
       </Animated.ScrollView>
-      {/* Encima, la rueda de la carga hasta que la ficha se ve completa (y nada se toca a ciegas). */}
-      {!shown && <View style={[StyleSheet.absoluteFill, s.container, { paddingTop: insets.top + 8 }]}>{loadingBody}</View>}
+      {/* Encima, la espera hasta que la ficha se ve completa (y nada se toca a ciegas). */}
+      {!shown && <View style={[StyleSheet.absoluteFill, s.container]}>{loadingBody}</View>}
       {menuGroups.length >= 4 && barVisible && (
         <Animated.View style={[s.sectionBar, { opacity: barOpacity.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 1, 1] }), transform: [{ translateY: barOpacity.interpolate({ inputRange: [0, 1], outputRange: [-barHeight, 0] }) }] }]} pointerEvents={barVisibleRef.current ? 'auto' : 'none'}>
           <SectionBar
@@ -2268,6 +2269,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
               <Ionicons name={returnTo.icon} size={16} color={theme.text} />
               <Text style={s.returnPillText} allowFontScaling={true}>{returnTo.label}</Text>
+              <Edge radius={100} round />
             </TouchableOpacity>
           </View>
         </View>
@@ -2319,6 +2321,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             <TouchableOpacity style={s.followToastClose} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cerrar" onPress={() => setFollowToast(false)}>
               <Ionicons name="close" size={16} color={theme.textSecondary} />
             </TouchableOpacity>
+            <Edge radius={28} />
           </BlurView>
         </View>
       )}

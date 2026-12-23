@@ -16,6 +16,15 @@ const pieces = {
   '@/components/nav-bar': { NavBar: 'NavBar' },
   '@/components/empty-state': { EmptyState: 'EmptyState' },
   '@/components/load-error': { LoadError: 'LoadError', RetryLine: 'RetryLine' },
+  // Cargar (22 dic 2026): la forma de lo que viene, si tarda (components/loading y
+  // components/placeholder), y la rueda en el lugar de lo que tocaste (components/busy).
+  '@/components/loading': { Loading: 'Loading' },
+  '@/components/placeholder': {
+    Shine: 'Shine', Bone: 'Bone', Line: 'Line', LabelShape: 'LabelShape', RowShape: 'RowShape', ListShape: 'ListShape', FormShape: 'FormShape',
+    ProfileShape: 'ProfileShape', PostShape: 'PostShape', CommentsShape: 'CommentsShape', FichaShape: 'FichaShape', HoyShape: 'HoyShape',
+  },
+  '@/components/busy': { Busy: 'Busy', BusySwap: 'BusySwap', PhotoBusy: 'PhotoBusy', PHOTO_VEIL: 'rgba(0,0,0,0.32)' },
+  '@/components/more-button': { MoreButton: 'MoreButton' },
   '@/components/choice': { Chip: 'Chip', DayDots: 'DayDots', Segmented: 'Segmented', IconTabs: 'IconTabs' },
   '@/components/compact-button': { CompactButton: 'CompactButton' },
   '@/components/follow-button': { FollowButton: 'FollowButton' },

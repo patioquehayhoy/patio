@@ -1,13 +1,15 @@
 import type { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState, type ComponentProps } from 'react';
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { NavBar } from '@/components/nav-bar';
+import { Loading } from '@/components/loading';
+import { CommentsShape } from '@/components/placeholder';
 import { writeErrorMessage, type ReportReason } from '@/lib/content-safety';
 import { CommentSignInRequiredError, commentTimeLabel } from '@/lib/review-comments';
 import { Layout, Press, useTheme, type Theme } from '@/lib/theme';
@@ -181,7 +183,7 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
       <NavBar title="Comentarios" onBack={close} icon="close" backLabel="Cerrar" />
       <View style={s.body}>
         {state === 'loading' ? (
-          <ActivityIndicator style={s.feedback} color={theme.textSecondary} accessibilityLabel="Cargando comentarios" />
+          <Loading label="Cargando comentarios" shape={<CommentsShape />} style={s.content} />
         ) : state === 'error' ? (
           <LoadError title="No pudimos abrir los comentarios" onRetry={() => { setState('loading'); void load(); }} />
         ) : state === 'missing' ? (
@@ -236,7 +238,6 @@ function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
     body: { flex: 1 },
-    feedback: { marginTop: 48 },
     content: { paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: Layout.end },
     // La orilla de una barra fija lleva su filo.
     bar: { paddingHorizontal: Layout.screen, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, backgroundColor: t.bg },

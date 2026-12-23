@@ -18,7 +18,8 @@ import { SelectionHeader } from '@/components/selection-header';
 import { DateTile } from '@/components/date-tile';
 import { CheckTile, Group, GroupLabel, Row } from '@/components/group';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
-import { FoodieLoading } from '@/components/foodie-loading';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { cleanMenu, publishMenuNow } from '@/lib/controllers/useFonderoMenuDraftController';
 import { dateLabel, defaultHistoryTitle, editorSeed, menuPublicationState, useMenuHistoryController, withoutSoldOut, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { setMenuData } from '@/lib/menu-store';
@@ -271,7 +272,7 @@ export default function HistorialScreen() {
             </TouchableOpacity>
           </Group>
         )}
-        {loading ? <View style={{ minHeight: 240 }}><FoodieLoading label="Cargando menús" /></View> : menus.length === 0 ? (
+        {loading ? <Loading label="Cargando menús" shape={<ListShape rows={5} />} style={s.side} /> : menus.length === 0 ? (
           <EmptyState icon="book-outline" title="Publica tu primer menú" body="Tómale foto al pizarrón o escríbelo a mano. Aquí se quedan tus menús para usarlos otra vez." action="Nuevo menú" onAction={() => router.push('/crear')} />
         ) : (
           <>

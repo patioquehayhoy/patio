@@ -25,6 +25,7 @@ import { setAnalyticsRole, startAnalytics, track } from '@/lib/analytics';
 import { getUserRole } from '@/lib/entry-flow';
 import { onLocalAccountChange } from '@/lib/account-storage';
 import { syncInBackground } from '@/lib/background-sync';
+import { armLaunchFallback, launchReady, LAUNCH_PASSING, LAUNCH_WAITERS } from '@/lib/launch';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -49,10 +50,17 @@ function RootStack() {
   const [pendingRoute, setPendingRoute] = useState<NotificationRoute | null>(null);
 
   useEffect(() => {
-    if (!pendingRoute || ['/', '/index', '/warmup', '/login-callback'].includes(pathname)) return;
+    if (!pendingRoute || LAUNCH_PASSING.includes(pathname)) return;
     router.push(pendingRoute as never);
     setPendingRoute(null);
   }, [pathname, pendingRoute]);
+
+  // El arranque se queda hasta la primera pantalla de verdad (lib/launch): el Mapa y Hoy avisan
+  // cuando están completos; las demás, en cuanto se dibujan.
+  useEffect(() => {
+    if (LAUNCH_PASSING.includes(pathname) || LAUNCH_WAITERS.includes(pathname)) return;
+    launchReady();
+  }, [pathname]);
 
   useEffect(() => {
     if (Platform.OS === 'web') return;
@@ -215,8 +223,9 @@ export default function RootLayout() {
     loadDevFonts().catch(() => {}).finally(() => setDevFontsTried(true));
   }, []);
 
+  // Con las letras listas, el arranque espera a la primera pantalla, hasta 1.5 s (lib/launch).
   useEffect(() => {
-    if ((fontsLoaded || fontError) && herosLoaded && devFontsTried) SplashScreen.hideAsync().catch(() => {});
+    if ((fontsLoaded || fontError) && herosLoaded && devFontsTried) armLaunchFallback();
   }, [fontError, fontsLoaded, herosLoaded, devFontsTried]);
 
   if ((!fontsLoaded && !fontError) || !herosLoaded || !devFontsTried) return null;

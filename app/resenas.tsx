@@ -13,6 +13,8 @@ import { CommentComposer } from '@/components/comment-thread';
 import { NavBar } from '@/components/nav-bar';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
+import { Loading } from '@/components/loading';
+import { ListShape } from '@/components/placeholder';
 import { formatLikeAuthors, markActivitySeen } from '@/lib/activity-feed';
 import { getDishLikeEvents, type DishLikeEvent } from '@/lib/dish-likes';
 import { demoNoticeLikeEvents, getNoticeLikeEvents, type NoticeLikeEvent } from '@/lib/notice-like-events';
@@ -69,13 +71,16 @@ export default function ResenasScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
-  const { menus } = useMenuHistoryController();
+  const { menus, loading: menusLoading } = useMenuHistoryController();
   const [reviews, setReviews] = useState<PublicPatioReview[]>([]);
   const [dishLikes, setDishLikes] = useState<DishLikeEvent[]>([]);
   const [promoLikes, setPromoLikes] = useState<NoticeLikeEvent[]>([]);
   const [replyingTo, setReplyingTo] = useState<string | null>(null);
   const [reply, setReply] = useState('');
   const [demo, setDemo] = useState<PatioStatsSnapshot | null>(null);
+  // Actividad abre completa (22 dic 2026): reseñas, «me gusta» de platillos y de la promoción
+  // llegan juntos. Antes salía «Todavía nada por aquí» y luego cada cosa por su lado.
+  const [loaded, setLoaded] = useState(false);
   const load = useCallback(() => {
     const fonditaId = getFonditaId();
     const demoSeed = fonditaId || DEMO_BUSINESS_ID;
@@ -85,22 +90,31 @@ export default function ResenasScreen() {
       setReviews([]);
       setDishLikes([]);
       setPromoLikes(demoNoticeLikeEvents());
+      setLoaded(true);
       return Promise.resolve();
     }
     return Promise.all([
-      getPublicPatioReviews(fonditaId).then(setReviews).catch(() => setReviews([])),
-      getDishLikeEvents(fonditaId).then(setDishLikes).catch(() => setDishLikes([])),
-      getNoticeLikeEvents(fonditaId).then(setPromoLikes).catch(() => setPromoLikes([])),
-    ]);
+      getPublicPatioReviews(fonditaId).catch(() => []),
+      getDishLikeEvents(fonditaId).catch(() => []),
+      getNoticeLikeEvents(fonditaId).catch(() => []),
+    ]).then(([nextReviews, nextDishLikes, nextPromoLikes]) => {
+      setReviews(nextReviews);
+      setDishLikes(nextDishLikes);
+      setPromoLikes(nextPromoLikes);
+      setLoaded(true);
+    });
   }, []);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   const pull = usePullRefresh(load);
   // Lo nuevo va iluminado, como la actividad de Instagram (Parco, 21 dic 2026): las reseñas sin
   // contestar y los «me gusta» de hoy. Al tocarlo se apaga y se queda apagado.
   const [opened, setOpened] = useState<ReadonlySet<string>>(new Set());
+  // Lo que ya abriste se sabe antes de enseñar la lista: nada se ilumina y luego se apaga.
+  const [openedRead, setOpenedRead] = useState(false);
   useEffect(() => {
-    AsyncStorage.getItem(OPENED_KEY).then((raw) => { if (raw) setOpened(new Set(JSON.parse(raw) as string[])); }).catch(() => {});
+    AsyncStorage.getItem(OPENED_KEY).then((raw) => { if (raw) setOpened(new Set(JSON.parse(raw) as string[])); }).catch(() => {}).finally(() => setOpenedRead(true));
   }, []);
+  const ready = loaded && openedRead && !menusLoading;
   const open = (key: string) => {
     if (opened.has(key)) return;
     const next = new Set(opened).add(key);
@@ -317,7 +331,9 @@ export default function ResenasScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Actividad" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
       <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
-        {groups.length ? (
+        {!ready ? (
+          <Loading label="Cargando tu actividad" shape={<ListShape rows={[3, 3]} lead="round" right="value" />} />
+        ) : groups.length ? (
           groups.map((group) => (
             <View key={group.key}>
               {showGroupLabels ? <GroupLabel first={group === groups[0]}>{group.label}</GroupLabel> : null}

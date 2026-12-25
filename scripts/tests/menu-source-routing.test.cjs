@@ -104,7 +104,7 @@ test('Crear is a full screen (no bottom sheet, no camera until asked): photo fir
     'expo-image-picker': { launchImageLibraryAsync: async (options) => { opened++; assert.equal(options.allowsMultipleSelection, true); return { canceled: false, assets: [{ uri: 'file:///1.jpg', width: 1200, height: 1600 }, { uri: 'file:///2.jpg', width: 1200, height: 1600 }] }; } },
     'react': { useState: (v) => [v, () => {}], useEffect() {}, useMemo: (fn) => fn() },
     'react-native': { View: 'View', Text: 'Text', TouchableOpacity: 'TouchableOpacity', ScrollView: 'ScrollView', Alert: { alert() {} }, StyleSheet: { create: x => x, hairlineWidth: 0.5 } },
-    '@/components/glass-button': { GlassIconButton: 'GlassIconButton' },
+    '@/components/glass-icon': { GlassIcon: 'GlassIcon' },
     '@/lib/controllers/useFotoMenuController': { MAX_PAGES: 6 },
     '@/lib/controllers/useMenuHistoryController': { latestMenuSeed: () => null, loadMenuHistory: async () => [] },
     '@/lib/fondero-palette': { fonderoPalette: () => ({}) },
@@ -112,7 +112,7 @@ test('Crear is a full screen (no bottom sheet, no camera until asked): photo fir
   const tree = nodes(f.render());
   assert.equal(tree.some(n => n.type === 'Modal' || n.type === 'CameraView'), false, 'no sheet and no live camera');
   for (const label of ['Tomar foto del menú', 'Elegir de Fotos', 'Escribir a mano', 'Cerrar']) {
-    assert.ok(tree.some(n => n.props.accessibilityLabel === label), label);
+    assert.ok(tree.some(n => (n.props.accessibilityLabel ?? n.props.label) === label), label);
   }
   tree.find(n => n.props.accessibilityLabel === 'Tomar foto del menú').props.onPress();
   tree.find(n => n.props.accessibilityLabel === 'Escribir a mano').props.onPress();

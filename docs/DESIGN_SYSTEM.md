@@ -93,7 +93,11 @@ No copiar una paleta antigua a una pantalla.
 | Borde | rgba(17,18,20,0.08) | rgba(255,255,255,0.10) |
 
 Naranja: acción prominente, selección y navegación activa.
-Disponibilidad: verde #1F9D55, cierre próximo #B88600 y cerrado theme.textMute.
+Disponibilidad, el semáforo del horario (tokens `open`, `closing` y `closed` del tema, 24 dic
+2026): verde abierto (#15803D claro, #30D158 oscuro), ámbar cuando cierra en 30 minutos o menos
+(#B88600 claro, #FFD60A oscuro; la fila siempre dice «Cierra 19:00», así el color nunca va solo) y
+gris cerrado (`textMute`). Sin rojo: el rojo es lo que borra. El verde de antes, #1F9D55, tenía la
+claridad del gris y con daltonismo eran el mismo punto (ΔE 5.7 contra 10.5 de hoy).
 No usar verde para «tiene menú». Accesibilidad comunica el significado.
 
 ## Tipografía y texto

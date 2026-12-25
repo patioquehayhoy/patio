@@ -1,0 +1,3646 @@
+{
+ "estudio": {
+  "nombre": "que-falto",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y cafeterías cercanas. Después de comer puedes reseñar el lugar: estrellas, unas palabras y fotos. Con 3 estrellas o menos la app te pregunta «¿Qué faltó?» con botones de un toque: Tardaron mucho, Porción chica, Caro para lo que es, Llegó frío, Poco limpio, Mal trato.",
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican lo que venden hoy y la gente cercana lo ve en un mapa. La gente reseña tu negocio con estrellas, unas palabras y fotos; con 3 estrellas o menos marca «¿Qué faltó?»: Tardaron mucho, Porción chica, Caro para lo que es, Llegó frío, Poco limpio, Mal trato."
+  },
+  "preguntas": [
+   {
+    "id": "marcaria_publico",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Comiste en la fonda de tu cuadra, donde la señora te conoce, y la comida llegó fría. ¿Qué tan probable es que marques «Llegó frío» si sale en tu reseña pública con tu nombre?"
+   },
+   {
+    "id": "marcaria_privado",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Comiste en la fonda de tu cuadra, donde la señora te conoce, y la comida llegó fría. ¿Qué tan probable es que marques «Llegó frío» si solo lo ve el negocio, sin tu nombre, junto con lo de otros y un día después?"
+   },
+   {
+    "id": "comensal_prefiere",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "publico": "Lo que marcas en «¿Qué faltó?» sale en tu reseña pública, con tu nombre, para todos y para el negocio en cuanto publicas.",
+     "privado": "Lo que marcas en «¿Qué faltó?» solo lo ve el negocio, sin tu nombre, junto con lo de otras personas y un día después. Tu reseña pública lleva estrellas, lo que escribas y tus fotos, con tu nombre."
+    },
+    "texto": "¿Con cuál de las `opciones` dirías con más honestidad lo que faltó?"
+   },
+   {
+    "id": "decidir",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "publico": "Lo que marcas en «¿Qué faltó?» sale en tu reseña pública, con tu nombre, para todos y para el negocio en cuanto publicas.",
+     "privado": "Lo que marcas en «¿Qué faltó?» solo lo ve el negocio, sin tu nombre, junto con lo de otras personas y un día después. Tu reseña pública lleva estrellas, lo que escribas y tus fotos, con tu nombre."
+    },
+    "texto": "Estás buscando dónde comer y lees las reseñas de un lugar. ¿Con cuál de las `opciones` decides mejor si ir?"
+   },
+   {
+    "id": "negocio_prefiere",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "publico": "Lo que marcan en «¿Qué faltó?» sale en la reseña pública, con el nombre de quien lo marcó, al momento.",
+     "privado": "Lo que marcan en «¿Qué faltó?» solo lo ves tú, sin nombres, juntado por semana («Llegó frío · 3 personas») y un día después; no sale en tu ficha pública."
+    },
+    "texto": "Pensando en mejorar tu negocio y seguir publicando tu menú en la app, ¿cuál de las `opciones` prefieres?"
+   },
+   {
+    "id": "negocio_miedo",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto te preocupa que «Mal trato» o «Poco limpio» salgan en público, con el nombre de un cliente, en tu ficha?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.125,
+      "privado": 0.875
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.8400000000000001,
+      "privado": 0.16
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.83
+    },
+    "marcaria_privado": {
+     "score": 2.72
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.12000000000000001,
+      "privado": 0.88
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.77,
+      "privado": 0.22999999999999998
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.71
+    },
+    "marcaria_privado": {
+     "score": 2.81
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.245,
+      "privado": 0.755
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.86,
+      "privado": 0.14
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.78
+    },
+    "marcaria_privado": {
+     "score": 2.89
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.23,
+      "privado": 0.77
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.85,
+      "privado": 0.15000000000000002
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.72
+    },
+    "marcaria_privado": {
+     "score": 2.63
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.39,
+      "privado": 0.61
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.9,
+      "privado": 0.1
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.71
+    },
+    "marcaria_privado": {
+     "score": 2.79
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.31,
+      "privado": 0.69
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.895,
+      "privado": 0.105
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.53
+    },
+    "marcaria_privado": {
+     "score": 2.4
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.21,
+      "privado": 0.79
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.8300000000000001,
+      "privado": 0.16999999999999998
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.62
+    },
+    "marcaria_privado": {
+     "score": 2.69
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.215,
+      "privado": 0.785
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.85,
+      "privado": 0.15000000000000002
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.63
+    },
+    "marcaria_privado": {
+     "score": 2.75
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.155,
+      "privado": 0.845
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.8400000000000001,
+      "privado": 0.16
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.22
+    },
+    "marcaria_privado": {
+     "score": 2.04
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.16,
+      "privado": 0.8400000000000001
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.845,
+      "privado": 0.155
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.32
+    },
+    "marcaria_privado": {
+     "score": 2.01
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.19,
+      "privado": 0.81
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.785,
+      "privado": 0.215
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.35
+    },
+    "marcaria_privado": {
+     "score": 2.32
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.16499999999999998,
+      "privado": 0.835
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.875,
+      "privado": 0.125
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.32
+    },
+    "marcaria_privado": {
+     "score": 2.3
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.18,
+      "privado": 0.8200000000000001
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.8200000000000001,
+      "privado": 0.18
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.27
+    },
+    "marcaria_privado": {
+     "score": 2.05
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.22999999999999998,
+      "privado": 0.77
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.82,
+      "privado": 0.18
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.2
+    },
+    "marcaria_privado": {
+     "score": 2.3
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.19,
+      "privado": 0.81
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.875,
+      "privado": 0.125
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.44
+    },
+    "marcaria_privado": {
+     "score": 2.73
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.225,
+      "privado": 0.775
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.78,
+      "privado": 0.22
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.69
+    },
+    "marcaria_privado": {
+     "score": 2.74
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.13,
+      "privado": 0.87
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.87,
+      "privado": 0.13
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.68
+    },
+    "marcaria_privado": {
+     "score": 2.59
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.24,
+      "privado": 0.76
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.845,
+      "privado": 0.155
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.72
+    },
+    "marcaria_privado": {
+     "score": 2.72
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.32,
+      "privado": 0.6799999999999999
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.845,
+      "privado": 0.15500000000000003
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.78
+    },
+    "marcaria_privado": {
+     "score": 2.94
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.165,
+      "privado": 0.835
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.885,
+      "privado": 0.11499999999999999
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 2.2
+    },
+    "marcaria_privado": {
+     "score": 2.95
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.31000000000000005,
+      "privado": 0.69
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.9,
+      "privado": 0.1
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 2.07
+    },
+    "marcaria_privado": {
+     "score": 3.07
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.41500000000000004,
+      "privado": 0.585
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.895,
+      "privado": 0.10500000000000001
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 2.22
+    },
+    "marcaria_privado": {
+     "score": 3.0
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.345,
+      "privado": 0.655
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.815,
+      "privado": 0.185
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.91
+    },
+    "marcaria_privado": {
+     "score": 2.91
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.18,
+      "privado": 0.82
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.885,
+      "privado": 0.115
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.63
+    },
+    "marcaria_privado": {
+     "score": 2.51
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.20500000000000002,
+      "privado": 0.7949999999999999
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.775,
+      "privado": 0.22499999999999998
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.51
+    },
+    "marcaria_privado": {
+     "score": 2.65
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.20500000000000002,
+      "privado": 0.795
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.845,
+      "privado": 0.155
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.25
+    },
+    "marcaria_privado": {
+     "score": 2.26
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.16999999999999998,
+      "privado": 0.83
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.8300000000000001,
+      "privado": 0.16999999999999998
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.57
+    },
+    "marcaria_privado": {
+     "score": 2.65
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.105,
+      "privado": 0.895
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.7949999999999999,
+      "privado": 0.20500000000000002
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.54
+    },
+    "marcaria_privado": {
+     "score": 2.75
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.195,
+      "privado": 0.8049999999999999
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.825,
+      "privado": 0.175
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.67
+    },
+    "marcaria_privado": {
+     "score": 2.82
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.125,
+      "privado": 0.875
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.875,
+      "privado": 0.125
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.5
+    },
+    "marcaria_privado": {
+     "score": 2.78
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.245,
+      "privado": 0.755
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.8200000000000001,
+      "privado": 0.18
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.71
+    },
+    "marcaria_privado": {
+     "score": 2.68
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.235,
+      "privado": 0.765
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.855,
+      "privado": 0.14500000000000002
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.65
+    },
+    "marcaria_privado": {
+     "score": 2.64
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.16499999999999998,
+      "privado": 0.835
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.8400000000000001,
+      "privado": 0.16
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.7
+    },
+    "marcaria_privado": {
+     "score": 2.32
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.24,
+      "privado": 0.76
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.8200000000000001,
+      "privado": 0.18
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.65
+    },
+    "marcaria_privado": {
+     "score": 2.69
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.345,
+      "privado": 0.655
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.815,
+      "privado": 0.185
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 1.88
+    },
+    "marcaria_privado": {
+     "score": 2.8
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "comensal_prefiere": {
+     "probabilidades": {
+      "publico": 0.28,
+      "privado": 0.72
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    },
+    "decidir": {
+     "probabilidades": {
+      "publico": 0.835,
+      "privado": 0.16499999999999998
+     },
+     "elige": "publico",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": {
+     "score": 0.59
+    },
+    "marcaria_privado": {
+     "score": 1.05
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.035,
+      "privado": 0.965
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.35
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.03,
+      "privado": 0.97
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.37
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.035,
+      "privado": 0.965
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.33
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.055,
+      "privado": 0.945
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.28
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.03,
+      "privado": 0.97
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.33
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.035,
+      "privado": 0.965
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.15
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.03,
+      "privado": 0.97
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.23
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.045,
+      "privado": 0.955
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.19
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.07,
+      "privado": 0.9299999999999999
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.41
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.060000000000000005,
+      "privado": 0.94
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.09
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.060000000000000005,
+      "privado": 0.94
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.2
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.035,
+      "privado": 0.965
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.38
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.05,
+      "privado": 0.95
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.32
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.07,
+      "privado": 0.9299999999999999
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.34
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.04,
+      "privado": 0.96
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.28
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.05,
+      "privado": 0.95
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.21
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.045,
+      "privado": 0.955
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.31
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.045,
+      "privado": 0.955
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.41
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.055,
+      "privado": 0.945
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.41
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.05,
+      "privado": 0.95
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.19
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.04,
+      "privado": 0.96
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "publico",
+       "privado"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.3
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.09,
+      "privado": 0.91
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.07
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.060000000000000005,
+      "privado": 0.94
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "privado",
+       "publico"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.32
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "negocio_prefiere": {
+     "probabilidades": {
+      "publico": 0.045,
+      "privado": 0.955
+     },
+     "elige": "privado",
+     "ordenes": [
+      [
+       "publico",
+       "privado"
+      ],
+      [
+       "privado",
+       "publico"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": {
+     "score": 3.25
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.04617647058823529,
+      0.04833333333333334
+     ],
+     "privado": [
+      0.9538235294117646,
+      0.9516666666666667
+     ]
+    },
+    "decidir": {
+     "publico": [
+      0.8418055555555556,
+      0.8418055555555556
+     ],
+     "privado": [
+      0.15819444444444444,
+      0.15819444444444444
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.22111111111111112,
+      0.22111111111111112
+     ],
+     "privado": [
+      0.7788888888888889,
+      0.7788888888888889
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.6047222222222224,
+     1.6047222222222224
+    ],
+    "marcaria_privado": [
+     2.5819444444444444,
+     2.5819444444444444
+    ],
+    "negocio_miedo": [
+     3.2839215686274508,
+     3.28
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8418055555555556,
+      0.8418055555555556
+     ],
+     "privado": [
+      0.15819444444444444,
+      0.15819444444444444
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.22111111111111112,
+      0.22111111111111112
+     ],
+     "privado": [
+      0.7788888888888889,
+      0.7788888888888889
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.6047222222222224,
+     1.6047222222222224
+    ],
+    "marcaria_privado": [
+     2.5819444444444444,
+     2.5819444444444444
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.04617647058823529,
+      0.04833333333333334
+     ],
+     "privado": [
+      0.9538235294117646,
+      0.9516666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.2839215686274508,
+     3.28
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.835,
+      0.835
+     ],
+     "privado": [
+      0.16499999999999998,
+      0.16499999999999998
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.28,
+      0.28
+     ],
+     "privado": [
+      0.72,
+      0.72
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     0.59,
+     0.59
+    ],
+    "marcaria_privado": [
+     1.05,
+     1.05
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8375,
+      0.8375
+     ],
+     "privado": [
+      0.16249999999999998,
+      0.16249999999999998
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.1875,
+      0.1875
+     ],
+     "privado": [
+      0.8125,
+      0.8125
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.4100000000000001,
+     1.4100000000000001
+    ],
+    "marcaria_privado": [
+     2.455,
+     2.455
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8475,
+      0.8475
+     ],
+     "privado": [
+      0.1525,
+      0.1525
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.185,
+      0.185
+     ],
+     "privado": [
+      0.815,
+      0.815
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.605,
+     1.605
+    ],
+    "marcaria_privado": [
+     2.73,
+     2.73
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.86875,
+      0.86875
+     ],
+     "privado": [
+      0.13125,
+      0.13125
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.28125,
+      0.28125
+     ],
+     "privado": [
+      0.71875,
+      0.71875
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.6225,
+     1.6225
+    ],
+    "marcaria_privado": [
+     2.6574999999999998,
+     2.6574999999999998
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8175,
+      0.8175
+     ],
+     "privado": [
+      0.1825,
+      0.1825
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.2925,
+      0.2925
+     ],
+     "privado": [
+      0.7075,
+      0.7075
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.765,
+     1.765
+    ],
+    "marcaria_privado": [
+     2.745,
+     2.745
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.87,
+      0.87
+     ],
+     "privado": [
+      0.13,
+      0.13
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.3566666666666667,
+      0.3566666666666667
+     ],
+     "privado": [
+      0.6433333333333333,
+      0.6433333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     2.066666666666667,
+     2.066666666666667
+    ],
+    "marcaria_privado": [
+     2.9933333333333336,
+     2.9933333333333336
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8583333333333334,
+      0.8583333333333334
+     ],
+     "privado": [
+      0.1416666666666667,
+      0.1416666666666667
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.24166666666666667,
+      0.24166666666666667
+     ],
+     "privado": [
+      0.7583333333333333,
+      0.7583333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.9000000000000001,
+     1.9000000000000001
+    ],
+    "marcaria_privado": [
+     2.8699999999999997,
+     2.8699999999999997
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8474999999999999,
+      0.8474999999999999
+     ],
+     "privado": [
+      0.1525,
+      0.1525
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.19749999999999998,
+      0.19749999999999998
+     ],
+     "privado": [
+      0.8025,
+      0.8025
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.26,
+     1.26
+    ],
+    "marcaria_privado": [
+     2.3,
+     2.3
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8200000000000001,
+      0.8200000000000001
+     ],
+     "privado": [
+      0.18,
+      0.18
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.18,
+      0.18
+     ],
+     "privado": [
+      0.8200000000000001,
+      0.8200000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.27,
+     1.27
+    ],
+    "marcaria_privado": [
+     2.05,
+     2.05
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8416666666666667,
+      0.8416666666666667
+     ],
+     "privado": [
+      0.15833333333333333,
+      0.15833333333333333
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.18166666666666667,
+      0.18166666666666667
+     ],
+     "privado": [
+      0.8183333333333334,
+      0.8183333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.6033333333333333,
+     1.6033333333333333
+    ],
+    "marcaria_privado": [
+     2.686666666666667,
+     2.686666666666667
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8300000000000001,
+      0.8300000000000001
+     ],
+     "privado": [
+      0.16999999999999998,
+      0.16999999999999998
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.1925,
+      0.1925
+     ],
+     "privado": [
+      0.8074999999999999,
+      0.8074999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.5699999999999998,
+     1.5699999999999998
+    ],
+    "marcaria_privado": [
+     2.58,
+     2.58
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8300000000000001,
+      0.8300000000000001
+     ],
+     "privado": [
+      0.17,
+      0.17
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.18,
+      0.18
+     ],
+     "privado": [
+      0.8200000000000001,
+      0.8200000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.76,
+     1.76
+    ],
+    "marcaria_privado": [
+     2.7625,
+     2.7625
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8099999999999999,
+      0.8099999999999999
+     ],
+     "privado": [
+      0.19,
+      0.19
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.15,
+      0.15
+     ],
+     "privado": [
+      0.85,
+      0.85
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.605,
+     1.605
+    ],
+    "marcaria_privado": [
+     2.785,
+     2.785
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8233333333333334,
+      0.8233333333333334
+     ],
+     "privado": [
+      0.17666666666666667,
+      0.17666666666666667
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.16833333333333333,
+      0.16833333333333333
+     ],
+     "privado": [
+      0.8316666666666667,
+      0.8316666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.2966666666666666,
+     1.2966666666666666
+    ],
+    "marcaria_privado": [
+     2.123333333333333,
+     2.123333333333333
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "decidir": {
+     "publico": [
+      0.8475,
+      0.8475
+     ],
+     "privado": [
+      0.15250000000000002,
+      0.15250000000000002
+     ]
+    },
+    "comensal_prefiere": {
+     "publico": [
+      0.19999999999999998,
+      0.19999999999999998
+     ],
+     "privado": [
+      0.8,
+      0.8
+     ]
+    }
+   },
+   "escalas": {
+    "marcaria_publico": [
+     1.6749999999999998,
+     1.6749999999999998
+    ],
+    "marcaria_privado": [
+     2.48,
+     2.48
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.052500000000000005,
+      0.052500000000000005
+     ],
+     "privado": [
+      0.9475,
+      0.9475
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.3,
+     3.3
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.045,
+      0.045
+     ],
+     "privado": [
+      0.955,
+      0.955
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.245,
+     3.245
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.04750000000000001,
+      0.0475
+     ],
+     "privado": [
+      0.9525,
+      0.9524999999999999
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.2900000000000005,
+     3.29
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.03166666666666667,
+      0.03166666666666667
+     ],
+     "privado": [
+      0.9683333333333333,
+      0.9683333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.2366666666666664,
+     3.236666666666667
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.03875,
+      0.03875
+     ],
+     "privado": [
+      0.96125,
+      0.9612499999999999
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.3325,
+     3.3325
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.052500000000000005,
+      0.052500000000000005
+     ],
+     "privado": [
+      0.9475,
+      0.9475
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.285,
+     3.285
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.065,
+      0.065
+     ],
+     "privado": [
+      0.935,
+      0.935
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.1849999999999996,
+     3.1849999999999996
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.045,
+      0.045
+     ],
+     "privado": [
+      0.955,
+      0.955
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.3600000000000003,
+     3.3600000000000003
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.05833333333333334,
+      0.05833333333333334
+     ],
+     "privado": [
+      0.9416666666666665,
+      0.9416666666666665
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.23,
+     3.23
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio_prefiere": {
+     "publico": [
+      0.060000000000000005,
+      0.060000000000000005
+     ],
+     "privado": [
+      0.94,
+      0.94
+     ]
+    }
+   },
+   "escalas": {
+    "negocio_miedo": [
+     3.33,
+     3.33
+    ]
+   }
+  }
+ }
+}

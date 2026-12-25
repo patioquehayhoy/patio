@@ -24,6 +24,7 @@ import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { confirmMakePrivate } from '@/components/make-list-private';
 import { SavedListsGroup } from '@/components/saved-lists-group';
+import { savedListFilterId, savedListPlaces, setListSaved } from '@/lib/saved-lists';
 import { SelectionActions } from '@/components/selection-actions';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
 import { track } from '@/lib/analytics';
@@ -76,7 +77,8 @@ export function matchesFoodieFilters(filters: FoodieFilters, input: {
   weeklyHours: HorarioSemanal | null;
   categories: string[];
   payments: string[];
-  collections: PatioCollection[];
+  /** Las tuyas y las guardadas (`savedListFilters`): basta su id y sus lugares. */
+  collections: readonly Pick<PatioCollection, 'id' | 'patioIds'>[];
   /** ¿Tiene algún platillo vegetariano hoy o en su carta? (lib/dish-diet.ts) */
   hasVegetarian?: boolean;
 }): boolean {
@@ -836,9 +838,26 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
               moreRef={(el) => { moreRefs.current.set(collection.id, el); }} onMore={selectingLists ? undefined : () => openListActions(collection)} />;
           })}
         </Group></View>
-        {/* Las de otras personas: se abren, no filtran. Al organizar las tuyas no estorban. */}
+        {/* Las de otras personas filtran igual que las tuyas (25 dic 2026); al deslizar, «Ver lista»
+            y «Quitar». Al organizar las tuyas no estorban. */}
         {!selectingLists && <SavedListsGroup
           style={s.group}
+          checkedIds={filters.collectionIds}
+          disabled={deletingLists || listActionBusy}
+          onToggle={(list) => {
+            Haptics.selectionAsync().catch(() => {});
+            const id = savedListFilterId(list.id);
+            const on = !filters.collectionIds.includes(id);
+            if (on) void savedListPlaces(list).catch(() => {});
+            onChange({ ...filters, collectionIds: toggleValue(filters.collectionIds, id) });
+          }}
+          onRemove={(list) => {
+            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+            const id = savedListFilterId(list.id);
+            const current = latestFilters.current;
+            if (current.collectionIds.includes(id)) onChange({ ...current, collectionIds: current.collectionIds.filter((item) => item !== id) });
+            void setListSaved(list, false).catch(() => {});
+          }}
           onOpen={(list) => { openAfterClose.current = list.ref; setOpenPanel(null); }}
           empty={!collections.length ? <View style={s.emptyLists}><Ionicons name="list-outline" size={32} color={theme.textSecondary} /><Text style={s.emptyTitle}>{noWidow('Sin listas')}</Text></View> : null} />}
 

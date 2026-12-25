@@ -1,0 +1,7495 @@
+{
+ "estudio": {
+  "nombre": "primer_contacto",
+  "app": {
+   "comensal": "Una app mexicana de celular que se llama Patio. Acaba de salir: nunca la has visto ni has oído de ella.",
+   "negocio": "Una app mexicana de celular que se llama Patio. Acaba de salir: nunca la has visto ni has oído de ella."
+  },
+  "preguntas": [
+   {
+    "id": "sub_ganas",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "«Patio · Menús del día cerca de ti»",
+     "b": "«Patio · Lo de hoy, cerca de ti»",
+     "c": "«Patio · Elige dónde comer hoy»",
+     "d": "«Patio · Comida de hoy, cerca de ti»"
+    },
+    "texto": "En la App Store ves el nombre de una app y, debajo, una línea corta: las `opciones`. ¿Con cuál te darían más ganas de bajarla?"
+   },
+   {
+    "id": "sub_negocio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "«Patio · Menús del día cerca de ti»",
+     "b": "«Patio · Lo de hoy, cerca de ti»",
+     "c": "«Patio · Elige dónde comer hoy»",
+     "d": "«Patio · Comida de hoy, cerca de ti»"
+    },
+    "texto": "En la App Store ves el nombre de una app y, debajo, una línea corta: las `opciones`. ¿Con cuál te animarías más a poner ahí tu negocio?"
+   },
+   {
+    "id": "amplio_a",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Solo con leer «Patio · Menús del día cerca de ti» en la App Store, ¿qué tanto esperas encontrar ahí de todo: cafés, bares, taquerías y restaurantes, además de fondas?"
+   },
+   {
+    "id": "amplio_b",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Solo con leer «Patio · Lo de hoy, cerca de ti» en la App Store, ¿qué tanto esperas encontrar ahí de todo: cafés, bares, taquerías y restaurantes, además de fondas?"
+   },
+   {
+    "id": "amplio_c",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Solo con leer «Patio · Elige dónde comer hoy» en la App Store, ¿qué tanto esperas encontrar ahí de todo: cafés, bares, taquerías y restaurantes, además de fondas?"
+   },
+   {
+    "id": "amplio_d",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Solo con leer «Patio · Comida de hoy, cerca de ti» en la App Store, ¿qué tanto esperas encontrar ahí de todo: cafés, bares, taquerías y restaurantes, además de fondas?"
+   },
+   {
+    "id": "claro_a",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Solo con leer «Patio · Menús del día cerca de ti» en la App Store, ¿qué tan claro te queda para qué sirve la app?"
+   },
+   {
+    "id": "claro_b",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Solo con leer «Patio · Lo de hoy, cerca de ti» en la App Store, ¿qué tan claro te queda para qué sirve la app?"
+   },
+   {
+    "id": "claro_c",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Solo con leer «Patio · Elige dónde comer hoy» en la App Store, ¿qué tan claro te queda para qué sirve la app?"
+   },
+   {
+    "id": "claro_d",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Solo con leer «Patio · Comida de hoy, cerca de ti» en la App Store, ¿qué tan claro te queda para qué sirve la app?"
+   },
+   {
+    "id": "firma",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Solo una P negra dentro de un cuadrito de esquinas redondas, como la manzanita de Apple",
+     "b": "La palabra «Patio», escrita en grande",
+     "c": "La P en su cuadrito y, al lado, la palabra «Patio»"
+    },
+    "texto": "En la puerta de una fonda ves por primera vez un cartel con un código QR para ver su menú de hoy. Abajo, el cartel firma con la marca de la app: las `opciones`. Si no escaneas, ¿con cuál sabrías qué app buscar después?"
+   },
+   {
+    "id": "firma_recuerdo",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Solo una P negra dentro de un cuadrito de esquinas redondas, como la manzanita de Apple",
+     "b": "La palabra «Patio», escrita en grande",
+     "c": "La P en su cuadrito y, al lado, la palabra «Patio»"
+    },
+    "texto": "Durante un mes ves ese cartel en varias fondas, firmado con una de las `opciones`. Luego, en Instagram, aparece una publicación firmada solo con la P en su cuadrito. ¿Con cuál firma en el cartel la reconocerías como la misma app?"
+   },
+   {
+    "id": "firma_negocio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Solo una P negra dentro de un cuadrito de esquinas redondas, como la manzanita de Apple",
+     "b": "La palabra «Patio», escrita en grande",
+     "c": "La P en su cuadrito y, al lado, la palabra «Patio»"
+    },
+    "texto": "Una app nueva te manda un cartel con un código QR para tu puerta, para que tus clientes vean tu menú de hoy. ¿Con cuál firma de las `opciones` crees que más clientes bajarían la app?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.355,
+      "b": 0.11,
+      "c": 0.37,
+      "d": 0.16499999999999998
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.5650000000000001,
+      "c": 0.41000000000000003
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.5800000000000001,
+      "b": 0.04,
+      "c": 0.38
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.99
+    },
+    "amplio_b": {
+     "score": 2.06
+    },
+    "amplio_c": {
+     "score": 1.89
+    },
+    "amplio_d": {
+     "score": 2.12
+    },
+    "claro_a": {
+     "score": 3.1
+    },
+    "claro_b": {
+     "score": 2.26
+    },
+    "claro_c": {
+     "score": 3.19
+    },
+    "claro_d": {
+     "score": 2.84
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.52,
+      "b": 0.08,
+      "c": 0.175,
+      "d": 0.225
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.5549999999999999,
+      "c": 0.425
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.495,
+      "b": 0.025,
+      "c": 0.48
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.23
+    },
+    "amplio_b": {
+     "score": 2.37
+    },
+    "amplio_c": {
+     "score": 2.32
+    },
+    "amplio_d": {
+     "score": 2.26
+    },
+    "claro_a": {
+     "score": 3.2
+    },
+    "claro_b": {
+     "score": 1.94
+    },
+    "claro_c": {
+     "score": 3.07
+    },
+    "claro_d": {
+     "score": 2.92
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.405,
+      "b": 0.14500000000000002,
+      "c": 0.21,
+      "d": 0.24
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.05,
+      "b": 0.475,
+      "c": 0.475
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.73,
+      "b": 0.015,
+      "c": 0.255
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.01
+    },
+    "amplio_b": {
+     "score": 2.29
+    },
+    "amplio_c": {
+     "score": 2.07
+    },
+    "amplio_d": {
+     "score": 2.38
+    },
+    "claro_a": {
+     "score": 3.22
+    },
+    "claro_b": {
+     "score": 1.76
+    },
+    "claro_c": {
+     "score": 3.01
+    },
+    "claro_d": {
+     "score": 2.97
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.75,
+      "b": 0.060000000000000005,
+      "c": 0.06,
+      "d": 0.13
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.66,
+      "c": 0.32999999999999996
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.445,
+      "b": 0.06,
+      "c": 0.495
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.92
+    },
+    "amplio_b": {
+     "score": 2.01
+    },
+    "amplio_c": {
+     "score": 1.7
+    },
+    "amplio_d": {
+     "score": 1.99
+    },
+    "claro_a": {
+     "score": 2.88
+    },
+    "claro_b": {
+     "score": 1.87
+    },
+    "claro_c": {
+     "score": 2.37
+    },
+    "claro_d": {
+     "score": 2.5
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.5449999999999999,
+      "b": 0.065,
+      "c": 0.10500000000000001,
+      "d": 0.28500000000000003
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.73,
+      "c": 0.25
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.65,
+      "b": 0.04,
+      "c": 0.31000000000000005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.31
+    },
+    "amplio_b": {
+     "score": 2.21
+    },
+    "amplio_c": {
+     "score": 2.18
+    },
+    "amplio_d": {
+     "score": 2.07
+    },
+    "claro_a": {
+     "score": 3.1
+    },
+    "claro_b": {
+     "score": 1.49
+    },
+    "claro_c": {
+     "score": 2.59
+    },
+    "claro_d": {
+     "score": 2.62
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.595,
+      "b": 0.14,
+      "c": 0.17,
+      "d": 0.095
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.62,
+      "c": 0.365
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.5900000000000001,
+      "b": 0.025,
+      "c": 0.385
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.05
+    },
+    "amplio_b": {
+     "score": 1.94
+    },
+    "amplio_c": {
+     "score": 1.88
+    },
+    "amplio_d": {
+     "score": 1.89
+    },
+    "claro_a": {
+     "score": 3.04
+    },
+    "claro_b": {
+     "score": 1.05
+    },
+    "claro_c": {
+     "score": 2.84
+    },
+    "claro_d": {
+     "score": 2.43
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.35,
+      "b": 0.16999999999999998,
+      "c": 0.26,
+      "d": 0.22000000000000003
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.61,
+      "c": 0.375
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.605,
+      "b": 0.02,
+      "c": 0.375
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.28
+    },
+    "amplio_b": {
+     "score": 2.41
+    },
+    "amplio_c": {
+     "score": 2.16
+    },
+    "amplio_d": {
+     "score": 2.24
+    },
+    "claro_a": {
+     "score": 3.16
+    },
+    "claro_b": {
+     "score": 1.6
+    },
+    "claro_c": {
+     "score": 2.97
+    },
+    "claro_d": {
+     "score": 2.6
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.39,
+      "b": 0.185,
+      "c": 0.365,
+      "d": 0.06
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.495,
+      "c": 0.49
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.565,
+      "b": 0.035,
+      "c": 0.4
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.28
+    },
+    "amplio_b": {
+     "score": 2.54
+    },
+    "amplio_c": {
+     "score": 2.26
+    },
+    "amplio_d": {
+     "score": 2.31
+    },
+    "claro_a": {
+     "score": 3.05
+    },
+    "claro_b": {
+     "score": 2.08
+    },
+    "claro_c": {
+     "score": 3.09
+    },
+    "claro_d": {
+     "score": 2.7
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.4,
+      "b": 0.16499999999999998,
+      "c": 0.375,
+      "d": 0.06
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.595,
+      "c": 0.395
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.28,
+      "b": 0.09,
+      "c": 0.63
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.14
+    },
+    "amplio_b": {
+     "score": 2.1
+    },
+    "amplio_c": {
+     "score": 2.01
+    },
+    "amplio_d": {
+     "score": 2.2
+    },
+    "claro_a": {
+     "score": 3.04
+    },
+    "claro_b": {
+     "score": 1.15
+    },
+    "claro_c": {
+     "score": 3.02
+    },
+    "claro_d": {
+     "score": 2.42
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.185,
+      "b": 0.215,
+      "c": 0.29500000000000004,
+      "d": 0.305
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.74,
+      "c": 0.245
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.49,
+      "b": 0.10500000000000001,
+      "c": 0.405
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.13
+    },
+    "amplio_b": {
+     "score": 2.16
+    },
+    "amplio_c": {
+     "score": 2.01
+    },
+    "amplio_d": {
+     "score": 2.18
+    },
+    "claro_a": {
+     "score": 2.9
+    },
+    "claro_b": {
+     "score": 1.46
+    },
+    "claro_c": {
+     "score": 2.88
+    },
+    "claro_d": {
+     "score": 2.61
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.375,
+      "b": 0.15000000000000002,
+      "c": 0.18,
+      "d": 0.295
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.72,
+      "c": 0.27
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.47,
+      "b": 0.05,
+      "c": 0.48
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.9
+    },
+    "amplio_b": {
+     "score": 1.8
+    },
+    "amplio_c": {
+     "score": 1.68
+    },
+    "amplio_d": {
+     "score": 1.83
+    },
+    "claro_a": {
+     "score": 2.77
+    },
+    "claro_b": {
+     "score": 1.09
+    },
+    "claro_c": {
+     "score": 2.73
+    },
+    "claro_d": {
+     "score": 2.32
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.44999999999999996,
+      "b": 0.135,
+      "c": 0.17,
+      "d": 0.245
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.655,
+      "c": 0.335
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.44000000000000006,
+      "b": 0.055,
+      "c": 0.505
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.93
+    },
+    "amplio_b": {
+     "score": 2.0
+    },
+    "amplio_c": {
+     "score": 1.96
+    },
+    "amplio_d": {
+     "score": 1.87
+    },
+    "claro_a": {
+     "score": 2.97
+    },
+    "claro_b": {
+     "score": 1.81
+    },
+    "claro_c": {
+     "score": 2.75
+    },
+    "claro_d": {
+     "score": 2.44
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.45499999999999996,
+      "b": 0.08,
+      "c": 0.3,
+      "d": 0.165
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.0,
+      "b": 0.765,
+      "c": 0.235
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.23500000000000001,
+      "b": 0.10500000000000001,
+      "c": 0.6599999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.71
+    },
+    "amplio_b": {
+     "score": 1.69
+    },
+    "amplio_c": {
+     "score": 1.6
+    },
+    "amplio_d": {
+     "score": 1.61
+    },
+    "claro_a": {
+     "score": 2.95
+    },
+    "claro_b": {
+     "score": 1.0
+    },
+    "claro_c": {
+     "score": 2.96
+    },
+    "claro_d": {
+     "score": 2.36
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.315,
+      "b": 0.035,
+      "c": 0.25,
+      "d": 0.4
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.76,
+      "c": 0.22499999999999998
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.41500000000000004,
+      "b": 0.11000000000000001,
+      "c": 0.475
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.22
+    },
+    "amplio_b": {
+     "score": 2.11
+    },
+    "amplio_c": {
+     "score": 2.19
+    },
+    "amplio_d": {
+     "score": 2.21
+    },
+    "claro_a": {
+     "score": 2.79
+    },
+    "claro_b": {
+     "score": 1.1
+    },
+    "claro_c": {
+     "score": 2.88
+    },
+    "claro_d": {
+     "score": 2.32
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.52,
+      "b": 0.11499999999999999,
+      "c": 0.275,
+      "d": 0.09
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.615,
+      "c": 0.375
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.355,
+      "b": 0.08,
+      "c": 0.565
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.2
+    },
+    "amplio_b": {
+     "score": 2.25
+    },
+    "amplio_c": {
+     "score": 2.07
+    },
+    "amplio_d": {
+     "score": 2.2
+    },
+    "claro_a": {
+     "score": 2.95
+    },
+    "claro_b": {
+     "score": 2.12
+    },
+    "claro_c": {
+     "score": 3.11
+    },
+    "claro_d": {
+     "score": 2.69
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.8999999999999999,
+      "b": 0.02,
+      "c": 0.015,
+      "d": 0.065
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.59,
+      "c": 0.4
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.515,
+      "b": 0.065,
+      "c": 0.42
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.08
+    },
+    "amplio_b": {
+     "score": 2.17
+    },
+    "amplio_c": {
+     "score": 1.87
+    },
+    "amplio_d": {
+     "score": 2.02
+    },
+    "claro_a": {
+     "score": 3.11
+    },
+    "claro_b": {
+     "score": 2.47
+    },
+    "claro_c": {
+     "score": 2.91
+    },
+    "claro_d": {
+     "score": 2.83
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.36,
+      "b": 0.115,
+      "c": 0.46499999999999997,
+      "d": 0.060000000000000005
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.49,
+      "c": 0.5
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.375,
+      "b": 0.065,
+      "c": 0.5599999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.42
+    },
+    "amplio_b": {
+     "score": 2.49
+    },
+    "amplio_c": {
+     "score": 2.25
+    },
+    "amplio_d": {
+     "score": 2.36
+    },
+    "claro_a": {
+     "score": 3.0
+    },
+    "claro_b": {
+     "score": 1.95
+    },
+    "claro_c": {
+     "score": 2.95
+    },
+    "claro_d": {
+     "score": 2.59
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.24,
+      "b": 0.22,
+      "c": 0.505,
+      "d": 0.035
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.53,
+      "c": 0.45499999999999996
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.5700000000000001,
+      "b": 0.03,
+      "c": 0.4
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.2
+    },
+    "amplio_b": {
+     "score": 2.26
+    },
+    "amplio_c": {
+     "score": 2.18
+    },
+    "amplio_d": {
+     "score": 2.29
+    },
+    "claro_a": {
+     "score": 2.82
+    },
+    "claro_b": {
+     "score": 1.52
+    },
+    "claro_c": {
+     "score": 2.91
+    },
+    "claro_d": {
+     "score": 2.69
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.365,
+      "b": 0.24,
+      "c": 0.25,
+      "d": 0.14500000000000002
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.625,
+      "c": 0.34
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.48,
+      "b": 0.060000000000000005,
+      "c": 0.46
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.86
+    },
+    "amplio_b": {
+     "score": 1.94
+    },
+    "amplio_c": {
+     "score": 1.69
+    },
+    "amplio_d": {
+     "score": 1.96
+    },
+    "claro_a": {
+     "score": 2.62
+    },
+    "claro_b": {
+     "score": 1.88
+    },
+    "claro_c": {
+     "score": 2.57
+    },
+    "claro_d": {
+     "score": 2.64
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.3,
+      "b": 0.05500000000000001,
+      "c": 0.435,
+      "d": 0.21000000000000002
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.575,
+      "c": 0.415
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.29,
+      "b": 0.045,
+      "c": 0.665
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.12
+    },
+    "amplio_b": {
+     "score": 2.2
+    },
+    "amplio_c": {
+     "score": 2.2
+    },
+    "amplio_d": {
+     "score": 2.11
+    },
+    "claro_a": {
+     "score": 2.84
+    },
+    "claro_b": {
+     "score": 1.9
+    },
+    "claro_c": {
+     "score": 2.88
+    },
+    "claro_d": {
+     "score": 2.71
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.44499999999999995,
+      "b": 0.11499999999999999,
+      "c": 0.25,
+      "d": 0.19
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.5549999999999999,
+      "c": 0.425
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.69,
+      "b": 0.02,
+      "c": 0.29
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.18
+    },
+    "amplio_b": {
+     "score": 2.07
+    },
+    "amplio_c": {
+     "score": 1.94
+    },
+    "amplio_d": {
+     "score": 2.23
+    },
+    "claro_a": {
+     "score": 3.04
+    },
+    "claro_b": {
+     "score": 2.01
+    },
+    "claro_c": {
+     "score": 2.81
+    },
+    "claro_d": {
+     "score": 2.63
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.48,
+      "b": 0.185,
+      "c": 0.24,
+      "d": 0.095
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.63,
+      "c": 0.35
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.5700000000000001,
+      "b": 0.035,
+      "c": 0.395
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.17
+    },
+    "amplio_b": {
+     "score": 2.35
+    },
+    "amplio_c": {
+     "score": 1.97
+    },
+    "amplio_d": {
+     "score": 2.26
+    },
+    "claro_a": {
+     "score": 2.96
+    },
+    "claro_b": {
+     "score": 1.79
+    },
+    "claro_c": {
+     "score": 3.04
+    },
+    "claro_d": {
+     "score": 2.74
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.29500000000000004,
+      "b": 0.12,
+      "c": 0.18,
+      "d": 0.405
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.74,
+      "c": 0.24
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.645,
+      "b": 0.055,
+      "c": 0.30000000000000004
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.98
+    },
+    "amplio_b": {
+     "score": 2.15
+    },
+    "amplio_c": {
+     "score": 1.88
+    },
+    "amplio_d": {
+     "score": 1.99
+    },
+    "claro_a": {
+     "score": 2.87
+    },
+    "claro_b": {
+     "score": 2.19
+    },
+    "claro_c": {
+     "score": 2.84
+    },
+    "claro_d": {
+     "score": 2.51
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.565,
+      "b": 0.125,
+      "c": 0.19999999999999998,
+      "d": 0.11
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.615,
+      "c": 0.37
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.385,
+      "b": 0.065,
+      "c": 0.55
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.16
+    },
+    "amplio_b": {
+     "score": 2.13
+    },
+    "amplio_c": {
+     "score": 1.93
+    },
+    "amplio_d": {
+     "score": 2.07
+    },
+    "claro_a": {
+     "score": 3.19
+    },
+    "claro_b": {
+     "score": 1.4
+    },
+    "claro_c": {
+     "score": 3.21
+    },
+    "claro_d": {
+     "score": 2.92
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.325,
+      "b": 0.24,
+      "c": 0.15000000000000002,
+      "d": 0.28500000000000003
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.605,
+      "c": 0.375
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.615,
+      "b": 0.03,
+      "c": 0.355
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.97
+    },
+    "amplio_b": {
+     "score": 1.94
+    },
+    "amplio_c": {
+     "score": 1.8
+    },
+    "amplio_d": {
+     "score": 1.86
+    },
+    "claro_a": {
+     "score": 2.63
+    },
+    "claro_b": {
+     "score": 2.02
+    },
+    "claro_c": {
+     "score": 2.74
+    },
+    "claro_d": {
+     "score": 2.6
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.46499999999999997,
+      "b": 0.245,
+      "c": 0.16,
+      "d": 0.13
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.685,
+      "c": 0.305
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.45,
+      "b": 0.05500000000000001,
+      "c": 0.495
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.12
+    },
+    "amplio_b": {
+     "score": 2.3
+    },
+    "amplio_c": {
+     "score": 1.84
+    },
+    "amplio_d": {
+     "score": 2.1
+    },
+    "claro_a": {
+     "score": 3.25
+    },
+    "claro_b": {
+     "score": 2.07
+    },
+    "claro_c": {
+     "score": 3.13
+    },
+    "claro_d": {
+     "score": 2.91
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.37,
+      "b": 0.20500000000000002,
+      "c": 0.355,
+      "d": 0.07
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.5700000000000001,
+      "c": 0.41500000000000004
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.32499999999999996,
+      "b": 0.07,
+      "c": 0.605
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.26
+    },
+    "amplio_b": {
+     "score": 2.26
+    },
+    "amplio_c": {
+     "score": 2.19
+    },
+    "amplio_d": {
+     "score": 2.33
+    },
+    "claro_a": {
+     "score": 3.17
+    },
+    "claro_b": {
+     "score": 1.59
+    },
+    "claro_c": {
+     "score": 3.09
+    },
+    "claro_d": {
+     "score": 2.91
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.255,
+      "b": 0.30000000000000004,
+      "c": 0.235,
+      "d": 0.21000000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.63,
+      "c": 0.345
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.63,
+      "b": 0.04,
+      "c": 0.33
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.38
+    },
+    "amplio_b": {
+     "score": 2.37
+    },
+    "amplio_c": {
+     "score": 2.21
+    },
+    "amplio_d": {
+     "score": 2.25
+    },
+    "claro_a": {
+     "score": 3.16
+    },
+    "claro_b": {
+     "score": 2.21
+    },
+    "claro_c": {
+     "score": 3.12
+    },
+    "claro_d": {
+     "score": 2.85
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.32499999999999996,
+      "b": 0.175,
+      "c": 0.14,
+      "d": 0.36
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.625,
+      "c": 0.35
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.74,
+      "b": 0.02,
+      "c": 0.24000000000000002
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.5
+    },
+    "amplio_b": {
+     "score": 2.38
+    },
+    "amplio_c": {
+     "score": 2.4
+    },
+    "amplio_d": {
+     "score": 2.58
+    },
+    "claro_a": {
+     "score": 3.33
+    },
+    "claro_b": {
+     "score": 1.46
+    },
+    "claro_c": {
+     "score": 3.09
+    },
+    "claro_d": {
+     "score": 2.83
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.46499999999999997,
+      "b": 0.095,
+      "c": 0.17,
+      "d": 0.27
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ],
+      [
+       "d",
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.63,
+      "c": 0.36
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.615,
+      "b": 0.04,
+      "c": 0.345
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.23
+    },
+    "amplio_b": {
+     "score": 2.32
+    },
+    "amplio_c": {
+     "score": 2.23
+    },
+    "amplio_d": {
+     "score": 2.36
+    },
+    "claro_a": {
+     "score": 3.24
+    },
+    "claro_b": {
+     "score": 1.44
+    },
+    "claro_c": {
+     "score": 3.3
+    },
+    "claro_d": {
+     "score": 2.83
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.46499999999999997,
+      "b": 0.15000000000000002,
+      "c": 0.28500000000000003,
+      "d": 0.1
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.655,
+      "c": 0.33
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.49,
+      "b": 0.035,
+      "c": 0.475
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.29
+    },
+    "amplio_b": {
+     "score": 2.48
+    },
+    "amplio_c": {
+     "score": 2.37
+    },
+    "amplio_d": {
+     "score": 2.47
+    },
+    "claro_a": {
+     "score": 3.35
+    },
+    "claro_b": {
+     "score": 1.42
+    },
+    "claro_c": {
+     "score": 2.97
+    },
+    "claro_d": {
+     "score": 2.75
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.33999999999999997,
+      "b": 0.05,
+      "c": 0.27,
+      "d": 0.33999999999999997
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.7050000000000001,
+      "c": 0.28
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.53,
+      "b": 0.09,
+      "c": 0.38
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.1
+    },
+    "amplio_b": {
+     "score": 2.24
+    },
+    "amplio_c": {
+     "score": 2.2
+    },
+    "amplio_d": {
+     "score": 2.26
+    },
+    "claro_a": {
+     "score": 2.92
+    },
+    "claro_b": {
+     "score": 1.45
+    },
+    "claro_c": {
+     "score": 3.11
+    },
+    "claro_d": {
+     "score": 2.87
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.405,
+      "b": 0.08,
+      "c": 0.42000000000000004,
+      "d": 0.095
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.675,
+      "c": 0.315
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.13,
+      "b": 0.12000000000000001,
+      "c": 0.75
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.94
+    },
+    "amplio_b": {
+     "score": 1.84
+    },
+    "amplio_c": {
+     "score": 1.87
+    },
+    "amplio_d": {
+     "score": 1.95
+    },
+    "claro_a": {
+     "score": 2.71
+    },
+    "claro_b": {
+     "score": 0.96
+    },
+    "claro_c": {
+     "score": 2.75
+    },
+    "claro_d": {
+     "score": 2.49
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.33999999999999997,
+      "b": 0.16,
+      "c": 0.315,
+      "d": 0.185
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.03,
+      "b": 0.5,
+      "c": 0.47000000000000003
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.73,
+      "b": 0.015,
+      "c": 0.255
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.97
+    },
+    "amplio_b": {
+     "score": 2.06
+    },
+    "amplio_c": {
+     "score": 1.81
+    },
+    "amplio_d": {
+     "score": 1.94
+    },
+    "claro_a": {
+     "score": 3.18
+    },
+    "claro_b": {
+     "score": 1.33
+    },
+    "claro_c": {
+     "score": 3.2
+    },
+    "claro_d": {
+     "score": 2.57
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.24,
+      "b": 0.29000000000000004,
+      "c": 0.38,
+      "d": 0.09
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.525,
+      "c": 0.45
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.525,
+      "b": 0.035,
+      "c": 0.43999999999999995
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.04
+    },
+    "amplio_b": {
+     "score": 2.0
+    },
+    "amplio_c": {
+     "score": 1.66
+    },
+    "amplio_d": {
+     "score": 1.89
+    },
+    "claro_a": {
+     "score": 2.94
+    },
+    "claro_b": {
+     "score": 1.99
+    },
+    "claro_c": {
+     "score": 2.56
+    },
+    "claro_d": {
+     "score": 2.58
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "sub_ganas": {
+     "probabilidades": {
+      "a": 0.41000000000000003,
+      "b": 0.12,
+      "c": 0.4,
+      "d": 0.07
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "firma": {
+     "probabilidades": {
+      "a": 0.005,
+      "b": 0.75,
+      "c": 0.245
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    },
+    "firma_recuerdo": {
+     "probabilidades": {
+      "a": 0.23,
+      "b": 0.14500000000000002,
+      "c": 0.625
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.12
+    },
+    "amplio_b": {
+     "score": 2.05
+    },
+    "amplio_c": {
+     "score": 2.01
+    },
+    "amplio_d": {
+     "score": 2.01
+    },
+    "claro_a": {
+     "score": 2.77
+    },
+    "claro_b": {
+     "score": 1.01
+    },
+    "claro_c": {
+     "score": 3.0
+    },
+    "claro_d": {
+     "score": 2.3
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.61,
+      "b": 0.185,
+      "c": 0.08,
+      "d": 0.125
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.565,
+      "c": 0.41500000000000004
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.0
+    },
+    "amplio_b": {
+     "score": 2.21
+    },
+    "amplio_c": {
+     "score": 1.97
+    },
+    "amplio_d": {
+     "score": 2.0
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.6499999999999999,
+      "b": 0.14500000000000002,
+      "c": 0.10500000000000001,
+      "d": 0.1
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.03,
+      "b": 0.635,
+      "c": 0.33499999999999996
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.05
+    },
+    "amplio_b": {
+     "score": 2.26
+    },
+    "amplio_c": {
+     "score": 2.01
+    },
+    "amplio_d": {
+     "score": 2.1
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.695,
+      "b": 0.065,
+      "c": 0.10500000000000001,
+      "d": 0.135
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.75,
+      "c": 0.215
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.79
+    },
+    "amplio_b": {
+     "score": 1.8
+    },
+    "amplio_c": {
+     "score": 1.71
+    },
+    "amplio_d": {
+     "score": 1.78
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.62,
+      "b": 0.11,
+      "c": 0.09,
+      "d": 0.18
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.52,
+      "c": 0.45999999999999996
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.97
+    },
+    "amplio_b": {
+     "score": 2.24
+    },
+    "amplio_c": {
+     "score": 2.07
+    },
+    "amplio_d": {
+     "score": 2.02
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.45,
+      "b": 0.19,
+      "c": 0.155,
+      "d": 0.20500000000000002
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.03,
+      "b": 0.6200000000000001,
+      "c": 0.35
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.94
+    },
+    "amplio_b": {
+     "score": 1.97
+    },
+    "amplio_c": {
+     "score": 1.78
+    },
+    "amplio_d": {
+     "score": 1.9
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.59,
+      "b": 0.08,
+      "c": 0.095,
+      "d": 0.23500000000000001
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.54,
+      "c": 0.435
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.92
+    },
+    "amplio_b": {
+     "score": 2.14
+    },
+    "amplio_c": {
+     "score": 1.94
+    },
+    "amplio_d": {
+     "score": 1.97
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.5800000000000001,
+      "b": 0.05,
+      "c": 0.095,
+      "d": 0.275
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.58,
+      "c": 0.395
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.11
+    },
+    "amplio_b": {
+     "score": 2.14
+    },
+    "amplio_c": {
+     "score": 2.0
+    },
+    "amplio_d": {
+     "score": 2.12
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.39,
+      "b": 0.11499999999999999,
+      "c": 0.16999999999999998,
+      "d": 0.325
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.62,
+      "c": 0.36
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.14
+    },
+    "amplio_b": {
+     "score": 2.05
+    },
+    "amplio_c": {
+     "score": 1.96
+    },
+    "amplio_d": {
+     "score": 2.03
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.4,
+      "b": 0.08499999999999999,
+      "c": 0.25,
+      "d": 0.265
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.65,
+      "c": 0.33
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.98
+    },
+    "amplio_b": {
+     "score": 2.09
+    },
+    "amplio_c": {
+     "score": 1.85
+    },
+    "amplio_d": {
+     "score": 1.96
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.33999999999999997,
+      "b": 0.28500000000000003,
+      "c": 0.16999999999999998,
+      "d": 0.20500000000000002
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.6,
+      "c": 0.365
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.14
+    },
+    "amplio_b": {
+     "score": 1.94
+    },
+    "amplio_c": {
+     "score": 1.84
+    },
+    "amplio_d": {
+     "score": 1.95
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.35,
+      "b": 0.21500000000000002,
+      "c": 0.22,
+      "d": 0.21500000000000002
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.52,
+      "c": 0.445
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.01
+    },
+    "amplio_b": {
+     "score": 2.02
+    },
+    "amplio_c": {
+     "score": 2.1
+    },
+    "amplio_d": {
+     "score": 1.82
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.5900000000000001,
+      "b": 0.10500000000000001,
+      "c": 0.125,
+      "d": 0.18
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.045,
+      "b": 0.725,
+      "c": 0.22999999999999998
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.92
+    },
+    "amplio_b": {
+     "score": 2.03
+    },
+    "amplio_c": {
+     "score": 1.78
+    },
+    "amplio_d": {
+     "score": 1.9
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.495,
+      "b": 0.105,
+      "c": 0.175,
+      "d": 0.225
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.03,
+      "b": 0.57,
+      "c": 0.4
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.9
+    },
+    "amplio_b": {
+     "score": 1.98
+    },
+    "amplio_c": {
+     "score": 1.78
+    },
+    "amplio_d": {
+     "score": 1.81
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.565,
+      "b": 0.095,
+      "c": 0.18,
+      "d": 0.16
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.034999999999999996,
+      "b": 0.615,
+      "c": 0.35
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.25
+    },
+    "amplio_b": {
+     "score": 2.2
+    },
+    "amplio_c": {
+     "score": 2.16
+    },
+    "amplio_d": {
+     "score": 2.07
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.33999999999999997,
+      "b": 0.13,
+      "c": 0.265,
+      "d": 0.265
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.060000000000000005,
+      "b": 0.345,
+      "c": 0.595
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.06
+    },
+    "amplio_b": {
+     "score": 2.15
+    },
+    "amplio_c": {
+     "score": 2.19
+    },
+    "amplio_d": {
+     "score": 2.03
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.5449999999999999,
+      "b": 0.035,
+      "c": 0.22,
+      "d": 0.2
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.055,
+      "b": 0.41500000000000004,
+      "c": 0.53
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.31
+    },
+    "amplio_b": {
+     "score": 2.41
+    },
+    "amplio_c": {
+     "score": 2.16
+    },
+    "amplio_d": {
+     "score": 2.15
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.71,
+      "b": 0.035,
+      "c": 0.06,
+      "d": 0.195
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.03,
+      "b": 0.46499999999999997,
+      "c": 0.505
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.99
+    },
+    "amplio_b": {
+     "score": 2.16
+    },
+    "amplio_c": {
+     "score": 1.83
+    },
+    "amplio_d": {
+     "score": 2.1
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.56,
+      "b": 0.05500000000000001,
+      "c": 0.22,
+      "d": 0.165
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.04,
+      "b": 0.4,
+      "c": 0.56
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.22
+    },
+    "amplio_b": {
+     "score": 2.21
+    },
+    "amplio_c": {
+     "score": 2.1
+    },
+    "amplio_d": {
+     "score": 2.07
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.22999999999999998,
+      "b": 0.20500000000000002,
+      "c": 0.2,
+      "d": 0.365
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "b",
+       "d",
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.6599999999999999,
+      "c": 0.32
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 1.94
+    },
+    "amplio_b": {
+     "score": 1.9
+    },
+    "amplio_c": {
+     "score": 1.88
+    },
+    "amplio_d": {
+     "score": 1.92
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.255,
+      "b": 0.32,
+      "c": 0.21000000000000002,
+      "d": 0.215
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.63,
+      "c": 0.335
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.08
+    },
+    "amplio_b": {
+     "score": 1.98
+    },
+    "amplio_c": {
+     "score": 1.91
+    },
+    "amplio_d": {
+     "score": 2.02
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.41,
+      "b": 0.125,
+      "c": 0.31999999999999995,
+      "d": 0.145
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.045,
+      "b": 0.675,
+      "c": 0.28
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.21
+    },
+    "amplio_b": {
+     "score": 2.11
+    },
+    "amplio_c": {
+     "score": 2.2
+    },
+    "amplio_d": {
+     "score": 2.0
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.25,
+      "b": 0.16999999999999998,
+      "c": 0.32,
+      "d": 0.26
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.04,
+      "b": 0.5,
+      "c": 0.45999999999999996
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.19
+    },
+    "amplio_b": {
+     "score": 2.11
+    },
+    "amplio_c": {
+     "score": 2.38
+    },
+    "amplio_d": {
+     "score": 2.09
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.44999999999999996,
+      "b": 0.145,
+      "c": 0.265,
+      "d": 0.14
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.055,
+      "b": 0.625,
+      "c": 0.32
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.3
+    },
+    "amplio_b": {
+     "score": 2.23
+    },
+    "amplio_c": {
+     "score": 2.18
+    },
+    "amplio_d": {
+     "score": 2.24
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "sub_negocio": {
+     "probabilidades": {
+      "a": 0.52,
+      "b": 0.05500000000000001,
+      "c": 0.14500000000000002,
+      "d": 0.28
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "d",
+       "b",
+       "c"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "firma_negocio": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.515,
+      "c": 0.45999999999999996
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": {
+     "score": 2.09
+    },
+    "amplio_b": {
+     "score": 2.16
+    },
+    "amplio_c": {
+     "score": 2.07
+    },
+    "amplio_d": {
+     "score": 2.07
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "sub_ganas": {
+     "a": [
+      0.4156944444444444,
+      0.4156944444444444
+     ],
+     "b": [
+      0.14319444444444446,
+      0.14319444444444446
+     ],
+     "c": [
+      0.2605555555555556,
+      0.2605555555555556
+     ],
+     "d": [
+      0.18055555555555555,
+      0.18055555555555555
+     ]
+    },
+    "firma": {
+     "a": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "b": [
+      0.6240277777777777,
+      0.6240277777777777
+     ],
+     "c": [
+      0.35930555555555554,
+      0.35930555555555554
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.5001960784313725,
+      0.48312499999999997
+     ],
+     "b": [
+      0.13343137254901963,
+      0.129375
+     ],
+     "c": [
+      0.15970588235294117,
+      0.17666666666666667
+     ],
+     "d": [
+      0.2066666666666667,
+      0.21083333333333334
+     ]
+    },
+    "firma_negocio": {
+     "a": [
+      0.03166666666666667,
+      0.03375
+     ],
+     "b": [
+      0.5908823529411764,
+      0.5725
+     ],
+     "c": [
+      0.37745098039215685,
+      0.39375
+     ]
+    },
+    "firma_recuerdo": {
+     "a": [
+      0.4965277777777778,
+      0.4965277777777778
+     ],
+     "b": [
+      0.05527777777777778,
+      0.05527777777777778
+     ],
+     "c": [
+      0.4481944444444445,
+      0.4481944444444445
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.070574712643678,
+     2.0983333333333336
+    ],
+    "amplio_d": [
+     2.046666666666667,
+     2.0795
+    ],
+    "claro_a": [
+     3.006111111111111,
+     3.006111111111111
+    ],
+    "amplio_c": [
+     1.9848275862068967,
+     2.0055
+    ],
+    "claro_b": [
+     1.662222222222222,
+     1.662222222222222
+    ],
+    "amplio_b": [
+     2.121609195402299,
+     2.1405000000000003
+    ],
+    "claro_d": [
+     2.6525,
+     2.6525
+    ],
+    "claro_c": [
+     2.9344444444444444,
+     2.9344444444444444
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.4965277777777778,
+      0.4965277777777778
+     ],
+     "b": [
+      0.05527777777777778,
+      0.05527777777777778
+     ],
+     "c": [
+      0.4481944444444445,
+      0.4481944444444445
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.4156944444444444,
+      0.4156944444444444
+     ],
+     "b": [
+      0.14319444444444446,
+      0.14319444444444446
+     ],
+     "c": [
+      0.2605555555555556,
+      0.2605555555555556
+     ],
+     "d": [
+      0.18055555555555555,
+      0.18055555555555555
+     ]
+    },
+    "firma": {
+     "a": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "b": [
+      0.6240277777777777,
+      0.6240277777777777
+     ],
+     "c": [
+      0.35930555555555554,
+      0.35930555555555554
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.1219444444444444,
+     2.1219444444444444
+    ],
+    "amplio_d": [
+     2.129166666666667,
+     2.129166666666667
+    ],
+    "claro_a": [
+     3.006111111111111,
+     3.006111111111111
+    ],
+    "amplio_c": [
+     2.0133333333333336,
+     2.0133333333333336
+    ],
+    "claro_b": [
+     1.662222222222222,
+     1.662222222222222
+    ],
+    "amplio_b": [
+     2.165,
+     2.165
+    ],
+    "claro_d": [
+     2.6525,
+     2.6525
+    ],
+    "claro_c": [
+     2.9344444444444444,
+     2.9344444444444444
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.03166666666666667,
+      0.03375
+     ],
+     "b": [
+      0.5908823529411764,
+      0.5725
+     ],
+     "c": [
+      0.37745098039215685,
+      0.39375
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.5001960784313725,
+      0.48312499999999997
+     ],
+     "b": [
+      0.13343137254901963,
+      0.129375
+     ],
+     "c": [
+      0.15970588235294117,
+      0.17666666666666667
+     ],
+     "d": [
+      0.2066666666666667,
+      0.21083333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.0909803921568626,
+     2.1037500000000002
+    ],
+    "amplio_a": [
+     2.034313725490196,
+     2.0629166666666667
+    ],
+    "amplio_c": [
+     1.9647058823529413,
+     1.9937500000000001
+    ],
+    "amplio_d": [
+     1.9884313725490195,
+     2.005
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.23,
+      0.23
+     ],
+     "b": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "c": [
+      0.625,
+      0.625
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.41000000000000003,
+      0.41000000000000003
+     ],
+     "b": [
+      0.12,
+      0.12
+     ],
+     "c": [
+      0.4,
+      0.4
+     ],
+     "d": [
+      0.07,
+      0.07
+     ]
+    },
+    "firma": {
+     "a": [
+      0.005,
+      0.005
+     ],
+     "b": [
+      0.75,
+      0.75
+     ],
+     "c": [
+      0.245,
+      0.245
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.12,
+     2.12
+    ],
+    "amplio_d": [
+     2.01,
+     2.01
+    ],
+    "claro_a": [
+     2.77,
+     2.77
+    ],
+    "amplio_c": [
+     2.01,
+     2.01
+    ],
+    "claro_b": [
+     1.01,
+     1.01
+    ],
+    "amplio_b": [
+     2.05,
+     2.05
+    ],
+    "claro_d": [
+     2.3,
+     2.3
+    ],
+    "claro_c": [
+     3.0,
+     3.0
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.38749999999999996,
+      0.38749999999999996
+     ],
+     "b": [
+      0.0625,
+      0.0625
+     ],
+     "c": [
+      0.55,
+      0.55
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.4175,
+      0.4175
+     ],
+     "b": [
+      0.225,
+      0.225
+     ],
+     "c": [
+      0.2575,
+      0.2575
+     ],
+     "d": [
+      0.1,
+      0.1
+     ]
+    },
+    "firma": {
+     "a": [
+      0.0125,
+      0.0125
+     ],
+     "b": [
+      0.6275000000000001,
+      0.6275000000000001
+     ],
+     "c": [
+      0.36,
+      0.36
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.19,
+     2.19
+    ],
+    "amplio_d": [
+     2.215,
+     2.215
+    ],
+    "claro_a": [
+     3.21,
+     3.21
+    ],
+    "amplio_c": [
+     2.015,
+     2.015
+    ],
+    "claro_b": [
+     1.83,
+     1.83
+    ],
+    "amplio_b": [
+     2.28,
+     2.28
+    ],
+    "claro_d": [
+     2.91,
+     2.91
+    ],
+    "claro_c": [
+     3.11,
+     3.11
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.5525,
+      0.5525
+     ],
+     "b": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "c": [
+      0.41,
+      0.41
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.46499999999999997,
+      0.46499999999999997
+     ],
+     "b": [
+      0.12250000000000001,
+      0.12250000000000001
+     ],
+     "c": [
+      0.22750000000000004,
+      0.22750000000000004
+     ],
+     "d": [
+      0.185,
+      0.185
+     ]
+    },
+    "firma": {
+     "a": [
+      0.0125,
+      0.0125
+     ],
+     "b": [
+      0.6425000000000001,
+      0.6425000000000001
+     ],
+     "c": [
+      0.345,
+      0.345
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.26,
+     2.26
+    ],
+    "amplio_d": [
+     2.415,
+     2.415
+    ],
+    "claro_a": [
+     3.295,
+     3.295
+    ],
+    "amplio_c": [
+     2.3,
+     2.3
+    ],
+    "claro_b": [
+     1.43,
+     1.43
+    ],
+    "amplio_b": [
+     2.4,
+     2.4
+    ],
+    "claro_d": [
+     2.79,
+     2.79
+    ],
+    "claro_c": [
+     3.135,
+     3.135
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.6025,
+      0.6025
+     ],
+     "b": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "c": [
+      0.36750000000000005,
+      0.36750000000000005
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.47,
+      0.47
+     ],
+     "b": [
+      0.14,
+      0.14
+     ],
+     "c": [
+      0.225,
+      0.225
+     ],
+     "d": [
+      0.165,
+      0.165
+     ]
+    },
+    "firma": {
+     "a": [
+      0.01625,
+      0.01625
+     ],
+     "b": [
+      0.61375,
+      0.61375
+     ],
+     "c": [
+      0.37,
+      0.37
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.23,
+     2.23
+    ],
+    "amplio_d": [
+     2.1275,
+     2.1275
+    ],
+    "claro_a": [
+     3.0875,
+     3.0875
+    ],
+    "amplio_c": [
+     2.12,
+     2.12
+    ],
+    "claro_b": [
+     1.5550000000000002,
+     1.5550000000000002
+    ],
+    "amplio_b": [
+     2.275,
+     2.275
+    ],
+    "claro_d": [
+     2.5875000000000004,
+     2.5875000000000004
+    ],
+    "claro_c": [
+     2.8725,
+     2.8725
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.6275,
+      0.6275
+     ],
+     "b": [
+      0.025,
+      0.025
+     ],
+     "c": [
+      0.3475,
+      0.3475
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.29,
+      0.29
+     ],
+     "b": [
+      0.22500000000000003,
+      0.22500000000000003
+     ],
+     "c": [
+      0.34750000000000003,
+      0.34750000000000003
+     ],
+     "d": [
+      0.1375,
+      0.1375
+     ]
+    },
+    "firma": {
+     "a": [
+      0.0275,
+      0.0275
+     ],
+     "b": [
+      0.5125,
+      0.5125
+     ],
+     "c": [
+      0.46,
+      0.46
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.005,
+     2.005
+    ],
+    "amplio_d": [
+     1.915,
+     1.915
+    ],
+    "claro_a": [
+     3.06,
+     3.06
+    ],
+    "amplio_c": [
+     1.7349999999999999,
+     1.7349999999999999
+    ],
+    "claro_b": [
+     1.6600000000000001,
+     1.6600000000000001
+    ],
+    "amplio_b": [
+     2.0300000000000002,
+     2.0300000000000002
+    ],
+    "claro_d": [
+     2.575,
+     2.575
+    ],
+    "claro_c": [
+     2.88,
+     2.88
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.635,
+      0.635
+     ],
+     "b": [
+      0.03666666666666667,
+      0.03666666666666667
+     ],
+     "c": [
+      0.32833333333333337,
+      0.32833333333333337
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.4066666666666667,
+      0.4066666666666667
+     ],
+     "b": [
+      0.13999999999999999,
+      0.13999999999999999
+     ],
+     "c": [
+      0.2233333333333333,
+      0.2233333333333333
+     ],
+     "d": [
+      0.23,
+      0.23
+     ]
+    },
+    "firma": {
+     "a": [
+      0.02,
+      0.02
+     ],
+     "b": [
+      0.6416666666666666,
+      0.6416666666666666
+     ],
+     "c": [
+      0.3383333333333333,
+      0.3383333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.11,
+     2.11
+    ],
+    "amplio_d": [
+     2.1599999999999997,
+     2.1599999999999997
+    ],
+    "claro_a": [
+     2.956666666666667,
+     2.956666666666667
+    ],
+    "amplio_c": [
+     1.93,
+     1.93
+    ],
+    "claro_b": [
+     1.9966666666666668,
+     1.9966666666666668
+    ],
+    "amplio_b": [
+     2.19,
+     2.19
+    ],
+    "claro_d": [
+     2.6266666666666665,
+     2.6266666666666665
+    ],
+    "claro_c": [
+     2.8966666666666665,
+     2.8966666666666665
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.4466666666666667,
+      0.4466666666666667
+     ],
+     "b": [
+      0.045000000000000005,
+      0.045000000000000005
+     ],
+     "c": [
+      0.5083333333333334,
+      0.5083333333333334
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.3016666666666667,
+      0.3016666666666667
+     ],
+     "b": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "c": [
+      0.39666666666666667,
+      0.39666666666666667
+     ],
+     "d": [
+      0.13,
+      0.13
+     ]
+    },
+    "firma": {
+     "a": [
+      0.02,
+      0.02
+     ],
+     "b": [
+      0.5766666666666667,
+      0.5766666666666667
+     ],
+     "c": [
+      0.4033333333333333,
+      0.4033333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.06,
+     2.06
+    ],
+    "amplio_d": [
+     2.1199999999999997,
+     2.1199999999999997
+    ],
+    "claro_a": [
+     2.76,
+     2.76
+    ],
+    "amplio_c": [
+     2.0233333333333334,
+     2.0233333333333334
+    ],
+    "claro_b": [
+     1.7666666666666666,
+     1.7666666666666666
+    ],
+    "amplio_b": [
+     2.1333333333333333,
+     2.1333333333333333
+    ],
+    "claro_d": [
+     2.6799999999999997,
+     2.6799999999999997
+    ],
+    "claro_c": [
+     2.7866666666666666,
+     2.7866666666666666
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.42750000000000005,
+      0.42750000000000005
+     ],
+     "b": [
+      0.0825,
+      0.0825
+     ],
+     "c": [
+      0.49,
+      0.49
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.38249999999999995,
+      0.38249999999999995
+     ],
+     "b": [
+      0.085,
+      0.085
+     ],
+     "c": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "d": [
+      0.3225,
+      0.3225
+     ]
+    },
+    "firma": {
+     "a": [
+      0.0125,
+      0.0125
+     ],
+     "b": [
+      0.7075,
+      0.7075
+     ],
+     "c": [
+      0.28,
+      0.28
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.075,
+     2.075
+    ],
+    "amplio_d": [
+     2.04,
+     2.04
+    ],
+    "claro_a": [
+     2.88,
+     2.88
+    ],
+    "amplio_c": [
+     2.075,
+     2.075
+    ],
+    "claro_b": [
+     1.455,
+     1.455
+    ],
+    "amplio_b": [
+     2.0549999999999997,
+     2.0549999999999997
+    ],
+    "claro_d": [
+     2.38,
+     2.38
+    ],
+    "claro_c": [
+     2.815,
+     2.815
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.23500000000000001,
+      0.23500000000000001
+     ],
+     "b": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "c": [
+      0.6599999999999999,
+      0.6599999999999999
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.45499999999999996,
+      0.45499999999999996
+     ],
+     "b": [
+      0.08,
+      0.08
+     ],
+     "c": [
+      0.3,
+      0.3
+     ],
+     "d": [
+      0.165,
+      0.165
+     ]
+    },
+    "firma": {
+     "a": [
+      0.0,
+      0.0
+     ],
+     "b": [
+      0.765,
+      0.765
+     ],
+     "c": [
+      0.235,
+      0.235
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     1.71,
+     1.71
+    ],
+    "amplio_d": [
+     1.61,
+     1.61
+    ],
+    "claro_a": [
+     2.95,
+     2.95
+    ],
+    "amplio_c": [
+     1.6,
+     1.6
+    ],
+    "claro_b": [
+     1.0,
+     1.0
+    ],
+    "amplio_b": [
+     1.69,
+     1.69
+    ],
+    "claro_d": [
+     2.36,
+     2.36
+    ],
+    "claro_c": [
+     2.96,
+     2.96
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.41500000000000004,
+      0.41500000000000004
+     ],
+     "b": [
+      0.07,
+      0.07
+     ],
+     "c": [
+      0.515,
+      0.515
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.5933333333333333,
+      0.5933333333333333
+     ],
+     "b": [
+      0.08333333333333333,
+      0.08333333333333333
+     ],
+     "c": [
+      0.25166666666666665,
+      0.25166666666666665
+     ],
+     "d": [
+      0.07166666666666667,
+      0.07166666666666667
+     ]
+    },
+    "firma": {
+     "a": [
+      0.01,
+      0.01
+     ],
+     "b": [
+      0.565,
+      0.565
+     ],
+     "c": [
+      0.425,
+      0.425
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.2333333333333334,
+     2.2333333333333334
+    ],
+    "amplio_d": [
+     2.1933333333333334,
+     2.1933333333333334
+    ],
+    "claro_a": [
+     3.02,
+     3.02
+    ],
+    "amplio_c": [
+     2.063333333333333,
+     2.063333333333333
+    ],
+    "claro_b": [
+     2.18,
+     2.18
+    ],
+    "amplio_b": [
+     2.3033333333333332,
+     2.3033333333333332
+    ],
+    "claro_d": [
+     2.703333333333333,
+     2.703333333333333
+    ],
+    "claro_c": [
+     2.99,
+     2.99
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.5,
+      0.5
+     ],
+     "b": [
+      0.0475,
+      0.0475
+     ],
+     "c": [
+      0.4525,
+      0.4525
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.44499999999999995,
+      0.44499999999999995
+     ],
+     "b": [
+      0.1825,
+      0.1825
+     ],
+     "c": [
+      0.175,
+      0.175
+     ],
+     "d": [
+      0.1975,
+      0.1975
+     ]
+    },
+    "firma": {
+     "a": [
+      0.0175,
+      0.0175
+     ],
+     "b": [
+      0.61,
+      0.61
+     ],
+     "c": [
+      0.3725,
+      0.3725
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.065,
+     2.065
+    ],
+    "amplio_d": [
+     1.9649999999999999,
+     1.9649999999999999
+    ],
+    "claro_a": [
+     2.91,
+     2.91
+    ],
+    "amplio_c": [
+     1.865,
+     1.865
+    ],
+    "claro_b": [
+     1.71,
+     1.71
+    ],
+    "amplio_b": [
+     2.035,
+     2.035
+    ],
+    "claro_d": [
+     2.76,
+     2.76
+    ],
+    "claro_c": [
+     2.975,
+     2.975
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.5625,
+      0.5625
+     ],
+     "b": [
+      0.035,
+      0.035
+     ],
+     "c": [
+      0.40249999999999997,
+      0.40249999999999997
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.5075000000000001,
+      0.5075000000000001
+     ],
+     "b": [
+      0.09875,
+      0.09875
+     ],
+     "c": [
+      0.20375,
+      0.20375
+     ],
+     "d": [
+      0.19,
+      0.19
+     ]
+    },
+    "firma": {
+     "a": [
+      0.026250000000000002,
+      0.026250000000000002
+     ],
+     "b": [
+      0.56375,
+      0.56375
+     ],
+     "c": [
+      0.41,
+      0.41
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.0375,
+     2.0375
+    ],
+    "amplio_d": [
+     2.1875,
+     2.1875
+    ],
+    "claro_a": [
+     3.1,
+     3.1
+    ],
+    "amplio_c": [
+     1.9949999999999999,
+     1.9949999999999999
+    ],
+    "claro_b": [
+     1.9575,
+     1.9575
+    ],
+    "amplio_b": [
+     2.1825,
+     2.1825
+    ],
+    "claro_d": [
+     2.8075,
+     2.8075
+    ],
+    "claro_c": [
+     2.91,
+     2.91
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.685,
+      0.685
+     ],
+     "b": [
+      0.03,
+      0.03
+     ],
+     "c": [
+      0.28500000000000003,
+      0.28500000000000003
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.29,
+      0.29
+     ],
+     "b": [
+      0.23750000000000002,
+      0.23750000000000002
+     ],
+     "c": [
+      0.1875,
+      0.1875
+     ],
+     "d": [
+      0.28500000000000003,
+      0.28500000000000003
+     ]
+    },
+    "firma": {
+     "a": [
+      0.025,
+      0.025
+     ],
+     "b": [
+      0.6275,
+      0.6275
+     ],
+     "c": [
+      0.3475,
+      0.3475
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.44,
+     2.44
+    ],
+    "amplio_d": [
+     2.415,
+     2.415
+    ],
+    "claro_a": [
+     3.245,
+     3.245
+    ],
+    "amplio_c": [
+     2.3049999999999997,
+     2.3049999999999997
+    ],
+    "claro_b": [
+     1.835,
+     1.835
+    ],
+    "amplio_b": [
+     2.375,
+     2.375
+    ],
+    "claro_d": [
+     2.84,
+     2.84
+    ],
+    "claro_c": [
+     3.105,
+     3.105
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.41333333333333333,
+      0.41333333333333333
+     ],
+     "b": [
+      0.08166666666666667,
+      0.08166666666666667
+     ],
+     "c": [
+      0.505,
+      0.505
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.32,
+      0.32
+     ],
+     "b": [
+      0.17666666666666667,
+      0.17666666666666667
+     ],
+     "c": [
+      0.2833333333333334,
+      0.2833333333333334
+     ],
+     "d": [
+      0.21999999999999997,
+      0.21999999999999997
+     ]
+    },
+    "firma": {
+     "a": [
+      0.011666666666666667,
+      0.011666666666666667
+     ],
+     "b": [
+      0.6849999999999999,
+      0.6849999999999999
+     ],
+     "c": [
+      0.30333333333333334,
+      0.30333333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.0566666666666666,
+     2.0566666666666666
+    ],
+    "amplio_d": [
+     2.0700000000000003,
+     2.0700000000000003
+    ],
+    "claro_a": [
+     2.9033333333333338,
+     2.9033333333333338
+    ],
+    "amplio_c": [
+     1.8999999999999997,
+     1.8999999999999997
+    ],
+    "claro_b": [
+     1.2333333333333334,
+     1.2333333333333334
+    ],
+    "amplio_b": [
+     2.02,
+     2.02
+    ],
+    "claro_d": [
+     2.4499999999999997,
+     2.4499999999999997
+    ],
+    "claro_c": [
+     2.8766666666666665,
+     2.8766666666666665
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_recuerdo": {
+     "a": [
+      0.33,
+      0.33
+     ],
+     "b": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "c": [
+      0.565,
+      0.565
+     ]
+    },
+    "sub_ganas": {
+     "a": [
+      0.3725,
+      0.3725
+     ],
+     "b": [
+      0.065,
+      0.065
+     ],
+     "c": [
+      0.34500000000000003,
+      0.34500000000000003
+     ],
+     "d": [
+      0.21749999999999997,
+      0.21749999999999997
+     ]
+    },
+    "firma": {
+     "a": [
+      0.0125,
+      0.0125
+     ],
+     "b": [
+      0.6900000000000001,
+      0.6900000000000001
+     ],
+     "c": [
+      0.2975,
+      0.2975
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_a": [
+     2.02,
+     2.02
+    ],
+    "amplio_d": [
+     2.105,
+     2.105
+    ],
+    "claro_a": [
+     2.815,
+     2.815
+    ],
+    "amplio_c": [
+     2.035,
+     2.035
+    ],
+    "claro_b": [
+     1.205,
+     1.205
+    ],
+    "amplio_b": [
+     2.04,
+     2.04
+    ],
+    "claro_d": [
+     2.68,
+     2.68
+    ],
+    "claro_c": [
+     2.9299999999999997,
+     2.9299999999999997
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.027500000000000004,
+      0.027500000000000004
+     ],
+     "b": [
+      0.645,
+      0.645
+     ],
+     "c": [
+      0.3275,
+      0.3275
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.2425,
+      0.2425
+     ],
+     "b": [
+      0.2625,
+      0.2625
+     ],
+     "c": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "d": [
+      0.29,
+      0.29
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     1.94,
+     1.94
+    ],
+    "amplio_a": [
+     2.01,
+     2.01
+    ],
+    "amplio_c": [
+     1.895,
+     1.895
+    ],
+    "amplio_d": [
+     1.97,
+     1.97
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.0575,
+      0.0575
+     ],
+     "b": [
+      0.38,
+      0.38
+     ],
+     "c": [
+      0.5625,
+      0.5625
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.44249999999999995,
+      0.44249999999999995
+     ],
+     "b": [
+      0.0825,
+      0.0825
+     ],
+     "c": [
+      0.2425,
+      0.2425
+     ],
+     "d": [
+      0.2325,
+      0.2325
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.2800000000000002,
+     2.2800000000000002
+    ],
+    "amplio_a": [
+     2.185,
+     2.185
+    ],
+    "amplio_c": [
+     2.175,
+     2.175
+    ],
+    "amplio_d": [
+     2.09,
+     2.09
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.04,
+      0.04
+     ],
+     "b": [
+      0.6224999999999999,
+      0.6225
+     ],
+     "c": [
+      0.33749999999999997,
+      0.3375
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.47000000000000003,
+      0.47000000000000003
+     ],
+     "b": [
+      0.16,
+      0.16000000000000003
+     ],
+     "c": [
+      0.17250000000000001,
+      0.1725
+     ],
+     "d": [
+      0.1975,
+      0.1975
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.025,
+     2.025
+    ],
+    "amplio_a": [
+     1.9649999999999999,
+     1.9649999999999999
+    ],
+    "amplio_c": [
+     1.9400000000000002,
+     1.94
+    ],
+    "amplio_d": [
+     1.86,
+     1.8599999999999999
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.02666666666666667,
+      0.02666666666666667
+     ],
+     "b": [
+      0.5800000000000001,
+      0.5800000000000001
+     ],
+     "c": [
+      0.3933333333333333,
+      0.3933333333333333
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.54,
+      0.54
+     ],
+     "b": [
+      0.10666666666666667,
+      0.10666666666666667
+     ],
+     "c": [
+      0.11500000000000002,
+      0.11499999999999999
+     ],
+     "d": [
+      0.23833333333333334,
+      0.23833333333333337
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.0833333333333335,
+     2.0833333333333335
+    ],
+    "amplio_a": [
+     1.99,
+     1.99
+    ],
+    "amplio_c": [
+     1.9066666666666667,
+     1.9066666666666665
+    ],
+    "amplio_d": [
+     1.9966666666666666,
+     1.9966666666666668
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.02625,
+      0.026250000000000002
+     ],
+     "b": [
+      0.6175,
+      0.6174999999999999
+     ],
+     "c": [
+      0.35625,
+      0.35625
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.6437499999999999,
+      0.6437499999999999
+     ],
+     "b": [
+      0.12625,
+      0.12625
+     ],
+     "c": [
+      0.09500000000000001,
+      0.095
+     ],
+     "d": [
+      0.135,
+      0.135
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.1275,
+     2.1275
+    ],
+    "amplio_a": [
+     1.9525,
+     1.9525
+    ],
+    "amplio_c": [
+     1.9399999999999997,
+     1.94
+    ],
+    "amplio_d": [
+     1.9750000000000003,
+     1.975
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.04,
+      0.04
+     ],
+     "b": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "c": [
+      0.39,
+      0.39
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.485,
+      0.485
+     ],
+     "b": [
+      0.1,
+      0.1
+     ],
+     "c": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "d": [
+      0.21000000000000002,
+      0.21000000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.1950000000000003,
+     2.1950000000000003
+    ],
+    "amplio_a": [
+     2.195,
+     2.195
+    ],
+    "amplio_c": [
+     2.125,
+     2.125
+    ],
+    "amplio_d": [
+     2.1550000000000002,
+     2.1550000000000002
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.042499999999999996,
+      0.042499999999999996
+     ],
+     "b": [
+      0.5875,
+      0.5875
+     ],
+     "c": [
+      0.37,
+      0.37
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "b": [
+      0.1475,
+      0.1475
+     ],
+     "c": [
+      0.31999999999999995,
+      0.31999999999999995
+     ],
+     "d": [
+      0.2025,
+      0.2025
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.11,
+     2.11
+    ],
+    "amplio_a": [
+     2.2,
+     2.2
+    ],
+    "amplio_c": [
+     2.29,
+     2.29
+    ],
+    "amplio_d": [
+     2.045,
+     2.045
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.035,
+      0.035
+     ],
+     "b": [
+      0.4325,
+      0.4325
+     ],
+     "c": [
+      0.5325,
+      0.5325
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.635,
+      0.635
+     ],
+     "b": [
+      0.045000000000000005,
+      0.045000000000000005
+     ],
+     "c": [
+      0.14,
+      0.14
+     ],
+     "d": [
+      0.18,
+      0.18
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.185,
+     2.185
+    ],
+    "amplio_a": [
+     2.105,
+     2.105
+    ],
+    "amplio_c": [
+     1.965,
+     1.965
+    ],
+    "amplio_d": [
+     2.085,
+     2.085
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.025000000000000005,
+      0.025000000000000005
+     ],
+     "b": [
+      0.6233333333333334,
+      0.6233333333333334
+     ],
+     "c": [
+      0.3516666666666666,
+      0.3516666666666666
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.37666666666666665,
+      0.37666666666666665
+     ],
+     "b": [
+      0.16166666666666665,
+      0.16166666666666665
+     ],
+     "c": [
+      0.19666666666666666,
+      0.19666666666666666
+     ],
+     "d": [
+      0.265,
+      0.265
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.026666666666667,
+     2.026666666666667
+    ],
+    "amplio_a": [
+     2.0866666666666664,
+     2.0866666666666664
+    ],
+    "amplio_c": [
+     1.8833333333333335,
+     1.8833333333333335
+    ],
+    "amplio_d": [
+     1.9799999999999998,
+     1.9799999999999998
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "firma_negocio": {
+     "a": [
+      0.0325,
+      0.0325
+     ],
+     "b": [
+      0.5925,
+      0.5925
+     ],
+     "c": [
+      0.375,
+      0.375
+     ]
+    },
+    "sub_negocio": {
+     "a": [
+      0.53,
+      0.53
+     ],
+     "b": [
+      0.1,
+      0.1
+     ],
+     "c": [
+      0.1775,
+      0.1775
+     ],
+     "d": [
+      0.1925,
+      0.1925
+     ]
+    }
+   },
+   "escalas": {
+    "amplio_b": [
+     2.09,
+     2.09
+    ],
+    "amplio_a": [
+     2.075,
+     2.075
+    ],
+    "amplio_c": [
+     1.9700000000000002,
+     1.9700000000000002
+    ],
+    "amplio_d": [
+     1.94,
+     1.94
+    ]
+   }
+  }
+ }
+}

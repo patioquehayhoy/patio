@@ -22,8 +22,10 @@ import { ListEditorial, type EditorialList } from '@/components/list-editorial';
 import { Loading } from '@/components/loading';
 import { PhotoBusy } from '@/components/busy';
 import { ProfileShape } from '@/components/placeholder';
+import { ProfilePlaces } from '@/components/profile-places';
 import { refreshFriendsByPlace } from '@/lib/friends-by-place';
-import { fetchPublicFonditas, type Patio } from '@/lib/patios';
+import { fetchPublicFonditas, knownPublicPlaces, type Patio } from '@/lib/patios';
+import { getReviewedPlaceIds, personPlaceIds, placesByGiro, placesOnPatio, rememberPersonOnMap } from '@/lib/person-places';
 import { changeProfileAvatar } from '@/lib/avatar';
 import { supabase } from '@/lib/supabase';
 import { followProfile, getFollowsMe, getFollowStatus, getProfileStats, unfollowProfile, type FollowStatus, type ProfileStats } from '@/lib/profile-privacy';
@@ -99,6 +101,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   }, [hasLists]);
   // Sus fotos y sus reseñas (2026-11-15): lo que comió y lo que contó.
   const [activity, setActivity] = useState<AuthorReview[]>([]);
+  // Todos los lugares que reseñó (sus reseñas llegan hasta 60): sus círculos de lugares.
+  const [reviewedIds, setReviewedIds] = useState<string[]>([]);
   const { width: screenWidth } = useWindowDimensions();
   const [follow, setFollow] = useState<FollowStatus>('none');
   // Ya te sigue: el botón dice «Seguir también», como Instagram.
@@ -125,6 +129,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     setProfile(null);
     setLists([]);
     setActivity([]);
+    setReviewedIds([]);
     setFollow('none');
     setFollowsMe(false);
     setOwn(false);
@@ -136,10 +141,14 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
         const reviews = demoReviewsByAuthor(id);
         const mine = id === DEMO_ME.id;
         const people = demoPeople();
+        const places = knownPublicPlaces() ?? await fetchPublicFonditas();
+        if (request !== requestRef.current) return;
         setProfile(mine
           ? { user_id: id, display_name: DEMO_ME.name, handle: DEMO_ME.handle, bio: DEMO_ME.bio, visibility: 'public' }
           : { user_id: id, display_name: demoName || people.find((person) => person.userId === id)?.name || 'Persona de prueba', visibility: 'public' });
         setActivity(reviews);
+        setReviewedIds([...new Set(reviews.map((review) => review.placeId))]);
+        setPlacesById(new Map(places.map((patio) => [patio.id, patio])));
         setLists(demoListsOf(id).map(({ id: listId, title, description, placeIds }) => ({ id: listId, title, description, placeIds })));
         setOwn(mine);
         setFollow(!mine && isDemoFollowing(id) ? 'accepted' : 'none');
@@ -155,7 +164,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       }
       // Las listas de un perfil privado solo llegan si ya lo sigues: el
       // servidor las filtra; aquí solo se explica por qué no se ven.
-      const [person, collections, auth, followCounts, relation, reviews, followers] = await Promise.all([
+      // Los lugares que ya se sabían (el Mapa los trae) salen de una vez: el perfil abre completo.
+      const [person, collections, auth, followCounts, relation, reviews, followers, reviewed, places] = await Promise.all([
         supabase.from('user_profiles').select('user_id,display_name,handle,avatar_url,bio,visibility').eq('user_id', id).maybeSingle(),
         supabase.from('collections').select('id,title,description,collection_places(negocio_id,sort_order)').eq('owner_id', id).eq('visibility', 'public'),
         supabase.auth.getUser(),
@@ -163,6 +173,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
         getFollowStatus(id),
         getReviewsByAuthor(id).catch(() => [] as AuthorReview[]),
         getFollowsMe([id]).catch(() => new Set<string>()),
+        getReviewedPlaceIds(id).catch(() => [] as string[]),
+        knownPublicPlaces() ?? fetchPublicFonditas(),
       ]);
       if (request !== requestRef.current) return;
       if (person.error || collections.error) throw new Error('Profile unavailable');
@@ -175,6 +187,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
         placeIds: [...(list.collection_places ?? [])].sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0)).map((place: any) => place.negocio_id as string),
       })));
       setActivity(reviews);
+      setReviewedIds(reviewed);
+      setPlacesById(new Map(places.map((patio) => [patio.id, patio])));
       setOwn(user?.id === id);
       setFollow(relation);
       setFollowsMe(user?.id !== id && followers.has(id));
@@ -279,6 +293,22 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const author = { name: profile?.display_name || 'Sin nombre', avatarUrl: profile?.avatar_url };
   const { likes, comments, toggleLike } = useReviewPosts(section === 'resenas' ? activity : null, profile?.user_id ?? '');
   const hold = () => { if (profile) holdProfilePosts(profile.user_id, profile.display_name, activity, profile.avatar_url); };
+
+  // Sus lugares (Parco, 24 dic 2026, opción A de docs/design/sus-lugares-escala-2026-12-24.png): lo
+  // que reseñó y lo de las listas de su perfil, los mismos que el Mapa enseña con su nombre en el
+  // buscador. Su mapa con cuántos y un círculo por giro.
+  const placeIds = useMemo(() => personPlaceIds(reviewedIds, lists), [reviewedIds, lists]);
+  const placesTotal = placesOnPatio(placeIds, placesById);
+  const giros = useMemo(() => placesByGiro(placeIds, placesById), [placeIds, placesById]);
+  const openPlaces = (category?: string) => {
+    if (!profile) return;
+    rememberPersonOnMap({ id: profile.user_id, name: author.name, avatarUrl: profile.avatar_url, placeIds });
+    const href = { pathname: '/explorar' as const, params: { persona: profile.user_id, vez: String(Date.now()), ...(category ? { giro: category } : {}) } };
+    // Tu perfil es la pestaña Perfil: se pasa al Mapa, como con la barra de abajo. El de alguien
+    // regresa al Mapa de abajo, como las sucursales desde una ficha.
+    if (root) router.replace(href);
+    else router.dismissTo(href);
+  };
 
   // ── La transición zoom (lib/zoom-transition): cada cuadro es una fuente. Al cerrar la
   // reseña, la cuadrícula se desplaza para que su cuadro se vea y la foto regresa a él.
@@ -455,6 +485,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
               <Text style={[s.desc, { color: theme.textSecondary, textAlign: 'center' }]} allowFontScaling={true}>{noWidow(follow === 'pending' ? 'Cuando acepte tu solicitud, verás sus fotos, reseñas y listas.' : 'Síguelo para ver sus fotos, reseñas y listas.')}</Text>
             </Group>
           ) : <>
+            {/* Sus lugares, como las historias destacadas de Instagram: su mapa y sus giros. */}
+            <ProfilePlaces style={s.places} name={author.name} total={placesTotal} giros={giros} onOpen={openPlaces} />
             {/* Un ícono por sección, con su rayita, como Instagram. */}
             <IconTabs style={s.sections} value={section} onChange={setPicked} options={SECTIONS} onLayout={(event) => { tabsY.current = event.nativeEvent.layout.y; }} />
 
@@ -569,6 +601,7 @@ const s = StyleSheet.create({
   bio: { ...Type.body, marginTop: 12 },
   bioBeside: { marginTop: 4 },
   follow: { marginTop: 12 },
+  places: { marginTop: 16 },
   sections: { marginTop: 16 },
   empty: { fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 24, paddingHorizontal: Layout.screen },
   grid: { marginTop: 2, gap: GRID_GAP },

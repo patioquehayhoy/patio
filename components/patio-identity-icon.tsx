@@ -3,12 +3,11 @@ import { Image } from 'expo-image';
 import { useState } from 'react';
 import { StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { PatioGiros } from '@/components/business-category-icon';
+import { CategoryGlyph } from '@/components/business-category-icon';
 import { PatioStatusIndicator } from '@/components/patio-status-indicator';
-import type { PatioGiroGlyph } from '@/lib/business-category-icons';
 import { iconCentering } from '@/lib/icon-optics';
 import { tileSize } from '@/lib/menu-tile';
-import { placeTileCandidates } from '@/lib/place-tile';
+import { placeTileCandidates, type PlaceTile } from '@/lib/place-tile';
 import type { Patio } from '@/lib/patios';
 import { IconSize, useTheme } from '@/lib/theme';
 
@@ -34,33 +33,12 @@ export function PatioIdentityIcon({ patio, size: fixedSize, status = true, mark 
 }) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
-  const candidates = placeTileCandidates(patio);
-  // Cuenta las imágenes que no abrieron; si cambian las direcciones, empieza de nuevo.
-  const key = `${patio.logoUrl ?? ''}|${patio.photoUrl ?? ''}`;
-  const [failure, setFailure] = useState({ key, count: 0 });
-  const failures = failure.key === key ? failure.count : 0;
-  const tile = candidates[Math.min(failures, candidates.length - 1)];
+  const place = usePlaceTile(patio);
   const size = fixedSize ?? tileSize(fontScale);
   return (
     <View style={{ width: size, height: size, flexShrink: 0 }}>
-      <View style={[s.frame, { borderRadius: size / 4, borderColor: theme.border, backgroundColor: tile.kind === 'logo' ? '#FFFFFF' : theme.iconBg }]} accessible={false}>
-        {tile.kind === 'icon' ? (
-          tile.icon.startsWith('patio-')
-            ? <PatioGiros name={tile.icon as PatioGiroGlyph} size={Math.round(size / 2)} color={theme.textSecondary} />
-            : <Ionicons name={tile.icon as keyof typeof Ionicons.glyphMap} size={Math.round(size / 2)} color={theme.textSecondary} style={iconCentering(tile.icon, Math.round(size / 2))} />
-        ) : (
-          <Image
-            key={tile.uri}
-            source={{ uri: tile.uri }}
-            style={StyleSheet.absoluteFill}
-            contentFit="cover"
-            cachePolicy="memory-disk"
-            transition={0}
-            recyclingKey={patio.id}
-            onError={() => setFailure({ key, count: failures + 1 })}
-            accessible={false}
-          />
-        )}
+      <View style={[s.frame, { borderRadius: size / 4, borderColor: theme.border, backgroundColor: place.tile.kind === 'logo' ? LOGO_BACKGROUND : theme.iconBg }]} accessible={false}>
+        <PlaceTileFill patio={patio} place={place} glyph={Math.round(size / 2)} />
       </View>
       {mark ? (
         <View style={[s.mark, { backgroundColor: theme.surface }]} accessible={false}>
@@ -69,6 +47,35 @@ export function PatioIdentityIcon({ patio, size: fixedSize, status = true, mark 
       ) : status && <PatioStatusIndicator patio={patio} />}
     </View>
   );
+}
+
+/** Atrás de un logo, blanco: los logos se dibujan para ir sobre blanco. */
+export const LOGO_BACKGROUND = '#FFFFFF';
+
+type PlaceTileState = { tile: PlaceTile; fail: () => void };
+
+/**
+ * Qué va adentro del recuadro de un lugar, a cualquier medida: el logo, su foto o el dibujo de
+ * su giro, y si una imagen no abre, la que sigue (`lib/place-tile`). Lo usan el recuadro de 44 y
+ * las fotitos de una lista (24 dic 2026: las fotitos lo dibujaban por su lado y sacaban «?»).
+ */
+export function usePlaceTile(patio: Patio): PlaceTileState {
+  const candidates = placeTileCandidates(patio);
+  // Cuenta las imágenes que no abrieron; si cambian las direcciones, empieza de nuevo.
+  const key = `${patio.logoUrl ?? ''}|${patio.photoUrl ?? ''}`;
+  const [failure, setFailure] = useState({ key, count: 0 });
+  const failures = failure.key === key ? failure.count : 0;
+  return { tile: candidates[Math.min(failures, candidates.length - 1)], fail: () => setFailure({ key, count: failures + 1 }) };
+}
+
+/** Lo de adentro del recuadro; el fondo y la forma los pone quien lo dibuja. */
+export function PlaceTileFill({ patio, place, glyph }: { patio: Patio; place: PlaceTileState; glyph: number }) {
+  const { theme } = useTheme();
+  const { tile } = place;
+  return tile.kind === 'icon'
+    ? <CategoryGlyph icon={tile.icon} size={glyph} color={theme.textSecondary} />
+    : <Image key={tile.uri} source={{ uri: tile.uri }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk"
+        transition={0} recyclingKey={patio.id} onError={place.fail} accessible={false} />;
 }
 
 const s = StyleSheet.create({

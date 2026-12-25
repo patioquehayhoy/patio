@@ -3,6 +3,7 @@ import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
+import { StatusBar } from 'expo-status-bar';
 import { StackActions, useNavigation } from '@react-navigation/native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -19,7 +20,6 @@ import { PostActions } from '@/components/post-actions';
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { SectionBar } from '@/components/section-bar';
-import { GlassIconButton } from '@/components/glass-button';
 import { GlassIcon } from '@/components/glass-icon';
 import { PlaceDrop, SpotMark } from '@/components/place-marks';
 import { hasUnseenActivity } from '@/lib/activity-feed';
@@ -49,7 +49,7 @@ import { businessStatsLabel } from '@/lib/business-stats';
 import { mainMark, markAddress, markDistance, miniMapPoints, placeMarks, spotWhen } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
-import { floatingSurfaceShadow } from '@/lib/surface-styles';
+import { CLEAR_GLASS, floatingSurfaceShadow, PHOTO_SCRIM } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { setFeaturedDish } from '@/lib/business-pro';
@@ -158,6 +158,7 @@ function makeStyles(t: Theme) {
     hero: { height: HERO_HEIGHT, backgroundColor: 'transparent', overflow: 'hidden' },
     heroImgMuted: { opacity: 0.55 },
     heroGradient: { ...StyleSheet.absoluteFillObject },
+    heroScrim: { position: 'absolute', top: 0, left: 0, right: 0 },
     ownEmptyNav: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8 },
     ownNewsDot: { position: 'absolute', top: 8, right: 8, width: 8, height: 8, borderRadius: 4 },
     heroNav: { position: 'absolute', left: Layout.screen, right: Layout.screen, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
@@ -832,9 +833,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Entra a tu cuenta y revisa tu conexión.'));
     }
   };
-  // Al seguir, una barra dice que llegarán avisos y deja silenciarlos ahí
-  // mismo, como YouTube al suscribirte. Se va cuando la persona la cierra,
-  // silencia o se mueve por la ficha; nunca por tiempo.
+  // Al seguir, el aviso de abajo (components/toast) dice que llegarán avisos y deja cambiarlos
+  // ahí mismo, como YouTube al suscribirte; sin cuenta, pide entrar para recibirlos. Se va solo a
+  // los 4 s, al cerrarlo o al moverse por la ficha.
   // Nombre sobre la foto: dos líneas en Type.screen o Type.title y hasta tres
   // en Type.section, que conservan el interlineado de la fuente de marca
   // (encogerla a mano lo abre y corta acentos). Nunca se corta con «…» salvo
@@ -884,8 +885,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const heroHeight = Math.max(HERO_HEIGHT, insets.top + 8 + 44 + 16 + identityHeight + 44);
   // La foto de fondo siempre cubre el encabezado aunque crezca por un nombre largo.
   const backdropHeight = heroHeight + 120;
-  const [followToast, setFollowToast] = useState(false);
+  // Un aviso a la vez: seguir, entrar para recibir los avisos o la cuenta copiada.
+  const [toast, setToast] = useState<{ kind: 'follow' | 'account' | 'copied'; text?: string } | null>(null);
   const toastScrollY = useRef<number | null>(null);
+  const showToast = (next: NonNullable<typeof toast>) => { toastScrollY.current = null; setToast(next); };
   const handleFollowPress = async () => {
     if (isSaved) { setFollowMenu(true); return; }
     await handleToggleSaved();
@@ -893,15 +896,19 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       supabase.auth.getSession(),
       getRemoteNotificationPreferences().catch(() => null),
     ]);
-    if (data.session && prefs?.patioPublications) {
+    if (!data.session || data.session.user.is_anonymous) {
+      // Sin cuenta lo sigues en este teléfono, pero el lugar no te cuenta ni te llegan sus avisos:
+      // la cuenta se pide aquí, cuando sirve (Parco y Jev, 24 dic 2026: 55 % al seguir, guardar o
+      // reseñar; 1 % al abrir la app).
+      showToast({ kind: 'account' });
+    } else if (prefs?.patioPublications) {
       // Al seguir, como YouTube: «Personalizadas» (la fila del servidor llega
       // un momento después).
       setNotifyMode((current) => current ?? 'digest');
-      toastScrollY.current = null;
-      setFollowToast(true);
+      showToast({ kind: 'follow' });
     }
   };
-  useEffect(() => { if (!isSaved) setFollowToast(false); }, [isSaved]);
+  useEffect(() => { if (!isSaved) setToast((current) => (current?.kind === 'copied' ? current : null)); }, [isSaved]);
 
   // Like por platillo: micro-señal de compromiso de fricción casi cero,
   // independiente de la reseña completa (lib/dish-likes.ts).
@@ -939,6 +946,16 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const backToTopShown = useRef(false);
   const backToTopOpacity = useRef(new Animated.Value(0)).current;
   const [backToTopVisible, setBackToTopVisible] = useState(false);
+  // Sobre la foto, la barra de estado en blanco, como el vidrio (Apple: lo de encima de una foto,
+  // claro); ya en la tarjeta, la del tema.
+  const overPhotoRef = useRef(true);
+  const [overPhoto, setOverPhoto] = useState(true);
+  const followPhoto = (y: number) => {
+    const next = y < heroHeight - insets.top;
+    if (next === overPhotoRef.current) return;
+    overPhotoRef.current = next;
+    setOverPhoto(next);
+  };
   const updateBackToTop = (y: number) => {
     const delta = y - lastScrollY.current;
     lastScrollY.current = y;
@@ -1448,6 +1465,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   return (
     <View style={s.container}>
       <Stack.Screen options={{ headerShown: false }} />
+      <StatusBar style={overPhoto || theme.isDark ? 'light' : 'dark'} />
       <Animated.Image
         source={patio.photoUrl ? { uri: patio.photoUrl } : heroPhoto}
         style={[
@@ -1492,9 +1510,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               if (!reviewsNearRef.current && y + windowHeight * 1.5 >= menuFrame.current.cardY + reviewsY.current) markReviewsNear();
               if (returnRef.current?.armed && Math.abs(y - returnRef.current.y) < 120) clearReturn();
               updateBackToTop(y);
-              if (followToast) {
+              followPhoto(y);
+              if (toast) {
                 if (toastScrollY.current === null) toastScrollY.current = y;
-                else if (Math.abs(y - toastScrollY.current) > 48) setFollowToast(false);
+                else if (Math.abs(y - toastScrollY.current) > 48) setToast(null);
               }
               if (y >= 0) pullDismissed.current = false;
               if (!own && y < -PULL_TO_DISMISS_THRESHOLD && !pullDismissed.current) {
@@ -1513,6 +1532,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             locations={[0, 0.62, 1]}
             style={s.heroGradient}
           />
+          {/* El velo de 35 % detrás del vidrio transparente de arriba (Apple, Materials). */}
+          <LinearGradient pointerEvents="none" colors={PHOTO_SCRIM} style={[s.heroScrim, { height: insets.top + 8 + 44 + 24 }]} />
           {/* Identidad sobre la foto, en la misma retícula de 16 que volver y
               compartir: el nombre a todo lo ancho (baja de tamaño si es largo)
               con el sello pegado a la última palabra y, debajo, una línea con
@@ -1580,10 +1601,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   onPress={() => router.push('/perfil-editar')}
                   accessibilityRole="button"
                   accessibilityLabel="Editar perfil">
-                  <BlurView intensity={theme.isDark ? 24 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
-                  <View style={[StyleSheet.absoluteFillObject, { backgroundColor: theme.glass }]} />
-                  <Text style={[s.followPillText, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit allowFontScaling={true}>Editar perfil</Text>
-                  <Edge radius={Radius.compact} />
+                  <BlurView intensity={CLEAR_GLASS.intensity} tint={CLEAR_GLASS.tint} style={StyleSheet.absoluteFillObject} />
+                  <View style={[StyleSheet.absoluteFillObject, { backgroundColor: CLEAR_GLASS.wash }]} />
+                  <Text style={[s.followPillText, { color: CLEAR_GLASS.ink }]} numberOfLines={1} adjustsFontSizeToFit allowFontScaling={true}>Editar perfil</Text>
+                  <Edge radius={Radius.compact} onPhoto />
                 </TouchableOpacity>
               )}
               {!own && (
@@ -1596,12 +1617,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                     accessibilityRole="button"
                     accessibilityState={{ selected: isSaved }}
                     accessibilityLabel={isSaved ? `Siguiendo a ${patio.name}, notificaciones: ${PATIO_NOTIFY_LABELS[notifyMode ?? 'digest']}` : `Seguir a ${patio.name}`}>
-                    {isSaved && <BlurView intensity={theme.isDark ? 24 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />}
-                    {isSaved && <View style={[StyleSheet.absoluteFillObject, { backgroundColor: theme.glass }]} />}
-                    <Text style={[s.followPillText, { color: isSaved ? theme.text : '#FFFFFF' }]} numberOfLines={1} adjustsFontSizeToFit allowFontScaling={true}>{isSaved ? 'Siguiendo' : 'Seguir'}</Text>
+                    {/* «Siguiendo», en el vidrio transparente de la foto, como los círculos de arriba. */}
+                    {isSaved && <BlurView intensity={CLEAR_GLASS.intensity} tint={CLEAR_GLASS.tint} style={StyleSheet.absoluteFillObject} />}
+                    {isSaved && <View style={[StyleSheet.absoluteFillObject, { backgroundColor: CLEAR_GLASS.wash }]} />}
+                    <Text style={[s.followPillText, { color: CLEAR_GLASS.ink }]} numberOfLines={1} adjustsFontSizeToFit allowFontScaling={true}>{isSaved ? 'Siguiendo' : 'Seguir'}</Text>
                     {/* La campana dice cómo te llegan sus notificaciones (Todas, Personalizadas o Ninguna), como el «Suscrito» de YouTube. */}
-                    {isSaved && <Ionicons name={PATIO_NOTIFY_ICONS[notifyMode ?? 'digest']} size={14} color={muted ? theme.textSecondary : theme.text} />}
-                    {isSaved && <Edge radius={Radius.compact} />}
+                    {isSaved && <Ionicons name={PATIO_NOTIFY_ICONS[notifyMode ?? 'digest']} size={14} color={muted ? CLEAR_GLASS.muted : CLEAR_GLASS.ink} />}
+                    {isSaved && <Edge radius={Radius.compact} onPhoto />}
                   </TouchableOpacity>
                 </View>
               )}
@@ -1623,20 +1645,20 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           <View style={[s.heroNav, { top: insets.top + 8 }]}>
             {own ? (
               <View ref={shareAnchor} collapsable={false}>
-                <GlassIcon name="arrow-redo-outline" onPress={patio.hasTodayMenu ? () => setOwnShareMenu(true) : handleShare} label="Compartir" />
+                <GlassIcon onPhoto name="arrow-redo-outline" onPress={patio.hasTodayMenu ? () => setOwnShareMenu(true) : handleShare} label="Compartir" />
               </View>
-            ) : <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />}
+            ) : <GlassIcon onPhoto name="chevron-back" onPress={handleBack} label="Volver" />}
             <View style={{ flexDirection: 'row', gap: 8 }}>
-              {!own && patioId && <ContentSafetyMenu targetType="patio" targetId={patioId} />}
+              {!own && patioId && <ContentSafetyMenu targetType="patio" targetId={patioId} onPhoto />}
               {own ? <>
                 <View>
-                  <GlassIcon name="notifications-outline" onPress={() => router.push('/resenas')} label={ownNews ? 'Actividad, tienes novedades' : 'Actividad'} />
+                  <GlassIcon onPhoto name="notifications-outline" onPress={() => router.push('/resenas')} label={ownNews ? 'Actividad, tienes novedades' : 'Actividad'} />
                   {ownNews && <View pointerEvents="none" style={[s.ownNewsDot, { backgroundColor: theme.accent }]} />}
                 </View>
-                <GlassIcon name="settings-outline" onPress={() => router.push('/perfil')} label="Ajustes" />
+                <GlassIcon onPhoto name="settings-outline" onPress={() => router.push('/perfil')} label="Ajustes" />
               </> : (
                 <View ref={shareAnchor} collapsable={false}>
-                  <GlassIcon name="arrow-redo-outline" onPress={handleShare} label="Compartir" />
+                  <GlassIcon onPhoto name="arrow-redo-outline" onPress={handleShare} label="Compartir" />
                 </View>
               )}
             </View>
@@ -1939,7 +1961,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 </View>
               </View>
               {showTransfer && !!transferAccount && (
-                <TransferAccountBox account={transferAccount} titular={patio.transferTitular} style={s.transferBox} />
+                <TransferAccountBox account={transferAccount} titular={patio.transferTitular} style={s.transferBox}
+                  onCopied={(text) => showToast({ kind: 'copied', text })} />
               )}
               {showSchedule && !!patio.weeklyHours?.length && (
                 <Group style={s.schedule}>
@@ -2259,7 +2282,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       )}
       {/* Volver a donde estabas después de un salto: va en el lugar de «Volver
           arriba» (un solo control flotante a la vez). */}
-      {!!returnTo && !followToast && (
+      {!!returnTo && !toast && (
         <View style={[s.backToTopDock, { bottom: backToTopBottom }]} pointerEvents="box-none">
           <View style={[s.returnPillShadow, floatingSurfaceShadow(theme.isDark)]}>
             <TouchableOpacity style={s.returnPill} onPress={goBackFromJump} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={returnTo.label}>
@@ -2271,7 +2294,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           </View>
         </View>
       )}
-      {longFicha && !followToast && !returnTo && (
+      {longFicha && !toast && !returnTo && (
         <Animated.View
           pointerEvents={backToTopVisible ? 'box-none' : 'none'}
           accessibilityElementsHidden={!backToTopVisible}
@@ -2283,7 +2306,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             transform: [{ translateY: backToTopOpacity.interpolate({ inputRange: [0, 1], outputRange: [backToTopBottom + 48, 0] }) }],
           }]}>
           <View style={[s.backToTop, floatingSurfaceShadow(theme.isDark)]}>
-            <GlassIconButton icon="arrow-up" iconSize={18} accessibilityLabel="Volver arriba" onPress={scrollToTop} />
+            <GlassIcon name="arrow-up" label="Volver arriba" onPress={scrollToTop} />
           </View>
         </Animated.View>
       )}
@@ -2306,11 +2329,22 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           }
         }}
       />
-      {followToast && (
+      {toast?.kind === 'follow' && (
         <Toast icon="notifications-outline" bottom={insets.bottom + 16}
-          text={notifyMode === 'every' ? 'Te avisaremos cuando publique' : 'Saldrá en tu resumen del día'}
-          action={{ label: 'Cambiar', accessibilityLabel: 'Cambiar avisos de este lugar', onPress: () => { setFollowToast(false); setFollowMenu(true); } }}
-          onClose={() => setFollowToast(false)} />
+          text={notifyMode === 'every' ? 'Listo: te avisamos en cuanto publique' : 'Saldrá en tu resumen del día'}
+          action={{ label: 'Cambiar', accessibilityLabel: 'Cambiar avisos de este lugar', onPress: () => { setToast(null); setFollowMenu(true); } }}
+          onClose={() => setToast(null)} />
+      )}
+      {toast?.kind === 'account' && (
+        <Toast icon="notifications-outline" bottom={insets.bottom + 16} text="Entra para recibir sus avisos"
+          action={{ label: 'Entrar', accessibilityLabel: 'Entrar para recibir los avisos de este lugar', onPress: () => {
+            setToast(null);
+            router.push({ pathname: '/comunidad-acceso', params: { returnTo: `/patio/${patio?.id ?? ''}`, para: 'avisos' } });
+          } }}
+          onClose={() => setToast(null)} />
+      )}
+      {toast?.kind === 'copied' && !!toast.text && (
+        <Toast icon="copy-outline" bottom={insets.bottom + 16} text={toast.text} onClose={() => setToast(null)} />
       )}
       <ActionSheet
         visible={ownShareMenu}

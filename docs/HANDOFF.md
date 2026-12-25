@@ -1,5 +1,14 @@
 # HANDOFF
 
+## Cierre 2026-12-25 (Claude) · Sus lugares como destacadas, listas guardadas en el mapa y dos vidrios — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 24 y 25 dic). Sus lugares de una persona en el
+buscador (abre como el Mapa de inicio) y en su perfil, en aros como las destacadas de Instagram; tus
+listas guardadas filtran el mapa como las tuyas; la cuenta se pide cuando sirve; dos vidrios como
+Apple y el aviso que se va a los 4 s; la regla B del logo, la voz B+C y las piezas de redes. El
+horario y las caras se quedan como estaban; los tips, después. Nada que aplicar en Supabase.
+**Siguiente:** QA de Parco en su iPhone; el dominio, el manifiesto y las licencias de fuentes.
+
 ## Cierre 2026-12-23 (Claude) · QA de Parco: el Mapa y Mi Patio al momento, los pagos al centro y sin IA — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 23 dic). De la QA de Parco del 22 en la

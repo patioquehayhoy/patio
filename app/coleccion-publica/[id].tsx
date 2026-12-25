@@ -118,7 +118,7 @@ function PublicCollection() {
       const byId = new Map(patios.map((patio) => [patio.id, patio]));
       setPlaces(list.places.map((place) => ({ id: place.id, nombre: place.nombre, patio: byId.get(place.id) ?? null, note: placeNote(place.note, reviews.get(place.id)) })));
       setOwn(mine);
-      if (savedHere) void refreshSavedList({ id: list.id, ref: list.ref, title: list.title, ownerId: list.ownerId, ownerName: list.ownerName, count: list.places.length }).catch(() => {});
+      if (savedHere) void refreshSavedList({ id: list.id, ref: list.ref, title: list.title, ownerId: list.ownerId, ownerName: list.ownerName, count: list.places.length, placeIds: list.places.map((place) => place.id) }).catch(() => {});
       if (!mine && openedRef.current !== list.id) { openedRef.current = list.id; track('list_opened', { places: list.places.length }); }
       setState('ready');
     } catch {
@@ -154,7 +154,7 @@ function PublicCollection() {
     setSavedToast(next);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     try {
-      await setListSaved({ id: item.id, ref: item.ref, title: item.title, ownerId: item.ownerId, ownerName, count: places.length }, next);
+      await setListSaved({ id: item.id, ref: item.ref, title: item.title, ownerId: item.ownerId, ownerName, count: places.length, placeIds }, next);
     } catch {
       setSaved(!next);
       setSavedToast(false);

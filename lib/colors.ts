@@ -18,6 +18,12 @@ export const Colors = {
   fill:          'rgba(118,118,128,0.12)',  // El único gris («3 Tertiary» de Apple)
   glass:         'rgba(255,255,255,0.62)', // Capas glass sobre claro
   button:        '#111214',
+  // Semáforo del horario (24 dic 2026): verde abierto, ámbar cierra en 30 min o menos (siempre con
+  // «Cierra 19:00» escrito) y cerrado en el gris discreto. Sin rojo: en Patio el rojo es lo que
+  // borra (Apple: un color no significa dos cosas). El verde de antes, #1F9D55, tenía la misma
+  // claridad que el gris: con daltonismo eran el mismo punto (ΔE 5.7; con este, 10.5).
+  open:          '#15803D',  // 5.0:1 sobre blanco
+  closing:       '#B88600',  // 3.3:1 sobre blanco
 
   // ── Oscuro ──
   bgDark:            '#0A0B0D',  // Fondo oscuro (Figma v02)
@@ -37,6 +43,8 @@ export const Colors = {
   raisedDark:        '#636366',
   glassDark:         'rgba(20,20,22,0.55)',
   buttonDark:        '#F8F8F5',
+  openDark:          '#30D158',  // el verde de iOS en oscuro, 8.4:1 sobre la tarjeta
+  closingDark:       '#FFD60A',  // el amarillo de iOS en oscuro, 12:1
 };
 
 /**

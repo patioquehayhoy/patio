@@ -23,7 +23,23 @@ export type SavedList = {
   savedAt: string;
   /** El servidor ya la tiene: si después no viene de ahí, su dueño la quitó. */
   synced?: boolean;
+  /** Sus lugares, para filtrar el Mapa con ella como con una lista tuya (25 dic 2026). */
+  placeIds?: string[];
 };
+
+// En Listas, una guardada filtra el Mapa igual que una tuya (Parco, 25 dic 2026: «que sea un
+// filtro o que se vean en el mapa como las demás»): va en `collectionIds` con este prefijo.
+const FILTER_PREFIX = 'guardada:';
+export const savedListFilterId = (id: string) => `${FILTER_PREFIX}${id}`;
+export const isSavedListFilterId = (id: string) => id.startsWith(FILTER_PREFIX);
+
+// Quien enseña las guardadas se entera de cada cambio (guardar, quitar, sus lugares).
+const listeners = new Set<() => void>();
+export function subscribeSavedLists(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
+}
+const changed = () => { listeners.forEach((listener) => listener()); };
 
 export type SharedListPlace = { id: string; nombre: string; note?: string };
 export type SharedList = {
@@ -51,7 +67,10 @@ async function readSaved(): Promise<SavedList[]> {
   return Array.isArray(parsed) ? parsed.filter((item): item is SavedList => !!item && typeof item.id === 'string' && typeof item.title === 'string') : [];
 }
 
-const writeSaved = (lists: SavedList[]) => AsyncStorage.setItem(SAVED_LISTS_KEY, JSON.stringify(lists));
+const writeSaved = async (lists: SavedList[]) => {
+  await AsyncStorage.setItem(SAVED_LISTS_KEY, JSON.stringify(lists));
+  changed();
+};
 
 /** Las que guardaste, de la más reciente a la más vieja. */
 export async function getSavedLists(): Promise<SavedList[]> {
@@ -95,6 +114,21 @@ export async function refreshSavedList(list: Omit<SavedList, 'savedAt' | 'synced
     const current = await readSaved();
     if (current.some((item) => item.id === list.id)) await writeSaved(current.map((item) => (item.id === list.id ? { ...item, ...list } : item)));
   });
+}
+
+/** Sus lugares para el Mapa: los que ya se saben o, si no, los de hoy, y se quedan guardados. */
+export async function savedListPlaces(list: SavedList): Promise<string[]> {
+  if (list.placeIds) return list.placeIds;
+  const found = await openSharedList(list.ref);
+  if (!found) { await forgetSavedList(list.ref); return []; }
+  const placeIds = found.places.map((place) => place.id);
+  await refreshSavedList({ id: list.id, ref: list.ref, title: found.title, ownerId: found.ownerId, ownerName: found.ownerName, count: placeIds.length, placeIds });
+  return placeIds;
+}
+
+/** Las guardadas como listas para filtrar (`matchesFoodieFilters`): su id de filtro y sus lugares. */
+export function savedListFilters(lists: readonly SavedList[]): { id: string; patioIds: string[] }[] {
+  return lists.map((list) => ({ id: savedListFilterId(list.id), patioIds: list.placeIds ?? [] }));
 }
 
 /**
@@ -147,6 +181,12 @@ export async function syncSavedLists(): Promise<void> {
     id: String(row.id), ref: text(row.code) || String(row.id), title: text(row.title), ownerId: text(row.owner_id),
     ownerName: text(row.owner_name), count: Number(row.places ?? 0), savedAt: text(row.saved_at), synced: true,
   }));
+  // Sus lugares se quedan los que ya se sabían si no cambió cuántos son; si cambió, se piden otra vez.
+  const placesHere = new Map((await getSavedLists()).map((item) => [item.id, item]));
+  for (const item of remote) {
+    const here = placesHere.get(item.id)?.placeIds;
+    if (here && here.length === item.count) item.placeIds = here;
+  }
   const remoteIds = new Set(remote.map((item) => item.id));
   const missing = await withStorageLock(SAVED_LISTS_KEY, async () => {
     const local = await readSaved();

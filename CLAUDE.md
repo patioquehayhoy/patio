@@ -232,6 +232,15 @@ Panels flotantes (sheets, bottom bars, overlays, controles sobre mapa) deben usa
   `floatingSurfaceShadow` (opacidad 0.08 claro / 0.14 oscuro, radio 12,
   offset 0/4, elevación 4). Sheets apoyados abajo y cards de contenido sin sombra.
 - Cards de contenido (menú, lista) NO usan blur — fondo `t.surface` normal
+- **Dos vidrios, como Apple** (HIG, Materials; Parco, 24 dic 2026: «homologado o lo que funcione
+  mejor»; `lib/surface-styles.ts`): `regularGlass` sobre la interfaz (lo de arriba) y
+  `CLEAR_GLASS` sobre una foto (la ficha): casi transparente, ícono, texto y contorno en blanco,
+  igual en claro y en oscuro, con el velo de 35 % arriba de la foto (`PHOTO_SCRIM`) y la barra de
+  estado en blanco mientras se ve la foto. Un solo círculo de vidrio, `GlassIcon` de 44 (`onPhoto`
+  sobre la foto); se borró el de 40 con fondo sólido (`GlassIconButton`).
+- **El aviso de abajo** (`components/toast.tsx`) es la única excepción a «nunca por un `setTimeout`»
+  (Parco y Jev, 24 dic 2026: 62 %): se va solo a los 4 s, como el Snackbar de Android; no se va
+  mientras el dedo está encima y, con VoiceOver o TalkBack, se queda hasta que lo cierres.
 
 ## Gradientes
 

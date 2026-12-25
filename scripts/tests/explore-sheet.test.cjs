@@ -295,6 +295,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     sheetMode: null, topMatchPerPatio: [{ patio: patios[0], item: { name: 'Mole' } }], visiblePatios: patios, idleMode: false, searchInputRef: { current: null },
     closeSheet() { throw new Error('Search swipe must preserve mole'); }, closeSearch() {}, clearSavedMapFilter() {},
     here: null, searchFrom: initialRegion, submittedQuery: 'mole', handleQueryChange(text) { controller.query = text; }, handleSubmitSearch() {}, searchFor() {}, openSearch() {}, setAiMode() {}, setVisibleRegion() {}, markMapMoved() {},
+    person: null, showPerson() {}, removePerson() {}, clearSearch() {},
   };
   const filters = {}; const filterContext = { filters, setFilters() {} };
   const tabScroll = { onScroll() {}, reveal() {} };
@@ -327,6 +328,9 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     '@/lib/patio-card-info': { patioCardAccessibilityLabel: (patio) => `Abrir ${patio.name}` },
     '@/lib/collections': { getCollections: async () => [] },
     '@/lib/typography': { noWidow: (v) => v },
+    '@/lib/person-places': { peekPersonOnMap: () => null, loadPersonOnMap: async () => null },
+    '@/components/saved-lists-group': { useSavedLists: () => [] },
+    '@/lib/saved-lists': { savedListFilters: () => [] },
   });
   const screen = f.load('app/explorar.tsx').default;
   let tree = f.render(screen); let items = nodes(tree);
@@ -371,4 +375,260 @@ test('the real map screen restores its tabs after swipe and reopens results on s
   assert.equal(markers[0].props.accessibilityLabel, '2 lugares, acercar mapa');
   assert.equal(nodes(markers[0]).some(n => n.type === 'Text'), false, 'Far grouped points have no visible numbers');
   f.unmount();
+});
+
+// Los lugares de alguien en el Mapa (Parco, 24 dic 2026; `docs/design/mapa-de-alguien-2026-12-24.png`):
+// la persona va dentro del buscador como token (Apple, Search fields) y filtra todo lo demás.
+function exploreController(searched) {
+  const patios = [
+    { id: 'a', name: 'La Clandestina', categories: ['Bar'], latitude: 19.41, longitude: -99.16, km: 0.35 },
+    { id: 'b', name: 'Tacos Beto', categories: ['Tacos'], latitude: 19.42, longitude: -99.17, km: 0.2 },
+    { id: 'c', name: 'Fonda Margarita', categories: ['Fondita'], latitude: 19.39, longitude: -99.17, km: 2.1 },
+  ];
+  const f = fixture({
+    'react-native': { Keyboard: { dismiss() {} }, Alert: { alert() {} }, Share: { share() {} } },
+    '@react-navigation/native': { useFocusEffect() {} },
+    '@/lib/typography': { noWidow: (v) => v },
+    '@/lib/aiSearch': { fetchAiSearchIntent: async () => null },
+    '@/lib/flags': { isFlagOn: () => false },
+    '@/lib/review-search': { localReviewTerms: () => [], searchReviews: async () => new Map() },
+    '@/lib/favorites': { getFavoritePatioIds: async () => [], peekFavoritePatioIds: () => [], toggleFavoritePatio: async () => [] },
+    '@/lib/first-save-offer': { offerLunchReminderOnce: async () => {} },
+    '@/lib/horario': { estaAbiertoAhora: () => true },
+    // Hay tacos en a y en b; c es una fonda.
+    '@/lib/menu': { searchLiveMenus: async (term, all) => { searched.push(term); return all.filter((patio) => patio.id !== 'c').map((patio) => ({ patio, section: 'TACOS', item: { name: 'Tacos', price: '20' }, score: 80 })); } },
+    '@/lib/patios': { fetchPublicFonditas: async () => patios, knownPublicPlaces: () => patios },
+    '@/lib/menu-store': { getFonditaId: () => null },
+    '@/lib/visits': { rememberVisitPlaces: async () => {} },
+    '@/lib/saved-map-filters': { getSavedMapCategories: async () => [], peekSavedMapCategories: () => [], setSavedMapCategories: async () => {} },
+    '@/lib/geo': { distanceKm: () => 0 },
+    '@/lib/place-map': { inRegion: () => true, placeAreas: () => '', placeWhere: (patio) => ({ ...patio, key: patio.id }), searchOrigin: (_here, region) => region },
+    '@/lib/use-known-location': { useKnownLocation: () => [null] },
+    '@/lib/analytics': { setAnalyticsZone() {}, track() {} },
+  });
+  const hook = f.load('lib/controllers/useFoodieExploreController.ts').useFoodieExploreController;
+  return { ...f, render: () => f.render(hook) };
+}
+const settle = () => new Promise((resolve) => setImmediate(resolve));
+const ids = (map) => map.topMatchPerPatio.map((match) => match.patio.id);
+
+test('someone in the search field: all their places, what you type only inside them, and every way out takes them away', async () => {
+  const searched = [];
+  const f = exploreController(searched);
+  let map = f.render();
+  assert.equal(map.isFiltering, false);
+  const arturo = { id: 'arturo', name: 'Arturo M.', placeIds: ['c', 'a', 'cerrado'] };
+  map.showPerson(arturo); map = f.render();
+  assert.equal(map.isFiltering, true);
+  assert.equal(map.searchActive, true, 'the search field shows their name');
+  assert.equal(map.searchAutoFocus, false, 'from the profile the keyboard stays down');
+  assert.equal(map.query, '');
+  assert.equal(map.searchPending, false, 'their places are known: nothing to wait for');
+  assert.deepEqual(ids(map), ['a', 'c'], 'all their places, the nearest first; one no longer on Patio is left out');
+  assert.ok(map.topMatchPerPatio.every((match) => match.section === 'LUGAR'), 'each one with its usual row');
+  assert.deepEqual(searched, [], 'showing their places searches nothing');
+
+  map.handleQueryChange('tacos'); map = f.render();
+  map.handleSubmitSearch(); map = f.render();
+  await settle(); map = f.render();
+  assert.deepEqual(ids(map), ['a'], 'b has tacos but is not theirs');
+  map.handleQueryChange(''); map = f.render();
+  assert.deepEqual(ids(map), ['a', 'c'], 'clearing the text goes back to all their places');
+
+  map.handleQueryChange('tacos'); map = f.render();
+  map.handleSubmitSearch(); map = f.render();
+  await settle(); map = f.render();
+  map.removePerson(); map = f.render();
+  assert.equal(map.person, null);
+  assert.equal(map.query, 'tacos', 'removing them keeps what you typed, like a token in Mail');
+  assert.deepEqual(ids(map), ['b', 'a'], 'and searches the whole map');
+
+  for (const way of ['clearSearch', 'closeSearch', 'openNearby', 'openSaved', 'closeSheet']) {
+    map.showPerson(arturo); map = f.render();
+    assert.equal(map.person, arturo);
+    map[way](); map = f.render();
+    assert.equal(map.person, null, `${way} takes them away`);
+  }
+  map.showPerson(arturo); map = f.render();
+  map.clearSearch(); map = f.render();
+  assert.equal(map.isFiltering, false, 'the ✕ clears their name and the text, like iOS');
+  map.showPerson(arturo); map = f.render();
+  map.searchFor('Tacos Beto'); map = f.render();
+  assert.equal(map.person, null, 'a search asked from elsewhere (the branches store) is a new search');
+  await settle();
+  f.unmount();
+});
+
+test('the search field carries the person as a token: no placeholder, the ✕ and backspace take it away', () => {
+  const f = fixture({
+    'react-native': {
+      StyleSheet: { create: (v) => v, absoluteFillObject: {} }, useWindowDimensions: () => ({ fontScale: 1 }),
+      View: 'View', Text: 'Text', TextInput: 'TextInput', TouchableOpacity: 'TouchableOpacity', Pressable: 'Pressable',
+    },
+    '@expo/vector-icons': { Ionicons: 'Icon' }, 'expo-blur': { BlurView: 'BlurView' },
+    ...pieces,
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, glass: 'glass', fill: 'fill', surface: 'surface', text: 'text', textSecondary: 'sec', accent: 'accent' } }) },
+    '@/lib/typography': { noWidow: (v) => v },
+  });
+  const { SearchField, TOKEN } = f.load('components/search-field.tsx');
+  let removed = 0; let cleared = 0;
+  const field = (props) => nodes(f.render(SearchField, { value: '', placeholder: '¿Qué se te antoja?', onCancel() {}, onClear: () => { cleared++; }, ...props }));
+  const token = { label: 'María Fernanda G.', onRemove: () => { removed++; } };
+  let items = field({});
+  assert.equal(items.find((n) => n.type === 'TextInput').props.placeholder, '¿Qué se te antoja?');
+  assert.ok(!items.some((n) => n.props.accessibilityLabel === 'Borrar búsqueda'), 'nothing to clear in an empty field');
+
+  items = field({ token });
+  const input = items.find((n) => n.type === 'TextInput');
+  assert.equal(input.props.placeholder, undefined, 'with a token there is no placeholder, like iOS');
+  const chip = items.find((n) => n.type === 'Pressable');
+  assert.equal(chip.props.accessibilityLabel, 'Lugares de María Fernanda G.');
+  assert.equal(chip.props.style[0].minHeight, TOKEN.height);
+  assert.equal(chip.props.style[0].borderRadius, TOKEN.height / 4, 'its corner is its height ÷ 4');
+  const name = nodes(chip).find((n) => n.type === 'Text');
+  assert.equal(name.props.numberOfLines, 1, 'a name never wraps');
+  assert.equal(name.props.adjustsFontSizeToFit, true, 'a long name gets smaller instead');
+  assert.equal(Math.round(15 * name.props.minimumFontScale), 11, 'down to 11 at the most');
+  assert.equal(nodes(chip).find((n) => n.type === 'AvatarCircle').props.size, TOKEN.avatar);
+  chip.props.onAccessibilityAction({ nativeEvent: { actionName: 'remove' } });
+  assert.equal(removed, 1, 'VoiceOver removes it with its action');
+  input.props.onKeyPress({ nativeEvent: { key: 'Backspace' } });
+  assert.equal(removed, 2, 'backspace in the empty field removes it');
+  items.find((n) => n.props.accessibilityLabel === 'Borrar búsqueda').props.onPress();
+  assert.equal(cleared, 1, 'the ✕ shows with only the token and clears everything');
+
+  items = field({ token, value: 'tacos' });
+  items.find((n) => n.type === 'TextInput').props.onKeyPress({ nativeEvent: { key: 'Backspace' } });
+  assert.equal(removed, 2, 'backspace with text deletes the text, never the token');
+  f.unmount();
+});
+
+test('their places: what they reviewed first, then their profile lists; a private profile you do not follow shows nothing', async () => {
+  const rows = { user_profiles: null, collections: [], reviews: [] };
+  let follow = 'none'; let me = 'yo';
+  const query = (table) => {
+    const chain = { select: () => chain, eq: () => chain, order: () => chain, limit: () => chain,
+      maybeSingle: async () => ({ data: rows[table], error: null }),
+      then: (resolve) => resolve({ data: rows[table], error: null }) };
+    return chain;
+  };
+  const f = fixture({
+    '@/lib/supabase': { supabase: { from: query, auth: { getUser: async () => ({ data: { user: { id: me } } }) } } },
+    '@/lib/profile-privacy': { getFollowStatus: async () => follow },
+  });
+  const places = f.load('lib/person-places.ts');
+  assert.deepEqual(places.personPlaceIds(['a', 'b'], [{ placeIds: ['b', 'c'] }, { placeIds: ['a', 'd'] }]), ['a', 'b', 'c', 'd']);
+  assert.equal(places.placesOnPatio(['a', 'b', 'gone'], new Set(['a', 'b', 'x'])), 2, 'only the places on Patio count');
+
+  assert.equal(await places.loadPersonOnMap('arturo'), null, 'someone who does not exist, or blocked you');
+  rows.user_profiles = { user_id: 'arturo', display_name: 'Arturo M.', avatar_url: 'cara.jpg', visibility: 'private' };
+  rows.reviews = [{ negocio_id: 'a' }, { negocio_id: 'b' }, { negocio_id: 'a' }];
+  rows.collections = [{ id: 'l', collection_places: [{ negocio_id: 'c', sort_order: 2 }, { negocio_id: 'b', sort_order: 1 }] }];
+  assert.equal(await places.loadPersonOnMap('arturo'), null, 'a private profile you do not follow');
+  follow = 'accepted';
+  const arturo = await places.loadPersonOnMap('arturo');
+  assert.deepEqual(arturo, { id: 'arturo', name: 'Arturo M.', avatarUrl: 'cara.jpg', placeIds: ['a', 'b', 'c'] });
+  assert.equal(places.peekPersonOnMap('arturo'), arturo, 'remembered for the map');
+  follow = 'none'; me = 'arturo';
+  assert.ok(await places.loadPersonOnMap('arturo'), 'your own, even private');
+});
+
+// «Sus lugares» en su perfil (Parco, 24 dic 2026, opción A de docs/design/sus-lugares-escala-2026-12-24.png):
+// bajo «Seguir», su mapa y un círculo por giro, como las historias destacadas de Instagram.
+test('their places on their profile: their map, then one circle per giro from most to least, each opening the map with that giro', () => {
+  const categories = fixture().load('lib/patio-categories.ts');
+  assert.equal(categories.categoryCountWord('Fondita', 1), 'fondita');
+  assert.equal(categories.categoryCountWord('Fondita', 820), 'fonditas');
+  assert.equal(categories.categoryCountWord('Café', 2), 'cafés');
+  assert.equal(categories.categoryCountWord('Venta en casa', 3), 'ventas en casa');
+  assert.equal(categories.categoryCountWord('Otro', 2), null, 'what someone wrote is not pluralized by guessing');
+  assert.equal(categories.categoryCountWord('constructor', 2), null);
+
+  const f = fixture({
+    '@/lib/supabase': { supabase: {} },
+    '@/lib/profile-privacy': { getFollowStatus: async () => 'none' },
+  });
+  const { placesByGiro } = f.load('lib/person-places.ts');
+  const places = new Map([
+    ['a', { categories: ['Fondita'] }], ['b', { categories: ['Café', 'Postres'] }], ['c', { categories: ['Fondita', 'Fondita'] }],
+    ['d', { categories: ['Café'] }], ['e', { categories: ['Otro'] }], ['f', { categories: ['Tacos'] }], ['g', { categories: ['Postres'] }],
+  ]);
+  assert.deepEqual(placesByGiro(['a', 'b', 'c', 'd', 'e', 'f', 'gone', 'a'], places), [
+    { category: 'Fondita', count: 2 }, { category: 'Café', count: 2 }, { category: 'Tacos', count: 1 }, { category: 'Postres', count: 1 },
+  ], 'most first, ties in the taxonomy order; a place with two giros counts in both, like the map filter; each place once');
+  assert.deepEqual(placesByGiro([], places), []);
+
+  const g = fixture({
+    '@/components/business-category-icon': { BusinessCategoryIcon: 'BusinessCategoryIcon' },
+    '@/lib/map-style': { MAP_TINT: { light: { land: 'land', park: 'park', road: 'road' }, dark: { land: 'night', park: 'park', road: 'road' } } },
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, fill: 'fill', line: 'line', text: 'text', textSecondary: 'sec', accent: 'accent' } }) },
+  });
+  const { ProfilePlaces, placeStep } = g.load('components/profile-places.tsx');
+  assert.deepEqual([placeStep(31.6), placeStep(68.3), placeStep(77.8), placeStep(120.2)], [76, 77, 86, 129], 'the widest name + 8, never under 76');
+  const opened = [];
+  const draw = (props) => nodes(g.render(ProfilePlaces, { name: 'Fer G.', total: 1248, giros: [{ category: 'Fondita', count: 820 }, { category: 'Café', count: 1 }], onOpen: (giro) => opened.push(giro ?? 'todos'), ...props }));
+  // Los componentes de adentro se pintan como React: hasta llegar a lo nativo.
+  const deep = (node) => {
+    if (Array.isArray(node)) return node.flatMap(deep);
+    if (!node || typeof node !== 'object') return [];
+    if (typeof node.type === 'function') return deep(node.type(node.props));
+    return [node, ...deep(node.props?.children)];
+  };
+  const items = deep(g.render(ProfilePlaces, { name: 'Fer G.', total: 1248, giros: [{ category: 'Fondita', count: 820 }, { category: 'Café', count: 1 }], onOpen: (giro) => opened.push(giro ?? 'todos') }));
+  const buttons = items.filter((n) => n.props.accessibilityRole === 'button');
+  assert.deepEqual(buttons.map((n) => n.props.accessibilityLabel), ['Todos, 1,248 lugares de Fer G.', '820 fonditas de Fer G.', '1 café de Fer G.'], 'its map first, then its giros, said whole');
+  assert.ok(buttons.every((n) => n.props.accessibilityHint === 'Ver en el mapa' && n.props.activeOpacity === 0.7));
+  const texts = items.filter((n) => n.type === 'Text');
+  const shown = texts.filter((n) => n.props.numberOfLines === 1);
+  assert.deepEqual(shown.map((n) => n.props.children), ['Todos', 'Fonditas', 'Cafés'], 'like highlights, a name under each ring: how many, the map and VoiceOver say it');
+  const measured = texts.filter((n) => n.props.onLayout);
+  assert.deepEqual(measured.map((n) => n.props.children), ['Todos', 'Fonditas', 'Cafés'], 'each name is measured whole, so none gets cut');
+  assert.equal(shown.length + measured.length, texts.length);
+  assert.equal(items.filter((n) => n.props.style?.[1]?.backgroundColor === 'accent').length, 5, 'its map, with a dot per place up to five');
+  assert.ok(items.some((n) => n.type === 'BusinessCategoryIcon' && n.props.category === 'Fondita' && n.props.size === 24));
+  buttons.forEach((button) => button.props.onPress());
+  assert.deepEqual(opened, ['todos', 'Fondita', 'Café']);
+  // Desde la orilla, deslizar regresa: la fila no se queda con el dedo.
+  assert.ok(items.some((n) => n.props.style?.[1]?.width === 16 && n.props.style?.[0]?.left === 0));
+  assert.equal(draw({ total: 0 }).length, 0, 'without places on Patio there is no row');
+  const one = deep(g.render(ProfilePlaces, { name: 'Fer G.', total: 1, giros: [], onOpen() {} }));
+  assert.equal(one.filter((n) => n.props.style?.[1]?.backgroundColor === 'accent').length, 1, 'one place, one dot');
+  assert.equal(one.find((n) => n.props.accessibilityRole === 'button').props.accessibilityLabel, 'Todos, 1 lugar de Fer G.');
+  // La fila espera su paso y no brinca; medida, un paso para todos y el primer aro en 16.
+  const props = { name: 'Fer G.', total: 1248, giros: [{ category: 'Venta en casa', count: 3 }, { category: 'Café', count: 1 }], onOpen() {} };
+  const fresh = fixture({
+    '@/components/business-category-icon': { BusinessCategoryIcon: 'BusinessCategoryIcon' },
+    '@/lib/map-style': { MAP_TINT: { light: { land: 'land', park: 'park', road: 'road' }, dark: { land: 'night', park: 'park', road: 'road' } } },
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, fill: 'fill', line: 'line', text: 'text', textSecondary: 'sec', accent: 'accent' } }) },
+  });
+  const Fresh = fresh.load('components/profile-places.tsx').ProfilePlaces;
+  const waiting = deep(fresh.render(Fresh, props));
+  assert.deepEqual(waiting.find((n) => n.type === 'ScrollView').props.style, { opacity: 0 }, 'not seen until it knows its step');
+  waiting.filter((n) => n.type === 'Text' && n.props.onLayout).forEach((n) => n.props.onLayout({ nativeEvent: { layout: { width: { Todos: 31.6, 'Ventas en casa': 120.2, Cafés: 30 }[n.props.children] } } }));
+  const ready = deep(fresh.render(Fresh, props));
+  const row = ready.find((n) => n.type === 'ScrollView');
+  assert.equal(row.props.style, false);
+  const columns = ready.filter((n) => n.props.accessibilityRole === 'button');
+  assert.ok(columns.every((n) => n.props.style[1].width === 129), 'one step for all, from the widest name');
+  assert.equal(columns[0].props.style[1].marginLeft, 16 - (129 - 60) / 2, 'large text: the first ring stays at 16');
+  assert.deepEqual(row.props.contentContainerStyle, { paddingHorizontal: 0 });
+
+  // El Mapa: con alguien y un giro, ese giro en Filtros; con su mapa, todos.
+  const explore = fs.readFileSync(path.resolve(__dirname, '../../app/explorar.tsx'), 'utf8');
+  assert.match(explore, /setFilters\(\(current\) => \(\{ \.\.\.current, categories: giro \? \[giro\] : \[\] \}\)\);\n\s+showPerson\(found\);/);
+  const profile = fs.readFileSync(path.resolve(__dirname, '../../app/foodie/[id].tsx'), 'utf8');
+  assert.match(profile, /rememberPersonOnMap\(\{ id: profile\.user_id, name: author\.name, avatarUrl: profile\.avatar_url, placeIds \}\);/, 'the map takes them without asking again');
+  assert.match(profile, /if \(root\) router\.replace\(href\);\n\s+else router\.dismissTo\(href\);/, 'your tab moves to the map; someone else’s goes back to the map below');
+  assert.match(profile, /<ProfilePlaces style=\{s\.places\} name=\{author\.name\} total=\{placesTotal\} giros=\{giros\} onOpen=\{openPlaces\} \/>\n\s+\{\/\* Un ícono por sección/, 'under «Seguir», above the tabs, and only when you can see the profile');
+});
+
+test('no results with someone in the search field talks about their places', () => {
+  const copy = fixture().load('lib/search-copy.ts');
+  assert.equal(copy.noResultsTitle('Chilaquiles'), 'Uy, por aquí no hay chilaquiles');
+  assert.equal(copy.noResultsInPerson('Tacos', false), 'Uy, en sus lugares no hay tacos');
+  assert.equal(copy.noResultsInPerson('algo barato para desayunar cerca', false), 'Uy, en sus lugares no hay nada así');
+  assert.equal(copy.noResultsInPerson('', true), 'Uy, con estos filtros no queda ninguno de sus lugares');
+  assert.equal(copy.noResultsInPerson('', false), 'Uy, sus lugares todavía no salen en Patio');
+  assert.equal(copy.noResultsInPersonHint('', true, 'Arturo M.'), 'Quita un filtro para ver todos sus lugares.');
+  assert.equal(copy.noResultsInPersonHint('tacos', true, 'Arturo M.'), 'Quita a Arturo M. del buscador para buscar en todo el mapa.');
 });

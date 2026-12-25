@@ -19,7 +19,7 @@ import { Button } from '@/components/button';
 import { PhotoBusy } from '@/components/busy';
 import { CompactButton } from '@/components/compact-button';
 import { Edge } from '@/components/edge';
-import { GlassIconButton } from '@/components/glass-button';
+import { GlassIcon } from '@/components/glass-icon';
 import { PosterCard, posterFromMenu } from '@/components/menu-poster-card';
 import { SectionBar } from '@/components/section-bar';
 import { BottomContentFade } from '@/components/bottom-content-fade';
@@ -1228,15 +1228,15 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             la única acción destacada, «Publicar» o «Actualizar». */}
         <View style={[s.nav, { paddingTop: insets.top + 6 }]}>
           <View ref={leaveRef} collapsable={false} style={s.navLead}>
-            <GlassIconButton
-              icon={live ? 'close' : 'chevron-back'}
-              accessibilityLabel={live ? 'Cerrar' : 'Volver a Menús'}
+            <GlassIcon
+              name={live ? 'close' : 'chevron-back'}
+              label={live ? 'Cerrar' : 'Volver a Menús'}
               onPress={leave}
             />
           </View>
           <View style={s.navActions}>
           {!selecting && !menuEmpty && <View ref={toolsRef} collapsable={false}>
-            <GlassIconButton icon="ellipsis-horizontal" accessibilityLabel="Más: vista previa y seleccionar platillos" onPress={() => { Keyboard.dismiss(); setToolsMenu(true); }} />
+            <GlassIcon name="ellipsis-horizontal" label="Más: vista previa y seleccionar platillos" onPress={() => { Keyboard.dismiss(); setToolsMenu(true); }} />
           </View>}
           {!live && !plannedFor && <View ref={scheduleRef} collapsable={false}>
             <CompactButton tone="neutral" icon="time-outline" label="Programar" disabled={menuEmpty || publishing} maxFontSizeMultiplier={1.2} onPress={() => { Keyboard.dismiss(); setScheduleMenu('hold'); }} accessibilityLabel="Programar menú" />
@@ -1381,9 +1381,9 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           return (
             <View style={[s.previewRoot, { paddingTop: insets.top }]}>
               <View style={s.previewNav}>
-                <GlassIconButton icon="close" accessibilityLabel="Seguir editando" onPress={() => setPreviewOpen(false)} />
+                <GlassIcon name="close" label="Seguir editando" onPress={() => setPreviewOpen(false)} />
                 <Text style={s.previewTitle} accessibilityRole="header">Vista previa</Text>
-                <View style={{ width: 40 }} />
+                <View style={{ width: 44 }} />
               </View>
               <ScrollView contentContainerStyle={s.previewScroll} showsVerticalScrollIndicator={false}>
                 <PosterCard fecha={fecha} businessName={getFonditaName() || 'Tu negocio'} {...poster} />
@@ -1546,7 +1546,7 @@ function makeStyles(c: FonderoColors) {
     // Barra de arriba (HIG, Toolbars): «‹» y el nombre a la izquierda;
     // El nombre del menú y, a la derecha, la acción destacada.
     nav: { minHeight: NAV_HEIGHT, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center', gap: 12 },
-    navLead: { width: 40, minHeight: 44, justifyContent: 'center' },
+    navLead: { width: 44, minHeight: 44, justifyContent: 'center' },
     navActions: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 8, paddingVertical: 4 },
     menuIdentity: { marginBottom: 16 },
     menuNameLabel: { ...Type.label, color: c.textSecondary, marginBottom: 6 },

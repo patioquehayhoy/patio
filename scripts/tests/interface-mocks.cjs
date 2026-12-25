@@ -28,6 +28,8 @@ const pieces = {
   '@/components/choice': { Chip: 'Chip', DayDots: 'DayDots', Segmented: 'Segmented', IconTabs: 'IconTabs' },
   '@/components/compact-button': { CompactButton: 'CompactButton' },
   '@/components/follow-button': { FollowButton: 'FollowButton' },
+  // «Sus lugares» en un perfil (24 dic 2026): su mapa y sus giros; tiene su prueba en explore-sheet.
+  '@/components/profile-places': { ProfilePlaces: 'ProfilePlaces' },
   '@/components/glass-icon': { GlassIcon: 'GlassIcon' },
   '@/components/verified-mark': { VerifiedMark: 'VerifiedMark' },
   '@/components/sheet-grabber': { SheetGrabber: 'SheetGrabber' },

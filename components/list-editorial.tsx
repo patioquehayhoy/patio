@@ -1,13 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { AvatarCircle } from '@/components/avatar-circle';
 import { FriendsLine } from '@/components/friend-faces';
 import { Lit, usePressed } from '@/components/group';
+import { LOGO_BACKGROUND, PlaceTileFill, usePlaceTile } from '@/components/patio-identity-icon';
 import { friendsAcross, friendsListLine, useFriendsByPlace } from '@/lib/friends-by-place';
 import { opaque } from '@/lib/colors';
-import { placeTileCandidates } from '@/lib/place-tile';
 import type { Patio } from '@/lib/patios';
 import { Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -99,16 +97,14 @@ function AuthorDot({ author, first = false }: { author: { name: string; handle?:
   );
 }
 
-/** La fotito de un lugar: lo mismo que su recuadro de 44 (logo, foto o dibujo), a 24. */
+/** La fotito de un lugar: lo mismo que su recuadro de 44 (logo, foto o dibujo, con la misma pieza), a 24. */
 function PlaceThumb({ patio, first }: { patio: Patio; first: boolean }) {
   const { theme } = useTheme();
-  const [best] = placeTileCandidates(patio);
+  const place = usePlaceTile(patio);
   return (
     // El gris de siempre, pero opaco: encimadas, una no se ve a través de la otra.
-    <View style={[s.thumb, { backgroundColor: opaque(theme.fill, theme.bg), borderColor: theme.bg }, !first && s.thumbNext]}>
-      {best.kind === 'icon'
-        ? <Ionicons name={best.icon as keyof typeof Ionicons.glyphMap} size={14} color={theme.textSecondary} />
-        : <Image source={{ uri: best.uri }} style={s.thumbImage} contentFit="cover" />}
+    <View style={[s.thumb, { backgroundColor: place.tile.kind === 'logo' ? LOGO_BACKGROUND : opaque(theme.fill, theme.bg), borderColor: theme.bg }, !first && s.thumbNext]}>
+      <PlaceTileFill patio={patio} place={place} glyph={14} />
     </View>
   );
 }
@@ -125,7 +121,6 @@ const s = StyleSheet.create({
   // Un filo del color del lienzo separa las fotitos, como las caras.
   thumb: { width: THUMB + 2, height: THUMB + 2, borderRadius: Radius.tag, borderCurve: 'continuous', borderWidth: 1, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   thumbNext: { marginLeft: -6 },
-  thumbImage: { width: '100%', height: '100%' },
   line: { ...Type.note, flexShrink: 1 },
   friends: { marginTop: 8 },
   // Baja 3 para quedar centrado en el renglón de 20.

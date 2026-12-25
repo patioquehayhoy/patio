@@ -11,7 +11,7 @@ import { Layout, Type, useTheme } from '@/lib/theme';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
-import { GlassIconButton } from '@/components/glass-button';
+import { GlassIcon } from '@/components/glass-icon';
 import { PosterCard } from '@/components/menu-poster-card';
 import { noWidow } from '@/lib/typography';
 import { track } from '@/lib/analytics';
@@ -68,7 +68,7 @@ export default function PreviewScreen() {
     <View style={s.root}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={[s.top, { top: insets.top + 6 }]}>
-        <GlassIconButton icon="chevron-back" accessibilityLabel="Volver" onPress={handleBack} />
+        <GlassIcon name="chevron-back" label="Volver" onPress={handleBack} />
         <Text style={s.topTitle} allowFontScaling={true}>Póster</Text>
         <View style={s.navBtn} />
       </View>

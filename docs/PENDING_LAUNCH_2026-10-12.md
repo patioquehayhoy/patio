@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-23
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-25
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -14,6 +14,89 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Licencia de fuentes · aviso de privacidad · build · reenvío a Apple · prueba cerrada
   de Play (12 personas, 14 días) con los primeros negocios.
 
+
+## Corte 2026-12-25 (Claude)
+
+- [x] Sus lugares en su perfil, como las destacadas de Instagram (opción A de
+  `docs/design/sus-lugares-instagram-2026-12-25.png`): aro de 60, «Todos» y un aro por giro con su
+  nombre; un paso para todos, medido, sin cortes ni brincos.
+- [x] El mapa de una persona abre como el Mapa de inicio, sin el panel de resultados.
+- [x] Tus listas guardadas, en Listas del mapa y de Patios: con su autor, se palomean y filtran igual.
+- [x] Las caras de una lista se quedan («Ana, Luis y 3 más siguen estos lugares», Jev 61 %).
+- [x] El horario abierto se queda como está (Parco: «ya no le movamos al hueco»;
+  `docs/design/horario-hueco-2026-12-25.png`).
+- [ ] **QA de Parco:** los aros en tu perfil y en el de alguien (tocar «Todos» y un giro, regresar;
+  letra grande y oscuro); palomear una lista guardada en el mapa; la persona en el buscador.
+- [ ] Si vuelve el «panel raro» al entrar desde los aros, los pasos o un video.
+
+## Corte 2026-12-24 (Claude)
+
+- [x] Sus lugares en el buscador: una persona como ficha (token de Apple) que filtra el Mapa a lo que
+  reseñó y a las listas de su perfil; la ✕ y borrar la quitan. Una sola persona (Parco).
+- [x] Sus lugares en su perfil (Parco, opción A de `docs/design/sus-lugares-escala-2026-12-24.png`):
+  círculos de 64 bajo «Seguir», como las destacadas de Instagram. El primero es su mapa con todos y
+  luego uno por giro con su número y su palabra («820 fonditas»). Tocar uno abre el Mapa con esa
+  persona y ese giro en Filtros (`components/profile-places.tsx`). Excepción nueva en la prueba del
+  sistema. El Mapa ya agrupa más de mil lugares (6 × 5, sin números).
+- [ ] **QA de Parco:** sus lugares en tu perfil y en el de alguien: tocar el mapa y un giro, y regresar.
+- [x] Logo, regla B (Parco, 24 dic, `docs/design/logo-uso-2026-12-24.png`): la P donde ya saben que es
+  Patio (lo que publica la cuenta, su foto, el ícono, dentro de la app); Patio, grande y solo, donde
+  quien no nos conoce tiene que leer el nombre (entrada, cierre, vista previa, póster). En el sistema
+  (Marca 01), en las piezas de redes y en el póster de Compartir: Patio en tinta arriba del par (antes
+  la P gris al 45 %, 4 dic).
+- [ ] **QA de Parco:** el póster de Compartir (vista previa del editor y la imagen que se manda).
+- [x] Vista previa al compartir: aprobada tal cual (`docs/design/compartir-vista-previa-2026-12-24.png`,
+  ya con la regla B). Depende del dominio: páginas web con su imagen de vista previa, enlaces universales
+  y `lib/share-patio.ts` con el enlace https (el mensaje es solo el enlace).
+- [x] Vista previa del lugar y la lista (25 dic, Parco y Jev): la foto arriba a lo ancho y una tira negra abajo
+  solo con el texto; **«Patio» arriba a la izquierda, sobre la foto**, con el velo de la ficha (35 %, solo en esa
+  esquina) (`docs/design/decidir-2026-12-24/18-patio-en-la-foto.png`, opción A). Sin precio (va en el texto de
+  WhatsApp); en la lista, el círculo de quien la armó; lo largo baja 26 → 21 → 17 → 15. Jev: «Patio» y no la P
+  (78 % y 90 %). Se construye con el dominio y las licencias de las fuentes.
+- [x] Piezas dentro de cada red con la regla B y su objetivo de Meta (Reel · Reconocimiento; carrusel ·
+  Interacción; historia y Estado · Tráfico; cartel y vista previa · Promoción de la app), con las zonas
+  seguras de T1 (`docs/design/redes-formatos-2026-12-24.png`, generadores en `docs/design/redes-2026-12-24/`).
+- [x] Bares: no en el arranque (Parco, 24 dic; Jev en `docs/research/jev-bares-2026-12-24.json`: al 80 % de
+  los negocios le parece mal). Siguen dentro de «Bebidas». Fotos para redes: comida, lugares y gente
+  mezclados (42 %).
+- [ ] Vigilar bares: búsquedas de bar, cantina o mezcal y listas con lugares de Bebidas; si crecen, se reabre.
+- [x] Línea del QR: «Escanea: menú de hoy, horario y cómo llegar» (C, Jev 83 %). Línea del cierre:
+  «Búscanos como Patio» (B: presencia a la marca, no al dominio), con las insignias oficiales de App Store
+  y Google Play (`docs/design/redes-2026-12-24/insignias/`: Apple primero, las dos negras y del mismo alto,
+  un cuarto de su alto entre ellas). Ya en los stills de redes y el cartel (Parco, 24 dic).
+- [x] Piezas de redes aprobadas; la P se queda donde está (Parco, 24 dic).
+- [x] Vista previa del perfil a lo ancho: el mapa primero y cinco giros (Parco: sobraba a la derecha).
+- [x] Bienvenida D en la app (Parco, 24 dic): «Lo que guisaron hoy, en tu cel» y «Fondas, taquerías y
+  cafés de tu colonia: checa cuánto cuesta y a qué hora cierran» (`app/onboarding.tsx`).
+- [x] Segunda vuelta, respuestas de Parco (25 dic; `docs/design/decidir-2026-12-24/6` a `12`; Jev en
+  `docs/research/jev-subtitulo-firma-2026-12-24.json`):
+  - Voz B+C para invitar, «tampoco tan corriente» (nada de «sacar»): bienvenida 2 y 3 («tienen promo»,
+    «la quincena»), permisos, cuenta y el aviso al seguir («Listo: te avisamos en cuanto publique»). Ya en
+    el sistema (Escritura) y en el agente de contenido.
+  - Subtítulo E «Dónde comer hoy, cerca de ti», ya en `docs/STORE_SUBMISSION_DRAFT_2026-10-09.md`.
+  - Firma del cartel: Patio, con la regla B.
+  - Carrusel: A2 descartada (la P a la derecha «se ve rara»); el número se queda en A.
+  - Vista previa del perfil aprobada. La lista regresa a como estaba, más el círculo de su autor, y el
+    lugar, como estaba; los dos con su caso largo (`compartir.py`).
+- [ ] **Después (Parco, 25 dic: «dejemos para después los tips»):** el tip de la primera vez con dibujo,
+  junto a lo que explica y sin spotlight (opción B de `docs/design/tip-visual-2026-12-25.png`; Jev en
+  `docs/research/jev-tips-visuales-2026-12-25.json`: 72 % lo entiende más rápido, 50 % lo prueba, estorba
+  0.9 de 4 y negocios 63 %; el spotlight, 3 %, estorba 1.5 y a un negocio con prisa 2.0), y la tarjeta de
+  novedades como Claude para después de una actualización (`docs/design/tips-novedades-2026-12-25.png`: el
+  dibujo hasta arriba, la ✕ encima, el texto a la izquierda y un botón que lleva a lo nuevo). Dos piezas del
+  sistema con VoiceOver; uno al día como máximo y nunca a quien ya lo usó (Apple, Offering help).
+- [ ] Manifiesto a la voz: con palabras de Parco (él da la voz; yo acomodo).
+- [ ] Antes de salir, sin insignia de descarga: Apple la permite solo con la app en la tienda (antes, la
+  de preventa).
+- [ ] Propuesta (video de avatares): dos iniciales en quien no tiene foto, como Contactos de iOS (hoy
+  va una). Sin colores por persona: rompe el gris único.
+- [ ] **Parco compra el dominio:** quehayhoy.mx seguía libre el 24 dic (NIC México; quehayhoy.com está
+  ocupado). Luego, enlaces web: hoy los enlaces son
+  `patio://` y no abren sin la app. Lo necesitan el cartel con QR y todo lo que se comparte fuera.
+- [ ] Piezas para redes (`docs/design/contenido-redes-2026-12-24.png`): Parco escribe el texto; luego
+  la app genera la captura, el cartel y la lista (el póster de Estados ya existe).
+- [ ] Después del lanzamiento: listas «estilo Notion» (etiquetas, notas y orden por lugar; Mapstr y
+  Beli), sobre todo para cafés (`docs/research/MERCADO_2026-12-24.md`).
 
 ## Corte 2026-12-23 (Claude)
 
@@ -102,7 +185,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   Código, Sucursal, Corregir platillo, Reseña y Póster.
 - [ ] **QA de Parco:** «+» → Menú de hoy, Partir del último, Deja listo lo de mañana y la ficha;
   la barra de abajo en esas siete pantallas, con el teclado abierto en Promoción.
-- [ ] Parco: ¿sigue la pestaña «Platillos»? Salía de la lista de platillos (still 9).
+- [x] Se queda «Menús» (Parco, 24 dic): «Platillos» salía de la lista para palomear, que ya no existe.
 
 ## Corte 2026-12-20 (Claude)
 
@@ -115,10 +198,10 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Crear y Menús desde cero: el recetario (Jev 54 % diario, 84 % carta fija; stills 9 a 11).
 - [x] Construidos Hoy, el «+» con menú anclado y «Lo de hoy»; migración 20261220120000 aplicada.
 - [ ] **QA de Parco:** Hoy (claro, oscuro, letra grande), el «+» y Deja listo lo de mañana. (Lo de hoy para palomear se quitó el 21 dic.)
-- [ ] Pestaña «Platillos» en lugar de Menús (still 9): espera a Parco desde el 21 dic.
+- [x] Pestaña «Platillos» en lugar de Menús (still 9): no; se queda «Menús» (Parco, 24 dic).
 - [ ] «Se acabó» en la carta, que vuelve solo mañana.
 - [ ] Hoy para carta fija («Tu carta»). La primera vez se queda en Crear (21 dic; el still 11 salía de palomear).
-- [ ] Editar Hoy (elegir y ordenar tarjetas): sin decidir, no se construyó.
+- [ ] Después del lanzamiento: Editar Hoy (elegir y ordenar tarjetas; Parco, 24 dic).
 
 ## Corte 2026-12-18 (Claude)
 
@@ -691,8 +774,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   planes definidos. Después, inscribirse al Small Business Program.
 - [ ] Cuenta de revisión con código fijo en servidor (ver
   [consolas](STORE_CONSOLES_2026-11-11.md) §7).
-- [ ] Decidir: WhatsApp del negocio en la ficha (recomendado) y documento de
-  estrategia (piloto, Fundadores, creadores, redes).
+- [x] WhatsApp del negocio en la ficha: hecho (15 nov, `lib/business-contact.ts`).
+- [ ] Documento de estrategia (piloto, Fundadores, creadores, redes).
 - [x] Piloto ubicado: «las favelas de Polanco» (así las llama Lalo Villar) son
   la **Cerrada Lago Andrómaco**, Ampliación Granada (≈ 19.4421, −99.2008),
   detrás de Plaza Carso y junto a las vías. DENUE: 8 cocinas económicas en la

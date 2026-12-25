@@ -60,8 +60,10 @@ errores) y la validación en línea de Luke Wroblewski.
   Notificaciones → Menú de hoy → «Elegir lugares» para hacerlo de todos a la
   vez. Contra la fatiga de avisos: un aviso de menú por lugar al día y como
   máximo tres al día por persona (servidor). Al tocar «Seguir» aparece una
-  barra flotante «Te avisaremos cuando publique · Silenciar»; se va cuando la
-  persona la cierra, silencia o se mueve por la ficha, nunca por tiempo.
+  barra flotante «Listo: te avisamos en cuanto publique · Cambiar»; se va cuando la
+  persona la cierra, la cambia o se mueve por la ficha, o sola a los 4 s
+  (Parco y Jev, 24 dic 2026). Sin cuenta dice «Entra para recibir sus avisos ·
+  Entrar»: la cuenta se pide cuando sirve, nunca al abrir la app.
 - Ficha del lugar (2026-11-02, cerrado con Parco, revisado en simulador):
   - Identidad sobre la foto, en la misma retícula de 20 que volver y
     compartir: el nombre a todo lo ancho (dos líneas en `Type.screen` o

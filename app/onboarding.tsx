@@ -66,12 +66,12 @@ const PHOTO = {
 
 const SLIDES: Slide[] = [
   // El tono de barrio (Parco, 5 dic 2026; la primera, tal cual la eligió).
-  { key: 'mapa', title: 'La fondita de la esquina, en tu cel', art: 'map', photo: PHOTO.b5,
-    body: ['Checa ', { b: 'qué guisaron hoy' }, ', ', { b: 'cuánto cuesta' }, ' y ', { b: 'a qué hora cierran' }, '.'] },
+  { key: 'mapa', title: 'Lo que guisaron hoy, en tu cel', art: 'map', photo: PHOTO.b5,
+    body: [{ b: 'Fondas, taquerías y cafés' }, ' de tu colonia: checa ', { b: 'cuánto cuesta' }, ' y ', { b: 'a qué hora cierran' }, '.'] },
   { key: 'seguir', title: 'Sigue tus lugares', art: 'notice', photo: PHOTO.b1,
-    body: ['Te avisamos en cuanto ', { b: 'suben su menú' }, ' o tienen ', { b: 'promo' }, '. Tú decides de quién.'] },
+    body: ['Te avisamos en cuanto ', { b: 'suben su menú' }, ' o tienen ', { b: 'promo' }, ', antes de que se acabe.'] },
   { key: 'favoritos', title: 'Tus lugares de siempre', art: 'list', photo: PHOTO.b7,
-    body: ['Guárdalos por ', { b: 'ocasión' }, ' y ', { b: 'pásaselos' }, ' a quien quieras.'] },
+    body: ['Guárdalos por ', { b: 'ocasión' }, ' —la cita, el domingo, la quincena— y ', { b: 'pásaselos' }, ' a quien quieras.'] },
 ];
 
 const PERMS: { key: PermKey; icon: IoniconName; title: string; sub: string }[] = [
@@ -223,7 +223,7 @@ export default function OnboardingScreen() {
           <View style={[s.page, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}>
             <Image source={MARK} style={s.mark} resizeMode="contain" accessibilityLabel="Patio" />
             <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>Permisos</Text>
-            <Text style={s.lead} allowFontScaling={true}>{noWidow('Patio necesita un par de cosas antes de empezar.')}</Text>
+            <Text style={s.lead} allowFontScaling={true}>{noWidow('Dos cosas y arrancamos.')}</Text>
             <View style={s.perms}>
               {PERMS.map((row) => {
                 const state = perms[row.key];
@@ -234,15 +234,22 @@ export default function OnboardingScreen() {
                     activeOpacity={0.7}
                     onPress={() => void ask(row.key)}
                     accessibilityRole="button"
-                    accessibilityLabel={`${row.title}. ${row.sub}`}
+                    accessibilityLabel={`${row.title}. ${state === 'denied' ? 'No la diste' : row.sub}`}
+                    accessibilityHint={state === 'denied' ? 'Abre Ajustes' : undefined}
                     accessibilityState={{ checked: state === 'granted' }}>
-                    <View style={[s.permIcon, state === 'granted' && s.permIconOn]}>
-                      <Ionicons name={state === 'granted' ? 'checkmark' : row.icon} size={22} color={state === 'granted' ? Colors.text : '#FFFFFF'} />
+                    {/* Opción C (Parco y Jev, 23 dic 2026; docs/design/permisos-c-estados-2026-12-23.png):
+                        el ícono se queda en su recuadro y lo dado lleva la palomita a la derecha; lo
+                        negado dice «No la diste» y «Ajustes ›» (antes el ícono se volvía palomita y lo
+                        negado se veía igual que lo pendiente). */}
+                    <View style={s.permIcon}>
+                      <Ionicons name={row.icon} size={22} color="#FFFFFF" />
                     </View>
                     <View style={s.permCopy}>
                       <Text style={s.permTitle} allowFontScaling={true}>{row.title}</Text>
-                      <Text style={s.permSub} allowFontScaling={true}>{noWidow(state === 'denied' ? 'Actívalo en Ajustes' : row.sub)}</Text>
+                      <Text style={s.permSub} allowFontScaling={true}>{noWidow(state === 'denied' ? 'No la diste' : row.sub)}</Text>
                     </View>
+                    {state === 'granted' && <View style={s.permCheck}><Ionicons name="checkmark" size={16} color="#FFFFFF" /></View>}
+                    {state === 'denied' && <Text style={s.permSettings} allowFontScaling={true}>Ajustes ›</Text>}
                   </TouchableOpacity>
                 );
               })}
@@ -257,7 +264,7 @@ export default function OnboardingScreen() {
             <Collage photos={[PHOTO.b2, PHOTO.b6, PHOTO.b3, PHOTO.b8]} />
             <Image source={MARK} style={s.mark} resizeMode="contain" accessibilityLabel="Patio" />
             <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow('Crea tu cuenta')}</Text>
-            <Text style={s.lead} allowFontScaling={true}>{noWidow('Para seguir lugares, reseñar y no perder tus favoritos.')}</Text>
+            <Text style={s.lead} allowFontScaling={true}>{noWidow('Para seguir lugares, reseñar y que no se te pierda ninguno.')}</Text>
             <View style={s.cuentaActions}>
               <GlassButton label="Crear cuenta" disabled={routing} onPress={() => void finish(true)} />
               <TextButton label="Quizás más tarde" disabled={routing} onPress={() => void finish(false)} />
@@ -389,7 +396,8 @@ const s = StyleSheet.create({
   perms: { marginTop: 24 },
   permRow: { minHeight: 68, flexDirection: 'row', alignItems: 'center', gap: Layout.gap },
   permIcon: { width: Layout.tile, height: Layout.tile, borderRadius: Radius.option, borderCurve: 'continuous', backgroundColor: 'rgba(255,255,255,0.14)', alignItems: 'center', justifyContent: 'center' },
-  permIconOn: { backgroundColor: '#FFFFFF' },
+  permCheck: { width: 24, height: 24, borderRadius: 12, backgroundColor: Colors.accent, alignItems: 'center', justifyContent: 'center' },
+  permSettings: { ...Type.body, fontWeight: '700', color: Colors.accent },
   permCopy: { flex: 1, minWidth: 0 },
   permTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: '#FFFFFF' },
   permSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(255,255,255,0.62)' },

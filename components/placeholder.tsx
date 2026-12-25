@@ -239,6 +239,15 @@ export function ProfileShape() {
         <Line type={Type.body} width="78%" style={s.profileBio} />
         <Bone width="100%" height={Layout.compact} radius={Radius.compact} style={s.profileButton} />
       </View>
+      {/* Sus lugares (components/profile-places): su mapa y sus giros, aros de 60 a 76 uno de otro. */}
+      <View style={s.profilePlaces}>
+        {[0, 1, 2, 3].map((index) => (
+          <View key={index} style={s.profilePlace}>
+            <Bone width={60} height={60} round />
+            <Line type={Type.caption} width={44} style={s.profilePlaceName} />
+          </View>
+        ))}
+      </View>
       <View style={s.profileTabs}>
         {[0, 1, 2].map((index) => <View key={index} style={s.profileTab}><Bone width={20} height={20} /></View>)}
       </View>
@@ -371,6 +380,10 @@ const s = StyleSheet.create({
   profileStats: { flexDirection: 'row', gap: 24, marginTop: 4 },
   profileBio: { marginTop: 12 },
   profileButton: { marginTop: 12 },
+  // El primer aro en 16: columnas de 76 con 8 de cada lado del aro.
+  profilePlaces: { flexDirection: 'row', paddingHorizontal: 8, marginTop: 16 },
+  profilePlace: { width: 76, alignItems: 'center' },
+  profilePlaceName: { marginTop: 6 },
   profileTabs: { marginTop: 16, height: 44, flexDirection: 'row' },
   profileTab: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   profilePosts: { paddingTop: 8 },

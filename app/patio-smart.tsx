@@ -1,6 +1,6 @@
 import { Button } from '@/components/button';
 import { Field } from '@/components/field';
-import { GlassIconButton } from '@/components/glass-button';
+import { GlassIcon } from '@/components/glass-icon';
 import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
 import { BusinessCategoryIcon } from '@/components/business-category-icon';
 import { Ionicons } from '@expo/vector-icons';
@@ -364,7 +364,7 @@ export default function PatioSmartScreen() {
     <View style={[s.root, { backgroundColor: colors.bg }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={[s.nav, { paddingTop: insets.top + 8 }]}>
-        <GlassIconButton icon={stage === 'name' ? 'close' : 'chevron-back'} accessibilityLabel={stage === 'name' ? 'Cerrar' : 'Volver'} onPress={goBack} />
+        <GlassIcon name={stage === 'name' ? 'close' : 'chevron-back'} label={stage === 'name' ? 'Cerrar' : 'Volver'} onPress={goBack} />
         <View style={s.progress} accessibilityLabel={`Paso ${stepIndex + 1} de ${STEP_COUNT}`}>
           {Array.from({ length: STEP_COUNT }, (_, step) => step).map((step) => (
             <View

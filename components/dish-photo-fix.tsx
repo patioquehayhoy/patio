@@ -5,7 +5,7 @@ import { Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, T
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
-import { GlassIconButton } from '@/components/glass-button';
+import { GlassIcon } from '@/components/glass-icon';
 import type { DishPhoto } from '@/lib/dish-photos-order';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -48,7 +48,7 @@ export function DishPhotoFix({ photo, dish, dishOptions, onClose, onSave }: {
       <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <View style={s.nav}>
           <View style={s.navSpacer} />
-          <GlassIconButton icon="close" accessibilityLabel="Cerrar" onPress={onClose} />
+          <GlassIcon name="close" label="Cerrar" onPress={onClose} />
         </View>
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow('Corregir platillo')}</Text>
@@ -70,7 +70,7 @@ function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
     nav: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: Layout.navSide, paddingTop: 16, paddingBottom: 8 },
-    navSpacer: { width: 40, height: 40 },
+    navSpacer: { width: 44, height: 44 },
     content: { paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: Layout.section },
     title: { ...Type.section, color: t.text },
     thumb: { width: 96, height: 96, borderRadius: Radius.row, borderCurve: 'continuous', marginTop: 16, backgroundColor: t.border },

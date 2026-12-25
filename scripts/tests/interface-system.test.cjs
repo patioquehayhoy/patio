@@ -133,7 +133,9 @@ test('icons come in six sizes', () => {
     if (!jsx || POSTER.test(context.rel) || !/^(Ionicons|MaterialCommunityIcons|PatioGiros|PlaceIcon|BusinessCategoryIcon|PaymentIcon)$/.test(jsx.tag)) return;
     const size = /^\{([\d.]+)\}$/.exec(jsx.attrs.size ?? '');
     // El corazón grande que salta al dar me gusta a una foto o a la imagen de un aviso.
-    if (size && !SIZES.has(Number(size[1])) && !(context.rel === 'components/like-burst.tsx' && size[1] === '72')) wrong.push(`${context.at(context.node)} ${size[1]}`);
+    // Y el giro de 24 en los aros de «sus lugares» de un perfil (25 dic 2026, ver su prueba).
+    const exception = (context.rel === 'components/like-burst.tsx' && size?.[1] === '72') || (context.rel === 'components/profile-places.tsx' && size?.[1] === '24');
+    if (size && !SIZES.has(Number(size[1])) && !exception) wrong.push(`${context.at(context.node)} ${size[1]}`);
   });
   assert.deepEqual(wrong, []);
 });
@@ -165,7 +167,7 @@ test('every icon sits in the center of its box: the table comes from the fonts a
   assert.deepEqual(off, []);
   // Las piezas pasan cada ícono por iconCentering, con su nombre y su tamaño: lo que dibujan lo
   // eligen las pantallas. Los giros solo se dibujan con PatioGiros, que también.
-  const PIECES = ['group', 'action-sheet', 'compact-button', 'choice', 'post-actions', 'glass-icon', 'glass-button', 'business-category-icon'].map((name) => `components/${name}.tsx`);
+  const PIECES = ['group', 'action-sheet', 'compact-button', 'choice', 'post-actions', 'glass-icon', 'business-category-icon'].map((name) => `components/${name}.tsx`);
   const elements = geometry.iconElements(ts);
   assert.deepEqual(elements.filter((icon) => PIECES.includes(icon.rel) && !icon.centered).map((icon) => icon.at), []);
   assert.deepEqual(geometry.sourceFiles().filter((rel) => /PatioGiros\.ttf/.test(fs.readFileSync(path.join(root, rel), 'utf8'))), ['components/business-category-icon.tsx']);
@@ -246,13 +248,13 @@ test('glass fills its whole shape: the contour goes on top, never on the view th
   // `floatingEdge` en el estilo solo donde nada de adentro se recorta: su pieza, el anillo que ya va
   // en su propia vista encima del vidrio y dos que flotan con fondo propio.
   const EDGE_IN_STYLE = new Set([
-    'components/edge.tsx', 'components/glass-button.tsx',
+    'components/edge.tsx',
     'components/collapsing-header.tsx', 'components/rename-dialog.tsx',
   ]);
   assert.deepEqual(sources.filter(({ rel, sf }) => /floatingEdge\(/.test(sf.getFullText()) && !EDGE_IN_STYLE.has(rel)).map(({ rel }) => rel), []);
   const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
   // El círculo de vidrio: el contorno encima, con la curva del círculo que lo recorta.
-  assert.match(read('components/glass-icon.tsx'), /<Edge radius=\{22\} round \/>\n {4}<\/TouchableOpacity>/);
+  assert.match(read('components/glass-icon.tsx'), /<Edge radius=\{22\} round onPhoto=\{onPhoto\} \/>\n {6}<\/TouchableOpacity>/);
   assert.match(read('components/edge.tsx'), /borderCurve: round \? 'circular' : 'continuous'/);
   // El buscador: lo de adentro a 3 de la orilla por los cuatro lados (50 − 44 = 6).
   const search = read('components/search-field.tsx');
@@ -425,6 +427,7 @@ test('an outline is 1 point, in the line of Apple, and only on what it belongs t
     'app/foto-menu.tsx pageThumb', 'app/foto-menu.tsx shutterOuter', 'app/onboarding.tsx shutter', // cámara
     'components/choice.tsx gridFrame', // el ícono de la cuadrícula (Ionicons no lo trae), con el trazo de sus íconos
     'components/social-sign-in.tsx google', // el botón de Google con el filo de su guía de marca (#747775), 16 dic 2026
+    'components/profile-places.tsx ring', // el aro de «sus lugares» en un perfil, como las destacadas de Instagram (25 dic 2026)
   ]);
   const wrong = [];
   visit((context) => {
@@ -512,6 +515,22 @@ test('the verified seal is one piece, glued to the last word of the name', () =>
   assert.match(fs.readFileSync(path.join(root, 'components/verified-mark.tsx'), 'utf8'), /'\\u00A0'/, 'the seal brings its non-breaking space');
   // Un nombre que lleva el sello nunca ocupa todo el ancho: lo empujaría a la orilla.
   assert.doesNotMatch(fs.readFileSync(path.join(root, 'components/comment-thread.tsx'), 'utf8'), /author: \{ flex: 1/);
+});
+
+test('a place tile and a giro drawing come from one piece each, at any size', () => {
+  // Parco, 24 dic 2026: las fotitos de una lista en el perfil salían con «?». Dibujaban la olla
+  // de las fonditas (PatioGiros) con Ionicons, que no la trae. Lo de adentro del recuadro de un
+  // lugar sale de `usePlaceTile` + `PlaceTileFill`, y el dibujo de un giro, de `CategoryGlyph`.
+  const owners = { placeTileCandidates: 'components/patio-identity-icon.tsx', businessCategoryIcon: 'components/business-category-icon.tsx', placeIcon: 'components/patio-identity-icon.tsx' };
+  const wrong = [];
+  for (const { rel, sf } of sources) {
+    const text = sf.getFullText();
+    for (const [call, owner] of Object.entries(owners)) if (rel !== owner && new RegExp(`\\b${call}\\(`).test(text)) wrong.push(`${rel} calls ${call}`);
+    if (rel !== 'components/business-category-icon.tsx' && /PatioGiroGlyph/.test(text) && /\bIonicons\b/.test(text) && /startsWith\('patio-'\)/.test(text)) wrong.push(`${rel} picks the icon font itself`);
+  }
+  assert.deepEqual(wrong, []);
+  const thumb = fs.readFileSync(path.join(root, 'components/list-editorial.tsx'), 'utf8');
+  assert.match(thumb, /<PlaceTileFill /, 'the thumbnails of a list use the tile piece');
 });
 
 test('the row tokens add up to one text column, with the same air on every side of the tile', () => {
@@ -643,10 +662,10 @@ test('the bar fixed at the bottom is one piece, with its edge (Parco, 21 dic 202
 });
 
 
-test('the notice that floats at the bottom is one piece: following a place and saving someone’s list', () => {
+test('the notice that floats at the bottom is one piece: following a place, saving someone’s list and copying an account', () => {
   // Parco, 22 dic 2026: guardar una lista «no se sabe qué hace… ¿se guarda en…?». El aviso de
-  // cuando sigues un lugar pasó a components/toast y dice a dónde fue; se va al cerrarlo o al
-  // desplazarte, nunca por tiempo.
+  // cuando sigues un lugar pasó a components/toast y dice a dónde fue. Desde el 24 dic se va solo
+  // a los 4 s (Parco y Jev: 62 %), como el Snackbar de Android, y antes al cerrarlo o al desplazarte.
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
   const ficha = read('app/patio/[id].tsx');
   assert.match(ficha, /<Toast icon="notifications-outline"/);
@@ -654,5 +673,71 @@ test('the notice that floats at the bottom is one piece: following a place and s
   const list = read('app/coleccion-publica/[id].tsx');
   assert.match(list, /<Toast icon="bookmark-outline" text="Guardada en tus listas"/);
   assert.match(list, /Math\.abs\(y - toastScrollY\.current\) > 48\) setSavedToast\(false\)/);
-  assert.doesNotMatch(read('components/toast.tsx'), /setTimeout/);
+  const toast = read('components/toast.tsx');
+  assert.match(toast, /export const TOAST_MS = 4000;/);
+  // Mientras el dedo está encima no se va; con lector de pantalla se queda (el Snackbar de Android
+  // deja sin tiempo el que lleva acción con TalkBack); en Android, el «Tiempo para actuar».
+  assert.match(toast, /onTouchStart=\{\(\) => setHeld\(true\)\}/);
+  assert.match(toast, /if \(held \|\| reader !== false\) return;/);
+  assert.match(toast, /getRecommendedTimeoutMillis\(TOAST_MS\)/);
+  // Sin cuenta, seguir pide entrar ahí mismo para recibir los avisos (la cuenta, cuando sirve).
+  assert.match(ficha, /text="Entra para recibir sus avisos"/);
+  assert.match(ficha, /para: 'avisos'/);
+  // Copiar la cuenta: «Copiado» en el botón y el aviso, salvo Android 13 o más, que avisa solo.
+  assert.match(read('lib/clipboard.ts'), /Platform\.OS === 'android' && Number\(Platform\.Version\) >= 33/);
+  assert.match(read('components/transfer-account-box.tsx'), /if \(onCopied && !systemConfirmsCopy\(\)\) onCopied\(notice\);/);
+  assert.match(ficha, /<Toast icon="copy-outline"/);
+});
+
+test('the hours semáforo is one set of theme tokens: green open, amber closing (always with its text), gray closed, never red', () => {
+  // Parco, 24 dic 2026: «que el usuario no se pierda». Medido con el validador de gráficas: el verde
+  // de antes (#1F9D55) tenía la claridad del gris y con daltonismo eran el mismo punto.
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  const theme = read('lib/theme.tsx');
+  for (const token of ['open', 'closing', 'closed']) assert.match(theme, new RegExp(`\\n  ${token}: string;`), token);
+  assert.match(read('lib/colors.ts'), /open: {10}'#15803D'/);
+  assert.match(read('components/patio-status-indicator.tsx'), /info\.closingSoon \? theme\.closing : theme\.open\) : theme\.closed/);
+  const hard = sources.filter(({ rel, sf }) => rel !== 'lib/colors.ts' && /#1F9D55|#B88600|#15803D|#30D158|#FFD60A/i.test(sf.getFullText())).map(({ rel }) => rel);
+  assert.deepEqual(hard, [], 'the semáforo colors live only in lib/colors.ts');
+});
+
+test('one glass circle, two glasses like Apple: regular over the interface, clear over a photo', () => {
+  // Parco, 24 dic 2026: «homologado o lo que funcione mejor». Había dos círculos (el de la ficha, de
+  // 44, y otro de 40 con fondo sólido en Crear, el editor, la vista previa y la reseña) y el vidrio de
+  // la ficha era blanco en claro y oscuro en oscuro. Ahora, uno de 44; sobre la foto, el transparente
+  // (still C de docs/design/vidrio-claro-2026-12-24.png) con el velo de 35 % de Apple.
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.equal(fs.existsSync(path.join(root, 'components/glass-button.tsx')), false);
+  assert.deepEqual(sources.filter(({ sf }) => /GlassIconButton/.test(sf.getFullText())).map(({ rel }) => rel), []);
+  const icon = read('components/glass-icon.tsx');
+  assert.match(icon, /const glass = onPhoto \? CLEAR_GLASS : regularGlass\(theme\.isDark\);/);
+  assert.match(read('lib/surface-styles.ts'), /intensity: isDark \? 16 : 20, tint: isDark \? 'dark' : 'light'/);
+  const ficha = read('app/patio/[id].tsx');
+  const hero = ficha.slice(ficha.indexOf('<View style={[s.heroNav'), ficha.indexOf('{/* Card traslapada */}'));
+  assert.equal((hero.match(/<GlassIcon /g) ?? []).length, (hero.match(/<GlassIcon onPhoto /g) ?? []).length, 'every circle over the photo is clear');
+  assert.match(hero, /<ContentSafetyMenu targetType="patio" targetId=\{patioId\} onPhoto \/>/);
+  assert.match(ficha, /colors=\{PHOTO_SCRIM\}/);
+  assert.equal((ficha.match(/<Edge radius=\{Radius\.compact\} onPhoto \/>/g) ?? []).length, 2, '«Siguiendo» and «Editar perfil» in the clear glass');
+  assert.match(ficha, /<StatusBar style=\{overPhoto \|\| theme\.isDark \? 'light' : 'dark'\} \/>/);
+});
+
+test('their places on a profile: rings of 60 with their name below, like Instagram highlights, only there', () => {
+  // Excepción (Parco, 25 dic 2026, opción A de docs/design/sus-lugares-instagram-2026-12-25.png; el 24,
+  // círculos de 64 con número y palabra, «enormes»): el sistema no tenía un aro con su nombre debajo. Es
+  // el de las historias destacadas de Instagram: un aro de 60 con un filo, adentro su mapa o un círculo de
+  // 54 con el giro en 24 (el séptimo tamaño de ícono, solo aquí), y a 6 su nombre en 12/16. Un paso para
+  // todos, la palabra más ancha más 8 y nunca menos de 76, con el primer aro en 16: con letra grande
+  // crece, nunca se corta. Solo va en el perfil, bajo «Seguir».
+  const piece = fs.readFileSync(path.join(root, 'components/profile-places.tsx'), 'utf8');
+  assert.match(piece, /const RING = 60;\nconst INNER = 54;/);
+  assert.match(piece, /const MIN_STEP = 76;\nconst LABEL_AIR = 8;/);
+  assert.match(piece, /return Math\.max\(MIN_STEP, Math\.ceil\(widest\) \+ LABEL_AIR\);/);
+  assert.match(piece, /ring: \{ width: 60, height: 60, borderRadius: 30, borderWidth: 1, alignItems: 'center', justifyContent: 'center' \},\n {2}inner: \{ width: 54, height: 54, borderRadius: 27, overflow: 'hidden'/);
+  assert.match(piece, /<View style=\{\[s\.ring, \{ borderColor: theme\.line \}\]\}>/, 'the ring is the line of a box');
+  assert.match(piece, /name: \{ \.\.\.Type\.caption, marginTop: 6 \}/);
+  assert.match(piece, /<BusinessCategoryIcon category=\{category\} size=\{24\} color=\{theme\.text\} \/>/);
+  assert.match(piece, /const side = Layout\.screen - \(at - RING\) \/ 2;/, 'the first ring at 16');
+  assert.match(piece, /const tint = MAP_TINT\[theme\.isDark \? 'dark' : 'light'\];/, 'its map in the colors of the map');
+  assert.deepEqual(sources.filter(({ rel, sf }) => rel !== 'components/profile-places.tsx' && /<ProfilePlaces\b/.test(sf.getFullText())).map(({ rel }) => rel), ['app/foodie/[id].tsx']);
+  assert.match(fs.readFileSync(path.join(root, 'components/placeholder.tsx'), 'utf8'), /<Bone width=\{60\} height=\{60\} round \/>/, 'the loading shape of a profile has them too');
 });

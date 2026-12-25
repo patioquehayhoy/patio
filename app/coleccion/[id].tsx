@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import * as Haptics from 'expo-haptics';
 import { Alert, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,7 +16,9 @@ import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row'
 import { ActionSheet } from '@/components/action-sheet';
 import { confirmMakePrivate } from '@/components/make-list-private';
 import { RenameDialog } from '@/components/rename-dialog';
-import { deleteCollection, getCollection, makeCollectionPrivate, setCollectionOnProfile, setPatiosInCollection, shareableCollection, SIGN_IN_FOR_PROFILE, updateCollection, type PatioCollection } from '@/lib/collections';
+import { deleteCollection, getCollection, makeCollectionPrivate, setCollectionOnProfile, setPatiosInCollection, shareableCollection, SIGN_IN_FOR_PROFILE, SIGN_IN_TO_SHARE, updateCollection, type PatioCollection } from '@/lib/collections';
+import { rememberAfterSignIn, takeAfterSignIn, type AfterSignIn } from '@/lib/after-sign-in';
+import { supabase } from '@/lib/supabase';
 import { openSharedList, savesLine } from '@/lib/saved-lists';
 import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
@@ -59,6 +61,21 @@ export default function CollectionDetail() {
     } catch { if (request === loadRequest.current) setLoadState('error'); }
   }, [id]);
   useFocusEffect(useCallback(() => { void load(); return () => { loadRequest.current += 1; }; }, [load]));
+  // Sin cuenta, compartir o «Agregar al perfil» llevan a entrar; al volver con ella, sigue solo
+  // (lib/after-sign-in.ts). Antes terminaba en una alerta sin camino (hueco 6 de las listas).
+  const [resume, setResume] = useState<AfterSignIn['kind'] | null>(null);
+  useFocusEffect(useCallback(() => {
+    let alive = true;
+    supabase.auth.getSession().then(({ data }) => {
+      const kind = takeAfterSignIn(String(id), !!data.session && !data.session.user.is_anonymous);
+      if (alive && kind) setResume(kind);
+    }, () => {});
+    return () => { alive = false; };
+  }, [id]));
+  const askToSignIn = (kind: AfterSignIn['kind']) => {
+    rememberAfterSignIn({ kind, id: String(id) });
+    router.push({ pathname: '/comunidad-acceso', params: { returnTo: `/coleccion/${id}`, para: kind === 'share-list' ? 'compartir' : 'perfil' } });
+  };
 
   const patch = async (value: Partial<PatioCollection>) => {
     if (!itemRef.current || actionPending.current) return;
@@ -91,10 +108,8 @@ export default function CollectionDetail() {
       await Share.share({ message: `${published.title}\n${patios.map((patio) => `• ${patio.name}`).join('\n')}\n\n${link}` });
       track('list_shared', { from: 'lista', places: patios.length });
     } catch (error) {
-      Alert.alert(noWidow('No pudimos compartir la lista'), noWidow(
-        error instanceof Error && error.message === 'Inicia sesión para compartir esta lista.'
-          ? error.message : 'Revisa tu conexión e inténtalo de nuevo.',
-      ));
+      if (error instanceof Error && error.message === SIGN_IN_TO_SHARE) askToSignIn('share-list');
+      else Alert.alert(noWidow('No pudimos compartir la lista'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
     } finally {
       actionPending.current = false;
       setBusy(false);
@@ -141,14 +156,22 @@ export default function CollectionDetail() {
       confirmedItem.current = next;
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } catch (error) {
-      Alert.alert(noWidow(adding ? 'No pudimos ponerla en tu perfil' : 'No pudimos quitarla de tu perfil'), noWidow(
-        error instanceof Error && error.message === SIGN_IN_FOR_PROFILE ? error.message : 'Revisa tu conexión e inténtalo de nuevo.',
-      ));
+      if (error instanceof Error && error.message === SIGN_IN_FOR_PROFILE) askToSignIn('list-on-profile');
+      else Alert.alert(noWidow(adding ? 'No pudimos ponerla en tu perfil' : 'No pudimos quitarla de tu perfil'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
     } finally {
       actionPending.current = false;
       setBusy(false);
     }
   };
+  // Lo que iba a hacer antes de entrar, en cuanto la lista está a la vista (con lo de este render).
+  const resumeActions = useRef({ share, toggleProfile });
+  resumeActions.current = { share, toggleProfile };
+  useEffect(() => {
+    if (!resume || loadState !== 'ready' || !item) return;
+    setResume(null);
+    if (resume === 'share-list') void resumeActions.current.share();
+    else if (item.visibility !== 'public') void resumeActions.current.toggleProfile();
+  }, [resume, loadState, item]);
   const confirmPrivate = () => confirmMakePrivate(async () => {
     const current = itemRef.current;
     if (!current || actionPending.current) return;

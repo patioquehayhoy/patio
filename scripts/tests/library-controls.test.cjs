@@ -89,7 +89,8 @@ function fixture(file, overrides = {}) {
     '@/lib/collections': {},
     'expo-router': { router: { push() {} }, useFocusEffect() {} },
     '@/components/make-list-private': { confirmMakePrivate: (run) => run() },
-    '@/components/saved-lists-group': { SavedListsGroup: ({ empty }) => empty ?? null },
+    '@/components/saved-lists-group': { SavedListsGroup: ({ empty }) => empty ?? null, useSavedLists: () => [] },
+    '@/lib/saved-lists': { savedListFilterId: (id) => `guardada:${id}`, savedListPlaces: async () => [], setListSaved: async () => {}, savedListFilters: () => [] },
     '@/lib/horario': {
       ahoraCDMX: () => mockNow,
       DIA_CORTO: { 1: 'Lun', 2: 'Mar', 3: 'Mié', 4: 'Jue', 5: 'Vie', 6: 'Sáb', 7: 'Dom' },

@@ -37,7 +37,11 @@ const HERO = require('../assets/hero/botanica-5.jpg');
 // de ahora y su beneficio (una frase, sin oraciones que empiecen a media línea).
 // 16 dic 2026: igual que el acceso del negocio, el título y una sola línea («Para guardar
 // lugares, seguirlos y opinar.»); con qué se entra ya lo dicen los botones.
-function purposeFor(returnTo: string | undefined): string {
+function purposeFor(returnTo: string | undefined, para?: string): string {
+  // Lo que pidió entrar, cuando la ruta sola no lo dice (lib/after-sign-in.ts).
+  if (para === 'compartir') return 'compartir tu lista';
+  if (para === 'perfil') return 'ponerla en tu perfil';
+  if (para === 'avisos') return 'avisarte cuando publique';
   const to = returnTo ?? '';
   if (to.startsWith('/resena/')) return 'publicar tu reseña';
   if (to.startsWith('/aviso/') || to.startsWith('/comentarios/')) return 'comentar';
@@ -55,7 +59,7 @@ export default function ComunidadAccesoScreen() {
 
 function ComunidadAcceso() {
   const insets = useSafeAreaInsets();
-  const { returnTo } = useLocalSearchParams<{ returnTo?: string }>();
+  const { returnTo, para } = useLocalSearchParams<{ returnTo?: string; para?: string }>();
   const [typed, setTyped] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -65,7 +69,7 @@ function ComunidadAcceso() {
   // El correo de la última vez ya escrito (lib/last-sign-in.ts); lo que escribas manda.
   const last = useLastSignIn();
   const email = typed ?? (last?.method === 'email' ? last.email ?? '' : '');
-  const purpose = purposeFor(Array.isArray(returnTo) ? returnTo[0] : returnTo);
+  const purpose = purposeFor(Array.isArray(returnTo) ? returnTo[0] : returnTo, Array.isArray(para) ? para[0] : para);
 
   useEffect(() => {
     saveUserRole('foodie').catch(() => {});

@@ -25,12 +25,15 @@ import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { SearchField } from '@/components/search-field';
 import { FoodieFilterBar, matchesFoodieFilters } from '@/components/foodie-filter-bar';
+import { useSavedLists } from '@/components/saved-lists-group';
+import { savedListFilters } from '@/lib/saved-lists';
 import { FOODIE_INITIAL_REGION, useFoodieExploreController } from '@/lib/controllers/useFoodieExploreController';
 import { useFoodieFilters } from '@/lib/foodie-filters-context';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { useExploreSheet } from '@/lib/use-explore-sheet';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
-import { noResultsTitle } from '@/lib/search-copy';
+import { noResultsInPerson, noResultsInPersonHint, noResultsTitle } from '@/lib/search-copy';
+import { loadPersonOnMap, peekPersonOnMap, type PersonOnMap } from '@/lib/person-places';
 import { noWidow } from '@/lib/typography';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { createCollection, getCollections, type PatioCollection } from '@/lib/collections';
@@ -176,7 +179,7 @@ function makeStyles(t: Theme) {
 }
 
 export default function ExplorarScreen() {
-  const params = useLocalSearchParams<{ collection?: string; saved?: string; buscar?: string; vez?: string }>();
+  const params = useLocalSearchParams<{ collection?: string; saved?: string; buscar?: string; persona?: string; giro?: string; vez?: string }>();
   const { theme } = useTheme();
   const s = useMemo(() => makeStyles(theme), [theme]);
   const accentTransparent = useMemo(() => accentToTransparentRgba(theme.accent), [theme.accent]);
@@ -280,6 +283,7 @@ export default function ExplorarScreen() {
     activeSavedCategories,
     allPatios,
     clearSavedMapFilter,
+    clearSearch,
     closeSheet,
     closeSearch,
     handleQueryChange,
@@ -290,7 +294,10 @@ export default function ExplorarScreen() {
     initialLoading,
     isFiltering,
     openSearch,
+    person,
     query,
+    removePerson,
+    showPerson,
     submittedQuery,
     savedIds,
     mapFilteredPatios,
@@ -340,14 +347,17 @@ export default function ExplorarScreen() {
   // dos listas muestra los lugares de cualquiera de las dos, para comparar
   // cuál te queda más cerca entre ambas, no para restringir a los que están
   // en las dos a la vez.
+  // Las guardadas filtran igual que las tuyas (25 dic 2026): sus lugares salen en el mapa.
+  const savedLists = useSavedLists();
+  const filterLists = useMemo(() => [...collections, ...savedListFilters(savedLists ?? [])], [collections, savedLists]);
   const filteredPins = useMemo(() => visiblePatios.filter((patio) => matchesFoodieFilters(filters, {
     patioId: patio.id,
     weeklyHours: patio.weeklyHours ?? null,
     categories: patio.categories,
     payments: patio.payments,
-    collections,
+    collections: filterLists,
     hasVegetarian: hasVegetarian(patio),
-  })), [collections, filters, visiblePatios]);
+  })), [filterLists, filters, visiblePatios]);
   // Los filtros también deben aplicar cuando ya estás buscando una palabra
   // (no solo en el mapa idle) — así lo hace Apple Maps: los chips de filtro
   // siguen vivos y afectan los resultados de la búsqueda, no desaparecen en
@@ -361,8 +371,8 @@ export default function ExplorarScreen() {
     categories: match.patio.categories,
     payments: match.patio.payments,
     hasVegetarian: hasVegetarian(match.patio),
-    collections,
-  })), [topMatchPerPatio, filters, collections, activeSavedCategories, savedIds]);
+    collections: filterLists,
+  })), [topMatchPerPatio, filters, filterLists, activeSavedCategories, savedIds]);
   const matchingPatioIds = useMemo(() => new Set(filteredMatches.map((match) => match.patio.id)), [filteredMatches]);
   // De cada resultado, una sola sucursal: la que nombraste o la más cercana en la zona que
   // buscas. Es la de su fila, la que encuadra la cámara y la que abre su ficha (13 dic 2026).
@@ -439,6 +449,9 @@ export default function ExplorarScreen() {
   // encuadrar movía el centro, la distancia cambiaba de largo, la fila de
   // alto y la cámara volvía a encuadrar, sin parar (Parco, 3 dic 2026).
   const fitBottom = filteringSheetBottom + mediumSheetHeight;
+  // Sin el panel arriba (los lugares de alguien), el encuadre deja lo del mapa en reposo, el mismo
+  // de los grupos de puntos; `sheetUp` se lee en el efecto, ya con lo de este cuadro.
+  const sheetUp = useRef(true);
   const framedSearch = useRef<{ key: string; bottom: number; settled: boolean } | null>(null);
   // Desde la tiendita de una ficha se encuadran todas sus sucursales (Parco, 22 dic 2026: llegaba
   // acercado a una sola); al escribir, la de la zona que buscas.
@@ -503,7 +516,7 @@ export default function ExplorarScreen() {
     // siempre reserva exactamente lo que el sheet tapa, ni más ni menos.
     mapRef.current?.fitToCoordinates(
       found.map(({ latitude, longitude }) => ({ latitude, longitude })),
-      { edgePadding: { top: insets.top + 132, right: 54, bottom: fitBottom, left: 54 }, animated: true },
+      { edgePadding: { top: insets.top + 132, right: 54, bottom: sheetUp.current ? fitBottom : 150, left: 54 }, animated: true },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchedResultIdsKey, isFiltering, searchPending, fitBottom]);
@@ -595,7 +608,7 @@ export default function ExplorarScreen() {
   // resultados» antes de tiempo ni lo de antes como si fuera lo nuevo («Cargar»).
   const searchWaiting = isFiltering && (searchUnanswered || (initialLoading && filteredMatches.length === 0));
   const {
-    activateSheetHandle, dismissSheet, late: searchLate, reopenSheet, sheetDetent, sheetPanResponder,
+    activateSheetHandle, dismissSheet, late: searchLate, reopenSheet, restSheet, sheetDetent, sheetPanResponder,
     sheetTopExtra, sheetTranslateY, sheetView, sheetVisibleHeightRef, showNavigation, showSheet,
   } = useExploreSheet({
     isFiltering, sheetMode, searchActive, keyboardVisible, windowHeight, mediumGap,
@@ -603,9 +616,14 @@ export default function ExplorarScreen() {
     waiting: searchWaiting,
     closeSheet, revealNavigation,
   });
+  sheetUp.current = showSheet;
   // Lo que viene todavía no llega: sin nada que enseñar en su lugar o, pasado medio segundo,
   // la forma de sus filas.
   const resultsComing = searchWaiting && (searchLate || filteredMatches.length === 0);
+  // Con alguien y sin texto, el panel cuenta sus lugares; si no, lo encontrado.
+  const resultsCount = (count: number) => (person && !submittedQuery.trim() ? `${count} lugar${count !== 1 ? 'es' : ''}` : `${count} resultado${count !== 1 ? 's' : ''}`);
+  // Si lo que dejó fuera sus lugares es un filtro: Abierto, Filtros, Listas o las categorías guardadas.
+  const filtersOn = () => !!filters.openAt || filters.categories.length > 0 || filters.payments.length > 0 || !!filters.vegetarian || filters.collectionIds.length > 0 || activeSavedCategories.length > 0;
   const placeActions = usePlaceActions();
   const scrollViewKey = `${sheetView.mounted}:${sheetView.filtering}`;
   const edges = useScrollEdges(scrollViewKey);
@@ -632,12 +650,40 @@ export default function ExplorarScreen() {
     searchFor(wanted);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.buscar, params.vez]);
+  // Los lugares de alguien, desde su perfil (24 dic 2026): el perfil ya los dejó listos
+  // (`rememberPersonOnMap`); si no, se piden como en su perfil. Desde el círculo de un giro
+  // («Fonditas», components/profile-places) llega con ese giro en Filtros y desde el de su
+  // mapa, «Todos», con todos: el Mapa enseña lo que dijo el círculo. Abre como el Mapa de inicio (Parco,
+  // 25 dic 2026): sus lugares en el mapa, la persona en el buscador y la barra de abajo, sin el
+  // panel de resultados; tocar el buscador lo sube.
+  const askedPerson = useRef<string | null>(null);
+  useEffect(() => {
+    const wanted = params.persona?.trim();
+    const giro = params.giro?.trim();
+    const asked = `${wanted}|${giro ?? ''}|${params.vez ?? ''}`;
+    if (!wanted || askedPerson.current === asked) return;
+    askedPerson.current = asked;
+    let active = true;
+    const show = (found: PersonOnMap | null) => {
+      if (!active || !found) return;
+      cancelLocation();
+      frameNextSearch();
+      restSheet();
+      setFilters((current) => ({ ...current, categories: giro ? [giro] : [] }));
+      showPerson(found);
+    };
+    const known = peekPersonOnMap(wanted);
+    if (known) show(known);
+    else loadPersonOnMap(wanted).then(show).catch(() => {});
+    return () => { active = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.persona, params.giro, params.vez]);
   const listPatios = (activeSavedCategories.length ? mapFilteredPatios : allPatios).filter((patio) => matchesFoodieFilters(filters, {
     patioId: patio.id,
     weeklyHours: patio.weeklyHours ?? null,
     categories: patio.categories,
     payments: patio.payments,
-    collections,
+    collections: filterLists,
     hasVegetarian: hasVegetarian(patio),
   }));
   useEffect(() => {
@@ -942,9 +988,11 @@ export default function ExplorarScreen() {
           <View style={{ paddingHorizontal: 16, paddingBottom: 4 }}>
             <SearchField
               inputRef={searchInputRef}
-              accessibilityLabel="Buscar comida o un lugar"
+              accessibilityLabel={person ? `Buscar en los lugares de ${person.name}` : 'Buscar comida o un lugar'}
               value={query}
               onChangeText={handleQueryChange}
+              onClear={clearSearch}
+              token={person ? { label: person.name, avatarUrl: person.avatarUrl, onRemove: removePerson } : undefined}
               placeholder="¿Qué se te antoja?"
               autoFocus={searchAutoFocus}
               blurOnSubmit={false}
@@ -1001,7 +1049,7 @@ export default function ExplorarScreen() {
             accessibilityLabel={isFiltering ? (sheetDetent === 'medium' ? 'Expandir resultados' : 'Reducir resultados') : 'Ocultar lugares'}
             accessibilityValue={{ text: isFiltering
               ? resultsComing ? 'Buscando'
-                : `${filteredMatches.length} resultado${filteredMatches.length !== 1 ? 's' : ''}`
+                : resultsCount(filteredMatches.length)
               : sheetMode === 'saved' ? 'Patios' : 'Cerca de ti' }}
             accessibilityState={isFiltering ? { expanded: sheetDetent === 'large' } : undefined}
             onAccessibilityTap={activateSheetHandle}
@@ -1020,7 +1068,7 @@ export default function ExplorarScreen() {
                 <Text style={s.listTitle} allowFontScaling={true}>
                   {resultsComing ? ' '
                     : filteredMatches.length > 0
-                    ? `${filteredMatches.length} resultado${filteredMatches.length !== 1 ? 's' : ''}`
+                    ? resultsCount(filteredMatches.length)
                     : 'Sin resultados'}
                 </Text>
               ) : (
@@ -1058,9 +1106,10 @@ export default function ExplorarScreen() {
                     <Ionicons name="search" size={32} color={theme.textSecondary} />
                   </View>
                   <Text style={s.emptyEyebrow} allowFontScaling={true}>{noWidow('Sin resultados')}</Text>
-                  <Text style={s.emptyTitle} allowFontScaling={true}>{noWidow(noResultsTitle(submittedQuery))}</Text>
-                  <Text style={s.emptySub} allowFontScaling={true}>{noWidow('Dale una vuelta al mapa o échate otro antojo.')}</Text>
-                  {!!emptyResultsSuggestions.length && (
+                  <Text style={s.emptyTitle} allowFontScaling={true}>{noWidow(person ? noResultsInPerson(submittedQuery, filtersOn()) : noResultsTitle(submittedQuery))}</Text>
+                  <Text style={s.emptySub} allowFontScaling={true}>{noWidow(person ? noResultsInPersonHint(submittedQuery, filtersOn(), person.name) : 'Dale una vuelta al mapa o échate otro antojo.')}</Text>
+                  {/* Las sugerencias buscan en todo el mapa: con alguien en el buscador, no. */}
+                  {!person && !!emptyResultsSuggestions.length && (
                     <>
                       <Text style={s.emptyPruebaLabel} allowFontScaling={true}>{noWidow('Cerca de ti')}</Text>
                       <View style={s.emptyPills}>

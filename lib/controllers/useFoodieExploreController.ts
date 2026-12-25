@@ -17,6 +17,7 @@ import { rememberVisitPlaces } from '@/lib/visits';
 import { getSavedMapCategories, peekSavedMapCategories, setSavedMapCategories } from '@/lib/saved-map-filters';
 import { distanceKm } from '@/lib/geo';
 import { inRegion, placeAreas, placeWhere, searchOrigin } from '@/lib/place-map';
+import type { PersonOnMap } from '@/lib/person-places';
 import type { Coordinates } from '@/lib/puntos';
 import { useKnownLocation } from '@/lib/use-known-location';
 import { setAnalyticsZone, track } from '@/lib/analytics';
@@ -51,6 +52,11 @@ function interpretAiQuery(text: string) {
     value.split(/\s+/).filter((word) => word.length > 3 && !['quiero', 'tengo', 'antoja', 'algo', 'comer', 'busco', 'cerca', 'donde', 'mejor', 'lugar', 'lugares', 'favoritos', 'guardados'].includes(word)).forEach((word) => terms.add(word));
   }
   return { terms: [...terms].slice(0, 8), signals, openNow, reviews, order, savedOnly };
+}
+
+// Un lugar que entra a los resultados por sí mismo y no por un platillo: su fila de siempre.
+function placeMatch(patio: Patio, score: number): PatioDishMatch {
+  return { patio, section: 'LUGAR', item: { name: patio.name, description: patio.categories[0] ?? 'Fondita', price: patio.price }, score };
 }
 
 export const FOODIE_INITIAL_REGION: Region = {
@@ -91,6 +97,9 @@ export function useFoodieExploreController() {
   // que se confirma la búsqueda. Antes ambos eran el mismo estado y cada
   // tecla ya movía el mapa y mostraba resultados.
   const [submittedQuery, setSubmittedQuery] = useState('');
+  // Los lugares de alguien, desde su perfil (24 dic 2026; `lib/person-places.ts`): va dentro del
+  // buscador y filtra todo lo demás, como un token de Apple. Sin texto, todos sus lugares.
+  const [person, setPerson] = useState<PersonOnMap | null>(null);
   const [visibleRegion, setVisibleRegion] = useState<Region>(FOODIE_INITIAL_REGION);
   const [here] = useKnownLocation();
   // La zona del mapa, redondeada a unos 5 km, acompaña lo que se registra.
@@ -107,9 +116,9 @@ export function useFoodieExploreController() {
   const movedMap = useRef(false);
   const markMapMoved = useCallback((moved: boolean) => { movedMap.current = moved; }, []);
   useEffect(() => {
-    if (submittedQuery.trim()) setSearchFrom(searchOrigin(here, visibleRegion, movedMap.current));
+    if (submittedQuery.trim() || person) setSearchFrom(searchOrigin(here, visibleRegion, movedMap.current));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [submittedQuery]);
+  }, [submittedQuery, person]);
   const [liveResults, setLiveResults] = useState<PatioDishMatch[]>([]);
   const [searchRunning, setSearchRunning] = useState(false);
   // La búsqueda que ya contestó. Lo pedido espera desde el primer cuadro, antes de que su
@@ -185,9 +194,6 @@ export function useFoodieExploreController() {
         });
         // Un lugar que sus reseñas describen así entra con su fila de siempre; sin platillo
         // pedido («el mejor lugar de la Portales»), todos los de la zona o los que sigues.
-        const placeMatch = (patio: Patio, score: number): PatioDishMatch => ({
-          patio, section: 'LUGAR', item: { name: patio.name, description: patio.categories[0] ?? 'Fondita', price: patio.price }, score,
-        });
         const byId = new Map(allPatios.map((patio) => [patio.id, patio]));
         reviewHits.forEach((hit) => {
           const patio = byId.get(hit.negocioId);
@@ -282,13 +288,20 @@ export function useFoodieExploreController() {
   }, []);
 
   const searchResults = useMemo(() => {
-    if (!submittedQuery.trim()) return [];
-    const far = new Map(liveResults.map(({ patio }) => {
+    const asked = submittedQuery.trim();
+    if (!asked && !person) return [];
+    // Con alguien en el buscador: lo que escribiste, solo en sus lugares; sin texto, todos ellos,
+    // del más cercano al más lejano.
+    const his = person ? new Set(person.placeIds) : null;
+    const found = !asked
+      ? allPatios.filter((patio) => his!.has(patio.id)).map((patio) => placeMatch(patio, 60))
+      : his ? liveResults.filter(({ patio }) => his.has(patio.id)) : liveResults;
+    const far = new Map(found.map(({ patio }) => {
       const where = placeWhere(patio, searchFrom, { asked: submittedQuery });
       const km = where.km ?? distanceKm(searchFrom, where);
       return [patio.id, Number.isFinite(km) ? km : Number.MAX_VALUE];
     }));
-    return [...liveResults].sort((a, b) => {
+    return [...found].sort((a, b) => {
       const ratingA = Number.parseFloat(a.patio.rating ?? '') || 0;
       const ratingB = Number.parseFloat(b.patio.rating ?? '') || 0;
       const nearer = far.get(a.patio.id)! - far.get(b.patio.id)!;
@@ -303,10 +316,10 @@ export function useFoodieExploreController() {
       if (relevanceTierA !== relevanceTierB) return relevanceTierB - relevanceTierA;
       return (aiMode ? ratingB - ratingA : 0) || nearer || b.score - a.score;
     });
-  }, [aiMode, aiOrder, liveResults, searchFrom, submittedQuery]);
+  }, [aiMode, aiOrder, allPatios, liveResults, person, searchFrom, submittedQuery]);
 
   const matchingPatioIds = useMemo(() => new Set(searchResults.map((result) => result.patio.id)), [searchResults]);
-  const isFiltering = submittedQuery.trim().length > 0;
+  const isFiltering = submittedQuery.trim().length > 0 || person !== null;
   const idleMode = !searchActive && !showHeader && !isFiltering;
 
   const topMatchPerPatio = useMemo(() => {
@@ -346,6 +359,7 @@ export function useFoodieExploreController() {
     setAiMode(false);
     setQuery('');
     setSubmittedQuery('');
+    setPerson(null);
     deselect();
   }, [deselect]);
 
@@ -355,6 +369,7 @@ export function useFoodieExploreController() {
     setAiMode(false);
     setQuery('');
     setSubmittedQuery('');
+    setPerson(null);
     setSheetMode('nearby');
     deselect();
   }, [deselect]);
@@ -365,6 +380,7 @@ export function useFoodieExploreController() {
     setAiMode(false);
     setQuery('');
     setSubmittedQuery('');
+    setPerson(null);
     setSheetMode('saved');
     deselect();
   }, [deselect]);
@@ -405,6 +421,7 @@ export function useFoodieExploreController() {
     setAiMode(false);
     setQuery('');
     setSubmittedQuery('');
+    setPerson(null);
     setSheetMode(null);
     deselect();
   }, [deselect]);
@@ -439,6 +456,35 @@ export function useFoodieExploreController() {
     setSearchActive(true);
     setQuery(text);
     setSubmittedQuery(text);
+    setPerson(null);
+    deselect();
+  }, [deselect]);
+
+  // Desde su perfil: el buscador a la vista con su nombre, sin teclado ni texto, y sus lugares en
+  // el mapa; el panel con todos ellos sube al tocar el buscador (el Mapa lo deja abajo).
+  const showPerson = useCallback((next: PersonOnMap) => {
+    Keyboard.dismiss();
+    setSheetMode(null);
+    setSearchAutoFocus(false);
+    setSearchActive(true);
+    setAiMode(false);
+    setQuery('');
+    setSubmittedQuery('');
+    setPerson(next);
+    deselect();
+  }, [deselect]);
+
+  // Quitar a la persona deja lo que escribiste buscando en todo el mapa, como quitar un token en Mail.
+  const removePerson = useCallback(() => {
+    setPerson(null);
+    deselect();
+  }, [deselect]);
+
+  // La ✕ del buscador borra todo: el texto y a la persona, como en iOS.
+  const clearSearch = useCallback(() => {
+    setQuery('');
+    setSubmittedQuery('');
+    setPerson(null);
     deselect();
   }, [deselect]);
 
@@ -448,6 +494,7 @@ export function useFoodieExploreController() {
     aiNote,
     allPatios,
     clearSavedMapFilter,
+    clearSearch,
     closeSheet,
     closeSearch,
     deselect,
@@ -467,6 +514,7 @@ export function useFoodieExploreController() {
     openSearch,
     openNearby,
     openSaved,
+    person,
     query,
     submittedQuery,
     savedIds,
@@ -476,6 +524,7 @@ export function useFoodieExploreController() {
     searchInputRef,
     searchPending,
     searchUnanswered,
+    removePerson,
     setAiMode,
     selectPatio,
     selectedId,
@@ -484,6 +533,7 @@ export function useFoodieExploreController() {
     setVisibleRegion,
     sheetMode,
     showHeader,
+    showPerson,
     toggleSaved,
     topMatchPerPatio,
     visiblePatios,

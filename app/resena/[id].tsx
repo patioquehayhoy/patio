@@ -9,7 +9,7 @@ import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
-import { GlassIconButton } from '@/components/glass-button';
+import { GlassIcon } from '@/components/glass-icon';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
@@ -189,8 +189,9 @@ function ResenaContent() {
           .then(([all, rated]) => similarPlaces(patio, all, rated))
           .catch(() => [] as Patio[])
         : [];
-      if (suggestions.length) setSimilar(suggestions);
-      else router.back();
+      // Siempre se dice que salió, como Uber («Gracias por tus comentarios»): sin parecidos
+      // (o sin red) es la misma confirmación sin el grupo; antes regresaba sin decir nada.
+      setSimilar(suggestions);
     } catch (error) {
       Alert.alert(noWidow('No pudimos publicar tu reseña'), noWidow(error instanceof Error && error.message === 'REVIEW_PHOTO_UPLOAD_FAILED'
         ? (photos.length > 1 ? 'No se pudieron subir las fotos. Revisa tu conexión o quítalas y publica sin ellas.' : 'No se pudo subir la foto. Revisa tu conexión o quítala y publica sin ella.')
@@ -212,12 +213,14 @@ function ResenaContent() {
             <Text style={s.doneTitle} accessibilityRole="header" allowFontScaling={true}>{noWidow('Reseña publicada')}</Text>
             <Text style={s.doneBody} allowFontScaling={true}>{noWidow(`Le llega a ${patio?.name ?? 'el lugar'} y ayuda a quien busca dónde comer.`)}</Text>
           </View>
-          <GroupLabel>Parecidos cerca</GroupLabel>
-          <Group>
-            {similar.map((place) => (
-              <PlaceRow key={place.id} patio={place} actions={similarActions} onPress={() => router.replace({ pathname: '/patio/[id]', params: { id: place.id } })} />
-            ))}
-          </Group>
+          {similar.length > 0 && <>
+            <GroupLabel>Parecidos cerca</GroupLabel>
+            <Group>
+              {similar.map((place) => (
+                <PlaceRow key={place.id} patio={place} actions={similarActions} onPress={() => router.replace({ pathname: '/patio/[id]', params: { id: place.id } })} />
+              ))}
+            </Group>
+          </>}
         </ScrollView>
         <ActionBar>
           <Button label="Listo" onPress={() => router.back()} />
@@ -331,7 +334,7 @@ function ResenaContent() {
         <LinearGradient pointerEvents="none" colors={[theme.bg, `${theme.bg}00`]} style={[s.statusFade, { height: insets.top + 16 }]} />
       )}
       <View style={[s.floatingBack, { top: insets.top + 8 }]}>
-        <GlassIconButton icon="chevron-back" accessibilityLabel="Regresar" onPress={() => router.back()} />
+        <GlassIcon name="chevron-back" label="Regresar" onPress={() => router.back()} />
       </View>
       </View>
 

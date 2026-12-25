@@ -24,7 +24,8 @@ import { AlphabetIndex } from '@/components/alphabet-index';
 import { EMPTY_FOODIE_FILTERS, FoodieFilterBar, matchesFoodieFilters } from '@/components/foodie-filter-bar';
 import { SelectionActions } from '@/components/selection-actions';
 import { SelectionHeader } from '@/components/selection-header';
-import { SavedListsGroup } from '@/components/saved-lists-group';
+import { SavedListsGroup, useSavedLists } from '@/components/saved-lists-group';
+import { savedListFilters } from '@/lib/saved-lists';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { SearchField } from '@/components/search-field';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
@@ -248,14 +249,17 @@ export default function FavoritosScreen() {
   const searched = useMemo(() => normalizedQuery ? patios.filter((patio) => [
     patio.name, placeAreas(patio), ...patio.categories, ...(patio.menu ?? []).flatMap((section) => [section.section, ...section.items.map((item) => item.name)]),
   ].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es').includes(normalizedQuery)) : patios, [normalizedQuery, patios]);
+  // Una guardada filtra aquí también: los que sigues de esa lista (25 dic 2026).
+  const savedLists = useSavedLists();
+  const filterLists = useMemo(() => [...collections, ...savedListFilters(savedLists ?? [])], [collections, savedLists]);
   const filtered = useMemo(() => searched.filter((patio) => matchesFoodieFilters(filters, {
     patioId: patio.id,
     weeklyHours: patio.weeklyHours ?? null,
     categories: patio.categories,
     payments: patio.payments,
-    collections,
+    collections: filterLists,
     hasVegetarian: hasVegetarian(patio),
-  })), [collections, searched, filters]);
+  })), [filterLists, searched, filters]);
 
   // `patios` ya viene más-reciente-primero desde el storage (lib/favorites.ts).
   // Por defecto, los abiertos primero (28 nov; Jev 85 % con hambre), de la A a la

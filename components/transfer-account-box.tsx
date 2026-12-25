@@ -4,9 +4,9 @@ import { AccessibilityInfo, StyleSheet, Text, View, useWindowDimensions, type St
 
 import { CompactButton } from '@/components/compact-button';
 import { Group } from '@/components/group';
-import { copyText } from '@/lib/clipboard';
+import { copyText, systemConfirmsCopy } from '@/lib/clipboard';
 import { useTheme, Type, type Theme } from '@/lib/theme';
-import { formatAccount, transferHeading } from '@/lib/transfer-account';
+import { accountKind, formatAccount, transferHeading } from '@/lib/transfer-account';
 import { noWidow } from '@/lib/typography';
 
 // La cuenta para pagar por transferencia: se despliega en la ficha al tocar «Transferencia ⌄», al
@@ -14,14 +14,18 @@ import { noWidow } from '@/lib/typography';
 // único que se toca es «Copiar».
 // Arriba qué es, en grande el número, abajo a nombre de quién. Al copiar, el aviso va en el
 // botón mismo y por tres vías, como pide Apple (HIG, Feedback: junto a lo que describe y
-// accesible): «Copiado» con palomita, la vibración de éxito y VoiceOver. Se queda hasta que la
-// cuenta se cierra: Apple no dice cuánto dura y en Patio nada se apaga solo.
+// accesible): «Copiado» con palomita, la vibración de éxito y VoiceOver; «Copiado» se queda hasta
+// que la cuenta se cierra. Además, abajo, el aviso de la pantalla («CLABE copiada»; Parco y Jev,
+// 24 dic 2026: 82 % quiere los dos), salvo en Android 13 o más, que ya avisa solo
+// (`systemConfirmsCopy`). Con el aviso, VoiceOver lo dice el aviso.
 // Con letra grande, «Copiar» baja a su renglón; el número nunca se parte: si no cabe, baja de
 // tamaño.
-export function TransferAccountBox({ account, titular, style }: {
+export function TransferAccountBox({ account, titular, style, onCopied }: {
   account: string;
   titular?: string;
   style?: StyleProp<ViewStyle>;
+  /** Lo dice el aviso de abajo de la pantalla; no se llama si el teléfono ya avisa solo. */
+  onCopied?: (notice: string) => void;
 }) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
@@ -36,7 +40,9 @@ export function TransferAccountBox({ account, titular, style }: {
     // La vibración de «terminó bien» (Notification · Success), la que Apple documenta para el
     // resultado de una acción y la misma de Patio al enviar o guardar; «Impact» es para lo que embona.
     void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
-    AccessibilityInfo.announceForAccessibility('Cuenta copiada');
+    const notice = accountKind(account) === 'tarjeta' ? 'Número de tarjeta copiado' : accountKind(account) === 'clabe' ? 'CLABE copiada' : 'Cuenta copiada';
+    if (onCopied && !systemConfirmsCopy()) onCopied(notice);
+    else AccessibilityInfo.announceForAccessibility(notice);
   };
   return (
     <Group padded style={style}>

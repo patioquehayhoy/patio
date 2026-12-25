@@ -29,6 +29,10 @@ export type Theme = {
   danger: string;         // lo que borra (eliminar, quitar), Foodie y Fondero
   dangerSoft: string;     // detrás de lo que sobra al escribir (un aviso de más de 40)
   glass: string;          // capas glass (sheets, search bars)
+  // ── Semáforo del horario (24 dic 2026; lib/colors.ts) ──
+  open: string;           // abierto
+  closing: string;        // cierra en 30 min o menos, siempre con «Cierra 19:00» escrito
+  closed: string;         // cerrado: el gris discreto, nunca rojo (el rojo borra)
   isDark: boolean;
 };
 
@@ -55,6 +59,9 @@ export const lightTheme: Theme = {
   danger:        Colors.danger,
   dangerSoft:    Colors.dangerSoft,
   glass:         Colors.glass,
+  open:          Colors.open,
+  closing:       Colors.closing,
+  closed:        Colors.textMute,
   isDark:        false,
 };
 
@@ -81,6 +88,9 @@ export const darkTheme: Theme = {
   danger:        Colors.dangerDark,
   dangerSoft:    Colors.dangerSoftDark,
   glass:         Colors.glassDark,
+  open:          Colors.openDark,
+  closing:       Colors.closingDark,
+  closed:        Colors.textMuteDark,
   isDark:        true,
 };
 

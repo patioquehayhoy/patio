@@ -1,0 +1,4897 @@
+{
+ "estudio": {
+  "nombre": "voz",
+  "app": {
+   "comensal": "Una app mexicana de celular que se llama Patio: las fondas, taquerías, cafés y postrerías publican su menú del día con precios y la gente los encuentra en un mapa, los sigue y los reseña. Su lema es «¿Qué hay hoy? Saaaaaaabes.»",
+   "negocio": "Una app mexicana de celular que se llama Patio: las fondas, taquerías, cafés y postrerías publican su menú del día con precios y la gente los encuentra en un mapa, los sigue y los reseña. Su lema es «¿Qué hay hoy? Saaaaaaabes.»"
+  },
+  "preguntas": [
+   {
+    "id": "subtitulo",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "«Menús del día cerca de ti»",
+     "b": "«La fondita de la esquina»",
+     "c": "«Fondas, tacos y cafés de hoy»"
+    },
+    "texto": "En la App Store, debajo del nombre «Patio», va una línea corta. ¿Con cuál de las `opciones` te darían más ganas de bajarla?"
+   },
+   {
+    "id": "subtitulo_negocio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "«Menús del día cerca de ti»",
+     "b": "«La fondita de la esquina»",
+     "c": "«Fondas, tacos y cafés de hoy»"
+    },
+    "texto": "En la App Store, debajo del nombre «Patio», va una línea corta. ¿Con cuál de las `opciones` te animarías más a poner ahí tu negocio?"
+   },
+   {
+    "id": "cierre",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "«Gratis en App Store y Google Play»",
+     "b": "«Búscanos como Patio»",
+     "c": "«quehayhoy.mx»"
+    },
+    "texto": "Al final de un video de esta app en Instagram, debajo de «¿Qué hay hoy? Saaaaaaabes.», va una sola línea. ¿Con cuál de las `opciones` sí la buscarías?"
+   },
+   {
+    "id": "qr",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "«Apunta la cámara de tu celular»",
+     "b": "«Su menú de hoy, con la cámara de tu cel»",
+     "c": "«Escanea: menú de hoy, horario y cómo llegar»"
+    },
+    "texto": "En la puerta de una fonda hay un cartel de esta app con un código QR y una línea al lado. ¿Con cuál de las `opciones` sí lo escanearías?"
+   },
+   {
+    "id": "forzado",
+    "grupos": [
+     "comensal",
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Del 0 al 4, ¿qué tan forzado o falso te suena que una app diga «La fondita de la esquina» para describirse? (0 nada forzado, 4 muy forzado)"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.72,
+      "b": 0.045,
+      "c": 0.235
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.32499999999999996,
+      "b": 0.495,
+      "c": 0.18
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.16,
+      "c": 0.8200000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.29
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.81,
+      "b": 0.03,
+      "c": 0.16
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.44999999999999996,
+      "b": 0.35,
+      "c": 0.2
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.005,
+      "b": 0.05500000000000001,
+      "c": 0.94
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.2
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.65,
+      "b": 0.06,
+      "c": 0.29000000000000004
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.52,
+      "b": 0.195,
+      "c": 0.28500000000000003
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.030000000000000002,
+      "b": 0.09000000000000001,
+      "c": 0.88
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.56
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.71,
+      "b": 0.045,
+      "c": 0.245
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.38,
+      "b": 0.33999999999999997,
+      "c": 0.28
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.175,
+      "c": 0.8049999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.29
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.55,
+      "b": 0.12,
+      "c": 0.33
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.425,
+      "b": 0.335,
+      "c": 0.24
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.03,
+      "b": 0.185,
+      "c": 0.785
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.06
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.575,
+      "b": 0.12,
+      "c": 0.30500000000000005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.38,
+      "b": 0.44999999999999996,
+      "c": 0.16999999999999998
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.05,
+      "b": 0.275,
+      "c": 0.675
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 0.98
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.56,
+      "b": 0.11,
+      "c": 0.32999999999999996
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.375,
+      "b": 0.53,
+      "c": 0.095
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.20500000000000002,
+      "c": 0.775
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.34
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.7,
+      "b": 0.045,
+      "c": 0.255
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.505,
+      "b": 0.18,
+      "c": 0.315
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.21000000000000002,
+      "c": 0.7749999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.28
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.475,
+      "b": 0.195,
+      "c": 0.32999999999999996
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.505,
+      "b": 0.375,
+      "c": 0.12
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.045000000000000005,
+      "c": 0.935
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.83
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.48,
+      "b": 0.165,
+      "c": 0.355
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.345,
+      "b": 0.525,
+      "c": 0.13
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.1,
+      "b": 0.21000000000000002,
+      "c": 0.69
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.46
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.485,
+      "b": 0.155,
+      "c": 0.36
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.375,
+      "b": 0.5,
+      "c": 0.125
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.055,
+      "b": 0.155,
+      "c": 0.79
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.51
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.32,
+      "b": 0.255,
+      "c": 0.425
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.345,
+      "b": 0.495,
+      "c": 0.16
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.09,
+      "c": 0.875
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.58
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.41000000000000003,
+      "b": 0.27,
+      "c": 0.31999999999999995
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.305,
+      "b": 0.5449999999999999,
+      "c": 0.15000000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.12,
+      "c": 0.86
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.81
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.365,
+      "b": 0.245,
+      "c": 0.39
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.365,
+      "b": 0.52,
+      "c": 0.115
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.225,
+      "b": 0.060000000000000005,
+      "c": 0.7150000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.44
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.5800000000000001,
+      "b": 0.1,
+      "c": 0.32
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.37,
+      "b": 0.52,
+      "c": 0.11000000000000001
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.11499999999999999,
+      "c": 0.8500000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.02
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.76,
+      "b": 0.035,
+      "c": 0.20500000000000002
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.62,
+      "b": 0.25,
+      "c": 0.13
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.005,
+      "b": 0.18,
+      "c": 0.815
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.18
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.5700000000000001,
+      "b": 0.11,
+      "c": 0.32
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.595,
+      "b": 0.225,
+      "c": 0.18
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.165,
+      "c": 0.8200000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.36
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.555,
+      "b": 0.09,
+      "c": 0.355
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.35,
+      "b": 0.325,
+      "c": 0.32499999999999996
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.07500000000000001,
+      "c": 0.91
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.52
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.3,
+      "b": 0.375,
+      "c": 0.325
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.275,
+      "b": 0.46499999999999997,
+      "c": 0.26
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.27,
+      "c": 0.7050000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.58
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.8300000000000001,
+      "b": 0.015,
+      "c": 0.155
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.445,
+      "b": 0.35,
+      "c": 0.20500000000000002
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.16,
+      "c": 0.8300000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.69
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.565,
+      "b": 0.04,
+      "c": 0.395
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.215,
+      "b": 0.455,
+      "c": 0.33
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.12000000000000001,
+      "c": 0.855
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.45
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.345,
+      "b": 0.16499999999999998,
+      "c": 0.49
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.175,
+      "b": 0.5449999999999999,
+      "c": 0.28
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.025,
+      "b": 0.18,
+      "c": 0.7949999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.42
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.3,
+      "b": 0.21500000000000002,
+      "c": 0.485
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.21000000000000002,
+      "b": 0.35,
+      "c": 0.44000000000000006
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.14,
+      "c": 0.825
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.2
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.565,
+      "b": 0.12,
+      "c": 0.315
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.325,
+      "b": 0.555,
+      "c": 0.12
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.05,
+      "b": 0.16,
+      "c": 0.79
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.15
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.46499999999999997,
+      "b": 0.165,
+      "c": 0.37
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.35,
+      "b": 0.45999999999999996,
+      "c": 0.19
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.14500000000000002,
+      "c": 0.8400000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.22
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.36,
+      "b": 0.21000000000000002,
+      "c": 0.43
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.33999999999999997,
+      "b": 0.33999999999999997,
+      "c": 0.32
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.14,
+      "c": 0.84
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.49
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.565,
+      "b": 0.125,
+      "c": 0.31
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.33,
+      "b": 0.33499999999999996,
+      "c": 0.33499999999999996
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.025,
+      "c": 0.965
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.42
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.685,
+      "b": 0.055,
+      "c": 0.26
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.305,
+      "b": 0.49,
+      "c": 0.20500000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.015,
+      "b": 0.09000000000000001,
+      "c": 0.895
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.21
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.8049999999999999,
+      "b": 0.04,
+      "c": 0.155
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.355,
+      "b": 0.30000000000000004,
+      "c": 0.345
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.02,
+      "b": 0.07,
+      "c": 0.9099999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 0.89
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.465,
+      "b": 0.165,
+      "c": 0.37
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.315,
+      "b": 0.455,
+      "c": 0.22999999999999998
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.08,
+      "b": 0.065,
+      "c": 0.855
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.01
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.485,
+      "b": 0.14500000000000002,
+      "c": 0.37
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.31,
+      "b": 0.53,
+      "c": 0.16
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.030000000000000002,
+      "b": 0.12,
+      "c": 0.85
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.44
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.5700000000000001,
+      "b": 0.07,
+      "c": 0.36
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.37,
+      "b": 0.41000000000000003,
+      "c": 0.22000000000000003
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.04,
+      "b": 0.07,
+      "c": 0.8899999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.24
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.735,
+      "b": 0.11,
+      "c": 0.155
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.37,
+      "b": 0.48,
+      "c": 0.15000000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.05,
+      "c": 0.915
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.58
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.445,
+      "b": 0.195,
+      "c": 0.36
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.32,
+      "b": 0.395,
+      "c": 0.28500000000000003
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.01,
+      "b": 0.16,
+      "c": 0.8300000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.74
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.525,
+      "b": 0.08,
+      "c": 0.395
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.46499999999999997,
+      "b": 0.3,
+      "c": 0.235
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.275,
+      "c": 0.69
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.56
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "subtitulo": {
+     "probabilidades": {
+      "a": 0.4,
+      "b": 0.315,
+      "c": 0.28500000000000003
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "cierre": {
+     "probabilidades": {
+      "a": 0.175,
+      "b": 0.245,
+      "c": 0.5800000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    },
+    "qr": {
+     "probabilidades": {
+      "a": 0.060000000000000005,
+      "b": 0.065,
+      "c": 0.875
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.94
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.49,
+      "b": 0.175,
+      "c": 0.335
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.69
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.33499999999999996,
+      "b": 0.305,
+      "c": 0.36
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.82
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.46499999999999997,
+      "b": 0.16999999999999998,
+      "c": 0.365
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.71
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.52,
+      "b": 0.14,
+      "c": 0.34
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.72
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.545,
+      "b": 0.15,
+      "c": 0.305
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.49
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.39,
+      "b": 0.195,
+      "c": 0.41500000000000004
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.21
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.515,
+      "b": 0.215,
+      "c": 0.27
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.52
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.345,
+      "b": 0.21000000000000002,
+      "c": 0.445
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.47
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.47,
+      "b": 0.22000000000000003,
+      "c": 0.31
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.77
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.425,
+      "b": 0.215,
+      "c": 0.36
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.58
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.49,
+      "b": 0.22,
+      "c": 0.29
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.53
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.425,
+      "b": 0.23,
+      "c": 0.345
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.64
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.535,
+      "b": 0.165,
+      "c": 0.30000000000000004
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.61
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.46,
+      "b": 0.135,
+      "c": 0.405
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.82
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.33499999999999996,
+      "b": 0.125,
+      "c": 0.54
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.61
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.5700000000000001,
+      "b": 0.055,
+      "c": 0.375
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.68
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.41000000000000003,
+      "b": 0.175,
+      "c": 0.41500000000000004
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.65
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.615,
+      "b": 0.09,
+      "c": 0.29500000000000004
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.67
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.32499999999999996,
+      "b": 0.30500000000000005,
+      "c": 0.37
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.35
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.355,
+      "b": 0.28500000000000003,
+      "c": 0.36
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.57
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.395,
+      "b": 0.16,
+      "c": 0.445
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.41
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.595,
+      "b": 0.11,
+      "c": 0.29500000000000004
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.6
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.495,
+      "b": 0.1,
+      "c": 0.405
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.78
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "subtitulo_negocio": {
+     "probabilidades": {
+      "a": 0.345,
+      "b": 0.24,
+      "c": 0.41500000000000004
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": {
+     "score": 1.57
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.5468055555555555,
+      0.5468055555555555
+     ],
+     "b": [
+      0.13333333333333333,
+      0.13333333333333333
+     ],
+     "c": [
+      0.31986111111111115,
+      0.31986111111111115
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.36625,
+      0.36625
+     ],
+     "b": [
+      0.40597222222222223,
+      0.40597222222222223
+     ],
+     "c": [
+      0.2277777777777778,
+      0.2277777777777778
+     ]
+    },
+    "qr": {
+     "a": [
+      0.034861111111111114,
+      0.034861111111111114
+     ],
+     "b": [
+      0.13541666666666666,
+      0.13541666666666666
+     ],
+     "c": [
+      0.8297222222222222,
+      0.8297222222222222
+     ]
+    },
+    "subtitulo_negocio": {
+     "a": [
+      0.45009803921568625,
+      0.45208333333333334
+     ],
+     "b": [
+      0.19343137254901963,
+      0.18291666666666664
+     ],
+     "c": [
+      0.3564705882352941,
+      0.365
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.512528735632184,
+     1.4735
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.5468055555555555,
+      0.5468055555555555
+     ],
+     "b": [
+      0.13333333333333333,
+      0.13333333333333333
+     ],
+     "c": [
+      0.31986111111111115,
+      0.31986111111111115
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.36625,
+      0.36625
+     ],
+     "b": [
+      0.40597222222222223,
+      0.40597222222222223
+     ],
+     "c": [
+      0.2277777777777778,
+      0.2277777777777778
+     ]
+    },
+    "qr": {
+     "a": [
+      0.034861111111111114,
+      0.034861111111111114
+     ],
+     "b": [
+      0.13541666666666666,
+      0.13541666666666666
+     ],
+     "c": [
+      0.8297222222222222,
+      0.8297222222222222
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.3872222222222221,
+     1.3872222222222221
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.45009803921568625,
+      0.45208333333333334
+     ],
+     "b": [
+      0.19343137254901963,
+      0.18291666666666664
+     ],
+     "c": [
+      0.3564705882352941,
+      0.365
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.6009803921568628,
+     1.6029166666666665
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.4,
+      0.4
+     ],
+     "b": [
+      0.315,
+      0.315
+     ],
+     "c": [
+      0.28500000000000003,
+      0.28500000000000003
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.175,
+      0.175
+     ],
+     "b": [
+      0.245,
+      0.245
+     ],
+     "c": [
+      0.5800000000000001,
+      0.5800000000000001
+     ]
+    },
+    "qr": {
+     "a": [
+      0.060000000000000005,
+      0.060000000000000005
+     ],
+     "b": [
+      0.065,
+      0.065
+     ],
+     "c": [
+      0.875,
+      0.875
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.94,
+     1.94
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.46249999999999997,
+      0.46249999999999997
+     ],
+     "b": [
+      0.1675,
+      0.1675
+     ],
+     "c": [
+      0.37,
+      0.37
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.33499999999999996,
+      0.33499999999999996
+     ],
+     "b": [
+      0.33749999999999997,
+      0.33749999999999997
+     ],
+     "c": [
+      0.3275,
+      0.3275
+     ]
+    },
+    "qr": {
+     "a": [
+      0.015,
+      0.015
+     ],
+     "b": [
+      0.0825,
+      0.0825
+     ],
+     "c": [
+      0.9025,
+      0.9025
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.455,
+     1.455
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.475,
+      0.475
+     ],
+     "b": [
+      0.15500000000000003,
+      0.15500000000000003
+     ],
+     "c": [
+      0.37,
+      0.37
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.3125,
+      0.3125
+     ],
+     "b": [
+      0.49250000000000005,
+      0.49250000000000005
+     ],
+     "c": [
+      0.195,
+      0.195
+     ]
+    },
+    "qr": {
+     "a": [
+      0.055,
+      0.055
+     ],
+     "b": [
+      0.0925,
+      0.0925
+     ],
+     "c": [
+      0.8525,
+      0.8525
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.225,
+     1.225
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.59625,
+      0.59625
+     ],
+     "b": [
+      0.09875,
+      0.09875
+     ],
+     "c": [
+      0.305,
+      0.305
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.42125,
+      0.42125
+     ],
+     "b": [
+      0.37375,
+      0.37375
+     ],
+     "c": [
+      0.205,
+      0.205
+     ]
+    },
+    "qr": {
+     "a": [
+      0.02875,
+      0.02875
+     ],
+     "b": [
+      0.21875,
+      0.21875
+     ],
+     "c": [
+      0.7525,
+      0.7525
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.165,
+     1.165
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.485,
+      0.485
+     ],
+     "b": [
+      0.1375,
+      0.1375
+     ],
+     "c": [
+      0.3775,
+      0.3775
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.39249999999999996,
+      0.39249999999999996
+     ],
+     "b": [
+      0.34750000000000003,
+      0.34750000000000003
+     ],
+     "c": [
+      0.26,
+      0.26
+     ]
+    },
+    "qr": {
+     "a": [
+      0.022500000000000003,
+      0.022500000000000003
+     ],
+     "b": [
+      0.21750000000000003,
+      0.21750000000000003
+     ],
+     "c": [
+      0.76,
+      0.76
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.65,
+     1.65
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.4033333333333333,
+      0.4033333333333333
+     ],
+     "b": [
+      0.13999999999999999,
+      0.13999999999999999
+     ],
+     "c": [
+      0.4566666666666667,
+      0.4566666666666667
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.19999999999999998,
+      0.19999999999999998
+     ],
+     "b": [
+      0.44999999999999996,
+      0.44999999999999996
+     ],
+     "c": [
+      0.35000000000000003,
+      0.35000000000000003
+     ]
+    },
+    "qr": {
+     "a": [
+      0.028333333333333335,
+      0.028333333333333335
+     ],
+     "b": [
+      0.14666666666666667,
+      0.14666666666666667
+     ],
+     "c": [
+      0.8249999999999998,
+      0.8249999999999998
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.3566666666666667,
+     1.3566666666666667
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.5616666666666666,
+      0.5616666666666666
+     ],
+     "b": [
+      0.16,
+      0.16
+     ],
+     "c": [
+      0.2783333333333333,
+      0.2783333333333333
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.3566666666666667,
+      0.3566666666666667
+     ],
+     "b": [
+      0.37999999999999995,
+      0.37999999999999995
+     ],
+     "c": [
+      0.26333333333333336,
+      0.26333333333333336
+     ]
+    },
+    "qr": {
+     "a": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "b": [
+      0.16833333333333333,
+      0.16833333333333333
+     ],
+     "c": [
+      0.8150000000000001,
+      0.8150000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.5966666666666667,
+     1.5966666666666667
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.3425,
+      0.3425
+     ],
+     "b": [
+      0.25,
+      0.25
+     ],
+     "c": [
+      0.4075,
+      0.4075
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.355,
+      0.355
+     ],
+     "b": [
+      0.5075000000000001,
+      0.5075000000000001
+     ],
+     "c": [
+      0.1375,
+      0.1375
+     ]
+    },
+    "qr": {
+     "a": [
+      0.13,
+      0.13
+     ],
+     "b": [
+      0.075,
+      0.075
+     ],
+     "c": [
+      0.795,
+      0.795
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.51,
+     1.51
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.41000000000000003,
+      0.41000000000000003
+     ],
+     "b": [
+      0.27,
+      0.27
+     ],
+     "c": [
+      0.31999999999999995,
+      0.31999999999999995
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.305,
+      0.305
+     ],
+     "b": [
+      0.5449999999999999,
+      0.5449999999999999
+     ],
+     "c": [
+      0.15000000000000002,
+      0.15000000000000002
+     ]
+    },
+    "qr": {
+     "a": [
+      0.02,
+      0.02
+     ],
+     "b": [
+      0.12,
+      0.12
+     ],
+     "c": [
+      0.86,
+      0.86
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.81,
+     1.81
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.6366666666666667,
+      0.6366666666666667
+     ],
+     "b": [
+      0.08166666666666667,
+      0.08166666666666667
+     ],
+     "c": [
+      0.2816666666666667,
+      0.2816666666666667
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.5283333333333333,
+      0.5283333333333333
+     ],
+     "b": [
+      0.33166666666666667,
+      0.33166666666666667
+     ],
+     "c": [
+      0.14,
+      0.14
+     ]
+    },
+    "qr": {
+     "a": [
+      0.018333333333333333,
+      0.018333333333333333
+     ],
+     "b": [
+      0.15333333333333332,
+      0.15333333333333332
+     ],
+     "c": [
+      0.8283333333333335,
+      0.8283333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.1866666666666668,
+     1.1866666666666668
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.5149999999999999,
+      0.5149999999999999
+     ],
+     "b": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "c": [
+      0.3425,
+      0.3425
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.3375,
+      0.3375
+     ],
+     "b": [
+      0.5075000000000001,
+      0.5075000000000001
+     ],
+     "c": [
+      0.155,
+      0.155
+     ]
+    },
+    "qr": {
+     "a": [
+      0.0325,
+      0.0325
+     ],
+     "b": [
+      0.15250000000000002,
+      0.15250000000000002
+     ],
+     "c": [
+      0.8150000000000001,
+      0.8150000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.185,
+     1.185
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.7225,
+      0.7225
+     ],
+     "b": [
+      0.045,
+      0.045
+     ],
+     "c": [
+      0.2325,
+      0.2325
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.41874999999999996,
+      0.41874999999999996
+     ],
+     "b": [
+      0.345,
+      0.345
+     ],
+     "c": [
+      0.23625000000000002,
+      0.23625000000000002
+     ]
+    },
+    "qr": {
+     "a": [
+      0.01875,
+      0.01875
+     ],
+     "b": [
+      0.12,
+      0.12
+     ],
+     "c": [
+      0.86125,
+      0.86125
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.335,
+     1.335
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.745,
+      0.745
+     ],
+     "b": [
+      0.0475,
+      0.0475
+     ],
+     "c": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "b": [
+      0.395,
+      0.395
+     ],
+     "c": [
+      0.275,
+      0.275
+     ]
+    },
+    "qr": {
+     "a": [
+      0.0175,
+      0.0175
+     ],
+     "b": [
+      0.08000000000000002,
+      0.08000000000000002
+     ],
+     "c": [
+      0.9025,
+      0.9025
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.05,
+     1.05
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.48,
+      0.48
+     ],
+     "b": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "c": [
+      0.34833333333333333,
+      0.34833333333333333
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.4083333333333334,
+      0.4083333333333334
+     ],
+     "b": [
+      0.4666666666666666,
+      0.4666666666666666
+     ],
+     "c": [
+      0.125,
+      0.125
+     ]
+    },
+    "qr": {
+     "a": [
+      0.05833333333333334,
+      0.05833333333333334
+     ],
+     "b": [
+      0.1366666666666667,
+      0.1366666666666667
+     ],
+     "c": [
+      0.805,
+      0.805
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.5999999999999999,
+     1.5999999999999999
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo": {
+     "a": [
+      0.6525000000000001,
+      0.6525000000000001
+     ],
+     "b": [
+      0.09,
+      0.09
+     ],
+     "c": [
+      0.2575,
+      0.2575
+     ]
+    },
+    "cierre": {
+     "a": [
+      0.37,
+      0.37
+     ],
+     "b": [
+      0.445,
+      0.445
+     ],
+     "c": [
+      0.18500000000000003,
+      0.18500000000000003
+     ]
+    },
+    "qr": {
+     "a": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "b": [
+      0.060000000000000005,
+      0.060000000000000005
+     ],
+     "c": [
+      0.9025,
+      0.9025
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.4100000000000001,
+     1.4100000000000001
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.33999999999999997,
+      0.33999999999999997
+     ],
+     "b": [
+      0.29500000000000004,
+      0.29500000000000004
+     ],
+     "c": [
+      0.365,
+      0.365
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.46,
+     1.46
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.4525,
+      0.4525
+     ],
+     "b": [
+      0.09,
+      0.09
+     ],
+     "c": [
+      0.4575,
+      0.4575
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.645,
+     1.645
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.4575,
+      0.4575
+     ],
+     "b": [
+      0.225,
+      0.225
+     ],
+     "c": [
+      0.31749999999999995,
+      0.3175
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.585,
+     1.585
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.4833333333333333,
+      0.4833333333333334
+     ],
+     "b": [
+      0.18666666666666665,
+      0.18666666666666668
+     ],
+     "c": [
+      0.33,
+      0.33
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.4066666666666667,
+     1.4066666666666665
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.45249999999999996,
+      0.4525
+     ],
+     "b": [
+      0.1975,
+      0.1975
+     ],
+     "c": [
+      0.35000000000000003,
+      0.35
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.735,
+     1.7349999999999999
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.42,
+      0.42
+     ],
+     "b": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "c": [
+      0.41000000000000003,
+      0.41000000000000003
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.675,
+     1.675
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.495,
+      0.495
+     ],
+     "b": [
+      0.135,
+      0.135
+     ],
+     "c": [
+      0.37,
+      0.37
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.505,
+     1.505
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.5125,
+      0.5125
+     ],
+     "b": [
+      0.1325,
+      0.1325
+     ],
+     "c": [
+      0.35500000000000004,
+      0.35500000000000004
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.66,
+     1.66
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.41333333333333333,
+      0.41333333333333333
+     ],
+     "b": [
+      0.215,
+      0.215
+     ],
+     "c": [
+      0.37166666666666665,
+      0.37166666666666665
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.6066666666666667,
+     1.6066666666666667
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "subtitulo_negocio": {
+     "a": [
+      0.49750000000000005,
+      0.49750000000000005
+     ],
+     "b": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "c": [
+      0.35250000000000004,
+      0.35250000000000004
+     ]
+    }
+   },
+   "escalas": {
+    "forzado": [
+     1.715,
+     1.715
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#e9e7e2;font-family:-apple-system,"Helvetica Neue",sans-serif}
+.wrap{display:flex;gap:32px;padding:32px}
+.col h2{font-size:17px;margin:0 0 12px;color:#292929}
+.ph{width:360px;height:520px;border-radius:40px;background:linear-gradient(160deg,#2d3a2a,#141a12 60%,#0b0d0a);padding:40px 28px;box-sizing:border-box;color:#fff}
+.t{font-size:26px;font-weight:800;text-align:center}.l{font-size:15px;color:rgba(255,255,255,.72);text-align:center;margin:6px 0 24px}
+.row{display:flex;align-items:center;gap:12px;min-height:68px}
+.tile{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
+.on{background:#fff}.bare{width:44px;height:44px;display:flex;align-items:center;justify-content:center;flex:none}
+.cp{flex:1}.a{font-size:16px;font-weight:700}.b{font-size:13px;color:rgba(255,255,255,.62);margin-top:2px}
+.chk{width:24px;height:24px;border-radius:12px;background:#F2612F;display:flex;align-items:center;justify-content:center;flex:none}
+.cap{font-size:13px;color:#555;margin-top:10px;width:360px}
+</style></head><body data-size="1240x640"><div class="wrap">
+<script>
+const pin=c=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>`;
+const bell=c=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>`;
+const ck=(c,w=22)=>`<svg width="${w}" height="${w}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const rows=(kind)=>{
+ const r=(icon,t,sub,state)=>{
+  let left,right='';
+  if(kind==='A') left=state==='on'?`<div class="tile on">${ck('#292929')}</div>`:`<div class="tile">${icon('#fff')}</div>`;
+  if(kind==='B'){left=`<div class="bare">${icon('#fff')}</div>`; if(state==='on') right=`<div class="chk">${ck('#fff',16)}</div>`;}
+  if(kind[0]==='C'){left=`<div class="tile">${icon('#fff')}</div>`; if(state==='on') right=`<div class="chk">${ck('#fff',16)}</div>`;}
+  return `<div class="row">${left}<div class="cp"><div class="a">${t}</div><div class="b">${sub}</div></div>${right}</div>`};
+ const st=kind==='C1'?'off':kind==='C2'?'on':'no';
+ return r(pin,'Ubicación','Para mostrarte lo que hay cerca',st==='off'?'off':'on')+(st==='no'?`<div class="row"><div class="tile">${bell('#fff')}</div><div class="cp"><div class="a">Notificaciones</div><div class="b">No la diste</div></div><div style="font-size:15px;font-weight:700;color:#F2612F">Ajustes ›</div></div>`:r(bell,'Notificaciones','Para avisarte cuando publican tus&nbsp;lugares',st));
+};
+const caps0={A:'A · Hoy: el recuadro se vuelve blanco con palomita y el ícono desaparece (ya no sabes cuál diste).',
+B:'B · Como Leica: ícono sin recuadro y, al dar permiso, la palomita a la derecha en acento.',
+C:'C · El recuadro de siempre (44, como toda fila) y la palomita a la derecha; el ícono se queda.'};
+const caps={C1:'1 · Al abrir: nada dado todavía (solo el recuadro con su ícono).',C2:'2 · Diste los dos: palomita a la derecha en cada uno.',C3:'3 · Negaste notificaciones: «No la diste» y «Ajustes ›» a la derecha, que abre Ajustes.'};for(const k of ['C1','C2','C3'])document.write(`<div class="col"><h2>${k}</h2><div class="ph"><div class="t">Permisos</div><div class="l">Patio necesita un par de cosas antes de empezar.</div>${rows(k)}</div><div class="cap">${caps[k]}</div></div>`);
+</script></div></body></html>

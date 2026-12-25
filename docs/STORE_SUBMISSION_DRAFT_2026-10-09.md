@@ -6,7 +6,9 @@ No enviado a tiendas. Backend ensayado/promovido; enviar después de QA móvil y
 
 **Nombre:** Patio
 
-**Subtítulo / descripción breve:** Descubre qué hay hoy cerca de ti.
+**Subtítulo (App Store) y descripción breve (Google Play):** Dónde comer hoy, cerca de ti.
+(Parco, 25 dic 2026; Jev: la eligió el 46 % de los comensales y fue la más clara. Los demás giros van en las
+palabras clave: 100 caracteres, separadas por comas y sin espacios.)
 
 **Descripción:**
 

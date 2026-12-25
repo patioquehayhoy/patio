@@ -6,7 +6,7 @@ import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BoxButton, Group, GroupLabel, IconTile, Row } from '@/components/group';
-import { GlassIconButton } from '@/components/glass-button';
+import { GlassIcon } from '@/components/glass-icon';
 import { getProStatus } from '@/lib/business-pro';
 import { MAX_PAGES } from '@/lib/controllers/useFotoMenuController';
 import { latestMenuSeed, loadMenuHistory } from '@/lib/controllers/useMenuHistoryController';
@@ -70,7 +70,7 @@ export default function CrearScreen() {
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={s.nav}>
-        <GlassIconButton icon="close" accessibilityLabel="Cerrar" onPress={close} />
+        <GlassIcon name="close" label="Cerrar" onPress={close} />
       </View>
       <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Text style={s.title} accessibilityRole="header">Crear</Text>

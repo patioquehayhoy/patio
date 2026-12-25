@@ -1,0 +1,4964 @@
+{
+ "estudio": {
+  "nombre": "tips_visuales",
+  "app": {
+   "comensal": "Patio, una app mexicana de celular para ver qué hay hoy de comer cerca: fondas, taquerías y cafés publican su menú del día y la gente los sigue.",
+   "negocio": "Patio, una app mexicana de celular para ver qué hay hoy de comer cerca: fondas, taquerías y cafés publican su menú del día y la gente los sigue."
+  },
+  "preguntas": [
+   {
+    "id": "tip_entiendo",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "texto": "Un globito blanco pegado al botón Listas, con su flechita, un título y una frase. El mapa sigue igual y lo puedes usar",
+     "dibujo": "El mismo globito, con un dibujito arriba que enseña lo que pasa: eliges una lista y en el mapa salen sus lugares en naranja. El mapa sigue igual y lo puedes usar",
+     "aro": "El globito con dibujito y, además, el botón Listas se ilumina con un aro naranja que late dos veces y se queda quieto. El mapa sigue igual y lo puedes usar",
+     "spotlight": "Todo se oscurece menos el botón Listas, que queda iluminado, con el globito con dibujito debajo. Para seguir usando el mapa tocas Listas o la ✕"
+    },
+    "texto": "Abres Patio y estás en el mapa. Arriba están los botones Abierto, Filtros y Listas. Es la primera vez que entras desde que guardaste una lista de una amiga, y Patio te enseña, una sola vez, que con el botón Listas ves en el mapa solo los lugares de esa lista. Puede verse de cuatro formas: las `opciones`. ¿Con cuál entiendes más rápido qué hace el botón Listas?"
+   },
+   {
+    "id": "tip_pruebo",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "texto": "Un globito blanco pegado al botón Listas, con su flechita, un título y una frase. El mapa sigue igual y lo puedes usar",
+     "dibujo": "El mismo globito, con un dibujito arriba que enseña lo que pasa: eliges una lista y en el mapa salen sus lugares en naranja. El mapa sigue igual y lo puedes usar",
+     "aro": "El globito con dibujito y, además, el botón Listas se ilumina con un aro naranja que late dos veces y se queda quieto. El mapa sigue igual y lo puedes usar",
+     "spotlight": "Todo se oscurece menos el botón Listas, que queda iluminado, con el globito con dibujito debajo. Para seguir usando el mapa tocas Listas o la ✕"
+    },
+    "texto": "Abres Patio y estás en el mapa. Arriba están los botones Abierto, Filtros y Listas. Es la primera vez que entras desde que guardaste una lista de una amiga, y Patio te enseña, una sola vez, que con el botón Listas ves en el mapa solo los lugares de esa lista. Entre las `opciones`, ¿con cuál es más probable que de verdad toques Listas y lo pruebes?"
+   },
+   {
+    "id": "tip_estorba_texto",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Abres Patio y estás en el mapa. Arriba están los botones Abierto, Filtros y Listas. Es la primera vez que entras desde que guardaste una lista de una amiga, y Patio te enseña, una sola vez, que con el botón Listas ves en el mapa solo los lugares de esa lista. Se ve así: Un globito blanco pegado al botón Listas, con su flechita, un título y una frase. El mapa sigue igual y lo puedes usar. Si solo querías ver qué hay abierto cerca, ¿qué tanto te estorba?"
+   },
+   {
+    "id": "tip_estorba_dibujo",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Abres Patio y estás en el mapa. Arriba están los botones Abierto, Filtros y Listas. Es la primera vez que entras desde que guardaste una lista de una amiga, y Patio te enseña, una sola vez, que con el botón Listas ves en el mapa solo los lugares de esa lista. Se ve así: El mismo globito, con un dibujito arriba que enseña lo que pasa: eliges una lista y en el mapa salen sus lugares en naranja. El mapa sigue igual y lo puedes usar. Si solo querías ver qué hay abierto cerca, ¿qué tanto te estorba?"
+   },
+   {
+    "id": "tip_estorba_aro",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Abres Patio y estás en el mapa. Arriba están los botones Abierto, Filtros y Listas. Es la primera vez que entras desde que guardaste una lista de una amiga, y Patio te enseña, una sola vez, que con el botón Listas ves en el mapa solo los lugares de esa lista. Se ve así: El globito con dibujito y, además, el botón Listas se ilumina con un aro naranja que late dos veces y se queda quieto. El mapa sigue igual y lo puedes usar. Si solo querías ver qué hay abierto cerca, ¿qué tanto te estorba?"
+   },
+   {
+    "id": "tip_estorba_spotlight",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Abres Patio y estás en el mapa. Arriba están los botones Abierto, Filtros y Listas. Es la primera vez que entras desde que guardaste una lista de una amiga, y Patio te enseña, una sola vez, que con el botón Listas ves en el mapa solo los lugares de esa lista. Se ve así: Todo se oscurece menos el botón Listas, que queda iluminado, con el globito con dibujito debajo. Para seguir usando el mapa tocas Listas o la ✕. Si solo querías ver qué hay abierto cerca, ¿qué tanto te estorba?"
+   },
+   {
+    "id": "tip_negocio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "texto": "Un globito blanco pegado al botón «Partir del último», con su flechita, un título y una frase. Lo demás de la pantalla sigue igual y lo puedes usar",
+     "dibujo": "El mismo globito, con un dibujito arriba que enseña lo que pasa: tu menú de ayer y una palomita en lo que cambiaste. Lo demás de la pantalla sigue igual y lo puedes usar",
+     "aro": "El globito con dibujito y, además, el botón «Partir del último» se ilumina con un aro naranja que late dos veces y se queda quieto. Lo demás de la pantalla sigue igual y lo puedes usar",
+     "spotlight": "Todo se oscurece menos el botón «Partir del último», que queda iluminado, con el globito con dibujito debajo. Para seguir tocas Listas o la ✕"
+    },
+    "texto": "Tienes una fonda y usas Patio para publicar tu menú del día. Es la primera vez que abres la pantalla Hoy y Patio te enseña, una sola vez, que con «Partir del último» publicas el menú de hoy cambiando solo lo que no hay. Puede verse de cuatro formas: las `opciones`. ¿Con cuál entiendes más rápido qué hace ese botón?"
+   },
+   {
+    "id": "tip_negocio_estorba",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Tienes una fonda y usas Patio para publicar tu menú del día. Es la primera vez que abres la pantalla Hoy y Patio te enseña, una sola vez, que con «Partir del último» publicas el menú de hoy cambiando solo lo que no hay. Se ve así: Todo se oscurece menos el botón «Partir del último», que queda iluminado, con el globito con dibujito debajo. Para seguir tocas Listas o la ✕. Si abriste Hoy con prisa, a media comida, ¿qué tanto te estorba?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.375,
+      "dibujo": 0.585,
+      "aro": 0.01,
+      "spotlight": 0.03
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "aro",
+       "spotlight",
+       "texto",
+       "dibujo"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.17500000000000002,
+      "dibujo": 0.525,
+      "aro": 0.14500000000000002,
+      "spotlight": 0.155
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.09
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.85
+    },
+    "tip_estorba_aro": {
+     "score": 1.03
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.4
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.29500000000000004,
+      "dibujo": 0.67,
+      "aro": 0.015,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.125,
+      "dibujo": 0.65,
+      "aro": 0.12,
+      "spotlight": 0.10500000000000001
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 0.98
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.94
+    },
+    "tip_estorba_aro": {
+     "score": 0.95
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.37
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.095,
+      "dibujo": 0.885,
+      "aro": 0.005,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.185,
+      "dibujo": 0.42,
+      "aro": 0.21000000000000002,
+      "spotlight": 0.185
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.01
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.91
+    },
+    "tip_estorba_aro": {
+     "score": 0.91
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.44
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.365,
+      "dibujo": 0.59,
+      "aro": 0.015,
+      "spotlight": 0.03
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.28500000000000003,
+      "dibujo": 0.48,
+      "aro": 0.145,
+      "spotlight": 0.09
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.06
+    },
+    "tip_estorba_dibujo": {
+     "score": 1.04
+    },
+    "tip_estorba_aro": {
+     "score": 1.04
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.51
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.215,
+      "dibujo": 0.76,
+      "aro": 0.015,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.055,
+      "dibujo": 0.395,
+      "aro": 0.31,
+      "spotlight": 0.24000000000000002
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.07
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.87
+    },
+    "tip_estorba_aro": {
+     "score": 1.06
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.36
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.135,
+      "dibujo": 0.7949999999999999,
+      "aro": 0.025,
+      "spotlight": 0.045
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.125,
+      "dibujo": 0.605,
+      "aro": 0.16499999999999998,
+      "spotlight": 0.10500000000000001
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.07
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.92
+    },
+    "tip_estorba_aro": {
+     "score": 1.04
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.47
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.14,
+      "dibujo": 0.835,
+      "aro": 0.01,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.13,
+      "dibujo": 0.365,
+      "aro": 0.21,
+      "spotlight": 0.295
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "texto",
+       "spotlight"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.02
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.89
+    },
+    "tip_estorba_aro": {
+     "score": 0.95
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.53
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.26,
+      "dibujo": 0.6900000000000001,
+      "aro": 0.01,
+      "spotlight": 0.04
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "texto",
+       "spotlight"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.05,
+      "dibujo": 0.745,
+      "aro": 0.08,
+      "spotlight": 0.125
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ],
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.01
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.96
+    },
+    "tip_estorba_aro": {
+     "score": 0.95
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.48
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.195,
+      "dibujo": 0.75,
+      "aro": 0.01,
+      "spotlight": 0.045
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ],
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.505,
+      "dibujo": 0.20500000000000002,
+      "aro": 0.14,
+      "spotlight": 0.15
+     },
+     "elige": "texto",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.12
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.95
+    },
+    "tip_estorba_aro": {
+     "score": 1.08
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.61
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.365,
+      "dibujo": 0.565,
+      "aro": 0.03,
+      "spotlight": 0.04
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "aro",
+       "spotlight",
+       "texto",
+       "dibujo"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.195,
+      "dibujo": 0.38,
+      "aro": 0.315,
+      "spotlight": 0.11000000000000001
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.13
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.86
+    },
+    "tip_estorba_aro": {
+     "score": 0.96
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.62
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.29500000000000004,
+      "dibujo": 0.665,
+      "aro": 0.02,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.15000000000000002,
+      "dibujo": 0.5900000000000001,
+      "aro": 0.14,
+      "spotlight": 0.12
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.16
+    },
+    "tip_estorba_dibujo": {
+     "score": 1.0
+    },
+    "tip_estorba_aro": {
+     "score": 1.08
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.56
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.20500000000000002,
+      "dibujo": 0.765,
+      "aro": 0.015,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.28500000000000003,
+      "dibujo": 0.365,
+      "aro": 0.19,
+      "spotlight": 0.16
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.1
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.89
+    },
+    "tip_estorba_aro": {
+     "score": 1.07
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.55
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.41500000000000004,
+      "dibujo": 0.535,
+      "aro": 0.025,
+      "spotlight": 0.025
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.375,
+      "dibujo": 0.435,
+      "aro": 0.135,
+      "spotlight": 0.05500000000000001
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.24
+    },
+    "tip_estorba_dibujo": {
+     "score": 1.0
+    },
+    "tip_estorba_aro": {
+     "score": 1.16
+    },
+    "tip_estorba_spotlight": {
+     "score": 2.01
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.32,
+      "dibujo": 0.6499999999999999,
+      "aro": 0.015,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.08499999999999999,
+      "dibujo": 0.405,
+      "aro": 0.28500000000000003,
+      "spotlight": 0.225
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.0
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.79
+    },
+    "tip_estorba_aro": {
+     "score": 1.08
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.6
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.18,
+      "dibujo": 0.745,
+      "aro": 0.030000000000000002,
+      "spotlight": 0.045
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.16,
+      "dibujo": 0.63,
+      "aro": 0.11499999999999999,
+      "spotlight": 0.095
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.08
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.82
+    },
+    "tip_estorba_aro": {
+     "score": 1.03
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.39
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.245,
+      "dibujo": 0.725,
+      "aro": 0.01,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.175,
+      "dibujo": 0.385,
+      "aro": 0.215,
+      "spotlight": 0.225
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "texto",
+       "spotlight"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.07
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.93
+    },
+    "tip_estorba_aro": {
+     "score": 1.01
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.43
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.27,
+      "dibujo": 0.675,
+      "aro": 0.01,
+      "spotlight": 0.045
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "texto",
+       "spotlight"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.05,
+      "dibujo": 0.725,
+      "aro": 0.08,
+      "spotlight": 0.14500000000000002
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ],
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.0
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.88
+    },
+    "tip_estorba_aro": {
+     "score": 1.02
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.41
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.05,
+      "dibujo": 0.91,
+      "aro": 0.01,
+      "spotlight": 0.03
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ],
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.29000000000000004,
+      "dibujo": 0.41500000000000004,
+      "aro": 0.13,
+      "spotlight": 0.165
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.01
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.91
+    },
+    "tip_estorba_aro": {
+     "score": 0.88
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.38
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.355,
+      "dibujo": 0.585,
+      "aro": 0.015,
+      "spotlight": 0.045000000000000005
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.075,
+      "dibujo": 0.75,
+      "aro": 0.09,
+      "spotlight": 0.08499999999999999
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ],
+      [
+       "aro",
+       "spotlight",
+       "texto",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 0.98
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.74
+    },
+    "tip_estorba_aro": {
+     "score": 1.0
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.47
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.31500000000000006,
+      "dibujo": 0.665,
+      "aro": 0.01,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.09999999999999999,
+      "dibujo": 0.725,
+      "aro": 0.065,
+      "spotlight": 0.11000000000000001
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.06
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.94
+    },
+    "tip_estorba_aro": {
+     "score": 1.02
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.42
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.085,
+      "dibujo": 0.895,
+      "aro": 0.005,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.2,
+      "dibujo": 0.465,
+      "aro": 0.195,
+      "spotlight": 0.14
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 0.96
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.93
+    },
+    "tip_estorba_aro": {
+     "score": 0.86
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.27
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.32499999999999996,
+      "dibujo": 0.615,
+      "aro": 0.015,
+      "spotlight": 0.045
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.21,
+      "dibujo": 0.61,
+      "aro": 0.125,
+      "spotlight": 0.055
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.01
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.92
+    },
+    "tip_estorba_aro": {
+     "score": 0.91
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.44
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.245,
+      "dibujo": 0.7250000000000001,
+      "aro": 0.015,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.065,
+      "dibujo": 0.45999999999999996,
+      "aro": 0.25,
+      "spotlight": 0.225
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 0.99
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.8
+    },
+    "tip_estorba_aro": {
+     "score": 0.93
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.35
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.13999999999999999,
+      "dibujo": 0.8200000000000001,
+      "aro": 0.015,
+      "spotlight": 0.025
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.13,
+      "dibujo": 0.62,
+      "aro": 0.135,
+      "spotlight": 0.115
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.1
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.92
+    },
+    "tip_estorba_aro": {
+     "score": 0.97
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.44
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.175,
+      "dibujo": 0.795,
+      "aro": 0.01,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.13,
+      "dibujo": 0.345,
+      "aro": 0.245,
+      "spotlight": 0.28
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "texto",
+       "spotlight"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.04
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.86
+    },
+    "tip_estorba_aro": {
+     "score": 0.79
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.41
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.22999999999999998,
+      "dibujo": 0.6950000000000001,
+      "aro": 0.015,
+      "spotlight": 0.06
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "texto",
+       "spotlight"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.045,
+      "dibujo": 0.665,
+      "aro": 0.115,
+      "spotlight": 0.175
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ],
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.09
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.88
+    },
+    "tip_estorba_aro": {
+     "score": 0.83
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.46
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.14,
+      "dibujo": 0.815,
+      "aro": 0.01,
+      "spotlight": 0.035
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ],
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.405,
+      "dibujo": 0.32,
+      "aro": 0.145,
+      "spotlight": 0.13
+     },
+     "elige": "texto",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 0.93
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.86
+    },
+    "tip_estorba_aro": {
+     "score": 0.82
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.42
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.4,
+      "dibujo": 0.56,
+      "aro": 0.01,
+      "spotlight": 0.03
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.1,
+      "dibujo": 0.6699999999999999,
+      "aro": 0.115,
+      "spotlight": 0.115
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ],
+      [
+       "aro",
+       "spotlight",
+       "texto",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.1
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.85
+    },
+    "tip_estorba_aro": {
+     "score": 0.89
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.44
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.175,
+      "dibujo": 0.79,
+      "aro": 0.01,
+      "spotlight": 0.025
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ],
+      [
+       "aro",
+       "spotlight",
+       "texto",
+       "dibujo"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.06,
+      "dibujo": 0.49,
+      "aro": 0.255,
+      "spotlight": 0.195
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "texto",
+       "spotlight",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.16
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.82
+    },
+    "tip_estorba_aro": {
+     "score": 1.0
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.49
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.16999999999999998,
+      "dibujo": 0.815,
+      "aro": 0.005,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.23500000000000001,
+      "dibujo": 0.38,
+      "aro": 0.195,
+      "spotlight": 0.19
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.07
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.88
+    },
+    "tip_estorba_aro": {
+     "score": 0.98
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.43
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.29000000000000004,
+      "dibujo": 0.65,
+      "aro": 0.015,
+      "spotlight": 0.045000000000000005
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.27999999999999997,
+      "dibujo": 0.53,
+      "aro": 0.12000000000000001,
+      "spotlight": 0.07
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.04
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.89
+    },
+    "tip_estorba_aro": {
+     "score": 0.96
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.35
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.26,
+      "dibujo": 0.6950000000000001,
+      "aro": 0.015,
+      "spotlight": 0.03
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.06,
+      "dibujo": 0.395,
+      "aro": 0.305,
+      "spotlight": 0.24
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.07
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.86
+    },
+    "tip_estorba_aro": {
+     "score": 0.99
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.41
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.305,
+      "dibujo": 0.625,
+      "aro": 0.02,
+      "spotlight": 0.05
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.26,
+      "dibujo": 0.515,
+      "aro": 0.13,
+      "spotlight": 0.095
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.15
+    },
+    "tip_estorba_dibujo": {
+     "score": 1.01
+    },
+    "tip_estorba_aro": {
+     "score": 1.11
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.62
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.185,
+      "dibujo": 0.775,
+      "aro": 0.015,
+      "spotlight": 0.025
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.125,
+      "dibujo": 0.39,
+      "aro": 0.195,
+      "spotlight": 0.29
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "texto",
+       "spotlight"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.27
+    },
+    "tip_estorba_dibujo": {
+     "score": 1.17
+    },
+    "tip_estorba_aro": {
+     "score": 1.25
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.75
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.16,
+      "dibujo": 0.74,
+      "aro": 0.02,
+      "spotlight": 0.08
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "aro",
+       "texto",
+       "spotlight"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.035,
+      "dibujo": 0.7050000000000001,
+      "aro": 0.095,
+      "spotlight": 0.165
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ],
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 0.98
+    },
+    "tip_estorba_dibujo": {
+     "score": 0.72
+    },
+    "tip_estorba_aro": {
+     "score": 0.97
+    },
+    "tip_estorba_spotlight": {
+     "score": 1.42
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "tip_entiendo": {
+     "probabilidades": {
+      "texto": 0.14,
+      "dibujo": 0.79,
+      "aro": 0.01,
+      "spotlight": 0.06
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ],
+      [
+       "aro",
+       "texto",
+       "dibujo",
+       "spotlight"
+      ]
+     ]
+    },
+    "tip_pruebo": {
+     "probabilidades": {
+      "texto": 0.44,
+      "dibujo": 0.19,
+      "aro": 0.12,
+      "spotlight": 0.25
+     },
+     "elige": "texto",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "dibujo",
+       "aro",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_texto": {
+     "score": 1.14
+    },
+    "tip_estorba_dibujo": {
+     "score": 1.04
+    },
+    "tip_estorba_aro": {
+     "score": 1.12
+    },
+    "tip_estorba_spotlight": {
+     "score": 2.18
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.11,
+      "dibujo": 0.875,
+      "aro": 0.01,
+      "spotlight": 0.005
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "spotlight",
+       "dibujo",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.87
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.435,
+      "dibujo": 0.545,
+      "aro": 0.01,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "texto",
+       "spotlight",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.11
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.20500000000000002,
+      "dibujo": 0.775,
+      "aro": 0.01,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ],
+      [
+       "texto",
+       "spotlight",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.02
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.43,
+      "dibujo": 0.54,
+      "aro": 0.01,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "spotlight",
+       "texto",
+       "aro"
+      ],
+      [
+       "aro",
+       "texto",
+       "spotlight",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.04
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.38,
+      "dibujo": 0.5549999999999999,
+      "aro": 0.02,
+      "spotlight": 0.045
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "spotlight",
+       "texto",
+       "aro"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.9
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.37,
+      "dibujo": 0.5700000000000001,
+      "aro": 0.02,
+      "spotlight": 0.04
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.07
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.415,
+      "dibujo": 0.565,
+      "aro": 0.005,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ],
+      [
+       "aro",
+       "dibujo",
+       "texto",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.15
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.36,
+      "dibujo": 0.62,
+      "aro": 0.005,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "spotlight",
+       "dibujo"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.92
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.31,
+      "dibujo": 0.665,
+      "aro": 0.005,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "aro",
+       "spotlight",
+       "texto",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.1
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.16499999999999998,
+      "dibujo": 0.81,
+      "aro": 0.015,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "spotlight",
+       "dibujo",
+       "aro"
+      ],
+      [
+       "spotlight",
+       "texto",
+       "dibujo",
+       "aro"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.79
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.38,
+      "dibujo": 0.6,
+      "aro": 0.01,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "texto",
+       "spotlight",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.0
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.155,
+      "dibujo": 0.8300000000000001,
+      "aro": 0.005,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ],
+      [
+       "texto",
+       "spotlight",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.09
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.4,
+      "dibujo": 0.565,
+      "aro": 0.015,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "spotlight",
+       "texto",
+       "aro"
+      ],
+      [
+       "aro",
+       "texto",
+       "spotlight",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.96
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.355,
+      "dibujo": 0.5900000000000001,
+      "aro": 0.02,
+      "spotlight": 0.035
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "spotlight",
+       "texto",
+       "aro"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 2.14
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.43,
+      "dibujo": 0.51,
+      "aro": 0.015,
+      "spotlight": 0.045000000000000005
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.91
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.33999999999999997,
+      "dibujo": 0.63,
+      "aro": 0.01,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ],
+      [
+       "aro",
+       "dibujo",
+       "texto",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.87
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.34500000000000003,
+      "dibujo": 0.64,
+      "aro": 0.005,
+      "spotlight": 0.01
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "texto",
+       "spotlight",
+       "dibujo"
+      ],
+      [
+       "spotlight",
+       "aro",
+       "dibujo",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.89
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.45499999999999996,
+      "dibujo": 0.525,
+      "aro": 0.0,
+      "spotlight": 0.02
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ],
+      [
+       "aro",
+       "spotlight",
+       "texto",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.93
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.24,
+      "dibujo": 0.69,
+      "aro": 0.02,
+      "spotlight": 0.049999999999999996
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "texto",
+       "spotlight",
+       "dibujo",
+       "aro"
+      ],
+      [
+       "dibujo",
+       "texto",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.9
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.39,
+      "dibujo": 0.585,
+      "aro": 0.01,
+      "spotlight": 0.015
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "dibujo",
+       "aro",
+       "texto"
+      ],
+      [
+       "texto",
+       "spotlight",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.84
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.10500000000000001,
+      "dibujo": 0.885,
+      "aro": 0.005,
+      "spotlight": 0.005
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "spotlight",
+       "texto",
+       "aro",
+       "dibujo"
+      ],
+      [
+       "texto",
+       "spotlight",
+       "aro",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.95
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.42000000000000004,
+      "dibujo": 0.53,
+      "aro": 0.015,
+      "spotlight": 0.035
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "spotlight",
+       "texto",
+       "aro"
+      ],
+      [
+       "aro",
+       "texto",
+       "spotlight",
+       "dibujo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.81
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.39,
+      "dibujo": 0.545,
+      "aro": 0.025,
+      "spotlight": 0.04
+     },
+     "elige": "dibujo",
+     "ordenes": [
+      [
+       "dibujo",
+       "spotlight",
+       "texto",
+       "aro"
+      ],
+      [
+       "texto",
+       "dibujo",
+       "aro",
+       "spotlight"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.93
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "tip_negocio": {
+     "probabilidades": {
+      "texto": 0.505,
+      "dibujo": 0.45,
+      "aro": 0.01,
+      "spotlight": 0.035
+     },
+     "elige": "texto",
+     "ordenes": [
+      [
+       "dibujo",
+       "texto",
+       "spotlight",
+       "aro"
+      ],
+      [
+       "aro",
+       "dibujo",
+       "spotlight",
+       "texto"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": {
+     "score": 1.92
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.17652777777777778,
+      0.17652777777777778
+     ],
+     "dibujo": [
+      0.4984722222222222,
+      0.4984722222222222
+     ],
+     "aro": [
+      0.16736111111111113,
+      0.16736111111111113
+     ],
+     "spotlight": [
+      0.15763888888888888,
+      0.15763888888888888
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.23652777777777778,
+      0.23652777777777778
+     ],
+     "dibujo": [
+      0.7179166666666666,
+      0.7179166666666666
+     ],
+     "aro": [
+      0.014166666666666668,
+      0.014166666666666668
+     ],
+     "spotlight": [
+      0.03138888888888889,
+      0.03138888888888889
+     ]
+    },
+    "tip_negocio": {
+     "texto": [
+      0.3326470588235294,
+      0.33708333333333335
+     ],
+     "dibujo": [
+      0.6338235294117648,
+      0.6289583333333334
+     ],
+     "aro": [
+      0.011764705882352941,
+      0.011458333333333334
+     ],
+     "spotlight": [
+      0.021764705882352943,
+      0.022500000000000003
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_spotlight": [
+     1.4969444444444444,
+     1.4969444444444444
+    ],
+    "tip_estorba_texto": [
+     1.0655555555555556,
+     1.0655555555555556
+    ],
+    "tip_negocio_estorba": [
+     1.982549019607843,
+     1.9629166666666666
+    ],
+    "tip_estorba_aro": [
+     0.9916666666666667,
+     0.9916666666666667
+    ],
+    "tip_estorba_dibujo": [
+     0.9027777777777778,
+     0.9027777777777778
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.17652777777777778,
+      0.17652777777777778
+     ],
+     "dibujo": [
+      0.4984722222222222,
+      0.4984722222222222
+     ],
+     "aro": [
+      0.16736111111111113,
+      0.16736111111111113
+     ],
+     "spotlight": [
+      0.15763888888888888,
+      0.15763888888888888
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.23652777777777778,
+      0.23652777777777778
+     ],
+     "dibujo": [
+      0.7179166666666666,
+      0.7179166666666666
+     ],
+     "aro": [
+      0.014166666666666668,
+      0.014166666666666668
+     ],
+     "spotlight": [
+      0.03138888888888889,
+      0.03138888888888889
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     0.9916666666666667,
+     0.9916666666666667
+    ],
+    "tip_estorba_spotlight": [
+     1.4969444444444444,
+     1.4969444444444444
+    ],
+    "tip_estorba_dibujo": [
+     0.9027777777777778,
+     0.9027777777777778
+    ],
+    "tip_estorba_texto": [
+     1.0655555555555556,
+     1.0655555555555556
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.3326470588235294,
+      0.33708333333333335
+     ],
+     "dibujo": [
+      0.6338235294117648,
+      0.6289583333333334
+     ],
+     "aro": [
+      0.011764705882352941,
+      0.011458333333333334
+     ],
+     "spotlight": [
+      0.021764705882352943,
+      0.022500000000000003
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     1.982549019607843,
+     1.9629166666666666
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.44,
+      0.44
+     ],
+     "dibujo": [
+      0.19,
+      0.19
+     ],
+     "aro": [
+      0.12,
+      0.12
+     ],
+     "spotlight": [
+      0.25,
+      0.25
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.14,
+      0.14
+     ],
+     "dibujo": [
+      0.79,
+      0.79
+     ],
+     "aro": [
+      0.01,
+      0.01
+     ],
+     "spotlight": [
+      0.06,
+      0.06
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     1.12,
+     1.12
+    ],
+    "tip_estorba_spotlight": [
+     2.18,
+     2.18
+    ],
+    "tip_estorba_dibujo": [
+     1.04,
+     1.04
+    ],
+    "tip_estorba_texto": [
+     1.14,
+     1.14
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.225,
+      0.225
+     ],
+     "dibujo": [
+      0.49250000000000005,
+      0.49250000000000005
+     ],
+     "aro": [
+      0.13,
+      0.13
+     ],
+     "spotlight": [
+      0.1525,
+      0.1525
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.185,
+      0.185
+     ],
+     "dibujo": [
+      0.755,
+      0.755
+     ],
+     "aro": [
+      0.0125,
+      0.0125
+     ],
+     "spotlight": [
+      0.0475,
+      0.0475
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     0.825,
+     0.825
+    ],
+    "tip_estorba_spotlight": [
+     1.44,
+     1.44
+    ],
+    "tip_estorba_dibujo": [
+     0.87,
+     0.87
+    ],
+    "tip_estorba_texto": [
+     1.01,
+     1.01
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.2575,
+      0.2575
+     ],
+     "dibujo": [
+      0.455,
+      0.455
+     ],
+     "aro": [
+      0.1575,
+      0.1575
+     ],
+     "spotlight": [
+      0.13,
+      0.13
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.23,
+      0.23
+     ],
+     "dibujo": [
+      0.7324999999999999,
+      0.7324999999999999
+     ],
+     "aro": [
+      0.01,
+      0.01
+     ],
+     "spotlight": [
+      0.027500000000000004,
+      0.027500000000000004
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     0.97,
+     0.97
+    ],
+    "tip_estorba_spotlight": [
+     1.3900000000000001,
+     1.3900000000000001
+    ],
+    "tip_estorba_dibujo": [
+     0.885,
+     0.885
+    ],
+    "tip_estorba_texto": [
+     1.0550000000000002,
+     1.0550000000000002
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.09,
+      0.09
+     ],
+     "dibujo": [
+      0.5275,
+      0.5275
+     ],
+     "aro": [
+      0.19125,
+      0.19125
+     ],
+     "spotlight": [
+      0.19125,
+      0.19125
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.1875,
+      0.1875
+     ],
+     "dibujo": [
+      0.77,
+      0.77
+     ],
+     "aro": [
+      0.015,
+      0.015
+     ],
+     "spotlight": [
+      0.0275,
+      0.0275
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     1.0,
+     1.0
+    ],
+    "tip_estorba_spotlight": [
+     1.46,
+     1.46
+    ],
+    "tip_estorba_dibujo": [
+     0.91,
+     0.91
+    ],
+    "tip_estorba_texto": [
+     1.0425,
+     1.0425
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.08,
+      0.08
+     ],
+     "dibujo": [
+      0.5475000000000001,
+      0.5475000000000001
+     ],
+     "aro": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "spotlight": [
+      0.22749999999999998,
+      0.22749999999999998
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.1725,
+      0.1725
+     ],
+     "dibujo": [
+      0.7575000000000001,
+      0.7575000000000001
+     ],
+     "aro": [
+      0.0175,
+      0.0175
+     ],
+     "spotlight": [
+      0.052500000000000005,
+      0.052500000000000005
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     1.1099999999999999,
+     1.1099999999999999
+    ],
+    "tip_estorba_spotlight": [
+     1.585,
+     1.585
+    ],
+    "tip_estorba_dibujo": [
+     0.945,
+     0.945
+    ],
+    "tip_estorba_texto": [
+     1.125,
+     1.125
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.15833333333333333,
+      0.15833333333333333
+     ],
+     "dibujo": [
+      0.5116666666666666,
+      0.5116666666666666
+     ],
+     "aro": [
+      0.19000000000000003,
+      0.19000000000000003
+     ],
+     "spotlight": [
+      0.14,
+      0.14
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.2183333333333333,
+      0.2183333333333333
+     ],
+     "dibujo": [
+      0.7450000000000001,
+      0.7450000000000001
+     ],
+     "aro": [
+      0.011666666666666665,
+      0.011666666666666665
+     ],
+     "spotlight": [
+      0.024999999999999998,
+      0.024999999999999998
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     0.9,
+     0.9
+    ],
+    "tip_estorba_spotlight": [
+     1.3533333333333335,
+     1.3533333333333335
+    ],
+    "tip_estorba_dibujo": [
+     0.8833333333333334,
+     0.8833333333333334
+    ],
+    "tip_estorba_texto": [
+     0.9866666666666667,
+     0.9866666666666667
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.155,
+      0.155
+     ],
+     "dibujo": [
+      0.63,
+      0.63
+     ],
+     "aro": [
+      0.09500000000000001,
+      0.09500000000000001
+     ],
+     "spotlight": [
+      0.12,
+      0.12
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.24000000000000002,
+      0.24000000000000002
+     ],
+     "dibujo": [
+      0.7200000000000001,
+      0.7200000000000001
+     ],
+     "aro": [
+      0.011666666666666667,
+      0.011666666666666667
+     ],
+     "spotlight": [
+      0.028333333333333335,
+      0.028333333333333335
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     0.9666666666666667,
+     0.9666666666666667
+    ],
+    "tip_estorba_spotlight": [
+     1.4233333333333331,
+     1.4233333333333331
+    ],
+    "tip_estorba_dibujo": [
+     0.8633333333333333,
+     0.8633333333333333
+    ],
+    "tip_estorba_texto": [
+     1.0166666666666666,
+     1.0166666666666666
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.185,
+      0.185
+     ],
+     "dibujo": [
+      0.385,
+      0.385
+     ],
+     "aro": [
+      0.23750000000000002,
+      0.23750000000000002
+     ],
+     "spotlight": [
+      0.1925,
+      0.1925
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.2625,
+      0.2625
+     ],
+     "dibujo": [
+      0.7075,
+      0.7075
+     ],
+     "aro": [
+      0.015,
+      0.015
+     ],
+     "spotlight": [
+      0.015,
+      0.015
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     1.0750000000000002,
+     1.0750000000000002
+    ],
+    "tip_estorba_spotlight": [
+     1.5750000000000002,
+     1.5750000000000002
+    ],
+    "tip_estorba_dibujo": [
+     0.8400000000000001,
+     0.8400000000000001
+    ],
+    "tip_estorba_texto": [
+     1.05,
+     1.05
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.375,
+      0.375
+     ],
+     "dibujo": [
+      0.435,
+      0.435
+     ],
+     "aro": [
+      0.135,
+      0.135
+     ],
+     "spotlight": [
+      0.05500000000000001,
+      0.05500000000000001
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.41500000000000004,
+      0.41500000000000004
+     ],
+     "dibujo": [
+      0.535,
+      0.535
+     ],
+     "aro": [
+      0.025,
+      0.025
+     ],
+     "spotlight": [
+      0.025,
+      0.025
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     1.16,
+     1.16
+    ],
+    "tip_estorba_spotlight": [
+     2.01,
+     2.01
+    ],
+    "tip_estorba_dibujo": [
+     1.0,
+     1.0
+    ],
+    "tip_estorba_texto": [
+     1.24,
+     1.24
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.12833333333333333,
+      0.12833333333333333
+     ],
+     "dibujo": [
+      0.58,
+      0.58
+     ],
+     "aro": [
+      0.13666666666666666,
+      0.13666666666666666
+     ],
+     "spotlight": [
+      0.155,
+      0.155
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.2316666666666667,
+      0.2316666666666667
+     ],
+     "dibujo": [
+      0.715,
+      0.715
+     ],
+     "aro": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "spotlight": [
+      0.03666666666666667,
+      0.03666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     1.02,
+     1.02
+    ],
+    "tip_estorba_spotlight": [
+     1.41,
+     1.41
+    ],
+    "tip_estorba_dibujo": [
+     0.8766666666666666,
+     0.8766666666666666
+    ],
+    "tip_estorba_texto": [
+     1.05,
+     1.05
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.13,
+      0.13
+     ],
+     "dibujo": [
+      0.4825,
+      0.4825
+     ],
+     "aro": [
+      0.19,
+      0.19
+     ],
+     "spotlight": [
+      0.1975,
+      0.1975
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.15749999999999997,
+      0.15749999999999997
+     ],
+     "dibujo": [
+      0.8075000000000001,
+      0.8075000000000001
+     ],
+     "aro": [
+      0.0125,
+      0.0125
+     ],
+     "spotlight": [
+      0.0225,
+      0.0225
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     0.88,
+     0.88
+    ],
+    "tip_estorba_spotlight": [
+     1.4249999999999998,
+     1.4249999999999998
+    ],
+    "tip_estorba_dibujo": [
+     0.89,
+     0.89
+    ],
+    "tip_estorba_texto": [
+     1.07,
+     1.07
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.1925,
+      0.1925
+     ],
+     "dibujo": [
+      0.51875,
+      0.51875
+     ],
+     "aro": [
+      0.155,
+      0.155
+     ],
+     "spotlight": [
+      0.13375,
+      0.13375
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.28250000000000003,
+      0.28250000000000003
+     ],
+     "dibujo": [
+      0.6825,
+      0.6825
+     ],
+     "aro": [
+      0.01125,
+      0.01125
+     ],
+     "spotlight": [
+      0.02375,
+      0.02375
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     0.9825,
+     0.9825
+    ],
+    "tip_estorba_spotlight": [
+     1.43,
+     1.43
+    ],
+    "tip_estorba_dibujo": [
+     0.935,
+     0.935
+    ],
+    "tip_estorba_texto": [
+     1.0350000000000001,
+     1.0350000000000001
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.08,
+      0.08
+     ],
+     "dibujo": [
+      0.58,
+      0.58
+     ],
+     "aro": [
+      0.185,
+      0.185
+     ],
+     "spotlight": [
+      0.155,
+      0.155
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.2875,
+      0.2875
+     ],
+     "dibujo": [
+      0.675,
+      0.675
+     ],
+     "aro": [
+      0.01,
+      0.01
+     ],
+     "spotlight": [
+      0.0275,
+      0.0275
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     0.9450000000000001,
+     0.9450000000000001
+    ],
+    "tip_estorba_spotlight": [
+     1.4649999999999999,
+     1.4649999999999999
+    ],
+    "tip_estorba_dibujo": [
+     0.835,
+     0.835
+    ],
+    "tip_estorba_texto": [
+     1.13,
+     1.13
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.2833333333333334,
+      0.2833333333333334
+     ],
+     "dibujo": [
+      0.39166666666666666,
+      0.39166666666666666
+     ],
+     "aro": [
+      0.19833333333333333,
+      0.19833333333333333
+     ],
+     "spotlight": [
+      0.12666666666666668,
+      0.12666666666666668
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.285,
+      0.285
+     ],
+     "dibujo": [
+      0.66,
+      0.66
+     ],
+     "aro": [
+      0.02,
+      0.02
+     ],
+     "spotlight": [
+      0.034999999999999996,
+      0.034999999999999996
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     1.04,
+     1.04
+    ],
+    "tip_estorba_spotlight": [
+     1.5966666666666667,
+     1.5966666666666667
+    ],
+    "tip_estorba_dibujo": [
+     0.9366666666666666,
+     0.9366666666666666
+    ],
+    "tip_estorba_texto": [
+     1.1366666666666667,
+     1.1366666666666667
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_pruebo": {
+     "texto": [
+      0.16,
+      0.16
+     ],
+     "dibujo": [
+      0.455,
+      0.455
+     ],
+     "aro": [
+      0.2175,
+      0.2175
+     ],
+     "spotlight": [
+      0.16749999999999998,
+      0.16749999999999998
+     ]
+    },
+    "tip_entiendo": {
+     "texto": [
+      0.2825,
+      0.2825
+     ],
+     "dibujo": [
+      0.66,
+      0.66
+     ],
+     "aro": [
+      0.0175,
+      0.0175
+     ],
+     "spotlight": [
+      0.04,
+      0.04
+     ]
+    }
+   },
+   "escalas": {
+    "tip_estorba_aro": [
+     1.05,
+     1.05
+    ],
+    "tip_estorba_spotlight": [
+     1.5150000000000001,
+     1.5150000000000001
+    ],
+    "tip_estorba_dibujo": [
+     0.935,
+     0.935
+    ],
+    "tip_estorba_texto": [
+     1.1099999999999999,
+     1.1099999999999999
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.315,
+      0.315
+     ],
+     "dibujo": [
+      0.6375,
+      0.6375
+     ],
+     "aro": [
+      0.015,
+      0.015
+     ],
+     "spotlight": [
+      0.0325,
+      0.0325
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     1.87,
+     1.87
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.385,
+      0.385
+     ],
+     "dibujo": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "aro": [
+      0.0125,
+      0.0125
+     ],
+     "spotlight": [
+      0.0325,
+      0.0325
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     1.8900000000000001,
+     1.8900000000000001
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.2675,
+      0.2675
+     ],
+     "dibujo": [
+      0.715,
+      0.7150000000000001
+     ],
+     "aro": [
+      0.0075,
+      0.0075
+     ],
+     "spotlight": [
+      0.01,
+      0.01
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     2.045,
+     2.045
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.38833333333333336,
+      0.38833333333333336
+     ],
+     "dibujo": [
+      0.5633333333333334,
+      0.5633333333333334
+     ],
+     "aro": [
+      0.015000000000000001,
+      0.015
+     ],
+     "spotlight": [
+      0.03333333333333333,
+      0.03333333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     2.04,
+     2.0399999999999996
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.295,
+      0.295
+     ],
+     "dibujo": [
+      0.68375,
+      0.6837500000000001
+     ],
+     "aro": [
+      0.01,
+      0.01
+     ],
+     "spotlight": [
+      0.011250000000000001,
+      0.01125
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     2.0100000000000002,
+     2.01
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.4475,
+      0.4475
+     ],
+     "dibujo": [
+      0.49750000000000005,
+      0.49750000000000005
+     ],
+     "aro": [
+      0.0175,
+      0.0175
+     ],
+     "spotlight": [
+      0.037500000000000006,
+      0.037500000000000006
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     1.9249999999999998,
+     1.9249999999999998
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.2625,
+      0.2625
+     ],
+     "dibujo": [
+      0.7075,
+      0.7075
+     ],
+     "aro": [
+      0.01,
+      0.01
+     ],
+     "spotlight": [
+      0.02,
+      0.02
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     1.88,
+     1.88
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.4,
+      0.4
+     ],
+     "dibujo": [
+      0.5825,
+      0.5825
+     ],
+     "aro": [
+      0.0025,
+      0.0025
+     ],
+     "spotlight": [
+      0.015,
+      0.015
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     1.91,
+     1.91
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.2783333333333333,
+      0.2783333333333333
+     ],
+     "dibujo": [
+      0.6983333333333334,
+      0.6983333333333334
+     ],
+     "aro": [
+      0.008333333333333333,
+      0.008333333333333333
+     ],
+     "spotlight": [
+      0.015,
+      0.015
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     1.9366666666666668,
+     1.9366666666666668
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "tip_negocio": {
+     "texto": [
+      0.3775,
+      0.3775
+     ],
+     "dibujo": [
+      0.5775,
+      0.5775
+     ],
+     "aro": [
+      0.0175,
+      0.0175
+     ],
+     "spotlight": [
+      0.027500000000000004,
+      0.027500000000000004
+     ]
+    }
+   },
+   "escalas": {
+    "tip_negocio_estorba": [
+     2.05,
+     2.05
+    ]
+   }
+  }
+ }
+}

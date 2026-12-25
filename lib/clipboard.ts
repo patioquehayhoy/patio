@@ -1,5 +1,5 @@
 import { requireOptionalNativeModule } from 'expo-modules-core';
-import { Share, TurboModuleRegistry } from 'react-native';
+import { Platform, Share, TurboModuleRegistry } from 'react-native';
 
 type CoreClipboard = { setString(text: string): void };
 
@@ -27,4 +27,13 @@ export async function copyText(text: string): Promise<'copied' | 'shared'> {
   }
   await Share.share({ message: text });
   return 'shared';
+}
+
+/**
+ * Android 13 o más ya avisa solo al copiar (su burbuja abajo, con lo copiado): Android pide no
+ * repetirlo con un aviso propio («we strongly recommend removing toasts or snackbars shown after
+ * an in-app copy for Android 13 and higher», Copy and paste). iPhone no avisa nada.
+ */
+export function systemConfirmsCopy(): boolean {
+  return Platform.OS === 'android' && Number(Platform.Version) >= 33;
 }

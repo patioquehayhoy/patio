@@ -14,8 +14,9 @@ export const LIGHT = { bg: '#F8F8F5', card: '#FFFFFF', ink: '#111214', inkSoft: 
 export { posterFromMenu, type PosterData } from '@/lib/poster-data';
 
 const POSTER_WIDTH = 360;
-// La «P» de Patio en el pie, chica y gris, como la manzana del pie de Apple (4 dic 2026).
-const MARK = require('../assets/images/p-mark-negro.png');
+// Patio completo en el pie, en tinta (regla B de la marca, Parco, 24 dic 2026): el póster sale a
+// Estados e historias, donde quien no nos conoce tiene que leer el nombre. Antes, la P gris (4 dic).
+const WORDMARK = require('../assets/images/logo-negro.png');
 
 export const PosterCard = forwardRef<View, PosterData & { fecha: string; businessName: string }>(function PosterCard(
   { fecha, businessName, priceLabel, priceName, menuPrices, sections, carta },
@@ -106,10 +107,10 @@ export const PosterCard = forwardRef<View, PosterData & { fecha: string; busines
         })}
       </View>
 
-      {/* Firma: la «P» a 8 del par de marca, en el gris del texto y en su mismo
-          renglón; sin rayita ni línea: la caja de arriba ya separa (Parco, 4 dic). */}
+      {/* Firma: Patio solo en su renglón y, a 8, el par de marca en gris, como el cierre de
+          un carrusel; sin rayita ni línea: la caja de arriba ya separa (Parco, 4 dic). */}
       <View style={s.posterFoot} accessible accessibilityLabel="Patio. ¿Qué hay hoy? Saaaaaaabes.">
-        <Image source={MARK} style={s.posterMark} resizeMode="contain" />
+        <Image source={WORDMARK} style={s.posterWordmark} resizeMode="contain" />
         <Text style={s.posterSign} allowFontScaling={true}>{noWidow('¿Qué hay hoy? Saaaaaaabes.')}</Text>
       </View>
     </View>
@@ -138,8 +139,9 @@ const s = StyleSheet.create({
   menuRowPrice: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: LIGHT.ink, fontVariant: ['tabular-nums'] },
   unavailableName: { color: LIGHT.inkSoft, textDecorationLine: 'line-through' },
   unavailableLabel: { fontSize: 13, lineHeight: 20, fontWeight: '500', color: LIGHT.inkSoft },
-  posterFoot: { paddingHorizontal: 28, paddingVertical: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  // 264 × 120: 22 × 10, del alto de las mayúsculas del pie.
-  posterMark: { width: 22, height: 10, tintColor: LIGHT.mute },
+  posterFoot: { paddingHorizontal: 28, paddingVertical: 16, alignItems: 'center', gap: 8 },
+  // 880 × 161: 16 de alto (48 px en la imagen de 1080), la medida mínima de la firma en redes; en
+  // tinta, sin transparencia (Marca 03).
+  posterWordmark: { height: 16, aspectRatio: 880 / 161, tintColor: LIGHT.ink },
   posterSign: { flexShrink: 1, textAlign: 'center', fontSize: 12, lineHeight: 16, fontWeight: '400', color: LIGHT.mute },
 });

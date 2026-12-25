@@ -7,6 +7,7 @@ import { removeFollower } from '@/lib/profile-privacy';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
 import { BusySwap } from '@/components/busy';
+import { GlassIcon } from '@/components/glass-icon';
 import { noWidow } from '@/lib/typography';
 import { ActionSheet } from './action-sheet';
 
@@ -20,9 +21,11 @@ type Props = {
   followsYou?: boolean;
   onBlocked?: () => void;
   onRemovedFollower?: () => void;
+  /** Sobre la foto de la ficha: en el círculo de vidrio transparente, junto a compartir. */
+  onPhoto?: boolean;
 };
 
-export function ContentSafetyMenu({ targetType, targetId, authorId, authorName, followsYou = false, onBlocked, onRemovedFollower }: Props) {
+export function ContentSafetyMenu({ targetType, targetId, authorId, authorName, followsYou = false, onBlocked, onRemovedFollower, onPhoto = false }: Props) {
   const { theme } = useTheme();
   const pathname = usePathname();
   const anchor = useRef<View>(null);
@@ -51,10 +54,14 @@ export function ContentSafetyMenu({ targetType, targetId, authorId, authorName, 
   );
   if (!/^[0-9a-f-]{36}$/i.test(targetId)) return null;
   return <View ref={anchor} collapsable={false}>
-    <TouchableOpacity activeOpacity={0.7} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
-      accessibilityState={{ disabled: busy, busy }} disabled={busy} onPress={() => setMenu('actions')} accessibilityRole="button" accessibilityLabel="Reportar o bloquear contenido">
-      <BusySwap busy={busy} color={theme.textSecondary}><Ionicons name="ellipsis-horizontal" size={20} color={theme.textSecondary} /></BusySwap>
-    </TouchableOpacity>
+    {onPhoto ? (
+      <GlassIcon onPhoto name="ellipsis-horizontal" busy={busy} onPress={() => setMenu('actions')} label="Reportar o bloquear contenido" />
+    ) : (
+      <TouchableOpacity activeOpacity={0.7} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}
+        accessibilityState={{ disabled: busy, busy }} disabled={busy} onPress={() => setMenu('actions')} accessibilityRole="button" accessibilityLabel="Reportar o bloquear contenido">
+        <BusySwap busy={busy} color={theme.textSecondary}><Ionicons name="ellipsis-horizontal" size={20} color={theme.textSecondary} /></BusySwap>
+      </TouchableOpacity>
+    )}
     <ActionSheet visible={menu !== null} anchorRef={anchor} title={menu === 'reasons' ? 'Motivo del reporte' : 'Seguridad'} onDismiss={() => setMenu(null)}
       options={menu === 'reasons' ? [
         { label: 'Spam o publicidad', icon: 'megaphone-outline', onPress: () => report('spam') },

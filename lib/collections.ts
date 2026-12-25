@@ -222,7 +222,7 @@ export async function saveSavedPatioMeta(meta: SavedPatioMeta) {
 }
 
 // Lo que dice una lista que necesita cuenta para salir del teléfono.
-const SIGN_IN_TO_SHARE = 'Inicia sesión para compartir esta lista.';
+export const SIGN_IN_TO_SHARE = 'Inicia sesión para compartir esta lista.';
 export const SIGN_IN_FOR_PROFILE = 'Inicia sesión para ponerla en tu perfil.';
 
 // Un envío a la vez, en orden: un cambio que iba saliendo nunca llega después de «Hacer

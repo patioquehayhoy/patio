@@ -72,6 +72,11 @@ export function useExploreSheet(options: Options) {
     setPresentation((value) => value + 1);
   }, [sheetTranslateY]);
 
+  // Lo filtrado se ve en el mapa sin subir el panel, como el Mapa de inicio y con la barra de abajo
+  // (los lugares de alguien desde su perfil; Parco, 25 dic 2026: «se abre como otro panel raro»).
+  // Tocar el buscador lo sube, como después de bajarlo con el dedo.
+  const restSheet = useCallback(() => { setHidden(true); }, []);
+
   const dismissSheet = useCallback(() => {
     if (!visible.current || dismissing.current) return;
     dismissing.current = true;
@@ -217,7 +222,7 @@ export function useExploreSheet(options: Options) {
   }, [options.mediumGap, options.emptyResults, options.isFiltering, options.keyboardVisible, waiting, showSheet, sheetDetent, sheetTopExtra]);
 
   return {
-    activateSheetHandle, dismissSheet, late, reopenSheet, sheetDetent, sheetPanResponder,
+    activateSheetHandle, dismissSheet, late, reopenSheet, restSheet, sheetDetent, sheetPanResponder,
     sheetTopExtra, sheetTranslateY, sheetView, sheetVisibleHeightRef, showNavigation, showSheet,
   };
 }

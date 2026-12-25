@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import createIconSet from '@expo/vector-icons/createIconSet';
 import type { ComponentProps } from 'react';
 
-import { businessCategoryIcon, type PatioGiroGlyph } from '@/lib/business-category-icons';
+import { businessCategoryIcon, type CategoryIcon, type PatioGiroGlyph } from '@/lib/business-category-icons';
 import { iconCentering } from '@/lib/icon-optics';
 
 // Giros que Ionicons no trae, con su misma línea (origen y licencias en design-source/patio-giros/).
@@ -25,9 +25,17 @@ export const PatioGiros = Object.assign(
   { font: GirosFont.font },
 );
 
-export function BusinessCategoryIcon({ category, context = 'onboarding', size = 19, color }: { category: string; context?: 'onboarding' | 'map'; size?: number; color: string }) {
-  const icon = businessCategoryIcon(category, context);
+/**
+ * La única forma de dibujar el dibujo de un giro, venga de Ionicons o de PatioGiros (24 dic
+ * 2026): las fotitos de una lista dibujaban la olla de las fonditas con Ionicons, que no la
+ * trae, y salía «?».
+ */
+export function CategoryGlyph({ icon, size, color }: { icon: CategoryIcon; size: number; color: string }) {
   return icon in PATIO_GIROS_GLYPHS
     ? <PatioGiros name={icon as PatioGiroGlyph} size={size} color={color} />
     : <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={size} color={color} style={iconCentering(icon, size)} />;
+}
+
+export function BusinessCategoryIcon({ category, context = 'onboarding', size = 19, color }: { category: string; context?: 'onboarding' | 'map'; size?: number; color: string }) {
+  return <CategoryGlyph icon={businessCategoryIcon(category, context)} size={size} color={color} />;
 }

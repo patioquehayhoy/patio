@@ -1,25 +1,17 @@
 import { Image } from 'expo-image';
-import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, StyleSheet, View } from 'react-native';
+import { useRef, useState } from 'react';
+import { Animated, StyleSheet, View } from 'react-native';
 
 import { ZOOM_SPRING } from '@/lib/sheet-motion';
 import { Motion } from '@/lib/theme';
 import type { ZoomRect } from '@/lib/zoom-transition';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 
 /** Una foto que vuela entre su cuadro (`from`) y su lugar en la pantalla abierta (`to`). */
 export type Flight = { uri: string; from: ZoomRect; to: ZoomRect };
 
-/** Reducir movimiento (Ajustes › Accesibilidad): el zoom se cambia por un desvanecido, como pide Apple. */
-export function useReduceMotion() {
-  const [reduce, setReduce] = useState(false);
-  useEffect(() => {
-    let active = true;
-    AccessibilityInfo.isReduceMotionEnabled().then((value) => { if (active) setReduce(value); }).catch(() => {});
-    const sub = AccessibilityInfo.addEventListener('reduceMotionChanged', setReduce);
-    return () => { active = false; sub.remove(); };
-  }, []);
-  return reduce;
-}
+/** Reducir movimiento: el zoom se cambia por un desvanecido, como pide Apple (lib/use-reduce-motion). */
+export { useReduceMotion } from '@/lib/use-reduce-motion';
 
 /**
  * La transición zoom de una pantalla que se abre desde un cuadro (lib/zoom-transition.ts).

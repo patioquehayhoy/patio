@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { Alert, StyleSheet, Text, type AccessibilityActionEvent, type StyleProp, type TextStyle, type LayoutChangeEvent, type View } from 'react-native';
 
 import { ActionSheet } from '@/components/action-sheet';
@@ -68,7 +68,7 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
     try {
       const next = await toggleFavoritePatio(patio.id);
       setFollowing(next);
-      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+      Haptics.selectionAsync().catch(() => {});
     } catch {
       Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Inténtalo otra vez.'));
     }
@@ -88,7 +88,7 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
   // Dejar de seguir se confirma en toda lista, como en Patios (no tiene «Deshacer»).
   const follow = (patio: Patio) => {
     if (!following.includes(patio.id)) { void toggleFollow(patio); return; }
-    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir ${patio.name}.`), [
+    Alert.alert(noWidow('Dejar de seguir'), noWidow(`Dejarás de seguir ${patio.name}.`), [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Dejar de seguir', style: 'destructive', onPress: () => { void toggleFollow(patio); } },
     ]);
@@ -104,7 +104,7 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
         options={target ? [
           { label: follows ? 'Dejar de seguir' : 'Seguir', icon: follows ? 'person-remove-outline' : 'person-add-outline', destructive: follows, afterDismiss: follows, onPress: () => follow(target) },
           ...extras.map((extra) => ({ label: extra.label(target), icon: extra.icon, afterDismiss: true, onPress: () => extra.onPress(target) })),
-          { label: 'Añadir a lista', icon: 'folder-outline', afterDismiss: true, onPress: () => { setListFor(target); setSaving(true); } },
+          { label: 'Agregar a una lista', icon: 'bookmark-outline', afterDismiss: true, onPress: () => { setListFor(target); setSaving(true); } },
           { label: 'Compartir', icon: 'arrow-redo-outline', afterDismiss: true, onPress: () => { void sharePatio(target); } },
           ...(removal ? [{ label: removal.label, icon: removal.icon, destructive: true, afterDismiss: true, onPress: () => confirmRemove(target) }] : []),
         ] : []}
@@ -119,12 +119,17 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
  * Una fila de lugar, igual en Mapa, Vistos y listas. Con varias sucursales, la colonia y la
  * distancia son de la que te queda más cerca, la misma que enseña su ficha (Parco, 13 dic 2026).
  */
-export function PlaceRow({ patio, where, dish, peek, note, inList = false, actions, distance = false, onPress, onPressIn, onPressOut, onLayout }: {
+export function PlaceRow({ patio, where, dish, peek, note, noteSlot, inList = false, actions, distance = false, onPress, onPressIn, onPressOut, onLayout }: {
   patio: Patio;
   /** Cuál de sus sucursales, si la pantalla ya lo sabe (al buscar en el Mapa). */
   where?: PlaceWhere;
   /** Lo que la persona escribió de este lugar en su lista: va debajo, entre comillas. */
   note?: string;
+  /**
+   * En tu lista, en el lugar de la nota: donde se escribe ahí mismo («Agregar nota» o lo que
+   * escribiste), como en Notion (25 dic 2026). VoiceOver la lee aparte.
+   */
+  noteSlot?: ReactNode;
   /**
    * En una lista (la tuya o la de alguien más): el nombre, una línea gris con colonia,
    * estrellas y precio, y la nota de quien la armó. Sin columna de precio ni horario: lo que
@@ -176,7 +181,7 @@ export function PlaceRow({ patio, where, dish, peek, note, inList = false, actio
         <PlaceName name={patio.name} verified={getPatioCardInfo(patio).verified} />
         <PatioMetaLine patio={patio} area={area} style={styles.meta} />
       </> : <PatioCardInfo patio={patio} area={area} distanceLabel={distanceLabel} dish={dish} />}
-      {!!note && <PlaceNote note={note} />}
+      {noteSlot ?? (!!note && <PlaceNote note={note} />)}
     </Row>
   );
   if (!removal) return row;

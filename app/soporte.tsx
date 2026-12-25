@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { goBack as leave } from '@/lib/navigation';
 import { useMemo, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, Linking, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -103,7 +104,7 @@ export default function SoporteScreen() {
     if (writing) setWriting(false);
     else if (reason) setReason(null);
     else if (topic) setTopic(null);
-    else router.back();
+    else leave('/ajustes');
   };
   const navTitle = contact ? 'Escríbenos' : reason ? topic?.title : topic ? topic.title : 'Ayuda';
   const optionRow = (key: string, title: string, onPress: () => void, hint?: string, icon?: keyof typeof Ionicons.glyphMap) => (
@@ -134,7 +135,7 @@ export default function SoporteScreen() {
             <Text style={[s.answerBody, { color: theme.textSecondary }]}>{noWidow(reason.answer ?? '')}</Text>
           </Group>
           <View style={{ flex: 1 }} />
-          <Button label="Ya quedó, gracias" tone="ink" onPress={() => router.back()} style={s.send} />
+          <Button label="Ya quedó, gracias" tone="ink" onPress={() => leave('/ajustes')} style={s.send} />
           <Button label="Necesito más ayuda" tone="neutral" onPress={() => setWriting(true)} style={s.send} />
         </View>
       ) : (

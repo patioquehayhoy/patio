@@ -49,7 +49,7 @@ export default function FriendsPanel() {
       setStatuses((current) => ({ ...current, [person.id]: next }));
       Haptics.selectionAsync().catch(() => {});
     } catch {
-      Alert.alert(noWidow('No se pudo actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setBusyId(null);
     }
@@ -59,7 +59,7 @@ export default function FriendsPanel() {
     if (busyId) return;
     const status = statuses[person.id] ?? 'accepted';
     if (status !== 'accepted') { void apply(person, status === 'none'); return; }
-    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir a ${person.name}.`), [
+    Alert.alert(noWidow('Dejar de seguir'), noWidow(`Dejarás de seguir a ${person.name}.`), [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Dejar de seguir', style: 'destructive', onPress: () => { void apply(person, false); } },
     ]);

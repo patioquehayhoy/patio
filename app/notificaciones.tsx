@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { useCallback, useState } from 'react';
 import { Alert, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -101,7 +102,7 @@ export default function NotificacionesScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Actividad" onBack={() => router.back()} />
+      <NavBar title="Actividad" onBack={() => goBack('/cuenta')} />
       <ScrollView
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
         contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: bottomTabClearance(insets.bottom) }}

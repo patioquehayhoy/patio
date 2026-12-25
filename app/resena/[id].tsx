@@ -194,7 +194,7 @@ function ResenaContent() {
       setSimilar(suggestions);
     } catch (error) {
       Alert.alert(noWidow('No pudimos publicar tu reseña'), noWidow(error instanceof Error && error.message === 'REVIEW_PHOTO_UPLOAD_FAILED'
-        ? (photos.length > 1 ? 'No se pudieron subir las fotos. Revisa tu conexión o quítalas y publica sin ellas.' : 'No se pudo subir la foto. Revisa tu conexión o quítala y publica sin ella.')
+        ? (photos.length > 1 ? 'No pudimos subir las fotos. Revisa tu conexión o quítalas y publica sin ellas.' : 'No pudimos subir la foto. Revisa tu conexión o quítala y publica sin ella.')
         : writeErrorMessage(error, 'Revisa tu conexión e inténtalo otra vez.')));
     } finally {
       setSaving(false);
@@ -287,7 +287,7 @@ function ResenaContent() {
             style={s.noteInput}
             value={note}
             onChangeText={(value) => setNote(value.slice(0, TEXT_LIMITS.reviewNote))}
-            placeholder="¿Qué tal estuvo? Cuéntale a quien anda buscando…"
+            placeholder={noWidow('¿Qué tal estuvo? Cuéntale a quien anda buscando…')}
             placeholderTextColor={theme.textSecondary}
             accessibilityLabel="Comentario de la reseña"
             multiline
@@ -334,7 +334,8 @@ function ResenaContent() {
         <LinearGradient pointerEvents="none" colors={[theme.bg, `${theme.bg}00`]} style={[s.statusFade, { height: insets.top + 16 }]} />
       )}
       <View style={[s.floatingBack, { top: insets.top + 8 }]}>
-        <GlassIcon name="chevron-back" label="Regresar" onPress={() => router.back()} />
+        {/* Sube desde abajo, como Comentarios: se cierra con ✕ (revisión general, 25 dic 2026). */}
+        <GlassIcon name="close" label="Cerrar" onPress={() => router.back()} />
       </View>
       </View>
 

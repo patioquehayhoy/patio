@@ -1,6 +1,8 @@
 import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { Field } from '@/components/field';
 import { GlassIcon } from '@/components/glass-icon';
+import { useOpenTab } from '@/lib/navigation';
 import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
 import { BusinessCategoryIcon } from '@/components/business-category-icon';
 import { Ionicons } from '@expo/vector-icons';
@@ -9,7 +11,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Location from 'expo-location';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Image, Keyboard, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, Keyboard, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BusinessPaymentSelector } from '@/components/business-payment-selector';
@@ -28,6 +30,7 @@ import {
 } from '@/lib/menu-store';
 import { BUSINESS_TYPE_LABELS, confirmedSchedule, saveSmartSetup, type BusinessType, type SmartSetupResult } from '@/lib/smart-setup';
 import { checkReservedName, CONTENT_REJECTED_MESSAGE, isContentRejected, isReservedName, RESERVED_NAME_MESSAGE } from '@/lib/content-safety';
+import { Colors } from '@/lib/colors';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { TEXT_LIMITS } from '@/lib/text-limits';
@@ -126,6 +129,7 @@ function ContinueButton({ missing, label, loading, onPress }: {
 }
 
 export default function PatioSmartScreen() {
+  const openTab = useOpenTab();
   const { theme } = useTheme();
   const colors = fonderoPalette(theme.isDark);
   const insets = useSafeAreaInsets();
@@ -315,15 +319,9 @@ export default function PatioSmartScreen() {
           style={StyleSheet.absoluteFillObject}
         />
 
-        <TouchableOpacity
-          accessibilityRole="button"
-          accessibilityLabel="Volver"
-          hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }}
-          onPress={() => setStage('photo')}
-          activeOpacity={0.7}
-          style={[s.finishBack, { top: insets.top + 8 }]}>
-          <Ionicons name="chevron-back" size={20} color={colors.accent} />
-        </TouchableOpacity>
+        <View style={[s.finishBack, { top: insets.top + 8 }]}>
+          <GlassIcon onPhoto name="chevron-back" label="Volver" onPress={() => setStage('photo')} />
+        </View>
 
         <View style={s.finishIdentity} pointerEvents="none">
           <Text
@@ -343,16 +341,9 @@ export default function PatioSmartScreen() {
           <Text style={s.finishBody} maxFontSizeMultiplier={1.6}>
             {noWidow('Patio lo lee y lo acomoda por ti. Tú solo revisas y publicas.')}
           </Text>
-          <Button label="Tomar foto del menú" maxFontSizeMultiplier={1.3} onPress={() => router.replace({ pathname: '/foto-menu', params: { source: 'camera' } })} style={s.finishButton} />
+          <Button label="Tomar foto del menú" maxFontSizeMultiplier={1.3} onPress={() => { openTab('/hoy'); router.push({ pathname: '/foto-menu', params: { source: 'camera' } }); }} style={s.finishButton} />
           {/* La cámara ya trae Fotos y «A mano»; aquí solo la salida. */}
-          <TouchableOpacity
-            onPress={() => router.replace('/hoy')}
-            activeOpacity={0.7}
-            style={s.finishEdit}
-            accessibilityRole="button"
-            accessibilityLabel="Ahora no">
-            <Text style={s.finishEditText} numberOfLines={1} maxFontSizeMultiplier={1.3}>Ahora no</Text>
-          </TouchableOpacity>
+          <TextButton label="Ahora no" onDark onPress={() => openTab('/hoy')} numberOfLines={1} maxFontSizeMultiplier={1.3} style={s.finishEdit} />
         </View>
       </View>
     );
@@ -446,13 +437,13 @@ export default function PatioSmartScreen() {
                       if (selected) {
                         const next = result.tipos.filter((id) => id !== item.id);
                         update({ tipos: next, tipo: next[0] ?? 'otro' });
-                        Haptics.selectionAsync();
+                        Haptics.selectionAsync().catch(() => {});
                       } else if (!atMax) {
                         const next = [...result.tipos, item.id];
                         update({ tipos: next, tipo: next[0] });
-                        Haptics.selectionAsync();
+                        Haptics.selectionAsync().catch(() => {});
                       } else {
-                        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+                        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
                       }
                     }}
                   />
@@ -625,13 +616,7 @@ export default function PatioSmartScreen() {
               missing={placePhoto ? undefined : 'Elige una foto'}
               onPress={() => setStage('finish')}
             />
-            <TouchableOpacity
-              accessibilityRole="button"
-              onPress={() => setStage('finish')}
-              activeOpacity={0.7}
-              style={s.laterButton}>
-              <Text style={[s.laterText, { color: colors.textSecondary }]} maxFontSizeMultiplier={1.4}>Después</Text>
-            </TouchableOpacity>
+            <TextButton label="Después" onPress={() => setStage('finish')} maxFontSizeMultiplier={1.4} style={s.laterButton} />
           </>
         )}
       </ScrollView>
@@ -660,20 +645,18 @@ const s = StyleSheet.create({
   photoEditor: { marginTop: 24, gap: 8 },
   photoHint: { fontSize: 13, lineHeight: 18, fontWeight: '400', textAlign: 'center', paddingHorizontal: 8 },
   laterButton: { minHeight: 44, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 16, marginTop: 6 },
-  laterText: { fontSize: 16, lineHeight: 21, fontWeight: '400' },
   locationAction: { marginTop: 24 },
   typeGrid: { marginTop: 24 },
   scheduleEditor: { marginTop: 24 },
   paymentEditor: { marginTop: 24 },
   contactEditor: {},
-  finishRoot: { flex: 1, backgroundColor: '#0B0B0C' },
-  finishBack: { position: 'absolute', left: Layout.navSide, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.28)', alignItems: 'center', justifyContent: 'center', zIndex: 2 },
+  finishRoot: { flex: 1, backgroundColor: Colors.bgDark },
+  finishBack: { position: 'absolute', left: Layout.navSide, zIndex: 2 },
   finishIdentity: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
   finishName: { ...Type.celebration, maxWidth: 350, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.28)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 16 },
   finishContent: { position: 'absolute', left: Layout.screen, right: Layout.screen, bottom: 0, alignItems: 'center' },
   finishTitle: { color: '#fff', ...Type.section, textAlign: 'center' },
-  finishBody: { maxWidth: 340, color: 'rgba(255,255,255,0.74)', marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', textAlign: 'center' },
+  finishBody: { maxWidth: 340, color: Colors.textSecondaryDark, marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', textAlign: 'center' },
   finishButton: { alignSelf: 'stretch', marginTop: 24 },
-  finishEdit: { minHeight: 44, marginTop: 4, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
-  finishEditText: { color: 'rgba(255,255,255,0.82)', fontSize: 15, lineHeight: 20, fontWeight: '700' },
+  finishEdit: { marginTop: 4, paddingHorizontal: 16 },
 });

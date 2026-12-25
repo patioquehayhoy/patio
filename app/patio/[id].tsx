@@ -6,6 +6,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { StackActions, useNavigation } from '@react-navigation/native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useOpenMap } from '@/lib/open-map';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, findNodeHandle, useWindowDimensions, type LayoutChangeEvent, type ScrollView } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
@@ -34,6 +35,7 @@ import { paymentSummary, paymentsSpoken } from '@/lib/payment-summary';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
+import { getCollections } from '@/lib/collections';
 import { Toast } from '@/components/toast';
 import { patioCardPrice } from '@/lib/patio-card-info';
 import { usePatioDetailController } from '@/lib/controllers/usePatioDetailController';
@@ -49,7 +51,7 @@ import { businessStatsLabel } from '@/lib/business-stats';
 import { mainMark, markAddress, markDistance, miniMapPoints, placeMarks, spotWhen } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
 import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
-import { CLEAR_GLASS, floatingSurfaceShadow, PHOTO_SCRIM } from '@/lib/surface-styles';
+import { CLEAR_GLASS, easedScrim, floatingSurfaceShadow, PHOTO_SCRIM } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { setFeaturedDish } from '@/lib/business-pro';
@@ -58,6 +60,7 @@ import { shareNotice } from '@/lib/share-notice';
 import { getPlaceBusyness, type Busyness } from '@/lib/busyness';
 import { hoursRange, untilHour } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { Fonts, Layout, Motion, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { fichasOnTop } from '@/lib/ficha-chain';
@@ -83,6 +86,10 @@ import { shareReview } from '@/lib/share-review';
 import { SimilarPlaces } from '@/components/similar-places';
 import { VerifiedMark } from '@/components/verified-mark';
 import { FACTS_CHEVRON, factsLayout, type FactsNatural } from '@/lib/facts-row';
+import { SHEET_DRAG_ACTIVATION, shouldDismissSheet } from '@/lib/sheet-motion';
+
+// El velo de abajo de la foto: limpio arriba y hasta 48 % donde empieza la carta.
+const HERO_SCRIM = easedScrim(0, 0.48, 0.3);
 
 // Lo que se toca en el renglón de la dirección mide 16: con esto, 44.
 const ADDRESS_SLOP = { top: 14, bottom: 14, left: 6, right: 6 };
@@ -113,7 +120,6 @@ const HERO_HEIGHT = 320;
 const FOLLOW_PILL_WIDTH = 112;
 const HERO_META_GAP = 16;
 const TITLE_STEPS = [Type.screen, Type.title, Type.section] as const;
-const PULL_TO_DISMISS_THRESHOLD = 93;
 const DAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
 // Fotos botánicas para el hero. Se elige una de forma determinística por id
@@ -323,7 +329,7 @@ function makeStyles(t: Theme) {
     // Volver arriba: círculo de vidrio al centro que sube desde el borde de
     // abajo, como una pestaña (capa de control, decisión de Parco).
     backToTopDock: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
-    backToTop: { width: 40, height: 40, borderRadius: 20, backgroundColor: t.surface },
+    backToTop: { width: 44, height: 44, borderRadius: 22, backgroundColor: t.surface },
     returnPillShadow: { borderRadius: 100 },
     returnPill: {
       minHeight: 40, paddingHorizontal: 16, borderRadius: 100, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 6,
@@ -378,8 +384,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const [replyDraft, setReplyDraft] = useState('');
   const [sendingComment, setSendingComment] = useState(false);
   const [saveSheetVisible, setSaveSheetVisible] = useState(false);
-  const pullDismissed = useRef(false);
+  // Si ya está en alguna de tus listas: el marcador de arriba va lleno, como Instagram.
+  const [inList, setInList] = useState(false);
   const navigation = useNavigation();
+  const openMap = useOpenMap();
   const heroPullY = useRef(new Animated.Value(0)).current;
 
   const {
@@ -516,10 +524,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   };
   // Fotos en su lugar: tocar un platillo con fotos las abre ahí mismo, dentro
   // del menú (una a la vez); tocarlo otra vez las cierra.
+  const reduceMotion = useReduceMotion();
   const openDishStore = useRef(createStore<string | null>(null)).current;
   const openDishPhotos = (key: string | null) => {
     peekStore.set(null);
-    LayoutAnimation.configureNext(LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'));
+    // Con Reducir movimiento, las fotos aparecen sin animar el acomodo.
+    if (!reduceMotion) LayoutAnimation.configureNext(LayoutAnimation.create(Motion.ms, 'easeInEaseOut', 'opacity'));
     openDishStore.set(key);
   };
   const toggleDish = (key: string) => openDishPhotos(openDishStore.get() === key ? null : key);
@@ -763,7 +773,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       return [
         seeReview,
         { label: 'Corregir platillo', icon: 'create-outline', afterDismiss: true, onPress: () => setFixingPhoto({ photo, dish: dishName }) },
-        { label: 'Quitar mi foto', icon: 'trash-outline', destructive: true, afterDismiss: true, onPress: () => askRemovePhoto(photo) },
+        { label: 'Quitar foto', icon: 'trash-outline', destructive: true, afterDismiss: true, onPress: () => askRemovePhoto(photo) },
       ];
     }
     return [
@@ -822,6 +832,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     getPatioNotificationModes().then((modes) => { if (active) setNotifyMode(modes.get(patio.id) ?? null); }).catch(() => {});
     return () => { active = false; };
   }, [isSaved, own, patio?.id]);
+  const placeId = patio?.id;
+  const refreshInList = useCallback(() => {
+    if (!placeId || own) return;
+    getCollections().then((lists) => setInList(lists.some((list) => list.patioIds.includes(placeId)))).catch(() => {});
+  }, [own, placeId]);
+  useEffect(() => { refreshInList(); }, [refreshInList]);
   const chooseNotifyMode = async (mode: PatioNotifyMode) => {
     if (!patio?.id || mode === notifyMode) return;
     const before = notifyMode;
@@ -966,7 +982,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     if (next === backToTopShown.current) return;
     backToTopShown.current = next;
     setBackToTopVisible(next);
-    Animated.timing(backToTopOpacity, { toValue: next ? 1 : 0, duration: 200, easing: next ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic), useNativeDriver: true }).start();
+    Animated.timing(backToTopOpacity, { toValue: next ? 1 : 0, duration: Motion.ms, easing: next ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic), useNativeDriver: true }).start();
   };
   const scrollToTop = useCallback(() => {
     Haptics.selectionAsync().catch(() => {});
@@ -1013,7 +1029,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       // como la barra de una app de comida; antes solo se desvanecía.
       Animated.timing(barOpacity, {
         toValue: visible ? 1 : 0,
-        duration: 200,
+        duration: Motion.ms,
         easing: visible ? Easing.out(Easing.cubic) : Easing.in(Easing.cubic),
         useNativeDriver: true,
       }).start(() => {
@@ -1416,13 +1432,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // En su renglón, la palabra mide lo que se midió y va centrada ahí: su centro cae en el de la ficha.
   const paymentWord = facts?.mode === 'row' && factsSize.payments ? { width: factsSize.payments } : null;
   const factWidth = (width: number | undefined) => (facts?.mode === 'row' && width !== undefined ? { width, flexGrow: 0, flexShrink: 0, flexBasis: 'auto' as const } : stacked ? null : s.factThird);
-  // La ficha es una hoja encima del Mapa: se cierra y el Mapa busca el lugar (`dismissTo`). Con
+  // La ficha es una hoja encima del Mapa: se cierra y el Mapa busca el lugar (lib/open-map). Con
   // `navigate` se abría otro Mapa encima de la hoja, enmarcado como tarjeta y sin buscador (QA de
   // Parco, 22 dic 2026). Tu ficha (Mi Patio) es una pestaña: el Mapa se abre encima y regresas.
   const showBranches = () => {
-    const href = { pathname: '/explorar' as const, params: { buscar: patio.name, vez: String(Date.now()) } };
-    if (own) router.push(href);
-    else router.dismissTo(href);
+    const params = { buscar: patio.name, vez: String(Date.now()) };
+    if (own) router.push({ pathname: '/explorar', params });
+    else openMap(params);
   };
 
   // Qué tan al día están los precios de la carta (2026-11-21): el mes en que
@@ -1483,6 +1499,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         ]}
         resizeMode="cover"
       />
+      {/* El velo de 35 % detrás del vidrio transparente de arriba (Apple, Materials) va con la foto,
+          no con lo que se desliza: al jalar hacia abajo bajaba y arriba quedaba la foto sin velo, con
+          su orilla como un sólido (QA de Parco, 25 dic 2026). */}
+      <LinearGradient pointerEvents="none" colors={PHOTO_SCRIM.colors} locations={PHOTO_SCRIM.locations} style={[s.heroScrim, { height: insets.top + 8 + 44 + 24 }, !shown && s.unmeasured]} />
       {/* Foodie: arrastrar hacia abajo cierra la ficha y deja ver el mapa.
           Fondero en su propia ficha: rebote normal de iOS sin cerrar; la foto
           se estira con él (ver heroBackdrop). */}
@@ -1498,7 +1518,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         scrollEventThrottle={16}
         onContentSizeChange={(_width, height) => setContentHeight(height)}
         onTouchStart={leaveArrival}
-        onScrollEndDrag={(event) => prefetchVisibleCovers(event.nativeEvent.contentOffset.y)}
+        onScrollEndDrag={(event) => {
+          const { contentOffset, velocity } = event.nativeEvent;
+          prefetchVisibleCovers(contentOffset.y);
+          // Jalar hacia abajo cierra al soltar, como las hojas: 64 o un jalón rápido, sin vibrar
+          // (Parco, 25 dic 2026; antes se cerraba a media jalada, a los 93, con un golpe).
+          if (!own && contentOffset.y < -SHEET_DRAG_ACTIVATION && shouldDismissSheet(-contentOffset.y, -(velocity?.y ?? 0))) closeChain();
+        }}
         onMomentumScrollEnd={(event) => prefetchVisibleCovers(event.nativeEvent.contentOffset.y)}
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: heroPullY } } }],
@@ -1515,25 +1541,15 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 if (toastScrollY.current === null) toastScrollY.current = y;
                 else if (Math.abs(y - toastScrollY.current) > 48) setToast(null);
               }
-              if (y >= 0) pullDismissed.current = false;
-              if (!own && y < -PULL_TO_DISMISS_THRESHOLD && !pullDismissed.current) {
-                pullDismissed.current = true;
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
-                closeChain();
-              }
             },
           }
         )}>
 
         {/* Hero con foto botánica real + degradado que la funde con la card */}
         <View style={[s.hero, { height: heroHeight }]}>
-          <LinearGradient
-            colors={['rgba(0,0,0,0.02)', 'rgba(0,0,0,0.08)', 'rgba(0,0,0,0.48)']}
-            locations={[0, 0.62, 1]}
-            style={s.heroGradient}
-          />
-          {/* El velo de 35 % detrás del vidrio transparente de arriba (Apple, Materials). */}
-          <LinearGradient pointerEvents="none" colors={PHOTO_SCRIM} style={[s.heroScrim, { height: insets.top + 8 + 44 + 24 }]} />
+          {/* Detrás del nombre y «Seguir», con ellos: acaba donde empieza la carta. El 48 % de abajo,
+              con la curva suave: empieza en cero y no deja pleca (QA de Parco, 25 dic 2026). */}
+          <LinearGradient pointerEvents="none" colors={HERO_SCRIM.colors} locations={HERO_SCRIM.locations} style={s.heroGradient} />
           {/* Identidad sobre la foto, en la misma retícula de 16 que volver y
               compartir: el nombre a todo lo ancho (baja de tamaño si es largo)
               con el sello pegado a la última palabra y, debajo, una línea con
@@ -1657,9 +1673,15 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 </View>
                 <GlassIcon onPhoto name="settings-outline" onPress={() => router.push('/perfil')} label="Ajustes" />
               </> : (
-                <View ref={shareAnchor} collapsable={false}>
-                  <GlassIcon onPhoto name="arrow-redo-outline" onPress={handleShare} label="Compartir" />
-                </View>
+                <>
+                  {/* Agregar a una lista, lo sigas o no, como Apple Maps (Parco, 25 dic 2026, opción B
+                      de docs/design/agregar-a-lista-2026-12-25.png); lleno si ya está en alguna. */}
+                  <GlassIcon onPhoto name={inList ? 'bookmark' : 'bookmark-outline'} onPress={() => setSaveSheetVisible(true)}
+                    label="Agregar a una lista" />
+                  <View ref={shareAnchor} collapsable={false}>
+                    <GlassIcon onPhoto name="arrow-redo-outline" onPress={handleShare} label="Compartir" />
+                  </View>
+                </>
               )}
             </View>
           </View>
@@ -1811,7 +1833,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                           : !!item.price && <Text style={s.groupItemPrice} allowFontScaling={true}>{item.price}</Text>}
                         {own && ownPro && (
                           <TouchableOpacity
-                            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                             onPress={() => handleFeatureDish(item)}
                             activeOpacity={0.7}
                             accessibilityRole="button"
@@ -2368,8 +2390,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             sectionLabel: mode === 'every' ? 'Notificaciones' : undefined,
             onPress: () => { void chooseNotifyMode(mode); },
           })),
-          { label: 'Agregar a una lista', icon: 'list-outline', afterDismiss: true, sectionLabel: 'Lugar', onPress: () => setSaveSheetVisible(true) },
-          { label: 'Dejar de seguir', icon: 'person-remove-outline', destructive: true, onPress: () => { void handleToggleSaved(); } },
+          // «Agregar a una lista» vive en el marcador de arriba, lo sigas o no (Parco, 25 dic 2026).
+          { label: 'Dejar de seguir', icon: 'person-remove-outline', destructive: true, sectionLabel: 'Lugar', onPress: () => { void handleToggleSaved(); } },
         ]}
       />
       <SaveToListSheet
@@ -2377,6 +2399,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         patioIds={[patio.id]}
         patioName={patio.name}
         onDismiss={() => setSaveSheetVisible(false)}
+        onChanged={refreshInList}
       />
       {own && <BottomTabBar variant="fondero" />}
 

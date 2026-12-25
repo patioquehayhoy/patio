@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, StyleSheet, TouchableOpacity } from 'react-native';
 
 import { useTheme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 
 type Props = {
   value: boolean;
@@ -16,9 +17,12 @@ type Props = {
 export function ToggleSwitch({ value, onValueChange, activeColor, disabled = false, accessibilityLabel }: Props) {
   const { theme } = useTheme();
   const anim = useRef(new Animated.Value(value ? 1 : 0)).current;
+  const reduce = useReduceMotion();
   useEffect(() => {
+    // Reducir movimiento: el círculo va directo a su lugar.
+    if (reduce) { anim.setValue(value ? 1 : 0); return; }
     Animated.spring(anim, { toValue: value ? 1 : 0, useNativeDriver: false, speed: 20, bounciness: 0 }).start();
-  }, [anim, value]);
+  }, [anim, value, reduce]);
   const translateX = anim.interpolate({ inputRange: [0, 1], outputRange: [2, 20] });
   const trackBg = anim.interpolate({
     inputRange: [0, 1],
@@ -32,7 +36,7 @@ export function ToggleSwitch({ value, onValueChange, activeColor, disabled = fal
       disabled={disabled}
       hitSlop={{ top: 9, bottom: 9, left: 4, right: 4 }}
       onPress={() => {
-        void Haptics.selectionAsync();
+        Haptics.selectionAsync().catch(() => {});
         onValueChange(!value);
       }}
       activeOpacity={0.7}>

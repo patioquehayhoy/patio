@@ -1,9 +1,10 @@
-import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { Button } from './button';
 import { EMAIL_CODE_LENGTH, verifyEmailCode } from '@/lib/auth-email-code';
+import { useFinishAccess } from '@/lib/after-access';
 import { signedInDestination } from '@/lib/auth-destination';
+import { Colors } from '@/lib/colors';
 import { rememberSignIn } from '@/lib/last-sign-in';
 import { withSessionLock } from '@/lib/session-queue';
 import { track } from '@/lib/analytics';
@@ -13,6 +14,7 @@ import { noWidow } from '@/lib/typography';
 export function EmailCodeForm({ email, role, onResend }: {
   email: string; role: 'foodie' | 'fondero'; onResend: () => Promise<boolean>;
 }) {
+  const finishAccess = useFinishAccess();
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -42,7 +44,7 @@ export function EmailCodeForm({ email, role, onResend }: {
         track('sign_in', { method: 'email' });
         await rememberSignIn('email', email).catch(() => {});
         const destination = await signedInDestination(session, role);
-        if (mounted.current) router.replace(destination as never);
+        if (mounted.current) finishAccess(destination);
       });
     } catch (reason) {
       if (mounted.current) setError(reason instanceof Error ? reason.message : 'Inténtalo de nuevo.');
@@ -84,7 +86,7 @@ const s = StyleSheet.create({
   label: { fontSize: 13, lineHeight: 18, color: '#fff', marginBottom: 6 },
   input: { minHeight: 50, borderRadius: Radius.control, borderCurve: 'continuous', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)', paddingHorizontal: 16, fontSize: 22, color: '#fff', backgroundColor: 'rgba(0,0,0,0.28)' },
   button: { marginTop: 8 },
-  error: { color: '#FF8A8E', marginTop: 8, fontSize: 13, lineHeight: 18 },
+  error: { color: Colors.dangerDark, marginTop: 8, fontSize: 13, lineHeight: 18 },
   resend: { minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  hint: { color: 'rgba(255,255,255,0.76)', fontSize: 13, lineHeight: 18 },
+  hint: { color: Colors.textSecondaryDark, fontSize: 13, lineHeight: 18 },
 });

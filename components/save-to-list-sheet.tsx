@@ -1,5 +1,6 @@
 import { BottomContentFade } from '@/components/bottom-content-fade';
 import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { Edge } from '@/components/edge';
 import { Group } from '@/components/group';
 import { LibraryListRow } from '@/components/library-list-row';
@@ -10,11 +11,13 @@ import * as Haptics from 'expo-haptics';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Alert, Animated, Dimensions, Keyboard, Modal, PanResponder, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { createCollection, getCollections, movePatiosToCollection, setPatiosInCollection, type PatioCollection } from '@/lib/collections';
+import { collectionTitle, createCollection, getCollections, movePatiosToCollection, setPatiosInCollection, type PatioCollection } from '@/lib/collections';
 import { resolveLibraryMoveSelection } from '@/lib/library-selection';
 import { isVerticalSheetDrag, SHEET_DISMISS_MS, SHEET_SCRIM, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
-import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
+import { SheetGrabber } from '@/components/sheet-grabber';
+import { Layout, Motion, Radius, type Theme, Type, useTheme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { noWidow } from '@/lib/typography';
 import { libraryFooterMaxHeight } from '@/lib/layout-metrics';
 import { sheetSurfaceTint } from '@/lib/surface-styles';
@@ -34,6 +37,11 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
   const screenHeight = Dimensions.get('screen').height || window.height;
   const { viewportHeight, keyboardInset, keyboardVisible } = useSheetKeyboard();
   const translateY = useRef(new Animated.Value(screenHeight)).current;
+  // Reducir movimiento: la hoja se desvanece en su lugar en vez de deslizarse (HIG, Motion).
+  const reduce = useReduceMotion();
+  const reduceRef = useRef(reduce);
+  reduceRef.current = reduce;
+  const fade = useRef(new Animated.Value(1)).current;
   const [collections, setCollections] = useState<PatioCollection[]>([]);
   const [newTitle, setNewTitle] = useState('');
   const [creating, setCreating] = useState(false);
@@ -67,7 +75,8 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
     closing.current = false;
     translateY.stopAnimation();
     translateY.setValue(screenHeight);
-  }, [mode, screenHeight, sourceKey, translateY, visible]);
+    fade.setValue(reduceRef.current ? 0 : 1);
+  }, [mode, screenHeight, sourceKey, translateY, fade, visible]);
   useEffect(() => {
     if (!visible) return;
     let active = true;
@@ -82,18 +91,31 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
     setSheetHeight((current) => current === height ? current : height);
     if (opening.current) {
       opening.current = false;
-      translateY.setValue(height);
-      Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+      if (reduce) {
+        translateY.setValue(0);
+        fade.setValue(0);
+        Animated.timing(fade, { toValue: 1, duration: Motion.ms, useNativeDriver: true }).start();
+      } else {
+        fade.setValue(1);
+        translateY.setValue(height);
+        Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+      }
     }
+  };
+  const settle = () => {
+    if (reduce) { translateY.setValue(0); Animated.timing(fade, { toValue: 1, duration: Motion.ms, useNativeDriver: true }).start(); }
+    else Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
   };
   const dismiss = () => {
     if (pending.current || closing.current) return;
     closing.current = true;
     opening.current = false;
-    Animated.timing(translateY, { toValue: Math.max(120, sheetOffsetRef.current), duration: SHEET_DISMISS_MS, useNativeDriver: true }).start(({ finished }) => {
+    (reduce
+      ? Animated.timing(fade, { toValue: 0, duration: Motion.ms, useNativeDriver: true })
+      : Animated.timing(translateY, { toValue: Math.max(120, sheetOffsetRef.current), duration: SHEET_DISMISS_MS, useNativeDriver: true })).start(({ finished }) => {
       if (!finished) {
         closing.current = false;
-        if (visibleRef.current && !opening.current) Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+        if (visibleRef.current && !opening.current) settle();
         return;
       }
       Keyboard.dismiss();
@@ -174,7 +196,7 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
   const visibleFooterHeight = mode === 'move' ? Math.min(footerHeight, footerMaxHeight) : 0;
   const maxListHeight = Math.max(0, Math.min(310 * window.fontScale,
     availableHeight - headerHeight - visibleFooterHeight - bottomPadding - 12));
-  const backdropOpacity = translateY.interpolate({ inputRange: [0, Math.max(1, sheetHeight)], outputRange: [1, 0], extrapolate: 'clamp' });
+  const backdropOpacity = Animated.multiply(translateY.interpolate({ inputRange: [0, Math.max(1, sheetHeight)], outputRange: [1, 0], extrapolate: 'clamp' }), fade);
   return <Modal visible={visible} transparent animationType="none" statusBarTranslucent onRequestClose={dismiss}>
     <View style={[s.overlay, { paddingBottom: keyboardInset }]}>
       <Animated.View style={[StyleSheet.absoluteFillObject, s.backdrop, { opacity: backdropOpacity }]}>
@@ -184,11 +206,11 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
         accessibilityViewIsModal
         onAccessibilityEscape={dismiss}
         onLayout={(event) => handleSheetLayout(event.nativeEvent.layout.height)}
-        style={[s.sheet, { maxHeight: availableHeight, paddingBottom: bottomPadding, transform: [{ translateY }] }]}>
+        style={[s.sheet, { maxHeight: availableHeight, paddingBottom: bottomPadding, opacity: fade, transform: [{ translateY }] }]}>
         <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} pointerEvents="none" />
         <View pointerEvents="none" style={[StyleSheet.absoluteFillObject, s.sheetTint]} />
         <View {...pan.panHandlers} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
-          <View style={s.handleArea}><View style={s.handle} /></View>
+          <SheetGrabber />
           <View style={s.header}>
             {choosingSource ? <View style={s.headerIcon} /> : <TouchableOpacity activeOpacity={0.7} accessibilityLabel={creating ? 'Cancelar nueva lista' : canReturnToSource ? 'Volver a origen' : 'Nueva lista'} accessibilityRole="button" accessibilityState={{ disabled: busy }} disabled={busy} onPress={() => {
               if (creating) { setCreating(false); Keyboard.dismiss(); }
@@ -197,9 +219,9 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
             }} style={s.headerIcon}>
               <Ionicons name={creating || canReturnToSource ? 'chevron-back' : 'add'} size={20} color={theme.text} />
             </TouchableOpacity>}
-            <Text accessibilityRole="header" style={s.context}>{noWidow(creating ? 'Nueva lista' : mode === 'move' ? choosingSource ? 'Origen' : 'Destino' : patioIds.length > 1 ? `${patioIds.length} lugares` : patioName || 'Agregar a lista')}</Text>
+            <Text accessibilityRole="header" style={s.context}>{noWidow(creating ? 'Nueva lista' : mode === 'move' ? choosingSource ? 'Origen' : 'Destino' : patioIds.length > 1 ? `${patioIds.length} lugares` : patioName || 'Agregar a una lista')}</Text>
             {canReturnToSource && !creating && <TouchableOpacity activeOpacity={0.7} disabled={busy} accessibilityRole="button" accessibilityLabel="Nueva lista" onPress={() => setCreating(true)} style={s.headerIcon}><Ionicons name="add" size={20} color={theme.text} /></TouchableOpacity>}
-            <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityState={{ disabled: busy }} onPress={dismiss} disabled={busy} style={s.closeButton}><Text style={s.closeText}>{mode === 'move' ? 'Cancelar' : 'Listo'}</Text></TouchableOpacity>
+            <TextButton label={mode === 'move' ? 'Cancelar' : 'Listo'} tone={mode === 'move' ? 'neutral' : 'accent'} onPress={dismiss} disabled={busy} style={s.closeButton} />
           </View>
         </View>
         <View style={{ flexShrink: 1, minHeight: 0 }}>
@@ -208,7 +230,7 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
           onContentSizeChange={(width, height) => { edges.onContentSizeChange(width, height); setListContentHeight(height); }} showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'} keyboardShouldPersistTaps="handled">
         {creating && <View style={s.inputRow}>
           <TextInput autoFocus keyboardAppearance={theme.isDark ? 'dark' : 'light'} value={newTitle} editable={!busy} onChangeText={setNewTitle} maxLength={60} accessibilityLabel="Nombre de la lista" onSubmitEditing={handleCreate} placeholder="Nombre de la lista" placeholderTextColor={theme.textMute} returnKeyType="done" autoCapitalize="words" style={s.input} />
-          <TouchableOpacity activeOpacity={0.7} disabled={!newTitle.trim() || busy} onPress={handleCreate} style={[s.createButton, (!newTitle.trim() || busy) && s.disabled]} accessibilityRole="button" accessibilityLabel="Crear lista"><Text style={s.createText}>{busy ? 'Creando…' : 'Crear'}</Text></TouchableOpacity>
+          <TextButton label={busy ? 'Creando…' : 'Crear'} tone="accent" size={15} disabled={!newTitle.trim()} busy={busy} onPress={handleCreate} accessibilityLabel="Crear lista" />
         </View>}
         {mode === 'move' && (
           <Text style={s.moveHint}>
@@ -218,7 +240,7 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
           {choices.map((collection) => {
             const selected = choosingSource ? chosenSourceIds.includes(collection.id) : mode === 'move' ? collection.id === destinationId : patioIds.length > 0 && patioIds.every((id) => collection.patioIds.includes(id));
             const partial = mode === 'add' && !selected && patioIds.some((id) => collection.patioIds.includes(id));
-            return <LibraryListRow key={collection.id} title={collection.title} count={collection.patioIds.length} checked={partial ? 'mixed' : selected} disabled={busy}
+            return <LibraryListRow key={collection.id} title={collectionTitle(collection)} count={collection.patioIds.length} checked={partial ? 'mixed' : selected} disabled={busy}
               role={mode === 'move' && !choosingSource ? 'radio' : 'checkbox'} onPress={() => choose(collection)} />;
           })}
           {!choices.length && <View style={s.empty}><Text style={s.rowMeta}>{noWidow(mode === 'move' && !choosingSource ? 'Sin listas de destino' : 'Sin listas')}</Text></View>}
@@ -242,22 +264,16 @@ function makeStyles(t: Theme) {
     backdrop: { backgroundColor: SHEET_SCRIM },
     sheet: { maxHeight: '68%', paddingHorizontal: Layout.screen, overflow: 'hidden', backgroundColor: 'transparent', borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, borderCurve: 'continuous' },
     sheetTint: { backgroundColor: sheetSurfaceTint(t.isDark) },
-    handleArea: { alignItems: 'center', paddingTop: 8, paddingBottom: 12 },
-    handle: { width: 36, height: 4, borderRadius: 2, backgroundColor: t.isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.10)' },
     header: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 8 },
     headerIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     context: { ...Type.headline, flex: 1, minWidth: 0, textAlign: 'center', color: t.text },
-    closeButton: { minWidth: 44, height: 44, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center' },
-    closeText: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.accent },
+    closeButton: { paddingHorizontal: 4 },
     listBox: { flexShrink: 1, marginTop: 8 },
     list: { flexGrow: 0, flexShrink: 1, maxHeight: 310 },
     inputRow: { minHeight: 52, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: Layout.gap },
     rowMeta: { ...Type.note, marginTop: 2, color: t.textSecondary, fontVariant: ['tabular-nums'] },
     input: { flex: 1, minWidth: 0, height: 44, paddingVertical: 0, fontSize: 16, fontWeight: '400', color: t.text },
-    createButton: { minWidth: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    createText: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: t.accent },
     confirmButton: { marginTop: 8 },
-    disabled: { opacity: 0.4 },
     moveHint: { paddingHorizontal: Layout.inset, paddingTop: 12, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     empty: { minHeight: 52, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 12 },
   });

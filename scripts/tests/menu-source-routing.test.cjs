@@ -73,6 +73,8 @@ function fixture(file, overrides = {}) {
     '@/lib/business-pro': { getProStatus: async () => null },
     '@/lib/menu-store': { getFonditaId: () => null },
     '@/lib/plans': { PLANS: { pro: { specialNotices: 8 } } },
+    // Salir sin apilar (lib/navigation): regresa, o va a su respaldo si no hay a dónde.
+    '@/lib/navigation': { goBack: (fallback) => routes.push({ back: fallback }), useOpenTab: () => (tab, params) => routes.push(params ? { pathname: tab, params } : tab) },
     ...overrides,
   };
   const source = ts.transpileModule(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8'), {

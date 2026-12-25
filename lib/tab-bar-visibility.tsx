@@ -1,6 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef } from 'react';
 import { Animated, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
+import { useReduceMotion } from '@/lib/use-reduce-motion';
+
 // Visibilidad del tab bar estilo Facebook: se oculta al scrollear hacia abajo,
 // reaparece al jalar hacia arriba. Compartido vía contexto para que cualquier
 // pantalla alimente su scroll y el BottomTabBar se traslade en consecuencia.
@@ -23,6 +25,7 @@ export function TabBarVisibilityProvider({ children }: { children: React.ReactNo
   const lastY = useRef(0);
   const travel = useRef(0);
   const shown = useRef(true);
+  const reduce = useReduceMotion();
 
   const animateTo = useCallback((to: number) => {
     // useNativeDriver: false a propósito. Con el driver nativo el transform se
@@ -31,8 +34,10 @@ export function TabBarVisibilityProvider({ children }: { children: React.ReactNo
     // navegaba si tocabas primero otro lado"). Con el driver de JS el layout se
     // recalcula cada frame y los toques siguen a la barra. La distancia es corta
     // y la vista pequeña, así que no hay costo de rendimiento perceptible.
+    // Reducir movimiento: la barra se pone en su lugar sin deslizarse.
+    if (reduce) { translateY.setValue(to); return; }
     Animated.spring(translateY, { toValue: to, useNativeDriver: false, speed: 18, bounciness: 0 }).start();
-  }, [translateY]);
+  }, [translateY, reduce]);
 
   const reveal = useCallback(() => {
     // Al cambiar de pestaña reseteamos el offset de referencia: la nueva

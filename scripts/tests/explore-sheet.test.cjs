@@ -65,6 +65,10 @@ function fixture(overrides = {}) {
       View: 'View', Text: 'Text', ScrollView: 'ScrollView', TouchableOpacity: 'TouchableOpacity',
     },
     'expo-haptics': { impactAsync: async () => {}, selectionAsync: async () => {}, ImpactFeedbackStyle: { Light: 'light' } },
+    // lib/theme.tsx trae el tema completo; el panel solo usa el tiempo de la app.
+    '@/lib/theme': { Motion: { ms: 200, wait: 500 } },
+    // Reducir movimiento apagado salvo que la prueba lo encienda.
+    '@/lib/use-reduce-motion': { useReduceMotion: () => false },
     ...overrides,
   };
   const cache = new Map();
@@ -295,7 +299,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     sheetMode: null, topMatchPerPatio: [{ patio: patios[0], item: { name: 'Mole' } }], visiblePatios: patios, idleMode: false, searchInputRef: { current: null },
     closeSheet() { throw new Error('Search swipe must preserve mole'); }, closeSearch() {}, clearSavedMapFilter() {},
     here: null, searchFrom: initialRegion, submittedQuery: 'mole', handleQueryChange(text) { controller.query = text; }, handleSubmitSearch() {}, searchFor() {}, openSearch() {}, setAiMode() {}, setVisibleRegion() {}, markMapMoved() {},
-    person: null, showPerson() {}, removePerson() {}, clearSearch() {},
+    person: null, personGiro: null, showPerson() {}, removePerson() {}, removePersonGiro() {}, clearSearch() {},
   };
   const filters = {}; const filterContext = { filters, setFilters() {} };
   const tabScroll = { onScroll() {}, reveal() {} };
@@ -326,7 +330,8 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     '@/lib/use-scroll-edges': { useScrollEdges: () => ({ onLayout() {}, onContentSizeChange() {}, onScroll() {} }) },
     '@/lib/recent-patios': { recordRecentPatio: async () => {} },
     '@/lib/patio-card-info': { patioCardAccessibilityLabel: (patio) => `Abrir ${patio.name}` },
-    '@/lib/collections': { getCollections: async () => [] },
+    // Tus listas al día cuando cambian en su página (25 dic 2026).
+    '@/lib/collections': { getCollections: async () => [], subscribeCollections: () => () => {} },
     '@/lib/typography': { noWidow: (v) => v },
     '@/lib/person-places': { peekPersonOnMap: () => null, loadPersonOnMap: async () => null },
     '@/components/saved-lists-group': { useSavedLists: () => [] },
@@ -452,6 +457,16 @@ test('someone in the search field: all their places, what you type only inside t
   map.showPerson(arturo); map = f.render();
   map.clearSearch(); map = f.render();
   assert.equal(map.isFiltering, false, 'the ✕ clears their name and the text, like iOS');
+  // Desde el aro de un giro: sus lugares de ese giro, en su propio token; quitarlo deja todos.
+  map.showPerson(arturo, 'Fondita'); map = f.render();
+  assert.equal(map.personGiro, 'Fondita');
+  assert.deepEqual(ids(map), ['c'], 'only their fonditas');
+  map.removePersonGiro(); map = f.render();
+  assert.equal(map.person, arturo, 'removing the giro keeps them');
+  assert.deepEqual(ids(map), ['a', 'c'], 'and shows all their places');
+  map.showPerson(arturo, 'Fondita'); map = f.render();
+  map.removePerson(); map = f.render();
+  assert.equal(map.personGiro, null, 'removing them removes their giro too');
   map.showPerson(arturo); map = f.render();
   map.searchFor('Tacos Beto'); map = f.render();
   assert.equal(map.person, null, 'a search asked from elsewhere (the branches store) is a new search');
@@ -615,10 +630,25 @@ test('their places on their profile: their map, then one circle per giro from mo
 
   // El Mapa: con alguien y un giro, ese giro en Filtros; con su mapa, todos.
   const explore = fs.readFileSync(path.resolve(__dirname, '../../app/explorar.tsx'), 'utf8');
-  assert.match(explore, /setFilters\(\(current\) => \(\{ \.\.\.current, categories: giro \? \[giro\] : \[\] \}\)\);\n\s+showPerson\(found\);/);
+  // El giro va en su propio token, junto a la persona; tus Filtros se quedan sin giro (Parco, 25
+  // dic 2026, opción B de docs/design/sus-lugares-token-2026-12-25.png).
+  assert.match(explore, /setFilters\(\(current\) => \(\{ \.\.\.current, categories: \[\] \}\)\);\n\s+showPerson\(found, giro \|\| undefined\);/);
+  assert.match(explore, /filterToken=\{person && personGiro \? \{ label: categoryPluralName\(personGiro\), onRemove: removePersonGiro \} : undefined\}/);
+  assert.match(explore, /if \(person\) router\.push\(\{ pathname: '\/foodie\/\[id\]', params: \{ id: person\.id, name: person\.name, regreso: '1' \} \}\);\n\s+else closeSearch\(\);/, 'with someone, ‹ goes back to their profile');
   const profile = fs.readFileSync(path.resolve(__dirname, '../../app/foodie/[id].tsx'), 'utf8');
   assert.match(profile, /rememberPersonOnMap\(\{ id: profile\.user_id, name: author\.name, avatarUrl: profile\.avatar_url, placeIds \}\);/, 'the map takes them without asking again');
-  assert.match(profile, /if \(root\) router\.replace\(href\);\n\s+else router\.dismissTo\(href\);/, 'your tab moves to the map; someone else’s goes back to the map below');
+  assert.match(profile, /if \(root\) router\.replace\(\{ pathname: '\/explorar', params \}\);\n\s+else openMap\(params\);/, 'your tab moves to the map; someone else’s goes back to the map below');
+  // Con otra pestaña abajo (Patios, Hoy), `dismissTo` ponía un Mapa enmarcado encima de la ficha
+  // (QA de Parco, 25 dic 2026): sin Mapa abajo se cierran las hojas y la pestaña pasa a ser el Mapa.
+  const openMap = fs.readFileSync(path.resolve(__dirname, '../../lib/open-map.ts'), 'utf8');
+  assert.match(openMap, /openTab\('\/explorar', params\)/);
+  // Ir a una pestaña, igual en toda la app (lib/navigation): con ella abajo, `dismissTo`; sin
+  // ella, se cierra todo y pasa a ser la raíz.
+  const navigation = fs.readFileSync(path.resolve(__dirname, '../../lib/navigation.ts'), 'utf8');
+  assert.match(navigation, /if \(routes\.some\(\(route\) => route\.name === name\)\) \{\n\s+router\.dismissTo\(href\);/);
+  assert.match(navigation, /if \(routes\.length > 1\) router\.dismissAll\(\);\n\s+router\.replace\(href\);/);
+  const ficha = fs.readFileSync(path.resolve(__dirname, '../../app/patio/[id].tsx'), 'utf8');
+  assert.match(ficha, /if \(own\) router\.push\(\{ pathname: '\/explorar', params \}\);\n\s+else openMap\(params\);/, 'the branches go back to the map the same way');
   assert.match(profile, /<ProfilePlaces style=\{s\.places\} name=\{author\.name\} total=\{placesTotal\} giros=\{giros\} onOpen=\{openPlaces\} \/>\n\s+\{\/\* Un ícono por sección/, 'under «Seguir», above the tabs, and only when you can see the profile');
 });
 

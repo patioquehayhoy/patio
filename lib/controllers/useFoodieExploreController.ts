@@ -100,6 +100,10 @@ export function useFoodieExploreController() {
   // Los lugares de alguien, desde su perfil (24 dic 2026; `lib/person-places.ts`): va dentro del
   // buscador y filtra todo lo demás, como un token de Apple. Sin texto, todos sus lugares.
   const [person, setPerson] = useState<PersonOnMap | null>(null);
+  // El giro de su aro («Fonditas»), como un segundo token junto a la persona (Parco, 25 dic 2026,
+  // opción B de docs/design/sus-lugares-token-2026-12-25.png): filtra sus lugares sin tocar tus
+  // Filtros. Quitarlo deja todos sus lugares; quitar a la persona quita los dos.
+  const [personGiro, setPersonGiro] = useState<string | null>(null);
   const [visibleRegion, setVisibleRegion] = useState<Region>(FOODIE_INITIAL_REGION);
   const [here] = useKnownLocation();
   // La zona del mapa, redondeada a unos 5 km, acompaña lo que se registra.
@@ -292,7 +296,8 @@ export function useFoodieExploreController() {
     if (!asked && !person) return [];
     // Con alguien en el buscador: lo que escribiste, solo en sus lugares; sin texto, todos ellos,
     // del más cercano al más lejano.
-    const his = person ? new Set(person.placeIds) : null;
+    const ofGiro = personGiro ? new Set(allPatios.filter((patio) => patio.categories.includes(personGiro)).map((patio) => patio.id)) : null;
+    const his = person ? new Set(person.placeIds.filter((id) => !ofGiro || ofGiro.has(id))) : null;
     const found = !asked
       ? allPatios.filter((patio) => his!.has(patio.id)).map((patio) => placeMatch(patio, 60))
       : his ? liveResults.filter(({ patio }) => his.has(patio.id)) : liveResults;
@@ -316,7 +321,7 @@ export function useFoodieExploreController() {
       if (relevanceTierA !== relevanceTierB) return relevanceTierB - relevanceTierA;
       return (aiMode ? ratingB - ratingA : 0) || nearer || b.score - a.score;
     });
-  }, [aiMode, aiOrder, allPatios, liveResults, person, searchFrom, submittedQuery]);
+  }, [aiMode, aiOrder, allPatios, liveResults, person, personGiro, searchFrom, submittedQuery]);
 
   const matchingPatioIds = useMemo(() => new Set(searchResults.map((result) => result.patio.id)), [searchResults]);
   const isFiltering = submittedQuery.trim().length > 0 || person !== null;
@@ -360,6 +365,7 @@ export function useFoodieExploreController() {
     setQuery('');
     setSubmittedQuery('');
     setPerson(null);
+    setPersonGiro(null);
     deselect();
   }, [deselect]);
 
@@ -462,7 +468,7 @@ export function useFoodieExploreController() {
 
   // Desde su perfil: el buscador a la vista con su nombre, sin teclado ni texto, y sus lugares en
   // el mapa; el panel con todos ellos sube al tocar el buscador (el Mapa lo deja abajo).
-  const showPerson = useCallback((next: PersonOnMap) => {
+  const showPerson = useCallback((next: PersonOnMap, giro?: string) => {
     Keyboard.dismiss();
     setSheetMode(null);
     setSearchAutoFocus(false);
@@ -471,12 +477,20 @@ export function useFoodieExploreController() {
     setQuery('');
     setSubmittedQuery('');
     setPerson(next);
+    setPersonGiro(giro ?? null);
     deselect();
   }, [deselect]);
 
   // Quitar a la persona deja lo que escribiste buscando en todo el mapa, como quitar un token en Mail.
   const removePerson = useCallback(() => {
     setPerson(null);
+    setPersonGiro(null);
+    deselect();
+  }, [deselect]);
+
+  // Quitar el giro deja a la persona: todos sus lugares.
+  const removePersonGiro = useCallback(() => {
+    setPersonGiro(null);
     deselect();
   }, [deselect]);
 
@@ -515,6 +529,7 @@ export function useFoodieExploreController() {
     openNearby,
     openSaved,
     person,
+    personGiro,
     query,
     submittedQuery,
     savedIds,
@@ -525,6 +540,7 @@ export function useFoodieExploreController() {
     searchPending,
     searchUnanswered,
     removePerson,
+    removePersonGiro,
     setAiMode,
     selectPatio,
     selectedId,

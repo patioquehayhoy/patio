@@ -4,7 +4,7 @@ import { Animated, Easing, StyleSheet, View, useWindowDimensions, type Dimension
 
 import { Group, Row } from '@/components/group';
 import { POST_PHOTO_RATIO } from '@/components/post-photos';
-import { useReduceMotion } from '@/components/zoom-flight';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { tileSize } from '@/lib/menu-tile';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 

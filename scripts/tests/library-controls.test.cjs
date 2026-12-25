@@ -68,8 +68,10 @@ function fixture(file, overrides = {}) {
       Alert: { alert() {}, prompt() {} },
       Share: { share: async () => {} },
       PanResponder: { create: () => ({ panHandlers: {} }) },
-      Animated: { Value: class { setValue() {} interpolate() { return 1; } }, View: 'Animated.View', timing: animate, spring: animate, parallel: animate },
+      Animated: { Value: class { setValue() {} interpolate() { return 1; } }, View: 'Animated.View', timing: animate, spring: animate, parallel: animate, multiply: () => 1 },
     },
+    // Reducir movimiento apagado: las hojas se deslizan como siempre.
+    '@/lib/use-reduce-motion': { useReduceMotion: () => false },
     'react-native-safe-area-context': { useSafeAreaInsets: () => ({ top: 44, bottom: 34, left: 0, right: 0 }) },
     '@react-native-community/datetimepicker': { __esModule: true, default: 'DateTimePicker' },
     '@expo/vector-icons': { Ionicons: 'Icon', MaterialCommunityIcons: 'MaterialIcon' },
@@ -140,6 +142,9 @@ function fixture(file, overrides = {}) {
     '@/components/patio-card-info': { PatioCardInfo: 'PatioCardInfo', PatioCardPrice: 'PatioCardPrice', PatioMetaLine: 'PatioMetaLine' },
     ...overrides,
   };
+  // Una lista sin nombre se llama «Lista nueva» en todos lados (25 dic 2026): la regla es de
+  // lib/collections y cada prueba trae solo lo que cambia.
+  mocks['@/lib/collections'] = { collectionTitle: (collection) => collection.title.trim() || 'Lista nueva', ...mocks['@/lib/collections'] };
   const output = ts.transpileModule(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8'), {
     compilerOptions: { jsx: ts.JsxEmit.ReactJSX, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
   }).outputText;
@@ -487,7 +492,7 @@ test('Patios groups what is open first, and a row swipes, opens its menu and sto
   assert.deepEqual(actions.map((action) => action.accessibilityLabel), ['Más acciones de Árbol', 'Dejar de seguir Árbol']);
   actions[0].onPress();
   tree = f.render(f.exports.default);
-  assert.deepEqual(rowMenu(tree).options.map((option) => option.label), ['Añadir a lista', 'Compartir', 'Seleccionar varios', 'Dejar de seguir']);
+  assert.deepEqual(rowMenu(tree).options.map((option) => option.label), ['Agregar a una lista', 'Compartir', 'Seleccionar varios', 'Dejar de seguir']);
   assert.equal(rowMenu(tree).options.at(-1).destructive, true, 'what removes goes last and in red');
   rowMenu(tree).options[1].onPress();
   assert.deepEqual(shared, ['arbol']);
@@ -732,15 +737,22 @@ test('compact filter overview summarizes selections and returns from each group 
   assert.equal(legacyCleared, 1);
 });
 
-test('creating an empty list preserves the current results until that list is explicitly selected', async () => {
+// «+» abre la lista nueva como página (Parco, 25 dic 2026: «casi como Notion», concepto A): se
+// crea en blanco, la hoja se cierra y la página abre escribiendo su nombre. Lo que filtrabas no
+// cambia; la que dejas en blanco no se guarda (finishCollectionPage, con su prueba en data-sync).
+test('«+» creates a blank list and opens its page, keeping the current results until you choose it', async () => {
   for (const activeListIds of [[], ['a']]) {
-    const created = { id: 'new', title: 'Fin de semana', patioIds: [] };
+    const created = { id: 'new', title: '', patioIds: [] };
     const calls = [];
+    const routes = [];
+    const alerts = [];
     let fail = true;
     const f = fixture('components/foodie-filter-bar.tsx', {
       '@/lib/collections': { normalizeCollectionTitle: (title) => title.replace(/\s+/g, ' ').trim().slice(0, 60), createCollection: async (title) => { calls.push(title); if (fail) { fail = false; throw new Error('Offline'); } return created; } },
       'expo-haptics': { selectionAsync: async () => {}, notificationAsync: async () => {}, NotificationFeedbackType: { Success: 'success' } },
+      'expo-router': { router: { push: (route) => routes.push(route) }, useFocusEffect() {} },
     });
+    f.native.Alert.alert = (...args) => alerts.push(args);
     const { FoodieFilterBar, EMPTY_FOODIE_FILTERS, matchesFoodieFilters } = f.exports;
     const originalFilters = { ...EMPTY_FOODIE_FILTERS, openAt: { dia: 2, minutos: 600 }, collectionIds: activeListIds };
     const props = {
@@ -756,38 +768,95 @@ test('creating an empty list preserves the current results until that list is ex
     f.native.Alert.prompt = () => { throw new Error('Creation must use the app theme, not a system prompt'); };
     nodes(tree).find((node) => node.props?.accessibilityLabel?.startsWith('Tus listas')).props.onPress();
     tree = f.render(FoodieFilterBar, props);
-    const listPanel = panel();
-    assert.equal(listPanel.props.title, 'Listas');
-    assert.equal(listPanel.props.hideTitle, false);
-    assert.equal(typeof listPanel.props.onCreate, 'function');
-    listPanel.props.onCreate();
-    tree = f.render(FoodieFilterBar, props);
-    assert.equal(panel().props.title, 'Nueva lista');
-    assert.equal(panel().props.children, null);
-    assert.equal(nodes(panel().props.editor).filter((node) => node.type === 'Text' && node.props.children === 'Nombre de la lista').length, 0);
-    assert.equal(panel().props.stabilizeEditor, true);
-    nodes(panel().props.editor).find((node) => node.props?.accessibilityLabel === 'Nombre de la lista').props.onChangeText('  Fin de semana  ');
-    tree = f.render(FoodieFilterBar, props);
-    nodes(panel().props.editor).find((node) => node.props?.accessibilityLabel === 'Crear lista').props.onPress();
+    assert.equal(panel().props.title, 'Listas');
+    assert.equal(panel().props.hideTitle, false);
+    assert.equal(typeof panel().props.onCreate, 'function');
+    // Sin red: lo dice y la hoja se queda como estaba, sin una lista a medias.
+    panel().props.onCreate();
     await new Promise(setImmediate);
     tree = f.render(FoodieFilterBar, props);
-    assert.equal(panel().props.title, 'Nueva lista', 'Failed creation retains the themed editor');
-    assert.equal(nodes(panel().props.editor).find((node) => node.props?.accessibilityLabel === 'Nombre de la lista').props.value, '  Fin de semana  ');
-    nodes(panel().props.editor).find((node) => node.props?.accessibilityLabel === 'Crear lista').props.onPress();
+    assert.equal(alerts.length, 1);
+    assert.equal(alerts[0][0], 'No pudimos crear la lista');
+    assert.equal(panel().props.visible, true);
+    assert.equal(panel().props.title, 'Listas', 'no naming step in the sheet');
+    assert.deepEqual(routes, []);
+    // Otra vez: se crea en blanco, la hoja se cierra y, ya cerrada, abre su página escribiendo el nombre.
+    panel().props.onCreate();
     await new Promise(setImmediate);
     tree = f.render(FoodieFilterBar, props);
-    assert.deepEqual(calls, ['Fin de semana', 'Fin de semana']);
+    assert.deepEqual(calls, ['', '']);
+    assert.equal(panel().props.visible, false);
+    assert.deepEqual(routes, [], 'iOS presents one at a time: the page waits for the sheet');
+    const frame = globalThis.requestAnimationFrame;
+    globalThis.requestAnimationFrame = (callback) => { callback(0); return 0; };
+    try { panel().props.onClosed(); } finally { globalThis.requestAnimationFrame = frame; }
+    assert.deepEqual(routes, [{ pathname: '/coleccion/[id]', params: { id: 'new', nueva: '1' } }]);
+    // Lo que filtrabas sigue igual: la lista nueva no se elige sola.
     assert.equal(props.filters, originalFilters);
-    assert.equal(collectionControl('Fin de semana').props.accessibilityState.checked, false);
+    nodes(tree).find((node) => node.props?.accessibilityLabel?.startsWith('Tus listas')).props.onPress();
+    tree = f.render(FoodieFilterBar, props);
+    assert.equal(collectionControl('Lista nueva').props.accessibilityState.checked, false, 'a list without a name is «Lista nueva»');
     assert.equal((activeListIds.length ? collectionControl('Cerca') : control('Todos los lugares')).props.accessibilityState.checked, true);
     const place = { patioId: 'one', weeklyHours: { open: true }, categories: [], payments: [], collections: props.collections };
     assert.equal(matchesFoodieFilters(props.filters, place), true);
-    // A subsequent explicit selection is still available and uses list union.
-    collectionControl('Fin de semana').props.onPress();
+    // Elegirla después sigue siendo posible y suma listas.
+    collectionControl('Lista nueva').props.onPress();
     tree = f.render(FoodieFilterBar, props);
-    assert.equal(collectionControl('Fin de semana').props.accessibilityState.checked, true);
+    assert.equal(collectionControl('Lista nueva').props.accessibilityState.checked, true);
     assert.equal(matchesFoodieFilters(props.filters, place), activeListIds.length > 0);
   }
+});
+
+// «Ver lista», lo primero del «···» de cada lista: abre su página cuando la hoja ya bajó.
+test('«Ver lista» is the first thing in a list’s «···» and opens its page once the sheet is down', () => {
+  const routes = [];
+  const f = fixture('components/foodie-filter-bar.tsx', {
+    'expo-router': { router: { push: (route) => routes.push(route) }, useFocusEffect() {} },
+  });
+  const props = { filters: f.exports.EMPTY_FOODIE_FILTERS, categories: [], collections: [{ id: 'a', title: 'Cerca', patioIds: ['one'] }], onChange() {} };
+  let tree = f.render(f.exports.FoodieFilterBar, props);
+  const panel = () => nodes(tree).find((node) => node.type?.name === 'LibrarySheet');
+  nodes(tree).find((node) => node.props?.accessibilityLabel === 'Tus listas').props.onPress(); tree = f.render(f.exports.FoodieFilterBar, props);
+  const row = nodes(panel().props.children).find((node) => node.props?.accessibilityLabel?.startsWith('Cerca,'));
+  row.props.moreRef({ measureInWindow: (done) => done(260, 470, 44, 44) });
+  row.props.onMore(); tree = f.render(f.exports.FoodieFilterBar, props);
+  const options = nodes(panel().props.overlay).filter((node) => node.type === 'MenuRow');
+  assert.equal(options[0].props.label, 'Ver lista');
+  assert.equal(options[0].props.icon, 'list-outline');
+  options[0].props.onPress(); tree = f.render(f.exports.FoodieFilterBar, props);
+  assert.equal(panel().props.visible, false);
+  assert.deepEqual(routes, []);
+  const frame = globalThis.requestAnimationFrame;
+  globalThis.requestAnimationFrame = (callback) => { callback(0); return 0; };
+  try { panel().props.onClosed(); } finally { globalThis.requestAnimationFrame = frame; }
+  assert.deepEqual(routes, [{ pathname: '/coleccion/[id]', params: { id: 'a' } }]);
+});
+
+// El still aprobado (docs/design/agregar-lugares-lista-2026-12-25.png): la lista más ligera y el
+// selector A, como Spotify y Apple Music.
+test('your list page and «Agregar lugares» are built as the approved still', () => {
+  const read = (file) => fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8');
+  const page = read('app/coleccion/[id].tsx');
+  // El nombre y la nota se escriben ahí mismo; recién creada, abre escribiendo el nombre.
+  assert.match(page, /placeholder="Nombre de la lista"[\s\S]*?maxLength=\{LIST_TITLE_MAX\}[\s\S]*?autoFocus=\{fresh\}/);
+  assert.match(page, /placeholder=\{noWidow\('Escribe de qué va: una frase o toda una nota'\)\}[\s\S]*?maxLength=\{LIST_NOTE_MAX\}/);
+  // «Listo» en acento mientras está el teclado; lo escrito se guarda solo, sin «Guardar».
+  assert.match(page, /right=\{keyboard\n\s+\? <TextButton label="Listo" tone="accent"/);
+  assert.doesNotMatch(page, /label="Guardar"|RenameDialog|<Button /);
+  assert.match(page, /<TextButton icon="add" tone="accent" label="Agregar lugares"/);
+  assert.match(page, /router\.push\(\{ pathname: '\/agregar-lugares\/\[id\]', params: \{ id \} \}\)/);
+  // Al irte se acomoda: en blanco se borra; sin nombre, «Lista nueva».
+  assert.match(page, /finishCollectionPage\(id\)/);
+  const picker = read('app/agregar-lugares/[id].tsx');
+  assert.match(picker, /<NavBar title="Agregar lugares" style=\{s\.nav\} right=\{<TextButton label="Listo" tone="accent"/);
+  assert.match(picker, /placeholder="Busca un lugar o una colonia"/);
+  assert.match(picker, /<GroupLabel>vistos hace poco<\/GroupLabel>/);
+  assert.match(picker, /<GroupLabel>los que sigues<\/GroupLabel>/);
+  // Tocar agrega en ese momento: el marcador lleno en tinta, como en la ficha; tocar otra vez quita.
+  assert.match(picker, /const mark = on \? 'bookmark' : 'bookmark-outline';/);
+  assert.match(picker, /color=\{theme\.text\}/);
+  assert.match(picker, /setPatiosInCollection\(id, \[patio\.id\], on\)/);
+  assert.match(read('app/_layout.tsx'), /name="agregar-lugares\/\[id\]" options=\{\{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' \}\}/);
 });
 
 test('list selection keeps five action slots and moving waits for explicit destination confirmation', async () => {

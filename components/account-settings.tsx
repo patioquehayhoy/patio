@@ -7,6 +7,7 @@ import { ToggleSwitch } from '@/components/toggle-switch';
 import { signOutAccount } from '@/lib/account-session';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ONBOARDING_DONE_KEY, saveUserRole } from '@/lib/entry-flow';
+import { resetTo } from '@/lib/navigation';
 import type { SettingsState } from '@/lib/settings-state';
 import { Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -24,7 +25,8 @@ export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; s
   const signOut = async () => {
     try {
       await signOutAccount();
-      router.replace('/');
+      // Lo de abajo era de la sesión que se cerró: la app vuelve a empezar desde su entrada.
+      resetTo('/');
     } catch {
       Alert.alert(noWidow('No pudimos cerrar sesión'), noWidow('Inténtalo de nuevo. Tus datos siguen guardados.'));
     }
@@ -32,7 +34,8 @@ export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; s
 
   const switchToFoodie = async () => {
     await saveUserRole('foodie').catch(() => {});
-    router.replace('/explorar');
+    // El Mapa queda solo como raíz: lo de abajo era del negocio.
+    resetTo('/explorar');
   };
 
   return (
@@ -64,7 +67,7 @@ export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; s
       {/* Solo en desarrollo: recorrer la bienvenida y el alta con botones reales. */}
       {__DEV__ && <SettingsGroup c={sc} label="Desarrollo">
         <SettingsRow c={sc} icon="play-circle-outline" title="Ver bienvenida otra vez" onPress={() => {
-          void AsyncStorage.removeItem(ONBOARDING_DONE_KEY).catch(() => {}).then(() => router.replace('/entrada'));
+          void AsyncStorage.removeItem(ONBOARDING_DONE_KEY).catch(() => {}).then(() => resetTo('/entrada'));
         }} />
         {fondero && <SettingsRow c={sc} icon="storefront-outline" title="Ver alta del negocio" sub="Sin guardar cambios" onPress={() => router.push({ pathname: '/patio-smart', params: { preview: '1' } })} />}
       </SettingsGroup>}

@@ -4,7 +4,8 @@ import { useState } from 'react';
 import { LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { photoPlaceholder } from '@/lib/photo-hash';
-import { Radius, useTheme, type Theme } from '@/lib/theme';
+import { Motion, Radius, useTheme, type Theme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { noWidow } from '@/lib/typography';
 
 export type ReviewPhotoData = { url: string; hash?: string; dish?: string; note?: string };
@@ -13,6 +14,9 @@ export type ReviewPhotoData = { url: string; hash?: string; dish?: string; note?
 // leyendo reseñas: tocar la foto la abre grande ahí mismo, sin moverlo a
 // otra parte de la ficha; tocarla otra vez la cierra. Ir al platillo en el
 // menú es opcional («Ver en el menú») y la ficha ofrece volver a la reseña.
+// minHeight 20 + 12 y 12 = 44 de alto para tocar.
+const MENU_LINK_SLOP = { top: 12, bottom: 12, left: 8, right: 8 };
+
 export function ReviewPhoto({ photo, load, onOpenInMenu }: {
   photo: ReviewPhotoData;
   /** Falso mientras las reseñas están lejos: solo se pinta la vista previa. */
@@ -23,8 +27,10 @@ export function ReviewPhoto({ photo, load, onOpenInMenu }: {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const [open, setOpen] = useState(false);
+  const reduce = useReduceMotion();
   const toggle = () => {
-    LayoutAnimation.configureNext(LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'));
+    // Reducir movimiento: la foto aparece en su lugar, sin animar el acomodo.
+    if (!reduce) LayoutAnimation.configureNext(LayoutAnimation.create(Motion.ms, 'easeInEaseOut', 'opacity'));
     setOpen((current) => !current);
   };
   const image = (style: object) => (
@@ -69,8 +75,8 @@ export function ReviewPhoto({ photo, load, onOpenInMenu }: {
         <View style={s.openHead}>
           {!!photo.dish && <Text style={[s.dish, s.openDish]} allowFontScaling={true}>{photo.dish}</Text>}
           {!!onOpenInMenu && (
-            <TouchableOpacity activeOpacity={0.7} style={s.menuLink} onPress={onOpenInMenu} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Ver ${photo.dish ?? 'el platillo'} en el menú`}>
-              <Text style={s.menuLinkText} allowFontScaling={true}>Ver en el menú</Text>
+            <TouchableOpacity activeOpacity={0.7} style={s.menuLink} onPress={onOpenInMenu} hitSlop={MENU_LINK_SLOP} accessibilityRole="link" accessibilityLabel={`Ver ${photo.dish ?? 'el platillo'} en el menú`}>
+              <Text style={s.menuLinkText} allowFontScaling={true}>{noWidow('Ver en el menú')}</Text>
               <Ionicons name="chevron-forward" size={12} color={theme.accent} />
             </TouchableOpacity>
           )}
@@ -97,10 +103,11 @@ export function ReviewPhotos({ photos, load, inMenu, onOpenInMenu }: {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const [open, setOpen] = useState<number | null>(null);
+  const reduce = useReduceMotion();
   const linkFor = (photo: ReviewPhotoData) => (photo.dish && inMenu(photo.dish) ? () => onOpenInMenu(photo.dish!) : undefined);
   if (photos.length === 1) return <ReviewPhoto photo={photos[0]} load={load} onOpenInMenu={linkFor(photos[0])} />;
   const toggle = (index: number) => {
-    LayoutAnimation.configureNext(LayoutAnimation.create(200, 'easeInEaseOut', 'opacity'));
+    if (!reduce) LayoutAnimation.configureNext(LayoutAnimation.create(Motion.ms, 'easeInEaseOut', 'opacity'));
     setOpen((current) => (current === index ? null : index));
   };
   const shown = open === null ? null : photos[open];
@@ -142,8 +149,8 @@ export function ReviewPhotos({ photos, load, inMenu, onOpenInMenu }: {
             <View style={s.openHead}>
               {!!shown.dish && <Text style={[s.dish, s.openDish]} allowFontScaling={true}>{shown.dish}</Text>}
               {!!linkFor(shown) && (
-                <TouchableOpacity activeOpacity={0.7} style={s.menuLink} onPress={linkFor(shown)} hitSlop={8} accessibilityRole="link" accessibilityLabel={`Ver ${shown.dish ?? 'el platillo'} en el menú`}>
-                  <Text style={s.menuLinkText} allowFontScaling={true}>Ver en el menú</Text>
+                <TouchableOpacity activeOpacity={0.7} style={s.menuLink} onPress={linkFor(shown)} hitSlop={MENU_LINK_SLOP} accessibilityRole="link" accessibilityLabel={`Ver ${shown.dish ?? 'el platillo'} en el menú`}>
+                  <Text style={s.menuLinkText} allowFontScaling={true}>{noWidow('Ver en el menú')}</Text>
                   <Ionicons name="chevron-forward" size={12} color={theme.accent} />
                 </TouchableOpacity>
               )}

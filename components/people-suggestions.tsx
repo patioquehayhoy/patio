@@ -57,7 +57,7 @@ export function usePeopleSuggestions(limit: number) {
       setStatuses((current) => ({ ...current, [person.userId]: next }));
       Haptics.selectionAsync().catch(() => {});
     } catch {
-      Alert.alert(noWidow('No se pudo actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setBusyId(null);
     }
@@ -67,7 +67,7 @@ export function usePeopleSuggestions(limit: number) {
     if (busyId) return;
     const status = statuses[person.userId] ?? 'none';
     if (status !== 'accepted') { void apply(person, status === 'none'); return; }
-    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir a ${person.name}.`), [
+    Alert.alert(noWidow('Dejar de seguir'), noWidow(`Dejarás de seguir a ${person.name}.`), [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Dejar de seguir', style: 'destructive', onPress: () => { void apply(person, false); } },
     ]);
@@ -82,7 +82,7 @@ export function usePeopleSuggestions(limit: number) {
           setPeople((current) => current?.filter((item) => item.userId !== person.userId) ?? null);
           dismissSuggestion(person.userId).catch(() => {
             setPeople((current) => (current ? [person, ...current.filter((item) => item.userId !== person.userId)] : current));
-            Alert.alert(noWidow('No se pudo quitar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+            Alert.alert(noWidow('No pudimos quitar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
           });
         },
       },
@@ -127,7 +127,7 @@ export function PeopleSuggestions({ first = false, plain = true }: { first?: boo
   return (
     <>
       <GroupLabel plain={plain} first={first} right={more ? (
-        <TouchableOpacity activeOpacity={0.7} style={s.seeAll} hitSlop={8} onPress={() => router.push('/personas')} accessibilityRole="link" accessibilityLabel="Ver todas las sugerencias">
+        <TouchableOpacity activeOpacity={0.7} style={s.seeAll} onPress={() => router.push('/personas')} accessibilityRole="link" accessibilityLabel="Ver todas las sugerencias">
           <Text style={[s.seeAllText, { color: theme.accent }]} allowFontScaling={true}>Ver todo</Text>
           <Ionicons name="chevron-forward" size={IconSize.tiny} color={theme.accent} />
         </TouchableOpacity>
@@ -140,6 +140,6 @@ export function PeopleSuggestions({ first = false, plain = true }: { first?: boo
 const s = StyleSheet.create({
   // Como en Seguidores: el botón a la orilla de la fila.
   follow: { marginRight: Layout.inset },
-  seeAll: { minHeight: 20, flexDirection: 'row', alignItems: 'center', gap: 2 },
+  seeAll: { minHeight: 44, justifyContent: 'center', flexDirection: 'row', alignItems: 'center', gap: 2 },
   seeAllText: { ...Type.label, fontWeight: '600' },
 });

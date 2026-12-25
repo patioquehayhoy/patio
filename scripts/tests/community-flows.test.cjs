@@ -79,6 +79,8 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/lib/patios': { getPatioById: () => null, fetchPublicFonditas: async () => [], knownPublicPlaces: () => null },
     // Sus lugares (24 dic 2026): tienen su prueba en explore-sheet.
     '@/lib/person-places': { getReviewedPlaceIds: async () => [], personPlaceIds: () => [], placesByGiro: () => [], placesOnPatio: () => 0, rememberPersonOnMap() {} },
+    '@/lib/open-map': { useOpenMap: () => () => {} },
+    '@/lib/navigation': { useOpenTab: () => () => {}, goBack() {} },
     'react-native-safe-area-context': { useSafeAreaInsets: () => ({ top: 0, bottom: 0 }) },
     '@expo/vector-icons': { Ionicons: 'Icon' },
     '@/components/place-icon': { PlaceIcon: 'Icon' },
@@ -102,6 +104,10 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     '@/components/content-safety-menu': { ContentSafetyMenu: 'ContentSafetyMenu' },
     // Listas como índice de revista y gente que sigues (16 dic 2026): tienen su prueba.
     '@/components/list-editorial': { ListEditorial: 'ListEditorial' },
+    // La nota larga con «… más» (25 dic 2026): tiene su prueba en interface-system.
+    '@/components/clamped-note': { ClampedNote: 'ClampedNote' },
+    // Tus listas abren su página (25 dic 2026): se buscan entre las del teléfono.
+    '@/lib/collections': { getCollections: async () => [] },
     '@/components/friend-faces': { FriendsLine: 'FriendsLine' },
     // El aviso de abajo al guardar (22 dic 2026), la pieza de todos.
     '@/components/toast': { Toast: 'Toast' },
@@ -210,7 +216,10 @@ test('a list is built exactly with the system: title, the author with a small ci
   assert.match(list, /<Group style=\{s\.places\}>/);
   assert.match(list, /<PlaceRow key=\{place\.id\} patio=\{place\.patio\} note=\{place\.note\} inList actions=\{placeActions\}/);
   assert.match(list, /\{placeActions\.element\}/, 'holding a place opens its menu');
-  assert.match(list, /desc: \{ \.\.\.Type\.body, marginTop: 4 \},\n  places: \{ marginTop: 24 \}/);
+  // La nota de la lista se lee como página (Parco, 25 dic 2026): 17 en regular, sus párrafos a 12 y
+  // «… más» a los seis renglones (components/clamped-note).
+  assert.match(list, /desc: \{ \.\.\.Type\.headline, fontWeight: '400' \},\n  descBox: \{ marginTop: 8 \},\n  places: \{ marginTop: 24 \}/);
+  assert.match(list, /<ClampedNote text=\{item\.description\} lines=\{6\} style=\{\[s\.desc, \{ color: theme\.text \}\]\} containerStyle=\{s\.descBox\} \/>/);
   assert.match(read('app/coleccion/[id].tsx'), /note=\{item\.notes\?\.\[patio\.id\]\} inList/, 'your list and theirs: the same row');
   assert.match(read('components/place-list.tsx'), /\{inList \? <>\n\s+<PlaceName name=\{patio\.name\} verified=\{getPatioCardInfo\(patio\)\.verified\} \/>\n\s+<PatioMetaLine patio=\{patio\} area=\{area\} style=\{styles\.meta\} \/>/, 'no price column, no closing time');
 });

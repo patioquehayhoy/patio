@@ -180,7 +180,7 @@ export default function FavoritosScreen() {
   // en lote. También se quita en el servidor: sin eso, sus avisos seguían llegando.
   const confirmUnfollow = (ids: string[], name?: string) => {
     Alert.alert(
-      'Dejar de seguir',
+      noWidow('Dejar de seguir'),
       noWidow(name ? `Dejarás de seguir ${name}.` : `Dejarás de seguir ${ids.length === 1 ? '1 lugar' : `${ids.length} lugares`}.`),
       [
         { text: 'Cancelar', style: 'cancel' },
@@ -542,7 +542,7 @@ export default function FavoritosScreen() {
         title={actionsFor?.name}
         onDismiss={() => setActionsFor(null)}
         options={actionsFor ? [
-          { label: 'Añadir a lista', icon: 'folder-outline', afterDismiss: true, onPress: () => { setListTargets([actionsFor.id]); setSaveMode('add'); setSaveSheetVisible(true); } },
+          { label: 'Agregar a una lista', icon: 'bookmark-outline', afterDismiss: true, onPress: () => { setListTargets([actionsFor.id]); setSaveMode('add'); setSaveSheetVisible(true); } },
           { label: 'Compartir', icon: 'arrow-redo-outline', afterDismiss: true, onPress: () => { void sharePatio(actionsFor); } },
           { label: 'Seleccionar varios', icon: 'checkmark-circle-outline', afterDismiss: true, onPress: () => beginSelecting(actionsFor.id) },
           { label: 'Dejar de seguir', icon: 'person-remove-outline', destructive: true, afterDismiss: true, onPress: () => confirmUnfollow([actionsFor.id], actionsFor.name) },

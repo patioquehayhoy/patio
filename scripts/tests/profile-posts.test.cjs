@@ -115,7 +115,9 @@ test('the zoom: the photo grows from its tile and goes back to the tile you are 
   const motion = read('lib/sheet-motion.ts');
   assert.match(motion, /stiffness: \(2 \* Math\.PI \/ 0\.5\) \*\* 2,/);
   assert.match(motion, /damping: \(4 \* Math\.PI\) \/ 0\.5,/);
-  assert.match(flight, /AccessibilityInfo\.isReduceMotionEnabled\(\)/);
+  // Reducir movimiento sale de una sola pieza para toda la app (lib/use-reduce-motion).
+  assert.match(flight, /import \{ useReduceMotion \} from '@\/lib\/use-reduce-motion';/);
+  assert.match(read('lib/use-reduce-motion.ts'), /AccessibilityInfo\.isReduceMotionEnabled\(\)/);
   assert.match(flight, /Animated\.divide\(scaleY, scaleX\)/);
   const registry = read('lib/zoom-transition.ts');
   assert.match(registry, /export function useZoomSource/);

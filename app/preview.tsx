@@ -1,7 +1,7 @@
 import { router, Stack } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
@@ -11,6 +11,7 @@ import { Layout, Type, useTheme } from '@/lib/theme';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { GlassIcon } from '@/components/glass-icon';
 import { PosterCard } from '@/components/menu-poster-card';
 import { noWidow } from '@/lib/typography';
@@ -81,16 +82,7 @@ export default function PreviewScreen() {
           un JPG y abre la hoja nativa de iOS. */}
       <ActionBar>
         <Button label="Compartir como imagen" icon="arrow-redo-outline" busy={sharing || refreshing} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'} />
-        <TouchableOpacity
-          style={s.shareLink}
-          onPress={handleOpenProfile}
-          disabled={!patioId}
-          activeOpacity={0.7}
-          accessibilityRole="button"
-          accessibilityLabel="Ver en mi perfil"
-          accessibilityState={{ disabled: !patioId }}>
-          <Text style={[s.shareLinkText, { color: c.textSecondary }]} allowFontScaling={true}>{noWidow('Ver en mi perfil')}</Text>
-        </TouchableOpacity>
+        <TextButton label="Ver en mi perfil" onPress={handleOpenProfile} disabled={!patioId} style={s.shareLink} />
       </ActionBar>
     </View>
   );
@@ -111,7 +103,6 @@ function makeStyles(c: FonderoColors) {
   topTitle: { fontSize: 17, fontWeight: '700', color: c.text, lineHeight: 22 },
 
   posterWrap: { alignItems: 'center', paddingHorizontal: Layout.screen },
-  shareLink: { minHeight: 44, marginTop: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
-  shareLinkText: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
+  shareLink: { marginTop: 4 },
   });
 }

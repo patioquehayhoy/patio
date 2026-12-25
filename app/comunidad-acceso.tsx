@@ -1,5 +1,4 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
@@ -19,12 +18,14 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { GlassIcon } from '@/components/glass-icon';
 import { EmailCodeForm } from '@/components/email-code-form';
 import { SheetSafeArea } from '@/components/sheet-safe-area';
 import { PrivacyConsentLine } from '@/components/privacy-consent-line';
 import { confirmOtherAccount, hasSocialMethods, SocialSignIn, useLastSignIn, useSocialMethods } from '@/components/social-sign-in';
 import { LOGIN_CALLBACK_URL } from '@/lib/auth';
 import { isValidEmail, safeReturnTo } from '@/lib/auth-links';
+import { Colors } from '@/lib/colors';
 import { COMMUNITY_RETURN_TO_KEY } from '@/lib/community-auth';
 import { saveUserRole } from '@/lib/entry-flow';
 import { supabase } from '@/lib/supabase';
@@ -115,9 +116,9 @@ function ComunidadAcceso() {
     <ImageBackground source={HERO} style={s.root} resizeMode="cover">
       <Stack.Screen options={{ headerShown: false }} />
       <LinearGradient colors={['rgba(0,0,0,0.18)', 'rgba(0,0,0,0.30)', 'rgba(0,0,0,0.82)']} locations={[0, 0.46, 1]} style={StyleSheet.absoluteFillObject} />
-      <TouchableOpacity activeOpacity={0.7} style={[s.back, { top: insets.top + 8 }]} onPress={() => router.canGoBack() ? router.back() : router.replace('/cuenta')} accessibilityRole="button" accessibilityLabel="Volver">
-        <Ionicons name="chevron-back" size={20} color="#fff" />
-      </TouchableOpacity>
+      <View style={[s.back, { top: insets.top + 8 }]}>
+        <GlassIcon onPhoto name="chevron-back" label="Volver" onPress={() => router.canGoBack() ? router.back() : router.replace('/cuenta')} />
+      </View>
       <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingTop: insets.top + 64, paddingBottom: insets.bottom + Layout.end }]}>
           <Image source={MARK} style={s.mark} resizeMode="contain" accessibilityIgnoresInvertColors />
@@ -170,20 +171,20 @@ function ComunidadAcceso() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#111214' },
+  root: { flex: 1, backgroundColor: Colors.bgDark },
   flex: { flex: 1, zIndex: 1 },
-  back: { position: 'absolute', zIndex: 5, width: 44, height: 44, left: Layout.navSide, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.22)', alignItems: 'center', justifyContent: 'center' },
+  back: { position: 'absolute', zIndex: 5, left: Layout.navSide },
   content: { flexGrow: 1, justifyContent: 'flex-end', paddingHorizontal: Layout.screen },
   // La «P» ocupa poco de su cuadro (la imagen trae aire): a 64 se lee a la
   // par del título de 34. Número de Patio.
   mark: { width: 64, height: 64, marginBottom: 16, marginLeft: -6 },
   title: { ...Type.screen, maxWidth: 350, color: '#fff' },
-  body: { ...Type.body, maxWidth: 350, marginTop: 8, color: 'rgba(255,255,255,0.76)' },
+  body: { ...Type.body, maxWidth: 350, marginTop: 8, color: Colors.textSecondaryDark },
   emailHi: { ...Type.body, maxWidth: 350, marginTop: 4, fontWeight: '700', color: '#fff' },
-  label: { marginTop: 24, fontSize: 13, lineHeight: 18, fontWeight: '700', color: 'rgba(255,255,255,0.76)' },
+  label: { marginTop: 24, fontSize: 13, lineHeight: 18, fontWeight: '700', color: Colors.textSecondaryDark },
   input: { minHeight: Layout.field, marginTop: 6, paddingVertical: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)', backgroundColor: 'rgba(0,0,0,0.28)', borderRadius: Radius.control, borderCurve: 'continuous', paddingHorizontal: 16, fontSize: 16, color: '#fff' },
   button: { marginTop: 16 },
   social: { marginTop: 24 },
   change: { minHeight: 44, marginTop: 16, justifyContent: 'center', alignItems: 'center' },
-  changeText: { fontSize: 15, lineHeight: 20, textDecorationLine: 'underline', color: 'rgba(255,255,255,0.76)' },
+  changeText: { fontSize: 15, lineHeight: 20, textDecorationLine: 'underline', color: Colors.textSecondaryDark },
 });

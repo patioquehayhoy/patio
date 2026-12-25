@@ -87,9 +87,11 @@ function fixture({ patioIds = ['shared'], sourceCollectionIds = [] } = {}) {
       PanResponder: { create: () => ({ panHandlers: {} }) },
       Animated: {
         Value: class { setValue() {} stopAnimation() {} interpolate() { return 1; } },
-        View: 'Animated.View', spring: animate, timing: animate,
+        View: 'Animated.View', spring: animate, timing: animate, multiply: () => 1,
       },
     },
+    // Reducir movimiento apagado: la hoja se desliza como siempre.
+    '@/lib/use-reduce-motion': { useReduceMotion: () => false },
     'react-native-safe-area-context': { useSafeAreaInsets: () => ({ top: 44, bottom: 34 }) },
     '@expo/vector-icons': { Ionicons: 'Icon' },
     'expo-blur': { BlurView: 'BlurView' },

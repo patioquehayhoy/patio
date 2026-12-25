@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 
 import { completeOnboarding, saveUserRole } from './entry-flow';
+import { resetTo } from './navigation';
 import { supabase } from './supabase';
 
 // «¿Tienes un negocio?» (Parco, 5 dic 2026, al quitar la pregunta «¿Cómo vas a usar
@@ -15,10 +16,14 @@ import { supabase } from './supabase';
 export async function openBusinessDoor(): Promise<void> {
   if (__DEV__) {
     await saveUserRole('fondero').catch(() => {});
-    router.replace('/hoy');
+    resetTo('/hoy');
     return;
   }
   const { data } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
   if (!data.session) { router.push('/fondero-acceso'); return; }
-  router.replace(await completeOnboarding('fondero'));
+  // Hoy queda sola como raíz del negocio (con `replace`, desde Ajustes quedaba encima de Cuenta);
+  // el alta es un paso hacia adelante: su «‹» regresa a donde tocaste.
+  const next = await completeOnboarding('fondero');
+  if (next === '/hoy') resetTo('/hoy');
+  else router.push(next);
 }

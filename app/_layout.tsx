@@ -55,6 +55,7 @@ const PUSHED = [
   'ajustes', 'perfil', 'resenas', 'notificaciones', 'tu-cuenta', 'privacidad', 'eliminar-cuenta', 'plan',
   'equipo', 'registro-actividad', 'codigo', 'soporte', 'manifiesto', 'avisos', 'avisos-lugares',
   'perfil-editar', 'perfil-comunidad', 'punto-editar', 'patio-smart', 'preview',
+  'avisar', 'aviso-especial', 'comunidad-acceso', 'fondero-acceso',
 ] as const;
 const PUSHED_OPTIONS = { headerShown: false, animation: 'slide_from_right' } as const;
 
@@ -152,20 +153,19 @@ function RootStack() {
         <Stack.Screen name="index" options={{ title: 'Login / Registro', headerShown: false, animation: 'none' }} />
         <Stack.Screen name="warmup" options={{ headerShown: false, animation: 'none' }} />
         <Stack.Screen name="entrada" options={{ headerShown: false }} />
-        <Stack.Screen name="fondero-acceso" options={{ headerShown: false }} />
-        <Stack.Screen name="comunidad-acceso" options={{ headerShown: false }} />
         <Stack.Screen name="cuenta" options={{ headerShown: false }} />
         <Stack.Screen name="lo-de-hoy" options={{ headerShown: false }} />
         <Stack.Screen name="explorar" options={{ headerShown: false }} />
-        <Stack.Screen name="actividad" options={{ headerShown: false }} />
-        <Stack.Screen name="coleccion/[id]" options={{ headerShown: false }} />
-        <Stack.Screen name="guardar/[id]" options={{ headerShown: false }} />
         {/* Perfil de otra persona y sus listas a pantalla completa (2 dic 2026, como la reseña):
             desde la ficha, una tarjeta encima de otra perdía el espacio de arriba. */}
         <Stack.Screen name="foodie/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         <Stack.Screen name="foodie/seguidores" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         <Stack.Screen name="foodie/publicaciones" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         <Stack.Screen name="coleccion-publica/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
+        {/* Tu lista es una página (25 dic 2026): entra desde la derecha como la de alguien, y
+            «Agregar lugares» sube desde abajo a pantalla completa, con «Listo». */}
+        <Stack.Screen name="coleccion/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
+        <Stack.Screen name="agregar-lugares/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         {/* Comentarios de un post: una hoja encima de lo que se comenta (ella misma sube y baja). */}
         <Stack.Screen name="aviso/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         {/* Personas que sigues (16 dic 2026): panel completo con ✕, como los comentarios. */}
@@ -174,10 +174,8 @@ function RootStack() {
         <Stack.Screen name="invita/[code]" options={{ headerShown: false }} />
         <Stack.Screen name="comentarios/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="me-gusta" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="avisar" options={{ headerShown: false }} />
         <Stack.Screen name="hoy" options={{ headerShown: false }} />
         <Stack.Screen name="favoritos" options={{ headerShown: false }} />
-        <Stack.Screen name="vistos" options={{ headerShown: false }} />
         <Stack.Screen name="onboarding" options={{ headerShown: false }} />
         <Stack.Screen name="login-callback" options={{ headerShown: false }} />
         {/* «Crear» ocupa toda la pantalla (Parco, 24 nov): sin hoja que sube desde abajo. */}

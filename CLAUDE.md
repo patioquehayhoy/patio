@@ -69,8 +69,8 @@ Toda pantalla y toda hoja, en los dos roles, se arma con las mismas piezas y
 medidas. Manda sobre cualquier otra medida de este archivo. Números en
 `lib/theme.tsx` (`Layout`, `Radius`, `Type`, `IconSize`, `Press`, `Motion`); piezas en
 `components/` (`group`, `button`, `compact-button`, `choice`, `field`, `edge`,
-`nav-bar`, `empty-state`, `load-error`, `place-list`, `sheet-grabber`, `glass-icon`,
-`verified-mark`, `action-bar`, `hour-chart`, `loading`, `placeholder`, `busy`, `more-button`, `toast`); lo cuida
+`nav-bar`, `empty-state`, `load-error`, `place-list`, `sheet-grabber`, `glass-icon`, `text-button`,
+`verified-mark`, `action-bar`, `hour-chart`, `loading`, `placeholder`, `busy`, `more-button`, `toast`, `clamped-note`); lo cuida
 `scripts/tests/interface-system.test.cjs`, que falla si una pantalla usa otra
 medida. Se ve en el sistema (`artifacts/patio-sistema.html`, «Patio — Sistema»; ya no es solo un brandbook: partes 2 a 4, Fundamentos, Patrones y Componentes).
 Decisiones y excepciones: `docs/HOMOLOGACION_2026-11-28.md` y, con lo oficial de
@@ -160,6 +160,7 @@ Lo que borra (Eliminar, Quitar) usa `t.danger` (rojo de iOS), nunca el naranja d
 - **Botón de confirmación prominente** (la única acción destacada de la pantalla, sea cual sea su verbo — guardar/publicar/continuar/enviar/comenzar): `Button`, 50 de alto y esquina 12.5, fondo `ACCENT` (naranja), texto blanco `fontWeight '700'`. Apagado, gris con el texto tenue.
 - **Segundo botón:** `Button tone="neutral"`, en el gris y sin línea.
 - **Compactos** (`CompactButton`): 36 de alto, esquina 9, área de 44; acento solo si es la acción que destaca, tinta entre varias del mismo peso, neutro (gris) para la secundaria.
+- **Acción en texto** (`TextButton`, 25 dic 2026): la que se espera, seminegrita en acento; las demás, normal en gris; lo que borra, normal en rojo. 16 sola o en la barra de arriba, 15 en un renglón o un aviso.
 - **Seguir** (`FollowButton`): la palabra siempre dentro del botón, como Instagram: «Seguir» o «Seguir también» (si ya te sigue) en naranja, aunque se repita en cada fila de una lista; «Siguiendo» y «Solicitado» en gris. Es la única excepción a un solo naranja por pantalla (Parco, 6 dic 2026). Un seguidor no se quita desde la lista.
 - **Elegir** (`components/choice`): `Chip` y `DayDots` de 44 y 11, lo elegido en acento; `Segmented` de 44 sobre riel gris. El peso no cambia al elegir.
 - **Separadores**: no hay entre filas. Solo entre grupos de un menú, en la tabla de planes y donde empieza la carta en la ficha.

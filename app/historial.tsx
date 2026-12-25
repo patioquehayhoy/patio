@@ -1,4 +1,5 @@
 import { EmptyState } from '@/components/empty-state';
+import { TextButton } from '@/components/text-button';
 import { BottomContentFade } from '@/components/bottom-content-fade';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { RenameDialog } from '@/components/rename-dialog';
@@ -6,6 +7,7 @@ import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useOpenTab } from '@/lib/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -44,6 +46,7 @@ import { scheduledLabel } from '@/lib/publish-timing';
 // derogó para permitir justo esto; lo que sigue distinto es el CONTENIDO
 // (un Fondero no ve lugares, un Foodie no ve menús), no la forma.
 export default function HistorialScreen() {
+  const openTab = useOpenTab();
   const edges = useScrollEdges();
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
@@ -67,7 +70,7 @@ export default function HistorialScreen() {
   const viewPublished = () => {
     if (!liveMenu) return;
     setMenuData(editorSeed(liveMenu));
-    router.push('/mi-patio');
+    openTab('/mi-patio');
   };
   const shareImage = (menu: PublishedMenu) => { setMenuData(editorSeed(menu)); router.push('/preview'); };
 
@@ -132,7 +135,7 @@ export default function HistorialScreen() {
       await refresh();
       setNotice({ kind: 'hoy' });
     } catch {
-      Alert.alert(noWidow('No se pudo publicar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos publicar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setPublishingReused(false);
     }
@@ -258,16 +261,12 @@ export default function HistorialScreen() {
               </Text>
               {notice.kind !== 'programado' && liveMenu && (
                 <View style={s.noticeActions}>
-                  <TouchableOpacity activeOpacity={0.7} onPress={() => shareImage(liveMenu)} accessibilityRole="button" accessibilityLabel="Compartir como imagen" hitSlop={8}>
-                    <Text style={[s.noticeAction, { color: c.accent }]}>Compartir imagen</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity activeOpacity={0.7} onPress={viewPublished} accessibilityRole="button" accessibilityLabel="Ver en tu ficha" hitSlop={8}>
-                    <Text style={[s.noticeAction, { color: c.accent }]}>Ver en tu ficha</Text>
-                  </TouchableOpacity>
+                  <TextButton label="Compartir como imagen" tone="accent" size={15} onPress={() => shareImage(liveMenu)} hitSlop={NOTICE_ACTION_SLOP} style={s.noticeAction} />
+                  <TextButton label="Ver en tu ficha" size={15} onPress={viewPublished} hitSlop={NOTICE_ACTION_SLOP} style={s.noticeAction} />
                 </View>
               )}
             </View>
-            <TouchableOpacity activeOpacity={0.7} onPress={() => setNotice(null)} accessibilityRole="button" accessibilityLabel="Cerrar aviso" style={s.noticeClose}>
+            <TouchableOpacity activeOpacity={0.7} onPress={() => setNotice(null)} accessibilityRole="button" accessibilityLabel="Cerrar aviso" hitSlop={6} style={s.noticeClose}>
               <Ionicons name="close" size={20} color={c.textMute} />
             </TouchableOpacity>
           </Group>
@@ -305,7 +304,7 @@ export default function HistorialScreen() {
           { label: 'Seleccionar menús', icon: 'checkmark-circle-outline', onPress: () => { Haptics.selectionAsync().catch(() => {}); setSelecting(true); } },
           ...(liveMenu ? [
             { label: 'Ver en tu ficha', icon: 'storefront-outline' as const, afterDismiss: true, onPress: viewPublished },
-            { label: 'Compartir imagen', icon: 'image-outline' as const, afterDismiss: true, onPress: () => shareImage(liveMenu) },
+            { label: 'Compartir como imagen', icon: 'image-outline' as const, afterDismiss: true, onPress: () => shareImage(liveMenu) },
           ] : []),
         ]}
       />
@@ -319,7 +318,7 @@ export default function HistorialScreen() {
             ? [
               { label: 'Editar publicado', icon: 'create-outline' as const, onPress: () => reuse(actionsFor) },
               { label: 'Ver en tu ficha', icon: 'storefront-outline' as const, afterDismiss: true, onPress: viewPublished },
-              { label: 'Compartir imagen', icon: 'image-outline' as const, afterDismiss: true, onPress: () => shareImage(actionsFor) },
+              { label: 'Compartir como imagen', icon: 'image-outline' as const, afterDismiss: true, onPress: () => shareImage(actionsFor) },
             ]
             : [
               { label: 'Publicar hoy así', icon: 'checkmark-done-outline' as const, onPress: () => publishReused(actionsFor) },
@@ -334,6 +333,8 @@ export default function HistorialScreen() {
   );
 }
 
+const NOTICE_ACTION_SLOP = { top: 12, bottom: 12, left: 8, right: 8 };
+
 const s = StyleSheet.create({
   root: { flex: 1 },
   side: { marginHorizontal: Layout.screen },
@@ -344,7 +345,8 @@ const s = StyleSheet.create({
   noticeTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700' },
   noticeBody: { marginTop: 2, fontSize: 15, lineHeight: 20 },
   noticeActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 8, marginTop: 8 },
-  noticeAction: { fontSize: 15, lineHeight: 20, fontWeight: '600' },
+  // Dentro del aviso, a su renglón: el toque llega a 44 sin abrir aire.
+  noticeAction: { minWidth: 0, minHeight: 0 },
   noticeClose: { width: 32, height: 32, marginTop: -6, marginRight: -8, alignItems: 'center', justifyContent: 'center' },
   // Misma altura que la primera etiqueta: entrar o salir de la selección no mueve la lista.
   selectRow: { paddingHorizontal: 16, paddingTop: 4 },

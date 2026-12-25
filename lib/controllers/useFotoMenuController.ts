@@ -186,7 +186,7 @@ export function useFotoMenuController(handlers?: FotoMenuHandlers) {
       if (error instanceof Error && error.name === 'AIServiceError' && (error as { status?: number }).status === 401) {
         // Sin cuenta, otra foto tampoco se leería: lo útil es entrar.
         Alert.alert(noWidow('Entra a tu negocio'), noWidow(error.message), [
-          { text: 'Entrar', onPress: () => router.push('/fondero-acceso') },
+          { text: 'Entrar', onPress: () => router.push({ pathname: '/fondero-acceso', params: { volver: '1' } }) },
           { text: 'Escribirlo a mano', onPress: () => handlersRef.current?.onManual?.() },
           { text: 'Ahora no', style: 'cancel', onPress: () => handlersRef.current?.onExit?.() },
         ]);

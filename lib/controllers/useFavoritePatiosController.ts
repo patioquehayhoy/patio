@@ -13,10 +13,9 @@ export function useFavoritePatiosController() {
   const [loadError, setLoadError] = useState(false);
   const [retry, setRetry] = useState(0);
   const [patios, setPatios] = useState<Patio[]>([]);
-  // Estatus/nota/calificación propia por lugar (capturados en
-  // app/guardar/[id].tsx al guardar) — antes se guardaban y nunca volvían a
-  // leerse en la lista; ahora alimentan el badge "Ya fui" y el orden por
-  // calificación (pedido de Alejandro 2026-08-30).
+  // Estatus/nota/calificación propia por lugar (lib/collections; lo que se anotó en la
+  // pantalla de guardar que se quitó el 25 dic 2026 y vuelve de tu cuenta en otro teléfono):
+  // alimentan el badge "Ya fui" y el orden por calificación (pedido de Alejandro 2026-08-30).
   const [metaById, setMetaById] = useState<Record<string, SavedPatioMeta>>({});
 
   const load = useCallback(async (isMounted: () => boolean = () => true) => {

@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image as PhotoImage } from 'expo-image';
@@ -19,6 +20,7 @@ import { ReviewPost } from '@/components/review-post';
 import { Group } from '@/components/group';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { ListEditorial, type EditorialList } from '@/components/list-editorial';
+import { getCollections } from '@/lib/collections';
 import { Loading } from '@/components/loading';
 import { PhotoBusy } from '@/components/busy';
 import { ProfileShape } from '@/components/placeholder';
@@ -26,6 +28,7 @@ import { ProfilePlaces } from '@/components/profile-places';
 import { refreshFriendsByPlace } from '@/lib/friends-by-place';
 import { fetchPublicFonditas, knownPublicPlaces, type Patio } from '@/lib/patios';
 import { getReviewedPlaceIds, personPlaceIds, placesByGiro, placesOnPatio, rememberPersonOnMap } from '@/lib/person-places';
+import { useOpenMap } from '@/lib/open-map';
 import { changeProfileAvatar } from '@/lib/avatar';
 import { supabase } from '@/lib/supabase';
 import { followProfile, getFollowsMe, getFollowStatus, getProfileStats, unfollowProfile, type FollowStatus, type ProfileStats } from '@/lib/profile-privacy';
@@ -60,14 +63,15 @@ const SECTIONS = [
 ] as const satisfies readonly { key: ProfileSection; label: string; icon: TabIcon; iconOn: TabIcon }[];
 
 export default function FoodieProfile() {
-  const params = useLocalSearchParams<{ id: string | string[]; name?: string | string[] }>();
+  const params = useLocalSearchParams<{ id: string | string[]; name?: string | string[]; regreso?: string }>();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
   const demoName = Array.isArray(params.name) ? params.name[0] : params.name;
   // La misma pantalla que la pestaña Perfil, como componente: llamada como
   // función, el compilador de React la memorizaba y su carga nunca corría
   // (el perfil de otra persona se quedaba cargando, 2 dic 2026).
   // Entra desde la derecha y regresa deslizando (components/push-screen).
-  return <PushScreen><ProfileView id={id} demoName={demoName} /></PushScreen>;
+  // Desde la «‹» del Mapa con sus lugares, regresa: entra desde la izquierda.
+  return <PushScreen fromLeft={params.regreso === '1'}><ProfileView id={id} demoName={demoName} /></PushScreen>;
 }
 
 /**
@@ -211,6 +215,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       setDemoFollow({ userId: profile.user_id, name: profile.display_name }, follow === 'none');
       setFollow(follow === 'none' ? 'accepted' : 'none');
       setCounts((current) => ({ ...current, followers: current.followers + (follow === 'none' ? 1 : -1) }));
+      Haptics.selectionAsync().catch(() => {});
       return;
     }
     savingRef.current = true;
@@ -230,6 +235,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
         track('follow_person', { status: next });
         if (request !== requestRef.current) return;
         setFollow(next);
+        Haptics.selectionAsync().catch(() => {});
         if (next === 'accepted') {
           setCounts((current) => ({ ...current, followers: current.followers + 1 }));
           void load();
@@ -239,14 +245,25 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
         if (request !== requestRef.current) return;
         if (follow === 'accepted') setCounts((current) => ({ ...current, followers: Math.max(0, current.followers - 1) }));
         setFollow('none');
+        Haptics.selectionAsync().catch(() => {});
         if (profile.visibility === 'private') setLists([]);
       }
     } catch {
-      if (request === requestRef.current) Alert.alert(noWidow('No se pudo actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      if (request === requestRef.current) Alert.alert(noWidow('No pudimos actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       savingRef.current = false;
       setSaving(false);
     }
+  };
+
+  // «Siguiendo» pregunta antes de dejar de seguir, como en toda lista; «Seguir» y «Solicitado»
+  // cambian de un toque (revisión general, 25 dic 2026: aquí dejaba de seguir sin preguntar).
+  const pressFollow = async () => {
+    if (follow !== 'accepted') { await toggleFollow(); return; }
+    Alert.alert(noWidow('Dejar de seguir'), noWidow(`Dejarás de seguir a ${profile?.display_name || 'esta persona'}.`), [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Dejar de seguir', style: 'destructive', onPress: () => { void toggleFollow(); } },
+    ]);
   };
 
   const applyAvatar = async (uri: string | null) => {
@@ -293,6 +310,12 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const author = { name: profile?.display_name || 'Sin nombre', avatarUrl: profile?.avatar_url };
   const { likes, comments, toggleLike } = useReviewPosts(section === 'resenas' ? activity : null, profile?.user_id ?? '');
   const hold = () => { if (profile) holdProfilePosts(profile.user_id, profile.display_name, activity, profile.avatar_url); };
+  // Tus listas abren su página, donde las escribes; las de alguien, como las ve todo el mundo.
+  const openList = async (remoteId: string) => {
+    const page = isMine ? (await getCollections()).find((item) => item.remoteId === remoteId) : undefined;
+    if (page) router.push({ pathname: '/coleccion/[id]', params: { id: page.id } });
+    else router.push({ pathname: '/coleccion-publica/[id]', params: { id: remoteId } });
+  };
 
   // Sus lugares (Parco, 24 dic 2026, opción A de docs/design/sus-lugares-escala-2026-12-24.png): lo
   // que reseñó y lo de las listas de su perfil, los mismos que el Mapa enseña con su nombre en el
@@ -300,14 +323,15 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const placeIds = useMemo(() => personPlaceIds(reviewedIds, lists), [reviewedIds, lists]);
   const placesTotal = placesOnPatio(placeIds, placesById);
   const giros = useMemo(() => placesByGiro(placeIds, placesById), [placeIds, placesById]);
+  const openMap = useOpenMap();
   const openPlaces = (category?: string) => {
     if (!profile) return;
     rememberPersonOnMap({ id: profile.user_id, name: author.name, avatarUrl: profile.avatar_url, placeIds });
-    const href = { pathname: '/explorar' as const, params: { persona: profile.user_id, vez: String(Date.now()), ...(category ? { giro: category } : {}) } };
+    const params = { persona: profile.user_id, vez: String(Date.now()), ...(category ? { giro: category } : {}) };
     // Tu perfil es la pestaña Perfil: se pasa al Mapa, como con la barra de abajo. El de alguien
-    // regresa al Mapa de abajo, como las sucursales desde una ficha.
-    if (root) router.replace(href);
-    else router.dismissTo(href);
+    // regresa al Mapa de abajo, como las sucursales desde una ficha (lib/open-map).
+    if (root) router.replace({ pathname: '/explorar', params });
+    else openMap(params);
   };
 
   // ── La transición zoom (lib/zoom-transition): cada cuadro es una fuente. Al cerrar la
@@ -475,7 +499,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
             {isMine ? (
               <CompactButton style={s.follow} tone="neutral" label="Editar perfil" onPress={() => router.push('/perfil-comunidad')} />
             ) : (
-              <FollowButton style={s.follow} status={follow} followsYou={followsMe} name={author.name} disabled={saving} onPress={toggleFollow} />
+              <FollowButton style={s.follow} status={follow} followsYou={followsMe} name={author.name} disabled={saving} onPress={pressFollow} />
             )}
           </View>
           {locked ? (
@@ -555,8 +579,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
               // Como índice de revista (16 dic 2026): sin caja, sin recuadro y sin flecha.
               <View style={s.lists}>
                 {lists.map((list) => (
-                  <ListEditorial key={list.id} list={list} places={placesById}
-                    onPress={() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.id } })} />
+                  <ListEditorial key={list.id} list={list} places={placesById} onPress={() => { void openList(list.id); }} />
                 ))}
               </View>
             ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(isMine ? 'Las listas que agregues a tu perfil se ven aquí.' : 'Todavía no hay listas públicas.')}</Text>)}

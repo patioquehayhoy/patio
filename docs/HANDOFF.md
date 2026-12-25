@@ -1,5 +1,13 @@
 # HANDOFF
 
+## Cierre 2026-12-25, noche (Claude) · La lista es una página — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 25 dic, noche). Tu lista se escribe como
+página (nombre y nota larga ahí mismo, se guarda sola), «Agregar lugares» como Spotify, la nota
+publicada con «… más», `TextButton` y las decisiones 2–4 (la ficha cierra al soltar, el horario no se
+cierra solo, rutas huérfanas borradas). Migración 20261225120000 aplicada. **Siguiente:** QA de Parco
+en su iPhone.
+
 ## Cierre 2026-12-25 (Claude) · Sus lugares como destacadas, listas guardadas en el mapa y dos vidrios — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 24 y 25 dic). Sus lugares de una persona en el

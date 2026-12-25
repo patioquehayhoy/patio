@@ -5,8 +5,8 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Easing, Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { hourLabel, type HorarioSemanal } from '@/lib/horario';
 import { Layout, Radius, Type } from '@/lib/theme';
@@ -67,16 +67,16 @@ type Props = {
 /**
  * Editor canónico de Patio para días y horarios.
  *
- * El selector compacto permanece junto al día. Al dejar de mover la ruleta,
- * se remonta el control para confirmar el valor y cerrar el popover nativo.
+ * El selector compacto permanece junto al día. La ruleta se queda abierta mientras
+ * giras la hora y los minutos, y se cierra al tocar afuera (o con atrás en Android),
+ * como el selector compacto de Apple (HIG, Pickers: «Within the modal view, people can
+ * make multiple edits to dates and times before tapping outside the view to confirm
+ * their choices»). Parco, 25 dic 2026:
+ * antes se cerraba sola a los 1.1 s y, si te detenías entre la hora y los minutos, se
+ * cerraba en medio.
  */
 export function BusinessScheduleEditor({ colors, value, onChange, isDark = false }: Props) {
   const [activePicker, setActivePicker] = useState<{ dia: number; field: TimeField } | null>(null);
-  const dismissTimers = useRef<Record<string, ReturnType<typeof setTimeout>>>({});
-
-  useEffect(() => () => {
-    Object.values(dismissTimers.current).forEach(clearTimeout);
-  }, []);
 
   const selectedDays = useMemo(
     () => DAYS.filter(({ id }) => !value.find((entry) => entry.dia === id)?.cerrado),
@@ -89,7 +89,7 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
   };
 
   const applyPreset = (days: number[]) => {
-    void Haptics.selectionAsync();
+    Haptics.selectionAsync().catch(() => {});
     onChange(value.map((day) => {
       const open = days.includes(day.dia);
       return {
@@ -102,7 +102,7 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
   };
 
   const toggleDay = (dia: number) => {
-    void Haptics.selectionAsync();
+    Haptics.selectionAsync().catch(() => {});
     onChange(value.map((day) => {
       if (day.dia !== dia) return day;
       const open = day.cerrado;
@@ -115,41 +115,10 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
     }));
   };
 
-  const confirmAnims = useRef<Record<string, Animated.Value>>({});
-  const confirmAnim = (key: string) => {
-    if (!confirmAnims.current[key]) confirmAnims.current[key] = new Animated.Value(1);
-    return confirmAnims.current[key];
-  };
-
-  const confirmAfterPause = (key: string) => {
-    clearTimeout(dismissTimers.current[key]);
-    dismissTimers.current[key] = setTimeout(() => {
-      delete dismissTimers.current[key];
-      const anim = confirmAnim(key);
-      Animated.timing(anim, {
-        toValue: 0,
-        duration: 110,
-        easing: Easing.out(Easing.cubic),
-        useNativeDriver: true,
-      }).start(() => {
-        setActivePicker((current) => current && `${current.dia}-${current.field}` === key ? null : current);
-        requestAnimationFrame(() => {
-          Animated.timing(anim, {
-            toValue: 1,
-            duration: 180,
-            easing: Easing.out(Easing.cubic),
-            useNativeDriver: true,
-          }).start();
-        });
-      });
-    }, 1100);
-  };
-
   const updateTime = (dia: number, field: TimeField, next: Date) => {
     onChange(value.map((day) => day.dia === dia
       ? { ...day, [field]: timeFromDate(next) }
       : day));
-    confirmAfterPause(`${dia}-${field}`);
   };
 
   return (
@@ -166,20 +135,14 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
           {selectedDays.map((item) => {
             const day = value.find((entry) => entry.dia === item.id)!;
             const renderPicker = (field: TimeField) => {
-              const pickerKey = `${item.id}-${field}`;
               return (
-                <Animated.View
-                  key={field}
-                  style={[s.timeColumn, {
-                    opacity: confirmAnim(pickerKey).interpolate({ inputRange: [0, 1], outputRange: [0.35, 1] }),
-                    transform: [{ scale: confirmAnim(pickerKey).interpolate({ inputRange: [0, 1], outputRange: [0.94, 1] }) }],
-                  }]}>
+                <View key={field} style={s.timeColumn}>
                   <TouchableOpacity
                     accessibilityLabel={`${field === 'abre' ? 'Abre' : 'Cierra'} el ${item.label.toLowerCase()}, ${displayTime(day[field], field === 'abre' ? '08:00' : '16:00')}`}
                     accessibilityRole="button"
                     activeOpacity={0.7}
                     onPress={() => {
-                      void Haptics.selectionAsync();
+                      Haptics.selectionAsync().catch(() => {});
                       setActivePicker({ dia: item.id, field });
                     }}
                     style={[s.compactTime, { backgroundColor: colors.fill }]}>
@@ -187,7 +150,7 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
                       {displayTime(day[field], field === 'abre' ? '08:00' : '16:00')}
                     </Text>
                   </TouchableOpacity>
-                </Animated.View>
+                </View>
               );
             };
             return (

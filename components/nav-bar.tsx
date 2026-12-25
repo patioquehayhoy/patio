@@ -7,11 +7,12 @@ import { noWidow } from '@/lib/typography';
 
 /**
  * La barra de toda pantalla que no es raíz: 52 de alto, 14 a los lados, volver de
- * 44, título al centro (17/22) y, a la derecha, una acción o su hueco.
+ * 44, título al centro (17/22) y, a la derecha, una acción o su hueco. Sin `onBack`, el lado
+ * izquierdo es solo su hueco: lo que se cierra con «Listo» a la derecha (Agregar lugares).
  */
 export function NavBar({ title, onBack, backLabel = 'Volver', icon = 'chevron-back', right, style }: {
   title?: string;
-  onBack: () => void;
+  onBack?: () => void;
   backLabel?: string;
   icon?: 'chevron-back' | 'close';
   right?: ReactNode;
@@ -20,9 +21,9 @@ export function NavBar({ title, onBack, backLabel = 'Volver', icon = 'chevron-ba
   const { theme } = useTheme();
   return (
     <View style={[s.nav, style]}>
-      <TouchableOpacity style={s.side} activeOpacity={Press.control} onPress={onBack} accessibilityRole="button" accessibilityLabel={backLabel}>
+      {onBack ? <TouchableOpacity style={s.side} activeOpacity={Press.control} onPress={onBack} accessibilityRole="button" accessibilityLabel={backLabel}>
         <Ionicons name={icon} size={IconSize.control} color={theme.text} />
-      </TouchableOpacity>
+      </TouchableOpacity> : <View style={s.side} />}
       {title ? <Text accessibilityRole="header" numberOfLines={1} style={[s.title, { color: theme.text }]} allowFontScaling={true}>{noWidow(title)}</Text> : <View style={s.title} />}
       <View style={s.right}>{right}</View>
     </View>

@@ -7,6 +7,7 @@ import { Button } from '@/components/button';
 import { TextButton } from '@/components/text-button';
 import { openBusinessDoor } from '@/lib/business-door';
 import { saveUserRole } from '@/lib/entry-flow';
+import { Colors } from '@/lib/colors';
 import { Fonts, Layout } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
@@ -89,8 +90,8 @@ export default function EntradaScreen() {
         {/* Acciones abajo */}
         <View style={s.actions}>
           <Button tone="glass" label="Entrar a Patio" onPress={handleStart} style={s.cta} />
-          <TextButton label="¿Tienes un negocio?" onPress={handleBusiness} accessibilityLabel="¿Tienes un negocio? Publica tu menú" />
-          <TextButton label="Tengo un código" onPress={handleCode} accessibilityLabel="Tengo un código de invitación" />
+          <TextButton label="¿Tienes un negocio?" onDark onPress={handleBusiness} accessibilityLabel="¿Tienes un negocio? Publica tu menú" />
+          <TextButton label="Tengo un código" onDark onPress={handleCode} accessibilityLabel="Tengo un código de invitación" />
 
           {__DEV__ && (
             <>
@@ -115,14 +116,14 @@ export default function EntradaScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#0B0B0C' },
+  root: { flex: 1, backgroundColor: Colors.bgDark },
   bg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
   content: { flex: 1, paddingHorizontal: Layout.brand, justifyContent: 'flex-end' },
   brandOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   logo: { width: 230, height: 86 },
   pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 16 },
-  claim: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: '#F8F8F5' },
-  tagline: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: 'rgba(248,248,245,0.7)' },
+  claim: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: Colors.textDark },
+  tagline: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: Colors.textSecondaryDark },
   actions: { alignItems: 'center', gap: 4 },
   cta: { alignSelf: 'stretch' },
   devVersion: { marginTop: 6, fontSize: 11, lineHeight: 14, fontWeight: '700', color: 'rgba(248,248,245,0.35)' },

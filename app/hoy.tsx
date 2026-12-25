@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
+import { useOpenTab } from '@/lib/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -57,6 +58,7 @@ const priceOf = (menu: PublishedMenu) => {
 const count = (n: number, one: string, many: string) => `${n.toLocaleString('es-MX')} ${n === 1 ? one : many}`;
 
 export default function HoyScreen() {
+  const openTab = useOpenTab();
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
@@ -154,7 +156,7 @@ export default function HoyScreen() {
         {/* Tu menú: lo que ven hoy, en fotos; o lo de la última vez para partir de ahí. */}
         <Group style={s.menuCard}>
           {closedToday && !liveMenu ? (
-            <Row title="Hoy cierras" strong sub="Avisaste «Hoy no abrimos» a quienes te siguen" chevron onPress={() => router.push('/historial')} />
+            <Row title="Hoy cierras" strong sub="Avisaste «Hoy no abrimos» a quienes te siguen" chevron onPress={() => openTab('/historial')} />
           ) : liveMenu ? (
             <>
               <Row

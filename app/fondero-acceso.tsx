@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Animated, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { GlassIcon } from '@/components/glass-icon';
+import { useOpenTab } from '@/lib/navigation';
 import { EmailCodeForm } from '@/components/email-code-form';
 import { BusySwap } from '@/components/busy';
 import { PrivacyConsentLine } from '@/components/privacy-consent-line';
@@ -16,7 +18,7 @@ import { isValidEmail } from '@/lib/auth-links';
 import { completeOnboarding, getUserRole, saveUserRole, type UserRole } from '@/lib/entry-flow';
 import { supabase } from '@/lib/supabase';
 import { Colors } from '@/lib/colors';
-import { Fonts, Layout, Radius, Type } from '@/lib/theme';
+import { Fonts, Layout, Motion, Radius, Type } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Acceso de quien publica — decisión 2026-07-18 (Alejandro): mix A+B.
@@ -31,9 +33,9 @@ const HERO = require('../assets/hero/botanica-3.jpg');
 const LOGO_BLANCO = require('../assets/images/logo-blanco.png');
 
 const DARK = {
-  text: '#F8F8F5',
-  textSecondary: 'rgba(248,248,245,0.7)',
-  textMute: 'rgba(248,248,245,0.45)',
+  text: Colors.textDark,
+  textSecondary: Colors.textSecondaryDark,
+  textMute: Colors.textMuteDark,
 };
 
 function showAuthError(err: { message?: string; code?: string } | null) {
@@ -54,6 +56,7 @@ function showAuthError(err: { message?: string; code?: string } | null) {
 }
 
 export default function FonderoAccesoScreen() {
+  const openTab = useOpenTab();
   const insets = useSafeAreaInsets();
   const [typed, setTyped] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -84,10 +87,10 @@ export default function FonderoAccesoScreen() {
   // para no chocar con el campo.
   useEffect(() => {
     const show = Keyboard.addListener('keyboardWillShow', () => {
-      Animated.timing(brandFade, { toValue: 0, duration: 200, useNativeDriver: true }).start();
+      Animated.timing(brandFade, { toValue: 0, duration: Motion.ms, useNativeDriver: true }).start();
     });
     const hide = Keyboard.addListener('keyboardWillHide', () => {
-      Animated.timing(brandFade, { toValue: 1, duration: 200, useNativeDriver: true }).start();
+      Animated.timing(brandFade, { toValue: 1, duration: Motion.ms, useNativeDriver: true }).start();
     });
     return () => { show.remove(); hide.remove(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -135,8 +138,9 @@ export default function FonderoAccesoScreen() {
 
   const exploreInstead = async () => {
     await saveUserRole('foodie').catch(() => {});
-    const destination = await completeOnboarding('foodie');
-    router.replace(destination);
+    // Siempre el Mapa: como tocar la pestaña, sin dejar abajo la bienvenida ni Ajustes.
+    await completeOnboarding('foodie');
+    openTab('/explorar');
   };
 
   return (
@@ -152,14 +156,9 @@ export default function FonderoAccesoScreen() {
       />
 
       {/* Back */}
-      <TouchableOpacity
-        style={[s.backBtn, { top: insets.top + 10 }]}
-        onPress={handleBack}
-        activeOpacity={0.7}
-        accessibilityRole="button"
-        accessibilityLabel="Volver">
-        <Ionicons name="chevron-back" size={20} color={DARK.text} />
-      </TouchableOpacity>
+      <View style={[s.backBtn, { top: insets.top + 10 }]}>
+        <GlassIcon onPhoto name="chevron-back" label="Volver" onPress={handleBack} />
+      </View>
 
       {/* Logo en el centro EXACTO de la pantalla (overlay fuera del teclado);
           el par de marca cuelga debajo sin mover el ancla */}
@@ -216,7 +215,7 @@ export default function FonderoAccesoScreen() {
                     <BusySwap busy={loading} color="#FFFFFF"><Ionicons name="arrow-forward" size={20} color="#FFFFFF" /></BusySwap>
                   </TouchableOpacity>
                 </BlurView>
-                <Contour radius={Radius.control} color={error ? '#E5484D' : 'rgba(255,255,255,0.20)'} />
+                <Contour radius={Radius.control} color={error ? Colors.dangerDark : 'rgba(255,255,255,0.20)'} />
               </View>
               {error ? <Text style={s.errorText} allowFontScaling={true}>{error}</Text> : null}
               <PrivacyConsentLine />
@@ -259,10 +258,10 @@ export default function FonderoAccesoScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#0B0B0C' },
+  root: { flex: 1, backgroundColor: Colors.bgDark },
   bg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
 
-  backBtn: { position: 'absolute', left: Layout.navSide, zIndex: 20, width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.08)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)', alignItems: 'center', justifyContent: 'center' },
+  backBtn: { position: 'absolute', left: Layout.navSide, zIndex: 20 },
 
   content: { flexGrow: 1, paddingHorizontal: Layout.screen },
 
@@ -272,33 +271,33 @@ const s = StyleSheet.create({
   // Idéntico a la entrada (index.tsx): mismo tamaño y misma ancla de centro.
   logo: { width: 230, height: 86 },
   pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 12 },
-  claim: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: '#F8F8F5' },
-  tagline: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: 'rgba(248,248,245,0.7)' },
+  claim: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: DARK.text },
+  tagline: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: DARK.textSecondary },
 
   // Texto a la izquierda, como el acceso del comensal (16 dic 2026); los vínculos chicos bajo
   // los botones a lo ancho, al centro.
   actionArea: { alignSelf: 'stretch' },
-  title: { ...Type.title, color: '#F8F8F5', marginBottom: 8 },
-  sub: { ...Type.body, color: 'rgba(248,248,245,0.7)', marginBottom: 16 },
+  title: { ...Type.title, color: DARK.text, marginBottom: 8 },
+  sub: { ...Type.body, color: DARK.textSecondary, marginBottom: 16 },
   sentLead: { marginBottom: 4 },
-  emailHi: { ...Type.body, fontWeight: '700', color: '#F8F8F5' },
-  sentHint: { ...Type.body, marginTop: 8, color: 'rgba(248,248,245,0.7)' },
+  emailHi: { ...Type.body, fontWeight: '700', color: DARK.text },
+  sentHint: { ...Type.body, marginTop: 8, color: DARK.textSecondary },
 
   social: { alignSelf: 'stretch', marginBottom: 12 },
   // El contorno va encima del vidrio (`Contour`): en el mismo campo, el vidrio quedaba a 1 de la orilla y el campo medía 52.
   field: { alignSelf: 'stretch', borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden' },
   fieldInner: { minHeight: Layout.field, flexDirection: 'row', alignItems: 'center', gap: 8, paddingLeft: 16, paddingRight: 4 },
-  input: { flex: 1, minHeight: 40, fontSize: 16, fontWeight: '400', color: '#F8F8F5', paddingVertical: 0 },
+  input: { flex: 1, minHeight: 40, fontSize: 16, fontWeight: '400', color: DARK.text, paddingVertical: 0 },
   // Única acción prominente de esta pantalla (regla homologada 2026-08-16
   // en CLAUDE.md) — mismo tratamiento que su gemela Foodie en comunidad-acceso.tsx.
   sendBtn: { width: 40, height: 40, borderRadius: Radius.filter, borderCurve: 'continuous', backgroundColor: Colors.accent, alignItems: 'center', justifyContent: 'center' },
   sendBtnOff: { opacity: 0.4 },
-  errorText: { ...Type.note, marginTop: 8, color: '#FF8A8E' },
+  errorText: { ...Type.note, marginTop: 8, color: Colors.dangerDark },
 
   changeLink: { marginTop: 6, alignSelf: 'center' },
-  changeText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: '#F8F8F5', textDecorationLine: 'underline' },
+  changeText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: DARK.text, textDecorationLine: 'underline' },
 
   footer: { alignItems: 'center', paddingTop: 24 },
-  footerText: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: 'rgba(248,248,245,0.45)' },
-  footerAccent: { fontWeight: '700', color: 'rgba(248,248,245,0.7)' },
+  footerText: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: DARK.textMute },
+  footerAccent: { fontWeight: '700', color: DARK.textSecondary },
 });

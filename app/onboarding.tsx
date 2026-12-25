@@ -29,7 +29,7 @@ import { TextButton } from '@/components/text-button';
 import { getSystemNotificationStatus, requestSystemNotificationPermission } from '@/lib/community-notifications';
 import { completeOnboarding } from '@/lib/entry-flow';
 import { Colors } from '@/lib/colors';
-import { Layout, Radius, Type } from '@/lib/theme';
+import { Layout, Motion, Radius, Type } from '@/lib/theme';
 import { noWidow, noWidowSegments, type RichSegment } from '@/lib/typography';
 
 // Recorrido con la calma de Leica LUX (decisión de Parco, 2026-11-08): una
@@ -98,11 +98,11 @@ export default function OnboardingScreen() {
   const finishing = useRef(false);
   const slides = SLIDES;
 
-  // Cambio de paso: desvanecido corto, sin deslizar la pantalla entera.
+  // Cambio de paso: desvanecido (solo opacidad, vale con Reducir movimiento), sin deslizar la pantalla entera.
   const go = (next: Step) => {
-    Animated.timing(fade, { toValue: 0, duration: 120, useNativeDriver: true }).start(() => {
+    Animated.timing(fade, { toValue: 0, duration: Motion.ms, useNativeDriver: true }).start(() => {
       setStep(next);
-      Animated.timing(fade, { toValue: 1, duration: 200, useNativeDriver: true }).start();
+      Animated.timing(fade, { toValue: 1, duration: Motion.ms, useNativeDriver: true }).start();
     });
   };
 
@@ -214,7 +214,7 @@ export default function OnboardingScreen() {
                 {slides.map((slide, index) => <View key={slide.key} style={[s.dot, index === page && s.dotOn]} />)}
               </View>
               <GlassButton label="Siguiente" onPress={nextSlide} />
-              <TextButton label="Omitir" onPress={() => go('permisos')} />
+              <TextButton label="Omitir" onDark onPress={() => go('permisos')} />
             </View>
           </View>
         )}
@@ -267,7 +267,7 @@ export default function OnboardingScreen() {
             <Text style={s.lead} allowFontScaling={true}>{noWidow('Para seguir lugares, reseñar y que no se te pierda ninguno.')}</Text>
             <View style={s.cuentaActions}>
               <GlassButton label="Crear cuenta" disabled={routing} onPress={() => void finish(true)} />
-              <TextButton label="Quizás más tarde" disabled={routing} onPress={() => void finish(false)} />
+              <TextButton label="Quizás más tarde" onDark disabled={routing} onPress={() => void finish(false)} />
             </View>
           </View>
         )}
@@ -371,14 +371,14 @@ function ArtCard({ children }: { children: ReactNode }) {
 const GUTTER = Layout.brand;
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#0B0B0C' },
+  root: { flex: 1, backgroundColor: Colors.bgDark },
   fill: { flex: 1 },
   page: { flex: 1, paddingHorizontal: GUTTER },
   slide: { paddingHorizontal: GUTTER, paddingBottom: 8 },
   mark: { width: 53, height: 24, alignSelf: 'center', marginBottom: 24 },
   title: { ...Type.title, color: '#FFFFFF', textAlign: 'center' },
-  lead: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.72)', textAlign: 'center' },
-  body: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: 'rgba(255,255,255,0.72)', textAlign: 'center' },
+  lead: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: Colors.textSecondaryDark, textAlign: 'center' },
+  body: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: Colors.textSecondaryDark, textAlign: 'center' },
   bold: { fontWeight: '700', color: '#FFFFFF' },
   frame: { flex: 1, marginVertical: 24, borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: '#161618' },
   footer: { paddingHorizontal: GUTTER },

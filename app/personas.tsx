@@ -41,7 +41,7 @@ export default function PeoplePanel() {
     try {
       await shareInvite('amigos');
     } catch {
-      Alert.alert(noWidow('No se pudo compartir'), noWidow('Entra a tu cuenta y revisa tu conexión.'));
+      Alert.alert(noWidow('No pudimos compartir'), noWidow('Entra a tu cuenta y revisa tu conexión.'));
     } finally {
       setSharing(false);
     }

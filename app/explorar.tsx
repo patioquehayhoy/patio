@@ -30,14 +30,15 @@ import { savedListFilters } from '@/lib/saved-lists';
 import { FOODIE_INITIAL_REGION, useFoodieExploreController } from '@/lib/controllers/useFoodieExploreController';
 import { useFoodieFilters } from '@/lib/foodie-filters-context';
 import { recordRecentPatio } from '@/lib/recent-patios';
-import { useExploreSheet } from '@/lib/use-explore-sheet';
+import { SheetGrabber } from '@/components/sheet-grabber';
+import { KEYBOARD_MS, useExploreSheet } from '@/lib/use-explore-sheet';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { noResultsInPerson, noResultsInPersonHint, noResultsTitle } from '@/lib/search-copy';
 import { loadPersonOnMap, peekPersonOnMap, type PersonOnMap } from '@/lib/person-places';
 import { noWidow } from '@/lib/typography';
-import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
-import { createCollection, getCollections, type PatioCollection } from '@/lib/collections';
-import { PATIO_CATEGORIES } from '@/lib/patio-categories';
+import { Layout, Motion, Radius, type Theme, Type, useTheme } from '@/lib/theme';
+import { createCollection, getCollections, subscribeCollections, type PatioCollection } from '@/lib/collections';
+import { categoryPluralName, PATIO_CATEGORIES } from '@/lib/patio-categories';
 import { pinId, placeHref, placePins, placeWhere, type PlacePin } from '@/lib/place-map';
 import type { Coordinates } from '@/lib/puntos';
 import { launchReady } from '@/lib/launch';
@@ -119,10 +120,6 @@ function makeStyles(t: Theme) {
     pinHitArea: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center' },
     // La gota vive en components/place-marks.tsx (`PlaceDrop`), la misma en la ficha y en
     // el mapa de un lugar.
-    // Sigue viva para el marker de CLUSTER (`clusterMarkerElements` más
-    // abajo), que conserva la forma de globo clásica — no participa en la
-    // selección ni en el anillo, no tenía el problema de la gota.
-    pinPointer: { position: 'absolute', bottom: -5, width: 0, height: 0, borderLeftWidth: 4, borderRightWidth: 4, borderTopWidth: 6, borderLeftColor: 'transparent', borderRightColor: 'transparent' },
     // Gota MÁS GRANDE detrás, rellena con el degradado (ver constantes
     // PIN_GLOW_* arriba) — la gota real (pinCategory, opaca, 26x26) se
     // pinta encima y tapa el centro, dejando solo un anillo de 2px visible
@@ -138,10 +135,6 @@ function makeStyles(t: Theme) {
     pinMatchGlowPosition: { position: 'absolute', top: 6, left: 6, width: 28, height: 28 },
     pinMatchGlowShape: { width: 28, height: 28, borderTopLeftRadius: 14, borderTopRightRadius: 14, borderBottomRightRadius: 14, borderBottomLeftRadius: 0 },
     clusterHitArea: { width: 48, height: 48, alignItems: 'center', justifyContent: 'center' },
-    // Círculo completo (radio = mitad del ancho) — "pansoncito", redondo y
-    // simple para cuando hay muchos agrupados lejos; a propósito distinto
-    // de la gota delicada de los pines individuales de cerca.
-    clusterPin: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center', backgroundColor: t.isDark ? 'rgba(18,19,22,0.94)' : 'rgba(255,255,255,0.96)', borderWidth: StyleSheet.hairlineWidth, borderColor: t.isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.12)', shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: t.isDark ? 0.28 : 0.15, shadowRadius: 7, elevation: 4 },
     bottomControls: { flexDirection: 'row', alignItems: 'stretch', gap: 8 },
     // Edge-to-edge (sin margen lateral): mismo criterio que el sheet de
     // Filtros/Listas de FoodieFilterBar — ancho completo, borde solo arriba
@@ -150,9 +143,7 @@ function makeStyles(t: Theme) {
     // modo filtrado (llega hasta abajo del todo) — eso ya lo maneja el JSX.
     sheet: { position: 'absolute', left: 0, right: 0, maxHeight: '48%', borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden' },
     sheetTint: { ...StyleSheet.absoluteFillObject, backgroundColor: sheetSurfaceTint(t.isDark) },
-    grabber: { alignSelf: 'center', width: 36, height: 4, borderRadius: 2, backgroundColor: t.isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.10)', marginTop: 8 },
     sheetHeader: { minHeight: 44 },
-    grabberTouch: { height: 20, alignItems: 'center', justifyContent: 'flex-start' },
     listHeader: { paddingHorizontal: Layout.label, paddingTop: 4, paddingBottom: Layout.labelGap, flexDirection: 'row', alignItems: 'center' },
     listTitle: { ...Type.label, color: t.textSecondary },
     listContent: { paddingBottom: SHEET_LIST_BOTTOM_PADDING },
@@ -255,7 +246,7 @@ export default function ExplorarScreen() {
         // correcta es lineal: con ease-in casi todo el cambio queda
         // comprimido en el último instante y se lee como "no pasa nada,
         // luego desaparece de golpe" en vez de un apagado perceptible.
-        duration: 200,
+        duration: Motion.ms,
         easing: toValue === 1 ? Easing.out(Easing.quad) : Easing.linear,
         useNativeDriver: false,
       }).start(() => {
@@ -295,9 +286,11 @@ export default function ExplorarScreen() {
     isFiltering,
     openSearch,
     person,
+    personGiro,
     query,
     removePerson,
     showPerson,
+    removePersonGiro,
     submittedQuery,
     savedIds,
     mapFilteredPatios,
@@ -339,6 +332,9 @@ export default function ExplorarScreen() {
       setCollections(items);
     }).catch(() => {});
   }, []);
+  // Tus listas cambian también fuera de la hoja (su página, «Agregar lugares», la ficha): el Mapa
+  // las sigue al momento.
+  useEffect(() => subscribeCollections(setCollections), []);
   useEffect(() => {
     if (params.collection) setFilters((f) => ({ ...f, collectionIds: [params.collection as string] }));
   }, [params.collection, setFilters]);
@@ -669,8 +665,9 @@ export default function ExplorarScreen() {
       cancelLocation();
       frameNextSearch();
       restSheet();
-      setFilters((current) => ({ ...current, categories: giro ? [giro] : [] }));
-      showPerson(found);
+      // Tus Filtros sin giro, para que el Mapa enseñe lo mismo que el aro; el giro va en su token.
+      setFilters((current) => ({ ...current, categories: [] }));
+      showPerson(found, giro || undefined);
     };
     const known = peekPersonOnMap(wanted);
     if (known) show(known);
@@ -689,7 +686,7 @@ export default function ExplorarScreen() {
   useEffect(() => {
     // Frame relativo al viewport: Android puede haber descontado el teclado
     // con adjustResize. Descontar su alto otra vez cortaba el panel.
-    const animation = Animated.timing(keyboardHeightAnim, { toValue: keyboardHeight, duration: 250, useNativeDriver: false });
+    const animation = Animated.timing(keyboardHeightAnim, { toValue: keyboardHeight, duration: KEYBOARD_MS, useNativeDriver: false });
     animation.start();
     return () => animation.stop();
   }, [keyboardHeight, keyboardHeightAnim]);
@@ -698,7 +695,7 @@ export default function ExplorarScreen() {
   // propio mapa y los demás puntos bajan de intensidad.
   useEffect(() => {
     const searching = searchActive || isFiltering;
-    Animated.timing(idleLayerOpacity, { toValue: searching ? 0 : 1, duration: 200, useNativeDriver: true }).start();
+    Animated.timing(idleLayerOpacity, { toValue: searching ? 0 : 1, duration: Motion.ms, useNativeDriver: true }).start();
   }, [searchActive, isFiltering, idleLayerOpacity]);
 
   const savedSet = useMemo(() => new Set(savedIds), [savedIds]);
@@ -874,67 +871,6 @@ export default function ExplorarScreen() {
           }}>
           {patioMarkerElements}
           {clusterMarkerElements}
-          {/*
-          {stableMapPatios.map((patio) => {
-            const included = filteredPinIds.has(patio.id);
-            const selected = pressedPinId === patio.id;
-            const isMuted = included && isFiltering && !matchingPatioIds.has(patio.id);
-            const showMatch = isFiltering && !isMuted;
-            return (
-              <Marker
-                key={patio.id}
-                coordinate={{ latitude: patio.latitude, longitude: patio.longitude }}
-                opacity={included && !shouldCluster ? 1 : 0}
-                tappable={included && !shouldCluster}
-                tracksViewChanges={selected}
-                onPress={(event: any) => {
-                  if (!included) return;
-                  event.stopPropagation?.();
-                  openPatioFromPin(patio.id);
-                }}>
-                <View style={[s.pinHitArea, isMuted && s.pinMuted]}>
-                  {showMatch ? (
-                    <View style={[s.pinMatch, selected && s.pinMatchSelected]}><View style={s.pinMatchCore} /></View>
-                  ) : (
-                    <View style={[s.pinCategory, selected && s.pinCategorySelected]}>
-                      <BusinessCategoryIcon context="map" category={patio.category} size={13} color={selected ? '#FFFFFF' : theme.text} />
-                      <View style={[s.pinPointer, { borderTopColor: selected ? '#111214' : theme.isDark ? 'rgba(18,19,22,0.90)' : 'rgba(255,255,255,0.92)' }]} />
-                    </View>
-                  )}
-                </View>
-              </Marker>
-            );
-          })}
-          {clusters.map((cluster) => (
-            <Marker
-              key={`cluster-${cluster.key}`}
-              coordinate={{ latitude: cluster.latitude, longitude: cluster.longitude }}
-              tracksViewChanges={false}
-              onPress={(event: any) => {
-                event.stopPropagation?.();
-                Haptics.selectionAsync().catch(() => {});
-                if (cluster.patios.length > 1) {
-                  mapRef.current?.fitToCoordinates(
-                    cluster.patios.map((patio) => ({ latitude: patio.latitude, longitude: patio.longitude })),
-                    { edgePadding: { top: 190, right: 54, bottom: 150, left: 54 }, animated: true },
-                  );
-                } else {
-                  mapRef.current?.animateToRegion({
-                    latitude: cluster.latitude,
-                    longitude: cluster.longitude,
-                    latitudeDelta: Math.max(mapRegion.latitudeDelta / 2.5, 0.009),
-                    longitudeDelta: Math.max(mapRegion.longitudeDelta / 2.5, 0.009),
-                  }, 360);
-                }
-              }}>
-              <View style={s.clusterHitArea}>
-                <View style={s.clusterPin}>
-                  <BusinessCategoryIcon context="map" category={cluster.category} size={16} color={theme.text} />
-                  <View style={[s.pinPointer, { borderTopColor: theme.isDark ? 'rgba(18,19,22,0.94)' : 'rgba(255,255,255,0.96)' }]} />
-                </View>
-              </View>
-            </Marker>
-          ))} */}
         </MapView>
         <LinearGradient
           colors={theme.isDark ? ['rgba(0,0,0,0)', 'rgba(0,0,0,0.22)'] : ['rgba(239,239,239,0)', 'rgba(239,239,239,0.30)']}
@@ -993,12 +929,20 @@ export default function ExplorarScreen() {
               onChangeText={handleQueryChange}
               onClear={clearSearch}
               token={person ? { label: person.name, avatarUrl: person.avatarUrl, onRemove: removePerson } : undefined}
+              filterToken={person && personGiro ? { label: categoryPluralName(personGiro), onRemove: removePersonGiro } : undefined}
+              cancelLabel={person ? `Regresar al perfil de ${person.name}` : undefined}
               placeholder="¿Qué se te antoja?"
               autoFocus={searchAutoFocus}
               blurOnSubmit={false}
               onSubmitEditing={() => { cancelLocation(); frameNextSearch(); reopenSheet(); handleSubmitSearch(); }}
               onFocus={reopenSheet}
-              onCancel={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {}); closeSearch(); }}
+              // Con alguien, la ‹ regresa a su perfil, como cerrar una historia de Instagram; el Mapa
+              // se queda con sus lugares para cuando vuelvas.
+              onCancel={() => {
+                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                if (person) router.push({ pathname: '/foodie/[id]', params: { id: person.id, name: person.name, regreso: '1' } });
+                else closeSearch();
+              }}
             />
           </View>
         </View>
@@ -1058,9 +1002,8 @@ export default function ExplorarScreen() {
               if (event.nativeEvent.actionName === 'activate') activateSheetHandle();
             }}
             onAccessibilityEscape={dismissSheet}>
-            <View style={s.grabberTouch}>
-              <View style={s.grabber} />
-            </View>
+            {/* Toda la cabecera (≥ 44) recibe el toque; la barrita conserva su alto de 20 */}
+            <SheetGrabber style={{ paddingBottom: 8 }} />
 
             <View style={s.listHeader}>
               {isFiltering ? (

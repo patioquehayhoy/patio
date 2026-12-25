@@ -1,5 +1,6 @@
-import { StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { TextButton } from '@/components/text-button';
 import { useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
@@ -24,21 +25,15 @@ export function SelectionHeader({ label, allSelected, canSelectAll = true, onTog
     <View style={[s.row, style]}>
       <Text style={[s.label, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(label)}</Text>
       <View style={s.actions}>
-        <TouchableOpacity
-          style={s.button}
+        <TextButton
+          label={allSelected ? 'Ninguno' : 'Todos'}
+          size={15}
           disabled={!canSelectAll}
           onPress={onToggleAll}
-          activeOpacity={0.7}
           accessibilityRole="checkbox"
           accessibilityLabel={allSelected ? 'Quitar la selección' : 'Seleccionar todos'}
-          accessibilityState={{ checked: allSelected, disabled: !canSelectAll }}>
-          <Text style={[s.buttonText, { color: canSelectAll ? theme.textSecondary : theme.textMute }]} allowFontScaling={true}>
-            {allSelected ? 'Ninguno' : 'Todos'}
-          </Text>
-        </TouchableOpacity>
-        <TouchableOpacity style={s.button} onPress={onCancel} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cancelar selección">
-          <Text style={[s.buttonText, { color: theme.textSecondary }]} allowFontScaling={true}>Cancelar</Text>
-        </TouchableOpacity>
+          accessibilityState={{ checked: allSelected }} />
+        <TextButton label="Cancelar" size={15} onPress={onCancel} accessibilityLabel="Cancelar selección" />
       </View>
     </View>
   );
@@ -48,6 +43,4 @@ const s = StyleSheet.create({
   row: { minHeight: 44, flexDirection: 'row', alignItems: 'center', gap: 12 },
   label: { flex: 1, fontSize: 13, lineHeight: 18, fontWeight: '400' },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  button: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
-  buttonText: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
 });

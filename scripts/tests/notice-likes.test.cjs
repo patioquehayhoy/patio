@@ -272,7 +272,8 @@ test('Actividad shows the promotion with its image and takes you to your ficha o
   assert.match(activity, /author: formatLikeAuthors\(event\.authors\.map\(\(a\) => a\.name\), event\.count\)/);
   assert.match(activity, /\? ` \$\{liked\} tu promoción`/);
   assert.match(activity, /const photo = item\.kind === 'promo' \? item\.image \?\? undefined/);
-  assert.match(activity, /if \(item\.onFicha\) router\.dismissTo\(\{ pathname: '\/mi-patio', params: \{ aviso: item\.noticeId \} \}\);\s*else router\.push\(\{ pathname: '\/me-gusta', params: \{ aviso: item\.noticeId \} \}\);/);
+  // Mi Patio es una pestaña: se abre como si la tocaras abajo (lib/navigation), nunca encima.
+  assert.match(activity, /if \(item\.onFicha\) openTab\('\/mi-patio', \{ aviso: item\.noticeId \}\);\s*else router\.push\(\{ pathname: '\/me-gusta', params: \{ aviso: item\.noticeId \} \}\);/);
   assert.match(activity, /const hasReal = !!getFonditaId\(\) &&/, 'the example business keeps its reviews and dishes');
   assert.match(read('app/mi-patio.tsx'), /focusNotice=\{aviso\}/);
   assert.match(read('app/patio/[id].tsx'), /if \(!focusNotice\) \{ focusedNotice\.current = null; return; \}/);

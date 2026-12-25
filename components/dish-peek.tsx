@@ -8,7 +8,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Edge } from '@/components/edge';
 import { SHEET_SPRING } from '@/lib/sheet-motion';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
-import { Layout, Radius, useTheme } from '@/lib/theme';
+import { Layout, Motion, Radius, useTheme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { photoPlaceholder } from '@/lib/photo-hash';
 import { noWidow } from '@/lib/typography';
 
@@ -40,6 +41,7 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
   const { theme } = useTheme();
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const reduce = useReduceMotion();
   const progress = useRef(new Animated.Value(0)).current;
   const [shown, setShown] = useState<DishPeekItem | null>(item);
   // Al cerrarse conserva su lugar: no brinca al centro mientras se va.
@@ -47,11 +49,14 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
   useEffect(() => {
     if (item) { setShown(item); setShownY(touchY); }
     // Entra con resorte suave (crece desde donde está el dedo); sale rápido.
+    // Reducir movimiento: sin resorte ni crecer; solo se desvanece.
     const animation = item
-      ? Animated.spring(progress, { toValue: 1, ...SHEET_SPRING })
-      : Animated.timing(progress, { toValue: 0, duration: 200, easing: Easing.in(Easing.cubic), useNativeDriver: true });
+      ? reduce
+        ? Animated.timing(progress, { toValue: 1, duration: Motion.ms, useNativeDriver: true })
+        : Animated.spring(progress, { toValue: 1, ...SHEET_SPRING })
+      : Animated.timing(progress, { toValue: 0, duration: Motion.ms, easing: Easing.in(Easing.cubic), useNativeDriver: true });
     animation.start(({ finished }) => { if (finished && !item) setShown(null); });
-  }, [item, touchY, progress]);
+  }, [item, touchY, progress, reduce]);
 
 
   if (!shown) return null;
@@ -79,8 +84,8 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
             floatingSurfaceShadow(theme.isDark),
             {
               transform: [
-                { translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [place === 'top' ? 24 : place === 'bottom' ? -24 : 0, 0] }) },
-                { scale: progress.interpolate({ inputRange: [0, 1], outputRange: [0.9, 1] }) },
+                { translateY: progress.interpolate({ inputRange: [0, 1], outputRange: [reduce ? 0 : place === 'top' ? 24 : place === 'bottom' ? -24 : 0, 0] }) },
+                { scale: progress.interpolate({ inputRange: [0, 1], outputRange: [reduce ? 1 : 0.9, 1] }) },
               ],
             },
           ]}>

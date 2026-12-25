@@ -26,6 +26,13 @@ type Props = Omit<TextInputProps, 'style' | 'ref'> & {
    * borra junto con el texto y borrar con el campo vacío lo quita, como en iOS.
    */
   token?: { label: string; avatarUrl?: string; onRemove: () => void };
+  /**
+   * Un segundo token, solo texto, después de la persona: el giro de su aro («Fonditas»), como
+   * Mail junta varios (Parco, 25 dic 2026). Borrar con el campo vacío quita este primero.
+   */
+  filterToken?: { label: string; onRemove: () => void };
+  /** Lo que dice VoiceOver de la ‹: «Cerrar búsqueda» o, con alguien, «Regresar a su perfil». */
+  cancelLabel?: string;
 };
 
 /** La ficha de una persona en el buscador: 32 de alto, su foto de 24 a 4 de la orilla. */
@@ -38,7 +45,7 @@ export const INSET = 3;
 // (`Contour`), nunca en la vista que recorta: ahí el vidrio y lo de adentro quedaban a 1 más de la
 // orilla, y el botón de la derecha a 4 de un lado y a 3 de arriba. Sin botón propio a la derecha:
 // el de «IA» se quitó hasta que haya un agente que converse (Parco, 23 dic 2026).
-export function SearchField({ inputRef, style, onClear, onCancel, onOpen, token, ...input }: Props) {
+export function SearchField({ inputRef, style, onClear, onCancel, onOpen, token, filterToken, cancelLabel = 'Cerrar búsqueda', ...input }: Props) {
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
   // Tocar la ficha pone el cursor en el campo, como tocar cualquier parte de él.
@@ -62,7 +69,7 @@ export function SearchField({ inputRef, style, onClear, onCancel, onOpen, token,
   }
   return <View style={field}>
     {glass}
-    {onCancel ? <TouchableOpacity activeOpacity={Press.control} style={s.control} onPress={onCancel} accessibilityRole="button" accessibilityLabel="Cerrar búsqueda">
+    {onCancel ? <TouchableOpacity activeOpacity={Press.control} style={s.control} onPress={onCancel} accessibilityRole="button" accessibilityLabel={cancelLabel}>
       <Ionicons name="chevron-back" size={20} color={theme.text} />
     </TouchableOpacity> : magnifier}
     {token && <Pressable onPress={() => local.current?.focus()} style={[s.token, { backgroundColor: theme.fill }]}
@@ -73,6 +80,13 @@ export function SearchField({ inputRef, style, onClear, onCancel, onOpen, token,
       {/* Un nombre largo baja de 15 hasta 11 antes de partirse; nunca baja de renglón. */}
       <Text style={[s.tokenText, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={Math.min(1, 11 / (15 * fontScale))} allowFontScaling={true}>{token.label}</Text>
     </Pressable>}
+    {/* El giro nunca se corta: el nombre de la persona es el que cede. */}
+    {filterToken && <Pressable onPress={() => local.current?.focus()} style={[s.token, s.textToken, token && s.nextToken, { backgroundColor: theme.fill }]}
+      accessible accessibilityRole="text" accessibilityLabel={filterToken.label}
+      accessibilityActions={[{ name: 'remove', label: `Quitar ${filterToken.label}` }]}
+      onAccessibilityAction={(event) => { if (event.nativeEvent.actionName === 'remove') filterToken.onRemove(); }}>
+      <Text style={[s.tokenText, { color: theme.text }]} numberOfLines={1} allowFontScaling={true}>{filterToken.label}</Text>
+    </Pressable>}
     <TextInput
       ref={setInput}
       autoCorrect={false}
@@ -81,14 +95,14 @@ export function SearchField({ inputRef, style, onClear, onCancel, onOpen, token,
       placeholderTextColor={theme.textSecondary}
       selectionColor={theme.accent}
       {...input}
-      placeholder={token ? undefined : input.placeholder}
+      placeholder={token || filterToken ? undefined : input.placeholder}
       onKeyPress={(event) => {
-        if (token && event.nativeEvent.key === 'Backspace' && !input.value) token.onRemove();
+        if (event.nativeEvent.key === 'Backspace' && !input.value) (filterToken ?? token)?.onRemove();
         input.onKeyPress?.(event);
       }}
-      style={[s.input, token && s.inputAfterToken, { height, color: theme.text }]}
+      style={[s.input, (token || filterToken) && s.inputAfterToken, { height, color: theme.text }]}
     />
-    {(!!input.value?.length || !!token) && <TouchableOpacity activeOpacity={Press.control} style={s.control} onPress={() => { if (onClear) onClear(); else input.onChangeText?.(''); }} accessibilityRole="button" accessibilityLabel="Borrar búsqueda">
+    {(!!input.value?.length || !!token || !!filterToken) && <TouchableOpacity activeOpacity={Press.control} style={s.control} onPress={() => { if (onClear) onClear(); else input.onChangeText?.(''); }} accessibilityRole="button" accessibilityLabel="Borrar búsqueda">
       <Ionicons name="close-circle" size={20} color={theme.textSecondary} />
     </TouchableOpacity>}
     <Contour radius={Radius.control} />
@@ -103,6 +117,8 @@ const s = StyleSheet.create({
   inputAfterToken: { minWidth: 48, marginLeft: 8 },
   token: { flexShrink: 1, minWidth: 0, minHeight: TOKEN.height, paddingVertical: 4, paddingLeft: 4, paddingRight: 8, gap: 6, borderRadius: Radius.section, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center' },
   tokenText: { ...Type.body, fontWeight: '600', flexShrink: 1 },
+  textToken: { flexShrink: 0, paddingLeft: 8 },
+  nextToken: { marginLeft: 4 },
   // El texto de reposo cae donde el que se escribe: misma letra, a 47 de la orilla y centrado.
   placeholder: { flex: 1, minWidth: 0, fontSize: 16, lineHeight: 21, fontWeight: '400' },
 });

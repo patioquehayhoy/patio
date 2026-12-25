@@ -76,7 +76,8 @@ test('Actividad: the dish photo on the right, and it takes you to the dish or to
   assert.match(activity, /'le dio' : 'le dieron'\} me gusta a/);
   assert.doesNotMatch(activity, /like a tu/, 'the button is called «Me gusta»; «a tu Enchiladas» did not agree');
   assert.match(activity, /right=\{photo \? <Tile><Image/);
-  assert.match(activity, /if \(onToday\(name\)\) router\.dismissTo\(\{ pathname: '\/mi-patio', params: \{ platillo: name \} \}\);\s*else router\.push\(\{ pathname: '\/me-gusta', params: \{ platillo: name \} \}\);/);
+  // Mi Patio es una pestaña: se abre como si la tocaras abajo (lib/navigation), nunca encima.
+  assert.match(activity, /if \(onToday\(name\)\) openTab\('\/mi-patio', \{ platillo: name \}\);\s*else router\.push\(\{ pathname: '\/me-gusta', params: \{ platillo: name \} \}\);/);
   assert.match(activity, /\{'\\u00A0'\}<Text style=\{\{ color: c\.textMute \}\}>\{time\}<\/Text>/, 'the time never ends alone on a line');
   assert.match(read('app/mi-patio.tsx'), /own focusDish=\{platillo\}/);
   assert.match(read('app/patio/[id].tsx'), /if \(!focusDish\) \{ focusedDish\.current = null; return; \}/, 'arriving at the same dish again scrolls again');

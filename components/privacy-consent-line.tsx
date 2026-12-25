@@ -1,5 +1,6 @@
 import { Alert, Linking, StyleSheet, Text } from 'react-native';
 
+import { Colors } from '@/lib/colors';
 import { noWidow } from '@/lib/typography';
 
 /** URL pública del aviso de privacidad (solo https). Sin ella no se muestra nada. */
@@ -36,6 +37,6 @@ export function PrivacyConsentLine({ align = 'center' }: { align?: 'center' | 'l
 
 const s = StyleSheet.create({
   // Letra chica sobre fondo oscuro (botánica / vidrio): se lee si se busca.
-  line: { marginTop: 12, maxWidth: 320, alignSelf: 'center', fontSize: 12, lineHeight: 16, fontWeight: '400', color: 'rgba(248,248,245,0.62)' },
+  line: { marginTop: 12, maxWidth: 320, alignSelf: 'center', fontSize: 12, lineHeight: 16, fontWeight: '400', color: Colors.textSecondaryDark },
   link: { color: 'rgba(248,248,245,0.86)', textDecorationLine: 'underline' },
 });

@@ -4,23 +4,25 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PlaceIcon } from '@/components/place-icon';
 import { PaymentIcon } from '@/components/payment-icon';
 import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { BusySwap } from '@/components/busy';
 import { Edge } from '@/components/edge';
 import { CheckTile, Contour, Group, IconTile, Row, Tile } from '@/components/group';
 import { LibraryListRow } from '@/components/library-list-row';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Animated, Keyboard, Modal, Pressable, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 import { ActionSheet, MenuRow, menuWidthFor, type ActionSheetOption } from '@/components/action-sheet';
-import { createCollection, deleteCollection, movePatiosToCollection, makeCollectionPrivate, normalizeCollectionTitle, renameCollection, setCollectionOnProfile, setCollectionsPinned, shareableCollection, type PatioCollection } from '@/lib/collections';
+import { collectionTitle, createCollection, deleteCollection, movePatiosToCollection, makeCollectionPrivate, normalizeCollectionTitle, renameCollection, setCollectionOnProfile, setCollectionsPinned, shareableCollection, type PatioCollection } from '@/lib/collections';
 import { ahoraCDMX, atHour, DIA_CORTO, DIAS_ORDEN_LUNES, estaAbiertoAhora, hhmmToDate, minutosAHHMM, type HorarioSemanal } from '@/lib/horario';
 import { LibrarySheet } from '@/components/library-sheet';
-import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
+import { Layout, Motion, Radius, type Theme, Type, useTheme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { noWidow } from '@/lib/typography';
 import { confirmMakePrivate } from '@/components/make-list-private';
 import { SavedListsGroup } from '@/components/saved-lists-group';
@@ -113,8 +115,7 @@ function styles(t: Theme) {
     // El contorno va encima del vidrio (`Contour`): en el mismo filtro, el vidrio quedaba a 1 de su orilla.
     organizer: { minHeight: 40, paddingHorizontal: 6, paddingVertical: 4, borderRadius: Radius.filter, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: t.glass },
     organizerCompact: { flexShrink: 0, width: 40, paddingHorizontal: 0, justifyContent: 'center' },
-    headerTextAction: { minWidth: 44, minHeight: 44, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-    headerActionText: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
+    headerTextAction: { paddingHorizontal: 8, flexShrink: 0 },
     organizerText: { flexShrink: 1, minWidth: 0, fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text },
     controlIcon: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
     activeCount: { position: 'absolute', top: -5, right: -3, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, overflow: 'hidden', backgroundColor: t.text, color: t.bg, textAlign: 'center', fontSize: 10, lineHeight: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
@@ -142,9 +143,7 @@ function styles(t: Theme) {
     emptyTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text },
     emptyDetail: { fontSize: 15, lineHeight: 20, color: t.textSecondary, textAlign: 'center' },
     createInput: { flex: 1, fontSize: 16, fontWeight: '400', color: t.text, padding: 0 },
-    createBtn: { minWidth: 44, minHeight: 44, paddingHorizontal: 8, alignItems: 'center', justifyContent: 'center' },
-    createBtnDisabled: { opacity: 0.4 },
-    createBtnText: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.accent },
+    createBtn: { paddingHorizontal: 8 },
     // Menú de acciones por lista — anclado junto al botón "···" (mismo
     // componente visual que components/action-sheet.tsx), dentro del MISMO
     // Modal del panel (ver comentario en LibrarySheet), no un Modal propio.
@@ -237,21 +236,23 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   // abrir ya lo daba el tap del chip, cerrar no tenía nada (pedido
   // 2026-09-16: cuidar el feedback de abrir/cerrar).
   const [openPickerRendered, setOpenPickerRendered] = useState(false);
+  const reduce = useReduceMotion();
   const openPickerScale = useRef(new Animated.Value(0.92)).current;
   const openPickerOpacity = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     if (openPickerVisible) {
       setOpenPickerRendered(true);
-      openPickerScale.setValue(0.92);
+      // Reducir movimiento: la ruleta no crece ni se encoge, solo se desvanece.
+      openPickerScale.setValue(reduce ? 1 : 0.92);
       openPickerOpacity.setValue(0);
       Animated.parallel([
-        Animated.spring(openPickerScale, { toValue: 1, ...SHEET_SPRING }),
-        Animated.timing(openPickerOpacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+        ...(reduce ? [] : [Animated.spring(openPickerScale, { toValue: 1, ...SHEET_SPRING })]),
+        Animated.timing(openPickerOpacity, { toValue: 1, duration: Motion.ms, useNativeDriver: true }),
       ]).start();
     } else if (openPickerRendered) {
       Animated.parallel([
-        Animated.timing(openPickerScale, { toValue: 0.94, duration: 200, useNativeDriver: true }),
-        Animated.timing(openPickerOpacity, { toValue: 0, duration: 200, useNativeDriver: true }),
+        ...(reduce ? [] : [Animated.timing(openPickerScale, { toValue: 0.94, duration: Motion.ms, useNativeDriver: true })]),
+        Animated.timing(openPickerOpacity, { toValue: 0, duration: Motion.ms, useNativeDriver: true }),
       ]).start(({ finished }) => { if (finished) setOpenPickerRendered(false); });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -271,8 +272,8 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   const [filterDetail, setFilterDetail] = useState<FilterDetail>(null);
   const [organizerVisible, setOrganizerVisible] = useState(false);
   const organizerRef = useRef<View>(null);
-  // La lista guardada que se tocó: se abre cuando la hoja ya se cerró (iOS no presenta dos).
-  const openAfterClose = useRef<string | null>(null);
+  // La lista que se abre (la tuya o una guardada): cuando la hoja ya se cerró (iOS no presenta dos).
+  const openAfterClose = useRef<Href | null>(null);
   const [creatingList, setCreatingList] = useState(false);
   const [selectingLists, setSelectingLists] = useState(false);
   const [selectedListIds, setSelectedListIds] = useState<string[]>([]);
@@ -385,11 +386,24 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
     }
   };
 
-  // Keep creation in the themed sheet on both platforms, without a native alert.
+  // «+» abre la lista nueva como página, escribiendo su nombre (Parco, 25 dic 2026: «casi como
+  // Notion»); la que dejas en blanco no se guarda. Al mover lugares, el destino nuevo se nombra
+  // aquí mismo, en la hoja, sin alerta del sistema.
   const startCreate = () => {
     if (createPendingRef.current || deleteListsPending.current) return;
     Haptics.selectionAsync().catch(() => {});
-    setCreatingList(true);
+    if (movingLists) { setCreatingList(true); return; }
+    createPendingRef.current = true;
+    createCollection('').then((collection) => {
+      onCollectionCreated?.(collection);
+      openAfterClose.current = { pathname: '/coleccion/[id]', params: { id: collection.id, nueva: '1' } };
+      setOpenPanel(null);
+    }, () => Alert.alert(noWidow('No pudimos crear la lista'), noWidow('Inténtalo de nuevo.'))).finally(() => { createPendingRef.current = false; });
+  };
+  // Tu lista como página: su nota, sus lugares y lo de cada uno.
+  const openList = (collection: PatioCollection) => {
+    openAfterClose.current = { pathname: '/coleccion/[id]', params: { id: collection.id } };
+    setOpenPanel(null);
   };
 
   const commitRename = async (collectionId: string, rawTitle: string): Promise<boolean> => {
@@ -512,6 +526,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
 
   // Lo de cada lista, en su «···»; el alto del menú se calcula con estas mismas opciones.
   const listMenuFor = (collection: PatioCollection): ActionSheetOption[] => [
+    { label: 'Ver lista', icon: 'list-outline', onPress: () => openList(collection) },
     { label: 'Compartir', icon: 'arrow-redo-outline', onPress: () => shareCollection(collection) },
     ...(collection.visibility === 'public'
       ? [{ label: 'Quitar del perfil', icon: 'person-remove-outline' as const, onPress: () => toggleProfile(collection) }]
@@ -714,9 +729,9 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         return true;
       }}
       onClosed={() => {
-        const ref = openAfterClose.current;
+        const target = openAfterClose.current;
         openAfterClose.current = null;
-        if (ref) requestAnimationFrame(() => requestAnimationFrame(() => router.push({ pathname: '/coleccion-publica/[id]', params: { id: ref } })));
+        if (target) requestAnimationFrame(() => requestAnimationFrame(() => router.push(target)));
       }}
       hideTitle={false}
       hideClose={selectingLists && !movingLists && !namingList}
@@ -727,13 +742,13 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       preserveBrowsingHeight={namingList}
       stabilizeEditor={namingList}
       dismissDisabled={creatingPending || deletingLists || listActionBusy}
-      headerActions={openPanel === 'lists' && !movingLists && !namingList ? selectingLists ? <TouchableOpacity activeOpacity={0.7} disabled={deletingLists || listActionBusy} style={s.headerTextAction} accessibilityRole="button" accessibilityLabel="Terminar de organizar listas" onPress={() => { setSelectingLists(false); setSelectedListIds([]); }}><Text numberOfLines={1} style={s.headerActionText}>Listo</Text></TouchableOpacity> : collections.length > 0 ? <TouchableOpacity activeOpacity={0.7} style={s.headerTextAction} accessibilityRole="button" accessibilityLabel="Organizar listas" onPress={() => beginListSelection()}><Text numberOfLines={1} style={s.headerActionText}>Organizar</Text></TouchableOpacity> : undefined : undefined}
+      headerActions={openPanel === 'lists' && !movingLists && !namingList ? selectingLists ? <TextButton label="Listo" tone="accent" numberOfLines={1} disabled={deletingLists || listActionBusy} style={s.headerTextAction} accessibilityLabel="Terminar de organizar listas" onPress={() => { setSelectingLists(false); setSelectedListIds([]); }} /> : collections.length > 0 ? <TextButton label="Organizar" numberOfLines={1} style={s.headerTextAction} accessibilityLabel="Organizar listas" onPress={() => beginListSelection()} /> : undefined : undefined}
       editor={openPanel === 'lists' && namingList ? <View style={s.section}><Group style={s.group}>
           <View style={s.nameRow}>
             <View style={s.rowCopy}>
               <TextInput autoFocus keyboardAppearance={theme.isDark ? 'dark' : 'light'} value={namingValue} editable={!namingBusy} onChangeText={renameTarget ? setRenameValue : setNewListTitle} maxLength={60} onSubmitEditing={saveListName} placeholder="Nombre de la lista" accessibilityLabel="Nombre de la lista" placeholderTextColor={theme.textMute} returnKeyType="done" autoCapitalize="sentences" style={[s.createInput, { minHeight: 44 }]} />
             </View>
-            <TouchableOpacity activeOpacity={0.7} disabled={!namingValue.trim() || namingBusy} hitSlop={CREATE_BTN_HIT_SLOP} onPress={saveListName} accessibilityRole="button" accessibilityLabel={renameTarget ? 'Guardar nombre de la lista' : 'Crear lista'} accessibilityState={{ disabled: !namingValue.trim() || namingBusy, busy: namingBusy }} style={[s.createBtn, (!namingValue.trim() || namingBusy) && s.createBtnDisabled]}><Text style={s.createBtnText}>{namingBusy ? renameTarget ? 'Guardando…' : 'Creando…' : renameTarget ? 'Guardar' : 'Crear'}</Text></TouchableOpacity>
+            <TextButton label={namingBusy ? renameTarget ? 'Guardando…' : 'Creando…' : renameTarget ? 'Guardar' : 'Crear'} tone="accent" size={15} disabled={!namingValue.trim()} busy={namingBusy} hitSlop={CREATE_BTN_HIT_SLOP} onPress={saveListName} accessibilityLabel={renameTarget ? 'Guardar nombre de la lista' : 'Crear lista'} style={s.createBtn} />
           </View>
         </Group></View> : undefined}
       footer={!namingList && openPanel === 'lists' && movingLists ? <View style={{ paddingHorizontal: 16, paddingTop: 8 }}>
@@ -773,7 +788,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
             <BlurView intensity={theme.isDark ? 26 : 30} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
             <View pointerEvents="none" style={s.inlineMenuTint} />
             <ScrollView bounces={false} keyboardShouldPersistTaps="handled" accessibilityViewIsModal contentContainerStyle={s.inlineContent}>
-            {actionsTarget && <View style={s.inlineTitleRow}><Text style={s.inlineTitleText}>{noWidow(actionsTarget.title)}</Text></View>}
+            {actionsTarget && <View style={s.inlineTitleRow}><Text style={s.inlineTitleText}>{noWidow(collectionTitle(actionsTarget))}</Text></View>}
             {listMenuOptions.map((option) => (
               <MenuRow key={option.label} label={option.label} icon={option.icon} destructive={option.destructive} onPress={() => { closeListMenu(); option.onPress(); }} />
             ))}
@@ -815,9 +830,9 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
           </Group></View>}
         </>}
       </> : movingLists ? <View style={s.section}><Group style={s.group}>
-        {visibleCollections.filter((item) => !selectedListIds.includes(item.id)).map((item) => <Row key={item.id} title={item.title} strong sub={`${item.patioIds.length} ${item.patioIds.length === 1 ? 'lugar' : 'lugares'}`}
+        {visibleCollections.filter((item) => !selectedListIds.includes(item.id)).map((item) => <Row key={item.id} title={collectionTitle(item)} strong sub={`${item.patioIds.length} ${item.patioIds.length === 1 ? 'lugar' : 'lugares'}`}
           lead={<CheckTile checked={item.id === moveDestinationId} />} lit={item.id === moveDestinationId} disabled={listActionBusy}
-          accessibilityRole="radio" accessibilityState={{ checked: item.id === moveDestinationId, disabled: listActionBusy }} accessibilityLabel={`Destino ${item.title}`}
+          accessibilityRole="radio" accessibilityState={{ checked: item.id === moveDestinationId, disabled: listActionBusy }} accessibilityLabel={`Destino ${collectionTitle(item)}`}
           onPress={() => { setMoveDestinationId(item.id); Haptics.selectionAsync().catch(() => {}); }} />)}
         {!visibleCollections.some((item) => !selectedListIds.includes(item.id)) && <View style={s.emptyLists}><Text style={s.emptyDetail}>{noWidow('Sin listas de destino')}</Text></View>}
       </Group></View> : <>
@@ -831,7 +846,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
             onPress={() => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, collectionIds: [] }); }} />}
           {visibleCollections.map((collection) => {
             const active = selectingLists ? selectedListIds.includes(collection.id) : filters.collectionIds.includes(collection.id);
-            return <LibraryListRow key={collection.id} title={collection.title} count={collection.patioIds.length} checked={active} pinned={collection.pinned} disabled={deletingLists || listActionBusy}
+            return <LibraryListRow key={collection.id} title={collectionTitle(collection)} count={collection.patioIds.length} checked={active} pinned={collection.pinned} disabled={deletingLists || listActionBusy}
               onPress={() => { Haptics.selectionAsync().catch(() => {}); if (selectingLists) setSelectedListIds((current) => toggleValue(current, collection.id)); else onChange({ ...filters, collectionIds: toggleValue(filters.collectionIds, collection.id) }); }}
               onLongPress={() => { if (!selectingLists) { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {}); openListActions(collection); } }}
               onRemove={selectingLists ? undefined : () => removeCollection(collection)}
@@ -858,7 +873,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
             if (current.collectionIds.includes(id)) onChange({ ...current, collectionIds: current.collectionIds.filter((item) => item !== id) });
             void setListSaved(list, false).catch(() => {});
           }}
-          onOpen={(list) => { openAfterClose.current = list.ref; setOpenPanel(null); }}
+          onOpen={(list) => { openAfterClose.current = { pathname: '/coleccion-publica/[id]', params: { id: list.ref } }; setOpenPanel(null); }}
           empty={!collections.length ? <View style={s.emptyLists}><Ionicons name="list-outline" size={32} color={theme.textSecondary} /><Text style={s.emptyTitle}>{noWidow('Sin listas')}</Text></View> : null} />}
 
       </>}
@@ -886,7 +901,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
               {openPickerDias.map((dia) => {
                 const active = effectivePickerDia === dia;
                 const esHoy = dia === hoyDia;
-                return <TouchableOpacity activeOpacity={0.85} key={dia} hitSlop={{ top: 4, bottom: 4, left: 2, right: 2 }} onPress={() => { Haptics.selectionAsync().catch(() => {}); setOpenPickerDia(dia); }}
+                return <TouchableOpacity activeOpacity={0.85} key={dia} hitSlop={4} onPress={() => { Haptics.selectionAsync().catch(() => {}); setOpenPickerDia(dia); }}
                   style={[s.pickerDayChip, active && { backgroundColor: theme.accent, borderColor: theme.accent }]}
                   accessibilityRole="button" accessibilityLabel={`${DIA_CORTO[dia]}${esHoy ? ', hoy' : ''}`} accessibilityState={{ selected: active }}>
                   <Text style={[s.pickerDayChipText, { color: active ? '#FFFFFF' : theme.text }]}>{DIA_CORTO[dia]}</Text>

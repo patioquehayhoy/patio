@@ -8,6 +8,10 @@ import { CompactButton } from '@/components/compact-button';
  * la lista (como el azul de Instagram); «Siguiendo» y «Solicitado», en gris. Mide lo mismo en
  * cada fila: lo que pide «Seguir también». Así la columna queda derecha y el botón no cambia
  * de tamaño al tocarlo. En el perfil va a lo ancho.
+ *
+ * La háptica (`selectionAsync`) suena cuando el cambio ya se hizo, al seguir y al dejar de
+ * seguir, en cada pantalla que lo hace: si falla no suena, y abrir la confirmación de
+ * «Dejar de seguir» tampoco (revisión general, 25 dic 2026).
  */
 export function FollowButton({ status, followsYou = false, name, place = false, post = false, busy, disabled, onPress, style }: {
   status: 'none' | 'pending' | 'accepted';

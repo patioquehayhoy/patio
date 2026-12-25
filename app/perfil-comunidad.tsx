@@ -7,6 +7,7 @@ import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, T
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { NavBar } from '@/components/nav-bar';
 import { uploadAvatar } from '@/lib/avatar';
 import { supabase } from '@/lib/supabase';
@@ -162,7 +163,8 @@ export default function CommunityProfileScreen() {
         return;
       }
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      router.replace(safeReturnTo(returnTo) as never);
+      // Regresa a quien pidió entrar (lib/after-access.ts); sin pantalla debajo, a su ruta.
+      if (router.canGoBack()) router.back(); else router.replace(safeReturnTo(returnTo) as never);
     } catch {
       Alert.alert(noWidow('No pudimos guardar tu perfil'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
@@ -193,15 +195,13 @@ export default function CommunityProfileScreen() {
             onPress={() => { void pickAvatar(); }}>
             {avatarUri ? <Image source={{ uri: avatarUri }} style={s.avatarImage} /> : <Ionicons name="person" size={32} color={theme.textMute} />}
           </TouchableOpacity>
-          <TouchableOpacity activeOpacity={0.7} style={s.photoAction} onPress={() => { void pickAvatar(); }} accessibilityRole="button" accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'}>
-            <Text style={[s.photoActionText, { color: theme.accent }]}>{avatarUri ? 'Cambiar foto' : 'Agregar foto'}</Text>
-          </TouchableOpacity>
+          <TextButton label={avatarUri ? 'Cambiar foto' : 'Agregar foto'} tone="accent" size={15} onPress={() => { void pickAvatar(); }} accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'} style={s.photoAction} />
         </View>
         {!hasName && <Text style={[s.body, { color: theme.textSecondary }]}>{noWidow('Ayuda a que reseñas y recomendaciones tengan una persona real detrás. Tu correo nunca se muestra.')}</Text>}
 
         <Text style={[s.label, { color: theme.textSecondary }]}>nombre</Text>
         <TextInput value={firstName} onChangeText={setFirstName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Nombre" autoComplete="given-name" autoCapitalize="words" placeholder="Tu nombre" placeholderTextColor={theme.textMute} style={[s.input, field]} />
-        <Text style={[s.label, { color: theme.textSecondary }]}>primer apellido</Text>
+        <Text style={[s.label, { color: theme.textSecondary }]}>{noWidow('primer apellido')}</Text>
         <TextInput value={lastName} onChangeText={setLastName} editable={!(hasName && nameLockedUntil)} maxLength={40} accessibilityLabel="Primer apellido" autoComplete="family-name" autoCapitalize="words" placeholder="Tu apellido" placeholderTextColor={theme.textMute} style={[s.input, s.lastInput, field]} />
         <Text style={[s.note, { color: theme.textSecondary }]}>{noWidow([
           publicName ? `En Patio se ve «${publicName}»: del apellido, solo la inicial.` : 'En Patio se ve tu nombre y la inicial de tu apellido.',
@@ -238,7 +238,7 @@ export default function CommunityProfileScreen() {
         ) : null}
 
         <View style={s.labelRow}>
-          <Text style={[s.label, s.labelInRow, { color: theme.textSecondary }]}>sobre ti · opcional</Text>
+          <Text style={[s.label, s.labelInRow, { color: theme.textSecondary }]}>{noWidow('sobre ti · opcional')}</Text>
           <Text style={[s.count, { color: bio.length >= BIO_MAX ? theme.danger : theme.textSecondary }]} accessibilityLabel={`${bio.length} de ${BIO_MAX} letras`}>{bio.length}/{BIO_MAX}</Text>
         </View>
         <TextInput value={bio} onChangeText={setBio} multiline maxLength={BIO_MAX} accessibilityLabel="Sobre ti, opcional" placeholder="Qué te gusta comer y por dónde andas" placeholderTextColor={theme.textMute} style={[s.input, s.bio, field, bioLink && s.lastInput]} />
@@ -256,8 +256,7 @@ const s = StyleSheet.create({
   photo: { alignItems: 'center', marginBottom: 24 },
   avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarImage: { width: 88, height: 88, borderRadius: 44 },
-  photoAction: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, marginTop: 4 },
-  photoActionText: { fontSize: 15, lineHeight: 20, fontWeight: '700' },
+  photoAction: { paddingHorizontal: 12, marginTop: 4 },
   body: { ...Type.body, marginBottom: 24 },
   label: { ...Type.label, marginBottom: 6 },
   labelRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 8, marginBottom: 6 },

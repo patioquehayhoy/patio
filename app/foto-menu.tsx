@@ -1,12 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { CameraView } from 'expo-camera';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { GlassIcon } from '@/components/glass-icon';
+import { goBack } from '@/lib/navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Image, InteractionManager, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { Busy } from '@/components/busy';
+import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { MenuComposer } from '@/components/menu-composer';
 import { MAX_PAGES, useFotoMenuController } from '@/lib/controllers/useFotoMenuController';
 import { fonderoPalette } from '@/lib/fondero-palette';
@@ -31,7 +35,7 @@ export default function FotoMenuScreen() {
   const c = fonderoPalette(theme.isDark);
   const s = makeStyles(theme);
   const { analyzePages, analyzePhoto, cameraAllowed, cancelRead, choosePhoto, menu, prepareCamera, state } = useFotoMenuController({
-    onExit: () => router.replace('/historial'),
+    onExit: () => goBack('/historial'),
     onManual: () => router.replace('/menu-editar'),
     photoSource: fromLibrary ? 'library' : 'camera',
   });
@@ -99,7 +103,7 @@ export default function FotoMenuScreen() {
       const photo = await cameraRef.current.takePictureAsync({ quality: 0.9, exif: false, shutterSound: true });
       if (photo) setPages((current) => [...current, { uri: photo.uri, width: photo.width, height: photo.height }].slice(0, MAX_PAGES));
     } catch {
-      Alert.alert(noWidow('No se pudo tomar la foto'), noWidow('Inténtalo otra vez o elige una foto de tu galería.'));
+      Alert.alert(noWidow('No pudimos tomar la foto'), noWidow('Inténtalo otra vez o elige una foto de tu galería.'));
     } finally {
       setCapturing(false);
     }
@@ -128,7 +132,7 @@ export default function FotoMenuScreen() {
         source="foto"
         // Cerrar la revisión sale del flujo — regresar a 'idle' dejaba una
         // pantalla en blanco sin cámara ni salida.
-        onBack={() => router.replace('/historial')}
+        onBack={() => goBack('/historial')}
         onRetake={retake}
       />
     );
@@ -143,9 +147,7 @@ export default function FotoMenuScreen() {
         <Busy color={c.textSecondary} />
         <Text style={s.processingTitle}>{noWidow('Leyendo tu menú…')}</Text>
         <Text style={s.processingBody}>{noWidow(slowRead ? 'Está tardando más de lo esperado. Puedes cancelar y continuar a mano.' : 'Detectando cada platillo.')}</Text>
-        <TouchableOpacity style={s.cancelBtn} onPress={cancelRead} accessibilityRole="button" accessibilityLabel="Cancelar lectura" activeOpacity={0.7}>
-          <Text style={s.cancelText}>Cancelar</Text>
-        </TouchableOpacity>
+        <TextButton label="Cancelar" onPress={cancelRead} accessibilityLabel="Cancelar lectura" style={s.cancelBtn} />
       </SafeAreaView>
     );
   }
@@ -157,12 +159,8 @@ export default function FotoMenuScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <Ionicons name="images-outline" size={32} color={c.textSecondary} />
       <Text style={s.processingTitle}>{noWidow('Elige una foto de tu menú')}</Text>
-      <TouchableOpacity activeOpacity={0.7} style={s.cancelBtn} onPress={() => { void choosePhoto(); }} accessibilityRole="button" accessibilityLabel="Elegir de Fotos">
-        <Text style={s.cancelText}>{noWidow('Elegir de Fotos')}</Text>
-      </TouchableOpacity>
-      <TouchableOpacity activeOpacity={0.7} style={s.cancelBtn} onPress={cancelRead} accessibilityRole="button" accessibilityLabel="Cancelar selección de foto">
-        <Text style={s.cancelText}>Cancelar</Text>
-      </TouchableOpacity>
+      <Button label="Elegir de Fotos" onPress={() => { void choosePhoto(); }} style={s.libraryButton} />
+      <TextButton label="Cancelar" onPress={cancelRead} accessibilityLabel="Cancelar selección de foto" style={s.libraryCancel} />
     </SafeAreaView>;
   }
 
@@ -199,18 +197,10 @@ export default function FotoMenuScreen() {
 
       <SafeAreaView style={s.cameraOverlay} pointerEvents="box-none">
         <View style={s.cameraTop}>
-          <TouchableOpacity activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cerrar" style={s.cameraControl} onPress={exit}>
-            <Ionicons name="close" size={20} color="#fff" />
-          </TouchableOpacity>
+          <GlassIcon onPhoto name="close" label="Cerrar" onPress={exit} />
           <View style={s.cameraCopy} />
-          <TouchableOpacity activeOpacity={0.7}
-            accessibilityRole="button"
-            accessibilityLabel={flashOn ? 'Apagar flash' : 'Encender flash'}
-            accessibilityState={{ selected: flashOn }}
-            style={s.cameraControl}
-            onPress={() => setFlashOn((value) => !value)}>
-            <Ionicons name={flashOn ? 'flash' : 'flash-off-outline'} size={20} color="#fff" />
-          </TouchableOpacity>
+          <GlassIcon onPhoto name={flashOn ? 'flash' : 'flash-off-outline'} label={flashOn ? 'Apagar flash' : 'Encender flash'}
+            selected={flashOn} onPress={() => setFlashOn((value) => !value)} />
         </View>
 
         <View style={s.guide} pointerEvents="none">
@@ -271,13 +261,14 @@ function makeStyles(theme: Theme) {
     center: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
     processingTitle: { marginTop: 16, ...Type.section, color: c.text },
     processingBody: { maxWidth: 280, marginTop: 8, textAlign: 'center', fontSize: 15, lineHeight: 20, fontWeight: '400', color: c.textSecondary },
-    cancelBtn: { marginTop: 24, minHeight: 44, paddingHorizontal: 16, alignItems: 'center', justifyContent: 'center' },
-    cancelText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: c.textSecondary },
+    cancelBtn: { marginTop: 24, paddingHorizontal: 16 },
+    // Elegir de Fotos es la única acción de esa pantalla: el botón de la pantalla, a lo ancho.
+    libraryButton: { alignSelf: 'stretch', marginTop: 24 },
+    libraryCancel: { marginTop: 8, paddingHorizontal: 16 },
     cameraRoot: { flex: 1, backgroundColor: '#000' },
     cameraLoading: { alignItems: 'center', justifyContent: 'center', backgroundColor: '#090909' },
     cameraOverlay: { flex: 1, justifyContent: 'space-between', paddingHorizontal: Layout.screen },
     cameraTop: { minHeight: 76, flexDirection: 'row', alignItems: 'center', gap: 8 },
-    cameraControl: { width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(0,0,0,0.42)', alignItems: 'center', justifyContent: 'center' },
     cameraCopy: { flex: 1, alignItems: 'center' },
     guide: { alignSelf: 'center', width: '88%', flex: 1, maxHeight: '68%', marginVertical: 16 },
     corner: { position: 'absolute', width: 28, height: 28, borderColor: 'rgba(255,255,255,0.86)' },

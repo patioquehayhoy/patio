@@ -1012,7 +1012,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                     activeOpacity={0.7}
                     accessibilityRole="button"
                     accessibilityLabel={`Sí, ${dish.nombre} es el mismo platillo que ${link.name}`}>
-                    <Text style={s.hintAction}>Sí, es el mismo</Text>
+                    <Text style={s.hintAction}>{noWidow('Sí, es el mismo')}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -1351,7 +1351,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             {source === 'foto' && onRetake && (
               <TouchableOpacity style={s.retake} onPress={onRetake} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Tomar otra foto">
                 <Ionicons name="camera-outline" size={16} color={c.textSecondary} />
-                <Text style={s.retakeText}>Tomar otra foto</Text>
+                <Text style={s.retakeText}>{noWidow('Tomar otra foto')}</Text>
               </TouchableOpacity>
             )}
             {data.secciones.map((section, index) => renderSection(section, index))}
@@ -1391,7 +1391,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
               <View style={[s.previewBottom, { paddingBottom: (insets.bottom || 10) + 16 }]}>
                 <Button label={live ? 'Actualizar' : 'Publicar'} disabled={publishing} onPress={() => { setPreviewOpen(false); void publish(); }} accessibilityLabel={live ? 'Actualizar menú' : 'Publicar menú'} />
                 <TouchableOpacity activeOpacity={0.7} style={s.previewBack} onPress={() => setPreviewOpen(false)} accessibilityRole="button" accessibilityLabel="Seguir editando">
-                  <Text style={s.previewBackText}>Seguir editando</Text>
+                  <Text style={s.previewBackText}>{noWidow('Seguir editando')}</Text>
                 </TouchableOpacity>
               </View>
             </View>

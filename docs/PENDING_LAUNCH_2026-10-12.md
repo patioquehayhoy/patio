@@ -15,6 +15,16 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-25, noche (Claude)
+
+- [x] Tu lista como página (concepto A): nombre y nota larga ahí mismo, se guarda sola, «Lista nueva».
+- [x] Agregar lugares (opción A): tocar agrega, tocar otra vez quita.
+- [x] Nota publicada con párrafos y «… más» (`ClampedNote`); migración 20261225120000 aplicada.
+- [x] `TextButton` en toda la app; esquinas al deslizar de lado (B).
+- [x] La ficha se cierra al soltar; el horario sin cierre a los 1.1 s; rutas huérfanas borradas.
+- [ ] **QA de Parco:** crear con «+», pegar nota larga, agregar lugares, nota por lugar, salir en
+  blanco, la lista de alguien con «… más», cerrar la ficha jalando y el horario.
+
 ## Corte 2026-12-25 (Claude)
 
 - [x] Sus lugares en su perfil, como las destacadas de Instagram (opción A de

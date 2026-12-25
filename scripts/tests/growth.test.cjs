@@ -208,7 +208,7 @@ test('invites: each message says who gains what, with both stores and where the 
   }
   // Donde dice el mensaje: en la bienvenida, al abrir Patio, y en Ajustes, con el mismo nombre.
   assert.match(read('components/invite-settings.tsx'), /title="Tengo un código"/);
-  assert.match(read('app/entrada.tsx'), /<TextButton label="Tengo un código" onPress=\{handleCode\}/);
+  assert.match(read('app/entrada.tsx'), /<TextButton label="Tengo un código" onDark onPress=\{handleCode\}/);
   assert.match(read('app/entrada.tsx'), /const handleCode = \(\) => \{ router\.push\('\/codigo'\); \};/);
   // «Invita al negocio de al lado» solo lo ve el dueño principal: los dos ganan de verdad.
   assert.match(invites.inviteMessage('negocio', 'K7M2QX'), /los dos ganamos un mes de Patio Pro/);

@@ -1,6 +1,7 @@
 import DateTimePicker from '@react-native-community/datetimepicker';
 import * as Haptics from 'expo-haptics';
-import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { goBack, useOpenTab } from '@/lib/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -26,6 +27,7 @@ import { track } from '@/lib/analytics';
 // con «Escribir» escribe en la tira («Recién salió la sopa»). El botón, fijo sobre el teclado.
 // Nada viene elegido: el naranja llega cuando el negocio elige (Parco, 12 dic 2026).
 export default function AvisarScreen() {
+  const openTab = useOpenTab();
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
@@ -107,7 +109,7 @@ export default function AvisarScreen() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Aviso" onBack={() => router.back()} />
+      <NavBar title="Aviso" onBack={() => goBack('/hoy')} />
       <NoticeStrip placeName={name} text={text} write={option?.needsText && state !== 'sent' ? {
         max: FRESH_MAX,
         value: note,
@@ -158,7 +160,7 @@ export default function AvisarScreen() {
       <ActionBar>
         {!!error && <Text accessibilityLiveRegion="polite" style={s.error}>{noWidow(error)}</Text>}
         {state === 'sent'
-          ? <Button label="Ver en tu ficha" onPress={() => router.push('/mi-patio')} />
+          ? <Button label="Ver en tu ficha" onPress={() => openTab('/mi-patio')} />
           : <Button label={sendLabel} busy={state === 'sending'} disabled={!text || over > 0} onPress={() => { void send(); }} />}
       </ActionBar>
     </KeyboardAvoidingView>

@@ -475,7 +475,8 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     const next = await toggleFavoritePatio(patio.id);
     setIsSaved(next.includes(patio.id));
     if (next.includes(patio.id)) void offerLunchReminderOnce();
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+    // La háptica de seguir de toda la app (components/follow-button).
+    Haptics.selectionAsync().catch(() => {});
   }, [patio]);
 
   const handleShare = useCallback(() => {

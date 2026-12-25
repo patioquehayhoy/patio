@@ -1,0 +1,6394 @@
+{
+ "estudio": {
+  "nombre": "notas_listas",
+  "app": {
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas, taquerías y bares cercanos. Puedes guardar lugares en listas tuyas (por ejemplo «Para el antojo» o «Fondas de la semana») y dejarlas privadas o ponerlas en tu perfil, como en Instagram, para que otras personas las vean y las guarden. Una lista lleva su nombre, sus lugares y, si quieres, una nota tuya que dice de qué va.",
+   "negocio": "Una app mexicana de celular donde los negocios de comida (fondas, cocinas económicas, taquerías) publican su menú del día y la gente los encuentra en un mapa. Las personas guardan lugares en listas que pueden poner en su perfil para que otros las vean, con una nota que dice de qué va la lista."
+  },
+  "preguntas": [
+   {
+    "id": "escribir",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Armaste en la app una lista con 8 lugares que te gustan y la vas a poner en tu perfil. Escribirle una nota de de qué va te toma un minuto y es opcional. ¿Qué tanto le escribirías esa nota?"
+   },
+   {
+    "id": "escribir_lugar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "En esa misma lista, cada lugar puede llevar una nota corta tuya de por qué está ahí (por ejemplo «el pozole de los jueves»). Te toma unos segundos por lugar y es opcional. ¿Qué tanto escribirías esas notas?"
+   },
+   {
+    "id": "leer",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "Abres en la app la lista de otra persona, con 8 lugares. ¿Qué tanto te ayuda a decidir a dónde ir que la lista traiga una nota, escrita por ella, de de qué va?"
+   },
+   {
+    "id": "leer_lugar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "escala",
+    "texto": "En esa lista de otra persona, ¿qué tanto te ayuda a decidir a dónde ir que cada lugar traiga una nota corta de por qué está ahí?"
+   },
+   {
+    "id": "largo",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Una frase corta, de unas 10 palabras.",
+     "b": "Dos o tres frases, de unas 40 palabras.",
+     "c": "Un párrafo completo, de unas 45 palabras: lo más que deja la app.",
+     "d": "No le escribiría nota."
+    },
+    "texto": "Si a una lista tuya de lugares le escribieras una nota de de qué va, ¿cuál de las `opciones` se parece más a lo que de verdad escribirías?"
+   },
+   {
+    "id": "invitar",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Nadie te lo pide: si quieres, la escribes desde el menú «···» de la lista, en «Editar». Cero pasos extra.",
+     "b": "Al crear la lista, debajo del nombre hay un segundo renglón opcional, «de qué va». Un renglón más al crearla; puedes dejarlo vacío.",
+     "c": "Cuando tu lista ya tiene 3 lugares, la app te sugiere una sola vez, arriba de la lista, «Cuenta de qué va», con un botón para escribirla. Un aviso, una vez.",
+     "d": "Al poner la lista en tu perfil o al compartirla, si no tiene nota, la app te pregunta si quieres escribirle una antes. Una pregunta más; puedes saltarla."
+    },
+    "texto": "Estas son formas en que la app podría pedirte la nota de tu lista. ¿Con cuál de las `opciones` es más probable que de verdad la escribas?"
+   },
+   {
+    "id": "estorbo",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "Nadie te lo pide: si quieres, la escribes desde el menú «···» de la lista, en «Editar». Cero pasos extra.",
+     "b": "Al crear la lista, debajo del nombre hay un segundo renglón opcional, «de qué va». Un renglón más al crearla; puedes dejarlo vacío.",
+     "c": "Cuando tu lista ya tiene 3 lugares, la app te sugiere una sola vez, arriba de la lista, «Cuenta de qué va», con un botón para escribirla. Un aviso, una vez.",
+     "d": "Al poner la lista en tu perfil o al compartirla, si no tiene nota, la app te pregunta si quieres escribirle una antes. Una pregunta más; puedes saltarla."
+    },
+    "texto": "Estas son formas en que la app podría pedirte la nota de tu lista. Cuando solo quieres guardar lugares rápido, ¿con cuál de las `opciones` sientes que la app te estorba menos?"
+   },
+   {
+    "id": "ver",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "a": "En el perfil, cada lista muestra su nombre, debajo su nota completa en gris y luego las fotitos de sus lugares. Una lista con nota larga ocupa hasta 5 renglones más.",
+     "b": "En el perfil, cada lista muestra solo su nombre y las fotitos de sus lugares; la nota se lee al abrir la lista. Todas ocupan lo mismo.",
+     "c": "En el perfil, cada lista muestra su nombre, los primeros 2 renglones de su nota y las fotitos; «más» la abre completa. Ocupa hasta 2 renglones más."
+    },
+    "texto": "Abres el perfil de una persona que tiene 5 listas. ¿Con cuál de las `opciones` decides más rápido cuál lista abrir?"
+   },
+   {
+    "id": "clientes",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Una persona puso tu negocio en una lista de su perfil, con una nota que dice por qué le gusta (por ejemplo «el mejor pozole de la colonia, los jueves»), y otras personas ven esa lista. ¿Qué tanto crees que eso te trae clientes nuevos?"
+   },
+   {
+    "id": "enterarse",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "¿Qué tanto te gustaría que la app te avisara cuando alguien pone tu negocio en una lista que otras personas ven?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.69,
+      "b": 0.175,
+      "c": 0.015,
+      "d": 0.12000000000000001
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.065,
+      "b": 0.76,
+      "c": 0.095,
+      "d": 0.08
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.9199999999999999,
+      "b": 0.06,
+      "c": 0.015,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.15000000000000002,
+      "b": 0.255,
+      "c": 0.595
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.5
+    },
+    "escribir_lugar": {
+     "score": 1.22
+    },
+    "leer": {
+     "score": 2.66
+    },
+    "leer_lugar": {
+     "score": 2.91
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.635,
+      "b": 0.175,
+      "c": 0.02,
+      "d": 0.16999999999999998
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.165,
+      "b": 0.6299999999999999,
+      "c": 0.08499999999999999,
+      "d": 0.12
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.94,
+      "b": 0.05,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.09,
+      "b": 0.39,
+      "c": 0.52
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 0.98
+    },
+    "escribir_lugar": {
+     "score": 1.26
+    },
+    "leer": {
+     "score": 2.52
+    },
+    "leer_lugar": {
+     "score": 2.66
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.6499999999999999,
+      "b": 0.185,
+      "c": 0.025,
+      "d": 0.14
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.125,
+      "b": 0.74,
+      "c": 0.065,
+      "d": 0.07
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.935,
+      "b": 0.05,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.31,
+      "b": 0.095,
+      "c": 0.595
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.28
+    },
+    "escribir_lugar": {
+     "score": 1.58
+    },
+    "leer": {
+     "score": 2.48
+    },
+    "leer_lugar": {
+     "score": 2.75
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.58,
+      "b": 0.29000000000000004,
+      "c": 0.07500000000000001,
+      "d": 0.05500000000000001
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.07,
+      "b": 0.745,
+      "c": 0.11499999999999999,
+      "d": 0.07
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.98,
+      "b": 0.015,
+      "c": 0.0,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.265,
+      "b": 0.03,
+      "c": 0.7050000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.88
+    },
+    "escribir_lugar": {
+     "score": 1.64
+    },
+    "leer": {
+     "score": 2.24
+    },
+    "leer_lugar": {
+     "score": 2.56
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.51,
+      "b": 0.42,
+      "c": 0.025,
+      "d": 0.045
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.14,
+      "b": 0.625,
+      "c": 0.125,
+      "d": 0.11
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.925,
+      "b": 0.060000000000000005,
+      "c": 0.005,
+      "d": 0.01
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.195,
+      "b": 0.135,
+      "c": 0.6699999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.93
+    },
+    "escribir_lugar": {
+     "score": 1.84
+    },
+    "leer": {
+     "score": 2.7
+    },
+    "leer_lugar": {
+     "score": 2.94
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.73,
+      "b": 0.15,
+      "c": 0.015,
+      "d": 0.10500000000000001
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.095,
+      "b": 0.65,
+      "c": 0.135,
+      "d": 0.12000000000000001
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.925,
+      "b": 0.06,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.125,
+      "b": 0.21000000000000002,
+      "c": 0.665
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.6
+    },
+    "escribir_lugar": {
+     "score": 1.88
+    },
+    "leer": {
+     "score": 2.5
+    },
+    "leer_lugar": {
+     "score": 2.73
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.75,
+      "b": 0.18,
+      "c": 0.015,
+      "d": 0.05500000000000001
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.7,
+      "c": 0.135,
+      "d": 0.13
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.95,
+      "b": 0.035,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.06,
+      "b": 0.32499999999999996,
+      "c": 0.615
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.83
+    },
+    "escribir_lugar": {
+     "score": 1.7
+    },
+    "leer": {
+     "score": 2.83
+    },
+    "leer_lugar": {
+     "score": 2.97
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.49,
+      "b": 0.33999999999999997,
+      "c": 0.045,
+      "d": 0.125
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.115,
+      "b": 0.6499999999999999,
+      "c": 0.11499999999999999,
+      "d": 0.12
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.925,
+      "b": 0.060000000000000005,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.16499999999999998,
+      "b": 0.18,
+      "c": 0.655
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.56
+    },
+    "escribir_lugar": {
+     "score": 1.47
+    },
+    "leer": {
+     "score": 2.63
+    },
+    "leer_lugar": {
+     "score": 2.84
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.6799999999999999,
+      "b": 0.065,
+      "c": 0.005,
+      "d": 0.25
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.08,
+      "b": 0.73,
+      "c": 0.105,
+      "d": 0.085
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.96,
+      "b": 0.035,
+      "c": 0.005,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.235,
+      "b": 0.445,
+      "c": 0.32
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 0.87
+    },
+    "escribir_lugar": {
+     "score": 1.23
+    },
+    "leer": {
+     "score": 2.4
+    },
+    "leer_lugar": {
+     "score": 2.53
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.595,
+      "b": 0.025,
+      "c": 0.0,
+      "d": 0.38
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.065,
+      "b": 0.755,
+      "c": 0.11499999999999999,
+      "d": 0.065
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.89,
+      "b": 0.07500000000000001,
+      "c": 0.025,
+      "d": 0.01
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.16999999999999998,
+      "b": 0.45999999999999996,
+      "c": 0.37
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 0.47
+    },
+    "escribir_lugar": {
+     "score": 0.9
+    },
+    "leer": {
+     "score": 2.06
+    },
+    "leer_lugar": {
+     "score": 2.4
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.635,
+      "b": 0.125,
+      "c": 0.01,
+      "d": 0.23
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.13,
+      "b": 0.685,
+      "c": 0.095,
+      "d": 0.09
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.94,
+      "b": 0.05,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.060000000000000005,
+      "b": 0.47,
+      "c": 0.47
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 0.9
+    },
+    "escribir_lugar": {
+     "score": 1.12
+    },
+    "leer": {
+     "score": 2.2
+    },
+    "leer_lugar": {
+     "score": 2.37
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.605,
+      "b": 0.265,
+      "c": 0.03,
+      "d": 0.1
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.08499999999999999,
+      "b": 0.735,
+      "c": 0.08499999999999999,
+      "d": 0.095
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.94,
+      "b": 0.045,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.29000000000000004,
+      "b": 0.165,
+      "c": 0.545
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.68
+    },
+    "escribir_lugar": {
+     "score": 1.64
+    },
+    "leer": {
+     "score": 2.66
+    },
+    "leer_lugar": {
+     "score": 2.73
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.6,
+      "b": 0.18,
+      "c": 0.035,
+      "d": 0.185
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.1,
+      "b": 0.79,
+      "c": 0.055,
+      "d": 0.055
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.99,
+      "b": 0.01,
+      "c": 0.0,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.485,
+      "b": 0.175,
+      "c": 0.33999999999999997
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.01
+    },
+    "escribir_lugar": {
+     "score": 1.39
+    },
+    "leer": {
+     "score": 2.49
+    },
+    "leer_lugar": {
+     "score": 2.47
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.64,
+      "b": 0.245,
+      "c": 0.015,
+      "d": 0.1
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.06,
+      "b": 0.745,
+      "c": 0.08,
+      "d": 0.115
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.95,
+      "b": 0.035,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.305,
+      "b": 0.305,
+      "c": 0.39
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.46
+    },
+    "escribir_lugar": {
+     "score": 1.55
+    },
+    "leer": {
+     "score": 2.58
+    },
+    "leer_lugar": {
+     "score": 2.67
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.585,
+      "b": 0.315,
+      "c": 0.045,
+      "d": 0.055
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.07,
+      "b": 0.7050000000000001,
+      "c": 0.095,
+      "d": 0.13
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.9299999999999999,
+      "b": 0.05,
+      "c": 0.01,
+      "d": 0.01
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.16,
+      "b": 0.165,
+      "c": 0.675
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.02
+    },
+    "escribir_lugar": {
+     "score": 1.93
+    },
+    "leer": {
+     "score": 2.71
+    },
+    "leer_lugar": {
+     "score": 2.87
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.7,
+      "b": 0.215,
+      "c": 0.035,
+      "d": 0.05
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.04,
+      "b": 0.72,
+      "c": 0.155,
+      "d": 0.085
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.965,
+      "b": 0.025,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.20500000000000002,
+      "b": 0.135,
+      "c": 0.66
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.02
+    },
+    "escribir_lugar": {
+     "score": 1.67
+    },
+    "leer": {
+     "score": 2.56
+    },
+    "leer_lugar": {
+     "score": 2.81
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.455,
+      "b": 0.43000000000000005,
+      "c": 0.06,
+      "d": 0.055
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.07,
+      "b": 0.7849999999999999,
+      "c": 0.07,
+      "d": 0.07500000000000001
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.94,
+      "b": 0.05,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.18,
+      "b": 0.185,
+      "c": 0.635
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.89
+    },
+    "escribir_lugar": {
+     "score": 1.56
+    },
+    "leer": {
+     "score": 2.71
+    },
+    "leer_lugar": {
+     "score": 2.78
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.5700000000000001,
+      "b": 0.325,
+      "c": 0.04,
+      "d": 0.065
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.035,
+      "b": 0.74,
+      "c": 0.135,
+      "d": 0.09
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.9550000000000001,
+      "b": 0.04,
+      "c": 0.005,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.095,
+      "b": 0.23500000000000001,
+      "c": 0.6699999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.08
+    },
+    "escribir_lugar": {
+     "score": 2.06
+    },
+    "leer": {
+     "score": 2.83
+    },
+    "leer_lugar": {
+     "score": 2.92
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.39,
+      "b": 0.475,
+      "c": 0.09,
+      "d": 0.045
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.07500000000000001,
+      "b": 0.7350000000000001,
+      "c": 0.07,
+      "d": 0.12000000000000001
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.9550000000000001,
+      "b": 0.034999999999999996,
+      "c": 0.005,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.14,
+      "b": 0.14500000000000002,
+      "c": 0.715
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.26
+    },
+    "escribir_lugar": {
+     "score": 1.88
+    },
+    "leer": {
+     "score": 2.74
+    },
+    "leer_lugar": {
+     "score": 2.78
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.345,
+      "b": 0.455,
+      "c": 0.12,
+      "d": 0.08
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ],
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.03,
+      "b": 0.69,
+      "c": 0.11,
+      "d": 0.16999999999999998
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.905,
+      "b": 0.085,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.235,
+      "b": 0.17,
+      "c": 0.595
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.8
+    },
+    "escribir_lugar": {
+     "score": 1.55
+    },
+    "leer": {
+     "score": 2.39
+    },
+    "leer_lugar": {
+     "score": 2.63
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.515,
+      "b": 0.385,
+      "c": 0.05,
+      "d": 0.05
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.125,
+      "b": 0.69,
+      "c": 0.055,
+      "d": 0.13
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.955,
+      "b": 0.035,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.20500000000000002,
+      "b": 0.12,
+      "c": 0.675
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.46
+    },
+    "escribir_lugar": {
+     "score": 2.03
+    },
+    "leer": {
+     "score": 2.87
+    },
+    "leer_lugar": {
+     "score": 2.76
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.14500000000000002,
+      "b": 0.44,
+      "c": 0.385,
+      "d": 0.03
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.055,
+      "b": 0.775,
+      "c": 0.08499999999999999,
+      "d": 0.08499999999999999
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.965,
+      "b": 0.02,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.25,
+      "b": 0.045,
+      "c": 0.7050000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.62
+    },
+    "escribir_lugar": {
+     "score": 1.88
+    },
+    "leer": {
+     "score": 2.72
+    },
+    "leer_lugar": {
+     "score": 2.63
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.35,
+      "b": 0.515,
+      "c": 0.1,
+      "d": 0.035
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.185,
+      "b": 0.58,
+      "c": 0.09,
+      "d": 0.14500000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.94,
+      "b": 0.045000000000000005,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.185,
+      "b": 0.13,
+      "c": 0.685
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.38
+    },
+    "escribir_lugar": {
+     "score": 1.86
+    },
+    "leer": {
+     "score": 2.76
+    },
+    "leer_lugar": {
+     "score": 2.88
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.7,
+      "b": 0.14,
+      "c": 0.015,
+      "d": 0.14500000000000002
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.075,
+      "b": 0.71,
+      "c": 0.095,
+      "d": 0.12
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.945,
+      "b": 0.04,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.125,
+      "b": 0.325,
+      "c": 0.5499999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.21
+    },
+    "escribir_lugar": {
+     "score": 1.45
+    },
+    "leer": {
+     "score": 2.52
+    },
+    "leer_lugar": {
+     "score": 2.78
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.8200000000000001,
+      "b": 0.10500000000000001,
+      "c": 0.01,
+      "d": 0.065
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.06,
+      "b": 0.725,
+      "c": 0.13,
+      "d": 0.085
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.9550000000000001,
+      "b": 0.034999999999999996,
+      "c": 0.005,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.07,
+      "b": 0.445,
+      "c": 0.485
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.32
+    },
+    "escribir_lugar": {
+     "score": 1.48
+    },
+    "leer": {
+     "score": 2.46
+    },
+    "leer_lugar": {
+     "score": 2.55
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.745,
+      "b": 0.135,
+      "c": 0.01,
+      "d": 0.11
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.135,
+      "b": 0.7,
+      "c": 0.09,
+      "d": 0.07500000000000001
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.915,
+      "b": 0.07500000000000001,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.135,
+      "b": 0.31,
+      "c": 0.5549999999999999
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.09
+    },
+    "escribir_lugar": {
+     "score": 1.26
+    },
+    "leer": {
+     "score": 2.4
+    },
+    "leer_lugar": {
+     "score": 2.71
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.49,
+      "b": 0.19,
+      "c": 0.025,
+      "d": 0.29500000000000004
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.115,
+      "b": 0.63,
+      "c": 0.125,
+      "d": 0.13
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.9450000000000001,
+      "b": 0.045000000000000005,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.185,
+      "b": 0.23500000000000001,
+      "c": 0.5800000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.39
+    },
+    "escribir_lugar": {
+     "score": 1.32
+    },
+    "leer": {
+     "score": 2.42
+    },
+    "leer_lugar": {
+     "score": 2.62
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.6299999999999999,
+      "b": 0.255,
+      "c": 0.03,
+      "d": 0.08499999999999999
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.15,
+      "b": 0.675,
+      "c": 0.08499999999999999,
+      "d": 0.09
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.965,
+      "b": 0.030000000000000002,
+      "c": 0.005,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.15000000000000002,
+      "b": 0.145,
+      "c": 0.7050000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.61
+    },
+    "escribir_lugar": {
+     "score": 1.57
+    },
+    "leer": {
+     "score": 2.62
+    },
+    "leer_lugar": {
+     "score": 2.73
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.66,
+      "b": 0.19999999999999998,
+      "c": 0.015,
+      "d": 0.125
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.09,
+      "b": 0.7949999999999999,
+      "c": 0.055,
+      "d": 0.060000000000000005
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ],
+      [
+       "c",
+       "d",
+       "b",
+       "a"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.97,
+      "b": 0.02,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "d",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.095,
+      "b": 0.305,
+      "c": 0.6000000000000001
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "a",
+       "c",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.01
+    },
+    "escribir_lugar": {
+     "score": 1.22
+    },
+    "leer": {
+     "score": 2.41
+    },
+    "leer_lugar": {
+     "score": 2.73
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.6,
+      "b": 0.30000000000000004,
+      "c": 0.03,
+      "d": 0.07
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "d",
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.065,
+      "b": 0.79,
+      "c": 0.075,
+      "d": 0.07
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.95,
+      "b": 0.04,
+      "c": 0.01,
+      "d": 0.0
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.30000000000000004,
+      "b": 0.105,
+      "c": 0.595
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.78
+    },
+    "escribir_lugar": {
+     "score": 1.85
+    },
+    "leer": {
+     "score": 2.71
+    },
+    "leer_lugar": {
+     "score": 2.79
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.325,
+      "b": 0.44999999999999996,
+      "c": 0.15500000000000003,
+      "d": 0.07
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "c",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.07,
+      "b": 0.785,
+      "c": 0.060000000000000005,
+      "d": 0.08499999999999999
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.975,
+      "b": 0.015,
+      "c": 0.005,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.26,
+      "b": 0.075,
+      "c": 0.665
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.15
+    },
+    "escribir_lugar": {
+     "score": 1.82
+    },
+    "leer": {
+     "score": 2.78
+    },
+    "leer_lugar": {
+     "score": 2.78
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.385,
+      "b": 0.5,
+      "c": 0.055,
+      "d": 0.06
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ],
+      [
+       "c",
+       "a",
+       "b",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.095,
+      "b": 0.65,
+      "c": 0.11,
+      "d": 0.14500000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.905,
+      "b": 0.06999999999999999,
+      "c": 0.01,
+      "d": 0.015
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.16,
+      "b": 0.175,
+      "c": 0.665
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.0
+    },
+    "escribir_lugar": {
+     "score": 1.79
+    },
+    "leer": {
+     "score": 2.76
+    },
+    "leer_lugar": {
+     "score": 2.84
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.505,
+      "b": 0.31,
+      "c": 0.055,
+      "d": 0.13
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "c",
+       "d",
+       "a"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.045,
+      "b": 0.6599999999999999,
+      "c": 0.125,
+      "d": 0.17
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.92,
+      "b": 0.055,
+      "c": 0.01,
+      "d": 0.015
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.32499999999999996,
+      "b": 0.12,
+      "c": 0.555
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "c"
+      ],
+      [
+       "c",
+       "a",
+       "b"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.63
+    },
+    "escribir_lugar": {
+     "score": 1.62
+    },
+    "leer": {
+     "score": 2.45
+    },
+    "leer_lugar": {
+     "score": 2.63
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.5549999999999999,
+      "b": 0.3,
+      "c": 0.06,
+      "d": 0.08499999999999999
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "d",
+       "a",
+       "c",
+       "b"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.05,
+      "b": 0.8049999999999999,
+      "c": 0.075,
+      "d": 0.07
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.9450000000000001,
+      "b": 0.04,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.12000000000000001,
+      "b": 0.24000000000000002,
+      "c": 0.64
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "a",
+       "b",
+       "c"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 2.07
+    },
+    "escribir_lugar": {
+     "score": 1.69
+    },
+    "leer": {
+     "score": 2.64
+    },
+    "leer_lugar": {
+     "score": 2.62
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.7,
+      "b": 0.21500000000000002,
+      "c": 0.015,
+      "d": 0.07
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "a",
+       "d",
+       "c",
+       "b"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.10500000000000001,
+      "b": 0.73,
+      "c": 0.08,
+      "d": 0.08499999999999999
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.9099999999999999,
+      "b": 0.075,
+      "c": 0.01,
+      "d": 0.005
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.07500000000000001,
+      "b": 0.265,
+      "c": 0.66
+     },
+     "elige": "c",
+     "ordenes": [
+      [
+       "a",
+       "b",
+       "c"
+      ],
+      [
+       "b",
+       "c",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 1.66
+    },
+    "escribir_lugar": {
+     "score": 1.51
+    },
+    "leer": {
+     "score": 2.72
+    },
+    "leer_lugar": {
+     "score": 2.87
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "largo": {
+     "probabilidades": {
+      "a": 0.42000000000000004,
+      "b": 0.04,
+      "c": 0.005,
+      "d": 0.535
+     },
+     "elige": "d",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "d",
+       "a"
+      ],
+      [
+       "b",
+       "a",
+       "c",
+       "d"
+      ]
+     ]
+    },
+    "invitar": {
+     "probabilidades": {
+      "a": 0.065,
+      "b": 0.69,
+      "c": 0.095,
+      "d": 0.15000000000000002
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "b",
+       "a",
+       "d"
+      ],
+      [
+       "a",
+       "b",
+       "d",
+       "c"
+      ]
+     ]
+    },
+    "estorbo": {
+     "probabilidades": {
+      "a": 0.94,
+      "b": 0.045,
+      "c": 0.005,
+      "d": 0.01
+     },
+     "elige": "a",
+     "ordenes": [
+      [
+       "b",
+       "a",
+       "d",
+       "c"
+      ],
+      [
+       "c",
+       "d",
+       "a",
+       "b"
+      ]
+     ]
+    },
+    "ver": {
+     "probabilidades": {
+      "a": 0.32999999999999996,
+      "b": 0.39,
+      "c": 0.28
+     },
+     "elige": "b",
+     "ordenes": [
+      [
+       "c",
+       "a",
+       "b"
+      ],
+      [
+       "c",
+       "b",
+       "a"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "escribir": {
+     "score": 0.43
+    },
+    "escribir_lugar": {
+     "score": 0.56
+    },
+    "leer": {
+     "score": 1.6
+    },
+    "leer_lugar": {
+     "score": 1.21
+    }
+   }
+  },
+  "n01": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.58
+    },
+    "enterarse": {
+     "score": 2.6
+    }
+   }
+  },
+  "n02": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.54
+    },
+    "enterarse": {
+     "score": 2.48
+    }
+   }
+  },
+  "n03": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 1.77
+    },
+    "enterarse": {
+     "score": 2.05
+    }
+   }
+  },
+  "n04": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.51
+    },
+    "enterarse": {
+     "score": 2.74
+    }
+   }
+  },
+  "n05": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.46
+    },
+    "enterarse": {
+     "score": 2.53
+    }
+   }
+  },
+  "n06": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.47
+    },
+    "enterarse": {
+     "score": 2.84
+    }
+   }
+  },
+  "n07": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.49
+    },
+    "enterarse": {
+     "score": 2.73
+    }
+   }
+  },
+  "n08": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.4
+    },
+    "enterarse": {
+     "score": 2.86
+    }
+   }
+  },
+  "n09": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 1.53
+    },
+    "enterarse": {
+     "score": 1.97
+    }
+   }
+  },
+  "n10": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.46
+    },
+    "enterarse": {
+     "score": 2.83
+    }
+   }
+  },
+  "n11": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.3
+    },
+    "enterarse": {
+     "score": 2.7
+    }
+   }
+  },
+  "n12": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.43
+    },
+    "enterarse": {
+     "score": 2.51
+    }
+   }
+  },
+  "n13": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.54
+    },
+    "enterarse": {
+     "score": 2.97
+    }
+   }
+  },
+  "n14": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.51
+    },
+    "enterarse": {
+     "score": 2.88
+    }
+   }
+  },
+  "n15": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.47
+    },
+    "enterarse": {
+     "score": 2.78
+    }
+   }
+  },
+  "n16": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.46
+    },
+    "enterarse": {
+     "score": 2.84
+    }
+   }
+  },
+  "n17": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.47
+    },
+    "enterarse": {
+     "score": 2.73
+    }
+   }
+  },
+  "n18": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.43
+    },
+    "enterarse": {
+     "score": 2.81
+    }
+   }
+  },
+  "n19": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.18
+    },
+    "enterarse": {
+     "score": 2.67
+    }
+   }
+  },
+  "n20": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.44
+    },
+    "enterarse": {
+     "score": 2.55
+    }
+   }
+  },
+  "n21": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.51
+    },
+    "enterarse": {
+     "score": 2.65
+    }
+   }
+  },
+  "n22": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.37
+    },
+    "enterarse": {
+     "score": 2.89
+    }
+   }
+  },
+  "n23": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.45
+    },
+    "enterarse": {
+     "score": 2.7
+    }
+   }
+  },
+  "n24": {
+   "elegir": {},
+   "escalas": {
+    "clientes": {
+     "score": 2.54
+    },
+    "enterarse": {
+     "score": 2.86
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.9422222222222223,
+      0.9422222222222223
+     ],
+     "b": [
+      0.044722222222222226,
+      0.044722222222222226
+     ],
+     "c": [
+      0.008888888888888889,
+      0.008888888888888889
+     ],
+     "d": [
+      0.004166666666666667,
+      0.004166666666666667
+     ]
+    },
+    "ver": {
+     "a": [
+      0.1913888888888889,
+      0.1913888888888889
+     ],
+     "b": [
+      0.2251388888888889,
+      0.2251388888888889
+     ],
+     "c": [
+      0.5834722222222222,
+      0.5834722222222222
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.08708333333333335,
+      0.08708333333333335
+     ],
+     "b": [
+      0.7140277777777777,
+      0.7140277777777777
+     ],
+     "c": [
+      0.0963888888888889,
+      0.0963888888888889
+     ],
+     "d": [
+      0.1025,
+      0.1025
+     ]
+    },
+    "largo": {
+     "a": [
+      0.5661111111111111,
+      0.5661111111111111
+     ],
+     "b": [
+      0.26430555555555557,
+      0.26430555555555557
+     ],
+     "c": [
+      0.04819444444444445,
+      0.04819444444444445
+     ],
+     "d": [
+      0.1213888888888889,
+      0.1213888888888889
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.6791666666666667,
+     2.6791666666666667
+    ],
+    "enterarse": [
+     2.643529411764706,
+     2.67375
+    ],
+    "leer": [
+     2.5480555555555555,
+     2.5480555555555555
+    ],
+    "clientes": [
+     2.3815686274509806,
+     2.387916666666667
+    ],
+    "escribir": [
+     1.6063888888888889,
+     1.6063888888888889
+    ],
+    "escribir_lugar": [
+     1.555,
+     1.555
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.9422222222222223,
+      0.9422222222222223
+     ],
+     "b": [
+      0.044722222222222226,
+      0.044722222222222226
+     ],
+     "c": [
+      0.008888888888888889,
+      0.008888888888888889
+     ],
+     "d": [
+      0.004166666666666667,
+      0.004166666666666667
+     ]
+    },
+    "ver": {
+     "a": [
+      0.1913888888888889,
+      0.1913888888888889
+     ],
+     "b": [
+      0.2251388888888889,
+      0.2251388888888889
+     ],
+     "c": [
+      0.5834722222222222,
+      0.5834722222222222
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.08708333333333335,
+      0.08708333333333335
+     ],
+     "b": [
+      0.7140277777777777,
+      0.7140277777777777
+     ],
+     "c": [
+      0.0963888888888889,
+      0.0963888888888889
+     ],
+     "d": [
+      0.1025,
+      0.1025
+     ]
+    },
+    "largo": {
+     "a": [
+      0.5661111111111111,
+      0.5661111111111111
+     ],
+     "b": [
+      0.26430555555555557,
+      0.26430555555555557
+     ],
+     "c": [
+      0.04819444444444445,
+      0.04819444444444445
+     ],
+     "d": [
+      0.1213888888888889,
+      0.1213888888888889
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.6791666666666667,
+     2.6791666666666667
+    ],
+    "leer": [
+     2.5480555555555555,
+     2.5480555555555555
+    ],
+    "escribir": [
+     1.6063888888888889,
+     1.6063888888888889
+    ],
+    "escribir_lugar": [
+     1.555,
+     1.555
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.643529411764706,
+     2.67375
+    ],
+    "clientes": [
+     2.3815686274509806,
+     2.387916666666667
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.94,
+      0.94
+     ],
+     "b": [
+      0.045,
+      0.045
+     ],
+     "c": [
+      0.005,
+      0.005
+     ],
+     "d": [
+      0.01,
+      0.01
+     ]
+    },
+    "ver": {
+     "a": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "b": [
+      0.39,
+      0.39
+     ],
+     "c": [
+      0.28,
+      0.28
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.065,
+      0.065
+     ],
+     "b": [
+      0.69,
+      0.69
+     ],
+     "c": [
+      0.095,
+      0.095
+     ],
+     "d": [
+      0.15000000000000002,
+      0.15000000000000002
+     ]
+    },
+    "largo": {
+     "a": [
+      0.42000000000000004,
+      0.42000000000000004
+     ],
+     "b": [
+      0.04,
+      0.04
+     ],
+     "c": [
+      0.005,
+      0.005
+     ],
+     "d": [
+      0.535,
+      0.535
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     1.21,
+     1.21
+    ],
+    "leer": [
+     1.6,
+     1.6
+    ],
+    "escribir": [
+     0.43,
+     0.43
+    ],
+    "escribir_lugar": [
+     0.56,
+     0.56
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.93,
+      0.93
+     ],
+     "b": [
+      0.06000000000000001,
+      0.06000000000000001
+     ],
+     "c": [
+      0.01,
+      0.01
+     ],
+     "d": [
+      0.0,
+      0.0
+     ]
+    },
+    "ver": {
+     "a": [
+      0.16,
+      0.16
+     ],
+     "b": [
+      0.2725,
+      0.2725
+     ],
+     "c": [
+      0.5675,
+      0.5675
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.125,
+      0.125
+     ],
+     "b": [
+      0.665,
+      0.665
+     ],
+     "c": [
+      0.1075,
+      0.1075
+     ],
+     "d": [
+      0.10250000000000001,
+      0.10250000000000001
+     ]
+    },
+    "largo": {
+     "a": [
+      0.6174999999999999,
+      0.6174999999999999
+     ],
+     "b": [
+      0.1625,
+      0.1625
+     ],
+     "c": [
+      0.0175,
+      0.0175
+     ],
+     "d": [
+      0.2025,
+      0.2025
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.665,
+     2.665
+    ],
+    "leer": [
+     2.41,
+     2.41
+    ],
+    "escribir": [
+     1.24,
+     1.24
+    ],
+    "escribir_lugar": [
+     1.29,
+     1.29
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.9624999999999999,
+      0.9624999999999999
+     ],
+     "b": [
+      0.0275,
+      0.0275
+     ],
+     "c": [
+      0.0075,
+      0.0075
+     ],
+     "d": [
+      0.0025,
+      0.0025
+     ]
+    },
+    "ver": {
+     "a": [
+      0.28,
+      0.28
+     ],
+     "b": [
+      0.09,
+      0.09
+     ],
+     "c": [
+      0.63,
+      0.63
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.0675,
+      0.0675
+     ],
+     "b": [
+      0.7875000000000001,
+      0.7875000000000001
+     ],
+     "c": [
+      0.0675,
+      0.0675
+     ],
+     "d": [
+      0.0775,
+      0.0775
+     ]
+    },
+    "largo": {
+     "a": [
+      0.4625,
+      0.4625
+     ],
+     "b": [
+      0.375,
+      0.375
+     ],
+     "c": [
+      0.09250000000000001,
+      0.09250000000000001
+     ],
+     "d": [
+      0.07,
+      0.07
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.785,
+     2.785
+    ],
+    "leer": [
+     2.745,
+     2.745
+    ],
+    "escribir": [
+     1.9649999999999999,
+     1.9649999999999999
+    ],
+    "escribir_lugar": [
+     1.835,
+     1.835
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.93125,
+      0.93125
+     ],
+     "b": [
+      0.053750000000000006,
+      0.053750000000000006
+     ],
+     "c": [
+      0.00875,
+      0.00875
+     ],
+     "d": [
+      0.00625,
+      0.00625
+     ]
+    },
+    "ver": {
+     "a": [
+      0.13624999999999998,
+      0.13624999999999998
+     ],
+     "b": [
+      0.2125,
+      0.2125
+     ],
+     "c": [
+      0.65125,
+      0.65125
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.09625,
+      0.09625
+     ],
+     "b": [
+      0.65625,
+      0.65625
+     ],
+     "c": [
+      0.1275,
+      0.1275
+     ],
+     "d": [
+      0.12,
+      0.12
+     ]
+    },
+    "largo": {
+     "a": [
+      0.62,
+      0.62
+     ],
+     "b": [
+      0.27249999999999996,
+      0.27249999999999996
+     ],
+     "c": [
+      0.025,
+      0.025
+     ],
+     "d": [
+      0.0825,
+      0.0825
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.87,
+     2.87
+    ],
+    "leer": [
+     2.665,
+     2.665
+    ],
+    "escribir": [
+     1.73,
+     1.73
+    ],
+    "escribir_lugar": [
+     1.7225,
+     1.7225
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.9275,
+      0.9275
+     ],
+     "b": [
+      0.057499999999999996,
+      0.057499999999999996
+     ],
+     "c": [
+      0.01,
+      0.01
+     ],
+     "d": [
+      0.005,
+      0.005
+     ]
+    },
+    "ver": {
+     "a": [
+      0.0975,
+      0.0975
+     ],
+     "b": [
+      0.2525,
+      0.2525
+     ],
+     "c": [
+      0.65,
+      0.65
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.07750000000000001,
+      0.07750000000000001
+     ],
+     "b": [
+      0.7675,
+      0.7675
+     ],
+     "c": [
+      0.0775,
+      0.0775
+     ],
+     "d": [
+      0.0775,
+      0.0775
+     ]
+    },
+    "largo": {
+     "a": [
+      0.6275,
+      0.6275
+     ],
+     "b": [
+      0.2575,
+      0.2575
+     ],
+     "c": [
+      0.0375,
+      0.0375
+     ],
+     "d": [
+      0.0775,
+      0.0775
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.745,
+     2.745
+    ],
+    "leer": [
+     2.68,
+     2.68
+    ],
+    "escribir": [
+     1.8649999999999998,
+     1.8649999999999998
+    ],
+    "escribir_lugar": [
+     1.6,
+     1.6
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.9533333333333333,
+      0.9533333333333333
+     ],
+     "b": [
+      0.03333333333333333,
+      0.03333333333333333
+     ],
+     "c": [
+      0.01,
+      0.01
+     ],
+     "d": [
+      0.0033333333333333335,
+      0.0033333333333333335
+     ]
+    },
+    "ver": {
+     "a": [
+      0.21333333333333335,
+      0.21333333333333335
+     ],
+     "b": [
+      0.09833333333333333,
+      0.09833333333333333
+     ],
+     "c": [
+      0.6883333333333335,
+      0.6883333333333335
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.12166666666666666,
+      0.12166666666666666
+     ],
+     "b": [
+      0.6816666666666666,
+      0.6816666666666666
+     ],
+     "c": [
+      0.07666666666666666,
+      0.07666666666666666
+     ],
+     "d": [
+      0.12,
+      0.12
+     ]
+    },
+    "largo": {
+     "a": [
+      0.33666666666666667,
+      0.33666666666666667
+     ],
+     "b": [
+      0.4466666666666667,
+      0.4466666666666667
+     ],
+     "c": [
+      0.17833333333333334,
+      0.17833333333333334
+     ],
+     "d": [
+      0.03833333333333334,
+      0.03833333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.7566666666666664,
+     2.7566666666666664
+    ],
+    "leer": [
+     2.783333333333333,
+     2.783333333333333
+    ],
+    "escribir": [
+     2.486666666666667,
+     2.486666666666667
+    ],
+    "escribir_lugar": [
+     1.9233333333333331,
+     1.9233333333333331
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.9383333333333335,
+      0.9383333333333335
+     ],
+     "b": [
+      0.05333333333333334,
+      0.05333333333333334
+     ],
+     "c": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "d": [
+      0.0016666666666666668,
+      0.0016666666666666668
+     ]
+    },
+    "ver": {
+     "a": [
+      0.15666666666666665,
+      0.15666666666666665
+     ],
+     "b": [
+      0.18333333333333335,
+      0.18333333333333335
+     ],
+     "c": [
+      0.66,
+      0.66
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.04666666666666667,
+      0.04666666666666667
+     ],
+     "b": [
+      0.7216666666666667,
+      0.7216666666666667
+     ],
+     "c": [
+      0.105,
+      0.105
+     ],
+     "d": [
+      0.12666666666666668,
+      0.12666666666666668
+     ]
+    },
+    "largo": {
+     "a": [
+      0.43500000000000005,
+      0.43500000000000005
+     ],
+     "b": [
+      0.4183333333333333,
+      0.4183333333333333
+     ],
+     "c": [
+      0.08333333333333333,
+      0.08333333333333333
+     ],
+     "d": [
+      0.06333333333333334,
+      0.06333333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.776666666666667,
+     2.776666666666667
+    ],
+    "leer": [
+     2.6533333333333338,
+     2.6533333333333338
+    ],
+    "escribir": [
+     2.0466666666666664,
+     2.0466666666666664
+    ],
+    "escribir_lugar": [
+     1.83,
+     1.83
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.945,
+      0.945
+     ],
+     "b": [
+      0.04,
+      0.04
+     ],
+     "c": [
+      0.01,
+      0.01
+     ],
+     "d": [
+      0.005,
+      0.005
+     ]
+    },
+    "ver": {
+     "a": [
+      0.2975,
+      0.2975
+     ],
+     "b": [
+      0.235,
+      0.235
+     ],
+     "c": [
+      0.4675,
+      0.4675
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.0725,
+      0.0725
+     ],
+     "b": [
+      0.74,
+      0.74
+     ],
+     "c": [
+      0.08249999999999999,
+      0.08249999999999999
+     ],
+     "d": [
+      0.10500000000000001,
+      0.10500000000000001
+     ]
+    },
+    "largo": {
+     "a": [
+      0.6225,
+      0.6225
+     ],
+     "b": [
+      0.255,
+      0.255
+     ],
+     "c": [
+      0.0225,
+      0.0225
+     ],
+     "d": [
+      0.1,
+      0.1
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.7,
+     2.7
+    ],
+    "leer": [
+     2.62,
+     2.62
+    ],
+    "escribir": [
+     1.5699999999999998,
+     1.5699999999999998
+    ],
+    "escribir_lugar": [
+     1.595,
+     1.595
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.99,
+      0.99
+     ],
+     "b": [
+      0.01,
+      0.01
+     ],
+     "c": [
+      0.0,
+      0.0
+     ],
+     "d": [
+      0.0,
+      0.0
+     ]
+    },
+    "ver": {
+     "a": [
+      0.485,
+      0.485
+     ],
+     "b": [
+      0.175,
+      0.175
+     ],
+     "c": [
+      0.33999999999999997,
+      0.33999999999999997
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.1,
+      0.1
+     ],
+     "b": [
+      0.79,
+      0.79
+     ],
+     "c": [
+      0.055,
+      0.055
+     ],
+     "d": [
+      0.055,
+      0.055
+     ]
+    },
+    "largo": {
+     "a": [
+      0.6,
+      0.6
+     ],
+     "b": [
+      0.18,
+      0.18
+     ],
+     "c": [
+      0.035,
+      0.035
+     ],
+     "d": [
+      0.185,
+      0.185
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.47,
+     2.47
+    ],
+    "leer": [
+     2.49,
+     2.49
+    ],
+    "escribir": [
+     1.01,
+     1.01
+    ],
+    "escribir_lugar": [
+     1.39,
+     1.39
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.945,
+      0.945
+     ],
+     "b": [
+      0.041666666666666664,
+      0.041666666666666664
+     ],
+     "c": [
+      0.01,
+      0.01
+     ],
+     "d": [
+      0.0033333333333333335,
+      0.0033333333333333335
+     ]
+    },
+    "ver": {
+     "a": [
+      0.18166666666666667,
+      0.18166666666666667
+     ],
+     "b": [
+      0.16166666666666665,
+      0.16166666666666665
+     ],
+     "c": [
+      0.6566666666666667,
+      0.6566666666666667
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.060000000000000005,
+      0.060000000000000005
+     ],
+     "b": [
+      0.7366666666666667,
+      0.7366666666666667
+     ],
+     "c": [
+      0.10666666666666667,
+      0.10666666666666667
+     ],
+     "d": [
+      0.09666666666666668,
+      0.09666666666666668
+     ]
+    },
+    "largo": {
+     "a": [
+      0.58,
+      0.58
+     ],
+     "b": [
+      0.32,
+      0.32
+     ],
+     "c": [
+      0.04666666666666667,
+      0.04666666666666667
+     ],
+     "d": [
+      0.05333333333333334,
+      0.05333333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.8200000000000003,
+     2.8200000000000003
+    ],
+    "leer": [
+     2.66,
+     2.66
+    ],
+    "escribir": [
+     1.9766666666666666,
+     1.9766666666666666
+    ],
+    "escribir_lugar": [
+     1.72,
+     1.72
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.95,
+      0.95
+     ],
+     "b": [
+      0.0375,
+      0.0375
+     ],
+     "c": [
+      0.0075,
+      0.0075
+     ],
+     "d": [
+      0.005,
+      0.005
+     ]
+    },
+    "ver": {
+     "a": [
+      0.0975,
+      0.0975
+     ],
+     "b": [
+      0.385,
+      0.385
+     ],
+     "c": [
+      0.5175,
+      0.5175
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.0675,
+      0.0675
+     ],
+     "b": [
+      0.7175,
+      0.7175
+     ],
+     "c": [
+      0.1125,
+      0.1125
+     ],
+     "d": [
+      0.10250000000000001,
+      0.10250000000000001
+     ]
+    },
+    "largo": {
+     "a": [
+      0.76,
+      0.76
+     ],
+     "b": [
+      0.12250000000000001,
+      0.12250000000000001
+     ],
+     "c": [
+      0.0125,
+      0.0125
+     ],
+     "d": [
+      0.10500000000000001,
+      0.10500000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.665,
+     2.665
+    ],
+    "leer": [
+     2.49,
+     2.49
+    ],
+    "escribir": [
+     1.2650000000000001,
+     1.2650000000000001
+    ],
+    "escribir_lugar": [
+     1.4649999999999999,
+     1.4649999999999999
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.94375,
+      0.94375
+     ],
+     "b": [
+      0.04375,
+      0.04375
+     ],
+     "c": [
+      0.00875,
+      0.00875
+     ],
+     "d": [
+      0.00375,
+      0.00375
+     ]
+    },
+    "ver": {
+     "a": [
+      0.20375000000000001,
+      0.20375000000000001
+     ],
+     "b": [
+      0.1925,
+      0.1925
+     ],
+     "c": [
+      0.60375,
+      0.60375
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.10625000000000001,
+      0.10625000000000001
+     ],
+     "b": [
+      0.71875,
+      0.71875
+     ],
+     "c": [
+      0.09,
+      0.09
+     ],
+     "d": [
+      0.085,
+      0.085
+     ]
+    },
+    "largo": {
+     "a": [
+      0.6387499999999999,
+      0.6387499999999999
+     ],
+     "b": [
+      0.20625,
+      0.20625
+     ],
+     "c": [
+      0.03375,
+      0.03375
+     ],
+     "d": [
+      0.12125,
+      0.12125
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.72,
+     2.72
+    ],
+    "leer": [
+     2.475,
+     2.475
+    ],
+    "escribir": [
+     1.41,
+     1.41
+    ],
+    "escribir_lugar": [
+     1.425,
+     1.425
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.9675,
+      0.9675
+     ],
+     "b": [
+      0.025,
+      0.025
+     ],
+     "c": [
+      0.0075,
+      0.0075
+     ],
+     "d": [
+      0.0,
+      0.0
+     ]
+    },
+    "ver": {
+     "a": [
+      0.12250000000000001,
+      0.12250000000000001
+     ],
+     "b": [
+      0.22499999999999998,
+      0.22499999999999998
+     ],
+     "c": [
+      0.6525000000000001,
+      0.6525000000000001
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.12,
+      0.12
+     ],
+     "b": [
+      0.735,
+      0.735
+     ],
+     "c": [
+      0.06999999999999999,
+      0.06999999999999999
+     ],
+     "d": [
+      0.075,
+      0.075
+     ]
+    },
+    "largo": {
+     "a": [
+      0.645,
+      0.645
+     ],
+     "b": [
+      0.22749999999999998,
+      0.22749999999999998
+     ],
+     "c": [
+      0.0225,
+      0.0225
+     ],
+     "d": [
+      0.105,
+      0.105
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.73,
+     2.73
+    ],
+    "leer": [
+     2.515,
+     2.515
+    ],
+    "escribir": [
+     1.31,
+     1.31
+    ],
+    "escribir_lugar": [
+     1.395,
+     1.395
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.93,
+      0.93
+     ],
+     "b": [
+      0.053333333333333344,
+      0.053333333333333344
+     ],
+     "c": [
+      0.013333333333333334,
+      0.013333333333333334
+     ],
+     "d": [
+      0.0033333333333333335,
+      0.0033333333333333335
+     ]
+    },
+    "ver": {
+     "a": [
+      0.155,
+      0.155
+     ],
+     "b": [
+      0.4583333333333333,
+      0.4583333333333333
+     ],
+     "c": [
+      0.38666666666666666,
+      0.38666666666666666
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.09166666666666667,
+      0.09166666666666667
+     ],
+     "b": [
+      0.7233333333333333,
+      0.7233333333333333
+     ],
+     "c": [
+      0.105,
+      0.105
+     ],
+     "d": [
+      0.08,
+      0.08
+     ]
+    },
+    "largo": {
+     "a": [
+      0.6366666666666666,
+      0.6366666666666666
+     ],
+     "b": [
+      0.07166666666666667,
+      0.07166666666666667
+     ],
+     "c": [
+      0.005,
+      0.005
+     ],
+     "d": [
+      0.2866666666666667,
+      0.2866666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.433333333333333,
+     2.433333333333333
+    ],
+    "leer": [
+     2.22,
+     2.22
+    ],
+    "escribir": [
+     0.7466666666666667,
+     0.7466666666666667
+    ],
+    "escribir_lugar": [
+     1.0833333333333333,
+     1.0833333333333333
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "estorbo": {
+     "a": [
+      0.9125000000000001,
+      0.9125000000000001
+     ],
+     "b": [
+      0.0625,
+      0.0625
+     ],
+     "c": [
+      0.01,
+      0.01
+     ],
+     "d": [
+      0.015,
+      0.015
+     ]
+    },
+    "ver": {
+     "a": [
+      0.2425,
+      0.2425
+     ],
+     "b": [
+      0.1475,
+      0.1475
+     ],
+     "c": [
+      0.6100000000000001,
+      0.6100000000000001
+     ]
+    },
+    "invitar": {
+     "a": [
+      0.07,
+      0.07
+     ],
+     "b": [
+      0.655,
+      0.655
+     ],
+     "c": [
+      0.1175,
+      0.1175
+     ],
+     "d": [
+      0.15750000000000003,
+      0.15750000000000003
+     ]
+    },
+    "largo": {
+     "a": [
+      0.445,
+      0.445
+     ],
+     "b": [
+      0.405,
+      0.405
+     ],
+     "c": [
+      0.055,
+      0.055
+     ],
+     "d": [
+      0.095,
+      0.095
+     ]
+    }
+   },
+   "escalas": {
+    "leer_lugar": [
+     2.735,
+     2.735
+    ],
+    "leer": [
+     2.605,
+     2.605
+    ],
+    "escribir": [
+     1.815,
+     1.815
+    ],
+    "escribir_lugar": [
+     1.705,
+     1.705
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.61,
+     2.61
+    ],
+    "clientes": [
+     2.31,
+     2.31
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.8099999999999996,
+     2.8099999999999996
+    ],
+    "clientes": [
+     2.465,
+     2.465
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.605,
+     2.605
+    ],
+    "clientes": [
+     2.365,
+     2.365
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.6999999999999997,
+     2.6999999999999997
+    ],
+    "clientes": [
+     2.4733333333333336,
+     2.473333333333333
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.4675,
+     2.4675000000000002
+    ],
+    "clientes": [
+     2.35,
+     2.35
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.7800000000000002,
+     2.7800000000000002
+    ],
+    "clientes": [
+     2.495,
+     2.495
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.77,
+     2.77
+    ],
+    "clientes": [
+     2.44,
+     2.44
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.77,
+     2.77
+    ],
+    "clientes": [
+     2.45,
+     2.45
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.5533333333333332,
+     2.5533333333333332
+    ],
+    "clientes": [
+     2.13,
+     2.13
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {
+    "enterarse": [
+     2.925,
+     2.925
+    ],
+    "clientes": [
+     2.525,
+     2.525
+    ]
+   }
+  }
+ }
+}

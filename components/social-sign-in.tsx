@@ -1,9 +1,10 @@
-import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Image, Platform, StyleSheet, Text, View } from 'react-native';
 
 import { Button } from '@/components/button';
+import { useFinishAccess } from '@/lib/after-access';
 import { signedInDestination } from '@/lib/auth-destination';
+import { Colors } from '@/lib/colors';
 import { saveUserRole } from '@/lib/entry-flow';
 import { useFlag } from '@/lib/flags';
 import { type LastSignIn, lastSignInLine, loadLastSignIn, otherAccountQuestion } from '@/lib/last-sign-in';
@@ -73,6 +74,7 @@ export function confirmOtherAccount(last: LastSignIn | null, email: string): Pro
  * (`signedInDestination`).
  */
 export function SocialSignIn({ role, methods, last = null }: { role: 'foodie' | 'fondero'; methods: SocialMethods; last?: LastSignIn | null }) {
+  const finishAccess = useFinishAccess();
   const [busy, setBusy] = useState<'apple' | 'google' | null>(null);
   const Apple = methods.apple ? appleModule() : null;
   if (!Apple && !methods.google) return null;
@@ -86,7 +88,7 @@ export function SocialSignIn({ role, methods, last = null }: { role: 'foodie' | 
         await saveUserRole(role);
         const session = method === 'apple' ? await signInWithApple() : await signInWithGoogle();
         const destination = await signedInDestination(session, role);
-        router.replace(destination as never);
+        finishAccess(destination);
       });
     } catch (error) {
       if (error instanceof SignInCancelled) return;
@@ -110,9 +112,9 @@ export function SocialSignIn({ role, methods, last = null }: { role: 'foodie' | 
           />
         )}
         {methods.google && (
-          <Button label="Continuar con Google" busy={busy === 'google'} busyColor="#1F1F1F" disabled={!!busy} dark onPress={() => { void run('google'); }} style={s.google}>
+          <Button label={noWidow('Continuar con Google')} busy={busy === 'google'} busyColor="#1F1F1F" disabled={!!busy} dark onPress={() => { void run('google'); }} style={s.google}>
             <Image source={GOOGLE_G} style={s.g} accessibilityIgnoresInvertColors />
-            <Text style={s.googleText} allowFontScaling={true}>Continuar con Google</Text>
+            <Text style={s.googleText} allowFontScaling={true}>{noWidow('Continuar con Google')}</Text>
           </Button>
         )}
       </View>
@@ -123,7 +125,7 @@ export function SocialSignIn({ role, methods, last = null }: { role: 'foodie' | 
 const s = StyleSheet.create({
   block: { alignSelf: 'stretch' },
   // Siempre sobre la foto oscura de los accesos: el gris claro de su texto secundario.
-  hint: { ...Type.note, marginBottom: 8, color: 'rgba(255,255,255,0.76)' },
+  hint: { ...Type.note, marginBottom: 8, color: Colors.textSecondaryDark },
   wrap: { alignSelf: 'stretch', gap: 12 },
   apple: { height: Layout.button, alignSelf: 'stretch' },
   // El tema claro de la guía de marca de Google, tal cual: fondo #FFFFFF, filo de 1 pt #747775

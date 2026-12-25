@@ -16,6 +16,7 @@ import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { shareReview } from '@/lib/share-review';
 import { SHEET_SPRING, EDGE_BACK } from '@/lib/sheet-motion';
 import { Layout, useTheme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { useReviewPosts } from '@/lib/use-review-posts';
 import { measureView, takeZoom, zoomSource, type ZoomRect } from '@/lib/zoom-transition';
 
@@ -59,6 +60,10 @@ export default function ProfilePostsScreen() {
   const showing = useRef<string[]>([from]);
   const ready = useRef(false);
   const dragX = useRef(new Animated.Value(0)).current;
+  // Reducir movimiento: si no se suelta para regresar, vuelve a su lugar sin resorte.
+  const reduce = useReduceMotion();
+  const reduceRef = useRef(reduce);
+  reduceRef.current = reduce;
 
   // Sin lo que dejó el perfil (la app se reinició), se vuelven a pedir.
   useEffect(() => {
@@ -144,8 +149,12 @@ export default function ProfilePostsScreen() {
 
   // Desde la orilla izquierda (iOS): la pantalla sigue al dedo y, al soltar, regresa a su cuadro.
   const dragStart = useRef<ZoomRect | null>(null);
+  const snapBack = () => { if (reduceRef.current) dragX.setValue(0); else Animated.spring(dragX, { toValue: 0, ...SHEET_SPRING }).start(); };
   const edge = useRef(PanResponder.create({
-    onStartShouldSetPanResponder: () => true,
+    // Como push-screen: solo un arrastre claro desde la orilla en iOS; en Android lo hace el gesto de atrás.
+    onMoveShouldSetPanResponderCapture: (_event, gesture) => Platform.OS === 'ios' && !closing.current
+      && gesture.x0 <= EDGE_BACK.edge && gesture.dx > 8 && gesture.dx > Math.abs(gesture.dy) * 1.5,
+    onPanResponderTerminationRequest: () => false,
     onPanResponderGrant: () => {
       dragStart.current = null;
       void measureView(photoViews.current[showing.current[0]]).then((rect) => { dragStart.current = rect; });
@@ -153,9 +162,9 @@ export default function ProfilePostsScreen() {
     onPanResponderMove: (_event, gesture) => dragX.setValue(Math.max(0, gesture.dx)),
     onPanResponderRelease: (_event, gesture) => {
       if (gesture.dx > screenWidth * EDGE_BACK.distance || gesture.vx > EDGE_BACK.velocity) void dismissRef.current(Math.max(0, gesture.dx), dragStart.current);
-      else Animated.spring(dragX, { toValue: 0, ...SHEET_SPRING }).start();
+      else snapBack();
     },
-    onPanResponderTerminate: () => Animated.spring(dragX, { toValue: 0, ...SHEET_SPRING }).start(),
+    onPanResponderTerminate: () => snapBack(),
   })).current;
 
   const onNear = useRef(({ viewableItems }: { viewableItems: ViewToken[] }) => {

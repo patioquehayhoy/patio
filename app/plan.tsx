@@ -1,10 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, Stack } from 'expo-router';
+import { Stack } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { Group } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { getMyPlan, type MyPlan } from '@/lib/business-pro';
@@ -121,7 +123,7 @@ export default function Plan() {
 
   return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
     <Stack.Screen options={{ headerShown: false }} />
-    <NavBar onBack={() => router.back()} />
+    <NavBar onBack={() => goBack('/perfil')} />
     <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
       {/* Pro se ofrece solo con el cobro encendido; con Pro activo se muestra
           como tu plan. */}
@@ -165,14 +167,12 @@ export default function Plan() {
       </View>)}</>}
 
       {available && <View style={s.footer}>
-        <TouchableOpacity activeOpacity={0.7} disabled={busy !== null} onPress={() => act('restore')} accessibilityRole="button" style={s.link}>
-          <Text style={[s.linkText, { color: theme.textSecondary }]}>Restaurar compras</Text>
-        </TouchableOpacity>
+        <TextButton label="Restaurar compras" size={15} disabled={busy !== null} busy={busy === 'restore'} onPress={() => act('restore')} />
         <Text style={[s.legal, { color: theme.textSecondary }]}>{noWidow('La suscripción se renueva automáticamente. Puedes cancelarla desde tu tienda.')}</Text>
-        {(['privacy', 'terms'] as const).map((kind) => <TouchableOpacity activeOpacity={0.7} key={kind} onPress={() => {
+        {(['privacy', 'terms'] as const).map((kind) => <TextButton key={kind} label={kind === 'privacy' ? 'Aviso de privacidad' : 'Condiciones de suscripción'} size={15} accessibilityRole="link" onPress={() => {
           const url = subscriptionLegalUrls()?.[kind];
           if (url) void Linking.openURL(url).catch(() => Alert.alert(noWidow('No pudimos abrir el enlace'), noWidow('Inténtalo de nuevo.')));
-        }} accessibilityRole="link" style={s.link}><Text style={[s.linkText, { color: theme.textSecondary }]}>{noWidow(kind === 'privacy' ? 'Aviso de privacidad' : 'Condiciones de suscripción')}</Text></TouchableOpacity>)}
+        }} />)}
       </View>}
       {notice ? <Text accessibilityLiveRegion="polite" style={[s.legal, { color: theme.textSecondary }]}>{noWidow(notice)}</Text> : null}
     </ScrollView>
@@ -208,7 +208,5 @@ const s = StyleSheet.create({
   rowText: { flex: 1, minWidth: 0, fontSize: 15, lineHeight: 20, paddingRight: 8 },
   cell: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
   footer: { marginTop: 24, alignItems: 'flex-start' },
-  link: { minHeight: 44, justifyContent: 'center' },
-  linkText: { fontSize: 15, lineHeight: 20 },
   legal: { marginTop: 8, fontSize: 13, lineHeight: 18 },
 });

@@ -8,7 +8,8 @@ import { Edge } from '@/components/edge';
 import { Lit, usePressed } from '@/components/group';
 import { iconCentering } from '@/lib/icon-optics';
 import { SHEET_SPRING } from '@/lib/sheet-motion';
-import { Radius, Type, useTheme, type Theme } from '@/lib/theme';
+import { Motion, Radius, Type, useTheme, type Theme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { noWidow } from '@/lib/typography';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
 
@@ -101,6 +102,8 @@ export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: A
   // el texto y el ícono a la derecha; lo que borra va en rojo, texto e ícono.
   const marks = options.some((option) => option.selected !== undefined);
   const estimatedHeight = options.length * 46 + options.filter((option) => option.description).length * 40 + options.filter((option) => option.sectionLabel).length * 32 + (title ? 34 : 0) + 12;
+  // Reducir movimiento: el menú no crece, solo se desvanece (HIG, Motion).
+  const reduce = useReduceMotion();
   const scale = useRef(new Animated.Value(0.9)).current;
   const opacity = useRef(new Animated.Value(0)).current;
   const [layout, setLayout] = useState<{ top?: number; bottom?: number; left: number; maxHeight: number } | null>(null);
@@ -137,14 +140,14 @@ export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: A
         setLayout({ bottom: screenHeight - above, left, maxHeight: spaceAbove });
       }
     });
-    scale.setValue(0.9);
+    scale.setValue(reduce ? 1 : 0.9);
     opacity.setValue(0);
     Animated.parallel([
-      Animated.spring(scale, { toValue: 1, ...SHEET_SPRING }),
-      Animated.timing(opacity, { toValue: 1, duration: 200, useNativeDriver: true }),
+      ...(reduce ? [] : [Animated.spring(scale, { toValue: 1, ...SHEET_SPRING })]),
+      Animated.timing(opacity, { toValue: 1, duration: Motion.ms, useNativeDriver: true }),
     ]).start();
     return () => { cancelled = true; };
-  }, [visible, anchorRef, scale, opacity, screenWidth, screenHeight, insets.top, insets.bottom, insets.left, insets.right, menuWidth, estimatedHeight]);
+  }, [visible, anchorRef, scale, opacity, screenWidth, screenHeight, insets.top, insets.bottom, insets.left, insets.right, menuWidth, estimatedHeight, reduce]);
 
   const runOption = useCallback((option: ActionSheetOption) => {
     if (option.afterDismiss) deferredAction.current = option.onPress;

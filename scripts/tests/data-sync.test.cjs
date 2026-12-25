@@ -391,6 +391,48 @@ test('«Hacer privada» is the last word: a change on its way never opens the li
   assert.equal((await collections.getCollection('local-1')).visibility, 'private');
 });
 
+// Tu lista es una página, como en Notion (Parco, 25 dic 2026, concepto A): lo que escribes se
+// guarda tal cual mientras escribes; al salir, la que quedó en blanco se borra, la que quedó sin
+// nombre se llama «Lista nueva» y la nota se limpia (renglones vacíos de más, espacios al final).
+test('your list is a page: what you write is kept as typed, a blank one is let go and an unnamed one is «Lista nueva»', async () => {
+  const f = fixture();
+  const collections = f.load('lib/collections.ts');
+  f.server.state.rpc = publishOk;
+  f.values.set('patio:collections:v1', JSON.stringify([ownList({ title: 'Comida corrida' })]));
+  const typed = 'Menos de $150: sopa, arroz y guisado.  \n\n\n\nCasi todas abren a la una. ';
+  await collections.writeCollectionText('local-1', { description: typed });
+  assert.equal((await collections.getCollection('local-1')).description, typed, 'nothing moves while you type');
+  await collections.setPlaceNote('local-1', A, 'La sopa de fideo.  ');
+  assert.equal((await collections.getCollection('local-1')).notes[A], 'La sopa de fideo.');
+  await collections.finishCollectionPage('local-1');
+  const kept = await collections.getCollection('local-1');
+  assert.equal(kept.description, 'Menos de $150: sopa, arroz y guisado.\n\nCasi todas abren a la una.');
+  await collections.syncSharedCollections();
+  const sent = f.server.sent.filter(([name]) => name === 'publish_collection').at(-1)[1];
+  assert.equal(sent.p_title, 'Comida corrida');
+  assert.equal(sent.p_description, kept.description);
+  assert.deepEqual(sent.p_notes, { [A]: 'La sopa de fideo.' });
+  await collections.setPlaceNote('local-1', A, '   ');
+  assert.equal((await collections.getCollection('local-1')).notes[A], undefined, 'an empty note is taken away');
+  // La que abriste con «+» y dejaste así no se guarda; con un lugar se queda y se llama «Lista nueva».
+  const blank = await collections.createCollection('');
+  assert.equal(collections.collectionTitle(blank), 'Lista nueva');
+  assert.equal(await collections.finishCollectionPage(blank.id), null);
+  assert.equal(await collections.getCollection(blank.id), null);
+  const quick = await collections.createCollection('');
+  await collections.writeCollectionText(quick.id, { title: '   ' });
+  await collections.setPatiosInCollection(quick.id, [B], true);
+  assert.equal((await collections.finishCollectionPage(quick.id)).title, 'Lista nueva');
+  // Una compartida nunca se borra sola, aunque se quede en blanco: su enlace ya existe.
+  f.values.set('patio:collections:v1', JSON.stringify([ownList({ title: '', patioIds: [] })]));
+  assert.equal((await collections.finishCollectionPage('local-1')).title, 'Lista nueva');
+  // Los límites: 60 el nombre, 5000 la nota y 2000 cada lugar (migración 20261225120000).
+  assert.equal([collections.LIST_TITLE_MAX, collections.LIST_NOTE_MAX, collections.PLACE_NOTE_MAX].join(), '60,5000,2000');
+  const sql = fs.readFileSync(path.join(root, 'supabase/migrations/20261225120000_notas_largas_en_listas.sql'), 'utf8');
+  assert.match(sql, /char_length\(description\) <= 5000/);
+  assert.match(sql, /char_length\(note\) <= 2000/);
+});
+
 // «Agregar al perfil» / «Quitar del perfil» (Spotify; Parco y Jev, 22 dic 2026): la lista sale en la
 // pestaña «Listas» de tu perfil; quitarla no la hace privada (su enlace sigue abriendo).
 test('a list goes on your profile as public and comes off with its link still working', async () => {

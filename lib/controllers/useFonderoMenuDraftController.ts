@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
+import { useOpenTab } from '@/lib/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 
@@ -321,6 +322,7 @@ export function cleanMenu(data: MenuData): MenuData {
 export function useFonderoMenuDraftController(initialData: MenuData, source: 'foto' | 'manual' = 'manual') {
   // El reloj de publicar: con foto ya corre desde la foto; a mano, desde que se abre el editor.
   useEffect(() => { if (source === 'manual' || !hasPublishStart()) markPublishStart(); }, [source]);
+  const openTab = useOpenTab();
   const [data, setRawData] = useState<MenuData>(() =>
     normalizeDraftPresentation(boardFromMenu(initialData.secciones.length ? initialData : emptyMenu()))
   );
@@ -943,7 +945,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     if (!getFonditaId() && !__DEV__) {
       Alert.alert(noWidow('Entra a tu negocio'), noWidow('Inicia sesión para publicar tu menú.'), [
         { text: 'Ahora no', style: 'cancel' },
-        { text: 'Entrar', onPress: () => router.push('/fondero-acceso') },
+        { text: 'Entrar', onPress: () => router.push({ pathname: '/fondero-acceso', params: { volver: '1' } }) },
       ]);
       return;
     }
@@ -971,9 +973,8 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
       // antes se abría el póster con «Publicado» y se veía otra vez). Cambiar
       // el de hoy no vuelve a avisar a quienes te siguen (el servidor avisa una
       // vez al día): dice «Actualizado». Lo programado dice cuándo sale.
-      router.dismissTo(schedule
-        ? { pathname: '/historial', params: { publicado: 'programado', at: schedule.publishAt } }
-        : { pathname: '/historial', params: { publicado: live ? 'actualizado' : 'hoy' } });
+      if (schedule) openTab('/historial', { publicado: 'programado', at: schedule.publishAt });
+      else openTab('/historial', { publicado: live ? 'actualizado' : 'hoy' });
       if (!cartaSaved) Alert.alert(noWidow('Tu menú ya está publicado'), noWidow('La carta no se guardó. Ábrela otra vez y publica cuando tengas conexión.'));
     } catch (error) {
       publishedRef.current = false;

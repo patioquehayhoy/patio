@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { ClampedNote } from '@/components/clamped-note';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { FriendsLine } from '@/components/friend-faces';
 import { GlassIcon } from '@/components/glass-icon';
@@ -190,7 +191,9 @@ function PublicCollection() {
             else if (Math.abs(y - toastScrollY.current) > 48) setSavedToast(false);
           } : undefined}>
           <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
-          {!!item.description && <Text style={[s.desc, { color: theme.text }]}>{noWidow(item.description)}</Text>}
+          {/* Lo que escribió, como texto de nota (17/22): una frase o toda una nota, en párrafos; pasando
+              de seis renglones, «… más» la abre ahí mismo (Parco, 25 dic 2026). */}
+          {!!item.description && <ClampedNote text={item.description} lines={6} style={[s.desc, { color: theme.text }]} containerStyle={s.descBox} />}
           {/* Un renglón: quien la armó a la izquierda y, a la derecha, gente que sigues y que
               sigue estos lugares (16 dic 2026). En la tuya, cuántos la guardaron: nunca quién. */}
           <View style={s.byline}>
@@ -240,7 +243,8 @@ const s = StyleSheet.create({
   author: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 8 },
   friends: { flexShrink: 1 },
   authorName: { ...Type.body, flexShrink: 1 },
-  desc: { ...Type.body, marginTop: 4 },
+  desc: { ...Type.headline, fontWeight: '400' },
+  descBox: { marginTop: 8 },
   places: { marginTop: 24 },
   saves: { ...Type.note, flexShrink: 1 },
   empty: { ...Type.body, marginTop: 24 },

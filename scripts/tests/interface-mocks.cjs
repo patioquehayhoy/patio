@@ -4,7 +4,15 @@
 const proxy = (value) => new Proxy({}, { get: () => value });
 const tokens = {
   Layout: proxy(16), Radius: { tag: 6, section: 8, compact: 9, filter: 10, option: 11, control: 12.5, row: 12, card: 18, sheet: 26, phone: 44 }, IconSize: proxy(20), Press: { control: 0.7, filled: 0.85 },
-  Type: proxy({}), Fonts: { brand: 'brand' }, Spacing: proxy(16),
+  Type: proxy({}), Fonts: { brand: 'brand' }, Spacing: proxy(16), Motion: { ms: 200, wait: 500 },
+};
+/** La acción en texto (components/text-button) dibujada como la pieza: se toca, se lee y dice si está apagada. */
+const drawnTextButton = (props) => {
+  const off = !!(props.disabled || props.busy);
+  return { type: 'TouchableOpacity', props: {
+    ...props, accessibilityRole: props.accessibilityRole ?? 'button', accessibilityLabel: props.accessibilityLabel ?? props.label, disabled: off,
+    accessibilityState: { disabled: off, busy: !!props.busy, ...props.accessibilityState }, children: { type: 'Text', props: { children: props.label } },
+  } };
 };
 const pieces = {
   '@/components/group': {
@@ -27,6 +35,7 @@ const pieces = {
   '@/components/more-button': { MoreButton: 'MoreButton' },
   '@/components/choice': { Chip: 'Chip', DayDots: 'DayDots', Segmented: 'Segmented', IconTabs: 'IconTabs' },
   '@/components/compact-button': { CompactButton: 'CompactButton' },
+  '@/components/text-button': { TextButton: drawnTextButton, textButtonText: () => ({}) },
   '@/components/follow-button': { FollowButton: 'FollowButton' },
   // «Sus lugares» en un perfil (24 dic 2026): su mapa y sus giros; tiene su prueba en explore-sheet.
   '@/components/profile-places': { ProfilePlaces: 'ProfilePlaces' },
@@ -44,4 +53,4 @@ const pieces = {
 const drawnButton = (props) => ({ type: 'TouchableOpacity', props: { ...props, accessibilityRole: 'button', accessibilityLabel: props.accessibilityLabel ?? props.label, disabled: !!(props.disabled || props.busy), accessibilityState: { disabled: !!(props.disabled || props.busy), busy: !!props.busy } } });
 /** Recorre también lo que las piezas reciben por propiedad (a la izquierda y a la derecha). */
 const slots = (node) => [node.props?.children, node.props?.lead, node.props?.right, node.props?.accessory];
-module.exports = { tokens, pieces, slots, drawnButton };
+module.exports = { tokens, pieces, slots, drawnButton, drawnTextButton };

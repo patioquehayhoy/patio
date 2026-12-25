@@ -1,5 +1,6 @@
 import * as Haptics from 'expo-haptics';
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { Stack, useFocusEffect } from 'expo-router';
+import { goBack, useOpenTab } from '@/lib/navigation';
 import { useCallback, useRef, useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -28,6 +29,7 @@ type Picked = { uri: string; width?: number; height?: number };
 // se ven con la imagen en la ficha. La imagen, si la marca la tiene, es cuadrada, como un
 // post de Instagram (2 dic 2026).
 export default function PromotionScreen() {
+  const openTab = useOpenTab();
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const [text, setText] = useState('');
@@ -96,7 +98,7 @@ export default function PromotionScreen() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Promoción" onBack={() => router.back()} />
+      <NavBar title="Promoción" onBack={() => goBack('/hoy')} />
       <NoticeStrip placeName={name} text={line} write={state === 'sent' ? undefined : {
         max: NOTICE_LINE_MAX,
         value: text,
@@ -132,7 +134,7 @@ export default function PromotionScreen() {
             onPress={() => { void pickImage(); }}
           />
           {!!image && (
-            <Row lead={<IconTile icon="trash-outline" color={theme.danger} />} title="Quitar imagen" color={theme.danger} disabled={state === 'sending'}
+            <Row lead={<IconTile icon="trash-outline" color={theme.danger} />} title="Quitar foto" color={theme.danger} disabled={state === 'sending'}
               onPress={() => { setImage(null); }} />
           )}
         </Group>
@@ -143,7 +145,7 @@ export default function PromotionScreen() {
       <ActionBar>
         {!!error && <Text accessibilityLiveRegion="polite" style={[s.note, { color: theme.accent }]}>{noWidow(error)}</Text>}
         {state === 'sent'
-          ? <Button label="Ver en tu ficha" onPress={() => router.push('/mi-patio')} />
+          ? <Button label="Ver en tu ficha" onPress={() => openTab('/mi-patio')} />
           : <Button label={label} busy={state === 'sending'} disabled={!!missing} onPress={() => { void send(); }} />}
       </ActionBar>
     </KeyboardAvoidingView>

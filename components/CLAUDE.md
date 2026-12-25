@@ -58,8 +58,16 @@ demás:
   y la fila no se ve hasta saberlo), con el primer aro en 16: nada se corta y con letra grande crecen
   todos. Cuenta lo que reseñó y lo de las listas de su perfil, solo lugares que están en Patio, y se
   pone al día cada vez que vuelves al perfil. Tocar uno abre el Mapa con esa persona en el buscador
-  y, si es un giro, ese giro en Filtros: desde tu perfil cambia a la pestaña Mapa; desde el de alguien
-  regresa al Mapa de abajo (`dismissTo`). Sin rango ni insignias (Jev: rango 4 %). La orilla izquierda
+  y, si es un giro, ese giro como segundo token junto a ella («Pilar N.» «Fonditas», como Mail; Parco,
+  25 dic 2026, opción B de `docs/design/sus-lugares-token-2026-12-25.png`): tus Filtros no se tocan,
+  quitar el giro deja todos sus lugares y quitarla a ella quita los dos. La ‹ del buscador regresa a
+  su perfil, como cerrar una historia. Sus lugares no se guardan juntos: cada uno desde su ficha.
+  Un lugar se agrega a una lista con el marcador de vidrio junto a compartir en su ficha, lo sigas o
+  no (lleno si ya está en alguna; opción B de `docs/design/agregar-a-lista-2026-12-25.png`), y en
+  las filas con «Agregar a una lista»: la misma palabra y el mismo ícono en todos lados.
+  Desde tu perfil cambia a la pestaña Mapa; desde el de alguien regresa al Mapa de abajo y, si abajo
+  hay otra pestaña, esa pasa a ser el Mapa (`lib/open-map.ts`; con `dismissTo` solo, salía un Mapa
+  enmarcado encima de la ficha). Sin rango ni insignias (Jev: rango 4 %). La orilla izquierda
   sigue regresando (`EDGE_BACK`). Es excepción del sistema (el aro, el ícono de 24 y el paso), escrita
   en `interface-system.test.cjs`.
 - Reseñas: las mismas publicaciones que se abren desde una foto.
@@ -287,6 +295,89 @@ Lo cuida `scripts/tests/interface-system.test.cjs`.
 Lo cuidan `scripts/tests/patio-menu-availability.test.cjs`, `explore-sheet.test.cjs` e
 `interface-system.test.cjs`.
 
+## Revisión general: que todo se mueva, suene y regrese igual (Parco, 25 dic 2026)
+
+Parco pidió revisar la app entera en flujos, botones, deslizar, zoom, color, letra y medidas.
+- **Pestañas** (`lib/navigation.ts`): ir a una pestaña desde cualquier pantalla u hoja es lo
+  mismo que tocarla abajo (`useOpenTab`): si ya está en la pila, se cierra lo de encima y recibe lo
+  que se le pidió; si no, se cierra todo y pasa a ser la raíz. Antes, `push` apilaba una pestaña
+  sobre otra (publicar, «Ver en tu ficha», Reseñas, los avisos). Nadie hace `push` ni `navigate` a
+  una pestaña ni usa `dismissTo` fuera de ahí; la única excepción es el Mapa sobre tu ficha
+  («Sucursales»).
+- **«‹» y «✕»** regresan con `goBack(fallback)`; si la pantalla se abrió sola (un enlace o un
+  aviso con la app cerrada), van a su pestaña.
+- **Entrar** (`lib/after-access.ts`, `useFinishAccess`) regresa a quien lo pidió. El negocio que
+  entra a media publicación regresa a su menú (`volver=1` desde el editor y la cámara); si no hay
+  a dónde, a Hoy.
+- **Cambiar de papel y cerrar sesión** dejan una sola raíz (`resetTo`): la puerta del negocio,
+  «Cerrar sesión», «Cambiar a tu perfil» y «Ver bienvenida». El alta del negocio sale a Hoy con
+  `openTab`.
+- Avisar, Aviso especial y los dos accesos entran desde la derecha, como lo demás (`PUSHED`).
+- **Un solo tiempo**: `Motion.ms` (200). Solo llevan números propios los tiempos de Apple del
+  editor y de deslizar filas (menu-composer 250; swipe-row 120, 200 y 150).
+- **Reducir movimiento** (`lib/use-reduce-motion.ts`): lo que se desliza, crece o rebota aparece
+  con un fundido o en su lugar, y lo que sigue al dedo no cambia. Lo hacen las hojas de listas, el
+  menú anclado, el platillo en grande, el me gusta, los filtros, el interruptor, la barra de abajo,
+  las fotos de una reseña, el Mapa y la ficha. `push-screen` lo lee por su cuenta
+  porque decide antes de entrar.
+- **Seguir** vibra (`selectionAsync`) cuando el cambio quedó, al seguir y al dejar de seguir; no
+  vibra si falla ni al abrir la pregunta. `FollowButton` no vibra: vibra quien hace el cambio.
+  «Dejar de seguir» siempre pregunta: en el perfil, en Hoy y en las listas de personas. Guardar
+  en la ficha vibra igual.
+- **Vidrio**: en los accesos y la cámara, el círculo es `GlassIcon onPhoto` (el flash, con
+  `selected`). El `CompactButton` de vidrio usa `theme.glass`, y las hojas llevan `SheetGrabber`
+  (el Mapa, con 8 abajo).
+- **Color**: la entrada, la bienvenida y los accesos usan los tokens oscuros de `Colors`
+  (`bgDark`, `textSecondaryDark`, `dangerDark`), no números.
+- **La reseña** sube desde abajo, así que cierra con ✕ («Cerrar»), como Comentarios.
+- **Monument desde 20**: solo el par de marca bajo el logo, en la entrada y en el acceso del
+  negocio, va en 15, con su motivo escrito en la prueba.
+- **La hora del horario se queda abierta** (decisión 3 de `docs/design/decisiones-pendientes-2026-12-25.png`):
+  giras la hora y los minutos y se cierra al tocar afuera o con atrás en Android, como el selector
+  compacto de Apple (HIG, Pickers: «Within the modal view, people can make multiple edits to dates
+  and times before tapping outside the view to confirm their choices»). Antes se cerraba sola a los
+  1.1 s y, si te detenías entre la hora y los minutos, se cerraba en medio.
+- **Pantallas que nadie abría** (decisión 4): se borraron `app/guardar/[id]` (el «Guardar» de antes;
+  hoy es «Agregar a una lista»), `app/vistos`, `app/actividad` (solo mandaba a Guardados),
+  `components/collapsing-header` y el controlador de Vistos. Siguen en git.
+Lo cuidan `push-navigation.test.cjs` e `interface-system.test.cjs`.
+
+## La lista es una página, como en Notion (Parco, 25 dic 2026, concepto A)
+
+«Debe ser a la hora de crear una lista casi como Notion… si tú quieres puedes escribir una nota
+entera»: también para periodistas y medios, y sin quitarle nada a quien solo quiere juntar lugares.
+Still aprobado: `docs/design/agregar-lugares-lista-2026-12-25.png` (la lista más ligera y el selector A).
+- **Tu lista** (`app/coleccion/[id].tsx`, entra desde la derecha): el nombre, en la letra de marca, y
+  la nota se escriben ahí mismo, sin «Editar». La nota es una frase o toda una nota, también pegada de
+  Notas o de la compu: hasta 5000 letras (cada lugar, 2000; el nombre, 60). Se guarda sola a los
+  400 ms de dejar de escribir, al salir de cada campo y al irte (`writeCollectionText`,
+  `setPlaceNote`); «Listo» en acento baja el teclado y, sin teclado, arriba quedan «···» y compartir.
+  Mientras escribes al final de la nota, el renglón no se va bajo el teclado (iOS solo lo acomoda al
+  abrirlo).
+- **«+» en Listas** crea la lista en blanco y abre su página escribiendo el nombre (`nueva=1`). Al
+  irte, la que quedó en blanco (sin nombre, nota ni lugares, y privada) se borra, como una nota vacía
+  en Notas, y la que quedó sin nombre se llama «Lista nueva» (`finishCollectionPage`,
+  `collectionTitle`). Al mover lugares, el destino nuevo se sigue nombrando en la hoja. «Ver lista» es
+  lo primero del «···» de cada lista; tocar la fila sigue filtrando el Mapa.
+- **La nota de cada lugar** va en su fila: entre comillas, como la ve quien abre la lista, o «Agregar
+  nota» en gris, y se escribe ahí mismo. Con VoiceOver, desde las acciones de la fila («Escribir
+  nota»).
+- «+ Agregar lugares» va en texto naranja (`TextButton icon`), sin botón grande (Parco: «chafa»);
+  «Ver en el mapa» pasó al «···».
+- **Agregar lugares** (`app/agregar-lugares/[id].tsx`, opción A, como Spotify y Apple Music): pantalla
+  completa que sube desde abajo, el buscador de siempre y, sin buscar, «vistos hace poco» y «los que
+  sigues». Tocar un lugar lo agrega en ese momento (el marcador se llena en tinta, como en la ficha,
+  con el golpecito de elegir) y tocarlo otra vez lo quita; «Listo» regresa sin confirmar nada. Busca
+  por nombre, colonia o giro: primero los que empiezan como escribiste y luego los más cercanos.
+- **La nota publicada** (`components/clamped-note.tsx`, `ClampedNote`): en la lista de alguien, 17 en
+  regular con sus párrafos a 12 y «… más» a los seis renglones, que la abre ahí mismo; en el índice de
+  listas del perfil, dos renglones sin abrir. Mide cada párrafo con una copia invisible y nunca deja
+  viuda. Mientras escribes, los párrafos se ven como los escribes, como en Notas: un campo de React
+  Native no separa párrafos.
+- El servidor acepta 5000 y 2000 con la migración 20261225120000 (antes, 240 y 300).
+Lo cuidan `library-controls.test.cjs`, `data-sync.test.cjs`, `community-flows.test.cjs` y
+`push-navigation.test.cjs`.
+
 ## QA de Parco del 22 dic 2026, noche: brincos del mapa, engrane y fotitos
 
 - **Filtros y Listas bajan con lo que enseñaban** (`LibrarySheet`): al cerrar, quien la abre ya
@@ -384,7 +475,23 @@ historias):
   modal debajo de él). El deslizamiento lo dibuja `PushScreen` con `ZOOM_SPRING` (Apple no
   publica el de su navegación) y, con Reducir movimiento, 200 ms de desvanecido.
 - La orilla (16) y cuándo se suelta (30 % o 0.5) son `EDGE_BACK`, igual en el zoom.
-- La ficha sigue subiendo desde abajo encima del mapa y se cierra jalando (como Apple Maps).
+- **Mientras se mueve** (entra, se va o sigue al dedo) lleva las esquinas del teléfono
+  (`Radius.phone`, 44) y el contorno de lo que flota (`Edge`), como el panel de Claude (Parco,
+  25 dic 2026, opción B de `docs/design/deslizar-de-lado-2026-12-25.png`): en oscuro la sombra sola
+  no se veía y no había división. Quieta, vuelve a ser recta y nada se recorta. Regresar sigue
+  siendo desde la orilla: desde cualquier parte chocaría con lo que se desliza de lado adentro
+  (sus lugares, las fotos de una reseña).
+- **Nada se queda esperando** (QA de Parco, 25 dic 2026: «se quedan un tanto lentas… el contorno se
+  queda ahí un poco y luego se quita»): el resorte de Apple tarda 0.82 s en darse por terminado y
+  desde 0.66 ya se ve en su lugar. Ahora termina a menos de un punto y a menos de 20 pt/s (`rest`), el
+  contorno se desvanece en el último décimo del camino (aparece igual al despegarse) y, al soltar,
+  regresar o quedarse sigue con la velocidad del dedo, como iOS. Soltar para quedarse termina en
+  0.29 s y no en 0.49.
+- La ficha sigue subiendo desde abajo encima del mapa y se cierra jalando hacia abajo, como las
+  hojas (Parco, 25 dic 2026, decisión 2 de `docs/design/decisiones-pendientes-2026-12-25.png`): se
+  decide al soltar, a los 64 o con un jalón rápido (`shouldDismissSheet`), y sin vibrar. Antes se
+  cerraba a los 93 con el dedo encima y vibraba: si jalabas para ver la foto y te arrepentías, ya se
+  había ido.
 Lo cuida `scripts/tests/push-navigation.test.cjs`.
 
 ## La letra sin sus archivos (3 dic 2026)
@@ -575,10 +682,11 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   negritas.
 - Tocar el mapita abre Mapas (Google Maps en Android) directo, sin escoger a pie o en auto
   (`openInMaps`): la app de mapas usa el modo de la persona, como Google Maps.
-- La tiendita regresa al Mapa de abajo buscando el lugar (`router.dismissTo` con `buscar` y `vez`;
-  con `navigate` se abría otro Mapa encima de la ficha, enmarcado y sin buscador, QA del 22 dic
-  2026): el buscador a la vista con el nombre y sin teclado, y el mapa encuadra todas sus
-  sucursales. Desde tu ficha (Mi Patio es pestaña), el Mapa entra encima.
+- La tiendita regresa al Mapa de abajo buscando el lugar (`openMap` de `lib/open-map.ts`, con
+  `buscar` y `vez`: lo mismo que tocar el Mapa abajo, ver «Revisión general»; con `navigate` se abría
+  otro Mapa encima de la ficha, enmarcado y sin buscador, QA del 22 dic 2026): el buscador a la vista
+  con el nombre y sin teclado, y el mapa encuadra todas sus sucursales. Desde tu ficha (Mi Patio es
+  pestaña), el Mapa entra encima: es el único `push` a una pestaña que permite la prueba.
 - Sin mapa en grande dentro de Patio ni ruta dibujada (16 dic 2026): Parco sintió esa pantalla a
   medias; se borraron `app/mapa/[id]`, `lib/route.ts`, `lib/travel.ts` y `modules/patio-rutas`
   (siguen en git, commit 71d58db).
@@ -605,6 +713,15 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
   Lo que no es `Row` y también se ilumina usa `usePressed` + `Lit` (`MenuRow`).
 - `Button` es el único botón de 50: `accent`, `ink`, `neutral` (gris), `danger`, `glass`
   (solo entrada y bienvenida); `disabled` con el texto de lo que falta; `dark` sobre foto.
+- `TextButton` (Parco, 25 dic 2026, contraste de pesos; `docs/design/botones-de-texto-pesos-2026-12-25.png`):
+  toda acción en texto, sin fondo. El peso dice cuál importa: `accent`, seminegrita en naranja, la que
+  se espera ahí (una por barra o aviso: «Listo», «Crear», «Compartir como imagen»); `neutral`, normal
+  en gris, las demás («Cancelar», «Organizar», «Limpiar», «Ahora no», «Todos»); `danger`, normal en
+  rojo, lo que borra («Salir del equipo», «Eliminar este lugar»). 16 sola o en la barra de arriba; 15
+  en un renglón, un aviso o la letra chica. `onDark` sobre la foto de la entrada y la bienvenida. La
+  que vive dentro de otra pieza (la rueda de «Quitar») toma su letra de `textButtonText`. Antes cada
+  pantalla dibujaba la suya: para lo mismo había 3 tamaños, 2 pesos y 5 colores. Se quedan en 13 y
+  en su renglón «Cancelar» del campo de comentario y «Ver en el menú» de la foto de una reseña.
 - `ActionBar` (21 dic 2026; Parco: «no me gusta cómo se corta»): la barra fija de abajo con el
   botón de la pantalla. Va abajo de la lista, nunca encima, y su orilla lleva el filo de barra
   fija, así que lo que no cabe se corta en ese filo; la lista termina a 24. Adentro, 12 arriba y

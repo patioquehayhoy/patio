@@ -249,7 +249,7 @@ test('glass fills its whole shape: the contour goes on top, never on the view th
   // en su propia vista encima del vidrio y dos que flotan con fondo propio.
   const EDGE_IN_STYLE = new Set([
     'components/edge.tsx',
-    'components/collapsing-header.tsx', 'components/rename-dialog.tsx',
+    'components/rename-dialog.tsx',
   ]);
   assert.deepEqual(sources.filter(({ rel, sf }) => /floatingEdge\(/.test(sf.getFullText()) && !EDGE_IN_STYLE.has(rel)).map(({ rel }) => rel), []);
   const read = (rel) => fs.readFileSync(path.join(root, rel), 'utf8');
@@ -320,6 +320,42 @@ test('loading a screen: nothing for half a second, then the shape of what comes,
   assert.match(activity, /\{!ready \? \(\n\s+<Loading label="Cargando tu actividad"/);
   // Ninguna pantalla vuelve a escribir «Cargando…» ni a dibujar su propia rueda de cargar.
   assert.deepEqual(sources.filter(({ sf }) => /AgentSpinner|FoodieLoading|accessibilityLabel="Cargando"|'Cargando…'/.test(sf.getFullText())).map(({ rel }) => rel), []);
+});
+
+test('motion: one time for the app and Reduce Motion everywhere something slides, grows or bounces on its own', () => {
+  // Revisión general (25 dic 2026): había 110, 120, 180, 200 y 250 escritos a mano y quince piezas
+  // que se deslizaban o crecían igual con Reducir movimiento. Apple (HIG, Motion): «Make motion
+  // optional»; con la preferencia, lo que se desliza o crece se desvanece o llega a su lugar, y lo
+  // que sigue al dedo sigue al dedo.
+  const literal = [];
+  const motionFiles = [...sources.map(({ rel }) => rel), ...fs.readdirSync(path.join(root, 'lib')).filter((name) => /\.tsx?$/.test(name)).map((name) => `lib/${name}`)];
+  for (const rel of motionFiles) {
+    const text = fs.readFileSync(path.join(root, rel), 'utf8');
+    for (const match of text.matchAll(/duration: (\d+)|LayoutAnimation\.create\((\d+)/g)) literal.push(`${rel} ${match[1] ?? match[2]}`);
+  }
+  // Las únicas cifras propias, con su motivo: deslizar filas sigue los tiempos de iOS (components/
+  // CLAUDE.md, «Tiempos de Apple») y el acomodo del editor también (0.25 s).
+  assert.deepEqual(literal, [
+    'components/menu-composer.tsx 250',
+    'components/swipe-row.tsx 120',
+    'components/swipe-row.tsx 200',
+    'components/swipe-row.tsx 150',
+  ]);
+  const hook = fs.readFileSync(path.join(root, 'lib/use-reduce-motion.ts'), 'utf8');
+  assert.match(hook, /AccessibilityInfo\.isReduceMotionEnabled\(\)/);
+  assert.match(hook, /addEventListener\('reduceMotionChanged'/, 'it follows the setting while the app is open');
+  for (const rel of [
+    'components/library-sheet.tsx', 'components/save-to-list-sheet.tsx', 'components/action-sheet.tsx', 'components/dish-peek.tsx',
+    'components/like-burst.tsx', 'components/foodie-filter-bar.tsx', 'components/toggle-switch.tsx', 'components/review-photo.tsx',
+    'components/zoom-flight.tsx', 'components/placeholder.tsx', 'lib/tab-bar-visibility.tsx',
+    'lib/use-explore-sheet.ts', 'app/foodie/publicaciones.tsx', 'app/patio/[id].tsx',
+  ]) assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /import \{ useReduceMotion \} from '@\/lib\/use-reduce-motion';/, rel);
+  // Las hojas no se deslizan solas con la preferencia: se desvanecen en su lugar.
+  for (const rel of ['components/library-sheet.tsx', 'components/save-to-list-sheet.tsx']) {
+    assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /Animated\.timing\(fade, \{ toValue: 1, duration: Motion\.ms, useNativeDriver: true \}\)/, rel);
+  }
+  // push-screen decide antes de entrar (lee la preferencia una vez, sin el gancho).
+  assert.match(fs.readFileSync(path.join(root, 'components/push-screen.tsx'), 'utf8'), /isReduceMotionEnabled/);
 });
 
 test('the wheel goes where you touched: the system one, in place, the size of what it replaces, and busy', () => {
@@ -458,7 +494,7 @@ test('there are no lines between rows', () => {
     if (!style || POSTER.test(context.rel) || OK.has(`${context.rel} ${style.name}`) || /^corner(TL|TR|BL|BR)$/.test(style.name)) return;
     if (style.props.borderTopWidth || style.props.borderBottomWidth) wrong.push(`${context.at(context.node)} ${style.name}`);
     // Una línea dibujada como vista: solo la orilla de una barra y los apartados del manifiesto.
-    if (style.props.height === 'StyleSheet.hairlineWidth' && !/^app\/(manifiesto|perfil-editar)\.tsx$|^components\/collapsing-header\.tsx$/.test(context.rel)) wrong.push(`${context.at(context.node)} ${style.name}`);
+    if (style.props.height === 'StyleSheet.hairlineWidth' && !/^app\/(manifiesto|perfil-editar)\.tsx$/.test(context.rel)) wrong.push(`${context.at(context.node)} ${style.name}`);
   });
   assert.deepEqual(wrong, []);
 });
@@ -480,7 +516,7 @@ test('every text says its size: nothing falls back to 14', () => {
         const style = attrs.find((attr) => attr.name?.getText(sf) === 'style')?.initializer?.getText(sf) ?? '';
         // Un enlace dentro de otro texto toma su tamaño.
         const nested = inside || attrs.some((attr) => attr.name?.getText(sf) === 'suppressHighlighting');
-        if (!nested && !/fontSize|Type\./.test(style) && ![...style.matchAll(/\b(?:s|styles|sh|rowStyles)\.(\w+)/g)].some((match) => sized[match[1]]) && !/\bstyle\b.*\bstyle\b/.test(style)) {
+        if (!nested && !/fontSize|Type\.|textButtonText\(/.test(style) && ![...style.matchAll(/\b(?:s|styles|sh|rowStyles)\.(\w+)/g)].some((match) => sized[match[1]]) && !/\bstyle\b.*\bstyle\b/.test(style)) {
           wrong.push(`${rel}:${sf.getLineAndCharacterOfPosition(node.getStart(sf)).line + 1}`);
         }
         ts.forEachChild(node, (child) => walk(child, true));
@@ -648,6 +684,22 @@ test('arriving at a dish: a third down, lit in the system gray, gone with your f
   assert.match(ficha, /AccessibilityInfo\.setAccessibilityFocus\(tag\)/);
 });
 
+test('an action in text is one piece: the weight says which one matters (Parco, 25 dic 2026)', () => {
+  // docs/design/botones-de-texto-pesos-2026-12-25.png: lo que se espera, seminegrita en acento; lo demás,
+  // normal en gris; lo que borra, normal en rojo. 16 sola o en la barra de arriba, 15 en un renglón o aviso.
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  const piece = read('components/text-button.tsx');
+  assert.match(piece, /fontWeight: tone === 'accent' \? '700' : '400'/);
+  assert.match(piece, /onDark \? Colors\.textSecondaryDark : theme\.textSecondary/);
+  assert.match(piece, /size === 16 \? \{ fontSize: Type\.row\.fontSize, lineHeight: Type\.row\.lineHeight \} : \{ fontSize: Type\.body\.fontSize, lineHeight: Type\.body\.lineHeight \}/);
+  const users = ['app/entrada.tsx', 'app/onboarding.tsx', 'app/equipo.tsx', 'app/foto-menu.tsx', 'app/historial.tsx', 'app/patio-smart.tsx', 'app/perfil-comunidad.tsx', 'app/plan.tsx', 'app/preview.tsx', 'app/punto-editar.tsx', 'components/foodie-filter-bar.tsx', 'components/library-sheet.tsx', 'components/save-to-list-sheet.tsx', 'components/selection-header.tsx'];
+  for (const file of users) assert.match(read(file), /<TextButton /, file);
+  // Los estilos que cada pantalla tenía para su propia acción en texto ya no existen.
+  const gone = /\b(createBtnText|createBtnDisabled|headerActionText|createText|closeText|cancelText|laterText|finishEditText|shareLinkText|deleteText|photoActionText|rowActionText|linkText|panelClear|buttonText)\b/;
+  for (const file of users) assert.doesNotMatch(read(file), gone, file);
+  assert.match(read('app/equipo.tsx'), /textButtonText\(theme, 'danger', 15\)/, '«Quitar» keeps its wheel but takes the letter of the piece');
+});
+
 test('the bar fixed at the bottom is one piece, with its edge (Parco, 21 dic 2026: «no me gusta cómo se corta»)', () => {
   const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
   const bar = read('components/action-bar.tsx');
@@ -716,7 +768,13 @@ test('one glass circle, two glasses like Apple: regular over the interface, clea
   const hero = ficha.slice(ficha.indexOf('<View style={[s.heroNav'), ficha.indexOf('{/* Card traslapada */}'));
   assert.equal((hero.match(/<GlassIcon /g) ?? []).length, (hero.match(/<GlassIcon onPhoto /g) ?? []).length, 'every circle over the photo is clear');
   assert.match(hero, /<ContentSafetyMenu targetType="patio" targetId=\{patioId\} onPhoto \/>/);
-  assert.match(ficha, /colors=\{PHOTO_SCRIM\}/);
+  assert.match(ficha, /colors=\{PHOTO_SCRIM\.colors\} locations=\{PHOTO_SCRIM\.locations\}/);
+  // El velo de arriba va con la foto (al jalar no queda una orilla) y el de abajo con el nombre,
+  // hasta donde empieza la carta (25 dic 2026).
+  assert.match(ficha, /resizeMode="cover"\n\s+\/>[\s\S]{0,400}<LinearGradient pointerEvents="none" colors=\{PHOTO_SCRIM\.colors\}/);
+  assert.match(ficha, /<View style=\{\[s\.hero, \{ height: heroHeight \}\]\}>[\s\S]{0,300}colors=\{HERO_SCRIM\.colors\}/);
+  // Agregar a una lista: el marcador junto a compartir, lo sigas o no (25 dic 2026).
+  assert.match(ficha, /<GlassIcon onPhoto name=\{inList \? 'bookmark' : 'bookmark-outline'\} onPress=\{\(\) => setSaveSheetVisible\(true\)\}\n\s+label="Agregar a una lista" \/>/);
   assert.equal((ficha.match(/<Edge radius=\{Radius\.compact\} onPhoto \/>/g) ?? []).length, 2, '«Siguiendo» and «Editar perfil» in the clear glass');
   assert.match(ficha, /<StatusBar style=\{overPhoto \|\| theme\.isDark \? 'light' : 'dark'\} \/>/);
 });
@@ -740,4 +798,36 @@ test('their places on a profile: rings of 60 with their name below, like Instagr
   assert.match(piece, /const tint = MAP_TINT\[theme\.isDark \? 'dark' : 'light'\];/, 'its map in the colors of the map');
   assert.deepEqual(sources.filter(({ rel, sf }) => rel !== 'components/profile-places.tsx' && /<ProfilePlaces\b/.test(sf.getFullText())).map(({ rel }) => rel), ['app/foodie/[id].tsx']);
   assert.match(fs.readFileSync(path.join(root, 'components/placeholder.tsx'), 'utf8'), /<Bone width=\{60\} height=\{60\} round \/>/, 'the loading shape of a profile has them too');
+});
+
+test('following feels the same everywhere: one tick once it is done, and «Siguiendo» always asks', () => {
+  // Revisión general (25 dic 2026): cada pantalla daba otra háptica (selección, impacto o ninguna) y
+  // el perfil de una persona dejaba de seguir sin preguntar. Suena cuando el cambio ya se hizo (si
+  // falla, no) y nunca al abrir la confirmación; «Dejar de seguir» se pregunta en todos lados.
+  const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+  assert.doesNotMatch(read('components/follow-button.tsx'), /Haptics/, 'the piece only draws; who changes it, ticks');
+  for (const rel of ['app/amigos.tsx', 'app/foodie/seguidores.tsx', 'app/foodie/[id].tsx', 'components/people-suggestions.tsx', 'components/place-list.tsx', 'components/today-post.tsx']) {
+    const text = read(rel);
+    assert.match(text, /Haptics\.selectionAsync\(\)\.catch\(\(\) => \{\}\)/, rel);
+    assert.doesNotMatch(text, /impactAsync\(Haptics\.ImpactFeedbackStyle\.Light\)\.catch\(\(\) => \{\}\);\n\s*\} catch/, rel);
+    assert.match(text, /Alert\.alert\(noWidow\('Dejar de seguir'\)/, `${rel}: «Siguiendo» asks first`);
+  }
+  assert.match(read('lib/controllers/usePatioDetailController.ts'), /const handleToggleSaved = useCallback\(async \(\) => \{[\s\S]*?Haptics\.selectionAsync\(\)\.catch\(\(\) => \{\}\);\n {2}\}, \[patio\]\);/);
+});
+
+test('Monument from 20; the only exception is the brand pair under the logo', () => {
+  // CLAUDE.md: «Fonts.brand (Monument) para identidad ≥ 20pt». El par «¿Qué hay hoy?» /
+  // «Saaaaaaabes.» bajo el logo de la bienvenida y del acceso del negocio va a 15: es parte del
+  // logotipo, no un título (revisión general, 25 dic 2026; excepción dicha a Parco).
+  const small = [];
+  visit((context) => {
+    const style = styleOf(context);
+    if (!style || style.props.fontFamily !== 'Fonts.brand' || POSTER.test(context.rel)) return;
+    const size = style.num('fontSize');
+    if (size !== null && size < 20) small.push(`${context.rel} ${style.name} ${size}`);
+  });
+  assert.deepEqual(small.sort(), [
+    'app/entrada.tsx claim 15', 'app/entrada.tsx tagline 15',
+    'app/fondero-acceso.tsx claim 15', 'app/fondero-acceso.tsx tagline 15',
+  ]);
 });

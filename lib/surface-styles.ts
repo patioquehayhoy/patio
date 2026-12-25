@@ -28,7 +28,27 @@ export const CLEAR_GLASS = {
  * es clara («If the underlying content is bright, consider adding a dark dimming layer of 35%
  * opacity»). Una foto puede ser clara en cualquier lado (un plato blanco): va siempre.
  */
-export const PHOTO_SCRIM = ['rgba(0,0,0,0.35)', 'rgba(0,0,0,0)'] as const;
+export const PHOTO_SCRIM = easedScrim(0.35, 0);
+
+/**
+ * Un velo negro que se desvanece sin que se vea dónde empieza ni dónde acaba: con dos colores
+ * (lineal) el ojo ve una orilla donde la pendiente cambia, una pleca sobre la foto (QA de Parco,
+ * 25 dic 2026). Con la curva suave (smoothstep) en 9 paradas, la sombra entra y sale en cero.
+ * `start` deja limpio el principio: el velo empieza a oscurecer ahí.
+ */
+export function easedScrim(from: number, to: number, start = 0): { colors: [string, string, ...string[]]; locations: [number, number, ...number[]] } {
+  const steps = 8;
+  const colors: string[] = [];
+  const locations: number[] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const eased = t * t * (3 - 2 * t);
+    colors.push(`rgba(0,0,0,${(from + (to - from) * eased).toFixed(3)})`);
+    locations.push(Number((start + (1 - start) * t).toFixed(4)));
+  }
+  if (start > 0) { colors.unshift(colors[0]); locations.unshift(0); }
+  return { colors: colors as [string, string, ...string[]], locations: locations as [number, number, ...number[]] };
+}
 
 /** Only detached controls cast a shadow; content and docked sheets stay flat. */
 export function floatingSurfaceShadow(isDark: boolean): ViewStyle {

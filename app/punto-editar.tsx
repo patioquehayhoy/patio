@@ -1,12 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { Stack, useLocalSearchParams } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { useEffect, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { DayDots } from '@/components/choice';
 import { Field } from '@/components/field';
 import { NavBar } from '@/components/nav-bar';
@@ -101,7 +103,7 @@ export default function PuntoEditarScreen() {
     setSaving(true);
     try {
       await savePunto(negocioId, { id, nombre, direccion, latitude: coords.latitude, longitude: coords.longitude, ...(dia ? { dias } : {}) });
-      router.back();
+      goBack('/mi-patio');
     } catch (error) {
       const rejected = error instanceof Error && /CONTENT_REJECTED/.test(error.message);
       Alert.alert(noWidow('No se guardó'), noWidow(rejected ? 'Patio no permite insultos ni lenguaje ofensivo.' : 'Revisa tu conexión e inténtalo otra vez.'));
@@ -117,7 +119,7 @@ export default function PuntoEditarScreen() {
         text: 'Eliminar',
         style: 'destructive',
         onPress: () => {
-          deletePunto(id).then(() => router.back()).catch(() => Alert.alert(noWidow('No se eliminó'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
+          deletePunto(id).then(() => goBack('/mi-patio')).catch(() => Alert.alert(noWidow('No se eliminó'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
         },
       },
     ]);
@@ -126,7 +128,7 @@ export default function PuntoEditarScreen() {
   return (
     <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar style={{ marginTop: insets.top }} onBack={() => router.back()} />
+      <NavBar style={{ marginTop: insets.top }} onBack={() => goBack('/mi-patio')} />
       {loading ? (
         <Loading label="Cargando el lugar" shape={<FormShape title fields={3} />} style={s.content} />
       ) : (
@@ -173,9 +175,7 @@ export default function PuntoEditarScreen() {
           </View>
 
           {!!id && (
-            <TouchableOpacity style={s.delete} onPress={remove} activeOpacity={0.7} accessibilityRole="button">
-              <Text style={s.deleteText}>{dia ? 'Eliminar este lugar' : 'Eliminar esta sucursal'}</Text>
-            </TouchableOpacity>
+            <TextButton label={dia ? 'Eliminar este lugar' : 'Eliminar esta sucursal'} tone="danger" onPress={remove} disabled={saving} style={s.delete} />
           )}
         </ScrollView>
       )}
@@ -195,7 +195,6 @@ function makeStyles(t: Theme) {
     help: { ...Type.body, marginTop: 8, marginBottom: 16, color: t.textSecondary },
     status: { marginTop: 8, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },
     statusText: { fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    delete: { marginTop: 32, minHeight: 44, justifyContent: 'center' },
-    deleteText: { fontSize: 15, lineHeight: 20, fontWeight: '600', color: t.danger },
+    delete: { marginTop: 32, alignItems: 'flex-start' },
   });
 }

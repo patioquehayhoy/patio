@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
 import { FollowButton } from '@/components/follow-button';
 import { FriendFaces } from '@/components/friend-faces';
@@ -65,7 +65,14 @@ function PlaceHead({ patio, followable }: { patio: Patio; followable: boolean })
       {followable && (
         // De 32 y del ancho de su palabra (en un post hay uno solo; en las listas miden igual).
         <FollowButton status={following ? 'accepted' : 'none'} name={patio.name} place post
-          onPress={() => { void toggleFavoritePatio(patio.id).then(() => getFavoritePatioIds()).then((ids) => setFollowing(ids.includes(patio.id))); }} />
+          onPress={() => {
+            const toggle = () => { void toggleFavoritePatio(patio.id).then(() => getFavoritePatioIds()).then((ids) => { setFollowing(ids.includes(patio.id)); Haptics.selectionAsync().catch(() => {}); }); };
+            if (!following) { toggle(); return; }
+            Alert.alert(noWidow('Dejar de seguir'), noWidow(`Dejarás de seguir ${patio.name}.`), [
+              { text: 'Cancelar', style: 'cancel' },
+              { text: 'Dejar de seguir', style: 'destructive', onPress: toggle },
+            ]);
+          }} />
       )}
     </View>
   );

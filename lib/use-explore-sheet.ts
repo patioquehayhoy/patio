@@ -2,11 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Keyboard, PanResponder } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
+import { Motion } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { SHEET_DISMISS_MS, SHEET_DRAG_ACTIVATION, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
 
 const SHEET_SPRING_JS = { ...SHEET_SPRING, useNativeDriver: false } as const;
 /** Lo que el teclado tarda en subir o bajar: el panel lo acompaña igual (`keyboardHeightAnim`). */
-const KEYBOARD_MS = 250;
+export const KEYBOARD_MS = 250;
 /** Lo más que una búsqueda espera antes de subir con su forma (`Motion.wait`, «Cargar»). */
 const SEARCH_WAIT_MS = 500;
 type Detent = 'medium' | 'large';
@@ -27,6 +29,16 @@ type Options = {
 // Logical dismissal and native removal are separate: navigation returns when
 // the list is dismissed, and only the current exit may remove its native view.
 export function useExploreSheet(options: Options) {
+  // Con Reducir movimiento, lo automático del panel (entrada y acomodo) llega sin resorte, en
+  // Motion.ms. Lo que sigue al dedo queda igual.
+  const reduceMotion = useReduceMotion();
+  const reduceRef = useRef(reduceMotion);
+  reduceRef.current = reduceMotion;
+  const settle = useCallback((value: Animated.Value, toValue: number, native: boolean) => (
+    reduceRef.current
+      ? Animated.timing(value, { toValue, duration: Motion.ms, useNativeDriver: native })
+      : Animated.spring(value, { toValue, ...(native ? SHEET_SPRING : SHEET_SPRING_JS) })
+  ).start(), []);
   const latest = useRef(options);
   latest.current = options;
   const [hidden, setHidden] = useState(false);
@@ -92,9 +104,9 @@ export function useExploreSheet(options: Options) {
     restY.current = next === 'medium' ? latest.current.mediumGap : 0;
     detent.current = next;
     setSheetDetent(next);
-    Animated.spring(sheetTopExtra, { toValue: restY.current, ...SHEET_SPRING_JS }).start();
-    Animated.spring(sheetTranslateY, { toValue: 0, ...SHEET_SPRING }).start();
-  }, [sheetTopExtra, sheetTranslateY]);
+    settle(sheetTopExtra, restY.current, false);
+    settle(sheetTranslateY, 0, true);
+  }, [settle, sheetTopExtra, sheetTranslateY]);
 
   const activateSheetHandle = useCallback(() => {
     if (!visible.current || dismissing.current) return;
@@ -105,9 +117,9 @@ export function useExploreSheet(options: Options) {
   }, [dismissSheet, settleSheetToDetent]);
 
   const restorePosition = useCallback(() => {
-    Animated.spring(sheetTopExtra, { toValue: restY.current, ...SHEET_SPRING_JS }).start();
-    Animated.spring(sheetTranslateY, { toValue: 0, ...SHEET_SPRING }).start();
-  }, [sheetTopExtra, sheetTranslateY]);
+    settle(sheetTopExtra, restY.current, false);
+    settle(sheetTranslateY, 0, true);
+  }, [settle, sheetTopExtra, sheetTranslateY]);
 
   // Stable handlers read current state rather than the first render's search.
   const sheetPanResponder = useMemo(() => PanResponder.create({
@@ -187,7 +199,7 @@ export function useExploreSheet(options: Options) {
       sheetTopExtra.setValue(restY.current);
       sheetTranslateY.setValue(latest.current.windowHeight);
       setSheetView({ mounted: true, filtering: latest.current.isFiltering });
-      Animated.spring(sheetTranslateY, { toValue: 0, ...SHEET_SPRING }).start();
+      settle(sheetTranslateY, 0, true);
     } else {
       // Exactly one exit, including swipe. A cancelled or stale completion
       // cannot unmount a newer search or run after the screen is removed.
@@ -204,7 +216,7 @@ export function useExploreSheet(options: Options) {
       sheetTranslateY.stopAnimation();
       sheetTopExtra.stopAnimation();
     };
-  }, [showSheet, options.isFiltering, presentation, sheetTopExtra, sheetTranslateY]);
+  }, [settle, showSheet, options.isFiltering, presentation, sheetTopExtra, sheetTranslateY]);
 
   // Con el teclado, el panel medio sube o baja con él, en su mismo tiempo; con un resorte
   // propio se aplastaba y luego crecía.
@@ -218,7 +230,9 @@ export function useExploreSheet(options: Options) {
     restY.current = options.emptyResults ? 0 : options.mediumGap;
     (withKeyboard
       ? Animated.timing(sheetTopExtra, { toValue: restY.current, duration: KEYBOARD_MS, useNativeDriver: false })
-      : Animated.spring(sheetTopExtra, { toValue: restY.current, ...SHEET_SPRING_JS })).start();
+      : reduceRef.current
+        ? Animated.timing(sheetTopExtra, { toValue: restY.current, duration: Motion.ms, useNativeDriver: false })
+        : Animated.spring(sheetTopExtra, { toValue: restY.current, ...SHEET_SPRING_JS })).start();
   }, [options.mediumGap, options.emptyResults, options.isFiltering, options.keyboardVisible, waiting, showSheet, sheetDetent, sheetTopExtra]);
 
   return {

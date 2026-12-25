@@ -1,6 +1,6 @@
 import * as Haptics from 'expo-haptics';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -68,6 +68,8 @@ function FollowListScreen() {
   const [query, setQuery] = useState('');
   const [mine, setMine] = useState(false);
   const [meId, setMeId] = useState<string | null>(null);
+  // Con quién se leyó la lista; undefined mientras carga la primera vez.
+  const loadedMe = useRef<string | null | undefined>(undefined);
   // Cómo sigues a cada persona de la lista; null mientras se sabe (sin botón).
   const [statuses, setStatuses] = useState<Record<string, FollowStatus> | null>(null);
   // Quiénes de la lista ya te siguen: «Seguir también».
@@ -137,6 +139,7 @@ function FollowListScreen() {
       if (!active) return;
       setMine(isMine);
       setMeId(me);
+      loadedMe.current = me;
       setStatuses(nextStatuses);
       setFollowsMe(followers);
       setPlaceIds(myPlaces);
@@ -145,6 +148,19 @@ function FollowListScreen() {
     })().catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, [id, patioId, tab, demo, attempt]);
+
+  // Al volver de entrar con tu cuenta (o de salir), la lista se lee otra vez con quién eres:
+  // sin esto, «Seguir» seguía pidiendo la cuenta hasta reabrir la pantalla (revisión, 25 dic 2026).
+  useFocusEffect(useCallback(() => {
+    if (patioId || demo) return undefined;
+    let active = true;
+    supabase.auth.getSession().then(({ data }) => {
+      const user = data.session?.user;
+      const now = user && !user.is_anonymous ? user.id : null;
+      if (active && loadedMe.current !== undefined && now !== loadedMe.current) setAttempt((n) => n + 1);
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [patioId, demo]));
 
   // Tus seguidos cambian al momento, como en Instagram.
   const bump = (delta: number) => {
@@ -179,7 +195,7 @@ function FollowListScreen() {
       if (before === 'accepted' && next !== 'accepted') bump(-1);
       Haptics.selectionAsync().catch(() => {});
     } catch {
-      Alert.alert(noWidow('No se pudo actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos actualizar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setBusyId(null);
     }
@@ -188,7 +204,7 @@ function FollowListScreen() {
     if (busyId) return;
     const status = statuses?.[person.userId] ?? 'none';
     if (status !== 'accepted') { void applyFollow(person, status === 'none'); return; }
-    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir a ${person.name}.`), [
+    Alert.alert(noWidow('Dejar de seguir'), noWidow(`Dejarás de seguir a ${person.name}.`), [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Dejar de seguir', style: 'destructive', onPress: () => { void applyFollow(person, false); } },
     ]);
@@ -212,7 +228,7 @@ function FollowListScreen() {
       }).catch(() => Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
     };
     if (on) { run(); return; }
-    Alert.alert('Dejar de seguir', noWidow(`Dejarás de seguir ${place.name}.`), [
+    Alert.alert(noWidow('Dejar de seguir'), noWidow(`Dejarás de seguir ${place.name}.`), [
       { text: 'Cancelar', style: 'cancel' },
       { text: 'Dejar de seguir', style: 'destructive', onPress: run },
     ]);

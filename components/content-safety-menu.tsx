@@ -72,7 +72,7 @@ export function ContentSafetyMenu({ targetType, targetId, authorId, authorName, 
         // Como el «···» de un perfil en Instagram (6 dic 2026): quitarlo de tus seguidores,
         // bloquear y reportar. A nadie se le avisa lo que hiciste.
         ...(authorId && followsYou ? [{ label: 'Eliminar seguidor', icon: 'person-remove-outline' as const, destructive: true, onPress: () => Alert.alert(
-          '¿Eliminar seguidor?', noWidow(`Patio no le avisará a ${authorName || 'esta persona'} que ya no está entre tus seguidores.`),
+          noWidow('¿Eliminar seguidor?'), noWidow(`Patio no le avisará a ${authorName || 'esta persona'} que ya no está entre tus seguidores.`),
           [{ text: 'Cancelar', style: 'cancel' as const }, { text: 'Eliminar', style: 'destructive' as const, onPress: () => void run(() => removeFollower(authorId), () => { onRemovedFollower?.(); }) }],
         ) }] : []),
         ...(authorId ? [{ label: 'Bloquear', icon: 'ban-outline' as const, destructive: true, onPress: () => Alert.alert(

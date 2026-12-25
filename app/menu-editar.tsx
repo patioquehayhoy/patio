@@ -1,4 +1,5 @@
-import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
@@ -41,7 +42,7 @@ export default function MenuEditarScreen() {
       key={seed.revision}
       initialData={seed.data}
       source="manual"
-      onBack={() => router.replace('/historial')}
+      onBack={() => goBack('/historial')}
     />
   );
 }

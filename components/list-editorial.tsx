@@ -1,6 +1,7 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 
 import { AvatarCircle } from '@/components/avatar-circle';
+import { ClampedNote } from '@/components/clamped-note';
 import { FriendsLine } from '@/components/friend-faces';
 import { Lit, usePressed } from '@/components/group';
 import { LOGO_BACKGROUND, PlaceTileFill, usePlaceTile } from '@/components/patio-identity-icon';
@@ -16,6 +17,9 @@ const THUMBS = 3;
 const THUMB = 24;
 // El circulito del autor mide lo que las caras de quienes sigues (16).
 const AUTHOR = 16;
+// Lo que baja el circulito para centrarse en las mayúsculas del renglón: con 3 quedaba 1 pt arriba
+// (QA de Parco, 25 dic 2026).
+const AUTHOR_DROP = 4;
 
 /** «Fondita Dev, Cocina Grande Dev 6 y Burgers Charly» o «…y 10 más». */
 export function placesLine(names: readonly string[], total: number): string {
@@ -67,7 +71,12 @@ export function ListEditorial({ list, places, author, compact = false, onPress }
         <Lit on={pressed} style={s.lit} />
         {!!total && !compact && <Text style={[s.count, { color: theme.textMute }]} allowFontScaling>{count}</Text>}
         <Text style={[s.title, compact && s.titleFirst, { color: theme.text }]} allowFontScaling>{noWidow(list.title)}</Text>
-        {(!!list.description || !!author) && <Text style={[s.desc, { color: theme.textSecondary }]} allowFontScaling>{noWidow(list.description ?? '')}{!!author && <AuthorDot author={author} first={!list.description} />}</Text>}
+        {/* Lo que escribió, en dos renglones como mucho («… más» la abre al abrir la lista): una
+            nota entera no se come el índice (25 dic 2026). Su circulito, pegado al final. */}
+        {list.description?.trim()
+          ? <ClampedNote text={list.description} lines={2} expand={false} style={[s.desc, { color: theme.textSecondary }]}
+              after={author ? <AuthorDot author={author} /> : undefined} room={author ? 9 + (author.handle || author.name).length : 6} />
+          : !!author && <Text style={[s.desc, { color: theme.textSecondary }]} allowFontScaling><AuthorDot author={author} first /></Text>}
         {!!known.length && (
           <View style={s.places}>
             <View style={s.thumbs}>
@@ -86,11 +95,14 @@ export function ListEditorial({ list, places, author, compact = false, onPress }
  *  Instagram (Parco, 17 dic). Espacios duros los pegan: circulito y nombre nunca se separan. */
 function AuthorDot({ author, first = false }: { author: { name: string; handle?: string; avatarUrl?: string }; first?: boolean }) {
   const { theme } = useTheme();
+  // Crece con la letra, como un símbolo dentro del texto: a cualquier tamaño, su centro queda en
+  // el de las mayúsculas del renglón (como los símbolos de Apple dentro del texto).
+  const { fontScale } = useWindowDimensions();
   return (
     <>
       {first ? null : ' '}
-      <View style={s.dot}>
-        <AvatarCircle name={author.name} avatarUrl={author.avatarUrl} size={AUTHOR} backgroundColor={theme.fill} textColor={theme.textSecondary} />
+      <View style={{ transform: [{ translateY: AUTHOR_DROP * fontScale }] }}>
+        <AvatarCircle name={author.name} avatarUrl={author.avatarUrl} size={Math.round(AUTHOR * fontScale)} backgroundColor={theme.fill} textColor={theme.textSecondary} />
       </View>
       <Text style={[s.author, { color: theme.text }]}>{`\u00a0${(author.handle || author.name).trim().replace(/\s+/g, '\u00a0')}`}</Text>
     </>
@@ -123,7 +135,5 @@ const s = StyleSheet.create({
   thumbNext: { marginLeft: -6 },
   line: { ...Type.note, flexShrink: 1 },
   friends: { marginTop: 8 },
-  // Baja 3 para quedar centrado en el renglón de 20.
-  dot: { transform: [{ translateY: 3 }] },
   author: { ...Type.body, fontWeight: '700' },
 });

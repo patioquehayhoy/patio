@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
+import { useOpenTab } from '@/lib/navigation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -68,6 +69,7 @@ type ActivityItem = {
 const OPENED_KEY = 'patio.activity.opened';
 
 export default function ResenasScreen() {
+  const openTab = useOpenTab();
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
@@ -155,14 +157,14 @@ export default function ResenasScreen() {
   const photoSources = useMemo(() => [...menus.map((menu) => menu.secciones), carta], [menus, carta]);
   const onToday = (name: string) => hasDish(live?.secciones, name) || hasDish(carta, name);
   const openLikedDish = (name: string) => {
-    if (onToday(name)) router.dismissTo({ pathname: '/mi-patio', params: { platillo: name } });
+    if (onToday(name)) openTab('/mi-patio', { platillo: name });
     else router.push({ pathname: '/me-gusta', params: { platillo: name } });
   };
   // Tu promoción, igual (still aprobado del 22 dic 2026): mientras dura (24 horas) y ningún aviso
   // más nuevo la tapa, tu ficha en ella; después, el panel «Me gusta» con quién.
   const openLikedPromo = (item: ActivityItem) => {
     if (!item.noticeId) return;
-    if (item.onFicha) router.dismissTo({ pathname: '/mi-patio', params: { aviso: item.noticeId } });
+    if (item.onFicha) openTab('/mi-patio', { aviso: item.noticeId });
     else router.push({ pathname: '/me-gusta', params: { aviso: item.noticeId } });
   };
   // Igual con cuenta y en el negocio de ejemplo. La llave cambia con cada «me gusta» nuevo: el

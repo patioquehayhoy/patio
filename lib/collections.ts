@@ -17,7 +17,7 @@ export type PatioCollection = {
   createdAt: string;
   remoteId?: string;
   pinned?: boolean;
-  /** Lo que escribes de cada lugar en tu lista (hasta 300 letras), por id del lugar. */
+  /** Lo que escribes de cada lugar en tu lista (hasta `PLACE_NOTE_MAX` letras), por id del lugar. */
   notes?: Record<string, string>;
   /** Compartida y con cambios que el servidor aún no tiene: se mandan solos. */
   dirty?: boolean;
@@ -34,9 +34,39 @@ export type SavedPatioMeta = {
 const KEY = 'patio:collections:v1';
 const META_KEY = 'patio:saved-meta:v1';
 
+/**
+ * La lista es una página, como en Notion (Parco, 25 dic 2026): el nombre, lo que escribes de ella
+ * (una frase o toda una nota, también pegada de Notas o de la compu) y lo de cada lugar. Lo que
+ * acepta el servidor (migración 20261225120000; antes 240 y 300).
+ */
+export const LIST_TITLE_MAX = 60;
+export const LIST_NOTE_MAX = 5000;
+export const PLACE_NOTE_MAX = 2000;
+/** Una lista que se quedó sin nombre (se te fue el nombre o solo agregaste lugares). */
+export const UNTITLED_LIST = 'Lista nueva';
+
 // Lists have readable names; their rows handle wrapping and truncation.
 export function normalizeCollectionTitle(title: string) {
-  return title.replace(/\s+/g, ' ').trim().slice(0, 60);
+  return title.replace(/\s+/g, ' ').trim().slice(0, LIST_TITLE_MAX);
+}
+
+/** El nombre que se ve y que se comparte: el tuyo o, sin nombre, «Lista nueva». */
+export function collectionTitle(collection: Pick<PatioCollection, 'title'>) {
+  return normalizeCollectionTitle(collection.title) || UNTITLED_LIST;
+}
+
+/** Sin nombre, sin nota y sin lugares: la que abriste con «+» y dejaste así no se guarda. */
+export function isBlankCollection(collection: Pick<PatioCollection, 'title' | 'description' | 'patioIds'>) {
+  return !collection.title.trim() && !collection.description.trim() && !collection.patioIds.length;
+}
+
+// Quien muestra tus listas (el Mapa y su hoja de Listas) se entera de cada cambio, venga de
+// donde venga: la página de la lista, «Agregar lugares», la ficha.
+type CollectionsListener = (collections: PatioCollection[]) => void;
+const listeners = new Set<CollectionsListener>();
+export function subscribeCollections(listener: CollectionsListener) {
+  listeners.add(listener);
+  return () => { listeners.delete(listener); };
 }
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -69,6 +99,10 @@ async function readCollections(): Promise<PatioCollection[]> {
 
 async function writeCollections(collections: PatioCollection[]): Promise<void> {
   await AsyncStorage.setItem(KEY, JSON.stringify(collections));
+  if (listeners.size) {
+    const sorted = [...collections].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned));
+    listeners.forEach((listener) => { try { listener(sorted); } catch {} });
+  }
 }
 
 // Quien guardó tu lista la ve como la dejas (12 dic 2026): cambiarle el nombre, la
@@ -141,6 +175,46 @@ async function mutateCollection(id: string, change: (item: PatioCollection) => P
 
 export async function renameCollection(id: string, title: string) {
   return mutateCollection(id, (item) => ({ ...item, title: normalizeCollectionTitle(title) }));
+}
+
+/**
+ * Lo que se escribe en la página de la lista, tal cual mientras se escribe (con sus espacios y
+ * sus renglones): el nombre se limpia al salir (`finishCollectionPage`).
+ */
+export async function writeCollectionText(id: string, text: { title?: string; description?: string }) {
+  return mutateCollection(id, (item) => ({
+    ...item,
+    ...(text.title !== undefined ? { title: text.title.slice(0, LIST_TITLE_MAX) } : null),
+    ...(text.description !== undefined ? { description: text.description.slice(0, LIST_NOTE_MAX) } : null),
+  }));
+}
+
+/** Lo que escribes de un lugar en tu lista; vacío, se quita. */
+export async function setPlaceNote(id: string, patioId: string, note: string) {
+  return mutateCollection(id, (item) => {
+    const notes = { ...(item.notes ?? {}) };
+    const clean = note.replace(/[ \t]+$/gm, '').trim().slice(0, PLACE_NOTE_MAX);
+    if (clean) notes[patioId] = clean; else delete notes[patioId];
+    return { ...item, notes };
+  });
+}
+
+/**
+ * Al salir de la página: la que quedó en blanco se borra (como una nota vacía en Notas) y la que
+ * se quedó sin nombre se llama «Lista nueva». Regresa la lista como quedó, o `null` si se borró.
+ */
+export async function finishCollectionPage(id: string): Promise<PatioCollection | null> {
+  const current = await getCollection(id);
+  if (!current) return null;
+  if (isBlankCollection(current) && current.visibility === 'private' && !current.remoteId) {
+    await deleteCollection(id);
+    return null;
+  }
+  return mutateCollection(id, (item) => ({
+    ...item,
+    title: collectionTitle(item),
+    description: item.description.replace(/[ \t]+$/gm, '').replace(/\n{3,}/g, '\n\n').trim(),
+  }));
 }
 
 export async function togglePatioInCollection(collectionId: string, patioId: string) {
@@ -236,13 +310,13 @@ function inOrder<T>(operation: () => Promise<T>): Promise<T> {
 
 async function sendCollection(item: PatioCollection): Promise<void> {
   const { data, error } = await supabase.rpc('publish_collection', {
-    p_collection_id: item.remoteId, p_title: item.title,
-    p_description: item.description, p_visibility: item.visibility,
+    p_collection_id: item.remoteId, p_title: collectionTitle(item),
+    p_description: item.description.trim().slice(0, LIST_NOTE_MAX), p_visibility: item.visibility,
     p_negocio_ids: [...new Set(item.patioIds.filter((id) => uuidPattern.test(id)))],
     // Solo de los lugares que siguen en la lista (2 dic 2026: listas con nota por lugar).
     p_notes: Object.fromEntries(Object.entries(item.notes ?? {})
       .filter(([id, note]) => uuidPattern.test(id) && item.patioIds.includes(id) && !!note.trim())
-      .map(([id, note]) => [id, note.trim().slice(0, 300)])),
+      .map(([id, note]) => [id, note.trim().slice(0, PLACE_NOTE_MAX)])),
   });
   if (error) throw isContentRejected(error) ? new Error(CONTENT_REJECTED_MESSAGE) : error;
   if (data !== item.remoteId) throw new Error('No se pudo confirmar la publicación de la lista.');

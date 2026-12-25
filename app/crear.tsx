@@ -60,7 +60,7 @@ export default function CrearScreen() {
       const hojas = JSON.stringify(assets.slice(0, MAX_PAGES).map((asset) => ({ uri: asset.uri, width: asset.width ?? undefined, height: asset.height ?? undefined })));
       router.replace({ pathname: '/foto-menu', params: { source: 'library', hojas } });
     } catch {
-      Alert.alert(noWidow('No se pudo abrir Fotos'), noWidow('Inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos abrir Fotos'), noWidow('Inténtalo otra vez.'));
     } finally {
       setPicking(false);
     }

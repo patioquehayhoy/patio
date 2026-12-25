@@ -8,6 +8,7 @@ import { LoadError } from '@/components/load-error';
 import { Segmented } from '@/components/choice';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
 import { Button } from '@/components/button';
+import { TextButton, textButtonText } from '@/components/text-button';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -165,7 +166,7 @@ export default function EquipoScreen() {
                     right={removable ? (
                       <TouchableOpacity activeOpacity={0.7} onPress={() => remove(entry, false)} disabled={busy !== null} hitSlop={8}
                         accessibilityRole="button" accessibilityLabel={`Quitar a ${entry.name} del equipo`} accessibilityState={{ disabled: busy !== null, busy: busy === entry.id }} style={s.rowAction}>
-                        <BusySwap busy={busy === entry.id} color={theme.danger}><Text style={[s.rowActionText, { color: theme.danger }]}>Quitar</Text></BusySwap>
+                        <BusySwap busy={busy === entry.id} color={theme.danger}><Text style={textButtonText(theme, 'danger', 15)}>Quitar</Text></BusySwap>
                       </TouchableOpacity>
                     ) : undefined}
                   />
@@ -232,9 +233,7 @@ export default function EquipoScreen() {
             )}
 
             {mySelf && (
-              <TouchableOpacity activeOpacity={0.7} style={s.leave} onPress={() => remove(mySelf, true)} accessibilityRole="button" accessibilityLabel="Salir del equipo">
-                <Text style={[s.rowActionText, { color: theme.danger }]}>Salir del equipo</Text>
-              </TouchableOpacity>
+              <TextButton label="Salir del equipo" tone="danger" onPress={() => remove(mySelf, true)} style={s.leave} />
             )}
           </>
         )}
@@ -248,12 +247,11 @@ function makeStyles(t: Theme) {
     root: { flex: 1, backgroundColor: t.bg },
     lead: { ...Type.body, color: t.textSecondary, marginBottom: 8 },
     rowAction: { minHeight: 44, minWidth: 44, alignItems: 'flex-end', justifyContent: 'center' },
-    rowActionText: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
     fieldLabel: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text, marginBottom: 6 },
     input: { minHeight: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', paddingHorizontal: 16, fontSize: 16, color: t.text, backgroundColor: t.fill },
     error: { marginTop: 6, fontSize: 13, lineHeight: 18, color: t.danger },
     help: { marginTop: 8, fontSize: 13, lineHeight: 18, color: t.textSecondary },
     cta: { marginTop: 16 },
-    leave: { marginTop: 32, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+    leave: { marginTop: 32 },
   });
 }

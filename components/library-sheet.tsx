@@ -11,7 +11,10 @@ import { useHideTabBarWhile } from '@/lib/tab-bar-visibility';
 import { isVerticalSheetDrag, SHEET_DISMISS_MS, SHEET_SCRIM, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 import { Edge } from '@/components/edge';
-import { Radius, type Theme, useTheme } from '@/lib/theme';
+import { SheetGrabber } from '@/components/sheet-grabber';
+import { TextButton } from '@/components/text-button';
+import { Motion, Radius, type Theme, useTheme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { noWidow } from '@/lib/typography';
 import { libraryFooterMaxHeight, librarySheetHeight } from '@/lib/layout-metrics';
 import { sheetSurfaceTint } from '@/lib/surface-styles';
@@ -23,7 +26,6 @@ function sheetStyles(t: Theme) {
     sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: Radius.sheet, borderTopRightRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden' },
     sheetTint: { ...StyleSheet.absoluteFillObject, backgroundColor: sheetSurfaceTint(t.isDark) },
     grabberTouch: { alignItems: 'center', flexShrink: 0 },
-    grabber: { width: 36, height: 4, borderRadius: 2, marginTop: 8, marginBottom: 12, backgroundColor: t.isDark ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.10)' },
     panelHeader: { width: '100%', paddingHorizontal: 16, paddingBottom: 4 },
     toolbar: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', columnGap: 8, rowGap: 4 },
     titleSlot: { position: 'absolute', top: 0, bottom: 0, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
@@ -32,8 +34,7 @@ function sheetStyles(t: Theme) {
     panelTitle: { textAlign: 'center', flexShrink: 1, fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text },
     panelActions: { minWidth: 44, maxWidth: '100%', minHeight: 44, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4, flexShrink: 0 },
     headerIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    headerTextAction: { minWidth: 44, minHeight: 44, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-    panelClear: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
+    headerTextAction: { paddingHorizontal: 4, flexShrink: 0 },
   });
 }
 
@@ -99,6 +100,9 @@ export function LibrarySheet(props: LibrarySheetProps) {
     ? Math.max(measuredHeight, browsingHeight.current - keyboardInset)
     : editing ? browsingHeight.current : measuredHeight;
   const translateY = useRef(new Animated.Value(sheetHeight)).current;
+  // Reducir movimiento: la hoja no se desliza solita, se desvanece en su lugar (HIG, Motion).
+  const reduce = useReduceMotion();
+  const fade = useRef(new Animated.Value(1)).current;
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const dismissDisabledRef = useRef(!!dismissDisabled);
@@ -111,22 +115,30 @@ export function LibrarySheet(props: LibrarySheetProps) {
   visibleSheetHeightRef.current = visibleSheetHeight;
   const visibleRef = useRef(visible);
   visibleRef.current = visible;
-  const backdropOpacity = translateY.interpolate({ inputRange: [0, Math.max(1, visibleSheetHeight)], outputRange: [1, 0], extrapolate: 'clamp' });
+  const backdropOpacity = Animated.multiply(translateY.interpolate({ inputRange: [0, Math.max(1, visibleSheetHeight)], outputRange: [1, 0], extrapolate: 'clamp' }), fade);
 
+  const slideOut = (to: number) => reduce
+    ? Animated.timing(fade, { toValue: 0, duration: Motion.ms, useNativeDriver: true })
+    : Animated.timing(translateY, { toValue: to, duration: SHEET_DISMISS_MS, useNativeDriver: true });
+  // Regresar a su lugar tras un cierre cancelado.
+  const settle = () => {
+    if (reduce) { translateY.setValue(0); Animated.timing(fade, { toValue: 1, duration: Motion.ms, useNativeDriver: true }).start(); }
+    else Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+  };
   const dismiss = (withFeedback = false) => {
     if (animatedClose.current || dismissDisabledRef.current) return;
     animatedClose.current = true;
     if (withFeedback) Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-    Animated.timing(translateY, { toValue: visibleSheetHeightRef.current, duration: SHEET_DISMISS_MS, useNativeDriver: true }).start(({ finished }) => {
+    slideOut(visibleSheetHeightRef.current).start(({ finished }) => {
       if (!finished) {
         animatedClose.current = false;
-        if (visibleRef.current) Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+        if (visibleRef.current) settle();
         return;
       }
       const accepted = onCloseRef.current();
       if (accepted === false) {
         animatedClose.current = false;
-        Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+        settle();
       }
     });
   };
@@ -136,9 +148,16 @@ export function LibrarySheet(props: LibrarySheetProps) {
   useEffect(() => {
     if (visible) {
       animatedClose.current = false;
-      translateY.setValue(sheetHeight);
       setRendered(true);
-      Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+      if (reduce) {
+        translateY.setValue(0);
+        fade.setValue(0);
+        Animated.timing(fade, { toValue: 1, duration: Motion.ms, useNativeDriver: true }).start();
+      } else {
+        fade.setValue(1);
+        translateY.setValue(sheetHeight);
+        Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+      }
     } else if (rendered) {
       if (animatedClose.current) {
         animatedClose.current = false;
@@ -146,7 +165,7 @@ export function LibrarySheet(props: LibrarySheetProps) {
         onClosed?.();
         return;
       }
-      Animated.timing(translateY, { toValue: sheetHeight, duration: SHEET_DISMISS_MS, useNativeDriver: true }).start(({ finished }) => {
+      slideOut(sheetHeight).start(({ finished }) => {
         if (finished) { setRendered(false); onClosed?.(); }
       });
     }
@@ -178,14 +197,14 @@ export function LibrarySheet(props: LibrarySheetProps) {
         <Animated.View style={[s.backdrop, { opacity: backdropOpacity }]}>
           <TouchableOpacity activeOpacity={1} style={StyleSheet.absoluteFillObject} onPress={() => dismissRef.current()} accessibilityRole="button" accessibilityLabel="Cerrar" />
         </Animated.View>
-        <Animated.View accessibilityViewIsModal accessibilityElementsHidden={!!overlay} importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'} onAccessibilityEscape={onBack ?? (() => dismissRef.current())} style={[s.sheet, { height: visibleSheetHeight + keyboardInset, bottom: 0, paddingBottom: (footer ? bottomPadding : 0) + keyboardInset, transform: [{ translateY }] }]}>
+        <Animated.View accessibilityViewIsModal accessibilityElementsHidden={!!overlay} importantForAccessibility={overlay ? 'no-hide-descendants' : 'auto'} onAccessibilityEscape={onBack ?? (() => dismissRef.current())} style={[s.sheet, { height: visibleSheetHeight + keyboardInset, bottom: 0, paddingBottom: (footer ? bottomPadding : 0) + keyboardInset, opacity: fade, transform: [{ translateY }] }]}>
           <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
           <View pointerEvents="none" style={s.sheetTint} />
           {/* Zona de arrastre ampliada (antes 22pt, muy angosta para agarrar
               con precisión — reportado como "no funciona el swipe" 2026-08-24):
               ahora cubre el grabber Y el header completo. */}
           <View {...pan.panHandlers} style={s.grabberTouch} onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}>
-            <View style={s.grabber} />
+            <SheetGrabber />
             <View style={s.panelHeader}>
               {!hideTitle && <Text key={titleKey} accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none"
                 style={[s.panelTitle, { position: 'absolute', opacity: 0, alignSelf: 'flex-start' }]}
@@ -206,7 +225,7 @@ export function LibrarySheet(props: LibrarySheetProps) {
                   const width = event.nativeEvent.layout.width;
                   setTrailingMeasures((current) => current[viewKey] === width ? current : { ...current, [viewKey]: width });
                 }}>
-                  {!!onClear && <TouchableOpacity activeOpacity={0.7} style={s.headerTextAction} accessibilityRole="button" accessibilityLabel={`Limpiar ${title.toLowerCase()}`} onPress={onClear}><Text numberOfLines={1} style={s.panelClear}>Limpiar</Text></TouchableOpacity>}
+                  {!!onClear && <TextButton label="Limpiar" numberOfLines={1} style={s.headerTextAction} accessibilityLabel={`Limpiar ${title.toLowerCase()}`} onPress={onClear} />}
                   {headerActions}
                   {onCreate && <TouchableOpacity activeOpacity={0.7} style={s.headerIcon} disabled={dismissDisabled} accessibilityState={{ disabled: !!dismissDisabled }} onPress={onCreate} accessibilityRole="button" accessibilityLabel="Nueva lista"><Ionicons name="add" size={22} color={theme.text} /></TouchableOpacity>}
                 </View>

@@ -1,4 +1,5 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { Stack, useFocusEffect } from 'expo-router';
+import { goBack } from '@/lib/navigation';
 import { createRef, useCallback, useMemo, useRef, useState, type RefObject } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -101,7 +102,7 @@ export default function AvisosLugaresScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Elegir lugares" onBack={() => router.back()} />
+      <NavBar title="Elegir lugares" onBack={() => goBack('/avisos')} />
       <View style={s.list}>
         <ScrollView
           ref={scrollRef}

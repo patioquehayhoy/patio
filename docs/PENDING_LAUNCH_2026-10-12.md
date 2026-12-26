@@ -21,7 +21,9 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Hoy sin menús: sin «primer», botón «Crear menú».
 - [ ] **QA de Parco:** el «+» y Hoy con todos los menús borrados y después de publicar uno.
 - [ ] **Parco decide:** Menús vacío como «Publica tu menú» con «Crear menú».
-- [ ] **Dominio:** patio.com.mx ganó con Jev pero NO está disponible (NIC México, `=`). Elegir entre quehayhoy.mx, patioapp.mx, holapatio.mx y patiohoy.mx; quehayhoy.com.mx se registró
+- [ ] **Dominio:** patio.com.mx no está disponible; quehayhoypatio.com salió última con Jev; recomendado patiohoy.com + quehayhoy.mx (quehayhoy.com: US$3,995).
+- [ ] **Abogado de marcas, ya:** «Patio» (9, 35, 42, 43) y «¿Qué hay hoy?»: hay un «¿Qué hay hoy?» en Colima que lanza el 18 ene 2027.
+- [ ] **Letra:** Parco elige el corte de Monument (`docs/design/tipo-monument-familia-2026-12-25.png`).; quehayhoy.com.mx se registró
   el 20 nov 2026: ¿es suyo?
 
 ## Corte 2026-12-25, más noche (Claude)

@@ -74,7 +74,7 @@ que **pegarlos a mano** en el dashboard de Supabase.
 
 ## Soporte
 
-Correo público de soporte: `quehayhoy.patio@gmail.com`.
+Correo público de soporte: `soporte@patiosabe.com`.
 
 ## Acceso por código (2026-10-26)
 

@@ -15,7 +15,7 @@ import { PLANS, type BillingPeriod } from '@/lib/plans';
 import { Layout, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
-const SUPPORT_EMAIL = 'quehayhoy.patio@gmail.com';
+const SUPPORT_EMAIL = 'soporte@patiosabe.com';
 // Solo lo que se cumple: Pro ya existe y el alta en persona la hace el equipo
 // al visitar cada negocio. Nada de canales o sellos que todavía no hay.
 const FOUNDER_BENEFITS = ['6 meses de Pro sin costo', 'Para los primeros negocios de cada colonia', 'Damos de alta tu negocio y tu menú contigo, en persona'];

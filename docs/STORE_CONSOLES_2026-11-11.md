@@ -192,7 +192,7 @@ changes every day.
 User-generated content: reviews, comments and photos can be reported and
 their authors blocked ("···" → "Reportar contenido" / "Bloquear cuenta").
 In-app reports are recorded in Patio. For email support, contact
-quehayhoy.patio@gmail.com.
+soporte@patiosabe.com.
 
 Account deletion: Profile → Settings (gear) → "Eliminar cuenta".
 For a business: "Ajustes" → "Eliminar cuenta".

@@ -26,7 +26,7 @@ el resultado y compártelo.
 La disponibilidad de menús y la información de cada lugar dependen de lo que
 publique el negocio. Algunas funciones requieren una cuenta.
 
-**Soporte:** quehayhoy.patio@gmail.com
+**Soporte:** soporte@patiosabe.com
 
 URLs de privacidad, soporte web y solicitud de eliminación: pendientes de
 publicación y verificación HTTPS. No insertar dominios ficticios en las fichas.

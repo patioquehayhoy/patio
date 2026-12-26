@@ -53,7 +53,7 @@ def correo(previa, titulo, bloques, uso):
 {fila(titulo, TITULO, 8)}{cuerpo}          <tr>
             <td style="border-top:1px solid {LINEA};padding:16px 0 0 0;{PIE}">
               Enviado a&nbsp;{{{{ .Email }}}}<br>
-              <a href="mailto:quehayhoy.patio@gmail.com" style="{ENLACE}">Ayuda</a>&nbsp;&nbsp;|&nbsp;&nbsp;Patio, Ciudad de&nbsp;México
+              <a href="mailto:soporte@patiosabe.com" style="{ENLACE}">Ayuda</a>&nbsp;&nbsp;|&nbsp;&nbsp;Patio, Ciudad de&nbsp;México
             </td>
           </tr>
         </table>

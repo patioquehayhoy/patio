@@ -112,7 +112,7 @@ ${blocks.join('')}          <tr>
               ${noWidowHtml(content.why)}<br>
               Enviado a&nbsp;${escapeHtml(content.to)}<br>
               <a href="${escapeHtml(content.unsubscribeUrl)}" style="color:${LINK};text-decoration:none;white-space:nowrap;">Dejar de recibir estos correos</a><br>
-              <a href="mailto:quehayhoy.patio@gmail.com" style="color:${LINK};text-decoration:none;">Ayuda</a>&nbsp;&nbsp;|&nbsp;&nbsp;Patio, Ciudad de&nbsp;México
+              <a href="mailto:soporte@patiosabe.com" style="color:${LINK};text-decoration:none;">Ayuda</a>&nbsp;&nbsp;|&nbsp;&nbsp;Patio, Ciudad de&nbsp;México
             </td>
           </tr>
         </table>
@@ -182,7 +182,7 @@ export async function sendEmail(message: { to: string; subject: string; html: st
     signal: AbortSignal.timeout(15_000),
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: Deno.env.get('EMAIL_FROM') ?? 'Patio <hola@quehayhoy.mx>',
+      from: Deno.env.get('EMAIL_FROM') ?? 'Patio <hola@patiosabe.com>',
       to: [message.to],
       subject: message.subject,
       html: message.html,

@@ -12,7 +12,7 @@ import { NavBar } from '@/components/nav-bar';
 import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
-const SUPPORT_EMAIL = 'quehayhoy.patio@gmail.com';
+const SUPPORT_EMAIL = 'soporte@patiosabe.com';
 type Reason = { title: string; answer?: string; ask?: string };
 type Topic = { id: string; icon: keyof typeof Ionicons.glyphMap; title: string; hint: string; reasons: Reason[]; askFrequency?: boolean };
 const OTHER: Reason = { title: 'Otra cosa' };

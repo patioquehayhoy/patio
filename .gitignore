@@ -59,3 +59,4 @@ design-source/fuentes-prueba/paquetes/
 # Fotos de terceros para estudio interno (docs/research/menus_gmaps_*.py)
 docs/research/menus-gmaps/
 __pycache__/
+.private-recovery/

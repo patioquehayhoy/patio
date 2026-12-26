@@ -109,6 +109,16 @@ export function latestMenuSeed(menus: PublishedMenu[], today = localMenuDate(), 
   return forDay ? { ...menuCopy(seed), localFecha: forDay.fecha, localPublishAt: forDay.publishAt } : seed;
 }
 
+/**
+ * Si hay un último menú del que partir (con al menos un platillo escrito). Sin ninguno, o con
+ * todos borrados, el «+» no dice «Parte del último»: dice que empieza uno nuevo (Parco, 25 dic
+ * 2026). El editor ya abre vacío en ese caso.
+ */
+export async function hasLatestMenu(): Promise<boolean> {
+  const seed = latestMenuSeed(await loadMenuHistory());
+  return !!seed?.secciones.some((section) => section.platillos.some((dish) => dish.nombre.trim()));
+}
+
 /** Una copia para otro día: sin «Se acabó» y sin ser el menú publicado ni un borrador guardado. */
 export function menuCopy(data: MenuData): MenuData {
   const { localDraftId: _id, localLive: _live, localFecha: _day, localPublishAt: _at, ...copy } = withoutSoldOut(data);

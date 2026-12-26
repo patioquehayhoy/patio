@@ -584,7 +584,8 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   mañana» abre una copia del de hoy para el siguiente día que abres (`para=manana`, `menuCopy`,
   la hora de `nextPublishSlot`): arriba «Sale solo mañana…» y el botón en acento dice
   «Programar», así nunca se publica encima del de hoy. Sin ningún
-  menú, el editor abre vacío; «Publicar mi primer menú» lleva a Crear. Se quitó la lista para
+  menú (el primero o porque borraste todos), el editor abre vacío, el «+» dice «Menú nuevo · Platillo por
+  platillo» (`hasLatestMenu`) y Hoy, «Crear menú», que lleva a Crear; nunca «primer» (25 dic 2026). Se quitó la lista para
   palomear (`app/menu-hoy.tsx`, `lib/dish-library.ts`; en git, commit ddee9a2): no dejaba
   corregir nada. Lo cuida `scripts/tests/hoy-negocio.test.cjs`.
 - **Menús**: solo la colección. El que ven hoy va solo, en el primer grupo («Lo que ven

@@ -17,7 +17,7 @@ import { useTheme, type Theme } from '@/lib/theme';
 import { useTabBarTranslate } from '@/lib/tab-bar-visibility';
 import { BOTTOM_TAB_HEIGHT, bottomTabOffset } from '@/lib/layout-metrics';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
-import { openLatestMenu } from '@/lib/controllers/useMenuHistoryController';
+import { hasLatestMenu, openLatestMenu } from '@/lib/controllers/useMenuHistoryController';
 
 // Destinos raíz por tarea, con la Ley de Jakob (Nielsen): inicio a la
 // izquierda y Perfil (o Mi Patio) a la derecha, como en las apps que la gente ya usa.
@@ -70,6 +70,15 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
   useEffect(() => {
     reveal();
   }, [pathname, reveal]);
+  // Si hay un menú del que partir: se sabe antes de tocar el «+» y se pone al día en cada
+  // pantalla (publicar o borrar lo cambia). Sin ninguno, «Menú nuevo» en vez de «Parte del último».
+  const [hasLast, setHasLast] = useState<boolean | null>(null);
+  useEffect(() => {
+    if (variant !== 'fondero') return;
+    let active = true;
+    hasLatestMenu().then((value) => { if (active) setHasLast(value); }).catch(() => {});
+    return () => { active = false; };
+  }, [pathname, variant]);
 
   // Punto de "hay algo nuevo" en Actividad — no hay push todavía (ver
   // docs/TASKS.md), así que esto es lo único que avisa sin tener que entrar
@@ -150,7 +159,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
           activeOpacity={0.7}
           onPress={() => { Keyboard.dismiss(); setCreating(true); }}
           accessibilityRole="button"
-          accessibilityLabel="Crear: menú de hoy, foto del menú, aviso o promoción">
+          accessibilityLabel={`Crear: ${hasLast === false ? 'menú nuevo' : 'menú de hoy'}, foto del menú, aviso o promoción`}>
           {/* El vidrio se recorta adentro; la sombra queda afuera para que se vea el relieve. */}
           <View style={styles.createGlass} pointerEvents="none">
             <BlurView intensity={isDark ? 16 : 20} tint={isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
@@ -166,7 +175,9 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
           anchorRef={createRef}
           onDismiss={() => setCreating(false)}
           options={[
-            { label: 'Menú de hoy', sectionLabel: 'Menú', description: 'Parte del último', icon: 'copy-outline', afterDismiss: true, onPress: () => openLatestMenu() },
+            hasLast === false
+              ? { label: 'Menú nuevo', sectionLabel: 'Menú', description: 'Platillo por platillo', icon: 'create-outline', afterDismiss: true, onPress: () => openLatestMenu() }
+              : { label: 'Menú de hoy', sectionLabel: 'Menú', description: 'Parte del último', icon: 'copy-outline', afterDismiss: true, onPress: () => openLatestMenu() },
             { label: 'Foto del menú', description: 'Patio lo escribe', icon: 'camera-outline', afterDismiss: true, onPress: () => router.push({ pathname: '/foto-menu', params: { source: 'camera' } }) },
             { label: 'Aviso', icon: 'notifications-outline', sectionLabel: 'Avisos', afterDismiss: true, onPress: () => router.push('/avisar') },
             { label: 'Promoción', icon: 'megaphone-outline', afterDismiss: true, onPress: () => router.push('/aviso-especial') },

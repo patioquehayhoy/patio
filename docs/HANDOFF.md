@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-25, final (Claude) · Sin menú del que partir y el dominio — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque «2026-12-25, cierre»). El «+» sin menú dice «Menú
+nuevo» y Hoy sin menús, «Crear menú». Dominios revisados: libres quehayhoy.mx y patio.com.mx.
+**Siguiente:** QA de Parco, su respuesta sobre Menús vacío y la compra de los dominios.
+
 ## Cierre 2026-12-25, más noche (Claude) · «+ Nueva lista» arriba de Listas — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 25 dic, más noche). Arriba de Listas queda

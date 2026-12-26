@@ -70,10 +70,13 @@ test('every way to the menu of today opens the same editor', () => {
   const bar = read('components/bottom-tab-bar.tsx');
   assert.match(bar, /<ActionSheet/);
   assert.match(bar, /label: 'Menú de hoy', sectionLabel: 'Menú', description: 'Parte del último', icon: 'copy-outline', afterDismiss: true, onPress: \(\) => openLatestMenu\(\)/);
+  assert.match(bar, /hasLast === false\s*\? \{ label: 'Menú nuevo', sectionLabel: 'Menú', description: 'Platillo por platillo', icon: 'create-outline'/, 'with no menu to start from, the «+» says it starts a new one');
+  assert.match(read('lib/controllers/useMenuHistoryController.ts'), /export async function hasLatestMenu\(\)/);
   const hoy = read('app/hoy.tsx');
   assert.match(hoy, /label="Partir del último" onPress=\{\(\) => openLatestMenu\(\)\}/);
   assert.match(hoy, /onPress=\{\(\) => openLatestMenu\('manana'\)\}/);
-  assert.match(hoy, /label="Publicar mi primer menú" onPress=\{\(\) => router\.push\('\/crear'\)\}/);
+  assert.match(hoy, /label="Crear menú" onPress=\{\(\) => router\.push\('\/crear'\)\}/);
+  assert.doesNotMatch(hoy, /primer menú/, 'with every menu deleted it is not the first one');
   assert.match(read('app/patio/[id].tsx'), /if \(!live\) \{ openLatestMenu\(\); return; \}/);
   assert.match(hoy, /abrieron tu ficha hoy/);
   assert.match(hoy, /A qué hora te abren/);

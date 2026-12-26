@@ -15,6 +15,15 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-25, cierre (Claude)
+
+- [x] El «+» sin menú del que partir dice «Menú nuevo · Platillo por platillo» (`hasLatestMenu`).
+- [x] Hoy sin menús: sin «primer», botón «Crear menú».
+- [ ] **QA de Parco:** el «+» y Hoy con todos los menús borrados y después de publicar uno.
+- [ ] **Parco decide:** Menús vacío como «Publica tu menú» con «Crear menú».
+- [ ] **Parco compra quehayhoy.mx y patio.com.mx** (libres el 25 dic); quehayhoy.com.mx se registró
+  el 20 nov 2026: ¿es suyo?
+
 ## Corte 2026-12-25, más noche (Claude)
 
 - [x] «+ Nueva lista» en acento arriba de Listas y «Organizar» desde el «···» de cada lista (opción C

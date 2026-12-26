@@ -195,9 +195,11 @@ export default function HoyScreen() {
           ) : (
             <View style={s.padded}>
               <Text style={s.cardTitle}>{noWidow('Todavía no publicas lo de hoy')}</Text>
-              <Text style={s.cardSub}>{noWidow('Publica tu primer menú y quienes están cerca te encuentran.')}</Text>
+              {/* Sin ningún menú del que partir: el primero o porque borraste todos (Parco, 25 dic
+                  2026), así que no dice «primer». Crear ofrece foto, Fotos o escribirlo. */}
+              <Text style={s.cardSub}>{noWidow('Toma una foto de tu menú o escríbelo, y quienes están cerca te encuentran.')}</Text>
               <View style={s.actions}>
-                <CompactButton label="Publicar mi primer menú" onPress={() => router.push('/crear')} />
+                <CompactButton label="Crear menú" onPress={() => router.push('/crear')} />
               </View>
             </View>
           )}

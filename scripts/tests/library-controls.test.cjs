@@ -898,13 +898,19 @@ test('list selection keeps five action slots and moving waits for explicit desti
   nodes(tree).find((node) => node.props?.accessibilityLabel === 'Tus listas').props.onPress();
   render();
   assert.equal(overlays.at(-1), true);
-  nodes(panel().props.headerActions).find((node) => node.props?.accessibilityLabel === 'Organizar listas').props.onPress();
+  // Arriba solo «+ Nueva lista» (opción C, 25 dic 2026): organizar se abre desde el «···» de cada
+  // lista, «Seleccionar varias», y esa lista entra elegida: los mismos toques que tenía «Organizar».
+  assert.equal(panel().props.headerActions, undefined);
+  assert.equal(panel().props.createTone, 'accent');
+  row('Cerca').props.moreRef({ measureInWindow: (done) => done(260, 470, 44, 44) });
+  row('Cerca').props.onMore();
   render();
-  assert.equal(panel().props.title, 'Organizar listas');
+  nodes(panel().props.overlay).find((node) => node.type === 'MenuRow' && node.props.label === 'Seleccionar varias').props.onPress();
+  render();
+  assert.ok(!panel().props.overlay || !nodes(panel().props.overlay).some((node) => node.type === 'MenuRow'), 'The list menu closes on entering selection');
   assert.ok(nodes(panel().props.headerActions).some((node) => node.props?.accessibilityLabel === 'Terminar de organizar listas'));
   assert.equal(panel().props.leadingAction, undefined);
-  row('Cerca').props.onPress();
-  render();
+  assert.equal(row('Cerca').props.accessibilityState.checked, true);
   assertSlots();
   assert.equal(actions().find((action) => action.label === 'Renombrar').disabled, false);
   assert.equal(panel().props.title, '1 lista seleccionada');
@@ -937,6 +943,7 @@ test('list selection keeps five action slots and moving waits for explicit desti
   actions().find((action) => action.label === 'Mover').onPress();
   render();
   assert.equal(panel().props.title, 'Destino');
+  assert.equal(panel().props.createTone, 'neutral', 'Destino already has its action, «Mover»');
   assert.equal(nodes(panel().props.footer).some((node) => node.type === 'SelectionActions'), false);
   assert.equal(confirm().props.disabled, true);
   assert.equal(destination().props.accessibilityRole, 'radio');
@@ -1034,14 +1041,14 @@ test('sheet centers its heading between natural actions and gives long controls 
 });
 
 
-test('short Listas title stays in one toolbar row at iPhone width with Organizar and add', () => {
+test('short Listas title stays in one toolbar row at iPhone width with «+ Nueva lista»', () => {
   const f = fixture('components/library-sheet.tsx');
   f.native.useWindowDimensions = () => ({ width: 393, height: 852, fontScale: 1 });
   const props = { visible: true, onClose() {}, title: 'Listas', preferredHeight: 340, theme: {}, children: 'Content' };
   let tree = f.render(f.exports.LibrarySheet, props);
   const groups = nodes(tree).filter((node) => node.type === 'View' && node.props.onLayout && Object.assign({}, ...[node.props.style].flat().filter(Boolean)).gap === 4);
   groups[0].props.onLayout({ nativeEvent: { layout: { width: 44 } } });
-  groups[1].props.onLayout({ nativeEvent: { layout: { width: 138 } } });
+  groups[1].props.onLayout({ nativeEvent: { layout: { width: 126 } } });
   const probe = nodes(tree).find((node) => node.type === 'Text' && node.props.accessibilityElementsHidden);
   probe.props.onLayout({ nativeEvent: { layout: { width: 54 } } });
   tree = f.render(f.exports.LibrarySheet, props);
@@ -1052,6 +1059,24 @@ test('short Listas title stays in one toolbar row at iPhone width with Organizar
   assert.ok(nodes(tree).some((node) => node.type === 'View' && node.props.style?.paddingBottom === 8 && node.props.style?.paddingTop === 4));
 });
 
+
+// Opción C (Parco, 25 dic 2026; docs/design/organizar-listas-2026-12-25.png): crear a la vista y con su palabra,
+// la misma pieza que «+ Agregar lugares». Un «+» gris junto a «Organizar» se leía como una sola cosa.
+test('creating reads «+ Nueva lista», in accent where it is the expected action and neutral where it is not', () => {
+  const f = fixture('components/library-sheet.tsx');
+  const props = { visible: true, onClose() {}, title: 'Listas', preferredHeight: 340, theme: {}, children: 'Rows', onCreate() {} };
+  let tree = f.render(f.exports.LibrarySheet, props);
+  const create = () => nodes(tree).filter((node) => node.props?.accessibilityLabel === 'Nueva lista');
+  assert.equal(create().length, 1);
+  assert.equal(create()[0].props.label, 'Nueva lista');
+  assert.equal(create()[0].props.icon, 'add');
+  assert.equal(create()[0].props.tone, 'accent');
+  assert.ok(!nodes(tree).some((node) => node.props?.label === 'Organizar' || node.props?.accessibilityLabel === 'Organizar listas'));
+  tree = f.render(f.exports.LibrarySheet, { ...props, title: 'Destino', createTone: 'neutral' });
+  assert.equal(create()[0].props.tone, 'neutral');
+  tree = f.render(f.exports.LibrarySheet, { ...props, onCreate: undefined });
+  assert.equal(create().length, 0);
+});
 
 test('action footer overlays a passive fade and reserves enough scroll clearance for the last row', () => {
   const f = fixture('components/library-sheet.tsx');
@@ -1086,8 +1111,10 @@ test('renaming a place list stays in the themed sheet, retains failure and close
   const editor = (label) => nodes(panel().props.editor).find((node) => node.props?.accessibilityLabel === label);
   render();
   nodes(tree).find((node) => node.props?.accessibilityLabel === 'Tus listas').props.onPress(); render();
-  nodes(panel().props.headerActions).find((node) => node.props?.accessibilityLabel === 'Organizar listas').props.onPress(); render();
-  nodes(panel().props.children).find((node) => node.props?.accessibilityLabel?.startsWith('Cerca,')).props.onPress(); render();
+  const cerca = nodes(panel().props.children).find((node) => node.props?.accessibilityLabel?.startsWith('Cerca,'));
+  cerca.props.moreRef({ measureInWindow: (done) => done(260, 470, 44, 44) });
+  cerca.props.onMore(); render();
+  nodes(panel().props.overlay).find((node) => node.type === 'MenuRow' && node.props.label === 'Seleccionar varias').props.onPress(); render();
   nodes(panel().props.footer).find((node) => node.type === 'SelectionActions').props.actions.find((action) => action.label === 'Renombrar').onPress(); render();
   assert.equal(panel().props.title, 'Renombrar lista');
   editor('Nombre de la lista').props.onChangeText('Mi zona'); render();

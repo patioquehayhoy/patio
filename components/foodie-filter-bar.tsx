@@ -557,9 +557,10 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
     });
   };
 
-  const beginListSelection = (id?: string) => {
+  // Entra con esa lista ya elegida: los mismos toques que tenía «Organizar» arriba.
+  const beginListSelection = (id: string) => {
     setSelectingLists(true);
-    setSelectedListIds(id ? [id] : []);
+    setSelectedListIds([id]);
     setActionsTarget(null);
   };
   const closeListMenu = () => { setActionsTarget(null); };
@@ -738,11 +739,13 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       title={openPanel === 'filters' ? filterDetail === 'categories' ? 'Tipo de lugar' : filterDetail === 'payments' ? 'Pago' : 'Filtros' : renameTarget ? 'Renombrar lista' : creatingList ? 'Nueva lista' : movingLists ? 'Destino' : selectingLists ? selectedListIds.length ? `${selectedListIds.length} ${selectedListIds.length === 1 ? 'lista seleccionada' : 'listas seleccionadas'}` : 'Organizar listas' : 'Listas'}
       viewKey={renameTarget ? `lists-rename:${renameTarget.id}` : creatingList ? 'lists-create' : openPanel === 'filters' ? (filterDetail ?? 'filters') : movingLists ? 'lists-move' : selectingLists ? 'lists-select' : 'lists'}
       onCreate={openPanel === 'lists' && !namingList && (!selectingLists || movingLists) ? startCreate : undefined}
+      createTone={movingLists ? 'neutral' : 'accent'}
       editing={selectingLists && !movingLists && !namingList}
       preserveBrowsingHeight={namingList}
       stabilizeEditor={namingList}
       dismissDisabled={creatingPending || deletingLists || listActionBusy}
-      headerActions={openPanel === 'lists' && !movingLists && !namingList ? selectingLists ? <TextButton label="Listo" tone="accent" numberOfLines={1} disabled={deletingLists || listActionBusy} style={s.headerTextAction} accessibilityLabel="Terminar de organizar listas" onPress={() => { setSelectingLists(false); setSelectedListIds([]); }} /> : collections.length > 0 ? <TextButton label="Organizar" numberOfLines={1} style={s.headerTextAction} accessibilityLabel="Organizar listas" onPress={() => beginListSelection()} /> : undefined : undefined}
+      // Arriba solo crear (opción C, 25 dic 2026): organizar varias se abre desde el «···» de cada lista, «Seleccionar varias».
+      headerActions={openPanel === 'lists' && !movingLists && !namingList && selectingLists ? <TextButton label="Listo" tone="accent" numberOfLines={1} disabled={deletingLists || listActionBusy} style={s.headerTextAction} accessibilityLabel="Terminar de organizar listas" onPress={() => { setSelectingLists(false); setSelectedListIds([]); }} /> : undefined}
       editor={openPanel === 'lists' && namingList ? <View style={s.section}><Group style={s.group}>
           <View style={s.nameRow}>
             <View style={s.rowCopy}>

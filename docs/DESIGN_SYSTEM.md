@@ -245,6 +245,13 @@ Nombres largos: dos líneas, cuenta legible y nombre completo accesible.
 Fijar usa chincheta y Desfijar, chincheta tachada; guardar usa marcador.
 Renombrar usa lápiz sólido y añadir a una lista, carpeta.
 
+Arriba de Listas, solo crear (Parco, 25 dic 2026; opción C de
+`docs/design/organizar-listas-2026-12-25.png`): «+ Nueva lista» en acento, la
+pieza de «+ Agregar lugares»; en Destino, en gris, porque ahí se espera «Mover».
+Organizar varias se abre desde el «···» de cada lista («Seleccionar varias»),
+que entra con esa lista elegida. Filtrar y organizar siguen separados: tocar una
+lista filtra y su «···» organiza. Sustituye «Listas, Organizar y +» del 18 oct.
+
 Mover requiere selección, origen inequívoco, destino y confirmación. Cuando
 falta selección, la explicación aparece junto a las acciones. Fallos
 conservan el trabajo y ofrecen reintento. Spinner solo durante trabajo real;

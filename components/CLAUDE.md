@@ -354,11 +354,21 @@ Still aprobado: `docs/design/agregar-lugares-lista-2026-12-25.png` (la lista má
   `setPlaceNote`); «Listo» en acento baja el teclado y, sin teclado, arriba quedan «···» y compartir.
   Mientras escribes al final de la nota, el renglón no se va bajo el teclado (iOS solo lo acomoda al
   abrirlo).
-- **«+» en Listas** crea la lista en blanco y abre su página escribiendo el nombre (`nueva=1`). Al
+- **«+ Nueva lista» en Listas** crea la lista en blanco y abre su página escribiendo el nombre (`nueva=1`). Al
   irte, la que quedó en blanco (sin nombre, nota ni lugares, y privada) se borra, como una nota vacía
   en Notas, y la que quedó sin nombre se llama «Lista nueva» (`finishCollectionPage`,
   `collectionTitle`). Al mover lugares, el destino nuevo se sigue nombrando en la hoja. «Ver lista» es
   lo primero del «···» de cada lista; tocar la fila sigue filtrando el Mapa.
+- **Arriba de Listas, solo crear** (Parco, 25 dic 2026, opción C de `docs/design/organizar-listas-2026-12-25.png`;
+  `docs/research/jev_organizar_listas_2026-12-25.py`, 36 comensales): «+ Nueva lista» en acento, la pieza
+  de «+ Agregar lugares» (`LibrarySheet onCreate`; en Destino va en gris, `createTone="neutral"`: ahí lo
+  que se espera es «Mover»). Antes eran «Organizar» y un «+» en gris: se leían como una sola cosa (Apple,
+  Toolbars: «Keep actions with text labels separate») y el «+» se perdía. Jev: crear más rápido 63 % (solo
+  «+» en naranja 34 %, «···» y «+» 2 %, lo de antes 1 %); se entiende sin probar 79 %. «Organizar» salió:
+  organizar varias se abre desde el «···» de cada lista, «Seleccionar varias», que entra con esa lista
+  elegida (los mismos toques; elegir varias se necesita 1.4 de 4). Un «···» arriba con una sola opción
+  escondía lo que trae (Apple, Pull-down buttons). Mapas de Apple hace lo mismo: crear guía arriba y
+  borrar desde el «···» de cada guía. El «+» de «Agregar a una lista» en la ficha no cambió.
 - **La nota de cada lugar** va en su fila: entre comillas, como la ve quien abre la lista, o «Agregar
   nota» en gris, y se escribe ahí mismo. Con VoiceOver, desde las acciones de la fila («Escribir
   nota»).
@@ -715,8 +725,8 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
   (solo entrada y bienvenida); `disabled` con el texto de lo que falta; `dark` sobre foto.
 - `TextButton` (Parco, 25 dic 2026, contraste de pesos; `docs/design/botones-de-texto-pesos-2026-12-25.png`):
   toda acción en texto, sin fondo. El peso dice cuál importa: `accent`, seminegrita en naranja, la que
-  se espera ahí (una por barra o aviso: «Listo», «Crear», «Compartir como imagen»); `neutral`, normal
-  en gris, las demás («Cancelar», «Organizar», «Limpiar», «Ahora no», «Todos»); `danger`, normal en
+  se espera ahí (una por barra o aviso: «Listo», «Crear», «Nueva lista», «Compartir como imagen»); `neutral`, normal
+  en gris, las demás («Cancelar», «Limpiar», «Ahora no», «Todos»); `danger`, normal en
   rojo, lo que borra («Salir del equipo», «Eliminar este lugar»). 16 sola o en la barra de arriba; 15
   en un renglón, un aviso o la letra chica. `onDark` sobre la foto de la entrada y la bienvenida. La
   que vive dentro de otra pieza (la rueda de «Quitar») toma su letra de `textButtonText`. Antes cada

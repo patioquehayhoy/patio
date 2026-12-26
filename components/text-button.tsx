@@ -11,7 +11,7 @@ import { noWidow } from '@/lib/typography';
  * Una acción en texto, sin fondo, la misma en toda la app (Parco, 25 dic 2026, contraste de
  * pesos; `docs/design/botones-de-texto-pesos-2026-12-25.png`). El peso dice cuál importa:
  * - `accent`: la que se espera ahí, en seminegrita y naranja. Una por barra o aviso.
- * - `neutral`: las demás, en normal y gris («Cancelar», «Organizar», «Ahora no»).
+ * - `neutral`: las demás, en normal y gris («Cancelar», «Limpiar», «Ahora no»).
  * - `danger`: lo que borra, en normal y rojo.
  * El tamaño, el de su lugar: 16 sola o en la barra de arriba; 15 en una fila, un aviso o la letra
  * chica. `onDark`: sobre la foto de la entrada, la bienvenida y el alta, igual en claro y en

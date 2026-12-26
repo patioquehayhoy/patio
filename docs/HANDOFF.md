@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-25, más noche (Claude) · «+ Nueva lista» arriba de Listas — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 25 dic, más noche). Arriba de Listas queda
+solo «+ Nueva lista» en naranja (opción C, con Apple y Jev); organizar varias, desde el «···» de cada
+lista. Nada que aplicar en Supabase. **Siguiente:** QA de Parco en su iPhone.
+
 ## Cierre 2026-12-25, noche (Claude) · La lista es una página — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 25 dic, noche). Tu lista se escribe como

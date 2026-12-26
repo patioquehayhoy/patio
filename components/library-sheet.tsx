@@ -34,13 +34,16 @@ function sheetStyles(t: Theme) {
     panelTitle: { textAlign: 'center', flexShrink: 1, fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text },
     panelActions: { minWidth: 44, maxWidth: '100%', minHeight: 44, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4, flexShrink: 0 },
     headerIcon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    headerTextAction: { paddingHorizontal: 4, flexShrink: 0 },
+    // Toda acción en texto de la cabecera, a 8 de su orilla: «Limpiar», «Nueva lista» y «Listo» caen en el mismo lugar.
+    headerTextAction: { paddingHorizontal: 8, flexShrink: 0 },
   });
 }
 
 type LibrarySheetProps = {
   visible: boolean; onClose: () => boolean | void; /** Ya no se ve: momento de abrir otra pantalla. */ onClosed?: () => void; title: string; viewKey?: string; onClear?: () => void; onBack?: () => void;
-  preferredHeight: number; hideTitle?: boolean; hideClose?: boolean; onCreate?: () => void; leadingAction?: React.ReactNode; headerActions?: React.ReactNode; footer?: React.ReactNode; dismissDisabled?: boolean; editing?: boolean; preserveBrowsingHeight?: boolean; stabilizeEditor?: boolean; editor?: React.ReactNode;
+  preferredHeight: number; hideTitle?: boolean; hideClose?: boolean;
+  /** «+ Nueva lista» arriba a la derecha: en acento si es lo que se espera ahí; `neutral` si la pantalla ya tiene la suya (Destino: «Mover»). */
+  onCreate?: () => void; createTone?: 'accent' | 'neutral'; leadingAction?: React.ReactNode; headerActions?: React.ReactNode; footer?: React.ReactNode; dismissDisabled?: boolean; editing?: boolean; preserveBrowsingHeight?: boolean; stabilizeEditor?: boolean; editor?: React.ReactNode;
   children: React.ReactNode; overlay?: React.ReactNode; onOverlayClose?: () => void; theme: ReturnType<typeof useTheme>['theme'];
 };
 
@@ -51,7 +54,7 @@ export function LibrarySheet(props: LibrarySheetProps) {
   // uno o dos cuadros mientras bajaba: el «brinco» (QA de Parco, 22 dic 2026).
   const shown = useRef(props);
   if (visible) shown.current = props;
-  const { title, viewKey: viewKeyProp, onClear, onBack, hideTitle, hideClose, onCreate, leadingAction, headerActions, footer, editing, preserveBrowsingHeight, stabilizeEditor, editor, preferredHeight, children } = shown.current;
+  const { title, viewKey: viewKeyProp, onClear, onBack, hideTitle, hideClose, onCreate, createTone = 'accent', leadingAction, headerActions, footer, editing, preserveBrowsingHeight, stabilizeEditor, editor, preferredHeight, children } = shown.current;
   // Cada vez que abre empieza arriba y se mide de nuevo; al cerrarse no se
   // remonta (antes volvía arriba mientras bajaba).
   const openings = useRef(0);
@@ -227,7 +230,9 @@ export function LibrarySheet(props: LibrarySheetProps) {
                 }}>
                   {!!onClear && <TextButton label="Limpiar" numberOfLines={1} style={s.headerTextAction} accessibilityLabel={`Limpiar ${title.toLowerCase()}`} onPress={onClear} />}
                   {headerActions}
-                  {onCreate && <TouchableOpacity activeOpacity={0.7} style={s.headerIcon} disabled={dismissDisabled} accessibilityState={{ disabled: !!dismissDisabled }} onPress={onCreate} accessibilityRole="button" accessibilityLabel="Nueva lista"><Ionicons name="add" size={22} color={theme.text} /></TouchableOpacity>}
+                  {/* Crear, a la vista y con su palabra (Parco, 25 dic 2026, opción C de docs/design/organizar-listas-2026-12-25.png):
+                      un «+» gris junto a «Organizar» se leía como una sola cosa y se perdía. La misma pieza que «+ Agregar lugares». */}
+                  {onCreate && <TextButton icon="add" label="Nueva lista" tone={createTone} numberOfLines={1} disabled={dismissDisabled} style={s.headerTextAction} accessibilityLabel="Nueva lista" onPress={onCreate} />}
                 </View>
               </View>
               {separateTitle && !hideTitle && <View style={s.titleRow}><Text accessibilityRole="header" accessibilityLiveRegion="polite" style={s.panelTitle}>{noWidow(title)}</Text></View>}

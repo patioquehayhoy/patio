@@ -15,6 +15,13 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de Play (12 personas, 14 días) con los primeros negocios.
 
 
+## Corte 2026-12-25, más noche (Claude)
+
+- [x] «+ Nueva lista» en acento arriba de Listas y «Organizar» desde el «···» de cada lista (opción C
+  de `docs/design/organizar-listas-2026-12-25.png`).
+- [ ] **QA de Parco:** crear con «+ Nueva lista», «Seleccionar varias» desde el «···», mover a una
+  lista nueva en Destino y letra grande.
+
 ## Corte 2026-12-25, noche (Claude)
 
 - [x] Tu lista como página (concepto A): nombre y nota larga ahí mismo, se guarda sola, «Lista nueva».

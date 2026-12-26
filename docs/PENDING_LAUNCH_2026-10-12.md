@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-25
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-26
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -21,10 +21,14 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Hoy sin menús: sin «primer», botón «Crear menú».
 - [ ] **QA de Parco:** el «+» y Hoy con todos los menús borrados y después de publicar uno.
 - [ ] **Parco decide:** Menús vacío como «Publica tu menú» con «Crear menú».
-- [ ] **Dominio:** patio.com.mx no está disponible; quehayhoypatio.com salió última con Jev; recomendado patiohoy.com + quehayhoy.mx (quehayhoy.com: US$3,995).
-- [ ] **Abogado de marcas, ya:** «Patio» (9, 35, 42, 43) y «¿Qué hay hoy?»: hay un «¿Qué hay hoy?» en Colima que lanza el 18 ene 2027.
-- [ ] **Letra:** Parco elige el corte de Monument (`docs/design/tipo-monument-familia-2026-12-25.png`).; quehayhoy.com.mx se registró
-  el 20 nov 2026: ¿es suyo?
+- [x] **Nombre:** Patio se queda; «Saaaabes.» se queda en el branding (Parco, 25 dic); «¿Qué hay hoy?» sale de la firma (Colima).
+- [ ] **Parco, sí o no:** patiohoy en dominio, @ y correo (patiohoy.com + patiohoy.mx, @patiohoy, hola@patiohoy.com); libres al 26 dic.
+- [ ] **Parco compra** los dominios y revisa @patiohoy en Instagram y TikTok en su teléfono.
+- [ ] **Abogado de marcas, ya:** «Patio» y «Saaaabes.» en el IMPI (9, 35, 42, 43) antes del 18 ene 2027 (lanza el «¿Qué hay hoy?» de Colima).
+- [ ] **Parco decide:** cuántas «a» (Jev: 4 o 3), la letra (toda Neue Montreal o con Monument Condensed:
+  `docs/design/firma-carteles-montreal-2026-12-25.png` y `firma-carteles-2026-12-25.png`) y la firma del cartel.
+- [ ] **Después del sí:** regla del par en CLAUDE.md, textos de la app, correos, handle reservado, tiendas (lista en el heads-up, «Para Codex»).
+- [ ] ¿Son de Parco quehayhoy.com.mx (20 nov 2026) y @patioquehayhoy?
 
 ## Corte 2026-12-25, más noche (Claude)
 

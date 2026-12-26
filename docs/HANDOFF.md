@@ -1,10 +1,12 @@
 # HANDOFF
 
-## Cierre 2026-12-25, final (Claude) · Sin menú del que partir y el dominio — retomar aquí
+## Cierre 2026-12-26 (Claude) · La marca de salida — retomar aquí
 
-Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque «2026-12-25, cierre»). El «+» sin menú dice «Menú
-nuevo» y Hoy sin menús, «Crear menú». Dominios revisados: libres quehayhoy.mx y patio.com.mx.
-**Siguiente:** QA de Parco, su respuesta sobre Menús vacío y la compra de los dominios.
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque «2026-12-25, cierre», párrafos «Dónde quedó la marca de salida» y
+«Para Codex»). Decidido: el nombre es Patio y «Saaaabes.» se queda en el branding. Propuesto, falta el sí de Parco:
+patiohoy en dominio, @ y correo (libres al 26 dic; **patio.com.mx no está libre**, el whois de .mx se consulta con `=`).
+El «+» sin menú dice «Menú nuevo» y Hoy sin menús, «Crear menú». **Siguiente:** el sí de Parco y su compra; luego la
+migración de correos, textos y la regla del par; QA del «+» y Hoy.
 
 ## Cierre 2026-12-25, más noche (Claude) · «+ Nueva lista» arriba de Listas — retomar aquí
 

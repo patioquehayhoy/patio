@@ -21,7 +21,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Hoy sin menús: sin «primer», botón «Crear menú».
 - [ ] **QA de Parco:** el «+» y Hoy con todos los menús borrados y después de publicar uno.
 - [ ] **Parco decide:** Menús vacío como «Publica tu menú» con «Crear menú».
-- [ ] **Parco compra quehayhoy.mx y patio.com.mx** (libres el 25 dic); quehayhoy.com.mx se registró
+- [ ] **Parco compra patio.com.mx** (Jev: gana en nombre, confianza y dictado) y quehayhoy.mx que mande a él (libres el 25 dic); quehayhoy.com.mx se registró
   el 20 nov 2026: ¿es suyo?
 
 ## Corte 2026-12-25, más noche (Claude)

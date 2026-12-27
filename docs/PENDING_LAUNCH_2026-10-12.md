@@ -13,6 +13,10 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] **Parco: una sola pasada de QA** con el guion de CIERRE_MVP §5.
 - [ ] Licencia de fuentes · aviso de privacidad · build · reenvío a Apple · prueba cerrada
   de Play (12 personas, 14 días) con los primeros negocios.
+- [ ] **Tipografía:** la prueba real con Editorial New quedó pausada. Falta definir la
+  jerarquía por componente y probarla en Entrada, Mapa, ficha, Menús, lista publicada,
+  Manifiesto y campañas. No usar Editorial New en producción hasta validar métricas,
+  legibilidad y licencia comercial.
 
 
 ## Corte 2026-12-25, cierre (Claude)
@@ -34,7 +38,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Hacer búsqueda fonética/figurativa en MARCia/Marcanet para `Patio` y `Patio sabe`.
 - [ ] Con titular y resultados confirmados, evaluar registro IMPI en clases 9 y 42; clase 35 queda opcional. No pagar todavía.
 - [ ] **Parco decide la letra de la marca:** Condensed, Neue Montreal o Monument (`docs/design/estilo-redes-patiosabe-2026-12-26.png`)
-  o Editorial New (falta que baje la prueba a `design-source/fuentes-prueba/paquetes/`).
+  o Editorial New. La prueba real de Editorial New quedó pausada por métricas de texto
+  pequeño y aún requiere validación por componente.
 - [ ] Con eso: la regla del par en CLAUDE.md y el par «¿Qué hay hoy?» / «Saaaaaaabes.» en la app (entrada, manifiesto,
   acceso del negocio, póster de Compartir, recordatorio local) y las tiendas, con la frase que dé Parco.
 - [ ] Reservar `patiosabe` en `lib/profile-handle.ts` (hoy `/^(patio|quehayhoy)/` ya lo cubre: verificar la migración 20261203090000).

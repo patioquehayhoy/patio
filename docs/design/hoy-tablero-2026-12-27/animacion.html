@@ -1,0 +1,146 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hoy · Semana</title><style>
+@font-face{font-family:NM;src:url('file:///Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Regular.otf');font-weight:400}
+@font-face{font-family:NM;src:url('file:///Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Semibold.otf');font-weight:700}
+@font-face{font-family:Ion;src:url('file:///Users/parco/Patio/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E4E3DD;font-family:NM;padding:48px;width:max-content;font-variant-numeric:tabular-nums}
+h1{font-size:34px;line-height:40px;font-weight:700;color:#111214}
+.intro{font-size:17px;line-height:24px;color:#4A4A47;max-width:1266px;margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(3,390px);gap:48px;margin-top:40px;align-items:start}
+.cap{height:72px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:20px;color:#4A4A47}
+.cap b{font-size:17px;line-height:22px;color:#111214}
+.ic{font-family:Ion;line-height:1;display:inline-block}
+.phone{width:390px;min-height:844px;padding-bottom:128px;border-radius:48px;overflow:hidden;position:relative;box-shadow:0 0 0 1px rgba(0,0,0,0.08)}
+.sb{height:54px;padding:18px 0 0 44px;font-size:17px;font-weight:700}
+.content{padding:4px 16px 0}
+.head{display:flex;align-items:center;justify-content:space-between;padding-left:12px;gap:12px}
+.kicker{font-size:13px;line-height:18px;font-weight:700}
+.seg{display:flex;padding:2px;border-radius:11px;height:44px;flex:none}
+.segc{font-size:15px;line-height:20px;padding:10px 14px;border-radius:9px}
+.segc.on{font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,0.12)}
+.bigrow{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;margin-top:8px;padding-left:12px}
+.big{font-size:64px;line-height:72px;font-weight:400;letter-spacing:-1.5px}
+.unit{font-size:21px;line-height:26px}
+.lead{font-size:16px;line-height:21px;padding-left:12px}
+.cmp{display:flex;align-items:center;gap:4px;font-size:15px;line-height:20px;margin-top:2px;padding-left:12px}
+.stats{display:flex;justify-content:space-between;gap:12px;margin-top:24px;padding:0 12px}
+.stats.div{padding:16px 12px 0;border-top:1px solid}
+.stl{font-size:13px;line-height:18px}
+.stv{font-size:26px;line-height:32px;margin-top:2px;white-space:nowrap}
+.std{font-size:13px;line-height:18px;margin-left:4px}
+.glabel{font-size:13px;line-height:18px;font-weight:700;margin:24px 0 8px 12px}
+.group{border:1px solid;border-radius:18px}
+.group.pad{padding:12px}
+.dash{margin-top:0;padding:16px 0 16px}
+.dash .ct,.dash .cs,.dash .plot,.dash .axis,.dash .leg,.dash .prop,.dash .prs{margin-left:12px;margin-right:12px}
+.dash .head,.dash .bigrow,.dash .lead,.dash .cmp{padding-left:12px;padding-right:12px}
+.dash .stats{margin-left:12px;margin-right:12px;padding:16px 0 0}
+.dash .plot,.dash .axis{width:308px!important}
+.sep{height:1px;margin:16px 12px}
+.ct{font-size:16px;line-height:21px}
+.ct b{font-weight:700}
+.cs{font-size:13px;line-height:18px;margin-top:2px}
+.plot{position:relative;margin-top:16px;border-bottom:1px solid}
+.ghost,.bar{position:absolute;bottom:0;border-radius:6px 6px 2px 2px}
+.axis{position:relative;height:18px;margin-top:6px}
+.ax{position:absolute;font-size:12px;line-height:16px;text-align:center}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:13px;line-height:18px}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i,.pr i{width:8px;height:8px;border-radius:2px;display:inline-block;flex:none}
+.prop{display:flex;gap:2px;height:6px;border-radius:3px;overflow:hidden;margin-top:12px}
+.prs{margin-top:8px}
+.pr{display:flex;align-items:baseline;gap:8px;padding:6px 0;font-size:15px;line-height:20px}
+.pr i{transform:translateY(-1px)}
+.prn{flex:1}
+.prv{white-space:nowrap}
+.prv span{margin-left:4px}
+.row{display:flex;align-items:center;padding:12px;gap:12px}
+.tile{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none}
+.body{flex:1}
+.rt{font-size:16px;line-height:21px;font-weight:700}
+.rs{font-size:13px;line-height:18px;margin-top:2px}
+.tabbar{position:absolute;left:0;right:0;bottom:28px;display:flex;justify-content:center;gap:12px}
+.tabs{display:flex;padding:4px;border-radius:32px;backdrop-filter:blur(20px)}
+.tab{width:64px;height:52px;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:14px;font-weight:700}
+.plus{width:60px;height:60px;border-radius:30px;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(20px)}
+.row2{margin-top:48px}
+
+.cmp2{display:flex;align-items:center;gap:8px;margin-top:6px;padding-left:12px;font-size:15px;line-height:20px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border-radius:6px;font-size:13px;line-height:18px;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:24px}
+.tl{border-radius:12px;padding:10px 12px}
+.tll{font-size:12px;line-height:16px}
+.tlv{font-size:21px;line-height:26px;margin-top:4px;white-space:nowrap}
+.tld{font-size:12px;line-height:16px}
+.heat{display:flex;gap:6px;margin-top:28px}
+.hdays{position:relative;width:12px}
+.hdays span{position:absolute;font-size:11px;line-height:13px}
+.hgrid{position:relative}
+.hgrid i{position:absolute;border-radius:50%}
+.hmon{position:absolute;top:-18px;left:0}
+.hmon span{position:absolute;font-size:11px;line-height:14px}
+.hscale{display:flex;align-items:center;gap:4px;margin-top:12px;font-size:12px;line-height:16px}
+.hscale i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.hclosed{margin-left:auto}
+.cside{display:flex;justify-content:space-between;gap:8px;border-top:1px solid;margin-top:12px;padding-top:12px}
+.csv{font-size:21px;line-height:26px;margin-top:2px}
+.csv span{font-size:13px;line-height:18px}
+
+body{display:flex;justify-content:center;padding:40px}
+.seg{position:relative;--w:72px}
+.thumb{position:absolute;top:2px;left:2px;width:var(--w);height:40px;border-radius:9px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,0.12);transition:transform 200ms cubic-bezier(.2,.8,.2,1)}
+.segc{position:relative;width:72px;text-align:center;padding:10px 0;color:#4A4A47;transition:color 200ms;cursor:pointer}
+.segc.on{font-weight:700;color:#111214;box-shadow:none}
+.col{display:inline-block;height:1em;line-height:1em;overflow:hidden;vertical-align:top}
+.col .strip{display:flex;flex-direction:column;transition:transform 600ms cubic-bezier(.2,.8,.2,1)}
+.col .strip span{height:1em;line-height:1em}
+#big{display:inline-block;height:72px;line-height:72px;font-size:64px;transition:opacity 120ms,transform 120ms}
+#big .col,#big .col .strip span{height:72px;line-height:72px}
+#big.swap{opacity:0;transform:translateY(-8px)}
+#pct .col,#pct .col .strip span{height:18px;line-height:18px}
+.swapt{transition:opacity 120ms}
+.swapt.out{opacity:0}
+.charts{position:relative;height:360px}
+.charts>div{position:absolute;inset:0;transition:opacity 200ms}
+.charts>div.hide{opacity:0;pointer-events:none}
+</style></head><body><div class="phone" style="background:#F8F8F5;min-height:844px"><div class="sb" style="color:#111214">9:41</div><div class="content"><div class="head"><div class="kicker" style="color:#4A4A47">Domingo 27 de diciembre</div><div class="seg" style="background:rgba(118,118,128,0.12)"><div class="thumb" id="thumb"></div><div class="segc on" data-k="Hoy">Hoy</div><div class="segc" data-k="Semana">Semana</div></div></div><div class="bigrow"><span class="big" id="big" style="color:#111214"></span><span class="unit" style="color:#8A8A85">personas</span></div><div class="lead swapt" data-k="lead" style="color:#111214">abrieron tu ficha hoy</div><div class="cmp2"><span class="pill" style="background:rgba(242,97,47,0.12);color:#F2612F"><span class="ic" style="font-size:12px;color:#F2612F;">&#61765;</span><span id="pct"></span>&nbsp;%</span><span class="swapt" data-k="vs" style="color:#4A4A47">contra 64 de un domingo normal</span></div><div class="tiles"><div class="tl" style="background:rgba(118,118,128,0.12)"><div class="tll" style="color:#4A4A47">Seguidores</div><div class="tlv" style="color:#111214">48</div><div class="tld" style="color:#F2612F">+2 hoy</div></div><div class="tl" style="background:rgba(118,118,128,0.12)"><div class="tll" style="color:#4A4A47">Me gusta</div><div class="tlv" style="color:#111214">8</div><div class="tld" style="color:#F2612F">+3 hoy</div></div><div class="tl" style="background:rgba(118,118,128,0.12)"><div class="tll" style="color:#4A4A47">Reseñas</div><div class="tlv" style="color:#111214">1</div><div class="tld" style="color:#8A8A85">&nbsp;</div></div></div><div class="charts"><div id="c1"><div class="glabel" style="color:#4A4A47">A qué hora te abren</div><div class="group pad" style="background:#FFFFFF;border-color:rgba(0,0,0,0.12)"><div class="ct" style="color:#111214">Los domingos, tu hora pico es de <b>14:00&nbsp;a&nbsp;15:00</b></div><div class="cs" style="color:#4A4A47">Ahora vas en 20; un domingo normal, 22</div><div class="plot" style="height:112px;width:310px;border-color:rgba(0,0,0,0.12)"><div class="ghost" style="left:6.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:6.0px;width:19px;height:17.230769230769234px;background:#D9D9D6"></div><div class="bar" style="left:10.18px;width:10.64px;height:12.923076923076923px;background:#111214"></div><div class="ghost" style="left:37.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:37.0px;width:19px;height:30.153846153846153px;background:#D9D9D6"></div><div class="bar" style="left:41.18px;width:10.64px;height:25.846153846153847px;background:#111214"></div><div class="ghost" style="left:68.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:68.0px;width:19px;height:43.07692307692308px;background:#D9D9D6"></div><div class="bar" style="left:72.18px;width:10.64px;height:38.76923076923077px;background:#111214"></div><div class="ghost" style="left:99.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:99.0px;width:19px;height:64.61538461538461px;background:#D9D9D6"></div><div class="bar" style="left:103.18px;width:10.64px;height:60.30769230769231px;background:#111214"></div><div class="ghost" style="left:130.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:130.0px;width:19px;height:94.76923076923077px;background:#D9D9D6"></div><div class="bar" style="left:134.18px;width:10.64px;height:86.15384615384616px;background:#F2612F"></div><div class="ghost" style="left:161.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:161.0px;width:19px;height:112.0px;background:#D9D9D6"></div><div class="ghost" style="left:192.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:192.0px;width:19px;height:86.15384615384616px;background:#D9D9D6"></div><div class="ghost" style="left:223.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:223.0px;width:19px;height:51.69230769230769px;background:#D9D9D6"></div><div class="ghost" style="left:254.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:254.0px;width:19px;height:34.46153846153847px;background:#D9D9D6"></div><div class="ghost" style="left:285.0px;width:19px;height:112px;background:linear-gradient(to top,rgba(17,18,20,0.05),transparent)"></div><div class="bar" style="left:285.0px;width:19px;height:21.53846153846154px;background:#D9D9D6"></div></div><div class="axis" style="width:310px"><span class="ax" style="left:0.0px;width:31.0px;color:#8A8A85">9:00</span><span class="ax" style="left:93.0px;width:31.0px;color:#8A8A85">12:00</span><span class="ax" style="left:186.0px;width:31.0px;color:#8A8A85">15:00</span><span class="ax" style="left:279.0px;width:31.0px;color:#8A8A85">18:00</span></div><div class="leg" style="color:#4A4A47"><span><i style="background:#111214"></i>Hoy</span><span><i style="background:#F2612F"></i>Ahora</span><span><i style="background:#D9D9D6"></i>Un domingo normal</span></div></div></div><div id="c2" class="hide"><div class="glabel" style="color:#4A4A47">Tu semana</div><div class="group pad" style="background:#FFFFFF;border-color:rgba(0,0,0,0.12)"><div class="ct" style="color:#111214">Tu mejor día fue el <b>sábado</b></div><div class="cs" style="color:#4A4A47">104 personas; el jueves&nbsp;cierras</div><svg width="308" height="112" style="overflow:visible;margin-top:16px;display:block"><defs><linearGradient id="g4461845696" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2612F" stop-opacity="0.22"/><stop offset="1" stop-color="#F2612F" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="308" y1="0.5" y2="0.5" stroke="rgba(0,0,0,0.12)" stroke-width="1"/><line x1="0" x2="308" y1="56.0" y2="56.0" stroke="rgba(0,0,0,0.12)" stroke-width="1"/><line x1="0" x2="308" y1="111.5" y2="111.5" stroke="rgba(0,0,0,0.12)" stroke-width="1"/><path d="M0.0,62.1 C25.7,62.1 25.7,64.0 51.3,64.0 C77.0,64.0 77.0,47.4 102.7,47.4 M205.3,36.6 C231.0,36.6 231.0,25.8 256.7,25.8 C282.3,25.8 282.3,43.5 308.0,43.5" fill="none" stroke="#8A8A85" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M0.0,70.9 C25.7,70.9 25.7,55.2 51.3,55.2 C77.0,55.2 77.0,42.5 102.7,42.5 L102.7,112 L0.0,112 Z M205.3,23.9 C231.0,23.9 231.0,10.2 256.7,10.2 C282.3,10.2 282.3,27.8 308.0,27.8 L308.0,112 L205.3,112 Z" fill="url(#g4461845696)"/><path d="M0.0,70.9 C25.7,70.9 25.7,55.2 51.3,55.2 C77.0,55.2 77.0,42.5 102.7,42.5 M205.3,23.9 C231.0,23.9 231.0,10.2 256.7,10.2 C282.3,10.2 282.3,27.8 308.0,27.8" fill="none" stroke="#F2612F" stroke-width="2.5" stroke-linecap="round"/><circle cx="308.0" cy="27.804195804195814" r="4.5" fill="#F2612F" stroke="#FFFFFF" stroke-width="2"/></svg><div class="axis" style="width:308px"><span class="ax" style="left:-22.0px;width:44px;color:#8A8A85">L</span><span class="ax" style="left:29.333333333333336px;width:44px;color:#8A8A85">M</span><span class="ax" style="left:80.66666666666667px;width:44px;color:#8A8A85">M</span><span class="ax" style="left:132.0px;width:44px;color:#8A8A85">J</span><span class="ax" style="left:183.33333333333334px;width:44px;color:#8A8A85">V</span><span class="ax" style="left:234.66666666666669px;width:44px;color:#8A8A85">S</span><span class="ax" style="left:286.0px;width:44px;color:#8A8A85">D</span></div><div class="leg" style="color:#4A4A47"><span><i style="background:#F2612F"></i>Esta semana</span><span><i style="background:#8A8A85"></i>La semana pasada</span></div></div></div></div></div><div class="tabbar"><div class="tabs" style="background:rgba(248,248,245,0.86);box-shadow:0 0 0 1px rgba(0,0,0,0.2)"><div class="tab" style="background:rgba(118,118,128,0.12)"><span class="ic" style="font-size:22px;color:#F2612F;">&#61910;</span><span style="color:#F2612F">Hoy</span></div><div class="tab" style=""><span class="ic" style="font-size:22px;color:#111214;">&#61862;</span><span style="color:#111214">Menús</span></div><div class="tab" style=""><span class="ic" style="font-size:22px;color:#111214;">&#62888;</span><span style="color:#111214">Mi Patio</span></div></div><div class="plus" style="background:rgba(248,248,245,0.86);box-shadow:0 0 0 1px rgba(0,0,0,0.2)"><span class="ic" style="font-size:28px;color:#F2612F;">&#61699;</span></div></div></div><script>
+const S = {"Hoy": {"big": 86, "lead": "abrieron tu ficha hoy", "pct": "34", "vs": "contra 64 de un domingo normal"}, "Semana": {"big": 451, "lead": "abrieron tu ficha esta semana", "pct": "12", "vs": "contra 401 la semana pasada"}};
+const digits = (el, value) => {
+  // Las cifras de antes, alineadas a la derecha: cada columna rueda desde la suya (o desde 0 si es nueva).
+  const before = [...(el.dataset.v || '')].filter((c) => /[0-9]/.test(c));
+  const text = value.toLocaleString('es-MX');
+  const now = [...text].filter((c) => /[0-9]/.test(c));
+  el.innerHTML = '';
+  let i = 0;
+  for (const ch of text) {
+    if (!/[0-9]/.test(ch)) { const s = document.createElement('span'); s.textContent = ch; el.appendChild(s); continue; }
+    const from = before[before.length - (now.length - i)] ?? '0';
+    const col = document.createElement('span'); col.className = 'col';
+    const strip = document.createElement('span'); strip.className = 'strip';
+    strip.style.transition = 'none';
+    strip.style.transform = `translateY(-${from * 10}%)`;
+    strip.innerHTML = [...'0123456789'].map((n) => `<span>${n}</span>`).join('');
+    col.appendChild(strip); el.appendChild(col);
+    col.dataset.v = ch; i++;
+  }
+  el.dataset.v = text;
+  el.offsetWidth;
+  el.querySelectorAll('.col').forEach((c) => { c.firstChild.style.transition = ''; c.firstChild.style.transform = `translateY(-${c.dataset.v * 10}%)`; });
+};
+let mode = 'Hoy';
+const big = document.getElementById('big'), pct = document.getElementById('pct');
+digits(big, S.Hoy.big); digits(pct, +S.Hoy.pct);
+const set = (next) => {
+  mode = next;
+  const s = S[next];
+  digits(big, s.big);
+  digits(pct, +s.pct);
+  document.querySelectorAll('.swapt').forEach((el) => { el.classList.add('out'); setTimeout(() => { el.textContent = s[el.dataset.k]; el.classList.remove('out'); }, 120); });
+  document.getElementById('thumb').style.transform = next === 'Hoy' ? 'translateX(0)' : 'translateX(var(--w))';
+  document.querySelectorAll('.segc').forEach((c) => c.classList.toggle('on', c.dataset.k === next));
+  document.getElementById('c1').classList.toggle('hide', next !== 'Hoy');
+  document.getElementById('c2').classList.toggle('hide', next === 'Hoy');
+};
+document.querySelectorAll('.segc').forEach((c) => c.onclick = () => { clearInterval(timer); set(c.dataset.k); });
+const timer = setInterval(() => set(mode === 'Hoy' ? 'Semana' : 'Hoy'), 2500);
+</script></body></html>

@@ -27,10 +27,12 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Activar Google Workspace con hola@patiosabe.com y alias de contacto, soporte, negocios y prensa.
 - [x] Actualizar correos públicos y plantillas al dominio patiosabe.com.
 - [x] Asegurar @patiosabe en Instagram, TikTok, Facebook y X; LinkedIn quedó como página Patiosabe.
-- [ ] Homologar/verificar en todos los perfiles la bio `Descubre qué comer cerca de ti.` y el enlace `https://patiosabe.com`.
+- [x] Homologar/verificar en todos los perfiles la bio `Descubre qué comer cerca de ti.` y el enlace `https://patiosabe.com`.
 - [ ] Crear/configurar YouTube con `hola@patiosabe.com` cuando Workspace sea elegible (30 días desde el alta o pago anticipado de US$30).
-- [ ] Configurar enlaces web públicos y redirigir patiosabe.mx cuando exista la web.
-- [ ] **Abogado de marcas, ya:** «Patio» y «Saaaabes.» en el IMPI (9, 35, 42, 43) antes del 18 ene 2027 (lanza el «¿Qué hay hoy?» de Colima).
+- [ ] Desplegar la web pública; después apuntar `patiosabe.com` y redirigir `patiosabe.mx`.
+- [ ] Cambiar enlaces compartidos de `patio://` a HTTPS público cuando exista la web.
+- [ ] Hacer búsqueda fonética/figurativa en MARCia/Marcanet para `Patio` y `Patio sabe`.
+- [ ] Con titular y resultados confirmados, evaluar registro IMPI en clases 9 y 42; clase 35 queda opcional. No pagar todavía.
 - [ ] **Parco decide:** cuántas «a» (Jev: 4 o 3), la letra (toda Neue Montreal o con Monument Condensed:
   `docs/design/firma-carteles-montreal-2026-12-25.png` y `firma-carteles-2026-12-25.png`) y la firma del cartel.
 - [ ] Adaptar la regla del par, textos de la app y tiendas a Patio sabe. Verificar la reserva de @patiosabe.

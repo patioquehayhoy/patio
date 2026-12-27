@@ -8,7 +8,7 @@ cutre y sin fundamentos de diseño editorial tipográfico». Reglas:
 2. Jerarquía por papel, peso y aire (Apple: peso, tamaño y color; Butterick: espacio arriba y abajo), sin una proporción fija.
 3. Interlineado 1.22 en la serif (el Large Title de Apple, 32/39) y 1.33 en la sans (Butterick: 120–145 %).
 4. Una sola itálica por pieza, para la palabra que importa; «sabe.» va en itálica junto al logo.
-5. Una sola orilla: todo a la izquierda en el margen; solo el cierre va al centro.
+5. Una sola orilla: todo a la izquierda en el margen, el cierre también (Butterick: «Don't center»).
 6. Antetítulo, titular y bajada en bloque (8 y 12), con el aire afuera del bloque.
 Uso: python3 editorial.py"""
 import re
@@ -25,7 +25,9 @@ from comun import (ACCENT, APPICON, BONE, DARK, FONTS, INK, LIGHT, LOGO_K, LOGO_
 ROOT = HERE.parents[2]
 IMG = ROOT / 'artifacts/img/listas'
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-RATIO = 880 / 161
+L = HERE.parent / 'redes-2026-12-24/logo'
+VEC_W, VEC_K = L / 'vector-white.png', L / 'vector-ink.png'  # Patio Logo.ai, sin fondo (logo/mask.cjs)
+RATIO = 2425 / 430
 
 
 def ed(text, size, color, lh=1.22, extra=''):
@@ -37,7 +39,7 @@ def nm(text, size, lh, weight, color, extra=''):
 
 
 def lockup(white, h, size):
-    return (f'<span class="lks"><img src="file://{LOGO_W if white else LOGO_K}" style="height:{h}px">'
+    return (f'<span class="lks"><img src="file://{VEC_W if white else VEC_K}" style="height:{h}px">'
             f'<span class="edi" style="font-size:{size}px;line-height:{size}px;color:{"#fff" if white else INK}">sabe.</span></span>')
 
 
@@ -117,7 +119,7 @@ def p_mark(white, x, y):
 
 
 def reel_cover():
-    return (f'<div class="full" style="{redes.low(redes.JAMAICA, 250)}"></div>{p_mark(True, 22, 96)}'
+    return (f'<div class="full" style="{redes.low(redes.JAMAICA, 300)}"></div>{p_mark(True, 22, 96)}'
             f'<div class="stk2" style="top:136px">{nm("Martes 13 de enero · Narvarte", 13, 18, 600, "rgba(255,255,255,.75)")}'
             f'{ed("Cocina Doña Mary", 52, "#fff", 1.22, "margin-top:8px")}'
             f'{nm("Mole de olla, enchiladas verdes y agua de jamaica. Comida corrida, $95.", 15, 20, 400, "rgba(255,255,255,.88)", "margin-top:12px;max-width:270px")}</div>')
@@ -136,9 +138,19 @@ def tile_number():
             f'{nm("Narvarte y Del Valle", 13, 18, 600, SOFT, "margin-top:12px")}</div>')
 
 
+def badges(x, y, h=40):
+    """Las insignias oficiales, sin tocarlas, a la orilla: sobre claro su filo gris casi no se ve."""
+    aw, gw = redes.APPLE_RATIO * h, redes.GOOGLE_RATIO * h
+    return (f'<img class="wm" src="file://{redes.APPLE_BADGE}" style="left:{x}px;top:{y}px;height:{h}px">'
+            f'<img class="wm" src="file://{redes.GOOGLE_BADGE}" style="left:{x + aw + h / 4:.1f}px;top:{y}px;height:{h}px">')
+
+
 def closing():
-    return (f'<div class="full" style="background:{INK}"></div><div class="lkrow ctr" style="top:196px">{lockup(True, 40, 44)}</div>'
-            f'<div class="dek ctr" style="top:268px;color:rgba(255,255,255,.88)">{nw("Búscanos como Patio")}</div>' + redes.stores(304))
+    """El cierre en claro y a la orilla, como la última página de una revista: la firma arriba, lo que hace Patio debajo
+    y, al pie de la zona segura (90 a 416), dónde bajarla."""
+    return (f'<div class="full" style="background:{BONE}"></div><div class="lkrow" style="left:22px;top:150px">{lockup(False, 36, 40)}</div>'
+            f'<div class="stk2" style="top:206px">{nm("Descubre qué comer cerca de ti.", 17, 22, 400, SOFT)}</div>'
+            f'<div class="stk2" style="top:330px">{nm("Búscanos como Patio", 13, 18, 600, INK)}</div>' + badges(22, 356))
 
 
 def cartel(name, slug, lines=1):
@@ -158,7 +170,8 @@ def tile_photo(img, title, sub, drop=130):
 
 
 def tile_pair():
-    return f'<div class="full" style="background:{INK}"></div><div class="lkrow ctr" style="top:216px">{lockup(True, 40, 44)}</div>'
+    return (f'<div class="full" style="background:{BONE}"></div><div class="lkrow" style="left:22px;top:196px">{lockup(False, 36, 40)}</div>'
+            f'<div class="stk2" style="top:252px">{nm("Descubre qué comer cerca de ti.", 17, 22, 400, SOFT)}</div>')
 
 
 def profile():

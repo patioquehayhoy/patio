@@ -67,12 +67,16 @@ test('«Qué tan lleno» is the same piece: stacked headline, bar width, hour ax
   const count = (pattern) => (piece.match(pattern) || []).length;
   assert.equal(count(/<Headline texts=\{texts\} visible=\{visible\} s=\{s\} \/>/g), 2, 'one headline for both charts');
   assert.equal(count(/useHourScrub\(shown, reach, slot, onScrub\)/g), 2, 'one finger for both charts');
-  assert.equal(count(/const bar = barWidth\(slot\);/g), 2, 'the same bar width');
+  // Desde el 27 dic 2026 «Qué tan lleno» va en tres barritas por hora (opción B de
+  // docs/design/que-tan-lleno-divan-2026-12-27.png): el ancho de barra ya no es el mismo.
+  assert.equal(count(/const bar = barWidth\(slot\);/g), 1, 'Hoy keeps its bar width');
+  assert.match(piece, /const thin = slot \/ 3;/, 'three thin bars per hour in Qué tan lleno');
   assert.equal(count(/<HourAxis /g), 2, 'the same hours');
   assert.equal(count(/accessibilityRole="adjustable"/g), 2, 'VoiceOver says each hour in both');
-  assert.match(piece, /const usualColor = opaque\(c\.textMute, c\.surface\);/, 'the usual in the gray of a usual day: 3:1 against the card, the gray of boxes was 1.15:1');
-  assert.match(piece, /backgroundColor: now && live === null \? c\.accent : usualColor/, 'this hour in accent');
-  assert.match(piece, /live !== null && <View style=\{\[s\.bar, \{ left, width: bar, height: height\(live\), backgroundColor: c\.accent \}\]\} \/>/, 'live on top, the same width');
+  // Los tonos dicen qué tan lleno (más naranja, más lleno); esta hora en tinta y, en vivo, a su altura.
+  assert.match(piece, /const color = now \? c\.text : tint\(c\.accent,/, 'this hour in ink, the rest in tones of the accent');
+  assert.match(piece, /now && busyness\.liveLevel !== null \? busyness\.liveLevel/, 'live at the height of now');
+  assert.match(piece, /move\(-1\)[\s\S]*move\(1\)/, '‹ › to see another day');
   assert.match(piece, /labelAt=\{\(index\) => axisLabelAt\(busyness\.hours, index\)\}/, 'every three hours, without the first or the last');
   assert.match(piece, /part\.accent && s\.accent/, '«En vivo:» in accent');
   assert.match(piece, /const BUSY_PLOT = 72;/);

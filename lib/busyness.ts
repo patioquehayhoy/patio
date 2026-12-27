@@ -20,6 +20,13 @@ export type Busyness = {
   live: 'more' | 'less' | 'usual' | null;
   /** Alto de la barra en vivo de esta hora (4–100), encima de la de costumbre; null sin dato en vivo. */
   liveLevel: number | null;
+  /** Es el día de hoy; otro día (‹ Sáb ›) no tiene «ahora» ni «en vivo». */
+  isToday: boolean;
+  /** A qué hora abre y cierra ese día según su horario («9:00», «19:00»); null sin horario. */
+  opens: string | null;
+  closes: string | null;
+  /** Los siete días (0 = domingo), cada uno con su forma; null el día sin visitas suficientes. */
+  week: (Busyness | null)[];
 };
 
 // Números de Patio: «se llena» es al menos 3/4 de la hora más llena, y la ventana
@@ -51,10 +58,22 @@ function hourParts(hhmm: string | null | undefined): { hour: number; minute: num
 }
 
 export function shapeBusyness(rows: BusynessRow[], now = new Date(), weeklyHours?: HorarioSemanal | null): Busyness | null {
-  const { dia, minutos } = ahoraCDMX(now);
-  const currentHour = Math.floor(minutos / 60);
+  const today = shapeDay(rows, now, weeklyHours, null);
+  if (!today) return null;
+  const week = Array.from({ length: 7 }, (_, weekday) => (weekday === today.weekday ? today : shapeDay(rows, now, weeklyHours, weekday)));
+  week.forEach((day) => { if (day) day.week = week; });
+  return today;
+}
+
+/** La forma de un día: hoy (`weekday` null) o el que eligieron con ‹ ›. */
+function shapeDay(rows: BusynessRow[], now: Date, weeklyHours: HorarioSemanal | null | undefined, weekday: number | null): Busyness | null {
+  const clock = ahoraCDMX(now);
+  const isToday = weekday === null || weekday === clock.dia;
+  const dia = isToday ? clock.dia : weekday!;
+  const currentHour = isToday ? Math.floor(clock.minutos / 60) : -1;
   const today = rows.filter((row) => row.weekday === dia && row.level > 0);
   if (!today.length) return null;
+  const day0 = weeklyHours?.find((item) => item.dia === dia);
 
   // Barras dentro del horario de hoy; sin horario, de la primera a la última hora con visitas.
   let from = Math.min(...today.map((row) => row.hour_of_day));
@@ -72,7 +91,7 @@ export function shapeBusyness(rows: BusynessRow[], now = new Date(), weeklyHours
   const current = rows.find((row) => row.present_now != null);
   let live: Busyness['live'] = null;
   let liveLevel: number | null = null;
-  if (current && current.weekday === dia && current.hour_of_day === currentHour) {
+  if (isToday && current && current.weekday === dia && current.hour_of_day === currentHour) {
     const usual = Number(current.usual_present ?? 0);
     const ratio = usual > 0 ? (current.present_now ?? 0) / usual : Infinity;
     live = ratio >= 1.3 ? 'more' : ratio <= 0.7 ? 'less' : 'usual';
@@ -80,7 +99,8 @@ export function shapeBusyness(rows: BusynessRow[], now = new Date(), weeklyHours
     const usualLevel = levels.get(currentHour) ?? 0;
     if (usualLevel > 0 && Number.isFinite(ratio)) liveLevel = Math.min(100, Math.max(4, Math.round(usualLevel * ratio)));
   }
-  return { weekday: dia, currentHour, hours, peak: peakWindow(hours), live, liveLevel };
+  const open = !!day0 && !day0.cerrado && !!opens && lastHour != null && lastHour >= opens.hour;
+  return { weekday: dia, currentHour, hours, peak: peakWindow(hours), live, liveLevel, isToday, opens: open ? day0!.abre : null, closes: open ? day0!.cierra : null, week: [] };
 }
 
 export async function getPlaceBusyness(id: string, weeklyHours?: HorarioSemanal | null): Promise<Busyness | null> {
@@ -139,6 +159,17 @@ function fullAt(busyness: Busyness, hour: number): boolean {
  * «Ya pasó lo más lleno» · «Suele ser de 13:00 a 15:00».
  */
 export function busyHeadline(busyness: Busyness): HourText {
+  const text = todayHeadline(busyness);
+  if (busyness.isToday || !busyness.peak) return text;
+  // Otro día: «Los sábados, con lugar antes de las 13:00» (sin «ahora»: no es hoy).
+  const [first, ...rest] = text.title;
+  const lead = typeof first === 'string' ? first.charAt(0).toLocaleLowerCase('es-MX') + first.slice(1) : first;
+  return { ...text, title: [`${DAY_PLURAL[busyness.weekday]}, `, lead, ...rest] };
+}
+
+const DAY_PLURAL = ['Los domingos', 'Los lunes', 'Los martes', 'Los miércoles', 'Los jueves', 'Los viernes', 'Los sábados'];
+
+function todayHeadline(busyness: Busyness): HourText {
   const { peak, currentHour, hours } = busyness;
   const fills = peak ? `Se llena de ${spanOf(peak.from, peak.to)}` : '';
   const live = liveStatus(busyness);

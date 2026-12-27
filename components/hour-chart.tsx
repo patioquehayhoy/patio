@@ -1,6 +1,7 @@
+import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Fragment, useMemo, useRef, useState } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 
 import { chartHours } from '@/lib/business-today';
@@ -8,7 +9,7 @@ import { axisLabelAt, busyChartLabel, busyHeadline, busyReadout, type Busyness }
 import type { FonderoColors } from '@/lib/fondero-palette';
 import { opaque } from '@/lib/colors';
 import { chartScale, formatCount, hourChartLabel, hourHeadline, hourReadout, hourSpoken, hourTextSpoken, todayAt, usualDay, type HourChartInput, type HourText } from '@/lib/hour-chart';
-import { Type } from '@/lib/theme';
+import { Press, Radius, Type } from '@/lib/theme';
 import { noWidowSegments } from '@/lib/typography';
 
 // Las gráficas por hora (Parco, 22 dic 2026), una pieza con los mismos fundamentos:
@@ -36,7 +37,7 @@ const AXIS_SCALE = 1.5;  // los números de los ejes crecen con la letra, hasta 
 const HOLD_MS = 500;     // mantener presionado: el medio segundo de iOS
 
 /** Los colores de las gráficas: los del tema, que el negocio comparte (`FonderoColors`). */
-type ChartColors = Pick<FonderoColors, 'surface' | 'border' | 'text' | 'textSecondary' | 'textMute' | 'accent'>;
+type ChartColors = Pick<FonderoColors, 'surface' | 'border' | 'fill' | 'text' | 'textSecondary' | 'textMute' | 'accent'>;
 type Styles = ReturnType<typeof makeStyles>;
 
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
@@ -272,14 +273,26 @@ type BusyProps = {
  * 1.33:1 en oscuro, casi no se veía; este pasa de 3:1 en los dos. Esta hora en acento y, en vivo,
  * lo de ahora encima en acento, del mismo ancho. Una hora abierta y vacía se ve como un filo de 3.
  */
-export function BusyChart({ busyness, c, onScrub }: BusyProps) {
+export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
   const s = makeStyles(c);
+  // El día que se ve: hoy, o el que eligen con ‹ › (Parco, 27 dic 2026, opción B de
+  // docs/design/que-tan-lleno-divan-2026-12-27.png, el «Sleep tracking» de @divan_raj). Solo los días
+  // con visitas suficientes; las flechas dan la vuelta a la semana.
+  const [weekday, setWeekday] = useState(today.weekday);
+  const days = today.week.length ? today.week : [today];
+  const busyness = (today.week[weekday] ?? today);
+  const choosable = today.week.map((day, index) => (day ? index : -1)).filter((index) => index >= 0);
+  const move = (by: number) => {
+    if (choosable.length < 2) return;
+    const at = choosable.indexOf(busyness.weekday);
+    const next = choosable[(at + by + choosable.length) % choosable.length];
+    Haptics.selectionAsync().catch(() => {});
+    setWeekday(next);
+  };
   const shown = busyness.hours.map((item) => item.hour);
-  const usualColor = opaque(c.textMute, c.surface);
   const [width, setWidth] = useState(0);
   const [spoken, setSpoken] = useState<number | null>(null);
   const slot = shown.length ? width / shown.length : 0;
-  const bar = barWidth(slot);
   const center = (index: number) => (index + 0.5) * slot;
   const height = (level: number) => Math.max(3, (Math.min(100, level) / 100) * BUSY_PLOT);
   // Es lo de costumbre: el dedo llega a todas las horas.
@@ -289,10 +302,34 @@ export function BusyChart({ busyness, c, onScrub }: BusyProps) {
   const visible = selected === null ? 0 : 1 + reach.indexOf(selected);
   const focus = spoken !== null && reach.includes(spoken) ? spoken : reach.includes(busyness.currentHour) ? busyness.currentHour : reach[0];
   const selectedIndex = selected === null ? -1 : shown.indexOf(selected);
+  // Tres barritas delgadas por hora, de la hora a la siguiente; el tono dice qué tan lleno: más
+  // naranja, más lleno. Esta hora va en tinta y, en vivo, a la altura de ahora.
+  const top = Math.max(1, ...busyness.hours.map((item) => item.level));
+  const thin = slot / 3;
 
   return (
     <View style={s.root}>
-      <Headline texts={texts} visible={visible} s={s} />
+      <View style={s.busyHead}>
+        <View style={s.busyTitle}><Headline texts={texts} visible={visible} s={s} /></View>
+        {days.length > 1 && choosable.length > 1 && (
+          <View style={[s.stepper, { backgroundColor: c.fill }]}>
+            <TouchableOpacity style={s.stepArrow} activeOpacity={Press.filled} onPress={() => move(-1)} accessibilityRole="button" accessibilityLabel="Día anterior" hitSlop={4}>
+              <Ionicons name="chevron-back" size={16} color={c.textSecondary} />
+            </TouchableOpacity>
+            <Text style={s.stepDay} maxFontSizeMultiplier={1.3} accessibilityLabel={DAY_NAMES[busyness.weekday]}>{DAY_SHORT[busyness.weekday]}</Text>
+            <TouchableOpacity style={s.stepArrow} activeOpacity={Press.filled} onPress={() => move(1)} accessibilityRole="button" accessibilityLabel="Día siguiente" hitSlop={4}>
+              <Ionicons name="chevron-forward" size={16} color={c.textSecondary} />
+            </TouchableOpacity>
+          </View>
+        )}
+      </View>
+
+      {!!busyness.opens && !!busyness.closes && (
+        <View style={s.ends}>
+          <View style={s.end}><Ionicons name="sunny-outline" size={14} color={c.accent} /><Text style={s.endText}>{`${busyness.opens} abre`}</Text></View>
+          <View style={s.end}><Text style={s.endText}>{`cierra ${busyness.closes}`}</Text><Ionicons name="moon-outline" size={14} color={c.textSecondary} /></View>
+        </View>
+      )}
 
       <GestureDetector gesture={gesture}>
         <View
@@ -300,7 +337,7 @@ export function BusyChart({ busyness, c, onScrub }: BusyProps) {
           onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
           accessible
           accessibilityRole="adjustable"
-          accessibilityLabel={busyChartLabel(busyness)}
+          accessibilityLabel={`${busyness.isToday ? '' : `${DAY_NAMES[busyness.weekday]}. `}${busyChartLabel(busyness)}`}
           accessibilityValue={{ text: hourTextSpoken(busyReadout(busyness, focus)) }}
           accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
           onAccessibilityAction={(event) => setSpoken(step(reach, focus, event.nativeEvent.actionName))}>
@@ -311,12 +348,15 @@ export function BusyChart({ busyness, c, onScrub }: BusyProps) {
                 {selectedIndex >= 0 && <View style={[s.indicator, { left: center(selectedIndex) - 0.5 }]} />}
                 {busyness.hours.map((item, index) => {
                   const now = item.hour === busyness.currentHour;
-                  const live = now ? busyness.liveLevel : null;
-                  const left = center(index) - bar / 2;
+                  const next = busyness.hours[index + 1]?.level ?? item.level;
                   return (
                     <Fragment key={item.hour}>
-                      <View style={[s.bar, { left, width: bar, height: height(item.level), backgroundColor: now && live === null ? c.accent : usualColor }]} />
-                      {live !== null && <View style={[s.bar, { left, width: bar, height: height(live), backgroundColor: c.accent }]} />}
+                      {[0, 1, 2].map((part) => {
+                        const level = now && busyness.liveLevel !== null ? busyness.liveLevel : item.level + ((next - item.level) * part) / 3;
+                        const share = level / top;
+                        const color = now ? c.text : tint(c.accent, share < 0.2 ? 0.2 : share < 0.45 ? 0.35 : share < 0.75 ? 0.6 : 1);
+                        return <View key={part} style={[s.thinBar, { left: index * slot + part * thin + thin * 0.2, width: thin * 0.6, height: height(level), backgroundColor: color }]} />;
+                      })}
                     </Fragment>
                   );
                 })}
@@ -328,6 +368,17 @@ export function BusyChart({ busyness, c, onScrub }: BusyProps) {
       </GestureDetector>
     </View>
   );
+}
+
+const DAY_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const DAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+/** El acento con su transparencia: los tonos de las barritas. */
+function tint(hex: string, alpha: number): string {
+  const value = hex.replace('#', '');
+  if (value.length !== 6) return hex;
+  const [r, g, b] = [0, 2, 4].map((at) => parseInt(value.slice(at, at + 2), 16));
+  return `rgba(${r},${g},${b},${alpha})`;
 }
 
 const makeStyles = (c: ChartColors) => StyleSheet.create({
@@ -345,6 +396,15 @@ const makeStyles = (c: ChartColors) => StyleSheet.create({
   frame: { marginTop: 16 },
   plot: { height: PLOT },
   busyPlot: { height: BUSY_PLOT },
+  busyHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
+  busyTitle: { flex: 1 },
+  stepper: { flexDirection: 'row', alignItems: 'center', height: 36, borderRadius: Radius.compact, borderCurve: 'continuous' },
+  stepArrow: { width: 32, height: 36, alignItems: 'center', justifyContent: 'center' },
+  stepDay: { ...Type.body, minWidth: 36, textAlign: 'center', color: c.text },
+  ends: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 16 },
+  end: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  endText: { ...Type.note, color: c.text, fontVariant: ['tabular-nums'] },
+  thinBar: { position: 'absolute', bottom: 0, borderTopLeftRadius: 2, borderTopRightRadius: 2, borderCurve: 'continuous' },
   measure: { position: 'absolute', opacity: 0, alignItems: 'flex-start' },
   grid: { position: 'absolute', left: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.border },
   tick: { position: 'absolute' },

@@ -215,6 +215,15 @@ Auditada con la HIG («Charts» y «Charting data», leídas de developer.apple.
   completo, cada mañana decía «menos». El ejemplo de desarrollo sigue el reloj.
 - Sin SVG: cajas y tramos girados, sin build nuevo. Lo cuida `scripts/tests/hour-chart.test.cjs`.
 
+**«Qué tan lleno» con ‹ Sáb › y barritas** (Parco, 27 dic 2026, opción B de
+`docs/design/que-tan-lleno-divan-2026-12-27.png`, el «Sleep tracking» de @divan_raj): arriba a la
+derecha «‹ Sáb ›» en el gris del sistema (solo los días con visitas suficientes, da la vuelta a la
+semana y vibra al cambiar); con horario, «☀ 9:00 abre» y «cierra 19:00 ☾» en las orillas; tres
+barritas delgadas por hora en tonos del acento (más naranja, más lleno), esta hora en tinta y, en
+vivo, a la altura de ahora. Otro día dice «Los sábados, con lugar antes de las **13:00**», sin
+«ahora» ni «en vivo» (`Busyness.week`, `isToday`, `opens`, `closes` en `lib/busyness.ts`). Lo de
+abajo de este párrafo (gris de costumbre, barra de Hoy) queda como historia.
+
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
 `docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
 línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y

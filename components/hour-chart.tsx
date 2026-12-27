@@ -316,7 +316,10 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
             <TouchableOpacity style={s.stepArrow} activeOpacity={Press.filled} onPress={() => move(-1)} accessibilityRole="button" accessibilityLabel="Día anterior" hitSlop={4}>
               <Ionicons name="chevron-back" size={16} color={c.textSecondary} />
             </TouchableOpacity>
-            <Text style={s.stepDay} maxFontSizeMultiplier={1.3} accessibilityLabel={DAY_NAMES[busyness.weekday]}>{DAY_SHORT[busyness.weekday]}</Text>
+            {/* Hoy dice «Hoy», como el calendario de iOS; otro día, su nombre corto. Tocarlo regresa a hoy. */}
+            <TouchableOpacity activeOpacity={Press.filled} onPress={() => setWeekday(today.weekday)} disabled={busyness.isToday} accessibilityRole="button" accessibilityLabel={busyness.isToday ? 'Hoy' : `${DAY_NAMES[busyness.weekday]}. Toca para volver a hoy`}>
+              <Text style={s.stepDay} maxFontSizeMultiplier={1.3}>{busyness.isToday ? 'Hoy' : DAY_SHORT[busyness.weekday]}</Text>
+            </TouchableOpacity>
             <TouchableOpacity style={s.stepArrow} activeOpacity={Press.filled} onPress={() => move(1)} accessibilityRole="button" accessibilityLabel="Día siguiente" hitSlop={4}>
               <Ionicons name="chevron-forward" size={16} color={c.textSecondary} />
             </TouchableOpacity>

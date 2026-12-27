@@ -1,3 +1,4 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { BusinessDay } from '@/lib/business-days';
@@ -46,6 +47,7 @@ export function WeekBars({ week, previous, c }: { week: BusinessDay[]; previous:
           const today = index === week.length - 1;
           return (
             <View key={day.day} style={s.slot}>
+              <LinearGradient pointerEvents="none" colors={['transparent', c.text.toUpperCase().startsWith('#F') ? 'rgba(255,255,255,0.05)' : 'rgba(17,18,20,0.05)']} style={[s.ghost, { height: PLOT }]} />
               <View style={[s.bar, { height: Math.max(4, (before / top) * PLOT), backgroundColor: usual }]} />
               {day.views > 0 && <View style={[s.bar, s.inner, { height: Math.max(4, (day.views / top) * PLOT), backgroundColor: today ? c.accent : c.text }]} />}
             </View>
@@ -79,6 +81,7 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   plot: { height: PLOT, marginTop: 16, flexDirection: 'row', alignItems: 'flex-end' },
   grid: { position: 'absolute', left: 0, right: 0, bottom: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.border },
   slot: { flex: 1, height: PLOT, alignItems: 'center', justifyContent: 'flex-end' },
+  ghost: { position: 'absolute', bottom: 0, width: BAR_MAX, borderTopLeftRadius: 4, borderTopRightRadius: 4 },
   bar: { width: BAR_MAX, borderTopLeftRadius: 4, borderTopRightRadius: 4 },
   inner: { position: 'absolute', bottom: 0, width: BAR_MAX * 0.56 },
   axis: { flexDirection: 'row', marginTop: 6 },

@@ -3,6 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { Fragment, useMemo, useRef, useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, useWindowDimensions, View, type StyleProp, type ViewStyle } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
+import { LinearGradient } from 'expo-linear-gradient';
 
 import { chartHours } from '@/lib/business-today';
 import { axisLabelAt, busyChartLabel, busyHeadline, busyReadout, type Busyness } from '@/lib/busyness';
@@ -187,7 +188,6 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
   // Cada número de la derecha va centrado en su guía.
   const tickTop = (tick: number) => y(tick) - (14 * Math.min(fontScale, AXIS_SCALE)) / 2;
   const selectedIndex = selected === null ? -1 : shown.indexOf(selected);
-  const points = normal ? shown.map((hour, index): [number, number] => [center(index), y(normal[hour] ?? 0)]) : [];
 
   return (
     <View style={s.root}>
@@ -220,29 +220,28 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
                   <Text key={`tick-${tick}`} style={[s.axisText, s.tick, { top: tickTop(tick), left: plotWidth + 8 }]} numberOfLines={1} maxFontSizeMultiplier={AXIS_SCALE}>{formatCount(tick)}</Text>
                 ))}
                 {selectedIndex >= 0 && <View style={[s.indicator, { left: center(selectedIndex) - 0.5 }]} />}
+                {/* Como el tablero (Parco, 27 dic 2026, docs/design/hoy-tablero-2-2026-12-27.png): cada hora
+                    con su columna tenue hasta arriba, un día igual en una barra gris ancha detrás y hoy,
+                    más angosta, encima: tinta lo que pasó y acento ahora. */}
                 {shown.map((hour, index) => {
                   const value = todayAt(input, hour);
-                  if (!value) return null;
+                  const usualValue = normal?.[hour] ?? 0;
+                  const left = center(index) - bar / 2;
                   return (
-                    <View
-                      key={hour}
-                      style={[s.bar, {
-                        left: center(index) - bar / 2,
-                        width: bar,
-                        height: Math.max(2, PLOT - y(value)),
-                        backgroundColor: hour === input.nowHour ? c.accent : c.text,
-                      }]} />
+                    <Fragment key={hour}>
+                      <LinearGradient pointerEvents="none" colors={[ghostTop(c), ghostBottom(c)]} style={[s.ghost, { left, width: bar, height: PLOT }]} />
+                      {usualValue > 0 && <View style={[s.bar, { left, width: bar, height: Math.max(2, PLOT - y(usualValue)), backgroundColor: lineColor }]} />}
+                      {value > 0 && (
+                        <View style={[s.bar, {
+                          left: center(index) - (normal ? bar * 0.28 : bar / 2),
+                          width: normal ? bar * 0.56 : bar,
+                          height: Math.max(2, PLOT - y(value)),
+                          backgroundColor: hour === input.nowHour ? c.accent : c.text,
+                        }]} />
+                      )}
+                    </Fragment>
                   );
                 })}
-                {/* Un día igual: primero su orilla en el color de la caja (la separa de las barras), luego la línea. */}
-                {points.slice(1).map((point, index) => <Segment key={`halo-${index}`} from={points[index]} to={point} style={[s.halo, { backgroundColor: c.surface }]} thickness={5} />)}
-                {points.slice(1).map((point, index) => <Segment key={`line-${index}`} from={points[index]} to={point} style={[s.line, { backgroundColor: lineColor }]} thickness={2} />)}
-                {selectedIndex >= 0 && normal && (
-                  <>
-                    <View style={[s.ring, { left: center(selectedIndex) - 6, top: y(normal[shown[selectedIndex]] ?? 0) - 6 }]} />
-                    <View style={[s.dot, { left: center(selectedIndex) - 4, top: y(normal[shown[selectedIndex]] ?? 0) - 4, backgroundColor: lineColor }]} />
-                  </>
-                )}
               </>
             )}
           </View>
@@ -254,7 +253,7 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
       <View style={s.legend} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         {past && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: c.text }]} /><Text style={s.legendText}>Hoy</Text></View>}
         {currentBar && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: c.accent }]} /><Text style={s.legendText}>Ahora</Text></View>}
-        {!!normal && <View style={s.legendItem}><View style={[s.legendLine, { backgroundColor: lineColor }]} /><Text style={s.legendText}>{`Un ${WEEKDAYS[weekday]} normal`}</Text></View>}
+        {!!normal && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: lineColor }]} /><Text style={s.legendText}>{`Un ${WEEKDAYS[weekday]} normal`}</Text></View>}
       </View>
     </View>
   );
@@ -376,6 +375,10 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
 const DAY_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 const DAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
+/** La columna tenue: arriba transparente y abajo el gris del 5 %. */
+const ghostTop = (c: ChartColors) => (c.surface.startsWith('#') ? `${c.surface}00` : 'transparent');
+const ghostBottom = (c: ChartColors) => (c.text.toUpperCase().startsWith('#F') ? 'rgba(255,255,255,0.05)' : 'rgba(17,18,20,0.05)');
+
 /** El acento con su transparencia: los tonos de las barritas. */
 function tint(hex: string, alpha: number): string {
   const value = hex.replace('#', '');
@@ -413,6 +416,7 @@ const makeStyles = (c: ChartColors) => StyleSheet.create({
   tick: { position: 'absolute' },
   axisText: { fontSize: 11, lineHeight: 14, fontWeight: '400', color: c.textMute, fontVariant: ['tabular-nums'] },
   indicator: { position: 'absolute', top: 0, bottom: 0, width: 1, backgroundColor: c.textMute },
+  ghost: { position: 'absolute', bottom: 0, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderCurve: 'continuous' },
   bar: { position: 'absolute', bottom: 0, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderCurve: 'continuous' },
   halo: { position: 'absolute', height: 5, borderRadius: 2.5 },
   line: { position: 'absolute', height: 2, borderRadius: 1 },

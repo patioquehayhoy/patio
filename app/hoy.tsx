@@ -10,6 +10,7 @@ import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Segmented } from '@/components/choice';
 import { CompactButton } from '@/components/compact-button';
 import { Constancy } from '@/components/constancy';
+import { RollingNumber } from '@/components/rolling-number';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { HourChart } from '@/components/hour-chart';
 import { WeekBars } from '@/components/week-bars';
@@ -173,7 +174,7 @@ export default function HoyScreen() {
             )}
           </View>
           <View style={s.bigRow}>
-            <Text style={s.big}>{shownViews.toLocaleString('es-MX')}</Text>
+            <RollingNumber value={shownViews} style={s.big} lineHeight={Type.metric.lineHeight} />
             <Text style={s.bigUnit}>{shownViews === 1 ? 'persona' : 'personas'}</Text>
           </View>
           <Text style={s.lead}>{noWidow(shownViews === 1 ? (weekly ? 'abrió tu ficha esta semana' : 'abrió tu ficha hoy') : weekly ? 'abrieron tu ficha esta semana' : 'abrieron tu ficha hoy')}</Text>
@@ -390,9 +391,10 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   head: { paddingHorizontal: 12, paddingTop: 4 },
   headTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
   kicker: { ...Type.label, color: c.textSecondary, flexShrink: 1 },
-  bigRow: { marginTop: 2, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
+  // El número rueda en su propia caja: «personas» se alinea con su renglón de abajo, no por la línea base.
+  bigRow: { marginTop: 2, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 8 },
   big: { ...Type.metric, color: c.text, fontVariant: ['tabular-nums'] },
-  bigUnit: { ...Type.metricUnit, color: c.textMute },
+  bigUnit: { ...Type.metricUnit, paddingBottom: 8, color: c.textMute },
   lead: { ...Type.row, fontWeight: '400', color: c.text },
   compareRow: { marginTop: 6, flexDirection: 'row', alignItems: 'center', gap: 8 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 2, height: 24, paddingHorizontal: 8, borderRadius: Radius.tag, borderCurve: 'continuous' },

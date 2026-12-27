@@ -182,6 +182,21 @@ def profile():
     return html.replace(old, '<b>Patio sabe</b><br>Descubre qué comer cerca de ti.<br>')
 
 
+ital = FONTS / 'EditorialNew-ItalicVariable.woff2'
+EXTRA = (f"@font-face{{font-family:ED;src:url('file://{FONTS}/EditorialNew-Variable.woff2');font-weight:100 900}}"
+         f"@font-face{{font-family:EDI;src:url('file://{ital}');font-weight:100 900}}"
+         ".ed{font-family:ED;font-weight:400}.edi{font-family:EDI;font-weight:400;font-style:normal}"
+         ".gl{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}"
+         ".cbtn{height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;width:112px}"
+         ".stk2{position:absolute;left:22px;right:22px}.lkrow{position:absolute;display:flex;justify-content:center}"
+         ".lks{display:inline-flex;align-items:baseline;gap:.22em}.lks img{display:block}"
+         ".pr12 var,var{font-style:normal;display:inline-block}"
+         ".sect{font-size:15px;line-height:20px;font-weight:700;color:#292929;margin:28px 0 12px}.row3{display:flex;gap:20px;align-items:flex-start}"
+         ".pc{flex:none}.cp{font-size:13px;line-height:18px;font-weight:700;color:#5a5a55;margin-top:8px;max-width:200px}"
+         ".spec{border-collapse:collapse;font-size:13px;line-height:18px;color:#3a3a36;margin-top:4px}.spec td{padding:5px 18px 5px 0;vertical-align:top}"
+         ".spec td:first-child{font-weight:700;color:#292929}")
+
+
 SPEC = [('Titular de campaña', 'Editorial New Regular', '40–52 · 1.22', 'Reel, carrusel, cartel, número'),
         ('Título de pantalla', 'Editorial New Regular', '32–40 · 1.22', 'Hoy, una lista, el nombre en su foto'),
         ('Acento', 'Editorial New Itálica', 'una palabra', '«sabe.», la palabra que importa'),
@@ -193,18 +208,7 @@ SPEC = [('Titular de campaña', 'Editorial New Regular', '40–52 · 1.22', 'Ree
 def main():
     art = redes.art
     ital = FONTS / 'EditorialNew-ItalicVariable.woff2'
-    extra = (f"@font-face{{font-family:ED;src:url('file://{FONTS}/EditorialNew-Variable.woff2');font-weight:100 900}}"
-             f"@font-face{{font-family:EDI;src:url('file://{ital}');font-weight:100 900}}"
-             ".ed{font-family:ED;font-weight:400}.edi{font-family:EDI;font-weight:400;font-style:normal}"
-             ".gl{width:44px;height:44px;border-radius:22px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center}"
-             ".cbtn{height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;width:112px}"
-             ".stk2{position:absolute;left:22px;right:22px}.lkrow{position:absolute;display:flex;justify-content:center}"
-             ".lks{display:inline-flex;align-items:baseline;gap:.22em}.lks img{display:block}"
-             ".pr12 var,var{font-style:normal;display:inline-block}"
-             ".sect{font-size:15px;line-height:20px;font-weight:700;color:#292929;margin:28px 0 12px}.row3{display:flex;gap:20px;align-items:flex-start}"
-             ".pc{flex:none}.cp{font-size:13px;line-height:18px;font-weight:700;color:#5a5a55;margin-top:8px;max-width:200px}"
-             ".spec{border-collapse:collapse;font-size:13px;line-height:18px;color:#3a3a36;margin-top:4px}.spec td{padding:5px 18px 5px 0;vertical-align:top}"
-             ".spec td:first-child{font-weight:700;color:#292929}")
+    extra = EXTRA
     cell = lambda inner, cap: f'<div class="pc">{inner}<div class="cp">{nw(cap)}</div></div>'
     flat = lambda inner, w, h, show: f'<div class="flat">{art(inner, w, h, show)}</div>'
     k = .56

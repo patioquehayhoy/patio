@@ -7,14 +7,18 @@ import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabBar } from '@/components/bottom-tab-bar';
+import { Segmented } from '@/components/choice';
 import { CompactButton } from '@/components/compact-button';
+import { Constancy } from '@/components/constancy';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { HourChart } from '@/components/hour-chart';
+import { WeekBars } from '@/components/week-bars';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { Loading } from '@/components/loading';
 import { HoyShape } from '@/components/placeholder';
 import { dishesLine, getBusinessToday, peakLabel, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
+import { getBusinessDays, total, weekOf, type BusinessDays } from '@/lib/business-days';
 import { getClosedDays } from '@/lib/closed-days';
 import { editorSeed, menuPublicationState, openLatestMenu, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { isDishPhotoUrl } from '@/lib/dish-photo-url';
@@ -68,6 +72,10 @@ export default function HoyScreen() {
   const { menus, loading, reuse } = useMenuHistoryController();
   const [today, setToday] = useState<BusinessToday | null>(null);
   const [closedToday, setClosedToday] = useState(false);
+  const [closedDays, setClosedDays] = useState<Set<string>>(new Set());
+  const [days, setDays] = useState<BusinessDays | null>(null);
+  // Hoy o la semana, arriba a la derecha (Parco, 27 dic 2026): el mes y el año, cuando haya con qué.
+  const [period, setPeriod] = useState<'hoy' | 'semana'>('hoy');
   // Hoy abre completo (22 dic 2026): el número, tu menú y lo que falta llegan juntos. Antes el
   // número salía en 0 y brincaba, y la tarjeta del menú llegaba después y bajaba lo demás.
   const [todayReady, setTodayReady] = useState(false);
@@ -76,8 +84,9 @@ export default function HoyScreen() {
 
   const load = useCallback(async () => {
     await Promise.all([
-      getClosedDays().then((days) => setClosedToday(days.has(localMenuDate()))).catch(() => {}),
+      getClosedDays().then((closed) => { setClosedDays(closed); setClosedToday(closed.has(localMenuDate())); }).catch(() => {}),
       businessId ? getBusinessToday(businessId).then(setToday).catch(() => setToday(null)) : null,
+      businessId ? getBusinessDays(businessId).then(setDays).catch(() => setDays(null)) : null,
     ]);
     setTodayReady(true);
   }, [businessId]);
@@ -95,6 +104,24 @@ export default function HoyScreen() {
   const usualNow = today?.viewsUsual == null ? null : usualHours ? usualSoFar(usualHours, now) : today.viewsUsual;
   const comparison = today ? viewsComparison(views, usualNow, weekday, !!usualHours) : null;
   const up = !!today && views >= (usualNow ?? 0);
+  // La semana: los últimos siete días contra los siete de antes (lib/business-days).
+  const thisWeek = days ? weekOf(days.days, 0) : [];
+  const lastWeek = days ? weekOf(days.days, 7) : [];
+  const weekViews = total(thisWeek);
+  const lastWeekViews = total(lastWeek);
+  const weekly = period === 'semana' && thisWeek.length === 7;
+  const shownViews = weekly ? weekViews : views;
+  const base = weekly ? (lastWeekViews || null) : usualNow;
+  const shownUp = weekly ? weekViews >= lastWeekViews : up;
+  const percent = base ? Math.round((Math.abs(shownViews - base) / base) * 100) : null;
+  const against = weekly
+    ? `contra ${lastWeekViews.toLocaleString('es-MX')} la semana pasada`
+    : usualNow == null ? null : `contra ${Math.round(usualNow).toLocaleString('es-MX')} de un ${WEEKDAYS[weekday]} normal`;
+  const statFigures = today ? [
+    { label: 'Seguidores', value: today.followersTotal ?? today.followersToday, change: today.followersTotal != null && today.followersToday ? `+${today.followersToday.toLocaleString('es-MX')}` : '' },
+    { label: 'Me gusta', value: today.dishLikesToday, change: '' },
+    { label: 'Reseñas', value: today.reviewsToday, change: '' },
+  ] : [];
   const [scrubbing, setScrubbing] = useState(false);
   const chartInput = today?.viewsHours ? { hours: today.viewsHours, usual: today.viewsHoursUsual, nowHour: now.getHours(), weekday } : null;
   const showChart = !!chartInput && hasHourChart(chartInput);
@@ -138,19 +165,40 @@ export default function HoyScreen() {
           style={s.head}
           accessible
           accessibilityRole="header"
-          accessibilityLabel={[`${count(views, 'persona abrió', 'personas abrieron')} tu ficha hoy`, comparison].filter(Boolean).join('. ')}>
-          <Text style={s.kicker}>{capitalize(dateOf(day).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
-          <View style={s.bigRow}>
-            <Text style={s.big}>{views.toLocaleString('es-MX')}</Text>
-            <Text style={s.bigUnit}>{views === 1 ? 'persona' : 'personas'}</Text>
+          accessibilityLabel={[`${count(shownViews, 'persona abrió', 'personas abrieron')} tu ficha ${weekly ? 'esta semana' : 'hoy'}`, weekly ? (percent !== null ? `${percent} % ${shownUp ? 'más' : 'menos'} que la semana pasada` : null) : comparison].filter(Boolean).join('. ')}>
+          <View style={s.headTop}>
+            <Text style={s.kicker}>{capitalize(dateOf(day).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
+            {thisWeek.length === 7 && (
+              <Segmented options={[{ key: 'hoy', label: 'Hoy' }, { key: 'semana', label: 'Semana' }] as const} value={period} onChange={setPeriod} minWidth={72} />
+            )}
           </View>
-          <Text style={s.lead}>{noWidow(views === 1 ? 'abrió tu ficha hoy' : 'abrieron tu ficha hoy')}</Text>
-          {comparison ? (
+          <View style={s.bigRow}>
+            <Text style={s.big}>{shownViews.toLocaleString('es-MX')}</Text>
+            <Text style={s.bigUnit}>{shownViews === 1 ? 'persona' : 'personas'}</Text>
+          </View>
+          <Text style={s.lead}>{noWidow(shownViews === 1 ? (weekly ? 'abrió tu ficha esta semana' : 'abrió tu ficha hoy') : weekly ? 'abrieron tu ficha esta semana' : 'abrieron tu ficha hoy')}</Text>
+          {percent !== null && against ? (
             <View style={s.compareRow}>
-              <Ionicons name={up ? 'arrow-up' : 'arrow-down'} size={14} color={up ? c.accent : c.textSecondary} />
-              <Text style={s.compare}>{noWidow(comparison)}</Text>
+              <View style={[s.pill, { backgroundColor: shownUp ? accentTint(c.accent) : c.fill }]}>
+                <Ionicons name={shownUp ? 'arrow-up' : 'arrow-down'} size={12} color={shownUp ? c.accent : c.textSecondary} />
+                <Text style={[s.pillText, { color: shownUp ? c.accent : c.textSecondary }]}>{`${percent}\u00a0%`}</Text>
+              </View>
+              <Text style={s.compare}>{noWidow(against)}</Text>
             </View>
-          ) : !!today && <Text style={s.note}>{noWidow('Cuando lleves una semana, aquí verás cómo vas contra un día normal.')}</Text>}
+          ) : !!today && !weekly && <Text style={s.note}>{noWidow('Cuando lleves una semana, aquí verás cómo vas contra un día normal.')}</Text>}
+          {statFigures.length > 0 && (
+            <View style={s.stats}>
+              {statFigures.map((stat) => (
+                <View key={stat.label} accessible accessibilityLabel={`${stat.label}: ${stat.value.toLocaleString('es-MX')}${stat.change ? `, ${stat.change} hoy` : ''}`}>
+                  <Text style={s.statLabel}>{stat.label}</Text>
+                  <Text style={s.statValue}>
+                    {stat.value.toLocaleString('es-MX')}
+                    {!!stat.change && <Text style={s.statChange}>{`\u00a0${stat.change}`}</Text>}
+                  </Text>
+                </View>
+              ))}
+            </View>
+          )}
         </View>
 
         {/* Tu menú: lo que ven hoy, en fotos; o lo de la última vez para partir de ahí. */}
@@ -275,7 +323,14 @@ export default function HoyScreen() {
           </>
         )}
 
-        {!!today && (showChart || !!peak) && (
+        {weekly && (
+          <>
+            <GroupLabel>Tu semana</GroupLabel>
+            <Group><WeekBars week={thisWeek} previous={lastWeek} c={c} /></Group>
+          </>
+        )}
+
+        {!weekly && !!today && (showChart || !!peak) && (
           <>
             <GroupLabel>A qué hora te abren</GroupLabel>
             <Group>
@@ -286,12 +341,22 @@ export default function HoyScreen() {
             </Group>
           </>
         )}
+
+        {!!days && days.days.length > 0 && (
+          <>
+            <GroupLabel>Tu constancia</GroupLabel>
+            <Group><Constancy data={days} weekly={getFonditaHorarioSemanal()} closedDays={closedDays} c={c} /></Group>
+          </>
+        )}
         </>}
       </ScrollView>
       <BottomTabBar variant="fondero" />
     </View>
   );
 }
+
+/** El acento al 12 %, el fondo de la pastilla que sube (como el cambio de un tablero). */
+const accentTint = (hex: string) => `${hex}1F`;
 
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase('es-MX') + text.slice(1);
 
@@ -323,12 +388,19 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   root: { flex: 1, backgroundColor: c.bg },
   content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
   head: { paddingHorizontal: 12, paddingTop: 4 },
-  kicker: { ...Type.label, color: c.textSecondary },
+  headTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
+  kicker: { ...Type.label, color: c.textSecondary, flexShrink: 1 },
   bigRow: { marginTop: 2, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 8 },
-  big: { ...Type.number, color: c.text, fontVariant: ['tabular-nums'] },
-  bigUnit: { ...Type.headline, fontWeight: '600', color: c.textSecondary },
+  big: { ...Type.metric, color: c.text, fontVariant: ['tabular-nums'] },
+  bigUnit: { ...Type.metricUnit, color: c.textMute },
   lead: { ...Type.row, fontWeight: '400', color: c.text },
-  compareRow: { marginTop: 2, flexDirection: 'row', alignItems: 'center', gap: 4 },
+  compareRow: { marginTop: 6, flexDirection: 'row', alignItems: 'center', gap: 8 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 2, height: 24, paddingHorizontal: 8, borderRadius: Radius.tag, borderCurve: 'continuous' },
+  pillText: { ...Type.label },
+  stats: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 24 },
+  statLabel: { ...Type.note, color: c.textSecondary },
+  statValue: { ...Type.metricValue, marginTop: 2, color: c.text, fontVariant: ['tabular-nums'] },
+  statChange: { ...Type.note, color: c.accent },
   compare: { fontSize: 15, lineHeight: 20, color: c.textSecondary, flexShrink: 1 },
   note: { ...Type.note, marginTop: 2, color: c.textSecondary },
   menuCard: { marginTop: 24 },

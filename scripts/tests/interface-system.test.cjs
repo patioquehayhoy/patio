@@ -487,6 +487,7 @@ test('there are no lines between rows', () => {
     'components/action-bar.tsx bar', // orilla de la barra fija de abajo, la de toda pantalla con su acción abajo (21 dic 2026: lo que no cabe se corta ahí)
     'app/explorar.tsx pinPointer', // la punta de un pin
     'components/hour-chart.tsx grid', // las guías de la gráfica por hora (HIG, Charts: grid lines con su número), no entre filas (20 y 22 dic 2026)
+    'components/week-bars.tsx grid', // la línea de base de «Tu semana», la misma de la gráfica por hora (27 dic 2026)
   ]);
   const wrong = [];
   visit((context) => {

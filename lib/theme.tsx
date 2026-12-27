@@ -120,6 +120,11 @@ export const Type = {
   hero:        { fontFamily: Fonts.brand, fontSize: 38, lineHeight: 46 },
   screen:      { fontFamily: Fonts.brand, fontSize: 32, lineHeight: 39 },
   number:      { fontFamily: Fonts.brand, fontSize: 32, lineHeight: 39 },
+  // El número de Hoy, en Neue Montreal regular y grande, como un tablero (Parco, 27 dic 2026;
+  // docs/design/hoy-tablero-2-2026-12-27.png): el peso lo lleva el tamaño, no la negrita.
+  metric:      { fontSize: 56, lineHeight: 64, fontWeight: '400' },
+  metricUnit:  { fontSize: 21, lineHeight: 26, fontWeight: '400' },
+  metricValue: { fontSize: 26, lineHeight: 32, fontWeight: '400' },
   title:       { fontFamily: Fonts.brand, fontSize: 26, lineHeight: 32 },
   section:     { fontFamily: Fonts.brand, fontSize: 21, lineHeight: 26 },
   // Neue Montreal: el peso lo resuelve components/app-text (600+ → Semibold).

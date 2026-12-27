@@ -575,6 +575,15 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   dejar listo lo de mañana con `nextPublishSlot`); «Lo de hoy» con usuarios; «A qué hora te
   abren» (la gráfica de arriba, 22 dic, y «Cuándo hay más interés», gratis en el arranque;
   RPC `business_today`, migración 20261220120000).
+- **Hoy como tablero** (Parco, 27 dic 2026; still `docs/design/hoy-tablero-2-2026-12-27.png`, idea de
+  los tableros de @divan_raj): el número en Neue Montreal regular de 56 (`Type.metric`) con «personas»
+  en gris, el cambio en una pastilla teñida de acento («↑ 34 %») y «contra 64 de un domingo normal»;
+  seguidores, me gusta y reseñas sueltos, sin recuadro; «Hoy / Semana» arriba a la derecha
+  (`Segmented`); en Semana, «Tu semana» (`components/week-bars.tsx`, barras con la pasada detrás; la
+  línea con área pide react-native-svg y un build) y, al final, «Tu constancia»
+  (`components/constancy.tsx`): 20 semanas en círculos, de menos a más gente, gris sin menú, con días
+  seguidos (los que cierras no rompen la racha), menús publicados y tu mejor día. RPC
+  `business_days` (migración 20261227120000), reglas en `lib/business-days.ts`. Mes y año, después.
 - **El «+»** abre el menú anclado (`ActionSheet`): Menú de hoy · Foto del menú · Aviso · Promoción.
 - **El menú de hoy parte del último, en el editor** (Parco, 21 dic 2026; Jev: 77 % cambia así un
   precio y un guisado). Una sola puerta, `openLatestMenu` (`/menu-editar?desde=ultimo`,

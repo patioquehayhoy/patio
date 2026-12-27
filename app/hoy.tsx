@@ -13,7 +13,8 @@ import { Constancy } from '@/components/constancy';
 import { RollingNumber } from '@/components/rolling-number';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { HourChart } from '@/components/hour-chart';
-import { WeekBars } from '@/components/week-bars';
+import { LikedDishes } from '@/components/liked-dishes';
+import { WeekLine } from '@/components/week-line';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { Loading } from '@/components/loading';
 import { HoyShape } from '@/components/placeholder';
@@ -142,7 +143,9 @@ export default function HoyScreen() {
   const showShare = firstWeek && !!liveMenu;
   const showTomorrow = !!liveMenu && !closedToday && slot.fecha === tomorrow && !tomorrowReady;
   // Lo que pasó; la reseña va en «Para hoy» mientras falte contestarla.
-  const activity = today ? todayActivity(today).filter((row) => row.key !== 'reviews' || !pendingReviews) : [];
+  // «Lo que más gustó» dice los «me gusta» con su proporción: su renglón de «Lo de hoy» sobra.
+  const liked = !!today && today.topDishes.some((dish) => dish.likes > 0);
+  const activity = today ? todayActivity(today).filter((row) => (row.key !== 'reviews' || !pendingReviews) && (row.key !== 'likes' || !liked)) : [];
   const openActivity = (row: TodayActivity) => {
     if (row.key !== 'followers') { router.push('/resenas'); return; }
     if (businessId) router.push({ pathname: '/foodie/seguidores', params: { patio: businessId } });
@@ -327,7 +330,7 @@ export default function HoyScreen() {
         {weekly && (
           <>
             <GroupLabel>Tu semana</GroupLabel>
-            <Group><WeekBars week={thisWeek} previous={lastWeek} c={c} /></Group>
+            <Group><WeekLine week={thisWeek} previous={lastWeek} c={c} /></Group>
           </>
         )}
 
@@ -340,6 +343,13 @@ export default function HoyScreen() {
                 <Row lead={<IconTile icon="time-outline" />} title="Cuándo hay más interés" strong sub={peakLabel(peak)} />
               )}
             </Group>
+          </>
+        )}
+
+        {liked && (
+          <>
+            <GroupLabel>Lo que más gustó hoy</GroupLabel>
+            <Group><LikedDishes dishes={today!.topDishes} total={today!.dishLikesToday} c={c} /></Group>
           </>
         )}
 

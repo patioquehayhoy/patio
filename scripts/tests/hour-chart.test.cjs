@@ -63,21 +63,25 @@ test('with fewer than 10 people at the top hour, no numbers or guides: the bars 
 test('«Qué tan lleno» is the same piece: stacked headline, bar width, hour axis, the finger with its tap, VoiceOver per hour', () => {
   const piece = read('components/hour-chart.tsx');
   assert.match(piece, /export function BusyChart\(/);
-  assert.match(piece, /\[busyHeadline\(busyness\), \.\.\.reach\.map\(\(hour\) => busyReadout\(busyness, hour\)\)\]/, 'every case laid out at once, like Hoy');
   const count = (pattern) => (piece.match(pattern) || []).length;
+  // Desde el 27 dic 2026 el titular se queda quieto y el dato flota sobre la barra (still
+  // docs/design/hoy-final-divan-2026-12-27.png); los titulares de los otros días van encimados.
+  assert.match(piece, /const texts: HourText\[\] = \[busyHeadline\(busyness\), \.\.\.others\];/, 'the headline of every day laid out at once');
+  assert.equal(count(/<Tip x=\{center\(selectedIndex\)\}/g), 2, 'a floating label over the bar in both charts');
   assert.equal(count(/<Headline texts=\{texts\} visible=\{visible\} s=\{s\} \/>/g), 2, 'one headline for both charts');
   assert.equal(count(/useHourScrub\(shown, reach, slot, onScrub\)/g), 2, 'one finger for both charts');
   // Desde el 27 dic 2026 «Qué tan lleno» va en tres barritas por hora (opción B de
   // docs/design/que-tan-lleno-divan-2026-12-27.png): el ancho de barra ya no es el mismo.
-  assert.equal(count(/const bar = barWidth\(slot\);/g), 1, 'Hoy keeps its bar width');
-  assert.match(piece, /const thin = slot \/ 3;/, 'three thin bars per hour in Qué tan lleno');
+  assert.equal(count(/const thin = slot \/ 3;/g), 2, 'three thin bars per hour in both charts');
+  assert.match(piece, /\{tail\.map\(/, 'after closing, the hours as dots with «cerrado»');
+  assert.match(piece, />cerrado</);
   assert.equal(count(/<HourAxis /g), 2, 'the same hours');
   assert.equal(count(/accessibilityRole="adjustable"/g), 2, 'VoiceOver says each hour in both');
   // Los tonos dicen qué tan lleno (más naranja, más lleno); esta hora en tinta y, en vivo, a su altura.
   assert.match(piece, /const color = now \? c\.text : tint\(c\.accent,/, 'this hour in ink, the rest in tones of the accent');
   assert.match(piece, /now && busyness\.liveLevel !== null \? busyness\.liveLevel/, 'live at the height of now');
   assert.match(piece, /move\(-1\)[\s\S]*move\(1\)/, '‹ › to see another day');
-  assert.match(piece, /labelAt=\{\(index\) => axisLabelAt\(busyness\.hours, index\)\}/, 'every three hours, without the first or the last');
+  assert.match(piece, /labelAt=\{\(index\) => axisLabelAt\(allHours, index\)\}/, 'every three hours, without the first or the last');
   assert.match(piece, /part\.accent && s\.accent/, '«En vivo:» in accent');
   assert.match(piece, /const BUSY_PLOT = 72;/);
   const ficha = read('app/patio/[id].tsx');
@@ -159,10 +163,9 @@ test('the piece follows Apple: one chart, labeled grid, named current hour, Voic
   assert.match(piece, /activateAfterLongPress\(HOLD_MS\)/);
   assert.match(piece, /const HOLD_MS = 500;/);
   assert.match(piece, /Haptics\.selectionAsync\(\)/);
-  assert.match(piece, /opaque\(c\.textMute, c\.surface\)/);
   assert.match(piece, />Ahora</);
   // Nada se mueve ni se oscurece (Parco, 22 dic 2026, opción B del titular).
-  assert.match(piece, /\[hourHeadline\(input\), \.\.\.reach\.map\(\(hour\) => hourReadout\(input, hour\)\)\]/, 'every case of the headline is laid out at once: it measures the tallest');
+  assert.match(piece, /const texts: \(HourText \| null\)\[\] = \[hourHeadline\(input\)\];/, 'the headline stays still; the hour under the finger floats over its bar');
   assert.match(piece, /stacked: \{ marginLeft: '-100%' \}/);
   assert.match(piece, /const reach = normal \? shown : shown\.filter\(\(hour\) => hour <= input\.nowHour\)/, 'without a usual day the finger stops at now');
   assert.doesNotMatch(piece, /DIM|opacity: selected/, 'nothing dims: the line and the dot mark the hour, like Stocks');

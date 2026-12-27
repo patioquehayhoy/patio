@@ -224,6 +224,17 @@ vivo, a la altura de ahora. Otro día dice «Los sábados, con lugar antes de la
 «ahora» ni «en vivo» (`Busyness.week`, `isToday`, `opens`, `closes` en `lib/busyness.ts`). Lo de
 abajo de este párrafo (gris de costumbre, barra de Hoy) queda como historia.
 
+**Copia fiel de Divan, completa** (Parco, 27 dic 2026, still `docs/design/hoy-final-divan-2026-12-27.png`;
+manda sobre lo de arriba): las dos gráficas en tres barritas por hora con tonos del acento (más naranja,
+más gente), esta hora en tinta y, en Hoy, un día normal en `fill` detrás. **El titular se queda quieto**:
+al presionar, el dato flota sobre la barra en una etiqueta en tinta (`Tip`: «104 personas · 13:00»,
+«suelen 47 · 14:00», «13:00 · suele estar lleno»), como Bolsa. En la ficha, «Abre 9:00 · cierra 18:00»
+bajo el titular (se quitaron el sol y la luna) y, después de cerrar, las horas hasta las 22 en puntitos
+con «cerrado». «Lo que más gustó hoy» (`components/liked-dishes.tsx`) con su barra de proporción quita
+el renglón de «me gusta» de «Lo de hoy». En Semana, la línea con área contra la semana pasada punteada
+(`components/week-line.tsx`, react-native-svg desde el 27 dic; sin el módulo nativo, las barras). Parco:
+el contraste de tinta y blanco en las barras no lo convence; los colores se revisan en otra ronda.
+
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
 `docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
 línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y

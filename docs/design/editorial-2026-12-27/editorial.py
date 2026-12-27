@@ -5,8 +5,8 @@ cutre y sin fundamentos de diseño editorial tipográfico». Reglas:
 1. La serif es la voz: solo titulares (título de pantalla, nombre del negocio en su foto, título de una lista, titular de
    campaña, el número de portada) y nunca por debajo de 30. Todo lo que se usa o se lee de corrido va en Neue Montreal:
    menú, precios, datos, botones, @, instrucciones.
-2. Contraste por tamaño: el titular mide al menos el doble que el texto de al lado (32 contra 15; 52 contra 15).
-3. Interlineado apretado en la serif (1.08–1.12), abierto en la sans (1.33).
+2. Jerarquía por papel, peso y aire (Apple: peso, tamaño y color; Butterick: espacio arriba y abajo), sin una proporción fija.
+3. Interlineado 1.22 en la serif (el Large Title de Apple, 32/39) y 1.33 en la sans (Butterick: 120–145 %).
 4. Una sola itálica por pieza, para la palabra que importa; «sabe.» va en itálica junto al logo.
 5. Una sola orilla: todo a la izquierda en el margen; solo el cierre va al centro.
 6. Antetítulo, titular y bajada en bloque (8 y 12), con el aire afuera del bloque.
@@ -28,7 +28,7 @@ CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 RATIO = 880 / 161
 
 
-def ed(text, size, color, lh=1.1, extra=''):
+def ed(text, size, color, lh=1.22, extra=''):
     return f'<div class="ed" style="font-size:{size}px;line-height:{round(size * lh)}px;color:{color};{extra}">{text}</div>'
 
 
@@ -76,7 +76,7 @@ def hoy(t):
     photos += f'<div style="flex:1;aspect-ratio:1;border-radius:12px;background:{t["fill"]};display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:600;color:{t["sec"]}">+5</div>'
     card = f'background:{t["surface"]};border-radius:18px;box-shadow:inset 0 0 0 1px {t["line"]}'
     return (f'<div style="background:{t["bg"]};height:100%;color:{t["text"]}">{statusbar(t["text"])}<div style="padding:98px 16px 0">'
-            f'{nm("Lunes 25 de diciembre", 13, 18, 600, t["sec"])}{ed("Hoy", 40, t["text"], 1.0, "margin-top:4px")}'
+            f'{nm("Lunes 25 de diciembre", 13, 18, 600, t["sec"])}{ed("Hoy", 40, t["text"], 1.22, "margin-top:4px")}'
             f'<div style="margin-top:24px;display:flex;align-items:baseline;gap:8px">'
             f'<div style="font-size:32px;line-height:39px;font-weight:600;font-variant-numeric:tabular-nums">1,286</div>'
             f'<div style="font-size:17px;line-height:22px;color:{t["sec"]}">personas abrieron tu ficha</div></div>'
@@ -119,20 +119,20 @@ def p_mark(white, x, y):
 def reel_cover():
     return (f'<div class="full" style="{redes.low(redes.JAMAICA, 250)}"></div>{p_mark(True, 22, 96)}'
             f'<div class="stk2" style="top:136px">{nm("Martes 13 de enero · Narvarte", 13, 18, 600, "rgba(255,255,255,.75)")}'
-            f'{ed("Cocina Doña Mary", 52, "#fff", 1.04, "margin-top:8px")}'
+            f'{ed("Cocina Doña Mary", 52, "#fff", 1.22, "margin-top:8px")}'
             f'{nm("Mole de olla, enchiladas verdes y agua de jamaica. Comida corrida, $95.", 15, 20, 400, "rgba(255,255,255,.88)", "margin-top:12px;max-width:270px")}</div>')
 
 
 def car_cover():
     return (f'<div class="full" style="{redes.low(redes.CAFE, 150)}"></div>{p_mark(True, 22, 22)}'
-            f'<div class="stk2" style="top:58px">{ed("5 cafés para <i class=edi>trabajar</i> en Polanco", 40, "#fff", 1.06)}'
+            f'<div class="stk2" style="top:58px">{ed("5 cafés para <i class=edi>trabajar</i> en Polanco", 40, "#fff", 1.22)}'
             f'{nm("Lista de Fer G. · 5 lugares", 13, 18, 600, "rgba(255,255,255,.8)", "margin-top:12px")}</div>')
 
 
 def tile_number():
     return (f'<div class="full" style="background:{BONE}"></div>{p_mark(False, 22, 22)}'
             f'<div class="ed" style="position:absolute;left:16px;font-size:260px;line-height:260px;color:{ACCENT};top:58px">3</div>'
-            f'<div class="stk2" style="top:322px">{ed(nw("fondas con mole los miércoles"), 34, INK, 1.08)}'
+            f'<div class="stk2" style="top:322px">{ed(nw("fondas con mole los miércoles"), 34, INK, 1.22)}'
             f'{nm("Narvarte y Del Valle", 13, 18, 600, SOFT, "margin-top:12px")}</div>')
 
 
@@ -142,10 +142,10 @@ def closing():
 
 
 def cartel(name, slug, lines=1):
-    lift = 34 * (lines - 1)
+    lift = 37 * (lines - 1)
     return (f'<div class="full" style="background:{BONE}"></div>'
             f'<div class="band" style="{redes.bg(redes.JAMAICA, "center 46%")};height:{148 - lift}px"></div>'
-            f'<div class="stk2" style="top:{166 - lift}px;width:262px">{ed(nw(name), 30, INK, 1.1)}</div>'
+            f'<div class="stk2" style="top:{166 - lift}px;width:262px">{ed(nw(name), 30, INK, 1.22)}</div>'
             f'<img class="qr" src="file://{QR}" style="left:16px;top:210px;width:122px;height:122px">'
             f'<div style="position:absolute;left:146px;top:222px;width:140px">{nm("Escanea: menú de hoy, horario y cómo llegar", 13, 18, 400, SOFT)}'
             f'<div style="margin-top:12px;font-size:12px;line-height:16px;font-weight:600;color:{INK}">patiosabe.com/<wbr><var>{slug}</var></div></div>'
@@ -154,7 +154,7 @@ def cartel(name, slug, lines=1):
 
 def tile_photo(img, title, sub, drop=130):
     return (f'<div class="full" style="{redes.low(img, drop)}"></div>{p_mark(True, 22, 22)}'
-            f'<div class="stk2" style="top:58px">{ed(nw(title), 40, "#fff", 1.06)}{nm(sub, 13, 18, 600, "rgba(255,255,255,.8)", "margin-top:12px")}</div>')
+            f'<div class="stk2" style="top:58px">{ed(nw(title), 40, "#fff", 1.22)}{nm(sub, 13, 18, 600, "rgba(255,255,255,.8)", "margin-top:12px")}</div>')
 
 
 def tile_pair():
@@ -169,8 +169,8 @@ def profile():
     return html.replace(old, '<b>Patio sabe</b><br>Descubre qué comer cerca de ti.<br>')
 
 
-SPEC = [('Titular de campaña', 'Editorial New Regular', '40–52 · 1.04–1.1', 'Reel, carrusel, cartel, número'),
-        ('Título de pantalla', 'Editorial New Regular', '32–40 · 1.0–1.1', 'Hoy, una lista, el nombre en su foto'),
+SPEC = [('Titular de campaña', 'Editorial New Regular', '40–52 · 1.22', 'Reel, carrusel, cartel, número'),
+        ('Título de pantalla', 'Editorial New Regular', '32–40 · 1.22', 'Hoy, una lista, el nombre en su foto'),
         ('Acento', 'Editorial New Itálica', 'una palabra', '«sabe.», la palabra que importa'),
         ('Antetítulo y crédito', 'Neue Montreal Semibold', '13 · 18', 'fecha, colonia, autor'),
         ('Bajada y texto', 'Neue Montreal Regular', '15–17 · 20–22', 'descripción, nota'),
@@ -205,7 +205,7 @@ def main():
     spec = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td><td>{d}</td></tr>' for a, b, c, d in SPEC)
     html = (f'<!doctype html><html><head><meta charset="utf-8"><style>{redes.CSS}{extra}</style></head><body><div class="wrap">'
             f'<div class="title">{nw("Neue Montreal + Editorial New, con reglas editoriales")}</div>'
-            f'<div class="sub">{nw("La serif solo en los titulares y nunca por debajo de 30; el menú, los datos, los botones y las instrucciones, en Neue Montreal. El contraste sale del tamaño: el titular mide el doble o más que lo de al lado. Una itálica por pieza. Todo a una orilla; solo el cierre va al centro.")}</div>'
+            f'<div class="sub">{nw("La serif solo en los titulares y nunca por debajo de 30; el menú, los datos, los botones y las instrucciones, en Neue Montreal. Cada letra con un solo papel, dos familias y nada más, interlineado 1.22 en la serif, una itálica por pieza, todo a una orilla. Las fuentes de cada regla, en docs/design/foundations/LETRA_EDITORIAL_2026-12-27.md.")}</div>'
             f'<table class="spec">{spec}</table>'
             f'<div class="sect">En la app</div><div class="row3">{app}</div>'
             f'<div class="sect">En las campañas</div><div class="row3">{camp}</div></div>'

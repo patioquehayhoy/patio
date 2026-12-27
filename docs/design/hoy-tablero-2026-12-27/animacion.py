@@ -86,7 +86,7 @@ def build():
     top = (f'<div class="bigrow"><span class="big" id="big" style="color:{t["text"]}"></span><span class="unit" style="color:{t["mute"]}">personas</span></div>'
            f'<div class="lead swapt" data-k="lead" style="color:{t["text"]}">{s["lead"]}</div>'
            f'<div class="cmp2">{pill}<span class="swapt" data-k="vs" style="color:{t["sec"]}">{s["vs"]}</span></div>')
-    inner = head + top + T2.tiles(t, d) + f'<div class="charts"><div id="c1">{hoy_chart}</div><div id="c2" class="hide">{week_chart}</div></div>'
+    inner = head + top + T.stats(t, d) + f'<div class="charts"><div id="c1">{hoy_chart}</div><div id="c2" class="hide">{week_chart}</div></div>'
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><title>Hoy · Semana</title><style>{CSS}</style></head><body>'
             f'<div class="phone" style="background:{t["bg"]};min-height:844px"><div class="sb" style="color:{t["text"]}">9:41</div>'
             f'<div class="content">{inner}</div>{T.tabbar(t)}</div><script>{JS}</script></body></html>')

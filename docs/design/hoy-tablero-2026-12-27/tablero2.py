@@ -118,14 +118,14 @@ def hoy(t, d):
     diff = d['views'] - d['usual']
     pct = f'{round(abs(diff) / d["usual"] * 100)}&nbsp;%'
     return (T.head(t, d, 'Hoy') + big2(t, d['views'], d['unit'], 'abrieron tu ficha hoy', pct, f'contra {n(d["usual"])} de un {d["dia"]} normal', diff >= 0)
-            + tiles(t, d) + T.hour_chart(t, d) + T.menu(t, d) + constancia(t, d))
+            + T.stats(t, d) + T.hour_chart(t, d) + T.menu(t, d) + constancia(t, d))
 
 
 def semana(t, d):
     diff = d['week_total'] - d['week_prev']
     pct = f'{round(abs(diff) / d["week_prev"] * 100)}&nbsp;%'
     return (T.head(t, d, 'Semana') + big2(t, d['week_total'], d['unit'], 'abrieron tu ficha esta semana', pct, f'contra {n(d["week_prev"])} la semana pasada', diff >= 0)
-            + tiles(t, d) + line(t, d) + constancia(t, d))
+            + T.stats(t, d) + line(t, d) + constancia(t, d))
 
 
 T.TIPICO['week'] = [42, 58, 71, 0, 90, 104, 86]
@@ -160,7 +160,7 @@ CSS = T.CSS + """
 """
 
 PHONES = [
-    (T.LIGHT, T.TIPICO, hoy, 'Hoy · claro, caso típico', 'La pastilla con el cambio, los tres datos en gris, la hora y tu constancia al bajar.'),
+    (T.LIGHT, T.TIPICO, hoy, 'Hoy · claro, caso típico', 'La pastilla con el cambio, los tres datos sin recuadro, la hora y tu constancia al bajar.'),
     (T.LIGHT, T.TIPICO, semana, 'Semana · claro, caso típico', 'Al tocar «Semana» los números ruedan al nuevo valor y la gráfica pasa a una línea.'),
     (T.DARK, T.LIMITE, hoy, 'Hoy · oscuro, caso límite', '12,480 personas, 138 días seguidos y el nombre de menú más largo.'),
 ]
@@ -170,7 +170,7 @@ def build():
     cols = ''.join(T.phone(t, fn(t, d), title, note) for t, d, fn, title, note in PHONES)
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<h1>Hoy del negocio · segunda vuelta</h1>'
-            f'<div class="intro">{nw("La A con lo de los otros cuadros: el cambio en pastilla, los datos en cuadritos grises, la constancia de 20 semanas en círculos y la semana en línea. Sin verde: el acento de Patio en lo que sube y gris en lo demás.")}</div>'
+            f'<div class="intro">{nw("La A con lo de los otros cuadros: el cambio en pastilla, los datos sueltos y sin recuadro, la constancia de 20 semanas en círculos y la semana en línea. Sin verde: el acento de Patio en lo que sube y gris en lo demás.")}</div>'
             f'<div class="grid">{cols}</div>'
             '<script>document.fonts.ready.then(()=>{document.body.dataset.h=document.body.scrollHeight})</script></body></html>')
     page = T.HERE / 'tablero2.html'

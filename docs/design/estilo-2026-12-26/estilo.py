@@ -64,7 +64,7 @@ def profile():
     html = html.replace('<b>patio</b>', f'<b>{HANDLE}</b>').replace('quehayhoy.mx', DOMAIN)
     old = f'<b>Patio</b><br>{redes.PAIR[0]}<br>{redes.PAIR[1]}<br>'
     assert old in html
-    return html.replace(old, '<b>Patio</b><br>Dónde comer hoy, cerca de ti.<br>Patio sabe.<br>')
+    return html.replace(old, '<b>Patio sabe</b><br>Descubre qué comer cerca de ti.<br>')
 
 
 redes.closing, redes.tile_pair = closing, tile_pair

@@ -93,8 +93,10 @@ def line(t, d):
             cx = (x0 + x1) / 2
             out += f' C{cx:.1f},{y0:.1f} {cx:.1f},{y1:.1f} {x1:.1f},{y1:.1f}'
         return out
-    path = lambda points: ' '.join(curve(r) for r in runs(points))
-    area = lambda points: ' '.join(f'{curve(r)} L{r[-1][0]:.1f},{h} L{r[0][0]:.1f},{h} Z' for r in runs(points))
+    # El día que cierras no corta la línea: pasa de largo de un día abierto al siguiente.
+    joined = lambda points: [q for q in points if q is not None]
+    path = lambda points: curve(joined(points))
+    area = lambda points: (lambda r: f'{curve(r)} L{r[-1][0]:.1f},{h} L{r[0][0]:.1f},{h} Z')(joined(points))
     a, b = pts(week), pts(prev)
     accent = t['accent']
     grad = f'<linearGradient id="g{id(t)}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{accent}" stop-opacity="0.22"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></linearGradient>'
@@ -105,7 +107,7 @@ def line(t, d):
            f'<path d="{area(a)}" fill="url(#g{id(t)})"/>'
            f'<path d="{path(a)}" fill="none" stroke="{accent}" stroke-width="2.5" stroke-linecap="round"/>'
            f'<circle cx="{lx}" cy="{ly}" r="4.5" fill="{accent}" stroke="{t["surface"]}" stroke-width="2"/></svg>')
-    axis = ''.join(f'<span class="ax" style="left:{i * w / 6 - 22}px;width:44px;color:{t["mute"]}">{lab}</span>' for i, lab in enumerate(['L', 'M', 'M', 'J', 'V', 'S', 'D']))
+    axis = ''.join(f'<span class="ax" style="left:{i * w / 6 - 22}px;width:44px;color:{t["mute"]}">{"cierras" if not week[i] else lab}</span>' for i, lab in enumerate(['L', 'M', 'M', 'J', 'V', 'S', 'D']))
     return (f'<div class="glabel" style="color:{t["sec"]}">Tu semana</div>'
             f'<div class="group pad" style="background:{t["surface"]};border-color:{t["line"]}">'
             f'<div class="ct" style="color:{t["text"]}">Tu mejor día fue el <b>sábado</b></div>'

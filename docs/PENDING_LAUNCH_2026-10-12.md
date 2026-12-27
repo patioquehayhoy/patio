@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-26
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-27
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -21,7 +21,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Hoy sin menús: sin «primer», botón «Crear menú».
 - [ ] **QA de Parco:** el «+» y Hoy con todos los menús borrados y después de publicar uno.
 - [ ] **Parco decide:** Menús vacío como «Publica tu menú» con «Crear menú».
-- [x] **Nombre:** Patio se queda; «Saaaabes.» se queda en el branding (Parco, 25 dic); «¿Qué hay hoy?» sale de la firma (Colima).
+- [x] **Nombre:** Patio se queda; «¿Qué hay hoy?» sale de la firma (lo tiene una app de Colima).
 - [x] Parco eligió «Patio sabe.» y patiosabe como identificador digital (26 dic).
 - [x] Comprar patiosabe.com y patiosabe.mx.
 - [x] Activar Google Workspace con hola@patiosabe.com y alias de contacto, soporte, negocios y prensa.
@@ -33,10 +33,11 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Cambiar enlaces compartidos de `patio://` a HTTPS público cuando exista la web.
 - [ ] Hacer búsqueda fonética/figurativa en MARCia/Marcanet para `Patio` y `Patio sabe`.
 - [ ] Con titular y resultados confirmados, evaluar registro IMPI en clases 9 y 42; clase 35 queda opcional. No pagar todavía.
-- [ ] **Parco decide:** cuántas «a» (Jev: 4 o 3), la letra (toda Neue Montreal o con Monument Condensed:
-  `docs/design/firma-carteles-montreal-2026-12-25.png` y `firma-carteles-2026-12-25.png`) y la firma del cartel.
-- [ ] Adaptar la regla del par, textos de la app y tiendas a Patio sabe. Verificar la reserva de @patiosabe.
-- [ ] ¿Son de Parco quehayhoy.com.mx (20 nov 2026) y @patioquehayhoy?
+- [ ] **Parco decide la letra de la marca:** Condensed, Neue Montreal o Monument (`docs/design/estilo-redes-patiosabe-2026-12-26.png`)
+  o Editorial New (falta que baje la prueba a `design-source/fuentes-prueba/paquetes/`).
+- [ ] Con eso: la regla del par en CLAUDE.md y el par «¿Qué hay hoy?» / «Saaaaaaabes.» en la app (entrada, manifiesto,
+  acceso del negocio, póster de Compartir, recordatorio local) y las tiendas, con la frase que dé Parco.
+- [ ] Reservar `patiosabe` en `lib/profile-handle.ts` (hoy `/^(patio|quehayhoy)/` ya lo cubre: verificar la migración 20261203090000).
 
 ## Corte 2026-12-25, más noche (Claude)
 

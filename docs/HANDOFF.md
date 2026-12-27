@@ -1,12 +1,11 @@
 # HANDOFF
 
-## Cierre 2026-12-26 (Claude) · La marca de salida — retomar aquí
+## Cierre 2026-12-27 (Claude y Codex) · Marca de salida cerrada — retomar aquí
 
-Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque «2026-12-25, cierre», párrafos «Dónde quedó la marca de salida» y
-«Para Codex»). Decidido: el nombre es Patio y «Saaaabes.» se queda en el branding. Propuesto, falta el sí de Parco:
-patiohoy en dominio, @ y correo (libres al 26 dic; **patio.com.mx no está libre**, el whois de .mx se consulta con `=`).
-El «+» sin menú dice «Menú nuevo» y Hoy sin menús, «Crear menú». **Siguiente:** el sí de Parco y su compra; luego la
-migración de correos, textos y la regla del par; QA del «+» y Hoy.
+Leer el [heads-up](HEADS_UP_2026-10-12.md): el bloque de Codex del 26 dic (Patio sabe., patiosabe.com, @patiosabe,
+correo en Workspace, web e IMPI) y el de Claude del 25 y 26. Lo de patiohoy y quehayhoy quedó sustituido.
+**Siguiente:** la letra de la marca (Parco quiere probar Editorial New; falta que baje la prueba), luego el par de la
+app y la regla en CLAUDE.md; la web pública para patiosabe.com; QA del «+» y Hoy.
 
 ## Cierre 2026-12-25, más noche (Claude) · «+ Nueva lista» arriba de Listas — retomar aquí
 

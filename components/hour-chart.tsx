@@ -297,7 +297,10 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
   // Es lo de costumbre: el dedo llega a todas las horas.
   const reach = shown;
   const { selected, gesture } = useHourScrub(shown, reach, slot, onScrub);
-  const texts: HourText[] = [busyHeadline(busyness), ...reach.map((hour) => busyReadout(busyness, hour))];
+  // Los titulares de los otros días también van encimados (nunca se ven): al cambiar de día el
+  // titular mide lo mismo y la gráfica no baila (QA de Parco, 27 dic 2026).
+  const others = today.week.filter((day): day is Busyness => !!day && day.weekday !== busyness.weekday).flatMap((day) => [busyHeadline(day), ...day.hours.map((item) => busyReadout(day, item.hour))]);
+  const texts: HourText[] = [...[busyHeadline(busyness), ...reach.map((hour) => busyReadout(busyness, hour))], ...others];
   const visible = selected === null ? 0 : 1 + reach.indexOf(selected);
   const focus = spoken !== null && reach.includes(spoken) ? spoken : reach.includes(busyness.currentHour) ? busyness.currentHour : reach[0];
   const selectedIndex = selected === null ? -1 : shown.indexOf(selected);
@@ -368,6 +371,16 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
           <HourAxis shown={shown} slot={slot} labelAt={(index) => axisLabelAt(busyness.hours, index)} s={s} />
         </View>
       </GestureDetector>
+
+      {/* Qué dice cada tono (Apple, Charts: nunca solo el color). Siempre igual, así nada se mueve. */}
+      <View style={s.legend} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <View style={s.legendItem}>
+          <Text style={s.legendText}>Menos</Text>
+          {[0.2, 0.35, 0.6, 1].map((alpha) => <View key={alpha} style={[s.legendBar, { backgroundColor: tint(c.accent, alpha) }]} />)}
+          <Text style={s.legendText}>Más lleno</Text>
+        </View>
+        <View style={[s.legendItem, !busyness.isToday && s.hidden]}><View style={[s.legendBar, { backgroundColor: c.text }]} /><Text style={s.legendText}>Ahora</Text></View>
+      </View>
     </View>
   );
 }

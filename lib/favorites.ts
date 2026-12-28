@@ -2,9 +2,30 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { withStorageLock } from './storage-queue';
 import { track } from './analytics';
+import { dropPlaceOutbox, flushPlaceOutbox } from './place-outbox';
 import { flushOutbox, pendingOutbox, queueOutbox } from './sync-outbox';
 
 const FAVORITES_KEY = 'patio:favorites';
+// Por cuenta, los lugares que ya se vieron en el servidor: si uno ya no está allá, se dejó de
+// seguir en otro teléfono.
+const SYNCED_KEY = 'patio:follows-synced:v1';
+
+async function readSynced(): Promise<Record<string, string[]>> {
+  try {
+    const parsed = JSON.parse((await AsyncStorage.getItem(SYNCED_KEY)) ?? '{}');
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+async function changeSynced(change: (all: Record<string, string[]>) => void) {
+  await withStorageLock(SYNCED_KEY, async () => {
+    const all = await readSynced();
+    change(all);
+    await AsyncStorage.setItem(SYNCED_KEY, JSON.stringify(all));
+  });
+}
 
 // Copia en memoria (2026-11-15): la ficha sabe al instante si ya sigues el
 // lugar y el botón sale completo con todo lo demás, sin esperar al disco.
@@ -43,6 +64,11 @@ async function queueFollowChanges(before: string[], after: string[]) {
   for (const id of after) if (!before.includes(id) && UUID.test(id)) changes[id] = true;
   for (const id of before) if (!after.includes(id) && UUID.test(id)) changes[id] = false;
   await queueOutbox('follow', changes).catch(() => {});
+  const gone = Object.keys(changes).filter((id) => !changes[id]);
+  if (!gone.length) return;
+  // Lo dejaste tú, aquí: si lo vuelves a seguir es nuevo y su campana vieja no sale.
+  await changeSynced((all) => { for (const user of Object.keys(all)) all[user] = all[user].filter((id) => !gone.includes(id)); }).catch(() => {});
+  await dropPlaceOutbox('bell', gone).catch(() => {});
 }
 
 // Se lee una vez al abrir la app: al entrar a la primera ficha ya se sabe.
@@ -99,13 +125,16 @@ export async function removeFavoritePatios(ids: string[]) {
  * Junta lo que sigues en este teléfono con lo que sigues en tu cuenta: al
  * entrar, al abrir Patio y al volver a ella. En otro teléfono, o después de
  * reinstalar, vuelven tus lugares; lo que este teléfono siguió y no llegó se
- * manda. Nunca quita nada: dejar de seguir es solo el gesto de la persona.
+ * manda. Lo que ya estaba en tu cuenta y ya no está (lo dejaste en otro
+ * teléfono) se quita aquí, en vez de volverlo a mandar.
  */
 export async function syncFollows(): Promise<void> {
+  void flushPlaceOutbox();
   const [{ supabase }, { activeLocalAccount }] = await Promise.all([import('./supabase'), import('./account-storage')]);
   const { data } = await supabase.auth.getSession();
   const user = data.session?.user;
   if (!user || user.is_anonymous || (await activeLocalAccount()) !== user.id) return;
+  const before = await pendingOutbox('follow');
   const [saved, follows] = await Promise.all([
     supabase.from('saved_patios').select('negocio_id, created_at').eq('user_id', user.id).order('created_at', { ascending: false }),
     supabase.from('patio_follows').select('negocio_id').eq('user_id', user.id),
@@ -114,15 +143,21 @@ export async function syncFollows(): Promise<void> {
   if (follows.error) throw follows.error;
   const savedIds = (saved.data ?? []).map((row) => String(row.negocio_id));
   const followIds = (follows.data ?? []).map((row) => String(row.negocio_id));
-  const pending = await pendingOutbox('follow');
+  const onServer = new Set([...savedIds, ...followIds]);
+  const synced = new Set((await readSynced())[user.id] ?? []);
+  const pending = { ...before, ...await pendingOutbox('follow') };
   const local = await withStorageLock(FAVORITES_KEY, async () => {
     const current = await getFavoritePatioIds();
-    const fromServer = [...new Set([...savedIds, ...followIds])].filter((id) => !current.includes(id) && pending[id] !== false);
-    if (!fromServer.length) return current;
-    await writeFavorites([...current, ...fromServer]);
-    return [...current, ...fromServer];
+    const kept = current.filter((id) => !synced.has(id) || onServer.has(id) || pending[id] !== undefined);
+    const fromServer = [...onServer].filter((id) => !current.includes(id) && pending[id] !== false);
+    if (!fromServer.length && kept.length === current.length) return current;
+    await writeFavorites([...kept, ...fromServer]);
+    return [...kept, ...fromServer];
   });
   const missing = local.filter((id) => UUID.test(id) && pending[id] === undefined && (!savedIds.includes(id) || !followIds.includes(id)));
   if (missing.length) await queueOutbox('follow', Object.fromEntries(missing.map((id) => [id, true])));
-  else await flushOutbox();
+  await flushOutbox();
+  // Lo que ya está allá (lo que se leyó y lo que acaba de llegar).
+  const waiting = await pendingOutbox('follow');
+  await changeSynced((all) => { all[user.id] = local.filter((id) => onServer.has(id) || (missing.includes(id) && waiting[id] === undefined)); });
 }

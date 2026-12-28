@@ -36,7 +36,10 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
   const jsx = (type, props) => ({ type, props: props ?? {} });
   const theme = { bg: 'white', text: 'black', textSecondary: 'gray', textMute: 'gray', accent: 'orange', surface: 'white', border: 'gray' };
   const supabase = {
-    auth: { getUser: async () => ({ data: { user: currentUser }, error: null }) },
+    auth: {
+      getUser: async () => ({ data: { user: currentUser }, error: null }),
+      getSession: async () => ({ data: { session: currentUser ? { user: currentUser } : null }, error: null }),
+    },
     from(table) {
       let mode = 'read';
       const query = {};

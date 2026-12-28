@@ -370,7 +370,7 @@ test('login waits for an old account save before changing the authenticated iden
   const waiting = new Promise((resolve) => { release = resolve; });
   const readingUser = new Promise((resolve) => { started = resolve; });
   const f = fixture({ auth: {
-    getUser: async () => { started(); await waiting; return { data: { user: active.user } }; },
+    getSession: async () => { started(); await waiting; return { data: { session: active }, error: null }; },
     exchangeCodeForSession: async () => {
       exchanges++;
       active = { user: { id: targetId }, access_token: 'bob-token' };
@@ -437,7 +437,7 @@ test('expired login cannot silently fall back to a different signed-in account',
 test('reports use the authenticated identity and cannot claim moderator status', async () => {
   let inserted;
   let alerted;
-  const f = fixture({ auth: { getUser: async () => ({ data: { user: { id: userId } } }) },
+  const f = fixture({ auth: { getUser: async () => ({ data: { user: { id: userId } } }), getSession: async () => ({ data: { session: { user: { id: userId } } } }) },
     from: (table) => ({ insert: (payload) => { inserted = { table, payload }; return { select: () => ({ single: async () => ({ data: { id: 'report-1' }, error: null }) }) }; } }),
     functions: { invoke: async (name, options) => { alerted = { name, body: options.body }; return { data: {}, error: null }; } },
   });
@@ -450,7 +450,7 @@ test('reports use the authenticated identity and cannot claim moderator status',
 });
 
 test('blocking rejects self-blocks and propagates backend failure without false success', async () => {
-  const f = fixture({ auth: { getUser: async () => ({ data: { user: { id: userId } } }) },
+  const f = fixture({ auth: { getUser: async () => ({ data: { user: { id: userId } } }), getSession: async () => ({ data: { session: { user: { id: userId } } } }) },
     from: () => ({ insert: async () => ({ error: { code: '42501' } }) }),
   });
   const safety = f.load('lib/content-safety.ts');

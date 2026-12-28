@@ -172,19 +172,19 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       const [person, collections, auth, followCounts, relation, reviews, followers, reviewed, places] = await Promise.all([
         supabase.from('user_profiles').select('user_id,display_name,handle,avatar_url,bio,visibility').eq('user_id', id).maybeSingle(),
         supabase.from('collections').select('id,title,description,collection_places(negocio_id,sort_order)').eq('owner_id', id).eq('visibility', 'public'),
-        supabase.auth.getUser(),
+        supabase.auth.getSession(),
         getProfileStats(id),
         getFollowStatus(id),
         getReviewsByAuthor(id).catch(() => [] as AuthorReview[]),
         getFollowsMe([id]).catch(() => new Set<string>()),
         getReviewedPlaceIds(id).catch(() => [] as string[]),
-        knownPublicPlaces() ?? fetchPublicFonditas(),
+        knownPublicPlaces() ?? fetchPublicFonditas({ throwOnError: true }),
       ]);
       if (request !== requestRef.current) return;
       if (person.error || collections.error) throw new Error('Profile unavailable');
       if (!person.data) { setState('missing'); return; }
-      if (auth.data.user?.id !== id) track('open_profile');
-      const user = auth.data.user;
+      const user = auth.data.session?.user;
+      if (user?.id !== id) track('open_profile');
       setProfile(person.data);
       setLists((collections.data ?? []).map((list: any) => ({
         id: list.id, title: list.title, description: list.description ?? '',
@@ -222,16 +222,18 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
     setSaving(true);
     const request = requestRef.current;
     try {
-      const { data, error } = await supabase.auth.getUser();
+      const { data, error } = await supabase.auth.getSession();
       if (request !== requestRef.current) return;
-      if (!data.user || data.user.is_anonymous) {
+      const user = data.session?.user;
+      // Sin señal no es «sin sesión».
+      if (error && !user) throw error;
+      if (!user || user.is_anonymous) {
         router.push({ pathname: '/comunidad-acceso', params: { returnTo: `/foodie/${id}` } });
         return;
       }
-      if (error) throw error;
       // Seguir, dejar de seguir o retirar la solicitud, como en Instagram.
       if (follow === 'none') {
-        const next = await followProfile(id!);
+        const next = await followProfile(id!, profile.visibility === 'private');
         track('follow_person', { status: next });
         if (request !== requestRef.current) return;
         setFollow(next);

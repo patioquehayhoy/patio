@@ -84,15 +84,12 @@ test('map and saved distinguish today publications from empty, older and permane
   }
 });
 
-test('an unavailable today-menu read preserves places and permanent content without a false today claim', async () => {
+test('an unavailable today-menu read is a failure, never a place without a menu', async () => {
   const f = fixture({ failDaily: true, permanent: [{ negocio_id: 'permanent', secciones: menu('Tacos de carta') }] });
-  const { fetchPublicFonditas, fetchFonditaById } = f.load('lib/patios.ts');
-  const places = await fetchPublicFonditas();
-  assert.equal(places.length, 4);
-  assert.ok(places.every((place) => place.hasTodayMenu === false));
-  const saved = await fetchFonditaById('permanent');
-  assert.equal(saved.hasTodayMenu, false);
-  assert.equal(saved.menu[0].items[0].name, 'Tacos de carta');
+  const { fetchPublicFonditas, fetchFonditaById, knownPublicPlaces } = f.load('lib/patios.ts');
+  await assert.rejects(fetchPublicFonditas({ throwOnError: true }));
+  assert.equal(knownPublicPlaces(), null, 'a half answer is never remembered');
+  await assert.rejects(fetchFonditaById('permanent', { throwOnError: true }));
 });
 
 // Al volver al Mapa (Parco, 23 dic 2026: «¿es cuestión de que carguen bien o es porque es lenta la

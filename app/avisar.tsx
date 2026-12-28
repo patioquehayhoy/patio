@@ -37,6 +37,8 @@ export default function AvisarScreen() {
   const [times, setTimes] = useState<Record<string, string>>({});
   const [androidPicker, setAndroidPicker] = useState(false);
   const [followers, setFollowers] = useState<number | null>(null);
+  // A cuántos les llegó, según el servidor; null si no se sabe.
+  const [delivered, setDelivered] = useState<number | null>(null);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [error, setError] = useState('');
   // «Escribir»: el aviso lo escribe el negocio completo (Parco, 6 dic 2026).
@@ -44,7 +46,7 @@ export default function AvisarScreen() {
 
   useFocusEffect(useCallback(() => {
     const id = getFonditaId();
-    if (id) getBusinessStats(id).then((stats) => setFollowers(stats?.saves ?? 0)).catch(() => setFollowers(null));
+    if (id) getBusinessStats(id).then((stats) => setFollowers(stats?.saves ?? null)).catch(() => {});
   }, []));
 
   const option = OPERATION_OPTIONS.find((item) => item.kind === kind);
@@ -56,7 +58,7 @@ export default function AvisarScreen() {
   const missing = !option ? 'Elige un aviso' : option.needsText && !text ? 'Escribe tu aviso' : over ? removeLettersLabel(over) : '';
   // Al momento solo le llega a quienes tienen tus notificaciones en «Todas»;
   // «Hoy no abrimos» va también en el resumen de los demás (2026-11-21).
-  const sendLabel = state === 'sending' ? 'Avisando…' : missing || (followers ? 'Avisar' : 'Publicar en tu ficha');
+  const sendLabel = state === 'sending' ? 'Avisando…' : missing || (followers === 0 ? 'Publicar en tu ficha' : 'Avisar');
 
   const choose = (next: OperationKind) => {
     Haptics.selectionAsync().catch(() => {});
@@ -84,7 +86,8 @@ export default function AvisarScreen() {
     setState('sending');
     setError('');
     try {
-      await sendOperationNotice(id, kind, time, option?.needsText ? text : null);
+      const sent = await sendOperationNotice(id, kind, time, option?.needsText ? text : null);
+      setDelivered(sent.delivered);
       track('notice_sent', { negocio_id: id, kind });
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       setState('sent');
@@ -121,7 +124,7 @@ export default function AvisarScreen() {
         <NoticePreview pinned placeName={name} notice={{ body: text, kind: kind === 'fresh' ? 'fresh' : kind ? 'operation' : 'promo', image: null }} />
       </NoticeStrip>
       <ScrollView style={s.options} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-        {state === 'sent' ? <NoticeSent title={followers ? 'Listo, ya les avisamos' : 'Listo, ya está en tu ficha'} /> : <>
+        {state === 'sent' ? <NoticeSent title={delivered ? 'Listo, ya les avisamos' : 'Listo, ya está en tu ficha'} /> : <>
         <View style={s.chips} accessibilityRole="radiogroup">
           {OPERATION_OPTIONS.map((item) => (
             <Chip key={item.kind} label={item.label} selected={item.kind === kind} disabled={state !== 'idle'} onPress={() => choose(item.kind)} />

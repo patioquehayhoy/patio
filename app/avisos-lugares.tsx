@@ -9,12 +9,14 @@ import { AlphabetIndex } from '@/components/alphabet-index';
 import { Group, GroupLabel, Row } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { PatioIdentityIcon } from '@/components/patio-identity-icon';
+import { LoadError, RetryLine } from '@/components/load-error';
 import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
-import { getPatioNotificationModes, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
+import { getPatioNotificationModes, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, type PatioNotifyMode } from '@/lib/community-notifications';
 import { getFavoritePatioIds } from '@/lib/favorites';
 import { ALPHABET_RAIL, alphabeticalSections, INDEX_LETTERS, letterAtScroll, sectionForLetter, showsAlphabetIndex } from '@/lib/library-index';
 import { fetchFonditaById, type Patio } from '@/lib/patios';
+import { flushPlaceOutbox, pendingPlaceOutbox, queueBell } from '@/lib/place-outbox';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
@@ -46,6 +48,7 @@ export default function AvisosLugaresScreen() {
   };
   const modeOf = (id: string): PatioNotifyMode => modes.get(id) ?? 'digest';
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   // Dónde empieza cada letra: la caja en la lista y su primera fila en la caja.
   const scrollRef = useRef<ScrollView>(null);
   const groupTop = useRef(0);
@@ -55,6 +58,7 @@ export default function AvisosLugaresScreen() {
   useFocusEffect(useCallback(() => {
     let active = true;
     setFailed(false);
+    void flushPlaceOutbox();
     (async () => {
       const followed = await getFavoritePatioIds();
       // Los mismos lugares de Patios, con su logo o su foto. En la app de desarrollo también
@@ -70,10 +74,15 @@ export default function AvisosLugaresScreen() {
       ]);
       if (!active) return;
       setPlaces(found.filter((patio): patio is Patio => !!patio?.name.trim()));
-      setModes(current);
+      // Lo que aún no sale manda sobre lo del servidor.
+      const waiting = await pendingPlaceOutbox('bell');
+      if (active) setModes(new Map([...current, ...Object.entries(waiting)]));
     })().catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
-  }, []));
+  // `attempt`: «Reintentar».
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [attempt]));
+  const retry = () => setAttempt((value) => value + 1);
 
   const sections = useMemo(() => alphabeticalSections(places ?? []), [places]);
   const letters = sections.map((section) => section.letter);
@@ -91,10 +100,10 @@ export default function AvisosLugaresScreen() {
     if (before === mode) return;
     setModes((current) => new Map(current).set(id, mode));
     try {
-      await setPatioNotificationMode(id, mode);
+      if (!(await queueBell(id, mode))) throw new Error('sin cuenta');
     } catch {
       setModes((current) => new Map(current).set(id, before));
-      Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Entra a tu cuenta y revisa tu conexión.'));
     }
   };
   const menuPlace = places?.find((place) => place.id === menuFor) ?? null;
@@ -114,11 +123,12 @@ export default function AvisosLugaresScreen() {
             if (letter) setActiveLetter(letter);
           }}
           contentContainerStyle={[s.content, showAlphabet && { paddingRight: ALPHABET_RAIL }, { paddingBottom: insets.bottom + Layout.end }]}>
+          {failed && places !== null && <RetryLine text="No pudimos actualizar" onRetry={retry} />}
           {places === null && !failed ? (
             <Loading label="Cargando lugares" shape={<ListShape rows={6} first={false} />} />
-          ) : failed ? (
-            <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('No pudimos cargar tus lugares. Revisa tu conexión.')}</Text>
-          ) : !places?.length ? (
+          ) : places === null ? (
+            <LoadError title="No pudimos cargar tus lugares" onRetry={retry} />
+          ) : !places.length ? (
             <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('Todavía no sigues ningún lugar.')}</Text>
           ) : (
             <>

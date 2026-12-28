@@ -5,7 +5,8 @@ import { View } from 'react-native';
 import { initializeSignedInUser } from '@/lib/auth';
 import { activateLocalAccount } from '@/lib/account-storage';
 import { withSessionLock } from '@/lib/session-queue';
-import { getUserRole, hasCompletedOnboarding } from '@/lib/entry-flow';
+import { getUserRole, hasCompletedOnboarding, offlineDestination } from '@/lib/entry-flow';
+import { isNetworkError } from '@/lib/db';
 import { supabase } from '@/lib/supabase';
 import { useTheme } from '@/lib/theme';
 
@@ -36,13 +37,24 @@ export default function BootScreen() {
     let active = true;
     void withSessionLock(async () => {
       if (!active) return;
+      // Sin señal se entra con lo guardado: un error de red no es «sin sesión».
+      const enterOffline = async () => {
+        const pathname = await offlineDestination(await getUserRole()).catch(() => null);
+        if (pathname && active) goVia({ pathname });
+        return !!pathname;
+      };
       try {
-        const [{ data }, savedRole, onboardingDone] = await Promise.all([
+        const [{ data, error }, savedRole, onboardingDone] = await Promise.all([
           supabase.auth.getSession(),
           getUserRole(),
           hasCompletedOnboarding(),
         ]);
-        await activateLocalAccount(data.session?.user.id ?? null);
+        if (!data.session && error && isNetworkError(error)) {
+          // La cuenta del teléfono no se toca: nada se aparta ni se borra.
+          if (await enterOffline()) return;
+        } else {
+          await activateLocalAccount(data.session?.user.id ?? null);
+        }
         if (!active) return;
         // Una sesión autenticada de negocio manda sobre el modo de desarrollo y
         // sobre un rol local viejo. Esto también recupera un magic link que
@@ -70,7 +82,9 @@ export default function BootScreen() {
           );
           return;
         }
-      } catch {}
+      } catch (error) {
+        if (isNetworkError(error) && await enterOffline()) return;
+      }
       if (active) goVia({ pathname: '/entrada' });
     });
     return () => { active = false; };

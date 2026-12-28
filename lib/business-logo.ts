@@ -4,6 +4,7 @@ import type * as ImagePicker from 'expo-image-picker';
 
 import { pickPlacePhoto, type PlacePhotoSource } from './place-photo';
 import { centerSquare } from './place-photo-url';
+import { ownStoragePath } from './storage-path';
 import { supabase } from './supabase';
 
 // El logo del negocio (opcional, 28 nov 2026): solo sale en el recuadro de las
@@ -43,18 +44,22 @@ export async function prepareBusinessLogo(asset: Pick<ImagePicker.ImagePickerAss
 
 /** Sube el logo ya recortado y lo guarda en el negocio. Regresa la dirección pública. */
 export async function uploadBusinessLogo(negocioId: string, logo: PreparedLogo): Promise<string> {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) throw new Error('auth');
+  const { data: auth, error: authError } = await supabase.auth.getSession();
+  const user = auth.session?.user;
+  if (!user) throw authError ?? new Error('auth');
+  const before = await supabase.from('negocios').select('logo_url').eq('id', negocioId).maybeSingle();
   const bytes = await new File(logo.uri).arrayBuffer();
   const bucket = supabase.storage.from('business-logos');
-  // Sin extensión: cambiar de PNG a foto reemplaza el mismo archivo.
-  const path = `${auth.user.id}/${negocioId}`;
+  // Cada logo con su nombre (sin extensión: es PNG o foto): si falla guardar, el anterior sigue ahí.
+  const path = `${user.id}/${negocioId}-${Date.now()}`;
   const upload = await bucket.upload(path, bytes, { contentType: logo.contentType, upsert: true });
   if (upload.error) throw upload.error;
   // `?v=` evita que el teléfono siga mostrando el logo anterior.
   const url = `${bucket.getPublicUrl(path).data.publicUrl}?v=${Date.now()}`;
   const { error } = await supabase.from('negocios').update({ logo_url: url }).eq('id', negocioId);
   if (error) throw error;
+  const old = ownStoragePath((before.data as { logo_url?: string | null } | null)?.logo_url, 'business-logos', user.id);
+  if (old) await bucket.remove([old]).catch(() => {});
   return url;
 }
 

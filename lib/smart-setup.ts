@@ -1,7 +1,7 @@
 import { aiFunctionError } from '@/lib/edge-function-error';
 import { deserialize, type HorarioSemanal } from '@/lib/horario';
 import { supabase } from '@/lib/supabase';
-import { getFonditaId } from '@/lib/user-store';
+import { getFonditaId, setFonditaId } from '@/lib/user-store';
 import { sanitizeNombreInput } from '@/lib/fondita-name';
 import { TEXT_LIMITS } from '@/lib/text-limits';
 
@@ -95,8 +95,14 @@ export function confirmedSchedule(result: SmartSetupResult): HorarioSemanal | nu
 }
 
 export async function saveSmartSetup(result: SmartSetupResult): Promise<void> {
-  const id = getFonditaId();
-  if (!id) return;
+  let id = getFonditaId();
+  if (!id) {
+    // Sin id (se llegó sin señal) se pide ahora; si falla, el alta dice que no se guardó.
+    const { upsertFondita } = await import('@/lib/db');
+    id = await upsertFondita('');
+    if (!id) throw new Error('No pudimos guardar tu negocio.');
+    setFonditaId(id);
+  }
   const schedule = confirmedSchedule(result);
   const tipos = result.tipos.length ? result.tipos : [result.tipo];
   const payload: Record<string, unknown> = {

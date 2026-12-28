@@ -168,10 +168,14 @@ function ResenaContent() {
     return [dishes, price && price.source !== 'missing' ? price.label : null].filter(Boolean).join(' · ');
   })();
 
+  // Con `ref`: el segundo toque llega antes de que `saving` se pinte.
+  const publishing = useRef(false);
   const submit = async () => {
-    if (!cleanId || stars === 0 || saving) return;
+    if (!cleanId || stars === 0 || publishing.current) return;
+    publishing.current = true;
     const { data } = await supabase.auth.getSession();
     if (!data.session?.user.user_metadata?.profile_complete) {
+      publishing.current = false;
       router.push({ pathname: '/comunidad-acceso', params: { returnTo: `/resena/${cleanId}` } });
       return;
     }
@@ -193,10 +197,16 @@ function ResenaContent() {
       // (o sin red) es la misma confirmación sin el grupo; antes regresaba sin decir nada.
       setSimilar(suggestions);
     } catch (error) {
+      const code = (error as { code?: unknown })?.code;
+      if (code === '23505' || (error instanceof Error && error.message === 'REVIEW_ALREADY_PUBLISHED_TODAY')) {
+        Alert.alert(noWidow('Ya reseñaste este lugar hoy'), noWidow('Mañana puedes publicar otra.'));
+        return;
+      }
       Alert.alert(noWidow('No pudimos publicar tu reseña'), noWidow(error instanceof Error && error.message === 'REVIEW_PHOTO_UPLOAD_FAILED'
         ? (photos.length > 1 ? 'No pudimos subir las fotos. Revisa tu conexión o quítalas y publica sin ellas.' : 'No pudimos subir la foto. Revisa tu conexión o quítala y publica sin ella.')
         : writeErrorMessage(error, 'Revisa tu conexión e inténtalo otra vez.')));
     } finally {
+      publishing.current = false;
       setSaving(false);
     }
   };

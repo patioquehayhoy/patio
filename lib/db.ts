@@ -21,9 +21,23 @@ function isUuid(value: string): boolean {
   return /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
 }
 
+/**
+ * ¿Falló por la señal (o por el servidor) y vale reintentar? Un error así nunca se lee como
+ * «vacío», «cero», «sin sesión» ni «sin publicar».
+ */
+export function isNetworkError(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const { name, message, status } = error as { name?: unknown; message?: unknown; status?: unknown };
+  if (name === 'AuthRetryableFetchError' || name === 'FunctionsFetchError') return true;
+  if (typeof status === 'number' && (status === 0 || status >= 500)) return true;
+  return typeof message === 'string' && /network request failed|failed to fetch|fetch failed|network error|timed? ?out|aborted/i.test(message);
+}
+
 export async function upsertFondita(_email: string): Promise<string | null> {
-  const { data: { user }, error: authError } = await supabase.auth.getUser();
-  if (authError) throw authError;
+  // La sesión guardada en el teléfono: `getUser()` pide red y su fallo no es «sin sesión».
+  const { data: sessionData, error: authError } = await supabase.auth.getSession();
+  const user = sessionData.session?.user;
+  if (!user && authError) throw authError;
   if (!user || user.is_anonymous) throw new Error('Inicia sesión para crear tu Patio.');
   // El suyo o el del equipo donde está; entrar con un correo invitado acepta
   // la invitación (lib/team.ts). Una lectura fallida no prueba que no exista.
@@ -94,7 +108,8 @@ export async function loadMenuHoy(fonditaId: string, fecha = hoy()): Promise<Men
     .eq('fecha', fecha)
     .maybeSingle();
 
-  if (error) { console.error('[db] loadMenuHoy error:', error); return null; }
+  // Lanza: «no se pudo leer» no es «no hay menú».
+  if (error) throw error;
   debugLog('[db] loadMenuHoy result:', data ? 'encontrado' : 'null');
   return data ? (data.secciones as MenuData) : null;
 }
@@ -129,6 +144,19 @@ export async function loadVegetarianPairs(fonditaId: string, days = 60): Promise
   ]);
   const rows = [...(menus.data ?? []), ...(carta.data ? [carta.data] : [])] as { vegetarianos?: unknown }[];
   return new Set(rows.flatMap((row) => [...autoVegetarian(row.vegetarianos)]));
+}
+
+/** El menú guardado de un día con su hora de salida; lanza si no se pudo leer. */
+export async function loadMenuRow(fonditaId: string, fecha: string): Promise<{ secciones: MenuData; publishAt: string | null } | null> {
+  if (!isUuid(fonditaId)) return null;
+  const { data, error } = await supabase
+    .from('menus')
+    .select('secciones, publish_at')
+    .eq('negocio_id', fonditaId)
+    .eq('fecha', fecha)
+    .maybeSingle();
+  if (error) throw error;
+  return data ? { secciones: data.secciones as MenuData, publishAt: (data.publish_at as string | null) ?? null } : null;
 }
 
 export async function deleteCarta(fonditaId: string): Promise<void> {
@@ -168,7 +196,8 @@ export async function loadCarta(fonditaId: string): Promise<MenuData | null> {
     .eq('negocio_id', fonditaId)
     .maybeSingle();
 
-  if (error) { console.error('[db] loadCarta error:', error); return null; }
+  // Lanza: con una carta sin leer no se guarda encima de la del servidor.
+  if (error) throw error;
   debugLog('[db] loadCarta result:', data ? 'encontrado' : 'null');
   return data ? (data.secciones as MenuData) : null;
 }

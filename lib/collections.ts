@@ -21,6 +21,10 @@ export type PatioCollection = {
   notes?: Record<string, string>;
   /** Compartida y con cambios que el servidor aún no tiene: se mandan solos. */
   dirty?: boolean;
+  /** Esos cambios ya se intentaron mandar y no llegaron: el enlace está atrasado. */
+  late?: boolean;
+  /** Se perdió la respuesta al cambiar quién la ve: falta preguntarle al servidor. */
+  unconfirmed?: boolean;
 };
 
 export type SavedPatioMeta = {
@@ -147,9 +151,7 @@ export async function deleteCollection(id: string) {
     const current = await readCollections();
     const target = current.find((item) => item.id === id);
     if (target?.remoteId) {
-      const { data: auth, error: authError } = await supabase.auth.getUser();
-      if (authError || !auth.user || auth.user.is_anonymous) throw new Error('Inicia sesión para eliminar esta lista.');
-      const ownerId = auth.user.id;
+      const ownerId = await sessionUserId('Inicia sesión para eliminar esta lista.');
       // En orden con los envíos: un cambio que iba saliendo no la vuelve a crear.
       return inOrder(async () => {
         // FK ON DELETE CASCADE retira los lugares en la misma transacción.
@@ -285,10 +287,11 @@ export async function saveSavedPatioMeta(meta: SavedPatioMeta) {
     await AsyncStorage.setItem(META_KEY, JSON.stringify([...all.filter((item) => item.patioId !== meta.patioId), next]));
     if (newlyVisited) await recordRecentPatio(meta.patioId, 'visited').catch(() => {});
     if (!uuidPattern.test(meta.patioId)) return;
-    const { data: auth } = await supabase.auth.getUser();
-    if (!auth.user || auth.user.is_anonymous) return;
+    const { data: auth } = await supabase.auth.getSession();
+    const user = auth.session?.user;
+    if (!user || user.is_anonymous) return;
     const { error } = await supabase.from('saved_patios').upsert({
-      user_id: auth.user.id, negocio_id: meta.patioId, note: meta.note?.trim() || null,
+      user_id: user.id, negocio_id: meta.patioId, note: meta.note?.trim() || null,
       status: meta.status ?? null, personal_rating: meta.rating ?? null, updated_at: new Date().toISOString(),
     });
     if (error) throw error;
@@ -322,10 +325,29 @@ async function sendCollection(item: PatioCollection): Promise<void> {
   if (data !== item.remoteId) throw new Error('No se pudo confirmar la publicación de la lista.');
 }
 
+// La sesión se lee del teléfono. Sin señal no es «sin sesión»: ese error sube tal cual.
+async function sessionUserId(signIn: string): Promise<string> {
+  const { data, error } = await supabase.auth.getSession();
+  const user = data.session?.user;
+  if (user && !user.is_anonymous) return user.id;
+  if (error && !user) throw error;
+  throw new Error(signIn);
+}
+
+/** Quién ve la lista según el servidor; null si no se pudo preguntar. */
+async function serverVisibility(remoteId: string): Promise<CollectionVisibility | null> {
+  try {
+    const { data, error } = await supabase.from('collections').select('visibility').eq('id', remoteId).maybeSingle();
+    if (error) return null;
+    return (data?.visibility as CollectionVisibility | undefined) ?? 'private';
+  } catch {
+    return null;
+  }
+}
+
 // Privado: solo se llama dentro del lock. No anidar locks de la misma clave.
 async function publishCollectionUnlocked(collection: PatioCollection): Promise<PatioCollection> {
-  const { data: auth, error: authError } = await supabase.auth.getUser();
-  if (authError || !auth.user || auth.user.is_anonymous) throw new Error(SIGN_IN_TO_SHARE);
+  await sessionUserId(SIGN_IN_TO_SHARE);
   const current = await readCollections();
   const target = current.find((item) => item.id === collection.id);
   if (!target) throw new Error('Esta lista ya no está disponible.');
@@ -333,8 +355,18 @@ async function publishCollectionUnlocked(collection: PatioCollection): Promise<P
   // Solo se reserva el ID. La visibilidad nueva se confirma tras el RPC.
   await writeCollections(current.map((item) => item.id === target.id ? pending : item));
   return inOrder(async () => {
-    const next = { ...pending, visibility: collection.visibility, dirty: undefined };
-    await sendCollection(next);
+    const next = { ...pending, visibility: collection.visibility, dirty: undefined, late: undefined, unconfirmed: undefined };
+    try {
+      await sendCollection(next);
+    } catch (error) {
+      // Cambiaba quién la ve: el servidor pudo aplicarlo y perderse solo la respuesta.
+      if (next.visibility === target.visibility || (error instanceof Error && error.message === CONTENT_REJECTED_MESSAGE)) throw error;
+      const server = await serverVisibility(next.remoteId!);
+      if (server !== next.visibility) {
+        if (server === null) await writeCollections(current.map((item) => item.id === target.id ? { ...pending, unconfirmed: true } : item));
+        throw error;
+      }
+    }
     await writeCollections(current.map((item) => item.id === target.id ? next : item));
     return next;
   });
@@ -397,6 +429,14 @@ export async function syncSharedCollections(): Promise<void> {
   const { data } = await supabase.auth.getSession();
   const user = data.session?.user;
   if (!user || user.is_anonymous || (await activeLocalAccount()) !== user.id) return;
+  const patch = (id: string, changes: (item: PatioCollection) => Partial<PatioCollection>) => withStorageLock(KEY, async () => {
+    const current = await readCollections();
+    await writeCollections(current.map((item) => item.id === id ? { ...item, ...changes(item) } : item));
+  });
+  for (const item of (await readCollections()).filter((entry) => entry.unconfirmed && entry.remoteId)) {
+    const visibility = await serverVisibility(item.remoteId!);
+    if (visibility) await patch(item.id, () => ({ visibility, unconfirmed: undefined }));
+  }
   const pendingIds = (await readCollections()).filter((item) => item.dirty).map((item) => item.id);
   for (const id of pendingIds) {
     const sent = await inOrder(async () => {
@@ -405,12 +445,12 @@ export async function syncSharedCollections(): Promise<void> {
       if (!item?.dirty || item.visibility === 'private' || !item.remoteId) return null;
       await sendCollection(item);
       return item;
+    }).catch(async (error: unknown) => {
+      if (!(error instanceof Error && error.message === CONTENT_REJECTED_MESSAGE)) await patch(id, () => ({ late: true }));
+      return null;
     });
     if (!sent) continue;
-    await withStorageLock(KEY, async () => {
-      const current = await readCollections();
-      await writeCollections(current.map((item) => item.id === id && published(item) === published(sent) ? { ...item, dirty: undefined } : item));
-    });
+    await patch(id, (item) => (published(item) === published(sent) ? { dirty: undefined, late: undefined } : { late: undefined }));
   }
 }
 
@@ -435,14 +475,15 @@ async function restoreSavedMeta(userId: string) {
 
 export async function syncLocalLibraryToCloud() {
   return withStorageLock(KEY, async () => {
-    const { data: auth, error: authError } = await supabase.auth.getUser();
-    if (authError || !auth.user || auth.user.is_anonymous) return;
+    const { data: auth } = await supabase.auth.getSession();
+    const user = auth.session?.user;
+    if (!user || user.is_anonymous) return;
     // Lo que sigues, en los dos sentidos (lib/favorites.ts): lo de este teléfono
     // sube con sus avisos y lo de tu cuenta vuelve, con su nota, si ya fuiste y
     // tu calificación. Si no hay red, se reintenta al abrir Patio; las listas no
     // esperan por eso.
     await syncFollows().catch(() => {});
-    await restoreSavedMeta(auth.user.id).catch(() => {});
+    await restoreSavedMeta(user.id).catch(() => {});
     for (const collection of await readCollections()) {
       if (collection.visibility !== 'private' || collection.remoteId) await publishCollectionUnlocked(collection);
     }

@@ -3,6 +3,7 @@ import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 
 import { centerSquare } from './place-photo-url';
+import { ownStoragePath } from './storage-path';
 import { supabase } from './supabase';
 
 export type PlacePhotoSource = 'camera' | 'library';
@@ -54,13 +55,17 @@ export async function pickPhotos(source: PlacePhotoSource, limit: number): Promi
 
 /** Sube la foto a la carpeta del dueño y la guarda en su negocio. Regresa la URL pública. */
 export async function uploadPlacePhoto(negocioId: string, asset: Pick<ImagePicker.ImagePickerAsset, 'uri' | 'width' | 'height'>): Promise<string> {
-  const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) throw new Error('auth');
+  const { data: auth, error: authError } = await supabase.auth.getSession();
+  const user = auth.session?.user;
+  if (!user) throw authError ?? new Error('auth');
+  const before = await supabase.from('negocios').select('foto_url').eq('id', negocioId).maybeSingle();
   const landscape = (asset.width ?? 0) >= (asset.height ?? 0);
   const resize = landscape ? { width: Math.min(LONG_SIDE, asset.width || LONG_SIDE) } : { height: Math.min(LONG_SIDE, asset.height || LONG_SIDE) };
   const image = await manipulateAsync(asset.uri, [{ resize }], { compress: 0.8, format: SaveFormat.JPEG });
   const bytes = await new File(image.uri).arrayBuffer();
-  const path = `${auth.user.id}/${negocioId}.jpg`;
+  // Cada foto con su nombre: si falla guardar, la anterior sigue ahí.
+  const name = `${user.id}/${negocioId}-${Date.now()}`;
+  const path = `${name}.jpg`;
   const bucket = supabase.storage.from('place-photos');
   const upload = await bucket.upload(path, bytes, { contentType: 'image/jpeg', upsert: true });
   if (upload.error) throw upload.error;
@@ -68,12 +73,14 @@ export async function uploadPlacePhoto(negocioId: string, asset: Pick<ImagePicke
   try {
     const square = centerSquare(image.width, image.height);
     const mini = await manipulateAsync(image.uri, [{ crop: square }, { resize: { width: MINI_SIDE, height: MINI_SIDE } }], { compress: 0.8, format: SaveFormat.JPEG });
-    await bucket.upload(`${auth.user.id}/${negocioId}-mini.jpg`, await new File(mini.uri).arrayBuffer(), { contentType: 'image/jpeg', upsert: true });
+    await bucket.upload(`${name}-mini.jpg`, await new File(mini.uri).arrayBuffer(), { contentType: 'image/jpeg', upsert: true });
   } catch { /* se usa la grande */ }
   // `?v=` evita que el teléfono siga mostrando la foto anterior.
   const url = `${bucket.getPublicUrl(path).data.publicUrl}?v=${Date.now()}`;
   const { error } = await supabase.from('negocios').update({ foto_url: url }).eq('id', negocioId);
   if (error) throw error;
+  const old = ownStoragePath((before.data as { foto_url?: string | null } | null)?.foto_url, 'place-photos', user.id);
+  if (old) await bucket.remove([old, old.replace(/\.jpg$/, '-mini.jpg')]).catch(() => {});
   return url;
 }
 

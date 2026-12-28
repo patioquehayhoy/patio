@@ -4,6 +4,7 @@ import { claimPendingInvite } from './invites';
 import { syncSharedCollections } from './collections';
 import { syncFollows } from './favorites';
 import { syncSavedLists } from './saved-lists';
+import { flushPlaceOutbox } from './place-outbox';
 import { flushOutbox } from './sync-outbox';
 import { resendPendingVisits } from './visits';
 
@@ -20,6 +21,7 @@ let lastFull = 0;
  */
 export function syncInBackground(force = false): void {
   void flushOutbox();
+  void flushPlaceOutbox().catch(() => {});
   // El código de una invitación que llegó antes que la cuenta (lib/invites.ts).
   void claimPendingInvite().catch(() => null);
   void syncSharedCollections().catch(() => {});

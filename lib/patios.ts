@@ -504,25 +504,23 @@ async function fetchPublicMenus(ids: string[]): Promise<Map<string, PublicMenuEn
   const result = new Map<string, PublicMenuEntry>();
   if (!ids.length) return result;
   const today = localMenuDate();
-  const [daily, permanent] = await Promise.allSettled([
+  const [daily, permanent] = await Promise.all([
     supabase.from('menus').select('negocio_id, fecha, secciones, vegetarianos').in('negocio_id', ids).eq('fecha', today),
     supabase.from('cartas').select('negocio_id, secciones, precios_al, vegetarianos').in('negocio_id', ids),
   ]);
-  if (permanent.status === 'fulfilled' && !permanent.value.error) {
-    for (const row of permanent.value.data ?? []) {
-      result.set(row.negocio_id, { menu: publicMenuSections(row.secciones, 'carta', autoVegetarian(row.vegetarianos)), hasTodayMenu: false, menuPrices: [], carta: [], ...(typeof row.precios_al === 'string' ? { preciosAl: row.precios_al } : {}) });
-    }
+  // Si una falla, falla todo: «sin menú» no se guarda como respuesta buena.
+  if (daily.error || permanent.error) throw daily.error ?? permanent.error;
+  for (const row of permanent.data ?? []) {
+    result.set(row.negocio_id, { menu: publicMenuSections(row.secciones, 'carta', autoVegetarian(row.vegetarianos)), hasTodayMenu: false, menuPrices: [], carta: [], ...(typeof row.precios_al === 'string' ? { preciosAl: row.precios_al } : {}) });
   }
-  if (daily.status === 'fulfilled' && !daily.value.error) {
-    for (const row of daily.value.data ?? []) {
-      if (row.fecha !== today) continue;
-      const menu = publicMenuSections(row.secciones, 'hoy', autoVegetarian(row.vegetarianos));
-      const normalized = normalizeMenuData(row.secciones);
-      // La carta de siempre sigue debajo del menú de hoy.
-      const carta = result.get(row.negocio_id)?.menu ?? [];
-      const preciosAl = result.get(row.negocio_id)?.preciosAl;
-      if (menu.length) result.set(row.negocio_id, { menu, hasTodayMenu: true, menuPrices: normalized ? publicMenuPrices(normalized) : [], carta, ...(preciosAl ? { preciosAl } : {}) });
-    }
+  for (const row of daily.data ?? []) {
+    if (row.fecha !== today) continue;
+    const menu = publicMenuSections(row.secciones, 'hoy', autoVegetarian(row.vegetarianos));
+    const normalized = normalizeMenuData(row.secciones);
+    // La carta de siempre sigue debajo del menú de hoy.
+    const carta = result.get(row.negocio_id)?.menu ?? [];
+    const preciosAl = result.get(row.negocio_id)?.preciosAl;
+    if (menu.length) result.set(row.negocio_id, { menu, hasTodayMenu: true, menuPrices: normalized ? publicMenuPrices(normalized) : [], carta, ...(preciosAl ? { preciosAl } : {}) });
   }
   return result;
 }
@@ -533,24 +531,35 @@ async function fetchPublicMenus(ids: string[]): Promise<Map<string, PublicMenuEn
 // «stale-while-revalidate»), lo que ya se sabía sale de una vez y se pone al día en su lugar.
 // Quien los pide al mismo tiempo comparte una sola petición, y si la respuesta no cambió se
 // devuelve la misma lista: nada se vuelve a dibujar.
-let knownPlaces: { places: Patio[]; json: string } | null = null;
+// La copia lleva su día: lo que decía «hoy» no pasa a mañana.
+let knownPlaces: { places: Patio[]; json: string; day: string } | null = null;
 let placesRequest: Promise<Patio[]> | null = null;
+
+/** La copia de otro día, sin lo que era de ese «hoy»: queda el lugar con su carta. */
+export function withoutTodayMenu(patio: Patio): Patio {
+  return patio.hasTodayMenu ? { ...patio, hasTodayMenu: false, menu: patio.carta ?? [], carta: [], menuPrices: [] } : patio;
+}
 
 /** Los lugares de la última respuesta, o `null` si todavía no llega ninguna. */
 export function knownPublicPlaces(): Patio[] | null {
-  return knownPlaces?.places ?? null;
+  if (!knownPlaces) return null;
+  const today = localMenuDate();
+  if (knownPlaces.day !== today) knownPlaces = { places: knownPlaces.places.map(withoutTodayMenu), json: '', day: today };
+  return knownPlaces.places;
 }
 
 export function fetchPublicFonditas(options: { throwOnError?: boolean } = {}): Promise<Patio[]> {
   placesRequest ??= readPublicPlaces({ throwOnError: true })
     .then((places) => {
       const json = JSON.stringify(places);
-      if (knownPlaces?.json === json) return knownPlaces.places;
-      knownPlaces = { places, json };
+      const day = localMenuDate();
+      if (knownPlaces?.json === json) { knownPlaces.day = day; return knownPlaces.places; }
+      knownPlaces = { places, json, day };
       return places;
     })
     .finally(() => { placesRequest = null; });
-  return options.throwOnError ? placesRequest : placesRequest.catch(() => withDevPatios([]));
+  // Sin señal se queda lo que ya se sabía: un error nunca vacía el Mapa.
+  return options.throwOnError ? placesRequest : placesRequest.catch(() => knownPublicPlaces() ?? withDevPatios([]));
 }
 
 async function readPublicPlaces(options: { throwOnError?: boolean } = {}): Promise<Patio[]> {
@@ -642,7 +651,10 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
   const weekly = weeklyFromRow(row.horario_semanal, (row.horario as string | null) ?? null);
   // Las imágenes van aparte: si el servidor aún no tiene las columnas, la ficha sale igual.
   const [menus, images, contact, transfer, where, origins, spends] = await Promise.all([
-    fetchPublicMenus([id]),
+    fetchPublicMenus([id]).catch((error: unknown) => {
+      if (options.throwOnError) throw error;
+      return new Map<string, PublicMenuEntry>();
+    }),
     fetchPlaceImages([id]),
     supabase.from('negocios').select('contacto_telefono, contacto_whatsapp').eq('id', id).maybeSingle(),
     supabase.from('negocios').select('transfer_disponible').eq('id', id).maybeSingle(),

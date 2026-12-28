@@ -1,7 +1,10 @@
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
+import { usePreventRemove } from '@react-navigation/native';
+import { useRef } from 'react';
 import { BlurView } from 'expo-blur';
 
 import {
+  Alert,
   ScrollView,
   StyleSheet,
   Text,
@@ -14,6 +17,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
 import { Field, fieldTouch } from '@/components/field';
 import { Group, GroupLabel } from '@/components/group';
+import { LoadError } from '@/components/load-error';
+import { Loading } from '@/components/loading';
+import { FormShape } from '@/components/placeholder';
 import { NavBar } from '@/components/nav-bar';
 import { useFonderoProfileController } from '@/lib/controllers/useFonderoProfileController';
 import { sanitizeNombreInput } from '@/lib/fondita-name';
@@ -100,6 +106,8 @@ export default function PerfilScreen() {
     pagosTarjeta,
     pagosTrans,
     ready,
+    loadFailed,
+    retryLoad,
     semanal,
     setDescripcion,
     setNombre,
@@ -111,8 +119,32 @@ export default function PerfilScreen() {
     tipoNegocio,
     ubicacion,
   } = useFonderoProfileController();
+  // «‹», deslizar para regresar y el botón de atrás preguntan lo mismo.
+  const navigation = useNavigation();
+  const signingOut = useRef(false);
+  usePreventRemove(isDirty, ({ data }) => {
+    if (signingOut.current) { navigation.dispatch(data.action); return; }
+    Alert.alert('¿Descartar cambios?', 'Hiciste cambios que no has guardado. Si sales, se pierden.', [
+      { text: 'Seguir editando', style: 'cancel' },
+      { text: 'Descartar', style: 'destructive', onPress: () => navigation.dispatch(data.action) },
+    ]);
+  });
   const blockedBy = !savedFlash ? missingLabel : null;
   const saveLabel = isSaving ? 'Guardando…' : savedFlash ? 'Guardado' : blockedBy ?? 'Guardar cambios';
+
+  // El formulario solo existe con todo leído: si no, guardar escribiría encima de lo real.
+  if (!ready || loadFailed) {
+    return (
+      <View style={[s.container, { paddingTop: insets.top }]}>
+        <NavBar onBack={handleBack} />
+        <View style={s.scrollContent}>
+          {loadFailed
+            ? <LoadError title="No pudimos cargar tu negocio" onRetry={retryLoad} />
+            : <Loading label="Cargando tu negocio" shape={<FormShape fields={4} />} />}
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={[s.container, { paddingTop: insets.top }]}>
@@ -295,7 +327,7 @@ export default function PerfilScreen() {
           <GroupLabel>Cuenta</GroupLabel>
           <SettingsGroup c={sc} flush>
             <SettingsRow c={sc} icon="mail-outline" title={email || 'Sin correo'} />
-            <SettingsRow c={sc} icon="log-out-outline" title="Cerrar sesión" onPress={handleSignOut} />
+            <SettingsRow c={sc} icon="log-out-outline" title="Cerrar sesión" onPress={() => { signingOut.current = true; void handleSignOut().finally(() => { signingOut.current = false; }); }} />
           </SettingsGroup>
         </View>
 

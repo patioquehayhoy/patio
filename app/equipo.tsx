@@ -77,13 +77,21 @@ export default function EquipoScreen() {
     if (!isValidEmail(email)) { setInviteError('Revisa el correo: le falta algo.'); return; }
     setInviting(true);
     setInviteError('');
+    const to = email.trim().toLowerCase();
     try {
-      const to = email.trim().toLowerCase();
       await inviteToTeam(negocioId, to, role);
       setEmail('');
       await load();
       await shareInvite(to);
     } catch (error) {
+      // Si la invitación sí quedó (se perdió la respuesta), se ofrece mandarla.
+      const pending = await getTeam(negocioId).then((entries) => entries.some((entry) => entry.kind === 'invite' && entry.email.toLowerCase() === to), () => false);
+      if (pending) {
+        setEmail('');
+        await load();
+        await shareInvite(to);
+        return;
+      }
       setInviteError(teamErrorMessage(error, 'No pudimos invitar. Revisa tu conexión e inténtalo de nuevo.'));
     } finally {
       setInviting(false);

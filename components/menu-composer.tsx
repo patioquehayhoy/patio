@@ -127,8 +127,13 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   const [scheduleMenu, setScheduleMenu] = useState<'hold' | null>(null);
   const horario = getFonditaHorarioSemanal();
   const slots = scheduleMenu ? nextPublishSlots(horario) : [];
-  const schedulingOptions = slots.map((slot) => ({ label: slot.label, icon: 'time-outline' as const, accessibilityHint: 'Queda listo y sale solo a esa hora.', onPress: () => { void publish({ fecha: slot.fecha, publishAt: slot.at.toISOString() }); } }));
-  const onPublishPress = () => { void publish(); };
+  const schedulingOptions = slots.map((slot) => ({ label: slot.label, icon: 'time-outline' as const, accessibilityHint: 'Queda listo y sale solo a esa hora.', onPress: () => publishWithPhotos({ fecha: slot.fecha, publishAt: slot.at.toISOString() }) }));
+  // Con una foto subiendo no se publica: saldría sin ella.
+  const publishWithPhotos = (slot?: Parameters<typeof publish>[0]) => {
+    if (uploadingPhoto) { Alert.alert(noWidow('Subiendo foto'), noWidow('Espera a que termine y vuelve a publicar.')); return; }
+    void publish(slot);
+  };
+  const onPublishPress = () => publishWithPhotos();
   // «Vista previa» (Parco, 24 nov): ver el póster antes de publicar, si
   // quieres. «Publicar» publica de una vez; desde la vista previa, también.
   // Es una pantalla completa encima del editor: el editor no se reinicia.
@@ -238,6 +243,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   };
   // La foto que sube, por platillo: la que elegiste, con el velo y la rueda blanca (components/busy).
   const [photoBusy, setPhotoBusy] = useState<Record<string, string>>({});
+  const uploadingPhoto = Object.keys(photoBusy).length > 0;
   const photoTarget = photoMenu
     ? data.secciones.find((section) => section.id === photoMenu.sectionId)?.platillos.find((dish) => dish.id === photoMenu.dishId) ?? null
     : null;
@@ -610,7 +616,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     });
   };
   const leaveOptions = [
-    ...(menuEmpty ? [] : [{ label: 'Actualizar menú', icon: 'checkmark-circle-outline' as const, afterDismiss: true, onPress: () => { void publish(); } }]),
+    ...(menuEmpty ? [] : [{ label: 'Actualizar menú', icon: 'checkmark-circle-outline' as const, afterDismiss: true, onPress: () => publishWithPhotos() }]),
     { label: 'Descartar cambios', icon: 'trash-outline' as const, destructive: true, afterDismiss: true, onPress: onBack },
   ];
   // Android: el botón de atrás hace lo mismo que «‹» o «×».
@@ -1249,12 +1255,12 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             return (
               <View collapsable={false}>
               <CompactButton
-                label={label}
+                label={uploadingPhoto ? 'Subiendo foto' : label}
                 busy={publishing}
-                disabled={idle}
+                disabled={idle || uploadingPhoto}
                 maxFontSizeMultiplier={1.2}
                 onPress={onPublishPress}
-                accessibilityLabel={publishing ? (live ? 'Actualizando menú' : plannedFor ? 'Programando menú' : 'Publicando menú') : `${label} menú`}
+                accessibilityLabel={publishing ? (live ? 'Actualizando menú' : plannedFor ? 'Programando menú' : 'Publicando menú') : uploadingPhoto ? 'Subiendo foto' : `${label} menú`}
                 accessibilityHint={menuEmpty ? 'Escribe al menos un platillo de hoy.' : live ? 'Guarda este menú en tu ficha.' : undefined}
               />
               </View>
@@ -1389,7 +1395,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                 <PosterCard fecha={fecha} businessName={getFonditaName() || 'Tu negocio'} {...poster} />
               </ScrollView>
               <View style={[s.previewBottom, { paddingBottom: (insets.bottom || 10) + 16 }]}>
-                <Button label={live ? 'Actualizar' : 'Publicar'} disabled={publishing} onPress={() => { setPreviewOpen(false); void publish(); }} accessibilityLabel={live ? 'Actualizar menú' : 'Publicar menú'} />
+                <Button label={live ? 'Actualizar' : 'Publicar'} disabled={publishing} onPress={() => { setPreviewOpen(false); publishWithPhotos(); }} accessibilityLabel={live ? 'Actualizar menú' : 'Publicar menú'} />
                 <TouchableOpacity activeOpacity={0.7} style={s.previewBack} onPress={() => setPreviewOpen(false)} accessibilityRole="button" accessibilityLabel="Seguir editando">
                   <Text style={s.previewBackText}>{noWidow('Seguir editando')}</Text>
                 </TouchableOpacity>

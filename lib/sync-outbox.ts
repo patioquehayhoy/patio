@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
+import { localMenuDate } from './menu-date';
+import type { MenuData } from './menu-store';
 import { withStorageLock } from './storage-queue';
 
 // Lo que la persona hace se guarda primero en el teléfono y luego en el
@@ -21,12 +23,16 @@ export type OutboxEntries = {
   dishLike: Record<string, { liked: boolean; display: string }>;
   reviewLike: Record<string, boolean>;
   savedList: Record<string, { saved: boolean; ref: string }>;
+  /** Negocio → carta que no llegó. `merge`: no se había leído la del servidor y se junta con ella. */
+  carta: Record<string, { carta: MenuData; merge: boolean }>;
+  /** Negocio → día del menú que se publicó y falta avisar a quienes lo siguen. */
+  announce: Record<string, { fecha: string }>;
 };
 type Kind = keyof OutboxEntries;
 type Outbox = { [K in Kind]?: OutboxEntries[K] };
 type DbError = { code?: string; message?: string } | null;
 
-const KINDS: Kind[] = ['follow', 'dishLike', 'reviewLike', 'savedList'];
+const KINDS: Kind[] = ['follow', 'dishLike', 'reviewLike', 'savedList', 'carta', 'announce'];
 const MAX_PER_KIND = 500;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -59,6 +65,39 @@ export async function queueOutbox<K extends Kind>(kind: K, changes: OutboxEntrie
     await AsyncStorage.setItem(OUTBOX_KEY, JSON.stringify({ ...outbox, [kind]: entries }));
   });
   void flushOutbox();
+}
+
+/** Olvida un pendiente que ya salió por otro camino. */
+export async function dropOutbox(kind: Kind, key: string): Promise<void> {
+  await withStorageLock(OUTBOX_KEY, async () => {
+    const outbox = await readOutbox();
+    const entries = outbox[kind] as Record<string, unknown> | undefined;
+    if (!entries || !(key in entries)) return;
+    delete entries[key];
+    await AsyncStorage.setItem(OUTBOX_KEY, JSON.stringify(outbox));
+  });
+}
+
+const sameName = (a: string, b: string) => a.trim().toLocaleLowerCase('es-MX') === b.trim().toLocaleLowerCase('es-MX');
+
+/**
+ * Lo escrito sin haber visto la carta guardada se le suma: nada de lo que ya había se pierde
+ * (mismo platillo en la misma sección: gana lo escrito).
+ */
+export function mergeCarta(saved: MenuData | null, typed: MenuData): MenuData {
+  if (!saved?.secciones?.length) return typed;
+  const secciones = saved.secciones.map((section) => ({ ...section, platillos: [...section.platillos] }));
+  for (const section of typed.secciones) {
+    const target = secciones.find((item) => sameName(item.nombre, section.nombre));
+    if (!target) { secciones.push({ ...section, platillos: [...section.platillos] }); continue; }
+    if (section.precio) target.precio = section.precio;
+    for (const dish of section.platillos) {
+      const at = target.platillos.findIndex((item) => sameName(item.nombre, dish.nombre));
+      if (at < 0) target.platillos.push(dish);
+      else target.platillos[at] = dish;
+    }
+  }
+  return { ...saved, secciones };
 }
 
 let running: Promise<void> | null = null;
@@ -125,7 +164,7 @@ async function flushOnce(): Promise<void> {
   // Solo con la cuenta dueña de estos datos en el teléfono.
   if ((await activeLocalAccount()) !== user.id) return;
   const userId = user.id;
-  const done: Record<Kind, string[]> = { follow: [], dishLike: [], reviewLike: [], savedList: [] };
+  const done: Record<Kind, string[]> = { follow: [], dishLike: [], reviewLike: [], savedList: [], carta: [], announce: [] };
 
   const follow = outbox.follow ?? {};
   const followKeys = Object.keys(follow);
@@ -197,6 +236,27 @@ async function flushOnce(): Promise<void> {
     const { settleSavedList } = await import('./saved-lists');
     await settleSavedList(id, !error).catch(() => {});
     if (!error) void supabase.functions.invoke('send-community-notification', { body: { kind: 'list_saved', listId: id } }).catch(() => {});
+  }
+
+  // La carta que no llegó al publicar. Si había que juntarla y no se puede leer, se espera.
+  for (const [negocioId, entry] of Object.entries(outbox.carta ?? {})) {
+    const { loadCarta, saveCarta } = await import('./db');
+    try {
+      await saveCarta(negocioId, entry.merge ? mergeCarta(await loadCarta(negocioId), entry.carta) : entry.carta);
+      done.carta.push(negocioId);
+    } catch (error) {
+      if (refused(error as DbError)) done.carta.push(negocioId);
+    }
+  }
+
+  // El aviso de «ya hay menú». Solo el mismo día; el servidor avisa una vez al día.
+  for (const [negocioId, entry] of Object.entries(outbox.announce ?? {})) {
+    if (entry.fecha !== localMenuDate()) { done.announce.push(negocioId); continue; }
+    const { error } = await supabase.functions.invoke('send-publication-notifications', { body: { fonditaId: negocioId, kind: 'menu_published' } });
+    const status = (error as { context?: { status?: number } } | null)?.context?.status;
+    // Sin respuesta, saturado o caído: se reintenta. Un «no» del servidor, no.
+    if (error && (!status || status === 429 || status >= 500)) continue;
+    done.announce.push(negocioId);
   }
 
   // Se borra solo lo que no cambió mientras se mandaba: un toque nuevo se manda después.

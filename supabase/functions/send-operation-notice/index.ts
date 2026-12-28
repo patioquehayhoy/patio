@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   try {
     const { admin, user } = await requireUser(req);
-    const body = await readJson(req, 1_024) as { fonditaId?: unknown; kind?: unknown; time?: unknown; text?: unknown; dish?: unknown };
+    const body = await readJson(req, 1_024) as { fonditaId?: unknown; kind?: unknown; time?: unknown; text?: unknown; dish?: unknown; requestId?: unknown };
     if (typeof body.fonditaId !== 'string' || !UUID.test(body.fonditaId)) return json({ error: 'Valid fonditaId is required' }, 400);
     if (typeof body.kind !== 'string' || !(OPERATION_KINDS as readonly string[]).includes(body.kind)) {
       throw new HttpError(400, 'Elige qué quieres avisar.');
@@ -39,6 +39,19 @@ Deno.serve(async (req) => {
       return json({ error: 'This Patio does not belong to the current user' }, 403);
     }
 
+    // El mismo intento otra vez (se perdió la respuesta): ya salió, no se publica ni se avisa de nuevo.
+    const requestId = typeof body.requestId === 'string' && UUID.test(body.requestId) ? body.requestId : null;
+    const already = (noticeId: string) => json({ noticeId, text, delivered: null, duplicate: true });
+    const sameAttempt = async () => {
+      if (!requestId) return null;
+      const { data, error } = await admin.from('special_notices')
+        .select('id').eq('negocio_id', negocio.id).eq('request_id', requestId).maybeSingle();
+      if (error) throw error;
+      return data;
+    };
+    const prior = await sameAttempt();
+    if (prior) return already(prior.id);
+
     const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
     const part = (type: string) => parts.find((value) => value.type === type)?.value;
     // Inicio del día en la Ciudad de México (UTC−6, sin horario de verano).
@@ -50,24 +63,41 @@ Deno.serve(async (req) => {
       .eq('negocio_id', negocio.id).eq('kind', fresh ? 'fresh' : 'operation').gte('created_at', dayStart);
     if (countError) throw countError;
     if (fresh && (count ?? 0) >= 3) throw new HttpError(429, 'Ya avisaste 3 veces hoy. Mañana puedes avisar otra vez.');
-    if (!fresh && (count ?? 0) >= 1) throw new HttpError(429, 'Ya avisaste hoy. Mañana puedes avisar otra vez.');
+    if (!fresh && (count ?? 0) >= 1) {
+      // El mismo aviso de hoy (la app se cerró antes de saber que salió): ya está.
+      const { data: same, error: sameError } = await admin.from('special_notices')
+        .select('id').eq('negocio_id', negocio.id).eq('kind', 'operation').eq('body', text).gte('created_at', dayStart).limit(1).maybeSingle();
+      if (sameError) throw sameError;
+      if (same) return already(same.id);
+      throw new HttpError(429, 'Ya avisaste hoy. Mañana puedes avisar otra vez.');
+    }
 
     const { data: notice, error: insertError } = await admin.from('special_notices')
-      .insert({ negocio_id: negocio.id, created_by: user.id, body: text, kind: fresh ? 'fresh' : 'operation' }).select('id').single();
+      .insert({ negocio_id: negocio.id, created_by: user.id, body: text, kind: fresh ? 'fresh' : 'operation', ...(requestId ? { request_id: requestId } : {}) }).select('id').single();
+    if (insertError?.code === '23505') {
+      const twin = await sameAttempt();
+      if (twin) return already(twin.id);
+    }
     if (insertError?.message?.includes('CONTENT_REJECTED')) throw new HttpError(422, 'Patio no permite insultos ni lenguaje ofensivo.');
     if (insertError || !notice) throw insertError ?? new Error('Could not save notice');
 
-    // Al momento, solo a quien tiene este lugar en «Todas»; «Hoy no abrimos» va también en el resumen de los demás.
-    const { data: follows, error: followsError } = await admin.rpc('realtime_followers', { target_negocio: negocio.id });
-    if (followsError) throw followsError;
-    const followerIds = [...new Set((follows ?? []).map((follow) => follow.user_id))].filter((id) => id !== user.id);
-    // Va con los menús («Menús y avisos», encendido por defecto).
-    const targets = await pushTargets(admin, followerIds, 'patio_publications', true);
-    const delivered = await sendExpoPush(admin, targets, {
-      title: negocio.nombre?.trim() || 'Un Patio',
-      body: text,
-      data: { type: fresh ? 'fresh_notice' : 'operation_notice', patioId: negocio.id, noticeId: notice.id },
-    });
+    // El aviso ya está publicado: si el push falla, la respuesta sigue siendo que salió.
+    let delivered: number | null = null;
+    try {
+      // Al momento, solo a quien tiene este lugar en «Todas»; «Hoy no abrimos» va también en el resumen de los demás.
+      const { data: follows, error: followsError } = await admin.rpc('realtime_followers', { target_negocio: negocio.id });
+      if (followsError) throw followsError;
+      const followerIds = [...new Set((follows ?? []).map((follow) => follow.user_id))].filter((id) => id !== user.id);
+      // Va con los menús («Menús y avisos», encendido por defecto).
+      const targets = await pushTargets(admin, followerIds, 'patio_publications', true);
+      delivered = await sendExpoPush(admin, targets, {
+        title: negocio.nombre?.trim() || 'Un Patio',
+        body: text,
+        data: { type: fresh ? 'fresh_notice' : 'operation_notice', patioId: negocio.id, noticeId: notice.id },
+      });
+    } catch (pushError) {
+      console.error('send-operation-notice push', pushError);
+    }
     return json({ noticeId: notice.id, text, delivered });
   } catch (error) {
     return errorResponse(error, 'No pudimos enviar el aviso.');

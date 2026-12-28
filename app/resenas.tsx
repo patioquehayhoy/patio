@@ -12,6 +12,7 @@ import { Group, GroupLabel, Row, Tile } from '@/components/group';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { CommentComposer } from '@/components/comment-thread';
 import { NavBar } from '@/components/nav-bar';
+import { LoadError, RetryLine } from '@/components/load-error';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { Loading } from '@/components/loading';
@@ -83,6 +84,8 @@ export default function ResenasScreen() {
   // Actividad abre completa (22 dic 2026): reseñas, «me gusta» de platillos y de la promoción
   // llegan juntos. Antes salía «Todavía nada por aquí» y luego cada cosa por su lado.
   const [loaded, setLoaded] = useState(false);
+  // Sin red no es «todavía no hay nada»: se queda lo que había y se dice.
+  const [failed, setFailed] = useState(false);
   const load = useCallback(() => {
     const fonditaId = getFonditaId();
     const demoSeed = fonditaId || DEMO_BUSINESS_ID;
@@ -96,15 +99,15 @@ export default function ResenasScreen() {
       return Promise.resolve();
     }
     return Promise.all([
-      getPublicPatioReviews(fonditaId).catch(() => []),
-      getDishLikeEvents(fonditaId).catch(() => []),
-      getNoticeLikeEvents(fonditaId).catch(() => []),
+      getPublicPatioReviews(fonditaId),
+      getDishLikeEvents(fonditaId),
+      getNoticeLikeEvents(fonditaId),
     ]).then(([nextReviews, nextDishLikes, nextPromoLikes]) => {
       setReviews(nextReviews);
       setDishLikes(nextDishLikes);
       setPromoLikes(nextPromoLikes);
-      setLoaded(true);
-    });
+      setFailed(false);
+    }).catch(() => setFailed(true)).finally(() => setLoaded(true));
   }, []);
   useFocusEffect(useCallback(() => { void load(); }, [load]));
   const pull = usePullRefresh(load);
@@ -336,12 +339,17 @@ export default function ResenasScreen() {
         {!ready ? (
           <Loading label="Cargando tu actividad" shape={<ListShape rows={[3, 3]} lead="round" right="value" />} />
         ) : groups.length ? (
-          groups.map((group) => (
-            <View key={group.key}>
-              {showGroupLabels ? <GroupLabel first={group === groups[0]}>{group.label}</GroupLabel> : null}
-              <Group>{group.items.map(renderItem)}</Group>
-            </View>
-          ))
+          <>
+            {failed && <RetryLine text="No pudimos actualizar" onRetry={() => { void load(); }} />}
+            {groups.map((group) => (
+              <View key={group.key}>
+                {showGroupLabels ? <GroupLabel first={group === groups[0]}>{group.label}</GroupLabel> : null}
+                <Group>{group.items.map(renderItem)}</Group>
+              </View>
+            ))}
+          </>
+        ) : failed ? (
+          <LoadError title="No pudimos cargar tu actividad" onRetry={() => { setLoaded(false); void load(); }} minHeight={280} />
         ) : (
           <EmptyState icon="heart-outline" title="Aquí llegan tus reseñas y me gusta." action="Ver tu ficha" onAction={() => openTab('/mi-patio')} minHeight={280} />
         )}

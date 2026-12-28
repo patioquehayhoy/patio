@@ -8,12 +8,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Group, IconTile, Row, Tile } from '@/components/group';
+import { RetryLine } from '@/components/load-error';
 import { NavBar } from '@/components/nav-bar';
 import { NoticeField, NoticePreview, NoticeSent, NoticeStrip } from '@/components/notice-compose';
-import { getProStatus, sendSpecialNotice, setDemoOwnNotice } from '@/lib/business-pro';
+import { getProStatus, setDemoOwnNotice } from '@/lib/business-pro';
 import { getFonditaId, getFonditaName } from '@/lib/menu-store';
 import { uploadNoticeImage } from '@/lib/notice-image';
-import { cleanNoticeText, lettersOver, NOTICE_LINE_MAX, PROMO_DETAILS_MAX, removeLettersLabel } from '@/lib/operation-notice';
+import { cleanNoticeText, lettersOver, NOTICE_LINE_MAX, PROMO_DETAILS_MAX, removeLettersLabel, sendPromoNotice } from '@/lib/operation-notice';
 import { pickPlacePhoto, PlacePhotoPermissionError } from '@/lib/place-photo';
 import { PLANS } from '@/lib/plans';
 import { Layout, useTheme } from '@/lib/theme';
@@ -38,11 +39,20 @@ export default function PromotionScreen() {
   const [left, setLeft] = useState<number | null>(null);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
   const [error, setError] = useState('');
-  useFocusEffect(useCallback(() => {
+  // Sin respuesta, lo que queda no se sabe (no es cero): el servidor cuida el cupo al enviar.
+  const [statusFailed, setStatusFailed] = useState(false);
+  const loadStatus = useCallback(() => {
     const id = getFonditaId();
-    if (id) getProStatus(id).then((status) => setLeft(status?.proUntil ? status.noticesLeft : 0)).catch(() => setLeft(0));
-    else if (__DEV__) setLeft(PLANS.pro.specialNotices);
-  }, []));
+    if (!id) {
+      if (__DEV__) setLeft(PLANS.pro.specialNotices);
+      return;
+    }
+    getProStatus(id).then((status) => {
+      setStatusFailed(!status);
+      if (status) setLeft(status.proUntil ? status.noticesLeft : 0);
+    }).catch(() => setStatusFailed(true));
+  }, []);
+  useFocusEffect(loadStatus);
 
   const line = cleanNoticeText(text);
   const more = cleanNoticeText(details) || null;
@@ -54,9 +64,10 @@ export default function PromotionScreen() {
   const scroll = useRef<ScrollView>(null);
   const typingDetails = useRef(false);
   const showDetails = () => { if (typingDetails.current) scroll.current?.scrollTo({ y: 0, animated: true }); };
+  const sending = useRef(false);
   const send = async () => {
     const id = getFonditaId();
-    if (missing || state !== 'idle') return;
+    if (missing || state !== 'idle' || sending.current) return;
     // Negocio de ejemplo (desarrollo, sin cuenta): se ve el resultado, también en Mi Patio.
     if (!id) {
       if (!__DEV__) return;
@@ -65,18 +76,20 @@ export default function PromotionScreen() {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       return;
     }
+    sending.current = true;
     setState('sending');
     setError('');
     try {
-      const imagePath = image ? await uploadNoticeImage(image) : null;
-      await sendSpecialNotice(id, line, imagePath, more);
-      track('notice_sent', { negocio_id: id, kind: 'promo', image: !!imagePath });
+      await sendPromoNotice(id, line, more, image?.uri ?? null, async () => (image ? uploadNoticeImage(image) : null));
+      track('notice_sent', { negocio_id: id, kind: 'promo', image: !!image });
       setLeft((value) => (value === null ? value : Math.max(0, value - 1)));
       setState('sent');
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } catch (sendError) {
       setError(sendError instanceof Error ? sendError.message : 'Inténtalo de nuevo.');
       setState('idle');
+    } finally {
+      sending.current = false;
     }
   };
   const edit = (set: (value: string) => void) => (value: string) => { set(value); setError(''); };
@@ -143,6 +156,7 @@ export default function PromotionScreen() {
       </ScrollView>
 
       <ActionBar>
+        {statusFailed && state !== 'sent' && <RetryLine text="No pudimos ver tus promociones" onRetry={loadStatus} />}
         {!!error && <Text accessibilityLiveRegion="polite" style={[s.note, { color: theme.accent }]}>{noWidow(error)}</Text>}
         {state === 'sent'
           ? <Button label="Ver en tu ficha" onPress={() => openTab('/mi-patio')} />

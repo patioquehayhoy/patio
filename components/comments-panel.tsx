@@ -1,6 +1,6 @@
 import type { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState, type ComponentProps } from 'react';
+import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -50,6 +50,10 @@ export type CommentsSource<C extends CommentRow> = {
   missing: { icon: ComponentProps<typeof Ionicons>['name']; title: string; body: string };
 };
 
+type Draft = { text: string; replyingTo: { parentId: string; author: string } | null };
+// Lo escrito a medias, por publicación, mientras la app siga abierta (28 dic 2026).
+const drafts = new Map<string, Draft>();
+
 /**
  * Los comentarios de un post en un panel completo, como Facebook (Parco, 3 dic 2026: «detesto
  * las cards, me late más como paneles completos»; las burbujas se quedan). Arriba
@@ -64,8 +68,13 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
   const { keyboardVisible } = useSheetKeyboard();
   const [comments, setComments] = useState<C[]>([]);
   const [state, setState] = useState<'loading' | 'ready' | 'error' | 'missing'>('loading');
-  const [draft, setDraft] = useState('');
-  const [replyingTo, setReplyingTo] = useState<{ parentId: string; author: string } | null>(null);
+  const draftKey = source.returnTo;
+  const [draft, setDraft] = useState(() => drafts.get(draftKey)?.text ?? '');
+  const [replyingTo, setReplyingTo] = useState<Draft['replyingTo']>(() => drafts.get(draftKey)?.replyingTo ?? null);
+  useEffect(() => {
+    if (draft.trim()) drafts.set(draftKey, { text: draft, replyingTo });
+    else drafts.delete(draftKey);
+  }, [draftKey, draft, replyingTo]);
   const [sending, setSending] = useState(false);
   const scroll = useRef<ScrollView>(null);
   // La pantalla arma su fuente en cada pintada: se lee la última sin volver a cargar.
@@ -94,7 +103,9 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
     setSending(true);
     try {
       const saved = await source.post(body, replyingTo?.parentId);
-      setComments((current) => [...current, saved]);
+      // Un reintento puede regresar uno que ya se ve: no se repite.
+      setComments((current) => [...current.filter((comment) => comment.id !== saved.id), saved]);
+      drafts.delete(draftKey);
       setDraft('');
       setReplyingTo(null);
       if (!saved.parentId) requestAnimationFrame(() => scroll.current?.scrollToEnd({ animated: true }));

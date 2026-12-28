@@ -70,6 +70,13 @@ export function isOpeningYear(value: string): boolean {
   return year >= 1900 && year <= new Date().getFullYear();
 }
 
+/** La columna o función aún no existe en el servidor (migración sin aplicar): no es falta de señal. */
+const missingSchema = (error: { code?: string } | null) => ['42703', '42883', 'PGRST202', 'PGRST204'].includes(error?.code ?? '');
+/** Cualquier otra lectura fallida detiene la carga: un formulario a medias borraría datos al guardar. */
+function checkRead(error: { code?: string } | null) {
+  if (error && !missingSchema(error)) throw error;
+}
+
 const FONDITA_SELECT = 'id, nombre, nombre_updated_at, descripcion, direccion, direccion_visible, horario, horario_semanal, pagos_efectivo, pagos_transferencia, pagos_tarjeta, tipo_negocio, latitude, longitude';
 
 function initialSemanal() {
@@ -121,6 +128,10 @@ export function useFonderoProfileController() {
   const [titular, setTitular] = useState('');
   const [colonia, setColonia] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
+  // Algo no se pudo leer: no se enseña el formulario ni se guarda.
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const retryLoad = useCallback(() => { setLoadFailed(false); setReady(false); setAttempt((value) => value + 1); }, []);
   const [isSaving, setIsSaving] = useState(false);
   const [savedFlash, setSavedFlash] = useState(false);
   const [locationSaved, setLocationSaved] = useState(false);
@@ -226,10 +237,12 @@ export function useFonderoProfileController() {
     let active = true;
     const init = async () => {
       try {
-        const { data: { user } } = await supabase.auth.getUser();
+        const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+        const user = sessionData.session?.user;
         if (!active) return;
 
         if (!user?.email) {
+          if (sessionError || !__DEV__) throw sessionError ?? new Error('Sin sesión');
           let fallbackId: string | null = getFonditaId();
           if (!fallbackId) fallbackId = await AsyncStorage.getItem(FONDITA_ID_KEY);
           if (fallbackId && active) fonditaIdRef.current = fallbackId;
@@ -266,15 +279,18 @@ export function useFonderoProfileController() {
         // La foto del lugar va aparte: si el servidor todavía no tiene la
         // columna (migración 20261109090000), lo demás carga igual.
         const photo = await supabase.from('negocios').select('foto_url').eq('id', fondita.id).maybeSingle();
+        checkRead(photo.error);
         if (!photo.error && active) setFotoUrl((photo.data as { foto_url?: string | null } | null)?.foto_url ?? null);
         // El logo también (28 nov): solo sale en el recuadro de las listas.
         const logo = await supabase.from('negocios').select('logo_url').eq('id', fondita.id).maybeSingle();
+        checkRead(logo.error);
         if (!logo.error && active) {
           const url = (logo.data as { logo_url?: string | null } | null)?.logo_url;
           setLogoUrl(isBusinessLogoUrl(url) ? url : null);
         }
         // El número también va aparte (migración 20261114090000).
         const contact = await supabase.from('negocios').select('contacto_telefono, contacto_whatsapp').eq('id', fondita.id).maybeSingle();
+        checkRead(contact.error);
         const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null } | null;
         const nextTelefono = contactRow?.contacto_telefono ?? '';
         const nextWhatsapp = !!contactRow?.contacto_whatsapp;
@@ -282,12 +298,14 @@ export function useFonderoProfileController() {
         // La cuenta para transferencias y la calle de quien vende a domicilio no se leen de la
         // tabla: solo su equipo las pide (20261228150000). Si no llegan, se quedan vacías.
         const secret = await supabase.rpc('negocio_datos_privados', { target: fondita.id });
+        checkRead(secret.error);
         const secretRow = secret.error ? null : (secret.data as { direccion?: string | null; transfer_cuenta?: string | null; transfer_titular?: string | null }[] | null)?.[0];
         const nextCuenta = secretRow?.transfer_cuenta ?? '';
         const nextTitular = secretRow?.transfer_titular ?? '';
         if (active) { setCuenta(nextCuenta); setTitular(nextTitular); }
         // Colonia y año (20261204090000): si aún no existen, se quedan vacíos.
         const origin = await supabase.from('negocios').select('colonia, abrio_en').eq('id', fondita.id).maybeSingle();
+        checkRead(origin.error);
         const originRow = origin.error ? null : origin.data as { colonia?: string | null; abrio_en?: number | null } | null;
         const nextAbrioEn = originRow?.abrio_en ? String(originRow.abrio_en) : '';
         if (active) { setAbrioEn(nextAbrioEn); setColonia(originRow?.colonia?.trim() || null); }
@@ -349,7 +367,7 @@ export function useFonderoProfileController() {
         }
         if (fondita.latitude != null && fondita.longitude != null) setLocationSaved(true);
       } catch {
-        if (active) Alert.alert(noWidow('No pudimos cargar tu negocio'), noWidow('Revisa tu conexión y vuelve a abrir el perfil.'));
+        if (active) setLoadFailed(true);
       } finally {
         if (active) setReady(true);
       }
@@ -357,21 +375,13 @@ export function useFonderoProfileController() {
 
     init();
     return () => { active = false; };
-  }, []);
+  }, [attempt]);
 
-  const handleBack = useCallback(() => {
-    if (!isDirty) {
-      router.back();
-      return;
-    }
-    Alert.alert('¿Descartar cambios?', 'Hiciste cambios que no has guardado. Si sales, se pierden.', [
-      { text: 'Seguir editando', style: 'cancel' },
-      { text: 'Descartar', style: 'destructive', onPress: () => router.back() },
-    ]);
-  }, [isDirty]);
+  // Con cambios sin guardar, la pantalla pregunta antes de salir (app/perfil-editar.tsx).
+  const handleBack = useCallback(() => { router.back(); }, []);
 
   const handleSaveAll = useCallback(async () => {
-    if (isSaving || missing.length) return;
+    if (isSaving || missing.length || !ready || loadFailed) return;
     setIsSaving(true);
     try {
       const fonditaId = fonditaIdRef.current;
@@ -481,6 +491,8 @@ export function useFonderoProfileController() {
     horarioResumen,
     isSaving,
     missing.length,
+    ready,
+    loadFailed,
     nameChanges,
     nombre,
     pagosEfectivo,
@@ -581,6 +593,8 @@ export function useFonderoProfileController() {
     pagosTrans,
     tipoNegocio,
     ready,
+    loadFailed,
+    retryLoad,
     seleccion,
     semanal,
     setSemanal,

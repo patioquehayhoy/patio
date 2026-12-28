@@ -9,7 +9,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button } from '@/components/button';
 import { TextButton } from '@/components/text-button';
 import { NavBar } from '@/components/nav-bar';
-import { uploadAvatar } from '@/lib/avatar';
+import { removeAvatarFile, uploadAvatar } from '@/lib/avatar';
+import { LoadError } from '@/components/load-error';
+import { saveAuthMeta } from '@/lib/place-outbox';
 import { supabase } from '@/lib/supabase';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -47,37 +49,55 @@ export default function CommunityProfileScreen() {
   // escribir; el servidor aplica la misma regla.
   const [nameLockedUntil, setNameLockedUntil] = useState<Date | null>(null);
   const checkRef = useRef(0);
+  // Sin haber leído el perfil no se guarda: se borrarían tu usuario y «Sobre ti».
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const savedAvatar = useRef<string | null>(null);
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      if (!data.user && __DEV__) {
-        // Perfil de prueba (desarrollo, sin cuenta): el mismo de Perfil.
-        setDemo(true);
-        setFirstName(DEMO_ME.first);
-        setLastName(DEMO_ME.last);
-        setHasName(true);
-        setHandle(DEMO_ME.handle);
-        setSavedHandle(DEMO_ME.handle);
-        setBio(DEMO_ME.bio);
+    let active = true;
+    setFailed(false);
+    (async () => {
+      const { data, error } = await supabase.auth.getSession();
+      const user = data.session?.user;
+      if (error && !user) throw error;
+      if (!active) return;
+      if (!user) {
+        if (__DEV__) {
+          // Perfil de prueba (desarrollo, sin cuenta): el mismo de Perfil.
+          setDemo(true);
+          setFirstName(DEMO_ME.first);
+          setLastName(DEMO_ME.last);
+          setHasName(true);
+          setHandle(DEMO_ME.handle);
+          setSavedHandle(DEMO_ME.handle);
+          setBio(DEMO_ME.bio);
+        }
+        setLoaded(true);
         return;
       }
       // Sin nombre guardado, el que dio Apple o Google al entrar se propone (16 dic 2026).
-      setFirstName(data.user?.user_metadata?.first_name ?? data.user?.user_metadata?.given_name ?? '');
-      setLastName(data.user?.user_metadata?.last_name ?? data.user?.user_metadata?.family_name ?? '');
-      setHasName(!!data.user?.user_metadata?.first_name);
-      setAvatarUri(data.user?.user_metadata?.avatar_url ?? null);
-      if (data.user) {
-        supabase.from('user_profiles').select('handle,bio').eq('user_id', data.user.id).maybeSingle().then(({ data: profile }) => {
-          setHandle(profile?.handle ?? '');
-          setSavedHandle(profile?.handle ?? '');
-          setBio(profile?.bio ?? '');
-        });
-        const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
-        supabase.from('profile_name_history').select('changed_at').eq('user_id', data.user.id).gte('changed_at', since)
-          .then(({ data: changes }) => setNameLockedUntil(nameLockEnd((changes ?? []).map((row: any) => row.changed_at))));
-      }
-    }).catch(() => {});
-  }, []);
+      setFirstName(user.user_metadata?.first_name ?? user.user_metadata?.given_name ?? '');
+      setLastName(user.user_metadata?.last_name ?? user.user_metadata?.family_name ?? '');
+      setHasName(!!user.user_metadata?.first_name);
+      const since = new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString();
+      void supabase.from('profile_name_history').select('changed_at').eq('user_id', user.id).gte('changed_at', since)
+        .then(({ data: changes }) => { if (active) setNameLockedUntil(nameLockEnd((changes ?? []).map((row: any) => row.changed_at))); });
+      const { data: profile, error: profileError } = await supabase.from('user_profiles').select('handle,bio,avatar_url').eq('user_id', user.id).maybeSingle();
+      if (profileError) throw profileError;
+      if (!active) return;
+      setHandle(profile?.handle ?? '');
+      setSavedHandle(profile?.handle ?? '');
+      setBio(profile?.bio ?? '');
+      savedAvatar.current = profile?.avatar_url ?? null;
+      const avatar = profile?.avatar_url || (profile?.handle ? null : user.user_metadata?.avatar_url ?? null);
+      // Una foto que ya elegiste mientras llegaba se queda.
+      setAvatarUri((current) => current ?? avatar);
+      setLoaded(true);
+    })().catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [attempt]);
 
   // Sin usuario todavía: se propone nombre.apellido mientras se escribe el nombre.
   useEffect(() => {
@@ -106,7 +126,7 @@ export default function CommunityProfileScreen() {
   const bioLink = hasLink(bio);
 
   const save = async () => {
-    if (busy) return;
+    if (busy || !loaded) return;
     const validName = (value: string) => /^[\p{L}][\p{L}\p{M}' -]{1,39}$/u.test(value.trim());
     if (!validName(firstName) || !validName(lastName)) {
       Alert.alert(noWidow('Revisa tu nombre'), noWidow('Usa entre 2 y 40 letras. Se permiten espacios, apóstrofe y guion.'));
@@ -132,15 +152,17 @@ export default function CommunityProfileScreen() {
     }
     setBusy(true);
     try {
-      const { data: auth } = await supabase.auth.getUser();
-      if (!auth.user) { router.replace('/comunidad-acceso'); return; }
-      const avatarUrl = avatarUri && !/^https:\/\//.test(avatarUri) ? await uploadAvatar(auth.user.id, avatarUri) : avatarUri;
-      const lastChanged = auth.user.user_metadata?.name_changed_at;
-      const changingExisting = auth.user.user_metadata?.first_name && (
-        auth.user.user_metadata.first_name !== firstName.trim() || auth.user.user_metadata.last_name !== lastName.trim()
+      const { data: auth, error: authError } = await supabase.auth.getSession();
+      const user = auth.session?.user;
+      if (authError && !user) throw authError;
+      if (!user) { router.replace('/comunidad-acceso'); return; }
+      const avatarUrl = avatarUri && !/^https:\/\//.test(avatarUri) ? await uploadAvatar(user.id, avatarUri) : avatarUri;
+      const lastChanged = user.user_metadata?.name_changed_at;
+      const changingExisting = user.user_metadata?.first_name && (
+        user.user_metadata.first_name !== firstName.trim() || user.user_metadata.last_name !== lastName.trim()
       );
       const profile = {
-        user_id: auth.user.id,
+        user_id: user.id,
         first_name: firstName.trim(),
         last_name: lastName.trim(),
         display_name: `${firstName.trim()} ${lastName.trim().charAt(0)}.`,
@@ -153,15 +175,14 @@ export default function CommunityProfileScreen() {
       };
       // El historial de nombres lo registra el servidor al cambiar el nombre.
       const { error } = await supabase.from('user_profiles').upsert(profile);
-      if (!error) {
-        const { error: metadataError } = await supabase.auth.updateUser({ data: { first_name: profile.first_name, last_name: profile.last_name, profile_complete: true, avatar_url: avatarUrl, name_changed_at: changingExisting ? new Date().toISOString() : lastChanged } });
-        if (metadataError) throw metadataError;
-      }
       if (error) {
         if (/user_profiles_handle_key/.test(`${error.message} ${error.details ?? ''}`)) setHandleStatus('taken');
         Alert.alert(noWidow('No pudimos guardar tu perfil'), noWidow(writeErrorMessage(error, 'Inténtalo otra vez.')));
         return;
       }
+      // El perfil ya quedó: los datos de la cuenta salen después si ahora no llegan.
+      await saveAuthMeta({ first_name: profile.first_name, last_name: profile.last_name, profile_complete: true, avatar_url: avatarUrl, name_changed_at: changingExisting ? new Date().toISOString() : lastChanged }).catch(() => {});
+      if (savedAvatar.current && savedAvatar.current !== avatarUrl) await removeAvatarFile(savedAvatar.current, user.id);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       // Regresa a quien pidió entrar (lib/after-access.ts); sin pantalla debajo, a su ruta.
       if (router.canGoBack()) router.back(); else router.replace(safeReturnTo(returnTo) as never);
@@ -186,7 +207,7 @@ export default function CommunityProfileScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       {/* Como Instagram: el título va en la barra y todo empieza arriba, sin hueco. */}
       <NavBar title={hasName ? 'Editar perfil' : 'Tu perfil'} onBack={() => router.back()} />
-      <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+      {failed ? <LoadError title="No pudimos cargar tu perfil" onRetry={() => setAttempt((value) => value + 1)} /> : <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
         <View style={s.photo}>
           <TouchableOpacity activeOpacity={0.7}
             style={[s.avatar, { backgroundColor: theme.surface, borderColor: theme.border }]}
@@ -244,8 +265,8 @@ export default function CommunityProfileScreen() {
         <TextInput value={bio} onChangeText={setBio} multiline maxLength={BIO_MAX} accessibilityLabel="Sobre ti, opcional" placeholder="Qué te gusta comer y por dónde andas" placeholderTextColor={theme.textMute} style={[s.input, s.bio, field, bioLink && s.lastInput]} />
         {bioLink && <Text style={[s.note, { color: theme.danger }]} accessibilityLiveRegion="polite">{noWidow(BIO_LINK_MESSAGE)}</Text>}
 
-        <Button label={hasName ? 'Guardar' : 'Continuar'} busy={busy} onPress={save} accessibilityLabel={busy ? 'Guardando perfil' : hasName ? 'Guardar' : 'Continuar'} style={s.button} />
-      </ScrollView>
+        <Button label={hasName ? 'Guardar' : 'Continuar'} busy={busy} disabled={!loaded} onPress={save} accessibilityLabel={busy ? 'Guardando perfil' : hasName ? 'Guardar' : 'Continuar'} style={s.button} />
+      </ScrollView>}
     </KeyboardAvoidingView>
   );
 }

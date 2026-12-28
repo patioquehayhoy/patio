@@ -17,7 +17,8 @@ import {
   proximaAperturaTexto,
 } from '@/lib/horario';
 import { cleanMenuDescription, cleanMenuText, fetchMenuForFondita, type FonditaPublicMenu } from '@/lib/menu';
-import { fetchFonditaById, getPatioById, type Patio, type PatioMenuSection } from '@/lib/patios';
+import { fetchFonditaById, getPatioById, withoutTodayMenu, type Patio, type PatioMenuSection } from '@/lib/patios';
+import { localMenuDate } from '@/lib/menu-date';
 import { publicCurrency, publicPrice } from '@/lib/prices';
 import { getPatioRating, type AuthorReview, type PatioRating, type PublicPatioReview } from '@/lib/ratings';
 import { sharePatio } from '@/lib/share-patio';
@@ -51,7 +52,7 @@ async function loadLiveMenu(id: string): Promise<FonditaPublicMenu | null> {
 // muestra no existen en el servidor y salen al momento.
 function loadPlace(id: string): Promise<Patio | null> {
   const sample = __DEV__ ? null : getPatioById(id);
-  return sample ? Promise.resolve(sample) : fetchFonditaById(id).then((found) => found ?? getPatioById(id));
+  return sample ? Promise.resolve(sample) : fetchFonditaById(id, { throwOnError: true }).then((found) => found ?? getPatioById(id));
 }
 
 const DEMO_PROFILE_REVIEWS: PublicPatioReview[] = [
@@ -264,8 +265,9 @@ function patioStatus(patio: Patio): boolean | null {
 // que ya se cargó (Android, «Build an offline-first app»: «Present users with local data immediately
 // instead of waiting for the first network call»). Solo vale si en este teléfono no cambió el menú
 // desde que se leyó (`lib/menu-changes`): nunca enseña un menú viejo. La ficha de otro negocio
-// sigue esperando su menú: pudo publicar desde otro teléfono.
+// sigue esperando su menú: pudo publicar desde otro teléfono. Tampoco pasa de un día a otro.
 type RememberedFicha = {
+  day: string;
   menuVersion: number;
   patio: Patio;
   liveMenu: FonditaPublicMenu | null;
@@ -276,7 +278,7 @@ type RememberedFicha = {
 const rememberedFichas = new Map<string, RememberedFicha>();
 function rememberedFicha(id: string | undefined, own: boolean): RememberedFicha | undefined {
   const found = own && id ? rememberedFichas.get(id) : undefined;
-  return found && found.menuVersion === menuVersion() ? found : undefined;
+  return found && found.day === localMenuDate() && found.menuVersion === menuVersion() ? found : undefined;
 }
 
 export function usePatioDetailController(id: PatioParam, { own = false }: { own?: boolean } = {}) {
@@ -305,6 +307,32 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
   const patioId = patio?.id;
   const reviewsPaged = usePatioReviews(cleanId, withDemoProfileReviews);
   const refreshReviews = reviewsPaged.refresh;
+  // No contestó la lectura del lugar o de su menú: se queda lo que había y se dice.
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  // El día de lo que se ve: lo de «hoy» no pasa a mañana.
+  const dayRead = useRef(localMenuDate());
+  const alive = useRef(cleanId);
+  alive.current = cleanId;
+
+  const refreshPlace = useCallback(() => {
+    if (!cleanId) return;
+    const current = () => alive.current === cleanId;
+    const day = localMenuDate();
+    if (dayRead.current !== day) {
+      dayRead.current = day;
+      setLiveMenu(null);
+      setPatio((shown) => shown && withoutTodayMenu(shown));
+    }
+    const menuAsked = menuVersion();
+    Promise.all([
+      loadLiveMenu(cleanId).then((menu) => { if (current()) { menuSeen.current = menuAsked; setLiveMenu(menu); } }),
+      loadPlace(cleanId).then((found) => { if (current() && found) setPatio(found); }),
+    ]).then(
+      () => { if (current()) setLoadFailed(false); },
+      () => { if (current()) setLoadFailed(true); },
+    );
+  }, [cleanId]);
 
   useEffect(() => {
     let active = true;
@@ -312,6 +340,8 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     setPatio(remembered?.patio ?? null);
     setLiveMenu(remembered?.liveMenu ?? null);
     menuSeen.current = remembered?.menuVersion ?? -1;
+    dayRead.current = remembered?.day ?? localMenuDate();
+    setLoadFailed(false);
     setUserReview(null);
     setHighlights(remembered?.highlights ?? NO_HIGHLIGHTS);
     setDishLikeCounts(remembered?.dishLikeCounts ?? {});
@@ -337,7 +367,7 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     const statsLoad = getBusinessStats(cleanId).then((value) => { if (active) setStats(value); }).catch(() => {});
     const reviewsLoad = refreshReviews();
     const menuAsked = menuVersion();
-    const menuArrived = loadLiveMenu(cleanId).then((menu) => { if (active) { menuSeen.current = menuAsked; setLiveMenu(menu); } }).catch(() => {});
+    const menuArrived = loadLiveMenu(cleanId).then((menu) => { if (active) { menuSeen.current = menuAsked; setLiveMenu(menu); } }).catch(() => { if (active) setLoadFailed(true); });
     const highlightsArrived = getPatioHighlights(cleanId).then((value) => { if (active) setHighlights(value); }).catch(() => {});
     const likesArrived = getDishLikeCounts(cleanId).then((counts) => { if (active) setDishLikeCounts(likesByDish(counts)); }).catch(() => {});
     const proArrived = own ? getProStatus(cleanId).then((status) => { if (active) setOwnPro(!!status?.proUntil); }).catch(() => {}) : null;
@@ -350,14 +380,19 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
       if (!active) return;
       if (found || !remembered) setPatio(found);
       setLoading(false);
-    }).catch(() => { if (active) setLoading(false); });
+    }).catch(() => { if (active) { setLoadFailed(true); setLoading(false); } });
     return () => { active = false; };
-  }, [cleanId, own, refreshReviews]);
+  }, [cleanId, own, refreshReviews, attempt]);
+
+  const retry = useCallback(() => {
+    if (patio) refreshPlace();
+    else setAttempt((value) => value + 1);
+  }, [patio, refreshPlace]);
 
   // Lo que se ve de tu ficha queda recordado para la próxima vez (ver `rememberedFichas`).
   useEffect(() => {
     if (!own || !cleanId || !patio || loading) return;
-    rememberedFichas.set(cleanId, { menuVersion: menuSeen.current, patio, liveMenu, highlights, dishLikeCounts, ownPro });
+    rememberedFichas.set(cleanId, { menuVersion: menuSeen.current, patio, liveMenu, highlights, dishLikeCounts, ownPro, day: dayRead.current });
   }, [own, cleanId, patio, loading, liveMenu, highlights, dishLikeCounts, ownPro]);
 
   // Se vuelven a contar cuando la persona lo sigue o deja de seguir, para que el número no se
@@ -394,11 +429,7 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
       focusedOnce.current = cleanId;
       if (back) {
         void refreshReviews();
-        const menuAsked = menuVersion();
-        loadLiveMenu(cleanId).then((menu) => { if (active) { menuSeen.current = menuAsked; setLiveMenu(menu); } }).catch(() => {});
-        loadPlace(cleanId).then((found) => {
-          if (active && found) setPatio(found);
-        }).catch(() => {});
+        refreshPlace();
         // En Mi Patio, la promoción recién mandada ya se ve al volver.
         getPatioHighlights(cleanId).then((value) => { if (active) setHighlights(value); }).catch(() => {});
         if (own) getProStatus(cleanId).then((status) => { if (active) setOwnPro(!!status?.proUntil); }).catch(() => {});
@@ -412,7 +443,7 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
       return () => {
         active = false;
       };
-    }, [cleanId, own, refreshReviews]),
+    }, [cleanId, own, refreshReviews, refreshPlace]),
   );
 
   const status = useMemo(() => (patio ? patioStatus(patio) : null), [patio]);
@@ -512,6 +543,8 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     isSaved,
     savedKnown,
     loading,
+    loadFailed,
+    retry,
     patio,
     patioId,
     businessStats: stats,

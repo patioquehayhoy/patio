@@ -1,10 +1,12 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import { useOpenTab } from '@/lib/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert } from 'react-native';
 
-import { getDishPhotoCounts, loadCarta, loadMenuHoy, loadRecentMenus, loadVegetarianPairs, saveCarta, saveMenuHoy } from '@/lib/db';
+import { getDishPhotoCounts, loadCarta, loadMenuHoy, loadMenuRow, loadRecentMenus, loadVegetarianPairs, saveCarta, saveMenuHoy } from '@/lib/db';
+import { dropOutbox, mergeCarta, pendingOutbox, queueOutbox } from '@/lib/sync-outbox';
 import { isVegetarian } from '@/lib/dish-diet';
 import { localMenuDate } from '@/lib/menu-date';
 import { menuNameForDate } from '@/lib/menu-title';
@@ -140,6 +142,49 @@ export function undoMoveIn(secciones: Seccion[], moved: { toSectionId: string; c
   return next;
 }
 
+// Las escrituras al menú publicado van una tras otra: cada una lee lo que dejó la anterior
+// (dos «Se acabó» seguidos con mala señal se pisaban).
+let menuWrites: Promise<unknown> = Promise.resolve();
+function inMenuQueue<T>(write: () => Promise<T>): Promise<T> {
+  const next = menuWrites.then(write);
+  menuWrites = next.catch(() => {});
+  return next;
+}
+
+/** Igual sin importar el orden de las llaves (la base las reordena). */
+const canonical = (value: unknown): string => JSON.stringify(value, (_key, item) => (
+  item && typeof item === 'object' && !Array.isArray(item)
+    ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => a.localeCompare(b)))
+    : item
+));
+
+/** ¿El menú sí llegó aunque se haya perdido la respuesta? */
+async function reachedServer(fonditaId: string, data: MenuData, schedule?: PublishSchedule): Promise<boolean> {
+  try {
+    const row = await loadMenuRow(fonditaId, schedule?.fecha ?? localMenuDate());
+    if (!row || canonical(row.secciones) !== canonical(JSON.parse(JSON.stringify(data)))) return false;
+    return schedule ? !!row.publishAt && Date.parse(row.publishAt) === Date.parse(schedule.publishAt) : true;
+  } catch {
+    return false;
+  }
+}
+
+// Borradores que se escribieron sin haber podido leer la carta guardada: al volver a abrirlos,
+// se junta con ella en vez de reemplazarla.
+const CARTA_UNREAD_KEY = '@patio_carta_sin_leer';
+async function unreadCartaDrafts(): Promise<string[]> {
+  try {
+    const list: unknown = JSON.parse((await AsyncStorage.getItem(CARTA_UNREAD_KEY)) ?? '[]');
+    return Array.isArray(list) ? list.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+async function markCartaUnread(draftId: string, unread: boolean): Promise<void> {
+  const others = (await unreadCartaDrafts()).filter((id) => id !== draftId);
+  await AsyncStorage.setItem(CARTA_UNREAD_KEY, JSON.stringify(unread ? [...others, draftId].slice(-20) : others)).catch(() => {});
+}
+
 // Núcleo real de "publicar" — separado del hook para que otras pantallas
 // (ej. "Publicar igual" desde Menús, sin pasar por todo el editor) puedan
 // escribir un menú como el público de hoy por el mismo camino real, en vez
@@ -164,11 +209,18 @@ export async function publishMenuNow(data: MenuData, opts: { source?: 'foto' | '
   if (!fonditaId && !saved) throw new Error('No se pudo guardar el menú.');
   if (fonditaId) {
     // Solo el guardado remoto confirma que el menú está publicado.
-    await saveMenuHoy(fonditaId, clean, schedule ? { schedule } : {});
+    try {
+      await saveMenuHoy(fonditaId, clean, schedule ? { schedule } : {});
+    } catch (error) {
+      // Se pudo perder solo la respuesta: se relee antes de decir que no salió.
+      if (!await reachedServer(fonditaId, clean, schedule)) throw error;
+    }
     // Lo programado se anuncia solo a su hora (servidor).
     if (!schedule) {
       announceMenuPublication(fonditaId).catch((error) => {
         if (__DEV__) console.warn('[push] no se pudo anunciar la publicación', error);
+        // Queda pendiente: sale solo cuando haya señal.
+        queueOutbox('announce', { [fonditaId]: { fecha: localMenuDate() } }).catch(() => {});
       });
     }
   } else if (__DEV__ && !schedule) {
@@ -316,6 +368,22 @@ export function cleanMenu(data: MenuData): MenuData {
       // Un encabezado con precio se queda aunque no tenga platillos debajo
       // («MENÚ DEL DÍA $100» y luego SOPAS, GUISADOS…).
       .filter((section) => section.platillos.length || hasAmount(section.precio)),
+  };
+}
+
+/** «Se acabó» como está en la calle, platillo por platillo. */
+function keepSoldOut(data: MenuData, published: MenuData): MenuData {
+  const street = new Map(published.secciones.flatMap((section) => section.platillos.map((dish) => [dish.id, !!dish.agotado] as const)));
+  return {
+    ...data,
+    secciones: data.secciones.map((section) => ({
+      ...section,
+      platillos: section.platillos.map((dish) => {
+        if (!street.has(dish.id)) return dish;
+        const { agotado: _agotado, ...rest } = dish;
+        return street.get(dish.id) ? { ...rest, agotado: true } : rest;
+      }),
+    })),
   };
 }
 
@@ -543,28 +611,43 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
       }),
     }));
   }, [rememberDish, setData]);
+  const draftId = useRef(initialData.localDraftId ?? newMenuDraftId()).current;
+  // Mientras la carta del servidor no se haya leído, nada se guarda encima de ella.
+  const cartaUnread = useRef(!initialData.secciones.some((section) => section.carta) && !!getFonditaId());
   useEffect(() => {
-    if (initialData.secciones.some((section) => section.carta)) return;
     const fonditaId = getFonditaId();
     if (!fonditaId) return;
     let active = true;
-    loadCarta(fonditaId)
-      .then((raw) => {
-        const carta = normalizeMenuData(raw);
-        if (!active || !carta?.secciones.length) return;
-        const withHeading = { ...carta, secciones: withCartaHeading(carta.secciones, makeSectionId) };
-        cartaBase.current = cartaSignature(splitCarta(cleanMenu(joinCarta({ secciones: [] }, withHeading))).carta);
-        setDataQuietly((prev) => {
-          if (prev.secciones.some((section) => section.carta)) return prev;
-          if (savedBase.current) savedBase.current = { ...savedBase.current, carta: cartaBase.current ?? '' };
-          return joinCarta(prev, withHeading);
-        });
-        learnPhotos(carta);
-        fillKnownPhotos();
-      })
-      .catch(() => {});
+    const read = async () => {
+      const typedBlind = (await unreadCartaDrafts()).includes(draftId);
+      if (initialData.secciones.some((section) => section.carta) && !typedBlind) return;
+      cartaUnread.current = true;
+      // Una carta que aún no llega al servidor es la buena: es lo último que escribiste.
+      const pending = (await pendingOutbox('carta'))[fonditaId];
+      const raw = pending && !pending.merge ? pending.carta
+        : pending ? mergeCarta(await loadCarta(fonditaId), pending.carta) : await loadCarta(fonditaId);
+      if (!active) return;
+      cartaUnread.current = false;
+      void markCartaUnread(draftId, false);
+      const carta = normalizeMenuData(raw);
+      if (!carta?.secciones.length) return;
+      const withHeading = { ...carta, secciones: withCartaHeading(carta.secciones, makeSectionId) };
+      cartaBase.current = cartaSignature(splitCarta(cleanMenu(joinCarta({ secciones: [] }, withHeading))).carta);
+      setDataQuietly((prev) => {
+        // Si ya escribiste carta mientras llegaba (o a ciegas), se juntan las dos.
+        const split = splitCarta(prev);
+        if (split.carta.secciones.length) {
+          return joinCarta(split.hoy, mergeCarta(withHeading, split.carta));
+        }
+        if (savedBase.current) savedBase.current = { ...savedBase.current, carta: cartaBase.current ?? '' };
+        return joinCarta(prev, withHeading);
+      });
+      learnPhotos(carta);
+      fillKnownPhotos();
+    };
+    read().catch(() => { if (cartaUnread.current) void markCartaUnread(draftId, true); });
     return () => { active = false; };
-  }, [initialData, learnPhotos, fillKnownPhotos, setDataQuietly]);
+  }, [initialData, draftId, learnPhotos, fillKnownPhotos, setDataQuietly]);
   // La hojita que puso Patio (supabase/functions/dish-diet): el editor la dibuja igual que la
   // ficha y el negocio la quita o la pone con un toque; lo puesto a mano manda (6 dic 2026).
   const [autoVeggie, setAutoVeggie] = useState<Set<string>>(() => new Set());
@@ -578,7 +661,6 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     return () => { active = false; };
   }, [initialData]);
   const isVeggie = useCallback((dish: Platillo) => isVegetarian(dish, autoVeggie), [autoVeggie]);
-  const draftId = useRef(initialData.localDraftId ?? newMenuDraftId()).current;
   const [publishing, setPublishing] = useState(false);
   const [draftSaveState, setDraftSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
 
@@ -847,19 +929,23 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     return section.id;
   }, [setData]);
 
-  // La carta se guarda al publicar y solo si cambió. Si falla, lo de hoy
-  // ya quedó publicado: se avisa sin deshacerlo.
+  // La carta se guarda al publicar y solo si cambió. Si falla, lo de hoy ya quedó publicado:
+  // se queda pendiente en el teléfono y sale sola (lib/sync-outbox.ts). Si nunca se leyó la
+  // guardada, se junta con ella antes de guardar.
   const saveCartaIfChanged = useCallback(async (clean: MenuData): Promise<boolean> => {
     const fonditaId = getFonditaId();
     if (!fonditaId) return true;
     const { carta } = splitCarta(clean);
     const signature = cartaSignature(carta);
     if (signature === (cartaBase.current ?? cartaSignature({ secciones: [] }))) return true;
+    const merge = cartaUnread.current;
     try {
-      await saveCarta(fonditaId, carta);
+      await saveCarta(fonditaId, merge ? mergeCarta(await loadCarta(fonditaId), carta) : carta);
       cartaBase.current = signature;
+      await dropOutbox('carta', fonditaId).catch(() => {});
       return true;
     } catch {
+      await queueOutbox('carta', { [fonditaId]: { carta, merge } }).catch(() => {});
       return false;
     }
   }, []);
@@ -931,7 +1017,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
   // Un menú programado que se abre para cambiarlo sigue programado para su día y su hora.
   const keptSchedule: PublishSchedule | undefined = initialData.localFecha && (initialData.localFecha > localMenuDate()
     || (initialData.localFecha === localMenuDate() && !!initialData.localPublishAt && Date.parse(initialData.localPublishAt) > Date.now()))
-    ? { fecha: initialData.localFecha, publishAt: initialData.localPublishAt ?? new Date(`${initialData.localFecha}T10:00:00`).toISOString() }
+    ? { fecha: initialData.localFecha, publishAt: initialData.localPublishAt ?? new Date(`${initialData.localFecha}T10:00:00-06:00`).toISOString() }
     : undefined;
   const publish = useCallback(async (requested?: PublishSchedule) => {
     // Un toque al botón trae el evento del toque, no un horario.
@@ -956,7 +1042,15 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     setPublishing(true);
     try {
       const publishName = schedule && nombre === menuNameForDate(localMenuDate()) ? menuNameForDate(schedule.fecha) : nombre;
-      await publishMenuNow(clean, { source, nombre: publishName, draftId, schedule });
+      // Alguien más del equipo pudo marcar «Se acabó» con este editor abierto: manda el servidor.
+      const businessId = getFonditaId();
+      let outgoing = clean;
+      if (live && businessId) {
+        await menuWrites;
+        const published = normalizeMenuData(await loadMenuHoy(businessId, initialData.localFecha ?? localMenuDate()));
+        if (published) outgoing = keepSoldOut(clean, published);
+      }
+      await publishMenuNow(outgoing, { source, nombre: publishName, draftId, schedule });
       track(live ? 'menu_updated' : 'menu_published', {
         negocio_id: getFonditaId() || undefined,
         dishes: clean.secciones.reduce((sum, section) => sum + section.platillos.length, 0),
@@ -965,7 +1059,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
         // Segundos de la foto (o de abrir el editor) a publicado.
         seconds: takePublishSeconds(),
       });
-      const cartaSaved = await saveCartaIfChanged(clean);
+      const cartaSaved = await saveCartaIfChanged(outgoing);
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       // El tercer día con menú: calificar Patio en la tienda, una vez (lib/store-review.ts).
       if (!live) void afterMenuPublished(schedule?.fecha ?? localMenuDate()).catch(() => {});
@@ -975,7 +1069,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
       // vez al día): dice «Actualizado». Lo programado dice cuándo sale.
       if (schedule) openTab('/historial', { publicado: 'programado', at: schedule.publishAt });
       else openTab('/historial', { publicado: live ? 'actualizado' : 'hoy' });
-      if (!cartaSaved) Alert.alert(noWidow('Tu menú ya está publicado'), noWidow('La carta no se guardó. Ábrela otra vez y publica cuando tengas conexión.'));
+      if (!cartaSaved) Alert.alert(noWidow('Tu menú ya está publicado'), noWidow('La carta quedó en tu teléfono y se manda sola cuando haya señal.'));
     } catch (error) {
       publishedRef.current = false;
       if (__DEV__) console.warn('[publicar] fallo al guardar', error);
@@ -1015,24 +1109,26 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     const fonditaId = getFonditaId();
     const fecha = initialData.localFecha ?? localMenuDate();
     try {
-      const local = !fonditaId && __DEV__ ? (await getLocalMenus()).find((entry) => entry.id === draftId && entry.published) : null;
-      const published = normalizeMenuData(fonditaId ? await loadMenuHoy(fonditaId, fecha) : local?.secciones);
-      if (!published) throw new Error('Sin menú publicado');
-      const next: MenuData = {
-        ...published,
-        secciones: published.secciones.map((section) => ({
-          ...section,
-          platillos: section.platillos.map((dish) => ids.has(dish.id) ? withMark(dish, agotado) : dish),
-        })),
-      };
-      if (fonditaId) {
-        await saveMenuHoy(fonditaId, next, { fecha, keepSchedule: true });
-      } else if (__DEV__ && local) {
-        // La prueba sin cuenta conserva «Se acabó» al salir y volver, sin
-        // publicar las otras ediciones que aún esperan «Actualizar».
-        await saveDevPublishedMenu(next);
-        await saveLocalMenu(next, local.nombre, { id: local.id, fecha: local.fecha, published: true, publishAt: local.publishAt });
-      }
+      await inMenuQueue(async () => {
+        const local = !fonditaId && __DEV__ ? (await getLocalMenus()).find((entry) => entry.id === draftId && entry.published) : null;
+        const published = normalizeMenuData(fonditaId ? await loadMenuHoy(fonditaId, fecha) : local?.secciones);
+        if (!published) throw new Error('Sin menú publicado');
+        const next: MenuData = {
+          ...published,
+          secciones: published.secciones.map((section) => ({
+            ...section,
+            platillos: section.platillos.map((dish) => ids.has(dish.id) ? withMark(dish, agotado) : dish),
+          })),
+        };
+        if (fonditaId) {
+          await saveMenuHoy(fonditaId, next, { fecha, keepSchedule: true });
+        } else if (__DEV__ && local) {
+          // La prueba sin cuenta conserva «Se acabó» al salir y volver, sin
+          // publicar las otras ediciones que aún esperan «Actualizar».
+          await saveDevPublishedMenu(next);
+          await saveLocalMenu(next, local.nombre, { id: local.id, fecha: local.fecha, published: true, publishAt: local.publishAt });
+        }
+      });
     } catch {
       mark((dishId) => was.get(dishId) ?? !agotado);
       Alert.alert(noWidow('No se pudo marcar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));

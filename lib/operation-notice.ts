@@ -1,5 +1,6 @@
 import { markClosedToday, unmarkClosedToday } from '@/lib/closed-days';
 import { atHour, hourLabel } from '@/lib/horario';
+import { attemptId, settleAttempt } from '@/lib/request-id';
 import { supabase } from '@/lib/supabase';
 
 // Avisos de operación (gratis, v4 §4): el dueño elige qué pasa hoy y, si hace
@@ -129,19 +130,68 @@ export function dateFromTime(hhmm: string): Date {
   return date;
 }
 
-export async function sendOperationNotice(negocioId: string, kind: OperationKind, time: string | null, text?: string | null): Promise<{ delivered: number }> {
-  const { data, error } = await supabase.functions.invoke('send-operation-notice', { body: { fonditaId: negocioId, kind, time, ...(text ? { text } : {}) } });
+/** ¿El aviso de este intento ya está guardado? Sin red no se sabe: false. */
+async function noticeSaved(negocioId: string, requestId: string): Promise<boolean> {
+  try {
+    const { data } = await supabase.from('special_notices').select('id').eq('negocio_id', negocioId).eq('request_id', requestId).maybeSingle();
+    return !!data;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Manda un aviso con el id del intento: reintentar no lo publica dos veces, y si se perdió la
+ * respuesta se pregunta antes de decir que falló. `delivered` es null cuando no se sabe a cuántos llegó.
+ */
+async function sendNotice(fn: string, negocioId: string, body: Record<string, unknown>, rejections: number[]): Promise<number | null> {
+  const key = `${fn}:${new Date().toDateString()}:${JSON.stringify(body)}`;
+  const requestId = attemptId(key);
+  const { data, error } = await supabase.functions.invoke(fn, { body: { ...body, requestId } });
   if (!error) {
-    // «Hoy no abrimos»: hoy no cuenta como día sin publicar (lib/local-reminders.ts).
-    if (kind === 'closed') await markClosedToday().catch(() => {});
-    return { delivered: Number((data as { delivered?: unknown } | null)?.delivered ?? 0) };
+    settleAttempt(key);
+    const delivered = (data as { delivered?: unknown } | null)?.delivered;
+    return delivered === null ? null : Number(delivered ?? 0);
   }
   const context = 'context' in error ? (error as { context?: unknown }).context : null;
-  if (context instanceof Response && [400, 403, 422, 429].includes(context.status)) {
-    const body = await context.clone().json().catch(() => null);
-    if (typeof body?.error === 'string' && body.error.trim() && context.status !== 403) throw new Error(body.error.slice(0, 200));
+  if (context instanceof Response && rejections.includes(context.status)) {
+    const response = await context.clone().json().catch(() => null);
+    if (typeof response?.error === 'string' && response.error.trim() && context.status !== 403) throw new Error(response.error.slice(0, 200));
+  } else if (await noticeSaved(negocioId, requestId)) {
+    settleAttempt(key);
+    return null;
   }
   throw new Error('No pudimos enviar el aviso. Inténtalo de nuevo.');
+}
+
+export async function sendOperationNotice(negocioId: string, kind: OperationKind, time: string | null, text?: string | null): Promise<{ delivered: number | null }> {
+  const delivered = await sendNotice('send-operation-notice', negocioId, { fonditaId: negocioId, kind, time, ...(text ? { text } : {}) }, [400, 403, 422, 429]);
+  // «Hoy no abrimos»: hoy no cuenta como día sin publicar (lib/local-reminders.ts).
+  if (kind === 'closed') await markClosedToday().catch(() => {});
+  return { delivered };
+}
+
+/**
+ * La promoción en dos partes (7 dic 2026): `text`, el renglón (40) que llega en la notificación;
+ * `details`, opcionales (140), solo para la ficha. `image` es la foto elegida en el teléfono: se
+ * sube en cada intento, pero el intento es el mismo.
+ */
+export async function sendPromoNotice(negocioId: string, text: string, details: string | null, image: string | null, upload: () => Promise<string | null>): Promise<void> {
+  const key = `promo:${new Date().toDateString()}:${JSON.stringify([negocioId, text, details, image])}`;
+  const requestId = attemptId(key);
+  const imagePath = await upload();
+  const { error } = await supabase.functions.invoke('send-special-notice', {
+    body: { fonditaId: negocioId, text, requestId, ...(details ? { details } : {}), ...(imagePath ? { imagePath } : {}) },
+  });
+  if (error) {
+    const context = 'context' in error ? (error as { context?: unknown }).context : null;
+    if (context instanceof Response && [400, 402, 422, 429].includes(context.status)) {
+      const response = await context.clone().json().catch(() => null);
+      if (typeof response?.error === 'string' && response.error.trim()) throw new Error(response.error.slice(0, 200));
+    }
+    if (!(await noticeSaved(negocioId, requestId))) throw new Error('No pudimos enviar el aviso. Inténtalo de nuevo.');
+  }
+  settleAttempt(key);
 }
 
 /**

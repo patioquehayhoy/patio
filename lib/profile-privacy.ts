@@ -7,7 +7,9 @@ export type FollowStatus = 'none' | 'pending' | 'accepted';
 export type FollowRequest = { followerId: string; name: string; avatarUrl?: string; createdAt: string };
 
 async function currentUserId(): Promise<string | null> {
-  const { data } = await supabase.auth.getSession();
+  const { data, error } = await supabase.auth.getSession();
+  // Sin señal no es «sin sesión».
+  if (error && !data.session) throw error;
   const user = data.session?.user;
   return user && !user.is_anonymous ? user.id : null;
 }
@@ -38,14 +40,15 @@ export async function getFollowStatus(targetId: string): Promise<FollowStatus> {
 }
 
 /** Sigue o envía solicitud; devuelve en qué quedó. Avisa de mejor esfuerzo. */
-export async function followProfile(targetId: string): Promise<FollowStatus> {
+export async function followProfile(targetId: string, isPrivate = false): Promise<FollowStatus> {
   const userId = await currentUserId();
   if (!userId) throw new Error('Inicia sesión para continuar.');
   const { error } = await supabase.from('profile_follows')
     .upsert({ follower_id: userId, followed_id: targetId }, { onConflict: 'follower_id,followed_id', ignoreDuplicates: true });
   if (error) throw error;
   void supabase.functions.invoke('send-community-notification', { body: { kind: 'follow', followedId: targetId } }).catch(() => {});
-  return getFollowStatus(targetId);
+  // Ya quedó: si solo falla leer en qué, no se dice que falló.
+  return getFollowStatus(targetId).catch((): FollowStatus => (isPrivate ? 'pending' : 'accepted'));
 }
 
 // Una lista larga se pregunta de 100 en 100: cada id viaja en la dirección de la consulta.
@@ -122,8 +125,9 @@ export async function getFollowRequests(): Promise<FollowRequest[]> {
     .eq('followed_id', userId).eq('status', 'pending').order('created_at', { ascending: false });
   if (error) throw error;
   if (!data?.length) return [];
-  const { data: profiles } = await supabase.from('user_profiles').select('user_id,display_name,avatar_url')
+  const { data: profiles, error: profilesError } = await supabase.from('user_profiles').select('user_id,display_name,avatar_url')
     .in('user_id', data.map((row: any) => row.follower_id));
+  if (profilesError) throw profilesError;
   const byId = new Map((profiles ?? []).map((profile: any) => [profile.user_id, profile]));
   return data.flatMap((row: any) => {
     const profile: any = byId.get(row.follower_id);

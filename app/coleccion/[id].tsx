@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Keyboard, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View, type LayoutChangeEvent } from 'react-native';
+import { Alert, AppState, Keyboard, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet } from '@/components/action-sheet';
@@ -23,7 +23,7 @@ import { track } from '@/lib/analytics';
 import {
   collectionTitle, deleteCollection, finishCollectionPage, getCollection, LIST_NOTE_MAX, LIST_TITLE_MAX, makeCollectionPrivate,
   PLACE_NOTE_MAX, setCollectionOnProfile, setPatiosInCollection, setPlaceNote, shareableCollection, SIGN_IN_FOR_PROFILE,
-  SIGN_IN_TO_SHARE, subscribeCollections, writeCollectionText, type PatioCollection,
+  SIGN_IN_TO_SHARE, subscribeCollections, syncSharedCollections, writeCollectionText, type PatioCollection,
 } from '@/lib/collections';
 import { useOpenMap } from '@/lib/open-map';
 import { fetchPublicFonditas, knownPublicPlaces, type Patio } from '@/lib/patios';
@@ -118,6 +118,8 @@ function CollectionPage() {
   }, [id, show]);
   useEffect(() => {
     void load();
+    // Lo que se quedó sin confirmar o sin salir se intenta al abrirla.
+    syncSharedCollections?.().catch(() => {});
     return () => { loadRequest.current += 1; };
   }, [load]);
   // Lo que cambia en otro lado (agregar lugares, la ficha, quitar al deslizar) llega solo.
@@ -177,15 +179,30 @@ function CollectionPage() {
   const [placeDraft, setPlaceDraft] = useState('');
   const placeDraftRef = useRef<{ patioId: string; text: string } | null>(null);
   const noteOf = (patioId: string) => noteOverrides[patioId] ?? itemRef.current?.notes?.[patioId] ?? '';
-  const commitPlaceNote = useCallback(() => {
+  const placeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const savePlaceDraft = useCallback(() => {
+    if (placeTimer.current) { clearTimeout(placeTimer.current); placeTimer.current = null; }
     const draft = placeDraftRef.current;
-    placeDraftRef.current = null;
     if (!draft) return;
     const clean = draft.text.replace(/[ \t]+$/gm, '').trim().slice(0, PLACE_NOTE_MAX);
     if (clean === (itemRef.current?.notes?.[draft.patioId] ?? '')) return;
     setNoteOverrides((current) => ({ ...current, [draft.patioId]: clean }));
     void enqueue(() => setPlaceNote(id, draft.patioId, clean));
   }, [id, enqueue]);
+  const commitPlaceNote = useCallback(() => {
+    savePlaceDraft();
+    placeDraftRef.current = null;
+  }, [savePlaceDraft]);
+  // Si cierras la app escribiendo, se guarda al pasar a segundo plano (la nota de un lugar, el
+  // nombre y la nota de la lista).
+  useEffect(() => {
+    const subscription = AppState?.addEventListener('change', (state) => {
+      if (state === 'active') return;
+      savePlaceDraft();
+      void flushText();
+    });
+    return () => subscription?.remove();
+  }, [savePlaceDraft, flushText]);
   const editNote = (patioId: string) => {
     commitPlaceNote();
     const text = noteOf(patioId);
@@ -196,6 +213,8 @@ function CollectionPage() {
   const changePlaceDraft = (text: string) => {
     if (placeDraftRef.current) placeDraftRef.current.text = text;
     setPlaceDraft(text);
+    if (placeTimer.current) clearTimeout(placeTimer.current);
+    placeTimer.current = setTimeout(savePlaceDraft, TYPING_MS);
   };
   const endNote = (patioId: string) => {
     if (placeDraftRef.current?.patioId !== patioId) return;
@@ -457,6 +476,7 @@ function CollectionPage() {
           onLayout={followCaret}
           style={[s.note, { color: theme.text }]}
         />
+        {item.late && item.visibility !== 'private' && <Text style={[s.saves, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Tu enlace se pone al día cuando haya señal.')}</Text>}
         {!!saved && <Text style={[s.saves, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(saved)}</Text>}
         {!!patios.length && (
           <Group style={s.places}>

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Location from 'expo-location';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { goBack } from '@/lib/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -13,9 +13,11 @@ import { DayDots } from '@/components/choice';
 import { Field } from '@/components/field';
 import { NavBar } from '@/components/nav-bar';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { LoadError } from '@/components/load-error';
 import { Loading } from '@/components/loading';
 import { FormShape } from '@/components/placeholder';
 import { deletePunto, loadWhereTheySell, savePunto } from '@/lib/business-places';
+import { newId } from '@/lib/request-id';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { getFonditaId } from '@/lib/user-store';
@@ -39,6 +41,13 @@ export default function PuntoEditarScreen() {
   const [coords, setCoords] = useState<{ latitude: number; longitude: number } | null>(null);
   const [locating, setLocating] = useState<'gps' | 'search' | null>(null);
   const [saving, setSaving] = useState(false);
+  const [removing, setRemoving] = useState(false);
+  const busy = useRef(false);
+  // El id de una alta nueva: el mismo al volver a tocar «Guardar».
+  const draftId = useRef(newId());
+  // Lo que no cargó no se enseña como formulario vacío: se reintenta.
+  const [failed, setFailed] = useState(false);
+  const [tries, setTries] = useState(0);
 
   useEffect(() => {
     if (!id || !negocioId) return;
@@ -52,10 +61,11 @@ export default function PuntoEditarScreen() {
         setDias(punto.dias ?? []);
         setCoords({ latitude: punto.latitude, longitude: punto.longitude });
       }
+      setFailed(false);
       setLoading(false);
-    }).catch(() => { if (active) setLoading(false); });
+    }).catch(() => { if (active) { setFailed(true); setLoading(false); } });
     return () => { active = false; };
-  }, [id, negocioId]);
+  }, [id, negocioId, tries]);
 
   const markHere = async () => {
     setLocating('gps');
@@ -99,15 +109,17 @@ export default function PuntoEditarScreen() {
   const blockedBy = missing.length ? `Falta ${missing.length > 1 ? `${missing.slice(0, -1).join(', ')} y ${missing[missing.length - 1]}` : missing[0]}` : null;
 
   const save = async () => {
-    if (!negocioId || !coords || blockedBy || saving) return;
+    if (!negocioId || !coords || blockedBy || busy.current) return;
+    busy.current = true;
     setSaving(true);
     try {
-      await savePunto(negocioId, { id, nombre, direccion, latitude: coords.latitude, longitude: coords.longitude, ...(dia ? { dias } : {}) });
+      await savePunto(negocioId, { id, nombre, direccion, latitude: coords.latitude, longitude: coords.longitude, ...(dia ? { dias } : {}) }, draftId.current);
       goBack('/mi-patio');
     } catch (error) {
       const rejected = error instanceof Error && /CONTENT_REJECTED/.test(error.message);
       Alert.alert(noWidow('No se guardó'), noWidow(rejected ? 'Patio no permite insultos ni lenguaje ofensivo.' : 'Revisa tu conexión e inténtalo otra vez.'));
     } finally {
+      busy.current = false;
       setSaving(false);
     }
   };
@@ -119,7 +131,12 @@ export default function PuntoEditarScreen() {
         text: 'Eliminar',
         style: 'destructive',
         onPress: () => {
-          deletePunto(id).then(() => goBack('/mi-patio')).catch(() => Alert.alert(noWidow('No se eliminó'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
+          if (busy.current) return;
+          busy.current = true;
+          setRemoving(true);
+          deletePunto(id).then(() => goBack('/mi-patio'))
+            .catch(() => Alert.alert(noWidow('No se eliminó'), noWidow('Revisa tu conexión e inténtalo otra vez.')))
+            .finally(() => { busy.current = false; setRemoving(false); });
         },
       },
     ]);
@@ -131,6 +148,10 @@ export default function PuntoEditarScreen() {
       <NavBar style={{ marginTop: insets.top }} onBack={() => goBack('/mi-patio')} />
       {loading ? (
         <Loading label="Cargando el lugar" shape={<FormShape title fields={3} />} style={s.content} />
+      ) : failed ? (
+        <View style={s.failed}>
+          <LoadError title={dia ? 'No pudimos cargar este lugar' : 'No pudimos cargar esta sucursal'} onRetry={() => { setLoading(true); setFailed(false); setTries((value) => value + 1); }} />
+        </View>
       ) : (
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
           <Text style={s.title} accessibilityRole="header">{noWidow(id ? (dia ? 'Lugar' : 'Sucursal') : dia ? 'Agregar lugar' : 'Agregar sucursal')}</Text>
@@ -175,13 +196,15 @@ export default function PuntoEditarScreen() {
           </View>
 
           {!!id && (
-            <TextButton label={dia ? 'Eliminar este lugar' : 'Eliminar esta sucursal'} tone="danger" onPress={remove} disabled={saving} style={s.delete} />
+            <TextButton label={dia ? 'Eliminar este lugar' : 'Eliminar esta sucursal'} tone="danger" onPress={remove} disabled={saving || removing} style={s.delete} />
           )}
         </ScrollView>
       )}
-      <ActionBar>
-        <Button label={blockedBy ?? 'Guardar'} busy={saving} disabled={!!blockedBy} onPress={() => { void save(); }} />
-      </ActionBar>
+      {!loading && !failed && (
+        <ActionBar>
+          <Button label={blockedBy ?? 'Guardar'} busy={saving} disabled={!!blockedBy || removing} onPress={() => { void save(); }} />
+        </ActionBar>
+      )}
     </KeyboardAvoidingView>
   );
 }
@@ -191,6 +214,7 @@ function makeStyles(t: Theme) {
     root: { flex: 1, backgroundColor: t.bg },
     content: { paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: Layout.section },
     // Mientras carga, el espacio de la lista: la barra de abajo se queda abajo.
+    failed: { flex: 1, justifyContent: 'center', paddingHorizontal: Layout.screen },
     title: { ...Type.title, color: t.text },
     help: { ...Type.body, marginTop: 8, marginBottom: 16, color: t.textSecondary },
     status: { marginTop: 8, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },

@@ -26,7 +26,7 @@ export async function getBusinessDays(negocioId: string): Promise<BusinessDays |
   if (__DEV__ && negocioId === DEMO_BUSINESS_ID) return demoDays();
   if (!UUID.test(negocioId)) return null;
   const { data, error } = await supabase.rpc('business_days', { target: negocioId });
-  if (error) return null;
+  if (error) throw error;
   const row = Array.isArray(data) ? data[0] : data;
   if (!row) return null;
   const days: BusinessDay[] = Array.isArray(row.days)

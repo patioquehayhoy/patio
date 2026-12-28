@@ -15,40 +15,50 @@ const sql = flat(read('supabase/migrations/20261203120000_me_gusta_en_avisos.sql
 const NOTICE = '7c1e1c52-6a0b-4d55-9a57-2f5c2c4d0b11';
 
 function load({ user = null, values = new Map(), fail = false } = {}) {
-  const output = ts.transpileModule(read('lib/notice-likes.ts'), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true },
-  }).outputText;
   const writes = [];
   const table = {
-    upsert(row, options) { writes.push({ op: 'upsert', row, options }); return Promise.resolve({ error: fail ? { message: 'x' } : null }); },
+    upsert(row, options) { if (fail) return Promise.resolve({ error: { message: 'Network request failed' } }); writes.push({ op: 'upsert', row, options }); return Promise.resolve({ error: null }); },
     delete() {
       const filters = {};
-      const chain = { eq(column, value) { filters[column] = value; return Object.keys(filters).length === 2 ? Promise.resolve({ error: null }).then((r) => { writes.push({ op: 'delete', filters }); return r; }) : chain; } };
+      const chain = { eq(column, value) { filters[column] = value; if (Object.keys(filters).length < 2) return chain; if (fail) return Promise.resolve({ error: { message: 'Network request failed' } }); writes.push({ op: 'delete', filters }); return Promise.resolve({ error: null }); } };
       return chain;
     },
   };
   const supabase = {
-    auth: { getUser: async () => ({ data: { user } }) },
+    auth: { getSession: async () => ({ data: { session: user ? { user } : null } }) },
     from(name) { assert.equal(name, 'notice_likes'); return table; },
   };
   const storage = {
     async getItem(key) { return values.get(key) ?? null; },
     async setItem(key, value) { values.set(key, value); },
   };
-  const module = { exports: {} };
-  const requireModule = (id) => {
+  const cache = {};
+  const local = (file) => {
+    if (cache[file]) return cache[file];
+    const output = ts.transpileModule(read(file), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true } }).outputText;
+    const module = { exports: {} };
+    new Function('require', 'module', 'exports', output)(requireModule, module, module.exports);
+    cache[file] = module.exports;
+    return module.exports;
+  };
+  function requireModule(id) {
     if (id === '@react-native-async-storage/async-storage') return { __esModule: true, default: storage };
     if (id === './storage-queue') return { withStorageLock: (_key, run) => run() };
-    if (id === '@/lib/supabase') return { supabase };
+    if (id === './sync-outbox') return { flushOutbox: async () => {}, pendingOutbox: async () => ({}) };
+    if (id === './supabase') return { supabase };
+    if (id === '@/lib/account-storage') return { activeLocalAccount: async () => user?.id ?? null };
+    if (id === './place-outbox') return local('lib/place-outbox.ts');
     throw new Error(`Missing mock: ${id}`);
-  };
-  new Function('require', 'module', 'exports', output)(requireModule, module, module.exports);
-  return { api: module.exports, writes, values };
+  }
+  const api = local('lib/notice-likes.ts');
+  const flush = () => local('lib/place-outbox.ts').flushPlaceOutbox();
+  return { api, writes, values, flush, fail: (value) => { fail = value; } };
 }
 
 test('a like works without an account: it stays on the phone and nothing goes to the server', async () => {
-  const { api, writes } = load();
-  assert.equal(await api.setNoticeLike(NOTICE, true), true);
+  const { api, writes, flush } = load();
+  await api.setNoticeLike(NOTICE, true);
+  await flush();
   assert.deepEqual([...await api.getLikedNotices()], [NOTICE]);
   assert.deepEqual(writes, []);
   await api.setNoticeLike(NOTICE, false);
@@ -56,9 +66,11 @@ test('a like works without an account: it stays on the phone and nothing goes to
 });
 
 test('with an account the like also counts on the server, once, and can be taken back', async () => {
-  const { api, writes } = load({ user: { id: 'u1' } });
+  const { api, writes, flush } = load({ user: { id: 'u1' } });
   await api.setNoticeLike(NOTICE, true);
+  await flush();
   await api.setNoticeLike(NOTICE, false);
+  await flush();
   assert.deepEqual(writes, [
     { op: 'upsert', row: { notice_id: NOTICE, user_id: 'u1' }, options: { ignoreDuplicates: true } },
     { op: 'delete', filters: { notice_id: NOTICE, user_id: 'u1' } },
@@ -66,8 +78,19 @@ test('with an account the like also counts on the server, once, and can be taken
   // Los avisos de ejemplo nunca van al servidor.
   const demo = load({ user: { id: 'u1' } });
   await demo.api.setNoticeLike('demo-notice-demo-dev-1', true);
+  await demo.flush();
   assert.deepEqual(demo.writes, []);
-  assert.equal(await load({ user: { id: 'u1' }, fail: true }).api.setNoticeLike(NOTICE, true), false);
+});
+
+test('without signal the like waits on the phone and goes out later', async () => {
+  const f = load({ user: { id: 'u1' }, fail: true });
+  await f.api.setNoticeLike(NOTICE, true);
+  await f.flush();
+  assert.deepEqual(f.writes, []);
+  f.fail(false);
+  await f.flush();
+  await f.flush();
+  assert.equal(f.writes.length, 1, 'sent once');
 });
 
 test('a broken saved list never breaks the heart', async () => {
@@ -266,7 +289,7 @@ test('the faces go without «+N» (it does not fit in the circle) and two never 
 test('Actividad shows the promotion with its image and takes you to your ficha or to who liked it', () => {
   const activity = read('app/resenas.tsx');
   // Llega junto con las reseñas y los «me gusta» de platillos: Actividad abre completa.
-  assert.match(activity, /getNoticeLikeEvents\(fonditaId\)\.catch\(\(\) => \[\]\),\n {4}\]\)\.then\(\(\[nextReviews, nextDishLikes, nextPromoLikes\]\) => \{/);
+  assert.match(activity, /getNoticeLikeEvents\(fonditaId\),\n {4}\]\)\.then\(\(\[nextReviews, nextDishLikes, nextPromoLikes\]\) => \{/);
   assert.match(activity, /setPromoLikes\(nextPromoLikes\);/);
   assert.match(activity, /setPromoLikes\(demoNoticeLikeEvents\(\)\)/);
   assert.match(activity, /key: `promo-\$\{event\.noticeId\}-\$\{event\.count\}`/, 'a new like lights the row again');

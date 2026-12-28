@@ -1,7 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { withStorageLock } from './storage-queue';
-import { supabase } from '@/lib/supabase';
+import { queuePlaceOutbox } from './place-outbox';
 
 // «Me gusta» en el aviso especial (migración 20261203120000). Como el de los platillos
 // (lib/dish-likes.ts): responde al instante y se guarda en el teléfono aunque no haya
@@ -22,19 +22,16 @@ export async function getLikedNotices(): Promise<Set<string>> {
   }
 }
 
-/** Da o quita el «me gusta». Devuelve false si el servidor no lo guardó (con cuenta). */
-export async function setNoticeLike(noticeId: string, like: boolean): Promise<boolean> {
+/**
+ * Da o quita el «me gusta». Con cuenta también sale al servidor; sin señal espera en el teléfono
+ * y sale después (lib/place-outbox.ts).
+ */
+export async function setNoticeLike(noticeId: string, like: boolean): Promise<void> {
   await withStorageLock(KEY, async () => {
     const liked = await getLikedNotices();
     liked.delete(noticeId);
     if (like) liked.add(noticeId);
     await AsyncStorage.setItem(KEY, JSON.stringify([...liked].slice(-KEEP)));
   });
-  if (!UUID.test(noticeId)) return true;
-  const { data } = await supabase.auth.getUser();
-  if (!data.user) return true;
-  const { error } = like
-    ? await supabase.from('notice_likes').upsert({ notice_id: noticeId, user_id: data.user.id }, { ignoreDuplicates: true })
-    : await supabase.from('notice_likes').delete().eq('notice_id', noticeId).eq('user_id', data.user.id);
-  return !error;
+  if (UUID.test(noticeId)) await queuePlaceOutbox('noticeLike', noticeId, like);
 }

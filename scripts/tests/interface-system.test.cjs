@@ -653,7 +653,7 @@ test('the ficha decides the meta line by measuring, never by cutting it under th
   assert.match(controller, /if \(found && !remembered\) await Promise\.race\(\[Promise\.all\(\[statsArrived, reviewsArrived, menuArrived, highlightsArrived, likesArrived, proArrived, refreshKnownLocation\(\)\]\), wait\(HERO_WAIT_MS\)\]\);/);
   // Mi Patio al volver (23 dic 2026): tu ficha sale como la dejaste y se pone al día en su lugar,
   // solo si en este teléfono no cambió ningún menú desde que se leyó. La de otro negocio espera.
-  assert.match(controller, /const found = own && id \? rememberedFichas\.get\(id\) : undefined;\n {2}return found && found\.menuVersion === menuVersion\(\) \? found : undefined;/);
+  assert.match(controller, /const found = own && id \? rememberedFichas\.get\(id\) : undefined;\n {2}return found && found\.day === localMenuDate\(\) && found\.menuVersion === menuVersion\(\) \? found : undefined;/);
   assert.match(controller, /if \(!own \|\| !cleanId \|\| !patio \|\| loading\) return;\n\s*rememberedFichas\.set\(cleanId, \{ menuVersion: menuSeen\.current,/, 'only your own ficha, once it is complete');
   const db = fs.readFileSync(path.join(root, 'lib/db.ts'), 'utf8');
   for (const write of ['saveMenuHoy', 'deleteMenuHoy', 'deleteCarta', 'saveCarta']) {

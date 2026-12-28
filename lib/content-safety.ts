@@ -5,19 +5,22 @@ export type ReportReason = 'spam' | 'abuse' | 'inaccurate' | 'other';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function requireUserId() {
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user || data.user.is_anonymous) throw new Error('Inicia sesión para continuar.');
-  return data.user.id;
+  // La sesión vive en el teléfono: sin señal no es «sin cuenta» (auditoría sin red, A22).
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+  if (!user || user.is_anonymous) throw new Error('Inicia sesión para continuar.');
+  return user.id;
 }
 
 export async function reportContent(targetType: ReportTarget, targetId: string, reason: ReportReason, details = '') {
   if (!UUID.test(targetId) || !['review', 'profile', 'patio', 'collection', 'comment', 'notice_comment'].includes(targetType) ||
       !['spam', 'abuse', 'inaccurate', 'other'].includes(reason)) throw new Error('Este contenido no está disponible.');
   const reporterId = await requireUserId();
-  const { data, error } = await supabase.from('content_reports').insert({
-    reporter_id: reporterId, target_type: targetType, target_id: targetId, reason, details: details.trim().slice(0, 500),
-  }).select('id').single();
-  if (error) throw new Error('No pudimos enviar el reporte. Inténtalo de nuevo.');
+  const report = { reporter_id: reporterId, target_type: targetType, target_id: targetId, reason, details: details.trim().slice(0, 500) };
+  let { data, error } = await supabase.from('content_reports').insert(report).select('id').single();
+  // Ya estaba (un reintento, o se perdió la respuesta): el reporte abierto cuenta como enviado.
+  if (error) ({ data } = await supabase.from('content_reports').select('id').match({ ...report, status: 'open' }).limit(1).maybeSingle());
+  if (!data) throw new Error('No pudimos enviar el reporte. Inténtalo de nuevo.');
   // Aviso a soporte de mejor esfuerzo: el reporte ya quedó guardado.
   void supabase.functions.invoke('notify-content-report', { body: { reportId: data.id } }).catch(() => {});
 }

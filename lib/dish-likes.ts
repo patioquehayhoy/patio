@@ -83,7 +83,8 @@ export async function getDishLikeEvents(fonditaId: string): Promise<DishLikeEven
     .select('user_id,dish_name,dish_name_display,created_at')
     .eq('negocio_id', fonditaId)
     .order('created_at', { ascending: false });
-  if (error || !data?.length) return [];
+  if (error) throw error;
+  if (!data?.length) return [];
 
   const userIds = [...new Set(data.map((row: any) => row.user_id))];
   const { data: profiles } = await supabase.from('user_profiles').select('user_id,display_name,avatar_url').in('user_id', userIds);

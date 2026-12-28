@@ -45,7 +45,11 @@ export async function savePedidosHasta(negocioId: string, hhmm: string | null): 
 
 export type PuntoDraft = Omit<Punto, 'id'> & { id?: string };
 
-export async function savePunto(negocioId: string, punto: PuntoDraft): Promise<Punto> {
+/**
+ * `newId` es el id de una alta, hecho en el teléfono: reintentar tras perder la respuesta no
+ * agrega otra, solo pone al día la que ya quedó.
+ */
+export async function savePunto(negocioId: string, punto: PuntoDraft, newId?: string): Promise<Punto> {
   const row = {
     negocio_id: negocioId,
     nombre: punto.nombre.trim(),
@@ -54,11 +58,13 @@ export async function savePunto(negocioId: string, punto: PuntoDraft): Promise<P
     longitude: punto.longitude,
     dias: punto.dias?.length ? [...new Set(punto.dias)].sort() : null,
   };
-  const query = punto.id
-    ? supabase.from('negocio_puntos').update(row).eq('id', punto.id).select('id, nombre, direccion, latitude, longitude, dias').single()
-    : supabase.from('negocio_puntos').insert(row).select('id, nombre, direccion, latitude, longitude, dias').single();
-  const { data, error } = await query;
-  if (error) throw error;
+  const columns = 'id, nombre, direccion, latitude, longitude, dias';
+  const update = (id: string) => supabase.from('negocio_puntos').update(row).eq('id', id).select(columns).single();
+  let { data, error } = punto.id
+    ? await update(punto.id)
+    : await supabase.from('negocio_puntos').insert(newId ? { id: newId, ...row } : row).select(columns).single();
+  if (error && !punto.id && newId) ({ data } = await update(newId));
+  if (!data) throw error;
   return rowToPunto(data as Parameters<typeof rowToPunto>[0]);
 }
 

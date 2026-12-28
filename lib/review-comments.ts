@@ -1,4 +1,5 @@
 import { serverLikeCounts } from '@/lib/like-counts';
+import { attemptId, settleAttempt } from '@/lib/request-id';
 import { supabase } from '@/lib/supabase';
 
 // Comentarios en reseñas, guardados en Supabase (`review_comments`). Modelo
@@ -99,11 +100,16 @@ export async function postReviewComment(reviewId: string, body: string, parentId
   const { data: session } = await supabase.auth.getSession();
   const userId = session.session?.user.id;
   if (!userId || session.session?.user.is_anonymous) throw new CommentSignInRequiredError();
-  const { data, error } = await supabase.from('review_comments')
-    .insert({ review_id: reviewId, user_id: userId, body: body.trim(), parent_id: parentId ?? null })
+  const key = JSON.stringify(['review-comment', userId, reviewId, parentId ?? null, body.trim()]);
+  const id = attemptId(key);
+  let { data, error } = await supabase.from('review_comments')
+    .insert({ id, review_id: reviewId, user_id: userId, body: body.trim(), parent_id: parentId ?? null })
     .select('id,created_at,parent_id')
     .single();
-  if (error) throw error;
+  // Ya estaba (un reintento) o se perdió la respuesta: si la fila está, salió.
+  if (error) ({ data } = await supabase.from('review_comments').select('id,created_at,parent_id').eq('id', id).maybeSingle());
+  if (!data) throw error;
+  settleAttempt(key);
   void supabase.functions.invoke('send-community-notification', { body: { kind: 'comment', commentId: data.id } }).catch(() => {});
   return { id: data.id, createdAt: data.created_at, parentId: data.parent_id ?? undefined };
 }

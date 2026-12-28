@@ -15,11 +15,12 @@ import { LikedDishes } from '@/components/liked-dishes';
 import { WeekLine } from '@/components/week-line';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { Loading } from '@/components/loading';
+import { LoadError, RetryLine } from '@/components/load-error';
 import { HoyShape } from '@/components/placeholder';
 import { dishesLine, getBusinessToday, peakLabel, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getBusinessDays, total, weekOf, type BusinessDays } from '@/lib/business-days';
-import { getClosedDays } from '@/lib/closed-days';
+import { getClosedDays, getClosedToday } from '@/lib/closed-days';
 import { reopenToday } from '@/lib/operation-notice';
 import { editorSeed, menuPublicationState, openLatestMenu, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
@@ -27,7 +28,7 @@ import { hasHourChart, headlineRepeatsPeak, hourNudge, usualDay, usualSoFar, typ
 import { launchReady } from '@/lib/launch';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { isCartaHeading } from '@/lib/menu-carta';
-import { localMenuDate } from '@/lib/menu-date';
+import { localMenuDate, MENU_TIME_ZONE } from '@/lib/menu-date';
 import { getFonditaHorarioSemanal, getFonditaId, setMenuData } from '@/lib/menu-store';
 import { nextPublishSlot } from '@/lib/publish-timing';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
@@ -59,7 +60,17 @@ const dishLine = (menu: PublishedMenu) => {
   const names = dishesOf(menu).map((dish) => dish.nombre.trim());
   return dishesLine(names.slice(0, 3), names.length) ?? count(0, 'platillo', 'platillos');
 };
-const hourOf = (iso: string) => { const at = new Date(iso); return `${at.getHours()}:${String(at.getMinutes()).padStart(2, '0')}`; };
+/**
+ * La hora del negocio (Ciudad de México) aunque el teléfono esté en otra zona: una fecha cuyo
+ * día y hora «locales» son los de allá.
+ */
+const businessClock = (at: Date) => {
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: MENU_TIME_ZONE, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(at);
+  const part = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find((item) => item.type === type)?.value);
+  return new Date(part('year'), part('month') - 1, part('day'), part('hour') % 24, part('minute'));
+};
+const wallDay = (at: Date) => `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`;
+const hourOf = (iso: string) => { const at = businessClock(new Date(iso)); return `${at.getHours()}:${String(at.getMinutes()).padStart(2, '0')}`; };
 const priceOf = (menu: PublishedMenu) => {
   const price = menu.secciones.precios?.[0]?.precio || sectionsOfToday(menu).find((section) => section.precio)?.precio || '';
   const amount = price.replace(/[^0-9.]/g, '');
@@ -73,9 +84,13 @@ export default function HoyScreen() {
   const c = fonderoPalette(theme.isDark);
   const s = makeStyles(c);
   const { onScroll } = useTabBarScroll();
-  const now = useNow();
-  const { menus, loading, reuse } = useMenuHistoryController();
-  const [today, setToday] = useState<BusinessToday | null>(null);
+  const phoneNow = useNow();
+  const now = businessClock(phoneNow);
+  const { menus, loading, reuse, unread, refresh } = useMenuHistoryController();
+  // Con su día: lo de ayer nunca se enseña como de hoy.
+  const [todayRead, setToday] = useState<{ day: string; data: BusinessToday | null } | null>(null);
+  // Lo que no se pudo leer: se conserva lo que había y se dice, nunca se vuelve cero.
+  const [failed, setFailed] = useState({ today: false, days: false, closed: false });
   const [closedToday, setClosedToday] = useState(false);
   const [closedDays, setClosedDays] = useState<Set<string>>(new Set());
   const [days, setDays] = useState<BusinessDays | null>(null);
@@ -100,18 +115,27 @@ export default function HoyScreen() {
       setReopening(false);
     }
   };
-  const day = localMenuDate(now);
+  const day = localMenuDate(phoneNow);
+  const today = todayRead?.day === day ? todayRead.data : null;
 
   const load = useCallback(async () => {
+    const fail = (key: 'today' | 'days' | 'closed', value: boolean) => setFailed((current) => (current[key] === value ? current : { ...current, [key]: value }));
+    const local = () => getClosedDays().then((closed) => { setClosedDays(closed); setClosedToday(closed.has(localMenuDate())); }).catch(() => {});
     await Promise.all([
-      getClosedDays().then((closed) => { setClosedDays(closed); setClosedToday(closed.has(localMenuDate())); }).catch(() => {}),
-      businessId ? getBusinessToday(businessId).then(setToday).catch(() => setToday(null)) : null,
-      businessId ? getBusinessDays(businessId).then(setDays).catch(() => setDays(null)) : null,
+      // Primero lo del teléfono y luego lo del servidor, que manda.
+      local().then(() => (getFonditaId()
+        ? getClosedToday(getFonditaId()!).then(() => { fail('closed', false); return local(); }).catch(() => fail('closed', true))
+        : undefined)),
+      businessId ? getBusinessToday(businessId).then((data) => { setToday({ day, data }); fail('today', false); }).catch(() => fail('today', true)) : null,
+      businessId ? getBusinessDays(businessId).then((data) => { setDays(data); fail('days', false); }).catch(() => fail('days', true)) : null,
     ]);
     setTodayReady(true);
-  }, [businessId]);
+    // Al cambiar de día con Hoy abierto se vuelve a leer: lo de ayer ya no cuenta.
+  }, [businessId, day]);
+  const loadAll = useCallback(() => Promise.all([load(), refresh()]), [load, refresh]);
   useFocusEffect(useCallback(() => { load().catch(() => {}); }, [load]));
-  const pull = usePullRefresh(load);
+  const pull = usePullRefresh(loadAll);
+  const retry = () => { loadAll().catch(() => {}); };
   const ready = !loading && todayReady;
   // La primera pantalla del negocio: el arranque se queda hasta que Hoy está completo (lib/launch).
   useEffect(() => { if (ready) launchReady(); }, [ready]);
@@ -150,8 +174,9 @@ export default function HoyScreen() {
   const liveMenu = menus.find((menu) => menuPublicationState(menu) === 'live');
   const lastMenu = menus.find((menu) => menu.published && menu.fecha < day);
   const slot = nextPublishSlot(getFonditaHorarioSemanal(), now);
-  const tomorrow = localMenuDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12));
-  const tomorrowReady = menus.some((menu) => menu.fecha === slot.fecha && menuPublicationState(menu) === 'scheduled');
+  const tomorrow = wallDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 12));
+  const slotDay = wallDay(slot.at);
+  const tomorrowReady = menus.some((menu) => menu.fecha === slotDay && menuPublicationState(menu) === 'scheduled');
   const firstWeek = !!today && today.viewsUsual === null;
 
   // Lo que falta: una reseña por contestar (o cuántas), compartir tu menú la primera semana y
@@ -159,7 +184,7 @@ export default function HoyScreen() {
   const pendingReviews = today?.unansweredReviews ?? 0;
   const review = today?.latestUnanswered ?? null;
   const showShare = firstWeek && !!liveMenu;
-  const showTomorrow = !!liveMenu && !closedToday && slot.fecha === tomorrow && !tomorrowReady;
+  const showTomorrow = !!liveMenu && !closedToday && slotDay === tomorrow && !tomorrowReady;
   const todos = (pendingReviews ? 1 : 0) + (showShare ? 1 : 0) + (showTomorrow ? 1 : 0);
   // Cómo va tu día, para el titular de «Cuándo te buscan»: publicado (y cuántos se acabaron),
   // programado, con carta fija (no cambia a diario), sin publicar o cerrado.
@@ -172,6 +197,10 @@ export default function HoyScreen() {
     : liveMenu ? { menu: 'live', soldOut }
       : scheduledToday ? { menu: 'scheduled', scheduledHour: scheduledToday.publishAt ? new Date(scheduledToday.publishAt).getHours() : null }
         : hasCarta && !changesDaily ? { menu: 'carta' } : { menu: 'none' };
+  // Sin poder leer el menú o el aviso de cierre no se sabe si ya publicaste: ni se invita ni se avisa.
+  const menuUnknown = !liveMenu && !scheduledToday && !closedToday && (unread || failed.closed);
+  const noNumbers = failed.today && !today;
+  const stale = (failed.today && !!today) || (failed.days && !!days) || ((unread || failed.closed) && !menuUnknown);
   // Lo que pasó; la reseña va en «Para hoy» mientras falte contestarla.
   // «Lo que más gustó» dice los «me gusta» con su proporción: su renglón de «Lo de hoy» sobra.
   const liked = !!today && today.topDishes.some((dish) => dish.likes > 0);
@@ -194,7 +223,9 @@ export default function HoyScreen() {
         showsVerticalScrollIndicator={false}>
 
         {!ready ? <Loading label="Cargando lo de hoy" shape={<HoyShape />} /> : <>
+        {stale && <RetryLine text="No pudimos actualizar" onRetry={retry} style={s.retry} />}
         {/* Cuántas personas abrieron tu ficha: el número grande y, debajo, contra un día igual. */}
+        {noNumbers ? <LoadError title="No pudimos cargar tus números" onRetry={retry} minHeight={220} /> : (
         <View
           style={s.head}
           accessible
@@ -235,6 +266,7 @@ export default function HoyScreen() {
             </View>
           )}
         </View>
+        )}
 
         {/* Tu menú como un vacío de Divan (Parco, 28 dic 2026, opción B de docs/design/refresh-tu-menu-2026-12-28.png,
             sin el botón grande): el titular en dos tonos dice en qué va el día y lo que haces va en texto. Sin la foto
@@ -269,6 +301,8 @@ export default function HoyScreen() {
                   accessibilityHint="Abre el menú que sale hoy para cambiarlo" />
               </View>
             </>
+          ) : menuUnknown ? (
+            <RetryLine text="No pudimos ver tu menú de hoy" onRetry={retry} />
           ) : lastMenu ? (
             <>
               <MenuHeadline s={s} lead="Hoy todavía" rest="no publicas." />
@@ -297,6 +331,7 @@ export default function HoyScreen() {
 
         {/* Lo pendiente y lo que pasó, juntos y en frases (opción B): primero lo que te falta, con su
             circulito y su acción en texto; luego lo que pasó, con las caras de quién. */}
+        {(!!today || todos > 0) && <>
         <GroupLabel>Lo de hoy</GroupLabel>
         <Group>
           {todos > 0 && (
@@ -365,6 +400,7 @@ export default function HoyScreen() {
             </View>
           )}
         </Group>
+        </>}
 
         {weekly && (
           <>
@@ -378,7 +414,7 @@ export default function HoyScreen() {
             {/* «Cuándo te buscan» (antes «A qué hora te abren», que se prestaba a albur; Parco, 27 dic 2026). */}
             <GroupLabel>Cuándo te buscan</GroupLabel>
             <Group>
-              {showChart && <HourChart hours={today.viewsHours!} usual={today.viewsHoursUsual} now={now} weekday={weekday} c={c} onScrub={setScrubbing} headline={hourNudge(chartInput!, moment)} />}
+              {showChart && <HourChart hours={today.viewsHours!} usual={today.viewsHoursUsual} now={now} weekday={weekday} c={c} onScrub={setScrubbing} headline={menuUnknown ? null : hourNudge(chartInput!, moment)} />}
               {!!peak && (
                 <Row lead={<IconTile icon="time-outline" />} title="Cuándo hay más interés" strong sub={peakLabel(peak)} />
               )}
@@ -399,6 +435,7 @@ export default function HoyScreen() {
             <Group><Constancy data={days} weekly={getFonditaHorarioSemanal()} closedDays={closedDays} c={c} /></Group>
           </>
         )}
+        {failed.days && !days && <RetryLine text="No pudimos cargar tu semana" onRetry={retry} style={s.retry} />}
         </>}
       </ScrollView>
       <BottomTabBar variant="fondero" />
@@ -423,6 +460,7 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   root: { flex: 1, backgroundColor: c.bg },
   content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
   head: { paddingHorizontal: 12, paddingTop: 4 },
+  retry: { paddingHorizontal: 12 },
   headTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
   kicker: { ...Type.label, color: c.textSecondary, flexShrink: 1 },
   // El número rueda en su propia caja: «personas» se alinea con su renglón de abajo, no por la línea base.

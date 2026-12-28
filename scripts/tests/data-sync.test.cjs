@@ -246,6 +246,22 @@ test('a place unfollowed without connection does not come back from the account'
   assert.deepEqual(f.server.tables.saved_patios, []);
 });
 
+test('a place unfollowed on another phone does not come back, and this one stops sending it', async () => {
+  const f = fixture();
+  f.server.tables.saved_patios.push({ user_id: USER, negocio_id: A, created_at: '2026-12-01' });
+  f.server.tables.patio_follows.push({ user_id: USER, negocio_id: A });
+  f.values.set('patio:favorites', JSON.stringify([A]));
+  const favorites = f.load('lib/favorites.ts');
+  await favorites.syncFollows();
+  // El otro teléfono lo deja.
+  f.server.tables.saved_patios.length = 0;
+  f.server.tables.patio_follows.length = 0;
+  await favorites.syncFollows();
+  await f.flush();
+  assert.deepEqual(await favorites.getFavoritePatioIds(), []);
+  assert.deepEqual(f.server.tables.saved_patios, []);
+});
+
 test('likes of a dish and of a review reach the server, also after a dropped connection', async () => {
   const f = fixture();
   const dishes = f.load('lib/dish-likes.ts');
@@ -367,8 +383,9 @@ test('a shared list changes for whoever saved it; a private one stays on the pho
   await collections.setPatiosInCollection('local-1', [B], true);
   await collections.setPatiosInCollection('local-2', [B], true);
   f.server.state.offline = true;
-  await assert.rejects(collections.syncSharedCollections());
+  await collections.syncSharedCollections();
   assert.equal((await collections.getCollection('local-1')).dirty, true, 'kept for later');
+  assert.equal((await collections.getCollection('local-1')).late, true, 'the page says the link is behind');
   f.server.state.offline = false;
   await collections.syncSharedCollections();
   assert.deepEqual(f.server.sent.map(([name, params]) => [name, params.p_collection_id, params.p_negocio_ids]), [['publish_collection', C, [A, B]]]);

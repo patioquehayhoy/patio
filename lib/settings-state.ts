@@ -44,6 +44,8 @@ const ROLES: SettingsRole[] = ['foodie', 'fondero'];
 const store = createStore<Known>({ foodie: null, fondero: null });
 const loadedAt: Record<SettingsRole, number> = { foodie: 0, fondero: 0 };
 const loading: Partial<Record<SettingsRole, Promise<SettingsState>>> = {};
+/** El último rol que sí contestó el servidor; lo supuesto nunca se recuerda. */
+let knownPrincipal: boolean | null = null;
 /** Sube con cada cambio de cuenta: lo que se pidió con la anterior ya no se recuerda. */
 let account = 0;
 
@@ -53,6 +55,7 @@ let account = 0;
 supabase.auth.onAuthStateChange((event) => {
   if (event !== 'SIGNED_IN' && event !== 'SIGNED_OUT' && event !== 'USER_UPDATED') return;
   account += 1;
+  knownPrincipal = null;
   const asked = ROLES.filter((role) => store.get()[role] || loading[role]);
   for (const role of ROLES) { loadedAt[role] = 0; delete loading[role]; }
   store.set({ foodie: null, fondero: null });
@@ -73,11 +76,11 @@ async function readSession(): Promise<Session> {
   };
 }
 
-async function readPrincipal(): Promise<boolean> {
+/** null: no se pudo preguntar. */
+async function readPrincipal(): Promise<boolean | null> {
   const id = getFonditaId();
   if (!id) return true;
-  const role = await getMyRole(id).catch(() => null);
-  return role?.principal ?? true;
+  return getMyRole(id).then((role) => role?.principal ?? true, () => null);
 }
 
 function remember(role: SettingsRole, state: SettingsState) {
@@ -92,13 +95,17 @@ export function loadSettings(role: SettingsRole): Promise<SettingsState> {
   const asked = account;
   const next = (async () => {
     const session = await readSession();
-    const [privacy, principal, referrals] = await Promise.all([
+    const [privacy, rolePrincipal, referrals] = await Promise.all([
       role === 'foodie' ? getMyProfilePrivacy().catch(() => store.get()[role]?.privacy ?? null) : Promise.resolve(null),
       role === 'fondero' ? readPrincipal() : Promise.resolve(true),
-      session.signedIn ? getMyReferrals().catch(() => null) : Promise.resolve(null),
+      session.signedIn ? getMyReferrals().catch(() => store.get()[role]?.referrals ?? null) : Promise.resolve(null),
     ]);
-    const state: SettingsState = { ...session, privacy, principal, referrals };
+    if (asked === account && role === 'fondero' && rolePrincipal !== null) knownPrincipal = rolePrincipal;
+    // Sin contestar, un administrador no se ve como dueño.
+    const state: SettingsState = { ...session, privacy, principal: rolePrincipal ?? knownPrincipal ?? false, referrals };
     if (asked === account) remember(role, state);
+    // Se enseña, pero se vuelve a preguntar la próxima vez.
+    if (asked === account && rolePrincipal === null) loadedAt[role] = 0;
     return state;
   })().finally(() => { if (loading[role] === next) delete loading[role]; });
   loading[role] = next;
@@ -133,7 +140,7 @@ export function useSettings(role: SettingsRole): SettingsState | null {
         if (arrived || !active || store.get()[role]) return;
         const asked = account;
         const session = await readSession();
-        if (active && asked === account && !store.get()[role]) store.set((known) => ({ ...known, [role]: { ...session, privacy: null, principal: true, referrals: null } }));
+        if (active && asked === account && !store.get()[role]) store.set((known) => ({ ...known, [role]: { ...session, privacy: null, principal: role === 'foodie' || (knownPrincipal ?? false), referrals: null } }));
       });
     }
     arriving.catch(() => {});

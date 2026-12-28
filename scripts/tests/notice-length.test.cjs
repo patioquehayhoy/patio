@@ -218,7 +218,7 @@ test('the app: two parts in Promoción, the details under the line in the ficha,
   assert.match(screen, /label="Detalles · opcional"[\s\S]*?max=\{PROMO_DETAILS_MAX\}/);
   assert.match(screen, /accessibilityLabel="Detalles, opcional"/);
   assert.match(screen, /const missing = !line \? 'Escribe tu aviso'/, 'the line is required, the details are not');
-  assert.match(screen, /sendSpecialNotice\(id, line, imagePath, more\)/);
+  assert.match(screen, /sendPromoNotice\(id, line, more, /);
   assert.doesNotMatch(screen, /\.slice\(/, 'nothing is cut');
   const pro = read('lib/business-pro.ts');
   assert.match(pro, /export async function sendSpecialNotice\(negocioId: string, text: string, imagePath: string \| null = null, details: string \| null = null\)/);

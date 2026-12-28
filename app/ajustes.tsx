@@ -54,7 +54,9 @@ export default function AjustesScreen() {
   // Al volver a público, las solicitudes pendientes se aceptan (Instagram).
   const changePrivacy = async (next: boolean) => {
     if (next) { void applyPrivacy(true); return; }
-    const pending = await getFollowRequests().catch(() => []);
+    // Sin saber si hay solicitudes no se cambia: al hacerlo público se aceptan.
+    const pending = await getFollowRequests().catch(() => null);
+    if (!pending) { Alert.alert(noWidow('No se guardó el cambio'), noWidow('Revisa tu conexión e inténtalo de nuevo.')); return; }
     if (!pending.length) { void applyPrivacy(false); return; }
     Alert.alert(
       noWidow('¿Cambiar a perfil público?'),

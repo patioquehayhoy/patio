@@ -71,11 +71,17 @@ export function defaultHistoryTitle(menu: PublishedMenu): string {
 
 /** Los menús del teléfono y los del servidor, juntos y más nuevos primero. */
 export async function loadMenuHistory(): Promise<PublishedMenu[]> {
+  return (await readMenuHistory()).menus;
+}
+
+/** Lo mismo, diciendo si el servidor no contestó: entonces «no está aquí» no es «no publicado». */
+async function readMenuHistory(): Promise<{ menus: PublishedMenu[]; unread: boolean }> {
   await seedDemoHistory();
   const locales = await getLocalMenus();
   const id = getFonditaId();
   let remotos: RemoteMenu[] = [];
   let authoritative = !__DEV__;
+  let unread = false;
   if (id) {
     const { data, error } = await supabase
       .from('menus')
@@ -84,13 +90,14 @@ export async function loadMenuHistory(): Promise<PublishedMenu[]> {
       .order('fecha', { ascending: false })
       .limit(20);
     authoritative = !error;
+    unread = !!error;
     remotos = (data ?? []).flatMap((row): RemoteMenu[] => {
       const secciones = normalizeMenuData(row.secciones);
       const publishAt = typeof row.publish_at === 'string' ? row.publish_at : undefined;
       return secciones && typeof row.fecha === 'string' ? [{ fecha: row.fecha, secciones, ...(publishAt ? { publishAt } : {}) }] : [];
     });
   }
-  return mergeMenuHistory(locales, remotos, authoritative);
+  return { menus: mergeMenuHistory(locales, remotos, authoritative), unread };
 }
 
 /**
@@ -142,17 +149,20 @@ export function useMenuHistoryController() {
   const [editing, setEditing] = useState<PublishedMenu | null>(null);
   const [draftName, setDraftName] = useState('');
   const [loading, setLoading] = useState(true);
+  const [unread, setUnread] = useState(false);
 
   const load = useCallback(async (isActive: () => boolean = () => true) => {
     try {
-      const merged = await loadMenuHistory();
+      const history = await readMenuHistory();
       if (isActive()) {
-        setMenus(merged);
+        setMenus(history.menus);
+        setUnread(history.unread);
         setLoading(false);
       }
     } catch {
       if (isActive()) {
         setLoading(false);
+        setUnread(true);
         Alert.alert(noWidow('No se pudo cargar el historial'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
       }
     }
@@ -245,8 +255,11 @@ export function useMenuHistoryController() {
     );
   }, [removeMenus]);
 
+  const refresh = useCallback(() => load(), [load]);
+
   return {
-    refresh: () => load(),
+    refresh,
+    unread,
     closeRename,
     deleteMenu,
     deleteMenus,

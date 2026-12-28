@@ -2,6 +2,7 @@ import { serverLikeCounts } from '@/lib/like-counts';
 import { track } from '@/lib/analytics';
 import { DEMO_ME } from '@/lib/demo-community';
 import { loadMyPublicName } from '@/lib/my-public-name';
+import { attemptId, settleAttempt } from '@/lib/request-id';
 import { CommentSignInRequiredError } from '@/lib/review-comments';
 import { supabase } from '@/lib/supabase';
 
@@ -148,11 +149,16 @@ export async function postNoticeComment(
   const { data: session } = await supabase.auth.getSession();
   const user = session.session?.user;
   if (!user || user.is_anonymous) throw new CommentSignInRequiredError();
-  const { data, error } = await supabase.from('notice_comments')
-    .insert({ notice_id: notice.id, user_id: user.id, body: text, parent_id: options.parentId ?? null })
+  const key = JSON.stringify(['notice-comment', user.id, notice.id, options.parentId ?? null, text]);
+  const id = attemptId(key);
+  let { data, error } = await supabase.from('notice_comments')
+    .insert({ id, notice_id: notice.id, user_id: user.id, body: text, parent_id: options.parentId ?? null })
     .select('id,created_at,parent_id')
     .single();
-  if (error) throw error;
+  // Ya estaba (un reintento) o se perdió la respuesta: si la fila está, salió.
+  if (error) ({ data } = await supabase.from('notice_comments').select('id,created_at,parent_id').eq('id', id).maybeSingle());
+  if (!data) throw error;
+  settleAttempt(key);
   track('notice_commented', { negocio_id: notice.placeId, reply: !!options.parentId });
   void supabase.functions.invoke('send-community-notification', { body: { kind: 'notice_comment', commentId: data.id } }).catch(() => {});
   const me = await loadMyPublicName().catch(() => null);

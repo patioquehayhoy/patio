@@ -75,7 +75,8 @@ export async function getBusinessToday(negocioId: string): Promise<BusinessToday
   if (demo) return demo.today;
   if (!UUID.test(negocioId)) return null;
   const { data, error } = await supabase.rpc('business_today', { target: negocioId });
-  if (error) return null;
+  // Lanza: «no se pudo leer» no es «cero personas».
+  if (error) throw error;
   const row = Array.isArray(data) ? data[0] : data;
   if (!row) return null;
   const topDishes: BusinessToday['topDishes'] = Array.isArray(row.top_dishes) ? row.top_dishes.map((dish: { name: string; likes: number }) => ({ name: String(dish.name ?? ''), likes: Number(dish.likes ?? 0) })).filter((dish: { name: string }) => dish.name) : [];

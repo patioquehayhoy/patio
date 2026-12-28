@@ -22,7 +22,7 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   try {
     const { admin, user } = await requireUser(req);
-    const body = await readJson(req, 2_048) as { fonditaId?: unknown; text?: unknown; details?: unknown; imagePath?: unknown };
+    const body = await readJson(req, 2_048) as { fonditaId?: unknown; text?: unknown; details?: unknown; imagePath?: unknown; requestId?: unknown };
     if (typeof body.fonditaId !== 'string' || !UUID.test(body.fonditaId)) return json({ error: 'Valid fonditaId is required' }, 400);
     const text = typeof body.text === 'string' ? cleanNoticeText(body.text) : '';
     if (!text) throw new HttpError(400, 'Escribe tu aviso.');
@@ -45,6 +45,18 @@ Deno.serve(async (req) => {
     if (proError) throw proError;
     if (pro !== true) throw new HttpError(402, 'Las promociones son parte de Pro.');
 
+    // El mismo intento otra vez (se perdió la respuesta): ya salió; no gasta otra ni avisa de nuevo.
+    const requestId = typeof body.requestId === 'string' && UUID.test(body.requestId) ? body.requestId : null;
+    const sameAttempt = async () => {
+      if (!requestId) return null;
+      const { data, error } = await admin.from('special_notices')
+        .select('id').eq('negocio_id', negocio.id).eq('request_id', requestId).maybeSingle();
+      if (error) throw error;
+      return data;
+    };
+    const prior = await sameAttempt();
+    if (prior) return json({ noticeId: prior.id, delivered: null, duplicate: true });
+
     const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit' }).formatToParts(new Date());
     const part = (type: string) => parts.find((value) => value.type === type)?.value;
     // Inicio del mes en la Ciudad de México (UTC−6, sin horario de verano).
@@ -63,22 +75,32 @@ Deno.serve(async (req) => {
 
     // Sin detalles no se escribe la columna: una promoción sin ellos sale igual que antes.
     const { data: notice, error: insertError } = await admin.from('special_notices')
-      .insert({ negocio_id: negocio.id, created_by: user.id, body: text, ...(details ? { details } : {}), kind: 'promo', image_path: imagePath }).select('id').single();
+      .insert({ negocio_id: negocio.id, created_by: user.id, body: text, ...(details ? { details } : {}), kind: 'promo', image_path: imagePath, ...(requestId ? { request_id: requestId } : {}) }).select('id').single();
+    if (insertError?.code === '23505') {
+      const twin = await sameAttempt();
+      if (twin) return json({ noticeId: twin.id, delivered: null, duplicate: true });
+    }
     if (insertError?.message?.includes('CONTENT_REJECTED')) throw new HttpError(422, 'Patio no permite insultos ni lenguaje ofensivo.');
     if (insertError || !notice) throw insertError ?? new Error('Could not save notice');
 
-    // Al momento, solo a quien tiene este lugar en «Todas»; los demás la ven en su resumen (61 % de Foodies, Jev 2026-11-21).
-    const { data: follows, error: followsError } = await admin.rpc('realtime_followers', { target_negocio: negocio.id });
-    if (followsError) throw followsError;
-    const followerIds = [...new Set((follows ?? []).map((follow) => follow.user_id))].filter((id) => id !== user.id);
-    // Promociones viene apagado por defecto (App Review 4.5.4).
-    const targets = await pushTargets(admin, followerIds, 'special_notices', false);
-    // Solo el renglón: los detalles se leen en la ficha.
-    const delivered = await sendExpoPush(admin, targets, {
-      title: negocio.nombre?.trim() || 'Un Patio',
-      body: text,
-      data: { type: 'special_notice', patioId: negocio.id, noticeId: notice.id },
-    });
+    // La promoción ya está guardada: si el push falla, la respuesta sigue siendo que salió.
+    let delivered: number | null = null;
+    try {
+      // Al momento, solo a quien tiene este lugar en «Todas»; los demás la ven en su resumen (61 % de Foodies, Jev 2026-11-21).
+      const { data: follows, error: followsError } = await admin.rpc('realtime_followers', { target_negocio: negocio.id });
+      if (followsError) throw followsError;
+      const followerIds = [...new Set((follows ?? []).map((follow) => follow.user_id))].filter((id) => id !== user.id);
+      // Promociones viene apagado por defecto (App Review 4.5.4).
+      const targets = await pushTargets(admin, followerIds, 'special_notices', false);
+      // Solo el renglón: los detalles se leen en la ficha.
+      delivered = await sendExpoPush(admin, targets, {
+        title: negocio.nombre?.trim() || 'Un Patio',
+        body: text,
+        data: { type: 'special_notice', patioId: negocio.id, noticeId: notice.id },
+      });
+    } catch (pushError) {
+      console.error('send-special-notice push', pushError);
+    }
     return json({ noticeId: notice.id, delivered });
   } catch (error) {
     return errorResponse(error, 'No pudimos enviar el aviso.');

@@ -179,7 +179,7 @@ test('the piece follows Apple: one chart, labeled grid, named current hour, Voic
   assert.doesNotMatch(piece, /allowFontScaling=\{false\}/, 'the numbers grow with the text size');
   assert.doesNotMatch(piece, /react-native-svg/, 'drawn with views: no new build');
   const hoy = read('app/hoy.tsx');
-  assert.match(hoy, /<HourChart hours=\{today\.viewsHours!\} usual=\{today\.viewsHoursUsual\} now=\{now\} weekday=\{weekday\} c=\{c\} onScrub=\{setScrubbing\} headline=\{hourNudge\(chartInput!, moment\)\} \/>/);
+  assert.match(hoy, /<HourChart hours=\{today\.viewsHours!\} usual=\{today\.viewsHoursUsual\} now=\{now\} weekday=\{weekday\} c=\{c\} onScrub=\{setScrubbing\} headline=\{menuUnknown \? null : hourNudge\(chartInput!, moment\)\} \/>/);
   assert.match(hoy, /scrollEnabled=\{!scrubbing\}/);
   assert.match(hoy, /usualSoFar\(usualHours, now\)/);
   assert.match(hoy, /headlineRepeatsPeak\(chartInput, today\.peak\)/);

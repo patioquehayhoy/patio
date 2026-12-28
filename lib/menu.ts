@@ -64,10 +64,12 @@ export async function fetchMenuForFondita(fonditaId: string): Promise<FonditaPub
   }
   // Lo de hoy (lo que cambia) arriba, con sus precios; la carta (lo de
   // siempre) abajo. Sin menú de hoy, la carta ocupa su lugar.
-  const [{ data: menuHoy }, { data: carta }] = await Promise.all([
+  const [{ data: menuHoy, error: menuError }, { data: carta, error: cartaError }] = await Promise.all([
     supabase.from('menus').select('secciones, vegetarianos').eq('negocio_id', fonditaId).eq('fecha', localMenuDate()).maybeSingle(),
     supabase.from('cartas').select('secciones, vegetarianos').eq('negocio_id', fonditaId).maybeSingle(),
   ]);
+  // Sin señal no es «sin menú»: quien pregunta conserva lo que tenía.
+  if (menuError || cartaError) throw menuError ?? cartaError;
 
   const permanent = normalizeMenuData(carta?.secciones);
   const cartaSections = permanent ? menuDataToSections(permanent, 'carta', autoVegetarian(carta?.vegetarianos)) : [];

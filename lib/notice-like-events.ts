@@ -52,7 +52,8 @@ function group(rows: Row[], now = Date.now()): NoticeLikeEvent[] {
 export async function getNoticeLikeEvents(negocioId: string): Promise<NoticeLikeEvent[]> {
   if (!UUID.test(negocioId)) return [];
   const { data, error } = await supabase.rpc('notice_like_events', { target: negocioId });
-  if (error || !Array.isArray(data)) return [];
+  if (error) throw error;
+  if (!Array.isArray(data)) return [];
   return group(data as Row[]);
 }
 

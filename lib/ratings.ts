@@ -2,6 +2,7 @@ import { withStorageLock } from './storage-queue';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '@/lib/supabase';
 import { localMenuDate } from './menu-date';
+import { attemptId, hasAttempt, settleAttempt } from './request-id';
 import { isReviewPhotoUrl } from './dish-photo-url';
 import { isPhotoHash } from './photo-hash';
 import { uploadReviewPhoto } from './dish-photo';
@@ -182,14 +183,16 @@ export async function getPublicPatioReviewPage(patioId: string, options: ReviewP
   if (cursor) request = request.lt('created_at', cursor);
   request = request.order('created_at', { ascending: false });
   const [{ data: session }, { data, error }] = await Promise.all([supabase.auth.getSession(), limit ? request.limit(limit) : request]);
-  if (error) return { reviews: [], nextCursor: null };
+  // Sin red no es «sin reseñas»: quien llama conserva lo que tenía.
+  if (error) throw error;
   const rows: any[] = data ?? [];
   // Se decide con las filas del servidor, antes de quitar las que no tienen nombre.
   const nextCursor = limit && rows.length === limit ? rows[rows.length - 1].created_at ?? null : null;
   const userIds = [...new Set(rows.map((row: any) => row.user_id))];
-  const { data: profiles } = userIds.length
+  const { data: profiles, error: profilesError } = userIds.length
     ? await supabase.from('user_profiles').select('user_id,display_name,avatar_url').in('user_id', userIds)
-    : { data: [] };
+    : { data: [], error: null };
+  if (profilesError) throw profilesError;
   const profilesById = new Map((profiles ?? []).map((profile: any) => [profile.user_id, profile]));
   const currentUserId = session.session?.user.id;
   const reviews = rows.flatMap((row: any): PublicPatioReview[] => {
@@ -221,7 +224,11 @@ export async function replyToReview(reviewId: string, reply: string): Promise<vo
     target_review_id: reviewId,
     reply_text: reply.trim(),
   });
-  if (error) throw error;
+  if (error) {
+    // Se pudo perder solo la respuesta: si ya dice eso, salió.
+    const { data } = await supabase.from('reviews').select('business_reply').eq('id', reviewId).maybeSingle();
+    if (data?.business_reply !== reply.trim()) throw error;
+  }
   // Aviso a quien escribió la reseña, de mejor esfuerzo: la respuesta ya quedó.
   void supabase.functions.invoke('send-community-notification', { body: { kind: 'business_reply', reviewId } }).catch(() => {});
 }
@@ -272,9 +279,19 @@ export async function savePatioRating(
     timestamp: Date.now(),
   };
   if (/^[0-9a-f-]{36}$/i.test(patioId)) {
-    const { data: user } = await supabase.auth.getUser();
-    if (!user.user) throw new Error('Inicia sesión para publicar tu reseña.');
-    if (user.user) {
+    // La sesión guardada: sin red no se confunde con «sin sesión».
+    const { data: auth } = await supabase.auth.getSession();
+    const userId = auth.session?.user.id;
+    if (!userId) throw new Error('Inicia sesión para publicar tu reseña.');
+    // El mismo id al reintentar lo mismo: nunca sale dos veces ni se dice que falló si ya está.
+    const key = JSON.stringify(['review', userId, patioId, today, data.stars, data.reasons, data.note, picked, data.spend]);
+    const retry = hasAttempt(key);
+    const attempt = attemptId(key);
+    const published = async () => {
+      const { data: row } = await supabase.from('reviews').select('id').eq('id', attempt).maybeSingle();
+      return !!row;
+    };
+    if (!(retry && await published())) {
       // Las fotos se suben antes de publicar (todas a la vez); si alguna falla,
       // la reseña no sale a medias y las que sí subieron se borran.
       const uploads = await Promise.allSettled(picked.map((photo) => uploadReviewPhoto(photo.uri)));
@@ -285,7 +302,7 @@ export async function savePatioRating(
       };
       if (uploaded.length < picked.length) { dropUploaded(); throw new Error('REVIEW_PHOTO_UPLOAD_FAILED'); }
       // Reseña y fotos en un solo paso: o sale todo o nada (migración 20261121090000).
-      const { error } = await supabase.rpc('publish_review', {
+      const review = {
         target_negocio_id: patioId,
         review_stars: data.stars,
         review_reasons: data.reasons ?? [],
@@ -297,11 +314,20 @@ export async function savePatioRating(
         })),
         // Solo si contestó: así publica igual con un servidor sin el dato (migración 20261205100000).
         ...(isSpendBucket(data.spend) ? { review_spend: data.spend } : {}),
-      });
-      if (error) { dropUploaded(); throw error; }
-      // Aviso al dueño de mejor esfuerzo: la reseña ya quedó publicada.
-      void supabase.functions.invoke('send-review-notification', { body: { fonditaId: patioId } }).catch(() => {});
+      };
+      let { error } = await supabase.rpc('publish_review', { ...review, attempt_id: attempt });
+      // Servidor sin `attempt_id` todavía (antes de la migración 20261228171000).
+      if (error?.code === 'PGRST202') ({ error } = await supabase.rpc('publish_review', review));
+      if (error && !(await published())) {
+        // Las fotos solo se borran si el servidor la rechazó (trae código). Sin respuesta, la
+        // reseña pudo salir con ellas.
+        if (error.code) dropUploaded();
+        throw error;
+      }
     }
+    settleAttempt(key);
+    // Aviso al dueño de mejor esfuerzo: la reseña ya quedó publicada.
+    void supabase.functions.invoke('send-review-notification', { body: { fonditaId: patioId } }).catch(() => {});
   }
   map[patioId] = [...(map[patioId] ?? []), rating];
   await AsyncStorage.setItem(KEY, JSON.stringify(map));

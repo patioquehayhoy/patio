@@ -13,6 +13,7 @@ import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
+import { LoadError, RetryLine } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
 import { Contour, Group, Lit } from '@/components/group';
 import { TextButton } from '@/components/text-button';
@@ -51,12 +52,13 @@ import { reportContent, writeErrorMessage, type ReportReason } from '@/lib/conte
 import { businessStatsLabel } from '@/lib/business-stats';
 import { mainMark, markAddress, markDistance, miniMapPoints, placeMarks, spotWhen } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
-import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, setPatioNotificationMode, type PatioNotifyMode } from '@/lib/community-notifications';
+import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, type PatioNotifyMode } from '@/lib/community-notifications';
 import { CLEAR_GLASS, easedScrim, floatingSurfaceShadow, PHOTO_SCRIM } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { setFeaturedDish } from '@/lib/business-pro';
 import { setNoticeLike } from '@/lib/notice-likes';
+import { pendingPlaceOutbox, queueBell } from '@/lib/place-outbox';
 import { shareNotice } from '@/lib/share-notice';
 import { getPlaceBusyness, type Busyness } from '@/lib/busyness';
 import { hoursRange, untilHour } from '@/lib/horario';
@@ -408,6 +410,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     isSaved,
     savedKnown,
     loading,
+    loadFailed,
+    retry,
     patio,
     patioId,
     businessStats,
@@ -837,7 +841,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   useEffect(() => {
     if (!patio?.id || !isSaved || own) { setNotifyMode(null); return; }
     let active = true;
-    getPatioNotificationModes().then((modes) => { if (active) setNotifyMode(modes.get(patio.id) ?? null); }).catch(() => {});
+    // Lo que aún no sale manda sobre lo del servidor.
+    Promise.all([
+      getPatioNotificationModes().catch(() => null),
+      pendingPlaceOutbox('bell').catch((): Record<string, PatioNotifyMode> => ({})),
+    ]).then(([modes, waiting]) => { if (active) setNotifyMode(waiting[patio.id] ?? modes?.get(patio.id) ?? null); }).catch(() => {});
     return () => { active = false; };
   }, [isSaved, own, patio?.id]);
   const placeId = patio?.id;
@@ -851,7 +859,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     const before = notifyMode;
     setNotifyMode(mode);
     try {
-      await setPatioNotificationMode(patio.id, mode);
+      if (!(await queueBell(patio.id, mode))) throw new Error('sin cuenta');
     } catch {
       setNotifyMode(before);
       Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Entra a tu cuenta y revisa tu conexión.'));
@@ -1380,7 +1388,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             </View>
           )}
         </View>
-        <EmptyState icon="storefront-outline" title={own ? 'Tu Patio aparecerá aquí' : 'Este lugar no está disponible'} />
+        {loadFailed
+          ? <LoadError title={own ? 'No pudimos cargar tu Patio' : 'No pudimos cargar el lugar'} onRetry={retry} />
+          : <EmptyState icon="storefront-outline" title={own ? 'Tu Patio aparecerá aquí' : 'Este lugar no está disponible'} />}
         {own && <BottomTabBar variant="fondero" />}
       </View>
     );
@@ -1700,6 +1710,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           {/* Los avisos de la ficha son una sola pieza (Parco, 15 dic 2026): el del negocio y «Se
               acabó por hoy» con la misma caja, ícono y columna de texto; juntos, a 8. El de Patio va
               en gris (Jev: sirve 2.7 de 4 y 94 % lo distingue así del naranja del negocio). */}
+          {loadFailed && <RetryLine text="No pudimos actualizar" onRetry={retry} style={s.group} />}
           {(!!highlights.notice || soldOut) && (
             <View style={s.notices} onLayout={(event) => { noticesY.current = event.nativeEvent.layout.y; }}>
               {!!highlights.notice && (
@@ -1747,7 +1758,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 <Text style={s.cartaNote} allowFontScaling={true}>{noWidow(`${preciosLabel}.`)}</Text>
               )}
               {/* Tu ficha sin menú (Parco, 28 dic 2026, «negocio nuevo»): dice qué va aquí y cómo llenarlo. */}
-              {own && !menuGroups.length && !menuPrices.length && (
+              {own && !loadFailed && !menuGroups.length && !menuPrices.length && (
                 <Group padded style={s.emptyMenu}>
                   {/* En dos tonos, como los vacíos de Divan (Parco, 28 dic 2026,
                       docs/design/refresh-hoy-divan-2026-12-28.png): qué va aquí y qué falta. */}

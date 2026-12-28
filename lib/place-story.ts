@@ -18,6 +18,8 @@ export type StoryBlock =
 
 export const STORY_TEXT_MAX = 2000;
 export const STORY_BLOCKS_MAX = 30;
+export const STORY_PHOTOS_MAX = 10;
+export const STORY_TOTAL_MAX = 8000;
 const LONG_SIDE = 1600;
 
 export function isStoryYear(value: string): boolean {
@@ -42,7 +44,8 @@ export function cleanStory(blocks: readonly StoryBlock[]): StoryBlock[] | null {
   const kept = blocks.flatMap((block): StoryBlock[] => {
     if (block.t === 'texto') return block.v.trim() ? [{ t: 'texto', v: block.v.trim().slice(0, STORY_TEXT_MAX) }] : [];
     if (block.t === 'anio') return isStoryYear(block.v) ? [block] : [];
-    return [block];
+    // Una foto que todavía sube no se guarda.
+    return block.url ? [block] : [];
   }).slice(0, STORY_BLOCKS_MAX);
   return kept.some((block) => block.t !== 'anio') ? kept : null;
 }
@@ -51,7 +54,7 @@ export type PlaceStory = { name: string; area: string; openedYear: number | null
 
 /** La historia de un lugar, para leerla. Lanza si no hay señal; null si no tiene. */
 export async function fetchPlaceStory(negocioId: string): Promise<PlaceStory | null> {
-  if (!/^[0-9a-f-]{36}$/i.test(negocioId)) return await demoStory(negocioId);
+  if (!isRealId(negocioId)) return await demoStory(negocioId);
   const { data, error } = await supabase.from('negocios').select('nombre, colonia, abrio_en, historia').eq('id', negocioId).maybeSingle();
   if (error) throw error;
   if (!data) return null;
@@ -59,13 +62,19 @@ export async function fetchPlaceStory(negocioId: string): Promise<PlaceStory | n
   return { name: row.nombre ?? '', area: row.colonia?.trim() ?? '', openedYear: row.abrio_en ?? null, blocks: parseStory(row.historia) };
 }
 
+// En desarrollo, lo que escribes en un lugar de ejemplo se queda en memoria y se lee igual.
+const demoEdits = new Map<string, StoryBlock[] | null>();
+const isRealId = (id: string) => /^[0-9a-f-]{36}$/i.test(id);
+
 export async function saveStory(negocioId: string, blocks: readonly StoryBlock[]): Promise<void> {
+  if (!isRealId(negocioId)) { demoEdits.set(negocioId, cleanStory(blocks)); return; }
   const { error } = await supabase.from('negocios').update({ historia: cleanStory(blocks) }).eq('id', negocioId);
   if (error) throw error;
 }
 
 /** Sube una foto de la historia a la carpeta de quien la sube. Regresa su URL; se guarda con la historia. */
 export async function uploadStoryPhoto(negocioId: string, asset: Pick<ImagePickerAsset, 'uri' | 'width' | 'height'>): Promise<string> {
+  if (!isRealId(negocioId)) return asset.uri;
   const { data } = await supabase.auth.getSession();
   const user = data.session?.user;
   if (!user) throw new Error('auth');
@@ -88,6 +97,7 @@ async function demoStory(placeId: string): Promise<PlaceStory | null> {
   const place = [await getDevPublishedPatio(), ...DEMO_PATIOS, ...ABC_DEMO_PATIOS, ...DENSITY_DEMO_PATIOS].find((item) => item?.id === placeId);
   if (!place?.hasStory) return null;
   const year = place.businessOpenedAt ? new Date(place.businessOpenedAt).getFullYear() : null;
+  if (demoEdits.has(placeId)) return { name: place.name, area: place.area, openedYear: year, blocks: demoEdits.get(placeId) ?? [] };
   return {
     name: place.name,
     area: place.area,

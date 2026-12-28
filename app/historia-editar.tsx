@@ -1,32 +1,36 @@
-import { usePreventRemove } from '@react-navigation/native';
 import { Image } from 'expo-image';
 import * as Haptics from 'expo-haptics';
-import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions } from 'react-native';
+import { Alert, AppState, Keyboard, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ActionBar } from '@/components/action-bar';
-import { Button } from '@/components/button';
 import { PhotoBusy } from '@/components/busy';
-import { LoadError } from '@/components/load-error';
+import { LoadError, RetryLine } from '@/components/load-error';
 import { Loading } from '@/components/loading';
 import { NavBar } from '@/components/nav-bar';
 import { StoryShape } from '@/components/placeholder';
 import { TextButton } from '@/components/text-button';
 import { PlacePhotoPermissionError, pickPlacePhoto } from '@/lib/place-photo';
-import { cleanStory, fetchPlaceStory, saveStory, STORY_BLOCKS_MAX, STORY_TEXT_MAX, uploadStoryPhoto, type StoryBlock } from '@/lib/place-story';
-import { Layout, Type, useTheme } from '@/lib/theme';
+import {
+  cleanStory, fetchPlaceStory, isStoryYear, saveStory, STORY_BLOCKS_MAX, STORY_PHOTOS_MAX, STORY_TEXT_MAX, STORY_TOTAL_MAX,
+  uploadStoryPhoto, type StoryBlock,
+} from '@/lib/place-story';
+import { Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 /**
- * Escribir la historia del lugar (Parco y Jev, 28 dic 2026; `lib/place-story.ts`): una nota que se
- * escribe de corrido y, si quieres, años como subtítulos y fotos en medio. Se abre desde «Editar mi
- * negocio» y se ve en la ficha al tocar «Abrió en». Opcional: nunca se pide en el alta ni en Hoy.
+ * Escribir la historia del lugar, como Divan y como la página de una lista (Parco, 28 dic 2026):
+ * se escribe sobre la página tal como la ve la gente («Desde 1998», el lugar, el texto), sin cajas
+ * ni botones de más. Se guarda sola a los 600 ms de dejar de escribir, al salir y al pasar a segundo
+ * plano. Abajo, «+ Año» y «+ Foto»; cada uno deja un renglón para seguir escribiendo. Un año que
+ * borras se va solo; una foto se quita al tocarla. Topes: 30 bloques, 10 fotos, 2000 letras por
+ * párrafo y 8000 en total (el servidor revisa lo mismo, migraciones 20261228190000 y 191000).
  */
 type Draft = { key: number; block: StoryBlock; uploading?: string };
 
 const PHOTO_RATIO = 3 / 4;
+const TYPING_MS = 600;
 
 export default function PlaceStoryEditor() {
   const params = useLocalSearchParams<{ id: string | string[] }>();
@@ -34,51 +38,104 @@ export default function PlaceStoryEditor() {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const navigation = useNavigation();
   const nextKey = useRef(0);
   const [drafts, setDrafts] = useState<Draft[]>([]);
-  const [saved, setSaved] = useState('');
+  const draftsRef = useRef<Draft[]>([]);
+  const [header, setHeader] = useState<{ title: string; byline: string }>({ title: 'Su historia', byline: '' });
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
-  const [saving, setSaving] = useState(false);
-  const leaving = useRef(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const saved = useRef('');
+  const saving = useRef<Promise<void>>(Promise.resolve());
+  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const focusKey = useRef<number | null>(null);
+  const inputs = useRef(new Map<number, TextInput | null>());
 
   const wrap = useCallback((block: StoryBlock): Draft => ({ key: nextKey.current++, block }), []);
   const load = useCallback(async () => {
     try {
       const story = await fetchPlaceStory(id);
-      const blocks = story?.blocks.length ? story.blocks : [{ t: 'texto', v: '' } as StoryBlock];
-      setDrafts(blocks.map(wrap));
-      setSaved(JSON.stringify(cleanStory(story?.blocks ?? [])));
+      const blocks = story?.blocks.length ? story.blocks : [];
+      // Siempre termina en un renglón para escribir.
+      const list = blocks.at(-1)?.t === 'texto' ? blocks : [...blocks, { t: 'texto', v: '' } as StoryBlock];
+      const next = list.map(wrap);
+      draftsRef.current = next;
+      setDrafts(next);
+      saved.current = JSON.stringify(cleanStory(blocks));
+      setHeader({
+        title: story?.openedYear ? `Desde ${story.openedYear}` : 'Su historia',
+        byline: [story?.name, story?.area].filter(Boolean).join(' · '),
+      });
       setState('ready');
     } catch { setState('error'); }
   }, [id, wrap]);
   useEffect(() => { void load(); }, [load]);
 
-  const uploading = drafts.some((draft) => draft.uploading);
-  const dirty = state === 'ready' && JSON.stringify(cleanStory(drafts.map((draft) => draft.block))) !== saved;
-  usePreventRemove(dirty && !leaving.current, ({ data }) => {
-    Alert.alert('¿Descartar cambios?', 'Hiciste cambios que no has guardado. Si sales, se pierden.', [
-      { text: 'Seguir editando', style: 'cancel' },
-      { text: 'Descartar', style: 'destructive', onPress: () => navigation.dispatch(data.action) },
-    ]);
-  });
+  // Guarda lo que cambió, una vez a la vez. Una foto que sube no se guarda hasta tener su URL.
+  const flush = useCallback(() => {
+    if (timer.current) { clearTimeout(timer.current); timer.current = null; }
+    const blocks = draftsRef.current.map((draft) => draft.block);
+    const next = JSON.stringify(cleanStory(blocks));
+    if (next === saved.current) return saving.current;
+    saving.current = saving.current.then(async () => {
+      if (next === saved.current) return;
+      try {
+        await saveStory(id, blocks);
+        saved.current = next;
+        setSaveFailed(false);
+      } catch { setSaveFailed(true); }
+    });
+    return saving.current;
+  }, [id]);
+  const change = useCallback((next: Draft[]) => {
+    draftsRef.current = next;
+    setDrafts(next);
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = setTimeout(() => { void flush(); }, TYPING_MS);
+  }, [flush]);
 
-  const update = (key: number, block: StoryBlock) => setDrafts((current) => current.map((draft) => (draft.key === key ? { ...draft, block } : draft)));
-  const remove = (key: number) => setDrafts((current) => current.filter((draft) => draft.key !== key));
-  const add = (block: StoryBlock) => setDrafts((current) => (current.length >= STORY_BLOCKS_MAX ? current : [...current, wrap(block)]));
+  // Al salir y al pasar a segundo plano, lo último queda guardado.
+  useFocusEffect(useCallback(() => () => { void flush(); }, [flush]));
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (next) => { if (next !== 'active') void flush(); });
+    return () => sub.remove();
+  }, [flush]);
+  useEffect(() => {
+    if (focusKey.current === null) return;
+    const input = inputs.current.get(focusKey.current);
+    focusKey.current = null;
+    input?.focus();
+  }, [drafts]);
 
+  const update = (key: number, block: StoryBlock) => change(draftsRef.current.map((draft) => (draft.key === key ? { ...draft, block } : draft)));
+  const without = (key: number) => change(draftsRef.current.filter((draft) => draft.key !== key));
+  const photos = drafts.filter((draft) => draft.block.t === 'foto').length;
+  const letters = drafts.reduce((sum, draft) => sum + (draft.block.t === 'texto' ? draft.block.v.length : 0), 0);
+  const room = drafts.length < STORY_BLOCKS_MAX - 1;
+
+  // Un año y, debajo, su renglón para escribir; el cursor va al año.
+  const addYear = () => {
+    if (!room) return;
+    const year = wrap({ t: 'anio', v: '' });
+    const last = draftsRef.current.at(-1);
+    const tail = last?.block.t === 'texto' && !last.block.v.trim() ? draftsRef.current.slice(0, -1) : draftsRef.current;
+    focusKey.current = year.key;
+    change([...tail, year, wrap({ t: 'texto', v: '' })]);
+  };
   const addPhoto = async () => {
-    if (drafts.length >= STORY_BLOCKS_MAX) return;
+    if (!room || photos >= STORY_PHOTOS_MAX) return;
+    Keyboard.dismiss();
     try {
       const asset = await pickPlacePhoto('library');
       if (!asset) return;
-      const draft = { ...wrap({ t: 'foto', url: '' }), uploading: asset.uri };
-      setDrafts((current) => [...current, draft]);
+      const photo = { ...wrap({ t: 'foto', url: '' }), uploading: asset.uri };
+      const last = draftsRef.current.at(-1);
+      const tail = last?.block.t === 'texto' && !last.block.v.trim() ? draftsRef.current.slice(0, -1) : draftsRef.current;
+      change([...tail, photo, wrap({ t: 'texto', v: '' })]);
       try {
         const url = await uploadStoryPhoto(id, asset);
-        setDrafts((current) => current.map((item) => (item.key === draft.key ? { key: item.key, block: { t: 'foto', url } } : item)));
+        change(draftsRef.current.map((item) => (item.key === photo.key ? { key: item.key, block: { t: 'foto', url } } : item)));
       } catch {
-        setDrafts((current) => current.filter((item) => item.key !== draft.key));
+        change(draftsRef.current.filter((item) => item.key !== photo.key));
         Alert.alert(noWidow('No pudimos subir la foto'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
       }
     } catch (error) {
@@ -89,74 +146,84 @@ export default function PlaceStoryEditor() {
       }
     }
   };
-
-  const save = async () => {
-    if (saving || uploading) return;
-    setSaving(true);
-    try {
-      await saveStory(id, drafts.map((draft) => draft.block));
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      leaving.current = true;
-      setSaved(JSON.stringify(cleanStory(drafts.map((draft) => draft.block))));
-      if (router.canGoBack()) router.back();
-    } catch {
-      Alert.alert(noWidow('No pudimos guardar tu historia'), noWidow('Tus cambios siguen aquí. Revisa tu conexión e inténtalo otra vez.'));
-    } finally { setSaving(false); }
+  const askRemovePhoto = (key: number) => {
+    Haptics.selectionAsync().catch(() => {});
+    Alert.alert(noWidow('¿Quitar esta foto?'), undefined, [
+      { text: 'Cancelar', style: 'cancel' },
+      { text: 'Quitar', style: 'destructive', onPress: () => without(key) },
+    ]);
   };
 
-  const back = () => { if (router.canGoBack()) router.back(); else router.replace('/perfil-editar'); };
-  const full = drafts.length >= STORY_BLOCKS_MAX;
+  const uploading = drafts.some((draft) => draft.uploading);
+  const done = () => {
+    Keyboard.dismiss();
+    const leave = () => { void flush(); if (router.canGoBack()) router.back(); else router.replace('/perfil-editar'); };
+    // Una foto a medio subir se perdería: se pregunta, como al descartar.
+    if (uploading) {
+      Alert.alert(noWidow('Todavía sube una foto'), noWidow('Si sales ahora, esa foto no se guarda.'), [
+        { text: 'Esperar', style: 'cancel' }, { text: 'Salir', style: 'destructive', onPress: leave },
+      ]);
+    } else leave();
+  };
+  const firstText = drafts.find((draft) => draft.block.t === 'texto')?.key;
 
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Tu historia" onBack={back} />
+      <NavBar onBack={done} right={state === 'ready' ? <TextButton label="Listo" tone="accent" onPress={done} /> : undefined} />
       {state === 'loading' ? <View style={s.pad}><Loading label="Cargando tu historia" shape={<StoryShape />} /></View> : state === 'error' ? (
         <LoadError title="No pudimos cargar tu historia" onRetry={() => { setState('loading'); void load(); }} />
       ) : (
         <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <ScrollView style={s.flex} contentContainerStyle={s.scroll} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-            <Text style={[s.help, { color: theme.textSecondary }]}>{noWidow('Cuéntala como se la contarías a alguien. Si quieres, sepárala por años y agrega fotos.')}</Text>
-            {drafts.map((draft) => {
-              const { block } = draft;
-              if (block.t === 'anio') {
-                return (
-                  <View key={draft.key} style={s.yearRow}>
-                    <TextInput value={block.v} onChangeText={(v) => update(draft.key, { t: 'anio', v: v.replace(/\D/g, '').slice(0, 4) })}
+          <ScrollView style={s.flex} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + Layout.end }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+            <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(header.title)}</Text>
+            {!!header.byline && <Text style={[s.byline, { color: theme.textSecondary }]}>{noWidow(header.byline)}</Text>}
+            {saveFailed && <RetryLine text="No se guardó tu último cambio" onRetry={() => { void flush(); }} style={s.retry} />}
+            <View style={s.blocks}>
+              {drafts.map((draft) => {
+                const { block } = draft;
+                if (block.t === 'anio') {
+                  const wrong = block.v.length === 4 && !isStoryYear(block.v);
+                  return (
+                    <TextInput key={draft.key} ref={(input) => { inputs.current.set(draft.key, input); }} value={block.v}
+                      onChangeText={(v) => update(draft.key, { t: 'anio', v: v.replace(/\D/g, '').slice(0, 4) })}
+                      // Borrado, se va solo.
+                      onBlur={() => {
+                        const current = draftsRef.current.find((item) => item.key === draft.key)?.block;
+                        if (current?.t === 'anio' && !current.v) without(draft.key);
+                      }}
                       placeholder="Año" placeholderTextColor={theme.textMute} keyboardType="number-pad" maxLength={4}
-                      style={[s.year, { color: theme.text }]} accessibilityLabel="Año" />
-                    <TextButton label="Quitar" tone="danger" size={15} onPress={() => remove(draft.key)} accessibilityLabel={`Quitar el año ${block.v}`} />
-                  </View>
-                );
-              }
-              if (block.t === 'foto') {
-                return (
-                  <View key={draft.key} style={s.photoBlock}>
-                    <View style={[s.photo, { width, height: Math.round(width * PHOTO_RATIO), backgroundColor: theme.fill }]}>
+                      style={[s.year, { color: wrong ? theme.danger : theme.text }]}
+                      accessibilityLabel={wrong ? `Año ${block.v}, no es un año válido` : 'Año'} />
+                  );
+                }
+                if (block.t === 'foto') {
+                  return (
+                    <TouchableOpacity key={draft.key} activeOpacity={Press.control} disabled={!!draft.uploading} onPress={() => askRemovePhoto(draft.key)}
+                      accessibilityRole="button" accessibilityLabel="Foto" accessibilityHint="Toca para quitarla" accessibilityState={{ busy: !!draft.uploading }}
+                      style={[s.photo, { width, height: Math.round(width * PHOTO_RATIO), backgroundColor: theme.fill }]}>
                       <Image source={{ uri: draft.uploading ?? block.url }} contentFit="cover" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
                       {!!draft.uploading && <PhotoBusy />}
-                    </View>
-                    {!draft.uploading && <TextButton label="Quitar foto" tone="danger" size={15} style={s.photoAction} onPress={() => remove(draft.key)} />}
-                  </View>
+                    </TouchableOpacity>
+                  );
+                }
+                return (
+                  <TextInput key={draft.key} ref={(input) => { inputs.current.set(draft.key, input); }} value={block.v}
+                    onChangeText={(v) => {
+                      const others = letters - block.v.length;
+                      update(draft.key, { t: 'texto', v: v.slice(0, Math.min(STORY_TEXT_MAX, STORY_TOTAL_MAX - others)) });
+                    }}
+                    placeholder={draft.key === firstText ? 'Cuéntala como se la contarías a alguien.' : 'Escribe aquí…'}
+                    placeholderTextColor={theme.textMute} multiline scrollEnabled={false} textAlignVertical="top"
+                    style={[s.text, { color: theme.text }]} accessibilityLabel="Tu historia" />
                 );
-              }
-              return (
-                <TextInput key={draft.key} value={block.v} onChangeText={(v) => update(draft.key, { t: 'texto', v: v.slice(0, STORY_TEXT_MAX) })}
-                  placeholder="Escribe aquí…" placeholderTextColor={theme.textMute} multiline scrollEnabled={false} textAlignVertical="top"
-                  style={[s.text, { color: theme.text }]} accessibilityLabel="Tu historia" />
-              );
-            })}
-            {!full && (
-              <View style={s.adds}>
-                <TextButton label="Año" icon="add" tone="neutral" size={15} onPress={() => add({ t: 'anio', v: '' })} accessibilityLabel="Agregar un año" />
-                <TextButton label="Texto" icon="add" tone="neutral" size={15} onPress={() => add({ t: 'texto', v: '' })} accessibilityLabel="Agregar texto" />
-                <TextButton label="Foto" icon="add" tone="neutral" size={15} onPress={() => { void addPhoto(); }} accessibilityLabel="Agregar una foto" />
-              </View>
-            )}
+              })}
+            </View>
+            <View style={s.adds}>
+              {room && <TextButton label="Año" icon="add" size={15} onPress={addYear} accessibilityLabel="Agregar un año" />}
+              {room && photos < STORY_PHOTOS_MAX && <TextButton label="Foto" icon="add" size={15} onPress={() => { void addPhoto(); }} accessibilityLabel="Agregar una foto" />}
+            </View>
           </ScrollView>
-          <ActionBar>
-            <Button label={uploading ? 'Subiendo foto' : 'Guardar'} busy={saving} disabled={!dirty || uploading} onPress={() => { void save(); }} />
-          </ActionBar>
         </KeyboardAvoidingView>
       )}
     </View>
@@ -167,13 +234,13 @@ const s = StyleSheet.create({
   root: { flex: 1 },
   flex: { flex: 1 },
   pad: { paddingHorizontal: Layout.screen },
-  scroll: { paddingHorizontal: Layout.screen, paddingBottom: Layout.end },
-  help: { ...Type.body, marginTop: 4 },
-  yearRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 24, gap: 12 },
-  year: { ...Type.section, flex: 1, padding: 0 },
+  scroll: { paddingHorizontal: Layout.screen },
+  title: { ...Type.screen, marginTop: 4 },
+  byline: { ...Type.note, marginTop: 4 },
+  retry: { marginTop: 12 },
+  blocks: { marginTop: 12 },
+  year: { ...Type.section, marginTop: 24, padding: 0 },
   text: { ...Type.headline, fontWeight: '400', marginTop: 12, padding: 0, minHeight: 44 },
-  photoBlock: { marginTop: 24 },
-  photo: { marginHorizontal: -Layout.screen, overflow: 'hidden' },
-  photoAction: { marginTop: 8, alignSelf: 'flex-start' },
+  photo: { marginTop: 24, marginHorizontal: -Layout.screen, overflow: 'hidden' },
   adds: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24, rowGap: 8, marginTop: 24 },
 });

@@ -56,7 +56,7 @@ cuida `scripts/tests/interface-system.test.cjs`.
   largo (correo, cuándo vence) va en su renglón (`detail`).
 - **Íconos:** 22 recuadro, 20 barras y controles, 16, 14, 12 y 32 en vacíos.
 - **Botones:** `Button` de 50 y 12.5 (los dos de una pantalla, igual); `CompactButton`
-  de 36 y 9 con área de 44. Elegir: `Chip` y `DayDots` de 44 y 11, `Segmented` en riel.
+  de 36 y 9 con área de 44. Elegir: `Chip` y `DayDots` de 44 y 11, `Segmented` de 32 y 8 en riel, con área de 44 (como iOS, 28 dic 2026).
   Campo suelto 50 y 12.5 con etiqueta 13/18 a 6; adentro de una caja, `Field`.
 - **Hojas:** radio 26, agarradera 36 × 4, cabecera de 44, velo 25 %, se arrastran.
 - **Gestos en toda lista:** tocar abre; deslizar, «Más» y lo que quita (confirma);

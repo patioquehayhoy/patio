@@ -162,7 +162,7 @@ Lo que borra (Eliminar, Quitar) usa `t.danger` (rojo de iOS), nunca el naranja d
 - **Compactos** (`CompactButton`): 36 de alto, esquina 9, área de 44; acento solo si es la acción que destaca, tinta entre varias del mismo peso, neutro (gris) para la secundaria.
 - **Acción en texto** (`TextButton`, 25 dic 2026): la que se espera, seminegrita en acento; las demás, normal en gris; lo que borra, normal en rojo. 16 sola o en la barra de arriba, 15 en un renglón o un aviso.
 - **Seguir** (`FollowButton`): la palabra siempre dentro del botón, como Instagram: «Seguir» o «Seguir también» (si ya te sigue) en naranja, aunque se repita en cada fila de una lista; «Siguiendo» y «Solicitado» en gris. Es la única excepción a un solo naranja por pantalla (Parco, 6 dic 2026). Un seguidor no se quita desde la lista.
-- **Elegir** (`components/choice`): `Chip` y `DayDots` de 44 y 11, lo elegido en acento; `Segmented` de 44 sobre riel gris. El peso no cambia al elegir.
+- **Elegir** (`components/choice`): `Chip` y `DayDots` de 44 y 11, lo elegido en acento; `Segmented` de 32 sobre riel gris, esquina 8, que se toca en 44 (como iOS; 28 dic 2026). El peso no cambia al elegir.
 - **Separadores**: no hay entre filas. Solo entre grupos de un menú, en la tabla de planes y donde empieza la carta en la ficha.
 - **Placeholders**: `BLACK60`
 - **Cajas**: superficie, radio 18 y contorno de 1 pt (`Group`). **Campos** sueltos: 50 de alto, esquina 12.5, contorno de 1 pt, etiqueta 13/18 a 6; adentro de una caja, `Field` o el gris, sin línea.

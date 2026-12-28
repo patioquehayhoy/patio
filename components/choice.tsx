@@ -95,6 +95,7 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
             style={[s.segment, minWidth ? { minWidth } : s.segmentFill, on && [s.segmentOn, { backgroundColor: theme.raised }]]}
             activeOpacity={Press.filled}
             onPress={() => onChange(option.key)}
+            hitSlop={SEGMENT_SLOP}
             accessibilityRole={role}
             accessibilityState={role === 'tab' ? { selected: on } : { checked: on }}
             accessibilityShowsLargeContentViewer
@@ -175,6 +176,9 @@ function GridGlyph({ color }: { color: string }) {
 
 // Del riel a lo elegido: 2 por los cuatro lados, como en iOS.
 const RAIL = 2;
+// El control segmentado de iOS: 32 de alto y se toca en 44 (Parco, 28 dic 2026: el de 44 junto al título se veía grande).
+const SEGMENTED = 32;
+const SEGMENT_SLOP = { top: (44 - SEGMENTED) / 2, bottom: (44 - SEGMENTED) / 2, left: 0, right: 0 };
 // El trazo de los íconos de contorno de Ionicons a 22: 32 de 512.
 const GRID_STROKE = (IconSize.tile * 32) / 512;
 const GRID_FRAME = 18;
@@ -187,8 +191,8 @@ const s = StyleSheet.create({
   days: { flexDirection: 'row', justifyContent: 'space-between' },
   day: { width: 44, height: 44, borderRadius: Radius.option, borderCurve: 'continuous', borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   dayText: { ...Type.caption, fontWeight: '700' },
-  segmented: { flexDirection: 'row', padding: RAIL, borderRadius: Radius.option, borderCurve: 'continuous' },
-  segment: { minHeight: Layout.touchTarget - RAIL * 2, paddingHorizontal: 8, borderRadius: Radius.option - RAIL, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
+  segmented: { flexDirection: 'row', padding: RAIL, borderRadius: Radius.section, borderCurve: 'continuous' },
+  segment: { minHeight: SEGMENTED - RAIL * 2, paddingHorizontal: 8, borderRadius: Radius.section - RAIL, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center' },
   segmentOn: { shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.1, shadowRadius: 2 },
   segmentFill: { flex: 1 },
   segmentText: { ...Type.note, fontWeight: '700', textAlign: 'center' },

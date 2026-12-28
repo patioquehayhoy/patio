@@ -608,7 +608,7 @@ test('what you touch takes a quarter of its height; what contains, one inside th
   // El aviso, concéntrico con la hoja de la ficha (components/notice-card, se traslapa desde la ficha).
   assert.match(read('app/patio/[id].tsx'), /notices: \{[^}]*marginTop: Layout\.screen - 24/);
   assert.match(read('components/notice-card.tsx'), /notice: \{[^}]*borderRadius: Radius\.sheet - Layout\.screen/);
-  assert.match(read('components/choice.tsx'), /segment: \{[^}]*borderRadius: Radius\.option - RAIL/);
+  assert.match(read('components/choice.tsx'), /segment: \{[^}]*borderRadius: Radius\.section - RAIL/);
   assert.match(read('components/bottom-tab-bar.tsx'), /borderRadius: \(BOTTOM_TAB_HEIGHT - 8\) \/ 2/);
 });
 

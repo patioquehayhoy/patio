@@ -126,7 +126,9 @@ export function hourHeadline(input: HourChartInput): HourText | null {
 /** «Cuándo hay más interés» sobra si el titular ya lo dice: el mismo día a la misma hora. */
 export function headlineRepeatsPeak(input: HourChartInput, peak: { weekday: number; hour: number }): boolean {
   const said = headlinePeak(input);
-  return !!said && !said.today && peak.weekday === input.weekday && peak.hour === said.hour;
+  // También cuando habla de hoy (QA de Parco, 27 dic 2026): «Hoy tu hora pico fue de 13:00 a 14:00» y,
+  // debajo, «Los domingos de 13:00 a 14:00» se leían como lo mismo dos veces.
+  return !!said && peak.weekday === input.weekday && peak.hour === said.hour;
 }
 
 /**

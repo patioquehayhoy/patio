@@ -330,7 +330,8 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
   const height = (level: number) => Math.max(3, (Math.min(100, level) / 100) * BUSY_PLOT);
   // Es lo de costumbre: el dedo llega a todas las horas.
   const reach = shown;
-  const { selected, gesture } = useHourScrub(shown, reach, slot, onScrub);
+  // El dedo también llega a las horas cerradas: dicen que está cerrado y cuándo abre.
+  const { selected, gesture } = useHourScrub(all, all, slot, onScrub);
   // Los titulares de los otros días también van encimados (nunca se ven): al cambiar de día el
   // titular mide lo mismo y la gráfica no baila (QA de Parco, 27 dic 2026).
   // El titular se queda quieto; lo de la hora que toca el dedo flota sobre su barra.
@@ -339,7 +340,7 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
   const visible = 0;
   const withHours = today.week.some((day) => !!day?.opens) || !!busyness.opens;
   const focus = spoken !== null && reach.includes(spoken) ? spoken : reach.includes(busyness.currentHour) ? busyness.currentHour : reach[0];
-  const selectedIndex = selected === null ? -1 : shown.indexOf(selected);
+  const selectedIndex = selected === null ? -1 : all.indexOf(selected);
   // Tres barritas delgadas por hora, de la hora a la siguiente; el tono dice qué tan lleno: más
   // naranja, más lleno. Esta hora va en tinta y, en vivo, a la altura de ahora.
   const top = Math.max(1, ...busyness.hours.map((item) => item.level));
@@ -347,6 +348,12 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
   const busyTip = (hour: number): TipText => {
     const level = busyness.hours.find((item) => item.hour === hour)?.level ?? 0;
     const hours = `${hour}:00 a ${hour + 1}:00`;
+    if (tail.includes(hour)) {
+      // Cuándo vuelve a abrir: el día siguiente con horario.
+      const next = today.week[(busyness.weekday + 1) % 7];
+      const when = busyness.isToday ? 'mañana' : `el ${DAY_NAMES[(busyness.weekday + 1) % 7].toLowerCase()}`;
+      return { hours: `Desde las ${busyness.closes}`, main: [{ b: 'Cerrado' }], note: next?.opens ? ` · ${when} abre ${next.opens}` : '' };
+    }
     if (busyness.isToday && hour === busyness.currentHour && busyness.live) {
       return { hours: `${hours} · en vivo`, main: busyness.live === 'more' ? ['Más lleno ', { b: 'que de costumbre' }] : busyness.live === 'less' ? ['Menos lleno ', { b: 'que de costumbre' }] : ['Como ', { b: 'de costumbre' }] };
     }

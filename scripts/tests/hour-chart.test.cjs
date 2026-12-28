@@ -69,7 +69,7 @@ test('«Qué tan lleno» is the same piece: stacked headline, bar width, hour ax
   assert.match(piece, /const texts: HourText\[\] = \[busyHeadline\(busyness\), \.\.\.others\];/, 'the headline of every day laid out at once');
   assert.equal(count(/<Tip x=\{center\(selectedIndex\)\}/g), 2, 'a floating label over the bar in both charts');
   assert.equal(count(/<Headline texts=\{texts\} visible=\{visible\} s=\{s\} \/>/g), 2, 'one headline for both charts');
-  assert.equal(count(/useHourScrub\(shown, reach, slot, onScrub\)/g), 2, 'one finger for both charts');
+  assert.equal(count(/useHourScrub\((shown|all), (reach|all), slot, onScrub\)/g), 2, 'one finger for both charts');
   // Desde el 27 dic 2026 «Qué tan lleno» va en tres barritas por hora (opción B de
   // docs/design/que-tan-lleno-divan-2026-12-27.png): el ancho de barra ya no es el mismo.
   assert.equal(count(/const thin = slot \/ 3;/g), 2, 'three thin bars per hour in both charts');
@@ -113,8 +113,8 @@ test('«Cuándo hay más interés» goes away when the headline already says it'
   assert.equal(chart.headlineRepeatsPeak(morning, { weekday: 2, hour: 13 }), true);
   assert.equal(chart.headlineRepeatsPeak(morning, { weekday: 0, hour: 13 }), false, 'another day says something new');
   assert.equal(chart.headlineRepeatsPeak(morning, { weekday: 2, hour: 14 }), false);
-  assert.equal(chart.headlineRepeatsPeak({ hours: TODAY, usual: USUAL, nowHour: 19, weekday: 2 }, { weekday: 2, hour: 13 }), false, 'after the peak the headline is about today');
-  assert.equal(chart.headlineRepeatsPeak({ hours: cut(TODAY, 13, 40), usual: null, nowHour: 13, weekday: 2 }, { weekday: 2, hour: 13 }), false);
+  assert.equal(chart.headlineRepeatsPeak({ hours: TODAY, usual: USUAL, nowHour: 19, weekday: 2 }, { weekday: 2, hour: 13 }), true, 'after the peak, the same hour is still said twice');
+  assert.equal(chart.headlineRepeatsPeak({ hours: cut(TODAY, 13, 40), usual: null, nowHour: 13, weekday: 2 }, { weekday: 2, hour: 13 }), true);
 });
 
 test('the finger on an hour reads it: what passed, what goes of this hour, what usually comes', () => {

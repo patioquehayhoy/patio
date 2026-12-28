@@ -811,11 +811,13 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     [reviewsPaged.list, hiddenAuthors],
   );
   const businessOpeningLabel = useMemo(() => {
-    if (!patio?.businessOpenedAt) return null;
+    // Con historia y sin año, el mismo lugar dice «Su historia».
+    const fallback = patio?.hasStory ? 'Su historia' : null;
+    if (!patio?.businessOpenedAt) return fallback;
     const openedAt = new Date(patio.businessOpenedAt);
-    if (Number.isNaN(openedAt.getTime())) return null;
+    if (Number.isNaN(openedAt.getTime())) return fallback;
     return `Abrió en ${openedAt.getFullYear()}`;
-  }, [patio?.businessOpenedAt]);
+  }, [patio?.businessOpenedAt, patio?.hasStory]);
   const earnedBadges = useMemo(() => {
     if (!patio) return [];
     const itemCount = patio.menu.reduce((total, section) => total + section.items.length, 0);
@@ -1977,6 +1979,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                     <View style={s.factMeasure} onLayout={measureFact('year')}>
                       <Ionicons name="calendar-outline" size={14} color={theme.textMute} />
                       <Text style={s.historyMetaText}>{noWidow(businessOpeningLabel)}</Text>
+                      {!!patio.hasStory && <Ionicons name="chevron-forward" size={12} color={theme.textMute} />}
                     </View>
                   )}
                 </View>
@@ -2005,7 +2008,17 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                     <Text style={[s.historyMetaText, !stacked && s.factCenter, paymentWord]}>{noWidow(paymentLine.label)}</Text>
                   </View>
                 )}
-                {businessOpeningLabel ? (
+                {/* Con historia, «Abrió en» lleva su flecha a la derecha y la abre (28 dic 2026,
+                    `app/historia/[id].tsx`): la flecha de la derecha lleva a otro lado. */}
+                {businessOpeningLabel && patio.hasStory ? (
+                  <TouchableOpacity activeOpacity={0.7} style={[s.factColumn, !stacked && s.factColumnRight, factWidth(facts?.mode === 'row' ? facts.year : undefined)]}
+                    onPress={() => router.push({ pathname: '/historia/[id]', params: { id: patio.id } })}
+                    accessibilityRole="button" accessibilityLabel={businessOpeningLabel === 'Su historia' ? 'Su historia' : `${businessOpeningLabel}. Su historia`}>
+                    <Ionicons name="calendar-outline" size={14} color={theme.textMute} />
+                    <Text style={[s.historyMetaText, !stacked && s.factRight]}>{noWidow(businessOpeningLabel)}</Text>
+                    <Ionicons name="chevron-forward" size={12} color={theme.textMute} />
+                  </TouchableOpacity>
+                ) : businessOpeningLabel ? (
                   <View style={[s.factColumn, !stacked && s.factColumnRight, factWidth(facts?.mode === 'row' ? facts.year : undefined)]} accessible accessibilityLabel={businessOpeningLabel}>
                     <Ionicons name="calendar-outline" size={14} color={theme.textMute} />
                     <Text style={[s.historyMetaText, !stacked && s.factRight]}>{noWidow(businessOpeningLabel)}</Text>

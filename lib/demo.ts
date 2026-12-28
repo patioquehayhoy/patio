@@ -71,6 +71,7 @@ export function makeDevPublishedPatio(data: MenuData): Patio {
     transferTitular: 'Rosa María Hernández Ruiz',
     patioJoinedAt: '2026-07-25',
     businessOpenedAt: '2012-04-01',
+    hasStory: true,
     weeklyHours: [
       { dia: 0, cerrado: true, abre: null, cierra: null },
       { dia: 1, cerrado: false, abre: '08:00', cierra: '17:00' },
@@ -182,6 +183,7 @@ const DEV_QA: DevQa[] = [
       longitude: -99.1553,
       payments: ['Efectivo', 'Tarjeta', 'Transferencia'],
       businessOpenedAt: '1998-03-01',
+      hasStory: true,
       weeklyHours: week('08:00', '22:00'),
       menu: [
         section('DESAYUNOS', [

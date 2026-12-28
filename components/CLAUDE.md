@@ -703,6 +703,14 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   Patio sola al «Marcar en el mapa» (la del punto, sin calle); es lo único que dice dónde
   está quien vende a domicilio. El año lo escribe el negocio en «Editar mi negocio»
   (opcional, 1900 a este año); es su palabra, como en Google, y no se corrobora.
+- **Su historia (Parco y Jev, 28 dic 2026; `docs/design/historia-del-lugar-2026-12-28.png`,
+  `docs/research/jev-historia-2026-12-28.json`):** si el negocio la escribió, «Abrió en 1998 ›» lleva
+  la flecha de la derecha y abre `app/historia/[id].tsx` desde la derecha: «Desde 1998», el lugar y
+  una nota con sus años como subtítulos y fotos de orilla a orilla (sin año, el renglón dice «Su
+  historia»). Se escribe en «Editar mi negocio» → «Tu historia» (`app/historia-editar.tsx`): texto,
+  «+ Año» y «+ Foto». Jev: la nota da menos flojera (97 %) y más ganas de ir (74 %); por años se lee
+  con más gusto (60 %), por eso los años van opcionales dentro de la nota. Nunca se pide en el alta
+  ni en Hoy. `negocios.historia` con `tiene_historia` (migración 20261228190000).
 - **Ritmo de la ficha (4 dic):** 32 del menú a los detalles y de los detalles a «Reseñas»;
   16 entre bloques (reconocimientos, datos, «Qué tan lleno», mapa); 8 del mapa a su
   dirección. La fila de datos mide 48 para tocarse y su texto ya trae 16 arriba y abajo.

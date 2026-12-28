@@ -70,6 +70,8 @@ export type Patio = {
   patioJoinedAt?: string;
   // Fecha real de apertura del negocio. Nunca sustituir con la fecha de alta en Patio.
   businessOpenedAt?: string;
+  /** Escribió su historia (`lib/place-story.ts`): «Abrió en» la abre. */
+  hasStory?: boolean;
   // Distinción propia de Patio. En producción debe venir de señales verificables.
   isNeighborhoodFavorite?: boolean;
   // Confirma identidad/control del negocio; no certifica calidad ni reputación.
@@ -150,7 +152,7 @@ async function fetchWhereTheySell(ids: string[]): Promise<Map<string, WhereTheyS
   return result;
 }
 
-type PlaceOrigin = { area?: string; businessOpenedAt?: string };
+type PlaceOrigin = { area?: string; businessOpenedAt?: string; hasStory?: boolean };
 
 // Colonia (la pone Patio al marcar el mapa) y año en que abrió (lo dice el
 // negocio), en una lectura aparte: si el servidor aún no tiene las columnas
@@ -159,12 +161,13 @@ async function fetchPlaceOrigins(ids: string[]): Promise<Map<string, PlaceOrigin
   const result = new Map<string, PlaceOrigin>();
   const realIds = ids.filter((id) => /^[0-9a-f-]{36}$/i.test(id));
   if (!realIds.length) return result;
-  const { data, error } = await supabase.from('negocios').select('id, colonia, abrio_en').in('id', realIds);
+  const { data, error } = await supabase.from('negocios').select('id, colonia, abrio_en, tiene_historia').in('id', realIds);
   if (error || !data) return result;
-  for (const row of data as { id: string; colonia?: string | null; abrio_en?: number | null }[]) {
+  for (const row of data as { id: string; colonia?: string | null; abrio_en?: number | null; tiene_historia?: boolean | null }[]) {
     result.set(row.id, {
       ...(row.colonia?.trim() ? { area: row.colonia.trim() } : {}),
       ...(row.abrio_en ? { businessOpenedAt: `${row.abrio_en}-01-01` } : {}),
+      ...(row.tiene_historia ? { hasStory: true } : {}),
     });
   }
   return result;
@@ -597,6 +600,7 @@ async function readPublicPlaces(options: { throwOnError?: boolean } = {}): Promi
       categories: categoriasFromRow(row.categorias, row.tipo_negocio),
       area: origins.get(row.id)?.area ?? '',
       ...(origins.get(row.id)?.businessOpenedAt ? { businessOpenedAt: origins.get(row.id)?.businessOpenedAt } : {}),
+      ...(origins.get(row.id)?.hasStory ? { hasStory: true } : {}),
       price: '$',
       address: row.direccion ?? '',
       open: openLabel(weekly, row.horario),
@@ -676,6 +680,7 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
     categories: categoriasFromRow(row.categorias, row.tipo_negocio as string | null),
     area: origin?.area ?? '',
     ...(origin?.businessOpenedAt ? { businessOpenedAt: origin.businessOpenedAt } : {}),
+    ...(origin?.hasStory ? { hasStory: true } : {}),
     price: '$',
     address: (row.direccion as string | null) ?? '',
     open: openLabel(weekly, (row.horario as string | null) ?? null),

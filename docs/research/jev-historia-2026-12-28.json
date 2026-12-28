@@ -1,0 +1,4281 @@
+{
+ "estudio": {
+  "nombre": "historia",
+  "app": {
+   "comensal": "Una app mexicana de celular que se llama «Patio»: ves en un mapa las fondas, taquerías y cafés de tu colonia y lo que sirven hoy. En la ficha de cada lugar dice «Abrió en 1998». Si el negocio escribió su historia, al tocarlo se abre una pantalla completa con esa historia y sus fotos. Es opcional: el negocio la escribe cuando quiera, en «Editar mi negocio».",
+   "negocio": "Una app mexicana de celular que se llama «Patio»: tu negocio publica ahí su menú del día y la gente de la colonia lo ve en un mapa. En la ficha de cada lugar dice «Abrió en 1998». Si el negocio escribió su historia, al tocarlo se abre una pantalla completa con esa historia y sus fotos. Es opcional: el negocio la escribe cuando quiera, en «Editar mi negocio»."
+  },
+  "preguntas": [
+   {
+    "id": "ganas_de_ir",
+    "tipo": "elegir",
+    "opciones": {
+     "A_nota": "Una nota: el título «Desde 1998», una foto grande y luego el texto corrido, como lo cuenta el dueño («Empezamos con cuatro mesas en la cochera de mi mamá, en la Obregón…»), con otra foto en medio.",
+     "B_anios": "Por años: el título «Desde 1998» y debajo cada momento con su año grande, dónde fue y dos renglones: «1998 · Cochera en la Obregón», «2009 · La esquina de siempre», «2020 · Cocina Lupita», cada uno con su foto."
+    },
+    "grupos": [
+     "comensal"
+    ],
+    "texto": "¿Con cuál de las `opciones` te dan más ganas de ir a ese lugar?"
+   },
+   {
+    "id": "se_lee",
+    "tipo": "elegir",
+    "opciones": {
+     "A_nota": "Una nota: el título «Desde 1998», una foto grande y luego el texto corrido, como lo cuenta el dueño («Empezamos con cuatro mesas en la cochera de mi mamá, en la Obregón…»), con otra foto en medio.",
+     "B_anios": "Por años: el título «Desde 1998» y debajo cada momento con su año grande, dónde fue y dos renglones: «1998 · Cochera en la Obregón», «2009 · La esquina de siempre», «2020 · Cocina Lupita», cada uno con su foto."
+    },
+    "texto": "¿Cuál de las `opciones` lees completa con más gusto, sin que te dé flojera?"
+   },
+   {
+    "id": "menos_tedioso",
+    "tipo": "elegir",
+    "opciones": {
+     "A_nota": "Una nota: un solo cuadro de texto donde escribes la historia como la contarías, de corrido, y si quieres agregas fotos en medio. Se guarda solo.",
+     "B_anios": "Por años: agregas cada momento por separado; en cada uno pones el año, dónde fue, dos renglones y una foto. Agregas tantos momentos como quieras. Se guarda solo."
+    },
+    "grupos": [
+     "negocio"
+    ],
+    "texto": "Eres el dueño. ¿Cuál de las `opciones` te da menos flojera de llenar?"
+   },
+   {
+    "id": "la_llenarias",
+    "tipo": "elegir",
+    "opciones": {
+     "A_nota": "Una nota: un solo cuadro de texto donde escribes la historia como la contarías, de corrido, y si quieres agregas fotos en medio. Se guarda solo.",
+     "B_anios": "Por años: agregas cada momento por separado; en cada uno pones el año, dónde fue, dos renglones y una foto. Agregas tantos momentos como quieras. Se guarda solo."
+    },
+    "grupos": [
+     "negocio"
+    ],
+    "texto": "Siendo honesto, ¿con cuál de las `opciones` sí la llenarías este mes y no la dejarías para después?"
+   },
+   {
+    "id": "fotos",
+    "tipo": "escala",
+    "grupos": [
+     "negocio"
+    ],
+    "texto": "¿Qué tan fácil te sería juntar una foto de cada época de tu negocio (cuando abrió, cuando cambió de lugar, hoy)?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.85,
+      "B_anios": 0.15000000000000002
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.37,
+      "B_anios": 0.63
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.375,
+      "B_anios": 0.625
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.09,
+      "B_anios": 0.9099999999999999
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.77,
+      "B_anios": 0.23
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.195,
+      "B_anios": 0.8049999999999999
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.81,
+      "B_anios": 0.19
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.43,
+      "B_anios": 0.5700000000000001
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.9,
+      "B_anios": 0.1
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.385,
+      "B_anios": 0.615
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.705,
+      "B_anios": 0.29500000000000004
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.31000000000000005,
+      "B_anios": 0.69
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.74,
+      "B_anios": 0.26
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.19,
+      "B_anios": 0.81
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.685,
+      "B_anios": 0.315
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.265,
+      "B_anios": 0.735
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.66,
+      "B_anios": 0.33999999999999997
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.445,
+      "B_anios": 0.5549999999999999
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.73,
+      "B_anios": 0.27
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.35,
+      "B_anios": 0.6499999999999999
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.445,
+      "B_anios": 0.5549999999999999
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.165,
+      "B_anios": 0.835
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.895,
+      "B_anios": 0.10500000000000001
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.665,
+      "B_anios": 0.33499999999999996
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.495,
+      "B_anios": 0.505
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.39,
+      "B_anios": 0.61
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.905,
+      "B_anios": 0.095
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.59,
+      "B_anios": 0.41000000000000003
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.785,
+      "B_anios": 0.21500000000000002
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.43000000000000005,
+      "B_anios": 0.5700000000000001
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.7749999999999999,
+      "B_anios": 0.225
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.305,
+      "B_anios": 0.695
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.7849999999999999,
+      "B_anios": 0.21500000000000002
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.49,
+      "B_anios": 0.51
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.74,
+      "B_anios": 0.26
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.495,
+      "B_anios": 0.505
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.965,
+      "B_anios": 0.035
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.72,
+      "B_anios": 0.28
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.85,
+      "B_anios": 0.15
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.605,
+      "B_anios": 0.395
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.79,
+      "B_anios": 0.21
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.655,
+      "B_anios": 0.345
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.845,
+      "B_anios": 0.155
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.735,
+      "B_anios": 0.265
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.88,
+      "B_anios": 0.12
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.5249999999999999,
+      "B_anios": 0.475
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.585,
+      "B_anios": 0.41500000000000004
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.22500000000000003,
+      "B_anios": 0.7749999999999999
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.6399999999999999,
+      "B_anios": 0.36
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.135,
+      "B_anios": 0.865
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.305,
+      "B_anios": 0.695
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.08499999999999999,
+      "B_anios": 0.915
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.725,
+      "B_anios": 0.275
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.37,
+      "B_anios": 0.63
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.895,
+      "B_anios": 0.105
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.42,
+      "B_anios": 0.58
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.75,
+      "B_anios": 0.25
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.18,
+      "B_anios": 0.8200000000000001
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.8600000000000001,
+      "B_anios": 0.14
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.5700000000000001,
+      "B_anios": 0.43
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.8400000000000001,
+      "B_anios": 0.16
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.61,
+      "B_anios": 0.39
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.915,
+      "B_anios": 0.085
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.405,
+      "B_anios": 0.595
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.765,
+      "B_anios": 0.235
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.53,
+      "B_anios": 0.47
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.8049999999999999,
+      "B_anios": 0.195
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.475,
+      "B_anios": 0.525
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.4,
+      "B_anios": 0.6
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.18,
+      "B_anios": 0.8200000000000001
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "ganas_de_ir": {
+     "probabilidades": {
+      "A_nota": 0.69,
+      "B_anios": 0.31
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.495,
+      "B_anios": 0.505
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.675,
+      "B_anios": 0.325
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.97,
+      "B_anios": 0.03
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.9,
+      "B_anios": 0.1
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.01
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.67,
+      "B_anios": 0.33
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.96,
+      "B_anios": 0.04
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.835,
+      "B_anios": 0.165
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.29
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.4,
+      "B_anios": 0.6000000000000001
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.9450000000000001,
+      "B_anios": 0.05500000000000001
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.935,
+      "B_anios": 0.065
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 1.63
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.465,
+      "B_anios": 0.535
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.985,
+      "B_anios": 0.015
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.815,
+      "B_anios": 0.185
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.31
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.18,
+      "B_anios": 0.8200000000000001
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.985,
+      "B_anios": 0.015
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.98,
+      "B_anios": 0.02
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 1.76
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.245,
+      "B_anios": 0.755
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.98,
+      "B_anios": 0.02
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.95,
+      "B_anios": 0.05
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.16
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.675,
+      "B_anios": 0.325
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.98,
+      "B_anios": 0.02
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.8400000000000001,
+      "B_anios": 0.16
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.15
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.48,
+      "B_anios": 0.52
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.965,
+      "B_anios": 0.035
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.805,
+      "B_anios": 0.195
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.31
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.63,
+      "B_anios": 0.37
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.965,
+      "B_anios": 0.035
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.815,
+      "B_anios": 0.185
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 1.69
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.335,
+      "B_anios": 0.665
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.97,
+      "B_anios": 0.03
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.885,
+      "B_anios": 0.115
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.25
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.445,
+      "B_anios": 0.5549999999999999
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.98,
+      "B_anios": 0.02
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.9299999999999999,
+      "B_anios": 0.07
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.16
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.55,
+      "B_anios": 0.45
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.985,
+      "B_anios": 0.015
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.98,
+      "B_anios": 0.02
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.05
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.41000000000000003,
+      "B_anios": 0.59
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.975,
+      "B_anios": 0.025
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.8300000000000001,
+      "B_anios": 0.16999999999999998
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.07
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.64,
+      "B_anios": 0.36
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.935,
+      "B_anios": 0.065
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.895,
+      "B_anios": 0.105
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.42
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.575,
+      "B_anios": 0.425
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.975,
+      "B_anios": 0.025
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.94,
+      "B_anios": 0.060000000000000005
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.45
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.315,
+      "B_anios": 0.685
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.965,
+      "B_anios": 0.035
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.75,
+      "B_anios": 0.25
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.66
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.5700000000000001,
+      "B_anios": 0.43
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.9450000000000001,
+      "B_anios": 0.055
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.8300000000000001,
+      "B_anios": 0.16999999999999998
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.31
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.45999999999999996,
+      "B_anios": 0.54
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.91,
+      "B_anios": 0.09
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.73,
+      "B_anios": 0.27
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.34
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.31,
+      "B_anios": 0.69
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.975,
+      "B_anios": 0.025
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.895,
+      "B_anios": 0.10500000000000001
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 1.67
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.375,
+      "B_anios": 0.625
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.97,
+      "B_anios": 0.03
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.88,
+      "B_anios": 0.12000000000000001
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.13
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.665,
+      "B_anios": 0.33499999999999996
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.9450000000000001,
+      "B_anios": 0.055
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.92,
+      "B_anios": 0.08
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.54
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.395,
+      "B_anios": 0.605
+     },
+     "elige": "B_anios",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.99,
+      "B_anios": 0.01
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.825,
+      "B_anios": 0.175
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.18
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.59,
+      "B_anios": 0.41000000000000003
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.9299999999999999,
+      "B_anios": 0.07
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.885,
+      "B_anios": 0.11499999999999999
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.31
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "se_lee": {
+     "probabilidades": {
+      "A_nota": 0.55,
+      "B_anios": 0.44999999999999996
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "A_nota",
+       "B_anios"
+      ],
+      [
+       "A_nota",
+       "B_anios"
+      ]
+     ]
+    },
+    "menos_tedioso": {
+     "probabilidades": {
+      "A_nota": 0.975,
+      "B_anios": 0.025
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    },
+    "la_llenarias": {
+     "probabilidades": {
+      "A_nota": 0.86,
+      "B_anios": 0.14
+     },
+     "elige": "A_nota",
+     "ordenes": [
+      [
+       "B_anios",
+       "A_nota"
+      ],
+      [
+       "B_anios",
+       "A_nota"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": {
+     "score": 2.48
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.448448275862069,
+      0.43475
+     ],
+     "B_anios": [
+      0.5515517241379311,
+      0.56525
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9678431372549019,
+      0.965
+     ],
+     "B_anios": [
+      0.03215686274509804,
+      0.035
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.8821568627450981,
+      0.87125
+     ],
+     "B_anios": [
+      0.11784313725490196,
+      0.12875
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.7376388888888888,
+      0.7376388888888888
+     ],
+     "B_anios": [
+      0.2623611111111111,
+      0.2623611111111111
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.131372549019608,
+     2.1804166666666664
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.40222222222222226,
+      0.40222222222222226
+     ],
+     "B_anios": [
+      0.5977777777777777,
+      0.5977777777777777
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.7376388888888888,
+      0.7376388888888888
+     ],
+     "B_anios": [
+      0.2623611111111111,
+      0.2623611111111111
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.481078431372549,
+      0.4835416666666667
+     ],
+     "B_anios": [
+      0.518921568627451,
+      0.5164583333333334
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9678431372549019,
+      0.965
+     ],
+     "B_anios": [
+      0.03215686274509804,
+      0.035
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.8821568627450981,
+      0.87125
+     ],
+     "B_anios": [
+      0.11784313725490196,
+      0.12875
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.131372549019608,
+     2.1804166666666664
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.495,
+      0.495
+     ],
+     "B_anios": [
+      0.505,
+      0.505
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.69,
+      0.69
+     ],
+     "B_anios": [
+      0.31,
+      0.31
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.22749999999999998,
+      0.22749999999999998
+     ],
+     "B_anios": [
+      0.7725,
+      0.7725
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.515,
+      0.515
+     ],
+     "B_anios": [
+      0.485,
+      0.485
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.5900000000000001,
+      0.5900000000000001
+     ],
+     "B_anios": [
+      0.41000000000000003,
+      0.41000000000000003
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.8500000000000001,
+      0.8500000000000001
+     ],
+     "B_anios": [
+      0.15000000000000002,
+      0.15000000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.28750000000000003,
+      0.28750000000000003
+     ],
+     "B_anios": [
+      0.7125,
+      0.7125
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.7575000000000001,
+      0.7575000000000001
+     ],
+     "B_anios": [
+      0.24250000000000002,
+      0.24250000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.3275,
+      0.3275
+     ],
+     "B_anios": [
+      0.6725000000000001,
+      0.6725000000000001
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.6025,
+      0.6025
+     ],
+     "B_anios": [
+      0.39749999999999996,
+      0.39749999999999996
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.6383333333333333,
+      0.6383333333333333
+     ],
+     "B_anios": [
+      0.36166666666666664,
+      0.36166666666666664
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.8383333333333334,
+      0.8383333333333334
+     ],
+     "B_anios": [
+      0.16166666666666665,
+      0.16166666666666665
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.6066666666666666,
+      0.6066666666666666
+     ],
+     "B_anios": [
+      0.39333333333333337,
+      0.39333333333333337
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.8516666666666666,
+      0.8516666666666666
+     ],
+     "B_anios": [
+      0.14833333333333334,
+      0.14833333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.6275,
+      0.6275
+     ],
+     "B_anios": [
+      0.3725,
+      0.3725
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.9,
+      0.9
+     ],
+     "B_anios": [
+      0.1,
+      0.1
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.39,
+      0.39
+     ],
+     "B_anios": [
+      0.61,
+      0.61
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.495,
+      0.495
+     ],
+     "B_anios": [
+      0.505,
+      0.505
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.4083333333333334,
+      0.4083333333333334
+     ],
+     "B_anios": [
+      0.5916666666666667,
+      0.5916666666666667
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.7816666666666666,
+      0.7816666666666666
+     ],
+     "B_anios": [
+      0.21833333333333335,
+      0.21833333333333335
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.18000000000000002,
+      0.18000000000000002
+     ],
+     "B_anios": [
+      0.82,
+      0.82
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.6124999999999999,
+      0.6124999999999999
+     ],
+     "B_anios": [
+      0.3875,
+      0.3875
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.27125,
+      0.27125
+     ],
+     "B_anios": [
+      0.72875,
+      0.72875
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.70125,
+      0.70125
+     ],
+     "B_anios": [
+      0.29875,
+      0.29875
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.3,
+      0.3
+     ],
+     "B_anios": [
+      0.7,
+      0.7
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.8225,
+      0.8225
+     ],
+     "B_anios": [
+      0.1775,
+      0.1775
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.32,
+      0.32
+     ],
+     "B_anios": [
+      0.68,
+      0.68
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.6116666666666667,
+      0.6116666666666667
+     ],
+     "B_anios": [
+      0.38833333333333336,
+      0.38833333333333336
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.4675,
+      0.4675
+     ],
+     "B_anios": [
+      0.5325,
+      0.5325
+     ]
+    },
+    "ganas_de_ir": {
+     "A_nota": [
+      0.8400000000000001,
+      0.8400000000000001
+     ],
+     "B_anios": [
+      0.16,
+      0.16
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.3425,
+      0.3425
+     ],
+     "B_anios": [
+      0.6575,
+      0.6575
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9724999999999999,
+      0.9724999999999999
+     ],
+     "B_anios": [
+      0.0275,
+      0.0275
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.8875,
+      0.8875
+     ],
+     "B_anios": [
+      0.11250000000000002,
+      0.11250000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     1.9,
+     1.9
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.44499999999999995,
+      0.44499999999999995
+     ],
+     "B_anios": [
+      0.555,
+      0.555
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.97,
+      0.97
+     ],
+     "B_anios": [
+      0.030000000000000002,
+      0.030000000000000002
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.845,
+      0.845
+     ],
+     "B_anios": [
+      0.155,
+      0.155
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.555,
+     2.555
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.49750000000000005,
+      0.49750000000000005
+     ],
+     "B_anios": [
+      0.5025,
+      0.5025
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9824999999999999,
+      0.9824999999999999
+     ],
+     "B_anios": [
+      0.017499999999999998,
+      0.0175
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.9550000000000001,
+      0.955
+     ],
+     "B_anios": [
+      0.045000000000000005,
+      0.045000000000000005
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.105,
+     2.105
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.3666666666666667,
+      0.3666666666666667
+     ],
+     "B_anios": [
+      0.6333333333333333,
+      0.6333333333333334
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9816666666666668,
+      0.9816666666666666
+     ],
+     "B_anios": [
+      0.01833333333333333,
+      0.018333333333333333
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.9233333333333333,
+      0.9233333333333333
+     ],
+     "B_anios": [
+      0.07666666666666666,
+      0.07666666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.0233333333333334,
+     2.0233333333333334
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.5525000000000001,
+      0.5525
+     ],
+     "B_anios": [
+      0.4475,
+      0.4475
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.965,
+      0.965
+     ],
+     "B_anios": [
+      0.035,
+      0.035
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.87125,
+      0.87125
+     ],
+     "B_anios": [
+      0.12875,
+      0.12875
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.06,
+     2.06
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.5700000000000001,
+      0.5700000000000001
+     ],
+     "B_anios": [
+      0.43,
+      0.43
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9524999999999999,
+      0.9524999999999999
+     ],
+     "B_anios": [
+      0.0475,
+      0.0475
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.8725,
+      0.8725
+     ],
+     "B_anios": [
+      0.1275,
+      0.1275
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.395,
+     2.395
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.53,
+      0.53
+     ],
+     "B_anios": [
+      0.47,
+      0.47
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9675,
+      0.9675
+     ],
+     "B_anios": [
+      0.0325,
+      0.0325
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.8725,
+      0.8725
+     ],
+     "B_anios": [
+      0.1275,
+      0.1275
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.3600000000000003,
+     2.3600000000000003
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.515,
+      0.515
+     ],
+     "B_anios": [
+      0.485,
+      0.485
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9275,
+      0.9275
+     ],
+     "B_anios": [
+      0.0725,
+      0.0725
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.78,
+      0.78
+     ],
+     "B_anios": [
+      0.22,
+      0.22
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.325,
+     2.325
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.4816666666666667,
+      0.4816666666666667
+     ],
+     "B_anios": [
+      0.5183333333333334,
+      0.5183333333333334
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9666666666666667,
+      0.9666666666666667
+     ],
+     "B_anios": [
+      0.03333333333333333,
+      0.03333333333333333
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.835,
+      0.835
+     ],
+     "B_anios": [
+      0.165,
+      0.165
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.0833333333333335,
+     2.0833333333333335
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "se_lee": {
+     "A_nota": [
+      0.525,
+      0.525
+     ],
+     "B_anios": [
+      0.475,
+      0.475
+     ]
+    },
+    "menos_tedioso": {
+     "A_nota": [
+      0.9550000000000001,
+      0.9550000000000001
+     ],
+     "B_anios": [
+      0.045,
+      0.045
+     ]
+    },
+    "la_llenarias": {
+     "A_nota": [
+      0.8625,
+      0.8625
+     ],
+     "B_anios": [
+      0.13749999999999998,
+      0.13749999999999998
+     ]
+    }
+   },
+   "escalas": {
+    "fotos": [
+     2.245,
+     2.245
+    ]
+   }
+  }
+ }
+}

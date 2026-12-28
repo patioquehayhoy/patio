@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
 import { Field, fieldTouch } from '@/components/field';
-import { Group, GroupLabel } from '@/components/group';
+import { Group, GroupLabel, Row } from '@/components/group';
 import { LoadError } from '@/components/load-error';
 import { Loading } from '@/components/loading';
 import { FormShape } from '@/components/placeholder';
@@ -262,6 +262,17 @@ export default function PerfilScreen() {
             </TouchableOpacity>
           </Group>
         </View>
+
+        {/* ── TU HISTORIA ── opcional (28 dic 2026): la ficha la abre desde «Abrió en». */}
+        {!!negocioId && (
+          <View style={s.block}>
+            <GroupLabel>Tu historia</GroupLabel>
+            <Group>
+              <Row title="Cuenta cómo empezó tu negocio" sub="Opcional. La gente la ve al tocar «Abrió en» en tu ficha." chevron
+                onPress={() => router.push({ pathname: '/historia-editar', params: { id: negocioId } })} />
+            </Group>
+          </View>
+        )}
 
         {/* ── TU MENÚ ── cada cuándo cambia; decide el aviso (diario o una vez al mes). */}
         <View style={s.block}>

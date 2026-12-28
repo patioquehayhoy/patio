@@ -426,3 +426,16 @@ const s = StyleSheet.create({
   hoyPhoto: { flex: 1, aspectRatio: 1 },
   hoyButton: { marginTop: 12 },
 });
+
+/** La historia de un lugar (`app/historia/[id].tsx`): título, quién, una foto de orilla a orilla y la nota. */
+export function StoryShape() {
+  const { width } = useWindowDimensions();
+  return (
+    <View>
+      <Line type={Type.screen} width="58%" />
+      <Line type={Type.note} width="44%" style={{ marginTop: 4 }} />
+      <Bone width={width} height={Math.round(width * 0.75)} radius={0} style={{ marginTop: 24, marginLeft: -Layout.screen }} />
+      {['92%', '86%', '64%'].map((line) => <Line key={line} type={{ fontSize: 17, lineHeight: 22 }} width={line as DimensionValue} style={{ marginTop: 6 }} />)}
+    </View>
+  );
+}

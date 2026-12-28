@@ -56,7 +56,7 @@ const HERO_ASSETS = [
 const PUSHED = [
   'ajustes', 'perfil', 'resenas', 'notificaciones', 'tu-cuenta', 'privacidad', 'eliminar-cuenta', 'plan',
   'equipo', 'registro-actividad', 'codigo', 'soporte', 'manifiesto', 'avisos', 'avisos-lugares',
-  'perfil-editar', 'perfil-comunidad', 'punto-editar', 'patio-smart', 'preview',
+  'perfil-editar', 'historia-editar', 'perfil-comunidad', 'punto-editar', 'patio-smart', 'preview',
   'avisar', 'aviso-especial', 'comunidad-acceso', 'fondero-acceso',
 ] as const;
 const PUSHED_OPTIONS = { headerShown: false, animation: 'slide_from_right' } as const;
@@ -167,6 +167,7 @@ function RootStack() {
         {/* Tu lista es una página (25 dic 2026): entra desde la derecha como la de alguien, y
             «Agregar lugares» sube desde abajo a pantalla completa, con «Listo». */}
         <Stack.Screen name="coleccion/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
+        <Stack.Screen name="historia/[id]" options={{ headerShown: false, presentation: 'transparentModal', animation: 'none', contentStyle: { backgroundColor: 'transparent' } }} />
         <Stack.Screen name="agregar-lugares/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />
         {/* Comentarios de un post: una hoja encima de lo que se comenta (ella misma sube y baja). */}
         <Stack.Screen name="aviso/[id]" options={{ headerShown: false, presentation: 'fullScreenModal', animation: 'slide_from_bottom' }} />

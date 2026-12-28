@@ -232,7 +232,7 @@ al presionar, el dato flota sobre la barra en una etiqueta en tinta (`Tip`: «10
 bajo el titular (se quitaron el sol y la luna) y, después de cerrar, las horas hasta las 22 en puntitos
 con «cerrado». «Lo que más gustó hoy» (`components/liked-dishes.tsx`) con su barra de proporción quita
 el renglón de «me gusta» de «Lo de hoy». En Semana, la línea con área contra la semana pasada punteada
-(`components/week-line.tsx`, react-native-svg desde el 27 dic; sin el módulo nativo, las barras). Parco:
+(`components/week-line.tsx`, sin SVG ni build: tramos girados, el área en franjas con degradado y la pasada en rayitas). Parco:
 el contraste de tinta y blanco en las barras no lo convence; los colores se revisan en otra ronda.
 
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,

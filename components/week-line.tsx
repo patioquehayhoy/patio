@@ -1,51 +1,97 @@
-import { useState } from 'react';
-import { NativeModules, StyleSheet, Text, TurboModuleRegistry, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Fragment, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 
 import type { BusinessDay } from '@/lib/business-days';
 import type { FonderoColors } from '@/lib/fondero-palette';
 import { Type } from '@/lib/theme';
 import { noWidowSegments } from '@/lib/typography';
-import { WeekBars } from '@/components/week-bars';
 
 // «Tu semana» como línea con su área (Parco, 27 dic 2026, still
 // docs/design/hoy-final-divan-2026-12-27.png, el «Revenue» de @divan_raj): esta semana en acento
 // con un área que se desvanece, la pasada punteada en gris y un punto en hoy. El día que cierras no
-// corta la línea: pasa de largo y su eje dice «cierras». Pide react-native-svg: en una app de
-// desarrollo sin ese módulo (build anterior) se dibujan las barras de siempre (`WeekBars`).
+// corta la línea: pasa de largo y su eje dice «cierras». Sin SVG ni build nuevo, como la gráfica de la
+// hora: la curva son tramos cortos girados, el área franjas de 2 pt con su degradado y la pasada,
+// rayitas de 4 cada 8.
 
 const PLOT = 112;
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const LETTER = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 const weekdayOf = (day: string) => new Date(`${day}T12:00:00Z`).getUTCDay();
 
-const hasSvg = (() => {
-  try {
-    return !!(TurboModuleRegistry.get('RNSVGSvgViewModule') ?? NativeModules.RNSVGSvgViewModule);
-  } catch {
-    return false;
-  }
-})();
-
 type Point = [number, number];
 
-/** Curva suave entre puntos: cada tramo sale y llega horizontal. */
-function curve(points: Point[]): string {
-  if (!points.length) return '';
-  let out = `M${points[0][0].toFixed(1)},${points[0][1].toFixed(1)}`;
+/** La curva suave entre puntos (cada tramo sale y llega horizontal), en puntos cada pocos pt. */
+function sample(points: Point[]): Point[] {
+  if (points.length < 2) return points;
+  const out: Point[] = [points[0]];
   for (let index = 1; index < points.length; index += 1) {
     const [x0, y0] = points[index - 1];
     const [x1, y1] = points[index];
     const cx = (x0 + x1) / 2;
-    out += ` C${cx.toFixed(1)},${y0.toFixed(1)} ${cx.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+    for (let step = 1; step <= 16; step += 1) {
+      const t = step / 16;
+      const u = 1 - t;
+      out.push([u * u * u * x0 + 3 * u * u * t * cx + 3 * u * t * t * cx + t * t * t * x1, u * u * u * y0 + 3 * u * u * t * y0 + 3 * u * t * t * y1 + t * t * t * y1]);
+    }
   }
   return out;
 }
 
+/** Un tramo de línea: una caja girada que se alarga medio grosor por lado (uniones redondas). */
+function Segment({ from, to, color, size }: { from: Point; to: Point; color: string; size: number }) {
+  const length = Math.hypot(to[0] - from[0], to[1] - from[1]) + size;
+  const angle = Math.atan2(to[1] - from[1], to[0] - from[0]);
+  return <View style={{ position: 'absolute', height: size, borderRadius: size / 2, backgroundColor: color, left: (from[0] + to[0]) / 2 - length / 2, top: (from[1] + to[1]) / 2 - size / 2, width: length, transform: [{ rotate: `${angle}rad` }] }} />;
+}
+
+/** Rayitas de `on` cada `on + off` a lo largo de la curva. */
+function dashes(line: Point[], on: number, off: number): [Point, Point][] {
+  const out: [Point, Point][] = [];
+  let at = 0;
+  let drawing = true;
+  let left = on;
+  let start: Point = line[0];
+  for (let index = 1; index < line.length; index += 1) {
+    let from = line[index - 1];
+    const to = line[index];
+    let length = Math.hypot(to[0] - from[0], to[1] - from[1]);
+    while (length >= left) {
+      const k = left / length;
+      const cut: Point = [from[0] + (to[0] - from[0]) * k, from[1] + (to[1] - from[1]) * k];
+      if (drawing) out.push([start, cut]);
+      drawing = !drawing;
+      start = cut;
+      from = cut;
+      length -= left;
+      left = drawing ? on : off;
+    }
+    left -= length;
+    at += length;
+  }
+  if (drawing && at) out.push([start, line[line.length - 1]]);
+  return out;
+}
+
+/** La altura de la curva en x (entre sus dos puntos más cercanos). */
+function yAt(line: Point[], x: number): number {
+  const index = line.findIndex((point) => point[0] >= x);
+  if (index <= 0) return line[Math.max(0, index)][1];
+  const [x0, y0] = line[index - 1];
+  const [x1, y1] = line[index];
+  return x1 === x0 ? y1 : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
+}
+
+/** El acento con su transparencia. */
+function tint(hex: string, alpha: number): string {
+  const value = hex.replace('#', '');
+  if (value.length !== 6) return hex;
+  const [r, g, b] = [0, 2, 4].map((at) => parseInt(value.slice(at, at + 2), 16));
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
 export function WeekLine({ week, previous, c }: { week: BusinessDay[]; previous: BusinessDay[]; c: FonderoColors }) {
   const [width, setWidth] = useState(0);
-  if (!hasSvg) return <WeekBars week={week} previous={previous} c={c} />;
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const Svg = require('react-native-svg') as typeof import('react-native-svg');
   const s = makeStyles(c);
   const last = week.length - 1;
   const isClosed = (day: BusinessDay, index: number) => !day.views && !day.published && index < last;
@@ -58,7 +104,17 @@ export function WeekLine({ week, previous, c }: { week: BusinessDay[]; previous:
   const now: Point[] = week.flatMap((day, index) => (isClosed(day, index) ? [] : [[x(index), y(day.views)] as Point]));
   const before: Point[] = previous.flatMap((day, index) => (!day.views && !day.published ? [] : [[x(index), y(day.views)] as Point]));
   const end = now[now.length - 1];
-  const area = now.length > 1 ? `${curve(now)} L${now[now.length - 1][0].toFixed(1)},${PLOT} L${now[0][0].toFixed(1)},${PLOT} Z` : '';
+  const line = sample(now);
+  const past = sample(before);
+  // El área: franjas de 2 pt desde la curva hasta abajo, del 22 % del acento a nada, como un
+  // degradado que empieza en lo más alto de la curva.
+  const highest = Math.min(PLOT, ...line.map((point) => point[1]));
+  const strips: { left: number; width: number; top: number }[] = [];
+  if (line.length > 1) {
+    for (let left = Math.round(line[0][0]); left < Math.round(line[line.length - 1][0]); left += 2) {
+      strips.push({ left, width: Math.min(2, Math.round(line[line.length - 1][0]) - left), top: yAt(line, left + 1) });
+    }
+  }
 
   return (
     <View
@@ -76,19 +132,20 @@ export function WeekLine({ week, previous, c }: { week: BusinessDay[]; previous:
       {!!sub && <Text style={s.sub}>{sub}</Text>}
       <View style={s.plot} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
         {!!width && (
-          <Svg.default width={width} height={PLOT} style={s.svg}>
-            <Svg.Defs>
-              <Svg.LinearGradient id="weekArea" x1="0" y1="0" x2="0" y2="1">
-                <Svg.Stop offset="0" stopColor={c.accent} stopOpacity={0.22} />
-                <Svg.Stop offset="1" stopColor={c.accent} stopOpacity={0} />
-              </Svg.LinearGradient>
-            </Svg.Defs>
-            {[0.5, PLOT / 2, PLOT - 0.5].map((line) => <Svg.Line key={line} x1={0} x2={width} y1={line} y2={line} stroke={c.border} strokeWidth={StyleSheet.hairlineWidth} />)}
-            {before.length > 1 && <Svg.Path d={curve(before)} fill="none" stroke={c.textMute} strokeWidth={1.5} strokeDasharray="4 4" />}
-            {!!area && <Svg.Path d={area} fill="url(#weekArea)" />}
-            {now.length > 1 && <Svg.Path d={curve(now)} fill="none" stroke={c.accent} strokeWidth={2.5} strokeLinecap="round" />}
-            {!!end && <Svg.Circle cx={end[0]} cy={end[1]} r={4.5} fill={c.accent} stroke={c.surface} strokeWidth={2} />}
-          </Svg.default>
+          <>
+            {[0, PLOT / 2, PLOT - StyleSheet.hairlineWidth].map((top) => <View key={top} style={[s.grid, { top }]} />)}
+            {dashes(past, 4, 4).map(([from, to], index) => <Segment key={`p${index}`} from={from} to={to} color={c.textMute} size={1.5} />)}
+            {strips.map((strip) => (
+              <LinearGradient
+                key={strip.left}
+                pointerEvents="none"
+                colors={[tint(c.accent, 0.22 * (1 - (strip.top - highest) / Math.max(1, PLOT - highest))), tint(c.accent, 0)]}
+                style={{ position: 'absolute', left: strip.left, width: strip.width, top: strip.top, bottom: 0 }}
+              />
+            ))}
+            {line.slice(1).map((point, index) => <Fragment key={`n${index}`}><Segment from={line[index]} to={point} color={c.accent} size={2.5} /></Fragment>)}
+            {!!end && <View style={[s.ring, { left: end[0] - 6.5, top: end[1] - 6.5 }]}><View style={s.dot} /></View>}
+          </>
         )}
       </View>
       <View style={s.axis}>
@@ -116,7 +173,9 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   bold: { fontWeight: '700' },
   sub: { ...Type.note, marginTop: 2, color: c.textSecondary },
   plot: { height: PLOT, marginTop: 16 },
-  svg: { overflow: 'visible' },
+  grid: { position: 'absolute', left: 0, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.border },
+  ring: { position: 'absolute', width: 13, height: 13, borderRadius: 6.5, alignItems: 'center', justifyContent: 'center', backgroundColor: c.surface },
+  dot: { width: 9, height: 9, borderRadius: 4.5, backgroundColor: c.accent },
   axis: { height: 16, marginTop: 8 },
   axisText: { ...Type.caption, position: 'absolute', top: 0, width: 56, textAlign: 'center', color: c.textMute },
   legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4, marginTop: 12 },

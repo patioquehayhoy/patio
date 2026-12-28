@@ -26,6 +26,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Revisión: Semana sin «cierras», vista previa, «Ver en tu ficha», ficha sin menú, «Se acabó» legible, Mapa sin red.
 - [x] Tipo de lugar editable, 2 veces cada 14 días (migración 20261228210000 aplicada).
 - [x] Colores de las gráficas: aprobados como están.
+- [x] Switch a 32 de alto; «Lo que más gusta de tu menú»; vistas 154 días; pendientes en su recuadro; vacíos al centro.
+- [ ] «Elegir lugares» vacío con `EmptyState` (hoy texto suelto).
 - [ ] **QA de Parco** de todo lo anterior en el iPhone.
 - [ ] Brandbook con los cambios del 28 dic.
 

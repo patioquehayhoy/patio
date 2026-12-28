@@ -3,7 +3,7 @@
 ## Cierre 2026-12-28, noche (Claude) · revisión cerrada — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 28 dic, noche: Editar B, Hoy, «Sin contestar», las seis pantallas de
-la revisión y el tipo de lugar editable. Todo aplicado en Supabase. **Siguiente:** QA de Parco en su iPhone y el brandbook.
+la revisión y el tipo de lugar editable. Después: switch a 32, «Lo que más gusta de tu menú», vistas 154 días, pendientes en su recuadro y vacíos al centro. Todo aplicado en Supabase. **Siguiente:** QA de Parco en su iPhone y el brandbook.
 
 ## Cierre 2026-12-28 (Claude) · Negocio nuevo — retomar aquí
 

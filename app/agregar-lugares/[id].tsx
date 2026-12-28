@@ -15,6 +15,7 @@ import { PatioIdentityIcon } from '@/components/patio-identity-icon';
 import { ListShape } from '@/components/placeholder';
 import { PlaceName } from '@/components/place-list';
 import { SearchField } from '@/components/search-field';
+import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 import { TextButton } from '@/components/text-button';
 import { getCollection, setPatiosInCollection } from '@/lib/collections';
 import { getFavoritePatioIds, peekFavoritePatioIds } from '@/lib/favorites';
@@ -140,6 +141,8 @@ export default function AddPlacesScreen() {
   };
 
   const nothingYet = !recentPlaces.length && !followedPlaces.length;
+  // El vacío va al centro de lo que se ve: con el teclado abierto, arriba de él.
+  const { keyboardInset } = useSheetKeyboard();
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -157,12 +160,12 @@ export default function AddPlacesScreen() {
         : state === 'missing' ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>
         : (
           <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
-            contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
+            contentContainerStyle={{ flexGrow: 1, paddingBottom: keyboardInset ? keyboardInset + Layout.end : insets.bottom + Layout.end }}>
             {asked ? (found.length
               ? <Group style={s.found}>{found.map(row)}</Group>
-              : <EmptyState icon="search-outline" title={noResultsTitle(query)} minHeight={320} />
+              : <EmptyState icon="search-outline" title={noResultsTitle(query)} />
             ) : nothingYet ? (
-              <EmptyState icon="search-outline" title="Busca un lugar para agregarlo" minHeight={320} />
+              <EmptyState icon="search-outline" title="Busca un lugar para agregarlo" />
             ) : <>
               {!!recentPlaces.length && <GroupLabel>vistos hace poco</GroupLabel>}
               {!!recentPlaces.length && <Group>{recentPlaces.map(row)}</Group>}

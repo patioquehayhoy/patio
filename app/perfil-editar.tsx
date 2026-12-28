@@ -1,7 +1,6 @@
-import { router, useNavigation } from 'expo-router';
+import { router, useFocusEffect, useNavigation } from 'expo-router';
 import { usePreventRemove } from '@react-navigation/native';
-import { useRef } from 'react';
-import { BlurView } from 'expo-blur';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
   Alert,
@@ -14,9 +13,9 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/components/button';
 import { Field, fieldTouch } from '@/components/field';
-import { Group, GroupLabel, Row } from '@/components/group';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { TextButton } from '@/components/text-button';
 import { LoadError } from '@/components/load-error';
 import { Loading } from '@/components/loading';
 import { FormShape } from '@/components/placeholder';
@@ -32,10 +31,9 @@ import { PlacePhotoPicker } from '@/components/place-photo-picker';
 import { BusinessPaymentSelector } from '@/components/business-payment-selector';
 import { BusinessContactEditor } from '@/components/business-contact-editor';
 import { BusinessTransferEditor } from '@/components/business-transfer-editor';
-import { BusinessRhythmEditor } from '@/components/business-rhythm-editor';
-import { BusinessWhereEditor } from '@/components/business-where-editor';
 import { BusinessScheduleEditor } from '@/components/business-schedule-editor';
-import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
+import { loadWhereTheySell, type WhereTheySell } from '@/lib/business-places';
+import { fetchPlaceStory } from '@/lib/place-story';
 
 const MAX_DESCRIPCION = TEXT_LIMITS.businessDescription;
 const MAX_UBICACION   = TEXT_LIMITS.address;
@@ -45,34 +43,33 @@ function makeStyles(theme: Theme) {
     container:          { flex: 1, backgroundColor: t.bg },
     scroll:             { flex: 1 },
     scrollContent:      { paddingHorizontal: Layout.screen, paddingBottom: Layout.floor },
-    pageTitle:          { ...Type.title, color: t.text, marginTop: 4 },
-    // Barra Guardar fija abajo (glass)
-    saveBar:            { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: Layout.screen, paddingTop: 12, overflow: 'hidden' },
-    saveBarBorder:      { position: 'absolute', top: 0, left: 0, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: t.border },
+    // El logo encima de la foto, a 12 de su orilla y colgando 28 abajo (Parco, 28 dic 2026).
+    cover:              { marginTop: 8 },
     fieldNote:          { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 6 },
     fieldNoteText:      { ...Type.note, marginTop: 8, color: t.textSecondary },
-    blockNote:          { ...Type.note, marginTop: 8, paddingHorizontal: Layout.inset, color: t.textSecondary },
+    accountNote:        { ...Type.note, marginTop: 24, paddingHorizontal: Layout.inset, color: t.textMute },
     lockedRow:          { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-    lockedValue:        { flexShrink: 1, fontSize: 16, lineHeight: 21, fontWeight: '400', color: t.text },
-    lockedHint:         { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
+    lockedValue:        { flexShrink: 1, ...Type.row, fontWeight: '400', color: t.text },
+    lockedHint:         { ...Type.body, color: t.textSecondary },
     locationBtn:        { flexDirection: 'row', alignItems: 'center', gap: 4, paddingTop: 12, paddingBottom: 2, alignSelf: 'flex-start' },
-    locationBtnText:    { flexShrink: 1, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
-    // Sections
-    block:              {},
-    blockHelp:          { ...Type.note, marginBottom: 12, paddingHorizontal: Layout.inset, color: t.textSecondary },
+    locationBtnText:    { flexShrink: 1, ...Type.note, color: t.textSecondary },
   });
 }
+
+const WHERE_ROW: Record<WhereTheySell['modalidad'], { title: string; icon: 'storefront-outline' | 'calendar-outline' | 'bicycle-outline' }> = {
+  local: { title: 'En mi local', icon: 'storefront-outline' },
+  itinerante: { title: 'En tianguis o sobre ruedas', icon: 'calendar-outline' },
+  domicilio: { title: 'Solo a domicilio', icon: 'bicycle-outline' },
+};
 
 
 // ─── Main Screen ──────────────────────────────────────────────────────────────
 export default function PerfilScreen() {
   const { theme } = useTheme();
   const s = makeStyles(theme);
-  const sc = settingsColors(theme);
   const insets = useSafeAreaInsets();
   const {
     descripcion,
-    email,
     fotoUrl,
     negocioId,
     setFotoUrl,
@@ -92,7 +89,6 @@ export default function PerfilScreen() {
     handleBack,
     handleMarkLocation,
     handleSaveAll,
-    handleSignOut,
     isDirty,
     missingLabel,
     nameError,
@@ -121,16 +117,50 @@ export default function PerfilScreen() {
   } = useFonderoProfileController();
   // «‹», deslizar para regresar y el botón de atrás preguntan lo mismo.
   const navigation = useNavigation();
-  const signingOut = useRef(false);
   usePreventRemove(isDirty, ({ data }) => {
-    if (signingOut.current) { navigation.dispatch(data.action); return; }
     Alert.alert('¿Descartar cambios?', 'Hiciste cambios que no has guardado. Si sales, se pierden.', [
       { text: 'Seguir editando', style: 'cancel' },
       { text: 'Descartar', style: 'destructive', onPress: () => navigation.dispatch(data.action) },
     ]);
   });
-  const blockedBy = !savedFlash ? missingLabel : null;
-  const saveLabel = isSaving ? 'Guardando…' : savedFlash ? 'Guardado' : blockedBy ?? 'Guardar cambios';
+  // «Listo» guarda y regresa; sin cambios, solo regresa. Si falta algo, lo dice (antes lo decía el botón de abajo).
+  const leaving = useRef(false);
+  const done = () => {
+    if (!isDirty) { router.back(); return; }
+    if (missingLabel) { Alert.alert(noWidow(missingLabel), noWidow('Complétalo para guardar tus cambios.')); return; }
+    leaving.current = true;
+    void handleSaveAll();
+  };
+  useEffect(() => {
+    if (savedFlash && leaving.current) { leaving.current = false; router.back(); }
+    if (!isSaving && !savedFlash) leaving.current = false;
+  }, [savedFlash, isSaving]);
+
+  // Lo que dicen las filas que abren otra pantalla: dónde vendes y tu historia. Se pone al día al volver.
+  const [where, setWhere] = useState<WhereTheySell | null>(null);
+  const [story, setStory] = useState<{ year: number | null; photos: number; written: boolean } | null>(null);
+  useFocusEffect(useCallback(() => {
+    if (!negocioId) return;
+    let active = true;
+    loadWhereTheySell(negocioId).then((value) => { if (active) setWhere(value); }).catch(() => {});
+    fetchPlaceStory(negocioId).then((value) => {
+      if (!active || !value) return;
+      setStory({ year: value.openedYear, photos: value.blocks.filter((block) => block.t === 'foto').length, written: value.blocks.length > 0 });
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [negocioId]));
+  const whereSub = where
+    ? where.modalidad === 'domicilio'
+      ? colonia || undefined
+      : [where.puntos.length ? (where.modalidad === 'itinerante'
+           ? `${where.puntos.length} ${where.puntos.length === 1 ? 'lugar' : 'lugares'}`
+           : `y ${where.puntos.length} ${where.puntos.length === 1 ? 'sucursal' : 'sucursales'} más`) : null]
+          .filter(Boolean).join(' · ') || undefined
+    : undefined;
+  const storySub = story?.written
+    ? [story.year ? `Desde ${story.year}` : null, story.photos ? `${story.photos} ${story.photos === 1 ? 'foto' : 'fotos'}` : null].filter(Boolean).join(' · ') || 'Escrita'
+    : 'Cuenta cómo empezó';
+  const listo = <TextButton label="Listo" tone="accent" busy={isSaving} onPress={done} accessibilityHint={isDirty ? 'Guarda tus cambios y regresa' : undefined} />;
 
   // El formulario solo existe con todo leído: si no, guardar escribiría encima de lo real.
   if (!ready || loadFailed) {
@@ -148,33 +178,23 @@ export default function PerfilScreen() {
 
   return (
     <View style={[s.container, { paddingTop: insets.top }]}>
-      <NavBar onBack={handleBack} />
+      <NavBar title="Editar negocio" onBack={handleBack} right={listo} />
       <ScrollView style={s.scroll} contentContainerStyle={s.scrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-        <Text style={s.pageTitle} accessibilityRole="header">{noWidow('Editar mi negocio')}</Text>
-        <Text style={s.fieldNoteText}>{noWidow('Nombre, dirección, horario y formas de pago que verá la gente en Patio.')}</Text>
-
-        {/* ── FOTO DEL LUGAR ── la misma del alta; se sube al elegirla. */}
-        <View style={s.block}>
-          <GroupLabel>Foto del lugar</GroupLabel>
+        {/* Editar mi negocio como una página (Parco, 28 dic 2026, opción B de docs/design/editar-negocio-b-2026-12-28.png):
+            sin textos de ayuda; la foto y el logo se tocan para cambiarlos, como la foto de tu perfil. */}
+        <View style={s.cover}>
           <PlacePhotoPicker
             negocioId={negocioId}
             photoUrl={fotoUrl}
             onChange={setFotoUrl}
             colors={{ surface: theme.surface, border: theme.border, text: theme.text, textSecondary: theme.textSecondary }}
           />
-          <Text style={s.blockNote}>{noWidow('Es lo primero que ve la gente en tu ficha: lo que mejor te sale o tu fachada. Horizontal, con luz de día y sin texto encima.')}</Text>
+          <BusinessLogoPicker badge negocioId={negocioId} logoUrl={logoUrl} name={nombre} onChange={setLogoUrl} />
         </View>
 
-        {/* ── LOGO ── opcional; se guarda aparte, después de ver cómo queda en las listas. */}
-        <View style={s.block}>
-          <GroupLabel>Logo (opcional)</GroupLabel>
-          <BusinessLogoPicker negocioId={negocioId} logoUrl={logoUrl} name={nombre} onChange={setLogoUrl} />
-          <Text style={s.blockNote}>{noWidow('Se ve chico junto a tu nombre en las listas. Cuadrado y con pocas letras. También sirve una foto de tu letrero.')}</Text>
-        </View>
-
-        {/* ── IDENTIDAD ── */}
-        <View style={s.block}>
-          <GroupLabel>Identidad</GroupLabel>
+        {/* ── TU NEGOCIO ── */}
+        <View>
+          <GroupLabel>Tu negocio</GroupLabel>
           <Group padded>
             <Field
               first
@@ -193,11 +213,9 @@ export default function PerfilScreen() {
                 <Ionicons name="alert-circle" size={14} color={theme.accent} />
                 <Text style={[s.fieldNoteText, { marginTop: 0, flexShrink: 1, color: theme.text }]} accessibilityLiveRegion="polite">{noWidow(nameError)}</Text>
               </View>
-            ) : (
-              <Text style={s.fieldNoteText}>{noWidow(nameLockedUntil
-                ? `Podrás cambiarlo a partir del ${nameLockedUntil.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.`
-                : 'Puedes cambiarlo dos veces cada 14 días.')}</Text>
-            )}
+            ) : nameLockedUntil ? (
+              <Text style={s.fieldNoteText}>{noWidow(`Podrás cambiarlo a partir del ${nameLockedUntil.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.`)}</Text>
+            ) : null}
             {/* El giro se elige en el alta y aquí solo se muestra: cambiarlo
                 mueve dónde aparece el lugar y rompe la lectura de sus
                 reseñas por giro. Como en Uber Eats y Rappi, el cambio se pide
@@ -224,10 +242,10 @@ export default function PerfilScreen() {
             {/* Lo dice el negocio, como la fecha de apertura de Google; la ficha lo
                 muestra como «Abrió en 1998». Opcional. */}
             <Field
-              label="Año en que abriste"
+              label="Abrió en"
               value={abrioEn}
               onChangeText={(v) => setAbrioEn(v.replace(/\D/g, '').slice(0, 4))}
-              placeholder="Opcional, por ejemplo 1998"
+              placeholder="Opcional"
               keyboardType="number-pad"
               maxLength={4}
               editable={ready}
@@ -265,40 +283,38 @@ export default function PerfilScreen() {
 
         {/* ── TU HISTORIA ── opcional (28 dic 2026): la ficha la abre desde «Abrió en». */}
         {!!negocioId && (
-          <View style={s.block}>
-            <GroupLabel>Tu historia</GroupLabel>
+          <Group style={{ marginTop: 24 }}>
+            <Row title="Tu historia" sub={storySub} chevron
+              onPress={() => router.push({ pathname: '/historia-editar', params: { id: negocioId } })} />
+          </Group>
+        )}
+
+        {/* ── DÓNDE VENDES ── su pantalla, como una dirección en Contactos; se guarda al elegir. */}
+        {!!negocioId && (
+          <View>
+            <GroupLabel>Dónde vendes</GroupLabel>
             <Group>
-              <Row title="Cuenta cómo empezó tu negocio" sub="Opcional. La gente la ve al tocar «Abrió en» en tu ficha." chevron
-                onPress={() => router.push({ pathname: '/historia-editar', params: { id: negocioId } })} />
+              <Row
+                lead={<IconTile icon={WHERE_ROW[where?.modalidad ?? 'local'].icon} />}
+                title={where ? WHERE_ROW[where.modalidad].title : 'Dónde vendes'}
+                sub={whereSub}
+                top
+                chevron
+                onPress={() => router.push('/donde-vendes')}
+              />
             </Group>
           </View>
         )}
 
-        {/* ── TU MENÚ ── cada cuándo cambia; decide el aviso (diario o una vez al mes). */}
-        <View style={s.block}>
-          <GroupLabel>Tu menú</GroupLabel>
-          <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Así sabemos cada cuándo recordarte. Se guarda en cuanto lo eliges.')}</Text>
-          <BusinessRhythmEditor colors={theme} negocioId={negocioId} />
-        </View>
-
-        {/* ── DÓNDE VENDES ── local y sucursales, tianguis o solo a domicilio; se guarda al elegir. */}
-        <View style={s.block}>
-          <GroupLabel>Dónde vendes</GroupLabel>
-          <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Así te encuentra la gente en el mapa. Se guarda en cuanto lo eliges.')}</Text>
-          <BusinessWhereEditor colors={theme} negocioId={negocioId} />
-        </View>
-
-        {/* ── HORARIO ── */}
-        <View style={s.block}>
+        {/* ── HORARIO ── el resumen abre el editor ahí mismo; el mismo editor del alta. */}
+        <View>
           <GroupLabel>Horario</GroupLabel>
-          <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Toca los días que abres y ajusta cada hora.')}</Text>
-          <BusinessScheduleEditor colors={theme} value={semanal} onChange={setSemanal} isDark={theme.isDark} />
+          <BusinessScheduleEditor colors={theme} value={semanal} onChange={setSemanal} isDark={theme.isDark} collapsible />
         </View>
 
         {/* ── PAGOS ── */}
-        <View style={s.block}>
+        <View>
           <GroupLabel>Cómo cobras</GroupLabel>
-          <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Marca todas las formas que aceptas.')}</Text>
           <BusinessPaymentSelector
             colors={theme}
             value={{ efectivo: pagosEfectivo, transferencia: pagosTrans, tarjeta: pagosTarjeta }}
@@ -312,17 +328,15 @@ export default function PerfilScreen() {
 
         {/* ── TRANSFERENCIA ── opcional; en la ficha, los pagos se abren con «Copiar» (17 dic 2026). */}
         {pagosTrans && (
-          <View style={s.block}>
+          <View>
             <GroupLabel>Para que te transfieran</GroupLabel>
-            <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Opcional. En tu ficha, al tocar «Transferencia», aparece tu cuenta con un botón para copiarla.')}</Text>
             <BusinessTransferEditor cuenta={cuenta} titular={titular} editable={ready} onChangeCuenta={setCuenta} onChangeTitular={setTitular} />
           </View>
         )}
 
         {/* ── CONTACTO ── opcional; en la ficha abre llamar o WhatsApp. */}
-        <View style={s.block}>
+        <View>
           <GroupLabel>Contacto</GroupLabel>
-          <Text style={s.blockHelp} allowFontScaling={true}>{noWidow('Opcional. Si tiene WhatsApp, la gente podrá escribirte desde tu ficha para preguntar qué hay.')}</Text>
           <BusinessContactEditor
             colors={theme}
             telefono={telefono}
@@ -333,28 +347,9 @@ export default function PerfilScreen() {
           />
         </View>
 
-        {/* ── CUENTA: correo + cerrar sesión ── */}
-        <View style={s.block}>
-          <GroupLabel>Cuenta</GroupLabel>
-          <SettingsGroup c={sc} flush>
-            <SettingsRow c={sc} icon="mail-outline" title={email || 'Sin correo'} />
-            <SettingsRow c={sc} icon="log-out-outline" title="Cerrar sesión" onPress={() => { signingOut.current = true; void handleSignOut().finally(() => { signingOut.current = false; }); }} />
-          </SettingsGroup>
-        </View>
-
+        {/* Correo y cerrar sesión viven en Ajustes → Tu cuenta: aquí solo va el negocio. */}
+        <Text style={s.accountNote}>{noWidow('Correo y cerrar sesión, en Ajustes → Tu cuenta.')}</Text>
       </ScrollView>
-
-      {/* Guardar: barra fija abajo, glass, solo con cambios pendientes.
-          Visibility + 80/20: la acción principal del Fondero siempre al alcance. */}
-      {(isDirty || savedFlash) && (
-        <View style={[s.saveBar, { paddingBottom: insets.bottom || 16 }]}>
-          <BlurView intensity={40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
-          <View style={s.saveBarBorder} />
-          {/* Un estado por momento: falta algo (gris, dice qué), listo
-              (naranja), guardando, guardado (hasta que vuelvas a editar). */}
-          <Button label={saveLabel} busy={isSaving} disabled={savedFlash || !!blockedBy} onPress={handleSaveAll} />
-        </View>
-      )}
 
     </View>
   );

@@ -19,7 +19,7 @@ const OPTIONS: { value: Ritmo; title: string; sub: string; icon: 'today-outline'
   { value: 'carta', title: 'Casi siempre es el mismo', sub: 'Tu carta se ve sola; te preguntamos una vez al mes por tus precios', icon: 'book-outline' },
 ];
 
-export function BusinessRhythmEditor({ colors, negocioId }: { colors: Theme; negocioId: string | null }) {
+export function BusinessRhythmEditor({ colors, negocioId, onChange }: { colors: Theme; negocioId: string | null; onChange?: (ritmo: Ritmo) => void }) {
   const sc = settingsColors(colors);
   const s = makeStyles(colors);
   const fallback = defaultRitmo(getTipoNegocio());
@@ -46,6 +46,7 @@ export function BusinessRhythmEditor({ colors, negocioId }: { colors: Theme; neg
     try {
       await saveRitmo(negocioId, next);
       await setCachedRitmo(next);
+      onChange?.(next);
       // El aviso cambia con el ritmo: diario o una vez al mes.
       syncPublishReminder(false).catch(() => {});
     } catch {

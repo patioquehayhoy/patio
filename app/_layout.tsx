@@ -56,7 +56,7 @@ const HERO_ASSETS = [
 const PUSHED = [
   'ajustes', 'perfil', 'resenas', 'notificaciones', 'tu-cuenta', 'privacidad', 'eliminar-cuenta', 'plan',
   'equipo', 'registro-actividad', 'codigo', 'soporte', 'manifiesto', 'avisos', 'avisos-lugares',
-  'perfil-editar', 'historia-editar', 'perfil-comunidad', 'punto-editar', 'patio-smart', 'preview',
+  'perfil-editar', 'donde-vendes', 'historia-editar', 'perfil-comunidad', 'punto-editar', 'patio-smart', 'preview',
   'avisar', 'aviso-especial', 'comunidad-acceso', 'fondero-acceso',
 ] as const;
 const PUSHED_OPTIONS = { headerShown: false, animation: 'slide_from_right' } as const;

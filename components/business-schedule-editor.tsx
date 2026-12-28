@@ -1,6 +1,7 @@
-import { Chip, DayDots } from '@/components/choice';
+import { DayDots } from '@/components/choice';
 import { Edge } from '@/components/edge';
-import { Group, GroupLabel } from '@/components/group';
+import { Group } from '@/components/group';
+import { TextButton } from '@/components/text-button';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
@@ -8,8 +9,8 @@ import * as Haptics from 'expo-haptics';
 import { useMemo, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
-import { hourLabel, type HorarioSemanal } from '@/lib/horario';
-import { Layout, Radius, Type } from '@/lib/theme';
+import { hourLabel, resumenHorarioFilas, type HorarioSemanal } from '@/lib/horario';
+import { Radius, Type } from '@/lib/theme';
 
 export type ScheduleEditorColors = {
   accent: string;
@@ -34,11 +35,6 @@ const DAYS = [
   { id: 0, short: 'DO', label: 'Domingo' },
 ];
 
-const PRESETS = [
-  { label: 'Lun–Vie', days: [1, 2, 3, 4, 5] },
-  { label: 'Fin de semana', days: [6, 0] },
-  { label: 'Todos', days: [0, 1, 2, 3, 4, 5, 6] },
-];
 
 function dateFromTime(value: string | null, fallback: string): Date {
   const [hours, minutes] = (value ?? fallback).split(':').map(Number);
@@ -62,7 +58,12 @@ type Props = {
   value: HorarioSemanal;
   onChange: (value: HorarioSemanal) => void;
   isDark?: boolean;
+  /** Arriba, el resumen («Lun–Sáb · 8:00 – 16:00») que abre y cierra el editor ahí mismo (Editar mi negocio). */
+  collapsible?: boolean;
 };
+
+/** Un día abierto, o todos los abiertos a la vez (`ALL`) cuando comparten hora. */
+const ALL = -1;
 
 /**
  * Editor canónico de Patio para días y horarios.
@@ -75,31 +76,17 @@ type Props = {
  * antes se cerraba sola a los 1.1 s y, si te detenías entre la hora y los minutos, se
  * cerraba en medio.
  */
-export function BusinessScheduleEditor({ colors, value, onChange, isDark = false }: Props) {
+export function BusinessScheduleEditor({ colors, value, onChange, isDark = false, collapsible = false }: Props) {
   const [activePicker, setActivePicker] = useState<{ dia: number; field: TimeField } | null>(null);
+  const [open, setOpen] = useState(!collapsible);
+  // Una sola hora para todos los días que abres, hasta que pides «Otra hora algún día» (Parco, 28 dic 2026,
+  // docs/design/editar-negocio-b-2026-12-28.png): antes cada día traía su Abre y su Cierra.
+  const [perDay, setPerDay] = useState(false);
 
   const selectedDays = useMemo(
     () => DAYS.filter(({ id }) => !value.find((entry) => entry.dia === id)?.cerrado),
     [value],
   );
-
-  const isPresetActive = (days: number[]) => {
-    const selected = selectedDays.map(({ id }) => id);
-    return selected.length === days.length && days.every((day) => selected.includes(day));
-  };
-
-  const applyPreset = (days: number[]) => {
-    Haptics.selectionAsync().catch(() => {});
-    onChange(value.map((day) => {
-      const open = days.includes(day.dia);
-      return {
-        ...day,
-        cerrado: !open,
-        abre: open ? day.abre ?? '08:00' : day.abre,
-        cierra: open ? day.cierra ?? '16:00' : day.cierra,
-      };
-    }));
-  };
 
   const toggleDay = (dia: number) => {
     Haptics.selectionAsync().catch(() => {});
@@ -116,71 +103,79 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
   };
 
   const updateTime = (dia: number, field: TimeField, next: Date) => {
-    onChange(value.map((day) => day.dia === dia
+    onChange(value.map((day) => (dia === ALL ? !day.cerrado : day.dia === dia)
       ? { ...day, [field]: timeFromDate(next) }
       : day));
   };
 
+  const openDays = selectedDays.map((item) => value.find((entry) => entry.dia === item.id)!);
+  const sameHours = openDays.every((day) => day.abre === openDays[0]?.abre && day.cierra === openDays[0]?.cierra);
+  const oneHour = !perDay && sameHours;
+  const shared = openDays[0];
+  const summary = resumenHorarioFilas(value).filter((row) => row.horas !== 'Cerrado');
+  const summaryDays = summary.length ? summary.map((row) => row.dias).join(', ') : 'Cerrado';
+  const summaryHours = summary.length && summary.every((row) => row.horas === summary[0].horas) ? summary[0].horas : '';
+
+  const timeButton = (dia: number, field: TimeField, label: string, time: string | null) => (
+    <TouchableOpacity
+      key={field}
+      accessibilityLabel={`${field === 'abre' ? 'Abre' : 'Cierra'}${label ? ` el ${label.toLowerCase()}` : ''}, ${displayTime(time, field === 'abre' ? '08:00' : '16:00')}`}
+      accessibilityRole="button"
+      activeOpacity={0.7}
+      onPress={() => {
+        Haptics.selectionAsync().catch(() => {});
+        setActivePicker({ dia, field });
+      }}
+      style={[s.pair, { backgroundColor: colors.fill }]}>
+      <Text style={[s.pairLabel, { color: colors.textSecondary }]} maxFontSizeMultiplier={1.6}>{field === 'abre' ? 'Abre' : 'Cierra'}</Text>
+      <Text style={[s.pairTime, { color: colors.text }]} maxFontSizeMultiplier={1.6}>{displayTime(time, field === 'abre' ? '08:00' : '16:00')}</Text>
+    </TouchableOpacity>
+  );
+
   return (
     <>
-      <View style={s.presets}>
-        {PRESETS.map((preset) => <Chip key={preset.label} label={preset.label} selected={isPresetActive(preset.days)} onPress={() => applyPreset(preset.days)} />)}
-      </View>
-
-      <GroupLabel right={selectedDays.length === 1 ? '1 abierto' : `${selectedDays.length} abiertos`}>Días que abres</GroupLabel>
-      <DayDots days={selectedDays.map((item) => item.id)} onToggle={toggleDay} words={{ on: 'abierto', off: 'cerrado' }} />
-
-      {selectedDays.length > 0 && (
-        <Group style={s.scheduleCard}>
-          {selectedDays.map((item) => {
-            const day = value.find((entry) => entry.dia === item.id)!;
-            const renderPicker = (field: TimeField) => {
+      <Group padded>
+        {collapsible && (
+          <TouchableOpacity activeOpacity={0.7} onPress={() => { Haptics.selectionAsync().catch(() => {}); setOpen((value) => !value); }}
+            style={[s.summary, open && s.summaryOpen]}
+            accessibilityRole="button" accessibilityState={{ expanded: open }}
+            accessibilityLabel={`Horario, ${summaryDays}${summaryHours ? `, ${summaryHours}` : ''}`}>
+            <Text style={[s.summaryDays, { color: colors.text }]}>{summaryDays}</Text>
+            <View style={s.summaryRight}>
+              {!!summaryHours && <Text style={[s.summaryHours, { color: colors.textSecondary }]}>{summaryHours}</Text>}
+              <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={colors.textMute} />
+            </View>
+          </TouchableOpacity>
+        )}
+        {open && (
+          <>
+            <DayDots days={selectedDays.map((item) => item.id)} onToggle={toggleDay} words={{ on: 'abierto', off: 'cerrado' }} />
+            {selectedDays.length > 0 && oneHour && shared && (
+              <>
+                <View style={s.pairs}>
+                  {timeButton(ALL, 'abre', '', shared.abre)}
+                  {timeButton(ALL, 'cierra', '', shared.cierra)}
+                </View>
+                {selectedDays.length > 1 && (
+                  <View style={s.more}><TextButton label="Otra hora algún día" size={15} onPress={() => setPerDay(true)} /></View>
+                )}
+              </>
+            )}
+            {selectedDays.length > 0 && !oneHour && selectedDays.map((item) => {
+              const day = value.find((entry) => entry.dia === item.id)!;
               return (
-                <View key={field} style={s.timeColumn}>
-                  <TouchableOpacity
-                    accessibilityLabel={`${field === 'abre' ? 'Abre' : 'Cierra'} el ${item.label.toLowerCase()}, ${displayTime(day[field], field === 'abre' ? '08:00' : '16:00')}`}
-                    accessibilityRole="button"
-                    activeOpacity={0.7}
-                    onPress={() => {
-                      Haptics.selectionAsync().catch(() => {});
-                      setActivePicker({ dia: item.id, field });
-                    }}
-                    style={[s.compactTime, { backgroundColor: colors.fill }]}>
-                    <Text style={[s.compactTimeText, { color: colors.text }]} maxFontSizeMultiplier={1.6}>
-                      {displayTime(day[field], field === 'abre' ? '08:00' : '16:00')}
-                    </Text>
-                  </TouchableOpacity>
+                <View key={item.id} style={s.dayRow}>
+                  <Text style={[s.dayName, { color: colors.text }]} numberOfLines={1} maxFontSizeMultiplier={2}>{item.label}</Text>
+                  <View style={s.pairs}>
+                    {timeButton(item.id, 'abre', item.label, day.abre)}
+                    {timeButton(item.id, 'cierra', item.label, day.cierra)}
+                  </View>
                 </View>
               );
-            };
-            return (
-              <View
-                key={item.id}
-                style={s.scheduleRow}>
-                <Text style={[s.scheduleDay, { color: colors.text }]} numberOfLines={1} maxFontSizeMultiplier={2}>
-                  {item.label}
-                </Text>
-                <View style={s.timeLabels}>
-                  <View style={s.timeSide}>
-                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.8}>Abre</Text>
-                  </View>
-                  <View style={s.rangeConnector} />
-                  <View style={s.timeSide}>
-                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.8}>Cierra</Text>
-                  </View>
-                </View>
-                <View style={s.timeRange}>
-                  <View style={s.timeSide}>{renderPicker('abre')}</View>
-                  <View style={s.rangeConnector}>
-                    <Ionicons name="arrow-forward" size={14} color={colors.textMute} />
-                  </View>
-                  <View style={s.timeSide}>{renderPicker('cierra')}</View>
-                </View>
-              </View>
-            );
-          })}
-        </Group>
-      )}
+            })}
+          </>
+        )}
+      </Group>
 
       <Modal
         visible={activePicker !== null}
@@ -197,8 +192,9 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
             onPress={() => setActivePicker(null)}
           />
           {activePicker && (() => {
-            const item = DAYS.find(({ id }) => id === activePicker.dia)!;
-            const day = value.find((entry) => entry.dia === activePicker.dia)!;
+            const all = activePicker.dia === ALL;
+            const item = all ? { id: ALL, label: 'Todos los días' } : DAYS.find(({ id }) => id === activePicker.dia)!;
+            const day = all ? shared ?? value[0] : value.find((entry) => entry.dia === activePicker.dia)!;
             const field = activePicker.field;
             return (
               <View style={s.pickerSurface}>
@@ -230,18 +226,18 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
 }
 
 const s = StyleSheet.create({
-  presets: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 },
-  scheduleCard: { marginTop: 16 },
-  columnLabel: { ...Type.label },
-  scheduleRow: { minHeight: 112, padding: Layout.inset },
-  scheduleDay: { fontSize: 15, lineHeight: 20, fontWeight: '700', textAlign: 'center' },
-  timeLabels: { marginTop: 8, flexDirection: 'row', alignItems: 'center' },
-  timeRange: { marginTop: 2, flexDirection: 'row', alignItems: 'center' },
-  timeSide: { flex: 1, alignItems: 'center' },
-  timeColumn: { alignItems: 'center' },
-  rangeConnector: { width: 24, alignItems: 'center', justifyContent: 'center' },
-  compactTime: { minWidth: 104, paddingHorizontal: 8, minHeight: 44, borderRadius: Radius.option, borderCurve: 'continuous', alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
-  compactTimeText: { fontSize: 17, lineHeight: 22, fontWeight: '500', textAlign: 'center' },
+  summary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44, marginVertical: -12, paddingVertical: 12 },
+  summaryOpen: { marginBottom: 4 },
+  summaryDays: { ...Type.row, fontWeight: '400', flexShrink: 1 },
+  summaryRight: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 },
+  summaryHours: { ...Type.body, fontVariant: ['tabular-nums'] },
+  pairs: { flexDirection: 'row', gap: 8, marginTop: 12 },
+  pair: { flex: 1, minHeight: 44, paddingHorizontal: 12, borderRadius: Radius.option, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  pairLabel: { ...Type.row, fontWeight: '400' },
+  pairTime: { ...Type.row, fontWeight: '500', fontVariant: ['tabular-nums'] },
+  more: { flexDirection: 'row', marginTop: 12 },
+  dayRow: { marginTop: 16 },
+  dayName: { ...Type.label },
   pickerOverlay: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   pickerSurface: { width: 320, minHeight: 236, borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 28, shadowOffset: { width: 0, height: 14 }, elevation: 18 },
   pickerTitle: { position: 'absolute', top: 18, left: 24, right: 24, zIndex: 1, ...Type.label, textAlign: 'center' },

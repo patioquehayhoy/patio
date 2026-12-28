@@ -9,8 +9,9 @@ import { Segmented } from '@/components/choice';
 import { TextButton } from '@/components/text-button';
 import { Constancy } from '@/components/constancy';
 import { RollingNumber } from '@/components/rolling-number';
-import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { Group, GroupLabel, Row } from '@/components/group';
 import { HourChart } from '@/components/hour-chart';
+import { PendingRow } from '@/components/pending-row';
 import { LikedDishes } from '@/components/liked-dishes';
 import { WeekLine } from '@/components/week-line';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
@@ -186,6 +187,8 @@ export default function HoyScreen() {
   const showShare = firstWeek && !!liveMenu;
   const showTomorrow = !!liveMenu && !closedToday && slotDay === tomorrow && !tomorrowReady;
   const todos = (pendingReviews ? 1 : 0) + (showShare ? 1 : 0) + (showTomorrow ? 1 : 0);
+  // Con el menú publicado, «Tu menú» no lleva acento: lo lleva el primer pendiente.
+  const todoAccent = !!liveMenu;
   // Cómo va tu día, para el titular de «Cuándo te buscan»: publicado (y cuántos se acabaron),
   // programado, con carta fija (no cambia a diario), sin publicar o cerrado.
   const soldOut = liveMenu ? dishesOf(liveMenu).filter((dish) => dish.agotado).length : 0;
@@ -345,42 +348,35 @@ export default function HoyScreen() {
               </Text>
             </View>
           )}
+          {/* Un solo acento en la pantalla: con el menú publicado, «Tu menú» no lleva ninguno y lo lleva el
+              primer pendiente; en los demás casos ya lo lleva la acción de «Tu menú». */}
+          {/* Lo que te falta, con el ícono de lo que es y sin casilla (Parco, 28 dic 2026, opción A de
+              docs/design/hoy-pendientes-2026-12-28.png). La acción del primero va en acento. */}
           {!!pendingReviews && (
-            <Row
-              top
+            <PendingRow
+              icon="chatbubble-outline"
+              first={todoAccent}
               onPress={() => router.push('/resenas')}
-              lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />}
-              accessibilityLabel={pendingReviews > 1 ? `Contesta ${pendingReviews} reseñas` : `Contesta a ${review?.name ?? 'una reseña'}`}>
-              <Text style={s.sentence}>
-                {pendingReviews > 1 || !review
-                  ? noWidow(`Contesta ${count(pendingReviews, 'reseña', 'reseñas')}`)
-                  : noWidowSegments(['Contesta a ', { b: review.name }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
-              </Text>
-              {!!review && (
-                <Text style={s.detail} numberOfLines={3}>
-                  {noWidow(pendingReviews > 1
-                    ? `La última, de ${review.name}${review.text ? `: «${review.text.replace(/\s+/g, ' ')}»` : ''}`
-                    : `${count(review.stars, 'estrella', 'estrellas')}${review.text ? ` · «${review.text.replace(/\s+/g, ' ')}»` : ''}`)}
-                </Text>
-              )}
-              <View style={s.todoAction}><TextButton label="Contestar" size={15} onPress={() => router.push('/resenas')} /></View>
-            </Row>
+              action="Contestar"
+              accessibilityLabel={pendingReviews > 1 ? `Contesta ${pendingReviews} reseñas` : `Contesta a ${review?.name ?? 'una reseña'}`}
+              title={pendingReviews > 1 || !review
+                ? `Contesta ${count(pendingReviews, 'reseña', 'reseñas')}`
+                : <Text style={s.sentence}>{noWidowSegments(['Contesta a ', { b: review.name }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}</Text>}
+              detail={review ? (pendingReviews > 1
+                ? `La última, de ${review.name}${review.text ? `: «${review.text.replace(/\s+/g, ' ')}»` : ''}`
+                : `${count(review.stars, 'estrella', 'estrellas')}${review.text ? ` · «${review.text.replace(/\s+/g, ' ')}»` : ''}`) : undefined}
+              detailLines={3}
+            />
           )}
           {showShare && (
-            <Row top lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />} onPress={() => shareMenu(liveMenu!)} accessibilityLabel="Comparte tu menú. Mándalo por WhatsApp o Instagram">
-              <Text style={s.sentence}>Comparte tu menú</Text>
-              <Text style={s.detail}>{noWidow('Mándalo por WhatsApp o Instagram')}</Text>
-              <View style={s.todoAction}><TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu!)} /></View>
-            </Row>
+            <PendingRow icon="arrow-redo-outline" first={todoAccent && !pendingReviews} onPress={() => shareMenu(liveMenu!)} action="Compartir"
+              title="Comparte tu menú" detail="Mándalo por WhatsApp o Instagram" accessibilityLabel="Comparte tu menú. Mándalo por WhatsApp o Instagram" />
           )}
           {showTomorrow && (
-            <Row top lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />} onPress={() => openLatestMenu('manana')}
+            <PendingRow icon="calendar-outline" first={todoAccent && !pendingReviews && !showShare} onPress={() => openLatestMenu('manana')} action="Programar"
+              title="Deja listo lo de mañana" detail={`Sale solo ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`}
               accessibilityLabel={`Deja listo lo de mañana. Sale solo ${slot.label}`}
-              accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla">
-              <Text style={s.sentence}>Deja listo lo de mañana</Text>
-              <Text style={s.detail}>{noWidow(`Sale solo ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`)}</Text>
-              <View style={s.todoAction}><TextButton label="Programar" size={15} onPress={() => openLatestMenu('manana')} /></View>
-            </Row>
+              accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla" />
           )}
           {todos > 0 && activity.length > 0 && <View style={s.between} />}
           {activity.map((row) => (
@@ -419,8 +415,14 @@ export default function HoyScreen() {
             <GroupLabel>Cuándo te buscan</GroupLabel>
             <Group>
               {showChart && <HourChart hours={today.viewsHours!} usual={today.viewsHoursUsual} now={now} weekday={weekday} c={c} onScrub={setScrubbing} headline={menuUnknown ? null : hourNudge(chartInput!, moment)} />}
+              {/* La mejor hora de la semana en una frase a dos tonos, sin ícono ni recuadro: el reloj en su
+                  recuadro parecía un botón que no hacía nada (Parco, 28 dic 2026). */}
               {!!peak && (
-                <Row lead={<IconTile icon="time-outline" />} title="Cuándo hay más interés" strong sub={peakLabel(peak)} />
+                <View style={[s.padded, showChart && s.peakAfterChart]}>
+                  <Text style={[s.sentence, s.twoTone]}>
+                    {noWidowSegments(['Tu mejor hora de la semana: ', { b: peakLabel(peak).replace(/^Los /, 'los ') }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.ink}>{part.b}</Text>))}
+                  </Text>
+                </View>
               )}
             </Group>
           </>
@@ -484,7 +486,7 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   todoHead: { paddingHorizontal: 12, paddingTop: 12 },
   between: { height: 12 },
   // El toque de 44 sin abrir aire: el texto queda a 8 de lo de arriba y la fila cierra con sus 12.
-  todoAction: { flexDirection: 'row', marginTop: -4, marginBottom: -12 },
+  peakAfterChart: { paddingTop: 0 },
   padded: { padding: 12 },
   menuHeadline: { ...Type.metricUnit, color: c.text },
   menuHeadlineRest: { color: c.textMute },

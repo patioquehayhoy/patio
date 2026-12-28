@@ -1,10 +1,12 @@
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
 import { useRef, useState } from 'react';
-import { Alert, Linking, StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Alert, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { Button } from '@/components/button';
+import { PhotoBusy } from '@/components/busy';
 import { Group, IconTile, Row } from '@/components/group';
 import { LogoTooSmallError, LOGO_MIN_PX, pickBusinessLogo, prepareBusinessLogo, removeBusinessLogo, uploadBusinessLogo, type PreparedLogo } from '@/lib/business-logo';
 import { writeErrorMessage } from '@/lib/content-safety';
@@ -17,7 +19,12 @@ import { noWidow } from '@/lib/typography';
  * las listas y se guarda aparte de «Guardar cambios». Un letrero pintado
  * también sirve: se le toma una foto.
  */
-export function BusinessLogoPicker({ negocioId, logoUrl, name, onChange }: {
+export function BusinessLogoPicker({ negocioId, logoUrl, name, onChange, badge = false }: {
+  /**
+   * Encima de la foto del lugar, como la foto de un perfil (Editar mi negocio, 28 dic 2026): el logo de 64
+   * se toca para cambiarlo, sin la fila «Cambiar logo». Sin logo, el recuadro gris con su «+».
+   */
+  badge?: boolean;
   negocioId: string | null;
   logoUrl: string | null;
   /** Nombre del negocio, para la vista previa. */
@@ -116,6 +123,32 @@ export function BusinessLogoPicker({ negocioId, logoUrl, name, onChange }: {
     );
   }
 
+  if (badge) {
+    const size = BADGE;
+    return (
+      <>
+        {/* El fondo de la pantalla le hace un filo de 2 sobre la foto, como la foto de un perfil. */}
+        <View style={[s.badgeRing, { backgroundColor: theme.bg, borderRadius: 17 }]}>
+          <TouchableOpacity
+            ref={row}
+            activeOpacity={0.7}
+            disabled={busy}
+            onPress={() => setMenu(true)}
+            accessibilityRole="button"
+            accessibilityLabel={logoUrl ? 'Cambiar o quitar el logo' : 'Añadir logo'}
+            accessibilityState={{ busy }}
+            style={[s.badge, { borderRadius: size / 4, backgroundColor: logoUrl ? '#FFFFFF' : theme.fill }]}>
+            {logoUrl
+              ? <Image source={{ uri: logoUrl }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessible={false} />
+              : <Ionicons name="add" size={22} color={theme.textSecondary} />}
+            {busy && <PhotoBusy />}
+          </TouchableOpacity>
+        </View>
+        <ActionSheet visible={menu} anchorRef={row} title="Logo" options={options} onDismiss={() => setMenu(false)} />
+      </>
+    );
+  }
+
   return (
     <>
       <Group>
@@ -135,8 +168,13 @@ export function BusinessLogoPicker({ negocioId, logoUrl, name, onChange }: {
   );
 }
 
+const BADGE = 64;
+
 const s = StyleSheet.create({
-  card: { gap: 12 },
+  card: { gap: 12, marginTop: 24 },
+  // El logo de 64 encima de la foto: cuelga 32 abajo de ella, a 12 de su orilla (con su filo, a 8 + 2).
+  badgeRing: { alignSelf: 'flex-start', padding: 2, marginTop: -32, marginLeft: 8, borderCurve: 'continuous' },
+  badge: { width: BADGE, height: BADGE, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   hint: { fontSize: 13, lineHeight: 18, fontWeight: '400' },
   preview: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   tile: { flexShrink: 0, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },

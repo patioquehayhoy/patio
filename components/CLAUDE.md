@@ -264,6 +264,13 @@ fotos (`MenuPile`): la foto de la última vez parecía el menú de hoy. Programa
 migración 20261228120000), el día vuelve a contar como abierto y abre tu último menú (sin ninguno, Crear). La notificación que ya
 llegó no se borra.
 
+**Lo de hoy sin casillas y la mejor hora en una frase** (Parco, 28 dic 2026, opción A de
+`docs/design/hoy-pendientes-2026-12-28.png`): cada pendiente es `PendingRow` (`components/pending-row.tsx`), con el ícono de lo
+que es (burbuja, compartir, calendario), su frase, su detalle y su acción en texto; el circulito vacío parecía una casilla que nunca
+se palomeaba. Un solo acento en Hoy: con el menú publicado, «Tu menú» no lleva ninguno y lo lleva la acción del primer pendiente
+(`todoAccent`); en los demás casos, el de «Tu menú». «Cuándo hay más interés» dejó de ser una fila con su reloj en recuadro (parecía un
+botón que no hacía nada): es una frase a dos tonos al pie de la gráfica, «Tu mejor hora de la semana: los sábados de 14:00 a 15:00».
+
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
 `docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
 línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y
@@ -714,6 +721,14 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   6 fotos de unos 150 KB (1200 px, 0.72; las que quitas se borran), 2000 letras por párrafo y 8000 en total, también en el servidor. Jev: la nota da menos flojera (97 %) y más ganas de ir (74 %); por años se lee
   con más gusto (60 %), por eso los años van opcionales dentro de la nota. Nunca se pide en el alta
   ni en Hoy. `negocios.historia` con `tiene_historia` (migración 20261228190000).
+- **Editar mi negocio, una página corta** (Parco, 28 dic 2026, opción B de `docs/design/editar-negocio-b-2026-12-28.png`):
+  «Editar negocio» con «Listo» en acento arriba (guarda y regresa; sin cambios, solo regresa; si falta algo, lo dice), sin un
+  texto de ayuda. La foto se toca para cambiarla y el logo de 64 va encima de ella (`BusinessLogoPicker badge`), como la foto de
+  un perfil. Tu negocio (nombre, tipo, descripción, «Abrió en», dirección), Tu historia, Dónde vendes en una fila que abre su
+  pantalla (`app/donde-vendes.tsx`), Horario con su resumen que abre el editor ahí mismo (`collapsible`: los días y una sola hora
+  para todos hasta «Otra hora algún día»; el alta usa el mismo editor, abierto), Cómo cobras con sus símbolos y circulitos de
+  siempre, la cuenta para transferir y Contacto. «Tu menú» (cada cuándo te recordamos) salió: lo pone el tipo de lugar
+  (`defaultRitmo`). Correo y cerrar sesión viven en Ajustes → Tu cuenta.
 - **Ritmo de la ficha (4 dic):** 32 del menú a los detalles y de los detalles a «Reseñas»;
   16 entre bloques (reconocimientos, datos, «Qué tan lleno», mapa); 8 del mapa a su
   dirección. La fila de datos mide 48 para tocarse y su texto ya trae 16 arriba y abajo.

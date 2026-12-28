@@ -1,6 +1,9 @@
 import { NavBar } from '@/components/nav-bar';
 import { defaultRitmo, getCachedRitmo } from '@/lib/ritmo';
 import { getTipoNegocio } from '@/lib/menu-store';
+import { BusinessRhythmEditor } from '@/components/business-rhythm-editor';
+import { GroupLabel } from '@/components/group';
+import { getFonditaId } from '@/lib/user-store';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, Linking, ScrollView, StyleSheet, View } from 'react-native';
@@ -234,6 +237,15 @@ export default function AvisosScreen() {
             />
           )}
         </SettingsGroup>
+
+        {/* Cada cuándo cambia tu menú decide este recordatorio: a diario o una vez al mes. Vivía en Editar mi negocio
+            y salió de ahí (Parco, 28 dic 2026): aquí se entiende para qué sirve. Sin elegir, lo pone el tipo de lugar. */}
+        {fondero && (
+          <View>
+            <GroupLabel>Tu menú</GroupLabel>
+            <BusinessRhythmEditor colors={theme} negocioId={getFonditaId()} onChange={(ritmo) => setCartaFija(ritmo === 'carta')} />
+          </View>
+        )}
       </ScrollView>
     </View>
   );

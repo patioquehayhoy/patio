@@ -21,6 +21,7 @@ import { TabBarVisibilityProvider } from '@/lib/tab-bar-visibility';
 import { PatioGiros } from '@/components/business-category-icon';
 import { loadDevFonts } from '@/lib/dev-fonts';
 import { loadNewBusinessDemo } from '@/lib/dev-new-business';
+import { loadNewFoodieDemo } from '@/lib/dev-new-foodie';
 import { FoodieFiltersProvider } from '@/lib/foodie-filters-context';
 import { setAnalyticsRole, startAnalytics, track } from '@/lib/analytics';
 import { getUserRole } from '@/lib/entry-flow';
@@ -220,8 +221,8 @@ export default function RootLayout() {
   useEffect(() => {
     // Si un asset falla, no bloquear el arranque.
     Asset.loadAsync(HERO_ASSETS).catch(() => {}).finally(() => setHerosLoaded(true));
-    // «Negocio nuevo» (solo desarrollo) se sabe antes de la primera pantalla.
-    loadNewBusinessDemo().catch(() => false).finally(() => {
+    // «Negocio nuevo» y «Comensal nuevo» (solo desarrollo) se saben antes de la primera pantalla.
+    loadNewBusinessDemo().catch(() => false).then(() => loadNewFoodieDemo()).catch(() => false).finally(() => {
       loadDevFonts().catch(() => {}).finally(() => setDevFontsTried(true));
     });
   }, []);

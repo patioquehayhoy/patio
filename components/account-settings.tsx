@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 import { DevSettings } from 'react-native';
 import { isNewBusinessDemo, setNewBusinessDemo } from '@/lib/dev-new-business';
+import { isNewFoodieDemo, setNewFoodieDemo } from '@/lib/dev-new-foodie';
 import { router } from 'expo-router';
 import { Alert, StyleSheet, Text } from 'react-native';
 
@@ -56,6 +57,11 @@ export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; s
           <SettingsRow c={sc} icon="construct-outline" title="Negocio nuevo" sub="Desarrollo: la app como el primer día"
             trailing={<ToggleSwitch value={isNewBusinessDemo()} accessibilityLabel="Negocio nuevo"
               onValueChange={(value) => { void setNewBusinessDemo(value).then(() => DevSettings.reload()); }} />} />
+        )}
+        {__DEV__ && !fondero && (
+          <SettingsRow c={sc} icon="construct-outline" title="Comensal nuevo" sub="Desarrollo: la app como el primer día"
+            trailing={<ToggleSwitch value={isNewFoodieDemo()} accessibilityLabel="Comensal nuevo"
+              onValueChange={(value) => { void setNewFoodieDemo(value).then(() => DevSettings.reload()); }} />} />
         )}
       </SettingsGroup>
 

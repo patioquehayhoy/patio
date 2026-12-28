@@ -507,7 +507,7 @@ export default function FavoritosScreen() {
         {loadError && patios.length > 0 && <RetryLine style={s.retry} text="No pudimos actualizar" onRetry={reload} />}
         {loading && patios.length === 0 ? <Loading label="Cargando lugares que sigues" shape={<ListShape rows={6} />} style={s.side} /> : loadError && patios.length === 0 ? <LoadError title="No pudimos cargar los lugares que sigues" onRetry={reload} /> : patios.length === 0 ? (
           <>
-            <EmptyState icon={<PatioGiros name="patio-mipatio" size={32} color={theme.textSecondary} />} title="Todavía no sigues ningún lugar" action="Buscar algo rico" onAction={() => router.replace('/explorar')} />
+            <EmptyState icon={<PatioGiros name="patio-mipatio" size={32} color={theme.textMute} />} title="Sigue lugares y aquí ves qué hay hoy." action="Buscar algo rico" onAction={() => router.replace('/explorar')} />
             {/* Guardar la lista de alguien no sigue sus lugares: sin ninguno, aquí se encuentran. */}
             <SavedListsGroup onOpen={(list) => router.push({ pathname: '/coleccion-publica/[id]', params: { id: list.ref } })} />
           </>

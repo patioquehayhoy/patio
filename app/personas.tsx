@@ -63,7 +63,7 @@ export default function PeoplePanel() {
         ) : state.failed && !state.people.length ? (
           <LoadError title="No pudimos cargar las sugerencias" onRetry={() => { void state.reload(); }} />
         ) : !state.people.length ? (
-          <EmptyState icon="people-outline" title="Todavía no hay sugerencias" body="Cuando sigas a más personas y lugares, aquí salen otras que quizá conozcas." />
+          <EmptyState icon="people-outline" title="Sigue a más gente y aquí salen otras que quizá conozcas." />
         ) : (
           <SuggestionRows state={state} people={state.people} />
         )}

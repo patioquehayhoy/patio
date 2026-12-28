@@ -43,6 +43,15 @@ const following = new Map<string, FollowListPerson>([
 const acceptedFollowers = new Map<string, FollowListPerson>();
 const answeredRequests = new Set<string>();
 
+// «Comensal nuevo» (Ajustes, desarrollo; lib/dev-new-foodie): sin seguidos, seguidores, listas,
+// actividad ni descripción.
+let newcomer = false;
+export function emptyDemoCommunity(): void {
+  newcomer = true;
+  following.clear();
+  DEMO_ME.bio = '';
+}
+
 export function isDemoFollowing(id: string): boolean {
   return following.has(id);
 }
@@ -73,6 +82,7 @@ function pick(people: FollowListPerson[], seed: string, count: number): FollowLi
  */
 export function demoFollowList(id: string, kind: 'seguidores' | 'siguiendo', people: FollowListPerson[]): FollowListPerson[] {
   const others = people.filter((person) => person.userId !== id && person.userId !== DEMO_ME.id);
+  if (id === DEMO_ME.id && newcomer && kind === 'seguidores') return [];
   if (id === DEMO_ME.id) return kind === 'siguiendo' ? demoFollowing() : [...acceptedFollowers.values(), ...pick(others, `${id}-seguidores`, 18).filter((person) => !acceptedFollowers.has(person.userId))];
   const me: FollowListPerson = { userId: DEMO_ME.id, name: DEMO_ME.name, handle: DEMO_ME.handle };
   if (kind === 'seguidores') return [...(following.has(id) ? [me] : []), ...pick(others, `${id}-seguidores`, 5)];
@@ -83,6 +93,7 @@ const HOUR = 3_600_000;
 
 /** Actividad de ejemplo de tu perfil: comentarios a tus reseñas y respuestas (tocarlos abre el lugar). */
 export function demoCommentEvents(now = Date.now()): MyCommentEvent[] {
+  if (newcomer) return [];
   return [
     { id: 'demo-c1', reviewId: 'mia', kind: 'comment', author: 'Caro M.', body: '¿Pediste la gringa con piña? La próxima voy por ella.', fonditaId: 'demo-dev-1', fonditaName: 'Fondita Dev', createdAt: new Date(now - 2 * HOUR).toISOString() },
     { id: 'demo-c2', reviewId: 'mia', kind: 'reply', author: 'Fondita Dev', body: 'Gracias, Valeria. Los campechanos salen calientitos desde la una.', fonditaId: 'demo-dev-1', fonditaName: 'Fondita Dev', createdAt: new Date(now - 26 * HOUR).toISOString() },
@@ -92,6 +103,7 @@ export function demoCommentEvents(now = Date.now()): MyCommentEvent[] {
 
 /** Solicitudes de ejemplo para seguirte (tu perfil en privado); se contestan solo en el teléfono. */
 export function demoFollowRequests(now = Date.now()): FollowRequest[] {
+  if (newcomer) return [];
   return [
     { followerId: 'demo-dev1-11', name: 'Arturo V.', createdAt: new Date(now - 3 * HOUR).toISOString() },
     { followerId: 'demo-critical-3', name: 'Majo C.', createdAt: new Date(now - 30 * HOUR).toISOString() },
@@ -117,15 +129,17 @@ export const DEMO_LISTS: DemoList[] = [
 ];
 
 export function demoListsOf(ownerId: string): DemoList[] {
+  if (newcomer && ownerId === DEMO_ME.id) return [];
   return DEMO_LISTS.filter((list) => list.ownerId === ownerId);
 }
 
 export function demoList(id: string): DemoList | null {
-  return DEMO_LISTS.find((list) => list.id === id) ?? null;
+  return DEMO_LISTS.find((list) => list.id === id && !(newcomer && list.ownerId === DEMO_ME.id)) ?? null;
 }
 
 /** «Me gusta» de ejemplo a tus reseñas; tocarlos abre la ficha en tu reseña («mia»). */
 export function demoReviewLikeEvents(): MyReviewLikeEvent[] {
+  if (newcomer) return [];
   return [
     { reviewId: 'mia', fonditaId: 'demo-pozoleria-jalisco', fonditaName: 'Pozolería Jalisco', authors: [{ name: 'Diego M.' }, { name: 'Caro M.' }, { name: 'Iván R.' }], daysAgo: 1 },
     { reviewId: 'mia', fonditaId: 'demo-elotes-lupita', fonditaName: 'Elotes Doña Lupita', authors: [{ name: 'Pilar N.' }], daysAgo: 4 },

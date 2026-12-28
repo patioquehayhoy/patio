@@ -50,6 +50,12 @@ function demoFriends(): FriendsByPlace {
 const DEMO: FriendsByPlace = typeof __DEV__ !== 'undefined' && __DEV__ ? demoFriends() : {};
 const store = createStore<FriendsByPlace>(DEMO);
 
+/** «Comensal nuevo» (Ajustes, desarrollo): no sigues a nadie, así que no hay caras de ejemplo. */
+export function emptyDemoFriends(): void {
+  for (const place of Object.keys(DEMO)) delete DEMO[place];
+  store.set({});
+}
+
 async function load(): Promise<FriendsByPlace> {
   const { data: auth } = await supabase.auth.getSession();
   const user = auth.session?.user;

@@ -21,6 +21,7 @@ const dismissedDemo = new Set<string>();
 
 // Sin cuenta, en desarrollo: la gente de las reseñas de ejemplo, para ver la pieza completa.
 function demoSuggestions(limit: number): PersonSuggestion[] {
+  if ((require('./dev-new-foodie') as typeof import('./dev-new-foodie')).isNewFoodieDemo()) return [];
   const reasons = ['Te sigue', 'Caro en común', 'Sofía y 2 más en común', '3 lugares en común', '2 lugares en común'];
   return demoPeople()
     .filter((person) => !isDemoFollowing(person.userId) && !dismissedDemo.has(person.userId))

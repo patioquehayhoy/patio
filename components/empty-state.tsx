@@ -2,11 +2,16 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Button } from '@/components/button';
+import { TextButton } from '@/components/text-button';
 import { IconSize, Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
-/** Un solo vacío: ícono de 32 en caja de 68, título de marca, texto para leer y, si toca, una acción. */
+/**
+ * Un solo vacío (Parco y Jev, 28 dic 2026, `docs/design/refresh-vacios-2-2026-12-28.png`): al centro, un ícono
+ * delgado en gris, un renglón de 21 que dice qué va a salir aquí y, si toca, la acción en texto naranja. Sin cuadro
+ * ni botón grande: Jev, 85 % entiende más rápido al centro y 52 % sabe más rápido qué hacer con un solo renglón.
+ * `body` queda para lo que de verdad hay que explicar (sin red, no disponible).
+ */
 export function EmptyState({ icon, title, body, action, onAction, minHeight = 420 }: {
   icon: keyof typeof Ionicons.glyphMap | ReactNode;
   title: string;
@@ -18,20 +23,20 @@ export function EmptyState({ icon, title, body, action, onAction, minHeight = 42
   const { theme } = useTheme();
   return (
     <View style={[s.root, { minHeight }]}>
-      <View style={[s.icon, { backgroundColor: theme.surface }]}>
-        {typeof icon === 'string' ? <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={IconSize.empty} color={theme.textSecondary} /> : icon}
-      </View>
+      {typeof icon === 'string'
+        ? <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={IconSize.empty} color={theme.textMute} style={s.icon} />
+        : <View style={s.icon}>{icon}</View>}
       <Text style={[s.title, { color: theme.text }]} allowFontScaling={true}>{noWidow(title)}</Text>
       {!!body && <Text style={[s.body, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(body)}</Text>}
-      {!!action && !!onAction && <Button label={action} onPress={onAction} style={s.cta} />}
+      {!!action && !!onAction && <View style={s.action}><TextButton label={action} tone="accent" onPress={onAction} /></View>}
     </View>
   );
 }
 
 const s = StyleSheet.create({
   root: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32, paddingVertical: Layout.section },
-  icon: { width: 68, height: 68, borderRadius: 17, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
-  title: { ...Type.section, textAlign: 'center' },
+  icon: { marginBottom: 16 },
+  title: { ...Type.metricUnit, textAlign: 'center' },
   body: { ...Type.body, marginTop: 8, textAlign: 'center' },
-  cta: { marginTop: 24, paddingHorizontal: 24 },
+  action: { flexDirection: 'row', marginTop: 4 },
 });

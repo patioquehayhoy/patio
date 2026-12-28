@@ -201,6 +201,14 @@ const DEMO_REVIEWS_BY_PATIO: Record<string, () => PublicPatioReview[]> = {
   'demo-patio-4': () => DEMO_LONGTIME_PATIO_REVIEWS,
 };
 
+/** «Comensal nuevo» (Ajustes, desarrollo): quita tus reseñas y fotos de ejemplo de todos los lugares. */
+export function emptyDemoMyReviews(): void {
+  if (!__DEV__) return;
+  for (const reviews of [DEMO_PROFILE_REVIEWS, DEMO_CRITICAL_REVIEWS, DEMO_ESTABLISHED_REVIEWS, DEMO_LONGTIME_PATIO_REVIEWS, DEMO_DEV1_REVIEWS, DEMO_DEV6_REVIEWS, ...Object.values(DEMO_MORE_REVIEWS)]) {
+    for (let i = reviews.length - 1; i >= 0; i -= 1) if (reviews[i].isMine) reviews.splice(i, 1);
+  }
+}
+
 function withDemoProfileReviews(patioId: string, reviews: PublicPatioReview[]) {
   if (!__DEV__) return reviews;
   const demo = DEMO_REVIEWS_BY_PATIO[patioId];

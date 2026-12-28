@@ -2309,7 +2309,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               <MoreButton label="Ver más" busy={reviewsPaged.loadingMore} onPress={reviewsPaged.loadMore} accessibilityLabel="Ver más reseñas" style={s.moreReviews} />
             )}
             {!reviewTotal && userReview && (
-              <Text style={s.reviewNote}>{noWidow('Tu reseña será la primera experiencia compartida sobre este Patio.')}</Text>
+              <Text style={s.reviewNote}>{noWidow('Tu reseña sale aquí para quien busca este lugar.')}</Text>
             )}
           </View>
           {/* Al final, lugares parecidos (primero los que publicaron hoy); el negocio no los ve en el suyo. */}

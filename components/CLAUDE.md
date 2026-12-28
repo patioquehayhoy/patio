@@ -245,6 +245,11 @@ pastilla del cambio va en el gris con la flecha en acento. El sol de «Qué tan 
 Patio hablan como los de Divan: «Aquí sale tu menú.» en tinta y «Todavía no publicas.» en gris, de 21 (`Type.metricUnit`). Las
 cajas conservan su contorno (Parco no vio diferencia sin él).
 
+**Un solo vacío** (`components/empty-state.tsx`; Parco y Jev, 28 dic 2026, `docs/design/refresh-vacios-2-2026-12-28.png`,
+`docs/research/jev-vacios-2026-12-28.json`): al centro, ícono delgado en gris, un renglón de 21 que dice qué va a salir ahí
+(«Aquí se guardan tus menús.», no «Todavía no…») y la acción en texto naranja; sin cuadro ni botón grande. Jev: centro 85 %,
+un renglón 52 % (la frase de más quedó última). Lo que vive en una caja (tu ficha) va a la izquierda, a dos tonos.
+
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
 `docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
 línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y

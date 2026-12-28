@@ -67,7 +67,7 @@ export default function ReviewCommentsScreen() {
         canDelete: (comment) => (comment.real || (!real && comment.mine)) && (comment.mine || reviewMine),
         canReport: (comment) => comment.real && !comment.mine,
         returnTo: `/comentarios/${reviewId}?autor=${authorId}`,
-        emptyBody: reviewMine ? 'Aquí aparece lo que te escriban sobre tu reseña.' : 'Escribe el primero.',
+        emptyBody: reviewMine ? 'Aquí sale lo que te escriban sobre tu reseña.' : 'Todavía no hay comentarios.',
         missing: { icon: 'star-outline', title: 'Esta reseña ya no está', body: 'Quien la escribió la quitó o ya no se puede ver.' },
       }}
     />

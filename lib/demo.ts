@@ -954,6 +954,8 @@ export async function seedDemoFoodie(): Promise<void> {
     await saveDevPublishedMenu(makeDemoMenu());
     await AsyncStorage.setItem(DEV_PUBLISHED_MENU_VERSION_KEY, DEV_PUBLISHED_MENU_VERSION);
   }
+  // «Comensal nuevo» (Ajustes, desarrollo): la ciudad sí, pero nada seguido ni visto.
+  if ((require('./dev-new-foodie') as typeof import('./dev-new-foodie')).isNewFoodieDemo()) return;
   if (saved.length === 0) await setFavoritePatioIds(DEMO_SAVED);
   if (!(await AsyncStorage.getItem(DEMO_SAVED_LETTERS_KEY))) {
     const current = await getFavoritePatioIds();

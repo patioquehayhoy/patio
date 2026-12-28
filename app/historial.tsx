@@ -272,7 +272,7 @@ export default function HistorialScreen() {
           </Group>
         )}
         {loading ? <Loading label="Cargando menús" shape={<ListShape rows={5} />} style={s.side} /> : menus.length === 0 ? (
-          <EmptyState icon="book-outline" title="Publica tu primer menú" body="Tómale foto al pizarrón o escríbelo a mano. Aquí se quedan tus menús para usarlos otra vez." action="Nuevo menú" onAction={() => router.push('/crear')} />
+          <EmptyState icon="book-outline" title="Aquí se guardan tus menús." action="Crear menú" onAction={() => router.push('/crear')} />
         ) : (
           <>
             {groups.map((group, groupIndex) => (

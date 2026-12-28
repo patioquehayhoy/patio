@@ -89,7 +89,7 @@ export default function RegistroActividadScreen() {
         {loading ? <Loading label="Cargando el registro" shape={<ListShape rows={[3, 4]} lead="round" />} /> : failed ? (
           <LoadError title="No pudimos cargar el registro" onRetry={() => { setLoading(true); void load(); }} />
         ) : groups.length === 0 ? (
-          <EmptyState icon="time-outline" title="Todavía no hay cambios" body="Cuando alguien del equipo publique, marque lo que se acabó o cambie algo, aparecerá aquí con su nombre y la hora." />
+          <EmptyState icon="time-outline" title="Aquí sale lo que cambia tu equipo, con su nombre y la hora." />
         ) : (
           <>
             {groups.map((group, groupIndex) => (

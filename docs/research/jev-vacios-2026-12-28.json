@@ -1,0 +1,8743 @@
+{
+ "estudio": {
+  "nombre": "vacios",
+  "app": {
+   "comensal": "Una app mexicana de celular que se llama «Patio»: ves en un mapa las fondas, taquerías y cafés de tu colonia y lo que sirven hoy. Abres por primera vez una pantalla de la app que todavía no tiene nada: la lista de lugares que sigues (comensal) o tus menús guardados (negocio). En vez de la lista sale un aviso con un ícono delgado, un texto y una acción en letra naranja, sin botón grande. El resto de la pantalla queda vacía y oscura.",
+   "negocio": "Una app mexicana de celular que se llama «Patio»: tu negocio publica ahí su menú del día y la gente de la colonia lo ve en un mapa. Abres por primera vez una pantalla de la app que todavía no tiene nada: la lista de lugares que sigues (comensal) o tus menús guardados (negocio). En vez de la lista sale un aviso con un ícono delgado, un texto y una acción en letra naranja, sin botón grande. El resto de la pantalla queda vacía y oscura."
+  },
+  "preguntas": [
+   {
+    "id": "lugar_entender",
+    "tipo": "elegir",
+    "opciones": {
+     "izquierda": "El aviso va arriba, a la izquierda, donde empezaría la lista; abajo queda la pantalla vacía.",
+     "centro": "El aviso va en medio de la pantalla, centrado; arriba y abajo queda pantalla vacía."
+    },
+    "texto": "¿Con cuál de las `opciones` entiendes más rápido qué va en esa pantalla?"
+   },
+   {
+    "id": "lugar_gusto",
+    "tipo": "elegir",
+    "opciones": {
+     "izquierda": "El aviso va arriba, a la izquierda, donde empezaría la lista; abajo queda la pantalla vacía.",
+     "centro": "El aviso va en medio de la pantalla, centrado; arriba y abajo queda pantalla vacía."
+    },
+    "texto": "¿Cuál de las `opciones` se ve más cuidada y menos como pantalla rota o a medias?"
+   },
+   {
+    "id": "texto_hacer",
+    "tipo": "elegir",
+    "opciones": {
+     "completo": "Cuatro renglones: «Aquí salen los lugares que sigues.» en blanco, «Todavía no sigues ninguno.» en gris, una frase chica «Síguelos desde su ficha y te dicen qué hay hoy.» y la acción «Buscar algo rico».",
+     "sin_frase": "Tres renglones: «Aquí salen los lugares que sigues.» en blanco, «Todavía no sigues ninguno.» en gris y la acción «Buscar algo rico».",
+     "un_renglon": "Dos renglones: «Todavía no sigues ningún lugar.» y la acción «Buscar algo rico»."
+    },
+    "texto": "¿Con cuál de las `opciones` sabes más rápido qué hacer para llenar la pantalla?"
+   },
+   {
+    "id": "texto_obvio",
+    "tipo": "elegir",
+    "opciones": {
+     "completo": "Cuatro renglones: «Aquí salen los lugares que sigues.» en blanco, «Todavía no sigues ninguno.» en gris, una frase chica «Síguelos desde su ficha y te dicen qué hay hoy.» y la acción «Buscar algo rico».",
+     "sin_frase": "Tres renglones: «Aquí salen los lugares que sigues.» en blanco, «Todavía no sigues ninguno.» en gris y la acción «Buscar algo rico».",
+     "un_renglon": "Dos renglones: «Todavía no sigues ningún lugar.» y la acción «Buscar algo rico»."
+    },
+    "texto": "¿Cuál de las `opciones` te sobra menos, sin decirte cosas obvias que ya sabías?"
+   },
+   {
+    "id": "texto_vuelta",
+    "tipo": "elegir",
+    "opciones": {
+     "completo": "Cuatro renglones: «Aquí salen los lugares que sigues.» en blanco, «Todavía no sigues ninguno.» en gris, una frase chica «Síguelos desde su ficha y te dicen qué hay hoy.» y la acción «Buscar algo rico».",
+     "sin_frase": "Tres renglones: «Aquí salen los lugares que sigues.» en blanco, «Todavía no sigues ninguno.» en gris y la acción «Buscar algo rico».",
+     "un_renglon": "Dos renglones: «Todavía no sigues ningún lugar.» y la acción «Buscar algo rico»."
+    },
+    "texto": "Es la tercera vez que entras y sigue vacía. ¿Cuál de las `opciones` te estorba menos?"
+   },
+   {
+    "id": "obvio",
+    "tipo": "escala",
+    "texto": "Si una pantalla vacía te explica qué va ahí («Aquí salen los lugares que sigues»), ¿qué tanto te parece obvio o de más?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.185,
+      "centro": 0.815
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.09,
+      "centro": 0.91
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.32499999999999996,
+      "sin_frase": 0.07,
+      "un_renglon": 0.605
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.53,
+      "sin_frase": 0.175,
+      "un_renglon": 0.295
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.37,
+      "sin_frase": 0.095,
+      "un_renglon": 0.535
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.07
+    }
+   }
+  },
+  "c02": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.175,
+      "centro": 0.825
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.125,
+      "centro": 0.875
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.22000000000000003,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.635
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.51,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.345
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.11499999999999999,
+      "sin_frase": 0.145,
+      "un_renglon": 0.74
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.01
+    }
+   }
+  },
+  "c03": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.21000000000000002,
+      "centro": 0.79
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.155,
+      "centro": 0.845
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.38,
+      "sin_frase": 0.10500000000000001,
+      "un_renglon": 0.515
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.505,
+      "sin_frase": 0.26,
+      "un_renglon": 0.235
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.28500000000000003,
+      "sin_frase": 0.15,
+      "un_renglon": 0.565
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.23
+    }
+   }
+  },
+  "c04": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.175,
+      "centro": 0.825
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.16,
+      "centro": 0.84
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.515,
+      "sin_frase": 0.095,
+      "un_renglon": 0.39
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.41000000000000003,
+      "sin_frase": 0.185,
+      "un_renglon": 0.405
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.33,
+      "sin_frase": 0.21500000000000002,
+      "un_renglon": 0.45499999999999996
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.07
+    }
+   }
+  },
+  "c05": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.19,
+      "centro": 0.81
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.07,
+      "centro": 0.93
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.475,
+      "sin_frase": 0.13,
+      "un_renglon": 0.395
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.49,
+      "sin_frase": 0.19,
+      "un_renglon": 0.32
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.38,
+      "sin_frase": 0.16,
+      "un_renglon": 0.46
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.18
+    }
+   }
+  },
+  "c06": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.12000000000000001,
+      "centro": 0.88
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.33999999999999997,
+      "sin_frase": 0.11,
+      "un_renglon": 0.55
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.585,
+      "sin_frase": 0.15500000000000003,
+      "un_renglon": 0.26
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.30500000000000005,
+      "sin_frase": 0.09,
+      "un_renglon": 0.605
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.1
+    }
+   }
+  },
+  "c07": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.14,
+      "centro": 0.86
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.085,
+      "centro": 0.915
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.625,
+      "sin_frase": 0.1,
+      "un_renglon": 0.275
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.6599999999999999,
+      "sin_frase": 0.135,
+      "un_renglon": 0.20500000000000002
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.405,
+      "sin_frase": 0.17,
+      "un_renglon": 0.42500000000000004
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.07
+    }
+   }
+  },
+  "c08": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.10500000000000001,
+      "centro": 0.895
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.375,
+      "sin_frase": 0.16999999999999998,
+      "un_renglon": 0.45499999999999996
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.66,
+      "sin_frase": 0.16999999999999998,
+      "un_renglon": 0.16999999999999998
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.345,
+      "sin_frase": 0.16,
+      "un_renglon": 0.495
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.13
+    }
+   }
+  },
+  "c09": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.1,
+      "centro": 0.9
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.13,
+      "centro": 0.87
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.34,
+      "sin_frase": 0.155,
+      "un_renglon": 0.505
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.46,
+      "sin_frase": 0.185,
+      "un_renglon": 0.355
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.29000000000000004,
+      "sin_frase": 0.15,
+      "un_renglon": 0.56
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.22
+    }
+   }
+  },
+  "c10": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.075,
+      "centro": 0.925
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.16999999999999998,
+      "sin_frase": 0.075,
+      "un_renglon": 0.755
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.46,
+      "sin_frase": 0.165,
+      "un_renglon": 0.375
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.14,
+      "sin_frase": 0.055,
+      "un_renglon": 0.8049999999999999
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.21
+    }
+   }
+  },
+  "c11": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.15000000000000002,
+      "centro": 0.85
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.115,
+      "centro": 0.885
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.185,
+      "sin_frase": 0.11499999999999999,
+      "un_renglon": 0.7
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.365,
+      "sin_frase": 0.15000000000000002,
+      "un_renglon": 0.485
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.08499999999999999,
+      "sin_frase": 0.12000000000000001,
+      "un_renglon": 0.795
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.25
+    }
+   }
+  },
+  "c12": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.14,
+      "centro": 0.86
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.095,
+      "centro": 0.905
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.45999999999999996,
+      "sin_frase": 0.1,
+      "un_renglon": 0.44
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.45999999999999996,
+      "sin_frase": 0.245,
+      "un_renglon": 0.29500000000000004
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.515,
+      "sin_frase": 0.12,
+      "un_renglon": 0.365
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.18
+    }
+   }
+  },
+  "c13": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.175,
+      "centro": 0.825
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.095,
+      "centro": 0.905
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.435,
+      "sin_frase": 0.175,
+      "un_renglon": 0.39
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.54,
+      "sin_frase": 0.22000000000000003,
+      "un_renglon": 0.24
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.30500000000000005,
+      "sin_frase": 0.22,
+      "un_renglon": 0.475
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.49
+    }
+   }
+  },
+  "c14": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.13,
+      "centro": 0.87
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.05,
+      "centro": 0.95
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.48,
+      "sin_frase": 0.085,
+      "un_renglon": 0.435
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.42000000000000004,
+      "sin_frase": 0.26,
+      "un_renglon": 0.32
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.42000000000000004,
+      "sin_frase": 0.12,
+      "un_renglon": 0.46
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.28
+    }
+   }
+  },
+  "c15": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.11000000000000001,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.32,
+      "sin_frase": 0.14,
+      "un_renglon": 0.54
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.675,
+      "sin_frase": 0.17,
+      "un_renglon": 0.155
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.43,
+      "sin_frase": 0.10500000000000001,
+      "un_renglon": 0.46499999999999997
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.02
+    }
+   }
+  },
+  "c16": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.15,
+      "centro": 0.85
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.05500000000000001,
+      "centro": 0.9450000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.5700000000000001,
+      "sin_frase": 0.115,
+      "un_renglon": 0.315
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.605,
+      "sin_frase": 0.135,
+      "un_renglon": 0.26
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.485,
+      "sin_frase": 0.13,
+      "un_renglon": 0.385
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.08
+    }
+   }
+  },
+  "c17": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.10500000000000001,
+      "centro": 0.895
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.07,
+      "centro": 0.93
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.42,
+      "sin_frase": 0.16,
+      "un_renglon": 0.42000000000000004
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.605,
+      "sin_frase": 0.2,
+      "un_renglon": 0.195
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.39,
+      "sin_frase": 0.16,
+      "un_renglon": 0.45
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.24
+    }
+   }
+  },
+  "c18": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.10500000000000001,
+      "centro": 0.895
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.13,
+      "centro": 0.87
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.515,
+      "sin_frase": 0.185,
+      "un_renglon": 0.30000000000000004
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.47,
+      "sin_frase": 0.175,
+      "un_renglon": 0.355
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.48,
+      "sin_frase": 0.24,
+      "un_renglon": 0.28
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 1.97
+    }
+   }
+  },
+  "c19": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.14500000000000002,
+      "centro": 0.855
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.08499999999999999,
+      "centro": 0.915
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.28500000000000003,
+      "sin_frase": 0.105,
+      "un_renglon": 0.61
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.535,
+      "sin_frase": 0.185,
+      "un_renglon": 0.28
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.385,
+      "sin_frase": 0.175,
+      "un_renglon": 0.44000000000000006
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.08
+    }
+   }
+  },
+  "c20": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.13,
+      "centro": 0.87
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.08,
+      "centro": 0.9199999999999999
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.61,
+      "sin_frase": 0.12,
+      "un_renglon": 0.27
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.585,
+      "sin_frase": 0.13,
+      "un_renglon": 0.28500000000000003
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.475,
+      "sin_frase": 0.235,
+      "un_renglon": 0.29000000000000004
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.12
+    }
+   }
+  },
+  "c21": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.20500000000000002,
+      "centro": 0.795
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.135,
+      "centro": 0.865
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.425,
+      "sin_frase": 0.125,
+      "un_renglon": 0.45
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.38,
+      "sin_frase": 0.28,
+      "un_renglon": 0.33999999999999997
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.485,
+      "sin_frase": 0.175,
+      "un_renglon": 0.33999999999999997
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.06
+    }
+   }
+  },
+  "c22": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.29,
+      "centro": 0.71
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.165,
+      "centro": 0.835
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.535,
+      "sin_frase": 0.15,
+      "un_renglon": 0.315
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.44499999999999995,
+      "sin_frase": 0.22500000000000003,
+      "un_renglon": 0.32999999999999996
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.35,
+      "sin_frase": 0.25,
+      "un_renglon": 0.4
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.17
+    }
+   }
+  },
+  "c23": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.23500000000000001,
+      "centro": 0.765
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.15,
+      "centro": 0.85
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.51,
+      "sin_frase": 0.15000000000000002,
+      "un_renglon": 0.33999999999999997
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.44499999999999995,
+      "sin_frase": 0.185,
+      "un_renglon": 0.37
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.45499999999999996,
+      "sin_frase": 0.17,
+      "un_renglon": 0.375
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.14
+    }
+   }
+  },
+  "c24": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.11499999999999999,
+      "centro": 0.885
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.13,
+      "centro": 0.87
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.165,
+      "sin_frase": 0.115,
+      "un_renglon": 0.72
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.6,
+      "sin_frase": 0.14,
+      "un_renglon": 0.26
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.195,
+      "sin_frase": 0.07,
+      "un_renglon": 0.735
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.21
+    }
+   }
+  },
+  "c25": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.14500000000000002,
+      "centro": 0.855
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.11499999999999999,
+      "centro": 0.885
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.255,
+      "sin_frase": 0.115,
+      "un_renglon": 0.63
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.45999999999999996,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.395
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.14500000000000002,
+      "sin_frase": 0.1,
+      "un_renglon": 0.755
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.08
+    }
+   }
+  },
+  "c26": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.14500000000000002,
+      "centro": 0.855
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.09,
+      "centro": 0.91
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.155,
+      "sin_frase": 0.065,
+      "un_renglon": 0.78
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.42,
+      "sin_frase": 0.165,
+      "un_renglon": 0.41500000000000004
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.13,
+      "sin_frase": 0.08499999999999999,
+      "un_renglon": 0.785
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.24
+    }
+   }
+  },
+  "c27": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.16499999999999998,
+      "centro": 0.835
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.365,
+      "sin_frase": 0.195,
+      "un_renglon": 0.44
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.545,
+      "sin_frase": 0.175,
+      "un_renglon": 0.28
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.315,
+      "sin_frase": 0.19,
+      "un_renglon": 0.495
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.16
+    }
+   }
+  },
+  "c28": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.14500000000000002,
+      "centro": 0.855
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.14500000000000002,
+      "centro": 0.855
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.175,
+      "sin_frase": 0.11499999999999999,
+      "un_renglon": 0.71
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.44000000000000006,
+      "sin_frase": 0.2,
+      "un_renglon": 0.36
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.235,
+      "sin_frase": 0.16999999999999998,
+      "un_renglon": 0.595
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.11
+    }
+   }
+  },
+  "c29": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.21000000000000002,
+      "centro": 0.79
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.095,
+      "centro": 0.905
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.20500000000000002,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.65
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.5549999999999999,
+      "sin_frase": 0.18,
+      "un_renglon": 0.265
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.15000000000000002,
+      "sin_frase": 0.1,
+      "un_renglon": 0.75
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.07
+    }
+   }
+  },
+  "c30": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.09,
+      "centro": 0.91
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.435,
+      "sin_frase": 0.12,
+      "un_renglon": 0.445
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.6000000000000001,
+      "sin_frase": 0.235,
+      "un_renglon": 0.16499999999999998
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.4,
+      "sin_frase": 0.14,
+      "un_renglon": 0.45999999999999996
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.21
+    }
+   }
+  },
+  "c31": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.165,
+      "centro": 0.835
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.125,
+      "centro": 0.875
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.6499999999999999,
+      "sin_frase": 0.15,
+      "un_renglon": 0.2
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.535,
+      "sin_frase": 0.255,
+      "un_renglon": 0.21
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.53,
+      "sin_frase": 0.22999999999999998,
+      "un_renglon": 0.24
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.14
+    }
+   }
+  },
+  "c32": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.175,
+      "centro": 0.825
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.07500000000000001,
+      "centro": 0.925
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.56,
+      "sin_frase": 0.15000000000000002,
+      "un_renglon": 0.29000000000000004
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.47,
+      "sin_frase": 0.22500000000000003,
+      "un_renglon": 0.305
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.415,
+      "sin_frase": 0.15,
+      "un_renglon": 0.435
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.1
+    }
+   }
+  },
+  "c33": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.07,
+      "centro": 0.93
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.07,
+      "centro": 0.9299999999999999
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.42500000000000004,
+      "sin_frase": 0.095,
+      "un_renglon": 0.48
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.685,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.17
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.48,
+      "sin_frase": 0.095,
+      "un_renglon": 0.425
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.29
+    }
+   }
+  },
+  "c34": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.195,
+      "centro": 0.8049999999999999
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.15000000000000002,
+      "centro": 0.85
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.585,
+      "sin_frase": 0.12,
+      "un_renglon": 0.295
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.59,
+      "sin_frase": 0.19,
+      "un_renglon": 0.22
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.42000000000000004,
+      "sin_frase": 0.21000000000000002,
+      "un_renglon": 0.37
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.19
+    }
+   }
+  },
+  "c35": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.07,
+      "centro": 0.93
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.045,
+      "centro": 0.955
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.20500000000000002,
+      "sin_frase": 0.1,
+      "un_renglon": 0.695
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.5549999999999999,
+      "sin_frase": 0.175,
+      "un_renglon": 0.27
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.28500000000000003,
+      "sin_frase": 0.145,
+      "un_renglon": 0.5700000000000001
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.11
+    }
+   }
+  },
+  "c36": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.065,
+      "centro": 0.935
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.44499999999999995,
+      "sin_frase": 0.12000000000000001,
+      "un_renglon": 0.435
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.49,
+      "sin_frase": 0.175,
+      "un_renglon": 0.33499999999999996
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.235,
+      "sin_frase": 0.1,
+      "un_renglon": 0.665
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.5
+    }
+   }
+  },
+  "n01": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.16999999999999998,
+      "centro": 0.8300000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.13,
+      "centro": 0.8700000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.375,
+      "sin_frase": 0.125,
+      "un_renglon": 0.5
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.635,
+      "sin_frase": 0.165,
+      "un_renglon": 0.2
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.36,
+      "sin_frase": 0.175,
+      "un_renglon": 0.46499999999999997
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.1
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.105,
+      "centro": 0.895
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.09,
+      "centro": 0.91
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.365,
+      "sin_frase": 0.125,
+      "un_renglon": 0.51
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.535,
+      "sin_frase": 0.16499999999999998,
+      "un_renglon": 0.30000000000000004
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.42,
+      "sin_frase": 0.115,
+      "un_renglon": 0.46499999999999997
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.19
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.10500000000000001,
+      "centro": 0.895
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.125,
+      "centro": 0.875
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.33,
+      "sin_frase": 0.11,
+      "un_renglon": 0.56
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.535,
+      "sin_frase": 0.17,
+      "un_renglon": 0.29500000000000004
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.29000000000000004,
+      "sin_frase": 0.135,
+      "un_renglon": 0.575
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.2
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.185,
+      "centro": 0.815
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.10500000000000001,
+      "centro": 0.895
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.36,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.495
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.49,
+      "sin_frase": 0.22,
+      "un_renglon": 0.29000000000000004
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.325,
+      "sin_frase": 0.14,
+      "un_renglon": 0.535
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.2
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.195,
+      "centro": 0.8049999999999999
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.16,
+      "centro": 0.8400000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.165,
+      "sin_frase": 0.14,
+      "un_renglon": 0.6950000000000001
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.51,
+      "sin_frase": 0.14,
+      "un_renglon": 0.35
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.175,
+      "sin_frase": 0.105,
+      "un_renglon": 0.72
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.11
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.27,
+      "centro": 0.73
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.07500000000000001,
+      "centro": 0.925
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.30000000000000004,
+      "sin_frase": 0.13,
+      "un_renglon": 0.5700000000000001
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.635,
+      "sin_frase": 0.14,
+      "un_renglon": 0.22499999999999998
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.405,
+      "sin_frase": 0.185,
+      "un_renglon": 0.41
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.13
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.09,
+      "centro": 0.91
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.135,
+      "centro": 0.865
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.305,
+      "sin_frase": 0.16999999999999998,
+      "un_renglon": 0.525
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.525,
+      "sin_frase": 0.195,
+      "un_renglon": 0.28
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.28500000000000003,
+      "sin_frase": 0.185,
+      "un_renglon": 0.53
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.16
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.16999999999999998,
+      "centro": 0.83
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.18,
+      "centro": 0.8200000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.245,
+      "sin_frase": 0.1,
+      "un_renglon": 0.655
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.555,
+      "sin_frase": 0.18,
+      "un_renglon": 0.265
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.24,
+      "sin_frase": 0.095,
+      "un_renglon": 0.665
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.13
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.14500000000000002,
+      "centro": 0.855
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.135,
+      "centro": 0.865
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.355,
+      "sin_frase": 0.085,
+      "un_renglon": 0.56
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.66,
+      "sin_frase": 0.125,
+      "un_renglon": 0.21500000000000002
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.235,
+      "sin_frase": 0.14,
+      "un_renglon": 0.625
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.28
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.135,
+      "centro": 0.865
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.135,
+      "centro": 0.865
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.35,
+      "sin_frase": 0.15500000000000003,
+      "un_renglon": 0.495
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.6699999999999999,
+      "sin_frase": 0.13,
+      "un_renglon": 0.2
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.3,
+      "sin_frase": 0.14,
+      "un_renglon": 0.56
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.04
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.14,
+      "centro": 0.86
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.08,
+      "centro": 0.92
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.405,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.45
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.6100000000000001,
+      "sin_frase": 0.17,
+      "un_renglon": 0.22
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.42,
+      "sin_frase": 0.15,
+      "un_renglon": 0.43
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.06
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.14,
+      "centro": 0.86
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.30500000000000005,
+      "sin_frase": 0.095,
+      "un_renglon": 0.6000000000000001
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.665,
+      "sin_frase": 0.12,
+      "un_renglon": 0.215
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.355,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.5
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.2
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.12,
+      "centro": 0.88
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.16999999999999998,
+      "centro": 0.8300000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.26,
+      "sin_frase": 0.13,
+      "un_renglon": 0.61
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.6799999999999999,
+      "sin_frase": 0.15500000000000003,
+      "un_renglon": 0.16499999999999998
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.28500000000000003,
+      "sin_frase": 0.105,
+      "un_renglon": 0.61
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.25
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.09,
+      "centro": 0.91
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.15500000000000003,
+      "centro": 0.845
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.43,
+      "sin_frase": 0.115,
+      "un_renglon": 0.455
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.6,
+      "sin_frase": 0.17,
+      "un_renglon": 0.23
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.4,
+      "sin_frase": 0.13,
+      "un_renglon": 0.47
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.22
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.20500000000000002,
+      "centro": 0.795
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.095,
+      "centro": 0.905
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.35,
+      "sin_frase": 0.18,
+      "un_renglon": 0.47
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.7050000000000001,
+      "sin_frase": 0.12000000000000001,
+      "un_renglon": 0.175
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.345,
+      "sin_frase": 0.175,
+      "un_renglon": 0.48
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.22
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.135,
+      "centro": 0.865
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.16499999999999998,
+      "centro": 0.835
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.355,
+      "sin_frase": 0.2,
+      "un_renglon": 0.44499999999999995
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.56,
+      "sin_frase": 0.195,
+      "un_renglon": 0.245
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.33999999999999997,
+      "sin_frase": 0.21000000000000002,
+      "un_renglon": 0.44999999999999996
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.25
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.21000000000000002,
+      "centro": 0.79
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.20500000000000002,
+      "centro": 0.795
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.32,
+      "sin_frase": 0.105,
+      "un_renglon": 0.575
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.545,
+      "sin_frase": 0.21000000000000002,
+      "un_renglon": 0.245
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.39,
+      "sin_frase": 0.125,
+      "un_renglon": 0.485
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.32
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.22,
+      "centro": 0.78
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.14500000000000002,
+      "centro": 0.855
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.505,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.35
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.655,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.2
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.435,
+      "sin_frase": 0.24,
+      "un_renglon": 0.325
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.21
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.12000000000000001,
+      "centro": 0.88
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.065,
+      "centro": 0.935
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.255,
+      "sin_frase": 0.1,
+      "un_renglon": 0.645
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.495,
+      "sin_frase": 0.235,
+      "un_renglon": 0.27
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ],
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.3,
+      "sin_frase": 0.115,
+      "un_renglon": 0.585
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.14
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.155,
+      "centro": 0.845
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.11,
+      "centro": 0.89
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.28500000000000003,
+      "sin_frase": 0.115,
+      "un_renglon": 0.6000000000000001
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.455,
+      "sin_frase": 0.165,
+      "un_renglon": 0.38
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.28,
+      "sin_frase": 0.1,
+      "un_renglon": 0.62
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.17
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.10500000000000001,
+      "centro": 0.895
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.16999999999999998,
+      "centro": 0.8300000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.37,
+      "sin_frase": 0.115,
+      "un_renglon": 0.515
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.655,
+      "sin_frase": 0.14,
+      "un_renglon": 0.20500000000000002
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.32999999999999996,
+      "sin_frase": 0.16999999999999998,
+      "un_renglon": 0.5
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.23
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.13,
+      "centro": 0.87
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.16,
+      "centro": 0.8400000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.355,
+      "sin_frase": 0.14,
+      "un_renglon": 0.505
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.605,
+      "sin_frase": 0.19,
+      "un_renglon": 0.20500000000000002
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.395,
+      "sin_frase": 0.145,
+      "un_renglon": 0.45999999999999996
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.15
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.155,
+      "centro": 0.845
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.16,
+      "centro": 0.8400000000000001
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.41500000000000004,
+      "sin_frase": 0.14500000000000002,
+      "un_renglon": 0.44
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "completo",
+       "sin_frase",
+       "un_renglon"
+      ],
+      [
+       "completo",
+       "un_renglon",
+       "sin_frase"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.63,
+      "sin_frase": 0.14,
+      "un_renglon": 0.23
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.405,
+      "sin_frase": 0.12,
+      "un_renglon": 0.475
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.22
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "lugar_entender": {
+     "probabilidades": {
+      "izquierda": 0.25,
+      "centro": 0.75
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "centro",
+       "izquierda"
+      ],
+      [
+       "centro",
+       "izquierda"
+      ]
+     ]
+    },
+    "lugar_gusto": {
+     "probabilidades": {
+      "izquierda": 0.07500000000000001,
+      "centro": 0.925
+     },
+     "elige": "centro",
+     "ordenes": [
+      [
+       "izquierda",
+       "centro"
+      ],
+      [
+       "izquierda",
+       "centro"
+      ]
+     ]
+    },
+    "texto_hacer": {
+     "probabilidades": {
+      "completo": 0.39,
+      "sin_frase": 0.12,
+      "un_renglon": 0.49
+     },
+     "elige": "un_renglon",
+     "ordenes": [
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_obvio": {
+     "probabilidades": {
+      "completo": 0.7,
+      "sin_frase": 0.11499999999999999,
+      "un_renglon": 0.185
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "sin_frase",
+       "un_renglon",
+       "completo"
+      ],
+      [
+       "sin_frase",
+       "completo",
+       "un_renglon"
+      ]
+     ]
+    },
+    "texto_vuelta": {
+     "probabilidades": {
+      "completo": 0.41000000000000003,
+      "sin_frase": 0.20500000000000002,
+      "un_renglon": 0.385
+     },
+     "elige": "completo",
+     "ordenes": [
+      [
+       "un_renglon",
+       "completo",
+       "sin_frase"
+      ],
+      [
+       "un_renglon",
+       "sin_frase",
+       "completo"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": {
+     "score": 2.12
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.15045977011494252,
+      0.15016666666666667
+     ],
+     "centro": [
+      0.8495402298850574,
+      0.8498333333333333
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.1182183908045977,
+      0.117
+     ],
+     "centro": [
+      0.8817816091954024,
+      0.8830000000000001
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.3357471264367816,
+      0.33808333333333335
+     ],
+     "sin_frase": [
+      0.14672413793103448,
+      0.14908333333333335
+     ],
+     "un_renglon": [
+      0.5175287356321839,
+      0.5128333333333334
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.3574137931034483,
+      0.3715
+     ],
+     "sin_frase": [
+      0.12706896551724137,
+      0.127
+     ],
+     "un_renglon": [
+      0.5155172413793103,
+      0.5015
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.5606896551724138,
+      0.5509166666666666
+     ],
+     "sin_frase": [
+      0.17258620689655174,
+      0.17716666666666667
+     ],
+     "un_renglon": [
+      0.2667241379310345,
+      0.2719166666666667
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.164942528735632,
+     2.168
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.14708333333333334,
+      0.14708333333333334
+     ],
+     "centro": [
+      0.8529166666666667,
+      0.8529166666666667
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.10708333333333334,
+      0.10708333333333334
+     ],
+     "centro": [
+      0.8929166666666668,
+      0.8929166666666668
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.3377777777777778,
+      0.3377777777777778
+     ],
+     "sin_frase": [
+      0.1498611111111111,
+      0.1498611111111111
+     ],
+     "un_renglon": [
+      0.5123611111111112,
+      0.5123611111111112
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.3927777777777778,
+      0.3927777777777778
+     ],
+     "sin_frase": [
+      0.12458333333333334,
+      0.12458333333333334
+     ],
+     "un_renglon": [
+      0.4826388888888889,
+      0.4826388888888889
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.5206944444444445,
+      0.5206944444444445
+     ],
+     "sin_frase": [
+      0.18694444444444447,
+      0.18694444444444447
+     ],
+     "un_renglon": [
+      0.2923611111111111,
+      0.2923611111111111
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.160555555555556,
+     2.160555555555556
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.15284313725490195,
+      0.1547916666666667
+     ],
+     "centro": [
+      0.847156862745098,
+      0.8452083333333333
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.12607843137254904,
+      0.131875
+     ],
+     "centro": [
+      0.873921568627451,
+      0.868125
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.3343137254901961,
+      0.3385416666666667
+     ],
+     "sin_frase": [
+      0.14450980392156862,
+      0.14791666666666667
+     ],
+     "un_renglon": [
+      0.5211764705882352,
+      0.5135416666666667
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.3324509803921569,
+      0.33958333333333335
+     ],
+     "sin_frase": [
+      0.1288235294117647,
+      0.13062500000000002
+     ],
+     "un_renglon": [
+      0.5387254901960784,
+      0.5297916666666667
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.5889215686274509,
+      0.5962500000000001
+     ],
+     "sin_frase": [
+      0.16245098039215686,
+      0.1625
+     ],
+     "un_renglon": [
+      0.24862745098039216,
+      0.24125
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.1680392156862744,
+     2.1791666666666667
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.065,
+      0.065
+     ],
+     "centro": [
+      0.935,
+      0.935
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.11,
+      0.11
+     ],
+     "centro": [
+      0.89,
+      0.89
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.235,
+      0.235
+     ],
+     "sin_frase": [
+      0.1,
+      0.1
+     ],
+     "un_renglon": [
+      0.665,
+      0.665
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.44499999999999995,
+      0.44499999999999995
+     ],
+     "sin_frase": [
+      0.12000000000000001,
+      0.12000000000000001
+     ],
+     "un_renglon": [
+      0.435,
+      0.435
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.49,
+      0.49
+     ],
+     "sin_frase": [
+      0.175,
+      0.175
+     ],
+     "un_renglon": [
+      0.33499999999999996,
+      0.33499999999999996
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.5,
+     2.5
+    ]
+   }
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.1275,
+      0.1275
+     ],
+     "centro": [
+      0.8725,
+      0.8725
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.1275,
+      0.1275
+     ],
+     "centro": [
+      0.8725,
+      0.8725
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.2225,
+      0.2225
+     ],
+     "sin_frase": [
+      0.1375,
+      0.1375
+     ],
+     "un_renglon": [
+      0.64,
+      0.64
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.26,
+      0.26
+     ],
+     "sin_frase": [
+      0.13,
+      0.13
+     ],
+     "un_renglon": [
+      0.61,
+      0.61
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.48250000000000004,
+      0.48250000000000004
+     ],
+     "sin_frase": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "un_renglon": [
+      0.34750000000000003,
+      0.34750000000000003
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.2,
+     2.2
+    ]
+   }
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.1375,
+      0.1375
+     ],
+     "centro": [
+      0.8625,
+      0.8625
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.1075,
+      0.1075
+     ],
+     "centro": [
+      0.8925000000000001,
+      0.8925000000000001
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.465,
+      0.465
+     ],
+     "sin_frase": [
+      0.185,
+      0.185
+     ],
+     "un_renglon": [
+      0.35,
+      0.35
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.5425,
+      0.5425
+     ],
+     "sin_frase": [
+      0.135,
+      0.135
+     ],
+     "un_renglon": [
+      0.3225,
+      0.3225
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.5675000000000001,
+      0.5675000000000001
+     ],
+     "sin_frase": [
+      0.245,
+      0.245
+     ],
+     "un_renglon": [
+      0.1875,
+      0.1875
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.175,
+     2.175
+    ]
+   }
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.1375,
+      0.1375
+     ],
+     "centro": [
+      0.8625,
+      0.8625
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.095,
+      0.095
+     ],
+     "centro": [
+      0.905,
+      0.905
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.35875,
+      0.35875
+     ],
+     "sin_frase": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "un_renglon": [
+      0.49625,
+      0.49625
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.45375,
+      0.45375
+     ],
+     "sin_frase": [
+      0.1275,
+      0.1275
+     ],
+     "un_renglon": [
+      0.41875,
+      0.41875
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.59875,
+      0.59875
+     ],
+     "sin_frase": [
+      0.1625,
+      0.1625
+     ],
+     "un_renglon": [
+      0.23875000000000002,
+      0.23875000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.12,
+     2.12
+    ]
+   }
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.1325,
+      0.1325
+     ],
+     "centro": [
+      0.8674999999999999,
+      0.8674999999999999
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.0975,
+      0.0975
+     ],
+     "centro": [
+      0.9025,
+      0.9025
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.35250000000000004,
+      0.35250000000000004
+     ],
+     "sin_frase": [
+      0.1775,
+      0.1775
+     ],
+     "un_renglon": [
+      0.47000000000000003,
+      0.47000000000000003
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.395,
+      0.395
+     ],
+     "sin_frase": [
+      0.11,
+      0.11
+     ],
+     "un_renglon": [
+      0.495,
+      0.495
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.5725,
+      0.5725
+     ],
+     "sin_frase": [
+      0.1825,
+      0.1825
+     ],
+     "un_renglon": [
+      0.245,
+      0.245
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.15,
+     2.15
+    ]
+   }
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.24333333333333332,
+      0.24333333333333332
+     ],
+     "centro": [
+      0.7566666666666667,
+      0.7566666666666667
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.15,
+      0.15
+     ],
+     "centro": [
+      0.85,
+      0.85
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.43,
+      0.43
+     ],
+     "sin_frase": [
+      0.19833333333333333,
+      0.19833333333333333
+     ],
+     "un_renglon": [
+      0.37166666666666665,
+      0.37166666666666665
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.49,
+      0.49
+     ],
+     "sin_frase": [
+      0.1416666666666667,
+      0.1416666666666667
+     ],
+     "un_renglon": [
+      0.36833333333333335,
+      0.36833333333333335
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.42333333333333334,
+      0.42333333333333334
+     ],
+     "sin_frase": [
+      0.23,
+      0.23
+     ],
+     "un_renglon": [
+      0.3466666666666667,
+      0.3466666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.1233333333333335,
+     2.1233333333333335
+    ]
+   }
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.12666666666666668,
+      0.12666666666666668
+     ],
+     "centro": [
+      0.8733333333333334,
+      0.8733333333333334
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.09833333333333333,
+      0.09833333333333333
+     ],
+     "centro": [
+      0.9016666666666667,
+      0.9016666666666667
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.4466666666666666,
+      0.4466666666666666
+     ],
+     "sin_frase": [
+      0.21666666666666665,
+      0.21666666666666665
+     ],
+     "un_renglon": [
+      0.3366666666666667,
+      0.3366666666666667
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.47000000000000003,
+      0.47000000000000003
+     ],
+     "sin_frase": [
+      0.13666666666666666,
+      0.13666666666666666
+     ],
+     "un_renglon": [
+      0.39333333333333337,
+      0.39333333333333337
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.5299999999999999,
+      0.5299999999999999
+     ],
+     "sin_frase": [
+      0.16333333333333333,
+      0.16333333333333333
+     ],
+     "un_renglon": [
+      0.3066666666666667,
+      0.3066666666666667
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.0566666666666666,
+     2.0566666666666666
+    ]
+   }
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.135,
+      0.135
+     ],
+     "centro": [
+      0.865,
+      0.865
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "centro": [
+      0.9275,
+      0.9275
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.4675,
+      0.4675
+     ],
+     "sin_frase": [
+      0.12,
+      0.12
+     ],
+     "un_renglon": [
+      0.4125,
+      0.4125
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.47,
+      0.47
+     ],
+     "sin_frase": [
+      0.0925,
+      0.0925
+     ],
+     "un_renglon": [
+      0.4375,
+      0.4375
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.44,
+      0.44
+     ],
+     "sin_frase": [
+      0.2525,
+      0.2525
+     ],
+     "un_renglon": [
+      0.3075,
+      0.3075
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.23,
+     2.23
+    ]
+   }
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.175,
+      0.175
+     ],
+     "centro": [
+      0.825,
+      0.825
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.095,
+      0.095
+     ],
+     "centro": [
+      0.905,
+      0.905
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.30500000000000005,
+      0.30500000000000005
+     ],
+     "sin_frase": [
+      0.22,
+      0.22
+     ],
+     "un_renglon": [
+      0.475,
+      0.475
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.435,
+      0.435
+     ],
+     "sin_frase": [
+      0.175,
+      0.175
+     ],
+     "un_renglon": [
+      0.39,
+      0.39
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.54,
+      0.54
+     ],
+     "sin_frase": [
+      0.22000000000000003,
+      0.22000000000000003
+     ],
+     "un_renglon": [
+      0.24,
+      0.24
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.49,
+     2.49
+    ]
+   }
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.12166666666666666,
+      0.12166666666666666
+     ],
+     "centro": [
+      0.8783333333333333,
+      0.8783333333333333
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.07833333333333335,
+      0.07833333333333335
+     ],
+     "centro": [
+      0.9216666666666667,
+      0.9216666666666667
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.435,
+      0.435
+     ],
+     "sin_frase": [
+      0.13166666666666668,
+      0.13166666666666668
+     ],
+     "un_renglon": [
+      0.43333333333333335,
+      0.43333333333333335
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.4366666666666667,
+      0.4366666666666667
+     ],
+     "sin_frase": [
+      0.13833333333333334,
+      0.13833333333333334
+     ],
+     "un_renglon": [
+      0.42500000000000004,
+      0.42500000000000004
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.6283333333333333,
+      0.6283333333333333
+     ],
+     "sin_frase": [
+      0.16833333333333333,
+      0.16833333333333333
+     ],
+     "un_renglon": [
+      0.20333333333333334,
+      0.20333333333333334
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.1133333333333333,
+     2.1133333333333333
+    ]
+   }
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.13,
+      0.13
+     ],
+     "centro": [
+      0.87,
+      0.87
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.1225,
+      0.1225
+     ],
+     "centro": [
+      0.8775,
+      0.8775
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.17,
+      0.17
+     ],
+     "sin_frase": [
+      0.085,
+      0.085
+     ],
+     "un_renglon": [
+      0.745,
+      0.745
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "sin_frase": [
+      0.115,
+      0.115
+     ],
+     "un_renglon": [
+      0.675,
+      0.675
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.53,
+      0.53
+     ],
+     "sin_frase": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "un_renglon": [
+      0.3275,
+      0.3275
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.145,
+     2.145
+    ]
+   }
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.18625,
+      0.18625
+     ],
+     "centro": [
+      0.81375,
+      0.81375
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.1325,
+      0.1325
+     ],
+     "centro": [
+      0.8674999999999999,
+      0.8674999999999999
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.275,
+      0.275
+     ],
+     "sin_frase": [
+      0.15125,
+      0.15125
+     ],
+     "un_renglon": [
+      0.57375,
+      0.57375
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.36,
+      0.36
+     ],
+     "sin_frase": [
+      0.10375000000000001,
+      0.10375000000000001
+     ],
+     "un_renglon": [
+      0.53625,
+      0.53625
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.48875,
+      0.48875
+     ],
+     "sin_frase": [
+      0.19125,
+      0.19125
+     ],
+     "un_renglon": [
+      0.32,
+      0.32
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.0949999999999998,
+     2.0949999999999998
+    ]
+   }
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.17750000000000002,
+      0.17750000000000002
+     ],
+     "centro": [
+      0.8225,
+      0.8225
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.12000000000000001,
+      0.12000000000000001
+     ],
+     "centro": [
+      0.88,
+      0.88
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.1925,
+      0.1925
+     ],
+     "sin_frase": [
+      0.135,
+      0.135
+     ],
+     "un_renglon": [
+      0.6725,
+      0.6725
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.19,
+      0.19
+     ],
+     "sin_frase": [
+      0.13,
+      0.13
+     ],
+     "un_renglon": [
+      0.6799999999999999,
+      0.6799999999999999
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.4975,
+      0.4975
+     ],
+     "sin_frase": [
+      0.19,
+      0.19
+     ],
+     "un_renglon": [
+      0.3125,
+      0.3125
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.09,
+     2.09
+    ]
+   }
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.12000000000000001,
+      0.12000000000000001
+     ],
+     "centro": [
+      0.88,
+      0.88
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.10666666666666667,
+      0.10666666666666667
+     ],
+     "centro": [
+      0.8933333333333334,
+      0.8933333333333334
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.17166666666666666,
+      0.17166666666666666
+     ],
+     "sin_frase": [
+      0.10833333333333334,
+      0.10833333333333334
+     ],
+     "un_renglon": [
+      0.7200000000000001,
+      0.7200000000000001
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.2316666666666667,
+      0.2316666666666667
+     ],
+     "sin_frase": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "un_renglon": [
+      0.6533333333333333,
+      0.6533333333333333
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.4283333333333334,
+      0.4283333333333334
+     ],
+     "sin_frase": [
+      0.16666666666666666,
+      0.16666666666666666
+     ],
+     "un_renglon": [
+      0.40499999999999997,
+      0.40499999999999997
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.2266666666666666,
+     2.2266666666666666
+    ]
+   }
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.1225,
+      0.1225
+     ],
+     "centro": [
+      0.8775,
+      0.8775
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "centro": [
+      0.9275,
+      0.9275
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.4475,
+      0.4475
+     ],
+     "sin_frase": [
+      0.1225,
+      0.1225
+     ],
+     "un_renglon": [
+      0.43,
+      0.43
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.49250000000000005,
+      0.49250000000000005
+     ],
+     "sin_frase": [
+      0.12250000000000001,
+      0.12250000000000001
+     ],
+     "un_renglon": [
+      0.385,
+      0.385
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.5775,
+      0.5775
+     ],
+     "sin_frase": [
+      0.18500000000000003,
+      0.18500000000000003
+     ],
+     "un_renglon": [
+      0.2375,
+      0.2375
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.1950000000000003,
+     2.1950000000000003
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.1375,
+      0.1375
+     ],
+     "centro": [
+      0.8625,
+      0.8625
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.0875,
+      0.0875
+     ],
+     "centro": [
+      0.9125000000000001,
+      0.9125000000000001
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.29000000000000004,
+      0.29000000000000004
+     ],
+     "sin_frase": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "un_renglon": [
+      0.6025,
+      0.6025
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.27,
+      0.27
+     ],
+     "sin_frase": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "un_renglon": [
+      0.6225,
+      0.6225
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.475,
+      0.475
+     ],
+     "sin_frase": [
+      0.2,
+      0.2
+     ],
+     "un_renglon": [
+      0.325,
+      0.325
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.1550000000000002,
+     2.1550000000000002
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.17,
+      0.17
+     ],
+     "centro": [
+      0.8300000000000001,
+      0.8300000000000001
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.13,
+      0.13
+     ],
+     "centro": [
+      0.87,
+      0.87
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.34249999999999997,
+      0.34249999999999997
+     ],
+     "sin_frase": [
+      0.1925,
+      0.1925
+     ],
+     "un_renglon": [
+      0.46499999999999997,
+      0.46499999999999997
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.3525,
+      0.3525
+     ],
+     "sin_frase": [
+      0.19,
+      0.19
+     ],
+     "un_renglon": [
+      0.45749999999999996,
+      0.45749999999999996
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.6325000000000001,
+      0.6325000000000001
+     ],
+     "sin_frase": [
+      0.1575,
+      0.1575
+     ],
+     "un_renglon": [
+      0.21,
+      0.21
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.2350000000000003,
+     2.2350000000000003
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.125,
+      0.125
+     ],
+     "centro": [
+      0.875,
+      0.875
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.11,
+      0.11000000000000001
+     ],
+     "centro": [
+      0.89,
+      0.89
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.3875,
+      0.38749999999999996
+     ],
+     "sin_frase": [
+      0.1475,
+      0.14750000000000002
+     ],
+     "un_renglon": [
+      0.465,
+      0.46499999999999997
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.35500000000000004,
+      0.35500000000000004
+     ],
+     "sin_frase": [
+      0.12000000000000001,
+      0.12000000000000001
+     ],
+     "un_renglon": [
+      0.525,
+      0.525
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.6375000000000001,
+      0.6375000000000001
+     ],
+     "sin_frase": [
+      0.145,
+      0.14500000000000002
+     ],
+     "un_renglon": [
+      0.21750000000000003,
+      0.2175
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.1300000000000003,
+     2.13
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.185,
+      0.18500000000000003
+     ],
+     "centro": [
+      0.815,
+      0.815
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.12333333333333335,
+      0.12333333333333334
+     ],
+     "centro": [
+      0.8766666666666667,
+      0.8766666666666666
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.28833333333333333,
+      0.28833333333333333
+     ],
+     "sin_frase": [
+      0.15833333333333333,
+      0.15833333333333333
+     ],
+     "un_renglon": [
+      0.5533333333333333,
+      0.5533333333333333
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.25666666666666665,
+      0.25666666666666665
+     ],
+     "sin_frase": [
+      0.14666666666666667,
+      0.14666666666666667
+     ],
+     "un_renglon": [
+      0.5966666666666667,
+      0.5966666666666667
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.5566666666666666,
+      0.5566666666666666
+     ],
+     "sin_frase": [
+      0.15833333333333333,
+      0.15833333333333335
+     ],
+     "un_renglon": [
+      0.285,
+      0.285
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.1333333333333333,
+     2.1333333333333333
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.14125000000000001,
+      0.14125
+     ],
+     "centro": [
+      0.85875,
+      0.85875
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.1125,
+      0.1125
+     ],
+     "centro": [
+      0.8875000000000001,
+      0.8875000000000001
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.34875000000000006,
+      0.34875
+     ],
+     "sin_frase": [
+      0.14125000000000001,
+      0.14125000000000001
+     ],
+     "un_renglon": [
+      0.51,
+      0.51
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.3575,
+      0.3575
+     ],
+     "sin_frase": [
+      0.12625,
+      0.12625
+     ],
+     "un_renglon": [
+      0.51625,
+      0.51625
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.54875,
+      0.5487500000000001
+     ],
+     "sin_frase": [
+      0.18000000000000002,
+      0.18
+     ],
+     "un_renglon": [
+      0.27125000000000005,
+      0.27125000000000005
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.1725,
+     2.1725000000000003
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.2025,
+      0.2025
+     ],
+     "centro": [
+      0.7975,
+      0.7975
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.11750000000000001,
+      0.11750000000000001
+     ],
+     "centro": [
+      0.8825000000000001,
+      0.8825000000000001
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.40750000000000003,
+      0.40750000000000003
+     ],
+     "sin_frase": [
+      0.1625,
+      0.1625
+     ],
+     "un_renglon": [
+      0.43,
+      0.43
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.4025,
+      0.4025
+     ],
+     "sin_frase": [
+      0.1325,
+      0.1325
+     ],
+     "un_renglon": [
+      0.46499999999999997,
+      0.46499999999999997
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.665,
+      0.665
+     ],
+     "sin_frase": [
+      0.1275,
+      0.1275
+     ],
+     "un_renglon": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.17,
+     2.17
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.11750000000000001,
+      0.11750000000000001
+     ],
+     "centro": [
+      0.8825000000000001,
+      0.8825000000000001
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.16499999999999998,
+      0.16499999999999998
+     ],
+     "centro": [
+      0.8350000000000001,
+      0.8350000000000001
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.3625,
+      0.3625
+     ],
+     "sin_frase": [
+      0.15749999999999997,
+      0.15749999999999997
+     ],
+     "un_renglon": [
+      0.48,
+      0.48
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.3625,
+      0.3625
+     ],
+     "sin_frase": [
+      0.1275,
+      0.1275
+     ],
+     "un_renglon": [
+      0.51,
+      0.51
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.63,
+      0.63
+     ],
+     "sin_frase": [
+      0.165,
+      0.165
+     ],
+     "un_renglon": [
+      0.20500000000000002,
+      0.20500000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.19,
+     2.19
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.21500000000000002,
+      0.21500000000000002
+     ],
+     "centro": [
+      0.785,
+      0.785
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.17500000000000002,
+      0.17500000000000002
+     ],
+     "centro": [
+      0.825,
+      0.825
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.4125,
+      0.4125
+     ],
+     "sin_frase": [
+      0.1825,
+      0.1825
+     ],
+     "un_renglon": [
+      0.405,
+      0.405
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.4125,
+      0.4125
+     ],
+     "sin_frase": [
+      0.125,
+      0.125
+     ],
+     "un_renglon": [
+      0.46249999999999997,
+      0.46249999999999997
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.6000000000000001,
+      0.6000000000000001
+     ],
+     "sin_frase": [
+      0.17750000000000002,
+      0.17750000000000002
+     ],
+     "un_renglon": [
+      0.2225,
+      0.2225
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.2649999999999997,
+     2.2649999999999997
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.15,
+      0.15
+     ],
+     "centro": [
+      0.85,
+      0.85
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.15,
+      0.15
+     ],
+     "centro": [
+      0.85,
+      0.85
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.2583333333333333,
+      0.2583333333333333
+     ],
+     "sin_frase": [
+      0.125,
+      0.125
+     ],
+     "un_renglon": [
+      0.6166666666666667,
+      0.6166666666666667
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.31666666666666665,
+      0.31666666666666665
+     ],
+     "sin_frase": [
+      0.11333333333333334,
+      0.11333333333333334
+     ],
+     "un_renglon": [
+      0.57,
+      0.57
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.6283333333333333,
+      0.6283333333333333
+     ],
+     "sin_frase": [
+      0.145,
+      0.145
+     ],
+     "un_renglon": [
+      0.22666666666666668,
+      0.22666666666666668
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.15,
+     2.15
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "lugar_entender": {
+     "izquierda": [
+      0.105,
+      0.105
+     ],
+     "centro": [
+      0.895,
+      0.895
+     ]
+    },
+    "lugar_gusto": {
+     "izquierda": [
+      0.1625,
+      0.1625
+     ],
+     "centro": [
+      0.8375,
+      0.8375
+     ]
+    },
+    "texto_vuelta": {
+     "completo": [
+      0.3425,
+      0.3425
+     ],
+     "sin_frase": [
+      0.1175,
+      0.1175
+     ],
+     "un_renglon": [
+      0.54,
+      0.54
+     ]
+    },
+    "texto_hacer": {
+     "completo": [
+      0.345,
+      0.345
+     ],
+     "sin_frase": [
+      0.1225,
+      0.1225
+     ],
+     "un_renglon": [
+      0.5325,
+      0.5325
+     ]
+    },
+    "texto_obvio": {
+     "completo": [
+      0.6399999999999999,
+      0.6399999999999999
+     ],
+     "sin_frase": [
+      0.16250000000000003,
+      0.16250000000000003
+     ],
+     "un_renglon": [
+      0.1975,
+      0.1975
+     ]
+    }
+   },
+   "escalas": {
+    "obvio": [
+     2.2350000000000003,
+     2.2350000000000003
+    ]
+   }
+  }
+ }
+}

@@ -168,7 +168,7 @@ export default function NotificacionesScreen() {
             </View>
           ))
         ) : (
-          <EmptyState icon="heart-outline" title="Todavía nada por aquí" body="Cuando a alguien le guste tu reseña o la comente, aquí te enteras." />
+          <EmptyState icon="heart-outline" title="Aquí te enteras cuando les gusta o comentan tu reseña." />
         )}
         {/* Como la Actividad de Instagram: al final, «Sugerencias para ti». */}
         <PeopleSuggestions plain={false} />

@@ -159,7 +159,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
         setFollowsMe(!mine && demoFollowList(DEMO_ME.id, 'seguidores', people).some((person) => person.userId === id));
         setCounts({
           reviews: reviews.length,
-          likes: 12,
+          likes: reviews.length ? 12 : 0,
           followers: demoFollowList(id, 'seguidores', people).length,
           following: demoFollowList(id, 'siguiendo', people).length,
         });
@@ -548,7 +548,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                   </View>
                 ))}
               </View>
-            ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Todavía no hay fotos.')}</Text>)}
+            ) : <EmptyState icon="images-outline" title={isMine ? 'Aquí salen las fotos de tus reseñas.' : 'Todavía no hay fotos.'} minHeight={240} />)}
 
             {/* Lo que contó: sus reseñas como publicaciones, una debajo de otra. */}
             {section === 'resenas' && (activity.length ? (
@@ -571,7 +571,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                   />
                 ))}
               </View>
-            ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow('Todavía no hay reseñas.')}</Text>)}
+            ) : <EmptyState icon="star-outline" title={isMine ? 'Aquí salen tus reseñas.' : 'Todavía no hay reseñas.'} action={isMine ? 'Buscar un lugar' : undefined} onAction={isMine ? () => (root ? router.replace('/explorar') : openMap({})) : undefined} minHeight={240} />)}
 
             {/* Lo que recomienda: sus listas (2 dic 2026, Parco: «ahí deberían estar las
                 listas de Caro»). Cada una abre sus lugares con lo que escribió de cada uno. */}
@@ -582,7 +582,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                   <ListEditorial key={list.id} list={list} places={placesById} onPress={() => { void openList(list.id); }} />
                 ))}
               </View>
-            ) : <Text style={[s.empty, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(isMine ? 'Las listas que agregues a tu perfil se ven aquí.' : 'Todavía no hay listas públicas.')}</Text>)}
+            ) : <EmptyState icon="list-outline" title={isMine ? 'Aquí salen las listas que agregues a tu perfil.' : 'Todavía no hay listas públicas.'} minHeight={240} />)}
           </>}
         </ScrollView>
       )}
@@ -626,7 +626,6 @@ const s = StyleSheet.create({
   follow: { marginTop: 12 },
   places: { marginTop: 16 },
   sections: { marginTop: 16 },
-  empty: { fontSize: 15, lineHeight: 20, textAlign: 'center', marginTop: 24, paddingHorizontal: Layout.screen },
   grid: { marginTop: 2, gap: GRID_GAP },
   gridRow: { flexDirection: 'row', gap: GRID_GAP },
   tile: { flex: 1, aspectRatio: 1 / TILE_RATIO },

@@ -332,6 +332,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     '@/lib/patio-card-info': { patioCardAccessibilityLabel: (patio) => `Abrir ${patio.name}` },
     // Tus listas al día cuando cambian en su página (25 dic 2026).
     '@/lib/collections': { getCollections: async () => [], subscribeCollections: () => () => {} },
+    '@/lib/dev-new-foodie': { isNewFoodieDemo: () => false },
     '@/lib/typography': { noWidow: (v) => v },
     '@/lib/person-places': { peekPersonOnMap: () => null, loadPersonOnMap: async () => null },
     '@/components/saved-lists-group': { useSavedLists: () => [] },

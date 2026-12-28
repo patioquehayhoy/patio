@@ -189,7 +189,7 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
         ) : state === 'missing' ? (
           <EmptyState icon={source.missing.icon} title={source.missing.title} body={noWidow(source.missing.body)} />
         ) : !roots.length ? (
-          <EmptyState icon="chatbubble-outline" title="Todavía no hay comentarios" body={noWidow(source.emptyBody)} />
+          <EmptyState icon="chatbubble-outline" title={source.emptyBody} />
         ) : (
           <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={s.content}>
             <CommentList>

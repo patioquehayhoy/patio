@@ -40,7 +40,7 @@ export default function NoticeCommentsScreen() {
         canDelete: (comment) => comment.mine || own,
         canReport: (comment) => real && !comment.mine,
         returnTo: `/aviso/${noticeId}?lugar=${placeId}`,
-        emptyBody: own ? 'Aquí aparece lo que te escriban sobre este aviso.' : 'Escribe el primero.',
+        emptyBody: own ? 'Aquí sale lo que te escriban sobre este aviso.' : 'Todavía no hay comentarios.',
         missing: { icon: 'megaphone-outline', title: 'Este aviso ya no está', body: 'Los avisos duran 24 horas en la ficha del lugar.' },
       }}
     />

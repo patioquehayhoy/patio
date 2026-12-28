@@ -38,6 +38,7 @@ import { loadPersonOnMap, peekPersonOnMap, type PersonOnMap } from '@/lib/person
 import { noWidow } from '@/lib/typography';
 import { Layout, Motion, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { createCollection, getCollections, subscribeCollections, type PatioCollection } from '@/lib/collections';
+import { isNewFoodieDemo } from '@/lib/dev-new-foodie';
 import { categoryPluralName, PATIO_CATEGORIES } from '@/lib/patio-categories';
 import { pinId, placeHref, placePins, placeWhere, type PlacePin } from '@/lib/place-map';
 import type { Coordinates } from '@/lib/puntos';
@@ -324,7 +325,7 @@ export default function ExplorarScreen() {
   const [collections, setCollections] = useState<PatioCollection[]>([]);
   useEffect(() => {
     getCollections().then(async (items) => {
-      if (__DEV__ && items.length === 0) {
+      if (__DEV__ && !isNewFoodieDemo() && items.length === 0) {
         const seedNames = ['Antojos', 'Postres', 'Fin de semana', 'Cerca del trabajo', 'Para llevar', 'Comida corrida', 'Con la familia', 'Vegetarianos'];
         for (const name of seedNames) await createCollection(name);
         items = await getCollections();

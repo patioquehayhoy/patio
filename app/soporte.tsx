@@ -100,7 +100,10 @@ export default function SoporteScreen() {
   }, [detail, frequency, reason, topic]);
 
   const pickReason = (next: Reason) => { setReason(next); setWriting(false); setCommentOpen(false); setDetail(''); setFrequency(null); };
+  // Si llegaste con un motivo ya elegido (cambiar tu tipo de lugar, reclamar un usuario), regresar te deja donde
+  // estabas: antes pasaba por la lista de motivos y por «Ayuda» (QA de Parco, 28 dic 2026).
   const goBack = () => {
+    if (changeType || claimHandle) { leave('/ajustes'); return; }
     if (writing) setWriting(false);
     else if (reason) setReason(null);
     else if (topic) setTopic(null);
@@ -141,7 +144,7 @@ export default function SoporteScreen() {
       ) : (
         <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, s.fill, { paddingBottom: insets.bottom + 16 }]}>
           <Group style={s.firstGroup}><Row lead={<IconTile icon={topic.icon} />} title={reason.title} strong sub={topic.title} /></Group>
-          {topic.askFrequency && <>
+          {topic.askFrequency && !changeType && <>
             <GroupLabel>¿Cada cuánto pasa?</GroupLabel>
             <View style={s.chips}>{FREQUENCY.map((item) => (
               <Chip key={item} label={item} selected={frequency === item} onPress={() => setFrequency(frequency === item ? null : item)} />

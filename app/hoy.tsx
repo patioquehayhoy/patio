@@ -362,7 +362,7 @@ export default function HoyScreen() {
             <PendingRow
               icon="chatbubble-outline"
               first={todoAccent}
-              onPress={() => router.push('/resenas')}
+              onPress={() => router.push('/resenas?contestar=1')}
               action="Contestar"
               accessibilityLabel={pendingReviews > 1 ? `Contesta ${pendingReviews} reseñas` : `Contesta a ${review?.name ?? 'una reseña'}`}
               title={pendingReviews > 1 || !review

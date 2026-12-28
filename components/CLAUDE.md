@@ -277,6 +277,10 @@ se palomeaba. Un solo acento en Hoy: con el menú publicado, «Tu menú» no lle
 (`todoAccent`); en los demás casos, el de «Tu menú». «Cuándo hay más interés» dejó de ser una fila con su reloj en recuadro (parecía un
 botón que no hacía nada): es una frase a dos tonos al pie de la gráfica, «Tu mejor hora de la semana: los sábados de 14:00 a 15:00».
 
+**«Contestar» lleva a las que faltan** (Parco, 28 dic 2026, `docs/design/sin-contestar-2026-12-28.png`): desde Hoy abre Actividad
+en «Sin contestar · N» (`/resenas?contestar=1`, `Segmented` arriba solo si hay alguna) con el campo de la primera ya abierto.
+Contestar la saca de la lista; verla no (verla no es contestarla). Lo iluminado sigue siendo «lo nuevo», como Instagram.
+
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
 `docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
 línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y

@@ -1,12 +1,13 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
-import { router, Stack, useFocusEffect } from 'expo-router';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useOpenTab } from '@/lib/navigation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Segmented } from '@/components/choice';
 import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row, Tile } from '@/components/group';
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -71,6 +72,10 @@ const OPENED_KEY = 'patio.activity.opened';
 
 export default function ResenasScreen() {
   const openTab = useOpenTab();
+  // «Contestar» desde Hoy (Parco, 28 dic 2026): abre en «Sin contestar» con la primera lista para
+  // escribir. Contestar la saca; verla no (verla no es contestarla).
+  const { contestar } = useLocalSearchParams<{ contestar?: string }>();
+  const [view, setView] = useState<'todo' | 'pendientes'>(contestar ? 'pendientes' : 'todo');
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const { fontScale } = useWindowDimensions();
@@ -257,10 +262,22 @@ export default function ResenasScreen() {
 
   // Mismo agrupado por periodo que Menús y con su misma regla (lib/menu-tile.ts):
   // «Este mes» es el mes del calendario. Sin etiqueta si todo cae en un periodo.
+  const unanswered = items.filter((item) => item.kind === 'review' && item.canReply && !item.businessReply);
+  const pendingView = view === 'pendientes' && unanswered.length > 0;
+  const shown = pendingView ? unanswered : items;
   const groups = (['week', 'month', 'older'] as const)
-    .map((key) => ({ key, label: PERIOD_LABELS[key], items: items.filter((item) => periodFromDaysAgo(item.daysAgo) === key) }))
+    .map((key) => ({ key, label: PERIOD_LABELS[key], items: shown.filter((item) => periodFromDaysAgo(item.daysAgo) === key) }))
     .filter((group) => group.items.length > 0);
   const showGroupLabels = groups.length > 1;
+
+  const firstPending = unanswered[0]?.userId;
+  const [autoOpened, setAutoOpened] = useState(false);
+  useEffect(() => {
+    if (!contestar || autoOpened || !ready || !firstPending) return;
+    setAutoOpened(true);
+    setReplyingTo(firstPending);
+    setReply('');
+  }, [contestar, autoOpened, ready, firstPending]);
 
   const renderItem = (item: ActivityItem) => {
     const answered = !!item.businessReply;
@@ -349,9 +366,13 @@ export default function ResenasScreen() {
         ) : groups.length ? (
           <>
             {failed && <RetryLine text="No pudimos actualizar" onRetry={() => { void load(); }} />}
+            {unanswered.length > 0 && (
+              <Segmented style={s.filter} value={pendingView ? 'pendientes' : 'todo'} onChange={setView}
+                options={[{ key: 'todo', label: 'Todo' }, { key: 'pendientes', label: `Sin contestar · ${unanswered.length}` }] as const} />
+            )}
             {groups.map((group) => (
               <View key={group.key}>
-                {showGroupLabels ? <GroupLabel first={group === groups[0]}>{group.label}</GroupLabel> : null}
+                {showGroupLabels ? <GroupLabel first={group === groups[0] && !unanswered.length}>{group.label}</GroupLabel> : null}
                 <Group>{group.items.map(renderItem)}</Group>
               </View>
             ))}
@@ -382,5 +403,6 @@ const s = StyleSheet.create({
   // A 8 del texto de la reseña y con 20 abajo, como cuando iba adentro de la fila.
   replyRow: { paddingRight: Layout.inset, paddingBottom: Layout.inset },
   replyComposer: { marginTop: -4 },
+  filter: { marginBottom: 12 },
 
 });

@@ -19,6 +19,16 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   legibilidad y licencia comercial.
 
 
+## Corte 2026-12-28, noche (Claude)
+
+- [x] Editar mi negocio en una página (opción B), ritmo del menú en Avisos.
+- [x] Hoy: pendientes con ícono, una barra por hora, «↑ 9» en seguidores, «Contestar» → «Sin contestar».
+- [x] Revisión: Semana sin «cierras», vista previa, «Ver en tu ficha», ficha sin menú, «Se acabó» legible, Mapa sin red.
+- [x] Tipo de lugar editable, 2 veces cada 14 días (migración 20261228210000 aplicada).
+- [x] Colores de las gráficas: aprobados como están.
+- [ ] **QA de Parco** de todo lo anterior en el iPhone.
+- [ ] Brandbook con los cambios del 28 dic.
+
 ## Corte 2026-12-28 (Claude)
 
 - [x] «Negocio nuevo» en Ajustes (desarrollo) para ver el primer día de un negocio.

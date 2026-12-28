@@ -31,7 +31,7 @@ import { Edge } from '@/components/edge';
 import { Loading } from '@/components/loading';
 import { FichaShape } from '@/components/placeholder';
 import { MoreButton } from '@/components/more-button';
-import { TransferAccountBox } from '@/components/transfer-account-box';
+import { TransferAccountPanel } from '@/components/transfer-account-box';
 import { paymentSummary, paymentsSpoken } from '@/lib/payment-summary';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
@@ -1430,8 +1430,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // Las demás sucursales se ven en el Mapa principal: busca el lugar y salen todas (15 dic 2026).
   const branchCount = mapMark?.kind === 'place' ? placeMap.filter((mark) => mark.kind === 'place').length - 1 : 0;
   // Con cuenta, el centro del renglón de datos dice «Transferir ⌄» y despliega la cuenta.
-  const transferAccount = patio.transferAccount;
-  const paymentLine = paymentSummary(patio.payments, !!transferAccount);
+  const hasTransfer = !!patio.transferAccount || !!patio.transferAvailable;
+  const paymentLine = paymentSummary(patio.payments, hasTransfer);
   // Hasta medir todo, el renglón no se ve (así no brinca de tercios a su ancho).
   const facts = factsSize.row && factsSize.hours && (!paymentLine || factsSize.payments) && (!businessOpeningLabel || factsSize.year)
     ? factsLayout({ row: factsSize.row, hours: factsSize.hours, payments: paymentLine ? factsSize.payments ?? 0 : 0, chevron: paymentLine?.opensAccount ? FACTS_CHEVRON : 0, year: businessOpeningLabel ? factsSize.year ?? 0 : 0 })
@@ -2002,8 +2002,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 ) : stacked ? null : <View style={[s.factColumn, factWidth(facts?.mode === 'row' ? facts.year : undefined)]} />}
                 </View>
               </View>
-              {showTransfer && !!transferAccount && (
-                <TransferAccountBox account={transferAccount} titular={patio.transferTitular} style={s.transferBox}
+              {showTransfer && hasTransfer && (
+                <TransferAccountPanel patioId={patio.id} account={patio.transferAccount} titular={patio.transferTitular} style={s.transferBox}
                   onCopied={(text) => showToast({ kind: 'copied', text })} />
               )}
               {showSchedule && !!patio.weeklyHours?.length && (
@@ -2305,6 +2305,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 })()}
               </Group>
             ))}
+            {/* La calificación cuenta todas; de un perfil privado solo se lee si lo sigues. */}
+            {!!reviewTotal && !visibleReviews.length && !reviewsPaged.hasMore && (
+              <Text style={s.reviewNote}>{noWidow('Son de perfiles privados: cuentan en la calificación.')}</Text>
+            )}
             {reviewsPaged.hasMore && (
               <MoreButton label="Ver más" busy={reviewsPaged.loadingMore} onPress={reviewsPaged.loadMore} accessibilityLabel="Ver más reseñas" style={s.moreReviews} />
             )}

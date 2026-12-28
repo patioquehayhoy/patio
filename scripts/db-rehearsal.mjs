@@ -19,6 +19,7 @@ create function auth.role() returns text language sql stable as $$ select nullif
 create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb, '{}'::jsonb) $$;
 grant usage on schema auth to anon, authenticated, service_role;
 grant select on auth.users to service_role;
+create table auth.identities (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users(id) on delete cascade, provider text, identity_data jsonb default '{}');
 create schema storage;
 create table storage.buckets (id text primary key, name text, public boolean default false, file_size_limit bigint, allowed_mime_types text[], owner uuid, created_at timestamptz default now(), updated_at timestamptz default now());
 create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text references storage.buckets(id), name text, owner uuid, metadata jsonb, created_at timestamptz default now());
@@ -70,7 +71,8 @@ async function as(user, sql, params = []) {
   await db.exec(user ? 'set role authenticated' : 'set role anon');
   try { return await db.query(sql, params); } finally { await db.exec('reset role'); }
 }
-async function admin(sql, params = []) { await db.exec('reset role'); return db.query(sql, params); }
+// Como el servidor: sin rol y sin sesión (auth.uid() vacío).
+async function admin(sql, params = []) { await db.exec(`reset role; select set_config('request.jwt.claim.sub', '', false);`); return db.query(sql, params); }
 const results = [];
 async function check(name, fn) {
   try { await fn(); results.push(['ok  ', name]); } catch (error) { results.push(['FAIL', `${name} → ${error.message}`]); }
@@ -381,19 +383,19 @@ await check('qué tan lleno: nada con pocas visitas; niveles contra la hora pico
   await admin(`update public.visit_settings set value = 10 where key = 'busy_min_visits'`);
 });
 await check('foto del lugar: solo de la carpeta del dueño y cualquiera la lee', async () => {
-  const own = `https://x.supabase.co/storage/v1/object/public/place-photos/${ids.owner}/${business}.jpg?v=1`;
+  const own = `https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/place-photos/${ids.owner}/${business}.jpg?v=1`;
   await as(ids.owner, `update public.${table} set foto_url = $2 where id = $1`, [business, own]);
-  await rejects(as(ids.owner, `update public.${table} set foto_url = $2 where id = $1`, [business, `https://x.supabase.co/storage/v1/object/public/place-photos/${ids.ana}/robada.jpg`]), /se sube desde Patio/);
+  await rejects(as(ids.owner, `update public.${table} set foto_url = $2 where id = $1`, [business, `https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/place-photos/${ids.ana}/robada.jpg`]), /se sube desde Patio/);
   await rejects(as(ids.owner, `update public.${table} set foto_url = 'https://otro.sitio/foto.jpg' where id = $1`, [business]), /se sube desde Patio/);
   const { rows } = await as(null, `select foto_url from public.${table} where id = $1`, [business]);
   if (rows[0]?.foto_url !== own) throw new Error(`public read ${JSON.stringify(rows)}`);
   await as(ids.owner, `update public.${table} set foto_url = null where id = $1`, [business]);
 });
 await check('logo del negocio: solo de la carpeta del dueño, con su tope, y cualquiera lo lee', async () => {
-  const own = `https://x.supabase.co/storage/v1/object/public/business-logos/${ids.owner}/${business}.png?v=1`;
+  const own = `https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/business-logos/${ids.owner}/${business}.png?v=1`;
   await as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, own]);
-  await rejects(as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, `https://x.supabase.co/storage/v1/object/public/business-logos/${ids.ana}/robado.png`]), /El logo se sube desde Patio/);
-  await rejects(as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, `https://x.supabase.co/storage/v1/object/public/place-photos/${ids.owner}/${business}.png`]), /El logo se sube desde Patio/);
+  await rejects(as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, `https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/business-logos/${ids.ana}/robado.png`]), /El logo se sube desde Patio/);
+  await rejects(as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, `https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/place-photos/${ids.owner}/${business}.png`]), /El logo se sube desde Patio/);
   await rejects(as(ids.owner, `update public.${table} set logo_url = 'https://otro.sitio/logo.png' where id = $1`, [business]), /El logo se sube desde Patio/);
   await rejects(as(ids.owner, `update public.${table} set logo_url = $2 where id = $1`, [business, `${own}${'a'.repeat(700)}`]), /violates check constraint|El logo se sube/);
   await as(ids.ana, `update public.${table} set logo_url = null where id = $1`, [business]).catch(() => {});
@@ -402,6 +404,66 @@ await check('logo del negocio: solo de la carpeta del dueño, con su tope, y cua
   const { rows: bucket } = await admin(`select file_size_limit, allowed_mime_types from storage.buckets where id = 'business-logos'`);
   if (Number(bucket[0]?.file_size_limit) !== 2097152) throw new Error(JSON.stringify(bucket));
   await as(ids.owner, `update public.${table} set logo_url = null where id = $1`, [business]);
+});
+await check('seguridad: a domicilio la calle y los puntos no son públicos; el equipo sí los ve', async () => {
+  await as(ids.owner, `update public.${table} set direccion = 'Calle Falsa 12', modalidad = 'local' where id = $1`, [business]);
+  await as(ids.owner, `insert into public.negocio_puntos (${fk}, nombre, direccion, latitude, longitude) values ($1, 'Otra', 'Calle 2', 19.4, -99.1)`, [business]);
+  await as(ids.owner, `update public.${table} set modalidad = 'domicilio' where id = $1`, [business]);
+  if ((await as(null, `select direccion from public.${table} where id = $1`, [business])).rows[0].direccion !== null) throw new Error('street is public');
+  if ((await as(null, `select * from public.negocio_puntos where ${fk} = $1`, [business])).rows.length) throw new Error('places are public');
+  if (!(await as(ids.owner, `select * from public.negocio_puntos where ${fk} = $1`, [business])).rows.length) throw new Error('owner lost places');
+  const mine = async () => (await as(ids.owner, `select * from public.negocio_datos_privados($1)`, [business])).rows[0];
+  if ((await mine()).direccion !== 'Calle Falsa 12') throw new Error('owner lost street');
+  await as(ids.owner, `update public.${table} set direccion = 'Calle Nueva 3' where id = $1`, [business]);
+  if ((await mine()).direccion !== 'Calle Nueva 3') throw new Error('edit not kept');
+  if ((await as(ids.ana, `select * from public.negocio_datos_privados($1)`, [business])).rows.length) throw new Error('someone else reads it');
+  await rejects(as(ids.ana, `select * from public.negocio_direcciones_privadas`), /permission denied/);
+  await as(ids.owner, `update public.${table} set modalidad = 'local' where id = $1`, [business]);
+  if ((await as(null, `select direccion from public.${table} where id = $1`, [business])).rows[0].direccion !== 'Calle Nueva 3') throw new Error('street not restored');
+  await admin(`delete from public.negocio_puntos where ${fk} = $1`, [business]);
+});
+await check('seguridad: la cuenta solo de un negocio a la vez y con la transferencia prendida', async () => {
+  await as(ids.owner, `update public.${table} set pagos_transferencia = true, transfer_cuenta = '012180012345678909', transfer_titular = 'Lupita' where id = $1`, [business]);
+  await rejects(as(null, `select transfer_cuenta from public.${table}`), /permission denied/);
+  await rejects(as(ids.ana, `select transfer_titular from public.${table}`), /permission denied/);
+  if (!(await as(null, `select transfer_disponible from public.${table} where id = $1`, [business])).rows[0].transfer_disponible) throw new Error('flag');
+  for (const viewer of [null, ids.ana]) {
+    if ((await as(viewer, `select * from public.patio_transfer_account($1)`, [business])).rows[0]?.cuenta !== '012180012345678909') throw new Error('no account');
+  }
+  await as(ids.owner, `update public.${table} set pagos_transferencia = false where id = $1`, [business]);
+  if ((await as(null, `select * from public.patio_transfer_account($1)`, [business])).rows.length) throw new Error('given while off');
+  if ((await as(ids.owner, `select * from public.negocio_datos_privados($1)`, [business])).rows[0].transfer_cuenta !== '012180012345678909') throw new Error('owner lost it');
+});
+await check('seguridad: inventar aparatos no infla vistas ni visitas, y lo que no se usa está cerrado', async () => {
+  const headers = async (value) => admin(`select set_config('request.headers', $1, false)`, [value]);
+  await headers(JSON.stringify({ 'cf-connecting-ip': '203.0.113.7' }));
+  const device = (n) => n.toString(16).padStart(64, '0');
+  const views = async () => (await admin(`select count(*)::int as n from public.patio_views where ${fk} = $1`, [business])).rows[0].n;
+  const before = await views();
+  for (let i = 1; i <= 30; i++) await as(null, `select public.record_patio_view($1, $2)`, [business, device(1000 + i)]);
+  if ((await views()) - before !== 20) throw new Error(`views ${(await views()) - before}`);
+  let saved = 0;
+  for (let i = 1; i <= 10; i++) saved += (await as(null, `select public.record_visit($1, now() - interval '10 minutes', 20, $2) as ok`, [business, device(2000 + i)])).rows[0].ok ? 1 : 0;
+  if (saved !== 6) throw new Error(`visits ${saved}`);
+  await headers('');
+  for (const call of ['report_crowd($1, $2, 3::smallint)', 'record_nearby($1, $2)']) await rejects(as(null, `select public.${call}`, [business, device(1)]), /permission denied/);
+  await rejects(as(null, `select * from public.rate_counters`), /permission denied/);
+});
+await check('seguridad: la foto del perfil es del Storage propio o la que dio Google', async () => {
+  const own = `https://gjfjsjlrgycrgmcbjrus.supabase.co/storage/v1/object/public/avatars/${ids.ana}/avatar.jpg?v=1`;
+  const set = (url) => as(ids.ana, `update public.user_profiles set avatar_url = $2 where user_id = $1`, [ids.ana, url]);
+  await set(own);
+  await rejects(set(`https://malo.example/storage/v1/object/public/avatars/${ids.ana}/x.jpg`), /se sube desde Patio/);
+  await rejects(set(own.replace(ids.ana, ids.luis)), /se sube desde Patio/);
+  await admin(`insert into auth.identities (user_id, provider, identity_data) values ($1, 'google', '{"avatar_url": "https://lh3.googleusercontent.com/a/x"}')`, [ids.ana]);
+  await set('https://lh3.googleusercontent.com/a/x');
+  await set(null);
+});
+await check('seguridad: nadie pregunta por bloqueos ajenos', async () => {
+  await as(ids.ana, `insert into public.blocked_users (blocker_id, blocked_user_id) values ($1, $2)`, [ids.ana, ids.luis]);
+  if ((await as(ids.owner, `select public.is_blocked_by($1, $2) as b`, [ids.ana, ids.luis])).rows[0].b) throw new Error('third party learns it');
+  if (!(await as(ids.luis, `select public.is_blocked_by($1, $2) as b`, [ids.ana, ids.luis])).rows[0].b) throw new Error('own pair');
+  await as(ids.ana, `delete from public.blocked_users where blocker_id = $1`, [ids.ana]);
 });
 const listId = '55555555-5555-4555-8555-555555555555';
 const publishList = (visibility) => as(ids.luis, `select public.publish_collection($1, 'Bares de la Roma', 'Para el viernes', $3, array[$2]::uuid[], jsonb_build_object($2::text, 'Pide el mezcal'))`, [listId, business, visibility]);
@@ -480,7 +542,8 @@ await check('lista pública: por su id, con la privacidad del perfil', async () 
   if (!(await openList(null, listId))) throw new Error('public list hidden');
   await as(ids.luis, `update public.user_profiles set visibility = 'private' where user_id = $1`, [ids.luis]);
   if (await openList(null, listId)) throw new Error('private profile list opens with its id');
-  if (!(await openList(null, await linkCode()))) throw new Error('its link stopped working');
+  // Como Instagram (28 dic 2026): la lista del perfil de alguien privado no abre a quien no lo sigue, ni con su enlace.
+  if (await openList(null, await linkCode())) throw new Error('private profile list opens with its link');
   await as(ids.luis, `update public.user_profiles set visibility = 'public' where user_id = $1`, [ids.luis]);
 });
 await check('«Lo de hoy»: quién siguió, qué gustó y la última reseña, solo para el equipo', async () => {

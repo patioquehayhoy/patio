@@ -84,9 +84,12 @@ export type Patio = {
   // Número del negocio (opcional): llamar y, si lo marca, WhatsApp.
   phone?: string;
   whatsapp?: boolean;
-  /** CLABE (18) o tarjeta (16) para pagar por transferencia, si el negocio la puso (17 dic 2026). */
+  /** CLABE (18) o tarjeta (16) para pagar por transferencia, si el negocio la puso (17 dic 2026).
+   *  Solo los lugares de ejemplo la traen puesta: la real se pide al abrirla (`fetchTransferAccount`). */
   transferAccount?: string;
   transferTitular?: string;
+  /** El negocio tiene una cuenta que mostrar. */
+  transferAvailable?: boolean;
   // Precios del menú de hoy («Completo $95», «Solo guisado $70»).
   menuPrices?: PublicMenuPrice[];
   // Cuánto gastan por persona, cuando 5 reseñas o más lo dicen (lib/spend.ts).
@@ -638,23 +641,25 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
 
   const weekly = weeklyFromRow(row.horario_semanal, (row.horario as string | null) ?? null);
   // Las imágenes van aparte: si el servidor aún no tiene las columnas, la ficha sale igual.
-  const [menus, images, contact, where, origins, spends] = await Promise.all([
+  const [menus, images, contact, transfer, where, origins, spends] = await Promise.all([
     fetchPublicMenus([id]),
     fetchPlaceImages([id]),
-    supabase.from('negocios').select('contacto_telefono, contacto_whatsapp, transfer_cuenta, transfer_titular').eq('id', id).maybeSingle(),
+    supabase.from('negocios').select('contacto_telefono, contacto_whatsapp').eq('id', id).maybeSingle(),
+    supabase.from('negocios').select('transfer_disponible').eq('id', id).maybeSingle(),
     fetchWhereTheySell([id]),
     fetchPlaceOrigins([id]),
     fetchPlaceSpend([id]).catch(() => new Map<string, PlaceSpend>()),
   ]);
   const origin = origins.get(id);
-  const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null; transfer_cuenta?: string | null; transfer_titular?: string | null } | null;
+  const contactRow = contact.error ? null : contact.data as { contacto_telefono?: string | null; contacto_whatsapp?: boolean | null } | null;
+  const transferAvailable = !transfer.error && !!(transfer.data as { transfer_disponible?: boolean | null } | null)?.transfer_disponible;
   const menu = menus.get(id);
   return withWhereTheySell({
     id: row.id as string,
     ...images.get(id),
     phone: contactRow?.contacto_telefono ?? undefined,
     whatsapp: !!contactRow?.contacto_telefono && !!contactRow?.contacto_whatsapp,
-    ...(row.pagos_transferencia && contactRow?.transfer_cuenta ? { transferAccount: contactRow.transfer_cuenta, transferTitular: contactRow.transfer_titular ?? undefined } : {}),
+    ...(transferAvailable ? { transferAvailable } : {}),
     name: (row.nombre as string | null) ?? 'Sin nombre',
     categories: categoriasFromRow(row.categorias, row.tipo_negocio as string | null),
     area: origin?.area ?? '',
@@ -680,6 +685,17 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
     ],
     weeklyHours: weekly,
   }, where.get(id));
+}
+
+/**
+ * La cuenta de un negocio, al abrir «Transferencia» en su ficha: se entrega de una en una
+ * (migración 20261228150000). `null` si ya no tiene ninguna; falla si no se pudo pedir.
+ */
+export async function fetchTransferAccount(id: string): Promise<{ account: string; titular?: string } | null> {
+  const { data, error } = await supabase.rpc('patio_transfer_account', { target: id });
+  if (error) throw error;
+  const row = (data as { cuenta?: string | null; titular?: string | null }[] | null)?.[0];
+  return row?.cuenta ? { account: row.cuenta, ...(row.titular ? { titular: row.titular } : {}) } : null;
 }
 
 export function getPatioById(id: string | string[] | undefined): Patio | null {

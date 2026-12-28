@@ -76,9 +76,9 @@ test('«Transferencia ⌄» in the data row unfolds the account in place, like t
   const ficha = read('app/patio/[id].tsx');
   assert.match(ficha, /factColumnPayments: \{ justifyContent: 'flex-start', paddingHorizontal: 8 \}/, 'the word starts where lib/facts-row.ts centers it and the arrow hangs after it (Parco, 23 dic 2026)');
   assert.doesNotMatch(read('lib/payment-summary.ts'), /label: [^}]*Transferir/, 'the row names the method; «Copiar» is the only action');
-  assert.match(ficha, /paymentSummary\(patio\.payments, !!transferAccount\)/);
+  assert.match(ficha, /paymentSummary\(patio\.payments, hasTransfer\)/);
   assert.match(ficha, /setShowSchedule\(false\); setShowTransfer/, 'opening one closes the other');
-  assert.match(ficha, /showTransfer && !!transferAccount && \(\s*<TransferAccountBox/);
+  assert.match(ficha, /showTransfer && hasTransfer && \(\s*<TransferAccountPanel/);
   assert.doesNotMatch(ficha, />Transferir</, '«Transferir» lives in the data row, not by WhatsApp');
   assert.doesNotMatch(ficha, /PAYMENT_ORDER/, 'the payment icons are gone');
   assert.doesNotMatch(read('components/foodie-filter-bar.tsx'), /'Efectivo'/, 'no cash filter: everyone takes cash');
@@ -89,4 +89,13 @@ test('«Transferencia ⌄» in the data row unfolds the account in place, like t
   const server = read('supabase/migrations/20261217140000_pagar_con_transferencia.sql');
   assert.match(server, /transfer_cuenta/);
   assert.match(server, /grant select \(transfer_cuenta, transfer_titular\)/);
+});
+
+// Auditoría del 28 dic 2026 (M4): la lista de cuentas de todos los negocios no se puede bajar.
+test('the account is asked for one business at a time, only when it is opened', () => {
+  const server = read('supabase/migrations/20261228150000_seguridad_visitas_clabe.sql');
+  assert.match(server, /revoke select \(transfer_cuenta, transfer_titular\) on public\.negocios from public, anon, authenticated/);
+  assert.match(server, /function public\.patio_transfer_account\(target uuid\)/);
+  assert.doesNotMatch(read('lib/patios.ts'), /select\([^)]*transfer_(cuenta|titular)/);
+  assert.match(read('components/transfer-account-box.tsx'), /<RetryLine text="No pudimos cargar la cuenta"/);
 });

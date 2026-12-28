@@ -33,6 +33,12 @@ demás:
   negocios (Fotos 18, 14, 32 y 16 %; Listas 2, 14, 18 y 1 %). Instagram abre en la cuadrícula
   porque ahí toda publicación lleva foto. Abre en la primera que tiene algo y, sin nada, en
   Reseñas; mientras carga, la forma enseña una reseña (`ProfileShape`).
+- **Privado, cumplido en el servidor** (Parco, 28 dic 2026; `20261228140000`): reseñas y fotos,
+  listas del perfil, a quién sigue y sus «me gusta» solo llegan a él y a quien aceptó; el negocio
+  siempre ve sus reseñas y quien recibe un «me gusta» ve de quién es. La calificación, las barras
+  y los números cuentan a todos (`review_summary`, `*_like_counts`): nunca se cuentan filas en el
+  teléfono. Una tabla o función nueva que diga qué hizo una persona usa `can_view_in_place` o
+  `can_view_profile_content`.
 - **Sus listas son las que puso en su perfil** («Agregar al perfil» / «Quitar del perfil», como
   Spotify, en el «···» de la lista y en el de Listas del mapa; `setCollectionOnProfile`): la lista
   queda pública para quien puede ver su perfil (perfil privado y bloqueos, `resolve_list`).
@@ -652,7 +658,9 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Menús**: solo la colección. El que ven hoy va solo, en el primer grupo («Lo que ven
   hoy», 6 dic 2026), y los demás por periodo; el «···» de organizar es uno para toda la
   lista y va en la etiqueta del primer grupo. Lo de cada menú, en su fila (deslizar o
-  mantener presionado), como iOS.
+  mantener presionado), como iOS. Un menú que no se ve hoy lleva «Usar para hoy» (28 dic 2026): abre
+  el editor con ese menú, sin lo que se acabó aquel día, y se publica desde ahí. Se quitó
+  «Publicar hoy así», que lo publicaba de un toque sin verlo, y «Editar menú» quedó en «Usar para hoy».
 - **Mi Patio**: la ficha como la ve la gente. Arriba: compartir a la izquierda; campana
   (Actividad, con su punto) y engrane (Ajustes) a la derecha, como el perfil del comensal.
   El botón del héroe es «Editar perfil» (`/perfil-editar`).
@@ -671,10 +679,17 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - Sin visitas suficientes la tarjeta no aparece, como Google (Jev y CDF:
   `docs/QUE_TAN_LLENO_2026-12-01.md`). El negocio no la edita.
 - `report_crowd`, `place_crowd_now`, `record_nearby` y `set_crowd_status` quedan en el
-  servidor sin uso.
+  servidor sin uso y cerradas a la app (28 dic, `20261228150000`).
+- Vistas, visitas y eventos tienen topes por red y por lugar, además de los del aparato
+  (misma migración): el id del aparato se puede inventar.
 
 ## Dónde vende en la ficha y el mapa (Parco, 2026-12-04)
 
+- **En el servidor (28 dic, `20261228150000`):** la calle de quien vende solo a domicilio
+  vive en una tabla que nadie lee (`negocios.direccion` queda vacía y regresa al cambiar de
+  modo); su equipo la pide con `negocio_datos_privados`, igual que su CLABE. La ficha pide
+  la cuenta hasta que se abre «Transferencia» (`patio_transfer_account`, de un negocio a la
+  vez); lo público es solo `transfer_disponible`.
 - **Solo a domicilio:** no sale en el mapa, sin mapita y sin distancia (señalaría la casa de
   quien cocina); la ficha dice «Solo a domicilio · colonia». Se encuentra buscando o en
   Patios (`onMapToday`, `Patio.offMap`).

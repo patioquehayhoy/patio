@@ -279,11 +279,12 @@ export function useFonderoProfileController() {
         const nextTelefono = contactRow?.contacto_telefono ?? '';
         const nextWhatsapp = !!contactRow?.contacto_whatsapp;
         if (active) { setTelefono(nextTelefono); setWhatsapp(nextWhatsapp); }
-        // La cuenta para transferencias (20261217140000): si aún no existe, se queda vacía.
-        const transfer = await supabase.from('negocios').select('transfer_cuenta, transfer_titular').eq('id', fondita.id).maybeSingle();
-        const transferRow = transfer.error ? null : transfer.data as { transfer_cuenta?: string | null; transfer_titular?: string | null } | null;
-        const nextCuenta = transferRow?.transfer_cuenta ?? '';
-        const nextTitular = transferRow?.transfer_titular ?? '';
+        // La cuenta para transferencias y la calle de quien vende a domicilio no se leen de la
+        // tabla: solo su equipo las pide (20261228150000). Si no llegan, se quedan vacías.
+        const secret = await supabase.rpc('negocio_datos_privados', { target: fondita.id });
+        const secretRow = secret.error ? null : (secret.data as { direccion?: string | null; transfer_cuenta?: string | null; transfer_titular?: string | null }[] | null)?.[0];
+        const nextCuenta = secretRow?.transfer_cuenta ?? '';
+        const nextTitular = secretRow?.transfer_titular ?? '';
         if (active) { setCuenta(nextCuenta); setTitular(nextTitular); }
         // Colonia y año (20261204090000): si aún no existen, se quedan vacíos.
         const origin = await supabase.from('negocios').select('colonia, abrio_en').eq('id', fondita.id).maybeSingle();
@@ -293,7 +294,7 @@ export function useFonderoProfileController() {
 
         const nextNombre = fondita.nombre ?? getFonditaName();
         const nextDescripcion = fondita.descripcion ?? getFonditaDescription();
-        const nextUbicacion = fondita.direccion ?? getFonditaDireccion();
+        const nextUbicacion = fondita.direccion ?? secretRow?.direccion ?? getFonditaDireccion();
         const horario = fondita.horario ?? '';
         const nextPagosEfectivo = fondita.pagos_efectivo ?? false;
         const nextPagosTrans = fondita.pagos_transferencia ?? false;

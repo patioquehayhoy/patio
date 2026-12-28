@@ -79,7 +79,7 @@ export default function AjustesScreen() {
               c={sc}
               icon={isPrivate ? 'lock-closed-outline' : 'lock-open-outline'}
               title="Perfil privado"
-              sub={isPrivate ? 'Solo tus seguidores aprobados ven tus listas' : 'Cualquiera ve tus listas públicas'}
+              sub={isPrivate ? 'Solo tus seguidores aprobados ven tus reseñas y listas' : 'Cualquiera ve tus reseñas y listas públicas'}
               trailing={<ToggleSwitch value={isPrivate} disabled={savingPrivacy} onValueChange={(value) => { void changePrivacy(value); }} accessibilityLabel="Perfil privado" />}
             />}
           </SettingsGroup>

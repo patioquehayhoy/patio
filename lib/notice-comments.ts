@@ -1,3 +1,4 @@
+import { serverLikeCounts } from '@/lib/like-counts';
 import { track } from '@/lib/analytics';
 import { DEMO_ME } from '@/lib/demo-community';
 import { loadMyPublicName } from '@/lib/my-public-name';
@@ -84,9 +85,10 @@ export async function getNoticeComments(noticeId: string, patio: { id: string; n
   if (!rows?.length) return [];
   const commentIds = rows.map((row: any) => row.id);
   const authorIds = [...new Set(rows.map((row: any) => row.user_id))];
-  const [{ data: profiles }, { data: likes }] = await Promise.all([
+  const [{ data: profiles }, { data: likes }, serverLikes] = await Promise.all([
     supabase.from('user_profiles').select('user_id,display_name,avatar_url').in('user_id', authorIds),
     supabase.from('notice_comment_likes').select('comment_id,user_id').in('comment_id', commentIds),
+    serverLikeCounts('notice_comment_like_counts', commentIds),
   ]);
   const profilesById = new Map((profiles ?? []).map((profile: any) => [profile.user_id, profile]));
   const likeCount = new Map<string, number>();
@@ -109,7 +111,7 @@ export async function getNoticeComments(noticeId: string, patio: { id: string; n
       avatarUrl: byPatio ? undefined : profile?.avatar_url || undefined,
       body: row.body,
       createdAt: row.created_at,
-      likes: likeCount.get(row.id) ?? 0,
+      likes: (serverLikes ?? likeCount).get(row.id) ?? 0,
       liked: likedByMe.has(row.id),
       mine,
       byPatio,

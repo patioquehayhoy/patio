@@ -348,8 +348,8 @@ export type AuthorReview = {
 
 /**
  * Las reseñas de una persona, más nuevas primero, con el nombre de cada lugar:
- * su perfil muestra sus fotos y sus reseñas (2026-11-15). Son públicas, igual
- * que en la ficha de cada lugar.
+ * su perfil muestra sus fotos y sus reseñas (2026-11-15). De un perfil privado
+ * solo llegan a quien lo sigue: el servidor las filtra (20261228140000).
  */
 export async function getReviewsByAuthor(userId: string, limit = 60): Promise<AuthorReview[]> {
   const { data, error } = await supabase

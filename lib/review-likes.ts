@@ -2,6 +2,7 @@ import { withStorageLock } from './storage-queue';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { supabase } from '@/lib/supabase';
+import { serverLikeCounts } from './like-counts';
 import { queueOutbox } from './sync-outbox';
 
 const KEY = '@patio_review_likes';
@@ -43,6 +44,8 @@ export async function toggleReviewLike(reviewId: string): Promise<boolean> {
 
 export async function getReviewLikeCounts(reviewIds: string[]): Promise<Record<string, number>> {
   if (!reviewIds.length) return {};
+  const server = await serverLikeCounts('review_like_counts', reviewIds);
+  if (server) return Object.fromEntries(server);
   const { data, error } = await supabase.from('review_likes').select('review_id').in('review_id', reviewIds);
   if (error || !data) return {};
   const counts: Record<string, number> = {};

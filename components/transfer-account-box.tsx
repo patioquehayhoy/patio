@@ -1,10 +1,14 @@
 import * as Haptics from 'expo-haptics';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { AccessibilityInfo, StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import { CompactButton } from '@/components/compact-button';
 import { Group } from '@/components/group';
+import { RetryLine } from '@/components/load-error';
+import { Loading } from '@/components/loading';
+import { TransferShape } from '@/components/placeholder';
 import { copyText, systemConfirmsCopy } from '@/lib/clipboard';
+import { fetchTransferAccount } from '@/lib/patios';
 import { useTheme, Type, type Theme } from '@/lib/theme';
 import { accountKind, formatAccount, transferHeading } from '@/lib/transfer-account';
 import { noWidow } from '@/lib/typography';
@@ -68,6 +72,29 @@ export function TransferAccountBox({ account, titular, style, onCopied }: {
       </View>
     </Group>
   );
+}
+
+// La cuenta se pide hasta que alguien la abre (el servidor la da de un negocio a la vez,
+// 28 dic 2026). Los lugares de ejemplo la traen puesta.
+export function TransferAccountPanel({ patioId, account, titular, style, onCopied }: {
+  patioId: string;
+  account?: string;
+  titular?: string;
+  style?: StyleProp<ViewStyle>;
+  onCopied?: (notice: string) => void;
+}) {
+  const [loaded, setLoaded] = useState<{ account?: string; titular?: string } | null>(account ? { account, titular } : null);
+  const [failed, setFailed] = useState(false);
+  const load = useCallback(() => {
+    setFailed(false);
+    fetchTransferAccount(patioId).then((value) => setLoaded(value ?? {})).catch(() => setFailed(true));
+  }, [patioId]);
+  useEffect(() => { if (!account) load(); }, [account, load]);
+  if (failed) return <RetryLine text="No pudimos cargar la cuenta" onRetry={load} style={style} />;
+  if (!loaded) return <Loading label="Cargando la cuenta" shape={<TransferShape />} style={style} />;
+  // El negocio la quitó mientras tenías abierta su ficha.
+  if (!loaded.account) return null;
+  return <TransferAccountBox account={loaded.account} titular={loaded.titular} style={style} onCopied={onCopied} />;
 }
 
 const makeStyles = (t: Theme) => StyleSheet.create({

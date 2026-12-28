@@ -331,6 +331,22 @@ export function FichaShape({ hero = 320 }: { hero?: number }) {
   );
 }
 
+/** La caja de la cuenta para transferir: qué es, el número, a nombre de quién y «Copiar». */
+export function TransferShape() {
+  return (
+    <Group padded>
+      <View style={s.transferRow}>
+        <View style={s.transferText}>
+          <Line type={Type.note} width="62%" />
+          <Line type={Type.headline} width="88%" />
+          <Line type={Type.note} width="48%" />
+        </View>
+        <Bone width={96} height={Layout.compact} radius={Radius.compact} />
+      </View>
+    </Group>
+  );
+}
+
 /**
  * «Hoy» del negocio: la fecha, el número grande, tu menú con sus fotos y su botón, y lo que
  * falta, en el lugar exacto de cada cosa (`app/hoy.tsx`).
@@ -400,6 +416,8 @@ const s = StyleSheet.create({
   fichaSection: { marginTop: 32, marginBottom: 8 },
   fichaDish: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 6 },
   fichaDishText: { flex: 1, minWidth: 0 },
+  transferRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  transferText: { flex: 1, minWidth: 0 },
   hoyHead: { paddingHorizontal: Layout.inset, paddingTop: 4 },
   hoyBig: { marginTop: 2, height: Type.number.lineHeight, flexDirection: 'row', alignItems: 'center', gap: 8 },
   hoyCard: { marginTop: 24 },

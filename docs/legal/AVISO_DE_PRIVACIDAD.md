@@ -72,6 +72,9 @@ quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
   lugares donde estás casi a diario (tu casa o tu trabajo) no cuentan y eso se queda en
   tu teléfono. Al salir, tu teléfono puede preguntarte «¿Qué te pareció?». Lo apagas en
   Ajustes → Notificaciones → «Tus visitas» o en los permisos de tu teléfono.
+- **Contra el abuso:** para que nadie infle las visitas ni las vistas de un lugar, el
+  servidor guarda una huella de tu dirección de red, cifrada y distinta cada día, que se
+  borra a los dos días. No sirve para saber quién eres ni dónde estás.
 - **Cámara y fotos:** solo cuando eliges tomar o subir una imagen.
 
 ### Cómo usas Patio (registro de uso)
@@ -168,8 +171,11 @@ También entregaríamos datos a una autoridad que los pida conforme a la ley.
 
 Lo que publicas a propósito (tu perfil, reseñas, fotos, comentarios, listas públicas, la
 ficha, los menús y los avisos de tu negocio) puede verlo cualquier persona que use
-Patio. Si tu perfil es privado, tus listas y a quién sigues solo los ven las personas
-que apruebas; tu nombre, tu foto y tus reseñas siguen visibles.
+Patio. Si tu perfil es privado, tus reseñas y sus fotos, tus listas, a quién sigues y
+tus «me gusta» solo los ven las personas que apruebas. Tu nombre, tu foto, tu descripción
+y tus números siguen visibles, tu calificación cuenta en el promedio de cada lugar (sin tu
+nombre), el negocio que reseñas ve tu reseña y quien recibe un «me gusta» tuyo ve que fue
+tuyo.
 
 Las cifras agregadas del punto 3 no son datos personales: no permiten identificar a
 nadie.

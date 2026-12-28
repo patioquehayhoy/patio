@@ -9,7 +9,7 @@ import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useOpenTab } from '@/lib/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet } from '@/components/action-sheet';
@@ -22,8 +22,7 @@ import { CheckTile, Group, GroupLabel, Row } from '@/components/group';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
 import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
-import { cleanMenu, publishMenuNow } from '@/lib/controllers/useFonderoMenuDraftController';
-import { dateLabel, defaultHistoryTitle, editorSeed, menuPublicationState, useMenuHistoryController, withoutSoldOut, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
+import { dateLabel, defaultHistoryTitle, editorSeed, menuPublicationState, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { setMenuData } from '@/lib/menu-store';
 import { fonderoPalette } from '@/lib/fondero-palette';
 import { menuMeta, menuPeriod, menuTile, PERIOD_LABELS } from '@/lib/menu-tile';
@@ -112,33 +111,6 @@ export default function HistorialScreen() {
       if (next.has(fecha)) next.delete(fecha); else next.add(fecha);
       return next;
     });
-  };
-
-  // "Publicar hoy así": mismo menú guardado, sin pasar por el editor completo
-  // — para cuando de verdad es igual a antes. "Cambiar y publicar" sigue
-  // existiendo para cuando algo cambió (precio, agotado, etc.) — pedido de
-  // Alejandro 2026-08-30, tras notar que republicar siempre forzaba el
-  // editor incluso sin nada que cambiar.
-  const [publishingReused, setPublishingReused] = useState(false);
-  const publishReused = async (menu: PublishedMenu) => {
-    if (publishingReused) return;
-    // Publicarlo hoy: lo que se acabó aquel día vuelve a estar disponible.
-    const clean = cleanMenu(withoutSoldOut(menu.secciones));
-    if (!clean.secciones.length) {
-      Alert.alert(noWidow('Nada que publicar'), noWidow('Este menú no tiene platillos.'));
-      return;
-    }
-    setPublishingReused(true);
-    try {
-      await publishMenuNow(clean, { nombre: menu.nombre, draftId: menu.published ? undefined : menu.id });
-      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-      await refresh();
-      setNotice({ kind: 'hoy' });
-    } catch {
-      Alert.alert(noWidow('No pudimos publicar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
-    } finally {
-      setPublishingReused(false);
-    }
   };
 
   // Por periodo, con la misma regla que el cuadrito de fecha (lib/menu-tile.ts).
@@ -321,8 +293,8 @@ export default function HistorialScreen() {
               { label: 'Compartir como imagen', icon: 'image-outline' as const, afterDismiss: true, onPress: () => shareImage(actionsFor) },
             ]
             : [
-              { label: 'Publicar hoy así', icon: 'checkmark-done-outline' as const, onPress: () => publishReused(actionsFor) },
-              { label: 'Editar menú', icon: 'create-outline' as const, onPress: () => reuse(actionsFor) },
+              // Abre el editor con este menú: lo revisas y publicas desde ahí (28 dic 2026).
+              { label: 'Usar para hoy', icon: 'create-outline' as const, onPress: () => reuse(actionsFor) },
             ]),
           { label: 'Renombrar', icon: 'pencil', sectionLabel: 'Organizar', onPress: () => openRename(actionsFor) },
           { label: 'Seleccionar varios', icon: 'checkmark-circle-outline', onPress: () => { setSelecting(true); toggleSelect(actionsFor.id); } },

@@ -163,7 +163,7 @@ export default function HoyScreen() {
     ? `contra ${lastWeekViews.toLocaleString('es-MX')} la semana pasada`
     : usualNow == null ? null : `contra ${Math.round(usualNow).toLocaleString('es-MX')} de un ${WEEKDAYS[weekday]} normal`;
   const statFigures = today ? [
-    { label: 'Seguidores', value: today.followersTotal ?? today.followersToday, change: today.followersTotal != null && today.followersToday ? `+${today.followersToday.toLocaleString('es-MX')}` : '' },
+    { label: 'Seguidores', value: today.followersTotal ?? today.followersToday, change: today.followersTotal != null && today.followersToday ? today.followersToday.toLocaleString('es-MX') : '' },
     { label: 'Me gusta', value: today.dishLikesToday, change: '' },
     { label: 'Reseñas', value: today.reviewsToday, change: '' },
   ] : [];
@@ -262,12 +262,18 @@ export default function HoyScreen() {
           {statFigures.length > 0 && (
             <View style={s.stats}>
               {statFigures.map((stat) => (
-                <View key={stat.label} accessible accessibilityLabel={`${stat.label}: ${stat.value.toLocaleString('es-MX')}${stat.change ? `, ${stat.change} hoy` : ''}`}>
+                <View key={stat.label} accessible accessibilityLabel={`${stat.label}: ${stat.value.toLocaleString('es-MX')}${stat.change ? `, ${stat.change} más hoy` : ''}`}>
                   <Text style={s.statLabel}>{stat.label}</Text>
-                  <Text style={s.statValue}>
-                    {stat.value.toLocaleString('es-MX')}
-                    {!!stat.change && <Text style={s.statChange}>{`\u00a0${stat.change}`}</Text>}
-                  </Text>
+                  {/* Lo que creció hoy, como el «↑ 74 %» de arriba: la flecha en acento y el número en gris (Parco, 28 dic 2026). */}
+                  <View style={s.statRow}>
+                    <Text style={s.statValue}>{stat.value.toLocaleString('es-MX')}</Text>
+                    {!!stat.change && (
+                      <View style={s.statChange}>
+                        <Ionicons name="arrow-up" size={12} color={c.accent} />
+                        <Text style={s.statChangeText}>{stat.change}</Text>
+                      </View>
+                    )}
+                  </View>
                 </View>
               ))}
             </View>
@@ -480,7 +486,9 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   stats: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 24 },
   statLabel: { ...Type.note, color: c.textSecondary },
   statValue: { ...Type.metricValue, marginTop: 2, color: c.text, fontVariant: ['tabular-nums'] },
-  statChange: { ...Type.note, color: c.textMute },
+  statRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 4 },
+  statChange: { flexDirection: 'row', alignItems: 'center', gap: 2, marginBottom: 4 },
+  statChangeText: { ...Type.note, color: c.textMute },
   compare: { fontSize: 15, lineHeight: 20, color: c.textSecondary, flexShrink: 1 },
   note: { ...Type.note, marginTop: 2, color: c.textSecondary },
   todoHead: { paddingHorizontal: 12, paddingTop: 12 },

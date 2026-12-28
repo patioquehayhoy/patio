@@ -290,7 +290,7 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub, headline }: 
               </>
             )}
           </View>
-          <HourAxis shown={shown} slot={slot} labelAt={(index) => shown[index] % 3 === 0} s={s} />
+          <HourAxis shown={shown} slot={slot} labelAt={(index) => shown[index] % 3 === 0 && index > 0 && index < shown.length - 1} s={s} />
         </View>
       </GestureDetector>
 

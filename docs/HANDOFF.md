@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-28 (Claude) · Negocio nuevo — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md): «Pendientes vigentes (28 dic, tarde)» y el bloque del 28 dic. «Negocio
+nuevo» en Ajustes enseña el primer día; precios de las letras listos. **Siguiente:** que Parco elija y compre la
+letra, QA en su iPhone y el refresh de diseño de toda la app con stills primero.
+
 ## Cierre 2026-12-27, noche (Claude) · Hoy como tablero — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 27 dic, noche): Hoy y «Qué tan lleno» copiados de

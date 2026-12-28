@@ -19,6 +19,16 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   legibilidad y licencia comercial.
 
 
+## Corte 2026-12-28 (Claude)
+
+- [x] «Negocio nuevo» en Ajustes (desarrollo) para ver el primer día de un negocio.
+- [x] Primer día sin huecos: «Aquí sale tu menú», Reseñas vacías con texto, campana sin punto y constancia junto a las siete letras.
+- [x] Varias marcas en una cuenta: no; cada negocio con su correo.
+- [x] Precios de licencias Pangram Pangram investigados (ver heads-up): $850 a $1,300 USD al año por 5 cortes.
+- [ ] **Parco:** comprar las licencias y preguntar si iOS y Android cuentan como una app.
+- [ ] **QA de Parco** de Negocio nuevo.
+- [ ] Refresh de diseño de toda la app con el lenguaje de Hoy, stills primero.
+
 ## Corte 2026-12-27, noche (Claude)
 
 - [x] Hoy como tablero de @divan_raj: número que rueda, Hoy/Semana, constancia, línea de la semana sin SVG.

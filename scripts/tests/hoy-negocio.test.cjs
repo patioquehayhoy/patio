@@ -73,7 +73,7 @@ test('every way to the menu of today opens the same editor', () => {
   assert.match(bar, /hasLast === false\s*\? \{ label: 'Menú nuevo', sectionLabel: 'Menú', description: 'Platillo por platillo', icon: 'create-outline'/, 'with no menu to start from, the «+» says it starts a new one');
   assert.match(read('lib/controllers/useMenuHistoryController.ts'), /export async function hasLatestMenu\(\)/);
   const hoy = read('app/hoy.tsx');
-  assert.match(hoy, /label="Partir del último" onPress=\{\(\) => openLatestMenu\(\)\}/);
+  assert.match(hoy, /label="Usar el último menú" onPress=\{\(\) => openLatestMenu\(\)\}/);
   assert.match(hoy, /onPress=\{\(\) => openLatestMenu\('manana'\)\}/);
   assert.match(hoy, /label="Crear menú" onPress=\{\(\) => router\.push\('\/crear'\)\}/);
   assert.doesNotMatch(hoy, /primer menú/, 'with every menu deleted it is not the first one');

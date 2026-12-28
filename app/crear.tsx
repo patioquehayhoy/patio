@@ -98,8 +98,8 @@ export default function CrearScreen() {
         </View>
         {!!lastMenu && (
           <Group style={s.after}>
-            <Row lead={<IconTile icon="copy-outline" />} title="Partir del último menú" sub={lastMenu} chevron
-              onPress={() => router.replace({ pathname: '/menu-editar', params: { desde: 'ultimo' } })} accessibilityLabel={`Partir del último menú, ${lastMenu}`} />
+            <Row lead={<IconTile icon="copy-outline" />} title="Usar el último menú" sub={lastMenu} chevron
+              onPress={() => router.replace({ pathname: '/menu-editar', params: { desde: 'ultimo' } })} accessibilityLabel={`Usar el último menú, ${lastMenu}`} />
           </Group>
         )}
 

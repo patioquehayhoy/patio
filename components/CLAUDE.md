@@ -591,7 +591,7 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **Hoy** (`app/hoy.tsx`, primera pestaña; rehecha desde cero el 20 dic 2026, still 7 de
   `docs/design/hoy-negocio-2026-12-20/`, decisión en `docs/HOY_NEGOCIO_2026-12-20.md`): arriba el
   número grande («86 personas · abrieron tu ficha hoy») contra un día igual; tu menú en fotos
-  («Se acabó algo») o, sin publicar, lo de la última vez con «Partir del último» y «Hoy no abro»;
+  («Se acabó algo») o, sin publicar, lo de la última vez con «Usar el último menú» y «Hoy no abro»;
   «Hoy cierras» si avisaste; «Para hoy» (contestar reseñas, compartir el menú la primera semana,
   dejar listo lo de mañana con `nextPublishSlot`); «Lo de hoy» con usuarios; «A qué hora te
   abren» (la gráfica de arriba, 22 dic, y «Cuándo hay más interés», gratis en el arranque;
@@ -607,7 +607,7 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   `business_days` (migración 20261227120000), reglas en `lib/business-days.ts`. Mes y año, después.
 - **Hoy unificado** (Parco, 27 dic 2026, opción B de `docs/design/hoy-unificado-2026-12-27.png`): «Tu menú» es
   un renglón con sus fotos en un montoncito de 44 (`MenuPile`) y sus acciones en texto («Se acabó algo» ·
-  «Compartir»; sin publicar, «Partir del último» en acento · «Hoy no abro»); las fotos ya no mandan. «Para
+  «Compartir»; sin publicar, «Usar el último menú» en acento · «Hoy no abro»); las fotos ya no mandan. «Para
   hoy» y «Lo de hoy» van en un solo bloque, «Lo de hoy»: «Te faltan **2 cosas**», cada pendiente con su
   circulito y su acción en texto, y luego lo que pasó con las caras; sin recuadros ni flechas. La gráfica
   se llama «Cuándo te buscan» («A qué hora te abren» se prestaba a albur) y su titular anima a la acción
@@ -617,7 +617,7 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
 - **El «+»** abre el menú anclado (`ActionSheet`): Menú de hoy · Foto del menú · Aviso · Promoción.
 - **El menú de hoy parte del último, en el editor** (Parco, 21 dic 2026; Jev: 77 % cambia así un
   precio y un guisado). Una sola puerta, `openLatestMenu` (`/menu-editar?desde=ultimo`,
-  `latestMenuSeed`): «Menú de hoy» del «+», «Partir del último» de Hoy y de Crear, tu ficha sin
+  `latestMenuSeed`): «Menú de hoy» del «+», «Usar el último menú» de Hoy y de Crear, tu ficha sin
   menú de hoy y el aviso de publicar. Quitas lo que no hay, corriges un precio o un nombre ahí
   mismo y escribes lo nuevo; si hoy ya publicaste, se cambia en su lugar. «Deja listo lo de
   mañana» abre una copia del de hoy para el siguiente día que abres (`para=manana`, `menuCopy`,

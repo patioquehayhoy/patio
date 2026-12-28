@@ -148,10 +148,12 @@ export default function HoyScreen() {
   const soldOut = liveMenu ? dishesOf(liveMenu).filter((dish) => dish.agotado).length : 0;
   const scheduledToday = menus.find((menu) => menu.fecha === day && menuPublicationState(menu) === 'scheduled');
   const hasCarta = menus.some((menu) => menu.published && menu.secciones.secciones.some((section) => section.carta || isCartaHeading(section.nombre)));
+  // Quien publica menú del día no es «carta fija» aunque tenga carta: su último menú trae platillos del día.
+  const changesDaily = !!lastMenu && dishesOf(lastMenu).length > 0;
   const moment: HoyMoment = closedToday && !liveMenu ? { menu: 'closed' }
     : liveMenu ? { menu: 'live', soldOut }
       : scheduledToday ? { menu: 'scheduled', scheduledHour: scheduledToday.publishAt ? new Date(scheduledToday.publishAt).getHours() : null }
-        : hasCarta ? { menu: 'carta' } : { menu: 'none' };
+        : hasCarta && !changesDaily ? { menu: 'carta' } : { menu: 'none' };
   // Lo que pasó; la reseña va en «Para hoy» mientras falte contestarla.
   // «Lo que más gustó» dice los «me gusta» con su proporción: su renglón de «Lo de hoy» sobra.
   const liked = !!today && today.topDishes.some((dish) => dish.likes > 0);
@@ -246,7 +248,7 @@ export default function HoyScreen() {
                 sub={`La última vez: ${named(lastMenu)} · ${WEEKDAYS[dateOf(lastMenu.fecha).getDay()]} ${dateOf(lastMenu.fecha).getDate()} · ${count(dishesOf(lastMenu).length, 'platillo', 'platillos')}`}
               />
               <View style={s.textActions}>
-                <TextButton label="Partir del último" onPress={() => openLatestMenu()} tone="accent" size={15}
+                <TextButton label="Usar el último menú" onPress={() => openLatestMenu()} tone="accent" size={15}
                   accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
                 <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
                   accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
@@ -281,7 +283,6 @@ export default function HoyScreen() {
               top
               onPress={() => router.push('/resenas')}
               lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />}
-              accessory={<TextButton label="Contestar" size={15} onPress={() => router.push('/resenas')} />}
               accessibilityLabel={pendingReviews > 1 ? `Contesta ${pendingReviews} reseñas` : `Contesta a ${review?.name ?? 'una reseña'}`}>
               <Text style={s.sentence}>
                 {pendingReviews > 1 || !review
@@ -295,18 +296,24 @@ export default function HoyScreen() {
                     : `${count(review.stars, 'estrella', 'estrellas')}${review.text ? ` · «${review.text.replace(/\s+/g, ' ')}»` : ''}`)}
                 </Text>
               )}
+              <View style={s.todoAction}><TextButton label="Contestar" size={15} onPress={() => router.push('/resenas')} /></View>
             </Row>
           )}
           {showShare && (
-            <Row lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />} title="Comparte tu menú" sub="Mándalo por WhatsApp o Instagram"
-              onPress={() => shareMenu(liveMenu!)}
-              accessory={<TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu!)} />} />
+            <Row top lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />} onPress={() => shareMenu(liveMenu!)} accessibilityLabel="Comparte tu menú. Mándalo por WhatsApp o Instagram">
+              <Text style={s.sentence}>Comparte tu menú</Text>
+              <Text style={s.detail}>{noWidow('Mándalo por WhatsApp o Instagram')}</Text>
+              <View style={s.todoAction}><TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu!)} /></View>
+            </Row>
           )}
           {showTomorrow && (
-            <Row lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />} title="Deja listo lo de mañana" sub={`Sale solo ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`}
-              onPress={() => openLatestMenu('manana')}
-              accessory={<TextButton label="Programar" size={15} onPress={() => openLatestMenu('manana')} />}
-              accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla" />
+            <Row top lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />} onPress={() => openLatestMenu('manana')}
+              accessibilityLabel={`Deja listo lo de mañana. Sale solo ${slot.label}`}
+              accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla">
+              <Text style={s.sentence}>Deja listo lo de mañana</Text>
+              <Text style={s.detail}>{noWidow(`Sale solo ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`)}</Text>
+              <View style={s.todoAction}><TextButton label="Programar" size={15} onPress={() => openLatestMenu('manana')} /></View>
+            </Row>
           )}
           {todos > 0 && activity.length > 0 && <View style={s.between} />}
           {activity.map((row) => (
@@ -419,6 +426,7 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   textActionsTight: { flexDirection: 'row', marginTop: 12 },
   todoHead: { paddingHorizontal: 12, paddingTop: 12 },
   between: { height: 12 },
+  todoAction: { flexDirection: 'row', marginTop: 8 },
   pile: { width: 44, height: 44 },
   pileFrame: { position: 'absolute', padding: 1, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: c.surface },
   pilePhoto: { borderRadius: Radius.row, borderCurve: 'continuous' },

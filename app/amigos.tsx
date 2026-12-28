@@ -70,7 +70,7 @@ export default function FriendsPanel() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Personas que sigues" icon="close" backLabel="Cerrar" onBack={close} />
       <Text style={[s.subtitle, { color: theme.textSecondary }]} allowFontScaling>{noWidow(subtitle)}</Text>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
         {!people.length ? (
           <EmptyState icon="people-outline" title={many ? 'Nadie que sigues sigue estos lugares todavía' : 'Nadie que sigues sigue este lugar todavía'} />
         ) : (

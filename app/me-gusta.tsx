@@ -92,7 +92,7 @@ export default function DishLikesScreen() {
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Me gusta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/resenas'))} icon="close" backLabel="Cerrar" />
-      <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Group plain>
           <Row
             lead={headerPhoto ? <Tile><Image source={{ uri: headerPhoto }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : <IconTile icon={aviso ? 'megaphone-outline' : 'restaurant-outline'} />}
@@ -103,11 +103,11 @@ export default function DishLikesScreen() {
           />
         </Group>
         {failed ? (
-          <LoadError title="No pudimos cargar quién le dio «me gusta»" onRetry={() => { setPeople(null); void load(); }} minHeight={280} />
+          <LoadError title="No pudimos cargar quién le dio «me gusta»" onRetry={() => { setPeople(null); void load(); }} />
         ) : people === null ? (
           <Loading label="Cargando quién le dio me gusta" shape={<ListShape rows={5} lead="round" label={false} plain />} />
         ) : !people.length ? (
-          <EmptyState icon="heart-outline" title={noWidow('Todavía nadie le da «me gusta»')} minHeight={280} />
+          <EmptyState icon="heart-outline" title={noWidow('Todavía nadie le da «me gusta»')} />
         ) : (
           <Group plain style={s.people}>
             {people.map((person, index) => (

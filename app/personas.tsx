@@ -51,7 +51,7 @@ export default function PeoplePanel() {
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Sugerencias para ti" icon="close" backLabel="Cerrar" onBack={close} />
-      <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
+      <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
         {invites && (
           <Group plain>
             <Row lead={<IconTile icon="person-add-outline" color={theme.accent} />} title="Invita a tus amigos" strong

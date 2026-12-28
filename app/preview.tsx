@@ -61,7 +61,7 @@ export default function PreviewScreen() {
         <View style={[s.root, { paddingTop: insets.top + 6 }]}>
           <Stack.Screen options={{ headerShown: false }} />
           <View style={s.errorTop}><GlassIcon name="chevron-back" label="Volver" onPress={handleBack} /></View>
-          <LoadError title="No pudimos ver tu menú" onRetry={retry} />
+          <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos ver tu menú" onRetry={retry} /></View>
         </View>
       );
     }
@@ -69,7 +69,7 @@ export default function PreviewScreen() {
       <View style={[s.root, { paddingTop: insets.top }]}>
         <Stack.Screen options={{ headerShown: false }} />
         <NavBar title="Póster" onBack={handleBack} />
-        <EmptyState icon="document-text-outline" title="Aquí sale tu menú para compartirlo." action="Crear menú" onAction={() => router.replace('/crear')} />
+        <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="document-text-outline" title="Aquí sale tu menú para compartirlo." action="Crear menú" onAction={() => router.replace('/crear')} /></View>
       </View>
     );
   }

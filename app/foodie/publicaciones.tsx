@@ -205,7 +205,7 @@ export default function ProfilePostsScreen() {
         {!reviews ? (
           <Loading label="Cargando reseñas" shape={<PostShape count={2} />} />
         ) : !reviews.length ? (
-          <EmptyState icon="star-outline" title="Todavía no hay reseñas" />
+          <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="star-outline" title="Todavía no hay reseñas" /></View>
         ) : (
           <FlatList
             ref={list}

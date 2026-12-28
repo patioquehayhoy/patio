@@ -105,7 +105,7 @@ export default function NotificacionesScreen() {
       <NavBar title="Actividad" onBack={() => goBack('/cuenta')} />
       <ScrollView
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
-        contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: bottomTabClearance(insets.bottom) }}
+        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: bottomTabClearance(insets.bottom) }}
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
         onScroll={onScroll}>

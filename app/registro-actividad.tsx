@@ -84,7 +84,7 @@ export default function RegistroActividadScreen() {
       <NavBar title="Registro de actividad" onBack={() => router.canGoBack() ? router.back() : router.replace('/equipo')} />
       <ScrollView
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
-        contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}
+        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}
         showsVerticalScrollIndicator={false}>
         {loading ? <Loading label="Cargando el registro" shape={<ListShape rows={[3, 4]} lead="round" />} /> : failed ? (
           <LoadError title="No pudimos cargar el registro" onRetry={() => { setLoading(true); void load(); }} />

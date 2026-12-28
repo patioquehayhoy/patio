@@ -88,7 +88,7 @@ export default function DeleteAccountScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Eliminar cuenta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/tu-cuenta'))} />
       {!scope ? (
-        failed ? <View style={s.center}><LoadError title="No pudimos cargar tu cuenta" onRetry={load} /></View> : <Loading label="Cargando tu cuenta" shape={<ListShape rows={4} label={false} intro={1} />} style={s.content} />
+        failed ? <View style={[s.center, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar tu cuenta" onRetry={load} /></View> : <Loading label="Cargando tu cuenta" shape={<ListShape rows={4} label={false} intro={1} />} style={s.content} />
       ) : (
         <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
           <Text style={s.lead} allowFontScaling={true}>{noWidow('Se borra para siempre, y con ella:')}</Text>

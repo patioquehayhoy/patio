@@ -254,7 +254,9 @@ cajas conservan su contorno (Parco no vio diferencia sin él).
 **Un solo vacío** (`components/empty-state.tsx`; Parco y Jev, 28 dic 2026, `docs/design/refresh-vacios-2-2026-12-28.png`,
 `docs/research/jev-vacios-2026-12-28.json`): al centro, ícono delgado en gris, un renglón de 21 que dice qué va a salir ahí
 («Aquí se guardan tus menús.», no «Todavía no…») y la acción en texto naranja; sin cuadro ni botón grande. Jev: centro 85 %,
-un renglón 52 % (la frase de más quedó última). Lo que vive en una caja (tu ficha) va a la izquierda, a dos tonos.
+un renglón 52 % (la frase de más quedó última). En pantalla completa va al centro de lo que queda entre el título y la barra de
+abajo (sin `minHeight`, crece; 28 dic, `docs/design/pendientes-y-vacios-2026-12-28.png`: medía 420 desde arriba y quedaba en el
+tercio de arriba); dentro de una pestaña o bajo un buscador conserva su alto. Lo que vive en una caja (tu ficha) va a la izquierda, a dos tonos.
 
 **«Tu menú» en Hoy, como un vacío de Divan** (Parco, 28 dic 2026, opción B de `docs/design/refresh-tu-menu-2026-12-28.png`, sin
 el botón grande: «no me convence el botonsote»): un titular de 21 a dos tonos dice en qué va el día («Hoy todavía no publicas.»,
@@ -272,7 +274,7 @@ comensal 60 % (30 %); acercar con dos dedos, 1.9 de 4. Las horas de abajo nunca 
 
 **Lo de hoy sin casillas y la mejor hora en una frase** (Parco, 28 dic 2026, opción A de
 `docs/design/hoy-pendientes-2026-12-28.png`): cada pendiente es `PendingRow` (`components/pending-row.tsx`), con el ícono de lo
-que es (burbuja, compartir, calendario), su frase, su detalle y su acción en texto; el circulito vacío parecía una casilla que nunca
+que es (burbuja, compartir, calendario) en su recuadro de 44 (suelto «quedaba volando», 28 dic), su frase, su detalle y su acción en texto; el circulito vacío parecía una casilla que nunca
 se palomeaba. Un solo acento en Hoy: con el menú publicado, «Tu menú» no lleva ninguno y lo lleva la acción del primer pendiente
 (`todoAccent`); en los demás casos, el de «Tu menú». «Cuándo hay más interés» dejó de ser una fila con su reloj en recuadro (parecía un
 botón que no hacía nada): es una frase a dos tonos al pie de la gráfica, «Tu mejor hora de la semana: los sábados de 14:00 a 15:00».

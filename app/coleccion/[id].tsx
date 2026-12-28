@@ -406,8 +406,8 @@ function CollectionPage() {
     <Stack.Screen options={{ headerShown: false }} />
     <NavBar onBack={back} style={s.nav} />
     {loadState === 'loading' ? <Loading label="Cargando lista" shape={<ListShape rows={5} label={false} intro={2} />} /> : loadState === 'error'
-      ? <LoadError title="No pudimos cargar la lista" onRetry={() => { setLoadState('loading'); void load(); }} />
-      : <EmptyState icon="list-outline" title="Esta lista no está disponible" />}
+      ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar la lista" onRetry={() => { setLoadState('loading'); void load(); }} /></View>
+      : <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>}
   </View>;
   const saved = savesLine(saves);
   return (

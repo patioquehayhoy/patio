@@ -192,7 +192,7 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Comentarios" onBack={close} icon="close" backLabel="Cerrar" />
-      <View style={s.body}>
+      <View style={[s.body, (state === 'error' || state === 'missing') && { paddingBottom: insets.bottom }]}>
         {state === 'loading' ? (
           <Loading label="Cargando comentarios" shape={<CommentsShape />} style={s.content} />
         ) : state === 'error' ? (

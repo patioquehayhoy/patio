@@ -150,12 +150,12 @@ export default function EquipoScreen() {
         onScrollBeginDrag={() => closeOpenSwipeRow()}
         onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
-        contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: insets.bottom + Layout.end }}
+        contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: insets.bottom + Layout.end }}
         showsVerticalScrollIndicator={false}>
         <Text style={s.lead}>{noWidow('Cada persona entra con su propio correo. Nadie comparte su cuenta.')}</Text>
 
         {loading ? <Loading label="Cargando el equipo" shape={<ListShape rows={3} lead="round" />} /> : failed ? (
-          <LoadError title="No pudimos cargar tu equipo" onRetry={() => { setLoading(true); void load(); }} minHeight={320} />
+          <LoadError title="No pudimos cargar tu equipo" onRetry={() => { setLoading(true); void load(); }} />
         ) : (
           <>
             <GroupLabel first>Personas</GroupLabel>

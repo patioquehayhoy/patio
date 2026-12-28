@@ -181,8 +181,8 @@ function PublicCollection() {
       ) : undefined} />
       {state === 'loading' ? <Loading label="Cargando lista" shape={<ListShape rows={5} label={false} />} style={s.places} /> : state !== 'ready' ? (
         state === 'error'
-          ? <LoadError title="No pudimos cargar esta lista" onRetry={() => { void load(); }} />
-          : <EmptyState icon="list-outline" title="Esta lista no está disponible" />
+          ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar esta lista" onRetry={() => { void load(); }} /></View>
+          : <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>
       ) : item && (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }} scrollEventThrottle={16}
           onScroll={savedToast ? (event) => {

@@ -207,7 +207,7 @@ export default function CommunityProfileScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       {/* Como Instagram: el título va en la barra y todo empieza arriba, sin hueco. */}
       <NavBar title={hasName ? 'Editar perfil' : 'Tu perfil'} onBack={() => router.back()} />
-      {failed ? <LoadError title="No pudimos cargar tu perfil" onRetry={() => setAttempt((value) => value + 1)} /> : <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+      {failed ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar tu perfil" onRetry={() => setAttempt((value) => value + 1)} /></View> : <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
         <View style={s.photo}>
           <TouchableOpacity activeOpacity={0.7}
             style={[s.avatar, { backgroundColor: theme.surface, borderColor: theme.border }]}

@@ -1396,8 +1396,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           )}
         </View>
         {loadFailed
-          ? <LoadError title={own ? 'No pudimos cargar tu Patio' : 'No pudimos cargar el lugar'} onRetry={retry} />
-          : <EmptyState icon="storefront-outline" title={own ? 'Tu Patio aparecerá aquí' : 'Este lugar no está disponible'} />}
+          ? <View style={{ flex: 1, paddingBottom: own ? bottomTabClearance(insets.bottom) : insets.bottom }}><LoadError title={own ? 'No pudimos cargar tu Patio' : 'No pudimos cargar el lugar'} onRetry={retry} /></View>
+          : <View style={{ flex: 1, paddingBottom: own ? bottomTabClearance(insets.bottom) : insets.bottom }}><EmptyState icon="storefront-outline" title={own ? 'Tu Patio aparecerá aquí' : 'Este lugar no está disponible'} /></View>}
         {own && <BottomTabBar variant="fondero" />}
       </View>
     );

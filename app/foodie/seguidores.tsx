@@ -255,7 +255,7 @@ function FollowListScreen() {
           <IconTabs options={tabs} value={tab} onChange={(next) => { setQuery(''); setTab(next); }} />
         </View>
       )}
-      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
+      <ScrollView keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag" contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
         {people === null && !failed ? (
           <Loading label="Cargando personas" shape={<ListShape rows={6} lead="round" right="button" label={false} plain search />} />
         ) : failed ? (

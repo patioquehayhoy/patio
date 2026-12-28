@@ -181,6 +181,6 @@ export default function AvisosLugaresScreen() {
 const s = StyleSheet.create({
   root: { flex: 1 },
   list: { flex: 1 },
-  content: { paddingHorizontal: Layout.screen },
+  content: { flexGrow: 1, paddingHorizontal: Layout.screen },
   help: { ...Type.body },
 });

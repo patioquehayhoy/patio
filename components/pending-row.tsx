@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { Row } from '@/components/group';
+import { IconTile, Row } from '@/components/group';
 import { TextButton } from '@/components/text-button';
 import { Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -12,7 +12,8 @@ import { noWidow } from '@/lib/typography';
  * ícono de lo que es (reseña, compartir, mañana), la frase, su detalle y la acción en texto. Sin casilla:
  * un circulito vacío parecía una casilla que nunca se palomeaba; lo pendiente se va solo al hacerlo.
  * La acción del primero va en acento (la que se espera en la pantalla) y las demás en gris: quien arma
- * la lista dice cuál es la primera con `first`, nunca cada pantalla con su color.
+ * la lista dice cuál es la primera con `first`, nunca cada pantalla con su color. El ícono va en su recuadro de 44,
+ * como toda fila (Parco, 28 dic 2026, docs/design/pendientes-y-vacios-2026-12-28.png: suelto «quedaba volando»).
  */
 export function PendingRow({ icon, title, detail, action, first = false, onPress, accessibilityLabel, accessibilityHint, detailLines }: {
   icon: keyof typeof Ionicons.glyphMap;
@@ -27,7 +28,7 @@ export function PendingRow({ icon, title, detail, action, first = false, onPress
 }) {
   const { theme } = useTheme();
   return (
-    <Row top onPress={onPress} lead={<Ionicons name={icon} size={22} color={theme.textMute} />}
+    <Row top onPress={onPress} lead={<IconTile icon={icon} />}
       accessibilityLabel={`${accessibilityLabel}. ${action}`} accessibilityHint={accessibilityHint}>
       {typeof title === 'string'
         ? <Text style={[s.sentence, { color: theme.text }]}>{noWidow(title)}</Text>

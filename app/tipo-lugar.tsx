@@ -91,7 +91,7 @@ export default function TipoLugarScreen() {
         right={saved && !locked ? <TextButton label="Listo" tone="accent" busy={saving} onPress={() => { void save(); }} /> : undefined} />
       <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         {failed ? (
-          <LoadError title="No pudimos ver tu tipo de lugar" onRetry={() => { setFailed(false); setAttempt((n) => n + 1); }} minHeight={280} />
+          <LoadError title="No pudimos ver tu tipo de lugar" onRetry={() => { setFailed(false); setAttempt((n) => n + 1); }} />
         ) : !saved ? (
           <Loading label="Cargando tu tipo de lugar" shape={<ListShape rows={[13]} sub={false} label={false} />} />
         ) : (
@@ -109,6 +109,6 @@ export default function TipoLugarScreen() {
 
 const makeStyles = (t: ReturnType<typeof useTheme>['theme']) => StyleSheet.create({
   container: { flex: 1, backgroundColor: t.bg },
-  content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
+  content: { flexGrow: 1, paddingHorizontal: Layout.screen, paddingTop: 8 },
   note: { ...Type.note, color: t.textSecondary, marginBottom: 12, marginHorizontal: 12 },
 });

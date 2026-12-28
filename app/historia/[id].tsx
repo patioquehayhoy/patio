@@ -58,9 +58,9 @@ function PlaceStoryPage() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar onBack={back} style={s.nav} />
       {state === 'loading' ? <Loading label="Cargando la historia" shape={<StoryShape />} since={openedAt} /> : state === 'error' ? (
-        <LoadError title="No pudimos cargar la historia" onRetry={() => { setState('loading'); void load(); }} />
+        <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar la historia" onRetry={() => { setState('loading'); void load(); }} /></View>
       ) : state === 'missing' || !story ? (
-        <EmptyState icon="book-outline" title="Este lugar todavía no cuenta su historia." />
+        <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="book-outline" title="Este lugar todavía no cuenta su historia." /></View>
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
           <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(title)}</Text>

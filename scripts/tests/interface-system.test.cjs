@@ -834,3 +834,10 @@ test('Monument from 20; the only exception is the brand pair under the logo', ()
     'app/fondero-acceso.tsx claim 15', 'app/fondero-acceso.tsx tagline 15',
   ]);
 });
+
+test('a full-screen empty state takes the height that is left and centers there; only an embedded one has its own', () => {
+  const empty = fs.readFileSync(path.join(root, 'components/empty-state.tsx'), 'utf8');
+  assert.match(empty, /minHeight === undefined \? s\.fill : \{ minHeight \}/);
+  assert.match(empty, /fill: \{ flexGrow: 1, minHeight: 280 \}/);
+  assert.match(empty, /justifyContent: 'center'/);
+});

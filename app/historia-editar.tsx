@@ -182,7 +182,7 @@ export default function PlaceStoryEditor() {
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar onBack={done} right={state === 'ready' ? <TextButton label="Listo" tone="accent" onPress={done} /> : undefined} />
       {state === 'loading' ? <View style={s.pad}><Loading label="Cargando tu historia" shape={<StoryShape />} /></View> : state === 'error' ? (
-        <LoadError title="No pudimos cargar tu historia" onRetry={() => { setState('loading'); void load(); }} />
+        <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar tu historia" onRetry={() => { setState('loading'); void load(); }} /></View>
       ) : (
         <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <ScrollView style={s.flex} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + Layout.end }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>

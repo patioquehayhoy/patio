@@ -153,8 +153,8 @@ export default function AddPlacesScreen() {
         style={s.search}
       />
       {state === 'loading' ? <Loading label="Cargando lugares" shape={<ListShape rows={[2, 4]} />} />
-        : state === 'error' ? <LoadError title="No pudimos cargar los lugares" onRetry={() => { setState('loading'); setAttempt((value) => value + 1); }} />
-        : state === 'missing' ? <EmptyState icon="list-outline" title="Esta lista no está disponible" />
+        : state === 'error' ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar los lugares" onRetry={() => { setState('loading'); setAttempt((value) => value + 1); }} /></View>
+        : state === 'missing' ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>
         : (
           <ScrollView showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled" keyboardDismissMode="on-drag"
             contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>

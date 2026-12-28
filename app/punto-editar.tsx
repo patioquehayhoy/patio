@@ -149,7 +149,7 @@ export default function PuntoEditarScreen() {
       {loading ? (
         <Loading label="Cargando el lugar" shape={<FormShape title fields={3} />} style={s.content} />
       ) : failed ? (
-        <View style={s.failed}>
+        <View style={[s.failed, { paddingBottom: insets.bottom }]}>
           <LoadError title={dia ? 'No pudimos cargar este lugar' : 'No pudimos cargar esta sucursal'} onRetry={() => { setLoading(true); setFailed(false); setTries((value) => value + 1); }} />
         </View>
       ) : (

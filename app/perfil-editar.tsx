@@ -172,7 +172,7 @@ export default function PerfilScreen() {
     return (
       <View style={[s.container, { paddingTop: insets.top }]}>
         <NavBar onBack={handleBack} />
-        <View style={s.scrollContent}>
+        <View style={[s.scroll, s.scrollContent]}>
           {loadFailed
             ? <LoadError title="No pudimos cargar tu negocio" onRetry={retryLoad} />
             : <Loading label="Cargando tu negocio" shape={<FormShape fields={4} />} />}

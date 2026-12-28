@@ -450,8 +450,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           </View>
         ) : (
           state === 'error'
-            ? <LoadError title="No pudimos cargar este perfil" onRetry={() => { void load(); }} />
-            : <EmptyState icon="person-outline" title="Este perfil no está disponible" />
+            ? <View style={{ flex: 1, paddingBottom: bottomInset ?? ins.bottom }}><LoadError title="No pudimos cargar este perfil" onRetry={() => { void load(); }} /></View>
+            : <View style={{ flex: 1, paddingBottom: bottomInset ?? ins.bottom }}><EmptyState icon="person-outline" title="Este perfil no está disponible" /></View>
         )
       ) : profile && (
         <ScrollView ref={scrollRef} onLayout={(event) => { viewport.current = event.nativeEvent.layout.height; }}

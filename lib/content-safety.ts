@@ -53,6 +53,7 @@ export async function unblockUser(userId: string) {
 // días). Las pantallas muestran estas frases en lugar de un error genérico.
 export const CONTENT_REJECTED_MESSAGE = 'Patio no permite insultos ni lenguaje ofensivo. Cambia esas palabras para publicar.';
 export const NAME_CHANGE_LIMIT_MESSAGE = 'Ya cambiaste el nombre dos veces en los últimos 14 días. Podrás cambiarlo de nuevo después.';
+export const TYPE_CHANGE_LIMIT_MESSAGE = 'Ya cambiaste el tipo de lugar dos veces en los últimos 14 días. Podrás cambiarlo de nuevo después.';
 // Solo el nombre idéntico al de una marca registrada (migración 20261124090000):
 // «Samborcito» o «Starbucksito» sí se pueden usar.
 export const RESERVED_NAME_MESSAGE = 'Ese nombre ya es de una marca registrada. Prueba con otro. Si trabajas ahí, pide que te inviten a su equipo.';

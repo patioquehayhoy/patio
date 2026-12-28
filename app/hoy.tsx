@@ -411,7 +411,7 @@ export default function HoyScreen() {
         {weekly && (
           <>
             <GroupLabel>Tu semana</GroupLabel>
-            <Group><WeekLine week={thisWeek} previous={lastWeek} c={c} /></Group>
+            <Group><WeekLine week={thisWeek} previous={lastWeek} weekly={getFonditaHorarioSemanal()} c={c} /></Group>
           </>
         )}
 

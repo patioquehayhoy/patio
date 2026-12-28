@@ -72,6 +72,9 @@ export function useFoodieExploreController() {
   // Los lugares que ya se sabían salen de una vez (23 dic 2026; ver `knownPublicPlaces`).
   const [allPatios, setAllPatios] = useState<Patio[]>(() => knownPublicPlaces() ?? []);
   const [initialLoading, setInitialLoading] = useState(() => !knownPublicPlaces());
+  // La última petición de lugares falló (28 dic 2026): solo se dice si no hay ninguno que enseñar.
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [placesRetrying, setPlacesRetrying] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showHeader, setShowHeader] = useState(false);
   const [savedIds, setSavedIds] = useState<string[]>(() => peekFavoritePatioIds() ?? []);
@@ -239,9 +242,21 @@ export function useFoodieExploreController() {
   // una rueda aunque ya estuvieran. Los pines aparecen sobre el mapa, como en Apple Maps.
   // Al volver al Mapa (23 dic 2026; Parco: «¿es cuestión de que carguen bien o es porque es lenta la
   // app?»), los que ya se sabían salen de una vez y se piden una sola vez por visita (antes dos, y
-  // cada visita empezaba sin ninguno). Si la petición falla, se quedan los que había.
+  // cada visita empezaba sin ninguno). Si la petición falla, se quedan los que había; sin ninguno, el
+  // Mapa lo dice y deja reintentar (28 dic 2026: antes se veía vacío sin explicación).
   const alive = useRef(true);
   useEffect(() => () => { alive.current = false; }, []);
+  const loadPlaces = useCallback(() => {
+    const ask = () => fetchPublicFonditas({ throwOnError: true });
+    return (__DEV__ ? import('@/lib/demo').then((demo) => demo.seedDemoFoodie()).then(ask) : ask())
+      .then((patios) => { if (alive.current) { setAllPatios(patios); setLoadFailed(false); } })
+      .catch(() => { if (alive.current) setLoadFailed(true); })
+      .finally(() => { if (alive.current) setInitialLoading(false); });
+  }, []);
+  const retryPlaces = useCallback(() => {
+    setPlacesRetrying(true);
+    void loadPlaces().finally(() => { if (alive.current) setPlacesRetrying(false); });
+  }, [loadPlaces]);
   useFocusEffect(
     useCallback(() => {
       let mounted = true;
@@ -250,15 +265,11 @@ export function useFoodieExploreController() {
         setSavedIds(ids);
         setActiveSavedCategories(categories);
       }).catch(() => {});
-      const ask = () => fetchPublicFonditas({ throwOnError: true });
-      (__DEV__ ? import('@/lib/demo').then((demo) => demo.seedDemoFoodie()).then(ask) : ask())
-        .then((patios) => { if (alive.current) setAllPatios(patios); })
-        .catch(() => {})
-        .finally(() => { if (alive.current) setInitialLoading(false); });
+      void loadPlaces();
       return () => {
         mounted = false;
       };
-    }, [])
+    }, [loadPlaces])
   );
 
   // Visitas reales (4 dic 2026, «Qué tan lleno» 100 % automático): el mapa le
@@ -530,6 +541,9 @@ export function useFoodieExploreController() {
     openSaved,
     person,
     personGiro,
+    placesFailed: loadFailed && allPatios.length === 0,
+    placesRetrying,
+    retryPlaces,
     query,
     submittedQuery,
     savedIds,

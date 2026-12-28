@@ -52,7 +52,7 @@ function demoDays(today = localMenuDate()): BusinessDays {
 }
 
 /** ¿Ese día abre? Sin horario, todos. */
-const opensOn = (day: string, weekly: HorarioSemanal | null) => !weekly || !weekly[weekdayOf(day)]?.cerrado;
+export const opensOn = (day: string, weekly: HorarioSemanal | null) => !weekly || !weekly[weekdayOf(day)]?.cerrado;
 
 /** Siete días que terminan `end` días antes de hoy (0: esta semana; 7: la pasada). */
 export function weekOf(days: BusinessDay[], end: number): BusinessDay[] {

@@ -32,6 +32,7 @@ import { FOODIE_INITIAL_REGION, useFoodieExploreController } from '@/lib/control
 import { useFoodieFilters } from '@/lib/foodie-filters-context';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { SheetGrabber } from '@/components/sheet-grabber';
+import { Toast } from '@/components/toast';
 import { KEYBOARD_MS, useExploreSheet } from '@/lib/use-explore-sheet';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { noResultsInPerson, noResultsInPersonHint, noResultsTitle } from '@/lib/search-copy';
@@ -298,6 +299,9 @@ export default function ExplorarScreen() {
     savedIds,
     mapFilteredPatios,
     markMapMoved,
+    placesFailed,
+    placesRetrying,
+    retryPlaces,
     searchActive,
     searchAutoFocus,
     searchFrom,
@@ -1134,6 +1138,12 @@ export default function ExplorarScreen() {
       )}
       {placeActions.element}
       {showNavigation && <BottomTabBar variant="foodie" fade={false} />}
+      {/* Sin ningún lugar que enseñar, el Mapa dice por qué. No se va solo: hasta que carguen. */}
+      {placesFailed && !showSheet && (
+        <Toast persistent icon="cloud-offline-outline" text="No pudimos cargar los lugares."
+          bottom={keyboardVisible ? keyboardHeight + 16 : bottomTabClearance(insets.bottom)}
+          action={{ label: 'Reintentar', accessibilityLabel: 'Reintentar cargar los lugares', onPress: retryPlaces, busy: placesRetrying }} />
+      )}
       <DishPeek item={resultPeek?.item ?? null} sticky={false} touchY={resultPeek?.touchY} onClose={() => setResultPeek(null)} />
     </View>
   );

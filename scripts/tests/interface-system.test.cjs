@@ -487,7 +487,6 @@ test('there are no lines between rows', () => {
     'components/action-bar.tsx bar', // orilla de la barra fija de abajo, la de toda pantalla con su acción abajo (21 dic 2026: lo que no cabe se corta ahí)
     'app/explorar.tsx pinPointer', // la punta de un pin
     'components/hour-chart.tsx grid', // las guías de la gráfica por hora (HIG, Charts: grid lines con su número), no entre filas (20 y 22 dic 2026)
-    'components/week-bars.tsx grid', // la línea de base de «Tu semana», la misma de la gráfica por hora (27 dic 2026)
     'components/week-line.tsx grid', // las guías de la línea de «Tu semana», como las de la gráfica por hora (27 dic 2026)
   ]);
   const wrong = [];
@@ -733,6 +732,8 @@ test('the notice that floats at the bottom is one piece: following a place, savi
   // deja sin tiempo el que lleva acción con TalkBack); en Android, el «Tiempo para actuar».
   assert.match(toast, /onTouchStart=\{\(\) => setHeld\(true\)\}/);
   assert.match(toast, /if \(held \|\| reader !== false\) return;/);
+  // Excepción (Parco, 28 dic 2026): el del Mapa sin lugares no corre el reloj; se queda hasta que cargan.
+  assert.match(toast, /if \(persistent\) return;/);
   assert.match(toast, /getRecommendedTimeoutMillis\(TOAST_MS\)/);
   // Sin cuenta, seguir pide entrar ahí mismo para recibir los avisos (la cuenta, cuando sirve).
   assert.match(ficha, /text="Entra para recibir sus avisos"/);

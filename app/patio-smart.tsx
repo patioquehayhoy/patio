@@ -3,10 +3,9 @@ import { TextButton } from '@/components/text-button';
 import { Field } from '@/components/field';
 import { GlassIcon } from '@/components/glass-icon';
 import { useOpenTab } from '@/lib/navigation';
-import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
-import { BusinessCategoryIcon } from '@/components/business-category-icon';
+import { Group, GroupLabel, IconTile, Row } from '@/components/group';
+import { BusinessTypePicker } from '@/components/business-type-picker';
 import { Ionicons } from '@expo/vector-icons';
-import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Location from 'expo-location';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
@@ -28,7 +27,7 @@ import {
   setPagosTrans,
   setTipoNegocio,
 } from '@/lib/menu-store';
-import { BUSINESS_TYPE_LABELS, confirmedSchedule, saveSmartSetup, type BusinessType, type SmartSetupResult } from '@/lib/smart-setup';
+import { confirmedSchedule, saveSmartSetup, type SmartSetupResult } from '@/lib/smart-setup';
 import { checkReservedName, CONTENT_REJECTED_MESSAGE, isContentRejected, isReservedName, RESERVED_NAME_MESSAGE } from '@/lib/content-safety';
 import { Colors } from '@/lib/colors';
 import { Layout, Type, useTheme } from '@/lib/theme';
@@ -42,7 +41,6 @@ import { getFonditaId } from '@/lib/user-store';
 
 type Stage = 'name' | 'category' | 'location' | 'schedule' | 'payments' | 'photo' | 'finish';
 
-const MAX_CATEGORIES = 3;
 
 const INITIAL_RESULT: SmartSetupResult = {
   nombre: '',
@@ -74,24 +72,6 @@ const STEP_BY_STAGE: Record<Exclude<Stage, 'finish'>, number> = {
 };
 const STEP_COUNT = Object.keys(STEP_BY_STAGE).length;
 
-// Multi-tag: hasta 3 (ver MAX_CATEGORIES). 'Elotes' y 'Botanas' viven
-// separados — antes eran una sola etiqueta compuesta "Elotes y botanas".
-// Iconos únicos dentro de este arreglo, sin repetir entre entradas.
-const BUSINESS_TYPES: { id: BusinessType; label: string }[] = [
-  { id: 'fondita', label: BUSINESS_TYPE_LABELS.fondita },
-  { id: 'taqueria', label: BUSINESS_TYPE_LABELS.taqueria },
-  { id: 'antojitos', label: BUSINESS_TYPE_LABELS.antojitos },
-  { id: 'elotes', label: BUSINESS_TYPE_LABELS.elotes },
-  { id: 'botanas', label: BUSINESS_TYPE_LABELS.botanas },
-  { id: 'reposteria', label: BUSINESS_TYPE_LABELS.reposteria },
-  { id: 'cafeteria', label: BUSINESS_TYPE_LABELS.cafeteria },
-  { id: 'mariscos', label: BUSINESS_TYPE_LABELS.mariscos },
-  { id: 'bebidas', label: BUSINESS_TYPE_LABELS.bebidas },
-  { id: 'jugos', label: BUSINESS_TYPE_LABELS.jugos },
-  { id: 'restaurante', label: BUSINESS_TYPE_LABELS.restaurante },
-  { id: 'casa', label: BUSINESS_TYPE_LABELS.casa },
-  { id: 'otro', label: 'Otro' },
-];
 
 function formatPlacemark(place?: Location.LocationGeocodedAddress): string {
   if (!place) return '';
@@ -424,55 +404,12 @@ export default function PatioSmartScreen() {
               title="¿Qué tipo de lugar es?"
               subtitle="Así te encuentran por lo que preparas."
             />
-            <Group style={s.typeGrid}>
-              {BUSINESS_TYPES.map((item) => {
-                const selected = result.tipos.includes(item.id);
-                const atMax = result.tipos.length >= MAX_CATEGORIES;
-                const locked = atMax && !selected;
-                return (
-                  <Row
-                    key={item.id}
-                    lead={<Tile background={colors.iconBg}><BusinessCategoryIcon category={item.id} size={22} color={selected ? colors.accent : colors.textSecondary} /></Tile>}
-                    title={item.label}
-                    selected={selected}
-                    right={<Ionicons name={selected ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={selected ? colors.accent : locked ? colors.border : colors.textMute} />}
-                    color={locked ? colors.textMute : undefined}
-                    disabled={locked}
-                    accessibilityRole="checkbox"
-                    accessibilityLabel={item.label}
-                    accessibilityState={{ checked: selected, disabled: locked }}
-                    onPress={() => {
-                      if (selected) {
-                        const next = result.tipos.filter((id) => id !== item.id);
-                        update({ tipos: next, tipo: next[0] ?? 'otro' });
-                        Haptics.selectionAsync().catch(() => {});
-                      } else if (!atMax) {
-                        const next = [...result.tipos, item.id];
-                        update({ tipos: next, tipo: next[0] });
-                        Haptics.selectionAsync().catch(() => {});
-                      } else {
-                        Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
-                      }
-                    }}
-                  />
-                );
-              })}
-            </Group>
-            {result.tipos.includes('otro') ? (
-              <Group padded style={[s.field, s.otroField]}>
-                <Field
-                  first
-                  label="¿De qué es tu negocio?"
-                  accessibilityLabel="De qué es tu negocio"
-                  value={result.otroGiro ?? ''}
-                  onChangeText={(otroGiro) => update({ otroGiro: otroGiro.slice(0, 40) })}
-                  placeholder="Tamales, crepas, pozole…"
-                  returnKeyType="done"
-                  autoCapitalize="sentences"
-                  maxFontSizeMultiplier={1.4}
-                />
-              </Group>
-            ) : null}
+            <BusinessTypePicker
+              style={s.typeGrid}
+              tipos={result.tipos}
+              otroGiro={result.otroGiro}
+              onChange={({ tipos, otroGiro }) => update({ tipos, tipo: tipos[0] ?? 'otro', otroGiro })}
+            />
             <ContinueButton
               missing={!result.tipos.length ? 'Elige el tipo de lugar' : result.tipos.includes('otro') && !result.otroGiro?.trim() ? 'Escribe de qué es' : undefined}
               onPress={() => { Keyboard.dismiss(); setStage('location'); }}

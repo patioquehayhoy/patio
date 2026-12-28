@@ -739,6 +739,15 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   para todos hasta «Otra hora algún día»; el alta usa el mismo editor, abierto), Cómo cobras con sus símbolos y circulitos de
   siempre, la cuenta para transferir y Contacto. «Tu menú» (cada cuándo te recordamos) salió: lo pone el tipo de lugar
   (`defaultRitmo`). Correo y cerrar sesión viven en Ajustes → Tu cuenta.
+- **Tipo de lugar** (Parco, 28 dic 2026): se cambia en «Editar negocio» → «Tipo de lugar» (`app/tipo-lugar.tsx`), con el
+  selector del alta (`components/business-type-picker.tsx`, hasta tres), dos veces cada 14 días como el nombre; lo cumple el
+  servidor (`protect_business_identity`, `negocio_type_history`, migración 20261228210000). Antes se pedía a soporte y el
+  servidor ignoraba el cambio sin avisar.
+- **Revisión del 28 dic** (`docs/design/revision-pendientes-2026-12-28.png`): en Semana un día sin visitas es un cero y solo
+  los días que tu horario cierra salen aparte («los domingos descansas»), nunca «cierras»; la vista previa sin menú usa
+  `EmptyState` con «‹» y su enlace es «Ver en tu ficha» (abre Mi Patio); la ficha sin menú le dice a quien visita «Aquí sale
+  su menú de hoy. Todavía no lo publica.»; «Se acabó» pone el menú en sus grises, sin opacidad; el Mapa sin red enseña el
+  aviso con «Reintentar», que no se va solo (`Toast persistent`).
 - **Ritmo de la ficha (4 dic):** 32 del menú a los detalles y de los detalles a «Reseñas»;
   16 entre bloques (reconocimientos, datos, «Qué tan lleno», mapa); 8 del mapa a su
   dirección. La fila de datos mide 48 para tocarse y su texto ya trae 16 arriba y abajo.

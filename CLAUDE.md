@@ -241,7 +241,8 @@ Panels flotantes (sheets, bottom bars, overlays, controles sobre mapa) deben usa
   sobre la foto); se borró el de 40 con fondo sólido (`GlassIconButton`).
 - **El aviso de abajo** (`components/toast.tsx`) es la única excepción a «nunca por un `setTimeout`»
   (Parco y Jev, 24 dic 2026: 62 %): se va solo a los 4 s, como el Snackbar de Android; no se va
-  mientras el dedo está encima y, con VoiceOver o TalkBack, se queda hasta que lo cierres.
+  mientras el dedo está encima y, con VoiceOver o TalkBack, se queda hasta que lo cierres. Con `persistent`
+  (28 dic 2026) no se va solo: el del Mapa sin red («No pudimos cargar los lugares.» · «Reintentar») se queda hasta que cargan.
 
 ## Gradientes
 

@@ -1,21 +1,21 @@
 import { router, Stack } from 'expo-router';
 import * as Sharing from 'expo-sharing';
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
 
 import { useMenuPreviewController } from '@/lib/controllers/useMenuPreviewController';
-import { Layout, Type, useTheme } from '@/lib/theme';
+import { Layout, useTheme } from '@/lib/theme';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
+import { EmptyState } from '@/components/empty-state';
+import { NavBar } from '@/components/nav-bar';
 import { LoadError, RetryLine } from '@/components/load-error';
 import { TextButton } from '@/components/text-button';
 import { GlassIcon } from '@/components/glass-icon';
 import { PosterCard } from '@/components/menu-poster-card';
-import { noWidow } from '@/lib/typography';
 import { track } from '@/lib/analytics';
 import { getFonditaId } from '@/lib/menu-store';
 
@@ -28,7 +28,7 @@ export default function PreviewScreen() {
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
   const s = makeStyles(c);
-  const { businessName, fecha, handleBack, handleOpenProfile, handleShare, menuPrices, patioId, priceLabel, priceName, sections, carta, refreshing, stale, retry } = useMenuPreviewController();
+  const { businessName, fecha, handleBack, handleOpenProfile, handleShare, menuPrices, priceLabel, priceName, sections, carta, refreshing, stale, retry } = useMenuPreviewController();
   const posterRef = useRef<View>(null);
   const [sharing, setSharing] = useState(false);
 
@@ -47,6 +47,8 @@ export default function PreviewScreen() {
       } else {
         await handleShare();
       }
+    } catch {
+      Alert.alert('No se pudo compartir', 'Inténtalo otra vez.');
     } finally {
       setSharing(false);
     }
@@ -64,14 +66,10 @@ export default function PreviewScreen() {
       );
     }
     return (
-      <View style={[s.root, s.emptyRoot, { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 24 }]}>
+      <View style={[s.root, { paddingTop: insets.top }]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <View style={s.emptyIcon}>
-          <Ionicons name="document-text-outline" size={32} color={c.accent} />
-        </View>
-        <Text style={s.emptyTitle}>{noWidow('Primero publica lo de hoy')}</Text>
-        <Text style={s.emptyBody}>{noWidow('Cuando tu menú esté listo, aquí aparecerá para compartirlo.')}</Text>
-        <Button label="Crear menú" onPress={() => router.replace('/crear')} style={s.emptyButton} />
+        <NavBar title="Póster" onBack={handleBack} />
+        <EmptyState icon="document-text-outline" title="Aquí sale tu menú para compartirlo." action="Crear menú" onAction={() => router.replace('/crear')} />
       </View>
     );
   }
@@ -94,7 +92,7 @@ export default function PreviewScreen() {
       <ActionBar>
         {stale && <RetryLine text="Puede no estar al día" onRetry={retry} style={s.stale} />}
         <Button label="Compartir como imagen" icon="arrow-redo-outline" busy={sharing || refreshing} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'} />
-        <TextButton label="Ver en mi perfil" onPress={handleOpenProfile} disabled={!patioId} style={s.shareLink} />
+        <TextButton label="Ver en tu ficha" tone="neutral" onPress={handleOpenProfile} style={s.shareLink} />
       </ActionBar>
     </View>
   );
@@ -103,11 +101,6 @@ export default function PreviewScreen() {
 function makeStyles(c: FonderoColors) {
   return StyleSheet.create({
   root: { flex: 1, backgroundColor: c.bg },
-  emptyRoot: { paddingHorizontal: 32, alignItems: 'center', justifyContent: 'center' },
-  emptyIcon: { width: 68, height: 68, borderRadius: 17, borderCurve: 'continuous', backgroundColor: c.iconBg, alignItems: 'center', justifyContent: 'center' },
-  emptyTitle: { ...Type.section, marginTop: 16, color: c.text, textAlign: 'center' },
-  emptyBody: { maxWidth: 310, marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: c.textSecondary, textAlign: 'center' },
-  emptyButton: { width: '100%', maxWidth: 330, marginTop: 24 },
   top: { position: 'absolute', left: Layout.navSide, right: Layout.navSide, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', zIndex: 20 },
   // Espaciador de la top bar: mismo ancho que el botón de volver, SIN fondo —
   // solo existe para centrar el título.

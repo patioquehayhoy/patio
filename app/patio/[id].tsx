@@ -248,6 +248,9 @@ function makeStyles(t: Theme) {
     groupItemPrice: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
     soldOutName: { color: t.textSecondary, textDecorationLine: 'line-through' },
     soldOutPrice: { fontWeight: '500', color: t.textSecondary },
+    // Se acabó por hoy: el menú entero baja un tono y se sigue leyendo (sin opacidad).
+    soldDayName: { color: t.textSecondary },
+    soldDayText: { color: t.textMute },
     dishStar: { minWidth: 21, height: 21, alignItems: 'center', justifyContent: 'center' },
     // «Recomendado», bajo la descripción y en gris (Parco, 21 dic 2026: la leyenda en naranja arriba
     // del nombre «es horrible»; un solo naranja por pantalla).
@@ -264,6 +267,8 @@ function makeStyles(t: Theme) {
     emptyMenuSecond: { marginTop: 0, color: t.textMute },
     emptyMenuSub: { ...Type.note, marginTop: 8, color: t.textSecondary },
     emptyMenuAction: { flexDirection: 'row', marginTop: 4 },
+    emptyMenuSecondVisitor: { color: t.textSecondary },
+    emptyMenuVisitorNote: { color: t.textMute },
     ratingOverview: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16, paddingVertical: 4 },
     ratingScore: { width: 84, minHeight: 88, alignItems: 'center', justifyContent: 'center' },
     ratingAverage: { ...Type.number, color: t.text },
@@ -1748,10 +1753,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               )}
             </View>
           )}
-          {/* Menú del día — agrupado por sección. Si ya se acabó, solo se
-              atenúa: el aviso de arriba ya lo dice, sin caja ni etiqueta extra. */}
+          {/* Menú del día — agrupado por sección. Si ya se acabó, sus textos bajan
+              un tono: el aviso de arriba ya lo dice, sin caja ni etiqueta extra. */}
           <View onLayout={(event) => { menuFrame.current.menuY = event.nativeEvent.layout.y; menuFrame.current.menuHeight = event.nativeEvent.layout.height; }}>
-            <View style={soldOut ? { opacity: 0.42 } : undefined}>
+            <View>
               <DishLikeMeasure counts={menuLikeCounts} onWidth={(width) => { setLikeWidth(width); setLikeMeasuredFor(patio.id); }} />
               {/* Precios del menú de hoy: cómo se cobra el menú completo
                   («Completo $95», «Solo guisado $70»). */}
@@ -1759,8 +1764,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 <View style={s.group} accessible accessibilityLabel={menuPricesAccessibilityLabel(menuPrices)}>
                   {menuPrices.map((item, index) => (
                     <View key={`${index}-${item.label}`} style={s.groupItem}>
-                      <Text style={s.groupItemName} allowFontScaling={true}>{noWidow(item.label || 'Precio del menú')}</Text>
-                      <Text style={s.groupItemPrice} allowFontScaling={true}>{item.price}</Text>
+                      <Text style={[s.groupItemName, soldOut && s.soldDayName]} allowFontScaling={true}>{noWidow(item.label || 'Precio del menú')}</Text>
+                      <Text style={[s.groupItemPrice, soldOut && s.soldDayText]} allowFontScaling={true}>{item.price}</Text>
                     </View>
                   ))}
                 </View>
@@ -1770,7 +1775,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   línea; si solo algunos, la marca junto al nombre dice cuáles. */}
               {/* Sin menú de hoy, lo que se ve es la carta: dice de cuándo son sus precios. */}
               {!patio.hasTodayMenu && !!preciosLabel && menuGroups.length > 0 && (
-                <Text style={s.cartaNote} allowFontScaling={true}>{noWidow(`${preciosLabel}.`)}</Text>
+                <Text style={[s.cartaNote, soldOut && s.soldDayText]} allowFontScaling={true}>{noWidow(`${preciosLabel}.`)}</Text>
               )}
               {/* Tu ficha sin menú (Parco, 28 dic 2026, «negocio nuevo»): dice qué va aquí y cómo llenarlo. */}
               {own && !loadFailed && !menuGroups.length && !menuPrices.length && (
@@ -1784,6 +1789,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   <View style={s.emptyMenuAction}><TextButton label="Crear menú" tone="accent" size={15} onPress={() => router.push('/crear')} /></View>
                 </Group>
               )}
+              {/* A quien visita, el mismo vacío en dos tonos; si se acabó, ya lo dice el aviso. */}
+              {!own && !soldOut && !loadFailed && !menuGroups.length && !menuPrices.length && (
+                <Group padded style={s.emptyMenu} accessible accessibilityLabel={`Aquí sale su menú de hoy. Todavía no lo publica. ${isSaved ? 'Te avisamos cuando publique.' : 'Síguelo y te avisamos cuando publique.'}`}>
+                  <Text style={s.emptyMenuTitle}>{noWidow('Aquí sale su menú de hoy.')}</Text>
+                  <Text style={[s.emptyMenuTitle, s.emptyMenuSecondVisitor]}>{noWidow('Todavía no lo publica.')}</Text>
+                  <Text style={[s.emptyMenuSub, s.emptyMenuVisitorNote]}>{noWidow(isSaved ? 'Te avisamos cuando publique.' : 'Síguelo y te avisamos cuando publique.')}</Text>
+                </Group>
+              )}
               {menuGroups.map((section, sectionIndex) => (
                 <View key={`${sectionIndex}-${section.section}`} style={s.group} onLayout={(event) => { groupY.current[sectionIndex] = event.nativeEvent.layout.y; }}>
                   {/* La carta (lo de siempre) empieza después de lo de hoy. */}
@@ -1792,12 +1805,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   {!!carta.length && sectionIndex === sections.length && (
                     <View style={s.cartaHead}>
                       <View style={s.cartaTitleRow}>
-                        <Text style={[s.cartaTitle, { flex: 1 }]} accessibilityRole="header" allowFontScaling={true}>La carta</Text>
+                        <Text style={[s.cartaTitle, { flex: 1 }, soldOut && s.soldDayName]} accessibilityRole="header" allowFontScaling={true}>La carta</Text>
                         {isCartaName(section.section) && !!section.price && (
-                          <Text style={s.groupPrice} allowFontScaling={true}>{section.price}</Text>
+                          <Text style={[s.groupPrice, soldOut && s.soldDayText]} allowFontScaling={true}>{section.price}</Text>
                         )}
                       </View>
-                      <Text style={s.cartaNote} allowFontScaling={true}>{noWidow(preciosLabel ? `Lo que hay todos los días. ${preciosLabel}.` : 'Lo que hay todos los días.')}</Text>
+                      <Text style={[s.cartaNote, soldOut && s.soldDayText]} allowFontScaling={true}>{noWidow(preciosLabel ? `Lo que hay todos los días. ${preciosLabel}.` : 'Lo que hay todos los días.')}</Text>
                     </View>
                   )}
                   {/* «MENÚ DEL DÍA» sin precio no repite título; con precio es el
@@ -1806,10 +1819,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                     section.section.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim(),
                   )) && !(sectionIndex >= sections.length && isCartaName(section.section)) && (
                     <View style={s.groupHead}>
-                      <Text style={[s.groupTitle, { flex: 1 }]} accessibilityRole="header" allowFontScaling={true}>{noWidow(sectionDisplayName(section.section))}</Text>
+                      <Text style={[s.groupTitle, { flex: 1 }, soldOut && s.soldDayName]} accessibilityRole="header" allowFontScaling={true}>{noWidow(sectionDisplayName(section.section))}</Text>
                       {/* Precio común de la sección: cada platillo cuesta eso
                           salvo el que trae el suyo. */}
-                      {!!section.price && <Text style={s.groupPrice} allowFontScaling={true}>{section.price}</Text>}
+                      {!!section.price && <Text style={[s.groupPrice, soldOut && s.soldDayText]} allowFontScaling={true}>{section.price}</Text>}
                     </View>
                   )}
                   {section.items.map((item) => {
@@ -1850,7 +1863,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                           accessibilityActions={photos.length ? [{ name: 'activate', label: 'Ver fotos' }] : undefined}
                           onAccessibilityAction={() => toggleDish(dishKey)}>
                           <Text
-                            style={[s.groupItemName, item.soldOut && s.soldOutName]}
+                            style={[s.groupItemName, soldOut && s.soldDayName, item.soldOut && s.soldOutName]}
                             allowFontScaling={true}>
                             {item.name}
                             {/* Solo el ícono dice que tiene fotos (sin número ni leyenda:
@@ -1868,7 +1881,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                             )}
                           </Text>
                           {!!item.description && (
-                            <Text style={s.groupItemDescription} allowFontScaling={true}>{noWidow(item.description)}</Text>
+                            <Text style={[s.groupItemDescription, soldOut && s.soldDayText]} allowFontScaling={true}>{noWidow(item.description)}</Text>
                           )}
                           {featured && (
                             <View style={s.dishNote} accessible={false}>
@@ -1879,8 +1892,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                         </View>
                         {/* Se acabó hoy: lo dice en la columna del precio (el negocio lo marcó deslizando). */}
                         {item.soldOut
-                          ? <Text style={[s.groupItemPrice, s.soldOutPrice]} allowFontScaling={true} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{noWidow('Se acabó')}</Text>
-                          : !!item.price && <Text style={s.groupItemPrice} allowFontScaling={true} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{item.price}</Text>}
+                          ? <Text style={[s.groupItemPrice, s.soldOutPrice, soldOut && s.soldDayText]} allowFontScaling={true} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{noWidow('Se acabó')}</Text>
+                          : !!item.price && <Text style={[s.groupItemPrice, soldOut && s.soldDayText]} allowFontScaling={true} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{item.price}</Text>}
                         {own && ownPro && (
                           <TouchableOpacity
                             hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}

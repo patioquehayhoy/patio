@@ -287,7 +287,11 @@ test('the map opens with the places, the followed and the filters it already kne
   assert.match(controller, /useState<string\[\]>\(\(\) => peekFavoritePatioIds\(\) \?\? \[\]\)/);
   assert.match(controller, /useState<string\[\]>\(\(\) => peekSavedMapCategories\(\) \?\? \[\]\)/);
   assert.equal(controller.match(/fetchPublicFonditas\(/g).length, 1, 'one request per visit: before, the mount and the focus both asked');
-  assert.match(controller, /\.catch\(\(\) => \{\}\)\n\s*\.finally\(\(\) => \{ if \(alive\.current\) setInitialLoading\(false\); \}\)/, 'a failed request keeps the places it had');
+  // Un error no vacía la lista (solo marca que falló) y solo se avisa si no hay ninguno (28 dic 2026).
+  assert.match(controller, /\.catch\(\(\) => \{ if \(alive\.current\) setLoadFailed\(true\); \}\)/, 'a failed request keeps the places it had');
+  assert.match(controller, /placesFailed: loadFailed && allPatios\.length === 0/);
+  const explore = fs.readFileSync(path.resolve(__dirname, '../../app/explorar.tsx'), 'utf8');
+  assert.match(explore, /<Toast persistent icon="cloud-offline-outline" text="No pudimos cargar los lugares\."/);
 });
 
 test('the real map screen restores its tabs after swipe and reopens results on submit/focus', () => {
@@ -321,6 +325,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     '@/components/patio-identity-icon': components, '@/components/patio-card-info': components,
     '@/components/bottom-tab-bar': components, '@/components/search-field': components,
     '@/components/dish-peek': { DishPeek: 'DishPeek' },
+    '@/components/toast': { Toast: 'Toast' },
     '@/components/foodie-filter-bar': { FoodieFilterBar: 'FoodieFilterBar', matchesFoodieFilters: () => true },
     '@/lib/foodie-filters-context': { useFoodieFilters: () => filterContext },
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => tabScroll, useHideTabBarWhile: () => {} },

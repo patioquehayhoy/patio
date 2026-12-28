@@ -3,6 +3,7 @@ import { BlurView } from 'expo-blur';
 import { useEffect, useRef, useState, type ComponentProps } from 'react';
 import { AccessibilityInfo, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { BusySwap } from '@/components/busy';
 import { Edge } from '@/components/edge';
 import { floatingSurfaceShadow, sheetSurfaceTint } from '@/lib/surface-styles';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
@@ -22,11 +23,15 @@ export const TOAST_MS = 4000;
  * Snackbar deja sin tiempo el que lleva acción con el lector de pantalla, y aquí todos llevan la ✕.
  * En Android dura lo que pida «Tiempo para actuar» en Accesibilidad, si es más.
  */
-export function Toast({ icon, text, action, onClose, bottom }: {
+export function Toast({ icon, text, action, onClose, bottom, persistent }: {
   icon: ComponentProps<typeof Ionicons>['name'];
   text: string;
-  action?: { label: string; accessibilityLabel: string; onPress: () => void };
-  onClose: () => void;
+  /** `busy`: la rueda en el lugar de la palabra mientras se cumple. */
+  action?: { label: string; accessibilityLabel: string; onPress: () => void; busy?: boolean };
+  onClose?: () => void;
+  /** Excepción a los 4 s (Parco, 28 dic 2026): el del Mapa sin lugares no cuenta ni lleva ✕; se
+   * queda hasta que los lugares cargan y lo quita quien lo puso. */
+  persistent?: boolean;
   /** Distancia a la orilla de abajo (el área segura y lo que haya abajo). */
   bottom: number;
 }) {
@@ -44,13 +49,14 @@ export function Toast({ icon, text, action, onClose, bottom }: {
     return () => { alive = false; listener.remove(); };
   }, []);
   useEffect(() => {
+    if (persistent) return;
     if (held || reader !== false) return;
     let alive = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const wait = (ms: number) => { if (alive) timer = setTimeout(() => close.current(), Math.max(ms, TOAST_MS)); };
+    const wait = (ms: number) => { if (alive) timer = setTimeout(() => close.current?.(), Math.max(ms, TOAST_MS)); };
     AccessibilityInfo.getRecommendedTimeoutMillis(TOAST_MS).then(wait, () => wait(TOAST_MS));
     return () => { alive = false; if (timer) clearTimeout(timer); };
-  }, [held, reader, text]);
+  }, [held, reader, text, persistent]);
   // VoiceOver lo dice al salir (en Android lo dice la región viva).
   useEffect(() => { if (Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(text); }, [text]);
   return (
@@ -60,17 +66,21 @@ export function Toast({ icon, text, action, onClose, bottom }: {
       onTouchStart={() => setHeld(true)}
       onTouchEnd={() => setHeld(false)}
       onTouchCancel={() => setHeld(false)}>
-      <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={[s.inner, { backgroundColor: sheetSurfaceTint(theme.isDark) }]}>
+      <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={[s.inner, persistent && s.innerPersistent, { backgroundColor: sheetSurfaceTint(theme.isDark) }]}>
         <Ionicons name={icon} size={20} color={theme.text} />
         <Text style={s.text} allowFontScaling={true}>{noWidow(text)}</Text>
         {action && (
-          <TouchableOpacity style={s.action} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={action.accessibilityLabel} onPress={action.onPress}>
-            <Text style={s.actionText} allowFontScaling={true}>{action.label}</Text>
+          <TouchableOpacity style={s.action} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={action.accessibilityLabel} accessibilityState={{ busy: !!action.busy, disabled: !!action.busy }} disabled={action.busy} onPress={action.onPress}>
+            <BusySwap busy={!!action.busy} color={theme.accent}>
+              <Text style={s.actionText} allowFontScaling={true}>{action.label}</Text>
+            </BusySwap>
           </TouchableOpacity>
         )}
-        <TouchableOpacity style={s.close} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cerrar" onPress={onClose}>
-          <Ionicons name="close" size={16} color={theme.textSecondary} />
-        </TouchableOpacity>
+        {!persistent && (
+          <TouchableOpacity style={s.close} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Cerrar" onPress={onClose}>
+            <Ionicons name="close" size={16} color={theme.textSecondary} />
+          </TouchableOpacity>
+        )}
         <Edge radius={28} />
       </BlurView>
     </View>
@@ -80,6 +90,7 @@ export function Toast({ icon, text, action, onClose, bottom }: {
 const styles = (t: Theme) => StyleSheet.create({
   toast: { position: 'absolute', left: Layout.screen, right: Layout.screen, borderRadius: 28, borderCurve: 'continuous' },
   inner: { minHeight: 56, paddingLeft: 16, paddingRight: 4, borderRadius: 28, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 8 },
+  innerPersistent: { paddingRight: 8 },
   text: { flex: 1, minWidth: 0, ...Type.body, fontWeight: '400', color: t.text },
   action: { minHeight: 44, paddingHorizontal: 8, justifyContent: 'center' },
   actionText: { ...Type.body, fontWeight: '700', color: t.accent },

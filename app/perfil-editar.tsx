@@ -23,6 +23,7 @@ import { NavBar } from '@/components/nav-bar';
 import { useFonderoProfileController } from '@/lib/controllers/useFonderoProfileController';
 import { sanitizeNombreInput } from '@/lib/fondita-name';
 import { BUSINESS_TYPE_LABELS, type BusinessType } from '@/lib/smart-setup';
+import { getTipoNegocio } from '@/lib/menu-store';
 import { noWidow } from '@/lib/typography';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { TEXT_LIMITS } from '@/lib/text-limits';
@@ -139,6 +140,10 @@ export default function PerfilScreen() {
   // Lo que dicen las filas que abren otra pantalla: dónde vendes y tu historia. Se pone al día al volver.
   const [where, setWhere] = useState<WhereTheySell | null>(null);
   const [story, setStory] = useState<{ year: number | null; photos: number; written: boolean } | null>(null);
+  // El tipo se cambia en su pantalla; al volver se lee lo que quedó.
+  const [tipoActual, setTipoActual] = useState(tipoNegocio);
+  useFocusEffect(useCallback(() => { setTipoActual(getTipoNegocio() ?? tipoNegocio); }, [tipoNegocio]));
+  const tipoLabel = BUSINESS_TYPE_LABELS[tipoActual as BusinessType] ?? 'Otro';
   useFocusEffect(useCallback(() => {
     if (!negocioId) return;
     let active = true;
@@ -216,18 +221,17 @@ export default function PerfilScreen() {
             ) : nameLockedUntil ? (
               <Text style={s.fieldNoteText}>{noWidow(`Podrás cambiarlo a partir del ${nameLockedUntil.toLocaleDateString('es-MX', { day: 'numeric', month: 'long' })}.`)}</Text>
             ) : null}
-            {/* El giro se elige en el alta y aquí solo se muestra: cambiarlo
-                mueve dónde aparece el lugar y rompe la lectura de sus
-                reseñas por giro. Como en Uber Eats y Rappi, el cambio se pide
-                a soporte y se revisa. */}
+            {/* El tipo de lugar se cambia en su pantalla, con el selector del alta, dos veces cada 14 días
+                (Parco, 28 dic 2026). */}
             <Field label="Tipo de lugar">
               <TouchableOpacity activeOpacity={0.7}
                 style={[s.lockedRow, fieldTouch]}
-                onPress={() => router.push({ pathname: '/soporte', params: { role: 'fondero', motivo: 'tipo-lugar' } })}
+                onPress={() => router.push('/tipo-lugar')}
                 accessibilityRole="button"
-                accessibilityLabel={`Tipo de lugar, ${BUSINESS_TYPE_LABELS[tipoNegocio as BusinessType] ?? 'Otro'}. Pedir un cambio a soporte`}>
-                <Text style={s.lockedValue}>{BUSINESS_TYPE_LABELS[tipoNegocio as BusinessType] ?? 'Otro'}</Text>
-                <Text style={s.lockedHint}>{noWidow('Pedir cambio')}</Text>
+                accessibilityLabel={`Tipo de lugar, ${tipoLabel}`}
+                accessibilityHint="Abre para cambiarlo">
+                <Text style={s.lockedValue}>{tipoLabel}</Text>
+                <Ionicons name="chevron-forward" size={16} color={theme.textMute} />
               </TouchableOpacity>
             </Field>
             <Field

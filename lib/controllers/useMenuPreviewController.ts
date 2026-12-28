@@ -8,9 +8,11 @@ import { loadCarta, loadMenuHoy } from '@/lib/db';
 import { localMenuDate } from '@/lib/menu-date';
 import { getFonditaName, getMenuData, normalizeMenuData, type MenuData } from '@/lib/menu-store';
 import { getFonditaId } from '@/lib/user-store';
+import { useOpenTab } from '@/lib/navigation';
 import { posterFromMenu } from '@/lib/poster-data';
 
 export function useMenuPreviewController() {
+  const openTab = useOpenTab();
   const [menuData, setMenuData] = useState<MenuData | null>(null);
   const [businessName, setBusinessName] = useState('Tu Patio');
   const [patioId, setPatioId] = useState<string | null>(null);
@@ -76,10 +78,8 @@ export function useMenuPreviewController() {
     else router.replace('/historial');
   }, []);
 
-  const handleOpenProfile = useCallback(() => {
-    if (!patioId) return;
-    router.push(`/patio/${patioId}` as any);
-  }, [patioId]);
+  // Tu propia ficha es la pestaña «Mi Patio».
+  const handleOpenProfile = useCallback(() => openTab('/mi-patio'), [openTab]);
 
   const handleShare = useCallback(async () => {
     if (!patioId) return;

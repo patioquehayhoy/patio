@@ -2,20 +2,25 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { Fragment, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
-import type { BusinessDay } from '@/lib/business-days';
+import { opensOn, type BusinessDay } from '@/lib/business-days';
 import type { FonderoColors } from '@/lib/fondero-palette';
+import type { HorarioSemanal } from '@/lib/horario';
 import { Type } from '@/lib/theme';
-import { noWidowSegments } from '@/lib/typography';
+import { noWidow, noWidowSegments } from '@/lib/typography';
 
 // «Tu semana» como línea con su área (Parco, 27 dic 2026, still
 // docs/design/hoy-final-divan-2026-12-27.png, el «Revenue» de @divan_raj): esta semana en acento
-// con un área que se desvanece, la pasada punteada en gris y un punto en hoy. El día que cierras no
-// corta la línea: pasa de largo y su eje dice «cierras». Sin SVG ni build nuevo, como la gráfica de la
+// con un área que se desvanece, la pasada punteada en gris y un punto en hoy. El día que descansas
+// según tu horario no corta la línea: pasa de largo y su eje se queda con su letra. Un día que abres
+// sin visitas es un 0 de verdad. Sin SVG ni build nuevo, como la gráfica de la
 // hora: la curva son tramos cortos girados, el área franjas de 2 pt con su degradado y la pasada,
 // rayitas de 4 cada 8.
 
 const PLOT = 112;
+// La casilla de la letra de cada día, con aire para la letra grande (hasta 1.3).
+const AXIS_WIDTH = 24;
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const PLURALS = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
 const LETTER = ['D', 'L', 'M', 'M', 'J', 'V', 'S'];
 const weekdayOf = (day: string) => new Date(`${day}T12:00:00Z`).getUTCDay();
 
@@ -90,22 +95,29 @@ function tint(hex: string, alpha: number): string {
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
-export function WeekLine({ week, previous, c }: { week: BusinessDay[]; previous: BusinessDay[]; c: FonderoColors }) {
+/** « · los sábados y domingos descansas», de lunes a domingo; vacío si abres los siete. */
+function restLine(weekdays: number[]): string {
+  if (!weekdays.length) return '';
+  const names = [...weekdays].sort((a, b) => ((a + 6) % 7) - ((b + 6) % 7)).map((weekday) => PLURALS[weekday]);
+  const list = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} y ${names[names.length - 1]}`;
+  return ` · los ${list} descansas`;
+}
+
+export function WeekLine({ week, previous, weekly, c }: { week: BusinessDay[]; previous: BusinessDay[]; weekly: HorarioSemanal | null; c: FonderoColors }) {
   const [width, setWidth] = useState(0);
-  // La casilla de cada día crece con la letra (hasta su tope): «cierras» no se corta.
   const { fontScale } = useWindowDimensions();
-  const axisWidth = 56 * Math.min(Math.max(fontScale, 1), 1.3);
   const s = makeStyles(c);
   const last = week.length - 1;
-  const isClosed = (day: BusinessDay, index: number) => !day.views && !day.published && index < last;
-  const top = Math.max(1, ...week.map((day) => day.views), ...previous.map((day) => day.views)) * 1.1;
-  const best = week.reduce<BusinessDay | null>((max, day) => (day.views > (max?.views ?? 0) ? day : max), null);
-  const closed = week.filter(isClosed);
-  const sub = best ? `${best.views.toLocaleString('es-MX')} ${best.views === 1 ? 'persona' : 'personas'}${closed.length === 1 ? `; el ${WEEKDAYS[weekdayOf(closed[0].day)]} cierras` : ''}` : '';
+  const isClosed = (day: BusinessDay) => !opensOn(day.day, weekly);
+  const open = week.filter((day) => !isClosed(day));
+  const top = Math.max(1, ...open.map((day) => day.views), ...previous.filter((day) => !isClosed(day)).map((day) => day.views)) * 1.1;
+  const best = open.reduce<BusinessDay | null>((max, day) => (day.views > (max?.views ?? 0) ? day : max), null);
+  const rest = restLine(week.filter(isClosed).map((day) => weekdayOf(day.day)));
+  const sub = best ? `${best.views.toLocaleString('es-MX')} ${best.views === 1 ? 'persona' : 'personas'}${rest}` : '';
   const x = (index: number) => (last ? (index * width) / last : 0);
   const y = (value: number) => PLOT - (value / top) * PLOT;
-  const now: Point[] = week.flatMap((day, index) => (isClosed(day, index) ? [] : [[x(index), y(day.views)] as Point]));
-  const before: Point[] = previous.flatMap((day, index) => (!day.views && !day.published ? [] : [[x(index), y(day.views)] as Point]));
+  const now: Point[] = week.flatMap((day, index) => (isClosed(day) ? [] : [[x(index), y(day.views)] as Point]));
+  const before: Point[] = previous.flatMap((day, index) => (isClosed(day) ? [] : [[x(index), y(day.views)] as Point]));
   const end = now[now.length - 1];
   const line = sample(now);
   const past = sample(before);
@@ -125,14 +137,14 @@ export function WeekLine({ week, previous, c }: { week: BusinessDay[]; previous:
       accessible
       accessibilityLabel={[
         best ? `Tu mejor día fue el ${WEEKDAYS[weekdayOf(best.day)]}, ${sub}` : 'Todavía nadie abrió tu ficha esta semana',
-        ...week.map((day, index) => `${WEEKDAYS[weekdayOf(day.day)]}: ${isClosed(day, index) ? 'cierras' : `${day.views.toLocaleString('es-MX')} esta semana`}, ${(previous[index]?.views ?? 0).toLocaleString('es-MX')} la pasada`),
+        ...week.map((day, index) => `${WEEKDAYS[weekdayOf(day.day)]}: ${isClosed(day) ? 'descansas' : `${day.views.toLocaleString('es-MX')} esta semana, ${(previous[index]?.views ?? 0).toLocaleString('es-MX')} la pasada`}`),
       ].join('. ')}>
       {best && (
         <Text style={s.title}>
           {noWidowSegments(['Tu mejor día fue el ', { b: WEEKDAYS[weekdayOf(best.day)] }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.bold}>{part.b}</Text>))}
         </Text>
       )}
-      {!!sub && <Text style={s.sub}>{sub}</Text>}
+      {!!sub && <Text style={s.sub}>{noWidow(sub)}</Text>}
       <View style={s.plot} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
         {!!width && (
           <>
@@ -153,8 +165,8 @@ export function WeekLine({ week, previous, c }: { week: BusinessDay[]; previous:
       </View>
       <View style={[s.axis, fontScale > 1 && { height: Math.ceil(16 * Math.min(fontScale, 1.3)) }]}>
         {week.map((day, index) => (
-          <Text key={day.day} style={[s.axisText, { width: axisWidth, left: x(index) - axisWidth / 2, opacity: width ? 1 : 0 }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>
-            {isClosed(day, index) ? 'cierras' : LETTER[weekdayOf(day.day)]}
+          <Text key={day.day} style={[s.axisText, { left: x(index) - AXIS_WIDTH / 2, opacity: width ? 1 : 0 }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+            {LETTER[weekdayOf(day.day)]}
           </Text>
         ))}
       </View>
@@ -180,7 +192,7 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   ring: { position: 'absolute', width: 13, height: 13, borderRadius: 6.5, alignItems: 'center', justifyContent: 'center', backgroundColor: c.surface },
   dot: { width: 9, height: 9, borderRadius: 4.5, backgroundColor: c.accent },
   axis: { height: 16, marginTop: 8 },
-  axisText: { ...Type.caption, position: 'absolute', top: 0, textAlign: 'center', color: c.textMute },
+  axisText: { ...Type.caption, position: 'absolute', top: 0, width: AXIS_WIDTH, textAlign: 'center', color: c.textMute },
   legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4, marginTop: 12 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   key: { width: 10, height: 10, borderRadius: 2 },

@@ -281,6 +281,12 @@ botón que no hacía nada): es una frase a dos tonos al pie de la gráfica, «Tu
 en «Sin contestar · N» (`/resenas?contestar=1`, `Segmented` arriba solo si hay alguna) con el campo de la primera ya abierto.
 Contestar la saca de la lista; verla no (verla no es contestarla). Lo iluminado sigue siendo «lo nuevo», como Instagram.
 
+**«Lo que más gusta de tu menú»** (Parco, 28 dic 2026, `docs/design/lo-que-gusta-2026-12-28.png`): un «me gusta» es uno por
+persona y platillo, para siempre, así que «Lo que más gustó hoy» (solo los de hoy) casi nunca decía nada. Ahora cada platillo de tu
+menú de hoy suma todos sus «me gusta», con todos sus nombres, como su corazón en la ficha (`menuDishLikes`, `lib/menu-likes.ts`), y
+los nuevos de hoy van aparte en gris con la flecha («↑ 2 hoy»). Sin menú de hoy o sin ningún «me gusta», no sale. Las vistas se
+guardan 154 días (`20261228220000`): con 84, las últimas ocho de las 20 semanas de «Tu constancia» salían vacías.
+
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
 `docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
 línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y

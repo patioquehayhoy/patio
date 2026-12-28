@@ -12,6 +12,8 @@ import { RollingNumber } from '@/components/rolling-number';
 import { Group, GroupLabel, Row } from '@/components/group';
 import { HourChart } from '@/components/hour-chart';
 import { PendingRow } from '@/components/pending-row';
+import { getDishLikeCounts } from '@/lib/business-stats';
+import { menuDishLikes } from '@/lib/menu-likes';
 import { LikedDishes } from '@/components/liked-dishes';
 import { WeekLine } from '@/components/week-line';
 import { LikeAvatarStack } from '@/components/like-avatar-stack';
@@ -97,6 +99,8 @@ export default function HoyScreen() {
   const [days, setDays] = useState<BusinessDays | null>(null);
   // Hoy o la semana, arriba a la derecha (Parco, 27 dic 2026): el mes y el año, cuando haya con qué.
   const [period, setPeriod] = useState<'hoy' | 'semana'>('hoy');
+  // Todos los «me gusta» de cada platillo, para «Lo que más gusta de tu menú».
+  const [likeTotals, setLikeTotals] = useState<{ name: string; likes: number }[]>([]);
   // Hoy abre completo (22 dic 2026): el número, tu menú y lo que falta llegan juntos. Antes el
   // número salía en 0 y brincaba, y la tarjeta del menú llegaba después y bajaba lo demás.
   const [todayReady, setTodayReady] = useState(false);
@@ -128,6 +132,7 @@ export default function HoyScreen() {
         ? getClosedToday(getFonditaId()!).then(() => { fail('closed', false); return local(); }).catch(() => fail('closed', true))
         : undefined)),
       businessId ? getBusinessToday(businessId).then((data) => { setToday({ day, data }); fail('today', false); }).catch(() => fail('today', true)) : null,
+      businessId ? getDishLikeCounts(businessId).then((rows) => setLikeTotals(rows.map((row) => ({ name: row.displayName || row.dishName, likes: row.likes })))).catch(() => {}) : null,
       businessId ? getBusinessDays(businessId).then((data) => { setDays(data); fail('days', false); }).catch(() => fail('days', true)) : null,
     ]);
     setTodayReady(true);
@@ -206,8 +211,9 @@ export default function HoyScreen() {
   const stale = (failed.today && !!today) || (failed.days && !!days) || ((unread || failed.closed) && !menuUnknown);
   // Lo que pasó; la reseña va en «Para hoy» mientras falte contestarla.
   // «Lo que más gustó» dice los «me gusta» con su proporción: su renglón de «Lo de hoy» sobra.
-  const liked = !!today && today.topDishes.some((dish) => dish.likes > 0);
-  const activity = today ? todayActivity(today).filter((row) => (row.key !== 'reviews' || !pendingReviews) && (row.key !== 'likes' || !liked)) : [];
+  const menuLikes = liveMenu ? menuDishLikes(dishesOf(liveMenu), likeTotals, today?.topDishes ?? []) : [];
+  const liked = menuLikes.length > 0;
+  const activity = today ? todayActivity(today).filter((row) => (row.key !== 'reviews' || !pendingReviews) && (row.key !== 'likes' || !menuLikes.some((dish) => dish.today > 0))) : [];
   const openActivity = (row: TodayActivity) => {
     if (row.key !== 'followers') { router.push('/resenas'); return; }
     if (businessId) router.push({ pathname: '/foodie/seguidores', params: { patio: businessId } });
@@ -436,8 +442,8 @@ export default function HoyScreen() {
 
         {liked && (
           <>
-            <GroupLabel>Lo que más gustó hoy</GroupLabel>
-            <Group><LikedDishes dishes={today!.topDishes} total={today!.dishLikesToday} c={c} /></Group>
+            <GroupLabel>Lo que más gusta de tu menú</GroupLabel>
+            <Group><LikedDishes dishes={menuLikes} c={c} /></Group>
           </>
         )}
 

@@ -66,3 +66,19 @@ export function opaque(color: string, under: string): string {
   const mix = (top: number, bottom: number) => Math.round(top * a + bottom * (1 - a)).toString(16).padStart(2, '0');
   return `#${mix(r, br)}${mix(g, bg)}${mix(b, bb)}`;
 }
+
+/**
+ * Un color de seis cifras con transparencia. Las gráficas (Parco, 28 dic 2026, lo de @divan_raj): la
+ * interfaz va en tonos de la tinta y el acento sólo en lo de ahora. Antes cada pieza tenía su copia.
+ */
+export function tint(hex: string, alpha: number): string {
+  const value = hex.replace('#', '');
+  if (value.length !== 6) return hex;
+  const [r, g, b] = [0, 2, 4].map((at) => parseInt(value.slice(at, at + 2), 16));
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+/** Los tonos de la tinta para lo que cuenta cuánto: de menos a más. Nunca la tinta pura. */
+export const INK_STEPS = [0.14, 0.26, 0.4, 0.58] as const;
+/** Un día normal detrás de hoy: un paso más tenue que el primero. */
+export const INK_USUAL = 0.1;

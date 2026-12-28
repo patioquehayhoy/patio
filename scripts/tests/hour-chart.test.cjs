@@ -77,8 +77,11 @@ test('«Qué tan lleno» is the same piece: stacked headline, bar width, hour ax
   assert.match(piece, />cerrado</);
   assert.equal(count(/<HourAxis /g), 2, 'the same hours');
   assert.equal(count(/accessibilityRole="adjustable"/g), 2, 'VoiceOver says each hour in both');
-  // Los tonos dicen qué tan lleno (más naranja, más lleno); esta hora en tinta y, en vivo, a su altura.
-  assert.match(piece, /const color = now \? c\.text : tint\(c\.accent,/, 'this hour in ink, the rest in tones of the accent');
+  // Como Divan (28 dic 2026): los tonos de la tinta dicen qué tan lleno; sólo esta hora en el acento.
+  assert.match(piece, /const color = now \? c\.accent : tint\(c\.text,/, 'this hour in the accent, the rest in tones of ink');
+  assert.match(piece, /hour === input\.nowHour \? c\.accent : tone\(value\)/, 'in Hoy too: only now in the accent');
+  assert.doesNotMatch(piece, /tint\(c\.accent/, 'no bar in tones of the accent');
+  assert.match(piece, />\s*ahora\s*</, 'the word over the current hour');
   assert.match(piece, /now && busyness\.liveLevel !== null \? busyness\.liveLevel/, 'live at the height of now');
   assert.match(piece, /move\(-1\)[\s\S]*move\(1\)/, '‹ › to see another day');
   assert.match(piece, /labelAt=\{\(index\) => axisLabelAt\(allHours, index\)\}/, 'every three hours, without the first or the last');
@@ -170,8 +173,8 @@ test('the piece follows Apple: one chart, labeled grid, named current hour, Voic
   assert.match(piece, /const reach = normal \? shown : shown\.filter\(\(hour\) => hour <= input\.nowHour\)/, 'without a usual day the finger stops at now');
   assert.doesNotMatch(piece, /DIM|opacity: selected/, 'nothing dims: the line and the dot mark the hour, like Stocks');
   assert.doesNotMatch(piece, /minHeight/);
-  assert.match(piece, /title: \{ \.\.\.Type\.row, fontWeight: '400', color: c\.text \}/, 'a plain sentence like «Lo de hoy»');
-  assert.match(piece, /strong: \{ fontWeight: '600' \}/, 'with the data in semibold');
+  assert.match(piece, /title: \{ \.\.\.Type\.row, fontWeight: '400', color: c\.textSecondary \}/, 'two tones like Divan: the context in gray');
+  assert.match(piece, /strong: \{ color: c\.text \}/, 'and the data in ink, without bold');
   assert.match(piece, /noWidowSegments\(text\.title\)/);
   assert.doesNotMatch(piece, /allowFontScaling=\{false\}/, 'the numbers grow with the text size');
   assert.doesNotMatch(piece, /react-native-svg/, 'drawn with views: no new build');

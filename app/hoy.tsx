@@ -195,9 +195,10 @@ export default function HoyScreen() {
           <Text style={s.lead}>{noWidow(shownViews === 1 ? (weekly ? 'abrió tu ficha esta semana' : 'abrió tu ficha hoy') : weekly ? 'abrieron tu ficha esta semana' : 'abrieron tu ficha hoy')}</Text>
           {percent !== null && against ? (
             <View style={s.compareRow}>
-              <View style={[s.pill, { backgroundColor: shownUp ? accentTint(c.accent) : c.fill }]}>
+              {/* En el gris, como Divan (28 dic 2026): el acento sólo en la flecha que sube. */}
+              <View style={[s.pill, { backgroundColor: c.fill }]}>
                 <Ionicons name={shownUp ? 'arrow-up' : 'arrow-down'} size={12} color={shownUp ? c.accent : c.textSecondary} />
-                <Text style={[s.pillText, { color: shownUp ? c.accent : c.textSecondary }]}>{`${percent}\u00a0%`}</Text>
+                <Text style={[s.pillText, { color: c.text }]}>{`${percent}\u00a0%`}</Text>
               </View>
               <Text style={s.compare}>{noWidow(against)}</Text>
             </View>
@@ -273,8 +274,8 @@ export default function HoyScreen() {
         <Group>
           {todos > 0 && (
             <View style={s.todoHead}>
-              <Text style={s.sentence}>
-                {noWidowSegments([todos === 1 ? 'Te falta ' : 'Te faltan ', { b: count(todos, 'cosa', 'cosas') }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
+              <Text style={[s.sentence, s.twoTone]}>
+                {noWidowSegments([todos === 1 ? 'Te falta ' : 'Te faltan ', { b: count(todos, 'cosa', 'cosas') }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.ink}>{part.b}</Text>))}
               </Text>
             </View>
           )}
@@ -325,8 +326,8 @@ export default function HoyScreen() {
               lead={row.people.length
                 ? <LikeAvatarStack authors={row.people} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} />
                 : <Ionicons name={row.key === 'likes' ? 'heart-outline' : row.key === 'followers' ? 'person-add-outline' : 'star-outline'} size={22} color={c.textMute} />}>
-              <Text style={s.sentence}>
-                {noWidowSegments(row.sentence).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
+              <Text style={[s.sentence, s.twoTone]}>
+                {noWidowSegments(row.sentence).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.ink}>{part.b}</Text>))}
               </Text>
               {!!row.detail && <Text style={s.detail} numberOfLines={row.quote ? 3 : undefined}>{noWidow(row.detail)}</Text>}
             </Row>
@@ -379,7 +380,6 @@ export default function HoyScreen() {
 }
 
 /** El acento al 12 %, el fondo de la pastilla que sube (como el cambio de un tablero). */
-const accentTint = (hex: string) => `${hex}1F`;
 
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase('es-MX') + text.slice(1);
 
@@ -419,14 +419,15 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   stats: { flexDirection: 'row', justifyContent: 'space-between', gap: 12, marginTop: 24 },
   statLabel: { ...Type.note, color: c.textSecondary },
   statValue: { ...Type.metricValue, marginTop: 2, color: c.text, fontVariant: ['tabular-nums'] },
-  statChange: { ...Type.note, color: c.accent },
+  statChange: { ...Type.note, color: c.textMute },
   compare: { fontSize: 15, lineHeight: 20, color: c.textSecondary, flexShrink: 1 },
   note: { ...Type.note, marginTop: 2, color: c.textSecondary },
   textActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24, rowGap: 8, paddingHorizontal: 12, paddingBottom: 12 },
   textActionsTight: { flexDirection: 'row', marginTop: 12 },
   todoHead: { paddingHorizontal: 12, paddingTop: 12 },
   between: { height: 12 },
-  todoAction: { flexDirection: 'row', marginTop: 8 },
+  // El toque de 44 sin abrir aire: el texto queda a 8 de lo de arriba y la fila cierra con sus 12.
+  todoAction: { flexDirection: 'row', marginTop: -4, marginBottom: -12 },
   pile: { width: 44, height: 44 },
   pileFrame: { position: 'absolute', padding: 1, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: c.surface },
   pilePhoto: { borderRadius: Radius.row, borderCurve: 'continuous' },
@@ -436,5 +437,9 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   actions: { marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   sentence: { ...Type.row, fontWeight: '400', color: c.text },
   name: { fontWeight: '700' },
+  // Dos tonos, como Divan (Parco, 28 dic 2026, docs/design/refresh-hoy-divan-2026-12-28.png): lo de
+  // contexto en gris y quién o cuánto en tinta, sin negritas.
+  twoTone: { color: c.textSecondary },
+  ink: { color: c.text },
   detail: { ...Type.note, marginTop: 2, color: c.textSecondary },
 });

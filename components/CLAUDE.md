@@ -236,6 +236,15 @@ el renglón de «me gusta» de «Lo de hoy». En Semana, la línea con área con
 (`components/week-line.tsx`, sin SVG ni build: tramos girados, el área en franjas con degradado y la pasada en rayitas). Parco:
 el contraste de tinta y blanco en las barras no lo convence; los colores se revisan en otra ronda.
 
+**La interfaz sin color, como Divan** (Parco, 28 dic 2026, `docs/design/refresh-hoy-divan-2026-12-28.png`, estudio en
+`docs/design/refresh-2026-12-28/divan-estudio.md`; manda sobre lo de arriba): en las dos gráficas, la constancia y «Lo que más
+gustó», lo que cuenta cuánto va en tonos de la tinta (`INK_STEPS`, `tint` en `lib/colors.ts`, una sola para todas) y un día normal
+en `INK_USUAL`; el acento sólo en lo de ahora: la hora actual con «ahora» encima, hoy en la constancia y el platillo que más gustó.
+Nada en blanco puro. Los titulares van en dos tonos: el contexto en gris y el dato en tinta, sin negritas (`twoTone` en Hoy). La
+pastilla del cambio va en el gris con la flecha en acento. El sol de «Qué tan lleno» va en gris, como la luna. Los vacíos de Mi
+Patio hablan como los de Divan: «Aquí sale tu menú.» en tinta y «Todavía no publicas.» en gris, de 21 (`Type.metricUnit`). Las
+cajas conservan su contorno (Parco no vio diferencia sin él).
+
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
 `docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
 línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y

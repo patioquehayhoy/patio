@@ -9,7 +9,7 @@ import { axisLabelAt, busyChartLabel, busyHeadline, busyReadout, type Busyness }
 import type { FonderoColors } from '@/lib/fondero-palette';
 import { chartScale, formatCount, hourChartLabel, hourHeadline, hourSpoken, hourTextSpoken, todayAt, usualDay, type HourChartInput, type HourText } from '@/lib/hour-chart';
 import { Press, Radius, Type } from '@/lib/theme';
-import { opaque } from '@/lib/colors';
+import { INK_STEPS, INK_USUAL, opaque, tint } from '@/lib/colors';
 import { noWidowSegments } from '@/lib/typography';
 
 // Las gráficas por hora (Parco, 22 dic 2026), una pieza con los mismos fundamentos:
@@ -209,9 +209,10 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub, headline }: 
     }
     return { hours: `${hours} · todavía no`, main: ['suelen ', { b: formatCount(Math.max(1, Math.round(usualValue))) }] };
   };
+  const usualColor = tint(c.text, INK_USUAL);
   const tone = (value: number) => {
     const share = value / Math.max(1, max);
-    return tint(c.accent, share < 0.3 ? 0.35 : share < 0.7 ? 0.6 : 1);
+    return tint(c.text, share < 0.3 ? INK_STEPS[1] : share < 0.7 ? INK_STEPS[2] : INK_STEPS[3]);
   };
   const focus = spoken !== null && reach.includes(spoken) ? spoken : reach.includes(input.nowHour) ? input.nowHour : reach[reach.length - 1] ?? shown[shown.length - 1];
   const past = shown.some((hour) => hour < input.nowHour && todayAt(input, hour) > 0);
@@ -251,9 +252,9 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub, headline }: 
                   <Text key={`tick-${tick}`} style={[s.axisText, s.tick, { top: tickTop(tick), left: plotWidth + 8 }]} numberOfLines={1} maxFontSizeMultiplier={AXIS_SCALE}>{formatCount(tick)}</Text>
                 ))}
                 {selectedIndex >= 0 && <View style={[s.indicator, { left: center(selectedIndex) - 0.5 }]} />}
-                {/* Como la ficha (Parco, 27 dic 2026, docs/design/hoy-final-divan-2026-12-27.png): tres
-                    barritas por hora; un día igual tenue detrás y hoy encima en tonos del acento (más
-                    naranja, más gente), ahora en tinta. */}
+                {/* Como Divan (Parco, 28 dic 2026, docs/design/refresh-hoy-divan-2026-12-28.png): tres
+                    barritas por hora; un día igual tenue detrás, hoy encima en tonos de la tinta (más
+                    oscuro, más gente) y sólo ahora en el acento, con su palabra encima. */}
                 {shown.map((hour, index) => {
                   const value = hour <= input.nowHour ? todayAt(input, hour) : 0;
                   const usualValue = normal?.[hour] ?? 0;
@@ -263,14 +264,24 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub, headline }: 
                         const left = index * slot + part * thin + thin * 0.2;
                         return (
                           <Fragment key={part}>
-                            {usualValue > 0 && <View style={[s.thinBar, { left, width: thin * 0.6, height: Math.max(3, PLOT - y(usualValue)), backgroundColor: c.fill }]} />}
-                            {value > 0 && <View style={[s.thinBar, { left, width: thin * 0.6, height: Math.max(3, PLOT - y(value)), backgroundColor: hour === input.nowHour ? c.text : tone(value) }]} />}
+                            {usualValue > 0 && <View style={[s.thinBar, { left, width: thin * 0.6, height: Math.max(3, PLOT - y(usualValue)), backgroundColor: usualColor }]} />}
+                            {value > 0 && <View style={[s.thinBar, { left, width: thin * 0.6, height: Math.max(3, PLOT - y(value)), backgroundColor: hour === input.nowHour ? c.accent : tone(value) }]} />}
                           </Fragment>
                         );
                       })}
                     </Fragment>
                   );
                 })}
+                {currentBar && selectedIndex < 0 && (
+                  <Text
+                    style={[s.nowLabel, { left: center(shown.indexOf(input.nowHour)) - 30, top: y(todayAt(input, input.nowHour)) - 22 }]}
+                    numberOfLines={1}
+                    maxFontSizeMultiplier={1.3}
+                    accessibilityElementsHidden
+                    importantForAccessibility="no-hide-descendants">
+                    ahora
+                  </Text>
+                )}
                 {selectedIndex >= 0 && <Tip x={center(selectedIndex)} width={plotWidth} barTop={y(Math.max(selected! <= input.nowHour ? todayAt(input, selected!) : 0, normal?.[selected!] ?? 0))} text={tipText(selected!)} s={s} />}
               </>
             )}
@@ -281,9 +292,9 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub, headline }: 
 
       {/* La leyenda nombra lo que se dibujó (Apple, Charts: nunca solo el color). VoiceOver ya lo oye en la gráfica. */}
       <View style={s.legend} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-        {past && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: c.accent }]} /><Text style={s.legendText}>Hoy</Text></View>}
-        {currentBar && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: c.text }]} /><Text style={s.legendText}>Ahora</Text></View>}
-        {!!normal && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: c.fill }]} /><Text style={s.legendText}>{`Un ${WEEKDAYS[weekday]} normal`}</Text></View>}
+        {past && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: tint(c.text, INK_STEPS[3]) }]} /><Text style={s.legendText}>Hoy</Text></View>}
+        {currentBar && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: c.accent }]} /><Text style={s.legendText}>Ahora</Text></View>}
+        {!!normal && <View style={s.legendItem}><View style={[s.legendBar, { backgroundColor: usualColor }]} /><Text style={s.legendText}>{`Un ${WEEKDAYS[weekday]} normal`}</Text></View>}
       </View>
     </View>
   );
@@ -388,7 +399,7 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
           Si otro día no tiene horario, el renglón se queda con su alto y nada brinca. */}
       {withHours && (
         <View style={[s.ends, !busyness.opens && s.hidden]} accessible={!!busyness.opens} accessibilityLabel={busyness.opens ? `Abre a las ${busyness.opens}, cierra a las ${busyness.closes}` : undefined}>
-          <View style={s.end}><Ionicons name="sunny-outline" size={14} color={c.accent} /><Text style={s.endText}>{`${busyness.opens ?? ''} abre`}</Text></View>
+          <View style={s.end}><Ionicons name="sunny-outline" size={14} color={c.textSecondary} /><Text style={s.endText}>{`${busyness.opens ?? ''} abre`}</Text></View>
           <View style={s.end}><Text style={s.endText}>{`cierra ${busyness.closes ?? ''}`}</Text><Ionicons name="moon-outline" size={14} color={c.textSecondary} /></View>
         </View>
       )}
@@ -416,7 +427,7 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
                       {[0, 1, 2].map((part) => {
                         const level = now && busyness.liveLevel !== null ? busyness.liveLevel : item.level + ((next - item.level) * part) / 3;
                         const share = level / top;
-                        const color = now ? c.text : tint(c.accent, share < 0.2 ? 0.2 : share < 0.45 ? 0.35 : share < 0.75 ? 0.6 : 1);
+                        const color = now ? c.accent : tint(c.text, share < 0.2 ? INK_STEPS[0] : share < 0.45 ? INK_STEPS[1] : share < 0.75 ? INK_STEPS[2] : INK_STEPS[3]);
                         return <View key={part} style={[s.thinBar, { left: index * slot + part * thin + thin * 0.2, width: thin * 0.6, height: height(level), backgroundColor: color }]} />;
                       })}
                     </Fragment>
@@ -438,10 +449,10 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
       <View style={s.legend} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
         <View style={s.legendItem}>
           <Text style={s.legendText}>Menos</Text>
-          {[0.2, 0.35, 0.6, 1].map((alpha) => <View key={alpha} style={[s.legendBar, { backgroundColor: tint(c.accent, alpha) }]} />)}
+          {INK_STEPS.map((alpha) => <View key={alpha} style={[s.legendBar, { backgroundColor: tint(c.text, alpha) }]} />)}
           <Text style={s.legendText}>Más lleno</Text>
         </View>
-        <View style={[s.legendItem, !busyness.isToday && s.hidden]}><View style={[s.legendBar, { backgroundColor: c.text }]} /><Text style={s.legendText}>Ahora</Text></View>
+        <View style={[s.legendItem, !busyness.isToday && s.hidden]}><View style={[s.legendBar, { backgroundColor: c.accent }]} /><Text style={s.legendText}>Ahora</Text></View>
       </View>
     </View>
   );
@@ -449,14 +460,6 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
 
 const DAY_SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 const DAY_NAMES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-
-/** El acento con su transparencia: los tonos de las barritas. */
-function tint(hex: string, alpha: number): string {
-  const value = hex.replace('#', '');
-  if (value.length !== 6) return hex;
-  const [r, g, b] = [0, 2, 4].map((at) => parseInt(value.slice(at, at + 2), 16));
-  return `rgba(${r},${g},${b},${alpha})`;
-}
 
 const makeStyles = (c: ChartColors) => StyleSheet.create({
   root: { padding: 12 },
@@ -466,8 +469,10 @@ const makeStyles = (c: ChartColors) => StyleSheet.create({
   state: { width: '100%' },
   stacked: { marginLeft: '-100%' },
   hidden: { opacity: 0 },
-  title: { ...Type.row, fontWeight: '400', color: c.text },
-  strong: { fontWeight: '600' },
+  // En dos tonos, como Divan (28 dic 2026): lo de contexto en gris y el dato en tinta, sin negritas.
+  title: { ...Type.row, fontWeight: '400', color: c.textSecondary },
+  strong: { color: c.text },
+  nowLabel: { ...Type.caption, position: 'absolute', width: 60, textAlign: 'center', fontWeight: '600', color: c.accent },
   accent: { color: c.accent },
   detail: { ...Type.note, marginTop: 2, color: c.textSecondary },
   frame: { marginTop: 16 },

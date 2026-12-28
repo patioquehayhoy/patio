@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { bestWeekday, constancyGrid, CONSTANCY_WEEKS, levelOf, monthLabels, streakOf, type BusinessDays } from '@/lib/business-days';
+import { INK_STEPS, tint } from '@/lib/colors';
 import type { FonderoColors } from '@/lib/fondero-palette';
 import type { HorarioSemanal } from '@/lib/horario';
 import { Type } from '@/lib/theme';
@@ -13,18 +14,13 @@ import { noWidow } from '@/lib/typography';
 // publicando (los que cierras no la rompen), los menús publicados y tu mejor día.
 
 const GAP = 3;
-const ALPHA = [0, 0.25, 0.5, 0.75, 1];
+// En tonos de la tinta y hoy en el acento (Parco, 28 dic 2026, docs/design/refresh-hoy-divan-2026-12-28.png):
+// con todo en naranja, la constancia se volvía la mancha más fuerte de Hoy.
+const ALPHA = [0, ...INK_STEPS];
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 // Las siete letras, una por renglón (Parco, 28 dic 2026: no le gustaba que faltaran días).
 const ROWS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((label, row) => ({ row, label }));
-
-/** El acento con su transparencia, para los cuatro niveles. */
-function tint(hex: string, alpha: number): string {
-  const value = hex.replace('#', '');
-  const [r, g, b] = [0, 2, 4].map((at) => parseInt(value.slice(at, at + 2), 16));
-  return `rgba(${r},${g},${b},${alpha})`;
-}
 
 export function Constancy({ data, weekly, closedDays, c }: { data: BusinessDays; weekly: HorarioSemanal | null; closedDays: Set<string>; c: FonderoColors }) {
   const s = makeStyles(c);
@@ -34,6 +30,7 @@ export function Constancy({ data, weekly, closedDays, c }: { data: BusinessDays;
   // El tamaño sigue saliendo de las 20 semanas, así el círculo no cambia al ir llenándose.
   const full = constancyGrid(data.days);
   const first = full.findIndex((column) => column.some(Boolean));
+  const today = data.days[data.days.length - 1]?.day;
   const grid = first > 0 ? full.slice(first) : full;
   const months = monthLabels(grid);
   if (first > 0 && grid.length && !months.some(({ week }) => week === 0)) {
@@ -74,7 +71,7 @@ export function Constancy({ data, weekly, closedDays, c }: { data: BusinessDays;
                 key={day.day}
                 style={[s.dot, {
                   left: week * step, top: row * step, width: size, height: size, borderRadius: size / 2,
-                  backgroundColor: levelOf(day, top) ? tint(c.accent, ALPHA[levelOf(day, top)]) : c.fill,
+                  backgroundColor: day.day === today ? c.accent : levelOf(day, top) ? tint(c.text, ALPHA[levelOf(day, top)]) : c.fill,
                 }]} />
             )))}
           </View>
@@ -82,9 +79,10 @@ export function Constancy({ data, weekly, closedDays, c }: { data: BusinessDays;
       </View>
       <View style={s.scale}>
         <Text style={s.axisInline}>Menos</Text>
-        {ALPHA.map((alpha, index) => <View key={index} style={[s.key, { backgroundColor: index ? tint(c.accent, alpha) : c.fill }]} />)}
+        {ALPHA.map((alpha, index) => <View key={index} style={[s.key, { backgroundColor: index ? tint(c.text, alpha) : c.fill }]} />)}
         <Text style={s.axisInline}>Más</Text>
-        <Text style={[s.axisInline, s.empty]}>{noWidow('Gris: no publicaste')}</Text>
+        <Text style={[s.axisInline, s.empty]}>Hoy</Text>
+        <View style={[s.key, { backgroundColor: c.accent }]} />
       </View>
       <View style={s.facts}>
         {facts.map((fact) => (

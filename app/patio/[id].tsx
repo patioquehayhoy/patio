@@ -62,7 +62,7 @@ import { getPlaceBusyness, type Busyness } from '@/lib/busyness';
 import { hoursRange, untilHour } from '@/lib/horario';
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { useReduceMotion } from '@/lib/use-reduce-motion';
-import { Fonts, Layout, Motion, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
+import { Fonts, IconSize, Layout, Motion, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { fichasOnTop } from '@/lib/ficha-chain';
 import { noWidow } from '@/lib/typography';
@@ -255,11 +255,13 @@ function makeStyles(t: Theme) {
     reviewsSummary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
     reviewsSummaryAlone: { marginBottom: 0 },
     reviewsTitle: { ...Type.section, color: t.text },
-    reviewsEmpty: { ...Type.body, marginTop: 4, color: t.textSecondary },
+    reviewsEmpty: { ...Type.metricUnit, marginTop: 8, color: t.text },
     emptyMenu: { marginTop: 16 },
-    emptyMenuTitle: { ...Type.row, color: t.text },
-    emptyMenuSub: { ...Type.note, marginTop: 2, color: t.textSecondary },
-    emptyMenuAction: { flexDirection: 'row', marginTop: 12 },
+    emptyMenuIcon: { marginBottom: 16 },
+    emptyMenuTitle: { ...Type.metricUnit, color: t.text },
+    emptyMenuSecond: { marginTop: 0, color: t.textMute },
+    emptyMenuSub: { ...Type.note, marginTop: 8, color: t.textSecondary },
+    emptyMenuAction: { flexDirection: 'row', marginTop: 4 },
     ratingOverview: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16, paddingVertical: 4 },
     ratingScore: { width: 84, minHeight: 88, alignItems: 'center', justifyContent: 'center' },
     ratingAverage: { ...Type.number, color: t.text },
@@ -1747,7 +1749,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               {/* Tu ficha sin menú (Parco, 28 dic 2026, «negocio nuevo»): dice qué va aquí y cómo llenarlo. */}
               {own && !menuGroups.length && !menuPrices.length && (
                 <Group padded style={s.emptyMenu}>
-                  <Text style={s.emptyMenuTitle}>{noWidow('Aquí sale tu menú')}</Text>
+                  {/* En dos tonos, como los vacíos de Divan (Parco, 28 dic 2026,
+                      docs/design/refresh-hoy-divan-2026-12-28.png): qué va aquí y qué falta. */}
+                  <Ionicons name="restaurant-outline" size={IconSize.empty} color={theme.textMute} style={s.emptyMenuIcon} />
+                  <Text style={s.emptyMenuTitle}>{noWidow('Aquí sale tu menú.')}</Text>
+                  <Text style={[s.emptyMenuTitle, s.emptyMenuSecond]}>{noWidow('Todavía no publicas.')}</Text>
                   <Text style={s.emptyMenuSub}>{noWidow('Quienes te siguen lo ven en cuanto lo publicas.')}</Text>
                   <View style={s.emptyMenuAction}><TextButton label="Crear menú" tone="accent" size={15} onPress={() => router.push('/crear')} /></View>
                 </Group>
@@ -2103,9 +2109,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               <View>
                 <Text style={s.reviewsTitle}>Reseñas</Text>
                 {/* Sin reseñas todavía: el título no se queda solo (28 dic 2026). */}
-                {!reviewTotal && !visibleReviews.length && (
-                  <Text style={s.reviewsEmpty}>{noWidow(own ? 'Las reseñas de quienes te visitan salen aquí.' : 'Todavía no tiene reseñas.')}</Text>
-                )}
+                {!reviewTotal && !visibleReviews.length && (own ? (
+                  <>
+                    <Text style={s.reviewsEmpty}>{noWidow('Todavía no hay reseñas.')}</Text>
+                    <Text style={[s.reviewsEmpty, s.emptyMenuSecond]}>{noWidow('Salen aquí cuando te visiten.')}</Text>
+                  </>
+                ) : <Text style={s.reviewsEmpty}>{noWidow('Todavía no tiene reseñas.')}</Text>)}
               </View>
               {!own && <CompactButton tone="neutral" icon={reviewedToday ? 'checkmark-circle-outline' : userReview ? 'add-circle-outline' : 'star-outline'} label={reviewedToday ? 'Reseña de hoy' : userReview ? 'Otra visita' : 'Reseñar'}
                 disabled={reviewedToday} onPress={() => handleStarPress(0)} accessibilityLabel={reviewedToday ? 'Ya reseñaste hoy' : userReview ? 'Registrar otra visita' : 'Reseñar este Patio'} />}

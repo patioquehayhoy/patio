@@ -27,6 +27,8 @@ const DEMO_ACTIVITY_AT = Date.now();
 
 export async function hasUnseenActivity(fonditaId: string | null): Promise<boolean> {
   if (!fonditaId && typeof __DEV__ !== 'undefined' && __DEV__) {
+    // «Negocio nuevo» (Ajustes, desarrollo): el primer día no hay novedades.
+    if ((require('./dev-new-business') as typeof import('./dev-new-business')).isNewBusinessDemo()) return false;
     const seenRaw = await AsyncStorage.getItem(SEEN_KEY);
     return DEMO_ACTIVITY_AT > (seenRaw ? Number(seenRaw) : 0);
   }

@@ -29,7 +29,17 @@ function tint(hex: string, alpha: number): string {
 export function Constancy({ data, weekly, closedDays, c }: { data: BusinessDays; weekly: HorarioSemanal | null; closedDays: Set<string>; c: FonderoColors }) {
   const s = makeStyles(c);
   const [width, setWidth] = useState(0);
-  const grid = constancyGrid(data.days);
+  // Un negocio que acaba de llegar empieza a la izquierda, junto a las letras: sin las semanas
+  // vacías antes, su primer círculo quedaba solo en la orilla derecha (Parco, 28 dic 2026).
+  // El tamaño sigue saliendo de las 20 semanas, así el círculo no cambia al ir llenándose.
+  const full = constancyGrid(data.days);
+  const first = full.findIndex((column) => column.some(Boolean));
+  const grid = first > 0 ? full.slice(first) : full;
+  const months = monthLabels(grid);
+  if (first > 0 && grid.length && !months.some(({ week }) => week === 0)) {
+    const day = grid[0].find(Boolean)!.day;
+    months.unshift({ week: 0, label: new Date(`${day}T12:00:00Z`).toLocaleDateString('es-MX', { month: 'short', timeZone: 'UTC' }).replace('.', '') });
+  }
   const top = Math.max(0, ...data.days.filter((day) => day.published).map((day) => day.views));
   const streak = streakOf(data.days, weekly, closedDays);
   const best = bestWeekday(data.days);
@@ -56,7 +66,7 @@ export function Constancy({ data, weekly, closedDays, c }: { data: BusinessDays;
         </View>
         <View style={s.grid} onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
           <View style={s.months}>
-            {size > 0 && monthLabels(grid).map(({ week, label }) => <Text key={week} style={[s.axis, { left: week * step }]} maxFontSizeMultiplier={1.3}>{label}</Text>)}
+            {size > 0 && months.filter(({ week }, index) => index === 0 || week - months[index - 1].week >= 3).map(({ week, label }) => <Text key={week} style={[s.axis, { left: week * step }]} maxFontSizeMultiplier={1.3}>{label}</Text>)}
           </View>
           <View style={{ height: step * 7 - GAP }}>
             {size > 0 && grid.map((column, week) => column.map((day, row) => day && (

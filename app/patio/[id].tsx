@@ -15,6 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { EmptyState } from '@/components/empty-state';
 import { CompactButton } from '@/components/compact-button';
 import { Contour, Group, Lit } from '@/components/group';
+import { TextButton } from '@/components/text-button';
 import { BusyChart } from '@/components/hour-chart';
 import { NoticeCard } from '@/components/notice-card';
 import { PostActions } from '@/components/post-actions';
@@ -254,6 +255,11 @@ function makeStyles(t: Theme) {
     reviewsSummary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
     reviewsSummaryAlone: { marginBottom: 0 },
     reviewsTitle: { ...Type.section, color: t.text },
+    reviewsEmpty: { ...Type.body, marginTop: 4, color: t.textSecondary },
+    emptyMenu: { marginTop: 16 },
+    emptyMenuTitle: { ...Type.row, color: t.text },
+    emptyMenuSub: { ...Type.note, marginTop: 2, color: t.textSecondary },
+    emptyMenuAction: { flexDirection: 'row', marginTop: 12 },
     ratingOverview: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16, paddingVertical: 4 },
     ratingScore: { width: 84, minHeight: 88, alignItems: 'center', justifyContent: 'center' },
     ratingAverage: { ...Type.number, color: t.text },
@@ -1738,6 +1744,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               {!patio.hasTodayMenu && !!preciosLabel && menuGroups.length > 0 && (
                 <Text style={s.cartaNote} allowFontScaling={true}>{noWidow(`${preciosLabel}.`)}</Text>
               )}
+              {/* Tu ficha sin menú (Parco, 28 dic 2026, «negocio nuevo»): dice qué va aquí y cómo llenarlo. */}
+              {own && !menuGroups.length && !menuPrices.length && (
+                <Group padded style={s.emptyMenu}>
+                  <Text style={s.emptyMenuTitle}>{noWidow('Aquí sale tu menú')}</Text>
+                  <Text style={s.emptyMenuSub}>{noWidow('Quienes te siguen lo ven en cuanto lo publicas.')}</Text>
+                  <View style={s.emptyMenuAction}><TextButton label="Crear menú" tone="accent" size={15} onPress={() => router.push('/crear')} /></View>
+                </Group>
+              )}
               {menuGroups.map((section, sectionIndex) => (
                 <View key={`${sectionIndex}-${section.section}`} style={s.group} onLayout={(event) => { groupY.current[sectionIndex] = event.nativeEvent.layout.y; }}>
                   {/* La carta (lo de siempre) empieza después de lo de hoy. */}
@@ -2088,6 +2102,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             <View style={[s.reviewsSummary, !reviewTotal && !visibleReviews.length && s.reviewsSummaryAlone]}>
               <View>
                 <Text style={s.reviewsTitle}>Reseñas</Text>
+                {/* Sin reseñas todavía: el título no se queda solo (28 dic 2026). */}
+                {!reviewTotal && !visibleReviews.length && (
+                  <Text style={s.reviewsEmpty}>{noWidow(own ? 'Las reseñas de quienes te visitan salen aquí.' : 'Todavía no tiene reseñas.')}</Text>
+                )}
               </View>
               {!own && <CompactButton tone="neutral" icon={reviewedToday ? 'checkmark-circle-outline' : userReview ? 'add-circle-outline' : 'star-outline'} label={reviewedToday ? 'Reseña de hoy' : userReview ? 'Otra visita' : 'Reseñar'}
                 disabled={reviewedToday} onPress={() => handleStarPress(0)} accessibilityLabel={reviewedToday ? 'Ya reseñaste hoy' : userReview ? 'Registrar otra visita' : 'Reseñar este Patio'} />}

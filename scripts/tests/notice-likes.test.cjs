@@ -226,6 +226,7 @@ function loadFeed({ latestPromoLike = 0, seen = null } = {}) {
     '@/lib/compact-count': run('lib/compact-count.ts', {}),
     '@/lib/notice-like-events': { latestNoticeLikeAt: async () => latestPromoLike },
     '@/lib/supabase': { supabase: { from: () => chain } },
+    './dev-new-business': { isNewBusinessDemo: () => false },
   });
 }
 

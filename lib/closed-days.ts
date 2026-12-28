@@ -17,3 +17,10 @@ export async function markClosedToday(): Promise<void> {
   const days = [...await getClosedDays(), localMenuDate()];
   await AsyncStorage.setItem(CLOSED_DAYS_KEY, JSON.stringify([...new Set(days)].slice(-60)));
 }
+
+/** «Sí abro hoy»: el día vuelve a contar como uno que abres (y el aviso de publicar vuelve a salir). */
+export async function unmarkClosedToday(): Promise<void> {
+  const today = localMenuDate();
+  const days = [...await getClosedDays()].filter((day) => day !== today);
+  await AsyncStorage.setItem(CLOSED_DAYS_KEY, JSON.stringify(days));
+}

@@ -1,4 +1,4 @@
-import { markClosedToday } from '@/lib/closed-days';
+import { markClosedToday, unmarkClosedToday } from '@/lib/closed-days';
 import { atHour, hourLabel } from '@/lib/horario';
 import { supabase } from '@/lib/supabase';
 
@@ -142,4 +142,16 @@ export async function sendOperationNotice(negocioId: string, kind: OperationKind
     if (typeof body?.error === 'string' && body.error.trim() && context.status !== 403) throw new Error(body.error.slice(0, 200));
   }
   throw new Error('No pudimos enviar el aviso. Inténtalo de nuevo.');
+}
+
+/**
+ * «Sí abro hoy» (Parco, 28 dic 2026): quita de tu ficha el «Hoy no abrimos» de hoy (RPC `reopen_today`) y el
+ * día vuelve a contar como abierto. La notificación que ya llegó no se borra: lo que ven es el menú que publiques.
+ */
+export async function reopenToday(negocioId: string | null): Promise<void> {
+  if (negocioId) {
+    const { error } = await supabase.rpc('reopen_today', { target: negocioId });
+    if (error) throw new Error('No pudimos quitar el aviso. Inténtalo de nuevo.');
+  }
+  await unmarkClosedToday();
 }

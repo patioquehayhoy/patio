@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabBar } from '@/components/bottom-tab-bar';
@@ -20,6 +20,7 @@ import { dishesLine, getBusinessToday, peakLabel, todayActivity, viewsComparison
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getBusinessDays, total, weekOf, type BusinessDays } from '@/lib/business-days';
 import { getClosedDays } from '@/lib/closed-days';
+import { reopenToday } from '@/lib/operation-notice';
 import { editorSeed, menuPublicationState, openLatestMenu, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { hasHourChart, headlineRepeatsPeak, hourNudge, usualDay, usualSoFar, type HoyMoment } from '@/lib/hour-chart';
@@ -84,6 +85,21 @@ export default function HoyScreen() {
   // número salía en 0 y brincaba, y la tarjeta del menú llegaba después y bajaba lo demás.
   const [todayReady, setTodayReady] = useState(false);
   const businessId = getFonditaId() || (__DEV__ ? DEMO_BUSINESS_ID : null);
+  // «Sí abro hoy»: quita el aviso de la ficha y abre el menú para publicarlo; si falla, lo dice y no se mueve.
+  const [reopening, setReopening] = useState(false);
+  const reopen = async () => {
+    if (reopening) return;
+    setReopening(true);
+    try {
+      await reopenToday(getFonditaId() || null);
+      setClosedToday(false);
+      if (lastMenu) openLatestMenu(); else router.push('/crear');
+    } catch (error) {
+      Alert.alert(noWidow('No se quitó el aviso'), noWidow(error instanceof Error ? error.message : 'Inténtalo de nuevo.'));
+    } finally {
+      setReopening(false);
+    }
+  };
   const day = localMenuDate(now);
 
   const load = useCallback(async () => {
@@ -229,6 +245,10 @@ export default function HoyScreen() {
             <>
               <MenuHeadline s={s} lead="Hoy cierras." rest="Mañana te vuelven a buscar." />
               <Text style={s.cardSub}>{noWidow('Avisaste «Hoy no abrimos» a quienes te siguen.')}</Text>
+              <View style={s.menuActions}>
+                <TextButton label="Sí abro hoy" tone="accent" size={15} busy={reopening} onPress={reopen}
+                  accessibilityHint="Quita «Hoy no abrimos» de tu ficha y abre tu menú para publicarlo" />
+              </View>
             </>
           ) : liveMenu ? (
             <>

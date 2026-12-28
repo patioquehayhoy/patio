@@ -9,6 +9,7 @@ import { axisLabelAt, busyChartLabel, busyHeadline, busyReadout, type Busyness }
 import type { FonderoColors } from '@/lib/fondero-palette';
 import { chartScale, formatCount, hourChartLabel, hourHeadline, hourSpoken, hourTextSpoken, todayAt, usualDay, type HourChartInput, type HourText } from '@/lib/hour-chart';
 import { Press, Radius, Type } from '@/lib/theme';
+import { opaque } from '@/lib/colors';
 import { noWidowSegments } from '@/lib/typography';
 
 // Las gráficas por hora (Parco, 22 dic 2026), una pieza con los mismos fundamentos:
@@ -119,13 +120,23 @@ function Headline({ texts, visible, s }: { texts: (HourText | null)[]; visible: 
  * docs/design/hoy-final-divan-2026-12-27.png): el titular se queda quieto y el dato va aquí. Se
  * centra sobre la barra y, en las orillas, se recarga en ellas sin salirse.
  */
-const TIP = 200;
-function Tip({ x, width, text, s }: { x: number; width: number; text: string; s: Styles }) {
+const TIP = 220;
+const TIP_HEIGHT = 44;
+type TipText = { hours: string; main: (string | { b: string })[]; note?: string };
+function Tip({ x, width, barTop, text, s }: { x: number; width: number; barTop: number; text: TipText; s: Styles }) {
   const left = Math.max(0, Math.min(width - TIP, x - TIP / 2));
   const align = x - TIP / 2 < 0 ? 'flex-start' : x + TIP / 2 > width ? 'flex-end' : 'center';
+  // Encima de su barra cuando cabe; si la barra llega arriba, arriba de todo.
+  const top = Math.max(-TIP_HEIGHT / 2, barTop - TIP_HEIGHT - 6);
   return (
-    <View pointerEvents="none" style={[s.tipWrap, { left, width: TIP, alignItems: align }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Text style={s.tip} numberOfLines={1} maxFontSizeMultiplier={1.3}>{text}</Text>
+    <View pointerEvents="none" style={[s.tipWrap, { left, top, width: TIP, alignItems: align }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+      <View style={s.tip}>
+        <Text style={s.tipHours} numberOfLines={1} maxFontSizeMultiplier={1.3}>{text.hours}</Text>
+        <Text style={s.tipMain} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+          {text.main.map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.strong}>{part.b}</Text>))}
+          {!!text.note && <Text style={s.tipNote}>{text.note}</Text>}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -185,12 +196,16 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
   // El titular se queda quieto; el dato de la hora que toca el dedo flota sobre su barra.
   const texts: (HourText | null)[] = [hourHeadline(input)];
   const visible = 0;
-  const tipText = (hour: number) => {
+  // Al presionar: de qué hora a qué hora, cuántos y, junto, un día normal a esa hora.
+  const tipText = (hour: number): TipText => {
+    const hours = `${hour}:00 a ${hour + 1}:00`;
+    const usualValue = normal?.[hour] ?? 0;
+    const usualNote = normal ? ` · normal ${formatCount(Math.max(usualValue > 0 ? 1 : 0, Math.round(usualValue)))}` : '';
     if (hour <= input.nowHour) {
       const value = todayAt(input, hour);
-      return `${formatCount(value)} ${value === 1 ? 'persona' : 'personas'} · ${hour}:00`;
+      return { hours: hour === input.nowHour ? `${hours} · ahora` : hours, main: [{ b: formatCount(value) }, value === 1 ? ' persona' : ' personas'], note: usualNote };
     }
-    return `suelen ${formatCount(Math.max(1, Math.round(normal?.[hour] ?? 0)))} · ${hour}:00`;
+    return { hours: `${hours} · todavía no`, main: ['suelen ', { b: formatCount(Math.max(1, Math.round(usualValue))) }] };
   };
   const tone = (value: number) => {
     const share = value / Math.max(1, max);
@@ -254,7 +269,7 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
                     </Fragment>
                   );
                 })}
-                {selectedIndex >= 0 && <Tip x={center(selectedIndex)} width={plotWidth} text={tipText(selected!)} s={s} />}
+                {selectedIndex >= 0 && <Tip x={center(selectedIndex)} width={plotWidth} barTop={y(Math.max(selected! <= input.nowHour ? todayAt(input, selected!) : 0, normal?.[selected!] ?? 0))} text={tipText(selected!)} s={s} />}
               </>
             )}
           </View>
@@ -329,10 +344,13 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
   // naranja, más lleno. Esta hora va en tinta y, en vivo, a la altura de ahora.
   const top = Math.max(1, ...busyness.hours.map((item) => item.level));
   const thin = slot / 3;
-  const busyTip = (hour: number) => {
+  const busyTip = (hour: number): TipText => {
     const level = busyness.hours.find((item) => item.hour === hour)?.level ?? 0;
-    if (busyness.isToday && hour === busyness.currentHour && busyness.liveLevel !== null) return `${hour}:00 · ahora`;
-    return `${hour}:00 · ${level >= top * 0.75 ? 'suele estar lleno' : 'suele haber lugar'}`;
+    const hours = `${hour}:00 a ${hour + 1}:00`;
+    if (busyness.isToday && hour === busyness.currentHour && busyness.live) {
+      return { hours: `${hours} · en vivo`, main: busyness.live === 'more' ? ['Más lleno ', { b: 'que de costumbre' }] : busyness.live === 'less' ? ['Menos lleno ', { b: 'que de costumbre' }] : ['Como ', { b: 'de costumbre' }] };
+    }
+    return { hours, main: level >= top * 0.75 ? ['Suele estar ', { b: 'lleno' }] : level >= top * 0.45 ? ['Suele haber ', { b: 'gente' }] : ['Suele haber ', { b: 'lugar' }] };
   };
 
   return (
@@ -340,7 +358,6 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
       <View style={s.busyHead}>
         <View style={s.busyTitle}>
           <Headline texts={texts} visible={visible} s={s} />
-          {withHours && <Text style={[s.detail, !busyness.opens && s.hidden]}>{busyness.opens ? `Abre ${busyness.opens} · cierra ${busyness.closes}` : 'Abre · cierra'}</Text>}
         </View>
         {days.length > 1 && choosable.length > 1 && (
           <View style={[s.stepper, { backgroundColor: c.fill }]}>
@@ -357,6 +374,15 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
           </View>
         )}
       </View>
+
+      {/* El sol y la luna (Parco, 27 dic 2026: «el diseño padre»): a qué hora abre y cierra ese día.
+          Si otro día no tiene horario, el renglón se queda con su alto y nada brinca. */}
+      {withHours && (
+        <View style={[s.ends, !busyness.opens && s.hidden]} accessible={!!busyness.opens} accessibilityLabel={busyness.opens ? `Abre a las ${busyness.opens}, cierra a las ${busyness.closes}` : undefined}>
+          <View style={s.end}><Ionicons name="sunny-outline" size={14} color={c.accent} /><Text style={s.endText}>{`${busyness.opens ?? ''} abre`}</Text></View>
+          <View style={s.end}><Text style={s.endText}>{`cierra ${busyness.closes ?? ''}`}</Text><Ionicons name="moon-outline" size={14} color={c.textSecondary} /></View>
+        </View>
+      )}
 
       <GestureDetector gesture={gesture}>
         <View
@@ -390,8 +416,8 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
                 {tail.map((hour, index) => [0, 1, 2].map((part) => (
                   <View key={`${hour}-${part}`} style={[s.closedDot, { left: (shown.length + index) * slot + part * thin + thin / 2 - 2 }]} />
                 )))}
-                {!!tail.length && <Text style={[s.closedText, { left: shown.length * slot + 4 }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>cerrado</Text>}
-                {selectedIndex >= 0 && <Tip x={center(selectedIndex)} width={width} text={busyTip(selected!)} s={s} />}
+                {tail.length >= 3 && <Text style={[s.closedText, { left: shown.length * slot + 4 }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>cerrado</Text>}
+                {selectedIndex >= 0 && <Tip x={center(selectedIndex)} width={width} barTop={BUSY_PLOT - height(busyness.hours.find((item) => item.hour === selected)?.level ?? 0)} text={busyTip(selected!)} s={s} />}
               </>
             )}
           </View>
@@ -445,8 +471,15 @@ const makeStyles = (c: ChartColors) => StyleSheet.create({
   stepDay: { ...Type.body, minWidth: 36, textAlign: 'center', color: c.text },
   closedDot: { position: 'absolute', bottom: 0, width: 4, height: 4, borderRadius: 2, backgroundColor: c.fill },
   closedText: { ...Type.caption, position: 'absolute', bottom: 10, color: c.textMute },
-  tipWrap: { position: 'absolute', top: -8 },
-  tip: { ...Type.note, overflow: 'hidden', paddingHorizontal: 8, paddingVertical: 4, borderRadius: Radius.tag, borderCurve: 'continuous', backgroundColor: c.text, color: c.surface, fontVariant: ['tabular-nums'] },
+  ends: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 16 },
+  end: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  endText: { ...Type.note, color: c.text, fontVariant: ['tabular-nums'] },
+  tipWrap: { position: 'absolute' },
+  // En el gris del sistema, opaco: sin el blanco sobre negro (Parco, 27 dic 2026).
+  tip: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: Radius.tag, borderCurve: 'continuous', backgroundColor: opaque(c.fill, opaque(c.fill, c.surface)) },
+  tipHours: { ...Type.caption, color: c.textSecondary, fontVariant: ['tabular-nums'] },
+  tipMain: { ...Type.note, color: c.text, fontVariant: ['tabular-nums'] },
+  tipNote: { ...Type.note, color: c.textSecondary },
   thinBar: { position: 'absolute', bottom: 0, borderTopLeftRadius: 2, borderTopRightRadius: 2, borderCurve: 'continuous' },
   measure: { position: 'absolute', opacity: 0, alignItems: 'flex-start' },
   grid: { position: 'absolute', left: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.border },

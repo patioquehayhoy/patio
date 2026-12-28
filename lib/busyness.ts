@@ -100,7 +100,7 @@ function shapeDay(rows: BusynessRow[], now: Date, weeklyHours: HorarioSemanal | 
     if (usualLevel > 0 && Number.isFinite(ratio)) liveLevel = Math.min(100, Math.max(4, Math.round(usualLevel * ratio)));
   }
   const open = !!day0 && !day0.cerrado && !!opens && lastHour != null && lastHour >= opens.hour;
-  return { weekday: dia, currentHour, hours, peak: peakWindow(hours), live, liveLevel, isToday, opens: open ? day0!.abre : null, closes: open ? day0!.cierra : null, week: [] };
+  return { weekday: dia, currentHour, hours, peak: peakWindow(hours), live, liveLevel, isToday, opens: open ? clockLabel(day0!.abre) : null, closes: open ? clockLabel(day0!.cierra) : null, week: [] };
 }
 
 export async function getPlaceBusyness(id: string, weeklyHours?: HorarioSemanal | null): Promise<Busyness | null> {
@@ -270,3 +270,8 @@ export async function reportCrowd(id: string, level: CrowdLevel): Promise<boolea
 
 /** «¿Hay lugar ahorita?» solo se pregunta a menos de esta distancia del lugar abierto. */
 export const NEARBY_RADIUS_M = 100;
+
+/** «08:00» → «8:00», como el horario de la ficha. */
+function clockLabel(hhmm: string | null): string | null {
+  return hhmm ? hhmm.replace(/^0(\d)/, '$1') : null;
+}

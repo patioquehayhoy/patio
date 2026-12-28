@@ -227,10 +227,11 @@ abajo de este párrafo (gris de costumbre, barra de Hoy) queda como historia.
 **Copia fiel de Divan, completa** (Parco, 27 dic 2026, still `docs/design/hoy-final-divan-2026-12-27.png`;
 manda sobre lo de arriba): las dos gráficas en tres barritas por hora con tonos del acento (más naranja,
 más gente), esta hora en tinta y, en Hoy, un día normal en `fill` detrás. **El titular se queda quieto**:
-al presionar, el dato flota sobre la barra en una etiqueta en tinta (`Tip`: «104 personas · 13:00»,
-«suelen 47 · 14:00», «13:00 · suele estar lleno»), como Bolsa. En la ficha, «Abre 9:00 · cierra 18:00»
-bajo el titular (se quitaron el sol y la luna) y, después de cerrar, las horas hasta las 22 en puntitos
-con «cerrado». «Lo que más gustó hoy» (`components/liked-dishes.tsx`) con su barra de proporción quita
+al presionar, el dato flota sobre la barra en una etiqueta en tinta (`Tip`: en el gris del sistema, opaco: arriba
+«16:00 a 17:00» en gris y debajo «**22** personas · normal 20», «suelen **47**» o «Suele estar **lleno**»),
+encima de su barra, como Bolsa. En la ficha se quedan el sol y la luna («☀ 8:00 abre» · «cierra 22:00 ☾»,
+sin el cero de «08:00») y, después de cerrar, las horas hasta las 22 en puntitos; «cerrado» solo si cabe
+(tres horas o más). «Lo que más gustó hoy» (`components/liked-dishes.tsx`) con su barra de proporción quita
 el renglón de «me gusta» de «Lo de hoy». En Semana, la línea con área contra la semana pasada punteada
 (`components/week-line.tsx`, sin SVG ni build: tramos girados, el área en franjas con degradado y la pasada en rayitas). Parco:
 el contraste de tinta y blanco en las barras no lo convence; los colores se revisan en otra ronda.

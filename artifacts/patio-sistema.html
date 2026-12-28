@@ -10,7 +10,7 @@
   @font-face{font-family:"Montreal";src:url("../assets/fonts/prueba/NeueMontreal-Semibold.otf") format("opentype");font-weight:600}
   @font-face{font-family:"Ionicons";src:url("../node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf") format("truetype")}
   :root{
-    --bg:#F8F8F5;--surface:#FFFFFF;--surface2:#F6F4EE;--ink:#111214;--soft:#4A4A47;--mute:#8A8A85;
+    --bg:#F8F8F5;--surface:#FFFFFF;--surface2:#F6F4EE;--ink:#111214;--soft:#4A4A47;--mute:#6F6F6A;
     --accent:#F2612F;--accentSoft:#FBE7DD;--border:rgba(17,18,20,.08);--iconBg:rgba(17,18,20,.04);--green:#2E9E63;--off:#cbced4;
     --brand:"Monument",system-ui;--ui:"Montreal",-apple-system,system-ui,sans-serif;
     --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
@@ -553,7 +553,7 @@
   .mn div.lit{color:var(--accent)} .mn div.lit:before{content:"";position:absolute;inset:1px 6px;border-radius:12px;background:var(--fill)} .mn div>*{position:relative}
   .mn div i{font-size:20px} .mn .rd{color:var(--red)}
   .swb{position:absolute;right:0;top:0;bottom:0;display:flex}
-  .swb span{width:76px;display:grid;place-items:center;text-align:center;font:600 15px/20px var(--ui);color:#fff;background:#8A8A85} .swb .rd{background:#FF3B30;width:104px}
+  .swb span{width:76px;display:grid;place-items:center;text-align:center;font:600 15px/20px var(--ui);color:#fff;background:#6F6F6A} .swb .rd{background:#FF3B30;width:104px}
   .gt{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
   .gt h4{font:600 17px/22px var(--ui);margin-top:16px} .gt>div>p{font:400 14px/20px var(--ui);color:var(--soft);margin-top:4px}
   .gt .sp{height:124px;padding:0;position:relative;display:grid;align-items:center}
@@ -1022,7 +1022,7 @@
     <div class="sw2"><i style="background:#FFFFFF"></i><b>Superficie</b><span>Tarjetas y hojas</span><dl><dt>HEX</dt><dd>#FFFFFF</dd><dt>RGB</dt><dd>255 255 255</dd></dl></div>
     <div class="sw2"><i style="background:#F2612F"></i><b>Naranja</b><span>Una acción por pantalla</span><dl><dt>HEX</dt><dd>#F2612F</dd><dt>RGB</dt><dd>242 97 47</dd></dl></div>
     <div class="sw2"><i style="background:#4A4A47"></i><b>Tinta suave</b><span>Subtítulos</span><dl><dt>HEX</dt><dd>#4A4A47</dd><dt>RGB</dt><dd>74 74 71</dd></dl></div>
-    <div class="sw2"><i style="background:#8A8A85"></i><b>Tinta tenue</b><span>Datos y etiquetas</span><dl><dt>HEX</dt><dd>#8A8A85</dd><dt>RGB</dt><dd>138 138 133</dd></dl></div>
+    <div class="sw2"><i style="background:#6F6F6A"></i><b>Tinta tenue</b><span>Datos y etiquetas</span><dl><dt>HEX</dt><dd>#6F6F6A</dd><dt>RGB</dt><dd>138 138 133</dd></dl></div>
     <div class="sw2"><i style="background:#0A0B0D"></i><b>Fondo oscuro</b><span>Superficie #1B1C20</span><dl><dt>HEX</dt><dd>#0A0B0D</dd><dt>RGB</dt><dd>10 11 13</dd></dl></div>
     <div class="sw2"><i style="background:#FF6A3D"></i><b>Naranja oscuro</b><span>Sobre fondo oscuro</span><dl><dt>HEX</dt><dd>#FF6A3D</dd><dt>RGB</dt><dd>255 106 61</dd></dl></div>
   </div>
@@ -1764,6 +1764,13 @@
   <div class="head"><p class="ey"></p><h2 class="hl"><b>Hoy.</b> Cuánta gente, tu menú y lo que&nbsp;falta.</h2></div>
   <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><img src="img/app/hoy.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Hoy</b> · el número, tu menú y lo de hoy</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/hoy-nuevo.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Primer día</b> · cada parte dice qué va ahí</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/hoy-semana.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Semana</b> · contra la pasada</p></div></div>
   <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>El número</b>Neue Montreal de 56 con «personas» en gris; el cambio en la pastilla gris con la flecha en acento.</li><li><b>Tu menú</b>Un titular a dos tonos dice en qué va el día («Hoy todavía no publicas.», «Ya lo ven.», «Sale solo a las 12:00.») y lo que haces va en texto. Sin la foto de la última vez.</li><li><b>Lo de hoy</b>«Te falta 1 cosa»: cada pendiente con su circulito y su acción; luego lo que pasó, con caras.</li><li><b>Nunca regaña</b>«Cuándo te buscan» anima según el día; sin datos, dice qué va a salir.</li></ul>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-historia" data-part="5">
+  <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Su historia.</b> «Abrió en» cuenta cómo&nbsp;empezó.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><img src="img/app/historia-ficha.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>La ficha</b> · la flecha solo si hay historia</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/historia.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>La historia</b> · una nota, con años si quiere</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/historia-editar.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Escribirla</b> · sobre la página, se guarda sola</p></div></div>
+  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Una nota</b>Jev: da menos flojera de llenar (97 %) y más ganas de ir (74 %). Los años van como subtítulos opcionales.</li><li><b>La flecha</b>«Abrió en 1998 ›» la abre; la flecha a la derecha lleva a otra pantalla. Sin historia, sin flecha.</li><li><b>Sin cajas</b>Se escribe sobre la página como se verá; «+ Año» y «+ Foto» abajo, «Listo» arriba.</li><li><b>Ligera</b>Hasta 6 fotos de unos 150 KB, 8000 letras. Nunca se pide en el alta ni en Hoy.</li></ul>
   <span class="pn"></span>
 </section>
 

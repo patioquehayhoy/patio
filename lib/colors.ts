@@ -7,7 +7,7 @@ export const Colors = {
   surface2:      '#F6F4EE',  // Capa elevada (segmented, modales)
   text:          '#111214',  // Ink — texto principal (Figma v02)
   textSecondary: '#4A4A47',  // Ink-soft — subtítulos (Figma v02)
-  textMute:      '#8A8A85',  // Ink-mute — captions/metadata
+  textMute:      '#6F6F6A',  // Ink-mute — captions/metadata; 4.75:1 sobre el lienzo y 5:1 sobre blanco (28 dic 2026; antes #8A8A85, 3.5:1)
   accent:        '#F2612F',  // Acento de marca
   accentSoft:    '#FBE7DD',  // Fondos tibios, chip "elige uno"
   danger:        '#FF3B30',  // Lo que borra (rojo de iOS, systemRed)

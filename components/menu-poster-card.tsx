@@ -9,7 +9,7 @@ import { noWidow } from '@/lib/typography';
 
 // El póster del menú: lo mismo en la vista previa del editor (antes de
 // publicar) y en la imagen para compartir. Siempre claro, como el pizarrón.
-export const LIGHT = { bg: '#F8F8F5', card: '#FFFFFF', ink: '#111214', inkSoft: '#4A4A47', mute: '#8A8A85', sep: 'rgba(17,18,20,0.06)', accent: '#F2612F' };
+export const LIGHT = { bg: '#F8F8F5', card: '#FFFFFF', ink: '#111214', inkSoft: '#4A4A47', mute: '#6F6F6A', sep: 'rgba(17,18,20,0.06)', accent: '#F2612F' };
 
 export { posterFromMenu, type PosterData } from '@/lib/poster-data';
 

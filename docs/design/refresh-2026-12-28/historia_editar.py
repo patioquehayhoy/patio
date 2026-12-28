@@ -36,16 +36,15 @@ def editar():
 
 def editor():
     s, t, m = T['sec'], T['text'], T['mute']
-    danger = '#FF453A'
-    return (f'<div class="ph" style="background:{T["bg"]}">{nav("Tu historia")}<div class="sc ed">'
-            f'<div class="help" style="color:{s}">{nw("Cuéntala como se la contarías a alguien. Si quieres, sepárala por años y agrega fotos.")}</div>'
-            f'<div class="yr"><span style="color:{t}">1998</span><span class="q" style="color:{danger}">Quitar</span></div>'
+    return (f'<div class="ph" style="background:{T["bg"]}"><div class="nav">{ic("chevron-back", 24, t)}<div style="flex:1"></div>'
+            f'<div style="color:{T["accent"]};font-weight:700;font-size:16px">Listo</div></div><div class="sc ed">'
+            f'<div class="ttl" style="color:{t}">Desde 1998</div><div class="by" style="color:{s}">Fondita Dev · Roma Norte</div>'
             f'<p style="color:{t}">{nw("Empezamos con cuatro mesas en la cochera de mi mamá. Los bisquets eran para la familia y los vecinos los empezaron a pedir.")}</p>'
-            f'<div class="photo" style="background-image:url({PHOTO})"></div><div class="q2" style="color:{danger}">Quitar foto</div>'
-            f'<div class="yr"><span style="color:{t}">2009</span><span class="q" style="color:{danger}">Quitar</span></div>'
-            f'<p style="color:{m}">Escribe aquí…</p>'
-            f'<div class="adds" style="color:{s}"><span>{ic("add", 20, s)} Año</span><span>{ic("add", 20, s)} Texto</span><span>{ic("add", 20, s)} Foto</span></div>'
-            f'</div><div class="bar" style="background:{T["bg"]};border-top:0.5px solid {T["line"]}"><div class="btn" style="background:{T["accent"]}">Guardar</div></div></div>')
+            f'<div class="photo" style="background-image:url({PHOTO})"></div>'
+            f'<div class="yr"><span style="color:{t}">2009</span></div>'
+            f'<p style="color:{t}">{nw("Nos cambiamos a la esquina, donde seguimos.")}<span class="caret" style="background:{T["accent"]}"></span></p>'
+            f'<div class="adds" style="color:{s}"><span>{ic("add", 20, s)} Año</span><span>{ic("add", 20, s)} Foto</span></div>'
+            f'</div></div>')
 
 
 CSS = D.CSS + f"""
@@ -70,13 +69,16 @@ p{{font-size:17px;line-height:22px;margin:12px 0 0}}
 .adds{{display:flex;gap:24px;margin-top:24px;font-size:15px;line-height:20px}}.adds span{{display:flex;align-items:center;gap:4px}}
 .bar{{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px}}
 .btn{{height:50px;border-radius:12.5px;color:#fff;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}}
+
+.ttl{{font-family:MO;font-size:32px;line-height:39px;margin-top:4px}}.by{{font-size:13px;line-height:18px;margin-top:4px}}
+.caret{{display:inline-block;width:2px;height:20px;vertical-align:-4px;margin-left:1px}}
 .lab{{font-size:15px;line-height:20px;color:#4A4843;margin-top:12px;max-width:393px}}
 """
 
 
 def build():
     cells = [(editar(), '<b>Editar mi negocio.</b> Debajo de «Identidad», donde ya está el año en que abriste, va «Tu historia». (El contorno naranja solo marca dónde.)'),
-             (editor(), '<b>Al tocarla.</b> Escribes de corrido; «+ Año», «+ Texto» y «+ Foto» agregan al final. «Guardar» la publica en tu ficha.')]
+             (editor(), '<b>Al tocarla.</b> Escribes sobre la página como la verá la gente y se guarda sola. «+ Año» y «+ Foto» agregan al final; una foto se quita al tocarla.')]
     body = ''.join(f'<div>{ph}<div class="lab">{cap}</div></div>' for ph, cap in cells)
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<h1>Dónde se escribe la historia</h1><div class="grid">{body}</div>'

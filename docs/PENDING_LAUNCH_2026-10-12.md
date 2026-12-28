@@ -668,7 +668,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] **Bloque 5 · Artifact** (publicado 21 nov, noche, versión 3) «Patio — De documentación dispersa a un sistema»
   (https://claude.ai/artifact/5fZC3DQNCeADkGwdchW8Q9): secciones de
   notificaciones (dos), ritmos, Dónde vendes y lo que sigue.
-- [ ] **Bloque 6 · Varias marcas en una cuenta — decide Parco antes de
+- [x] **Bloque 6 · Varias marcas en una cuenta:** no se hace (Parco, 28 dic 2026): cada negocio con su propio correo. Antes:
   construir:** hoy un negocio por cuenta (`fonditas_one_per_owner_idx`) y los
   menús guardados viven en el teléfono; falta diseñar cambiar de negocio y si
   Pro va por cuenta o por negocio.

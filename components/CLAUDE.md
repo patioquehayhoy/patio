@@ -250,6 +250,12 @@ cajas conservan su contorno (Parco no vio diferencia sin él).
 («Aquí se guardan tus menús.», no «Todavía no…») y la acción en texto naranja; sin cuadro ni botón grande. Jev: centro 85 %,
 un renglón 52 % (la frase de más quedó última). Lo que vive en una caja (tu ficha) va a la izquierda, a dos tonos.
 
+**«Tu menú» en Hoy, como un vacío de Divan** (Parco, 28 dic 2026, opción B de `docs/design/refresh-tu-menu-2026-12-28.png`, sin
+el botón grande: «no me convence el botonsote»): un titular de 21 a dos tonos dice en qué va el día («Hoy todavía no publicas.»,
+«Ya lo ven. Menú del día · $85», «Sale solo a las 12:00.», «Hoy cierras.», «Aquí sale tu menú de hoy.»), debajo los platillos
+en una frase (`dishesLine`, la de «Lo de hoy») y lo que haces en texto, con la que se espera en acento. Se quitó el montoncito de
+fotos (`MenuPile`): la foto de la última vez parecía el menú de hoy. Programado ya tiene su caso, con «Cambiar».
+
 **«Qué tan lleno» es la misma pieza** (`BusyChart` en `components/hour-chart.tsx`; Parco, 22 dic 2026,
 `docs/design/que-tan-lleno-homologar-2026-12-22.png`): el titular encimado, el ancho de barra, la
 línea de base, las horas cada tres (sin la primera ni la última), el dedo con su golpecito y

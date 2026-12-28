@@ -1,7 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
-import { useOpenTab } from '@/lib/navigation';
 import { useCallback, useEffect, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -23,7 +21,6 @@ import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getBusinessDays, total, weekOf, type BusinessDays } from '@/lib/business-days';
 import { getClosedDays } from '@/lib/closed-days';
 import { editorSeed, menuPublicationState, openLatestMenu, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
-import { isDishPhotoUrl } from '@/lib/dish-photo-url';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { hasHourChart, headlineRepeatsPeak, hourNudge, usualDay, usualSoFar, type HoyMoment } from '@/lib/hour-chart';
 import { launchReady } from '@/lib/launch';
@@ -56,6 +53,12 @@ const sectionsOfToday = (menu: PublishedMenu) => {
   return out;
 };
 const dishesOf = (menu: PublishedMenu) => sectionsOfToday(menu).flatMap((section) => section.platillos.filter((dish) => dish.nombre.trim()));
+/** Los platillos en una frase, la misma de «Lo de hoy»: «Mole con pollo, enchiladas verdes y 3 más». */
+const dishLine = (menu: PublishedMenu) => {
+  const names = dishesOf(menu).map((dish) => dish.nombre.trim());
+  return dishesLine(names.slice(0, 3), names.length) ?? count(0, 'platillo', 'platillos');
+};
+const hourOf = (iso: string) => { const at = new Date(iso); return `${at.getHours()}:${String(at.getMinutes()).padStart(2, '0')}`; };
 const priceOf = (menu: PublishedMenu) => {
   const price = menu.secciones.precios?.[0]?.precio || sectionsOfToday(menu).find((section) => section.precio)?.precio || '';
   const amount = price.replace(/[^0-9.]/g, '');
@@ -64,7 +67,6 @@ const priceOf = (menu: PublishedMenu) => {
 const count = (n: number, one: string, many: string) => `${n.toLocaleString('es-MX')} ${n === 1 ? one : many}`;
 
 export default function HoyScreen() {
-  const openTab = useOpenTab();
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
@@ -218,37 +220,41 @@ export default function HoyScreen() {
           )}
         </View>
 
-        {/* Tu menú en un renglón (Parco, 27 dic 2026, opción B de docs/design/hoy-unificado-2026-12-27.png):
-            las fotos en un montoncito de 44 y lo que haces con él en texto. Las fotos ya no mandan. */}
+        {/* Tu menú como un vacío de Divan (Parco, 28 dic 2026, opción B de docs/design/refresh-tu-menu-2026-12-28.png,
+            sin el botón grande): el titular en dos tonos dice en qué va el día y lo que haces va en texto. Sin la foto
+            de la última vez, que parecía el menú de hoy. */}
         <GroupLabel>Tu menú</GroupLabel>
-        <Group>
+        <Group padded>
           {closedToday && !liveMenu ? (
-            <Row title="Hoy cierras" strong sub="Avisaste «Hoy no abrimos» a quienes te siguen" onPress={() => openTab('/historial')} />
+            <>
+              <MenuHeadline s={s} lead="Hoy cierras." rest="Mañana te vuelven a buscar." />
+              <Text style={s.cardSub}>{noWidow('Avisaste «Hoy no abrimos» a quienes te siguen.')}</Text>
+            </>
           ) : liveMenu ? (
             <>
-              <Row
-                lead={hasPhotos(liveMenu) ? <MenuPile menu={liveMenu} c={c} /> : undefined}
-                title={[named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · ')}
-                strong
-                sub={[`Lo ven hoy · ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`, soldOut ? count(soldOut, 'se acabó', 'se acabaron') : ''].filter(Boolean).join(' · ')}
-                onPress={() => reuse(liveMenu)}
-                accessibilityLabel={`Editar el menú que ven hoy: ${named(liveMenu)}, ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`}
-              />
-              <View style={s.textActions}>
+              <MenuHeadline s={s} lead="Ya lo ven." rest={[named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · ')} />
+              <Text style={s.cardSub}>{noWidow([dishLine(liveMenu), soldOut ? count(soldOut, 'se acabó', 'se acabaron') : ''].filter(Boolean).join(' · '))}</Text>
+              <View style={s.menuActions}>
                 <TextButton label="Se acabó algo" size={15} onPress={() => reuse(liveMenu)}
                   accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
                 <TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu)} />
               </View>
             </>
+          ) : scheduledToday ? (
+            <>
+              <MenuHeadline s={s} lead="Sale solo" rest={scheduledToday.publishAt ? `a las ${hourOf(scheduledToday.publishAt)}.` : 'hoy.'} />
+              <Text style={s.cardSub}>{noWidow(dishLine(scheduledToday))}</Text>
+              <View style={s.menuActions}>
+                <TextButton label="Cambiar" tone="accent" size={15} onPress={() => reuse(scheduledToday)}
+                  accessibilityHint="Abre el menú que sale hoy para cambiarlo" />
+              </View>
+            </>
           ) : lastMenu ? (
             <>
-              <Row
-                lead={hasPhotos(lastMenu) ? <MenuPile menu={lastMenu} c={c} /> : undefined}
-                title="Todavía no publicas lo de hoy"
-                strong
-                sub={`La última vez: ${named(lastMenu)} · ${WEEKDAYS[dateOf(lastMenu.fecha).getDay()]} ${dateOf(lastMenu.fecha).getDate()} · ${count(dishesOf(lastMenu).length, 'platillo', 'platillos')}`}
-              />
-              <View style={s.textActions}>
+              <MenuHeadline s={s} lead="Hoy todavía" rest="no publicas." />
+              <Text style={s.lastLabel}>{`La última vez · ${WEEKDAYS[dateOf(lastMenu.fecha).getDay()]} ${dateOf(lastMenu.fecha).getDate()}`}</Text>
+              <Text style={s.lastDishes}>{noWidow(dishLine(lastMenu))}</Text>
+              <View style={s.menuActions}>
                 <TextButton label="Usar el último menú" onPress={() => openLatestMenu()} tone="accent" size={15}
                   accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
                 <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
@@ -256,15 +262,16 @@ export default function HoyScreen() {
               </View>
             </>
           ) : (
-            <View style={s.padded}>
-              <Text style={s.cardTitle}>{noWidow('Todavía no publicas lo de hoy')}</Text>
-              {/* Sin ningún menú del que partir: el primero o porque borraste todos (Parco, 25 dic
-                  2026), así que no dice «primer». Crear ofrece foto, Fotos o escribirlo. */}
+            <>
+              {/* Sin ningún menú del que partir (el de estreno o porque borraste todos): nunca «primer». */}
+              <MenuHeadline s={s} lead="Aquí sale" rest="tu menú de hoy." />
               <Text style={s.cardSub}>{noWidow('Toma una foto de tu menú o escríbelo, y quienes están cerca te encuentran.')}</Text>
-              <View style={s.textActionsTight}>
+              <View style={s.menuActions}>
                 <TextButton label="Crear menú" onPress={() => router.push('/crear')} tone="accent" size={15} />
+                <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
+                  accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
               </View>
-            </View>
+            </>
           )}
         </Group>
 
@@ -383,22 +390,12 @@ export default function HoyScreen() {
 
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase('es-MX') + text.slice(1);
 
-const photosOf = (menu: PublishedMenu) => dishesOf(menu).filter((dish) => dish.foto && isDishPhotoUrl(dish.foto));
-const hasPhotos = (menu: PublishedMenu) => photosOf(menu).length > 0;
-
-/** Un montoncito de hasta tres fotos en el recuadro de 44: la de enfrente completa y las de atrás asomando. */
-function MenuPile({ menu, c }: { menu: PublishedMenu; c: FonderoColors }) {
-  const s = makeStyles(c);
-  const photos = photosOf(menu).slice(0, 3);
-  const size = 44 - (photos.length - 1) * 4;
+/** El titular de «Tu menú» en dos tonos, como los vacíos de Divan: lo que pasa en tinta y el resto en gris. */
+function MenuHeadline({ s, lead, rest }: { s: ReturnType<typeof makeStyles>; lead: string; rest: string }) {
   return (
-    <View style={s.pile} accessible={false}>
-      {photos.map((dish, index) => (
-        <View key={dish.id} style={[s.pileFrame, { width: size + 2, height: size + 2, left: (photos.length - 1 - index) * 4 - 1, top: index * 4 - 1, zIndex: photos.length - index }]}>
-          <Image source={{ uri: dish.foto }} style={[s.pilePhoto, { width: size, height: size }]} contentFit="cover" cachePolicy="memory-disk" />
-        </View>
-      )).reverse()}
-    </View>
+    <Text style={s.menuHeadline} accessibilityRole="header">
+      {lead} <Text style={s.menuHeadlineRest}>{noWidow(rest)}</Text>
+    </Text>
   );
 }
 
@@ -422,17 +419,16 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   statChange: { ...Type.note, color: c.textMute },
   compare: { fontSize: 15, lineHeight: 20, color: c.textSecondary, flexShrink: 1 },
   note: { ...Type.note, marginTop: 2, color: c.textSecondary },
-  textActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24, rowGap: 8, paddingHorizontal: 12, paddingBottom: 12 },
-  textActionsTight: { flexDirection: 'row', marginTop: 12 },
   todoHead: { paddingHorizontal: 12, paddingTop: 12 },
   between: { height: 12 },
   // El toque de 44 sin abrir aire: el texto queda a 8 de lo de arriba y la fila cierra con sus 12.
   todoAction: { flexDirection: 'row', marginTop: -4, marginBottom: -12 },
-  pile: { width: 44, height: 44 },
-  pileFrame: { position: 'absolute', padding: 1, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: c.surface },
-  pilePhoto: { borderRadius: Radius.row, borderCurve: 'continuous' },
   padded: { padding: 12 },
-  cardTitle: { ...Type.row, color: c.text },
+  menuHeadline: { ...Type.metricUnit, color: c.text },
+  menuHeadlineRest: { color: c.textMute },
+  lastLabel: { ...Type.note, marginTop: 12, color: c.textMute },
+  lastDishes: { ...Type.body, marginTop: 2, color: c.text },
+  menuActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24, marginTop: 4, marginBottom: -12 },
   cardSub: { ...Type.note, marginTop: 2, color: c.textSecondary },
   actions: { marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   sentence: { ...Type.row, fontWeight: '400', color: c.text },

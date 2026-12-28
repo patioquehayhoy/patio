@@ -19,11 +19,22 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   legibilidad y licencia comercial.
 
 
+## Corte 2026-12-27, noche (Claude)
+
+- [x] Hoy como tablero de @divan_raj: número que rueda, Hoy/Semana, constancia, línea de la semana sin SVG.
+- [x] «Cuándo te buscan» con barritas, etiqueta al presionar y titular por caso (`hourNudge`).
+- [x] «Lo que más gustó hoy» con barra de proporción; «Tu menú» en un renglón; «Lo de hoy» en un solo bloque.
+- [x] «Qué tan lleno»: ‹ día ›, sol y luna, horas cerradas que dicen cuándo abre, etiqueta flotante.
+- [x] «Usar el último menú» en lugar de «Partir del último» (Hoy y Crear).
+- [ ] **QA de Parco** de Hoy unificado y de «Qué tan lleno».
+- [ ] **Otra ronda:** colores de las barras (tinta/blanco no convence) y animaciones de Divan (pedir grabaciones).
+- [ ] Mes y año en Hoy.
+
 ## Corte 2026-12-25, cierre (Claude)
 
 - [x] El «+» sin menú del que partir dice «Menú nuevo · Platillo por platillo» (`hasLatestMenu`).
 - [x] Hoy sin menús: sin «primer», botón «Crear menú».
-- [ ] **QA de Parco:** el «+» y Hoy con todos los menús borrados y después de publicar uno.
+- [x] **QA de Parco:** el «+» y Hoy con todos los menús borrados y después de publicar uno (Hoy rehecho el 27 dic).
 - [ ] **Parco decide:** Menús vacío como «Publica tu menú» con «Crear menú».
 - [x] **Nombre:** Patio se queda; «¿Qué hay hoy?» sale de la firma (lo tiene una app de Colima).
 - [x] Parco eligió «Patio sabe.» y patiosabe como identificador digital (26 dic).

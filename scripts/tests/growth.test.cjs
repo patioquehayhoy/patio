@@ -742,7 +742,7 @@ test('emails: each one goes once, to whom it applies, saying only what is true',
   assert.ok(!world.rpcCalls.includes('email_suggestion_targets'));
 
   for (const email of mail.sent) {
-    assert.equal(email.from, 'Patio <hola@quehayhoy.mx>');
+    assert.equal(email.from, 'Patio <hola@patiosabe.com>');
     assert.match(email.headers['List-Unsubscribe'], /^<https:\/\/patio\.example\/functions\/v1\/email-unsubscribe\?u=[0-9a-f-]{36}&t=(news|social|tips)&s=[\w-]{32}>$/);
     assert.equal(email.headers['List-Unsubscribe-Post'], 'List-Unsubscribe=One-Click');
     assert.ok(email.text.includes('Dejar de recibir estos correos: https://patio.example/functions/v1/email-unsubscribe?'));

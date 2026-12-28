@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-27, noche (Claude) · Hoy como tablero — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md) (bloque del 27 dic, noche): Hoy y «Qué tan lleno» copiados de
+@divan_raj y unificados (opción B). Nada que aplicar en Supabase. **Siguiente:** QA de Parco en su iPhone,
+colores de las barras y animaciones de Divan en otra ronda; sigue pendiente la letra de la marca y la web.
+
 ## Cierre 2026-12-27 (Claude y Codex) · Marca de salida cerrada — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md): el bloque de Codex del 26 dic (Patio sabe., patiosabe.com, @patiosabe,

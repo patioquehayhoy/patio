@@ -60,3 +60,6 @@ design-source/fuentes-prueba/paquetes/
 docs/research/menus-gmaps/
 __pycache__/
 .private-recovery/
+
+# Perfiles de Chrome sin ventana de las capturas
+.perfil/

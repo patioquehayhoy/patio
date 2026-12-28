@@ -3,6 +3,7 @@
 // Lugares variados (no solo fondas: elotes, hamburguesas, mariscos, postres…)
 // para probar guardados por categoría, búsqueda por platillo y fichas.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isNewBusinessDemo } from './dev-new-business';
 
 import { setFavoritePatioIds, getFavoritePatioIds } from './favorites';
 import type { MenuData } from './menu-store';
@@ -37,6 +38,7 @@ export async function saveDevPublishedMenu(data: MenuData): Promise<void> {
 
 export async function getDevPublishedMenu(): Promise<MenuData | null> {
   if (!__DEV__) return null;
+  if (isNewBusinessDemo()) return null;
   try {
     const raw = await AsyncStorage.getItem(DEV_PUBLISHED_MENU_KEY);
     return raw ? (JSON.parse(raw) as MenuData) : null;

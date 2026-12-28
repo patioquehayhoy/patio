@@ -20,6 +20,7 @@ import { ThemeProvider, useTheme } from '@/lib/theme';
 import { TabBarVisibilityProvider } from '@/lib/tab-bar-visibility';
 import { PatioGiros } from '@/components/business-category-icon';
 import { loadDevFonts } from '@/lib/dev-fonts';
+import { loadNewBusinessDemo } from '@/lib/dev-new-business';
 import { FoodieFiltersProvider } from '@/lib/foodie-filters-context';
 import { setAnalyticsRole, startAnalytics, track } from '@/lib/analytics';
 import { getUserRole } from '@/lib/entry-flow';
@@ -219,7 +220,10 @@ export default function RootLayout() {
   useEffect(() => {
     // Si un asset falla, no bloquear el arranque.
     Asset.loadAsync(HERO_ASSETS).catch(() => {}).finally(() => setHerosLoaded(true));
-    loadDevFonts().catch(() => {}).finally(() => setDevFontsTried(true));
+    // «Negocio nuevo» (solo desarrollo) se sabe antes de la primera pantalla.
+    loadNewBusinessDemo().catch(() => false).finally(() => {
+      loadDevFonts().catch(() => {}).finally(() => setDevFontsTried(true));
+    });
   }, []);
 
   // Con las letras listas, el arranque espera a la primera pantalla, hasta 1.5 s (lib/launch).

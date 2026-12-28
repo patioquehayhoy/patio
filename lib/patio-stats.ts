@@ -14,6 +14,7 @@
 // mostrar números inventados a un Fondero real sería engañoso.
 
 import { REVIEW_TAGS } from './review-tags';
+import { isNewBusinessDemo } from './dev-new-business';
 
 export type DemoReview = {
   stars: number;
@@ -76,6 +77,7 @@ const businessLikes = (): DemoDishLike[] => BUSINESS_LIKES.map(([dishName, peopl
 
 export function getDemoPatioStats(seed: string): PatioStatsSnapshot | null {
   if (!__DEV__ || !seed) return null;
+  if (seed === 'demo-mi-patio' && isNewBusinessDemo()) return null;
   const hash = seedHash(seed);
   const ratingCount = 2 + (hash % 9);
   const reviews: DemoReview[] = Array.from({ length: Math.min(ratingCount, 6) }, (_, i) => {

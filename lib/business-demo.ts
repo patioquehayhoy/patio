@@ -1,4 +1,5 @@
 import type { BusinessToday } from './business-today';
+import { isNewBusinessDemo } from './dev-new-business';
 import type { BusinessInsights, BusinessStats, DishLikeCount } from './business-stats';
 import type { FollowListPerson } from './profile-privacy';
 import { localMenuDate } from './menu-date';
@@ -11,6 +12,19 @@ export function getDemoBusinessSnapshot(id: string, day = localMenuDate(), now =
   dishes: DishLikeCount[]; followers: FollowListPerson[];
 } | null {
   if (!__DEV__ || id !== DEMO_BUSINESS_ID) return null;
+  // «Negocio nuevo» (Ajustes, solo desarrollo): todo en cero, como el primer día.
+  if (isNewBusinessDemo()) {
+    const zero = Array.from({ length: 7 }, (_, index) => {
+      const date = new Date(`${day}T12:00:00Z`);
+      date.setUTCDate(date.getUTCDate() - (6 - index));
+      return { day: date.toISOString().slice(0, 10), views: 0 };
+    });
+    return {
+      stats: { saves: 0, dishLikes: 0, reviews: 0 }, insights: { saves: 0, savesWeek: 0, dishLikes: 0, dishLikesWeek: 0 }, followers: [], dishes: [],
+      today: { viewsToday: 0, viewsUsual: null, week: zero, followersToday: 0, dishLikesToday: 0, reviewsToday: 0, topDishes: [], followersTotal: 0, newFollowers: [],
+        likedDishes: [], likedDishCount: 0, latestReview: null, viewsHours: Array(24).fill(0), viewsHoursUsual: null, peak: null, unansweredReviews: 0, latestUnanswered: null },
+    };
+  }
   // Un negocio con movimiento (Parco, 21 dic 2026: «como si ya tuviera muchas visitas, likes y
   // comentarios»): 312 seguidores, primero la gente de las reseñas de ejemplo (sus perfiles se
   // abren con lo suyo) y luego vecinos. La lista entera, para que el número y la lista cuadren.

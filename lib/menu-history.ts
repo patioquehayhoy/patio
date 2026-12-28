@@ -2,6 +2,7 @@
 // Respaldo cuando no hay sesión con Supabase (p. ej. entrada DEV · Fondero):
 // sin esto, "Usa un menú anterior" queda vacío para siempre.
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { isNewBusinessDemo } from './dev-new-business';
 
 import { makePlatilloId, makeSectionId, normalizeMenuData, type MenuData } from './menu-store';
 
@@ -227,7 +228,7 @@ export async function resetDemoBusinessHistory(today: MenuData): Promise<void> {
 }
 
 export async function seedDemoHistory(): Promise<void> {
-  if (!__DEV__) return;
+  if (!__DEV__ || isNewBusinessDemo()) return;
   const existing = await getLocalMenus();
   if (existing.length > 0) return;
   const entries: LocalMenuEntry[] = DEMO_MENUS.map(([daysAgo, secciones]) => {

@@ -16,7 +16,8 @@ const GAP = 3;
 const ALPHA = [0, 0.25, 0.5, 0.75, 1];
 const WEEKDAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
 const SHORT = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-const ROWS = [{ row: 0, label: 'L' }, { row: 2, label: 'M' }, { row: 4, label: 'V' }, { row: 6, label: 'D' }];
+// Las siete letras, una por renglón (Parco, 28 dic 2026: no le gustaba que faltaran días).
+const ROWS = ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((label, row) => ({ row, label }));
 
 /** El acento con su transparencia, para los cuatro niveles. */
 function tint(hex: string, alpha: number): string {
@@ -45,7 +46,7 @@ export function Constancy({ data, weekly, closedDays, c }: { data: BusinessDays;
   return (
     <View style={s.padded}>
       <Text style={s.title}>{noWidow(title)}</Text>
-      <Text style={s.sub}>{noWidow('20 semanas, un círculo por día; los días que cierras no rompen la racha')}</Text>
+      <Text style={s.sub}>{noWidow('Un círculo por día; los días que cierras no rompen la racha')}</Text>
       <View
         style={s.heat}
         accessible

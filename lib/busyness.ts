@@ -108,6 +108,8 @@ export async function getPlaceBusyness(id: string, weeklyHours?: HorarioSemanal 
   if (typeof __DEV__ !== 'undefined' && __DEV__ && id.startsWith('demo-')) {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const { demoBusynessRows } = require('./demo') as typeof import('./demo');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    if (id === 'demo-mi-patio' && (require('./dev-new-business') as typeof import('./dev-new-business')).isNewBusinessDemo()) return null;
     return shapeBusyness(demoBusynessRows(id), new Date(), weeklyHours);
   }
   if (!UUID.test(id)) return null;

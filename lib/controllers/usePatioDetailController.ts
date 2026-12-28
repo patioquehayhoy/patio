@@ -1,4 +1,5 @@
 import { patioCardOpenState } from '@/lib/patio-card-info';
+import { isNewBusinessDemo } from '@/lib/dev-new-business';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Linking } from 'react-native';
@@ -203,12 +204,13 @@ const DEMO_REVIEWS_BY_PATIO: Record<string, () => PublicPatioReview[]> = {
 function withDemoProfileReviews(patioId: string, reviews: PublicPatioReview[]) {
   if (!__DEV__) return reviews;
   const demo = DEMO_REVIEWS_BY_PATIO[patioId];
+  if (patioId === 'demo-mi-patio' && isNewBusinessDemo()) return reviews;
   return demo ? [...reviews, ...demo()] : reviews;
 }
 
 /** Las reseñas de ejemplo de un lugar (Actividad del negocio de ejemplo: las mismas de su ficha). */
 export function demoPatioReviews(patioId: string): PublicPatioReview[] {
-  if (!__DEV__) return [];
+  if (!__DEV__ || (patioId === 'demo-mi-patio' && isNewBusinessDemo())) return [];
   return DEMO_REVIEWS_BY_PATIO[patioId]?.() ?? [];
 }
 

@@ -1,4 +1,5 @@
 import { canonicalDishName } from '@/lib/menu-store';
+import { isNewBusinessDemo } from './dev-new-business';
 import { demoNoticeCommentCount } from '@/lib/notice-comments';
 import { getLikedNotices } from '@/lib/notice-likes';
 import { supabase } from '@/lib/supabase';
@@ -125,6 +126,7 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
     };
   }
   if (typeof __DEV__ !== 'undefined' && __DEV__ && negocioId === 'demo-mi-patio') {
+    if (isNewBusinessDemo()) return { featuredDish: null, notice: null };
     const notice = demoOwnNotice ?? demoBusinessPromo();
     return { featuredDish: null, notice: { ...notice, comments: demoNoticeCommentCount(notice.id ?? '') } };
   }

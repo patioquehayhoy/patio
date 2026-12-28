@@ -1,4 +1,5 @@
 import { DEMO_BUSINESS_ID } from './business-demo';
+import { isNewBusinessDemo } from './dev-new-business';
 import type { HorarioSemanal } from './horario';
 import { localMenuDate } from './menu-date';
 import { supabase } from './supabase';
@@ -46,6 +47,7 @@ function demoDays(today = localMenuDate()): BusinessDays {
     const views = closed ? 0 : Math.round(60 + ramp * 260 + wave * 90);
     days.push({ day, views: skipped ? Math.round(views * 0.3) : views, published: !closed && !skipped && back > 0 });
   }
+  if (isNewBusinessDemo()) return { days: days.map((day) => ({ ...day, views: 0, published: false })), menusTotal: 0 };
   return { days, menusTotal: 214 };
 }
 
@@ -111,10 +113,13 @@ export function constancyGrid(days: BusinessDay[]): (BusinessDay | null)[][] {
   const mondayOffset = (weekdayOf(today) + 6) % 7;
   const start = shift(today, -mondayOffset - (CONSTANCY_WEEKS - 1) * 7);
   const byDay = new Map(days.map((day) => [day.day, day]));
+  // Empieza el primer día con algo (una visita o un menú): un negocio que acaba de llegar no ve
+  // meses en gris como si no hubiera publicado (Parco, 28 dic 2026). Sin nada todavía, solo hoy.
+  const since = days.find((day) => day.views > 0 || day.published)?.day ?? today;
   return Array.from({ length: CONSTANCY_WEEKS }, (_, week) =>
     Array.from({ length: 7 }, (_, row) => {
       const day = shift(start, week * 7 + row);
-      return day > today ? null : byDay.get(day) ?? { day, views: 0, published: false };
+      return day > today || day < since ? null : byDay.get(day) ?? { day, views: 0, published: false };
     }));
 }
 

@@ -1,4 +1,6 @@
 import Constants from 'expo-constants';
+import { DevSettings } from 'react-native';
+import { isNewBusinessDemo, setNewBusinessDemo } from '@/lib/dev-new-business';
 import { router } from 'expo-router';
 import { Alert, StyleSheet, Text } from 'react-native';
 
@@ -49,6 +51,12 @@ export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; s
           onPress={() => router.push({ pathname: '/avisos', params: { role } })}
         />
         <SettingsRow c={sc} icon={theme.isDark ? 'moon' : 'sunny-outline'} title="Apariencia" sub={theme.isDark ? 'Oscura' : 'Clara'} trailing={<ToggleSwitch value={theme.isDark} onValueChange={toggleTheme} accessibilityLabel="Modo oscuro" />} />
+        {/* Solo en desarrollo: ver la app como un negocio recién dado de alta (Parco, 28 dic 2026). */}
+        {__DEV__ && fondero && (
+          <SettingsRow c={sc} icon="construct-outline" title="Negocio nuevo" sub="Desarrollo: la app como el primer día"
+            trailing={<ToggleSwitch value={isNewBusinessDemo()} accessibilityLabel="Negocio nuevo"
+              onValueChange={(value) => { void setNewBusinessDemo(value).then(() => DevSettings.reload()); }} />} />
+        )}
       </SettingsGroup>
 
       <SettingsGroup c={sc} label="Ayuda">

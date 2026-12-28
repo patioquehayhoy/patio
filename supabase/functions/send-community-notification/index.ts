@@ -19,6 +19,12 @@ async function displayName(admin: Admin, userId: string): Promise<string> {
   return data?.display_name?.trim() || 'Alguien';
 }
 
+/** ¿`blocker` bloqueó a `target`? Entonces no le llega nada de esa persona. */
+async function blocked(admin: Admin, blocker: string, target: string): Promise<boolean> {
+  const { data } = await admin.from('blocked_users').select('blocker_id').eq('blocker_id', blocker).eq('blocked_user_id', target).maybeSingle();
+  return !!data;
+}
+
 // Avisos de comunidad: comentario en tu reseña o en el aviso de tu negocio, respuesta a
 // tu comentario, respuesta del negocio a tu reseña, seguidores o solicitudes y cuántas
 // personas guardaron tu lista (por cantidad, nunca quién). Solo quien
@@ -55,6 +61,8 @@ Deno.serve(async (req) => {
         const { data: parent } = await admin.from('review_comments').select('user_id').eq('id', comment.parent_id).maybeSingle();
         parentAuthor = parent?.user_id ?? null;
       }
+      // Quien te bloqueó no recibe tus respuestas (28 dic 2026).
+      if (parentAuthor && await blocked(admin, parentAuthor, user.id)) parentAuthor = null;
       let delivered = 0;
       if (parentAuthor && parentAuthor !== user.id) {
         delivered += await sendExpoPush(admin, await pushTargets(admin, [parentAuthor], PREFERENCE, true), {
@@ -98,6 +106,8 @@ Deno.serve(async (req) => {
         const { data: parent } = await admin.from('notice_comments').select('user_id').eq('id', comment.parent_id).maybeSingle();
         parentAuthor = parent?.user_id ?? null;
       }
+      // Quien te bloqueó no recibe tus respuestas (28 dic 2026).
+      if (parentAuthor && await blocked(admin, parentAuthor, user.id)) parentAuthor = null;
       let delivered = 0;
       if (parentAuthor && parentAuthor !== user.id) {
         delivered += await sendExpoPush(admin, await pushTargets(admin, [parentAuthor], PREFERENCE, true), {

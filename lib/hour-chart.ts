@@ -179,3 +179,41 @@ export function hourChartLabel(input: HourChartInput, shown: number[], top: numb
 export function hourSpoken(input: HourChartInput, hour: number): string {
   return hourTextSpoken(hourReadout(input, hour));
 }
+
+/**
+ * Cómo va tu día en Hoy (Parco, 27 dic 2026, opción B de docs/design/hoy-unificado-2026-12-27.png):
+ * publicado, programado, sin publicar, con carta fija (no cambia a diario) o cerrado hoy, y cuántos
+ * platillos marcaste que se acabaron.
+ */
+export type HoyMoment = {
+  menu: 'live' | 'scheduled' | 'none' | 'carta' | 'closed';
+  /** A qué hora sale el programado. */
+  scheduledHour?: number | null;
+  soldOut?: number;
+};
+
+/**
+ * El titular de «Cuándo te buscan»: cuándo te buscan más y, debajo, lo que conviene hacer con eso,
+ * en tono de ánimo y nunca de regaño. Publicar una hora antes de lo más fuerte.
+ */
+export function hourNudge(input: HourChartInput, moment: HoyMoment): HourText | null {
+  const peak = headlinePeak(input);
+  if (!peak) return null;
+  const passed = peak.today && peak.hour < input.nowHour;
+  const title: HourText['title'] = passed ? ['Hoy te buscaron más de ', { b: span(peak.hour) }] : ['Te buscan más de ', { b: span(peak.hour) }];
+  const before = Math.max(0, peak.hour - 1);
+  const early = `${before}:00`;
+  let detail: string;
+  if (moment.menu === 'closed') detail = 'Hoy descansas; mañana te vuelven a buscar';
+  else if (moment.menu === 'live') {
+    if (!passed) detail = moment.soldOut ? 'Marcaste lo que se acabó: nadie llega en balde' : 'Tu menú ya está: llegas a tiempo';
+    else detail = moment.soldOut ? 'Marcaste lo que se acabó: nadie llega en balde' : 'Si algo se acaba, márcalo y nadie llega en balde';
+  } else if (moment.menu === 'scheduled') {
+    const at = moment.scheduledHour ?? null;
+    detail = at !== null && at > before ? `Tu menú sale a las ${at}:00; antes de las ${early} te ven más` : `Tu menú sale a las ${at ?? before}:00: llegas a tiempo`;
+  } else if (moment.menu === 'carta') detail = passed ? 'Tu carta se ve todo el día' : `Tu carta se ve todo el día; si hoy hay algo especial, publícalo antes de las ${early}`;
+  else if (passed) detail = 'Mañana publica más temprano y te ven más';
+  else if (input.nowHour < before) detail = `Publica antes de las ${early} y te encuentran a tiempo`;
+  else detail = 'Publica ya: todavía te alcanzan a ver';
+  return { title, detail };
+}

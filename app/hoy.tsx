@@ -8,7 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Segmented } from '@/components/choice';
-import { CompactButton } from '@/components/compact-button';
+import { TextButton } from '@/components/text-button';
 import { Constancy } from '@/components/constancy';
 import { RollingNumber } from '@/components/rolling-number';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
@@ -25,7 +25,7 @@ import { getClosedDays } from '@/lib/closed-days';
 import { editorSeed, menuPublicationState, openLatestMenu, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
 import { isDishPhotoUrl } from '@/lib/dish-photo-url';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
-import { hasHourChart, headlineRepeatsPeak, usualDay, usualSoFar } from '@/lib/hour-chart';
+import { hasHourChart, headlineRepeatsPeak, hourNudge, usualDay, usualSoFar, type HoyMoment } from '@/lib/hour-chart';
 import { launchReady } from '@/lib/launch';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { isCartaHeading } from '@/lib/menu-carta';
@@ -142,6 +142,16 @@ export default function HoyScreen() {
   const review = today?.latestUnanswered ?? null;
   const showShare = firstWeek && !!liveMenu;
   const showTomorrow = !!liveMenu && !closedToday && slot.fecha === tomorrow && !tomorrowReady;
+  const todos = (pendingReviews ? 1 : 0) + (showShare ? 1 : 0) + (showTomorrow ? 1 : 0);
+  // Cómo va tu día, para el titular de «Cuándo te buscan»: publicado (y cuántos se acabaron),
+  // programado, con carta fija (no cambia a diario), sin publicar o cerrado.
+  const soldOut = liveMenu ? dishesOf(liveMenu).filter((dish) => dish.agotado).length : 0;
+  const scheduledToday = menus.find((menu) => menu.fecha === day && menuPublicationState(menu) === 'scheduled');
+  const hasCarta = menus.some((menu) => menu.published && menu.secciones.secciones.some((section) => section.carta || isCartaHeading(section.nombre)));
+  const moment: HoyMoment = closedToday && !liveMenu ? { menu: 'closed' }
+    : liveMenu ? { menu: 'live', soldOut }
+      : scheduledToday ? { menu: 'scheduled', scheduledHour: scheduledToday.publishAt ? new Date(scheduledToday.publishAt).getHours() : null }
+        : hasCarta ? { menu: 'carta' } : { menu: 'none' };
   // Lo que pasó; la reseña va en «Para hoy» mientras falte contestarla.
   // «Lo que más gustó» dice los «me gusta» con su proporción: su renglón de «Lo de hoy» sobra.
   const liked = !!today && today.topDishes.some((dish) => dish.likes > 0);
@@ -205,43 +215,41 @@ export default function HoyScreen() {
           )}
         </View>
 
-        {/* Tu menú: lo que ven hoy, en fotos; o lo de la última vez para partir de ahí. */}
-        <Group style={s.menuCard}>
+        {/* Tu menú en un renglón (Parco, 27 dic 2026, opción B de docs/design/hoy-unificado-2026-12-27.png):
+            las fotos en un montoncito de 44 y lo que haces con él en texto. Las fotos ya no mandan. */}
+        <GroupLabel>Tu menú</GroupLabel>
+        <Group>
           {closedToday && !liveMenu ? (
-            <Row title="Hoy cierras" strong sub="Avisaste «Hoy no abrimos» a quienes te siguen" chevron onPress={() => openTab('/historial')} />
+            <Row title="Hoy cierras" strong sub="Avisaste «Hoy no abrimos» a quienes te siguen" onPress={() => openTab('/historial')} />
           ) : liveMenu ? (
             <>
               <Row
+                lead={hasPhotos(liveMenu) ? <MenuPile menu={liveMenu} c={c} /> : undefined}
                 title={[named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · ')}
                 strong
-                sub={`Lo ven hoy · ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`}
-                chevron
+                sub={[`Lo ven hoy · ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`, soldOut ? count(soldOut, 'se acabó', 'se acabaron') : ''].filter(Boolean).join(' · ')}
                 onPress={() => reuse(liveMenu)}
                 accessibilityLabel={`Editar el menú que ven hoy: ${named(liveMenu)}, ${count(dishesOf(liveMenu).length, 'platillo', 'platillos')}`}
               />
-              <View style={s.menuBody}>
-                <DishStrip menu={liveMenu} c={c} />
-                <View style={s.actions}>
-                  <CompactButton label="Se acabó algo" tone="neutral" onPress={() => reuse(liveMenu)}
-                    accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
-                </View>
+              <View style={s.textActions}>
+                <TextButton label="Se acabó algo" size={15} onPress={() => reuse(liveMenu)}
+                  accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
+                <TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu)} />
               </View>
             </>
           ) : lastMenu ? (
             <>
               <Row
+                lead={hasPhotos(lastMenu) ? <MenuPile menu={lastMenu} c={c} /> : undefined}
                 title="Todavía no publicas lo de hoy"
                 strong
                 sub={`La última vez: ${named(lastMenu)} · ${WEEKDAYS[dateOf(lastMenu.fecha).getDay()]} ${dateOf(lastMenu.fecha).getDate()} · ${count(dishesOf(lastMenu).length, 'platillo', 'platillos')}`}
               />
-              <View style={s.menuBody}>
-                <DishStrip menu={lastMenu} c={c} />
-                <View style={s.actions}>
-                  <CompactButton label="Partir del último" onPress={() => openLatestMenu()}
-                    accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
-                  <CompactButton label="Hoy no abro" tone="neutral" onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
-                    accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
-                </View>
+              <View style={s.textActions}>
+                <TextButton label="Partir del último" onPress={() => openLatestMenu()} tone="accent" size={15}
+                  accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
+                <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
+                  accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
               </View>
             </>
           ) : (
@@ -250,82 +258,78 @@ export default function HoyScreen() {
               {/* Sin ningún menú del que partir: el primero o porque borraste todos (Parco, 25 dic
                   2026), así que no dice «primer». Crear ofrece foto, Fotos o escribirlo. */}
               <Text style={s.cardSub}>{noWidow('Toma una foto de tu menú o escríbelo, y quienes están cerca te encuentran.')}</Text>
-              <View style={s.actions}>
-                <CompactButton label="Crear menú" onPress={() => router.push('/crear')} />
+              <View style={s.textActionsTight}>
+                <TextButton label="Crear menú" onPress={() => router.push('/crear')} tone="accent" size={15} />
               </View>
             </View>
           )}
         </Group>
 
-        {(!!pendingReviews || showShare || showTomorrow) && (
-          <>
-            <GroupLabel>Para hoy</GroupLabel>
-            <Group>
-              {showShare && (
-                <Row lead={<IconTile icon="arrow-redo-outline" />} title="Comparte tu menú" sub="Mándalo por WhatsApp o Instagram" chevron
-                  onPress={() => shareMenu(liveMenu!)} />
+        {/* Lo pendiente y lo que pasó, juntos y en frases (opción B): primero lo que te falta, con su
+            circulito y su acción en texto; luego lo que pasó, con las caras de quién. */}
+        <GroupLabel>Lo de hoy</GroupLabel>
+        <Group>
+          {todos > 0 && (
+            <View style={s.todoHead}>
+              <Text style={s.sentence}>
+                {noWidowSegments([todos === 1 ? 'Te falta ' : 'Te faltan ', { b: count(todos, 'cosa', 'cosas') }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
+              </Text>
+            </View>
+          )}
+          {!!pendingReviews && (
+            <Row
+              top
+              onPress={() => router.push('/resenas')}
+              lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />}
+              accessory={<TextButton label="Contestar" size={15} onPress={() => router.push('/resenas')} />}
+              accessibilityLabel={pendingReviews > 1 ? `Contesta ${pendingReviews} reseñas` : `Contesta a ${review?.name ?? 'una reseña'}`}>
+              <Text style={s.sentence}>
+                {pendingReviews > 1 || !review
+                  ? noWidow(`Contesta ${count(pendingReviews, 'reseña', 'reseñas')}`)
+                  : noWidowSegments(['Contesta a ', { b: review.name }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
+              </Text>
+              {!!review && (
+                <Text style={s.detail} numberOfLines={3}>
+                  {noWidow(pendingReviews > 1
+                    ? `La última, de ${review.name}${review.text ? `: «${review.text.replace(/\s+/g, ' ')}»` : ''}`
+                    : `${count(review.stars, 'estrella', 'estrellas')}${review.text ? ` · «${review.text.replace(/\s+/g, ' ')}»` : ''}`)}
+                </Text>
               )}
-              {!!pendingReviews && (
-                <Row
-                  top
-                  chevron
-                  onPress={() => router.push('/resenas')}
-                  lead={review ? <LikeAvatarStack authors={[{ name: review.name, ...(review.avatarUrl ? { avatarUrl: review.avatarUrl } : {}) }]} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} /> : <IconTile icon="star-outline" />}
-                  accessibilityLabel={pendingReviews > 1 ? `Contesta ${pendingReviews} reseñas` : `Contesta a ${review?.name ?? 'una reseña'}`}>
-                  <Text style={s.sentence}>
-                    {pendingReviews > 1 || !review
-                      ? noWidow(`Contesta ${count(pendingReviews, 'reseña', 'reseñas')}`)
-                      : noWidowSegments(['Contesta a ', { b: review.name }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
-                  </Text>
-                  {!!review && (
-                    <Text style={s.detail} numberOfLines={3}>
-                      {noWidow(pendingReviews > 1
-                        ? `La última, de ${review.name}${review.text ? `: «${review.text.replace(/\s+/g, ' ')}»` : ''}`
-                        : `${count(review.stars, 'estrella', 'estrellas')}${review.text ? ` · «${review.text.replace(/\s+/g, ' ')}»` : ''}`)}
-                    </Text>
-                  )}
-                </Row>
-              )}
-              {showTomorrow && (
-                <Row lead={<IconTile icon="calendar-outline" />} title="Deja listo lo de mañana" sub={`Sale solo ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`} chevron
-                  onPress={() => openLatestMenu('manana')}
-                  accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla" />
-              )}
-            </Group>
-          </>
-        )}
-
-        {!!today && !activity.length && (
-          <>
-            <GroupLabel>Lo de hoy</GroupLabel>
-            <Group padded>
+            </Row>
+          )}
+          {showShare && (
+            <Row lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />} title="Comparte tu menú" sub="Mándalo por WhatsApp o Instagram"
+              onPress={() => shareMenu(liveMenu!)}
+              accessory={<TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu!)} />} />
+          )}
+          {showTomorrow && (
+            <Row lead={<Ionicons name="ellipse-outline" size={22} color={c.textMute} />} title="Deja listo lo de mañana" sub={`Sale solo ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`}
+              onPress={() => openLatestMenu('manana')}
+              accessory={<TextButton label="Programar" size={15} onPress={() => openLatestMenu('manana')} />}
+              accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla" />
+          )}
+          {todos > 0 && activity.length > 0 && <View style={s.between} />}
+          {activity.map((row) => (
+            <Row
+              key={row.key}
+              top
+              onPress={() => openActivity(row)}
+              accessibilityLabel={row.label}
+              lead={row.people.length
+                ? <LikeAvatarStack authors={row.people} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} />
+                : <Ionicons name={row.key === 'likes' ? 'heart-outline' : row.key === 'followers' ? 'person-add-outline' : 'star-outline'} size={22} color={c.textMute} />}>
+              <Text style={s.sentence}>
+                {noWidowSegments(row.sentence).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
+              </Text>
+              {!!row.detail && <Text style={s.detail} numberOfLines={row.quote ? 3 : undefined}>{noWidow(row.detail)}</Text>}
+            </Row>
+          ))}
+          {!todos && !activity.length && !!today && (
+            <View style={s.padded}>
               <Text style={s.detail}>{noWidow('Todo tranquilo por ahora. Aquí sale quién te empieza a seguir, qué platillos gustan y lo que te escriben.')}</Text>
-            </Group>
-          </>
-        )}
-        {!!activity.length && (
-          <>
-            <GroupLabel>Lo de hoy</GroupLabel>
-            <Group>
-              {activity.map((row) => (
-                <Row
-                  key={row.key}
-                  top
-                  chevron
-                  onPress={() => openActivity(row)}
-                  accessibilityLabel={row.label}
-                  lead={row.people.length
-                    ? <LikeAvatarStack authors={row.people} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} />
-                    : <IconTile icon={row.key === 'likes' ? 'heart' : row.key === 'followers' ? 'person-add-outline' : 'star-outline'} color={row.key === 'likes' ? c.accent : undefined} />}>
-                  <Text style={s.sentence}>
-                    {noWidowSegments(row.sentence).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}
-                  </Text>
-                  {!!row.detail && <Text style={s.detail} numberOfLines={row.quote ? 3 : undefined}>{noWidow(row.detail)}</Text>}
-                </Row>
-              ))}
-            </Group>
-          </>
-        )}
+            </View>
+          )}
+        </Group>
 
         {weekly && (
           <>
@@ -336,9 +340,10 @@ export default function HoyScreen() {
 
         {!weekly && !!today && (showChart || !!peak) && (
           <>
-            <GroupLabel>A qué hora te abren</GroupLabel>
+            {/* «Cuándo te buscan» (antes «A qué hora te abren», que se prestaba a albur; Parco, 27 dic 2026). */}
+            <GroupLabel>Cuándo te buscan</GroupLabel>
             <Group>
-              {showChart && <HourChart hours={today.viewsHours!} usual={today.viewsHoursUsual} now={now} weekday={weekday} c={c} onScrub={setScrubbing} />}
+              {showChart && <HourChart hours={today.viewsHours!} usual={today.viewsHoursUsual} now={now} weekday={weekday} c={c} onScrub={setScrubbing} headline={hourNudge(chartInput!, moment)} />}
               {!!peak && (
                 <Row lead={<IconTile icon="time-outline" />} title="Cuándo hay más interés" strong sub={peakLabel(peak)} />
               )}
@@ -371,26 +376,21 @@ const accentTint = (hex: string) => `${hex}1F`;
 
 const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase('es-MX') + text.slice(1);
 
-/** Hasta tres fotos de platillos y «+N»; sin fotos, los nombres de corrido. */
-function DishStrip({ menu, c }: { menu: PublishedMenu; c: FonderoColors }) {
+const photosOf = (menu: PublishedMenu) => dishesOf(menu).filter((dish) => dish.foto && isDishPhotoUrl(dish.foto));
+const hasPhotos = (menu: PublishedMenu) => photosOf(menu).length > 0;
+
+/** Un montoncito de hasta tres fotos en el recuadro de 44: la de enfrente completa y las de atrás asomando. */
+function MenuPile({ menu, c }: { menu: PublishedMenu; c: FonderoColors }) {
   const s = makeStyles(c);
-  const dishes = dishesOf(menu);
-  const withPhoto = dishes.filter((dish) => dish.foto && isDishPhotoUrl(dish.foto));
-  const photos = withPhoto.slice(0, withPhoto.length > 4 || dishes.length > 4 ? 3 : 4);
-  if (!photos.length) {
-    return <Text style={s.dishNames} numberOfLines={2}>{noWidow(dishesLine(dishes.map((dish) => dish.nombre.trim()), dishes.length) ?? '')}</Text>;
-  }
-  const rest = dishes.length - photos.length;
+  const photos = photosOf(menu).slice(0, 3);
+  const size = 44 - (photos.length - 1) * 4;
   return (
-    <View style={s.strip} accessible accessibilityLabel={dishesLine(dishes.map((dish) => dish.nombre.trim()), dishes.length)}>
-      {photos.map((dish) => (
-        <Image key={dish.id} source={{ uri: dish.foto }} style={s.photo} contentFit="cover" cachePolicy="memory-disk" />
-      ))}
-      {rest > 0 && (
-        <View style={[s.photo, s.more]}><Text style={s.moreText} maxFontSizeMultiplier={1.3}>{`+${rest}`}</Text></View>
-      )}
-      {/* Siempre cuatro lugares: las fotos no crecen si hay pocas. */}
-      {Array.from({ length: 4 - photos.length - (rest > 0 ? 1 : 0) }, (_, index) => <View key={`gap-${index}`} style={s.photoGap} />)}
+    <View style={s.pile} accessible={false}>
+      {photos.map((dish, index) => (
+        <View key={dish.id} style={[s.pileFrame, { width: size + 2, height: size + 2, left: (photos.length - 1 - index) * 4 - 1, top: index * 4 - 1, zIndex: photos.length - index }]}>
+          <Image source={{ uri: dish.foto }} style={[s.pilePhoto, { width: size, height: size }]} contentFit="cover" cachePolicy="memory-disk" />
+        </View>
+      )).reverse()}
     </View>
   );
 }
@@ -415,18 +415,17 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   statChange: { ...Type.note, color: c.accent },
   compare: { fontSize: 15, lineHeight: 20, color: c.textSecondary, flexShrink: 1 },
   note: { ...Type.note, marginTop: 2, color: c.textSecondary },
-  menuCard: { marginTop: 24 },
-  menuBody: { paddingHorizontal: 12, paddingBottom: 12 },
+  textActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24, rowGap: 8, paddingHorizontal: 12, paddingBottom: 12 },
+  textActionsTight: { flexDirection: 'row', marginTop: 12 },
+  todoHead: { paddingHorizontal: 12, paddingTop: 12 },
+  between: { height: 12 },
+  pile: { width: 44, height: 44 },
+  pileFrame: { position: 'absolute', padding: 1, borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: c.surface },
+  pilePhoto: { borderRadius: Radius.row, borderCurve: 'continuous' },
   padded: { padding: 12 },
   cardTitle: { ...Type.row, color: c.text },
   cardSub: { ...Type.note, marginTop: 2, color: c.textSecondary },
   actions: { marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  strip: { flexDirection: 'row', gap: 4 },
-  photo: { flex: 1, aspectRatio: 1, borderRadius: Radius.row, borderCurve: 'continuous' },
-  photoGap: { flex: 1 },
-  more: { backgroundColor: c.fill, alignItems: 'center', justifyContent: 'center' },
-  moreText: { ...Type.row, color: c.textSecondary },
-  dishNames: { ...Type.row, fontWeight: '400', color: c.text },
   sentence: { ...Type.row, fontWeight: '400', color: c.text },
   name: { fontWeight: '700' },
   detail: { ...Type.note, marginTop: 2, color: c.textSecondary },

@@ -165,7 +165,7 @@ test('the piece follows Apple: one chart, labeled grid, named current hour, Voic
   assert.match(piece, /Haptics\.selectionAsync\(\)/);
   assert.match(piece, />Ahora</);
   // Nada se mueve ni se oscurece (Parco, 22 dic 2026, opción B del titular).
-  assert.match(piece, /const texts: \(HourText \| null\)\[\] = \[hourHeadline\(input\)\];/, 'the headline stays still; the hour under the finger floats over its bar');
+  assert.match(piece, /const texts: \(HourText \| null\)\[\] = \[headline \?\? hourHeadline\(input\)\];/, 'the headline stays still; the hour under the finger floats over its bar');
   assert.match(piece, /stacked: \{ marginLeft: '-100%' \}/);
   assert.match(piece, /const reach = normal \? shown : shown\.filter\(\(hour\) => hour <= input\.nowHour\)/, 'without a usual day the finger stops at now');
   assert.doesNotMatch(piece, /DIM|opacity: selected/, 'nothing dims: the line and the dot mark the hour, like Stocks');
@@ -176,9 +176,26 @@ test('the piece follows Apple: one chart, labeled grid, named current hour, Voic
   assert.doesNotMatch(piece, /allowFontScaling=\{false\}/, 'the numbers grow with the text size');
   assert.doesNotMatch(piece, /react-native-svg/, 'drawn with views: no new build');
   const hoy = read('app/hoy.tsx');
-  assert.match(hoy, /<HourChart hours=\{today\.viewsHours!\} usual=\{today\.viewsHoursUsual\} now=\{now\} weekday=\{weekday\} c=\{c\} onScrub=\{setScrubbing\} \/>/);
+  assert.match(hoy, /<HourChart hours=\{today\.viewsHours!\} usual=\{today\.viewsHoursUsual\} now=\{now\} weekday=\{weekday\} c=\{c\} onScrub=\{setScrubbing\} headline=\{hourNudge\(chartInput!, moment\)\} \/>/);
   assert.match(hoy, /scrollEnabled=\{!scrubbing\}/);
   assert.match(hoy, /usualSoFar\(usualHours, now\)/);
   assert.match(hoy, /headlineRepeatsPeak\(chartInput, today\.peak\)/);
   assert.doesNotMatch(hoy, /function HourChart/);
+});
+
+test('«Cuándo te buscan» says when and what to do, in every case of the day, cheering and never scolding', () => {
+  // USUAL peaks at 13:00 (index 4 of the day from 9:00).
+  const morning = { hours: cut(TODAY, 10, 30), usual: USUAL, nowHour: 10, weekday: 0 };
+  const say = (input, moment) => { const text = chart.hourNudge(input, moment); return `${text.title.map((part) => (typeof part === 'string' ? part : part.b)).join('')} | ${text.detail}`.replace(/\u00a0/g, ' '); };
+  assert.equal(say(morning, { menu: 'none' }), 'Te buscan más de 13:00 a 14:00 | Publica antes de las 12:00 y te encuentran a tiempo');
+  assert.equal(say({ ...morning, nowHour: 12 }, { menu: 'none' }), 'Te buscan más de 13:00 a 14:00 | Publica ya: todavía te alcanzan a ver');
+  assert.equal(say(morning, { menu: 'live' }), 'Te buscan más de 13:00 a 14:00 | Tu menú ya está: llegas a tiempo');
+  assert.equal(say(morning, { menu: 'live', soldOut: 2 }), 'Te buscan más de 13:00 a 14:00 | Marcaste lo que se acabó: nadie llega en balde');
+  assert.equal(say(morning, { menu: 'scheduled', scheduledHour: 14 }), 'Te buscan más de 13:00 a 14:00 | Tu menú sale a las 14:00; antes de las 12:00 te ven más');
+  assert.equal(say(morning, { menu: 'carta' }), 'Te buscan más de 13:00 a 14:00 | Tu carta se ve todo el día; si hoy hay algo especial, publícalo antes de las 12:00');
+  assert.equal(say(morning, { menu: 'closed' }), 'Te buscan más de 13:00 a 14:00 | Hoy descansas; mañana te vuelven a buscar');
+  const evening = { hours: TODAY, usual: USUAL, nowHour: 19, weekday: 0 };
+  assert.equal(say(evening, { menu: 'none' }), 'Hoy te buscaron más de 13:00 a 14:00 | Mañana publica más temprano y te ven más');
+  assert.equal(say(evening, { menu: 'live' }), 'Hoy te buscaron más de 13:00 a 14:00 | Si algo se acaba, márcalo y nadie llega en balde');
+  assert.equal(chart.hourNudge({ hours: day([0, 0, 0, 0, 0, 0, 0, 0, 0, 0]), usual: null, nowHour: 10, weekday: 0 }, { menu: 'none' }), null);
 });

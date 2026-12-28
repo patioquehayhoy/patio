@@ -79,7 +79,7 @@ test('every way to the menu of today opens the same editor', () => {
   assert.doesNotMatch(hoy, /primer menú/, 'with every menu deleted it is not the first one');
   assert.match(read('app/patio/[id].tsx'), /if \(!live\) \{ openLatestMenu\(\); return; \}/);
   assert.match(hoy, /abrieron tu ficha hoy/);
-  assert.match(hoy, /A qué hora te abren/);
+  assert.match(hoy, /Cuándo te buscan/);
 });
 
 test('the list to tick dishes is gone everywhere', () => {

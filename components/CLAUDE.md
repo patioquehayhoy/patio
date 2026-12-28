@@ -605,6 +605,15 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   (`components/constancy.tsx`): 20 semanas en círculos, de menos a más gente, gris sin menú, con días
   seguidos (los que cierras no rompen la racha), menús publicados y tu mejor día. RPC
   `business_days` (migración 20261227120000), reglas en `lib/business-days.ts`. Mes y año, después.
+- **Hoy unificado** (Parco, 27 dic 2026, opción B de `docs/design/hoy-unificado-2026-12-27.png`): «Tu menú» es
+  un renglón con sus fotos en un montoncito de 44 (`MenuPile`) y sus acciones en texto («Se acabó algo» ·
+  «Compartir»; sin publicar, «Partir del último» en acento · «Hoy no abro»); las fotos ya no mandan. «Para
+  hoy» y «Lo de hoy» van en un solo bloque, «Lo de hoy»: «Te faltan **2 cosas**», cada pendiente con su
+  circulito y su acción en texto, y luego lo que pasó con las caras; sin recuadros ni flechas. La gráfica
+  se llama «Cuándo te buscan» («A qué hora te abren» se prestaba a albur) y su titular anima a la acción
+  según el día (`hourNudge`, `HoyMoment`): sin publicar, «Publica antes de las 12:00 y te encuentran a
+  tiempo»; publicado, «Tu menú ya está: llegas a tiempo»; con algo agotado, «Marcaste lo que se acabó: nadie
+  llega en balde»; programado, carta fija (no cambia a diario) y cerrado, cada uno lo suyo. Nunca regaña.
 - **El «+»** abre el menú anclado (`ActionSheet`): Menú de hoy · Foto del menú · Aviso · Promoción.
 - **El menú de hoy parte del último, en el editor** (Parco, 21 dic 2026; Jev: 77 % cambia así un
   precio y un guisado). Una sola puerta, `openLatestMenu` (`/menu-editar?desde=ultimo`,

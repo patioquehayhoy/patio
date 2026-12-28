@@ -162,6 +162,8 @@ type Props = {
   c: ChartColors;
   /** Mientras el dedo está en la gráfica, la lista no se desplaza. */
   onScrub?: (active: boolean) => void;
+  /** El titular de Hoy, que dice qué hacer (`hourNudge`); sin él, el de siempre. */
+  headline?: HourText | null;
 };
 
 /**
@@ -169,7 +171,7 @@ type Props = {
  * igual como línea, y guías con números a la derecha (Apple, Charts: «display the label for each
  * vertical grid line on its trailing side»). Con menos de 10 personas, sin números ni guías.
  */
-export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
+export function HourChart({ hours, usual, now, weekday, c, onScrub, headline }: Props) {
   const s = makeStyles(c);
   const { fontScale } = useWindowDimensions();
   const input: HourChartInput = { hours, usual, nowHour: now.getHours(), weekday };
@@ -194,7 +196,7 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub }: Props) {
   const { selected, gesture } = useHourScrub(shown, reach, slot, onScrub);
 
   // El titular se queda quieto; el dato de la hora que toca el dedo flota sobre su barra.
-  const texts: (HourText | null)[] = [hourHeadline(input)];
+  const texts: (HourText | null)[] = [headline ?? hourHeadline(input)];
   const visible = 0;
   // Al presionar: de qué hora a qué hora, cuántos y, junto, un día normal a esa hora.
   const tipText = (hour: number): TipText => {

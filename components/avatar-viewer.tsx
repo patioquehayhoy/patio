@@ -16,7 +16,7 @@ export function AvatarViewer({ url, name, visible, onClose }: { url?: string | n
   if (!url) return null;
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
-      <Pressable style={s.fill} onPress={onClose} accessibilityRole="button" accessibilityLabel="Cerrar foto" accessibilityViewIsModal>
+      <Pressable style={s.fill} onPress={onClose} accessibilityRole="button" accessibilityLabel="Cerrar foto" accessibilityViewIsModal onAccessibilityEscape={onClose}>
         <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
         <Image source={{ uri: url }} style={{ width: size, height: size, borderRadius: size / 2 }} contentFit="cover" transition={200}
           accessible accessibilityRole="image" accessibilityLabel={`Foto de perfil de ${name}`} />

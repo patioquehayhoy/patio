@@ -12,6 +12,7 @@ import { localMenuDate } from '@/lib/menu-date';
 import { menuNameForDate } from '@/lib/menu-title';
 import { announceMenuPublication } from '@/lib/community-notifications';
 import { saveDevPublishedMenu } from '@/lib/demo';
+import { liveEditsKey, readLiveEdits, writeLiveEdits, type LiveEdits } from '@/lib/live-edits';
 import { deleteLocalMenu, getLocalMenus, newMenuDraftId, renameLocalMenu, saveMenuPublication, saveLocalMenu } from '@/lib/menu-history';
 import { recordMenuCorrection } from '@/lib/menu-learning';
 import {
@@ -433,8 +434,8 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
   }
   const savedOnce = useRef(false);
   // El menú publicado hoy (`localLive`): lo que cambias no se ve en la calle
-  // hasta «Actualizar»; no se guarda solo. Lo demás es un borrador que se
-  // guarda solo, como una nota.
+  // hasta «Actualizar»; mientras, se guarda aparte en el teléfono (lib/live-edits).
+  // Lo demás es un borrador que se guarda solo, como una nota.
   const live = initialData.localLive === true && (!initialData.localFecha || initialData.localFecha >= localMenuDate());
 
   // Identidad de los platillos (2026-11-15, lib/dish-identity.ts). Lo que se
@@ -968,9 +969,20 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
   // de guardar ni «¿Salir sin guardar?». Nunca escribe encima de un menú ya
   // publicado: ese cambia con «Actualizar».
   const publishedRef = useRef(false);
+  const editsKey = useRef(liveEditsKey(getFonditaId(), initialData.localFecha ?? localMenuDate())).current;
+  // Hasta que se conteste «¿Recuperar?», lo guardado no se toca; descartado, no se vuelve a escribir.
+  const editsPending = useRef(live);
+  const editsDiscarded = useRef(false);
   const flushQueue = useRef<Promise<boolean>>(Promise.resolve(true));
   const persistDraft = useCallback(async (final: boolean): Promise<boolean> => {
-    if (live || publishedRef.current) return true;
+    if (publishedRef.current) return true;
+    if (live) {
+      if (editsPending.current || editsDiscarded.current || !touched.current) return true;
+      const edited = cleanMenu(data);
+      const cartaChanged = cartaSignature(splitCarta(edited).carta) !== savedBase.current?.carta;
+      await writeLiveEdits(editsKey, hasUnsavedChanges() ? { data: edited, cartaChanged, cartaUnread: cartaUnread.current } : null).catch(() => {});
+      return true;
+    }
     // Sin tocar nada no se guarda (un menú leído de una foto sí: la lectura cuesta).
     if (!touched.current && !(source === 'foto' && !savedOnce.current)) return true;
     const clean = cleanMenu(data);
@@ -996,7 +1008,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     }
     setDraftSaveState(ok ? 'saved' : 'error');
     return ok;
-  }, [data, nombre, draftId, live, source, hasUnsavedChanges]);
+  }, [data, nombre, draftId, live, source, hasUnsavedChanges, editsKey]);
   /** Guarda ya lo escrito (al salir, al irse la app al fondo). Uno a la vez. */
   const flushDraft = useCallback((final = false): Promise<boolean> => {
     const run = flushQueue.current.then(() => persistDraft(final), () => persistDraft(final));
@@ -1007,12 +1019,52 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
   flushRef.current = flushDraft;
   // Mientras escribes: se guarda en cuanto haces una pausa.
   useEffect(() => {
-    if (live) return;
     const timer = setTimeout(() => { void flushRef.current(); }, AUTOSAVE_MS);
     return () => clearTimeout(timer);
-  }, [data, nombre, live]);
+  }, [data, nombre]);
   // Al salir de la pantalla (también deslizando hacia atrás).
   useEffect(() => () => { void flushRef.current(true); }, []);
+
+  // La app se cerró antes de «Actualizar»: al volver al editor se ofrecen los cambios.
+  const dataNow = useRef(data);
+  dataNow.current = data;
+  useEffect(() => {
+    if (!editsPending.current) return;
+    let active = true;
+    const answered = () => { editsPending.current = false; };
+    const restore = (edits: LiveEdits) => {
+      answered();
+      setData((current) => {
+        const mine = splitCarta(current);
+        const theirs = splitCarta(edits.data);
+        const carta = !edits.cartaUnread ? theirs.carta
+          : theirs.carta.secciones.length ? mergeCarta(mine.carta, theirs.carta) : mine.carta;
+        const hoy = theirs.hoy.secciones.length ? theirs.hoy : { ...theirs.hoy, secciones: [blankSection('')] };
+        // «Se acabó» manda como está en la calle.
+        return keepSoldOut(joinCarta(hoy, carta), current);
+      });
+    };
+    readLiveEdits(editsKey).then((edits) => {
+      if (!active) return;
+      const signature = (menu: MenuData) => cartaSignature(splitCarta(cleanMenu(menu)).hoy);
+      // Lo que ya salió (se perdió solo la respuesta) no se ofrece.
+      if (!edits || (!edits.cartaChanged && signature(keepSoldOut(edits.data, dataNow.current)) === signature(dataNow.current))) {
+        answered();
+        if (edits) void writeLiveEdits(editsKey, null).catch(() => {});
+        return;
+      }
+      Alert.alert(noWidow('Tienes cambios sin publicar'), noWidow('Se quedaron en este teléfono y todavía no los ve nadie.'), [
+        { text: 'Descartar', style: 'destructive', onPress: () => { answered(); void writeLiveEdits(editsKey, null).catch(() => {}); } },
+        { text: 'Recuperar', onPress: () => restore(edits) },
+      ]);
+    }).catch(answered);
+    return () => { active = false; };
+  }, [editsKey, setData]);
+  /** «Descartar cambios» al salir del menú publicado. */
+  const discardEdits = useCallback(() => {
+    editsDiscarded.current = true;
+    void writeLiveEdits(editsKey, null).catch(() => {});
+  }, [editsKey]);
 
   // Un menú programado que se abre para cambiarlo sigue programado para su día y su hora.
   const keptSchedule: PublishSchedule | undefined = initialData.localFecha && (initialData.localFecha > localMenuDate()
@@ -1051,6 +1103,8 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
         if (published) outgoing = keepSoldOut(clean, published);
       }
       await publishMenuNow(outgoing, { source, nombre: publishName, draftId, schedule });
+      // Ya salió: no queda nada que recuperar.
+      void writeLiveEdits(liveEditsKey(getFonditaId(), schedule?.fecha ?? localMenuDate()), null).catch(() => {});
       track(live ? 'menu_updated' : 'menu_published', {
         negocio_id: getFonditaId() || undefined,
         dishes: clean.secciones.reduce((sum, section) => sum + section.platillos.length, 0),
@@ -1153,6 +1207,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     data,
     draftSaveState,
     declineLink,
+    discardEdits,
     dismissUndo,
     fillKnownPhotos,
     flushDraft,

@@ -20,6 +20,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, Keyboard, Platform, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import MapView, { Marker, type Region } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 
 import { MAP_STYLE_DARK, MAP_STYLE_LIGHT } from '@/lib/map-style';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
@@ -179,6 +180,7 @@ export default function ExplorarScreen() {
   const insets = useSafeAreaInsets();
   const { onScroll: onTabBarScroll, reveal: revealNavigation } = useTabBarScroll();
   const { height: windowHeight } = useWindowDimensions();
+  const reduce = useReduceMotion();
   const { keyboardInset: keyboardHeight, keyboardVisible } = useSheetKeyboard();
   const [sheetHeaderHeight, setSheetHeaderHeight] = useState(45);
   const [sheetRowHeights, setSheetRowHeights] = useState([60, 60, 60]);
@@ -495,7 +497,7 @@ export default function ExplorarScreen() {
         longitude: found[0].longitude,
         latitudeDelta: 0.009,
         longitudeDelta: 0.009,
-      }, 420);
+      }, reduce ? 0 : 420);
       return;
     }
     // Dos o más resultados: encuadrar todos. Padding derivado de la propia
@@ -513,7 +515,7 @@ export default function ExplorarScreen() {
     // siempre reserva exactamente lo que el sheet tapa, ni más ni menos.
     mapRef.current?.fitToCoordinates(
       found.map(({ latitude, longitude }) => ({ latitude, longitude })),
-      { edgePadding: { top: insets.top + 132, right: 54, bottom: sheetUp.current ? fitBottom : 150, left: 54 }, animated: true },
+      { edgePadding: { top: insets.top + 132, right: 54, bottom: sheetUp.current ? fitBottom : 150, left: 54 }, animated: !reduce },
     );
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [matchedResultIdsKey, isFiltering, searchPending, fitBottom]);
@@ -630,7 +632,7 @@ export default function ExplorarScreen() {
     setKnownLocation(point);
     // Revealing the map keeps the searched term, filters and highlighted pins.
     dismissSheet();
-    mapRef.current?.animateToRegion({ ...point, latitudeDelta: 0.009, longitudeDelta: 0.009 }, 420);
+    mapRef.current?.animateToRegion({ ...point, latitudeDelta: 0.009, longitudeDelta: 0.009 }, reduce ? 0 : 420);
   });
   // Las sucursales de un lugar, desde la tiendita de su ficha (15 dic 2026): la ficha se cierra y
   // el Mapa busca su nombre, con el buscador a la vista y todas sus sucursales encuadradas, como
@@ -803,7 +805,7 @@ export default function ExplorarScreen() {
           if (cell.pins.length > 1) {
             mapRef.current?.fitToCoordinates(
               cell.pins.map((pin) => ({ latitude: pin.latitude, longitude: pin.longitude })),
-              { edgePadding: { top: 190, right: 54, bottom: 150, left: 54 }, animated: true },
+              { edgePadding: { top: 190, right: 54, bottom: 150, left: 54 }, animated: !reduce },
             );
           } else {
             mapRef.current?.animateToRegion({
@@ -811,7 +813,7 @@ export default function ExplorarScreen() {
               longitude,
               latitudeDelta: Math.max(mapRegion.latitudeDelta / 2.5, 0.009),
               longitudeDelta: Math.max(mapRegion.longitudeDelta / 2.5, 0.009),
-            }, 360);
+            }, reduce ? 0 : 360);
           }
         }}>
         <View style={s.clusterHitArea}>
@@ -819,7 +821,7 @@ export default function ExplorarScreen() {
         </View>
       </Marker>
     );
-  }), [clusterGridKeys, clusterCells, mapRegion.latitudeDelta, mapRegion.longitudeDelta, isFiltering, s, theme]);
+  }), [clusterGridKeys, clusterCells, mapRegion.latitudeDelta, mapRegion.longitudeDelta, isFiltering, s, theme, reduce]);
 
   return (
     <View style={s.container}>

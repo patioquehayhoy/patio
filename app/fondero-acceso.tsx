@@ -3,7 +3,7 @@ import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, Stack } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Animated, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Alert, Animated, Image, Keyboard, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { GlassIcon } from '@/components/glass-icon';
@@ -96,6 +96,9 @@ export default function FonderoAccesoScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Android lo anuncia con `accessibilityLiveRegion`; en iOS hay que pedirlo.
+  useEffect(() => { if (error && Platform.OS === 'ios') AccessibilityInfo.announceForAccessibility(error); }, [error]);
+
   const sendCode = async (address: string) => {
     if (sending.current) return false;
     sending.current = true;
@@ -166,7 +169,7 @@ export default function FonderoAccesoScreen() {
           el espacio libre de arriba para no encimarse (16 dic 2026); solo con correo, al centro exacto. */}
       <Animated.View style={[s.brandOverlay, social && actionTop !== null ? { bottom: Math.max(0, screenHeight - actionTop) } : null, { opacity: sent ? 0 : brandFade }]} pointerEvents="none">
         <View>
-          <Image source={LOGO_BLANCO} style={s.logo} resizeMode="contain" />
+          <Image source={LOGO_BLANCO} style={s.logo} resizeMode="contain" accessible accessibilityLabel="Patio" />
           <View style={s.pairBelow}>
             <Text style={s.claim} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{noWidow('¿Qué hay hoy?')}</Text>
             <Text style={s.tagline} allowFontScaling={true}>Saaaaaaabes.</Text>
@@ -192,6 +195,7 @@ export default function FonderoAccesoScreen() {
                   <TextInput
                     style={s.input}
                     placeholder="tu@correo.com"
+                    accessibilityLabel="Correo"
                     placeholderTextColor={DARK.textMute}
                     value={email}
                     onChangeText={(v) => { setTyped(v); setError(''); }}
@@ -217,7 +221,7 @@ export default function FonderoAccesoScreen() {
                 </BlurView>
                 <Contour radius={Radius.control} color={error ? Colors.dangerDark : 'rgba(255,255,255,0.20)'} />
               </View>
-              {error ? <Text style={s.errorText} allowFontScaling={true}>{error}</Text> : null}
+              {error ? <Text style={s.errorText} accessibilityLiveRegion="polite" allowFontScaling={true}>{error}</Text> : null}
               <PrivacyConsentLine />
             </View>
           ) : (

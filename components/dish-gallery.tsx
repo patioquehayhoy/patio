@@ -130,7 +130,7 @@ export function DishGallery({ dishName, photos, initialWidth, heartWidth = 21, a
         {!!state && (
           <TouchableOpacity activeOpacity={0.7}
             style={s.like}
-            hitSlop={10}
+            hitSlop={12}
             onPress={() => {
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
               toggleLike(photo);

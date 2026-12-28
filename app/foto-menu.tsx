@@ -145,7 +145,7 @@ export default function FotoMenuScreen() {
         <Stack.Screen options={{ headerShown: false }} />
         {/* Sola, porque no hay qué dibujar: la del sistema (components/busy); lo que pasa lo dice el título. */}
         <Busy color={c.textSecondary} />
-        <Text style={s.processingTitle}>{noWidow('Leyendo tu menú…')}</Text>
+        <Text style={s.processingTitle} accessibilityRole="header">{noWidow('Leyendo tu menú…')}</Text>
         <Text style={s.processingBody}>{noWidow(slowRead ? 'Está tardando más de lo esperado. Puedes cancelar y continuar a mano.' : 'Detectando cada platillo.')}</Text>
         <TextButton label="Cancelar" onPress={cancelRead} accessibilityLabel="Cancelar lectura" style={s.cancelBtn} />
       </SafeAreaView>
@@ -158,7 +158,7 @@ export default function FotoMenuScreen() {
     return <SafeAreaView style={[s.root, s.center]}>
       <Stack.Screen options={{ headerShown: false }} />
       <Ionicons name="images-outline" size={32} color={c.textSecondary} />
-      <Text style={s.processingTitle}>{noWidow('Elige una foto de tu menú')}</Text>
+      <Text style={s.processingTitle} accessibilityRole="header">{noWidow('Elige una foto de tu menú')}</Text>
       <Button label="Elegir de Fotos" onPress={() => { void choosePhoto(); }} style={s.libraryButton} />
       <TextButton label="Cancelar" onPress={cancelRead} accessibilityLabel="Cancelar selección de foto" style={s.libraryCancel} />
     </SafeAreaView>;
@@ -168,7 +168,8 @@ export default function FotoMenuScreen() {
   // seguras. La guía no recorta la foto; solo ayuda a mantener el menú recto.
   return (
     <GestureDetector gesture={pinch}>
-    <View style={s.cameraRoot}>
+    {/* Toque mágico de VoiceOver (dos dedos, dos toques): toma la foto, como en la Cámara. */}
+    <View style={s.cameraRoot} onMagicTap={shutterDisabled ? undefined : () => { void capture(); }}>
       <Stack.Screen options={{ headerShown: false }} />
       {cameraAllowed ? (
         <CameraView

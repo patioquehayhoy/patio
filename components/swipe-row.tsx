@@ -240,7 +240,9 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
             onPress={() => (fullSwipe && index === last ? slideOutAndRun(index) : run(index, false))}
             activeOpacity={0.7}
             accessibilityRole="button"
-            accessibilityLabel={action.accessibilityLabel ?? action.label}>
+            accessibilityLabel={action.accessibilityLabel ?? action.label}
+            accessibilityShowsLargeContentViewer
+            accessibilityLargeContentTitle={action.label.replace('\n', ' ')}>
             <Text style={styles.actionText} numberOfLines={action.label.includes('\n') ? 2 : 1} maxFontSizeMultiplier={1.2}>{action.label}</Text>
           </TouchableOpacity>
         ))}

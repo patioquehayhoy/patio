@@ -226,17 +226,19 @@ export default function HoyScreen() {
         {stale && <RetryLine text="No pudimos actualizar" onRetry={retry} style={s.retry} />}
         {/* Cuántas personas abrieron tu ficha: el número grande y, debajo, contra un día igual. */}
         {noNumbers ? <LoadError title="No pudimos cargar tus números" onRetry={retry} minHeight={220} /> : (
-        <View
-          style={s.head}
-          accessible
-          accessibilityRole="header"
-          accessibilityLabel={[`${count(shownViews, 'persona abrió', 'personas abrieron')} tu ficha ${weekly ? 'esta semana' : 'hoy'}`, weekly ? (percent !== null ? `${percent} % ${shownUp ? 'más' : 'menos'} que la semana pasada` : null) : comparison].filter(Boolean).join('. ')}>
+        <View style={s.head}>
           <View style={s.headTop}>
             <Text style={s.kicker}>{capitalize(dateOf(day).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
             {thisWeek.length === 7 && (
               <Segmented options={[{ key: 'hoy', label: 'Hoy' }, { key: 'semana', label: 'Semana' }] as const} value={period} onChange={setPeriod} minWidth={72} />
             )}
           </View>
+          {/* Solo el número y su comparación son un elemento: el cambio de periodo y las cifras se
+              alcanzan aparte. */}
+          <View
+            accessible
+            accessibilityRole="header"
+            accessibilityLabel={[`${count(shownViews, 'persona abrió', 'personas abrieron')} tu ficha ${weekly ? 'esta semana' : 'hoy'}`, weekly ? (percent !== null ? `${percent} % ${shownUp ? 'más' : 'menos'} que la semana pasada` : null) : comparison].filter(Boolean).join('. ')}>
           <View style={s.bigRow}>
             <RollingNumber value={shownViews} style={s.big} lineHeight={Type.metric.lineHeight} />
             <Text style={s.bigUnit}>{shownViews === 1 ? 'persona' : 'personas'}</Text>
@@ -251,7 +253,9 @@ export default function HoyScreen() {
               </View>
               <Text style={s.compare}>{noWidow(against)}</Text>
             </View>
-          ) : !!today && !weekly && <Text style={s.note}>{noWidow('Cuando lleves una semana, aquí verás cómo vas contra un día normal.')}</Text>}
+          ) : null}
+          </View>
+          {!(percent !== null && against) && !!today && !weekly && <Text style={s.note}>{noWidow('Cuando lleves una semana, aquí verás cómo vas contra un día normal.')}</Text>}
           {statFigures.length > 0 && (
             <View style={s.stats}>
               {statFigures.map((stat) => (

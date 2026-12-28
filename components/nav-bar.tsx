@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -19,12 +19,14 @@ export function NavBar({ title, onBack, backLabel = 'Volver', icon = 'chevron-ba
   style?: StyleProp<ViewStyle>;
 }) {
   const { theme } = useTheme();
+  // Con letra grande el título parte en dos renglones: un nombre de lugar o de persona no se corta.
+  const { fontScale } = useWindowDimensions();
   return (
     <View style={[s.nav, style]}>
       {onBack ? <TouchableOpacity style={s.side} activeOpacity={Press.control} onPress={onBack} accessibilityRole="button" accessibilityLabel={backLabel}>
         <Ionicons name={icon} size={IconSize.control} color={theme.text} />
       </TouchableOpacity> : <View style={s.side} />}
-      {title ? <Text accessibilityRole="header" numberOfLines={1} style={[s.title, { color: theme.text }]} allowFontScaling={true}>{noWidow(title)}</Text> : <View style={s.title} />}
+      {title ? <Text accessibilityRole="header" numberOfLines={fontScale > 1.2 ? 2 : 1} style={[s.title, { color: theme.text }]} allowFontScaling={true}>{noWidow(title)}</Text> : <View style={s.title} />}
       <View style={s.right}>{right}</View>
     </View>
   );

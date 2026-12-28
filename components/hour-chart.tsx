@@ -30,6 +30,10 @@ import { noWidowSegments } from '@/lib/typography';
 // día igual, lo de costumbre; el acento, ahora. Todo con cajas: sin SVG ni build nuevo. Sin acercar
 // con dos dedos: son pocas horas y cada una ya se lee al deslizar.
 
+// Hasta 44 sin mover nada: las flechas miden 32 × 36 y la palabra, su renglón.
+const ARROW_SLOP = { top: 4, bottom: 4, left: 6, right: 6 };
+const DAY_SLOP = { top: 13, bottom: 13 };
+
 const PLOT = 112;        // Hoy
 const BUSY_PLOT = 72;    // la ficha: el alto de siempre
 const AXIS_SCALE = 1.5;  // los números de los ejes crecen con la letra, hasta aquí
@@ -381,14 +385,14 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
         </View>
         {days.length > 1 && choosable.length > 1 && (
           <View style={[s.stepper, { backgroundColor: c.fill }]}>
-            <TouchableOpacity style={s.stepArrow} activeOpacity={Press.filled} onPress={() => move(-1)} accessibilityRole="button" accessibilityLabel="Día anterior" hitSlop={4}>
+            <TouchableOpacity style={s.stepArrow} activeOpacity={Press.filled} onPress={() => move(-1)} accessibilityRole="button" accessibilityLabel="Día anterior" hitSlop={ARROW_SLOP}>
               <Ionicons name="chevron-back" size={16} color={c.textSecondary} />
             </TouchableOpacity>
             {/* Hoy dice «Hoy», como el calendario de iOS; otro día, su nombre corto. Tocarlo regresa a hoy. */}
-            <TouchableOpacity activeOpacity={Press.filled} onPress={() => setWeekday(today.weekday)} disabled={busyness.isToday} accessibilityRole="button" accessibilityLabel={busyness.isToday ? 'Hoy' : `${DAY_NAMES[busyness.weekday]}. Toca para volver a hoy`}>
+            <TouchableOpacity activeOpacity={Press.filled} onPress={() => setWeekday(today.weekday)} disabled={busyness.isToday} hitSlop={DAY_SLOP} accessibilityRole="button" accessibilityLabel={busyness.isToday ? 'Hoy' : `${DAY_NAMES[busyness.weekday]}. Toca para volver a hoy`}>
               <Text style={s.stepDay} maxFontSizeMultiplier={1.3}>{busyness.isToday ? 'Hoy' : DAY_SHORT[busyness.weekday]}</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={s.stepArrow} activeOpacity={Press.filled} onPress={() => move(1)} accessibilityRole="button" accessibilityLabel="Día siguiente" hitSlop={4}>
+            <TouchableOpacity style={s.stepArrow} activeOpacity={Press.filled} onPress={() => move(1)} accessibilityRole="button" accessibilityLabel="Día siguiente" hitSlop={ARROW_SLOP}>
               <Ionicons name="chevron-forward" size={16} color={c.textSecondary} />
             </TouchableOpacity>
           </View>

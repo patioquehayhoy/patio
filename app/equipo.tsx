@@ -199,7 +199,7 @@ export default function EquipoScreen() {
                     busy={busy === entry.id}
                     onPress={() => inviteActions(entry)}
                     disabled={busy !== null}
-                    accessibilityLabel={`Invitación pendiente para ${entry.email}`}
+                    accessibilityLabel={`Invitación pendiente para ${entry.email}, ${ROLE_LABEL[entry.role]}, vence en ${days} ${days === 1 ? 'día' : 'días'}`}
                   />
                 );
               })}

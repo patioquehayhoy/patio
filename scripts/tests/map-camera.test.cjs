@@ -37,7 +37,7 @@ function framing() {
     const last = slots[i];
     if (!last || deps.some((value, n) => !Object.is(value, last[n]))) { slots[i] = deps; fn(); }
   };
-  const render = new Function('useRef', 'useEffect', 'mapRef', 'manualMapPosition', 'insets', js)(useRef, useEffect, mapRef, manualMapPosition, { top: 47 });
+  const render = new Function('useRef', 'useEffect', 'mapRef', 'manualMapPosition', 'insets', 'reduce', js)(useRef, useEffect, mapRef, manualMapPosition, { top: 47 }, false);
   // Each business with its main address far away: the row, and the camera, go to the branch.
   const place = (id, n) => ({ patio: { id, latitude: 25, longitude: -100 }, where: { key: 'b', latitude: 19 + n, longitude: -99.1 } });
   const results = { 'a|b': [place('a', 1), place('b', 2)], 'c|d': [place('c', 3), place('d', 4)] };

@@ -26,7 +26,7 @@ export function EmptyState({ icon, title, body, action, onAction, minHeight = 42
       {typeof icon === 'string'
         ? <Ionicons name={icon as keyof typeof Ionicons.glyphMap} size={IconSize.empty} color={theme.textMute} style={s.icon} />
         : <View style={s.icon}>{icon}</View>}
-      <Text style={[s.title, { color: theme.text }]} allowFontScaling={true}>{noWidow(title)}</Text>
+      <Text style={[s.title, { color: theme.text }]} accessibilityRole="header" allowFontScaling={true}>{noWidow(title)}</Text>
       {!!body && <Text style={[s.body, { color: theme.textSecondary }]} allowFontScaling={true}>{noWidow(body)}</Text>}
       {!!action && !!onAction && <View style={s.action}><TextButton label={action} tone="accent" onPress={onAction} /></View>}
     </View>

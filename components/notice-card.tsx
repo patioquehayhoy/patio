@@ -85,7 +85,7 @@ export function NoticeCard({ notice, placeName, mode, empty = false, system = fa
       )}
       {!!image && actions}
       <View style={image ? [s.noticeRow, withActions && s.noticeRowAfterActions] : s.noticeRowPlain}
-        accessible accessibilityLabel={`Aviso de ${placeName}: ${notice.body}${details ? `. ${details}` : ''}`}>
+        accessible accessibilityLabel={`Aviso de ${placeName}: ${notice.body}${details ? `. ${details}` : ''}`} accessibilityValue={image ? { text: 'Con imagen' } : undefined}>
         <Ionicons name={icon} size={IconSize.control} color={empty ? theme.textMute : system ? theme.textSecondary : theme.accent} />
         <View style={s.noticeCopy}>
           <Text style={[s.noticeText, empty && s.noticeTextEmpty]} allowFontScaling={true}>{noWidow(notice.body)}</Text>

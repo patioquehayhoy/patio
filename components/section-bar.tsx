@@ -69,10 +69,11 @@ export function SectionBar({ names, active, onSelect, leading, style }: {
                   onPress={() => { Haptics.selectionAsync().catch(() => {}); onSelect(index); }}
                   activeOpacity={0.7}
                   style={[s.item, on && { backgroundColor: theme.fill }]}
+                  hitSlop={{ top: 6, bottom: 6 }}
                   accessibilityRole="tab"
                   accessibilityState={{ selected: on }}
                   accessibilityLabel={label}>
-                  <Text style={[s.itemText, { color: on ? theme.accent : theme.textSecondary }]} numberOfLines={1} allowFontScaling={false}>
+                  <Text style={[s.itemText, { color: on ? theme.accent : theme.textSecondary }]} numberOfLines={1} maxFontSizeMultiplier={1.4}>
                     {label}
                   </Text>
                 </TouchableOpacity>
@@ -89,13 +90,13 @@ export function SectionBar({ names, active, onSelect, leading, style }: {
 
 const s = StyleSheet.create({
   wrap: { overflow: 'hidden', borderBottomWidth: StyleSheet.hairlineWidth },
-  row: { height: 52, flexDirection: 'row', alignItems: 'center' },
-  track: { flex: 1, height: 52, justifyContent: 'center' },
+  row: { minHeight: 52, flexDirection: 'row', alignItems: 'center' },
+  track: { flex: 1, minHeight: 52, justifyContent: 'center' },
   items: { alignItems: 'center', gap: 4, paddingLeft: 6, paddingRight: 24 },
   // Sin «volver», el texto de la primera sección cae en el margen de 16.
   itemsAlone: { paddingLeft: 4 },
   // Texto como pestaña; la actual, en el gris de lo elegido. El peso no cambia.
-  item: { height: 32, paddingHorizontal: 12, borderRadius: Radius.section, borderCurve: 'continuous', justifyContent: 'center' },
+  item: { minHeight: 32, paddingHorizontal: 12, borderRadius: Radius.section, borderCurve: 'continuous', justifyContent: 'center' },
   itemText: { fontSize: 15, lineHeight: 20, fontWeight: '500' },
   fade: { position: 'absolute', top: 0, bottom: 0, width: 28 },
   fadeStart: { left: 0 },

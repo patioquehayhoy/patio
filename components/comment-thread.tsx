@@ -125,9 +125,10 @@ function makeStyles(t: Theme) {
     author: { flexShrink: 1, minWidth: 0, fontSize: AUTHOR_SIZE, lineHeight: 16, fontWeight: '700', color: t.text },
     authorLink: { flexShrink: 1, minWidth: 0 },
     text: { marginTop: 2, fontSize: 13, lineHeight: 18, color: t.textSecondary },
-    actions: { height: 28, paddingLeft: 8, flexDirection: 'row', alignItems: 'center', gap: 4 },
+    // Con letra grande las acciones bajan de renglón y crecen (nunca se enciman).
+    actions: { minHeight: 28, paddingLeft: 8, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 4 },
     time: { paddingHorizontal: 4, fontSize: 11, lineHeight: 14, color: t.textMute },
-    textAction: { height: 28, paddingHorizontal: 4, justifyContent: 'center' },
+    textAction: { minHeight: 28, paddingHorizontal: 4, justifyContent: 'center' },
     textActionLabel: { fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary },
     // El campo cierra la caja: 12 abajo, como a los lados (la caja deja 4 y el renglón 8),
     // y en la esquina su curva es la de la caja menos 12.

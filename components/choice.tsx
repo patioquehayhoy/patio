@@ -63,6 +63,8 @@ export function DayDots({ days, onToggle, words }: { days: readonly number[]; on
             onPress={() => onToggle(day.id)}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: on }}
+            accessibilityShowsLargeContentViewer
+            accessibilityLargeContentTitle={day.label}
             accessibilityLabel={words ? `${day.label}: ${on ? words.on : words.off}` : day.label}>
             <Text style={[s.dayText, { color: on ? '#FFFFFF' : theme.textSecondary }]} maxFontSizeMultiplier={1.2}>{day.short}</Text>
           </TouchableOpacity>
@@ -95,6 +97,8 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
             onPress={() => onChange(option.key)}
             accessibilityRole={role}
             accessibilityState={role === 'tab' ? { selected: on } : { checked: on }}
+            accessibilityShowsLargeContentViewer
+            accessibilityLargeContentTitle={option.label}
             accessibilityLabel={option.label}>
             <Text style={[s.segmentText, { color: on ? theme.text : theme.textSecondary }]} maxFontSizeMultiplier={1.3}>{option.label}</Text>
           </TouchableOpacity>
@@ -134,6 +138,8 @@ export function IconTabs<K extends string>({ options, value, onChange, style, on
             onPress={() => onChange(option.key)}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
+            accessibilityShowsLargeContentViewer
+            accessibilityLargeContentTitle={option.label}
             accessibilityLabel={option.label}>
             {(() => {
               const icon = on ? option.iconOn ?? option.icon : option.icon;

@@ -52,7 +52,7 @@ export function Constancy({ data, weekly, closedDays, c }: { data: BusinessDays;
 
   return (
     <View style={s.padded}>
-      <Text style={s.title}>{noWidow(title)}</Text>
+      <Text style={s.title} accessibilityRole="header">{noWidow(title)}</Text>
       <Text style={s.sub}>{noWidow('Un círculo por día; los días que cierras no rompen la racha')}</Text>
       <View
         style={s.heat}

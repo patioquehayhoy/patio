@@ -45,7 +45,7 @@ export function DishPhotoFix({ photo, dish, dishOptions, onClose, onSave }: {
 
   return (
     <Modal visible={!!photo} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
-      <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined} onAccessibilityEscape={onClose}>
         <View style={s.nav}>
           <View style={s.navSpacer} />
           <GlassIcon name="close" label="Cerrar" onPress={onClose} />

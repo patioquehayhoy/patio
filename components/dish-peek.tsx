@@ -69,7 +69,8 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
     <Animated.View
       pointerEvents={sticky ? 'auto' : 'none'}
       style={[StyleSheet.absoluteFillObject, s.layer, { opacity }]}
-      accessibilityViewIsModal={sticky}>
+      accessibilityViewIsModal={sticky}
+      onAccessibilityEscape={sticky ? onClose : undefined}>
       <BlurView intensity={theme.isDark ? 24 : 32} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
       <Pressable
         style={[

@@ -17,11 +17,15 @@ import {
   TouchableOpacity,
   View,
   useWindowDimensions,
+  ScrollView,
+  type StyleProp,
+  type ViewStyle,
   type ImageSourcePropType,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
 
 import { Button } from '@/components/button';
 import { Contour } from '@/components/group';
@@ -87,7 +91,9 @@ function toState(permission: { granted: boolean; canAskAgain: boolean } | null):
 
 export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  const large = fontScale > 1.2;
+  const reduce = useReduceMotion();
   const [step, setStep] = useState<Step>('tour');
   const [page, setPage] = useState(0);
   const [pageHeight, setPageHeight] = useState(0);
@@ -137,7 +143,7 @@ export default function OnboardingScreen() {
   }, [step]);
 
   const nextSlide = () => {
-    if (page < slides.length - 1) pager.current?.scrollToIndex({ index: page + 1, animated: true });
+    if (page < slides.length - 1) pager.current?.scrollToIndex({ index: page + 1, animated: !reduce });
     else go('permisos');
   };
 
@@ -195,16 +201,19 @@ export default function OnboardingScreen() {
                   onMomentumScrollEnd={onPageEnd}
                   getItemLayout={(_, index) => ({ length: width, offset: width * index, index })}
                   renderItem={({ item }) => (
-                    <View style={[s.slide, { width, height: pageHeight, paddingTop: insets.top + 28 }]}>
+                    <Page large={large} style={{ width, height: pageHeight }} contentStyle={[s.slide, { paddingTop: insets.top + 28 }]}>
                       <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow(item.title)}</Text>
-                      <View style={s.frame}>
+                      <View style={[s.frame, large && s.frameLarge]}>
                         <ImageBackground source={item.photo} style={StyleSheet.absoluteFill} resizeMode="cover">
                           <LinearGradient colors={['rgba(0,0,0,0.05)', 'rgba(0,0,0,0.0)', 'rgba(0,0,0,0.55)']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
-                          <SlideArt art={item.art} />
+                          {/* Es un dibujo de ejemplo: no se lee como un lugar de verdad. */}
+                          <View style={StyleSheet.absoluteFill} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                            <SlideArt art={item.art} />
+                          </View>
                         </ImageBackground>
                       </View>
                       <RichBody segments={item.body} />
-                    </View>
+                    </Page>
                   )}
                 />
               )}
@@ -220,7 +229,7 @@ export default function OnboardingScreen() {
         )}
 
         {step === 'permisos' && (
-          <View style={[s.page, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}>
+          <Page large={large} style={s.fill} contentStyle={[s.page, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 20 }]}>
             <Image source={MARK} style={s.mark} resizeMode="contain" accessibilityLabel="Patio" />
             <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>Permisos</Text>
             <Text style={s.lead} allowFontScaling={true}>{noWidow('Dos cosas y arrancamos.')}</Text>
@@ -234,7 +243,7 @@ export default function OnboardingScreen() {
                     activeOpacity={0.7}
                     onPress={() => void ask(row.key)}
                     accessibilityRole="button"
-                    accessibilityLabel={`${row.title}. ${state === 'denied' ? 'No la diste' : row.sub}`}
+                    accessibilityLabel={`${row.title}. ${state === 'denied' ? 'No la diste' : state === 'granted' ? `Permitida${row.key === 'notifications' ? 's' : ''}. ${row.sub}` : row.sub}`}
                     accessibilityHint={state === 'denied' ? 'Abre Ajustes' : undefined}
                     accessibilityState={{ checked: state === 'granted' }}>
                     {/* Opción C (Parco y Jev, 23 dic 2026; docs/design/permisos-c-estados-2026-12-23.png):
@@ -256,12 +265,12 @@ export default function OnboardingScreen() {
             </View>
             <View style={s.fill} />
             <GlassButton label="Continuar" disabled={routing} onPress={() => go('cuenta')} />
-          </View>
+          </Page>
         )}
 
         {step === 'cuenta' && (
-          <View style={[s.page, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 12 }]}>
-            <Collage photos={[PHOTO.b2, PHOTO.b6, PHOTO.b3, PHOTO.b8]} />
+          <Page large={large} style={s.fill} contentStyle={[s.page, { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 12 }]}>
+            <Collage photos={[PHOTO.b2, PHOTO.b6, PHOTO.b3, PHOTO.b8]} style={large && s.collageLarge} />
             <Image source={MARK} style={s.mark} resizeMode="contain" accessibilityLabel="Patio" />
             <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow('Crea tu cuenta')}</Text>
             <Text style={s.lead} allowFontScaling={true}>{noWidow('Para seguir lugares, reseñar y que no se te pierda ninguno.')}</Text>
@@ -269,11 +278,17 @@ export default function OnboardingScreen() {
               <GlassButton label="Crear cuenta" disabled={routing} onPress={() => void finish(true)} />
               <TextButton label="Quizás más tarde" onDark disabled={routing} onPress={() => void finish(false)} />
             </View>
-          </View>
+          </Page>
         )}
       </Animated.View>
     </View>
   );
+}
+
+// Un paso de la bienvenida: con letra grande se desplaza, para llegar siempre a sus botones.
+function Page({ large, style, contentStyle, children }: { large: boolean; style: StyleProp<ViewStyle>; contentStyle: StyleProp<ViewStyle>; children: ReactNode }) {
+  if (!large) return <View style={[style, contentStyle]}>{children}</View>;
+  return <ScrollView style={style} contentContainerStyle={[contentStyle, { flexGrow: 1 }]}>{children}</ScrollView>;
 }
 
 function RichBody({ segments }: { segments: Segment[] }) {
@@ -286,10 +301,10 @@ function RichBody({ segments }: { segments: Segment[] }) {
   );
 }
 
-function Collage({ photos }: { photos: ImageSourcePropType[] }) {
+function Collage({ photos, style }: { photos: ImageSourcePropType[]; style?: StyleProp<ViewStyle> }) {
   const [a, b, c, d] = photos;
   return (
-    <View style={s.collage}>
+    <View style={[s.collage, style]}>
       <View style={s.collageRow}>
         <Image source={a} style={s.collageCell} resizeMode="cover" />
         <Image source={b} style={s.collageCell} resizeMode="cover" />
@@ -373,7 +388,7 @@ const GUTTER = Layout.brand;
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.bgDark },
   fill: { flex: 1 },
-  page: { flex: 1, paddingHorizontal: GUTTER },
+  page: { paddingHorizontal: GUTTER },
   slide: { paddingHorizontal: GUTTER, paddingBottom: 8 },
   mark: { width: 53, height: 24, alignSelf: 'center', marginBottom: 24 },
   title: { ...Type.title, color: '#FFFFFF', textAlign: 'center' },
@@ -382,6 +397,9 @@ const s = StyleSheet.create({
   bold: { fontWeight: '700', color: '#FFFFFF' },
   frame: { flex: 1, marginVertical: 24, borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden', backgroundColor: '#161618' },
   footer: { paddingHorizontal: GUTTER },
+  // Con letra grande el paso se desplaza: la foto deja de repartirse el alto y toma uno fijo.
+  frameLarge: { flex: 0, height: 220 },
+  collageLarge: { flex: 0, height: 200 },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 8, marginBottom: 16 },
   dot: { width: 7, height: 7, borderRadius: 3.5, backgroundColor: 'rgba(255,255,255,0.28)' },
   dotOn: { backgroundColor: '#FFFFFF' },

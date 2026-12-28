@@ -1,6 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
-import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useState } from 'react';
+import { Image, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -47,6 +48,13 @@ export default function EntradaScreen() {
   // entrar; nadie está obligado a pasar por aquí.
   const handleCode = () => { router.push('/codigo'); };
 
+  // El logo va al centro exacto; solo si con letra grande el par de marca alcanzara los botones,
+  // se centra en el espacio libre de arriba.
+  const { height: windowHeight } = useWindowDimensions();
+  const [actionTop, setActionTop] = useState(0);
+  const [pairHeight, setPairHeight] = useState(0);
+  const overlapped = actionTop > 0 && windowHeight / 2 + LOGO_HEIGHT / 2 + 16 + pairHeight > actionTop;
+
   const handleDevFoodie = async () => {
     await saveUserRole('foodie').catch(() => {});
     router.replace('/explorar');
@@ -76,10 +84,10 @@ export default function EntradaScreen() {
 
       {/* Logo en el centro EXACTO de la pantalla (overlay independiente del
           layout); el par de marca cuelga debajo sin mover el ancla */}
-      <View style={s.brandOverlay} pointerEvents="none">
+      <View style={[s.brandOverlay, overlapped && { bottom: windowHeight - actionTop }]} pointerEvents="none">
         <View>
-          <Image source={LOGO_BLANCO} style={s.logo} resizeMode="contain" />
-          <View style={s.pairBelow}>
+          <Image source={LOGO_BLANCO} style={s.logo} resizeMode="contain" accessible accessibilityLabel="Patio" />
+          <View style={s.pairBelow} onLayout={(event) => setPairHeight(event.nativeEvent.layout.height)}>
             <Text style={s.claim} allowFontScaling={true}>{noWidow('¿Qué hay hoy?')}</Text>
             <Text style={s.tagline} allowFontScaling={true}>Saaaaaaabes.</Text>
           </View>
@@ -88,7 +96,7 @@ export default function EntradaScreen() {
 
       <View style={[s.content, { paddingBottom: insets.bottom + 16 }]}>
         {/* Acciones abajo */}
-        <View style={s.actions}>
+        <View style={s.actions} onLayout={(event) => setActionTop(event.nativeEvent.layout.y)}>
           <Button tone="glass" label="Entrar a Patio" onPress={handleStart} style={s.cta} />
           <TextButton label="¿Tienes un negocio?" onDark onPress={handleBusiness} accessibilityLabel="¿Tienes un negocio? Publica tu menú" />
           <TextButton label="Tengo un código" onDark onPress={handleCode} accessibilityLabel="Tengo un código de invitación" />
@@ -115,12 +123,14 @@ export default function EntradaScreen() {
   );
 }
 
+const LOGO_HEIGHT = 86;
+
 const s = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.bgDark },
   bg: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
   content: { flex: 1, paddingHorizontal: Layout.brand, justifyContent: 'flex-end' },
   brandOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
-  logo: { width: 230, height: 86 },
+  logo: { width: 230, height: LOGO_HEIGHT },
   pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 16 },
   claim: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: Colors.textDark },
   tagline: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: Colors.textSecondaryDark },

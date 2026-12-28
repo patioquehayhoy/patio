@@ -116,6 +116,7 @@ export default function Plan() {
       return count ? { label: count[2][0].toUpperCase() + count[2].slice(1), free: false, paid: count[1] } : { label: item, free: false, paid: true };
     }),
   ];
+  const spoken = (value: Cell) => (typeof value === 'string' ? value : value ? 'sí' : 'no');
   const cell = (value: Cell, strong: boolean) => typeof value === 'string'
     ? <Text style={[s.cell, { color: theme.text }]}>{value}</Text>
     : value ? <Ionicons name="checkmark" size={20} color={strong ? theme.accent : theme.text} />
@@ -160,7 +161,8 @@ export default function Plan() {
         <Text style={[s.col, s.colHead, { color: theme.textSecondary }]}>{free.name}</Text>
         <Text style={[s.col, s.colHead, { color: theme.textSecondary }]}>{paid.name}</Text>
       </View>
-      {rows.map((row) => <View key={row.label} style={[s.tableRow, { borderBottomColor: theme.sep }]}>
+      {rows.map((row) => <View key={row.label} style={[s.tableRow, { borderBottomColor: theme.sep }]}
+        accessible accessibilityLabel={`${row.label}: ${free.name} ${spoken(row.free)}, ${paid.name} ${spoken(row.paid)}`}>
         <Text style={[s.rowText, { color: theme.text }]}>{noWidow(row.label)}</Text>
         <View style={s.col}>{cell(row.free, false)}</View>
         <View style={s.col}>{cell(row.paid, true)}</View>

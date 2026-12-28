@@ -16,10 +16,18 @@ export function useMenuPreviewController() {
   const [patioId, setPatioId] = useState<string | null>(null);
   const [savedCarta, setSavedCarta] = useState<MenuData | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  // No se pudo leer lo de la calle: lo que se ve puede no traer el último cambio o la carta.
+  const [stale, setStale] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
+  const retry = useCallback(() => setAttempt((value) => value + 1), []);
 
   useFocusEffect(
     useCallback(() => {
+      // Cambia al tocar «Reintentar»: se vuelve a leer.
+      void attempt;
       let active = true;
+      setStale(false);
       const inMemory = getMenuData();
       if (inMemory) setMenuData(inMemory);
       else {
@@ -44,21 +52,23 @@ export function useMenuPreviewController() {
         fresh.then((raw) => {
           const menu = normalizeMenuData(raw);
           if (active && menu) setMenuData({ ...inMemory, ...menu });
-        }).catch(() => {}).finally(() => { if (active) setRefreshing(false); });
+        }).catch(() => { if (active) setStale(true); }).finally(() => { if (active) setRefreshing(false); });
       }
       if (fonditaId) {
         loadCarta(fonditaId)
           .then((raw) => { if (active) setSavedCarta(normalizeMenuData(raw)); })
-          .catch(() => {});
+          .catch(() => { if (active) setStale(true); });
       }
       return () => {
         active = false;
       };
-    }, [])
+    }, [attempt])
   );
 
   const { sections, carta, menuPrices, priceLabel, priceName } = posterFromMenu(menuData, savedCarta);
-  const fecha = new Date().toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
+  // La fecha es la del menú (hora de Ciudad de México), no la del teléfono al compartirlo.
+  const fecha = new Date(`${menuData?.localFecha ?? localMenuDate()}T12:00:00-06:00`)
+    .toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' }).toUpperCase();
 
   // Desde Menús o desde tu ficha: vuelve a donde estabas.
   const handleBack = useCallback(() => {
@@ -83,6 +93,8 @@ export function useMenuPreviewController() {
 
   return {
     refreshing,
+    stale,
+    retry,
     businessName,
     fecha,
     handleBack,

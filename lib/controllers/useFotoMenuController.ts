@@ -129,6 +129,7 @@ export function useFotoMenuController(handlers?: FotoMenuHandlers) {
   // analyze necesita volver a preparar la cámara desde el Alert sin ciclo de deps.
   const prepareCameraRef = useRef<() => Promise<boolean>>(async () => false);
   const choosePhotoRef = useRef<() => Promise<void>>(async () => {});
+  const analyzePagesRef = useRef<(pages: { uri: string; width?: number; height?: number }[]) => Promise<void>>(async () => {});
   // Cancelación humana durante la lectura (HIG: no obligar a esperar una
   // animación/proceso sin salida). Aborta la petición e ignora resultados tardíos.
   const requestRef = useRef(0);
@@ -192,16 +193,23 @@ export function useFotoMenuController(handlers?: FotoMenuHandlers) {
         ]);
         return;
       }
+      // Sin señal o con el servicio ocupado, las mismas fotos sirven: no se vuelven a escoger (y si
+      // ya se habían leído, no se cobran otra vez). Android admite tres botones: «Ahora no» cede su
+      // lugar y atrás queda en la cámara o en «Elegir de Fotos».
+      const status = (error as { status?: number }).status;
+      const samePhotos = error instanceof Error && error.name === 'AIServiceError' && (status === 0 || status === 503);
       Alert.alert(noWidow('No pudimos leerlo'), noWidow(error instanceof Error && error.name === 'AIServiceError' ? error.message : 'Prueba con otra foto o escríbelo a mano.'), [
+        ...(samePhotos ? [{ text: 'Reintentar', onPress: () => { void analyzePagesRef.current(pages); } }] : []),
         { text: 'Otra foto', onPress: () => {
           if (handlersRef.current?.photoSource === 'library') void choosePhotoRef.current();
           else void prepareCameraRef.current();
         } },
         { text: 'Escribirlo a mano', onPress: () => handlersRef.current?.onManual?.() },
-        { text: 'Ahora no', style: 'cancel', onPress: () => handlersRef.current?.onExit?.() },
+        ...(samePhotos ? [] : [{ text: 'Ahora no', style: 'cancel' as const, onPress: () => handlersRef.current?.onExit?.() }]),
       ]);
     }
   }, []);
+  analyzePagesRef.current = analyzePages;
   const analyze = useCallback((uri: string, width?: number, height?: number) => analyzePages([{ uri, width, height }]), [analyzePages]);
 
   const prepareCamera = useCallback(async (): Promise<boolean> => {

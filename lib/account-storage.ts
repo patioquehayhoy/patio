@@ -25,6 +25,8 @@ export const ACCOUNT_DATA_KEYS = [
   'patio:outbox:v1',
   // Las listas de otras personas que guardaste (lib/saved-lists.ts).
   'patio:saved-lists:v1',
+  // Lo que quedó sin publicar en este teléfono (lib/live-edits.ts, lib/review-draft.ts).
+  '@patio_live_edits', '@patio_review_drafts',
 ] as const;
 
 let pending: Promise<unknown> = Promise.resolve();

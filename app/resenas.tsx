@@ -4,7 +4,7 @@ import { router, Stack, useFocusEffect } from 'expo-router';
 import { useOpenTab } from '@/lib/navigation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { EmptyState } from '@/components/empty-state';
@@ -25,7 +25,7 @@ import { menuPublicationState, useMenuHistoryController } from '@/lib/controller
 import { demoPatioReviews } from '@/lib/controllers/usePatioDetailController';
 import { hasDish, likedDishPhoto } from '@/lib/liked-dish';
 import { getCartaData, getFonditaId, getFonditaName } from '@/lib/menu-store';
-import { PERIOD_LABELS, periodFromDaysAgo } from '@/lib/menu-tile';
+import { PERIOD_LABELS, periodFromDaysAgo, tileSize } from '@/lib/menu-tile';
 import { getPublicPatioReviews, replyToReview, type PublicPatioReview } from '@/lib/ratings';
 import { writeErrorMessage } from '@/lib/content-safety';
 import { getDemoPatioStats, type PatioStatsSnapshot } from '@/lib/patio-stats';
@@ -73,6 +73,7 @@ export default function ResenasScreen() {
   const openTab = useOpenTab();
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
+  const { fontScale } = useWindowDimensions();
   const c = fonderoPalette(theme.isDark);
   const { menus, loading: menusLoading } = useMenuHistoryController();
   const [reviews, setReviews] = useState<PublicPatioReview[]>([]);
@@ -274,13 +275,17 @@ export default function ResenasScreen() {
     const spokenTime = item.daysAgo === 0 ? 'hoy' : item.daysAgo === 1 ? 'hace 1 día' : `hace ${item.daysAgo} días`;
     const liked = isLike ? `${item.likeCount === 1 ? 'le dio' : 'le dieron'} me gusta a` : '';
     const photo = item.kind === 'promo' ? item.image ?? undefined : item.kind === 'like' && item.dishName ? likedDishPhoto(item.dishName, photoSources) : undefined;
+    // La reseña entera en una parada: quién, cuántas estrellas, qué dijo y cuándo.
+    const spokenReview = [`${item.author} calificó tu menú`, `${item.stars} de 5 estrellas`, item.note, item.tags.join(', '),
+      answered ? `${placeName} respondió: ${item.businessReply}` : '', spokenTime].filter(Boolean).join('. ');
+    const replying = item.canReply && !answered && replyingTo === item.userId;
     return (
+    <View key={item.key}>
     <Row
-      key={item.key}
       top
       lit={fresh}
       onPress={onPress}
-      accessibilityLabel={isLike ? `${item.spokenAuthor ?? item.author} ${liked} ${item.kind === 'promo' ? 'tu promoción' : item.dishName}, ${spokenTime}` : undefined}
+      accessibilityLabel={isLike ? `${item.spokenAuthor ?? item.author} ${liked} ${item.kind === 'promo' ? 'tu promoción' : item.dishName}, ${spokenTime}` : spokenReview}
       accessibilityHint={item.kind === 'promo'
         ? (item.onFicha ? 'Abre tu ficha en la promoción' : 'Abre quién le dio me gusta')
         : item.kind === 'like'
@@ -317,17 +322,20 @@ export default function ResenasScreen() {
             ))}
           </View>
         )}
-        {item.canReply && (
-          answered ? (
-            <Text style={[s.reply, { color: c.textSecondary }]}><Text style={[s.rowAuthor, { color: c.text }]}>{placeName}</Text> {item.businessReply}</Text>
-          ) : replyingTo === item.userId ? (
-            // El mismo campo de los comentarios, con su botón de enviar (Parco, 21 dic 2026: un
-            // botón y no «Publicar respuesta» escrito).
-            <CommentComposer value={reply} onChangeText={setReply} placeholder={`Responder a ${item.author}`} sending={sendingReply}
-              onSend={() => { void sendReply(item); }} sendLabel="Publicar respuesta" autoFocus maxLength={600} />
-          ) : null
+        {item.canReply && answered && (
+          <Text style={[s.reply, { color: c.textSecondary }]}><Text style={[s.rowAuthor, { color: c.text }]}>{placeName}</Text> {item.businessReply}</Text>
         )}
     </Row>
+      {replying && (
+        // El mismo campo de los comentarios, con su botón de enviar (Parco, 21 dic 2026: un botón y
+        // no «Publicar respuesta» escrito). Fuera de la fila, que es un solo botón: adentro,
+        // VoiceOver no llegaba al campo ni a enviar. Se queda en la columna del texto.
+        <View style={[s.replyRow, { paddingLeft: Layout.inset + tileSize(fontScale) + Layout.gap }]}>
+          <CommentComposer value={reply} onChangeText={setReply} placeholder={`Responder a ${item.author}`} sending={sendingReply}
+            onSend={() => { void sendReply(item); }} sendLabel="Publicar respuesta" autoFocus maxLength={600} style={s.replyComposer} />
+        </View>
+      )}
+    </View>
     );
   };
 
@@ -371,5 +379,8 @@ const s = StyleSheet.create({
   reviewNote: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400' },
   // La respuesta, como en la ficha: el nombre del negocio y lo que contestó.
   reply: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400' },
+  // A 8 del texto de la reseña y con 20 abajo, como cuando iba adentro de la fila.
+  replyRow: { paddingRight: Layout.inset, paddingBottom: Layout.inset },
+  replyComposer: { marginTop: -4 },
 
 });

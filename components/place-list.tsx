@@ -119,7 +119,7 @@ export function usePlaceActions(removal?: PlaceRemoval, extras: PlaceExtraAction
  * Una fila de lugar, igual en Mapa, Vistos y listas. Con varias sucursales, la colonia y la
  * distancia son de la que te queda más cerca, la misma que enseña su ficha (Parco, 13 dic 2026).
  */
-export function PlaceRow({ patio, where, dish, peek, note, noteSlot, inList = false, actions, distance = false, onPress, onPressIn, onPressOut, onLayout }: {
+export function PlaceRow({ patio, where, dish, peek, note, noteSlot, writing = false, inList = false, actions, distance = false, onPress, onPressIn, onPressOut, onLayout }: {
   patio: Patio;
   /** Cuál de sus sucursales, si la pantalla ya lo sabe (al buscar en el Mapa). */
   where?: PlaceWhere;
@@ -130,6 +130,8 @@ export function PlaceRow({ patio, where, dish, peek, note, noteSlot, inList = fa
    * escribiste), como en Notion (25 dic 2026). VoiceOver la lee aparte.
    */
   noteSlot?: ReactNode;
+  /** Se está escribiendo en `noteSlot`: la fila deja de ser un solo elemento para que VoiceOver llegue al campo. */
+  writing?: boolean;
   /**
    * En una lista (la tuya o la de alguien más): el nombre, una línea gris con colonia,
    * estrellas y precio, y la nota de quien la armó. Sin columna de precio ni horario: lo que
@@ -163,6 +165,7 @@ export function PlaceRow({ patio, where, dish, peek, note, noteSlot, inList = fa
       top
       rowRef={removal ? undefined : actions.rowRef(patio.id)}
       lead={<PatioIdentityIcon patio={patio} />}
+      accessible={!writing}
       accessibilityLabel={dish
         ? [dish.name, dishPrice, `en ${patio.name}`, area, distanceLabel].filter(Boolean).join(', ')
         : [patioCardAccessibilityLabel(patio, { area, distanceLabel, friendsLabel: inList ? '' : friendsSpoken(friends) }), note ? `Nota: ${note}` : ''].filter(Boolean).join('. ')}

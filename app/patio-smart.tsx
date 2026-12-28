@@ -11,7 +11,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Location from 'expo-location';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, Image, Keyboard, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Keyboard, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BusinessPaymentSelector } from '@/components/business-payment-selector';
@@ -108,7 +108,7 @@ function StepHeader({ colors, title, subtitle }: {
 }) {
   return (
     <View style={s.headerBlock}>
-      <Text style={[s.title, { color: colors.text }]} maxFontSizeMultiplier={1.35}>
+      <Text style={[s.title, { color: colors.text }]} accessibilityRole="header" maxFontSizeMultiplier={1.35}>
         {noWidow(title)}
       </Text>
       <Text style={[s.subtitle, { color: colors.textSecondary }]} maxFontSizeMultiplier={1.6}>
@@ -134,6 +134,8 @@ export default function PatioSmartScreen() {
   const colors = fonderoPalette(theme.isDark);
   const insets = useSafeAreaInsets();
   const [stage, setStage] = useState<Stage>('name');
+  const { height: windowHeight } = useWindowDimensions();
+  const [nameHeight, setNameHeight] = useState(0);
   const [nameError, setNameError] = useState('');
   const [placePhoto, setPlacePhoto] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -326,16 +328,22 @@ export default function PatioSmartScreen() {
         <View style={s.finishIdentity} pointerEvents="none">
           <Text
             style={s.finishName}
+            accessibilityRole="header"
+            onLayout={(event) => setNameHeight(event.nativeEvent.layout.height)}
             maxFontSizeMultiplier={1.25}>
             {noWidow(businessName)}
           </Text>
         </View>
 
-        <View style={[s.finishContent, { paddingBottom: insets.bottom + 24 }]}>
+        {/* Anclado abajo y nunca encima del nombre: con letra grande se desplaza. */}
+        <ScrollView
+          bounces={false}
+          style={[s.finishContent, { maxHeight: (windowHeight - nameHeight) / 2 - 8 }]}
+          contentContainerStyle={[s.finishInner, { paddingBottom: insets.bottom + 24 }]}>
           {/* La primera vez se vende la foto: es lo que Patio hace mejor
               (lee el menú solo). Una primaria y una secundaria, como pide la
               regla de celebraciones; los datos se editan con «volver». */}
-          <Text style={s.finishTitle} maxFontSizeMultiplier={1.35}>
+          <Text style={s.finishTitle} accessibilityRole="header" maxFontSizeMultiplier={1.35}>
             {noWidow('Tómale foto a tu menú.')}
           </Text>
           <Text style={s.finishBody} maxFontSizeMultiplier={1.6}>
@@ -344,7 +352,7 @@ export default function PatioSmartScreen() {
           <Button label="Tomar foto del menú" maxFontSizeMultiplier={1.3} onPress={() => { openTab('/hoy'); router.push({ pathname: '/foto-menu', params: { source: 'camera' } }); }} style={s.finishButton} />
           {/* La cámara ya trae Fotos y «A mano»; aquí solo la salida. */}
           <TextButton label="Ahora no" onDark onPress={() => openTab('/hoy')} numberOfLines={1} maxFontSizeMultiplier={1.3} style={s.finishEdit} />
-        </View>
+        </ScrollView>
       </View>
     );
   }
@@ -356,7 +364,7 @@ export default function PatioSmartScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <View style={[s.nav, { paddingTop: insets.top + 8 }]}>
         <GlassIcon name={stage === 'name' ? 'close' : 'chevron-back'} label={stage === 'name' ? 'Cerrar' : 'Volver'} onPress={goBack} />
-        <View style={s.progress} accessibilityLabel={`Paso ${stepIndex + 1} de ${STEP_COUNT}`}>
+        <View style={s.progress} accessible accessibilityLabel={`Paso ${stepIndex + 1} de ${STEP_COUNT}`}>
           {Array.from({ length: STEP_COUNT }, (_, step) => step).map((step) => (
             <View
               key={step}
@@ -654,7 +662,8 @@ const s = StyleSheet.create({
   finishBack: { position: 'absolute', left: Layout.navSide, zIndex: 2 },
   finishIdentity: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 32 },
   finishName: { ...Type.celebration, maxWidth: 350, color: '#fff', textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.28)', textShadowOffset: { width: 0, height: 2 }, textShadowRadius: 16 },
-  finishContent: { position: 'absolute', left: Layout.screen, right: Layout.screen, bottom: 0, alignItems: 'center' },
+  finishContent: { position: 'absolute', left: Layout.screen, right: Layout.screen, bottom: 0, flexGrow: 0 },
+  finishInner: { alignItems: 'center' },
   finishTitle: { color: '#fff', ...Type.section, textAlign: 'center' },
   finishBody: { maxWidth: 340, color: Colors.textSecondaryDark, marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', textAlign: 'center' },
   finishButton: { alignSelf: 'stretch', marginTop: 24 },

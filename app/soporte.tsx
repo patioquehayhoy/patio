@@ -129,7 +129,7 @@ export default function SoporteScreen() {
           <Group style={s.firstGroup}>{(topic.id === IDEAS.id ? [...topic.reasons, { title: 'Otra idea' }] : [...topic.reasons, OTHER]).map((item) => optionRow(item.title, item.title, () => pickReason(item)))}</Group>
         </ScrollView>
       ) : !contact ? (
-        <View style={[s.content, { flex: 1, paddingBottom: insets.bottom + 16 }]}>
+        <ScrollView contentContainerStyle={[s.content, s.fill, { paddingBottom: insets.bottom + 16 }]}>
           <Group padded style={s.firstGroup}>
             <Text style={[s.answerTitle, { color: theme.text }]}>{noWidow(reason.title)}</Text>
             <Text style={[s.answerBody, { color: theme.textSecondary }]}>{noWidow(reason.answer ?? '')}</Text>
@@ -137,9 +137,9 @@ export default function SoporteScreen() {
           <View style={{ flex: 1 }} />
           <Button label="Ya quedó, gracias" tone="ink" onPress={() => leave('/ajustes')} style={s.send} />
           <Button label="Necesito más ayuda" tone="neutral" onPress={() => setWriting(true)} style={s.send} />
-        </View>
+        </ScrollView>
       ) : (
-        <View style={[s.content, { flex: 1, paddingBottom: insets.bottom + 16 }]}>
+        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, s.fill, { paddingBottom: insets.bottom + 16 }]}>
           <Group style={s.firstGroup}><Row lead={<IconTile icon={topic.icon} />} title={reason.title} strong sub={topic.title} /></Group>
           {topic.askFrequency && <>
             <GroupLabel>¿Cada cuánto pasa?</GroupLabel>
@@ -170,7 +170,7 @@ export default function SoporteScreen() {
           <View style={{ flex: 1 }} />
           <Button label="Enviar por correo" disabled={!canSend} style={s.send}
             onPress={() => { void Linking.openURL(encodedMail).catch(() => Alert.alert(noWidow('No pudimos abrir el correo'), noWidow(`Puedes escribirnos a ${SUPPORT_EMAIL}.`))); }} />
-        </View>
+        </ScrollView>
       )}
     </KeyboardAvoidingView>
   );
@@ -180,7 +180,8 @@ const s = StyleSheet.create({
   root: { flex: 1 },
   content: { paddingHorizontal: Layout.screen },
   firstGroup: { marginTop: 8 },
-  chips: { flexDirection: 'row', gap: 8 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  fill: { flexGrow: 1 },
   credits: { marginTop: 24, fontSize: 12, lineHeight: 16, fontWeight: '400', textAlign: 'center' },
   answerTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700' },
   answerBody: { marginTop: 4, fontSize: 15, lineHeight: 20, fontWeight: '400' },

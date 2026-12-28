@@ -190,7 +190,7 @@ function PublicCollection() {
             if (toastScrollY.current === null) toastScrollY.current = y;
             else if (Math.abs(y - toastScrollY.current) > 48) setSavedToast(false);
           } : undefined}>
-          <Text style={[s.title, { color: theme.text }]}>{noWidow(item.title)}</Text>
+          <Text style={[s.title, { color: theme.text }]} accessibilityRole="header">{noWidow(item.title)}</Text>
           {/* Lo que escribió, como texto de nota (17/22): una frase o toda una nota, en párrafos; pasando
               de seis renglones, «… más» la abre ahí mismo (Parco, 25 dic 2026). */}
           {!!item.description && <ClampedNote text={item.description} lines={6} style={[s.desc, { color: theme.text }]} containerStyle={s.descBox} />}

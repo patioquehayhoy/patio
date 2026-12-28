@@ -91,6 +91,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     data,
     draftSaveState,
     declineLink,
+    discardEdits,
     dismissUndo,
     fillKnownPhotos,
     flushDraft,
@@ -617,7 +618,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   };
   const leaveOptions = [
     ...(menuEmpty ? [] : [{ label: 'Actualizar menú', icon: 'checkmark-circle-outline' as const, afterDismiss: true, onPress: () => publishWithPhotos() }]),
-    { label: 'Descartar cambios', icon: 'trash-outline' as const, destructive: true, afterDismiss: true, onPress: onBack },
+    { label: 'Descartar cambios', icon: 'trash-outline' as const, destructive: true, afterDismiss: true, onPress: () => { discardEdits(); onBack(); } },
   ];
   // Android: el botón de atrás hace lo mismo que «‹» o «×».
   const backRef = useRef(leave);
@@ -942,9 +943,15 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             accessibilityActions={[
               ...(index > 0 ? [{ name: 'moveUp', label: 'Subir' }] : []),
               ...(index < section.platillos.length - 1 ? [{ name: 'moveDown', label: 'Bajar' }] : []),
+              // Lo mismo que deslizar la fila: VoiceOver no desliza.
+              ...(live && !section.carta ? [{ name: 'soldOut', label: dish.agotado ? 'Ya hay' : 'Se acabó' }] : []),
+              { name: 'delete', label: 'Eliminar' },
             ]}
             onAccessibilityAction={(event) => {
-              const direction = event.nativeEvent.actionName === 'moveUp' ? -1 : event.nativeEvent.actionName === 'moveDown' ? 1 : 0;
+              const action = event.nativeEvent.actionName;
+              if (action === 'soldOut') { void setSoldOut([dish.id], !dish.agotado); return; }
+              if (action === 'delete') { smoothly(); removeDish(section.id, dish.id); return; }
+              const direction = action === 'moveUp' ? -1 : action === 'moveDown' ? 1 : 0;
               if (direction) moveDishTo(dish.id, section.id, index + direction);
             }}
           />

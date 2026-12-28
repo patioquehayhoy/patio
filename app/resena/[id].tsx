@@ -21,6 +21,7 @@ import { getRatedPatioIds, MAX_REVIEW_PHOTOS, savePatioRating } from '@/lib/rati
 import { pickPhotos, PlacePhotoPermissionError, type PlacePhotoSource } from '@/lib/place-photo';
 import { similarPlaces } from '@/lib/recommendations';
 import { writeErrorMessage } from '@/lib/content-safety';
+import { loadReviewDraft, saveReviewDraft } from '@/lib/review-draft';
 import { reviewTags } from '@/lib/review-tags';
 import { SPEND_OPTIONS, type SpendBucket } from '@/lib/spend';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
@@ -108,6 +109,34 @@ function ResenaContent() {
     fetchFonditaById(cleanId).then((found) => { if (found) setPatio(found); });
   }, [cleanId]);
 
+  // Lo escrito se guarda en el teléfono, por lugar, y vuelve al reabrir; publicarlo lo borra.
+  // Nada se guarda antes de leer lo que había, para no pisarlo.
+  const [draftRead, setDraftRead] = useState(false);
+  const draftDone = useRef(false);
+  useEffect(() => {
+    if (!cleanId) return;
+    let active = true;
+    loadReviewDraft(cleanId)
+      .then((draft) => {
+        if (!active || !draft) return;
+        // Lo que ya tocaste (o las estrellas con que entraste) manda.
+        const kept = initialStars || draft.stars;
+        setStars((current) => current || kept);
+        if ((draft.stars <= 3) === (kept <= 3)) setSelected((current) => (current.length ? current : draft.selected));
+        setNote((current) => current || draft.note);
+        setSpend((current) => current ?? draft.spend);
+        setPhotos((current) => (current.length ? current : draft.photos));
+      })
+      .catch(() => {})
+      .finally(() => { if (active) setDraftRead(true); });
+    return () => { active = false; };
+  }, [cleanId, initialStars]);
+  useEffect(() => {
+    if (!cleanId || !draftRead || draftDone.current) return;
+    const written = stars > 0 || selected.length > 0 || !!note.trim() || photos.length > 0 || spend !== null;
+    saveReviewDraft(cleanId, written ? { stars, selected, note, spend, photos } : null).catch(() => {});
+  }, [cleanId, draftRead, stars, selected, note, spend, photos]);
+
   const { label: tagLabel, tags: TAGS } = reviewTags(patio?.categories ?? [], stars);
 
   const pressStar = (n: number) => {
@@ -182,6 +211,8 @@ function ResenaContent() {
     setSaving(true);
     try {
       await savePatioRating(cleanId, { stars, reasons: selected, note, photos, ...(spend ? { spend } : {}) });
+      draftDone.current = true;
+      saveReviewDraft(cleanId, null).catch(() => {});
       track('review_published', { negocio_id: cleanId, stars, photos: photos.length, note: !!note?.trim() });
       // La primera reseña: ofrecer «Tus visitas» (al salir te preguntamos; cuenta en «Qué tan lleno»).
       void offerVisitsOnce();
@@ -257,14 +288,14 @@ function ResenaContent() {
         onContentSizeChange={edges.onContentSizeChange}
         onScroll={edges.onScroll}
         scrollEventThrottle={16}>
-        <Text style={s.title} allowFontScaling={true}>{noWidow(`¿Cómo estuvo ${patio?.name ?? 'tu visita'}?`)}</Text>
+        <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow(`¿Cómo estuvo ${patio?.name ?? 'tu visita'}?`)}</Text>
         {!!subtitle && <Text style={s.subtitle} allowFontScaling={true}>{subtitle}</Text>}
 
         <View style={s.starsRow}>
           {[1, 2, 3, 4, 5].map((n) => {
             const active = n <= stars;
             return (
-              <TouchableOpacity key={n} activeOpacity={0.7} onPress={() => pressStar(n)} accessibilityRole="button" accessibilityLabel={`${n} ${n === 1 ? 'estrella' : 'estrellas'}`} accessibilityState={{ selected: active }}>
+              <TouchableOpacity key={n} activeOpacity={0.7} onPress={() => pressStar(n)} accessibilityRole="button" accessibilityLabel={`${n} ${n === 1 ? 'estrella' : 'estrellas'}`} accessibilityState={{ selected: n === stars }}>
                 <View style={s.star}>
                   <Ionicons name={active ? 'star' : 'star-outline'} size={32} color={active ? theme.accent : theme.textMute} />
                 </View>

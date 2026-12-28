@@ -11,6 +11,7 @@ import { Layout, Type, useTheme } from '@/lib/theme';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
+import { LoadError, RetryLine } from '@/components/load-error';
 import { TextButton } from '@/components/text-button';
 import { GlassIcon } from '@/components/glass-icon';
 import { PosterCard } from '@/components/menu-poster-card';
@@ -27,7 +28,7 @@ export default function PreviewScreen() {
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
   const s = makeStyles(c);
-  const { businessName, fecha, handleBack, handleOpenProfile, handleShare, menuPrices, patioId, priceLabel, priceName, sections, carta, refreshing } = useMenuPreviewController();
+  const { businessName, fecha, handleBack, handleOpenProfile, handleShare, menuPrices, patioId, priceLabel, priceName, sections, carta, refreshing, stale, retry } = useMenuPreviewController();
   const posterRef = useRef<View>(null);
   const [sharing, setSharing] = useState(false);
 
@@ -52,6 +53,16 @@ export default function PreviewScreen() {
   };
 
   if (sections.length === 0) {
+    // Sin señal no se sabe si hay menú: nunca se dice que falta publicarlo.
+    if (stale) {
+      return (
+        <View style={[s.root, { paddingTop: insets.top + 6 }]}>
+          <Stack.Screen options={{ headerShown: false }} />
+          <View style={s.errorTop}><GlassIcon name="chevron-back" label="Volver" onPress={handleBack} /></View>
+          <LoadError title="No pudimos ver tu menú" onRetry={retry} />
+        </View>
+      );
+    }
     return (
       <View style={[s.root, s.emptyRoot, { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 24 }]}>
         <Stack.Screen options={{ headerShown: false }} />
@@ -81,6 +92,7 @@ export default function PreviewScreen() {
       {/* El póster es un objeto compartible real: la acción principal genera
           un JPG y abre la hoja nativa de iOS. */}
       <ActionBar>
+        {stale && <RetryLine text="Puede no estar al día" onRetry={retry} style={s.stale} />}
         <Button label="Compartir como imagen" icon="arrow-redo-outline" busy={sharing || refreshing} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'} />
         <TextButton label="Ver en mi perfil" onPress={handleOpenProfile} disabled={!patioId} style={s.shareLink} />
       </ActionBar>
@@ -104,5 +116,7 @@ function makeStyles(c: FonderoColors) {
 
   posterWrap: { alignItems: 'center', paddingHorizontal: Layout.screen },
   shareLink: { marginTop: 4 },
+  stale: { alignSelf: 'center' },
+  errorTop: { paddingHorizontal: Layout.navSide, alignItems: 'flex-start' },
   });
 }

@@ -2,6 +2,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2';
 import { consumeAIRequest, returnAIRequest } from '../_shared/ai-quota.ts';
 import { requireUser } from '../_shared/auth.ts';
 import { corsHeaders, errorResponse, readJson } from '../_shared/http.ts';
+import { claimRead, releaseRead, saveRead, type Claim } from './replay.ts';
 
 const MODEL = 'claude-sonnet-4-6';
 // Para comparar (6 dic 2026), como dish-diet: con el secreto de Vault en `x-patio-secret`
@@ -433,6 +434,7 @@ Deno.serve(async (request) => {
 
   const started = Date.now();
   let charged: { auth: Awaited<ReturnType<typeof requireUser>>; count: number } | null = null;
+  let claim: Claim | undefined;
   let modelStarted = 0;
   let progress: Progress[] = [];
   try {
@@ -448,7 +450,12 @@ Deno.serve(async (request) => {
     const apiKey = Deno.env.get('ANTHROPIC_API_KEY');
     if (!apiKey) throw new Error('ANTHROPIC_API_KEY no está configurada');
 
+    const deadline = started + SERVER_BUDGET_MS;
     if (auth) {
+      // Ya leída (la respuesta no llegó al teléfono): se entrega sin cobrar.
+      const known = await claimRead(auth.admin, auth.user.id, body.requestId, deadline);
+      if (known.result) return Response.json(known.result, { headers: { ...corsHeaders, 'content-type': 'application/json' } });
+      claim = known.claim;
       await consumeAIRequest(auth, 'read-menu', pages.length);
       charged = { auth, count: pages.length };
     }
@@ -457,7 +464,6 @@ Deno.serve(async (request) => {
     // cuántos tokens escribe el modelo. Sin datos de la persona ni del menú.
     modelStarted = Date.now();
     const tipo = typeof body.tipo === 'string' ? body.tipo : null;
-    const deadline = started + SERVER_BUDGET_MS;
     progress = pages.map(() => ({ intentos: 0, ms_primer_texto: 0, caracteres: 0, tokens_salida: 0 }));
     const read = await Promise.all(pages.map((page, index) => readPage(apiKey, page, tipo, deadline, progress[index], modelStarted, model)));
     const modelMs = Date.now() - modelStarted;
@@ -479,6 +485,7 @@ Deno.serve(async (request) => {
       platillos: result.secciones.reduce((total, section) => total + section.platillos.length, 0),
       hojas_detalle: progress,
     }));
+    if (claim) await saveRead(claim, result);
     // Sin datos de la persona ni del menú: la app de desarrollo lo muestra para medir.
     const tiempos = { ms_total: Date.now() - started, ms_antes_del_modelo: modelStarted - started, ms_modelo: modelMs, hojas: progress };
     return Response.json({ ...result, tiempos, ...(trial ? { uso: { modelo: model, ...tokens } } : {}) }, { headers: { ...corsHeaders, 'content-type': 'application/json' } });
@@ -490,6 +497,7 @@ Deno.serve(async (request) => {
       devuelta: !!(charged && error instanceof ReadUnavailable),
       ...tiempos,
     }));
+    if (claim) await releaseRead(claim).catch(() => {});
     if (error instanceof ReadUnavailable) {
       if (charged) await returnAIRequest(charged.auth, 'read-menu', charged.count).catch(() => {});
       return Response.json({ error: 'No pudimos terminar de leerlo. No se descontó de tus lecturas; inténtalo otra vez en un momento.', tiempos }, { status: 503, headers: corsHeaders });

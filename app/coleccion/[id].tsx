@@ -481,7 +481,7 @@ function CollectionPage() {
         {!!patios.length && (
           <Group style={s.places}>
             {patios.map((patio) => (
-              <PlaceRow key={patio.id} patio={patio} note={item.notes?.[patio.id]} inList actions={actions} onPress={() => openPlace(patio)}
+              <PlaceRow key={patio.id} patio={patio} note={item.notes?.[patio.id]} inList writing={noteFor === patio.id} actions={actions} onPress={() => openPlace(patio)}
                 noteSlot={<PlaceNoteSlot patio={patio} note={noteOf(patio.id)} editing={noteFor === patio.id} draft={placeDraft}
                   onEdit={() => editNote(patio.id)} onChange={changePlaceDraft} onEnd={() => endNote(patio.id)} />} />
             ))}

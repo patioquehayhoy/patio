@@ -272,6 +272,46 @@ test('declining vegetarian is a saved edit and does not become an unanswered que
   runtime.unmount();
 });
 
+test('changes to a live menu survive closing the app and are offered back, not published', async () => {
+  const alerts = [];
+  const open = (values) => {
+    const runtime = hookRuntime();
+    const f = fixture({ dev: true, overrides: {
+      react: runtime.react,
+      'react-native': { Alert: { alert: (...args) => alerts.push(args) } },
+      '@/lib/user-store': { getFonditaId: () => null },
+      '@/lib/db': {},
+    } });
+    for (const [key, value] of values) f.values.set(key, value);
+    const { useFonderoMenuDraftController } = f.load('lib/controllers/useFonderoMenuDraftController.ts');
+    const initial = { ...menu('Mole'), localDraftId: 'draft:live', localLive: true };
+    return { f, runtime, render: () => runtime.render(() => useFonderoMenuDraftController(initial)) };
+  };
+  const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
+  const first = open([]);
+  first.render();
+  await settle();
+  first.render().patchDish('section', 'dish', { precio: '95' });
+  await first.render().flushDraft();
+  first.runtime.unmount();
+  await settle();
+  assert.equal(alerts.length, 0);
+  assert.equal(first.f.values.get('@patio_menu_history'), undefined, 'nothing is published or saved over the menu');
+
+  const again = open(first.f.values);
+  again.render();
+  await settle();
+  assert.equal(again.render().data.secciones[0].platillos[0].precio, '');
+  alerts.at(-1)[2].find((button) => button.text === 'Recuperar').onPress();
+  assert.equal(again.render().data.secciones[0].platillos[0].precio, '95');
+  assert.equal(again.render().hasUnsavedChanges(), true);
+  again.render().discardEdits();
+  await again.render().flushDraft(true);
+  again.runtime.unmount();
+  await settle();
+  assert.doesNotMatch(again.f.values.get('@patio_live_edits'), /95/);
+});
+
 test('the visible publication is chosen by date and release time, never by list position', () => {
   const f = fixture({ overrides: { '@/lib/supabase': { supabase: {} } } });
   const { menuPublicationState } = f.load('lib/controllers/useMenuHistoryController.ts');
@@ -777,6 +817,23 @@ test('a failed library read retries Photos without requesting or enabling the ca
   await new Promise(setImmediate);
   assert.equal(picks, 2);
   assert.equal(f.render().cameraAllowed, false);
+});
+
+test('a read that failed for lack of signal retries the same photos without picking them again', async () => {
+  let picks = 0;
+  let reads = 0;
+  const failed = Object.assign(new Error('Sin señal'), { name: 'AIServiceError', status: 0 });
+  const f = photoFixture({
+    picker: async () => { picks++; return { canceled: false, assets: [{ uri: 'photo.jpg' }] }; },
+    vision: async () => { reads++; throw failed; },
+  });
+  await f.render().choosePhoto();
+  const buttons = f.alerts.at(-1)[2];
+  assert.equal(buttons.length, 3, 'Android shows at most three');
+  buttons.find((button) => button.text === 'Reintentar').onPress();
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(reads, 2);
+  assert.equal(picks, 1);
 });
 
 test('leaving the photo flow prevents a late picker response from starting analysis', async () => {

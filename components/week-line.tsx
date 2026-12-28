@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Fragment, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import type { BusinessDay } from '@/lib/business-days';
 import type { FonderoColors } from '@/lib/fondero-palette';
@@ -92,6 +92,9 @@ function tint(hex: string, alpha: number): string {
 
 export function WeekLine({ week, previous, c }: { week: BusinessDay[]; previous: BusinessDay[]; c: FonderoColors }) {
   const [width, setWidth] = useState(0);
+  // La casilla de cada día crece con la letra (hasta su tope): «cierras» no se corta.
+  const { fontScale } = useWindowDimensions();
+  const axisWidth = 56 * Math.min(Math.max(fontScale, 1), 1.3);
   const s = makeStyles(c);
   const last = week.length - 1;
   const isClosed = (day: BusinessDay, index: number) => !day.views && !day.published && index < last;
@@ -148,9 +151,9 @@ export function WeekLine({ week, previous, c }: { week: BusinessDay[]; previous:
           </>
         )}
       </View>
-      <View style={s.axis}>
+      <View style={[s.axis, fontScale > 1 && { height: Math.ceil(16 * Math.min(fontScale, 1.3)) }]}>
         {week.map((day, index) => (
-          <Text key={day.day} style={[s.axisText, { left: x(index) - 28, opacity: width ? 1 : 0 }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+          <Text key={day.day} style={[s.axisText, { width: axisWidth, left: x(index) - axisWidth / 2, opacity: width ? 1 : 0 }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>
             {isClosed(day, index) ? 'cierras' : LETTER[weekdayOf(day.day)]}
           </Text>
         ))}
@@ -177,7 +180,7 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   ring: { position: 'absolute', width: 13, height: 13, borderRadius: 6.5, alignItems: 'center', justifyContent: 'center', backgroundColor: c.surface },
   dot: { width: 9, height: 9, borderRadius: 4.5, backgroundColor: c.accent },
   axis: { height: 16, marginTop: 8 },
-  axisText: { ...Type.caption, position: 'absolute', top: 0, width: 56, textAlign: 'center', color: c.textMute },
+  axisText: { ...Type.caption, position: 'absolute', top: 0, textAlign: 'center', color: c.textMute },
   legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 16, rowGap: 4, marginTop: 12 },
   legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   key: { width: 10, height: 10, borderRadius: 2 },

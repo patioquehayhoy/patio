@@ -8,7 +8,7 @@ import { StackActions, useNavigation } from '@react-navigation/native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useOpenMap } from '@/lib/open-map';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, findNodeHandle, useWindowDimensions, type LayoutChangeEvent, type ScrollView } from 'react-native';
+import { AccessibilityInfo, Alert, Animated, Easing, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View, findNodeHandle, useWindowDimensions, type AccessibilityActionEvent, type LayoutChangeEvent, type ScrollView } from 'react-native';
 import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -686,7 +686,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const [arrivedDish, setArrivedDish] = useState<string | null>(null);
   const arrivedFade = useRef(new Animated.Value(1)).current;
   const arrivedRef = useRef<string | null>(null);
-  const dishNameNodes = useRef<Record<string, Text | null>>({});
+  const dishNameNodes = useRef<Record<string, View | null>>({});
   const leaveArrival = () => {
     if (!arrivedRef.current) return;
     arrivedRef.current = null;
@@ -1491,10 +1491,20 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const followersNode = businessStats ? (
     <><Text style={s.followersValue}>{followersCount}</Text>{` ${businessStats.saves === 1 ? 'seguidor' : 'seguidores'}`}</>
   ) : null;
+  // Seguidores y reseñas van dentro de un texto con etiqueta propia: VoiceOver no ofrece abrirlos
+  // ahí, así que cada renglón los trae como acciones.
+  const followersAction = businessStats && /^[0-9a-f-]{36}$/i.test(patio.id) ? [{ name: 'followers', label: 'Ver seguidores' }] : [];
+  const reviewsAction = ratingFact ? [{ name: 'reviews', label: 'Ver reseñas' }] : [];
+  const spokenFacts = [ratingFact ? `${ratingAverage.toFixed(1)} de 5, ${reviewTotal} ${reviewTotal === 1 ? 'reseña' : 'reseñas'}` : null, ...factParts].filter(Boolean).join('. ');
+  const openFollowers = () => router.push({ pathname: '/foodie/seguidores', params: { patio: patio.id } });
+  const openFact = (event: AccessibilityActionEvent) => {
+    if (event.nativeEvent.actionName === 'followers') openFollowers();
+    if (event.nativeEvent.actionName === 'reviews') jumpToReviews();
+  };
   const followersLink = businessStats ? (
     <Text
       suppressHighlighting
-      onPress={/^[0-9a-f-]{36}$/i.test(patio.id) ? () => router.push({ pathname: '/foodie/seguidores', params: { patio: patio.id } }) : undefined}>
+      onPress={followersAction.length ? openFollowers : undefined}>
       {followersNode}
     </Text>
   ) : null;
@@ -1608,11 +1618,12 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 bajan a su propia línea a todo lo ancho, como ViewThatFits de
                 Apple: nunca se cortan ni se aprietan. */}
             {metaStacked && !!heroFacts && (
-              <Text style={[s.heroFacts, !description && s.heroFactsUnderName, { marginLeft: opticalIndent(heroFacts, Fonts.text, 14) }]} allowFontScaling={true}>{renderFacts('')}</Text>
+              <Text style={[s.heroFacts, !description && s.heroFactsUnderName, { marginLeft: opticalIndent(heroFacts, Fonts.text, 14) }]} accessibilityLabel={spokenFacts} accessibilityActions={reviewsAction} onAccessibilityAction={openFact}
+                allowFontScaling={true}>{renderFacts('')}</Text>
             )}
             {followersStacked && (
               <Text style={[s.followersText, s.followersAlone, { marginLeft: opticalIndent(metaLead, Fonts.textSemibold, 14) }]}
-                accessibilityLabel={businessStatsLabel(businessStats!)} allowFontScaling={true}>
+                accessibilityLabel={businessStatsLabel(businessStats!)} accessibilityActions={followersAction} onAccessibilityAction={openFact} allowFontScaling={true}>
                 {followersLink}
               </Text>
             )}
@@ -1622,7 +1633,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 <View style={s.followersLink}>
                   <Text
                     style={[s.followersText, { marginLeft: opticalIndent(metaLead, businessStats ? Fonts.textSemibold : Fonts.text, 14) }]}
-                    accessibilityLabel={[businessStats ? businessStatsLabel(businessStats) : '', metaStacked ? '' : heroFacts].filter(Boolean).join('. ')}
+                    accessibilityLabel={[businessStats ? businessStatsLabel(businessStats) : '', metaStacked ? '' : spokenFacts].filter(Boolean).join('. ')}
+                    accessibilityActions={metaStacked ? followersAction : [...followersAction, ...reviewsAction]}
+                    onAccessibilityAction={openFact}
                     allowFontScaling={true}>
                     {followersLink}
                     {!metaStacked && heroFacts ? renderFacts(businessStats ? ' · ' : '') : null}
@@ -1825,16 +1838,20 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                         onLongPress={(event) => openDishPeek(item, false, event.nativeEvent.pageY)}
                         onPressOut={() => peekStore.set((current) => (current && !current.sticky ? null : current))}
                         accessible={false}>
-                        <View style={{ flex: 1 }}>
-                          {/* Con VoiceOver la foto se abre con una acción del nombre. */}
+                        {/* Con VoiceOver el platillo es una sola parada (nombre, descripción y precio
+                            o «se acabó») y la foto se abre con una acción. La estrella y el
+                            corazón van aparte. */}
+                        <View
+                          ref={(node) => { dishNameNodes.current[dishKey] = node; }}
+                          style={{ flex: 1 }}
+                          accessible
+                          accessibilityLabel={`${[item.name, item.description, item.soldOut ? 'se acabó hoy' : item.price].filter(Boolean).join(', ')}${item.vegetarian ? ', vegetariano' : ''}${featured ? ', recomendado' : ''}`}
+                          accessibilityHint={photos.length ? `${photos.length === 1 ? 'Tiene una foto' : `Tiene ${photos.length} fotos`}. Usa la acción Ver fotos para abrirlas o cerrarlas.` : undefined}
+                          accessibilityActions={photos.length ? [{ name: 'activate', label: 'Ver fotos' }] : undefined}
+                          onAccessibilityAction={() => toggleDish(dishKey)}>
                           <Text
-                            ref={(node) => { dishNameNodes.current[dishKey] = node; }}
                             style={[s.groupItemName, item.soldOut && s.soldOutName]}
-                            allowFontScaling={true}
-                            accessibilityLabel={item.soldOut || item.vegetarian || featured ? `${item.name}${item.vegetarian ? ', vegetariano' : ''}${featured ? ', recomendado' : ''}${item.soldOut ? ', se acabó hoy' : ''}` : undefined}
-                            accessibilityHint={photos.length ? `${photos.length === 1 ? 'Tiene una foto' : `Tiene ${photos.length} fotos`}. Usa la acción Ver fotos para abrirlas o cerrarlas.` : undefined}
-                            accessibilityActions={photos.length ? [{ name: 'activate', label: 'Ver fotos' }] : undefined}
-                            onAccessibilityAction={() => toggleDish(dishKey)}>
+                            allowFontScaling={true}>
                             {item.name}
                             {/* Solo el ícono dice que tiene fotos (sin número ni leyenda:
                                 sería demasiado). Espacios que no se parten: nunca baja solo. */}
@@ -1862,8 +1879,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                         </View>
                         {/* Se acabó hoy: lo dice en la columna del precio (el negocio lo marcó deslizando). */}
                         {item.soldOut
-                          ? <Text style={[s.groupItemPrice, s.soldOutPrice]} allowFontScaling={true}>{noWidow('Se acabó')}</Text>
-                          : !!item.price && <Text style={s.groupItemPrice} allowFontScaling={true}>{item.price}</Text>}
+                          ? <Text style={[s.groupItemPrice, s.soldOutPrice]} allowFontScaling={true} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{noWidow('Se acabó')}</Text>
+                          : !!item.price && <Text style={s.groupItemPrice} allowFontScaling={true} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">{item.price}</Text>}
                         {own && ownPro && (
                           <TouchableOpacity
                             hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
@@ -2131,7 +2148,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             }}>
             <View style={[s.reviewsSummary, !reviewTotal && !visibleReviews.length && s.reviewsSummaryAlone]}>
               <View>
-                <Text style={s.reviewsTitle}>Reseñas</Text>
+                <Text style={s.reviewsTitle} accessibilityRole="header">Reseñas</Text>
                 {/* Sin reseñas todavía: el título no se queda solo (28 dic 2026). */}
                 {!reviewTotal && !visibleReviews.length && (own ? (
                   <>
@@ -2165,7 +2182,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                       disabled={!count}
                       hitSlop={{ top: 3, bottom: 3, left: 0, right: 0 }}
                       accessibilityRole="button"
-                      accessibilityLabel={`${stars} estrellas, ${count} reseñas`}>
+                      accessibilityLabel={`${stars} ${stars === 1 ? 'estrella' : 'estrellas'}, ${count} ${count === 1 ? 'reseña' : 'reseñas'}`}
+                      accessibilityHint="Filtra las reseñas"
+                      accessibilityState={{ selected: ratingFilter === stars, disabled: !count }}>
                       <Text style={s.ratingBarLabel}>{stars}</Text>
                       <View style={s.ratingTrack}>
                         <View style={[s.ratingFill, { width: `${reviewTotal ? (count / reviewTotal) * 100 : 0}%` }]} />
@@ -2195,7 +2214,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                     targetType="review" targetId={review.reviewId} authorId={review.userId}
                     onBlocked={() => setHiddenAuthors((current) => [...current, review.userId])} />}
                 </View>
-                <View style={s.reviewStars}>
+                <View style={s.reviewStars} accessible accessibilityLabel={`${review.stars} de 5 estrellas`}>
                   {Array.from({ length: 5 }, (_, star) => (
                     <Ionicons key={star} name={star < review.stars ? 'star' : 'star-outline'} size={16} color={theme.accent} />
                   ))}

@@ -64,7 +64,7 @@ export function MenuRow({ label, icon, description, destructive = false, mark, s
       onPress={onPress}
       style={rowStyles.row}
       accessibilityRole="button"
-      accessibilityLabel={label}
+      accessibilityLabel={description ? `${label}, ${description}` : label}
       accessibilityHint={accessibilityHint}
       accessibilityState={selected === undefined ? undefined : { selected }}>
       <Lit on={pressed || !!selected} style={rowStyles.lit} />
@@ -160,7 +160,10 @@ export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: A
 
   return (
     <Modal visible={visible} transparent animationType="none" statusBarTranslucent onRequestClose={onDismiss} onDismiss={finishDismiss}>
-      <TouchableWithoutFeedback onPress={onDismiss}>
+      {/* VoiceOver se queda en el menú y puede salir de él: con el gesto de escape (la «Z» con
+          dos dedos) o tocando «Cerrar menú», que es el fondo. */}
+      <View style={StyleSheet.absoluteFill} accessibilityViewIsModal onAccessibilityEscape={onDismiss}>
+      <TouchableWithoutFeedback onPress={onDismiss} accessibilityRole="button" accessibilityLabel="Cerrar menú">
         <View style={StyleSheet.absoluteFillObject} />
       </TouchableWithoutFeedback>
       <Animated.View
@@ -171,15 +174,15 @@ export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: A
         ]}>
         <BlurView intensity={theme.isDark ? 26 : 30} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
         <View pointerEvents="none" style={s.tint} />
-        <ScrollView bounces={false} keyboardShouldPersistTaps="handled" accessibilityViewIsModal contentContainerStyle={s.content}>
+        <ScrollView bounces={false} keyboardShouldPersistTaps="handled" contentContainerStyle={s.content}>
         {!!title && (
-          <View style={s.titleRow}><Text style={s.titleText}>{noWidow(title)}</Text></View>
+          <View style={s.titleRow}><Text style={s.titleText} accessibilityRole="header">{noWidow(title)}</Text></View>
         )}
         {options.map((option, index) => (
           <View key={option.label}>
             {!!option.sectionLabel && (
               <View style={[s.sectionLabelRow, index > 0 && s.divider]}>
-                <Text style={s.sectionLabelText}>{noWidow(option.sectionLabel)}</Text>
+                <Text style={s.sectionLabelText} accessibilityRole="header">{noWidow(option.sectionLabel)}</Text>
               </View>
             )}
             <MenuRow label={option.label} icon={option.icon} description={option.description} destructive={option.destructive} mark={marks} selected={option.selected} accessibilityHint={option.accessibilityHint} onPress={() => runOption(option)} />
@@ -188,6 +191,7 @@ export function ActionSheet({ visible, anchorRef, title, options, onDismiss }: A
         </ScrollView>
         <Edge />
       </Animated.View>
+      </View>
     </Modal>
   );
 }

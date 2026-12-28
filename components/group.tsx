@@ -214,6 +214,8 @@ export type RowProps = {
   accessibilityRole?: AccessibilityRole;
   accessibilityState?: AccessibilityState;
   accessibilityValue?: AccessibilityValue;
+  /** `false` mientras adentro hay un campo abierto: VoiceOver tiene que poder entrar a él. */
+  accessible?: boolean;
   accessibilityActions?: readonly AccessibilityActionInfo[];
   onAccessibilityAction?: (event: AccessibilityActionEvent) => void;
 };
@@ -263,6 +265,8 @@ export function Row({ lead, title, value, sub, detail, strong = false, color, ti
       </View>
     </View>
   );
+  // Lo elegido se dice «seleccionado», salvo que la fila ya sea una opción marcada.
+  if (selected && a11y.accessibilityState?.checked === undefined) a11y.accessibilityState = { selected: true, ...a11y.accessibilityState };
   if (busy) a11y.accessibilityState = { ...a11y.accessibilityState, busy: true };
   if (!onPress && !onLongPress) return rowRef ? <View ref={rowRef} {...a11y} accessible={!!a11y.accessibilityLabel}>{content}</View> : a11y.accessibilityLabel ? <View accessible {...a11y}>{content}</View> : content;
   const row = (

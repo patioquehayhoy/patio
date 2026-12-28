@@ -108,6 +108,7 @@ function styles(t: Theme) {
   return StyleSheet.create({
     root: { minHeight: 44, paddingVertical: 6, flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 8, paddingHorizontal: 16 },
     scopeControl: { flex: 1, minWidth: 0, justifyContent: 'center' },
+    scopeWide: { flexGrow: 0, flexShrink: 0, justifyContent: 'center' },
     // Fixed slots: labels and selection badges never change toolbar geometry.
     openChip: {},
     scopeScroll: { flex: 1, minWidth: 0 },
@@ -609,18 +610,23 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
   // en Guardados se suma "Ordenar" (antes enterrado en "⋯") — auditoría
   // contra Google Maps/Uber/Airbnb. Ya activo, tocarlo lo apaga directo (sin
   // pasar por el menú) — es la forma más corta de quitar el filtro.
-  return <View style={s.root} pointerEvents="box-none">
-    <View style={[s.scopeScroll, s.scopeGroup]}>
+  // Con letra grande «Abierto», «Filtros» y «Listas» crecen y se deslizan de lado, en vez de encogerse.
+  const wide = viewport.fontScale > 1.3;
+  const scopeStyle = wide ? s.scopeWide : s.scopeControl;
+  const scopeControls = <>
       <TouchableOpacity
         hitSlop={SCOPE_HIT_SLOP}
         onPress={() => { Haptics.selectionAsync().catch(() => {}); onChange({ ...filters, openAt: filters.openAt ? null : { ahora: true } }); }}
         onLongPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {}); setOpenPickerVisible(true); }}
-        style={[s.organizer, s.scopeControl, s.openChip, { backgroundColor: filters.openAt ? theme.accent : pillBg }]}
+        style={[s.organizer, scopeStyle, s.openChip, { backgroundColor: filters.openAt ? theme.accent : pillBg }]}
         activeOpacity={0.85}
         accessibilityRole="button"
         accessibilityLabel={`Abierto${!openMoment ? (filters.openAt ? ' ahora' : '') : otroDiaActivo ? ` el ${DIA_CORTO[openMoment.dia]} ${openAt}` : ` hoy ${openAt}`}`}
         accessibilityHint={filters.openAt ? 'Toca para quitar el filtro. Mantén presionado para elegir día y hora' : 'Toca para ver lo abierto ahora. Mantén presionado para elegir día y hora'}
-        accessibilityState={{ expanded: openPickerVisible }}>
+        accessibilityState={{ expanded: openPickerVisible }}
+        // Lo de mantener presionado, también como acción de VoiceOver.
+        accessibilityActions={[{ name: 'pickTime', label: 'Elegir día y hora' }]}
+        onAccessibilityAction={(event) => { if (event.nativeEvent.actionName === 'pickTime') setOpenPickerVisible(true); }}>
         {!filters.openAt && floating && <View style={s.pillBlurClip}>
           <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
         </View>}
@@ -630,13 +636,13 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         <View style={s.controlIcon}>
           <Ionicons name={otroDiaActivo ? 'calendar-outline' : 'time-outline'} size={20} color={filters.openAt ? '#FFFFFF' : theme.text} />
         </View>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={[s.organizerText, filters.openAt && { color: '#FFFFFF' }]}>Abierto</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit={!wide} style={[s.organizerText, filters.openAt && { color: '#FFFFFF' }]}>Abierto</Text>
       </TouchableOpacity>
 
       <TouchableOpacity
         hitSlop={SCOPE_HIT_SLOP}
         onPress={() => { Keyboard.dismiss(); togglePanel('filters'); }}
-        style={[s.organizer, s.scopeControl, { backgroundColor: pillBg }]}
+        style={[s.organizer, scopeStyle, { backgroundColor: pillBg }]}
         activeOpacity={0.7}
         accessibilityRole="button"
         accessibilityLabel={`Filtros${filterCount ? `, ${filterCount} activos` : ''}`}
@@ -648,14 +654,14 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         <View style={s.controlIcon}>
           <Ionicons name="options-outline" size={20} color={theme.text} />
         </View>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={s.organizerText}>Filtros</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit={!wide} style={s.organizerText}>Filtros</Text>
         {filterCount > 0 && <Text accessible={false} style={s.activeCount}>{filterCount > 99 ? '99+' : filterCount}</Text>}
       </TouchableOpacity>
 
       <TouchableOpacity
         hitSlop={SCOPE_HIT_SLOP}
         onPress={() => { Keyboard.dismiss(); togglePanel('lists'); }}
-        style={[s.organizer, s.scopeControl, { backgroundColor: pillBg }]}
+        style={[s.organizer, scopeStyle, { backgroundColor: pillBg }]}
         activeOpacity={0.7}
         accessibilityRole="button"
         accessibilityLabel={`Tus listas${listCount ? `, ${listCount} activas` : ''}`}
@@ -667,11 +673,14 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         <View style={s.controlIcon}>
           <Ionicons name="list-outline" size={20} color={theme.text} />
         </View>
-        <Text numberOfLines={1} adjustsFontSizeToFit style={s.organizerText}>Listas</Text>
+        <Text numberOfLines={1} adjustsFontSizeToFit={!wide} style={s.organizerText}>Listas</Text>
         {listCount > 0 && <Text accessible={false} style={s.activeCount}>{listCount > 99 ? '99+' : listCount}</Text>}
       </TouchableOpacity>
-
-    </View>
+  </>;
+  return <View style={s.root} pointerEvents="box-none">
+    {wide
+      ? <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" style={s.scopeScroll} contentContainerStyle={s.scopeGroup}>{scopeControls}</ScrollView>
+      : <View style={[s.scopeScroll, s.scopeGroup]}>{scopeControls}</View>}
 
     {/* Ubicación ocupa la misma casilla que Organizar; las pills no se mueven. */}
     {!isLibrary && (locationAction ? <TouchableOpacity
@@ -786,12 +795,12 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
               de Menús/coleccion. Vive aquí (no en el <Modal> de ActionSheet)
               por el mismo motivo que el resto del overlay: evitar dos
               Modal de RN anidados. */}
-          <TouchableOpacity activeOpacity={1} style={StyleSheet.absoluteFillObject} onPress={closeListMenu} accessibilityLabel="Cerrar acciones" />
+          <TouchableOpacity activeOpacity={1} style={StyleSheet.absoluteFillObject} onPress={closeListMenu} accessibilityRole="button" accessibilityLabel="Cerrar acciones" />
           <View accessibilityViewIsModal onAccessibilityEscape={closeListMenu} style={[s.inlineMenu, { width: actionsLayout.width, maxHeight: actionsLayout.maxHeight, left: actionsLayout.left, top: actionsLayout.top, bottom: actionsLayout.bottom }]}>
             <BlurView intensity={theme.isDark ? 26 : 30} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
             <View pointerEvents="none" style={s.inlineMenuTint} />
-            <ScrollView bounces={false} keyboardShouldPersistTaps="handled" accessibilityViewIsModal contentContainerStyle={s.inlineContent}>
-            {actionsTarget && <View style={s.inlineTitleRow}><Text style={s.inlineTitleText}>{noWidow(collectionTitle(actionsTarget))}</Text></View>}
+            <ScrollView bounces={false} keyboardShouldPersistTaps="handled" contentContainerStyle={s.inlineContent}>
+            {actionsTarget && <View style={s.inlineTitleRow}><Text style={s.inlineTitleText} accessibilityRole="header">{noWidow(collectionTitle(actionsTarget))}</Text></View>}
             {listMenuOptions.map((option) => (
               <MenuRow key={option.label} label={option.label} icon={option.icon} destructive={option.destructive} onPress={() => { closeListMenu(); option.onPress(); }} />
             ))}
@@ -895,8 +904,8 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
         de ActionSheet y háptico simétrico al abrir/cerrar. */}
     {openPickerRendered && (
       <Modal transparent visible animationType="none" statusBarTranslucent onRequestClose={closeOpenPicker}>
-        <View style={s.pickerOverlay}>
-          <Pressable accessibilityLabel="Cerrar selector de horario" style={StyleSheet.absoluteFillObject} onPress={closeOpenPicker} />
+        <View style={s.pickerOverlay} accessibilityViewIsModal onAccessibilityEscape={closeOpenPicker}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Cerrar selector de horario" style={StyleSheet.absoluteFillObject} onPress={closeOpenPicker} />
           <Animated.View style={[s.pickerSurface, { opacity: openPickerOpacity, transform: [{ scale: openPickerScale }] }]}>
             <BlurView intensity={theme.isDark ? 30 : 40} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
             <Text style={s.pickerTitle}>Abierto</Text>

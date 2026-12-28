@@ -131,6 +131,9 @@ export function BottomTabBar({ variant = 'fondero', fade = true }: { variant?: '
               key={path}
               accessibilityRole="tab"
               accessibilityLabel={label}
+              // Con letra de accesibilidad, mantener presionado la muestra en grande, como la barra de iOS.
+              accessibilityShowsLargeContentViewer
+              accessibilityLargeContentTitle={label}
               accessibilityState={{ selected: active }}
               accessibilityValue={hasNews ? { text: 'Novedades' } : undefined}
               style={[styles.tab, active && styles.tabOn]}

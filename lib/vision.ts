@@ -2,6 +2,7 @@ import { AIServiceError, aiFunctionError } from '@/lib/edge-function-error';
 import * as FileSystem from 'expo-file-system/legacy';
 
 import { getTipoNegocio } from '@/lib/menu-store';
+import { sha256Hex } from '@/lib/sha256';
 import { supabase } from '@/lib/supabase';
 
 export interface MenuSeccion {
@@ -83,6 +84,19 @@ async function signedIn(): Promise<boolean | null> {
   return !!session && !session.user?.is_anonymous;
 }
 
+/**
+ * El mismo juego de fotos lleva el mismo id, también si la app se cerró: si la respuesta no llegó,
+ * el servidor entrega lo ya leído sin cobrar otra lectura. Con muestras basta para distinguirlas.
+ */
+export function readRequestId(images: string[], tipo: string | null): string {
+  const sample = images.map((data) => {
+    const middle = Math.floor(data.length / 2);
+    return `${data.length}:${data.slice(0, 2000)}${data.slice(middle, middle + 4000)}${data.slice(-4000)}`;
+  }).join('|');
+  const hex = sha256Hex(`${tipo ?? ''}|${sample}`);
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20, 32)}`;
+}
+
 async function readImage(imageUris: string[], signal: AbortSignal): Promise<MenuVisualResult> {
   // Sin cuenta no se sube nada: el servidor la pide y antes se veía como una espera sin fin.
   if (await signedIn() === false) throw new AIServiceError('Para leer tu menú con foto, entra con el correo de tu negocio.', 401);
@@ -99,6 +113,7 @@ async function readImage(imageUris: string[], signal: AbortSignal): Promise<Menu
     body: {
       images,
       tipo: getTipoNegocio(),
+      requestId: readRequestId(images.map((image) => image.imageBase64), getTipoNegocio()),
     },
   });
 

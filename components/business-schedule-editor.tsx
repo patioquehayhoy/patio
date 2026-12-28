@@ -146,7 +146,7 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
                       setActivePicker({ dia: item.id, field });
                     }}
                     style={[s.compactTime, { backgroundColor: colors.fill }]}>
-                    <Text style={[s.compactTimeText, { color: colors.text }]} maxFontSizeMultiplier={1.2}>
+                    <Text style={[s.compactTimeText, { color: colors.text }]} maxFontSizeMultiplier={1.6}>
                       {displayTime(day[field], field === 'abre' ? '08:00' : '16:00')}
                     </Text>
                   </TouchableOpacity>
@@ -157,16 +157,16 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
               <View
                 key={item.id}
                 style={s.scheduleRow}>
-                <Text style={[s.scheduleDay, { color: colors.text }]} numberOfLines={1} maxFontSizeMultiplier={1.35}>
+                <Text style={[s.scheduleDay, { color: colors.text }]} numberOfLines={1} maxFontSizeMultiplier={2}>
                   {item.label}
                 </Text>
                 <View style={s.timeLabels}>
                   <View style={s.timeSide}>
-                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>Abre</Text>
+                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.8}>Abre</Text>
                   </View>
                   <View style={s.rangeConnector} />
                   <View style={s.timeSide}>
-                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.3}>Cierra</Text>
+                    <Text style={[s.columnLabel, { color: colors.textMute }]} maxFontSizeMultiplier={1.8}>Cierra</Text>
                   </View>
                 </View>
                 <View style={s.timeRange}>
@@ -189,9 +189,10 @@ export function BusinessScheduleEditor({ colors, value, onChange, isDark = false
         statusBarTranslucent
         presentationStyle="overFullScreen"
         onRequestClose={() => setActivePicker(null)}>
-        <View style={s.pickerOverlay}>
+        <View style={s.pickerOverlay} accessibilityViewIsModal onAccessibilityEscape={() => setActivePicker(null)}>
           <Pressable
             accessibilityLabel="Cerrar selector de hora"
+            accessibilityRole="button"
             style={StyleSheet.absoluteFill}
             onPress={() => setActivePicker(null)}
           />
@@ -237,9 +238,9 @@ const s = StyleSheet.create({
   timeLabels: { marginTop: 8, flexDirection: 'row', alignItems: 'center' },
   timeRange: { marginTop: 2, flexDirection: 'row', alignItems: 'center' },
   timeSide: { flex: 1, alignItems: 'center' },
-  timeColumn: { width: 104, alignItems: 'center' },
+  timeColumn: { alignItems: 'center' },
   rangeConnector: { width: 24, alignItems: 'center', justifyContent: 'center' },
-  compactTime: { width: 104, minHeight: 44, borderRadius: Radius.option, borderCurve: 'continuous', alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
+  compactTime: { minWidth: 104, paddingHorizontal: 8, minHeight: 44, borderRadius: Radius.option, borderCurve: 'continuous', alignSelf: 'center', alignItems: 'center', justifyContent: 'center' },
   compactTimeText: { fontSize: 17, lineHeight: 22, fontWeight: '500', textAlign: 'center' },
   pickerOverlay: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   pickerSurface: { width: 320, minHeight: 236, borderRadius: Radius.sheet, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center', shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 28, shadowOffset: { width: 0, height: 14 }, elevation: 18 },

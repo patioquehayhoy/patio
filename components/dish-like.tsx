@@ -48,7 +48,7 @@ export function DishLike({ name, count, width, own = false, liked = false, onPre
   const icon = liked ? 'heart' : 'heart-outline';
   return (
     <TouchableOpacity
-      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
       onPress={onPress}
       activeOpacity={Press.control}
       accessibilityRole="button"

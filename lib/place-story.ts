@@ -2,6 +2,7 @@ import { File } from 'expo-file-system';
 import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import type { ImagePickerAsset } from 'expo-image-picker';
 
+import { ownStoragePath } from './storage-path';
 import { supabase } from './supabase';
 
 /**
@@ -18,9 +19,11 @@ export type StoryBlock =
 
 export const STORY_TEXT_MAX = 2000;
 export const STORY_BLOCKS_MAX = 30;
-export const STORY_PHOTOS_MAX = 10;
+// Seis fotos de unos 150 KB: la historia entera pesa menos de 1 MB (28 dic 2026).
+export const STORY_PHOTOS_MAX = 6;
 export const STORY_TOTAL_MAX = 8000;
-const LONG_SIDE = 1600;
+// Como las fotos de una reseña: 1200 px por el lado largo y calidad 0.72.
+const LONG_SIDE = 1200;
 
 export function isStoryYear(value: string): boolean {
   return /^(19|20)\d{2}$/.test(value) && Number(value) <= new Date().getFullYear();
@@ -80,7 +83,7 @@ export async function uploadStoryPhoto(negocioId: string, asset: Pick<ImagePicke
   if (!user) throw new Error('auth');
   const landscape = (asset.width ?? 0) >= (asset.height ?? 0);
   const resize = landscape ? { width: Math.min(LONG_SIDE, asset.width || LONG_SIDE) } : { height: Math.min(LONG_SIDE, asset.height || LONG_SIDE) };
-  const image = await manipulateAsync(asset.uri, [{ resize }], { compress: 0.8, format: SaveFormat.JPEG });
+  const image = await manipulateAsync(asset.uri, [{ resize }], { compress: 0.72, format: SaveFormat.JPEG });
   const bytes = await new File(image.uri).arrayBuffer();
   const path = `${user.id}/historia-${negocioId}-${Date.now()}.jpg`;
   const bucket = supabase.storage.from('place-photos');
@@ -111,4 +114,13 @@ async function demoStory(placeId: string): Promise<PlaceStory | null> {
       { t: 'texto', v: 'Nos cambiamos a la esquina, donde seguimos. La receta de la nata es la misma.\n\nHoy cocina mi hija y yo sigo en la caja.' },
     ],
   };
+}
+
+/** Las fotos que ya no están en la historia guardada se borran de tu carpeta (las de otra persona del equipo se quedan). */
+export async function removeStoryPhotos(urls: readonly string[]): Promise<void> {
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
+  if (!user || !urls.length) return;
+  const paths = urls.flatMap((url) => ownStoragePath(url, 'place-photos', user.id) ?? []).filter((path) => path.includes('/historia-'));
+  if (paths.length) await supabase.storage.from('place-photos').remove(paths);
 }

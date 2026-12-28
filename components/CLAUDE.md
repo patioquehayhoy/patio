@@ -711,7 +711,7 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   se escribe sobre la página como se verá, sin cajas, y se guarda sola (600 ms, al salir y en segundo
   plano; si falla, «No se guardó tu último cambio. Reintentar.»). «+ Año» y «+ Foto» dejan su
   renglón para seguir; un año borrado se va solo y una foto se quita al tocarla. Topes: 30 bloques,
-  10 fotos, 2000 letras por párrafo y 8000 en total, también en el servidor. Jev: la nota da menos flojera (97 %) y más ganas de ir (74 %); por años se lee
+  6 fotos de unos 150 KB (1200 px, 0.72; las que quitas se borran), 2000 letras por párrafo y 8000 en total, también en el servidor. Jev: la nota da menos flojera (97 %) y más ganas de ir (74 %); por años se lee
   con más gusto (60 %), por eso los años van opcionales dentro de la nota. Nunca se pide en el alta
   ni en Hoy. `negocios.historia` con `tiene_historia` (migración 20261228190000).
 - **Ritmo de la ficha (4 dic):** 32 del menú a los detalles y de los detalles a «Reseñas»;

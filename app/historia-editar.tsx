@@ -14,7 +14,7 @@ import { TextButton } from '@/components/text-button';
 import { PlacePhotoPermissionError, pickPlacePhoto } from '@/lib/place-photo';
 import {
   cleanStory, fetchPlaceStory, isStoryYear, saveStory, STORY_BLOCKS_MAX, STORY_PHOTOS_MAX, STORY_TEXT_MAX, STORY_TOTAL_MAX,
-  uploadStoryPhoto, type StoryBlock,
+  removeStoryPhotos, uploadStoryPhoto, type StoryBlock,
 } from '@/lib/place-story';
 import { Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
@@ -24,7 +24,7 @@ import { noWidow } from '@/lib/typography';
  * se escribe sobre la página tal como la ve la gente («Desde 1998», el lugar, el texto), sin cajas
  * ni botones de más. Se guarda sola a los 600 ms de dejar de escribir, al salir y al pasar a segundo
  * plano. Abajo, «+ Año» y «+ Foto»; cada uno deja un renglón para seguir escribiendo. Un año que
- * borras se va solo; una foto se quita al tocarla. Topes: 30 bloques, 10 fotos, 2000 letras por
+ * borras se va solo; una foto se quita al tocarla. Topes: 30 bloques, 6 fotos, 2000 letras por
  * párrafo y 8000 en total (el servidor revisa lo mismo, migraciones 20261228190000 y 191000).
  */
 type Draft = { key: number; block: StoryBlock; uploading?: string };
@@ -45,6 +45,7 @@ export default function PlaceStoryEditor() {
   const [state, setState] = useState<'loading' | 'ready' | 'error'>('loading');
   const [saveFailed, setSaveFailed] = useState(false);
   const saved = useRef('');
+  const removed = useRef(new Set<string>());
   const saving = useRef<Promise<void>>(Promise.resolve());
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const focusKey = useRef<number | null>(null);
@@ -80,6 +81,11 @@ export default function PlaceStoryEditor() {
       if (next === saved.current) return;
       try {
         await saveStory(id, blocks);
+        // Lo que quitaste ya no está guardado en ningún lado: se borra el archivo.
+        const kept = new Set(blocks.flatMap((block) => (block.t === 'foto' ? [block.url] : [])));
+        const gone = [...removed.current].filter((url) => !kept.has(url));
+        removed.current.clear();
+        void removeStoryPhotos(gone).catch(() => {});
         saved.current = next;
         setSaveFailed(false);
       } catch { setSaveFailed(true); }
@@ -150,7 +156,11 @@ export default function PlaceStoryEditor() {
     Haptics.selectionAsync().catch(() => {});
     Alert.alert(noWidow('¿Quitar esta foto?'), undefined, [
       { text: 'Cancelar', style: 'cancel' },
-      { text: 'Quitar', style: 'destructive', onPress: () => without(key) },
+      { text: 'Quitar', style: 'destructive', onPress: () => {
+        const photo = draftsRef.current.find((item) => item.key === key)?.block;
+        if (photo?.t === 'foto' && photo.url) removed.current.add(photo.url);
+        without(key);
+      } },
     ]);
   };
 

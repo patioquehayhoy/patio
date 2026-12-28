@@ -264,6 +264,12 @@ fotos (`MenuPile`): la foto de la última vez parecía el menú de hoy. Programa
 migración 20261228120000), el día vuelve a contar como abierto y abre tu último menú (sin ninguno, Crear). La notificación que ya
 llegó no se borra.
 
+**Una barra por hora** (Parco y Jev, 28 dic 2026, `docs/design/barritas-2026-12-28.png`,
+`docs/research/jev-barritas-2026-12-28.json`, 36 comensales y 24 negocios): las tres barritas de cada hora repetían el mismo número
+(en «Qué tan lleno», un tramo inventado hacia la hora siguiente). Ahora una barra por hora en las dos gráficas, de la mitad de su hora
+(`BAR_SHARE`) y esquinas de 4. Jev: se entiende de un vistazo 98 % (cada 30 min 2 %); decide mejor el negocio 54 % (39 %) y el
+comensal 60 % (30 %); acercar con dos dedos, 1.9 de 4. Las horas de abajo nunca llevan la primera ni la última: el 9:00 tocaba la orilla.
+
 **Lo de hoy sin casillas y la mejor hora en una frase** (Parco, 28 dic 2026, opción A de
 `docs/design/hoy-pendientes-2026-12-28.png`): cada pendiente es `PendingRow` (`components/pending-row.tsx`), con el ícono de lo
 que es (burbuja, compartir, calendario), su frase, su detalle y su acción en texto; el circulito vacío parecía una casilla que nunca

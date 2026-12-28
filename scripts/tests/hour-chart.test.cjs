@@ -70,9 +70,10 @@ test('«Qué tan lleno» is the same piece: stacked headline, bar width, hour ax
   assert.equal(count(/<Tip x=\{center\(selectedIndex\)\}/g), 2, 'a floating label over the bar in both charts');
   assert.equal(count(/<Headline texts=\{texts\} visible=\{visible\} s=\{s\} \/>/g), 2, 'one headline for both charts');
   assert.equal(count(/useHourScrub\((shown|all), (reach|all), slot, onScrub\)/g), 2, 'one finger for both charts');
-  // Desde el 27 dic 2026 «Qué tan lleno» va en tres barritas por hora (opción B de
-  // docs/design/que-tan-lleno-divan-2026-12-27.png): el ancho de barra ya no es el mismo.
-  assert.equal(count(/const thin = slot \/ 3;/g), 2, 'three thin bars per hour in both charts');
+  // Del 27 al 28 dic 2026 fueron tres barritas por hora que repetían el mismo número; desde el 28, una por hora
+  // en las dos gráficas (Jev: 98 % la entiende de un vistazo, docs/research/jev-barritas-2026-12-28.json).
+  assert.equal(count(/const barWidth = slot \* BAR_SHARE;/g), 2, 'one bar per hour, the same width in both charts (Parco y Jev, 28 dic 2026)');
+  assert.doesNotMatch(piece, /\[0, 1, 2\]\.map/, 'the three thin bars repeated one number: gone');
   assert.match(piece, /\{tail\.map\(/, 'after closing, the hours as dots with «cerrado»');
   assert.match(piece, />cerrado</);
   assert.equal(count(/<HourAxis /g), 2, 'the same hours');

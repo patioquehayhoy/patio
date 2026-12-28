@@ -35,6 +35,8 @@ const ARROW_SLOP = { top: 4, bottom: 4, left: 6, right: 6 };
 const DAY_SLOP = { top: 13, bottom: 13 };
 
 const PLOT = 112;        // Hoy
+// La barra ocupa la mitad de su hora: el aire entre barras las separa sin líneas.
+const BAR_SHARE = 0.5;
 const BUSY_PLOT = 72;    // la ficha: el alto de siempre
 const AXIS_SCALE = 1.5;  // los números de los ejes crecen con la letra, hasta aquí
 const HOLD_MS = 500;     // mantener presionado: el medio segundo de iOS
@@ -191,7 +193,8 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub, headline }: 
   // Sin números la gráfica usa todo el ancho; con números, les deja su columna a la derecha.
   const plotWidth = bare ? width : labelWidth ? Math.max(0, width - labelWidth - 8) : 0;
   const slot = plotWidth / shown.length;
-  const thin = slot / 3;
+  const barWidth = slot * BAR_SHARE;
+  const barInset = (slot - barWidth) / 2;
   const y = (value: number) => PLOT - (value / top) * PLOT;
   const center = (index: number) => (index + 0.5) * slot;
   // Las horas que alcanza el dedo: todas con un día igual; sin él, hasta ahora (de lo que no ha
@@ -256,23 +259,16 @@ export function HourChart({ hours, usual, now, weekday, c, onScrub, headline }: 
                   <Text key={`tick-${tick}`} style={[s.axisText, s.tick, { top: tickTop(tick), left: plotWidth + 8 }]} numberOfLines={1} maxFontSizeMultiplier={AXIS_SCALE}>{formatCount(tick)}</Text>
                 ))}
                 {selectedIndex >= 0 && <View style={[s.indicator, { left: center(selectedIndex) - 0.5 }]} />}
-                {/* Como Divan (Parco, 28 dic 2026, docs/design/refresh-hoy-divan-2026-12-28.png): tres
-                    barritas por hora; un día igual tenue detrás, hoy encima en tonos de la tinta (más
-                    oscuro, más gente) y sólo ahora en el acento, con su palabra encima. */}
+                {/* Una barra por hora (Parco y Jev, 28 dic 2026, docs/research/jev-barritas-2026-12-28.json: 98 % la
+                    entiende de un vistazo; las tres barritas repetían el mismo número): un día igual tenue detrás,
+                    hoy encima en tonos de la tinta (más oscuro, más gente) y sólo ahora en el acento, con su palabra encima. */}
                 {shown.map((hour, index) => {
                   const value = hour <= input.nowHour ? todayAt(input, hour) : 0;
                   const usualValue = normal?.[hour] ?? 0;
                   return (
                     <Fragment key={hour}>
-                      {[0, 1, 2].map((part) => {
-                        const left = index * slot + part * thin + thin * 0.2;
-                        return (
-                          <Fragment key={part}>
-                            {usualValue > 0 && <View style={[s.thinBar, { left, width: thin * 0.6, height: Math.max(3, PLOT - y(usualValue)), backgroundColor: usualColor }]} />}
-                            {value > 0 && <View style={[s.thinBar, { left, width: thin * 0.6, height: Math.max(3, PLOT - y(value)), backgroundColor: hour === input.nowHour ? c.accent : tone(value) }]} />}
-                          </Fragment>
-                        );
-                      })}
+                      {usualValue > 0 && <View style={[s.bar, { left: index * slot + barInset, width: barWidth, height: Math.max(3, PLOT - y(usualValue)), backgroundColor: usualColor }]} />}
+                      {value > 0 && <View style={[s.bar, { left: index * slot + barInset, width: barWidth, height: Math.max(3, PLOT - y(value)), backgroundColor: hour === input.nowHour ? c.accent : tone(value) }]} />}
                     </Fragment>
                   );
                 })}
@@ -358,10 +354,11 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
   const withHours = today.week.some((day) => !!day?.opens) || !!busyness.opens;
   const focus = spoken !== null && reach.includes(spoken) ? spoken : reach.includes(busyness.currentHour) ? busyness.currentHour : reach[0];
   const selectedIndex = selected === null ? -1 : all.indexOf(selected);
-  // Tres barritas delgadas por hora, de la hora a la siguiente; el tono dice qué tan lleno: más
-  // naranja, más lleno. Esta hora va en tinta y, en vivo, a la altura de ahora.
+  // Una barra por hora, como en Hoy (Parco y Jev, 28 dic 2026); el tono dice qué tan lleno. Esta hora va en el
+  // acento y, en vivo, a la altura de ahora.
   const top = Math.max(1, ...busyness.hours.map((item) => item.level));
-  const thin = slot / 3;
+  const barWidth = slot * BAR_SHARE;
+  const barInset = (slot - barWidth) / 2;
   const busyTip = (hour: number): TipText => {
     const level = busyness.hours.find((item) => item.hour === hour)?.level ?? 0;
     const hours = `${hour}:00 a ${hour + 1}:00`;
@@ -425,21 +422,14 @@ export function BusyChart({ busyness: today, c, onScrub }: BusyProps) {
                 {selectedIndex >= 0 && <View style={[s.indicator, { left: center(selectedIndex) - 0.5 }]} />}
                 {busyness.hours.map((item, index) => {
                   const now = item.hour === busyness.currentHour;
-                  const next = busyness.hours[index + 1]?.level ?? item.level;
-                  return (
-                    <Fragment key={item.hour}>
-                      {[0, 1, 2].map((part) => {
-                        const level = now && busyness.liveLevel !== null ? busyness.liveLevel : item.level + ((next - item.level) * part) / 3;
-                        const share = level / top;
-                        const color = now ? c.accent : tint(c.text, share < 0.2 ? INK_STEPS[0] : share < 0.45 ? INK_STEPS[1] : share < 0.75 ? INK_STEPS[2] : INK_STEPS[3]);
-                        return <View key={part} style={[s.thinBar, { left: index * slot + part * thin + thin * 0.2, width: thin * 0.6, height: height(level), backgroundColor: color }]} />;
-                      })}
-                    </Fragment>
-                  );
+                  const level = now && busyness.liveLevel !== null ? busyness.liveLevel : item.level;
+                  const share = level / top;
+                  const color = now ? c.accent : tint(c.text, share < 0.2 ? INK_STEPS[0] : share < 0.45 ? INK_STEPS[1] : share < 0.75 ? INK_STEPS[2] : INK_STEPS[3]);
+                  return <View key={item.hour} style={[s.bar, { left: index * slot + barInset, width: barWidth, height: height(level), backgroundColor: color }]} />;
                 })}
-                {tail.map((hour, index) => [0, 1, 2].map((part) => (
-                  <View key={`${hour}-${part}`} style={[s.closedDot, { left: (shown.length + index) * slot + part * thin + thin / 2 - 2 }]} />
-                )))}
+                {tail.map((hour, index) => (
+                  <View key={hour} style={[s.closedDot, { left: (shown.length + index + 0.5) * slot - 2 }]} />
+                ))}
                 {tail.length >= 3 && <Text style={[s.closedText, { left: shown.length * slot + 4 }]} numberOfLines={1} maxFontSizeMultiplier={1.3}>cerrado</Text>}
                 {selectedIndex >= 0 && <Tip x={center(selectedIndex)} width={width} barTop={BUSY_PLOT - height(busyness.hours.find((item) => item.hour === selected)?.level ?? 0)} text={busyTip(selected!)} s={s} />}
               </>
@@ -498,7 +488,7 @@ const makeStyles = (c: ChartColors) => StyleSheet.create({
   tipHours: { ...Type.caption, color: c.textSecondary, fontVariant: ['tabular-nums'] },
   tipMain: { ...Type.note, color: c.text, fontVariant: ['tabular-nums'] },
   tipNote: { ...Type.note, color: c.textSecondary },
-  thinBar: { position: 'absolute', bottom: 0, borderTopLeftRadius: 2, borderTopRightRadius: 2, borderCurve: 'continuous' },
+  bar: { position: 'absolute', bottom: 0, borderTopLeftRadius: 4, borderTopRightRadius: 4, borderCurve: 'continuous' },
   measure: { position: 'absolute', opacity: 0, alignItems: 'flex-start' },
   grid: { position: 'absolute', left: 0, height: StyleSheet.hairlineWidth, backgroundColor: c.border },
   tick: { position: 'absolute' },

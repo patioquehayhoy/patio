@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patio — Sistema</title>
 <style>
-  @font-face{font-family:"Monument";src:url("../assets/fonts/prueba/Monument-Black.otf") format("opentype");font-weight:800}
+  @font-face{font-family:"Editorial";src:url("../assets/fonts/prueba/EditorialNew-Regular.ttf") format("truetype");font-weight:400 800}
   @font-face{font-family:"Montreal";src:url("../assets/fonts/prueba/NeueMontreal-Regular.otf") format("opentype");font-weight:400}
   @font-face{font-family:"Montreal";src:url("../assets/fonts/prueba/NeueMontreal-Semibold.otf") format("opentype");font-weight:600}
   @font-face{font-family:"Ionicons";src:url("../node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf") format("truetype")}
   :root{
     --bg:#F8F8F5;--surface:#FFFFFF;--surface2:#F6F4EE;--ink:#111214;--soft:#4A4A47;--mute:#6F6F6A;
     --accent:#F2612F;--accentSoft:#FBE7DD;--border:rgba(17,18,20,.08);--iconBg:rgba(17,18,20,.04);--green:#2E9E63;--off:#cbced4;
-    --brand:"Monument",system-ui;--ui:"Montreal",-apple-system,system-ui,sans-serif;
+    --brand:"Editorial",Georgia,serif;--ui:"Montreal",-apple-system,system-ui,sans-serif;
     --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;
   }
   *{box-sizing:border-box}
@@ -101,7 +101,7 @@
   .toc .subs a:hover{color:var(--accent)}
 
   /* Portadillas */
-  .ch-num{position:absolute;right:120px;top:40px;font:800 720px/1 var(--brand);color:var(--accent);letter-spacing:-20px}
+  .ch-num{position:absolute;right:120px;top:40px;font:400 720px/1 var(--ui);color:var(--accent);letter-spacing:-20px}
   .ch-t{position:absolute;left:120px;top:420px;font:800 104px/112px var(--brand);color:#fff}
   .ch-l{position:absolute;left:124px;top:560px;width:560px;font:400 17px/28px var(--ui);color:rgba(255,255,255,.78)}
 
@@ -249,7 +249,7 @@
   .kh .ion{font-size:15px;color:var(--accent)}
   .kh .r{margin-left:auto;font-weight:400;color:var(--mute)}
   .kv{display:flex;align-items:baseline;gap:8px;margin-top:10px}
-  .kv b{font:800 32px/39px var(--brand)}
+  .kv b{font:400 32px/39px var(--ui)}
   .kv span{font:400 15px/20px var(--ui);color:var(--soft)}
   .kc{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:600 15px/20px var(--ui);margin-top:2px}
   .kc span{font:400 13px/18px var(--ui);color:var(--soft)}
@@ -274,9 +274,8 @@
   .dim{position:absolute;inset:0;background:rgba(0,0,0,.25)}
   .sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:26px 26px 0 0;padding:8px 16px 34px}
   .grab{width:36px;height:4px;border-radius:2px;background:rgba(17,18,20,.16);margin:0 auto 12px}
-  .t-section{font:800 21px/26px var(--brand)}
-  .t-title{font:800 26px/32px var(--brand)}
-  .t-hero{font:800 38px/46px var(--brand)}
+  .t-section{font:600 21px/26px var(--ui)}
+  .t-title{font:600 26px/32px var(--ui)}
   .body15{font:400 15px/20px var(--ui);color:var(--soft)}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
   .chip{min-height:44px;padding:0 16px;border-radius:11px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;font:600 15px/20px var(--ui)}
@@ -346,7 +345,7 @@
   .fnot .ion{font-size:20px;color:var(--accent)}
   .fnot p{font:400 15px/20px var(--ui)}
   .fnot .go{display:inline-flex;align-items:center;gap:5px;height:32px;margin-top:4px;font:600 15px/20px var(--ui);color:var(--accent)}
-  .ml{font:800 21px/26px var(--brand);color:var(--ink);margin-bottom:8px}
+  .ml{font:600 21px/26px var(--ui);color:var(--ink);margin-bottom:8px}
   .mg{margin-bottom:24px}
   .mi{display:flex;align-items:flex-start;gap:8px;margin-bottom:12px}
   .mi .nmb{flex:1;min-width:0}
@@ -401,7 +400,7 @@
   .sq{position:relative;overflow:visible}
   .rim{position:absolute;left:0;top:0;pointer-events:none}
   .poster{width:432px;height:558px;background:var(--accent);color:#fff;padding:30px;display:flex;flex-direction:column;box-shadow:0 0 0 .5px rgba(17,18,20,.12)}
-  .poster .q{font:800 48px/59px var(--brand);margin-top:24px}
+  .poster .q{font:400 48px/59px var(--brand);margin-top:24px}
   .poster .s{font:800 24px/30px var(--brand);margin-top:4px}
   .poster .foot{display:flex;gap:20px;align-items:flex-end;margin-top:auto}
   .poster .qr{width:120px;height:120px;background:#fff;border-radius:8px;display:grid;place-items:center;flex:none}
@@ -432,7 +431,7 @@
   .plc::before{content:"";position:absolute;left:28px;top:-38px;height:38px;width:.5px;background:rgba(17,18,20,.24)}
   .plc .st{font:600 13px/18px var(--ui);color:var(--mute)}
   .plc.prop .st{color:var(--accent)}
-  .plc .nm{font:800 28px/32px var(--brand);letter-spacing:-.28px;margin-top:8px}
+  .plc .nm{font:400 28px/34px var(--brand);margin-top:8px}
   .plc .pr{font:600 20px/24px var(--ui);margin-top:6px}
   .plc .pu{font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
   .plc dl{margin-top:14px}
@@ -466,7 +465,7 @@
   .ut.p{border-radius:50%;font:600 17px/22px var(--ui)}
   .ut.n{background:none;color:var(--mute)} .ut.n.on{color:var(--accent)}
   .ut.ac{background:var(--accentSoft);color:var(--accent)}
-  .ut.lg{background:#fff;box-shadow:inset 0 0 0 .5px rgba(17,18,20,.12);font:800 17px/22px var(--brand);color:#111214}
+  .ut.lg{background:#fff;box-shadow:inset 0 0 0 .5px rgba(17,18,20,.12);font:600 17px/22px var(--ui);color:#111214}
   .ut.fo{background-size:cover;background-position:center}
   .ut.d i{font:600 11px/14px var(--ui);font-style:normal;letter-spacing:.4px;color:var(--soft)}
   .ut.d b{font:600 17px/22px var(--ui);color:var(--ink)}
@@ -506,7 +505,7 @@
   .upills span{flex:1;height:40px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;gap:4px;font:600 13px/18px var(--ui)}
   .upills span .ion{font-size:20px} .upills span.sq2{flex:none;width:40px}
   .prow .pic{font:400 20px/1 "Ionicons";color:#fff} .prow .pic.ok{color:#111214}
-  .t-screen{font:800 32px/39px var(--brand)}
+  .t-screen{font:600 32px/39px var(--ui)}
 
   /* Retícula acotada */
   .rul{border-radius:14px;overflow:hidden}
@@ -524,7 +523,7 @@
   .tl p{margin-top:14px;font:400 13px/18px var(--ui);color:var(--soft)} .tl p b{display:block;color:var(--ink);font:600 15px/20px var(--ui)}
   .ic{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;border-top:.5px solid rgba(17,18,20,.18);padding-top:24px}
   .ic p{font:400 13px/18px var(--ui);color:var(--soft)}
-  .ic p.n{font:800 38px/46px var(--brand);color:var(--ink)}
+  .ic p.n{font:400 38px/46px var(--ui);color:var(--ink)}
   .ic .g{height:72px;display:flex;align-items:center;gap:18px;color:var(--ink)}
     .bt2{height:50px;border-radius:12.5px;display:flex;align-items:center;justify-content:center;font:600 16px/21px var(--ui);padding:0 24px}
   .bt2.or{background:var(--accent);color:#fff} .bt2.ot{background:var(--fill)} .bt2.bk{background:var(--ink);color:#fff} .bt2.off{background:var(--fill);color:var(--mute)} .bt2.rd{background:var(--fill);color:var(--red,#FF3B30)}
@@ -536,8 +535,8 @@
   .fl2{font:600 13px/18px var(--ui);margin-bottom:6px}
   .fd2{height:50px;border-radius:12.5px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;padding:0 16px;font:400 16px/21px var(--ui)}
   .fd2.pl{color:var(--mute)} .ug .fd2{background:var(--fill);box-shadow:none}
-  .sg2{height:44px;padding:2px;border-radius:11px;background:var(--fill);display:grid;grid-template-columns:1fr 1fr;font:600 13px/18px var(--ui);color:var(--soft)}
-  .sg2 span{display:grid;place-items:center;border-radius:9px} .sg2 .on{background:var(--raised);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+  .sg2{height:32px;padding:2px;border-radius:8px;background:var(--fill);display:grid;grid-template-columns:1fr 1fr;font:600 13px/18px var(--ui);color:var(--soft)}
+  .sg2 span{display:grid;place-items:center;border-radius:6px} .sg2 .on{background:var(--raised);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
   .col{position:absolute;width:400px}
   .col>.lbl{display:block;margin-bottom:16px}
   .col>.lbl:not(:first-child){margin-top:36px}
@@ -570,7 +569,7 @@
   .sbar{position:absolute;left:16px;right:16px;bottom:26px;min-height:52px;border-radius:26px;background:rgba(255,255,255,.9);box-shadow:0 0 0 .5px var(--edge);display:flex;padding:2px 4px}
   .sbar span{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:400 11px/14px var(--ui)}
   .sbar i{font-size:20px}
-  .ed h5{font:800 21px/26px var(--brand);margin:20px 16px 4px}
+  .ed h5{font:600 21px/26px var(--ui);margin:20px 16px 4px}
   .ed .dr{display:flex;gap:12px;padding:12px 16px}
   .ed .dr i{width:44px;height:44px;border-radius:11px;background:var(--iconBg);display:grid;place-items:center;color:var(--mute);font-size:20px;flex:none}
   .ed .dr p{flex:1;font:600 16px/21px var(--ui)} .ed .dr p small{display:block;font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
@@ -851,7 +850,7 @@
   .gr-biz{position:absolute;inset:0;display:flex;flex-direction:column;padding:0 16px 66px;z-index:1}
   .gr-brand{flex:1;display:grid;place-items:center}
   .gr-logo{position:relative} .gr-logo img{width:230px;height:86px;object-fit:contain}
-  .gr-pair{position:absolute;top:100%;left:-60px;right:-60px;margin-top:12px;text-align:center;font:800 15px/20px var(--brand);color:#F8F8F5} .gr-pair p+p{color:rgba(248,248,245,.7)}
+  .gr-pair{position:absolute;top:100%;left:-60px;right:-60px;margin-top:12px;text-align:center;font:400 21px/27px var(--brand);color:#F8F8F5}
   .gr-act{display:flex;flex-direction:column;align-items:stretch}
   .gr-act .gr-soc{margin:0 0 12px}
   .gr-t2{font:800 26px/32px var(--brand);color:#F8F8F5;margin-bottom:8px}
@@ -933,7 +932,7 @@
   <img class="a" src="../assets/images/logo-blanco.png" alt="Patio" style="left:120px;top:96px;height:40px">
   <p class="a" style="left:116px;top:420px;font:800 200px/200px var(--brand)">Sistema</p>
   <p class="a" style="left:124px;top:650px;font:400 17px/26px var(--ui);color:rgba(255,255,255,.78)">Marca, fundamentos, patrones, componentes, producto y piezas · Diciembre 2026 · Versión 2.0</p>
-  <div class="a" style="left:1080px;top:744px"><p style="font:800 30px/38px var(--brand)">¿Qué hay hoy?</p><p style="font:800 20px/26px var(--brand);color:var(--accent);margin-top:2px">Saaaaaaabes.</p></div>
+  <div class="a" style="left:1080px;top:744px"><p style="font:400 32px/40px var(--brand)">Descubre qué comer<br>cerca de&nbsp;ti.</p></div>
 </section>
 
 <section class="pg" id="p-sumario" data-part="0">
@@ -955,7 +954,7 @@
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
   <div class="head n"><p class="ey">Marca<em>01</em></p><h2 class="hl"><b>Logotipo.</b> Patio presenta y la P firma.</h2></div>
   <div class="a" style="left:120px;top:340px;width:400px">
-    <p class="note"><b>Patio</b>, grande y solo, donde alguien que no nos conoce tiene que leer el nombre: la entrada a la app, el cierre de un carrusel o un reel, la vista previa de un enlace y el&nbsp;póster.</p>
+    <p class="note"><b>Patio</b>, grande y solo, donde alguien que no nos conoce tiene que leer el nombre: la entrada a la app, el cierre de un carrusel o un reel, la vista previa de un enlace y las hojas del&nbsp;menú.</p>
     <p class="note"><b>La P</b> donde ya saben que es Patio: lo que publica la cuenta, su foto de perfil, el ícono y dentro de la&nbsp;app.</p>
     <p class="note"><b>Tinta</b> sobre claro. <b>Blanco</b> sobre tinta, naranja o foto con velo.</p>
   </div>
@@ -1032,17 +1031,17 @@
 
 <section class="pg" id="p-m06" data-part="1">
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Marca<em>06</em></p><h2 class="hl"><b>Tipografía.</b> Monument para la marca. Neue Montreal para todo lo demás.</h2></div>
+  <div class="head"><p class="ey">Marca<em>06</em></p><h2 class="hl"><b>Tipografía.</b> Editorial New para lo que se cuenta. Neue Montreal para lo que se&nbsp;usa.</h2></div>
   <div class="alpha"><p class="u">ABCDEFGHI JKLMNÑOPQ RSTUVWXYZ 0123456789</p><p class="l">abcdefghijklmnñopqrstuvwxyz ¿? $</p></div>
   <div class="weights">
     <div class="w"><span>Regular</span><p style="font-family:var(--ui);font-weight:400">Aa</p></div>
     <div class="w"><span>Semibold</span><p style="font-family:var(--ui);font-weight:600">Aa</p></div>
-    <div class="w"><span>Monument</span><p style="font-family:var(--brand);font-weight:800">Aa</p></div>
+    <div class="w"><span>Editorial New</span><p style="font-family:var(--brand);font-weight:400">Aa</p></div>
     <div class="w"><span>Sistema</span><p style="font-family:var(--sys);font-weight:400">Aa</p></div>
   </div>
   <div class="roles">
-    <div><p class="n">Monument</p><p class="s" style="font-family:var(--brand);font-weight:800">Fonda Poblana</p><p class="d">Títulos, nombres de lugar, precios grandes y el par de marca. Desde 20 pt.</p></div>
-    <div><p class="n">Neue Montreal</p><p class="s" style="font-family:var(--ui)">Comida corrida</p><p class="d">Botones, etiquetas, menús y datos. Semibold en el nombre de algo; Regular en una opción.</p></div>
+    <div><p class="n">Editorial New</p><p class="s" style="font-family:var(--brand);font-weight:400">Fonda Poblana</p><p class="d">El nombre de un lugar y de una lista, su historia, la bienvenida y la firma. En regular (la itálica es la voz de alguien), desde 21.</p></div>
+    <div><p class="n">Neue Montreal</p><p class="s" style="font-family:var(--ui)">Comida corrida</p><p class="d">Títulos de pantalla, botones, menús, datos y todo número. Semibold en el nombre de algo; Regular en una opción.</p></div>
     <div><p class="n">Sistema</p><p class="s" style="font-family:var(--sys)">SF Pro</p><p class="d">Cuando las dos anteriores no están disponibles.</p></div>
   </div>
   <span class="pn">9</span>
@@ -1050,13 +1049,13 @@
 
 <section class="pg" id="p-m07" data-part="1">
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Marca<em>07</em></p><h2 class="hl"><b>Escala.</b> Nueve tamaños en la app y dos para la bienvenida.</h2></div>
+  <div class="head"><p class="ey">Marca<em>07</em></p><h2 class="hl"><b>Escala.</b> Cada texto toma su medida de un solo&nbsp;lugar.</h2></div>
   <div class="scale2">
-    <div class="r"><span class="lbl">Celebración</span><span style="font:800 44px/54px var(--brand)">Fonda Poblana</span><span class="m">Monument 44 / 54</span></div>
-    <div class="r"><span class="lbl">Entrada</span><span style="font:800 38px/46px var(--brand)">¿Qué hay hoy? Saaaaaaabes.</span><span class="m">Monument 38 / 46</span></div>
-    <div class="r"><span class="lbl">Pantalla</span><span style="font:800 32px/39px var(--brand)">Mi Patio</span><span class="m">Monument 32 / 39</span></div>
-    <div class="r"><span class="lbl">Título</span><span style="font:800 26px/32px var(--brand)">La foto de tu lugar</span><span class="m">Monument 26 / 32</span></div>
-    <div class="r"><span class="lbl">Sección</span><span style="font:800 21px/26px var(--brand)">Reseñas</span><span class="m">Monument 21 / 26</span></div>
+    <div class="r"><span class="lbl">Celebración</span><span style="font:400 44px/54px var(--brand)">Fonda Poblana</span><span class="m">Editorial New 44 / 54</span></div>
+    <div class="r"><span class="lbl">Historia</span><span style="font:400 32px/40px var(--brand)">Descubre qué comer cerca de ti.</span><span class="m">Editorial 32 / 40 · 26 / 33 · 21 / 27</span></div>
+    <div class="r"><span class="lbl">Pantalla</span><span style="font:600 32px/39px var(--ui)">Mi Patio</span><span class="m">Neue Montreal 32 / 39</span></div>
+    <div class="r"><span class="lbl">Título</span><span style="font:600 26px/32px var(--ui)">La foto de tu lugar</span><span class="m">Neue Montreal 26 / 32</span></div>
+    <div class="r"><span class="lbl">Sección</span><span style="font:600 21px/26px var(--ui)">Reseñas</span><span class="m">Neue Montreal 21 / 26</span></div>
     <div class="r"><span class="lbl">Barra</span><span style="font:600 17px/22px var(--ui)">Registro de actividad</span><span class="m">Neue Montreal 17 / 22</span></div>
     <div class="r"><span class="lbl">Fila</span><span style="font:600 16px/21px var(--ui)">Milanesa de res empanizada <span style="font-weight:400">· Notificaciones</span></span><span class="m">16 / 21 · nombre u opción</span></div>
     <div class="r"><span class="lbl">Lectura</span><span style="font:400 15px/20px var(--ui)">Con ensalada de la casa y agua del día.</span><span class="m">Neue Montreal 15 / 20</span></div>
@@ -1070,7 +1069,7 @@
 <section class="pg" id="p-m08" data-part="1">
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
   <div class="head n"><p class="ey">Marca<em>08</em></p><h2 class="hl"><b>En pantalla.</b> La misma ficha con Patio y con una genérica.</h2></div>
-  <div class="a" style="left:120px;top:380px;width:400px"><p class="note">Mismas medidas y mismo contenido. Monument y Neue Montreal convierten una lista en un lugar.</p></div>
+  <div class="a" style="left:120px;top:380px;width:400px"><p class="note">Mismas medidas y mismo contenido. Editorial New y Neue Montreal convierten una lista en un lugar.</p></div>
   <div class="prow2" style="left:680px;top:110px">
     <div class="z9"><div class="phone"><div class="screen"><div class="vp">
         <div class="fhero">
@@ -1086,7 +1085,7 @@
             <div class="mi"><div class="nmb"><b>Mole</b></div><span class="pr">$95</span><span class="hb ion">&#xf377;</span></div></div>
           <p class="t-section" style="margin-top:20px">Reseñas</p>
         </div>
-      </div></div></div><p class="cap2"><b>Patio</b> · Monument y Neue Montreal</p></div>
+      </div></div></div><p class="cap2"><b>Patio</b> · Editorial New y Neue Montreal</p></div>
     <div class="z9 generic"><div class="phone"><div class="screen"><div class="vp">
         <div class="fhero">
           <div class="sb" style="color:#fff"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
@@ -1108,12 +1107,12 @@
 
 <section class="pg dk" id="p-m09" data-part="1">
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Marca<em>09</em></p><h2 class="hl"><b>Voz.</b> Una pregunta y su respuesta, siempre juntas.</h2></div>
-  <p class="a" style="left:116px;top:300px;font:800 140px/154px var(--brand)">¿Qué hay hoy?</p>
-  <p class="a" style="left:120px;top:460px;font:800 72px/88px var(--brand);color:var(--accent)">Saaaaaaabes.</p>
+  <div class="head"><p class="ey">Marca<em>09</em></p><h2 class="hl"><b>Voz.</b> El logo firma con la bio; el manifiesto cierra con su&nbsp;remate.</h2></div>
+  <p class="a" style="left:116px;top:290px;font:400 112px/138px var(--brand)">Descubre qué comer<br>cerca de&nbsp;ti.</p>
+  <p class="a" style="left:120px;top:576px;font:400 44px/54px var(--brand);color:var(--accent)">Patio saaaabe.</p>
   <ul class="a rl" style="left:120px;right:120px;top:660px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 48px">
-    <li><b>Siempre juntos</b>La pregunta y la respuesta van en la misma pieza.</li>
-    <li><b>Siete aes</b>El tagline se escribe así y no se parafrasea.</li>
+    <li><b>La firma</b>El logo con «Descubre qué comer cerca de ti.»: entrada, acceso del negocio y hojas del menú.</li>
+    <li><b>El remate</b>«Patio saaaabe.», con cuatro aes, cierra el manifiesto. La dirección y el @ son patiosabe.</li>
     <li><b>Afirma</b>Patio dice lo que es, sin compararse.</li>
   </ul>
   <span class="pn">12</span>
@@ -1146,8 +1145,7 @@
     <div><div class="z9"><div class="piece poster">
       <span class="safe" style="left:30px;top:30px;right:30px;bottom:30px"></span>
       <img src="img/p-blanco.png" alt="Patio" style="height:24px;align-self:flex-start">
-      <p class="q">¿Qué hay hoy?</p>
-      <p class="s">Saaaaaaabes.</p>
+      <p class="q">Descubre qué comer<br>cerca de&nbsp;ti.</p>
       <div class="foot"><div class="qr"><span class="qr" data-seed="3" data-size="104"></span></div><p>Escanea y mira lo de hoy en <b>Fonda Poblana</b>.</p></div>
     </div></div><p class="dim2" style="max-width:389px"><b>Cartel</b>Carta, 21.6 × 27.9 cm · margen 1.5 cm · QR de 6 cm, legible a 60 cm.</p></div>
     <div>
@@ -1221,7 +1219,7 @@
   <div class="head"><p class="ey">Interfaz<em>03</em></p><h2 class="hl"><b>Recuadros e íconos.</b> Un recuadro de 44 y seis tamaños de ícono.</h2></div>
   <div class="a tl" style="left:120px;top:250px;width:1360px"><div><span class="ut d on"><i>SÁB</i><b>28</b></span><p><b>Fecha de hoy</b>En acento</p></div><div><span class="ut d"><i>OCT</i><b>9</b></span><p><b>Fecha</b>Día en lo reciente, mes en lo anterior</p></div><div><span class="ut lg">DM</span><p><b>Logo</b>Opcional, con fondo blanco</p></div><div><span class="ut fo" style="background-image:url('../assets/hero/botanica-6.jpg')"></span><p><b>Foto</b>Del lugar, si no hay logo</p></div><div><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><p><b>Dibujo</b>Del giro, si no hay foto</p></div><div><span class="ut p">A</span><p><b>Persona</b>Foto o inicial</p></div><div><span class="ut"><i class="ion">&#xf47f;</i></span><p><b>Ícono</b>Ajustes y acciones</p></div><div><span class="ut n on"><i class="ion">&#xf21e;</i></span><p><b>Elegir</b>Sin fondo</p></div></div>
   <div class="a ic" style="left:120px;top:508px;width:1360px"><div><p class="n">22</p><div class="g"><i class="ion" style="font-size:44px;">&#xf47f;</i><i class="ion" style="font-size:44px;">&#xf5a8;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Recuadro</b>El ícono de una fila</p></div><div><p class="n">20</p><div class="g"><i class="ion" style="font-size:40px;">&#xf229;</i><i class="ion" style="font-size:40px;">&#xf2ce;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Barra y controles</b>Volver, cerrar, «···», buscar</p></div><div><p class="n">16</p><div class="g"><i class="ion" style="font-size:32px;">&#xf23b;</i><i class="ion" style="font-size:32px;">&#xf36a;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Flecha</b>Al final de una fila</p></div><div><p class="n">14</p><div class="g"><i class="ion" style="font-size:28px;">&#xf595;</i><i class="ion" style="font-size:28px;">&#xf5de;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Dato</b>Junto a texto de 13</p></div><div><p class="n">12</p><div class="g"><i class="ion" style="font-size:24px;">&#xf595;</i><i class="ion" style="font-size:24px;">&#xf232;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Detalle</b>Estrellas chicas y la flecha junto a un texto</p></div><div><p class="n">32</p><div class="g"><i class="ion" style="font-size:64px;">&#xf377;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Vacío</b>Suelto, en gris</p></div></div>
-  <p class="a note" style="left:120px;top:790px;width:900px">El lugar muestra su logo; si no, su foto; si no, el dibujo de su giro. La esquina del recuadro: 11, un cuarto de su alto.</p>
+  <p class="a note" style="left:120px;top:790px;width:900px">El lugar muestra su logo; si no, su foto; si no, el dibujo de su giro. La esquina del recuadro: 11, un cuarto de su alto. El filo de un logo o una foto va encima de la imagen (<code>TileEdge</code>).</p>
   <span class="pn"></span>
 </section>
 
@@ -1434,7 +1432,7 @@
     <p class="cap3">Lo elegido, en acento. El peso no cambia: nada se mueve al elegir.</p>
     <span class="lbl">Días · 44, esquina 11</span>
     <div class="dts"><span class="on">LU</span><span class="on">MA</span><span class="on">MI</span><span class="on">JU</span><span class="on">VI</span><span class="">SÁ</span><span class="">DO</span></div>
-    <span class="lbl">Dos o tres opciones · riel gris de 44</span>
+    <span class="lbl">Dos o tres opciones · riel gris de 32, se toca en 44</span>
     <div class="sg2"><span class="on">Seguidores</span><span>Siguiendo</span></div>
     <span class="lbl">Falta algo</span>
     <div class="bt2 off">Falta el nombre</div>
@@ -1508,7 +1506,7 @@
   <span class="rt r1">Componentes</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey"></p><h2 class="hl"><b>Gráficas.</b> La tinta cuenta cuánto; el naranja dice&nbsp;ahora.</h2></div>
   <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><img src="img/app/hoy-graficas.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Cuándo te buscan</b> · hoy contra un día normal</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/ficha-lleno.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Qué tan lleno</b> · en la ficha, ‹ Hoy ›</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/hoy-constancia.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Constancia</b> · un círculo por día</p></div></div>
-  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Tonos de tinta</b>Lo que cuenta cuánto va en cuatro pasos de la tinta; un día normal, más tenue. Nada en blanco puro.</li><li><b>Ahora, en naranja</b>La hora actual con «ahora» encima, hoy en la constancia y el platillo que más gustó. Nada más.</li><li><b>Titular a dos tonos</b>El contexto en gris y el dato en tinta, sin negritas: «Te buscan más de 13:00 a 14:00».</li><li><b>El dato flota</b>Al presionar, la etiqueta sale sobre la barra; el titular se queda quieto.</li><li><b>Tres barritas por hora</b>Como Divan: la leyenda nombra solo lo dibujado.</li></ul>
+  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Tonos de tinta</b>Lo que cuenta cuánto va en cuatro pasos de la tinta; un día normal, más tenue. Nada en blanco puro.</li><li><b>Ahora, en naranja</b>La hora actual con «ahora» encima, hoy en la constancia y el platillo que más gustó. Nada más.</li><li><b>Titular a dos tonos</b>El contexto en gris y el dato en tinta, sin negritas: «Te buscan más de 13:00 a 14:00».</li><li><b>El dato flota</b>Al presionar, la etiqueta sale sobre la barra; el titular se queda quieto.</li><li><b>Una barra por hora</b>De la mitad de su hora, esquinas de 4; la leyenda nombra solo lo dibujado.</li></ul>
   <span class="pn"></span>
 </section>
 
@@ -1582,9 +1580,9 @@
 
 <section class="pg" id="p-f12" data-part="4">
   <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Interfaz<em>12</em></p><h2 class="hl"><b>Entrada y póster.</b> Piezas de marca, con su margen.</h2></div>
-  <div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z72"><div class="phone"><div class="screen" style="background:#0E0D0C"><div class="vp dark"><div class="photo" style="background-image:url('../assets/hero/botanica-2.jpg')"></div><div class="sb" style="color:#fff;position:relative"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="position:absolute;left:28px;right:28px;bottom:40px;text-align:center"><p class="t-hero" style="color:#fff">¿Qué hay hoy?</p><p class="t-section" style="color:#fff;margin:4px 0 32px">Saaaaaaabes.</p><div class="btn gl">Entrar a Patio</div></div></div></div></div><p class="cap2"><b>Entrada</b> · margen 28</p></div><div class="z72"><div class="phone"><div class="screen" style="background:#0E0D0C"><div class="vp dark" style="background:#0B0B0C"><div class="sb" style="color:#fff"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="position:absolute;left:28px;right:28px;top:70px;bottom:40px;display:flex;flex-direction:column;text-align:center"><p class="t-title" style="color:#fff;font:800 26px/32px var(--brand)">Guarda lo que te late</p><p style="margin-top:8px;font:400 15px/20px var(--ui);color:rgba(255,255,255,.72)">Haz listas y compártelas.</p><div style="flex:1;margin:24px 0;border-radius:26px;position:relative;background:url('../assets/hero/botanica-6.jpg') center/cover"><div style="position:absolute;left:8px;right:8px;bottom:8px;border-radius:18px;padding:12px;background:rgba(20,20,22,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-align:left;color:#fff"><b style="font:600 15px/20px var(--ui);display:block">Para el viernes</b><span style="font:400 13px/18px var(--ui);color:rgba(255,255,255,.72)">4 lugares</span></div></div><div class="btn gl">Continuar</div></div></div></div></div><p class="cap2"><b>Bienvenida</b> · margen 28</p></div><div class="z72"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="pst"><div style="display:flex;justify-content:space-between;align-items:center"><img src="img/p-negro.png" alt="" style="height:18px"><span style="font:400 13px/18px var(--ui);color:#4A4A47">sáb 28 nov</span></div><p style="font:800 26px/32px var(--brand);margin:16px 0 14px">Fonda Poblana</p><div class="r"><span>Sopa de fideo</span><b>$35</b></div><div class="r"><span>Milanesa con papas</span><b>$120</b></div><div class="r"><span>Mole poblano</span><b>$95</b></div><div class="r"><span>Agua de horchata</span><b>$25</b></div></div></div></div></div><p class="cap2"><b>Póster</b> · por renovar</p></div></div>
-  <ul class="a rl" style="left:900px;top:236px;width:580px"><li><b>Entrada</b>Logo al centro exacto, par de marca a 16 y botón de 50 en vidrio.</li><li><b>Bienvenida</b>Foto con esquina 26 y, a 8, su tarjeta con esquina 18. Permisos en filas de 68.</li><li><b>Letra</b>La de la app: 26 / 32, 16 / 21, 15 / 20 y 13 / 18. La entrada, 38 / 46.</li><li><b>Póster</b>Propuesta con las medidas del sistema: 16, 12 y 28.</li><li><b>La prueba</b>Lee todas las pantallas, también estas, y falla si alguna usa otro margen, espacio, letra, ícono, esquina, contorno o línea.</li></ul>
+  <div class="head"><p class="ey">Interfaz<em>12</em></p><h2 class="hl"><b>Entrada y hojas del menú.</b> Piezas de marca, con su margen.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z72"><div class="phone"><div class="screen" style="background:#0E0D0C"><div class="vp dark"><div class="photo" style="background-image:url('../assets/hero/botanica-2.jpg')"></div><div class="sb" style="color:#fff;position:relative"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="position:absolute;left:28px;right:28px;top:45%;text-align:center"><img src="../assets/images/logo-blanco.png" alt="Patio" style="display:block;width:230px;height:auto;margin:0 auto"><p style="color:#fff;margin:16px 0 32px;font:400 21px/27px var(--brand)">Descubre qué comer<br>cerca de&nbsp;ti.</p></div><div style="position:absolute;left:28px;right:28px;bottom:40px;text-align:center"><div class="btn gl">Entrar a Patio</div></div></div></div></div><p class="cap2"><b>Entrada</b> · margen 28</p></div><div class="z72"><div class="phone"><div class="screen" style="background:#0E0D0C"><div class="vp dark" style="background:#0B0B0C"><div class="sb" style="color:#fff"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="position:absolute;left:28px;right:28px;top:70px;bottom:40px;display:flex;flex-direction:column;text-align:center"><p style="color:#fff;font:400 26px/33px var(--brand)">Guarda lo que te late</p><p style="margin-top:8px;font:400 15px/20px var(--ui);color:rgba(255,255,255,.72)">Haz listas y compártelas.</p><div style="flex:1;margin:24px 0;border-radius:26px;position:relative;background:url('../assets/hero/botanica-6.jpg') center/cover"><div style="position:absolute;left:8px;right:8px;bottom:8px;border-radius:18px;padding:12px;background:rgba(20,20,22,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-align:left;color:#fff"><b style="font:600 15px/20px var(--ui);display:block">Para el viernes</b><span style="font:400 13px/18px var(--ui);color:rgba(255,255,255,.72)">4 lugares</span></div></div><div class="btn gl">Continuar</div></div></div></div></div><p class="cap2"><b>Bienvenida</b> · margen 28</p></div><div class="z72"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="width:270px;height:480px;margin:40px auto 0;padding:28px;background:#F8F8F5;color:#111214;box-shadow:0 0 0 .5px rgba(17,18,20,.12);display:flex;flex-direction:column"><p style="font:400 13px/18px var(--ui);color:var(--mute)">sábado, 28 de noviembre</p><p style="font:400 32px/40px var(--brand)">Fonda Poblana</p><p style="font:400 13px/18px var(--ui);color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--border)">Narvarte · 8:00 – 19:00</p><p style="margin-top:16px;font:600 13px/18px var(--ui)">Sopas</p><div style="display:flex;justify-content:space-between;margin-top:12px;font:400 15px/20px var(--ui)"><b style="font-weight:600">Sopa de fideo</b><span>$35</span></div><p style="margin-top:16px;font:600 13px/18px var(--ui)">Guisados</p><div style="display:flex;justify-content:space-between;margin-top:12px;font:400 15px/20px var(--ui)"><b style="font-weight:600">Mole con pollo</b><span>$95</span></div><div style="display:flex;justify-content:space-between;margin-top:12px;font:400 15px/20px var(--ui)"><b style="font-weight:600">Milanesa de res</b><span>$120</span></div><div style="margin-top:auto;display:flex;align-items:center;gap:8px"><img src="../assets/images/logo-negro.png" alt="Patio" style="height:11px"><span style="width:1px;height:12px;background:var(--border)"></span><span style="font:400 11px/14px var(--ui);color:var(--mute);white-space:nowrap">Descubre qué comer cerca de ti.</span></div></div></div></div></div><p class="cap2"><b>Hoja del menú</b> · 9:16</p></div></div>
+  <ul class="a rl" style="left:900px;top:236px;width:580px"><li><b>Entrada</b>Logo al centro exacto, la bio a 16 en Editorial 21 / 27 y botón de 50 en vidrio.</li><li><b>Bienvenida</b>Foto con esquina 26 y, a 8, su tarjeta con esquina 18. Permisos en filas de 68.</li><li><b>Letra</b>Editorial New en lo que se cuenta; Neue Montreal en lo que se usa.</li><li><b>Hojas</b>De 9:16 para WhatsApp, juntas como álbum. La fecha primero y fija; la firma abajo de la última, a 32 de la orilla, en 12 / 16 y sin enlace ni @. Nada se corta.</li><li><b>La prueba</b>Lee todas las pantallas, también estas, y falla si alguna usa otro margen, espacio, letra, ícono, esquina, contorno o línea.</li></ul>
   <span class="pn"></span>
 </section>
 
@@ -1610,7 +1608,7 @@
   <div class="track" style="top:250px">
     <div class="hd"><h3>Quien busca</h3><span class="pills"><span class="on">Mapa</span><span>Patios</span><span>Perfil</span></span></div>
     <div class="nodes">
-      <div class="node"><i>1</i><b>Entrada</b><p>El par de marca sobre foto.</p><code>entrada</code></div><span class="arr"></span>
+      <div class="node"><i>1</i><b>Entrada</b><p>El logo y la bio sobre foto.</p><code>entrada</code></div><span class="arr"></span>
       <div class="node"><i>2</i><b>Onboarding</b><p>Mapa, seguir, permisos y cuenta opcional.</p><code>onboarding</code></div><span class="arr"></span>
       <div class="node key"><i>3</i><b>Mapa</b><p>Lo que ya publicaron hoy, cerca.</p><code>explorar</code></div><span class="arr"></span>
       <div class="node key"><i>4</i><b>Ficha</b><p>Menú de hoy, precio y qué tan lleno.</p><code>patio/[id]</code></div><span class="arr"></span>
@@ -1641,8 +1639,7 @@
         <div class="sb" style="color:#fff"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
         <div class="ob">
           <img class="pm" src="img/p-blanco.png" alt="Patio">
-          <p class="t-hero">¿Qué hay hoy?</p>
-          <p class="t-section" style="color:#fff;margin-top:4px">Saaaaaaabes.</p>
+          <p style="margin-top:16px;font:400 21px/27px var(--brand);color:#fff">Descubre qué comer<br>cerca de&nbsp;ti.</p>
           <div class="collage"><div style="background-image:url('../assets/hero/botanica-5.jpg')"></div><div style="background-image:url('../assets/hero/botanica-1.jpg');grid-row:span 2"></div><div style="background-image:url('../assets/hero/botanica-4.jpg')"></div><div style="background-image:url('../assets/hero/botanica-7.jpg')"></div><div style="background-image:url('../assets/hero/botanica-8.jpg')"></div></div>
           <p class="txt" style="margin:0 0 24px">Lo que preparan hoy los lugares cerca de ti, con precio y a qué distancia.</p>
           <div class="btn gl">Comenzar</div>
@@ -1786,7 +1783,7 @@
         <p class="ltime">13:02</p>
         <div class="nt"><img src="img/p-app.png" alt=""><div class="tx"><div class="hd"><b>Fonda Poblana</b><small>ahora</small></div><p>Publicó su menú de hoy.</p></div></div>
         <div class="nt"><img src="img/p-app.png" alt=""><div class="tx"><div class="hd"><b>Cocina Económica Doña Mary</b><small>12:40</small></div><p>Hoy abrimos a las 20:00.</p></div></div>
-        <div class="nt"><img src="img/p-app.png" alt=""><div class="tx"><div class="hd"><b>¿Qué hay hoy?</b><small>13:00</small></div><p>Saaaaaaabes.</p></div></div>
+        <div class="nt"><img src="img/p-app.png" alt=""><div class="tx"><div class="hd"><b>Hora de comer</b><small>13:00</small></div><p>Descubre qué comer cerca de ti.</p></div></div>
         <div class="nt"><img src="img/p-app.png" alt=""><div class="tx"><div class="hd"><b>Ana y 2 más</b><small>11:15</small></div><p>Les gustó tu reseña.</p></div></div>
       </div></div></div><p class="cap2"><b>Quien busca</b></p></div>
     <div class="z9"><div class="phone"><div class="screen"><div class="vp lock">
@@ -1983,7 +1980,7 @@
         <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
         <span class="gr-back ion">&#xf229;</span>
         <div class="gr-biz">
-          <div class="gr-brand"><div class="gr-logo"><img src="../assets/images/logo-blanco.png" alt="Patio"><div class="gr-pair"><p>¿Qué hay hoy?</p><p>Saaaaaaabes.</p></div></div></div>
+          <div class="gr-brand"><div class="gr-logo"><img src="../assets/images/logo-blanco.png" alt="Patio"><div class="gr-pair" style="margin-top:16px"><p>Descubre qué comer<br>cerca de&nbsp;ti.</p></div></div></div>
           <div class="gr-act">
             <p class="gr-t2">Que te encuentren hoy.</p>
             <p class="gr-sub">Publica tu menú del día y apareces en el&nbsp;mapa.</p>
@@ -2058,7 +2055,7 @@
       <div class="gr-acc biz" style="background-image:url('../assets/hero/botanica-5.jpg')">
         <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
         <div class="gr-biz" style="padding:0 28px 40px">
-          <div class="gr-brand"><div class="gr-logo"><img src="../assets/images/logo-blanco.png" alt="Patio"><div class="gr-pair" style="margin-top:16px"><p>¿Qué hay hoy?</p><p>Saaaaaaabes.</p></div></div></div>
+          <div class="gr-brand"><div class="gr-logo"><img src="../assets/images/logo-blanco.png" alt="Patio"><div class="gr-pair" style="margin-top:16px"><p>Descubre qué comer<br>cerca de&nbsp;ti.</p></div></div></div>
           <div class="btn gl">Entrar a Patio</div>
           <div class="btn tx" style="margin-top:4px">¿Tienes un negocio?</div>
           <div class="btn tx" style="margin-top:4px">Tengo un código</div>
@@ -2285,7 +2282,7 @@
     ['Marca', 'Logotipo y la P', 'app'], ['Marca', 'Ícono de la app', 'app'], ['Marca', 'Pantalla de arranque', 'app'], ['Marca', 'Tipografía con licencia', 'ren'], ['Marca', 'Iconos de giros', 'app'], ['Marca', 'Ícono de Mi Patio', 'app'],
     ['Entrada', 'Fotos botánicas', 'app'], ['Entrada', 'Onboarding', 'app'], ['Entrada', 'Portadas de artistas', 'falta'],
     ['Mapa', 'Pines', 'app'], ['Mapa', 'Tianguis', 'falta'],
-    ['Menú', 'Cuadrito de fecha', 'app'], ['Menú', 'Póster del menú', 'ren'], ['Menú', 'Página web del lugar', 'falta'],
+    ['Menú', 'Cuadrito de fecha', 'app'], ['Menú', 'Hojas del menú 9:16', 'app'], ['Menú', 'Página web del lugar', 'falta'],
     ['Ficha', 'Foto del lugar', 'app'], ['Ficha', 'Logo del negocio', 'app'], ['Ficha', 'Portadas por giro', 'dis'], ['Ficha', 'Línea de datos', 'app'], ['Ficha', 'Renglón de dirección', 'app'], ['Ficha', 'Logros', 'falta'], ['Ficha', 'Sello de verificación', 'dis'], ['Ficha', 'Sello Fundador', 'dis'], ['Ficha', 'Número del lugar', 'falta'],
     ['Avisos', 'Aviso de operación', 'app'], ['Avisos', 'Aviso de Patio, en gris', 'app'], ['Avisos', 'Flyers', 'dis'], ['Avisos', 'Notificaciones', 'app'],
     ['Negocio', 'Hoy', 'app'], ['Negocio', 'Prueba Pro', 'dis'], ['Negocio', 'Resumen de las 18:00', 'app'],

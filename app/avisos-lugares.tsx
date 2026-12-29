@@ -1,11 +1,13 @@
 import { Stack, useFocusEffect } from 'expo-router';
 import { goBack } from '@/lib/navigation';
+import { useOpenMap } from '@/lib/open-map';
 import { createRef, useCallback, useMemo, useRef, useState, type RefObject } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet } from '@/components/action-sheet';
 import { AlphabetIndex } from '@/components/alphabet-index';
+import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row } from '@/components/group';
 import { NavBar } from '@/components/nav-bar';
 import { PatioIdentityIcon } from '@/components/patio-identity-icon';
@@ -17,7 +19,7 @@ import { getFavoritePatioIds } from '@/lib/favorites';
 import { ALPHABET_RAIL, alphabeticalSections, INDEX_LETTERS, letterAtScroll, sectionForLetter, showsAlphabetIndex } from '@/lib/library-index';
 import { fetchFonditaById, type Patio } from '@/lib/patios';
 import { flushPlaceOutbox, pendingPlaceOutbox, queueBell } from '@/lib/place-outbox';
-import { Layout, Type, useTheme } from '@/lib/theme';
+import { Layout, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Notificaciones lugar por lugar, con la campana de YouTube tal cual
@@ -37,6 +39,7 @@ const isServerId = (id: string) => /^[0-9a-f-]{36}$/i.test(id);
 export default function AvisosLugaresScreen() {
   const { theme } = useTheme();
   const insets = useSafeAreaInsets();
+  const openMap = useOpenMap();
   const [places, setPlaces] = useState<Patio[] | null>(null);
   const [modes, setModes] = useState<Map<string, PatioNotifyMode>>(new Map());
   const [menuFor, setMenuFor] = useState<string | null>(null);
@@ -129,7 +132,7 @@ export default function AvisosLugaresScreen() {
           ) : places === null ? (
             <LoadError title="No pudimos cargar tus lugares" onRetry={retry} />
           ) : !places.length ? (
-            <Text style={[s.help, { color: theme.textSecondary, marginTop: 24 }]}>{noWidow('Todavía no sigues ningún lugar.')}</Text>
+            <EmptyState icon="notifications-outline" title="Aquí salen los lugares que sigues." action="Buscar algo rico" onAction={() => openMap({})} />
           ) : (
             <>
               <GroupLabel>Lugares que sigues</GroupLabel>
@@ -182,5 +185,4 @@ const s = StyleSheet.create({
   root: { flex: 1 },
   list: { flex: 1 },
   content: { flexGrow: 1, paddingHorizontal: Layout.screen },
-  help: { ...Type.body },
 });

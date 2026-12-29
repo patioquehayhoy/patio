@@ -1,6 +1,6 @@
 # Patio — sistema de diseño vigente
 
-Actualizado el 2026-10-12. Sustituye los valores y contratos anteriores de
+Actualizado el 2026-12-29 (con los cambios del 28 dic 2026). Sustituye los valores y contratos anteriores de
 este archivo. Fundamentos: [ESSENTIAL_DESIGN_PRINCIPLES](design/foundations/ESSENTIAL_DESIGN_PRINCIPLES.md).
 Alcance y verificación: [auditoría de diseño](DESIGN_AUDIT_2026-10-10.md) y
 [ajuste de distribución con referencia Uber](UBER_LAYOUT_REFINEMENT_2026-10-10.md).
@@ -12,6 +12,73 @@ Estrella única, colonia/distancia y comparación de nombres en cuadrícula:
 [ajuste final de tarjetas](SINGLE_STAR_CARDS_2026-10-12.md).
 Contrato posterior de columnas y elipsis, tras auditar Uber Base/Material:
 [columnas estables](CARD_COLUMNS_AUDIT_2026-10-12.md).
+
+## Cambios del 28 dic 2026: letra, firma, hojas, vacíos y gráficas
+
+Manda sobre lo que diga distinto el resto de este archivo; lo reemplazado queda
+marcado como historia.
+
+### Letra combinada
+
+- **Editorial New** (`Fonts.editorial`, en regular; la itálica es la voz de alguien),
+  para lo que se cuenta: el nombre del lugar y de una lista, su historia, la
+  bienvenida y la firma. Desde 21 y siempre por `Type`: `celebration` 44/54,
+  `story` 32/40, `storyTitle` 26/33, `storySection` 21/27. Sin `fontWeight` ni
+  `letterSpacing`.
+- **Neue Montreal** para lo que se usa: títulos de pantalla y de sección en
+  seminegrita, datos, menús, botones y todo número (los grandes en regular).
+- Títulos grandes con `headline()` (`lib/typography.ts`): ningún renglón termina en
+  «y», «de» o «la» y la última palabra nunca va sola. El resto, `noWidow()`.
+- Monument salió de `Fonts`.
+
+### Firma y marca
+
+- La firma es el logo con «Descubre qué comer cerca de ti.»: entrada, acceso del
+  negocio y hojas del menú.
+- El manifiesto cierra con «Patio saaaabe.». La dirección y el @ siguen siendo
+  patiosabe.
+- Sale el par «¿Qué hay hoy?» / «Saaaaaaabes.» (la frase ya tiene dueño en Colima).
+
+### Hojas del menú para WhatsApp
+
+Sustituyen al póster largo (`PosterPages` en `components/menu-poster-card.tsx`;
+reglas puras en `lib/poster-pages.ts`; prueba `scripts/tests/poster-pages.test.cjs`;
+still `docs/design/poster-hojas-firma-chica-2026-12-28.png`; detalle en
+[components/CLAUDE.md](../components/CLAUDE.md)).
+
+- 9:16 (360 × 640; 1080 × 1920 en imagen), compartidas juntas como álbum.
+- La fecha primero y fija; el número de hoja en naranja solo si hay más de una.
+- Portada con foto o logo de 56, nombre en Editorial 44 → 32 → 26, colonia y
+  horario del día.
+- Firma abajo de la última, a 32 de la orilla, en 12/16 con el logo de 11, sin
+  enlace ni @.
+- Nada se corta. No crecen con la letra grande; VoiceOver lee cada hoja completa.
+
+### Piezas
+
+- `TileEdge` (`components/patio-identity-icon.tsx`): el filo de un logo o una foto va
+  encima de la imagen, sin mover nada.
+- `Segmented`: 32 de alto, esquina 8, riel gris, se toca en 44.
+
+### Un solo vacío
+
+`EmptyState` (`components/empty-state.tsx`): al centro, ícono delgado en gris, un
+renglón de 21 que dice qué va a salir ahí, en positivo («Aquí se guardan tus
+menús.»), y la acción en texto naranja si la hay. Sin cuadro ni botón grande. En
+pantalla completa, al centro de lo que queda entre el título y la barra de abajo;
+dentro de una pestaña o bajo un buscador conserva su alto. Lo que vive en una caja
+va a la izquierda, a dos tonos. Sin red, `LoadError`.
+
+### Interfaz sin color en las gráficas
+
+- En las dos gráficas, la constancia y «Lo que más gustó», lo que cuenta cuánto va
+  en tonos de la tinta (`INK_STEPS`, `tint` en `lib/colors.ts`); un día normal en
+  `INK_USUAL`.
+- El acento solo en lo de ahora: la hora actual con «ahora» encima, hoy en la
+  constancia y el platillo que más gustó.
+- Titulares a dos tonos (contexto en gris, dato en tinta) y sin negritas. La
+  pastilla del cambio en gris con la flecha en acento.
+- Una barra por hora, de la mitad de su hora y esquinas de 4. Nada en blanco puro.
 
 ## Un solo sistema (28 y 29 nov 2026)
 
@@ -51,7 +118,8 @@ cuida `scripts/tests/interface-system.test.cjs`.
   claro. Botones y recuadros, sin contorno.
 - **Un gris** (`fill`): segundo botón, riel, fila tocada o elegida, sección actual,
   pestaña elegida, campo adentro de una caja y botón apagado.
-- **Letra:** marca 32/39, 26/32, 21/26; 17/22, 16/21, 15/20, 13/18, 12/16, 11/14. El
+- **Letra** (la marca Monument se reemplazó el 28 dic 2026 por la letra combinada;
+  ver arriba): 44/54, 32/40, 26/33, 21/27 en Editorial; 32/39, 26/32, 21/26; 17/22, 16/21, 15/20, 13/18, 12/16, 11/14. El
   14 desapareció. En negritas, el nombre de algo; en normal, una opción. Un dato
   largo (correo, cuándo vence) va en su renglón (`detail`).
 - **Íconos:** 22 recuadro, 20 barras y controles, 16, 14, 12 y 32 en vacíos.
@@ -66,9 +134,12 @@ cuida `scripts/tests/interface-system.test.cjs`.
 
 ## Identidad y agrupación
 
-Patio conserva su identidad local, editorial, botánica y sobria. El par
-«¿Qué hay hoy?» / «Saaaaaaabes.» permanece íntegro. Foodie y Fondero tienen
+Patio conserva su identidad local, editorial, botánica y sobria. La firma es el
+logo con «Descubre qué comer cerca de ti.». Foodie y Fondero tienen
 tareas y contenido propios; las tareas equivalentes comparten componentes.
+
+> Reemplazado (28 dic 2026): «El par «¿Qué hay hoy?» / «Saaaaaaabes.» permanece
+> íntegro».
 
 La proximidad agrupa nombre y colonia/distancia, y etiqueta y campo. El precio
 tiene una posición estable a la derecha para comparar lugares.
@@ -102,8 +173,13 @@ No usar verde para «tiene menú». Accesibilidad comunica el significado.
 
 ## Tipografía y texto
 
-Monument (`Fonts.brand`) en títulos, nombres y números grandes, desde 20 pt; Neue
-Montreal en lo demás (600 o más se dibuja Semibold). Los tamaños son los de «Un
+Editorial New en lo que se cuenta y Neue Montreal en lo que se usa, con todo
+número (600 o más se dibuja Semibold); ver «Letra combinada».
+
+> Reemplazado (28 dic 2026): Monument (`Fonts.brand`) en títulos, nombres y
+> números grandes, desde 20 pt.
+
+ Los tamaños son los de «Un
 solo sistema» y salen de `Type`. Precio: 16/21, negritas, cifras tabulares, a la
 derecha.
 
@@ -529,6 +605,11 @@ se conservan como historial. Siempre comprobar --reverse --check antes de aplica
 
 ### Escala tipográfica `Type` — 2026-10-25, valores del 29 nov 2026
 
+> Reemplazado (28 dic 2026): las filas de la tabla en la fuente de marca. Los
+> nombres que se cuentan usan `story*` y `celebration` (Editorial New); `screen`,
+> `title` y `section` son Neue Montreal seminegrita; `hero` salió. Monument ya no
+> está. Ver «Letra combinada».
+
 `lib/theme.tsx` exporta `Type`: un rol por uso, con tamaño, interlineado y
 espaciado. Todos los estilos que usaban la fuente de marca ya la usan
 (`...Type.screen`, etc.); cambiar a Monument cuando haya licencia se hace solo
@@ -553,8 +634,9 @@ nombre (el nombre largo se corta antes del sello).
 
 Auditoría 2026-10-25 (Pangram + Apple): interlineado de la app ya entre 1.3 y 1.4 en texto; el problema era el espaciado. Marca a −1% del tamaño, texto del sistema sin espaciado manual (las etiquetas a +7 % salieron el 29 nov, con las mayúsculas).
 
-**Regla de no corte (2026-10-25):** ningún texto puede quedar recortado. Monument
-sube 1.04 y baja 0.32 del tamaño, así que su interlineado mínimo es 1.22; en Neue
+**Regla de no corte (2026-10-25, letra del 28 dic 2026):** ningún texto puede quedar
+recortado. Las mayúsculas con acento de Editorial New suben 1.05 del tamaño y las
+colas bajan 0.29, así que su interlineado mínimo es 1.23; en Neue
 Montreal (1.20 natural) el mínimo es 1.22 también. Con menos, iOS corta acentos,
 «¿», la tilde de la ñ y las colas. Las hojas que suben desde abajo (Nuevo menú,
 Listas y demás `LibrarySheet`) esconden la navegación mientras están abiertas.

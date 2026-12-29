@@ -95,7 +95,7 @@ export default function ManifiestoScreen() {
         </View>
         {/* El nombre como remate (Parco, 28 dic 2026: sale el par «¿Qué hay hoy?» + «Saaaaaaabes.»). */}
         <View style={s.closing}>
-          <Text style={s.intro} allowFontScaling={true}>{noWidow('Patio sabe.')}</Text>
+          <Text style={s.intro} allowFontScaling={true}>{noWidow('Patio saaaabe.')}</Text>
         </View>
       </ScrollView>
     </View>

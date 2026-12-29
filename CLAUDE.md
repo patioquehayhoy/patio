@@ -22,7 +22,8 @@ Antes de cualquier cambio de UI, copy o flujo, leer los siguientes documentos en
 - **Sale el par de marca** (Parco, 28 dic 2026): «¿Qué hay hoy?» ya tiene dueño (Colima,
   quehayhoy.com.mx) y el nombre «Patio sabe.» ya dice «sabe». La firma es el logo con la bio
   «Descubre qué comer cerca de ti.» (entrada, acceso del negocio, póster) y el manifiesto cierra
-  con «Patio sabe.». Ni «¿Qué hay hoy?» ni «Saaaaaaabes.» como tagline.
+  con «Patio saaaabe.» (con cuatro «a»; la dirección y el @ siguen siendo patiosabe). Ni «¿Qué hay hoy?»
+  ni «Saaaaaaabes.» como tagline.
 - **PROHIBIDO el lenguaje comparativo** "no es X, es Y" ("Esto no es un delivery…", "no es solo un menú…"). Es contaminación de identidad verbal: se afirma lo que Patio ES, sin apoyarse en negaciones (ley dictada 2026-07-07)
 - El tono es humano, local, editorial — nunca genérico ni de marketing
 - Fondero y Foodie son roles distintos con JTBDs distintos. **Derogado

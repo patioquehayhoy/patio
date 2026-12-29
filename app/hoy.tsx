@@ -167,10 +167,10 @@ export default function HoyScreen() {
   const against = weekly
     ? `contra ${lastWeekViews.toLocaleString('es-MX')} la semana pasada`
     : usualNow == null ? null : `contra ${Math.round(usualNow).toLocaleString('es-MX')} de un ${WEEKDAYS[weekday]} normal`;
-  const statFigures = today ? [
-    { label: 'Seguidores', value: today.followersTotal ?? today.followersToday, change: today.followersTotal != null && today.followersToday ? today.followersToday.toLocaleString('es-MX') : '' },
-    { label: 'Me gusta', value: today.dishLikesToday, change: '' },
-    { label: 'Reseñas', value: today.reviewsToday, change: '' },
+  const statFigures = today && !weekly ? [
+    { label: 'Seguidores · total', value: today.followersTotal ?? today.followersToday, change: today.followersTotal != null && today.followersToday ? today.followersToday.toLocaleString('es-MX') : '' },
+    { label: 'Me gusta · hoy', value: today.dishLikesToday, change: '' },
+    { label: 'Reseñas · hoy', value: today.reviewsToday, change: '' },
   ] : [];
   const [scrubbing, setScrubbing] = useState(false);
   const chartInput = today?.viewsHours ? { hours: today.viewsHours, usual: today.viewsHoursUsual, nowHour: now.getHours(), weekday } : null;

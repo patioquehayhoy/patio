@@ -271,7 +271,7 @@ function makeStyles(t: Theme) {
     emptyMenuVisitorNote: { color: t.textMute },
     ratingOverview: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16, paddingVertical: 4 },
     ratingScore: { width: 84, minHeight: 88, alignItems: 'center', justifyContent: 'center' },
-    ratingAverage: { ...Type.number, color: t.text },
+    ratingAverage: { ...Type.section, color: t.text },
     ratingStars: { flexDirection: 'row', gap: 1, marginTop: 4 },
     ratingAll: { marginTop: 4, fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.textSecondary },
     ratingBars: { flex: 1, gap: 4 },
@@ -2184,7 +2184,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   <View style={s.ratingStars}>
                     {[1, 2, 3, 4, 5].map((star) => <Ionicons key={star} name={star <= Math.round(ratingAverage) ? 'star' : 'star-outline'} size={12} color={theme.accent} />)}
                   </View>
-                  <Text style={[s.ratingAll, ratingFilter === null && { color: theme.accent }]}>({reviewTotal.toLocaleString('es-MX')})</Text>
+                  <Text style={s.ratingAll}>({reviewTotal.toLocaleString('es-MX')})</Text>
                 </TouchableOpacity>
                 <View style={s.ratingBars}>
                   {ratingDistribution.map(({ stars, count }) => (

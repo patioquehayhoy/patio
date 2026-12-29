@@ -3,6 +3,7 @@ import { Fragment, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { opensOn, type BusinessDay } from '@/lib/business-days';
+import { tint } from '@/lib/colors';
 import type { FonderoColors } from '@/lib/fondero-palette';
 import type { HorarioSemanal } from '@/lib/horario';
 import { Type } from '@/lib/theme';
@@ -85,14 +86,6 @@ function yAt(line: Point[], x: number): number {
   const [x0, y0] = line[index - 1];
   const [x1, y1] = line[index];
   return x1 === x0 ? y1 : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0);
-}
-
-/** El acento con su transparencia. */
-function tint(hex: string, alpha: number): string {
-  const value = hex.replace('#', '');
-  if (value.length !== 6) return hex;
-  const [r, g, b] = [0, 2, 4].map((at) => parseInt(value.slice(at, at + 2), 16));
-  return `rgba(${r},${g},${b},${alpha})`;
 }
 
 /** « · los sábados y domingos descansas», de lunes a domingo; vacío si abres los siete. */

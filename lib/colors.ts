@@ -9,6 +9,7 @@ export const Colors = {
   textSecondary: '#4A4A47',  // Ink-soft — subtítulos (Figma v02)
   textMute:      '#6F6F6A',  // Ink-mute — captions/metadata; 4.75:1 sobre el lienzo y 5:1 sobre blanco (28 dic 2026; antes #8A8A85, 3.5:1)
   accent:        '#F2612F',  // Acento de marca
+  accentReadable:'#C44820',  // Acciones y texto sobre claro; blanco sobre este tono: 4.89:1
   accentSoft:    '#FBE7DD',  // Fondos tibios, chip "elige uno"
   danger:        '#FF3B30',  // Lo que borra (rojo de iOS, systemRed)
   dangerSoft:    'rgba(255,59,48,0.14)',  // Detrás de lo que sobra al escribir

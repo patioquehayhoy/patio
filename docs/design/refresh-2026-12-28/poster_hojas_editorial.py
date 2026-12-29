@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""28 dic 2026 · Las hojas del menú: arriba y el pie (quinta vuelta; las anteriores están en git). Parco: «ya casi no me gustan los
-pies de página, me causan TOC los espacios, y el título con el interlineado en la hora del lugar como que no cuadra… inspírate en
-cómo lo hace Apple en un perfil, en sus pesos y tamaños».
-- Arriba, igual en todas las hojas: la fecha (Footnote de Apple, 13/18, gris) y el número en un renglón; el título a 12. En la
-  portada, el nombre y, a 16, dónde y a qué hora (Subhead, 15/20, gris); si la hora no cabe junto a la colonia, baja a su renglón
-  sin el punto.
-- El aire se mide de la línea base a la altura de las mayúsculas (text-box-trim): así 12 se ve 12.
-- La firma de Patio sin raya: el logo y, a 8, la frase y el enlace en 13/18 gris. A: a 24 del último platillo. B: abajo, a 32 de
-  la orilla.
+"""28 dic 2026 · Las hojas del menú: la fecha fija y la firma (sexta vuelta; las anteriores están en git). Parco: «la fecha no se debe
+de mover nunca de la posición, es la que marca el inicio… la firma hasta abajo… innecesario el link… o más bien poner el @… hasta
+podríamos bajar a la pura P y el tagline dividido, P | Descubre…».
+- La fecha es lo primero de toda hoja, en el mismo lugar: en la portada va antes del logo o la foto, y el número se cuelga a su
+  altura, a la derecha (alineados por arriba). Una hoja sola, sin número, la tiene igual.
+- La firma, siempre abajo, sin raya ni enlace, en un renglón: 1 · el logo | la frase; 2 · la P | la frase; 3 · el logo | la frase y
+  @patiosabe debajo.
 Uso: python3 poster_hojas_editorial.py"""
 import importlib.util
 import json
@@ -19,7 +17,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('pl', HERE / 'poster_largo.py'); pl = importlib.util.module_from_spec(spec); spec.loader.exec_module(pl)
 po = pl.po
-OUT = po.ROOT / 'docs/design/poster-hojas-pie-2026-12-28.png'
+OUT = po.ROOT / 'docs/design/poster-hojas-firma-2026-12-28.png'
+PMARK = po.ROOT / 'assets/images/p-mark-negro.png'
 INK, SOFT, MUTE, ORANGE = po.INK, po.SOFT, '#76766F', po.ORANGE
 LEANS = ['a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'lo', 'los', 'mi', 'o', 'por', 'sin', 'su', 'sus', 'tu', 'u', 'un', 'una', 'y']
 TRIM = 'text-box:trim-both cap alphabetic'
@@ -85,13 +84,16 @@ def source(key, p):
     prices = f'<div class="prices">{prices}</div>' if prices else ''
     wh = (f'<div class="wh"><span class="w1">{p["where"]}</span><span class="sep"> · </span>'
           f'<span class="w2 nw">{p["hours"].replace(" ", "&nbsp;")}</span></div>')
-    big = f'<div class="big"><div class="runC"><div class="date"></div><div class="num"></div></div><div class="name"></div>{wh}</div>'
-    top = (f'<div class="ph" style="background-image:url({p["photo"]})"></div>' if p['photo'] else tile(p['tile'], 56) if p['tile'] else '') + big
+    run = '<div class="runC"><div class="date"></div><div class="num"></div></div>'
+    media = f'<div class="ph" style="background-image:url({p["photo"]})"></div>' if p['photo'] else tile(p['tile'], 56) if p['tile'] else ''
+    top = f'{run}{media}<div class="big"><div class="name"></div>{wh}</div>'
     foot = '<div class="foot"></div>'
     covers = (f'<div class="pg cover fl">{top}{prices}<div class="rule"></div><div class="flow"></div>{foot}</div>'
               f'<div class="pg cover ix">{top}{prices}<div class="idx"><div class="l">En estas hojas</div><div class="idxl"></div></div>{foot}</div>')
-    sig = (f'<div class="sig"><img src="file://{po.LOGO}"><div class="t"><div>Descubre qué comer cerca de&nbsp;ti.</div>'
-           f'<div class="url">{p["url"]}</div></div></div>')
+    lock = lambda img, k: (f'<div class="lk"><img class="{k}" src="file://{img}"><i class="bar"></i>'
+                           '<span>Descubre qué comer cerca de&nbsp;ti.</span></div>')
+    sig = (f'<div class="sig s1">{lock(po.LOGO, "wm")}</div><div class="sig s2">{lock(PMARK, "pm")}</div>'
+           f'<div class="sig s3">{lock(po.LOGO, "wm")}<div class="at">@patiosabe</div></div>')
     return f'<div class="src" id="src-{key}">{blocks}{covers}{sig}</div>'
 
 
@@ -103,7 +105,7 @@ CSS = f"""
 .src{{position:absolute;left:-9999px;width:304px}}
 .pg{{width:360px;height:640px;background:#F8F8F5;display:flex;flex-direction:column;padding:48px 28px 32px;box-shadow:0 12px 28px rgba(0,0,0,.14);overflow:hidden}}
 .fd{{background:#1F4E79;color:#fff;font-family:NMS;text-align:center;flex:none}}
-.runC{{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex:none}}
+.runC{{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex:none}}
 .dt,.date{{font:400 13px/18px NM;color:{MUTE};{TRIM}}}
 .num{{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums;flex:none}}
 .num b{{font:400 32px/32px NM;color:{ORANGE};{TRIM}}}.num i{{font:400 15px/20px NM;font-style:normal;color:{MUTE};{TRIM}}}
@@ -115,10 +117,10 @@ CSS = f"""
 .pr{{font:400 15px/20px NM;font-variant-numeric:tabular-nums}}
 .flow>.blk.carta{{border-top:1px solid rgba(17,18,20,.12);padding-top:16px}}.flow>.blk.carta:first-child{{border-top:0;padding-top:0}}
 .foot{{padding-top:24px;flex:none}}.vb .foot{{margin-top:auto}}.compact .foot{{padding-top:16px}}.foot:empty{{display:none}}
-.sig img{{height:13px;display:block}}.sig .t{{margin-top:8px;font:400 13px/18px NM;color:{MUTE};{TRIM}}}.nw{{white-space:nowrap}}
-.cover .big{{flex:none}}.cover .ph+.big,.cover .fd+.big{{margin-top:24px}}
-.cover .ph{{margin:-48px -28px 0;height:220px;background-size:cover;background-position:center;flex:none}}
-.cover .name{{margin-top:12px;font:400 44px/54px ED;{TRIM}}}.cover .wh{{margin-top:16px;font:400 15px/20px NM;color:{MUTE};{TRIM}}}
+.lk{{display:flex;align-items:baseline;gap:8px;font:400 13px/18px NM;color:{MUTE}}}.lk>span{{{TRIM}}}.lk img{{height:13px;display:block}}.bar{{width:1px;height:12px;background:rgba(17,18,20,.28);display:block}}.at{{margin-top:8px;font:400 13px/18px NM;color:{MUTE};{TRIM}}}.nw{{white-space:nowrap}}
+.cover .big{{flex:none;margin-top:12px}}.cover .ph+.big,.cover .fd+.big{{margin-top:24px}}.cover .fd{{margin-top:24px}}
+.cover .ph{{margin-top:24px;height:190px;border-radius:12px;background-size:cover;background-position:center;flex:none}}
+.cover .name{{font:400 44px/54px ED;{TRIM}}}.cover .wh{{margin-top:16px;font:400 15px/20px NM;color:{MUTE};{TRIM}}}
 .cover .prices{{margin-top:24px;flex:none}}.cover .prices .r{{padding:5px 0}}.cover .prices .dn,.cover .prices .pr{{font-size:17px;line-height:22px}}
 .idx{{margin-top:24px}}.idx .l{{font:600 13px/18px NMS;color:{SOFT};margin-bottom:6px}}.idx .e{{display:flex;gap:12px;padding:2px 0;font:400 15px/20px NM}}
 .idx .e b{{font:400 15px/20px NM;color:{ORANGE};width:18px;font-variant-numeric:tabular-nums}}
@@ -189,7 +191,7 @@ const build = (out, key, withIndex, smaller = false) => {
   let guard = 0;
   while (pending.length && guard++ < 40) { const pg = make(); pages.push(pg); fillPage(pg); }
   // La firma de Patio en la última hoja. Si no cabe, se lleva la última sección.
-  const freshSig = () => src.querySelector('.sig').cloneNode(true);
+  const freshSig = () => src.querySelector(`.sig.s${out.dataset.sig}`).cloneNode(true);
   const foot = (pg) => pg.el.querySelector('.foot');
   let last = pages[pages.length - 1]; const keep = foot(last).innerHTML;
   foot(last).replaceChildren(freshSig());
@@ -249,30 +251,32 @@ def main():
     tpl = ('<div class="pg"><div class="runC"><div class="dt"></div><div class="num"></div></div><div class="ttl"></div>'
            '<div class="rule"></div><div class="flow"></div><div class="foot"></div></div>')
     names = {k: {'cover': headline(v['name']), 'date': v['date']} for k, v in PLACES.items()}
-    label = lambda k: 'El nombre más largo' if k == 'cho' else PLACES[k]['name']
-
-    def group(cap, text, row, variant, cells):
-        html = ''.join(f'<div><div class="cs" style="margin-bottom:8px" id="cap-{row}-{k}"></div>'
-                       f'<div class="row {variant}" id="pages-{row}-{k}" data-key="{k}" data-keep="{keep}" data-label="{label(k)}"></div></div>'
-                       for k, keep in cells)
+    def group(cap, text, cells, row):
+        html = ''.join(f'<div><div class="cs" style="margin-bottom:8px" id="cap-{row}-{k}-{n}"></div>'
+                       f'<div class="row vb" id="pages-{row}-{k}-{n}" data-key="{k}" data-keep="{keep}" data-sig="{n}" data-label="{lab}"></div></div>'
+                       for k, keep, n, lab in cells)
         return f'<div style="margin-bottom:48px"><div class="cap">{cap}</div><div class="cs">{po.nw(text)}</div><div class="row">{html}</div></div>'
 
-    ends = [('cafe', 'last'), ('pas', 'last'), ('mar', 'last'), ('cho', 'last')]
-    sub = po.nw('Con las medidas de Apple para un perfil: el nombre grande; debajo, dónde y a qué hora en Subhead (15/20, gris); arriba, '
-                'la fecha en Footnote (13/18, gris) con el número en el mismo renglón, igual en todas las hojas. El aire se mide de la línea '
-                'base a la altura de las mayúsculas: 12 arriba del nombre y 16 abajo, que a la vista quedan iguales porque los rabitos de las '
-                'letras (la q de Taquería) ocupan el de abajo. Antes, 10 y 20.')
+    near = ''.join(f'<div style="background:#F8F8F5;padding:28px 32px;box-shadow:0 12px 28px rgba(0,0,0,.14)"><div class="cs" style="margin-bottom:20px">{t}</div>'
+                   f'<div style="zoom:2.5">{sig}</div></div>' for t, sig in [('1 · El logo | la frase', '<div class="sig s1">LK1</div>'),
+                                                                        ('2 · La P | la frase', '<div class="sig s2">LK2</div>'),
+                                                                        ('3 · El logo | la frase, y @patiosabe', '<div class="sig s3">LK1<div class="at">@patiosabe</div></div>')])
+    near = near.replace('LK1', f'<div class="lk"><img class="wm" src="file://{po.LOGO}"><i class="bar"></i><span>Descubre qué comer cerca de&nbsp;ti.</span></div>')
+    near = near.replace('LK2', f'<div class="lk"><img class="pm" src="file://{PMARK}"><i class="bar"></i><span>Descubre qué comer cerca de&nbsp;ti.</span></div>')
+    sub = po.nw('La fecha es lo primero de toda hoja y no se mueve: en la portada va antes del logo o la foto, y el número se cuelga a su altura, '
+                'a la derecha. La firma va siempre abajo, sin raya y sin el enlace: el enlace viaja en el texto del mensaje, donde sí se toca.')
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div style="font:600 32px/39px NMS">Arriba y el pie de las hojas</div><div style="font:400 17px/24px NM;color:#4A4843;margin:8px 0 32px;max-width:1240px">{sub}</div>'
-            + group('Arriba, en todas las hojas', 'La fecha y el número en un renglón y el título a 12. Si la hora no cabe junto a la colonia, '
-                    'baja a su renglón sin el punto (los mariscos).', 'top', 'va', [('fd', '0'), ('mar', '0'), ('tq', '0,1')])
-            + group('A · La firma al final del menú', 'A 24 del último platillo: el logo y, debajo, la frase y el enlace en 13/18 gris, como '
-                    'cierra un álbum en Apple Music. Sin raya; lo que sobra queda abajo.', 'a', 'va', ends)
-            + group('B · La firma abajo', 'El mismo bloque, siempre a 32 de la orilla de abajo. Sin raya.', 'b', 'vb', ends)
+            f'<div style="font:600 32px/39px NMS">La fecha fija y la firma</div><div style="font:400 17px/24px NM;color:#4A4843;margin:8px 0 32px;max-width:1240px">{sub}</div>'
+            + group('La fecha arriba, siempre en el mismo lugar', 'Con logo, con foto, en las de adentro y en una hoja sola: la fecha a 48 de la orilla y '
+                    'el número alineado con ella por arriba.', [('fd', '0', 1, 'Fondita Dev'), ('tq', '0,1', 1, 'Taquería Dev 2'), ('cafe', 'last', 1, 'Café Dev 3')], 'f')
+            + group('La firma abajo, sin el enlace', 'Un renglón a 32 de la orilla de abajo, igual en todos los menús. Jev (60 personas): sin enlace ni @, 72 % llega más fácil a '
+                    'Patio y 78 % de los negocios lo manda más a gusto; con el nombre, 96 % sabe de qué app es (con la P sola, 4 %).',
+                    [('cafe', 'last', 1, '1 · El logo | la frase'), ('cafe', 'last', 2, '2 · La P | la frase'), ('cafe', 'last', 3, '3 · Con @patiosabe')], 's')
+            + f'<div style="margin-bottom:48px"><div class="cap">De cerca</div><div class="cs">Las tres firmas al doble y medio de su tamaño.</div><div class="row">{near}</div></div>'
             + ''.join(source(k, v) for k, v in PLACES.items())
             + f'<template id="tplA">{tpl}</template>'
             f'<script>const N = {json.dumps(names, ensure_ascii=False)};const L = {json.dumps(LEANS)};{JS}</script></body></html>')
-    page = po.WORK / 'poster-hojas-pie.html'
+    page = po.WORK / 'poster-hojas-firma.html'
     page.write_text(html)
     dom = subprocess.run([po.CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--dump-dom', '--virtual-time-budget=10000',
                           '--window-size=1800,1000', f'file://{page}'], capture_output=True, text=True).stdout

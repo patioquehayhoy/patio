@@ -15,7 +15,6 @@ export type Theme = {
   gray: string;           // texto secundario / placeholders
   bone: string;           // always #EFEFEF — thumbs y elementos que no invierten
   accent: string;         // acento principal (botones, CTAs)
-  accentReadable: string; // variante legible para acciones y texto
   accentLight: string;    // acento con baja opacidad (fondos sutiles)
   textSecondary: string;  // texto secundario
   border: string;         // bordes y separadores
@@ -48,7 +47,6 @@ export const lightTheme: Theme = {
   gray:          Colors.textSecondary,
   bone:          Colors.bg,
   accent:        Colors.accent,
-  accentReadable: Colors.accentReadable,
   accentLight:   Colors.accentSoft,
   textSecondary: Colors.textSecondary,
   border:        Colors.border,
@@ -78,7 +76,6 @@ export const darkTheme: Theme = {
   gray:          Colors.textSecondaryDark,
   bone:          Colors.bgDark,
   accent:        Colors.accentDark,
-  accentReadable: Colors.accentReadable,
   accentLight:   Colors.accentSoftDark,
   textSecondary: Colors.textSecondaryDark,
   border:        Colors.borderDark,

@@ -23,7 +23,7 @@ export type TextButtonSize = 16 | 15;
 
 /** La letra de una acción en texto, para la que vive dentro de otra pieza (una rueda, un renglón). */
 export function textButtonText(theme: Theme, tone: TextButtonTone = 'neutral', size: TextButtonSize = 16, onDark = false): TextStyle {
-  const color = tone === 'accent' ? (onDark ? theme.accent : theme.isDark ? theme.accent : theme.accentReadable)
+  const color = tone === 'accent' ? theme.accent
     : tone === 'danger' ? (onDark ? Colors.dangerDark : theme.danger)
     : onDark ? Colors.textSecondaryDark : theme.textSecondary;
   const metrics = size === 16 ? { fontSize: Type.row.fontSize, lineHeight: Type.row.lineHeight } : { fontSize: Type.body.fontSize, lineHeight: Type.body.lineHeight };

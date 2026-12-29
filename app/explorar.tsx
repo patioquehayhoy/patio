@@ -1,5 +1,4 @@
 import { Edge } from '@/components/edge';
-import { EmptyState } from '@/components/empty-state';
 import { Chip } from '@/components/choice';
 import { Group } from '@/components/group';
 import { Loading } from '@/components/loading';
@@ -12,6 +11,7 @@ import { PatioGiros } from '@/components/business-category-icon';
 import { PlaceDrop } from '@/components/place-marks';
 import { mapMarkerDetail } from '@/lib/business-category-icons';
 import { useScrollEdges } from '@/lib/use-scroll-edges';
+import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -1052,10 +1052,12 @@ export default function ExplorarScreen() {
                   shape={<ListShape rows={SHEET_MEDIUM_ROWS} label={false} right="value" />} /> : null
               ) : filteredMatches.length === 0 ? (
                 <View style={s.emptyResults}>
-                  <EmptyState icon="search-outline"
-                    title={person ? noResultsInPerson(submittedQuery, filtersOn()) : noResultsTitle(submittedQuery)}
-                    body={person ? noResultsInPersonHint(submittedQuery, filtersOn(), person.name) : 'Dale una vuelta al mapa o échate otro antojo.'}
-                    minHeight={220} />
+                  <View style={s.emptyIconCircle}>
+                    <Ionicons name="search" size={32} color={theme.textSecondary} />
+                  </View>
+                  <Text style={s.emptyEyebrow} allowFontScaling={true}>{noWidow('Sin resultados')}</Text>
+                  <Text style={s.emptyTitle} allowFontScaling={true}>{noWidow(person ? noResultsInPerson(submittedQuery, filtersOn()) : noResultsTitle(submittedQuery))}</Text>
+                  <Text style={s.emptySub} allowFontScaling={true}>{noWidow(person ? noResultsInPersonHint(submittedQuery, filtersOn(), person.name) : 'Dale una vuelta al mapa o échate otro antojo.')}</Text>
                   {/* Las sugerencias buscan en todo el mapa: con alguien en el buscador, no. */}
                   {!person && !!emptyResultsSuggestions.length && (
                     <>

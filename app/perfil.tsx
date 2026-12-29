@@ -1,5 +1,4 @@
-import { router, Stack, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { router, Stack } from 'expo-router';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,7 +9,6 @@ import { ListShape } from '@/components/placeholder';
 import { NavBar } from '@/components/nav-bar';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { fonderoPalette } from '@/lib/fondero-palette';
-import { getMyPlan } from '@/lib/business-pro';
 import { useSettings } from '@/lib/settings-state';
 import { Layout, useTheme } from '@/lib/theme';
 
@@ -25,14 +23,6 @@ export default function PerfilScreen() {
   const c = fonderoPalette(theme.isDark);
   const settings = useSettings('fondero');
   const sc = settingsColors(theme);
-  const [planLabel, setPlanLabel] = useState('Ver tu plan');
-  useFocusEffect(useCallback(() => {
-    let active = true;
-    void getMyPlan().then((plan) => {
-      if (active) setPlanLabel(plan ? plan.source === 'founder' ? 'Patio Pro · Fundador' : 'Patio Pro' : 'Patio Gratis');
-    }).catch(() => { if (active) setPlanLabel('Ver tu plan'); });
-    return () => { active = false; };
-  }, []));
 
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
@@ -44,7 +34,7 @@ export default function PerfilScreen() {
             <SettingsGroup c={sc} label="Negocio">
               <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
               {/* El plan lo ve y lo paga solo el propietario principal (Equipo, fase 1). */}
-              {settings.principal && <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub={planLabel} onPress={() => router.push('/plan')} />}
+              {settings.principal && <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub="Patio Gratis para negocios" onPress={() => router.push('/plan')} />}
             </SettingsGroup>
             <InviteSettings role="fondero" canInvite={settings.principal} state={settings} />
             <AccountSettings role="fondero" state={settings} />

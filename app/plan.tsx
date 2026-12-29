@@ -35,10 +35,10 @@ type CardProps = {
 function PlanCard({ t, name, tagline, price, was, unit, badge, highlight, action, benefits }: CardProps) {
   const [open, setOpen] = useState(false);
   const shown = open ? benefits : benefits.slice(0, PREVIEW);
-  return <Group padded outline={highlight ? t.line : undefined} style={s.card}>
+  return <Group padded outline={highlight ? t.accent : undefined} style={s.card}>
     <View style={s.cardHead}>
       <Text accessibilityRole="header" style={[s.planName, { color: t.text }]}>{name}</Text>
-      {badge && <View style={[s.badge, { backgroundColor: t.fill }]}><Text style={[s.badgeText, { color: t.textSecondary }]}>{badge}</Text></View>}
+      {badge && <View style={[s.badge, { backgroundColor: t.accentLight }]}><Text style={[s.badgeText, { color: t.accent }]}>{badge}</Text></View>}
     </View>
     <Text style={[s.tagline, { color: t.textSecondary }]}>{noWidow(tagline)}</Text>
     <View style={s.priceRow}>
@@ -48,7 +48,7 @@ function PlanCard({ t, name, tagline, price, was, unit, badge, highlight, action
     </View>
     {action && <Button label={action.label} tone={action.tone} disabled={action.disabled} onPress={action.onPress} style={s.cta} />}
     <View style={s.benefits}>{shown.map((benefit) => <View key={benefit} style={s.benefit}>
-      <Ionicons name="checkmark" size={20} color={t.textSecondary} />
+      <Ionicons name="checkmark" size={20} color={t.accent} />
       <Text style={[s.benefitText, { color: t.text }]}>{noWidow(benefit)}</Text>
     </View>)}</View>
     {benefits.length > PREVIEW && <TouchableOpacity activeOpacity={0.7} onPress={() => setOpen((value) => !value)} accessibilityRole="button" style={s.more}>
@@ -119,7 +119,7 @@ export default function Plan() {
   const spoken = (value: Cell) => (typeof value === 'string' ? value : value ? 'sí' : 'no');
   const cell = (value: Cell, strong: boolean) => typeof value === 'string'
     ? <Text style={[s.cell, { color: theme.text }]}>{value}</Text>
-    : value ? <Ionicons name="checkmark" size={20} color={strong ? theme.text : theme.textSecondary} />
+    : value ? <Ionicons name="checkmark" size={20} color={strong ? theme.accent : theme.text} />
       : <Text style={[s.cell, { color: theme.textMute }]}>—</Text>;
 
   return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
@@ -129,7 +129,7 @@ export default function Plan() {
       {/* Pro se ofrece solo con el cobro encendido; con Pro activo se muestra
           como tu plan. */}
       <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(available ? 'Elige tu plan' : 'Tu plan')}</Text>
-      {available && <Text style={[s.title, { color: theme.textSecondary }]}>{noWidow(`y ahorra ${ANNUAL_SAVING}% al año`)}</Text>}
+      {available && <Text style={[s.title, { color: theme.accent }]}>{noWidow(`y ahorra ${ANNUAL_SAVING}% al año`)}</Text>}
 
       <PlanCard t={theme} name={free.name} badge={proUntil ? undefined : 'Tu plan'} tagline="Todo para publicar lo de hoy"
         price="$0" unit="siempre" benefits={free.benefits} />
@@ -145,10 +145,10 @@ export default function Plan() {
         action={subscribe('monthly', 'neutral')} benefits={paidBenefits} /></>}
 
       {/* Quien ya es Fundador no ve la invitación. */}
-      {!founder && <Group padded outline={null} style={[s.card, { backgroundColor: theme.fill }]}>
+      {!founder && <Group padded outline={null} style={[s.card, { backgroundColor: theme.accentLight }]}>
         <View style={s.cardHead}>
           <Text accessibilityRole="header" style={[s.planName, { color: theme.text }]}>Fundadores</Text>
-          <View style={[s.badge, { backgroundColor: theme.surface }]}><Text style={[s.badgeText, { color: theme.textSecondary }]}>Por invitación</Text></View>
+          <View style={[s.badge, { backgroundColor: theme.surface }]}><Text style={[s.badgeText, { color: theme.accent }]}>Por invitación</Text></View>
         </View>
         <Text style={[s.specialBody, { color: theme.text }]}>{noWidow(FOUNDER_BENEFITS.join(' · '))}</Text>
         {/* Sin Pro a la vista, la invitación es la única acción: va en naranja. */}

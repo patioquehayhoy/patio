@@ -1,0 +1,121 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NM;src:url('file:///Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Regular.otf');font-weight:400}
+@font-face{font-family:NM;src:url('file:///Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Semibold.otf');font-weight:700}
+@font-face{font-family:ED;src:url('file:///Users/parco/Patio/assets/fonts/prueba/EditorialNew-Regular.otf')}
+@font-face{font-family:Ion;src:url('file:///Users/parco/Patio/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E6E4DE;font-family:NM;padding:48px;width:1788px;font-variant-numeric:tabular-nums;text-wrap:pretty}
+h1{font-size:34px;line-height:40px;font-weight:700;color:#141310}
+.intro{font-size:17px;line-height:24px;color:#4A4843;max-width:1300px;margin-top:8px}
+h2{font-size:21px;line-height:26px;color:#141310;margin-top:48px}
+.grid{display:grid;grid-template-columns:repeat(4,393px);gap:16px 40px;margin-top:24px;align-items:end}
+.cap{font-size:15px;line-height:20px;color:#4A4843;align-self:end}.cap b{display:block;font-size:17px;line-height:22px;color:#141310;margin-bottom:4px}
+.ic{font-family:Ion;line-height:1;display:inline-block;flex:none}
+.ph{width:393px;height:852px;border-radius:44px;overflow:hidden;position:relative;background:#0A0B0D;color:#F8F8F5}
+.sb{height:54px;display:flex;justify-content:space-between;align-items:center;padding:0 30px 0 44px;font-size:17px;font-weight:700}
+.nav{height:52px;padding:0 14px;display:flex;align-items:center}.nav>.ic{width:44px;text-align:center}
+.vp{position:absolute;top:106px;left:0;right:0;bottom:0;overflow:hidden}.sc{padding:4px 16px 48px}
+.title{font-size:26px;line-height:32px;font-weight:700}
+.sub{margin-top:4px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.card{margin-top:16px;padding:12px;border-radius:18px;background:#1B1C20;border:1px solid}
+.ch{display:flex;align-items:center;gap:8px}
+.pn{font-size:17px;line-height:22px;font-weight:700}.pnb{font-family:ED;font-size:26px;line-height:33px}
+.badge{padding:4px 8px;border-radius:6px;font-size:12px;line-height:16px;font-weight:700;color:#FF6A3D}
+.tag{margin-top:2px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}.tag:empty{display:none}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin-top:16px}
+.was{font-size:17px;line-height:22px;color:rgba(248,248,245,0.5);text-decoration:line-through}
+.price{font-size:32px;line-height:39px}.unit{font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.btn{margin-top:16px;height:50px;border-radius:12.5px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:21px;font-weight:700}
+.cbtn{margin-top:12px;display:inline-flex;height:36px;padding:0 16px;border-radius:9px;background:rgba(118,118,128,0.24);align-items:center;font-size:15px;line-height:20px;font-weight:700}
+.lead{margin-top:16px;font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7)}
+.bfs{margin-top:16px;display:flex;flex-direction:column;gap:8px}.lead+.bfs{margin-top:8px}
+.bf{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:20px}
+.more{height:44px;margin-bottom:-12px;display:flex;align-items:center;gap:4px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.body15{margin-top:8px;font-size:15px;line-height:20px}
+.fine{margin-top:8px;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7);text-align:center}
+.save{margin-top:4px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.unitp{margin-top:4px;font-size:15px;line-height:20px}
+.sect{font-size:21px;line-height:26px;font-weight:700;margin:32px 0 8px}
+.th,.tr{display:grid;grid-template-columns:1fr 72px 72px;align-items:center;border-bottom:0.5px solid rgba(255,255,255,0.10)}
+.th{padding:8px 0;font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7);text-align:center}
+.tr{min-height:48px;padding:8px 0;font-size:15px;line-height:20px}.tr span+span{text-align:center}
+.foot{margin-top:24px}.tbtn{font-size:15px;line-height:20px;color:rgba(248,248,245,0.7);padding:12px 0}
+.legal{font-size:13px;line-height:18px;color:rgba(248,248,245,0.7);margin-top:-4px}
+.row1{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.tb2{color:#F8F8F5;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.strip{margin-top:16px;padding:12px;border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12);display:flex;gap:12px;align-items:flex-start}
+.strip img{width:44px;height:44px;border-radius:11px}
+.sbody{flex:1;min-width:0}.shead{display:flex;align-items:baseline;gap:8px}
+.stt{flex:1;min-width:0;font-size:15px;line-height:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stime{font-size:13px;line-height:18px;color:rgba(248,248,245,0.5)}
+.stx{margin-top:1px;font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.two{margin:12px 12px 0;font-size:16px;line-height:21px}
+.glabel{font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7);margin:24px 0 8px 12px}
+.box{border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12);overflow:hidden}.box.pad{padding:0 12px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px;position:relative}
+.opt.lit:before{content:"";position:absolute;inset:6px;border-radius:12px;background:rgba(118,118,128,0.24)}.opt>*{position:relative}
+.ob{flex:1;min-width:0}.on1{display:flex;align-items:center;gap:8px;font-size:16px;line-height:21px;font-weight:700}
+.od{margin-top:2px;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.op{font-size:15px;line-height:20px;white-space:nowrap}.ock{width:20px}
+.tl{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-size:15px;line-height:20px}
+.basis{margin-top:16px;border-collapse:collapse;width:1692px;font-size:15px;line-height:20px;color:#2A2925;background:#F1EFEA}
+.basis th{text-align:left;font-size:13px;line-height:18px;color:#6B6862;padding:12px 16px}
+.basis td{padding:10px 16px;border-top:1px solid rgba(0,0,0,.08);vertical-align:top}
+.basis td:first-child{width:330px;font-weight:700;color:#141310}.basis td.k{width:130px;color:#6B6862}
+
+.title{font-size:26px;line-height:32px;font-weight:700}
+.seg{height:32px;border-radius:8px;background:rgba(118,118,128,0.24);display:flex;padding:2px;gap:2px}
+.sg{flex:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:20px;font-weight:700;color:rgba(248,248,245,0.7)}
+.sg.on{background:#F8F8F5;color:#0A0B0D}
+.tiles{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{padding:12px;border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column}
+.tile.on{border-color:#FF6A3D}.tile b{font-size:15px;line-height:20px;font-weight:700}.tile.on b{color:#FF6A3D}
+.tp{margin-top:8px;font-size:21px;line-height:26px}.ts{font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.card2{margin-top:16px;border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12);overflow:hidden}
+.map{height:112px;position:relative;overflow:hidden;background:
+repeating-linear-gradient(28deg,transparent 0 26px,rgba(255,255,255,.05) 26px 28px),
+repeating-linear-gradient(118deg,transparent 0 34px,rgba(255,255,255,.05) 34px 36px),#15161A}
+.ring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+background:rgba(255,106,61,.14);border:1px solid rgba(255,106,61,.5)}
+.pin{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:8px;box-shadow:0 0 0 2px #1B1C20}
+.km{position:absolute;left:12px;bottom:8px;font-size:12px;line-height:16px;color:rgba(248,248,245,0.7)}
+.gt{padding:12px}.big b{font-size:17px;line-height:22px;font-weight:700;color:#FF6A3D}
+.big span{font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.tree{margin-top:8px;display:flex;flex-direction:column;gap:6px}.tree.solo{margin:16px 12px 0}
+.ln{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:20px}
+.ln i{flex:none;width:10px;height:12px;margin-top:2px;border-left:1.5px solid rgba(248,248,245,0.5);border-bottom:1.5px solid rgba(248,248,245,0.5);border-bottom-left-radius:4px}
+.prog{margin-top:12px;height:6px;border-radius:3px;background:rgba(118,118,128,0.24)}.prog i{display:block;height:6px;border-radius:3px;background:#FF6A3D}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:8px 16px 30px;background:rgba(10,11,13,.9);backdrop-filter:blur(16px);
+border-top:0.5px solid rgba(255,255,255,0.12)}.bar .btn{margin-top:8px}
+.bl{font-size:13px;line-height:18px;color:rgba(248,248,245,0.7);text-align:center}
+.lk{margin-top:8px;display:flex;justify-content:center;gap:16px;font-size:12px;line-height:16px;color:rgba(248,248,245,0.5)}
+.b2{width:1692px}.b2 td:first-child{width:330px}
+
+.g3{display:grid;grid-template-columns:repeat(3,393px);gap:24px 72px;margin-top:32px;align-items:end}
+.hd{display:flex;flex-direction:column;gap:4px;color:#141310}.hd .k{font-size:13px;line-height:18px;font-weight:700;color:#7A7770}
+.hd b{font-size:21px;line-height:26px}.hd span:last-child{font-size:15px;line-height:20px;color:#4A4843}
+.inf{align-self:start;display:flex;flex-direction:column;gap:12px}
+.ir{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:20px;color:#4A4843}.ir b{color:#141310;font-size:15px}
+.jv{align-self:start;padding:12px 16px;border-radius:18px;background:#F3F1EC;border:1px solid rgba(0,0,0,.08)}
+.jv.win{border-color:#F2612F}.jl{font-size:17px;line-height:22px;color:#141310}.jl b{font-weight:700}
+.jv.win .jl b{color:#D9531F}
+.js{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;line-height:18px;color:#4A4843}
+.note{margin-top:24px;font-size:15px;line-height:20px;color:#4A4843;max-width:1300px}
+.card3{margin-top:16px;padding:12px;border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12)}
+.ch3{display:flex;align-items:center;gap:8px}.ch3 b{font-size:17px;line-height:22px;font-weight:700}
+.d3{margin-top:4px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}.d3 .num{color:#F8F8F5;font-weight:700}
+.pn2{margin-top:6px;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.gl{margin:24px 0 8px 12px;font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7)}
+.tree.t2{margin:0 12px}
+.grp{border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12)}
+.rw{display:flex;gap:12px;align-items:center;padding:12px}
+.bx{width:44px;height:44px;border-radius:11px;background:rgba(118,118,128,0.24);display:flex;align-items:center;justify-content:center;flex:none}
+.rt{display:flex;flex-direction:column}.rt b{font-size:17px;line-height:22px;font-weight:700}
+.rt span{font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+</style></head><body>
+<h1>Planes · tres formas</h1>
+<p class="intro">Desde tu historia: Patio vende saber qué hay y decidir viendo todas las opciones. En las tres, el comensal nunca paga y al negocio se le cobra solo cuando su colonia ya tiene&nbsp;gente.</p>
+<div class="g3"><div class="hd"><span class="k">A · Con todo el contexto</span><b>Pro llega con la gente</b><span>Se cobra el alcance cuando tu colonia ya tiene&nbsp;gente.</span></div><div class="hd"><span class="k">B · Desde cero</span><b>Herramientas cuando la red&nbsp;funciona</b><span>Todo gratis; después, herramientas que ahorran&nbsp;trabajo.</span></div><div class="hd"><span class="k">C · La mezcla</span><b>Pro se gana antes de&nbsp;venderse</b><span>La colonia lo abre; antes, se gana publicando e&nbsp;invitando.</span></div><div class="ph"><div class="sb"><span>9:41</span><span><span class="ic" style="font-size:15px;color:#F8F8F5;">&#61960;</span><span class="ic" style="font-size:15px;color:#F8F8F5;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#F8F8F5;margin-left:5px">&#61831;</span></span></div><div class="nav"><span class="ic" style="font-size:20px;color:#F8F8F5;">&#61993;</span></div><div class="vp"><div class="sc" style="transform:translateY(-0px)"><div class="title">Llega a quien come cerca y&nbsp;todavía no te&nbsp;conoce.</div><div style="height:16px"></div><div class="seg"><span class="sg">Mensual</span><span class="sg on">Anual · ahorras $178</span></div><div class="tiles"><div class="tile"><b>Gratis</b><span class="tp">$0</span><span class="ts">siempre</span></div><div class="tile on"><b>Pro</b><span class="tp">$890</span><span class="ts">al año</span></div><div class="tile"><b>3 días</b><span class="tp">$49</span><span class="ts">una vez</span></div></div><div class="card2"><div class="map"><div class="ring"></div><img class="pin" src="file:///Users/parco/Patio/assets/images/p-icon.png"><span class="km">1 km a la redonda</span></div><div class="gt"><div class="big"><b>12,480 personas</b> <span>comen cerca y todavía no te siguen</span></div><div class="tree"><div class="ln"><i></i><span>Ven tu menú cada día que publicas</span></div><div class="ln"><i></i><span>Les llegan tus promociones</span></div><div class="ln"><i></i><span>Sabes cuántos te vieron y de dónde&nbsp;llegaron</span></div></div></div></div></div></div><div class="bar"><div class="bl">Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando&nbsp;quieras.</div><div class="btn" style="background:#FF6A3D;color:#FFFFFF">Probar 30 días gratis</div><div class="lk"><span>Restaurar compras</span><span>Condiciones</span><span>Privacidad</span></div></div></div><div class="ph"><div class="sb"><span>9:41</span><span><span class="ic" style="font-size:15px;color:#F8F8F5;">&#61960;</span><span class="ic" style="font-size:15px;color:#F8F8F5;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#F8F8F5;margin-left:5px">&#61831;</span></span></div><div class="nav"><span class="ic" style="font-size:20px;color:#F8F8F5;">&#61993;</span></div><div class="vp"><div class="sc" style="transform:translateY(-0px)"><div class="title">Publica tu menú en&nbsp;un&nbsp;minuto y&nbsp;mándalo con un&nbsp;solo&nbsp;enlace.</div><div class="card3"><div class="ch3"><span class="ic" style="font-size:20px;color:#FF6A3D;">&#62789;</span><b>Fundador</b></div><div class="d3">Publica 3 días por semana este&nbsp;mes.</div><div class="prog"><i style="width:67%"></i></div><div class="pn2">2 de 3 esta semana</div></div><div class="card3"><div class="ch3"><span class="ic" style="font-size:20px;color:#F8F8F5;">&#62819;</span><b>Antojos cerca</b></div><div class="d3"><span class="num">128 personas</span> buscaron chiles en nogada esta&nbsp;semana.</div></div><div class="gl">Lo de pago, cuando tu colonia ya&nbsp;funcione</div><div class="tree t2"><div class="ln"><i></i><span>Programar la semana</span></div><div class="ln"><i></i><span>Repetir menús</span></div><div class="ln"><i></i><span>Varios puestos</span></div><div class="ln"><i></i><span>Tu historial</span></div><div class="ln"><i></i><span>Tarjeta de visitas</span></div></div></div></div><div class="bar"><div class="bl">Todo lo de hoy es&nbsp;gratis.</div><div class="btn" style="background:#FF6A3D;color:#FFFFFF">Compartir mi menú</div></div></div><div class="ph"><div class="sb"><span>9:41</span><span><span class="ic" style="font-size:15px;color:#F8F8F5;">&#61960;</span><span class="ic" style="font-size:15px;color:#F8F8F5;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#F8F8F5;margin-left:5px">&#61831;</span></span></div><div class="nav"><span class="ic" style="font-size:20px;color:#F8F8F5;">&#61993;</span></div><div class="vp"><div class="sc" style="transform:translateY(-0px)"><div class="title">Llega a quien come cerca y&nbsp;todavía no te&nbsp;conoce.</div><div class="card2" style="margin-top:16px"><div class="map"><div class="ring"></div><img class="pin" src="file:///Users/parco/Patio/assets/images/p-icon.png"><span class="km">1 km a la redonda</span></div><div class="gt"><div class="big"><b>140 de 300</b> <span>personas ya usan Patio cerca de tu&nbsp;negocio</span></div><div class="prog"><i style="width:47%"></i></div><div class="pn2">Pro se abre al llegar a 300. Cada cliente que te sigue&nbsp;suma.</div><div class="tree"><div class="ln"><i></i><span>Te ve quien come cerca y&nbsp;no te&nbsp;sigue</span></div><div class="ln"><i></i><span>Programas tu&nbsp;semana</span></div><div class="ln"><i></i><span>Tarjeta de sellos para quien&nbsp;vuelve</span></div></div></div></div><div class="gl">Gánalo antes</div><div class="grp"><div class="rw"><span class="bx"><span class="ic" style="font-size:22px;color:#F8F8F5;">&#62789;</span></span><span class="rt"><b>Fundador</b><span>Publica 3 días por semana este mes · llevas&nbsp;2</span></span></div><div class="rw"><span class="bx"><span class="ic" style="font-size:22px;color:#F8F8F5;">&#62627;</span></span><span class="rt"><b>Invita al negocio de al&nbsp;lado</b><span>Un mes de Pro para los&nbsp;dos</span></span></div></div></div></div><div class="bar"><div class="bl">Mientras, todo es&nbsp;gratis.</div><div class="btn" style="background:#FF6A3D;color:#FFFFFF">Compartir mi menú</div></div></div><div class="inf"><div class="ir"><b>Gratis siempre</b><span>Tu menú, la imagen para WhatsApp, el aviso a tus seguidores, reseñas y cuánta gente te&nbsp;vio.</span></div><div class="ir"><b>Cuándo se paga</b><span>Con 300 personas a 1 km. Antes, Pro no se&nbsp;vende.</span></div><div class="ir"><b>Pro</b><span>Te ve quien come cerca y no te sigue, y sabes de dónde llegó. $89 al mes o $890 al año; 3 días por&nbsp;$49.</span></div><div class="ir"><b>Fundador</b><span>Los primeros 10, con alta en persona y 6 meses de&nbsp;Pro.</span></div></div><div class="inf"><div class="ir"><b>Gratis siempre</b><span>Tu menú, «ya se acabó», enlace y cartel con QR, vistas de&nbsp;la&nbsp;semana y los antojos de&nbsp;cerca.</span></div><div class="ir"><b>Cuándo se paga</b><span>Cuando 30 negocios publican 3 días por semana, 8 semanas&nbsp;seguidas.</span></div><div class="ir"><b>Lo de pago</b><span>Herramientas: programar la semana, repetir menús, varios puestos, historial y tarjeta de visitas. Sin precio&nbsp;todavía.</span></div><div class="ir"><b>Fundador</b><span>Quien publica 3 días por semana su primer mes: lo de pago, gratis 12 meses después del&nbsp;cobro.</span></div></div><div class="inf"><div class="ir"><b>Gratis siempre</b><span>Lo de A, más los antojos de&nbsp;cerca.</span></div><div class="ir"><b>Cuándo se paga</b><span>Con 300 personas a 1 km. Todos ven la meta y&nbsp;cada cliente&nbsp;suma.</span></div><div class="ir"><b>Pro</b><span>Te ve quien come cerca y no te sigue, programas la semana y&nbsp;das sellos. $89 al&nbsp;mes.</span></div><div class="ir"><b>Se gana</b><span>Fundador si publicas 3 días por semana tu primer mes: Pro gratis 12 meses después de que se abra. Invitar a un negocio: un mes para los&nbsp;dos.</span></div></div><div class="jv"><div class="jl">Jev: lo elige el <b>18 %</b></div><div class="js"><span>Claro 2.9</span><span>Publicar a diario 2.9</span><span>Invitar 2.3</span><span>Pagar 2.2</span></div></div><div class="jv"><div class="jl">Jev: lo elige el <b>26 %</b></div><div class="js"><span>Claro 2.5</span><span>Publicar a diario 2.6</span><span>Invitar 1.8</span><span>Pagar 1.8</span></div></div><div class="jv win"><div class="jl">Jev: lo elige el <b>56 %</b></div><div class="js"><span>Claro 2.6</span><span>Publicar a diario 2.9</span><span>Invitar 2.2</span><span>Pagar 2.1</span></div></div></div>
+<p class="note">Jev: ocho negocios (fonda, callejón, cocina económica, venta en casa, taquero, tortas, cafetería y restaurante), de 0 a 4, y la elección tres veces con el orden revuelto. C gana en los ocho; A se entiende mejor (2.9 contra&nbsp;2.6).</p>
+<script>document.fonts.ready.then(()=>{document.body.dataset.h=Math.ceil(document.documentElement.scrollHeight)})</script>
+</body></html>

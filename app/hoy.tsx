@@ -219,25 +219,29 @@ export default function HoyScreen() {
     if (businessId) router.push({ pathname: '/foodie/seguidores', params: { patio: businessId } });
   };
   const shareMenu = (menu: PublishedMenu) => { setMenuData(editorSeed(menu)); router.push('/preview'); };
-  // Sin menú publicado, la tarea que hace visible al negocio va antes de las métricas.
-  const publishFirst = !weekly && !liveMenu && !scheduledToday && !closedToday && !menuUnknown;
 
-  const todayHeader = (
-    <View style={s.todayHeader}>
-      <View style={s.headTop}>
-        <Text style={s.kicker}>{capitalize(dateOf(day).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
-        {thisWeek.length === 7 && (
-          <Segmented options={[{ key: 'hoy', label: 'Hoy' }, { key: 'semana', label: 'Semana' }] as const} value={period} onChange={setPeriod} minWidth={72} />
-        )}
-      </View>
-    </View>
-  );
-  const overview = (<>
-        {publishFirst && <GroupLabel>Tus números</GroupLabel>}
+  return (
+    <View style={[s.root, { paddingTop: insets.top }]}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <ScrollView
+        refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
+        onScroll={onScroll}
+        scrollEventThrottle={16}
+        scrollEnabled={!scrubbing}
+        contentContainerStyle={[s.content, { paddingBottom: bottomTabClearance(insets.bottom) }]}
+        showsVerticalScrollIndicator={false}>
+
+        {!ready ? <Loading label="Cargando lo de hoy" shape={<HoyShape />} /> : <>
+        {stale && <RetryLine text="No pudimos actualizar" onRetry={retry} style={s.retry} />}
         {/* Cuántas personas abrieron tu ficha: el número grande y, debajo, contra un día igual. */}
         {noNumbers ? <LoadError title="No pudimos cargar tus números" onRetry={retry} minHeight={220} /> : (
         <View style={s.head}>
-
+          <View style={s.headTop}>
+            <Text style={s.kicker}>{capitalize(dateOf(day).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
+            {thisWeek.length === 7 && (
+              <Segmented options={[{ key: 'hoy', label: 'Hoy' }, { key: 'semana', label: 'Semana' }] as const} value={period} onChange={setPeriod} minWidth={72} />
+            )}
+          </View>
           {/* Solo el número y su comparación son un elemento: el cambio de periodo y las cifras se
               alcanzan aparte. */}
           <View
@@ -245,8 +249,8 @@ export default function HoyScreen() {
             accessibilityRole="header"
             accessibilityLabel={[`${count(shownViews, 'persona abrió', 'personas abrieron')} tu ficha ${weekly ? 'esta semana' : 'hoy'}`, weekly ? (percent !== null ? `${percent} % ${shownUp ? 'más' : 'menos'} que la semana pasada` : null) : comparison].filter(Boolean).join('. ')}>
           <View style={s.bigRow}>
-            <RollingNumber value={shownViews} style={[s.big, publishFirst && s.bigCompact]} lineHeight={publishFirst ? Type.number.lineHeight : Type.metric.lineHeight} />
-            <Text style={[s.bigUnit, publishFirst && s.bigUnitCompact]}>{shownViews === 1 ? 'persona' : 'personas'}</Text>
+            <RollingNumber value={shownViews} style={s.big} lineHeight={Type.metric.lineHeight} />
+            <Text style={s.bigUnit}>{shownViews === 1 ? 'persona' : 'personas'}</Text>
           </View>
           <Text style={s.lead}>{noWidow(shownViews === 1 ? (weekly ? 'abrió tu ficha esta semana' : 'abrió tu ficha hoy') : weekly ? 'abrieron tu ficha esta semana' : 'abrieron tu ficha hoy')}</Text>
           {percent !== null && against ? (
@@ -283,8 +287,6 @@ export default function HoyScreen() {
         </View>
         )}
 
-  </>);
-  const menuSection = (<>
         {/* Tu menú como un vacío de Divan (Parco, 28 dic 2026, opción B de docs/design/refresh-tu-menu-2026-12-28.png,
             sin el botón grande): el titular en dos tonos dice en qué va el día y lo que haces va en texto. Sin la foto
             de la última vez, que parecía el menú de hoy. */}
@@ -345,24 +347,6 @@ export default function HoyScreen() {
             </>
           )}
         </Group>
-
-  </>);
-
-  return (
-    <View style={[s.root, { paddingTop: insets.top }]}>
-      <Stack.Screen options={{ headerShown: false }} />
-      <ScrollView
-        refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
-        onScroll={onScroll}
-        scrollEventThrottle={16}
-        scrollEnabled={!scrubbing}
-        contentContainerStyle={[s.content, { paddingBottom: bottomTabClearance(insets.bottom) }]}
-        showsVerticalScrollIndicator={false}>
-
-        {!ready ? <Loading label="Cargando lo de hoy" shape={<HoyShape />} /> : <>
-        {stale && <RetryLine text="No pudimos actualizar" onRetry={retry} style={s.retry} />}
-        {todayHeader}
-        {publishFirst ? <>{menuSection}{overview}</> : <>{overview}{menuSection}</>}
 
         {/* Lo pendiente y lo que pasó, juntos y en frases (opción B): primero lo que te falta, con su
             circulito y su acción en texto; luego lo que pasó, con las caras de quién. */}
@@ -494,16 +478,13 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   root: { flex: 1, backgroundColor: c.bg },
   content: { paddingHorizontal: Layout.screen, paddingTop: 4 },
   head: { paddingHorizontal: 12, paddingTop: 4 },
-  todayHeader: { paddingHorizontal: 12, paddingTop: 4 },
   retry: { paddingHorizontal: 12 },
   headTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, minHeight: 44 },
   kicker: { ...Type.label, color: c.textSecondary, flexShrink: 1 },
   // El número rueda en su propia caja: «personas» se alinea con su renglón de abajo, no por la línea base.
   bigRow: { marginTop: 2, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', columnGap: 8 },
   big: { ...Type.metric, color: c.text, fontVariant: ['tabular-nums'] },
-  bigCompact: { ...Type.number },
   bigUnit: { ...Type.metricUnit, paddingBottom: 8, color: c.textMute },
-  bigUnitCompact: { paddingBottom: 2 },
   lead: { ...Type.row, fontWeight: '400', color: c.text },
   compareRow: { marginTop: 6, flexDirection: 'row', alignItems: 'center', gap: 8 },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 2, height: 24, paddingHorizontal: 8, borderRadius: Radius.tag, borderCurve: 'continuous' },

@@ -15,7 +15,8 @@ export function useMenuPreviewController() {
   const openTab = useOpenTab();
   const [menuData, setMenuData] = useState<MenuData | null>(null);
   const [businessName, setBusinessName] = useState('Tu Patio');
-  const [patioId, setPatioId] = useState<string | null>(null);
+  // Desde el primer cuadro: la portada de las hojas pide el lugar sin esperar.
+  const [patioId, setPatioId] = useState<string | null>(() => getFonditaId() || (__DEV__ ? DEV_MY_PATIO_ID : null));
   const [savedCarta, setSavedCarta] = useState<MenuData | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   // No se pudo leer lo de la calle: lo que se ve puede no traer el último cambio o la carta.
@@ -70,7 +71,8 @@ export function useMenuPreviewController() {
   const { sections, carta, menuPrices, priceLabel, priceName } = posterFromMenu(menuData, savedCarta);
   // La fecha es la del menú (hora de Ciudad de México), no la del teléfono al compartirlo.
   // «Lunes, 28 de diciembre», como en Hoy: la primera en mayúscula, nunca todo en mayúsculas.
-  const day = new Date(`${menuData?.localFecha ?? localMenuDate()}T12:00:00-06:00`)
+  const menuDate = menuData?.localFecha ?? localMenuDate();
+  const day = new Date(`${menuDate}T12:00:00-06:00`)
     .toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'America/Mexico_City' });
   const fecha = day.charAt(0).toLocaleUpperCase('es-MX') + day.slice(1);
 
@@ -99,6 +101,7 @@ export function useMenuPreviewController() {
     retry,
     businessName,
     fecha,
+    menuDate,
     handleBack,
     handleOpenProfile,
     handleShare,

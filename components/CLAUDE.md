@@ -1,3 +1,24 @@
+## Las hojas del menú para WhatsApp (Parco, 28 dic 2026)
+
+Still aprobado: `docs/design/poster-hojas-firma-chica-2026-12-28.png` (las vueltas, en git; el armado, en
+`docs/design/refresh-2026-12-28/poster_hojas_editorial.py`; Jev, en `docs/research/jev-hojas-firma-2026-12-28.json`). El póster
+dejó de ser una imagen larga: son hojas de 9:16 (360 × 640; 1080 × 1920 en la imagen) que se comparten juntas, como un álbum
+(`PosterPages` en `components/menu-poster-card.tsx`, igual en la vista previa del editor y en `app/preview.tsx`).
+- La fecha va primero en todas y nunca se mueve; el número de hoja, en naranja a su derecha, solo si hay más de una.
+- Portada: la foto del lugar (o su logo de 56), el nombre en Editorial 44 → 32 → 26, a 16 la colonia y el horario de ese día
+  («San Rafael · 8:00 – 19:00»; si no cabe, la hora baja sin el punto), los precios en 17/22 y la raya (`lib/poster-place.ts`).
+- Las demás: el título con sus secciones («Sopas · Guisados») en 21 o, si alguna no cabe en dos renglones, todas en 17.
+- Una sección se parte con dos platillos o más de cada lado. Si con el nombre un paso más chico cabe en una hoja menos, va así;
+  con cuatro hojas o más, la portada lleva el índice.
+- La firma, abajo de la última, a 32 de la orilla: «Patio | Descubre qué comer cerca de ti.» en 12/16 con el logo de 11, sin
+  enlace ni @ (Jev: 72 %). Se descartaron el estilo Divan y la P sola.
+- El aire se mide de mayúscula a línea base, como el still: cada letra mide en el teléfono lo que le sobra (`onTextLayout`) y lo
+  pierde con márgenes negativos (`cut`). Qué va en cada hoja lo deciden reglas puras (`lib/poster-pages.ts`) con lo que mide una
+  copia invisible de cada pieza: nada se corta. Son una imagen: no crecen con la letra grande y VoiceOver lee cada hoja completa.
+- Compartir manda todas juntas con `react-native-share` (nativo: llega con el siguiente build); en una app que no lo trae, una
+  tras otra (`lib/share-images.ts`).
+Lo cuida `scripts/tests/poster-pages.test.cjs`.
+
 ## El perfil y sus reseñas, como Instagram (Parco, 2026-12-03)
 
 «Lo único que te pido es que nos inspiremos de Instagram: el perfil, la colocación de la foto

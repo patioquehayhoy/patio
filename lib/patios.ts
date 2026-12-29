@@ -704,6 +704,31 @@ export async function fetchFonditaById(id: string, options: { throwOnError?: boo
   }, where.get(id));
 }
 
+export type PlaceCover = { area: string; weeklyHours: HorarioSemanal | null; photoUrl?: string; logoUrl?: string };
+
+/**
+ * Lo que lleva la portada de las hojas del menú (28 dic 2026): la colonia, el horario y la foto
+ * o el logo, sin pedir la ficha entera. `null` si el lugar no existe.
+ */
+export async function fetchPlaceCover(id: string): Promise<PlaceCover | null> {
+  const images = (patio: Patio): Pick<PlaceCover, 'photoUrl' | 'logoUrl'> => ({
+    ...(patio.photoUrl ? { photoUrl: patio.photoUrl } : {}),
+    ...(patio.logoUrl ? { logoUrl: patio.logoUrl } : {}),
+  });
+  const local = getPatioById(id);
+  if (local) return { area: local.area, weeklyHours: local.weeklyHours, ...images(local) };
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const [row, origins, pictures] = await Promise.all([
+    supabase.from('negocios').select('horario, horario_semanal').eq('id', id).maybeSingle(),
+    fetchPlaceOrigins([id]),
+    fetchPlaceImages([id]),
+  ]);
+  if (row.error) throw row.error;
+  if (!row.data) return null;
+  const data = row.data as { horario?: string | null; horario_semanal?: unknown };
+  return { area: origins.get(id)?.area ?? '', weeklyHours: weeklyFromRow(data.horario_semanal, data.horario ?? null), ...pictures.get(id) };
+}
+
 /**
  * La cuenta de un negocio, al abrir «Transferencia» en su ficha: se entrega de una en una
  * (migración 20261228150000). `null` si ya no tiene ninguna; falla si no se pudo pedir.

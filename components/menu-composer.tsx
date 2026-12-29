@@ -20,7 +20,9 @@ import { PhotoBusy } from '@/components/busy';
 import { CompactButton } from '@/components/compact-button';
 import { Edge } from '@/components/edge';
 import { GlassIcon } from '@/components/glass-icon';
-import { PosterCard, posterFromMenu } from '@/components/menu-poster-card';
+import { PosterPages, posterFromMenu } from '@/components/menu-poster-card';
+import { usePosterPlace } from '@/lib/poster-place';
+import { DEV_MY_PATIO_ID } from '@/lib/demo';
 import { SectionBar } from '@/components/section-bar';
 import { BottomContentFade } from '@/components/bottom-content-fade';
 import { SelectionActions } from '@/components/selection-actions';
@@ -139,6 +141,10 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   // quieres. «Publicar» publica de una vez; desde la vista previa, también.
   // Es una pantalla completa encima del editor: el editor no se reinicia.
   const [previewOpen, setPreviewOpen] = useState(false);
+  // La vista previa es la de las hojas que se comparten: la fecha del menú programado o la de hoy, y
+  // el horario de ese día en la portada.
+  const previewDay = initialData.localPublishAt && Date.parse(initialData.localPublishAt) > Date.now() ? new Date(initialData.localPublishAt) : new Date();
+  const posterPlace = usePosterPlace(previewOpen ? getFonditaId() || (__DEV__ ? DEV_MY_PATIO_ID : null) : null, previewDay.getDay());
   // «···» de la barra de arriba (1 dic 2026, Parco: que todo lo de manejar el menú esté
   // arriba): Vista previa y Seleccionar, en vez de vínculos sueltos bajo la barra.
   const [toolsMenu, setToolsMenu] = useState(false);
@@ -1389,8 +1395,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
       <Modal visible={previewOpen} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setPreviewOpen(false)}>
         {previewOpen && (() => {
           const poster = posterFromMenu(cleanMenu(data));
-          const day = (initialData.localPublishAt && Date.parse(initialData.localPublishAt) > Date.now() ? new Date(initialData.localPublishAt) : new Date())
-            .toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+          const day = previewDay.toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
           const fecha = day.charAt(0).toLocaleUpperCase('es-MX') + day.slice(1);
           return (
             <View style={[s.previewRoot, { paddingTop: insets.top }]}>
@@ -1400,7 +1405,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
                 <View style={{ width: 44 }} />
               </View>
               <ScrollView contentContainerStyle={s.previewScroll} showsVerticalScrollIndicator={false}>
-                <PosterCard fecha={fecha} businessName={getFonditaName() || 'Tu negocio'} {...poster} />
+                <PosterPages fecha={fecha} businessName={getFonditaName() || 'Tu negocio'} place={posterPlace} {...poster} />
               </ScrollView>
               <View style={[s.previewBottom, { paddingBottom: (insets.bottom || 10) + 16 }]}>
                 <Button label={live ? 'Actualizar' : 'Publicar'} disabled={publishing} onPress={() => { setPreviewOpen(false); publishWithPhotos(); }} accessibilityLabel={live ? 'Actualizar menú' : 'Publicar menú'} />

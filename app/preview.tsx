@@ -1,5 +1,4 @@
 import { router, Stack } from 'expo-router';
-import * as Sharing from 'expo-sharing';
 import { useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
@@ -15,44 +14,45 @@ import { NavBar } from '@/components/nav-bar';
 import { LoadError, RetryLine } from '@/components/load-error';
 import { TextButton } from '@/components/text-button';
 import { GlassIcon } from '@/components/glass-icon';
-import { PosterCard } from '@/components/menu-poster-card';
+import { PosterPages, type PosterPagesHandle } from '@/components/menu-poster-card';
 import { track } from '@/lib/analytics';
 import { getFonditaId } from '@/lib/menu-store';
+import { menuWeekday, usePosterPlace } from '@/lib/poster-place';
+import { shareImages } from '@/lib/share-images';
 
-// El póster del menú publicado, para compartirlo como imagen (WhatsApp,
-// estados). Se llega desde «Compartir imagen» al publicar y desde «Imagen» al
-// deslizar un menú en Menús. Publicar ya no abre esta pantalla: el aviso de
+// El menú publicado en hojas de 9:16, para compartirlas como imágenes (WhatsApp,
+// estados; Parco, 28 dic 2026). Se llega desde «Compartir imagen» al publicar y desde
+// «Imagen» al deslizar un menú en Menús. Publicar ya no abre esta pantalla: el aviso de
 // «Publicado» vive en Menús (Parco, 24 nov).
 export default function PreviewScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
   const s = makeStyles(c);
-  const { businessName, fecha, handleBack, handleOpenProfile, handleShare, menuPrices, priceLabel, priceName, sections, carta, refreshing, stale, retry } = useMenuPreviewController();
-  const posterRef = useRef<View>(null);
+  const { businessName, fecha, menuDate, patioId, handleBack, handleOpenProfile, handleShare, menuPrices, priceLabel, priceName, sections, carta, refreshing, stale, retry } = useMenuPreviewController();
+  const place = usePosterPlace(patioId, menuWeekday(menuDate));
+  const pagesRef = useRef<PosterPagesHandle>(null);
+  const [ready, setReady] = useState(0);
   const [sharing, setSharing] = useState(false);
 
+  // Cada hoja es una imagen de 1080 × 1920; se comparten todas juntas, en orden.
   const sharePoster = async () => {
-    if (sharing || refreshing || !posterRef.current) return;
+    const pages = pagesRef.current?.pages() ?? [];
+    if (sharing || refreshing || !ready || !pages.length) return;
     setSharing(true);
     try {
-      const uri = await captureRef(posterRef, { format: 'jpg', quality: 1, result: 'tmpfile' });
-      track('poster_shared', { negocio_id: getFonditaId() || undefined });
-      if (await Sharing.isAvailableAsync()) {
-        await Sharing.shareAsync(uri, {
-          mimeType: 'image/jpeg',
-          UTI: 'public.jpeg',
-          dialogTitle: `Compartir póster de ${businessName}`,
-        });
-      } else {
-        await handleShare();
-      }
+      const uris: string[] = [];
+      for (const page of pages) uris.push(await captureRef(page, { format: 'jpg', quality: 1, result: 'tmpfile' }));
+      track('poster_shared', { negocio_id: getFonditaId() || undefined, hojas: uris.length });
+      if (!(await shareImages(uris, `Menú de ${businessName}`))) await handleShare();
     } catch {
       Alert.alert('No pudimos compartir', 'Inténtalo otra vez.');
     } finally {
       setSharing(false);
     }
   };
+
+  const shareLabel = ready > 1 ? `Compartir ${ready} imágenes` : 'Compartir como imagen';
 
   if (sections.length === 0) {
     // Sin señal no se sabe si hay menú: nunca se dice que falta publicarlo.
@@ -84,14 +84,14 @@ export default function PreviewScreen() {
       </View>
 
       <ScrollView contentContainerStyle={[s.posterWrap, { paddingTop: insets.top + 74, paddingBottom: Layout.section }]} showsVerticalScrollIndicator={false}>
-        <PosterCard ref={posterRef} fecha={fecha} businessName={businessName} priceLabel={priceLabel} priceName={priceName} menuPrices={menuPrices} sections={sections} carta={carta} />
+        <PosterPages ref={pagesRef} fecha={fecha} businessName={businessName} place={place} onReady={setReady} priceLabel={priceLabel} priceName={priceName} menuPrices={menuPrices} sections={sections} carta={carta} />
       </ScrollView>
 
-      {/* El póster es un objeto compartible real: la acción principal genera
-          un JPG y abre la hoja nativa de iOS. */}
+      {/* Las hojas son imágenes de verdad: la acción principal las guarda en JPG y abre la hoja
+          de compartir del teléfono con todas. */}
       <ActionBar>
         {stale && <RetryLine text="Puede no estar al día" onRetry={retry} style={s.stale} />}
-        <Button label="Compartir como imagen" icon="arrow-redo-outline" busy={sharing || refreshing} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imagen' : 'Compartir como imagen'} />
+        <Button label={shareLabel} icon="arrow-redo-outline" busy={sharing || refreshing || !ready} onPress={sharePoster} accessibilityLabel={refreshing ? 'Actualizando menú' : sharing ? 'Preparando imágenes' : !ready ? 'Preparando tus hojas' : shareLabel} />
         <TextButton label="Ver en tu ficha" tone="neutral" onPress={handleOpenProfile} style={s.shareLink} />
       </ActionBar>
     </View>

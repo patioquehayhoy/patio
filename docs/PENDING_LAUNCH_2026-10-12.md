@@ -25,6 +25,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Camino al Mapa: proponer dejar solo Ubicación (sin «Permisos» ni «Crea tu cuenta»).
 - [ ] Listas difíciles de encontrar (viven junto a «Filtros» en el Mapa): still con opciones, entre ellas un «+» de crear para el comensal (lista, reseña).
 - [ ] Alta del negocio: publicar primero y completar después (hoy seis pasos antes del primer menú): still.
+- [ ] Los puntitos con los colores de las gráficas (Parco, 29 dic): el punto verde de «abierto» (`open` / `openDark` en `lib/colors.ts`; recuadro de la fila, `patio-status-indicator`, pines) pasaría a tinta y acento, como las gráficas (tinta y acento solo en lo de ahora). Confirmar con Parco qué puntitos son; still antes de cambiar.
 
 ## Corte 2026-12-28, más noche (Claude)
 

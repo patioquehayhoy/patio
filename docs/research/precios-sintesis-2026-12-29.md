@@ -91,3 +91,17 @@ sostiene.
 
 Con 10 negocios el dinero es simbólico: si 3 pagan Pro, son ≈ $195 netos al mes. Lo que compra el
 arranque es saber si pagan, cuál eligen y si publican más.
+
+## Decisiones de Parco, 29 dic 2026 (después de ver Higgsfield en el celular)
+
+- **El anual viene elegido de entrada**, en un interruptor Mensual/Anual con el ahorro a la vista.
+  - Esto va contra lo que midió Jev en noviembre: elegido de entrada dio presión 2.0 y menos confianza.
+  - Para no perder confianza:
+    - el precio por mes y el total del año se ven juntos («$74 al mes · $890 al año»);
+    - pasar a Mensual se hace con un toque;
+    - junto al botón va la fecha y el monto del primer cobro.
+- **Ofertas de temporada por tiempo limitado**, con su banner, como la de Año Nuevo de Higgsfield. Ejemplos: Año Nuevo, regreso a clases, Buen Fin, aniversario de la colonia.
+  - Solo con fecha real.
+  - El precio de antes tiene que ser el que de verdad se cobra: Profeco castiga los tachados inventados.
+  - En App Store y Play van como ofertas de la tienda: oferta de introducción, códigos y ofertas para quien vuelve.
+  - Jev midió la cuenta regresiva con la presión más alta (2.2). Por eso va en temporada, no todo el año.

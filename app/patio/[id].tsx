@@ -39,7 +39,7 @@ import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { getCollections } from '@/lib/collections';
 import { Toast } from '@/components/toast';
-import { patioCardPrice } from '@/lib/patio-card-info';
+import { patioCardPrice, showsRating } from '@/lib/patio-card-info';
 import { usePatioDetailController } from '@/lib/controllers/usePatioDetailController';
 import { getLikedDishNames, toggleDishLike } from '@/lib/dish-likes';
 import { getFonditaId, canonicalDishName, setMenuData } from '@/lib/menu-store';
@@ -1424,7 +1424,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // Calificación arriba y reseñas completas abajo (Jev, 8 nov: «resumen
   // arriba» 68–92 % en tres perfiles; como Google y Apple Maps). Tocarla baja
   // a las reseñas.
-  const ratingFact = reviewTotal ? `★\u00A0${ratingAverage.toFixed(1)}\u00A0(${reviewTotal.toLocaleString('es-MX')})` : null;
+  const showRating = showsRating(reviewTotal);
+  const ratingFact = showRating ? `★\u00A0${ratingAverage.toFixed(1)}\u00A0(${reviewTotal.toLocaleString('es-MX')})` : null;
   const factParts = [distance, heroPrice.source === 'missing' ? null : heroPrice.label].filter((part): part is string => !!part);
   const heroFacts = [ratingFact, ...factParts].filter(Boolean).join(' · ');
   const jumpToReviews = () => {
@@ -2189,7 +2190,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               {!own && <CompactButton tone="neutral" icon={reviewedToday ? 'checkmark-circle-outline' : userReview ? 'add-circle-outline' : 'star-outline'} label={reviewedToday ? 'Reseña de hoy' : userReview ? 'Otra visita' : 'Reseñar'}
                 disabled={reviewedToday} onPress={() => handleStarPress(0)} accessibilityLabel={reviewedToday ? 'Ya reseñaste hoy' : userReview ? 'Registrar otra visita' : 'Reseñar este Patio'} />}
             </View>
-            {!!reviewTotal && (
+            {showRating && (
               <View style={s.ratingOverview}>
                 <TouchableOpacity activeOpacity={0.7}
                   style={s.ratingScore}
@@ -2377,9 +2378,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 })()}
               </Group>
             ))}
-            {/* La calificación cuenta todas; de un perfil privado solo se lee si lo sigues. */}
+            {/* La calificación cuenta todas; de un perfil privado solo se lee si lo sigues. Sin
+                calificación a la vista (menos de 3 reseñas), no se le menciona. */}
             {!!reviewTotal && !visibleReviews.length && !reviewsPaged.hasMore && (
-              <Text style={s.reviewNote}>{noWidow('Son de perfiles privados: cuentan en la calificación.')}</Text>
+              <Text style={s.reviewNote}>{noWidow(showRating ? 'Son de perfiles privados: cuentan en la calificación.'
+                : reviewTotal === 1 ? 'Es de un perfil privado.' : 'Son de perfiles privados.')}</Text>
             )}
             {reviewsPaged.hasMore && (
               <MoreButton label="Ver más" busy={reviewsPaged.loadingMore} onPress={reviewsPaged.loadMore} accessibilityLabel="Ver más reseñas" style={s.moreReviews} />

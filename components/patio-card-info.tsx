@@ -53,6 +53,8 @@ export function PatioCardInfo({
   const ratedByMe = showPersonalRating && info.personalRatingValue !== null;
   const ratingAccessibilityLabel = [info.publicRatingAccessibilityLabel,
     ratedByMe ? info.personalRatingAccessibilityLabel : null].filter(Boolean).join('. ');
+  // Sin calificación que enseñar, sin caras y sin cierre, el renglón no existe.
+  const hasFacts = info.publicRatingValue !== null || friends.length > 0 || !!info.rowClosingLabel;
 
   if (dish) {
     const dishPrice = publicCurrency(dish.price);
@@ -92,11 +94,13 @@ export function PatioCardInfo({
           {noWidow(info.today.text)}
         </Text>
       )}
-      <View style={[s.facts, stackPrice && s.stackedFacts, { minHeight: 18 * fontScale }]}>
-        <View style={s.publicRating} accessible accessibilityLabel={ratingAccessibilityLabel}>
-          <View style={s.icon}><Ionicons name="star" size={12} color={ratedByMe ? theme.accent : theme.textSecondary} /></View>
-          <Text style={[s.meta, s.numeric]} allowFontScaling>{grid ? info.publicRatingValue?.toFixed(1) ?? '—' : info.publicRating}</Text>
-        </View>
+      {hasFacts && <View style={[s.facts, stackPrice && s.stackedFacts, { minHeight: 18 * fontScale }]}>
+        {info.publicRatingValue !== null && (
+          <View style={s.publicRating} accessible accessibilityLabel={ratingAccessibilityLabel}>
+            <View style={s.icon}><Ionicons name="star" size={12} color={ratedByMe ? theme.accent : theme.textSecondary} /></View>
+            <Text style={[s.meta, s.numeric]} allowFontScaling>{info.publicRating}</Text>
+          </View>
+        )}
         {/* Tocar las caras abre quiénes son (16 dic 2026); el resto de la fila abre la ficha. */}
         {!!friends.length && (
           <TouchableOpacity activeOpacity={Press.control} hitSlop={FACES_SLOP} onPress={() => openFriendsPanel([patio.id], patio.name)}
@@ -105,7 +109,7 @@ export function PatioCardInfo({
           </TouchableOpacity>
         )}
         {!!info.rowClosingLabel && <Text style={[s.meta, s.numeric, s.closing, stackPrice && s.stackedClosing]} accessibilityLabel={info.closingAccessibilityLabel ?? undefined} allowFontScaling>{noWidow(info.rowClosingLabel)}</Text>}
-      </View>
+      </View>}
     </View>
   );
 }
@@ -146,13 +150,11 @@ export function PatioCardLocation({ area, distanceLabel, reserveLine = false, va
  * (el punto del recuadro ya dice si abre). Cada dato va entero: si no cabe, baja completo
  * al siguiente renglón; nunca se parte un precio ni una colonia en dos (3 dic 2026).
  */
-export function PatioMetaLine({ patio, area, personalRating, showPersonalRating = false, compact = false, style }: {
+export function PatioMetaLine({ patio, area, personalRating, showPersonalRating = false, style }: {
   patio: Patio;
   area?: string;
   personalRating?: number | null;
   showPersonalRating?: boolean;
-  /** Sin la cuenta de reseñas, para lo angosto (la cuadrícula). */
-  compact?: boolean;
   style?: StyleProp<ViewStyle>;
 }) {
   const { theme } = useTheme();
@@ -164,7 +166,7 @@ export function PatioMetaLine({ patio, area, personalRating, showPersonalRating 
   if (info.area) items.push({ key: 'area', node: <Text style={[s.metaLine, s.metaShrink]} allowFontScaling>{info.area}</Text> });
   if (info.publicRatingValue !== null) items.push({ key: 'rating', node: <>
     <Ionicons name="star" size={IconSize.tiny} color={ratedByMe ? theme.accent : theme.textSecondary} accessible={false} />
-    <Text style={s.metaLine} allowFontScaling>{`\u00A0${compact ? info.publicRatingValue.toFixed(1) : info.publicRating}`}</Text>
+    <Text style={s.metaLine} allowFontScaling>{`\u00A0${info.publicRating}`}</Text>
   </> });
   if (price.source !== 'missing') items.push({ key: 'price', node: <Text style={s.metaLine} allowFontScaling accessibilityLabel={price.accessibilityLabel}>{price.label}</Text> });
   return (

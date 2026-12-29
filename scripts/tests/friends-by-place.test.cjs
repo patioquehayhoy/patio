@@ -70,7 +70,7 @@ test('the Dev places show faces while developing, and never in the published app
 test('the faces sit beside the stars and never in a list someone wrote', () => {
   const card = read('components/patio-card-info.tsx');
   // Tocarlas abre «Personas que sigues» (16 dic 2026): siguen junto a las estrellas.
-  assert.match(card, /info\.publicRating\}<\/Text>\s+<\/View>\s+\{\/\*[^]*?\*\/\}\s+\{!!friends\.length && \(\s+<TouchableOpacity [^]*?onPress=\{\(\) => openFriendsPanel\(\[patio\.id\], patio\.name\)\}[^]*?<FriendFaces /);
+  assert.match(card, /info\.publicRating\}<\/Text>\s+<\/View>\s+\)\}\s+\{\/\*[^]*?\*\/\}\s+\{!!friends\.length && \(\s+<TouchableOpacity [^]*?onPress=\{\(\) => openFriendsPanel\(\[patio\.id\], patio\.name\)\}[^]*?<FriendFaces /);
   assert.equal(card.match(/<FriendFaces /g).length, 1);
   assert.match(read('components/place-list.tsx'), /friendsLabel: inList \? '' : friendsSpoken\(friends\)/);
 });

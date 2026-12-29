@@ -379,7 +379,7 @@ export default function FavoritosScreen() {
           <View style={[s.gridTop, { minHeight: size }]}>{lead}</View>
           <View style={s.body}>
             <PlaceName name={patio.name} verified={getPatioCardInfo(patio).verified} />
-            <PatioMetaLine patio={patio} area={area} personalRating={rating} showPersonalRating compact style={s.gridMeta} />
+            <PatioMetaLine patio={patio} area={area} personalRating={rating} showPersonalRating style={s.gridMeta} />
           </View>
         </BoxButton>
       );

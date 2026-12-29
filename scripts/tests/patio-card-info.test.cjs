@@ -17,7 +17,7 @@ function load(relative) {
   );
   return module.exports;
 }
-const { getPatioCardInfo, patioCardPrice, patioCardOpenState, patioCardAccessibilityLabel } = load('lib/patio-card-info.ts');
+const { MIN_REVIEWS_FOR_RATING, showsRating, getPatioCardInfo, patioCardPrice, patioCardOpenState, patioCardAccessibilityLabel } = load('lib/patio-card-info.ts');
 const { crearHorarioBase } = load('lib/horario.ts');
 
 function patio(overrides = {}) {
@@ -140,6 +140,26 @@ test('public and personal ratings are independent, with honest placeholders for 
   assert.equal(getPatioCardInfo(patio(), { personalRating: 0 }).personalRating, 'Tu calificación: —');
   assert.equal(getPatioCardInfo(patio({ rating: '6' })).publicRating, '—');
   assert.equal(getPatioCardInfo(patio()).distanceAccessibilityLabel, 'Distancia no disponible');
+});
+
+test('a place shows its rating from 3 reviews, always with the count; below that it shows and speaks none', () => {
+  assert.equal(MIN_REVIEWS_FOR_RATING, 3);
+  for (const ratingCount of [undefined, 0, 1, 2]) {
+    assert.equal(showsRating(ratingCount), false);
+    const place = patio({ rating: '5.0', ratingCount });
+    const info = getPatioCardInfo(place, { personalRating: 4 });
+    assert.equal(info.publicRatingValue, null);
+    assert.equal(info.publicRating, '—');
+    assert.equal(info.publicRatingAccessibilityLabel, '');
+    assert.doesNotMatch(patioCardAccessibilityLabel(place, { personalRating: 4, includePersonalRating: true }), /alificaci|reseña/);
+  }
+  for (const [ratingCount, shown] of [[3, '4.6 (3)'], [120, '4.6 (120)']]) {
+    assert.equal(showsRating(ratingCount), true);
+    const info = getPatioCardInfo(patio({ rating: '4.6', ratingCount }));
+    assert.equal(info.publicRatingValue, 4.6);
+    assert.equal(info.publicRating, shown);
+    assert.equal(info.publicRatingAccessibilityLabel, `Calificación pública, 4.6 de 5, ${ratingCount} reseñas`);
+  }
 });
 
 test('a personal star never replaces the aggregate; large counts remain exact in accessibility', () => {

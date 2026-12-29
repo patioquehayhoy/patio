@@ -183,7 +183,7 @@ test('one rating star acknowledges a valid personal vote while retaining the pub
   const star = (value) => nodes(value).filter((node) => node.type === 'Icon' && node.props.name === 'star');
   assert.equal(star(tree).length, 1);
   assert.equal(star(tree)[0].props.color, '#f60');
-  assert.ok(nodes(tree).some((node) => node.props?.children === '4.7'));
+  assert.ok(nodes(tree).some((node) => node.props?.children === '4.7 (213)'));
   assert.ok(nodes(tree).some((node) => /Calificación pública, 4.7.*213 reseñas.*Tu calificación, 2.0/.test(node.props?.accessibilityLabel ?? '')));
   // 2026-11-08 (ley de casos de largo): el nombre baja de renglón, nunca se corta.
   // 6 dic 2026: el sello va pegado al nombre y VoiceOver lo dice en el nombre mismo.

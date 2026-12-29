@@ -20,6 +20,17 @@ export type PatioCardPrice = {
   value: number | null;
 };
 
+/**
+ * La calificación de un lugar se enseña desde 3 reseñas y siempre con su número (29 dic 2026,
+ * docs/research/estrellas-mejor-calificados-2026-12-29.md). Con menos, ni promedio ni estrellas;
+ * las reseñas escritas se ven igual. Toda pantalla pregunta aquí.
+ */
+export const MIN_REVIEWS_FOR_RATING = 3;
+
+export function showsRating(count: number | null | undefined): count is number {
+  return count != null && Number.isInteger(count) && count >= MIN_REVIEWS_FOR_RATING;
+}
+
 export type PatioCardInfoData = {
   name: string;
   area: string;
@@ -269,10 +280,9 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
   const closingMinute = remaining === null ? null : (current.minutos + remaining) % 1440;
   const closingAt = closingMinute === null ? null : atHour(closingMinute);
   const closingLabel = closingMinute === null ? null : allDay ? 'Abierto 24 h' : `Cierra ${hourLabel(closingMinute)}`;
-  const rating = validRating(patio.rating);
+  const count = showsRating(patio.ratingCount) ? patio.ratingCount : null;
+  const rating = count === null ? null : validRating(patio.rating);
   const ownRating = validRating(options.personalRating);
-  const count = patio.ratingCount != null && Number.isInteger(patio.ratingCount) && patio.ratingCount > 0
-    ? patio.ratingCount : null;
   const distance = options.distanceLabel?.trim() || null;
   return {
     name: patio.name,
@@ -287,10 +297,10 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
     menuLabel: patio.hasTodayMenu === true ? 'Menú de hoy' : patio.hasTodayMenu === false ? 'Sin menú hoy' : 'Menú sin datos',
     today: patioTodayLine(patio, now),
     price: patioCardPrice(patio),
-    publicRating: rating === null ? '—' : `${rating.toFixed(1)}${count === null ? '' : ` (${compactCount(count)})`}`,
+    publicRating: rating === null || count === null ? '—' : `${rating.toFixed(1)} (${compactCount(count)})`,
     publicRatingValue: rating,
-    publicRatingAccessibilityLabel: rating === null ? 'Sin calificaciones públicas'
-      : `Calificación pública, ${rating.toFixed(1)} de 5${count === null ? '' : `, ${count} ${count === 1 ? 'reseña' : 'reseñas'}`}`,
+    publicRatingAccessibilityLabel: rating === null || count === null ? ''
+      : `Calificación pública, ${rating.toFixed(1)} de 5, ${count} reseñas`,
     personalRating: ownRating === null ? 'Tu calificación: —' : `Tu calificación: ${ownRating.toFixed(1)}`,
     personalRatingValue: ownRating,
     personalRatingAccessibilityLabel: ownRating === null ? 'Sin calificación propia' : `Tu calificación, ${ownRating.toFixed(1)} de 5`,
@@ -308,6 +318,8 @@ export function patioCardAccessibilityLabel(patio: Patio, options: PatioCardInfo
     info.verified ? 'Negocio verificado' : '', info.openLabel, info.closingAccessibilityLabel,
     info.price.accessibilityLabel, info.publicRatingAccessibilityLabel, options.friendsLabel,
     options.distanceLabel?.trim() ? info.distanceAccessibilityLabel : '',
-    options.includePersonalRating || validRating(options.personalRating) !== null ? info.personalRatingAccessibilityLabel : '',
+    // La tuya se ve en la estrella de la calificación: sin estrella, tampoco se dice.
+    info.publicRatingValue !== null && (options.includePersonalRating || validRating(options.personalRating) !== null)
+      ? info.personalRatingAccessibilityLabel : '',
   ].filter(Boolean).join('. ');
 }

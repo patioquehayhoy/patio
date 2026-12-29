@@ -17,6 +17,15 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   Neue Montreal para lo que se usa, por `Type`. Falta su QA en el iPhone y la licencia comercial.
 
 
+## Pendientes para el 29 dic (Parco)
+
+- [x] Estrellas: de acuerdo con la recomendación (`docs/research/estrellas-mejor-calificados-2026-12-29.md`): sin filtro al lanzar, calificación desde 3 reseñas con su número, «Mejor calificados» con volumen. Falta construir lo de 3 reseñas.
+- [ ] **Bienvenida viva** (`docs/design/bienvenida-viva-2026-12-29.png`): Parco quiere una mezcla. Paso 1, el Mapa (como C) con la ficha o el menú del lugar a la vista; jerarquía: lo primero es qué hay de comer, lo demás secundario, sin tanto ir y venir de negritas y regular. Paso 2, las tiras de notificación (lo que más remite al aviso), reales en el largo del texto y con la foto del guisado. Paso 3, tus listas con el botón de compartir visible (revisar que no choque con cómo se comparte una lista). Nuevo still antes de construir.
+- [ ] Los avisos de hoy no llevan foto: `send-publication-notifications` y `send-special-notice` mandan solo texto. Para la miniatura del guisado hace falta imagen en el push (extensión de notificación en iOS: build nuevo).
+- [ ] Camino al Mapa: proponer dejar solo Ubicación (sin «Permisos» ni «Crea tu cuenta»).
+- [ ] Listas difíciles de encontrar (viven junto a «Filtros» en el Mapa): still con opciones, entre ellas un «+» de crear para el comensal (lista, reseña).
+- [ ] Alta del negocio: publicar primero y completar después (hoy seis pasos antes del primer menú): still.
+
 ## Corte 2026-12-28, más noche (Claude)
 
 - [x] Letra combinada: Editorial New para lo que se cuenta, Neue Montreal para lo que se usa; `headline()` y `TileEdge`.

@@ -1,10 +1,7 @@
 #!/usr/bin/env python3
-"""28 dic 2026 · Las hojas del menú, estilo Divan (séptima vuelta; las anteriores están en git). Parco aprobó la fecha fija arriba y la
-firma con el logo abajo, sin enlace ni @, y preguntó: «¿ves que se puede mejorar o estilo Divan?».
-- Así quedó: platillos y secciones en seminegrita, una raya bajo el título y otra donde empieza la carta.
-- Estilo Divan (docs/design/refresh-2026-12-28/divan-estudio.md): dos tonos en vez de dos pesos (el platillo en tinta normal, la sección
-  y la descripción en gris), sin rayas (aire en su lugar) y los precios del día como sus números: lo que es, chico y gris arriba; lo que
-  cuesta, grande abajo.
+"""28 dic 2026 · Las hojas del menú: la firma más chica (octava vuelta; las anteriores están en git). Parco se queda con «Así quedó»
+(sin el estilo Divan) y pregunta si la firma y la frase pueden ir más chicas: 13/18 con el logo de 13 (así quedó), 12/16 con el de 11 y
+11/14 con el de 10 (los Caption de Apple), siempre a 32 de la orilla de abajo.
 Uso: python3 poster_hojas_editorial.py"""
 import importlib.util
 import json
@@ -16,7 +13,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('pl', HERE / 'poster_largo.py'); pl = importlib.util.module_from_spec(spec); spec.loader.exec_module(pl)
 po = pl.po
-OUT = po.ROOT / 'docs/design/poster-hojas-divan-2026-12-28.png'
+OUT = po.ROOT / 'docs/design/poster-hojas-firma-chica-2026-12-28.png'
 PMARK = po.ROOT / 'assets/images/p-mark-negro.png'
 INK, SOFT, MUTE, ORANGE = po.INK, po.SOFT, '#76766F', po.ORANGE
 LEANS = ['a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'lo', 'los', 'mi', 'o', 'por', 'sin', 'su', 'sus', 'tu', 'u', 'un', 'una', 'y']
@@ -124,7 +121,8 @@ CSS = f"""
 .idx{{margin-top:24px}}.idx .l{{font:600 13px/18px NMS;color:{SOFT};margin-bottom:6px}}.idx .e{{display:flex;gap:12px;padding:2px 0;font:400 15px/20px NM}}
 .idx .e b{{font:400 15px/20px NM;color:{ORANGE};width:18px;font-variant-numeric:tabular-nums}}.dot{{font-style:normal}}
 .dv .ttl{{font-family:NM;font-weight:400}}.dv .dot{{color:{MUTE}}}.dv .sn{{font:400 13px/18px NM;color:{MUTE}}}.dv .dn{{font-family:NM;font-weight:400}}.dv .dd{{color:{MUTE}}}
-.dv .rule{{height:0;background:none;margin:24px 0 0}}.dv .cover.compact .rule{{margin:16px 0 0}}.dv .flow>.blk.carta{{border-top:0;padding-top:16px}}.dv .ch .sn{{color:{INK}}}
+.dv .rule{{height:0;background:none;margin:24px 0 0}}.dv .cover.compact .rule{{margin:16px 0 0}}.fz12 .lk{{font-size:12px;line-height:16px}}.fz12 .lk img{{height:11px}}.fz12 .bar{{height:10px}}.fz11 .lk{{font-size:11px;line-height:14px}}.fz11 .lk img{{height:10px}}.fz11 .bar{{height:9px}}
+.dv .flow>.blk.carta{{border-top:0;padding-top:16px}}.dv .ch .sn{{color:{INK}}}
 .dv .cover .prices{{display:flex;flex-wrap:wrap;gap:16px 24px}}.dv .cover .prices .r{{flex-direction:column;justify-content:flex-start;gap:8px;padding:0}}
 .dv .cover .prices .dn{{font:400 13px/18px NM;color:{MUTE};white-space:nowrap;{TRIM}}}.dv .cover .prices .pr{{font:400 26px/32px NM;{TRIM}}}
 """
@@ -256,22 +254,28 @@ def main():
     names = {k: {'cover': headline(v['name']), 'date': v['date']} for k, v in PLACES.items()}
     def group(cap, text, cells, row, cls=''):
         html = ''.join(f'<div><div class="cs" style="margin-bottom:8px" id="cap-{row}-{i}"></div>'
-                       f'<div class="row vb {cls}" id="pages-{row}-{i}" data-key="{k}" data-keep="{keep}" data-sig="{n}" data-label="{lab}"></div></div>'
-                       for i, (k, keep, n, lab) in enumerate(cells))
+                       f'<div class="row vb {cls} {c[0] if c else ''}" id="pages-{row}-{i}" data-key="{k}" data-keep="{keep}" data-sig="{n}" data-label="{lab}"></div></div>'
+                       for i, (k, keep, n, lab, *c) in enumerate(cells))
         return f'<div style="margin-bottom:48px"><div class="cap">{cap}</div><div class="cs">{po.nw(text)}</div><div class="row">{html}</div></div>'
 
-    sub = po.nw('Arriba, así quedó: la fecha fija y la firma con el logo, sin enlace ni @. Abajo, lo mismo con lo que hace Divan: dos tonos '
-                'en vez de dos pesos (el platillo en tinta normal, la sección y la descripción en gris), sin rayas (aire en su lugar) y los '
-                'precios del día como sus números: lo que es, chico y gris; lo que cuesta, grande.')
-    cells = [('fd', '0', 1, 'Fondita Dev'), ('fd', '1', 1, 'Fondita Dev'), ('tq', '1', 1, 'Taquería Dev 2'), ('cafe', 'last', 1, 'Café Dev 3')]
+    sub = po.nw('Así quedó, sin el estilo Divan. La firma un paso o dos más chica: la frase en 12/16 u 11/14 (los Caption de Apple) y el '
+                'logo a su medida, siempre a 32 de la orilla de abajo.')
+    cells = [('cafe', 'last', 1, 'Así quedó · 13/18 y logo de 13', ''), ('cafe', 'last', 1, 'Un paso menos · 12/16 y logo de 11', 'fz12'),
+             ('cafe', 'last', 1, 'Dos pasos menos · 11/14 y logo de 10', 'fz11')]
+    lk = (f'<div class="sig s1"><div class="lk"><img class="wm" src="file://{po.LOGO}"><i class="bar"></i>'
+          '<span>Descubre qué comer cerca de&nbsp;ti.</span></div></div>')
+    near = ''.join(f'<div class="{c}" style="background:#F8F8F5;padding:28px 32px;box-shadow:0 12px 28px rgba(0,0,0,.14)">'
+                   f'<div class="cs" style="margin-bottom:20px">{t}</div><div style="zoom:2.5">{lk}</div></div>'
+                   for t, c in [('Así quedó · 13/18', ''), ('Un paso menos · 12/16', 'fz12'), ('Dos pasos menos · 11/14', 'fz11')])
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div style="font:600 32px/39px NMS">Las hojas, estilo Divan</div><div style="font:400 17px/24px NM;color:#4A4843;margin:8px 0 32px;max-width:1240px">{sub}</div>'
-            + group('Así quedó', 'Platillos y secciones en seminegrita; una raya bajo el título y otra donde empieza la carta.', cells, 'q')
-            + group('Estilo Divan', 'El mismo menú y las mismas medidas; cambian el peso, las rayas y los precios del día. Donde empieza la carta, aire y «La carta» en tinta.', cells, 'd', 'dv')
+            f'<div style="font:600 32px/39px NMS">La firma, más chica</div><div style="font:400 17px/24px NM;color:#4A4843;margin:8px 0 32px;max-width:1140px">{sub}</div>'
+            + group('En la hoja', 'Una hoja sola: la firma es lo único abajo.', cells, 'f')
+            + f'<div style="margin-bottom:48px"><div class="cap">De cerca</div><div class="cs">Al doble y medio de su tamaño.</div>'
+              f'<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start">{near}</div></div>'
             + ''.join(source(k, v) for k, v in PLACES.items())
             + f'<template id="tplA">{tpl}</template>'
             f'<script>const N = {json.dumps(names, ensure_ascii=False)};const L = {json.dumps(LEANS)};{JS}</script></body></html>')
-    page = po.WORK / 'poster-hojas-divan.html'
+    page = po.WORK / 'poster-hojas-firma-chica.html'
     page.write_text(html)
     dom = subprocess.run([po.CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--dump-dom', '--virtual-time-budget=10000',
                           '--window-size=1800,1000', f'file://{page}'], capture_output=True, text=True).stdout

@@ -22,7 +22,7 @@ const { menuTile, menuMeta, menuPeriod, periodFromDaysAgo, PERIOD_LABELS, tileSi
 const { placeTileCandidates, placeIcon } = load('lib/place-tile.ts');
 const { placePhotoMini } = load('lib/place-photo-url.ts');
 const { isBusinessLogoUrl, BUSINESS_LOGO_PREFIX } = load('lib/business-logo-url.ts');
-const { groupByOpen } = load('lib/place-groups.ts');
+const { groupByToday, sortByToday } = load('lib/place-groups.ts');
 
 // Sábado 28 de noviembre de 2026, al mediodía.
 const today = new Date(2026, 10, 28, 13, 5);
@@ -95,19 +95,24 @@ test('the small photo is the same photo, and never of another address', () => {
   assert.equal(placePhotoMini('https://images.unsplash.com/photo-1?w=900'), 'https://images.unsplash.com/photo-1?w=900');
 });
 
-test('places are open now, then closed, then without hours; each A to Z', () => {
+test('places go by what there is today: menu, carta, not published, closed; each A to Z', () => {
   const week = (over) => Array.from({ length: 7 }, (_, dia) => ({ dia, abre: '08:00', cierra: '18:00', cerrado: false, ...(dia === 6 ? over : {}) }));
-  const open = (name) => ({ name, weeklyHours: week({}) });
-  const closed = (name) => ({ name, weeklyHours: week({ abre: '08:00', cierra: '09:00' }) });
-  const closedDay = (name) => ({ name, weeklyHours: week({ cerrado: true }) });
-  const noHours = (name) => ({ name, weeklyHours: null });
-  const groups = groupByOpen([noHours('Elotes'), open('Zafrán'), closed('Café'), open('Árbol'), closedDay('Lunes cerrado')], new Date('2026-11-28T13:05:00-06:00')); // las 13:05 de la Ciudad de México, corra donde corra
-  assert.deepEqual(groups.map((g) => [g.key, g.label, g.items.map((p) => p.name)]), [
-    ['open', 'Abiertos ahora', ['Árbol', 'Zafrán']],
-    ['closed', 'Cerrados ahora', ['Café', 'Lunes cerrado']],
-    ['unknown', 'Sin horario', ['Elotes']],
+  const menu = [{ section: 'Comida', items: [{ name: 'Sopa de fideo' }] }];
+  const place = (name, over = {}) => ({ name, menu: [], weeklyHours: week({}), hasTodayMenu: false, ...over });
+  const places = [
+    place('Elotes', { weeklyHours: null }), place('Zafrán', { menu, hasTodayMenu: true }), place('Café', { menu }),
+    place('Árbol', { menu, hasTodayMenu: true }), place('Lunes cerrado', { menu, weeklyHours: week({ cerrado: true }) }),
+  ];
+  const now = new Date('2026-11-28T13:05:00-06:00'); // sábado en la Ciudad de México
+  assert.deepEqual(groupByToday(places, now).map((g) => [g.key, g.label, g.items.map((p) => p.name)]), [
+    ['menu', 'Con menú hoy', ['Árbol', 'Zafrán']],
+    ['carta', 'Con carta', ['Café']],
+    ['none', 'Todavía sin publicar', ['Elotes']],
+    ['closed', 'Hoy no abren', ['Lunes cerrado']],
   ]);
-  assert.deepEqual(groupByOpen([]), []);
+  assert.deepEqual(groupByToday([]), []);
+  // Los resultados del Mapa: el mismo orden y, dentro de cada uno, el que traían.
+  assert.deepEqual(sortByToday(places, (p) => p, now).map((p) => p.name), ['Zafrán', 'Árbol', 'Café', 'Elotes', 'Lunes cerrado']);
 });
 
 test('only logos kept in Patio are shown', () => {

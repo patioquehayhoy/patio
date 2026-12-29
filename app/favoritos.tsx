@@ -43,7 +43,7 @@ import { friendsSpoken, refreshFriendsByPlace, useFriendsByPlace } from '@/lib/f
 import { formatDistance } from '@/lib/geo';
 import { tileSize } from '@/lib/menu-tile';
 import type { Patio } from '@/lib/patios';
-import { groupByOpen } from '@/lib/place-groups';
+import { groupByToday } from '@/lib/place-groups';
 import { sharePatio } from '@/lib/share-patio';
 import { Layout, Radius, type Theme, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
@@ -67,7 +67,7 @@ const FAVORITES_SORT_KEY = '@patio_favorites_sort';
 type LibrarySort = PatioSortMode | 'open';
 const SORTS = ['open', 'recent', 'distance', 'price', 'rating', 'az'] as const;
 const SORT_LABELS: Record<LibrarySort, string> = {
-  open: 'Abiertos primero', recent: 'Más reciente', distance: 'Más cerca', price: 'Precio: menor a mayor', rating: 'Tu calificación', az: 'Alfabético A–Z',
+  open: 'Con menú primero', recent: 'Más reciente', distance: 'Más cerca', price: 'Precio: menor a mayor', rating: 'Tu calificación', az: 'Alfabético A–Z',
 };
 const SORT_ICONS: Record<LibrarySort, keyof typeof Ionicons.glyphMap> = {
   open: 'storefront-outline', recent: 'time-outline', distance: 'navigate-outline', price: 'cash-outline', rating: 'star-outline', az: 'text-outline',
@@ -297,11 +297,11 @@ export default function FavoritosScreen() {
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
   const sections = useMemo(() => sortMode === 'az' ? alphabeticalSections(filtered) : [], [filtered, sortMode]);
-  // Cada grupo es una caja con su etiqueta: los de «Abiertos primero», o uno
+  // Cada grupo es una caja con su etiqueta: los de «Con menú primero», o uno
   // solo con el orden elegido y la cuenta.
   const groups = useMemo((): { key: string; label: string; count: string; items: Patio[] }[] => {
     if (!filtered.length) return [];
-    if (sortMode === 'open') return groupByOpen(filtered, now).map((group) => ({ ...group, count: String(group.items.length) }));
+    if (sortMode === 'open') return groupByToday(filtered, now).map((group) => ({ ...group, count: String(group.items.length) }));
     // «Tu calificación»: primero lo que calificaste, de más a menos; lo demás, por sus
     // estrellas públicas, las que se ven en la fila. Sin calificaciones tuyas el orden no
     // cambiaba y parecía que no ordenaba (Parco, 3 dic 2026).
@@ -363,7 +363,7 @@ export default function FavoritosScreen() {
       },
       accessibilityRole: selecting ? 'checkbox' as const : 'button' as const,
       accessibilityState: selecting ? { checked: isSelected } : undefined,
-      accessibilityLabel: selecting ? `${isSelected ? 'Quitar de la selección' : 'Seleccionar'} ${patio.name}` : patioCardAccessibilityLabel(patio, { area, distanceLabel: distance, personalRating: rating, includePersonalRating: true, friendsLabel: grid ? '' : friendsSpoken(friendsByPlace[patio.id]) }),
+      accessibilityLabel: selecting ? `${isSelected ? 'Quitar de la selección' : 'Seleccionar'} ${patio.name}` : patioCardAccessibilityLabel(patio, { area, distanceLabel: distance, personalRating: rating, includePersonalRating: true, friendsLabel: grid ? '' : friendsSpoken(friendsByPlace[patio.id]), includeToday: !grid }),
       // Con VoiceOver, lo mismo que deslizar y que mantener presionado.
       accessibilityActions: selecting ? undefined : [{ name: 'more', label: 'Más acciones' }, { name: 'unfollow', label: 'Dejar de seguir' }],
       onAccessibilityAction: (event: AccessibilityActionEvent) => {

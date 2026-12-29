@@ -20,7 +20,7 @@ import { LikeAvatarStack } from '@/components/like-avatar-stack';
 import { Loading } from '@/components/loading';
 import { LoadError, RetryLine } from '@/components/load-error';
 import { HoyShape } from '@/components/placeholder';
-import { dishesLine, getBusinessToday, peakLabel, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
+import { dishesLine, getBusinessToday, menuGoesFirst, peakLabel, todayActivity, viewsComparison, type BusinessToday, type TodayActivity } from '@/lib/business-today';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { getBusinessDays, total, weekOf, type BusinessDays } from '@/lib/business-days';
 import { getClosedDays, getClosedToday } from '@/lib/closed-days';
@@ -220,6 +220,128 @@ export default function HoyScreen() {
   };
   const shareMenu = (menu: PublishedMenu) => { setMenuData(editorSeed(menu)); router.push('/preview'); };
 
+  const menuFirst = menuGoesFirst({ live: !!liveMenu, closed: closedToday, scheduled: !!scheduledToday, unknown: menuUnknown });
+  const numbersError = <LoadError title="No pudimos cargar tus números" onRetry={retry} minHeight={220} />;
+  // Cuántas personas abrieron tu ficha: el número grande y, debajo, contra un día igual.
+  const dateRow = (
+    <View style={s.headTop}>
+      <Text style={s.kicker}>{capitalize(dateOf(day).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
+      {thisWeek.length === 7 && (
+        <Segmented options={[{ key: 'hoy', label: 'Hoy' }, { key: 'semana', label: 'Semana' }] as const} value={period} onChange={setPeriod} minWidth={72} />
+      )}
+    </View>
+  );
+  const figures = (
+    <>
+      {/* Solo el número y su comparación son un elemento: el cambio de periodo y las cifras se
+          alcanzan aparte. */}
+      <View
+        accessible
+        accessibilityRole="header"
+        accessibilityLabel={[`${count(shownViews, 'persona abrió', 'personas abrieron')} tu ficha ${weekly ? 'esta semana' : 'hoy'}`, weekly ? (percent !== null ? `${percent} % ${shownUp ? 'más' : 'menos'} que la semana pasada` : null) : comparison].filter(Boolean).join('. ')}>
+      <View style={s.bigRow}>
+        <RollingNumber value={shownViews} style={s.big} lineHeight={Type.metric.lineHeight} />
+        <Text style={s.bigUnit}>{shownViews === 1 ? 'persona' : 'personas'}</Text>
+      </View>
+      <Text style={s.lead}>{noWidow(shownViews === 1 ? (weekly ? 'abrió tu ficha esta semana' : 'abrió tu ficha hoy') : weekly ? 'abrieron tu ficha esta semana' : 'abrieron tu ficha hoy')}</Text>
+      {percent !== null && against ? (
+        <View style={s.compareRow}>
+          {/* En el gris, como Divan (28 dic 2026): el acento sólo en la flecha que sube. */}
+          <View style={[s.pill, { backgroundColor: c.fill }]}>
+            <Ionicons name={shownUp ? 'arrow-up' : 'arrow-down'} size={12} color={shownUp ? c.accent : c.textSecondary} />
+            <Text style={[s.pillText, { color: c.text }]}>{`${percent}\u00a0%`}</Text>
+          </View>
+          <Text style={s.compare}>{noWidow(against)}</Text>
+        </View>
+      ) : null}
+      </View>
+      {!(percent !== null && against) && !!today && !weekly && <Text style={s.note}>{noWidow('Cuando lleves una semana, aquí verás cómo vas contra un día normal.')}</Text>}
+      {statFigures.length > 0 && (
+        <View style={s.stats}>
+          {statFigures.map((stat) => (
+            <View key={stat.label} accessible accessibilityLabel={`${stat.label}: ${stat.value.toLocaleString('es-MX')}${stat.change ? `, ${stat.change} más hoy` : ''}`}>
+              <Text style={s.statLabel}>{stat.label}</Text>
+              {/* Lo que creció hoy, como el «↑ 74 %» de arriba: la flecha en acento y el número en gris (Parco, 28 dic 2026). */}
+              <View style={s.statRow}>
+                <Text style={s.statValue}>{stat.value.toLocaleString('es-MX')}</Text>
+                {!!stat.change && (
+                  <View style={s.statChange}>
+                    <Ionicons name="arrow-up" size={12} color={c.accent} />
+                    <Text style={s.statChangeText}>{stat.change}</Text>
+                  </View>
+                )}
+              </View>
+            </View>
+          ))}
+        </View>
+      )}
+    </>
+  );
+  const menuBlock = (
+    <>
+      {/* Tu menú como un vacío de Divan (Parco, 28 dic 2026, opción B de docs/design/refresh-tu-menu-2026-12-28.png,
+          sin el botón grande): el titular en dos tonos dice en qué va el día y lo que haces va en texto. Sin la foto
+          de la última vez, que parecía el menú de hoy. */}
+      <GroupLabel>Tu menú</GroupLabel>
+      <Group padded>
+        {closedToday && !liveMenu ? (
+          <>
+            <MenuHeadline s={s} lead="Hoy cierras." rest="Mañana te vuelven a buscar." />
+            <Text style={s.cardSub}>{noWidow('Avisaste «Hoy no abrimos» a quienes te siguen.')}</Text>
+            <View style={s.menuActions}>
+              <TextButton label="Sí abro hoy" tone="accent" size={15} busy={reopening} onPress={reopen}
+                accessibilityHint="Quita «Hoy no abrimos» de tu ficha y abre tu menú para publicarlo" />
+            </View>
+          </>
+        ) : liveMenu ? (
+          <>
+            <MenuHeadline s={s} lead="Ya lo ven." rest={[named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · ')} />
+            <Text style={s.cardSub}>{noWidow([dishLine(liveMenu), soldOut ? count(soldOut, 'se acabó', 'se acabaron') : ''].filter(Boolean).join(' · '))}</Text>
+            <View style={s.menuActions}>
+              <TextButton label="Se acabó algo" size={15} onPress={() => reuse(liveMenu)}
+                accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
+              <TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu)} />
+            </View>
+          </>
+        ) : scheduledToday ? (
+          <>
+            <MenuHeadline s={s} lead="Sale solo" rest={scheduledToday.publishAt ? `a las ${hourOf(scheduledToday.publishAt)}.` : 'hoy.'} />
+            <Text style={s.cardSub}>{noWidow(dishLine(scheduledToday))}</Text>
+            <View style={s.menuActions}>
+              <TextButton label="Cambiar" tone="accent" size={15} onPress={() => reuse(scheduledToday)}
+                accessibilityHint="Abre el menú que sale hoy para cambiarlo" />
+            </View>
+          </>
+        ) : menuUnknown ? (
+          <RetryLine text="No pudimos ver tu menú de hoy" onRetry={retry} />
+        ) : lastMenu ? (
+          <>
+            <MenuHeadline s={s} lead="Hoy todavía" rest="no publicas." />
+            <Text style={s.lastLabel}>{`La última vez · ${WEEKDAYS[dateOf(lastMenu.fecha).getDay()]} ${dateOf(lastMenu.fecha).getDate()}`}</Text>
+            <Text style={s.lastDishes}>{noWidow(dishLine(lastMenu))}</Text>
+            <View style={s.menuActions}>
+              <TextButton label="Usar el último menú" onPress={() => openLatestMenu()} tone="accent" size={15}
+                accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
+              <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
+                accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
+            </View>
+          </>
+        ) : (
+          <>
+            {/* Sin ningún menú del que partir (el de estreno o porque borraste todos): nunca «primer». */}
+            <MenuHeadline s={s} lead="Aquí sale" rest="tu menú de hoy." />
+            <Text style={s.cardSub}>{noWidow('Toma una foto de tu menú o escríbelo, y quienes están cerca te encuentran.')}</Text>
+            <View style={s.menuActions}>
+              <TextButton label="Crear menú" onPress={() => router.push('/crear')} tone="accent" size={15} />
+              <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
+                accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
+            </View>
+          </>
+        )}
+      </Group>
+    </>
+  );
+
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
@@ -233,120 +355,21 @@ export default function HoyScreen() {
 
         {!ready ? <Loading label="Cargando lo de hoy" shape={<HoyShape />} /> : <>
         {stale && <RetryLine text="No pudimos actualizar" onRetry={retry} style={s.retry} />}
-        {/* Cuántas personas abrieron tu ficha: el número grande y, debajo, contra un día igual. */}
-        {noNumbers ? <LoadError title="No pudimos cargar tus números" onRetry={retry} minHeight={220} /> : (
-        <View style={s.head}>
-          <View style={s.headTop}>
-            <Text style={s.kicker}>{capitalize(dateOf(day).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
-            {thisWeek.length === 7 && (
-              <Segmented options={[{ key: 'hoy', label: 'Hoy' }, { key: 'semana', label: 'Semana' }] as const} value={period} onChange={setPeriod} minWidth={72} />
-            )}
-          </View>
-          {/* Solo el número y su comparación son un elemento: el cambio de periodo y las cifras se
-              alcanzan aparte. */}
-          <View
-            accessible
-            accessibilityRole="header"
-            accessibilityLabel={[`${count(shownViews, 'persona abrió', 'personas abrieron')} tu ficha ${weekly ? 'esta semana' : 'hoy'}`, weekly ? (percent !== null ? `${percent} % ${shownUp ? 'más' : 'menos'} que la semana pasada` : null) : comparison].filter(Boolean).join('. ')}>
-          <View style={s.bigRow}>
-            <RollingNumber value={shownViews} style={s.big} lineHeight={Type.metric.lineHeight} />
-            <Text style={s.bigUnit}>{shownViews === 1 ? 'persona' : 'personas'}</Text>
-          </View>
-          <Text style={s.lead}>{noWidow(shownViews === 1 ? (weekly ? 'abrió tu ficha esta semana' : 'abrió tu ficha hoy') : weekly ? 'abrieron tu ficha esta semana' : 'abrieron tu ficha hoy')}</Text>
-          {percent !== null && against ? (
-            <View style={s.compareRow}>
-              {/* En el gris, como Divan (28 dic 2026): el acento sólo en la flecha que sube. */}
-              <View style={[s.pill, { backgroundColor: c.fill }]}>
-                <Ionicons name={shownUp ? 'arrow-up' : 'arrow-down'} size={12} color={shownUp ? c.accent : c.textSecondary} />
-                <Text style={[s.pillText, { color: c.text }]}>{`${percent}\u00a0%`}</Text>
-              </View>
-              <Text style={s.compare}>{noWidow(against)}</Text>
-            </View>
-          ) : null}
-          </View>
-          {!(percent !== null && against) && !!today && !weekly && <Text style={s.note}>{noWidow('Cuando lleves una semana, aquí verás cómo vas contra un día normal.')}</Text>}
-          {statFigures.length > 0 && (
-            <View style={s.stats}>
-              {statFigures.map((stat) => (
-                <View key={stat.label} accessible accessibilityLabel={`${stat.label}: ${stat.value.toLocaleString('es-MX')}${stat.change ? `, ${stat.change} más hoy` : ''}`}>
-                  <Text style={s.statLabel}>{stat.label}</Text>
-                  {/* Lo que creció hoy, como el «↑ 74 %» de arriba: la flecha en acento y el número en gris (Parco, 28 dic 2026). */}
-                  <View style={s.statRow}>
-                    <Text style={s.statValue}>{stat.value.toLocaleString('es-MX')}</Text>
-                    {!!stat.change && (
-                      <View style={s.statChange}>
-                        <Ionicons name="arrow-up" size={12} color={c.accent} />
-                        <Text style={s.statChangeText}>{stat.change}</Text>
-                      </View>
-                    )}
-                  </View>
-                </View>
-              ))}
-            </View>
-          )}
-        </View>
+        {/* Sin publicar, «Tu menú» va antes de tus números (still que-hay-hoy-2026-12-28.png); publicado,
+            programado o cerrado, el orden de siempre. */}
+        {menuFirst ? (
+          <>
+            {!noNumbers && <View style={s.head}>{dateRow}</View>}
+            {menuBlock}
+            <GroupLabel>Tus números</GroupLabel>
+            {noNumbers ? numbersError : <View style={s.head}>{figures}</View>}
+          </>
+        ) : (
+          <>
+            {noNumbers ? numbersError : <View style={s.head}>{dateRow}{figures}</View>}
+            {menuBlock}
+          </>
         )}
-
-        {/* Tu menú como un vacío de Divan (Parco, 28 dic 2026, opción B de docs/design/refresh-tu-menu-2026-12-28.png,
-            sin el botón grande): el titular en dos tonos dice en qué va el día y lo que haces va en texto. Sin la foto
-            de la última vez, que parecía el menú de hoy. */}
-        <GroupLabel>Tu menú</GroupLabel>
-        <Group padded>
-          {closedToday && !liveMenu ? (
-            <>
-              <MenuHeadline s={s} lead="Hoy cierras." rest="Mañana te vuelven a buscar." />
-              <Text style={s.cardSub}>{noWidow('Avisaste «Hoy no abrimos» a quienes te siguen.')}</Text>
-              <View style={s.menuActions}>
-                <TextButton label="Sí abro hoy" tone="accent" size={15} busy={reopening} onPress={reopen}
-                  accessibilityHint="Quita «Hoy no abrimos» de tu ficha y abre tu menú para publicarlo" />
-              </View>
-            </>
-          ) : liveMenu ? (
-            <>
-              <MenuHeadline s={s} lead="Ya lo ven." rest={[named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · ')} />
-              <Text style={s.cardSub}>{noWidow([dishLine(liveMenu), soldOut ? count(soldOut, 'se acabó', 'se acabaron') : ''].filter(Boolean).join(' · '))}</Text>
-              <View style={s.menuActions}>
-                <TextButton label="Se acabó algo" size={15} onPress={() => reuse(liveMenu)}
-                  accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
-                <TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu)} />
-              </View>
-            </>
-          ) : scheduledToday ? (
-            <>
-              <MenuHeadline s={s} lead="Sale solo" rest={scheduledToday.publishAt ? `a las ${hourOf(scheduledToday.publishAt)}.` : 'hoy.'} />
-              <Text style={s.cardSub}>{noWidow(dishLine(scheduledToday))}</Text>
-              <View style={s.menuActions}>
-                <TextButton label="Cambiar" tone="accent" size={15} onPress={() => reuse(scheduledToday)}
-                  accessibilityHint="Abre el menú que sale hoy para cambiarlo" />
-              </View>
-            </>
-          ) : menuUnknown ? (
-            <RetryLine text="No pudimos ver tu menú de hoy" onRetry={retry} />
-          ) : lastMenu ? (
-            <>
-              <MenuHeadline s={s} lead="Hoy todavía" rest="no publicas." />
-              <Text style={s.lastLabel}>{`La última vez · ${WEEKDAYS[dateOf(lastMenu.fecha).getDay()]} ${dateOf(lastMenu.fecha).getDate()}`}</Text>
-              <Text style={s.lastDishes}>{noWidow(dishLine(lastMenu))}</Text>
-              <View style={s.menuActions}>
-                <TextButton label="Usar el último menú" onPress={() => openLatestMenu()} tone="accent" size={15}
-                  accessibilityHint="Abre tu último menú para cambiar lo que no hay y publicar" />
-                <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
-                  accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
-              </View>
-            </>
-          ) : (
-            <>
-              {/* Sin ningún menú del que partir (el de estreno o porque borraste todos): nunca «primer». */}
-              <MenuHeadline s={s} lead="Aquí sale" rest="tu menú de hoy." />
-              <Text style={s.cardSub}>{noWidow('Toma una foto de tu menú o escríbelo, y quienes están cerca te encuentran.')}</Text>
-              <View style={s.menuActions}>
-                <TextButton label="Crear menú" onPress={() => router.push('/crear')} tone="accent" size={15} />
-                <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
-                  accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
-              </View>
-            </>
-          )}
-        </Group>
 
         {/* Lo pendiente y lo que pasó, juntos y en frases (opción B): primero lo que te falta, con su
             circulito y su acción en texto; luego lo que pasó, con las caras de quién. */}

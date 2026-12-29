@@ -1,6 +1,17 @@
 import { supabase } from '@/lib/supabase';
 import type { RichSegment } from '@/lib/typography';
 import { getDemoBusinessSnapshot } from './business-demo';
+import { dishesLine } from './dishes-line';
+
+export { dishesLine };
+
+/**
+ * «Tu menú» va antes de tus números (still que-hay-hoy-2026-12-28.png): solo cuando hoy no has publicado,
+ * no avisaste que no abres y no hay nada programado. Sin poder leerlo, el orden de siempre.
+ */
+export function menuGoesFirst(day: { live: boolean; closed: boolean; scheduled: boolean; unknown: boolean }): boolean {
+  return !day.live && !day.closed && !day.scheduled && !day.unknown;
+}
 
 // «Hoy» del negocio (v4 §3): vistas de su menú contra un día igual, los
 // últimos 7 días y lo demás que pasó hoy. Solo responde al equipo del negocio
@@ -138,20 +149,6 @@ const amount = (value: number) => value.toLocaleString('es-MX');
 /** «Caro M.» nunca se parte: la inicial va con su nombre. */
 const glued = (name: string) => name.replace(/\s+(\p{L}\.)$/u, ' $1');
 const spoken = (segments: RichSegment[]) => segments.map((part) => (typeof part === 'string' ? part : part.b)).join('').replace(/ /g, ' ');
-/** Dentro de la frase, «Sopa de fideo» va como «sopa de fideo»; lo que trae otras mayúsculas se queda. */
-const inSentence = (name: string) => (/^\p{Lu}[^\p{Lu}]*$/u.test(name) ? name.charAt(0).toLocaleLowerCase('es-MX') + name.slice(1) : name);
-
-/** «Chiles en nogada, sopa de fideo y 2 más»: hasta tres por su nombre y, si hay más, cuántos. */
-export function dishesLine(names: string[], total: number): string | undefined {
-  const all = Math.max(total, names.length);
-  if (!names.length) return undefined;
-  const shown = all > names.length ? names.slice(0, Math.min(2, names.length)) : names.slice(0, 3);
-  const parts = shown.map((name, index) => (index ? inSentence(name) : name));
-  const rest = all - shown.length;
-  if (rest > 0) return `${parts.join(', ')} y ${amount(rest)} más`;
-  return parts.length === 1 ? parts[0] : `${parts.slice(0, -1).join(', ')} y ${parts[parts.length - 1]}`;
-}
-
 function followersRow(today: BusinessToday): TodayActivity | null {
   const people = today.newFollowers.slice(0, 2);
   const count = Math.max(today.followersToday, people.length);

@@ -11,7 +11,9 @@ const root = path.resolve(__dirname, '../..');
 const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const output = ts.transpileModule(read('lib/business-today.ts'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
 const module_ = { exports: {} };
-new Function('require', 'module', 'exports', output)((id) => (id === '@/lib/supabase' ? { supabase: {} } : { getDemoBusinessSnapshot: () => null }), module_, module_.exports);
+const dishesModule = { exports: {} };
+new Function('module', 'exports', ts.transpileModule(read('lib/dishes-line.ts'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText)(dishesModule, dishesModule.exports);
+new Function('require', 'module', 'exports', output)((id) => (id === '@/lib/supabase' ? { supabase: {} } : id === './dishes-line' ? dishesModule.exports : { getDemoBusinessSnapshot: () => null }), module_, module_.exports);
 const { todayActivity, dishesLine } = module_.exports;
 
 const plain = (value) => value.replace(/\u00a0/g, ' ');
@@ -57,4 +59,12 @@ test('the screen tells it in sentences with faces, and says so when the day is q
   assert.match(screen, /accessibilityLabel=\{row\.label\}/);
   assert.match(screen, /Todo tranquilo por ahora/);
   assert.match(read('components/like-avatar-stack.tsx'), /\{!!accent && <View style=\{\[s\.badge/, 'no heart on who follows you');
+});
+
+test('«Tu menú» goes before your numbers only when today is not published, closed or scheduled', () => {
+  const day = { live: false, closed: false, scheduled: false, unknown: false };
+  assert.equal(module_.exports.menuGoesFirst(day), true);
+  for (const key of Object.keys(day)) assert.equal(module_.exports.menuGoesFirst({ ...day, [key]: true }), false, key);
+  const hoy = read('app/hoy.tsx');
+  assert.match(hoy, /\{menuBlock\}\n\s+<GroupLabel>Tus números<\/GroupLabel>/);
 });

@@ -9,10 +9,10 @@ t, sec, mute, acc, line, surf, fill = T['text'], T['sec'], T['mute'], T['accent'
 
 PLACES = [
     ('Fondita Doña Lupe', 'Jardines del Pedregal de San Ángel', '350 m', '4.8', '$85', 'hoy', 'Sopa de fideo, mole con pollo y 3 más', 'Cierra 18:00'),
-    ('Tacos El Güero de la Portales', 'Portales Norte', '1.2 km', '4.6', '$$', 'hoy', 'Pastor, suadero, campechanos de longaniza con queso y 6 más', ''),
-    ('Café Avellaneda', 'Coyoacán', '2.4 km', '4.9', '$$', 'carta', 'Carta · café de olla, conchas y chilaquiles', ''),
-    ('Cocina Económica Mary', 'Narvarte Poniente', '600 m', '4.5', '$', 'none', 'Todavía no publica hoy', ''),
-    ('Pozolería La Jefa', 'Del Valle Centro', '900 m', '4.7', '$$', 'closed', 'Hoy no abre', ''),
+    ('Tacos El Güero de la Portales', 'Portales Norte', '1.2 km', '4.6', '', 'hoy', 'Pastor, suadero, campechanos de longaniza con queso y 6 más', ''),
+    ('Café Avellaneda', 'Coyoacán', '2.4 km', '4.9', '', 'carta', 'Carta · café de olla, conchas y chilaquiles', ''),
+    ('Cocina Económica Mary', 'Narvarte Poniente', '600 m', '4.5', '', 'none', 'Todavía no publica hoy', ''),
+    ('Pozolería La Jefa', 'Del Valle Centro', '900 m', '4.7', '', 'closed', 'Hoy no abre', ''),
 ]
 
 def tile(name):
@@ -27,8 +27,8 @@ def row(p, today):
         extra = f'<div class="today" style="color:{color}">{dot}{nw(dishes)}</div>'
     clos = f'<span style="color:{sec}">{closing}</span>' if closing else ''
     return (f'<div class="row">{tile(name)}<div class="copy"><div class="hd"><span class="nm" style="color:{t}">{nw(name)}</span>'
-            f'<span class="pr" style="color:{t}">{price}</span></div>'
-            f'<div class="ar" style="color:{sec}">{area} · {km}</div>{extra}'
+            f'<span class="prc" style="color:{t}">{price}</span></div>'
+            f'<div class="ar" style="color:{sec}">{area}&nbsp;·&nbsp;{km.replace(' ', '&nbsp;')}</div>{extra}'
             f'<div class="facts" style="color:{sec}"><span>{ic("star", 12, sec)} {stars}</span>{clos}</div></div></div>')
 
 def patios(today):
@@ -66,8 +66,8 @@ CSS = D.CSS + f"""
 .gl{{font-size:13px;line-height:18px;font-weight:700;margin:24px 0 8px 12px}}
 .g{{border-radius:18px;background:{surf};border:1px solid {line};overflow:hidden}}.g.p{{padding:12px}}
 .row{{display:flex;gap:12px;padding:12px}}.tile{{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}}
-.copy{{flex:1;min-width:0}}.hd{{display:flex;gap:8px}}.nm{{flex:1;font-size:17px;line-height:21px;font-weight:700}}.pr{{font-size:15px;line-height:20px;font-weight:700}}
-.ar{{font-size:13px;line-height:18px}}.today{{font-size:15px;line-height:20px;margin-top:4px}}
+.copy{{flex:1;min-width:0}}.hd{{display:flex;gap:8px}}.nm{{flex:1;font-size:17px;line-height:21px;font-weight:700}}.prc{{font-size:15px;line-height:21px;font-weight:700;flex:none}}
+.ar{{font-size:13px;line-height:18px;margin-top:2px}}.today{{font-size:15px;line-height:20px;margin-top:4px}}
 .dot{{display:inline-block;width:6px;height:6px;border-radius:3px;margin:0 6px 2px 0}}
 .facts{{display:flex;justify-content:space-between;font-size:12px;line-height:16px;margin-top:4px}}
 .ct{{font-size:21px;line-height:26px}}.det{{font-size:13px;line-height:18px}}.acts{{display:flex;gap:24px;font-size:15px;line-height:20px;margin-top:12px}}

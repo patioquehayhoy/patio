@@ -458,8 +458,9 @@ const rowMenu = (tree) => nodes(tree).find((node) => node.type === 'ActionSheet'
 
 test('Patios groups what is open first, and a row swipes, opens its menu and stops following in both places', async () => {
   const week = (over) => Array.from({ length: 7 }, (_, dia) => ({ dia, abre: '08:00', cierra: '18:00', cerrado: false, ...over }));
-  const place = (id, name, weeklyHours) => ({ id, name, weeklyHours, categories: [], payments: [], area: 'Centro', rating: 'Nuevo', latitude: 0, longitude: 0 });
-  const places = [place('elotes', 'Elotes', null), place('zafran', 'Zafrán', week({})), place('cafe', 'Café', week({ cerrado: true })), place('arbol', 'Árbol', week({}))];
+  const place = (id, name, weeklyHours, over = {}) => ({ id, name, weeklyHours, menu: [], ...over, categories: [], payments: [], area: 'Centro', rating: 'Nuevo', latitude: 0, longitude: 0 });
+  const today = { hasTodayMenu: true, menu: [{ section: 'Comida', items: [{ name: 'Sopa' }] }] };
+  const places = [place('elotes', 'Elotes', null), place('zafran', 'Zafrán', week({}), today), place('cafe', 'Café', week({ cerrado: true })), place('arbol', 'Árbol', week({}), today)];
   const alerts = []; const removed = []; const unfollowed = []; const shared = []; const routes = [];
   const f = fixture('app/favoritos.tsx', {
     '@react-native-async-storage/async-storage': { getItem: async () => null, setItem: async () => {} },
@@ -483,10 +484,10 @@ test('Patios groups what is open first, and a row swipes, opens its menu and sto
   f.native.Alert.alert = (...args) => alerts.push(args);
   let tree = f.render(f.exports.default);
   const labels = () => nodes(tree).filter((node) => node.type === 'GroupLabel').map((node) => node.props.accessibilityLabel);
-  assert.deepEqual(labels(), ['Abiertos ahora, 2 lugares', 'Cerrados ahora, 1 lugar', 'Sin horario, 1 lugar']);
+  assert.deepEqual(labels(), ['Con menú hoy, 2 lugares', 'Todavía sin publicar, 1 lugar', 'Hoy no abren, 1 lugar']);
   const rows = () => nodes(tree).filter((node) => node.type === 'SwipeRow');
   const names = () => rows().map((row) => nodes(row).find((node) => node.props?.onLongPress).props.accessibilityLabel);
-  assert.deepEqual(names(), ['Abrir Árbol', 'Abrir Zafrán', 'Abrir Café', 'Abrir Elotes']);
+  assert.deepEqual(names(), ['Abrir Árbol', 'Abrir Zafrán', 'Abrir Elotes', 'Abrir Café']);
   // Swiping a row: the same two actions as Menús, and the last one is said whole.
   const actions = rows()[0].props.actions;
   assert.deepEqual(actions.map((action) => action.accessibilityLabel), ['Más acciones de Árbol', 'Dejar de seguir Árbol']);
@@ -518,7 +519,7 @@ test('Patios groups what is open first, and a row swipes, opens its menu and sto
 
 test('Patios index scrolls without filtering and hides for search, grid and selection', async () => {
   const indexing = fixture('lib/library-index.ts').exports;
-  const places = Array.from({ length: 24 }, (_, i) => ({ id: String(i), name: `${['Árbol', 'Ñoño', 'Tacos', 'Órale'][i % 4]} ${i}`, categories: [], payments: [], weeklyHours: null, area: 'Centro', rating: 'Nuevo' }));
+  const places = Array.from({ length: 24 }, (_, i) => ({ id: String(i), name: `${['Árbol', 'Ñoño', 'Tacos', 'Órale'][i % 4]} ${i}`, categories: [], payments: [], menu: [], weeklyHours: null, area: 'Centro', rating: 'Nuevo' }));
   const delayedReads = [];
   const persisted = [];
   const scrolls = [];
@@ -542,7 +543,7 @@ test('Patios index scrolls without filtering and hides for search, grid and sele
   });
   let tree = f.render(f.exports.default);
   const bar = () => nodes(tree).find((node) => node.type === 'FoodieFilterBar');
-  assert.equal(bar().props.organizationOptions.find((option) => option.selected).label, 'Abiertos primero', 'open places come first by default');
+  assert.equal(bar().props.organizationOptions.find((option) => option.selected).label, 'Con menú primero', 'places that published today come first by default');
   bar().props.organizationOptions.find((option) => option.label === 'Alfabético A–Z').onPress();
   tree = f.render(f.exports.default);
   // A late disk read must not override a choice made since opening the screen.

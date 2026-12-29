@@ -42,6 +42,7 @@ import { Layout, Motion, Radius, type Theme, Type, useTheme } from '@/lib/theme'
 import { createCollection, getCollections, subscribeCollections, type PatioCollection } from '@/lib/collections';
 import { isNewFoodieDemo } from '@/lib/dev-new-foodie';
 import { categoryPluralName, PATIO_CATEGORIES } from '@/lib/patio-categories';
+import { sortByToday } from '@/lib/place-groups';
 import { pinId, placeHref, placePins, placeWhere, type PlacePin } from '@/lib/place-map';
 import type { Coordinates } from '@/lib/puntos';
 import { launchReady } from '@/lib/launch';
@@ -1072,7 +1073,8 @@ export default function ExplorarScreen() {
                 </View>
               ) : (
                 <Group style={s.results}>
-                  {filteredMatches.map((match, index) => {
+                  {/* Quien ya publicó su menú va primero; dentro de cada grupo, el orden de la búsqueda. */}
+                  {sortByToday(filteredMatches, (match) => match.patio).map((match, index) => {
                     const where = matchWhere.get(match.patio.id)!;
                     const pin = pinId(match.patio.id, where.key);
                     return (

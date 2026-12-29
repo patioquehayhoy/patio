@@ -234,3 +234,22 @@ test('price and distance ordering keep missing data last and ties stable', () =>
   const absent = patio({ id: 'absent', latitude: 0, longitude: 0 });
   assert.deepEqual(sortPatiosByMetric([absent, farther, nearby], x => placeWhere(x, origin).km).map(x => x.id), ['nearby', 'farther', 'absent']);
 });
+
+test('the row says what there is today, in every case', () => {
+  const { patioTodayLine } = load('lib/patio-card-info.ts');
+  const now = new Date('2026-11-28T13:05:00-06:00'); // sábado
+  const dishes = (...names) => [{ section: 'Comida', items: names.map((name) => ({ name })) }];
+  const line = (over) => patioTodayLine(patio(over), now);
+  assert.deepEqual(line({ hasTodayMenu: true, menu: dishes('Sopa de fideo') }), { kind: 'menu', text: 'Sopa de fideo' });
+  assert.deepEqual(line({ hasTodayMenu: true, menu: dishes('Sopa de fideo', 'Mole con pollo', 'Arroz', 'Agua', 'Flan') }), { kind: 'menu', text: 'Sopa de fideo, mole con pollo y 3 más' });
+  assert.equal(line({ hasTodayMenu: true, menu: [...dishes('Sopa'), { section: 'CARTA', items: [{ name: 'Filete' }] }] }).text, 'Sopa');
+  assert.deepEqual(line({ hasTodayMenu: true, menu: [{ section: 'Menú', price: '$90', items: [] }] }), { kind: 'menu', text: null });
+  assert.deepEqual(line({ menu: dishes('Café de olla', 'Conchas', 'Chilaquiles') }), { kind: 'carta', text: 'Carta · café de olla, conchas y chilaquiles' });
+  assert.deepEqual(line({}), { kind: 'none', text: 'Todavía no publica hoy' });
+  const closed = crearHorarioBase().map((day) => ({ ...day, cerrado: true }));
+  assert.deepEqual(line({ weeklyHours: closed, menu: dishes('Sopa') }), { kind: 'closed', text: 'Hoy no abre' });
+  assert.equal(line({ weeklyHours: closed, hasTodayMenu: true, menu: dishes('Sopa') }).kind, 'menu', 'what was published today wins');
+  const spoken = patioCardAccessibilityLabel(patio({ hasTodayMenu: true, menu: dishes('Sopa de fideo') }), { now });
+  assert.match(spoken, /Sopa de fideo/);
+  assert.doesNotMatch(patioCardAccessibilityLabel(patio(), { now, includeToday: false }), /no publica hoy/);
+});

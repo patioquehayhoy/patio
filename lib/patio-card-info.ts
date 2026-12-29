@@ -1,5 +1,7 @@
+import { dishesLine, inSentence } from './dishes-line';
 import { ahoraCDMX, atHour, estaAbiertoAhora, hhmmToMin, hourLabel, minutosParaCerrar, type DiaHorario } from './horario';
-import type { Patio } from './patios';
+import { isCartaHeading } from './menu-carta';
+import type { Patio, PatioMenuSection } from './patios';
 import { SPEND_MIN_REPORTS, spendLabel, spendShortLabel, spendSpoken, spendValue } from './spend';
 import { compactCount } from './compact-count';
 
@@ -30,6 +32,7 @@ export type PatioCardInfoData = {
   rowClosingLabel: string | null;
   closingAccessibilityLabel: string | null;
   menuLabel: string;
+  today: PatioTodayLine;
   price: PatioCardPrice;
   publicRating: string;
   publicRatingValue: number | null;
@@ -51,6 +54,8 @@ export type PatioCardInfoOptions = {
   /** Dónde le queda a la persona: la colonia de la sucursal más cercana (`placeWhere`). Sin ella, la del negocio. */
   area?: string;
   distanceLabel?: string | null;
+  /** `false` donde lo de hoy no se dibuja (cuadrícula y filas de una lista): VoiceOver tampoco lo dice. */
+  includeToday?: boolean;
   personalRating?: number | null;
   includePersonalRating?: boolean;
   /** «Lo siguen Caro M. e Iván R.»: las caras de la fila, dichas (lib/friends-by-place). */
@@ -209,6 +214,34 @@ export function patioCardOpenState(patio: Pick<Patio, 'weeklyHours'>, now = new 
   return knownHours(today) && knownHours(yesterday) ? false : null;
 }
 
+/** Lo que hay hoy en un lugar, para su fila y para ordenar las listas (still que-hay-hoy-2026-12-28.png). */
+export type PatioTodayKind = 'menu' | 'carta' | 'none' | 'closed';
+export type PatioTodayLine = { kind: PatioTodayKind; text: string | null };
+
+function sectionDishes(sections: readonly PatioMenuSection[]): string | null {
+  const names = sections.flatMap((section) => section.items.map((item) => item.name.trim()).filter(Boolean));
+  return dishesLine(names.slice(0, 3), names.length) ?? null;
+}
+
+/**
+ * Primero lo publicado hoy; sin eso, si hoy cierra por horario; luego la carta. `text` es `null`
+ * cuando publicó su menú sin un solo platillo escrito (solo el precio).
+ */
+export function patioTodayLine(patio: Pick<Patio, 'menu' | 'weeklyHours' | 'hasTodayMenu'>, now = new Date()): PatioTodayLine {
+  if (patio.hasTodayMenu) {
+    // Como «Tu menú» en Hoy: lo de arriba del encabezado de la carta.
+    const carta = patio.menu.findIndex((section) => isCartaHeading(section.section));
+    return { kind: 'menu', text: sectionDishes(carta > 0 ? patio.menu.slice(0, carta) : patio.menu) };
+  }
+  const weekday = ahoraCDMX(now).dia;
+  // Lo de anoche que sigue abierto pasada la medianoche todavía no es «no abre».
+  if (patio.weeklyHours?.find((day) => day.dia === weekday)?.cerrado && patioCardOpenState(patio, now) !== true) {
+    return { kind: 'closed', text: 'Hoy no abre' };
+  }
+  const dishes = sectionDishes(patio.menu);
+  return dishes ? { kind: 'carta', text: `Carta · ${inSentence(dishes)}` } : { kind: 'none', text: 'Todavía no publica hoy' };
+}
+
 function validRating(value: string | number | undefined | null): number | null {
   if (value == null || String(value).trim() === '') return null;
   const rating = Number(value);
@@ -252,6 +285,7 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
     closingAccessibilityLabel: closingAt === null ? null : allDay ? 'Horario publicado, abierto 24 horas' : `Horario publicado, cierra ${closingAt}`,
     openLabel: open === true ? (closingSoon ? 'Cierra pronto' : 'Abierto') : open === false ? 'Cerrado' : 'Sin horario',
     menuLabel: patio.hasTodayMenu === true ? 'Menú de hoy' : patio.hasTodayMenu === false ? 'Sin menú hoy' : 'Menú sin datos',
+    today: patioTodayLine(patio, now),
     price: patioCardPrice(patio),
     publicRating: rating === null ? '—' : `${rating.toFixed(1)}${count === null ? '' : ` (${compactCount(count)})`}`,
     publicRatingValue: rating,
@@ -270,7 +304,7 @@ export function getPatioCardInfo(patio: Patio, options: PatioCardInfoOptions = {
 export function patioCardAccessibilityLabel(patio: Patio, options: PatioCardInfoOptions = {}): string {
   const info = getPatioCardInfo(patio, options);
   return [
-    `Abrir ${info.name}`, info.area,
+    `Abrir ${info.name}`, info.area, options.includeToday === false ? '' : info.today.text,
     info.verified ? 'Negocio verificado' : '', info.openLabel, info.closingAccessibilityLabel,
     info.price.accessibilityLabel, info.publicRatingAccessibilityLabel, options.friendsLabel,
     options.distanceLabel?.trim() ? info.distanceAccessibilityLabel : '',

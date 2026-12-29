@@ -658,6 +658,11 @@ anfitrión, Instagram profesional, Apple HIG). Cada cosa en un solo lugar y sin 
   (`components/constancy.tsx`): 20 semanas en círculos, de menos a más gente, gris sin menú, con días
   seguidos (los que cierras no rompen la racha), menús publicados y tu mejor día. RPC
   `business_days` (migración 20261227120000), reglas en `lib/business-days.ts`. Mes y año, después.
+- **Sin publicar, «Tu menú» primero** (Parco, 28 dic 2026, opción del still
+  `docs/design/que-hay-hoy-2026-12-28.png`): si hoy no has publicado, no avisaste «Hoy no abrimos» y no hay
+  nada programado, debajo de la fecha va «Tu menú» y luego «Tus números» con el número grande de siempre.
+  Publicado, programado, cerrado o sin poder leer el menú, el orden de siempre (`menuGoesFirst`,
+  `lib/business-today.ts`).
 - **Hoy unificado** (Parco, 27 dic 2026, opción B de `docs/design/hoy-unificado-2026-12-27.png`): «Tu menú» es
   un renglón con sus fotos en un montoncito de 44 (`MenuPile`) y sus acciones en texto («Se acabó algo» ·
   «Compartir»; sin publicar, «Usar el último menú» en acento · «Hoy no abro»); las fotos ya no mandan. «Para
@@ -885,6 +890,13 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
   inicial de una persona no escala aparte: el círculo ya creció.
 - `PlaceRow` + `usePlaceActions(removal?)`: la fila de lugar y sus gestos. «Dejar
   de seguir» confirma en toda lista.
+- **Lo de hoy en la fila** (Parco, 28 dic 2026, opción del still `docs/design/que-hay-hoy-2026-12-28.png`):
+  bajo la colonia, un renglón de 15/20 en hasta dos líneas (`patioTodayLine`, `lib/patio-card-info.ts`): con
+  menú publicado, punto verde y la frase de «Tu menú» (`dishesLine`, `lib/dishes-line.ts`); con pura carta,
+  «Carta · …» en gris; sin nada, «Todavía no publica hoy» y, si por horario no abre, «Hoy no abre», en tenue.
+  VoiceOver lo dice. No va en la cuadrícula, en las filas de una lista ni en el resultado de un platillo.
+  Patios agrupa «Con menú hoy», «Con carta», «Todavía sin publicar» y «Hoy no abren» (orden «Con menú
+  primero»); los resultados del Mapa siguen ese orden sin etiquetas (`lib/place-groups.ts`).
 - La hora en la fila (13 dic 2026): «Cierra 19:00», sin «a las», y solo si faltan dos horas o
   menos (`rowClosingLabel`); antes basta el punto verde. VoiceOver la dice siempre y completa.
 - `FriendFaces` (13 dic 2026): junto a las estrellas, hasta tres caras de 16 de personas que

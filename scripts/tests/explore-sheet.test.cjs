@@ -295,7 +295,7 @@ test('the map opens with the places, the followed and the filters it already kne
 });
 
 test('the real map screen restores its tabs after swipe and reopens results on submit/focus', () => {
-  const patios = [{ id: 'mole-place', name: 'Cocina del Barrio', categories: ['Fondita'], latitude: 19.4, longitude: -99.2 }, { id: 'other', name: 'Elotes', categories: ['Elotes'], latitude: 19.4, longitude: -99.2 }];
+  const patios = [{ id: 'mole-place', name: 'Cocina del Barrio', categories: ['Fondita'], menu: [], latitude: 19.4, longitude: -99.2 }, { id: 'other', name: 'Elotes', categories: ['Elotes'], menu: [], latitude: 19.4, longitude: -99.2 }];
   const initialRegion = { latitude: 19.4, longitude: -99.2, latitudeDelta: 0.012, longitudeDelta: 0.012 };
   const controller = {
     activeSavedCategories: [], aiMode: false, aiNote: '', allPatios: patios, savedIds: [], mapFilteredPatios: patios,

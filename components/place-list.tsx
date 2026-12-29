@@ -168,7 +168,7 @@ export function PlaceRow({ patio, where, dish, peek, note, noteSlot, writing = f
       accessible={!writing}
       accessibilityLabel={dish
         ? [dish.name, dishPrice, `en ${patio.name}`, area, distanceLabel].filter(Boolean).join(', ')
-        : [patioCardAccessibilityLabel(patio, { area, distanceLabel, friendsLabel: inList ? '' : friendsSpoken(friends) }), note ? `Nota: ${note}` : ''].filter(Boolean).join('. ')}
+        : [patioCardAccessibilityLabel(patio, { area, distanceLabel, friendsLabel: inList ? '' : friendsSpoken(friends), includeToday: !inList }), note ? `Nota: ${note}` : ''].filter(Boolean).join('. ')}
       accessibilityActions={[{ name: 'more', label: 'Más acciones' }, ...(!inList && !dish && friends.length ? [{ name: 'friends', label: 'Ver quiénes lo siguen' }] : []), ...(removal ? [{ name: 'remove', label: removal.label }] : [])]}
       onAccessibilityAction={(event: AccessibilityActionEvent) => {
         if (event.nativeEvent.actionName === 'more') actions.open(patio);

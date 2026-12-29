@@ -8,7 +8,7 @@ import { friendsSpoken, useFriendsAt } from '@/lib/friends-by-place';
 import { getPatioCardInfo, patioCardPrice } from '@/lib/patio-card-info';
 import { publicCurrency } from '@/lib/prices';
 import type { Patio } from '@/lib/patios';
-import { IconSize, Press, useTheme, type Theme } from '@/lib/theme';
+import { IconSize, Press, Type, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 /** El nombre del lugar, 16/21; el sello mide con él. */
@@ -85,6 +85,13 @@ export function PatioCardInfo({
         {showPrice && <PatioCardPrice patio={patio} style={stackPrice ? s.stackedPrice : [s.trailingPrice, { width: PRICE_COLUMN * fontScale }]} />}
       </View>
       <PatioCardLocation area={info.area} distanceLabel={distanceLabel} reserveLine />
+      {/* Lo de hoy (still que-hay-hoy-2026-12-28.png): punto verde y platillos, o por qué no hay. */}
+      {!grid && !!info.today.text && (
+        <Text style={[s.today, info.today.kind === 'carta' ? s.todayCarta : info.today.kind !== 'menu' && s.todayMissing]} numberOfLines={2} allowFontScaling>
+          {info.today.kind === 'menu' && <View style={s.todayDotSlot}><View style={s.todayDot} /></View>}
+          {noWidow(info.today.text)}
+        </Text>
+      )}
       <View style={[s.facts, stackPrice && s.stackedFacts, { minHeight: 18 * fontScale }]}>
         <View style={s.publicRating} accessible accessibilityLabel={ratingAccessibilityLabel}>
           <View style={s.icon}><Ionicons name="star" size={12} color={ratedByMe ? theme.accent : theme.textSecondary} /></View>
@@ -212,6 +219,12 @@ function makeStyles(t: Theme) {
     stackedClosing: { flex: 0, textAlign: 'left' },
     icon: { width: 16, height: 18, flexShrink: 0, alignItems: 'center', justifyContent: 'center' },
     meta: { flexShrink: 1, fontSize: 12, lineHeight: 16, fontWeight: '400', color: t.textSecondary },
+    today: { ...Type.body, marginTop: 4, color: t.text },
+    todayCarta: { color: t.textSecondary },
+    todayMissing: { color: t.textMute },
+    // El punto va dentro del texto: el segundo renglón empieza a la orilla.
+    todayDotSlot: { width: 12, height: 8 },
+    todayDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: t.open },
     numeric: { fontVariant: ['tabular-nums'] },
     metaLine: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary, fontVariant: ['tabular-nums'] },
     metaShrink: { flexShrink: 1 },

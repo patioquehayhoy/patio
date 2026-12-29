@@ -1,23 +1,24 @@
 #!/usr/bin/env python3
-"""28 dic 2026 · Las hojas del menú largo como una revista (Parco: «más editorial, como la salida de la marca en redes… ¿todas llevan el
-logo de la fondita arriba?, que se miren consecuentes, que se sepa en qué panel se está… cómo navegaría el usuario cuando le lleguen
-las 7 imágenes en un chat de WhatsApp»). En el chat, WhatsApp junta 4 fotos o más en un álbum y al tocarlo se ven una por una.
-Cada hoja: arriba el logo y el nombre del negocio, la fecha y su número grande (2/7) en el mismo lugar; la portada dice qué hay en
-cada hoja, como el índice de una revista; el naranja es solo el número de hoja. Hojas de 9:16 (1080 × 1920), menú de Fondita Dev.
+"""28 dic 2026 · Las hojas del menú largo, segunda vuelta. Parco, sobre la primera (en git: «no me encanta el aire de arriba y que
+todo el tiempo lleve el nombre y abajo también Patio… ¿mejor que lleve el título de cada sección? y el cierre de pie de página también
+mejorarlo»): menos aire arriba (48); el nombre y Patio solo en la portada y en el cierre; cada hoja dice lo que trae, con la fecha
+(una hoja reenviada sola no debe pasar por la de hoy) y su número en naranja.
+A: arriba, el título de la hoja: sus secciones, con las mismas palabras del índice de la portada. B: cada sección es el título.
+El cierre, al pie de la última hoja: el negocio con su horario, cómo cobra y su WhatsApp (lo que se hace después de leer un menú) y
+la firma de Patio (logo, bio y enlace). Medidas del póster de la app (menu-poster-card). Hojas de 9:16, menú de Fondita Dev.
 Uso: python3 poster_hojas_editorial.py"""
 import importlib.util
-import re
 import json
+import re
 import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('pl', HERE / 'poster_largo.py'); pl = importlib.util.module_from_spec(spec); spec.loader.exec_module(pl)
 po = pl.po
-OUT = po.ROOT / 'docs/design/poster-hojas-editorial-2026-12-28.png'
+OUT = po.ROOT / 'docs/design/poster-hojas-editorial-2-2026-12-28.png'
 INK, SOFT, MUTE, ORANGE = po.INK, po.SOFT, '#76766F', po.ORANGE
-PRICE = 'font:400 15px/20px NM;font-variant-numeric:tabular-nums'
-LEANS = {'a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'lo', 'los', 'mi', 'o', 'por', 'sin', 'su', 'sus', 'tu', 'u', 'un', 'una', 'y'}
+LEANS = ['a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'lo', 'los', 'mi', 'o', 'por', 'sin', 'su', 'sus', 'tu', 'u', 'un', 'una', 'y']
 
 
 def headline(text):
@@ -28,7 +29,14 @@ def headline(text):
     return out[:cut] + '&nbsp;' + out[cut + 1:] if cut > 0 else out
 
 
-NAMES = {k: {'cover': headline(v), 'head': headline(v)} for k, v in {'short': 'Fondita Dev', 'long': 'Chochilocos de Neza Iztapalapa y Antojitos de la Güera'}.items()}
+PLACES = {
+    'short': {'name': 'Fondita Dev', 'date': 'Lunes, 28 de diciembre', 'hours': '8:00 – 17:00', 'pay': 'Tarjeta y transferencia',
+              'phone': 'WhatsApp 55 1234 5678', 'url': 'patiosabe.com/fondita-dev'},
+    'long': {'name': 'Chochilocos de Neza Iztapalapa y Antojitos de la Güera', 'date': 'Miércoles, 30 de septiembre', 'hours': '10:30 – 23:30',
+             'pay': 'Tarjeta y transferencia', 'phone': 'WhatsApp 55 1234 5678', 'url': 'patiosabe.com/chochilocos-de-neza-iztapalapa-y-antojitos-de-la-guera'},
+}
+for v in PLACES.values():
+    v['cover'] = headline(v['name'])
 
 
 def block(name, price, dishes, carta=False, first=False):
@@ -36,7 +44,7 @@ def block(name, price, dishes, carta=False, first=False):
     rows = ''.join(f'<div class="r"><div style="flex:1"><div class="dn">{po.nw(d)}</div>' + (f'<div class="dd">{po.nw(x)}</div>' if x else '') + '</div>'
                    + (f'<div class="pr">${v}</div>' if v else '') + '</div>' for d, x, v in dishes)
     return (f'<div class="blk{" carta" if first else ""}" data-name="{name}"' + (' data-carta="1"' if carta else '') + '>'
-            + ('<div class="ch">La carta</div>' if first else '')) + f'{head}{rows}</div>'
+            + ('<div class="ch">La carta</div>' if first else '') + f'{head}{rows}</div>')
 
 
 LOGO_FD = '<div class="fd" style="width:{s}px;height:{s}px;border-radius:{r}px;font-size:{f}px;line-height:{s}px">FD</div>'
@@ -44,45 +52,48 @@ CSS = f"""
 @font-face{{font-family:ED;src:url("file://{po.FP / 'EditorialNew-Regular.ttf'}")}}@font-face{{font-family:NM;src:url("file://{po.FP / 'NeueMontreal-Regular.otf'}")}}
 @font-face{{font-family:NMS;src:url("file://{po.FP / 'NeueMontreal-Semibold.otf'}")}}
 *{{margin:0;padding:0;box-sizing:border-box}}body{{background:#E8E6E1;padding:48px;width:max-content;-webkit-font-smoothing:antialiased;font-kerning:normal;font-family:NM;color:{INK}}}
-.row{{display:flex;gap:28px;align-items:flex-start}}.cap{{font:600 17px/22px NMS;margin-bottom:4px}}.cs{{font:400 15px/21px NM;color:#5A5852;width:360px;margin-bottom:16px;min-height:63px}}
-.pg{{width:360px;height:640px;background:#F8F8F5;display:flex;flex-direction:column;padding:72px 28px 56px;box-shadow:0 12px 28px rgba(0,0,0,.14);position:relative}}
+.row{{display:flex;gap:28px;align-items:flex-start}}.cap{{font:600 17px/22px NMS;margin-bottom:4px}}.cs{{font:400 15px/21px NM;color:#5A5852;margin-bottom:16px}}
+.pg{{width:360px;height:640px;background:#F8F8F5;display:flex;flex-direction:column;padding:48px 28px 32px;box-shadow:0 12px 28px rgba(0,0,0,.14)}}
 .fd{{background:#1F4E79;color:#fff;font-family:NMS;text-align:center;flex:none}}
-.run{{display:flex;align-items:center;gap:8px}}.run .who{{flex:1;min-width:0}}.run .nm{{font:600 13px/18px NMS}}.run .dt{{font:400 12px/16px NM;color:{MUTE}}}
-.num{{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums}}.num b{{font:400 32px/32px NM;color:{ORANGE}}}.num i{{font:400 15px/20px NM;font-style:normal;color:{MUTE}}}
+.num{{display:flex;align-items:baseline;gap:2px;font-variant-numeric:tabular-nums;flex:none}}.num b{{font:400 32px/32px NM;color:{ORANGE}}}.num i{{font:400 15px/20px NM;font-style:normal;color:{MUTE}}}
+.dt{{font:400 12px/16px NM;color:{MUTE}}}
+.run{{display:flex;align-items:center;gap:8px}}.run .who{{flex:1}}
+.runA{{display:flex;align-items:baseline;gap:12px}}.runA .who{{flex:1;min-width:0}}.ttl{{font:600 21px/26px NMS}}.ttl:not(:empty)+.dt{{margin-top:2px}}
 .rule{{height:1px;background:rgba(17,18,20,.12);margin:12px 0 16px}}
-.flow{{flex:1 1 auto;min-height:0;overflow:hidden}}.flow>.blk+.blk{{margin-top:16px}}
+.runB{{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px}}
+.B .sn{{font:600 21px/26px NMS}}.B .hd{{margin-bottom:6px}}.B .hd .pr{{font-size:17px;line-height:22px}}
+.flow{{flex:1 1 auto;min-height:0;overflow:hidden}}.flow>.blk+.blk{{margin-top:16px}}.B .flow>.blk+.blk{{margin-top:24px}}
 .hd{{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}}.sn{{flex:1;font:600 13px/18px NMS;color:{INK}}}
-.r{{display:flex;gap:12px;justify-content:space-between;padding:4px 0}}.dn{{font:600 15px/20px NMS}}.dd{{font:400 13px/18px NM;color:{SOFT}}}.pr{{{PRICE}}}
+.r{{display:flex;gap:12px;justify-content:space-between;padding:4px 0}}.dn{{font:600 15px/20px NMS}}.dd{{font:400 13px/18px NM;color:{SOFT}}}
+.pr{{font:400 15px/20px NM;font-variant-numeric:tabular-nums}}
 .ch{{font:400 21px/27px ED;margin-bottom:8px}}.flow>.blk.carta{{border-top:1px solid rgba(17,18,20,.12);padding-top:16px}}.flow>.blk.carta:first-child{{border-top:0;padding-top:0}}
-.foot{{margin-top:auto;padding-top:12px}}.foot img{{height:13px;display:block}}
-.sig{{border-top:1px solid rgba(17,18,20,.12);padding-top:16px}}.sig img{{height:18px;display:block}}.sig div{{font:400 13px/18px NM;color:{SOFT};margin-top:8px}}
+.foot{{margin-top:auto;padding-top:12px}}.foot:empty{{display:none}}.foot>img{{height:13px;display:block}}
+.sig{{border-top:1px solid rgba(17,18,20,.12);padding-top:16px}}.who2{{display:flex;gap:12px;align-items:flex-start}}.who2>div:last-child{{flex:1;min-width:0}}
+.n2{{font:400 21px/27px ED;margin-bottom:4px}}.f2{{font:400 13px/18px NM;color:{SOFT}}}
+.pat{{margin-top:24px}}.pat img{{height:16px;display:block}}.bio{{font:400 15px/20px NM;margin-top:8px}}.url{{font:400 13px/18px NM;color:{SOFT};margin-top:2px}}
 .cover .big{{margin-top:32px}}.cover .date{{font:400 15px/20px NM;color:{MUTE}}}.cover .name{{font:400 44px/54px ED;margin-top:2px}}
 .cover .prices{{margin-top:24px}}.cover .prices .r{{padding:5px 0}}.cover .prices .dn,.cover .prices .pr{{font-size:17px;line-height:22px}}
 .idx{{margin-top:24px}}.idx .l{{font:600 13px/18px NMS;color:{SOFT};margin-bottom:6px}}.idx .e{{display:flex;gap:12px;padding:2px 0;font:400 15px/20px NM}}
 .idx .e b{{font:400 15px/20px NM;color:{ORANGE};width:18px;font-variant-numeric:tabular-nums}}
-.phone{{width:360px;height:780px;border-radius:34px;overflow:hidden;position:relative;box-shadow:0 12px 28px rgba(0,0,0,.14)}}
-.chat{{background:#EFEAE2}}.bar{{height:88px;background:#F6F6F6;display:flex;align-items:flex-end;gap:10px;padding:0 16px 10px;font:600 15px/20px NMS;border-bottom:1px solid rgba(0,0,0,.08)}}
-.bub{{position:absolute;left:12px;bottom:84px;background:#fff;border-radius:12px;padding:4px;box-shadow:0 1px 1px rgba(0,0,0,.08)}}
-.grid{{display:grid;grid-template-columns:118px 118px;gap:3px}}.tile{{width:118px;height:118px;overflow:hidden;position:relative;border-radius:8px}}
-.tile .z{{position:absolute;left:0;top:-140px;zoom:.3278}}.tile .z .pg{{box-shadow:none}}.plus{{position:absolute;inset:0;background:rgba(0,0,0,.45);color:#fff;font:400 28px/118px NM;text-align:center}}
-.time{{font:400 11px/14px NM;color:#8A8A85;text-align:right;padding:3px 4px 0}}
-.viewer{{background:#000}}.viewer .z{{position:absolute;left:0;top:70px}}.viewer .z .pg{{box-shadow:none}}.ov{{position:absolute;left:0;right:0;top:0;height:92px;background:rgba(20,20,20,.78);color:#fff;text-align:center;padding-top:52px;font:600 15px/20px NMS}}
-.ov span{{font:400 12px/16px NM;opacity:.75;display:block}}.ov b{{position:absolute;left:16px;top:52px;font:400 28px/32px NM}}
-.inp{{position:absolute;left:0;right:0;bottom:0;height:64px;background:#F6F6F6;border-top:1px solid rgba(0,0,0,.08);padding:12px 16px}}.inp div{{height:36px;border-radius:18px;background:#fff;border:1px solid rgba(0,0,0,.08)}}
-.day{{position:absolute;left:50%;transform:translateX(-50%);bottom:356px;background:#fff;border-radius:8px;padding:4px 10px;font:400 12px/16px NM;color:#5A5852}}
 """
 
 JS = r"""
-// Arma un juego de hojas para un nombre y una fecha: portada, hojas y firma; el índice al final.
-const build = (out, name, date) => {
+const LEAN = new Set(L);
+const hl = (t) => { const w = t.split(' '); let o = w[0]; for (let i = 1; i < w.length; i++) o += (LEAN.has(w[i - 1].toLocaleLowerCase('es-MX')) ? '\u00A0' : ' ') + w[i];
+  const c = o.lastIndexOf(' '); return c > 0 ? `${o.slice(0, c)}\u00A0${o.slice(c + 1)}` : o; };
+const join = (a) => { const u = [...new Set(a)].map((n, i) => (i ? n.toLocaleLowerCase('es-MX') : n.charAt(0).toLocaleUpperCase('es-MX') + n.slice(1)));
+  return u.length > 1 ? `${u.slice(0, -1).join(', ')} y ${u[u.length - 1]}` : (u[0] ?? ''); };
+// Arma un juego de hojas: portada, hojas y cierre; el índice y el título de cada hoja salen de lo que cupo en ella.
+const build = (out, P, mode) => {
   const fill = (el) => {
-    el.querySelectorAll('.nm').forEach((n) => { n.innerHTML = name.head; });
-    el.querySelectorAll('.name').forEach((n) => { n.innerHTML = name.cover; });
-    el.querySelectorAll('.dt,.date').forEach((d) => { d.textContent = date; });
+    el.querySelectorAll('.name,.n2').forEach((n) => { n.innerHTML = P.cover; });
+    el.querySelectorAll('.dt,.date').forEach((d) => { d.textContent = P.date; });
+    el.querySelectorAll('[data-k]').forEach((d) => { d.textContent = P[d.dataset.k]; });
   };
-  const tpl = document.getElementById('tpl');
+  const tpl = document.getElementById(`tpl${mode}`);
   const over = (pg) => pg.flow.scrollHeight > pg.flow.clientHeight + 0.5;
-  const make = () => { const el = tpl.content.firstElementChild.cloneNode(true); fill(el); out.appendChild(el); return { el, flow: el.querySelector('.flow'), names: [] }; };
+  const make = () => { const el = tpl.content.firstElementChild.cloneNode(true); fill(el); out.appendChild(el); return { el, flow: el.querySelector('.flow'), ttl: el.querySelector('.ttl'), names: [] }; };
+  const title = (pg, extra) => { if (pg.ttl) pg.ttl.textContent = hl(join([...pg.names, ...extra])); };
   const cover = { el: document.getElementById('cover').cloneNode(true) }; cover.el.removeAttribute('id'); fill(cover.el); out.appendChild(cover.el);
   const pages = [cover], pending = [...document.querySelectorAll('#src > .blk')].map((b) => b.cloneNode(true));
   const label = (b) => (b.dataset.carta ? 'la carta' : b.dataset.name);
@@ -91,35 +102,34 @@ const build = (out, name, date) => {
     const pg = make(); pages.push(pg); let placed = 0;
     while (pending.length) {
       const blk = pending[0];
-      if (!pg.flow.children.length && blk.dataset.carta && !blk.querySelector('.ch')) { const c = document.createElement('div'); c.className = 'ch'; c.textContent = 'La carta'; blk.prepend(c); }
-      pg.flow.appendChild(blk);
+      if (pg.ttl && !pg.flow.children.length) blk.querySelector('.ch')?.remove();
+      if (!pg.ttl && !pg.flow.children.length && blk.dataset.carta && !blk.querySelector('.ch')) { const c = document.createElement('div'); c.className = 'ch'; c.textContent = 'La carta'; blk.prepend(c); }
+      pg.flow.appendChild(blk); title(pg, [label(blk)]);
       if (!over(pg)) { pending.shift(); placed++; pg.names.push(label(blk)); continue; }
-      pg.flow.removeChild(blk);
+      pg.flow.removeChild(blk); title(pg, []);
       // Una sección que no cabe se parte con dos platillos o más de cada lado; si no, pasa entera a la siguiente hoja.
       const rows = [...blk.querySelectorAll('.r')], part = blk.cloneNode(false);
       [...blk.children].filter((c) => !c.classList.contains('r')).forEach((c) => part.appendChild(c.cloneNode(true)));
-      pg.flow.appendChild(part); let moved = 0;
+      pg.flow.appendChild(part); title(pg, [label(blk)]); let moved = 0;
       for (const r of rows) { part.appendChild(r); if (over(pg)) { blk.insertBefore(r, blk.querySelector('.r')); break; } moved++; }
       if (moved && (moved < 2 || rows.length - moved < 2)) {
         if (rows.length - moved === 1 && moved > 2) { blk.insertBefore(part.lastChild, blk.querySelector('.r')); moved--; }
         else { [...part.querySelectorAll('.r')].reverse().forEach((r) => blk.insertBefore(r, blk.querySelector('.r'))); moved = 0; }
       }
-      if (!moved) pg.flow.removeChild(part); else { placed++; pg.names.push(label(blk)); blk.querySelector('.ch')?.remove(); blk.classList.remove('carta'); }
-      if (!placed) { const b = pending.shift(); pg.flow.appendChild(b); pg.names.push(label(b)); }
+      if (!moved) { pg.flow.removeChild(part); title(pg, []); } else { placed++; pg.names.push(label(blk)); blk.querySelector('.ch')?.remove(); blk.classList.remove('carta'); }
+      if (!placed) { const b = pending.shift(); pg.flow.appendChild(b); pg.names.push(label(b)); title(pg, []); }
       break;
     }
   }
-  // La firma de Patio va al pie de la última hoja si cabe; si no, en una hoja propia.
-  const sig = document.getElementById('sig').cloneNode(true); sig.removeAttribute('id');
+  // El cierre va al pie de la última hoja si cabe; si no, en una hoja propia.
+  const sig = document.getElementById('sig').cloneNode(true); sig.removeAttribute('id'); fill(sig);
   const foot = (pg) => pg.el.querySelector('.foot');
-  const sign = (pg) => { const f = foot(pg); f.dataset.old = f.innerHTML; f.replaceChildren(sig); };
-  let last = pages[pages.length - 1]; sign(last);
-  if (over(last)) { foot(last).innerHTML = foot(last).dataset.old; last = make(); pages.push(last); sign(last); }
+  let last = pages[pages.length - 1]; foot(last).replaceChildren(sig);
+  if (over(last)) { foot(last).replaceChildren(); last = make(); pages.push(last); foot(last).replaceChildren(sig); }
   const total = pages.length;
   pages.forEach((pg, k) => { pg.el.querySelector('.num').innerHTML = `<b>${k + 1}</b><i>/${total}</i>`; });
-  // El índice de la portada, como una revista: qué hay en cada hoja.
-  const join = (a) => { const u = [...new Set(a)].map((n, i) => (i ? n.toLocaleLowerCase('es-MX') : n.charAt(0).toLocaleUpperCase('es-MX') + n.slice(1))); return u.length > 1 ? `${u.slice(0, -1).join(', ')} y ${u[u.length - 1]}` : u[0]; };
-  cover.el.querySelector('.idxl').innerHTML = pages.slice(1).filter((pg) => pg.names.length).map((pg) => `<div class="e"><b>${pages.indexOf(pg) + 1}</b><span>${join(pg.names)}</span></div>`).join('');
+  cover.el.querySelector('.idxl').innerHTML = pages.slice(1).filter((pg) => pg.names.length).map((pg) => `<div class="e"><b>${pages.indexOf(pg) + 1}</b><span>${hl(join(pg.names))}</span></div>`).join('');
+  // La portada cabe: primero el nombre en tres renglones, luego menos aire y, si hace falta, otro paso de letra.
   const nm = cover.el.querySelector('.name'), steps = [[32, 40], [26, 33]];
   const coverOver = () => cover.el.querySelector('.foot').getBoundingClientRect().bottom > cover.el.getBoundingClientRect().bottom - parseFloat(getComputedStyle(cover.el).paddingBottom) + 0.5;
   const step = () => { const [a, b] = steps.shift(); nm.style.font = `400 ${a}px/${b}px ED`; };
@@ -129,49 +139,47 @@ const build = (out, name, date) => {
   return pages;
 };
 window.onload = () => document.fonts.ready.then(() => {
-  const pages = build(document.getElementById('pages'), N.short, 'Lunes, 28 de diciembre');
-  build(document.getElementById('pagesLong'), N.long, 'Miércoles, 30 de septiembre');
-  // El chat y la foto abierta, con las hojas de verdad.
-  document.querySelectorAll('.tile').forEach((t, k) => { const z = document.createElement('div'); z.className = 'z'; z.appendChild(pages[k].el.cloneNode(true)); t.prepend(z); });
-  document.querySelector('.plus').textContent = `+${pages.length - 4}`;
-  document.querySelector('.viewer .z').appendChild(pages[2].el.cloneNode(true));
-  document.body.dataset.n = pages.length; document.body.dataset.h = document.body.scrollHeight; document.body.dataset.w = document.body.scrollWidth;
+  const a = build(document.getElementById('pagesA'), N.short, 'A');
+  build(document.getElementById('pagesB'), N.short, 'B');
+  const long = build(document.getElementById('pagesLong'), N.long, 'A');
+  long.forEach((pg, k) => { if (k && k < long.length - 1) pg.el.style.display = 'none'; });
+  document.body.dataset.n = a.length; document.body.dataset.h = document.body.scrollHeight; document.body.dataset.w = document.body.scrollWidth;
 });"""
 
 
 def main():
     blocks = ''.join(block(*s) for s in pl.MENU) + ''.join(block(*s, carta=True, first=k == 0) for k, s in enumerate(pl.CARTA))
-    run = (f'<div class="run">{LOGO_FD.format(s=28, r=7, f=11)}<div class="who"><div class="nm"></div><div class="dt"></div></div>'
-           f'<div class="num"></div></div><div class="rule"></div>')
-    page = f'<div class="pg">{run}<div class="flow"></div><div class="foot"><img src="file://{po.LOGO}"></div></div>'
+    tpl_a = '<div class="pg"><div class="runA"><div class="who"><div class="ttl"></div><div class="dt"></div></div><div class="num"></div></div><div class="rule"></div><div class="flow"></div><div class="foot"></div></div>'
+    tpl_b = '<div class="pg B"><div class="runB"><div class="dt"></div><div class="num"></div></div><div class="flow"></div><div class="foot"></div></div>'
     prices = ''.join(f'<div class="r"><div class="dn">{n}</div><div class="pr">${p}</div></div>' for n, p in pl.PRICES)
     cover = (f'<div class="pg cover" id="cover"><div class="run">{LOGO_FD.format(s=56, r=14, f=21)}<div class="who"></div><div class="num"></div></div>'
              f'<div class="big"><div class="date"></div><div class="name"></div></div>'
              f'<div class="prices">{prices}</div><div class="idx"><div class="l">En estas hojas</div><div class="idxl"></div></div>'
              f'<div class="foot"><img src="file://{po.LOGO}"></div></div>')
-    sig = (f'<div class="sig" id="sig"><img src="file://{po.LOGO}"><div>Descubre qué comer cerca de&nbsp;ti.</div>'
-           f'<div style="color:{INK}">patiosabe.com/fondita-dev</div></div>')
-    chat = ('<div><div class="cap">En el chat</div><div class="cs">' + po.nw('Con 4 fotos o más, WhatsApp las junta en un álbum; la portada va primero. Dibujo aproximado.') + '</div>'
-            '<div class="phone chat"><div class="bar">‹&nbsp;&nbsp;Fondita Dev</div><div class="bub"><div class="grid">'
-            '<div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"><div class="plus"></div></div></div>'
-            '<div class="time">13:02</div></div><div class="day">Hoy</div><div class="inp"><div></div></div></div></div>')
-    viewer = ('<div><div class="cap">Al tocarlo</div><div class="cs">' + po.nw('Se ven una por una, deslizando de lado. Lo que pone WhatsApp encima cae en el aire de la hoja, también en Estados.') + '</div>'
-              '<div class="phone viewer"><div class="z"></div><div class="ov"><b>‹</b>Fondita Dev<span>Hoy, 13:02</span></div></div></div>')
-    sub = po.nw('Cada hoja lleva arriba el logo y el nombre del negocio, la fecha y su número en el mismo lugar; el naranja es solo el número de hoja. '
-                'La portada dice qué hay en cada una, como el índice de una revista, y la última cierra con Patio. Hojas de 1080 × 1920: en WhatsApp normal llegan a 900 × 1600.')
+    sig = (f'<div class="sig" id="sig"><div class="who2">{LOGO_FD.format(s=44, r=11, f=17)}<div><div class="n2"></div>'
+           '<div class="f2" data-k="hours"></div><div class="f2" data-k="pay"></div><div class="f2" data-k="phone"></div></div></div>'
+           f'<div class="pat"><img src="file://{po.LOGO}"><div class="bio">Descubre qué comer cerca de&nbsp;ti.</div><div class="url" data-k="url"></div></div></div>')
+
+    def row(cap, text, rid, top=0):
+        return f'<div style="margin-top:{top}px"><div class="cap">{cap}</div><div class="cs">{po.nw(text)}</div><div class="row" id="{rid}"></div></div>'
+
+    sub = po.nw('Menos aire arriba. El nombre del negocio y Patio van solo en la portada y en el cierre; en las demás hojas, arriba, lo que trae '
+                'la hoja, la fecha y su número. El cierre dice a qué hora abre, cómo cobra y su WhatsApp, y firma Patio.')
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div style="font:600 32px/39px NMS">El menú largo en hojas, como una revista</div><div style="font:400 17px/24px NM;color:#4A4843;margin:8px 0 28px;max-width:1240px">{sub}</div>'
-            f'<div class="row">{chat}{viewer}<div><div class="cap">Las hojas</div><div class="cs">{po.nw("El menú completo de Fondita Dev, en orden.")}</div><div class="row" id="pages"></div></div></div>'
-            f'<div style="margin-top:48px"><div class="cap">Con el nombre más largo y la fecha más larga</div><div class="cs" style="width:auto;min-height:0">{po.nw("Chochilocos de Neza Iztapalapa y Antojitos de la Güera, un miércoles de septiembre: el nombre baja de tamaño en la portada y arriba de cada hoja toma dos renglones.")}</div><div class="row" id="pagesLong"></div></div>'
-            f'<div id="src" style="position:absolute;left:-9999px;width:304px">{blocks}{sig}{cover}</div><template id="tpl">{page}</template>'
-            f'<script>const N = {json.dumps(NAMES, ensure_ascii=False)};{JS}</script></body></html>')
-    page_ = po.WORK / 'poster-hojas-editorial.html'
-    page_.write_text(html)
+            f'<div style="font:600 32px/39px NMS">El menú largo en hojas, segunda vuelta</div><div style="font:400 17px/24px NM;color:#4A4843;margin:8px 0 32px;max-width:1240px">{sub}</div>'
+            + row('A · Arriba, el título de la hoja', 'Sus secciones, con las mismas palabras del índice de la portada; debajo, la fecha.', 'pagesA')
+            + row('B · Cada sección es el título', 'Sin título de hoja: arriba solo la fecha y el número, y cada sección empieza grande.', 'pagesB', 48)
+            + row('Con el nombre más largo, la fecha más larga y su enlace', 'La portada y el cierre de A: el nombre baja de tamaño y el enlace se parte en sus guiones; nada se corta.', 'pagesLong', 48)
+            + f'<div id="src" style="position:absolute;left:-9999px;width:304px">{blocks}{sig}{cover}</div>'
+            f'<template id="tplA">{tpl_a}</template><template id="tplB">{tpl_b}</template>'
+            f'<script>const N = {json.dumps(PLACES, ensure_ascii=False)};const L = {json.dumps(LEANS)};{JS}</script></body></html>')
+    page = po.WORK / 'poster-hojas-editorial-2.html'
+    page.write_text(html)
     dom = subprocess.run([po.CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--dump-dom', '--virtual-time-budget=6000',
-                          '--window-size=1800,1000', f'file://{page_}'], capture_output=True, text=True).stdout
+                          '--window-size=1800,1000', f'file://{page}'], capture_output=True, text=True).stdout
     n, h, w = (int(re.search(rf'data-{k}="(\d+)"', dom).group(1)) for k in 'nhw')
     subprocess.run([po.CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files', '--force-device-scale-factor=2',
-                    f'--screenshot={OUT}', f'--window-size={w},{h}', '--virtual-time-budget=6000', f'file://{page_}'], check=True, capture_output=True)
+                    f'--screenshot={OUT}', f'--window-size={w},{h}', '--virtual-time-budget=6000', f'file://{page}'], check=True, capture_output=True)
     print(n, 'hojas ·', w, '×', h, '→', OUT)
 
 

@@ -90,12 +90,13 @@
   .dk .rl li{border-color:rgba(255,255,255,.2);color:rgba(255,255,255,.7)} .dk .rl li b{color:#fff}
 
   /* Sumario */
-  .toc{position:absolute;left:120px;right:120px;top:232px}
-  .toc .r{display:grid;grid-template-columns:64px 300px 1fr;align-items:start;padding:16px 0 18px;border-top:.5px solid rgba(17,18,20,.18)}
+  .toc{position:absolute;left:120px;right:120px;top:188px}
+  .toc .r{display:grid;grid-template-columns:64px 260px 1fr;align-items:start;padding:12px 0 14px;border-top:.5px solid rgba(17,18,20,.18)}
+  .toc .r:last-child{border-bottom:.5px solid rgba(17,18,20,.18)}
   .toc .no{font:400 15px/20px var(--ui);color:var(--accent);padding-top:6px}
-  .toc .cx{font:800 28px/34px var(--brand);cursor:pointer}
+  .toc .cx{font:800 26px/32px var(--brand);cursor:pointer}
   .toc .cx small{display:block;font:400 13px/18px var(--ui);color:var(--mute);margin-top:2px}
-  .toc .subs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px 24px;padding-top:6px}
+  .toc .subs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px 20px;padding-top:6px}
   .toc .subs a{display:flex;gap:10px;font:400 14px/19px var(--ui);color:var(--ink);text-decoration:none;cursor:pointer;transition:color .2s}
   .toc .subs a b{font-weight:400;color:var(--mute);min-width:20px}
   .toc .subs a:hover{color:var(--accent)}
@@ -117,6 +118,34 @@
   .ladder2 div{display:flex;flex-direction:column;gap:12px;font:400 13px/18px var(--ui);color:var(--soft)}
   .bad{position:absolute;left:600px;top:250px;display:grid;grid-template-columns:repeat(4,200px);gap:40px 24px}
   .bad figure{text-align:center}
+
+  /* Marca 03 y 04, a la neoyorquina: retícula estricta, filete arriba, «Así» y «Así no» lado a lado */
+  .ny-cols{position:absolute;left:120px;right:120px;height:28px;border-top:1px solid var(--ink)}
+  .ny-cols .lbl{position:absolute;top:8px;color:var(--ink)}
+  .ny-ok{position:absolute;width:320px;display:grid;gap:28px}
+  .ny-bad{position:absolute;width:960px;display:grid;grid-template-columns:repeat(4,222px);gap:28px 24px}
+  .ny-t{height:200px;background:var(--bg);display:grid;place-items:center;overflow:hidden;position:relative}
+  .ny-bad .ny-t img{width:62%}
+  .ny-ok figcaption,.ny-bad figcaption,.ny-pairs figcaption{display:flex;gap:10px;font:400 13px/18px var(--ui);color:var(--soft);margin-top:10px;padding-top:8px;border-top:.5px solid rgba(17,18,20,.18)}
+  .ny-ok figcaption b,.ny-bad figcaption b{font-weight:400;color:var(--mute);min-width:20px;font-variant-numeric:tabular-nums}
+  .ny-sheets{position:absolute;width:760px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .ny-sheets i{display:block;height:330px}
+  .ny-sheets .k{font:400 13px/18px var(--ui);color:var(--mute);margin-top:16px;padding-top:8px;border-top:.5px solid rgba(17,18,20,.18)}
+  .ny-sheets .n{font:400 40px/46px var(--ui);letter-spacing:-.6px;margin-top:6px}
+  .ny-sheets .v{font:400 13px/18px var(--ui);color:var(--soft);margin-top:4px}
+  .ny-sheets ul{margin-top:14px} .ny-sheets li{font:400 15px/22px var(--ui);color:var(--ink)}
+  .ny-pairs{position:absolute;width:520px;display:grid;grid-template-columns:250px 250px;gap:24px 20px}
+  .ny-pairs figure:nth-child(even) .ny-m{box-shadow:inset 0 0 0 1px rgba(17,18,20,.12)}
+  .ny-m{height:116px;background:var(--bg);padding:16px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .ny-m .mb{height:34px;border-radius:8.5px;display:flex;align-items:center;justify-content:center;font:600 13px/18px var(--ui)}
+  .ny-m .mb.or{background:var(--accent);color:#fff} .ny-m .mb.gy{background:var(--fill);color:var(--ink)}
+  .ny-m.bars{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:10px;padding:18px 20px}
+  .ny-m.bars i{flex:1;background:var(--ink);border-radius:3px 3px 1px 1px;opacity:.8}
+  .ny-m.bars.or i{background:var(--accent);opacity:1}
+  .ny-m.tx{align-items:flex-start}
+  .ny-m.tx b{font:400 19px/24px var(--ui);color:var(--ink)} .ny-m.tx b span{color:var(--mute)}
+  .ny-m.tx em{font:600 14px/18px var(--ui);font-style:normal;color:var(--accent)}
+  .ny-m.tx.mal b{color:var(--accent)}
   .bad .t{height:140px;border-radius:14px;background:var(--bg);display:grid;place-items:center;overflow:hidden;position:relative}
   .bad .t img{width:60%}
   .bad .t:after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - 1px),var(--ink) calc(50% - .5px),var(--ink) calc(50% + .5px),transparent calc(50% + 1px))}
@@ -538,6 +567,7 @@
   .sg2{height:32px;padding:2px;border-radius:8px;background:var(--fill);display:grid;grid-template-columns:1fr 1fr;font:600 13px/18px var(--ui);color:var(--soft)}
   .sg2 span{display:grid;place-items:center;border-radius:6px} .sg2 .on{background:var(--raised);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
   .col{position:absolute;width:400px}
+  .col.c4{width:310px} .col.c4 .bt2+.cap3{margin-bottom:12px} .col.c4 .cap3{margin-bottom:4px}
   .col>.lbl{display:block;margin-bottom:16px}
   .col>.lbl:not(:first-child){margin-top:36px}
   .cap3{font:400 13px/19px var(--ui);color:var(--soft);margin-top:10px} .cap3 b{color:var(--ink);font-weight:600}
@@ -763,6 +793,77 @@
   .uplus{position:absolute;left:266px;bottom:26px;width:56px;height:56px;border-radius:28px;background:rgba(255,255,255,.86);box-shadow:0 0 0 .5px var(--edge),0 4px 12px rgba(0,0,0,.08);display:grid;place-items:center;font-size:32px;color:var(--accent)}
   .dkm .uplus{background:rgba(36,38,44,.86);box-shadow:inset 0 0 0 1px var(--edge)}
   /* Calle, acomodada */
+  .vp.pr{background:var(--bg)}
+  .pr-nav{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+  .pr-nav .ion{width:44px;font-size:22px} .pr-nav span:last-child{width:44px} .pr-nav b{font:600 17px/22px var(--ui)}
+  .pr-card{margin:8px 16px 0;background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:12px;display:flex;gap:12px;align-items:center}
+  .pr-tile{width:44px;height:44px;border-radius:11px;background:var(--iconBg);display:grid;place-items:center;flex:none} .pr-tile img{width:30px}
+  .pr-card>div{flex:1;min-width:0} .pr-hd{display:flex;justify-content:space-between;align-items:baseline}
+  .pr-hd b{font:600 16px/21px var(--ui)} .pr-hd small{font:400 13px/18px var(--ui);color:var(--mute)}
+  .pr-card p{font:400 16px/21px var(--ui);margin-top:2px;white-space:nowrap;overflow:hidden}
+  .pr-lbl{font:600 13px/18px var(--ui);color:var(--soft);margin:24px 28px 8px}
+  .pr-field{margin:0 16px;background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:12px 16px}
+  .pr-field p{font:400 16px/21px var(--ui)} .pr-field small{display:block;text-align:right;font:400 13px/18px var(--ui);color:var(--mute);margin-top:4px}
+  .pr-group{margin:16px 16px 0;background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:12px;display:flex;gap:12px;align-items:center}
+  .pr-ic{width:44px;height:44px;border-radius:11px;background:var(--iconBg);display:grid;place-items:center;font-size:22px;color:var(--soft)}
+  .pr-t{flex:1;font:400 16px/21px var(--ui)} .pr-ch{font-size:16px;color:var(--mute)}
+  .pr-note{margin:0 16px;background:var(--accentSoft);border-radius:12px;padding:12px 16px;display:flex;gap:12px}
+  .pr-note .ion{font-size:20px;color:var(--accent)} .pr-note p{font:400 16px/21px var(--ui)} .pr-note small{display:block;font:400 13px/18px var(--ui);color:var(--soft);margin-top:2px}
+  .pr-bar{position:absolute;left:0;right:0;bottom:0;padding:12px 16px 34px;border-top:.5px solid var(--border);background:var(--bg)}
+  .tagx{font:600 13px/18px var(--ui);color:var(--ink);padding:0;margin:0}
+  .tagx:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--ink);margin-right:8px;vertical-align:0}
+  .note code{font:400 13px/24px ui-monospace,Menlo,monospace}
+  .vp.cj{background:var(--bg)}
+  .cj-done{width:44px;font:400 16px/21px var(--ui);color:var(--soft);text-align:right}
+  .cj-card{margin:12px 16px 0;background:var(--surface);border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);padding:16px}
+  .cj-place{display:flex;align-items:center;gap:8px;font:600 15px/20px var(--ui)} .cj-place img{height:12px}
+  .cj-hl{font:400 26px/32px var(--ui);margin-top:16px} .cj-hl span{color:var(--mute)}
+  .cj-n{display:flex;align-items:baseline;gap:4px;margin-top:16px} .cj-n b{font:400 56px/60px var(--ui);letter-spacing:-1px} .cj-n span{font:400 17px/22px var(--ui);color:var(--mute)}
+  .cj-dots{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap} .cj-dots i{width:24px;height:24px;border-radius:12px;background:var(--fill)}
+  .cj-dots i.on{background:var(--ink)} .cj-dots i.nx{background:transparent;box-shadow:inset 0 0 0 2px var(--accent)}
+  .cj-lbl{font:600 13px/18px var(--ui);color:var(--soft);margin:24px 0 8px}
+  .cj-sub{font:400 13px/18px var(--ui);color:var(--soft);margin-top:12px}
+  .cj-top{font:400 21px/26px var(--ui);color:var(--mute);margin:8px 16px 4px} .cj-top b{font-weight:400;color:var(--ink)}
+  .og-k{font:600 13px/18px var(--ui);color:var(--soft);margin:16px 16px 8px}
+  .og-wa{margin:0 16px 0 56px;background:#D9FDD3;border-radius:12px;padding:4px 4px 6px;font:400 15px/20px var(--ui);color:#111214;position:relative}
+  .og-wa>p{padding:6px 8px 0} .og-wa u{color:#027EB5} .og-h{display:block;text-align:right;font:400 11px/14px var(--ui);color:#667781;padding-right:6px}
+  .og-card{background:#CFF0C8;border-radius:8px;overflow:hidden}
+  .og-img{aspect-ratio:1.91/1;background:#F8F8F5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+  .og-img img{height:30px} .og-img p{font:400 13px/18px var(--ui);color:#111214}
+  .og-t{padding:8px 10px} .og-t b{display:block;font:600 15px/20px var(--ui)} .og-t span{display:block;font:400 13px/18px var(--ui);color:#3b4a54} .og-t small{display:block;font:400 12px/16px var(--ui);color:#667781;margin-top:2px}
+  .og-im{margin:0 16px 0 56px;border-radius:18px;overflow:hidden;background:#E9E9EB}
+  .og-t2{padding:10px 14px} .og-t2 b{display:block;font:600 15px/20px var(--ui);color:#111214} .og-t2 small{display:block;font:400 13px/18px var(--ui);color:#6e6e73}
+  .rl code{font:400 12px/18px ui-monospace,Menlo,monospace}
+  .sh-d{width:236px}
+  .sh-p{position:relative;width:225px;height:400px;background:#F8F8F5;color:#111214;box-shadow:inset 0 0 0 1px var(--line);border-radius:8px;padding:30px 17.5px 20px;display:flex;flex-direction:column;margin-top:16px}
+  .sh-safe{position:absolute;left:17.5px;right:17.5px;top:30px;bottom:20px;outline:1px dashed var(--accent);outline-offset:0}
+  .sh-m{position:absolute;font:400 11px/14px var(--ui);font-style:normal;color:var(--accent)} .sh-m.t{top:8px;left:50%} .sh-m.l{left:2px;top:50%} .sh-m.b{bottom:3px;left:50%}
+  .sh-date{font:400 9px/12px var(--ui);color:var(--mute)} .sh-name{font:400 26px/32px var(--brand)} .sh-meta{font:400 9px/12px var(--ui);color:var(--mute)}
+  .sh-foot{margin-top:auto;display:flex;align-items:center;gap:6px;font:400 8px/10px var(--ui);color:var(--mute)} .sh-foot img{height:7px}
+  .src{position:absolute;left:120px;bottom:40px;font:400 13px/18px var(--ui);color:var(--mute)} .src code{font:400 12px/18px ui-monospace,Menlo,monospace}
+  .rds{position:absolute;display:flex;gap:16px;align-items:flex-start}
+  .rds figure{width:186px}
+  .rds img{width:186px;height:232px;object-fit:cover;object-position:left top;box-shadow:0 0 0 .5px rgba(17,18,20,.14)}
+  .rds .st{width:131px;margin-left:8px} .rds .st img{width:131px;height:232px}
+  .rds figcaption{font:400 13px/18px var(--ui);color:var(--soft);margin-top:12px}
+  .rds figcaption b{display:block;color:var(--ink);font-weight:600}
+  .pz{position:absolute;left:120px;bottom:40px;max-width:1240px;font:400 13px/18px var(--ui);color:var(--mute)}
+  .pz b{font-weight:600;color:var(--soft);margin-right:10px}
+  .pz code{font:400 12px/18px ui-monospace,Menlo,monospace;color:var(--soft)}
+  .dk .pz,.dk .pz b,.dk .pz code{color:rgba(255,255,255,.6)}
+  .z6{zoom:.6}
+  .calle2{position:absolute;left:120px;top:236px;right:120px;display:grid;grid-template-columns:336px 259px 1fr;gap:48px;align-items:start}
+  .calle2 .dim2{max-width:none!important;text-align:left!important}
+  .calle2 .dim2 b{display:block}
+  .calle2 .side2{display:flex;gap:32px;margin-top:28px;align-items:flex-end}
+  .calle2 .rl{margin-left:24px}
+  .win{width:560px;height:860px;background:var(--bg);color:var(--ink);padding:40px;display:flex;flex-direction:column;box-shadow:0 0 0 .5px rgba(17,18,20,.16)}
+  .win .nm{font:400 76px/84px var(--brand);margin-top:28px;text-wrap:balance}
+  .win .sub{font:400 24px/30px var(--ui);color:var(--soft);margin-top:12px}
+  .win .qrw{width:400px;height:400px;background:#fff;display:grid;place-items:center;margin-top:auto;flex:none;align-self:flex-start;box-shadow:inset 0 0 0 1px rgba(17,18,20,.1)}
+  .win .url{font:600 22px/28px var(--ui);letter-spacing:1px;margin-top:12px}
+  .win .ft{display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid rgba(17,18,20,.14)}
+  .win .ft img{height:16px} .win .ft span{font:400 15px/20px var(--ui);color:var(--mute);padding-left:12px;border-left:1px solid rgba(17,18,20,.28)}
   .calle{position:absolute;left:120px;top:236px;right:120px;display:grid;grid-template-columns:auto 1fr;gap:80px;align-items:start}
   .calle .side{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:48px;align-items:end;padding-top:24px}
   .calle .side>div{display:flex;flex-direction:column;align-items:flex-start}
@@ -1006,7 +1107,7 @@
 
 <section class="pg" id="p-sumario" data-part="0">
   <span class="rt r1">Sumario</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Sumario</p><h2 class="hl"><b>Seis partes.</b> La marca, sus fundamentos, cómo se usa, sus piezas, el producto y el inventario.</h2></div>
+  <div class="head"><p class="ey">Sumario</p><h2 class="hl"><b>Siete partes.</b> De la marca a lo que se&nbsp;paga.</h2></div>
   <div class="toc" id="toc"></div>
   <span class="pn">2</span>
 </section>
@@ -1052,33 +1153,43 @@
 
 <section class="pg" id="p-m03" data-part="1">
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Marca<em>03</em></p><h2 class="hl"><b>Usos no permitidos.</b> El logotipo se usa tal cual.</h2></div>
-  <ol class="badlist">
-    <li>Las proporciones no cambian.</li><li>Se mantiene derecho.</li><li>Sin sombras ni efectos.</li><li>Solo en tinta o en blanco.</li>
-    <li>Siempre con contraste.</li><li>Nunca se recorta.</li><li>Sin transparencia.</li><li>La P no forma patrones.</li>
-  </ol>
-  <div class="bad">
-    <figure><div class="t x-stretch"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption>1</figcaption></figure>
-    <figure><div class="t x-rotate"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption>2</figcaption></figure>
-    <figure><div class="t x-shadow"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption>3</figcaption></figure>
-    <figure><div class="t x-color"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption>4</figcaption></figure>
-    <figure><div class="t x-contrast"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption>5</figcaption></figure>
-    <figure><div class="t x-crop"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption>6</figcaption></figure>
-    <figure><div class="t x-alpha"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption>7</figcaption></figure>
-    <figure><div class="t x-pattern" style="display:flex;gap:12px;flex-wrap:wrap;align-content:center;justify-content:center;padding:16px"><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""></div><figcaption>8</figcaption></figure>
+  <div class="head"><p class="ey">Marca<em>03</em></p><h2 class="hl"><b>Usos del logotipo.</b> Se usa tal cual, siempre con&nbsp;contraste.</h2></div>
+  <div class="ny-cols" style="top:236px"><p class="lbl" style="left:0;width:320px">Así</p><p class="lbl" style="left:400px;width:960px">Así no</p></div>
+  <div class="ny-ok" style="left:120px;top:272px">
+    <figure><div class="ny-t" style="background:var(--bg)"><img src="../assets/images/logo-negro.png" alt="Patio en tinta" style="width:58%"></div><figcaption><b>01</b>Tinta sobre lienzo.</figcaption></figure>
+    <figure><div class="ny-t" style="background:var(--ink)"><img src="../assets/images/logo-blanco.png" alt="Patio en blanco" style="width:58%"></div><figcaption><b>02</b>Blanco sobre tinta o sobre foto&nbsp;oscura.</figcaption></figure>
+  </div>
+  <div class="ny-bad" style="left:520px;top:272px">
+    <figure><div class="ny-t x-stretch"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption><b>03</b>No se estira.</figcaption></figure>
+    <figure><div class="ny-t x-rotate"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption><b>04</b>No se gira.</figcaption></figure>
+    <figure><div class="ny-t x-shadow"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption><b>05</b>Sin sombras ni efectos.</figcaption></figure>
+    <figure><div class="ny-t x-color"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption><b>06</b>Solo en tinta o en&nbsp;blanco.</figcaption></figure>
+    <figure><div class="ny-t x-contrast"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption><b>07</b>Nunca sin contraste.</figcaption></figure>
+    <figure><div class="ny-t x-crop"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption><b>08</b>Nunca se recorta.</figcaption></figure>
+    <figure><div class="ny-t x-alpha"><img src="../assets/images/logo-negro.png" alt=""></div><figcaption><b>09</b>Sin transparencia.</figcaption></figure>
+    <figure><div class="ny-t x-pattern" style="display:flex;gap:12px;flex-wrap:wrap;align-content:center;justify-content:center;padding:16px"><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""><img src="img/p-negro.png" alt=""></div><figcaption><b>10</b>La P no forma&nbsp;patrones.</figcaption></figure>
   </div>
   <span class="pn">6</span>
 </section>
 
 <section class="pg" id="p-m04" data-part="1">
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Marca<em>04</em></p><h2 class="hl"><b>Color.</b> Neutros para el contenido y un solo acento.</h2></div>
-  <div class="cols3">
-    <div style="background:var(--ink);color:#fff"><p class="w">Tinta</p><ul><li>El texto</li><li>Los botones neutros</li><li>Las gráficas, en sus tonos</li><li>La noche</li></ul><code>#111214</code></div>
-    <div style="background:var(--bg)"><p class="w">Lienzo</p><ul><li>El fondo</li><li>El papel</li><li>El día</li></ul><code>#F8F8F5</code></div>
-    <div style="background:var(--accent);color:#fff"><p class="w">Naranja</p><ul><li>La acción principal</li><li>La selección</li><li>Lo de ahora en una gráfica</li><li>El antojo</li></ul><code>#F2612F</code></div>
+  <div class="head"><p class="ey">Marca<em>04</em></p><h2 class="hl"><b>Color.</b> Neutros para el contenido y un solo&nbsp;acento.</h2></div>
+  <div class="ny-cols" style="top:236px"><p class="lbl" style="left:0;width:760px">Los tres pliegos</p><p class="lbl" style="left:840px;width:250px">Así</p><p class="lbl" style="left:1110px;width:250px">Así no</p></div>
+  <div class="ny-sheets" style="left:120px;top:272px">
+    <div><i style="background:var(--ink)"></i><p class="k">01</p><p class="n">Tinta</p><p class="v">#111214 · 17 18 20</p><ul><li>El texto</li><li>Los botones neutros</li><li>Las gráficas, en sus tonos</li></ul></div>
+    <div><i style="background:var(--bg);box-shadow:inset 0 0 0 1px rgba(17,18,20,.12)"></i><p class="k">02</p><p class="n">Lienzo</p><p class="v">#F8F8F5 · 248 248 245</p><ul><li>El fondo</li><li>El papel de las hojas</li><li>El día</li></ul></div>
+    <div><i style="background:var(--accent)"></i><p class="k">03</p><p class="n">Naranja</p><p class="v">#F2612F · 242 97 47</p><ul><li>La acción que se espera</li><li>Lo elegido</li><li>Lo de ahora en una gráfica</li></ul></div>
   </div>
-  <span class="pn" style="color:rgba(255,255,255,.7)">7</span>
+  <div class="ny-pairs" style="left:960px;top:272px">
+    <figure><div class="ny-m"><span class="mb or">Publicar menú</span><span class="mb gy">Después</span></div><figcaption>Un naranja por pantalla, en lo que se&nbsp;espera.</figcaption></figure>
+    <figure><div class="ny-m"><span class="mb or">Publicar menú</span><span class="mb or">Después</span></div><figcaption>Dos naranjas compiten por el&nbsp;dedo.</figcaption></figure>
+    <figure><div class="ny-m bars"><i style="height:30%"></i><i style="height:52%"></i><i style="height:78%;background:var(--accent)"></i><i style="height:60%;opacity:.5"></i><i style="height:36%;opacity:.3"></i><i style="height:20%;opacity:.3"></i></div><figcaption>La tinta cuenta; el naranja dice&nbsp;ahora.</figcaption></figure>
+    <figure><div class="ny-m bars or"><i style="height:30%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:60%"></i><i style="height:36%"></i><i style="height:20%"></i></div><figcaption>Todo en naranja borra lo de&nbsp;ahora.</figcaption></figure>
+    <figure><div class="ny-m tx"><b>Hoy todavía <span>no publicas.</span></b><em>Usar el último menú</em></div><figcaption>Texto en tinta; el naranja, en lo que se&nbsp;toca.</figcaption></figure>
+    <figure><div class="ny-m tx mal"><b>Hoy todavía no publicas.</b><em style="color:var(--ink);font-weight:400">Usar el último menú</em></div><figcaption>Naranja de adorno en un&nbsp;titular.</figcaption></figure>
+  </div>
+  <span class="pn">7</span>
 </section>
 
 <section class="pg" id="p-m05" data-part="1">
@@ -1206,37 +1317,62 @@
   <span class="pn">13</span>
 </section>
 
+<section class="pg" id="p-redes" data-part="1">
+  <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey">Marca<em>11</em></p><h2 class="hl"><b>Redes.</b> Se leen como revista: una cosa grande y lo demás&nbsp;callado.</h2></div>
+  <div class="rds" style="left:120px;top:272px">
+    <figure><img src="img/redes/post-primera-plana.jpg" alt="Post: primera plana con Fonda Doña Rosa"><figcaption><b>Post · Interacción</b>Primera plana: fecha entre filetes, la foto y lo de&nbsp;hoy.</figcaption></figure>
+    <figure><img src="img/redes/post-ficha.jpg" alt="Post: foto de tacos y su panel"><figcaption><b>Post · Interacción</b>La foto sin letras encima; lo de hoy, en su&nbsp;panel.</figcaption></figure>
+    <figure><img src="img/redes/post-voz.jpg" alt="Post: la reseña de Sofía R."><figcaption><b>Post · Interacción</b>Lo que dijo alguien va en itálica: es la&nbsp;voz.</figcaption></figure>
+    <figure><img src="img/redes/carrusel-1.jpg" alt="Carrusel: portada con el número 3"><figcaption><b>Carrusel · portada</b>El número grande, como índice de&nbsp;revista.</figcaption></figure>
+    <figure><img src="img/redes/carrusel-2.jpg" alt="Carrusel: Elotes Doña Lupita"><figcaption><b>Carrusel · cada lugar</b>La nota de quien armó la lista y su menú de&nbsp;hoy.</figcaption></figure>
+    <figure><img src="img/redes/carrusel-3.jpg" alt="Carrusel: Pastelería La Nube"><figcaption><b>Carrusel · cada lugar</b>Los precios, alineados a la&nbsp;derecha.</figcaption></figure>
+    <figure class="st"><img src="img/redes/historia-enlace.jpg" alt="Historia: el menú de hoy con enlace"><figcaption><b>Historia · Tráfico</b>El menú como carta y el enlace&nbsp;abajo.</figcaption></figure>
+  </div>
+  <ul class="a rl" style="left:120px;top:632px;width:1360px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px">
+    <li><b>Formato y objetivo</b>Post y carrusel en 4:5; historia en 9:16. Cada pieza nace con su objetivo de&nbsp;Meta.</li>
+    <li><b>Dos letras</b>Editorial New en nombres y titulares; Neue Montreal en datos, precios y&nbsp;firma.</li>
+    <li><b>La firma</b>El logo con «Descubre qué comer cerca de ti.». El par anterior ya no&nbsp;sale.</li>
+    <li><b>Zonas seguras</b>En una historia de 1080 × 1920, nada importante en los 270 px de arriba, los 670 de abajo ni los 65 de cada&nbsp;lado.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
 <section class="pg" id="p-m11" data-part="1">
   <span class="rt r1">Marca</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Marca<em>11</em></p><h2 class="hl"><b>Calle.</b> Cartel, sticker, sello e ícono, a escala.</h2></div>
+  <div class="head"><p class="ey">Marca<em>11</em></p><h2 class="hl"><b>Calle.</b> Todo va adentro del negocio, a&nbsp;escala.</h2></div>
   <button class="a gbtn" id="guides" aria-pressed="false" style="right:120px;top:84px">Área segura</button>
-  <div class="calle" id="brand">
-    <div><div class="z9"><div class="piece poster">
+  <div class="calle2" id="brand">
+    <div><div class="z6"><div class="piece win">
+      <span class="safe" style="left:40px;top:40px;right:40px;bottom:40px"></span>
+      <img src="img/p-negro.png" alt="Patio" style="height:28px;align-self:flex-start">
+      <p class="nm">Fonda Poblana</p>
+      <p class="sub">Escanea: menú de hoy, horario y cómo&nbsp;llegar</p>
+      <div class="qrw"><span class="qr" data-seed="5" data-size="360"></span></div>
+      <p class="url">PATIOSABE.COM/L/FPOB</p>
+      <div class="ft"><img src="../assets/images/logo-negro.png" alt="Patio"><span>Descubre qué comer cerca de&nbsp;ti.</span></div>
+    </div></div><p class="dim2"><b>Ventana</b>De pie, por dentro del vidrio · 28 × 43 cm · QR de 20&nbsp;cm</p></div>
+    <div><div class="z6"><div class="piece poster">
       <span class="safe" style="left:30px;top:30px;right:30px;bottom:30px"></span>
       <img src="img/p-blanco.png" alt="Patio" style="height:24px;align-self:flex-start">
       <p class="q">Descubre qué comer<br>cerca de&nbsp;ti.</p>
-      <div class="foot"><div class="qr"><span class="qr" data-seed="3" data-size="104"></span></div><p>Escanea y mira lo de hoy en <b>Fonda Poblana</b>.</p></div>
-    </div></div><p class="dim2" style="max-width:389px"><b>Cartel</b>Carta, 21.6 × 27.9 cm · margen 1.5 cm · QR de 6 cm, legible a 60 cm.</p></div>
-    <div>
-      <div class="side">
-        <div><div class="z9"><div class="piece sq sticker" data-r=".2237" data-rim="1">
-      <span class="safe" style="left:24px;top:24px;right:24px;bottom:24px"></span>
-      <img src="img/p-blanco.png" alt="Patio" style="height:24px;align-self:flex-start;position:relative">
-      <p class="t" style="position:relative">Estamos en Patio</p>
-    </div></div><p class="dim2"><b>Sticker de ventana</b>10 × 10 cm · vinil</p></div>
-        <div><div class="z9"><div class="piece sq seal" data-r=".2237" data-rim="1">
-      <span class="safe" style="left:17px;top:17px;right:17px;bottom:17px"></span>
-      <div class="seal-in"><img src="img/p-blanco.png" alt="Patio"><p class="t">Fundador</p><p class="s">Granada · 2026</p></div>
-    </div></div><p class="dim2"><b>Sello Fundador</b>7 × 7 cm</p></div>
-        <div><div class="z9"><div class="piece sq appicon" data-r=".2237" data-rim="1"><img src="img/p-negro.png" alt="Patio" style="position:relative"></div></div><p class="dim2"><b>Ícono</b>La misma forma</p></div>
+      <div class="foot"><div class="qr"><span class="qr" data-seed="3" data-size="104"></span></div><p>Escanea y mira lo de hoy en <b>Chochilocos de Neza Iztapalapa y Antojitos de la&nbsp;Güera</b>.</p></div>
+    </div></div><p class="dim2"><b>Mostrador o mesa</b>Carta · 21.6 × 27.9 cm · QR de 6&nbsp;cm</p>
+      <div class="side2">
+        <div><div class="z6"><div class="piece sq seal" data-r=".2237" data-rim="1">
+          <span class="safe" style="left:17px;top:17px;right:17px;bottom:17px"></span>
+          <div class="seal-in"><img src="img/p-blanco.png" alt="Patio"><p class="t">Fundador</p><p class="s">Granada · 2027</p></div>
+        </div></div><p class="dim2"><b>Sello Fundador</b>7 × 7 cm · uno solo</p></div>
+        <div><div class="z6"><div class="piece sq appicon" data-r=".2237" data-rim="1"><img src="img/p-negro.png" alt="Patio" style="position:relative"></div></div><p class="dim2"><b>Ícono</b>La misma esquina</p></div>
       </div>
-      <ul class="rl">
-    <li><b>Escala</b>1 cm = 20 px.</li>
-    <li><b>Forma</b>Esquina continua de 22.37 %. El cartel, recto.</li>
-    <li><b>Área segura</b>12 % por lado.</li>
-    <li><b>QR</b>Abre la página del lugar.</li>
-  </ul>
     </div>
+    <ul class="rl">
+      <li><b>En la vía pública, nada</b>Ni postes, ni muros, ni banquetas, ni fachadas. Adentro, cada negocio anuncia su propia oferta en su&nbsp;vitrina.</li>
+      <li><b>Ventana</b>Parada por dentro del vidrio: el nombre del negocio grande y Patio chico. El QR, de 18 a 25 cm, se lee desde la&nbsp;banqueta.</li>
+      <li><b>Mostrador o mesa</b>El cartel carta con QR de 6 cm se lee a unos 60 cm. Nunca junto al QR de&nbsp;pago.</li>
+      <li><b>QR según la distancia</b>Bolsa, 3 a 4 cm · mesa, 5 a 7 · mostrador, 8 a 12 · ventana, 18 a 25. Impreso en la pieza, con la dirección corta en mayúsculas. Nada se imprime antes de congelar la&nbsp;dirección.</li>
+      <li><b>Un solo sello</b>Fundador, a los 10 días hábiles seguidos publicando. Los 6 meses de Pro no&nbsp;cambian.</li>
+    </ul>
   </div>
   <span class="pn">14</span>
 </section>
@@ -1266,7 +1402,7 @@
     <li><b>Adentro 12</b>El título del grupo y el recuadro empiezan en 28.</li>
     <li><b>Recuadro 44</b>Con 12 de aire por los cuatro lados: caja, texto y renglones.</li>
     <li><b>Fila</b>68 de alto. Sin recuadro, 52 y el texto en 28.</li>
-    <li><b>Grupos</b>Título en minúsculas, a 8 de su caja y a 24 de lo de arriba. Al final de la pantalla, 32.</li>
+    <li><b>Grupos</b>Título con mayúscula inicial, nunca en mayúsculas; a 8 de su caja y a 24 de lo de arriba. Al final de la pantalla,&nbsp;32.</li>
     <li><b>Caja</b>Superficie, radio 18 y contorno de un punto. Entre filas, solo aire.</li>
     <li><b>Letra grande</b>El recuadro crece hasta 57 y la columna crece con él.</li>
   </ul>
@@ -1330,9 +1466,10 @@
     <li><b>200 ms</b>Aparecer, iluminar y cambiar de estado.</li>
     <li><b>Sin rebote</b>Lo que sigue al dedo arranca con su velocidad y se asienta.</li>
     <li><b>Reducir movimiento</b>Nada se desliza: todo cambia de una vez o se funde.</li>
-    <li><b>Nada por tiempo</b>Solo «Deshacer» se va solo, a los 6 s.</li>
+    <li><b>Nada por tiempo</b>Solo dos cosas se van solas: el aviso de abajo a los 4 s y «Deshacer» a los 6&nbsp;s.</li>
   </ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>like-burst</code> · <code>zoom-flight</code> · <code>bottom-content-fade</code></p>
 </section>
 
 <section class="pg" id="n-acc" data-part="2">
@@ -1364,7 +1501,7 @@
     <div><h4>De barrio</h4><p class="ok"><span>Se acabó por hoy. Te avisamos cuando publique.</span></p><p class="no"><span>Producto agotado. Intente más tarde.</span></p></div>
     <div><h4>Tu nombre</h4><p class="ok"><span><b>Ana Pérez</b> · hace 2 h</span></p><p class="no"><span><b>Tú</b> · hace 2 h</span></p></div>
     <div><h4>Sin palabras solas</h4><p class="ok"><span>Sigue lugares y aquí ves qué hay&nbsp;hoy.</span></p><p class="no"><span>Sigue lugares y aquí ves qué hay<br>hoy.</span></p></div>
-    <div><h4>Minúsculas</h4><p class="ok"><span>Lo que ven hoy</span></p><p class="no" style="text-transform:uppercase;letter-spacing:1px"><span>Lo que ven hoy</span></p></div>
+    <div><h4>Mayúscula inicial</h4><p class="ok"><span>Lo que ven hoy</span></p><p class="no" style="text-transform:uppercase;letter-spacing:1px"><span>Lo que ven hoy</span></p></div>
     <div><h4>Di qué falta</h4><p class="ok"><span><span class="bt2 off" style="display:inline-flex;height:36px;border-radius:9px;font-size:15px;padding:0 16px">Elige un aviso</span></span></p><p class="no"><span><span class="bt2 off" style="display:inline-flex;height:36px;border-radius:9px;font-size:15px;padding:0 16px">Avisar</span></span></p></div>
   </div>
   <ul class="a rl" style="left:120px;right:120px;top:730px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px">
@@ -1398,6 +1535,7 @@
     <li><b>A pantalla completa</b>Comentarios y paneles. Nunca una hoja a medias con vidrio.</li>
   </ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>bottom-tab-bar</code> · <code>push-screen</code> · <code>glass-icon</code> · <code>section-bar</code></p>
 </section>
 
 <section class="pg" id="n-agr" data-part="3">
@@ -1415,15 +1553,17 @@
     <li><b>Jerarquía</b>Posición, tamaño y peso. Nunca cuatro énfasis a la vez.</li>
   </ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>group</code> · <code>settings-list</code></p>
 </section>
 
 <section class="pg" id="p-f07" data-part="3">
   <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey">Interfaz<em>07</em></p><h2 class="hl"><b>Gestos.</b> Los mismos cuatro en toda lista.</h2></div>
   <div class="a gt" style="left:120px;top:236px;width:1360px"><div><div class="sp"><div class="ug" style="width:361px;zoom:.82;margin:0 auto"><div style="background:var(--surface);position:relative;"><div class="ur lit"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div></div></div></div></div></div><h4>Tocar</h4><p>Abre. La fila se ilumina.</p></div><div><div class="sp"><div class="ug" style="width:361px;zoom:.82;margin:0 auto"><div class="swb"><span>Más</span><span class="rd">Dejar<br>de seguir</span></div><div style="background:var(--surface);position:relative;transform:translateX(-180px);white-space:nowrap"><div class="ur"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><b>Cocina Económica Doña Mary</b><small>San Pedro de los Pinos · 1.1 km</small></div></div></div></div></div></div><h4>Deslizar</h4><p>«Más» y lo que quita. Quitar pide confirmar; un platillo se deshace.</p></div><div><div class="sp"><div style="position:relative;height:124px;overflow:hidden"><div style="padding-top:12px"><div class="ug" style="width:361px;zoom:.82;margin:0 auto"><div style="background:var(--surface);position:relative;"><div class="ur"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div></div></div></div></div></div><div class="mn" style="right:20px;top:70px;zoom:.82"><p>Fonda Poblana</p><div>Añadir a lista<i class="ion">&#xf329;</i></div></div></div></div><h4>Mantener presionado</h4><p>Medio segundo, como iOS: el menú de la fila, junto a ella.</p></div><div><div class="sp"><div style="text-align:center;color:var(--mute);height:124px;display:flex;flex-direction:column;justify-content:flex-end"><div style="height:36px;display:grid;place-items:center"><svg width="22" height="22" viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 2v4M11 16v4M2 11h4M16 11h4M4.6 4.6l2.9 2.9M14.5 14.5l2.9 2.9M4.6 17.4l2.9-2.9M14.5 7.5l2.9-2.9"/></svg></div><div style="height:56px;overflow:hidden;text-align:left;color:var(--ink)"><div class="ug" style="width:361px;zoom:.82;margin:0 auto"><div style="background:var(--surface);position:relative;"><div class="ur"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div></div></div></div></div></div></div></div><h4>Jalar</h4><p>Actualiza la lista.</p></div></div>
-  <div class="a tb" style="left:120px;top:488px;width:1360px"><p class="h">Lista</p><p class="h">Deslizar</p><p class="h">Mantener presionado</p><p class="h">Jalar</p><p class="k">Menús</p><p>Más · Eliminar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Lo que ven hoy</p><p>Ficha · Imagen · Eliminar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Patios</p><p>Más · Dejar de seguir</p><p>El menú de la fila</p><p>Sí</p><p class="k">Resultados del Mapa</p><p>—</p><p>El menú de la fila</p><p>—</p><p class="k">Listas</p><p>Más · Eliminar</p><p>El menú de la fila</p><p>—</p><p class="k">Una lista y Vistos</p><p>Más · Quitar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Siguiendo y Equipo</p><p>Dejar de seguir · Quitar</p><p>—</p><p>Equipo</p><p class="k">Actividad, Hoy y Registro</p><p>—</p><p>—</p><p>Sí</p><p class="k">Editor</p><p>Se acabó · Eliminar, con «Deshacer»</p><p>Mover el platillo o la sección</p><p>—</p></div>
-  <p class="a cap3" style="left:120px;top:822px">Con VoiceOver, deslizar y mantener presionado son acciones de la fila. Una sola fila abierta a la vez.</p>
+  <div class="a tb" style="left:120px;top:464px;width:1360px"><p class="h">Lista</p><p class="h">Deslizar</p><p class="h">Mantener presionado</p><p class="h">Jalar</p><p class="k">Menús</p><p>Más · Eliminar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Lo que ven hoy</p><p>Ficha · Imagen · Eliminar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Patios</p><p>Más · Dejar de seguir</p><p>El menú de la fila</p><p>Sí</p><p class="k">Resultados del Mapa</p><p>—</p><p>El menú de la fila</p><p>—</p><p class="k">Listas</p><p>Más · Eliminar</p><p>El menú de la fila</p><p>—</p><p class="k">Una lista y Vistos</p><p>Más · Quitar</p><p>El menú de la fila</p><p>Sí</p><p class="k">Siguiendo y Equipo</p><p>Dejar de seguir · Quitar</p><p>—</p><p>Equipo</p><p class="k">Actividad, Hoy y Registro</p><p>—</p><p>—</p><p>Sí</p><p class="k">Editor</p><p>Se acabó · Eliminar, con «Deshacer»</p><p>Mover el platillo o la sección</p><p>—</p></div>
+  <p class="a cap3" style="left:120px;top:802px">Con VoiceOver, deslizar y mantener presionado son acciones de la fila. Una sola fila abierta a la vez.</p>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>swipe-row</code> · <code>board-drag</code> · <code>selection-header</code> · <code>selection-actions</code> · <code>action-sheet</code></p>
 </section>
 
 <section class="pg" id="n-fb" data-part="3">
@@ -1438,6 +1578,7 @@
     <div><div class="sp fb-follow" style="display:flex;align-items:center;justify-content:center;gap:12px"><button class="b36 or">Seguir</button></div><p class="spc"><b>Seguir</b> · en naranja aunque se repita; «Siguiendo» en gris</p></div>
   </div>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>toast</code> · <code>busy</code></p>
 </section>
 
 <section class="pg" id="p-f08" data-part="3">
@@ -1446,6 +1587,7 @@
   <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Actividad</span><span class="bx ion" style="visibility:hidden">&nbsp;</span></div><div style="height:560px;display:grid;place-items:center"><div class="ev"><i class="ion bx2">&#xf377;</i><p class="et">Aquí llegan tus reseñas y&nbsp;me&nbsp;gusta.</p><p class="ea">Ver tu ficha</p></div></div></div></div></div><p class="cap2"><b>Vacío</b> · al centro, un renglón y la acción</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="height:44px;margin:4px 16px 0;display:flex;align-items:center;gap:16px"><span style="flex:1;font:400 13px/18px var(--ui);color:var(--soft)">2 menús seleccionados</span><b style="font:600 15px/20px var(--ui);color:var(--soft)">Todos</b><b style="font:600 15px/20px var(--ui);color:var(--soft)">Cancelar</b></div><div class="ul f"><span>Esta semana</span></div><div class="ug"><div class="ur lit"><span class="ut n on"><i class="ion">&#xf21e;</i></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div><div class="ur lit"><span class="ut n on"><i class="ion">&#xf21e;</i></span><div class="ub"><div class="uc"><b>Comida corrida</b><small>12 platillos</small></div></div></div><div class="ur"><span class="ut n"><i class="ion">&#xf2cc;</i></span><div class="ub"><div class="uc"><b>Menú del día</b><small>Borrador · 2 platillos</small></div></div></div></div><div class="ul"><span>Este mes</span></div><div class="ug"><div class="ur"><span class="ut n"><i class="ion">&#xf2cc;</i></span><div class="ub"><div class="uc"><b>Menú del día</b><small>11 platillos</small></div></div></div></div><div class="sbar"><span><i class="ion">&#xf5f6;</i>Eliminar</span></div></div></div></div><p class="cap2"><b>Selección</b> · Menús y Patios</p></div><div class="z84"><div class="phone"><div class="screen dkm"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt"></span><span class="bx ion" style="visibility:hidden">&nbsp;</span></div><p class="t-screen" style="margin:4px 16px 0">Hoy</p><div class="ul"><span>Hoy también</span></div><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf4a7;</i></span><div class="ub"><div class="uc"><span>Seguidores nuevos</span></div><span class="uv">5</span></div></div><div class="ur"><span class="ut"><i class="ion">&#xf377;</i></span><div class="ub"><div class="uc"><span>Me gusta en platillos</span></div><span class="uv">11</span></div></div><div class="ur"><span class="ut"><i class="ion">&#xf599;</i></span><div class="ub"><div class="uc"><span>Reseñas nuevas</span></div><span class="uv">1</span><i class="ion uh">&#xf23b;</i></div></div></div><div class="ul"><span>Lo que más gustó</span></div><div class="ug"><div class="ur"><span class="ut" style="font:600 17px/22px var(--ui)">1</span><div class="ub"><div class="uc"><b>Milanesa de res empanizada con papas a la francesa</b></div><span class="uv" style="display:flex;gap:4px;align-items:center;color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent);">&#xf36a;</i>6</span></div></div><div class="ur"><span class="ut" style="font:600 17px/22px var(--ui)">2</span><div class="ub"><div class="uc"><b>Mole</b></div><span class="uv" style="display:flex;gap:4px;align-items:center;color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent);">&#xf36a;</i>4</span></div></div></div></div></div></div><p class="cap2"><b>Oscuro</b> · mismos papeles, otros valores</p></div></div>
   <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Cargar</b>Lo que ya se ve se queda; lo demás, en «Cargar».</li><li><b>Vacío</b>Al centro: ícono delgado en gris, un renglón de 21 que dice qué va a salir ahí («Aquí se guardan tus menús.», no «Todavía no…») y la acción en texto naranja. Dentro de una caja, a la izquierda y a dos tonos.</li><li><b>Si algo falla</b>Se dice qué pasó y se ofrece «Reintentar»: en el vacío o en un renglón.</li><li><b>Si falta algo</b>El botón se apaga en gris y dice qué falta.</li><li><b>Elegidas seguidas</b>Un solo bloque: el gris corre de una a otra y solo se redondea donde empieza y donde acaba, a 6 de la caja.</li><li><b>Confirmaciones</b>Se quedan hasta que la persona las cierra; «Deshacer» dura 6 s.</li></ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>empty-state</code> · <code>load-error</code> · <code>clamped-note</code></p>
 </section>
 <section class="pg" id="n-car" data-part="3">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
@@ -1460,6 +1602,7 @@
   </div>
   <ul class="a rl" style="left:120px;top:700px;width:1360px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px;margin:0;padding:0;list-style:none"><li><b>Jalar para actualizar</b>La del sistema, arriba de la lista y sin título.</li><li><b>Al abrir Patio</b>El arranque se queda hasta que el Mapa o Hoy están listos, a lo más 1.5 s, sin negro en medio. Lleva la P por decisión de Patio; Apple pide no poner logo.</li><li><b>VoiceOver</b>Dice qué se carga y que está ocupado; nunca «Cargando…» escrito.</li></ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>loading</code> · <code>placeholder</code></p>
 </section>
 
 <section class="pg dk" id="p-c" data-part="4">
@@ -1475,57 +1618,67 @@
   <div class="head"><p class="ey">Interfaz<em>02</em></p><h2 class="hl"><b>Filas.</b> Una sola pieza, que se ilumina al tocarla.</h2></div>
   <div class="cellg" style="top:236px"><div><div class="sp"><div class="ug"><div class="ur"><span class="ut d on"><i>SÁB</i><b>28</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div></div></div><p class="spc"><b>Menú</b> · la fecha en el recuadro</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><i class="ion um">&#xf2ce;</i></div></div></div></div><p class="spc"><b>Persona</b> · nombre en negritas</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas, respuestas y recordatorio</small></div><i class="ion uh">&#xf23b;</i></div></div></div></div><p class="spc"><b>Ajuste</b> · una opción, en normal</p></div><div><div class="sp"><div class="ug"><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><div class="un"><b>Cocina Económica Doña Mary</b><b>$95</b></div><small>San Pedro de los Pinos · 1.1 km</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div></div></div><p class="spc"><b>Lugar</b> · logo, foto o dibujo</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut p">M</span><div class="ub"><div class="uc"><b>María Guadalupe del Socorro</b><small>Propietario principal</small><small>maria.guadalupe.hernandez@correo.com</small></div></div></div></div></div><p class="spc"><b>Caso largo</b> · cada dato en su renglón</p></div><div><div class="sp"><div class="ug"><div class="ur t"><span class="ut p">S</span><div class="ub"><div class="uc"><span class="act"><b>Sofía R. y 2 más</b> le dieron like a tu <b>Mole poblano</b></span><small>Hoy</small></div></div></div></div></div><p class="spc"><b>Actividad</b> · quién, en negritas</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf5ae;</i></span><div class="ub"><div class="uc"><span>Apariencia</span><small>Clara</small></div><span class="tg"></span></div></div></div></div><p class="spc"><b>Interruptor</b></p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf377;</i></span><div class="ub"><div class="uc"><span>Me gusta en platillos</span></div><span class="uv">1,240</span></div></div></div></div><p class="spc"><b>Valor</b> · una sola columna a la derecha</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut n on"><i class="ion">&#xf21e;</i></span><div class="ub"><div class="uc"><b>Tacos de canasta</b><small>4 lugares</small></div><i class="ion um">&#xf2ce;</i></div></div></div></div><p class="spc"><b>Elegir</b> · el círculo ocupa el recuadro</p></div><div><div class="sp"><div class="ug"><div class="ur s"><div class="ub"><div class="uc"><span>No puedo publicar</span></div><i class="ion uh">&#xf23b;</i></div></div></div></div><p class="spc"><b>Sin recuadro</b> · 52 de alto, texto en 28</p></div><div><div class="sp"><div class="ug"><div class="ur lit"><span class="ut" style="color:var(--accent)"><i class="ion">&#xf1d6;</i></span><div class="ub"><div class="uc"><span style="color:var(--accent)">En tianguis o sobre ruedas</span><small>Un lugar distinto según el día</small></div><i class="ion" style="font-size:20px;color:var(--accent);">&#xf21d;</i></div></div></div></div><p class="spc"><b>Elegida</b> · en gris, con texto e ícono en acento</p></div><div><div class="sp"><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf5f6;</i></span><div class="ub"><div class="uc"><span style="color:var(--red)">Eliminar mi cuenta</span></div></div></div></div></div><p class="spc"><b>Lo que borra</b> · en rojo, al final</p></div></div>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>date-tile</code> · <code>place-icon</code> · <code>avatar-circle</code> · <code>toggle-switch</code> · <code>tint-icon</code> · <code>pending-row</code> · <code>verified-mark</code></p>
 </section>
 
 <section class="pg" id="p-f05" data-part="4">
   <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey">Interfaz<em>05</em></p><h2 class="hl"><b>Botones y campos.</b> Un alto para cada papel.</h2></div>
-  <div class="col" style="left:120px;top:250px">
-    <span class="lbl">Principal · 50 de alto, esquina 12.5</span>
+  <div class="col c4" style="left:120px;top:236px;width:300px">
+    <span class="lbl">Botón · 50 de alto, esquina 12.5</span>
     <div class="bt2 or">Publicar menú</div>
-    <p class="cap3"><b>Uno por pantalla.</b> El naranja de fondo marca lo que se espera que hagas ahí.</p>
-    <span class="lbl">Dos en la misma pantalla</span>
-    <div class="bt2 or" style="margin-bottom:8px">Continuar</div><div class="bt2 ot">Después</div>
-    <p class="cap3">Miden igual; el segundo va en gris.</p>
-    <span class="lbl">Sin una acción que destaque</span>
-    <div class="bt2 bk" style="margin-bottom:8px">Ya quedó, gracias</div><div class="bt2 ot">Necesito más ayuda</div>
-    <span class="lbl">En texto · el peso dice cuál importa</span>
-    <div style="display:flex;gap:24px;font:400 16px/21px var(--ui)"><b style="color:var(--accent);font-weight:600">Usar el último menú</b><span style="color:var(--soft)">Hoy no abro</span><span style="color:var(--red,#FF3B30)">Eliminar</span></div>
-  </div>
-  <div class="col" style="left:600px;top:250px">
-    <span class="lbl">Compacto · 36 de alto, esquina 9 · en Hoy, «Seguir» de 32</span>
-    <div style="display:flex;gap:12px"><span class="hit"><span class="b36 or">Seguir</span></span><span class="hit"><span class="b36 ot"><i class="ion" style="font-size:16px;">&#xf47f;</i>Siguiendo</span></span><span class="hit"><span class="b36 bk">Confirmar</span></span></div>
-    <p class="cap3">La caja naranja es el área que responde al dedo.</p>
-    <span class="lbl">Elegir · 44, esquina 11</span>
-    <div style="display:flex;gap:8px"><span class="chip on">Abrimos tarde</span><span class="chip">Hoy no abrimos</span></div>
-    <p class="cap3">Lo elegido, en acento. El peso no cambia: nada se mueve al elegir.</p>
-    <span class="lbl">Días · 44, esquina 11</span>
-    <div class="dts"><span class="on">LU</span><span class="on">MA</span><span class="on">MI</span><span class="on">JU</span><span class="on">VI</span><span class="">SÁ</span><span class="">DO</span></div>
-    <span class="lbl">Dos o tres opciones · riel gris de 32, se toca en 44</span>
-    <div class="sg2"><span class="on">Seguidores</span><span>Siguiendo</span></div>
-    <span class="lbl">Falta algo</span>
+    <p class="cap3"><b>Acento.</b> Uno por pantalla: lo que se espera que hagas&nbsp;ahí.</p>
+    <div class="bt2 ot">Después</div>
+    <p class="cap3"><b>Neutro.</b> El segundo, en el gris y sin&nbsp;línea.</p>
+    <div class="bt2 bk">Ya quedó, gracias</div>
+    <p class="cap3"><b>Tinta.</b> El primero entre varios del mismo&nbsp;peso.</p>
+    <div class="bt2 rd">Eliminar mi cuenta</div>
+    <p class="cap3"><b>Lo que borra.</b> En el gris, con el texto en&nbsp;rojo.</p>
     <div class="bt2 off">Falta el nombre</div>
-    <p class="cap3">Se apaga en gris y dice qué falta.</p>
+    <p class="cap3"><b>Apagado.</b> Gris con el texto tenue; dice qué&nbsp;falta.</p>
   </div>
-  <div class="col" style="left:1080px;top:250px">
+  <div class="col c4" style="left:450px;top:236px;width:300px">
+    <span class="lbl">Compacto · 36 de alto, esquina 9</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="hit"><span class="b36 or">Seguir</span></span><span class="hit"><span class="b36 ot">Siguiendo</span></span></div>
+    <p class="cap3"><b>Seguir</b> en acento, aunque se repita en cada fila; «Siguiendo», en gris. La caja naranja es el área de&nbsp;44.</p>
+    <div style="display:flex;gap:8px"><span class="b36 bk">Confirmar</span><span class="b36 ot">Eliminar</span></div>
+    <p class="cap3"><b>Tinta y gris</b> cuando ninguna&nbsp;destaca.</p>
+    <div style="display:flex;gap:8px;align-items:center"><span class="b36 or" style="height:32px;min-width:0;padding:0 12px;border-radius:8px">Seguir</span><span style="font:400 13px/18px var(--ui);color:var(--soft)">32, esquina 8, en la cabeza de un post de&nbsp;Hoy</span></div>
+    <span class="lbl" style="margin-top:28px">En texto · el peso dice cuál importa</span>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;font:400 16px/21px var(--ui)"><b style="color:var(--accent);font-weight:600">Usar el último menú</b><span style="color:var(--soft)">Hoy no abro</span><span style="color:var(--red,#FF3B30)">Eliminar</span></div>
+    <p class="cap3">La que se espera, seminegrita en acento; las demás, normal en gris; lo que borra, en rojo. 16 sola, 15 en un&nbsp;renglón.</p>
+  </div>
+  <div class="col c4" style="left:780px;top:236px;width:360px">
+    <span class="lbl">Elegir · 44 de alto, esquina 11</span>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip on">Abrimos tarde</span><span class="chip">Hoy no abrimos</span></div>
+    <p class="cap3">Lo elegido, en acento sobre naranja suave. El peso no cambia: nada se mueve al&nbsp;elegir.</p>
+    <span class="lbl" style="margin-top:28px">Días · 44, esquina 11</span>
+    <div class="dts"><span class="on">LU</span><span class="on">MA</span><span class="on">MI</span><span class="on">JU</span><span class="on">VI</span><span class="">SÁ</span><span class="">DO</span></div>
+    <span class="lbl" style="margin-top:28px">Dos o tres opciones · riel de 32</span>
+    <div class="sg2"><span class="on">Seguidores</span><span>Siguiendo</span></div>
+    <p class="cap3">Esquina 8; se toca en 44, como&nbsp;iOS.</p>
+  </div>
+  <div class="col c4" style="left:1180px;top:236px;width:300px">
     <span class="lbl">Campo · 50 de alto, esquina 12.5</span>
     <p class="fl2">Nombre de tu negocio</p><div class="fd2">Fonda Poblana</div>
-    <p class="cap3">La etiqueta siempre a la vista: 13 / 18, a 6 del campo. 16 entre campos.</p>
-    <span class="lbl">Adentro de una caja</span>
+    <p class="cap3">La etiqueta siempre a la vista, 13 / 18, a 6 del campo; 16 entre&nbsp;campos.</p>
+    <span class="lbl" style="margin-top:28px">Adentro de una caja</span>
     <div class="ug" style="margin:0;padding:12px"><p class="fl2" style="color:var(--soft)">Nombre</p><p style="font:400 16px/21px var(--ui)">Sucursal Roma</p><p class="fl2" style="color:var(--soft);margin-top:16px">Aviso</p><p style="font:400 15px/20px var(--ui)">Ya salió el pan de muerto y quedan pocas <span style="color:#FF3B30;background:rgba(255,59,48,.14)">piezas</span></p><p style="font:700 11px/14px var(--ui);color:#FF3B30;text-align:right;margin-top:4px">47/40</p></div>
-    <p class="cap3">La caja es el campo. 16 entre uno y otro. Lo que sobra, en rojo sobre rojo al 14 % (en oscuro, 24); nada se corta.</p>
-    <span class="lbl">Al tocar</span>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px"><div><div class="ug" style="margin:0"><div class="ur s lit"><div class="ub"><div class="uc"><span>Equipo</span></div><i class="ion uh">&#xf23b;</i></div></div></div><p class="cap3"><b>Se ilumina</b> · fila y caja</p></div><div><div class="bt2 or" style="opacity:.85">Publicar</div><p class="cap3"><b>0.85</b> · botones; controles, 0.7</p></div></div>
+    <p class="cap3">La caja es el campo. Lo que sobra, en rojo sobre rojo al 14 %; nada se&nbsp;corta.</p>
+    <span class="lbl" style="margin-top:28px">Al tocar</span>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="ug" style="margin:0"><div class="ur s lit"><div class="ub"><div class="uc"><span>Equipo</span></div><i class="ion uh">&#xf23b;</i></div></div></div><div class="bt2 or" style="opacity:.85;padding:0">Publicar</div></div>
+    <p class="cap3"><b>Se ilumina</b> la fila; los botones bajan a 0.85 y los controles, a&nbsp;0.7.</p>
   </div>
-  <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>button</code> · <code>compact-button</code> · <code>text-button</code> · <code>follow-button</code> · <code>choice</code> · <code>field</code></p>
 </section>
 
 <section class="pg" id="p-f06" data-part="4">
   <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey">Interfaz<em>06</em></p><h2 class="hl"><b>Barra, hoja y menú.</b> Lo que flota mide lo mismo en todas partes.</h2></div>
   <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Equipo</span><span class="bx ion" style="">&#xf2ce;</span></div><p class="body15" style="padding:8px 16px 8px">Cada persona entra con su propio correo. Nadie comparte su cuenta.</p><div class="ul f"><span>Personas</span></div><div class="ug"><div class="ur"><span class="ut p">M</span><div class="ub"><div class="uc"><b>María Hernández</b><small>Propietario principal</small><small>maria@correo.com</small></div></div></div><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><span class="ue" style="color:var(--red);font-size:15px">Quitar</span></div></div><div class="ur"><span class="ut"><i class="ion">&#xf434;</i></span><div class="ub"><div class="uc"><b>luis@correo.com</b><small>Administrador · invitación pendiente</small><small>Vence en 6 días</small></div><i class="ion um">&#xf2ce;</i></div></div></div></div></div></div><p class="cap2"><b>Barra</b> · 52 de alto, 14 a los lados</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="usearch"><i class="ion">&#xf563;</i><span>Buscar lugares o platillos</span></div><div style="position:absolute;inset:130px 0 0;background:#E3E1DA"></div><div class="sc25"></div><div class="sh28"><div class="gb"></div><div class="hh"><span><i class="ion" style="font-size:20px;">&#xf24a;</i></span><b>Filtros</b><span style="text-align:right">Limpiar</span></div><div style="height:12px"></div><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf3c5;</i></span><div class="ub"><div class="uc"><span>Tipo de lugar</span></div><span class="ue">Todos</span><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf1e8;</i></span><div class="ub"><div class="uc"><span>Pago</span></div><span class="ue">Tarjeta</span><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf3b3;</i></span><div class="ub"><div class="uc"><span>Vegetariano</span></div><span class="tg off"></span></div></div></div></div></div></div></div><p class="cap2"><b>Hoja</b> · radio 26, velo de 25 %</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="usearch"><i class="ion">&#xf563;</i><span>Buscar en Patios</span></div><div class="upills"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf2ce;</i></span></div><div class="ul"><span>Abiertos ahora</span><span>2</span></div><div class="ug"><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><div class="un"><b>Fonda Poblana</b><b>$95</b></div><small>Narvarte · 450 m</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe002;</i></span><div class="ub"><div class="uc"><div class="un"><b>Tacos El Güero</b><b>$20</b></div><small>Del Valle · 1.1 km</small><small><i class="ion">&#xf595;</i>4.8 (210)</small></div></div></div></div><div class="mn" style="right:16px;top:332px"><p>Fonda Poblana</p><div class="lit" style="color:inherit">Añadir a lista<i class="ion">&#xf329;</i></div><div>Compartir<i class="ion">&#xf572;</i></div><div>Seleccionar varios<i class="ion">&#xf21f;</i></div><div class="rd">Dejar de seguir<i class="ion">&#xf4ae;</i></div></div></div></div></div><p class="cap2"><b>Menú</b> · 240 de ancho, junto a su fila</p></div></div>
-  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Barra</b>Volver de 20 en su área de 44, título 17 / 22 al centro y una acción a la derecha.</li><li><b>Hoja</b>Agarradera de 36 × 4, cabecera de 44 y la misma caja con margen de 16. Se arrastra para cerrar.</li><li><b>Vidrio</b>En lo que flota: hojas, menús, buscar y pestañas. Las cajas son lisas.</li><li><b>Menú</b>Texto a la izquierda, ícono a la derecha. Se ilumina a 6; lo que quita, al final y en rojo.</li><li><b>Pestañas</b>56 de alto. La elegida, sobre gris a 4 por los cuatro lados.</li><li><b>Buscar</b>50 de alto, esquina 12.5 y contorno.</li></ul>
+  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Barra</b>Volver de 20 en su área de 44, título 17 / 22 al centro y una acción a la derecha.</li><li><b>Hoja</b>Agarradera de 36 × 4, cabecera de 44 y la misma caja con margen de 16. Se arrastra para cerrar.</li><li><b>Vidrio</b>En lo que flota: hojas, menús, buscar y pestañas. Las cajas son lisas.</li><li><b>Menú</b>Texto a la izquierda, ícono a la derecha. Se ilumina a 6; lo que quita, al final y en rojo.</li><li><b>Pestañas</b>56 de alto. La elegida, sobre gris a 4 por los cuatro lados.</li></ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>nav-bar</code> · <code>sheet-grabber</code> · <code>sheet-safe-area</code> · <code>action-bar</code> · <code>edge</code> · <code>more-button</code> · <code>content-safety-menu</code></p>
 </section>
 
 <section class="pg" id="n-avi" data-part="4">
@@ -1544,6 +1697,7 @@
     <li><b>Dónde</b>Ficha, Mi Patio y la vista previa: la misma pieza.</li>
   </ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>notice-card</code> · <code>notice-compose</code></p>
 </section>
 
 <section class="pg" id="n-dat" data-part="4">
@@ -1569,6 +1723,7 @@
     <li><b>Flechas</b>De 12 junto a un texto y de 16 en una fila. La que baja abre ahí mismo; la que va a la derecha lleva a otro lado.</li>
   </ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>patio-card-info</code> · <code>payment-icon</code> · <code>place-marks</code> · <code>patio-status-indicator</code></p>
 </section>
 
 <section class="pg" id="n-gra" data-part="4">
@@ -1577,6 +1732,7 @@
   <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><img src="img/app/hoy-graficas.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Cuándo te buscan</b> · hoy contra un día normal</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/ficha-lleno.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Qué tan lleno</b> · en la ficha, ‹ Hoy ›</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/hoy-constancia.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Constancia</b> · un círculo por día</p></div></div>
   <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Tonos de tinta</b>Lo que cuenta cuánto va en cuatro pasos de la tinta; un día normal, más tenue. Nada en blanco puro.</li><li><b>Ahora, en naranja</b>La hora actual con «ahora» encima, hoy en la constancia y el platillo que más gustó. Nada más.</li><li><b>Titular a dos tonos</b>El contexto en gris y el dato en tinta, sin negritas: «Te buscan más de 13:00 a 14:00».</li><li><b>El dato flota</b>Al presionar, la etiqueta sale sobre la barra; el titular se queda quieto.</li><li><b>Una barra por hora</b>De la mitad de su hora, esquinas de 4; la leyenda nombra solo lo dibujado.</li></ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>hour-chart</code> · <code>constancy</code> · <code>week-line</code> · <code>rolling-number</code> · <code>liked-dishes</code></p>
 </section>
 
 
@@ -1628,6 +1784,7 @@
     <li><b>En tu perfil</b>«Agregar al perfil» en su «···», como Spotify. Quitarla no la hace privada: eso es «Hacer&nbsp;privada».</li>
   </ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>list-editorial</code> · <code>friend-faces</code> · <code>like-avatar-stack</code> · <code>following-rows</code> · <code>people-suggestions</code> · <code>library-list-row</code> · <code>saved-lists-group</code> · <code>save-to-list-sheet</code></p>
 </section>
 
 <section class="pg" id="p-f10" data-part="4">
@@ -1636,6 +1793,7 @@
   <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><i class="mapbg"></i><div class="usearch fl"><i class="ion">&#xf563;</i><span>¿Qué se te antoja?</span></div><div class="upills m"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf470;</i></span></div><i class="pn2 on" style="left:118px;top:300px"><i class="gir">&#xe006;</i></i><i class="pn2" style="left:246px;top:250px"><i class="gir">&#xe002;</i></i><i class="pn2 on" style="left:300px;top:392px"><i class="gir">&#xe004;</i></i><i class="pn2" style="left:70px;top:470px"><i class="gir">&#xe003;</i></i><i class="pn2" style="left:196px;top:520px"><i class="gir">&#xe006;</i></i><i class="cl2" style="left:252px;top:600px">12</i><div class="utab"><span class="on"><i class="ion">&#xf443;</i>Mapa</span><span class=""><i class="gir">&#xe007;</i>Patios</span><span class=""><i class="ion">&#xf4ac;</i>Perfil</span></div></div></div></div><p class="cap2"><b>Mapa</b> · en naranja, lo que sigues</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><i class="mapbg"></i><div class="usearch fl"><i class="ion">&#xf229;</i><span style="color:var(--ink);flex:1">pozole</span><i class="ion">&#xf24a;</i></div><div class="upills m"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf470;</i></span></div><div class="sh28" style="top:168px;padding-top:8px"><div class="gb" style="margin-bottom:8px"></div><div class="ul f" style="padding-top:4px"><span>3 resultados</span></div><div class="ug"><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><div class="un"><b>Fonda Poblana</b><b>$95</b></div><small>Narvarte · 450 m</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div><div class="ur t"><span class="ut lg">DM</span><div class="ub"><div class="uc"><div class="un"><b>Cocina Económica Doña Mary</b><b>$110</b></div><small>San Pedro de los Pinos · 1.1 km</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><div class="ub"><div class="uc"><div class="un"><b>Pozolería La Güera de la Portales</b><b>$140</b></div><small>Portales Norte · 2 km</small><small><i class="ion">&#xf595;</i>4.8 (210)</small></div></div></div></div></div></div></div></div><p class="cap2"><b>Resultados</b> · la misma caja y la misma fila</p></div><div class="z84"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><i class="mapbg"></i><div class="usearch fl"><i class="ion">&#xf229;</i><span style="color:var(--ink);flex:1">ramen</span><i class="ion">&#xf24a;</i></div><div class="upills m"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf470;</i></span></div><div class="sh28" style="top:168px;padding-top:8px"><div class="gb" style="margin-bottom:8px"></div><div class="ul f" style="padding-top:4px"><span>Sin resultados</span></div><div class="ev" style="padding-top:32px"><i class="ion bx2">&#xf563;</i><p class="et">No hay coincidencias cerca.</p><p class="eb">Mueve el mapa o cambia tu&nbsp;búsqueda.</p></div><p style="text-align:center;font:600 13px/18px var(--ui);color:var(--soft);margin:24px 0 12px">Cerca de ti</p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 32px"><span class="chip">Pozole</span><span class="chip">Tacos</span><span class="chip">Comida corrida</span></div></div></div></div></div><p class="cap2"><b>Sin resultados</b> · qué hacer y qué hay cerca</p></div></div>
   <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Buscar</b>50 de alto, a 16 de los lados y a 8 de la barra de estado.</li><li><b>Filtros</b>40 de alto, a 6 del buscador.</li><li><b>Pines</b>26, con 40 de toque. Varios juntos, 32 con 48 de toque.</li><li><b>Hoja</b>Esquina 26, agarradera de 36 × 4 a 8 y el título en 28.</li><li><b>Resultados</b>Tres a la vista; se estira hasta los filtros.</li><li><b>Sin resultados</b>Recuadro de 68 y sugerencias de 44.</li></ul>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>search-field</code> · <code>foodie-filter-bar</code> · <code>place-list</code> · <code>pin-icon</code> · <code>similar-places</code></p>
 </section>
 
 <section class="pg" id="p-f11" data-part="4">
@@ -1645,14 +1803,24 @@
   <div class="a" style="left:780px;top:236px;width:330px"><span class="lbl">Editor</span><ul class="rl" style="margin-top:16px"><li><b>Columna</b>Margen 16, foto de 44 y 12 de aire.</li><li><b>Renglón</b>12 arriba y 12 abajo: 68.</li><li><b>Sección</b>A 32 de la anterior y a 24 de su primer platillo.</li><li><b>Letra</b>Título 21, platillo 16, descripción 13.</li><li><b>Precio</b>Platillo 16, sección 17.</li><li><b>Arriba</b>Barra de 52 y botones de 36.</li></ul></div>
   <div class="a" style="left:1150px;top:236px;width:330px"><span class="lbl">Ficha</span><ul class="rl" style="margin-top:16px"><li><b>Portada</b>320 de alto; la hoja sube 26.</li><li><b>Identidad</b>Nombre 32 y, a 16, seguidores y «Seguir».</li><li><b>Menú</b>24 entre secciones, 12 entre platillos.</li><li><b>Letra</b>La del editor: 21, 16 y 13.</li><li><b>Detalles</b>Cajas de 18 con 12 adentro; mapa de 92.</li><li><b>Reseñas</b>A 32 del mapa y a 8 entre sí.</li></ul></div>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>menu-composer</code> · <code>dish-like</code> · <code>dish-gallery</code> · <code>dish-peek</code> · <code>post-actions</code> · <code>review-post</code></p>
 </section>
 
 <section class="pg" id="p-f12" data-part="4">
   <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Interfaz<em>12</em></p><h2 class="hl"><b>Entrada y hojas del menú.</b> Piezas de marca, con su margen.</h2></div>
-  <div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z72"><div class="phone"><div class="screen" style="background:#0E0D0C"><div class="vp dark"><div class="photo" style="background-image:url('../assets/hero/botanica-2.jpg')"></div><div class="sb" style="color:#fff;position:relative"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="position:absolute;left:28px;right:28px;top:45%;text-align:center"><img src="../assets/images/logo-blanco.png" alt="Patio" style="display:block;width:230px;height:auto;margin:0 auto"><p style="color:#fff;margin:16px 0 32px;font:400 21px/27px var(--brand)">Descubre qué comer<br>cerca de&nbsp;ti.</p></div><div style="position:absolute;left:28px;right:28px;bottom:40px;text-align:center"><div class="btn gl">Entrar a Patio</div></div></div></div></div><p class="cap2"><b>Entrada</b> · margen 28</p></div><div class="z72"><div class="phone"><div class="screen" style="background:#0E0D0C"><div class="vp dark" style="background:#0B0B0C"><div class="sb" style="color:#fff"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="position:absolute;left:28px;right:28px;top:70px;bottom:40px;display:flex;flex-direction:column;text-align:center"><p style="color:#fff;font:400 26px/33px var(--brand)">Guarda lo que te late</p><p style="margin-top:8px;font:400 15px/20px var(--ui);color:rgba(255,255,255,.72)">Haz listas y compártelas.</p><div style="flex:1;margin:24px 0;border-radius:26px;position:relative;background:url('../assets/hero/botanica-6.jpg') center/cover"><div style="position:absolute;left:8px;right:8px;bottom:8px;border-radius:18px;padding:12px;background:rgba(20,20,22,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);text-align:left;color:#fff"><b style="font:600 15px/20px var(--ui);display:block">Para el viernes</b><span style="font:400 13px/18px var(--ui);color:rgba(255,255,255,.72)">4 lugares</span></div></div><div class="btn gl">Continuar</div></div></div></div></div><p class="cap2"><b>Bienvenida</b> · margen 28</p></div><div class="z72"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="width:270px;height:480px;margin:40px auto 0;padding:28px;background:#F8F8F5;color:#111214;box-shadow:0 0 0 .5px rgba(17,18,20,.12);display:flex;flex-direction:column"><p style="font:400 13px/18px var(--ui);color:var(--mute)">sábado, 28 de noviembre</p><p style="font:400 32px/40px var(--brand)">Fonda Poblana</p><p style="font:400 13px/18px var(--ui);color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--border)">Narvarte · 8:00 – 19:00</p><p style="margin-top:16px;font:600 13px/18px var(--ui)">Sopas</p><div style="display:flex;justify-content:space-between;margin-top:12px;font:400 15px/20px var(--ui)"><b style="font-weight:600">Sopa de fideo</b><span>$35</span></div><p style="margin-top:16px;font:600 13px/18px var(--ui)">Guisados</p><div style="display:flex;justify-content:space-between;margin-top:12px;font:400 15px/20px var(--ui)"><b style="font-weight:600">Mole con pollo</b><span>$95</span></div><div style="display:flex;justify-content:space-between;margin-top:12px;font:400 15px/20px var(--ui)"><b style="font-weight:600">Milanesa de res</b><span>$120</span></div><div style="margin-top:auto;display:flex;align-items:center;gap:8px"><img src="../assets/images/logo-negro.png" alt="Patio" style="height:11px"><span style="width:1px;height:12px;background:var(--border)"></span><span style="font:400 11px/14px var(--ui);color:var(--mute);white-space:nowrap">Descubre qué comer cerca de ti.</span></div></div></div></div></div><p class="cap2"><b>Hoja del menú</b> · 9:16</p></div></div>
-  <ul class="a rl" style="left:900px;top:236px;width:580px"><li><b>Entrada</b>Logo al centro exacto, la bio a 16 en Editorial 21 / 27 y botón de 50 en vidrio.</li><li><b>Bienvenida</b>Foto con esquina 26 y, a 8, su tarjeta con esquina 18. Permisos en filas de 68.</li><li><b>Letra</b>Editorial New en lo que se cuenta; Neue Montreal en lo que se usa.</li><li><b>Hojas</b>De 9:16 para WhatsApp, juntas como álbum. La fecha primero y fija; la firma abajo de la última, a 32 de la orilla, en 12 / 16 y sin enlace ni @. Nada se corta.</li><li><b>La prueba</b>Lee todas las pantallas, también estas, y falla si alguna usa otro margen, espacio, letra, ícono, esquina, contorno o línea.</li></ul>
+  <div class="head"><p class="ey">Interfaz<em>12</em></p><h2 class="hl"><b>Entrada y hojas del menú.</b> Piezas de marca, con su&nbsp;margen.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z72"><div class="phone"><div class="screen"><img src="img/app29/onboarding.jpg" alt="Bienvenida" style="width:290px;display:block"></div></div><p class="cap2"><b>Bienvenida</b> · 1 de 3, y «Omitir»</p></div><div class="z72"><div class="phone"><div class="screen"><img src="img/app29/permisos.jpg" alt="Permisos" style="width:290px;display:block"></div></div><p class="cap2"><b>Permisos</b> · ubicación y avisos</p></div><div class="z72"><div class="phone"><div class="screen"><img src="img/app29/preview.jpg" alt="Póster" style="width:290px;display:block"></div></div><p class="cap2"><b>Póster</b> · la hoja a lo ancho, a 16</p></div><div class="sh-d">
+      <div class="sh-p"><span class="sh-safe"></span>
+        <i class="sh-m t">48</i><i class="sh-m l">28</i><i class="sh-m b">32</i>
+        <p class="sh-date">Martes, 29 de diciembre</p><p class="sh-name">Tu Patio</p><p class="sh-meta">Irrigación · 8:00 – 17:00</p>
+        <p class="sh-foot"><img src="../assets/images/logo-negro.png" alt="">Descubre qué comer cerca de ti.</p>
+      </div>
+      <p class="cap2"><b>La hoja</b> · 360 × 640 pt, sale en 1080 × 1920&nbsp;px</p>
+    </div></div>
+  <ul class="a rl" style="left:1190px;top:236px;width:290px"><li><b>Entrada</b>Logo al centro exacto, la bio en Editorial 21 / 27 y botón de 50 en&nbsp;vidrio.</li><li><b>Bienvenida</b>Tres pantallas con foto, luego Permisos y al final «Crea tu cuenta». Margen&nbsp;28.</li><li><b>Hojas</b>De 9:16 para WhatsApp, juntas como álbum. En pantalla, a lo ancho menos 16 por lado: 360 en un teléfono de 393. Una abajo de otra, a&nbsp;16.</li><li><b>Adentro</b>48 arriba, 28 a los lados y 32 abajo. La fecha primero; la firma en la última, en 12 / 16. Nada se&nbsp;corta.</li></ul>
+  <p class="src" style="bottom:72px">Capturas de la app del 29 de diciembre de 2026, en el navegador. Medidas de <code>lib/poster-pages.ts</code>.</p>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b><code>menu-poster-card</code> · <code>social-sign-in</code> · <code>email-code-form</code></p>
 </section>
 
 <section class="pg" id="p-f09" data-part="4">
@@ -1661,6 +1829,7 @@
   <div class="prow2" style="left:120px;top:236px;gap:28px"><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="ul k"><span>Lo que ven hoy</span><span style="width:40px;height:40px;border-radius:10px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center"><i class="ion" style="font-size:20px;">&#xf2ce;</i></span></div><div class="ug"><div class="ur t"><span class="ut d on"><i>SÁB</i><b>28</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div></div><div class="ul"><span>Esta semana</span></div><div class="ug"><div class="ur t"><span class="ut d"><i>VIE</i><b>27</b></span><div class="ub"><div class="uc"><b>Menú del día con guisados de la casa</b><small>12 platillos</small></div></div></div><div class="ur t"><span class="ut d"><i>JUE</i><b>26</b></span><div class="ub"><div class="uc"><b>Comida corrida</b><small>Borrador · 2 platillos</small></div></div></div></div><div class="ul"><span>Este mes</span></div><div class="ug"><div class="ur t"><span class="ut d"><i>MAR</i><b>17</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div><div class="ur t"><span class="ut d"><i>LUN</i><b>16</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>11 platillos</small></div></div></div></div><div class="utab biz"><span><i class="ion">&#xf5e4;</i>Hoy</span><span class="on"><i class="ion">&#xf1a5;</i>Menús</span><span><i class="gir">&#xe007;</i>Mi Patio</span></div><span class="uplus ion">&#xf103;</span><i class=g84></i></div></div></div><p class="cap2"><b>Menús</b></p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="usearch"><i class="ion">&#xf563;</i><span>Buscar en Patios</span></div><div class="upills"><span><i class="ion" style="font-size:16px;">&#xf5de;</i>Abierto</span><span><i class="ion">&#xf48b;</i>Filtros</span><span><i class="ion">&#xf3bf;</i>Listas</span><span class="sq2"><i class="ion">&#xf2ce;</i></span></div><div class="ul"><span>Abiertos ahora</span><span>2</span></div><div class="ug"><div class="ur t"><span class="ut lg">DM</span><div class="ub"><div class="uc"><div class="un"><b>Cocina Económica Doña Mary</b><b>$95</b></div><small>San Pedro de los Pinos · 1.1 km</small><small><i class="ion">&#xf595;</i>4.6 (40)</small></div></div></div><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe002;</i></span><div class="ub"><div class="uc"><div class="un"><b>Tacos El Güero</b><b>$20</b></div><small>Del Valle · 450 m</small><small><i class="ion">&#xf595;</i>4.8 (210)</small></div></div></div></div><div class="ul"><span>Cerrados ahora</span><span>1</span></div><div class="ug"><div class="ur t"><span class="ut"><i class="gir" style="font-size:22px">&#xe004;</i></span><div class="ub"><div class="uc"><div class="un"><b>Nieves Tepoz</b><b>$35</b></div><small>Narvarte · 2 km</small><small><i class="ion">&#xf595;</i>4.7 (88)</small></div></div></div></div><div class="utab"><span class=""><i class="ion">&#xf443;</i>Mapa</span><span class="on"><i class="gir">&#xe007;</i>Patios</span><span class=""><i class="ion">&#xf4ac;</i>Perfil</span></div><i class=g84></i></div></div></div><p class="cap2"><b>Patios</b></p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="padding:16px 16px 0"><p class="t-screen">Fonda Poblana</p><p style="font:400 15px/20px var(--ui);margin-top:6px"><b style="font-weight:600">240</b> seguidores</p><p style="font:400 13px/18px var(--ui);color:var(--accent);margin-top:8px">● Menú publicado hoy</p></div><div class="ul"><span>Negocio</span></div><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf59c;</i></span><div class="ub"><div class="uc"><span>Hoy</span><small>Resumen, vistas y lo que más gustó</small></div><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf1a6;</i></span><div class="ub"><div class="uc"><span>Mis menús</span></div><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf293;</i></span><div class="ub"><div class="uc"><span>Editar mi negocio</span><small>Av. Universidad 1200, Narvarte</small></div><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf4a3;</i></span><div class="ub"><div class="uc"><span>Equipo</span><small>Quién más publica en tu negocio</small></div><i class="ion uh">&#xf23b;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf548;</i></span><div class="ub"><div class="uc"><span>Plan</span><small>Patio Gratis para negocios</small></div><i class="ion uh">&#xf23b;</i></div></div></div><i class=g84></i></div></div></div><p class="cap2"><b>Ajustes</b> · el negocio</p></div><div class="z8"><div class="phone"><div class="screen dkm"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="height:16px"></div><div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf59c;</i></span><div class="ub"><div class="uc"><span>Hoy</span><small>Cuántas personas vieron tu menú y qué les gustó</small></div><i class="ion uh">&#xf23b;</i></div></div></div><div class="ul"><span>Esta semana</span></div><div class="ug"><div class="ur t"><span class="ut p">S</span><div class="ub"><div class="uc"><span class="act"><b>Sofía R. y 2 más</b> le dieron like a tu <b>Mole poblano</b></span><small>Hoy</small></div></div></div><div class="ur t"><span class="ut p">J</span><div class="ub"><div class="uc"><span class="act"><b>Jorge L.</b> calificó tu menú</span><small style="color:var(--accent)">★★★★★</small><small>La milanesa, enorme. Vuelvo por el mole.</small></div></div></div></div><div class="ul"><span>Este mes</span></div><div class="ug"><div class="ur t"><span class="ut p">A</span><div class="ub"><div class="uc"><span class="act"><b>Ana P.</b> le dio like a tu <b>Agua de horchata</b></span><small>12d</small></div></div></div></div><i class=g84></i></div></div></div><p class="cap2"><b>Actividad</b> · en oscuro</p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Equipo</span><span class="bx ion" style="visibility:hidden">&nbsp;</span></div><p class="body15" style="padding:8px 16px 8px">Cada persona entra con su propio correo. Nadie comparte su cuenta.</p><div class="ul f"><span>Personas</span></div><div class="ug"><div class="ur"><span class="ut p">M</span><div class="ub"><div class="uc"><b>María Hernández</b><small>Propietario principal</small><small>maria@correo.com</small></div></div></div><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><span class="ue" style="color:var(--red);font-size:15px">Quitar</span></div></div></div><div class="ul"><span>Invitar</span></div><div class="ug" style="padding:12px"><p class="fl2">Correo</p><div class="fd2 pl">nombre@correo.com</div><p class="fl2" style="margin-top:16px">Rol</p><div class="sg2"><span class="on">Administrador</span><span>Propietario</span></div></div><div class="bt2 or" style="margin:16px 16px 0">Invitar</div><i class=g84></i></div></div></div><p class="cap2"><b>Equipo</b></p></div></div>
   <p class="a cap3" style="left:120px;top:806px">La línea naranja marca el 84: ahí empieza el texto de toda fila, en los dos roles.</p>
   <span class="pn"></span>
+  <p class="pz"><b>En components/</b>ninguna pieza nueva: lo de las páginas anteriores, junto en cinco pantallas.</p>
 </section>
 
 <section class="pg dk" id="p-p" data-part="5">
@@ -1701,128 +1870,19 @@
 </section>
 
 <section class="pg" id="p-p02" data-part="5">
-  <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Producto<em>02</em></p><h2 class="hl"><b>Quien busca.</b> De la portada a la ficha del lugar.</h2></div>
-  <div class="prow2" style="left:120px;top:236px;gap:36px">
-    <div class="z84"><div class="phone"><div class="screen"><div class="vp dark">
-        <div class="sb" style="color:#fff"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="ob">
-          <img class="pm" src="img/p-blanco.png" alt="Patio">
-          <p style="margin-top:16px;font:400 21px/27px var(--brand);color:#fff">Descubre qué comer<br>cerca de&nbsp;ti.</p>
-          <div class="collage"><div style="background-image:url('../assets/hero/botanica-5.jpg')"></div><div style="background-image:url('../assets/hero/botanica-1.jpg');grid-row:span 2"></div><div style="background-image:url('../assets/hero/botanica-4.jpg')"></div><div style="background-image:url('../assets/hero/botanica-7.jpg')"></div><div style="background-image:url('../assets/hero/botanica-8.jpg')"></div></div>
-          <p class="txt" style="margin:0 0 24px">Lo que preparan hoy los lugares cerca de ti, con precio y a qué distancia.</p>
-          <div class="btn gl">Comenzar</div>
-        </div>
-      </div></div></div><p class="cap2"><b>Portada</b></p></div>
-    <div class="z84"><div class="phone"><div class="screen"><div class="vp dark">
-        <div class="sb" style="color:#fff"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="ob">
-          <img class="pm" src="img/p-blanco.png" alt="Patio">
-          <p class="t-title">Permisos</p>
-          <p class="txt">Patio necesita un par de cosas antes de empezar.</p>
-          <div class="perm">
-            <div class="prow"><span class="pic ok ion">&#xf21d;</span><span><b>Ubicación</b><span>Para mostrarte lo que hay cerca</span></span></div>
-            <div class="prow"><span class="pic ion">&#xf47f;</span><span><b>Notificaciones</b><span>Para avisarte cuando publican tus lugares</span></span></div>
-          </div>
-          <div class="btn gl">Continuar</div>
-        </div>
-      </div></div></div><p class="cap2"><b>Permisos</b> · uno por fila</p></div>
-    <div class="z84"><div class="phone"><div class="screen"><div class="vp">
-        <div class="fhero">
-          <div class="sb" style="color:#fff"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-          <span class="gc ion" style="left:16px">&#xf229;</span><span class="gc ion" style="right:16px;font-size:20px">&#xf572;</span>
-          <div class="fid"><p class="nm">Fonda Poblana</p><p class="ds">Comida corrida casera desde 1998</p>
-            <div class="fmeta"><span><b>240</b> seguidores</span><span class="follow">Seguir</span></div></div>
-        </div>
-        <div class="fsheet">
-          <div class="fsum"><span>Narvarte · 450 m</span><b>$95</b></div>
-          <div class="nc" style="margin-bottom:24px"><i class="ion">&#xf5de;</i><div>Hoy abrimos a las 20:00<small>Mañana, horario normal.</small></div></div>
-          <div class="mg"><p class="ml">Sopas</p>
-            <div class="mi"><div class="nmb"><b>Sopa de fideo</b></div><span class="hb ion">&#xf377;</span></div></div>
-          <div class="mg"><p class="ml">Platos fuertes</p>
-            <div class="mi"><div class="nmb"><b>Milanesa de res empanizada con papas a la francesa</b><small>Con ensalada de la casa</small></div><span class="pr">$120</span><span class="hb ion">&#xf377;</span></div>
-            <div class="mi"><div class="nmb"><p class="feat"><i class="ion">&#xf595;</i>Recomendado</p><b>Mole</b></div><span class="pr">$95</span><span class="hb ion" style="color:var(--accent)">&#xf36a;</span></div></div>
-        </div>
-      </div></div></div><p class="cap2"><b>Ficha</b> · el aviso del día arriba del menú</p></div>
-    <div class="z84"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="fsheet" style="margin-top:0;border-radius:0;padding-top:12px">
-          <div class="mg"><p class="ml">Bebidas</p>
-            <div class="mi"><div class="nmb"><b>Agua de horchata</b></div><span class="pr">$25</span><span class="hb ion">&#xf377;</span></div>
-            <div class="mi"><div class="nmb"><b>Agua de jamaica</b><small>Sin azúcar si la pides</small></div><span class="pr">$25</span><span class="hb ion">&#xf377;</span></div></div>
-          <div class="facts"><span class="fc"><i class="ion">&#xf1d6;</i>Abre lun a sáb</span><span class="fc c"><i class="ion">&#xf206;</i><i class="ion">&#xf1e8;</i></span><span class="fc r"><i class="ion">&#xf5de;</i>13:00 – 17:00<i class="ion" style="font-size:11px">&#xf232;</i></span></div>
-          <p class="ml">Qué tan lleno</p>
-          <div class="card busy">
-            <p class="bl"><i></i>Ahora: más lleno de lo normal</p>
-            <p class="bt">Los viernes suele llenarse de 14:00 a 15:00</p>
-            <div class="bz"><i style="height:16%"></i><i style="height:24%"></i><i style="height:38%"></i><i style="height:52%"></i><i style="height:70%"></i><i class="on" style="height:84%"></i><i style="height:94%"></i><i style="height:86%"></i><i style="height:62%"></i><i style="height:40%"></i><i style="height:24%"></i><i style="height:12%"></i></div>
-            <div class="bzl"><span>12</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
-          </div>
-          <div class="map"><span class="mk ion">&#xf46c;</span></div>
-          <div class="adr"><span class="l"><i class="ion">&#xf3c5;</i><span>Av. Universidad 1200, Narvarte</span></span><span class="ks"><span class="k"><i class="ion">&#xf5a8;</i>3</span><span class="k"><i class="ion">&#xf425;</i>WhatsApp</span></span></div>
-          <p class="t-section" style="margin-top:20px">Reseñas</p>
-        </div>
-      </div></div></div><p class="cap2"><b>Ficha</b> · datos, qué tan lleno, mapa y dirección</p></div>
-  </div>
-  <span class="pn">17</span>
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Quien busca.</b> De la bienvenida a la ficha del&nbsp;lugar.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/onboarding.jpg" alt="Bienvenida" style="width:290px;display:block"></div></div><p class="cap2"><b>Bienvenida</b> · tres pantallas con foto</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/permisos.jpg" alt="Permisos" style="width:290px;display:block"></div></div><p class="cap2"><b>Permisos</b> · cada fila pide el suyo</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/explorar.jpg" alt="Mapa" style="width:290px;display:block"></div></div><p class="cap2"><b>Mapa</b> · buscador, filtros y pestañas</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/ficha.jpg" alt="Ficha" style="width:290px;display:block"></div></div><p class="cap2"><b>Ficha</b> · lo de hoy, primero</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/lleno.jpg" alt="Qué tan lleno" style="width:290px;display:block"></div></div><p class="cap2"><b>Qué tan lleno</b> · la hora actual en acento</p></div></div>
+  <p class="src">Capturas de la app del 29 de diciembre de 2026, en el navegador: ahí el mapa sale sin calles y el vidrio, sin&nbsp;desenfoque.</p>
+  <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-p03" data-part="5">
-  <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Producto<em>03</em></p><h2 class="hl"><b>El negocio.</b> Del alta a sus números del día.</h2></div>
-  <div class="prow2" style="left:120px;top:236px;gap:40px">
-    <div class="z84"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>9:41</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Tu negocio</span><span class="bx" style="font:400 13px/18px var(--ui);color:var(--mute);width:auto">3 de 4</span></div>
-        <div style="position:absolute;left:16px;right:16px;top:122px;bottom:34px;display:flex;flex-direction:column">
-          <p class="t-title">La foto de tu lugar</p>
-          <p class="body15" style="margin:8px 0 20px">Es lo primero que ve la gente en el mapa: tu fachada o lo que mejor te sale.</p>
-          <div class="drop"><i class="ion">&#xf1dc;</i>Tomar foto o elegir de Fotos</div>
-          <p style="font:400 13px/18px var(--ui);color:var(--mute);margin-top:10px">Horizontal, con luz de día y sin texto encima.</p>
-          <div style="flex:1"></div>
-          <div class="btn or">Continuar</div>
-          <div class="btn tx">Después</div>
-        </div>
-      </div></div></div><p class="cap2"><b>Alta</b> · foto del lugar en 16:9</p></div>
-    <div class="z84"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>18:04</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt"></span><span class="bx"></span></div>
-        <div class="ct">
-          <p class="t-screen" style="margin:-8px 0 16px">Hoy</p>
-          <div class="card kpi">
-            <div class="kh">Vistas de tu menú<span class="r">vie 7 nov</span></div>
-            <div class="kv"><b>34</b><span>personas</span></div>
-            <div class="kc">8 más que un viernes normal</div>
-            <div class="chart">
-              <i style="height:44%"></i><i style="height:60%"></i><i style="height:38%"></i><i style="height:68%"></i><i class="on" style="height:88%"></i><i style="height:0"></i><i style="height:0"></i>
-            </div>
-            <div class="xl"><span>L</span><span>M</span><span>M</span><span>J</span><span class="on">V</span><span>S</span><span>D</span></div>
-          </div>
-          <p class="glabel">Hoy también</p>
-          <div class="card">
-            <div class="srow"><span class="ibox"><i class="ion">&#xf4a7;</i></span><div class="sbody"><p class="stitle">Seguidores nuevos</p></div><span class="trail" style="font-weight:600;color:var(--ink)">5</span></div>
-            <div class="srow"><span class="ibox"><i class="ion">&#xf377;</i></span><div class="sbody"><p class="stitle">Me gusta en platillos</p></div><span class="trail" style="font-weight:600;color:var(--ink)">11</span></div>
-            <div class="srow"><span class="ibox"><i class="ion">&#xf599;</i></span><div class="sbody"><p class="stitle">Reseñas nuevas</p></div><span class="trail" style="font-weight:600;color:var(--ink)">1<i class="ion">&#xf23b;</i></span></div>
-          </div>
-        </div>
-      </div></div></div><p class="cap2"><b>Hoy</b> · el número, su comparación y la semana</p></div>
-    <div class="z84"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>18:04</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Notificaciones</span><span class="bx"></span></div>
-        <div class="ct">
-          <div class="card" style="margin-top:8px"><div class="srow"><span class="ibox"><i class="ion">&#xf47f;</i></span><div class="sbody"><p class="stitle">Pausar todo</p></div><span class="tg off"></span></div></div>
-          <p class="glabel">Tu negocio</p>
-          <div class="card">
-            <div class="srow"><span class="ibox"><i class="ion">&#xf599;</i></span><div class="sbody"><p class="stitle">Reseñas y comentarios</p></div><span class="tg"></span></div>
-            <div class="srow"><span class="ibox"><i class="ion">&#xf59c;</i></span><div class="sbody"><p class="stitle">Resumen de hoy</p></div><span class="tp">18:00</span></div>
-            <div class="srow"><span class="ibox"><i class="ion">&#xf5de;</i></span><div class="sbody"><p class="stitle">Recordatorio para publicar</p></div><span class="tp">10:00</span></div>
-          </div>
-          <p class="glabel">Lugares que sigues</p>
-          <div class="card"><div class="srow"><span class="ibox"><i class="ion">&#xf536;</i></span><div class="sbody"><p class="stitle">Menús y avisos</p><p class="ssub">Silencia un lugar desde su ficha</p></div><span class="tg"></span></div></div>
-        </div>
-      </div></div></div><p class="cap2"><b>Notificaciones</b> · «Pausar todo» y pocas filas</p></div>
-  </div>
-  <span class="pn">18</span>
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>El negocio.</b> Del acceso a lo que comparte cada&nbsp;día.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/alta.jpg" alt="Acceso" style="width:290px;display:block"></div></div><p class="cap2"><b>Acceso</b> · Google o correo, sobre la foto</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/hoy.jpg" alt="Hoy" style="width:290px;display:block"></div></div><p class="cap2"><b>Hoy</b> · tu menú y tus números</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/hoy2.jpg" alt="Hoy, abajo" style="width:290px;display:block"></div></div><p class="cap2"><b>Hoy, abajo</b> · cuándo te buscan y constancia</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/mipatio.jpg" alt="Mi Patio" style="width:290px;display:block"></div></div><p class="cap2"><b>Mi Patio</b> · tu ficha como la ven</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/preview.jpg" alt="Póster" style="width:290px;display:block"></div></div><p class="cap2"><b>Póster</b> · las hojas para WhatsApp</p></div></div>
+  <p class="src">Capturas de la app del 29 de diciembre de 2026, en el navegador: ahí el mapa sale sin calles y el vidrio, sin&nbsp;desenfoque.</p>
+  <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-hoy" data-part="5">
@@ -1835,8 +1895,9 @@
 <section class="pg" id="p-historia" data-part="5">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
   <div class="head"><p class="ey"></p><h2 class="hl"><b>Su historia.</b> «Abrió en» cuenta cómo&nbsp;empezó.</h2></div>
-  <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><img src="img/app/historia-ficha.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>La ficha</b> · la flecha solo si hay historia</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/historia.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>La historia</b> · una nota, con años si quiere</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app/historia-editar.png" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Escribirla</b> · sobre la página, se guarda sola</p></div></div>
-  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Una nota</b>Jev: da menos flojera de llenar (97 %) y más ganas de ir (74 %). Los años van como subtítulos opcionales.</li><li><b>La flecha</b>«Abrió en 1998 ›» la abre; la flecha a la derecha lleva a otra pantalla. Sin historia, sin flecha.</li><li><b>Sin cajas</b>Se escribe sobre la página como se verá; «+ Año» y «+ Foto» abajo, «Listo» arriba.</li><li><b>Ligera</b>Hasta 6 fotos de unos 150 KB, 8000 letras. Nunca se pide en el alta ni en Hoy.</li></ul>
+  <div class="prow2" style="left:120px;top:236px;gap:40px"><div class="z84"><div class="phone"><div class="screen"><img src="img/app29/lleno.jpg" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>La ficha</b> · «Abrió en 1998», junto al horario</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app29/historia.jpg" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>La historia</b> · el año en Editorial, la nota en Montreal</p></div><div class="z84"><div class="phone"><div class="screen"><img src="img/app29/historiaed.jpg" alt="" style="width:290px;display:block"></div></div><p class="cap2"><b>Escribirla</b> · vacía, como se verá</p></div></div>
+  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Una nota</b>Jev: da menos flojera de llenar (97 %) y más ganas de ir (74 %). Los años van como subtítulos opcionales.</li><li><b>La flecha</b>«Abrió en 1998 ›» la abre; la flecha a la derecha lleva a otra pantalla. Sin historia, sin flecha.</li><li><b>Sin cajas</b>Se escribe sobre la página como se verá; «+ Año» y «+ Foto» abajo, «Listo» arriba.</li><li><b>Ligera</b>Hasta 30 bloques, 6 fotos y 8000 letras (2000 por párrafo). Nunca se pide en el alta ni en&nbsp;Hoy.</li></ul>
+  <p class="src">Capturas de la app del 29 de diciembre de 2026, en el navegador.</p>
   <span class="pn"></span>
 </section>
 
@@ -1869,126 +1930,65 @@
 </section>
 
 <section class="pg" id="p-p05" data-part="5">
-  <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head n"><p class="ey">Producto<em>05</em></p><h2 class="hl"><b>Aviso y promo.</b> Avisar es gratis. Promocionar con imagen es Pro.</h2></div>
-  <div class="a" style="left:120px;top:380px;width:400px"><p class="note"><b>Aviso</b><br>Arriba, como llega y como se ve en tu ficha; en medio, lo que se elige; abajo, el botón. Nada viene elegido.</p><p class="note"><b>Promo</b><br>Plantilla con imagen, poco texto y un fondo.</p></div>
-  <div class="prow2" style="left:820px;top:110px;gap:40px">
-    <div class="z9"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>12:31</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Aviso</span><span class="bx"></span></div>
-        <div class="strip"><img src="img/p-app.png" alt=""><div class="tx"><div class="hd"><b>Cocina Económica Doña Mary</b><small>22/40</small></div><p>Hoy abrimos a las 20:00</p></div></div>
-        <div class="ul"><span>Así se ve en tu ficha</span></div>
-        <div style="margin:0 16px"><div class="nc"><i class="ion">&#xf5de;</i><div>Hoy abrimos a las 20:00</div></div></div>
-        <div style="padding:0 16px"><div class="chips" style="margin-top:24px"><span class="chip on">Abrimos tarde</span><span class="chip">Cerramos temprano</span><span class="chip">Hoy no abrimos</span><span class="chip">Se acabó</span><span class="chip">Escribir</span></div>
-          <div class="field" style="margin-top:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)"><span>Abrimos a las</span><span class="tp">20:00</span></div></div>
-        <div style="position:absolute;left:16px;right:16px;bottom:34px"><div class="btn or">Avisar</div></div>
-      </div></div></div><p class="cap2"><b>Aviso</b> · gratis, a pantalla completa</p></div>
-    <div class="z9"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>12:31</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Nueva promo</span><span class="bx"></span></div>
-        <div style="padding:0 20px">
-          <div style="display:flex;justify-content:center"><div class="fly negro" style="width:176px;height:220px"><div class="fvp" style="transform:scale(.162963)"><div class="fk"><span>Promoción</span></div><div class="fbody"><p class="ftt fit">2×1 en aguas frescas de la casa</p><p class="fs">Solo hoy, de 2 a 4 pm</p></div><div class="ff"><b>Fonda Poblana</b><img src="img/p-blanco.png" alt="Patio"></div></div></div></div>
-          <div class="tchips"><span class="chip">Platillo especial</span><span class="chip on">Promoción</span><span class="chip">Evento</span><span class="chip">Nuevo en el menú</span></div>
-          <p class="flabel">Título</p>
-          <div class="field" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)"><span>2×1 en aguas frescas de la casa</span><span class="cnt">31/32</span></div>
-          <p class="flabel">Detalle</p>
-          <div class="field" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)"><span>Solo hoy, de 2 a 4 pm</span><span class="cnt">21/40</span></div>
-          <p class="flabel">Fondo</p>
-          <div class="swr">
-            <span class="swi"><i class="sq s-blanco" data-r=".2237" data-stroke="rgba(17,18,20,.16)"></i>Blanco</span>
-            <span class="swi"><i class="sq s-gris" data-r=".2237" data-stroke="rgba(17,18,20,.16)"><b></b></i>Gris</span>
-            <span class="swi on"><i class="sq s-negro" data-r=".2237" data-stroke="#F2612F" data-stroke-width="4"></i>Negro</span>
-            <span class="swi"><i class="sq s-foto ion" data-r=".2237">&#xf1dc;</i>Tu foto</span>
-          </div>
-        </div>
-        <div style="position:absolute;left:20px;right:20px;bottom:34px">
-          <div class="btn or">Publicar y avisar a 48</div>
-          <div class="btn tx">Solo descargar la imagen</div>
-        </div>
-      </div></div></div><p class="cap2"><b>Promo</b> · Pro</p></div>
-  </div>
-  <span class="pn">20</span>
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head n"><p class="ey"></p><h2 class="hl"><b>Aviso y promo.</b> Avisar es gratis. Promocionar con imagen es&nbsp;Pro.</h2></div>
+  <div class="a" style="left:120px;top:400px;width:400px"><p class="note"><b>Aviso</b><br>Arriba, cómo les llega; abajo, cómo se ve en tu ficha. En medio se elige uno: nada viene elegido y el botón dice qué&nbsp;falta.</p><p class="note"><b>Promoción</b><br>Un renglón de 40, detalles opcionales de 140 y una imagen cuadrada, como un post. Se ve en tu ficha 24&nbsp;horas.</p></div>
+  <div class="prow2" style="left:840px;top:236px;gap:40px"><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/avisar.jpg" alt="Aviso" style="width:290px;display:block"></div></div><p class="cap2"><b>Aviso</b> · gratis, a pantalla completa</p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp pr">
+      <div class="pr-nav"><span class="ion">&#xf229;</span><b>Promoción</b><span></span></div>
+      <div class="pr-card"><span class="pr-tile"><img src="img/p-negro.png" alt=""></span><div><div class="pr-hd"><b>Fonda Doña Rosa</b><small>36/40</small></div><p>Agua de jamaica gratis con tu comida</p></div></div>
+      <p class="pr-lbl">Detalles · opcional</p>
+      <div class="pr-field"><p>De 1 a 4 de la tarde, con cualquier comida corrida. Una por persona.</p><small>68/140</small></div>
+      <div class="pr-group"><span class="pr-ic ion">&#xf38f;</span><span class="pr-t">Agregar imagen</span><span class="ion pr-ch">&#xf23b;</span></div>
+      <p class="pr-lbl">Así se ve en tu ficha</p>
+      <div class="pr-note"><span class="ion">&#xf44f;</span><div><p>Agua de jamaica gratis con tu comida</p><small>De 1 a 4 de la tarde, con cualquier comida corrida. Una por persona.</small></div></div>
+      <div class="pr-bar"><div class="btn or">Enviar promoción</div></div>
+    </div></div></div><p class="cap2"><b>Promoción</b> · Pro, con detalles e imagen</p></div></div>
+  <p class="src">El aviso es captura de la app del 29 de diciembre de 2026. La promoción se dibujó del código (<code>app/aviso-especial.tsx</code>): en el navegador no&nbsp;abre.</p>
+  <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-p06" data-part="5">
-  <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head n"><p class="ey">Producto<em>06</em></p><h2 class="hl"><b>Prueba Pro.</b> Dentro de «Hoy», junto al dato que la justifica.</h2></div>
-  <div class="prow2" style="left:640px;top:110px"><div class="z9"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>18:04</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Hoy</span><span class="bx"></span></div>
-        <div class="ct" style="padding-top:0">
-          <div class="card">
-            <div class="srow"><span class="ibox"><i class="ion">&#xf377;</i></span><div class="sbody"><p class="stitle">Me gusta en platillos</p></div><span class="trail">11<i class="ion">&#xf23b;</i></span></div>
-            <div class="srow"><span class="ibox"><i class="ion">&#xf215;</i></span><div class="sbody"><p class="stitle">Reseñas nuevas</p></div><span class="trail">1<i class="ion">&#xf23b;</i></span></div>
-          </div>
-          <div class="card ups" style="margin-top:24px">
-            <span class="ibox acc"><i class="ion">&#xf44f;</i></span>
-            <div><b>Anuncia tu promo de mañana</b><p>Con Pro les llega a tus 48 seguidores. Los primeros 30 días son gratis.</p><span class="go">Prueba Pro</span></div>
-            <span class="x ion">&#xf24a;</span>
-          </div>
-          <p class="glabel">Lo que más gustó</p>
-          <div class="card">
-            <div class="srow"><span class="ibox n">1</span><div class="sbody"><p class="stitle" style="font-weight:600">Milanesa de res empanizada con papas a la francesa</p></div><span class="ct2" style="display:flex;gap:4px;align-items:center;font:600 16px/21px var(--ui);color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent)">&#xf36a;</i>6</span></div>
-            <div class="srow"><span class="ibox n">2</span><div class="sbody"><p class="stitle" style="font-weight:600">Agua de horchata</p></div><span class="ct2" style="display:flex;gap:4px;align-items:center;font:600 16px/21px var(--ui);color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent)">&#xf36a;</i>4</span></div>
-            <div class="srow"><span class="ibox n">3</span><div class="sbody"><p class="stitle" style="font-weight:600">Pastel de tres leches</p></div><span class="ct2" style="display:flex;gap:4px;align-items:center;font:600 16px/21px var(--ui);color:var(--soft)"><i class="ion" style="font-size:14px;color:var(--accent)">&#xf36a;</i>3</span></div>
-          </div>
-        </div>
-      </div></div></div></div></div>
-  <ul class="a rl" style="left:1010px;top:150px;width:470px">
-    <li><b>Después del valor</b>Aparece con 10 seguidores y 5 menús publicados.</li>
-    <li><b>En contexto</b>Junto al dato; fuera del flujo de publicar.</li>
-    <li><b>Siempre se cierra</b>Con la ×. Cerrada, vuelve en 30 días.</li>
-    <li><b>Sin presión</b>Sin cuenta regresiva ni precio tachado.</li>
-    <li><b>Una a la vez</b>Una sola en la app. Nunca por notificación.</li>
-    <li><b>Al tocar</b>Abre Tu plan con precio, periodo y enlaces.</li>
-  </ul>
-  <span class="pn">21</span>
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head n"><p class="ey"></p><h2 class="hl"><b>Prueba Pro.</b> Hoy no está en la app: Pro se ve en Tu&nbsp;plan.</h2></div>
+  <p class="a tagx" style="left:120px;top:330px">No está en la app</p>
+  <div class="a" style="left:120px;top:400px;width:400px"><p class="note"><b>Lo que se dibujó</b><br>Un recuadro dentro de Hoy, «Anuncia tu promo de mañana», con «Prueba Pro». En el código no existe: ni en <code>app/hoy.tsx</code> ni en&nbsp;<code>components/</code>.</p><p class="note"><b>Lo que hay</b><br>Pro se ve en Tu plan, desde Ajustes: Gratis y Fundadores, por invitación. Hoy no ofrece&nbsp;Pro.</p><p class="note"><b>Lo que sigue</b><br>Se decide con el estudio de precios, en la Parte&nbsp;7.</p></div>
+  <div class="prow2" style="left:840px;top:236px;gap:40px"><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/hoy.jpg" alt="Hoy" style="width:290px;display:block"></div></div><p class="cap2"><b>Hoy</b> · sin recuadro de Pro</p></div><div class="z8"><div class="phone"><div class="screen"><img src="img/app29/plan.jpg" alt="Tu plan" style="width:290px;display:block"></div></div><p class="cap2"><b>Tu plan</b> · donde hoy se ve Pro</p></div></div>
+  <p class="src">Capturas de la app del 29 de diciembre de 2026, en el navegador.</p>
+  <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-p07" data-part="5">
-  <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head n"><p class="ey">Producto<em>07</em></p><h2 class="hl"><b>Mostrar en caja.</b> Quien atiende toca «Canjear».</h2></div>
-  <div class="a" style="left:120px;top:380px;width:400px"><p class="note">El sello se gana al escanear el cartel del lugar. Un canje por persona y promoción.</p></div>
-  <div class="prow2" style="left:820px;top:110px;gap:40px">
-    <div class="z9"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>13:20</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx"></span><span class="tt">Mostrar en caja</span><span class="act">Listo</span></div>
-        <div class="ct">
-          <div class="card pass">
-            <div class="ph"><img src="img/p-negro.png" alt=""><b>Fonda Poblana</b><span class="lb">Promo</span></div>
-            <p class="t-title" style="margin-top:14px">2×1 en aguas frescas de la casa</p>
-            <div class="pmeta"><i class="ion">&#xf5de;</i>Hoy hasta las 16:00</div>
-            <div class="hair"></div>
-            <div class="redeem"><p>Para quien atiende</p><div class="btn or">Canjear</div></div>
-            <div class="hair"></div>
-            <div class="ms"><i class="sq on" data-r=".2237"></i><i class="sq on" data-r=".2237"></i><i class="sq on" data-r=".2237"></i><i class="sq on" data-r=".2237"></i><i class="sq on" data-r=".2237"></i><i class="sq" data-r=".2237"></i><i class="sq" data-r=".2237"></i><i class="sq" data-r=".2237"></i><span>5 de 8 sellos</span></div>
-          </div>
-        </div>
-      </div></div></div><p class="cap2"><b>Pase</b></p></div>
-    <div class="z9"><div class="phone"><div class="screen"><div class="vp">
-        <div class="sb"><span>13:20</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-        <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Tus sellos</span><span class="bx"></span></div>
-        <div class="ct">
-          <div class="card stamp">
-            <div class="ph"><b>Fonda Poblana</b><span class="lb" style="text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;color:var(--soft)">5 de 8</span></div>
-            <div class="slots">
-              <span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span><span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span><span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span><span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span>
-              <span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span><span class="slot sq" data-r=".2237"></span><span class="slot sq" data-r=".2237"></span><span class="slot sq" data-r=".2237"></span>
-            </div>
-            <div class="reward"><i class="ion">&#xf338;</i>Al juntar 8: una comida corrida gratis</div>
-          </div>
-          <div class="card stamp" style="margin-top:12px">
-            <div class="ph"><b>Cocina Económica Doña Mary</b><span class="lb" style="text-transform:none;letter-spacing:0;font-size:13px;font-weight:400;color:var(--soft)">6 de 6</span></div>
-            <div class="slots">
-              <span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span><span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span><span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span><span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span>
-              <span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span><span class="slot sq on" data-r=".2237"><img src="img/p-blanco.png" alt=""></span>
-            </div>
-            <div class="reward"><i class="ion">&#xf338;</i>Agua del día gratis · lista para canjear</div>
-          </div>
-        </div>
-      </div></div></div><p class="cap2"><b>Tus sellos</b></p></div>
-  </div>
-  <span class="pn">22</span>
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head n"><p class="ey"></p><h2 class="hl"><b>Mostrar en caja.</b> Quien atiende toca&nbsp;«Canjear».</h2></div>
+  <p class="a tagx" style="left:120px;top:330px">Propuesta sin construir</p>
+  <div class="a" style="left:120px;top:400px;width:400px"><p class="note"><b>Dónde existe</b><br>En ninguna parte del código: no hay pantalla, ruta ni tabla de sellos. La estrategia de calle deja «Canjear» fuera de la primera vuelta; se prueba en la semana 3 solo si la demanda va&nbsp;baja.</p><p class="note"><b>Como Divan</b><br>La interfaz sin color; el número grande en regular y su unidad chica, en gris. El acento sale una vez: el botón en el pase y el sello que sigue en la&nbsp;lista.</p><p class="note"><b>La regla</b><br>El sello se gana al escanear el cartel del lugar. Un canje por persona y&nbsp;promoción.</p></div>
+  <div class="prow2" style="left:840px;top:236px;gap:40px"><div class="z8"><div class="phone"><div class="screen"><div class="vp cj">
+      <div class="pr-nav"><span></span><b>Mostrar en caja</b><span class="cj-done">Listo</span></div>
+      <div class="cj-card">
+        <p class="cj-place"><img src="img/p-negro.png" alt="">Fonda Poblana</p>
+        <p class="cj-hl">2×1 en aguas frescas <span>hoy hasta las 16:00</span></p>
+        <div class="cj-n"><b>5</b><span>/8 sellos</span></div>
+        <div class="cj-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+        <p class="cj-lbl">Para quien atiende</p>
+        <div class="btn or">Canjear</div>
+      </div>
+    </div></div></div><p class="cap2"><b>Pase</b> · se le muestra a quien atiende</p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp cj">
+      <div class="pr-nav"><span class="ion">&#xf229;</span><b>Tus sellos</b><span></span></div>
+      <p class="cj-top">Te falta <b>1 sello</b> para tu próxima comida.</p>
+      <div class="cj-card">
+        <p class="cj-place">Cocina Económica Doña Mary</p>
+        <div class="cj-n"><b>7</b><span>/8</span></div>
+        <div class="cj-dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="nx"></i></div>
+        <p class="cj-sub">Al juntar 8: una comida corrida&nbsp;gratis</p>
+      </div>
+      <div class="cj-card">
+        <p class="cj-place">Chochilocos de Neza Iztapalapa y Antojitos de la&nbsp;Güera</p>
+        <div class="cj-n"><b>2</b><span>/10</span></div>
+        <div class="cj-dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="cj-sub">Al juntar 10: un agua del día&nbsp;gratis</p>
+      </div>
+    </div></div></div><p class="cap2"><b>Tus sellos</b> · el acento, solo en el que sigue</p></div></div>
+  <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-p08" data-part="5">
@@ -2133,29 +2133,21 @@
     </div></div></div><p class="cap2"><b>Bienvenida</b> · el código, al abrir Patio</p></div>
     <div class="z8"><div class="phone"><div class="screen"><div class="vp uiv">
       <div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div>
-      <div class="nav"><span class="bx ion">&#xf229;</span><span class="tt"></span><span class="bx"></span></div>
-      <p class="t-screen" style="margin:4px 16px 0">Ajustes</p>
-      <div class="ul"><span>Perfil</span></div>
-      <div class="ug">
-        <div class="ur"><span class="ut"><i class="ion">&#xf4ac;</i></span><div class="ub"><div class="uc"><span>Editar perfil</span><small>Nombre, foto y descripción</small></div><i class="ion uh">&#xf23b;</i></div></div>
-        <div class="ur"><span class="ut"><i class="ion">&#xf3c8;</i></span><div class="ub"><div class="uc"><span>Perfil privado</span><small>Solo tus seguidores aprobados ven tus listas</small></div><span class="tg"></span></div></div>
+      <p class="og-k">WhatsApp</p>
+      <div class="og-wa">
+        <div class="og-card"><div class="og-img"><img src="../assets/images/logo-negro.png" alt=""><p>Descubre qué comer cerca de&nbsp;ti.</p></div><div class="og-t"><b>Fonda Doña Rosa te invita a&nbsp;Patio</b><span>Código K7M2QX: publica tu menú tres días y ganan un mes de&nbsp;Pro.</span><small>patiosabe.com</small></div></div>
+        <p>Entra con mi código: <u>patiosabe.com/invita/K7M2QX</u></p><small class="og-h">13:18</small>
       </div>
-      <div class="ul"><span>Invitaciones</span></div>
-      <div class="ug">
-        <div class="ur"><span class="ut"><i class="ion">&#xf4a7;</i></span><div class="ub"><div class="uc"><span>Invita a tus amigos</span><small>2 personas llegaron con tu código</small></div><i class="ion uh">&#xf23b;</i></div></div>
-        <div class="ur"><span class="ut"><i class="ion">&#xf536;</i></span><div class="ub"><div class="uc"><span>Invita a tu fonda</span><small>Para ver su menú del día en Patio</small></div><i class="ion uh">&#xf23b;</i></div></div>
-        <div class="ur"><span class="ut"><i class="ion">&#xf5db;</i></span><div class="ub"><div class="uc"><span>Tengo un código</span><small>Si alguien te invitó a Patio</small></div><i class="ion uh">&#xf23b;</i></div></div>
-      </div>
-      <div style="height:24px"></div>
-      <div class="ug"><div class="ur"><span class="ut"><i class="ion">&#xf5a8;</i></span><div class="ub"><div class="uc"><span>¿Tienes un negocio?</span><small>Publica tu menú gratis</small></div><i class="ion uh">&#xf23b;</i></div></div></div>
-    </div></div></div><p class="cap2"><b>Ajustes del comensal</b> · amigos y su fonda</p></div>
+      <p class="og-k">iMessage</p>
+      <div class="og-im"><div class="og-img"><img src="../assets/images/logo-negro.png" alt=""><p>Descubre qué comer cerca de&nbsp;ti.</p></div><div class="og-t2"><b>Fonda Doña Rosa te invita a&nbsp;Patio</b><small>patiosabe.com</small></div></div>
+    </div></div></div><p class="cap2"><b>Con el dominio</b> · la vista previa del enlace</p></div>
   </div>
   <ul class="a rl" style="left:1216px;top:236px;width:264px">
     <li><b>Seis letras y números</b>Sin 0, O, 1 ni I: se dicta por teléfono sin dudas.</li>
-    <li><b>Un mes de Pro</b>El negocio que llega con un código lo gana al publicar su menú tres días distintos; si lo invitó otro negocio, ese también (hasta 12 al año).</li>
-    <li><b>Comensales</b>Invitan a sus amigos y a su fonda. No ganan Pro: quien llega sale primero en sus sugerencias.</li>
-    <li><b>Dónde va</b>«Tengo un código» al abrir Patio (Jev: 71&nbsp;% sin batallar) y en Ajustes los primeros 30 días. Sin cuenta, se guarda y se usa al entrar.</li>
-    <li><b>Firmado</b>A un negocio, el mensaje largo con el nombre de quien invita (confía 53&nbsp;% contra 19&nbsp;%); a los amigos, corto y sin firma: WhatsApp ya dice quién lo manda.</li>
+    <li><b>Un mes de Pro</b>Al publicar su menú tres días, para el negocio que llega y para el que lo invitó (hasta 12 al&nbsp;año).</li>
+    <li><b>Dónde va</b>«Tengo un código» al abrir Patio (Jev: 71&nbsp;% sin batallar) y en Ajustes los primeros 30&nbsp;días.</li>
+    <li><b>El enlace</b>Hoy lleva las dos tiendas. Con la web de patiosabe.com, uno solo con su imagen: el logo y la&nbsp;firma.</li>
+    <li><b>Firmado</b>A un negocio, con el nombre de quien invita (confía 53&nbsp;% contra 19&nbsp;%); a amigos y a su fonda, corto y sin&nbsp;firma.</li>
   </ul>
   <span class="pn"></span>
 </section>
@@ -2445,19 +2437,19 @@
   const STATUS = { app: ['En la app', 's-app'], dis: ['Diseñado', 's-dis'], falta: ['Falta', 's-falta'], ren: ['Renovar', 's-ren'] };
   const ITEMS = [
     ['Listas', 'Lista editorial y Personas que sigues', 'app'],
-    ['Crecimiento', 'Entrar con Apple y Google', 'dis'], ['Crecimiento', 'Invitaciones con código', 'app'], ['Crecimiento', 'Sugerencias para ti', 'app'], ['Crecimiento', 'Correos', 'dis'], ['Crecimiento', 'Calificar Patio en la tienda', 'dis'],
+    ['Crecimiento', 'Entrar con Apple y Google (apagado)', 'app'], ['Crecimiento', 'Invitaciones con código', 'app'], ['Crecimiento', 'Sugerencias para ti', 'app'], ['Crecimiento', 'Correos', 'app'], ['Crecimiento', 'Calificar Patio en la tienda', 'app'],
     ['Interfaz', 'Caja, fila y recuadro', 'app'], ['Interfaz', 'Barra, hoja y menú', 'app'], ['Interfaz', 'Gestos de lista', 'app'], ['Interfaz', 'Elegir: opciones y días', 'app'], ['Interfaz', 'Botones y campos', 'app'], ['Interfaz', 'Esquinas y contorno', 'app'], ['Interfaz', 'Vacío y «Reintentar»', 'app'], ['Interfaz', 'Cargar: forma y rueda', 'app'], ['Interfaz', 'Prueba de medidas', 'app'],
     ['Marca', 'Logotipo y la P', 'app'], ['Marca', 'Ícono de la app', 'app'], ['Marca', 'Pantalla de arranque', 'app'], ['Marca', 'Tipografía con licencia', 'ren'], ['Marca', 'Iconos de giros', 'app'], ['Marca', 'Ícono de Mi Patio', 'app'],
     ['Entrada', 'Fotos botánicas', 'app'], ['Entrada', 'Onboarding', 'app'], ['Entrada', 'Portadas de artistas', 'falta'],
-    ['Mapa', 'Pines', 'app'], ['Mapa', 'Tianguis', 'falta'],
+    ['Mapa', 'Pines', 'app'], ['Mapa', 'Tianguis', 'app'],
     ['Menú', 'Cuadrito de fecha', 'app'], ['Menú', 'Hojas del menú 9:16', 'app'], ['Menú', 'Página web del lugar', 'falta'],
-    ['Ficha', 'Foto del lugar', 'app'], ['Ficha', 'Logo del negocio', 'app'], ['Ficha', 'Portadas por giro', 'dis'], ['Ficha', 'Línea de datos', 'app'], ['Ficha', 'Renglón de dirección', 'app'], ['Ficha', 'Logros', 'falta'], ['Ficha', 'Sello de verificación', 'dis'], ['Ficha', 'Sello Fundador', 'dis'], ['Ficha', 'Número del lugar', 'falta'],
+    ['Ficha', 'Foto del lugar', 'app'], ['Ficha', 'Logo del negocio', 'app'], ['Ficha', 'Portadas por giro', 'dis'], ['Ficha', 'Línea de datos', 'app'], ['Ficha', 'Renglón de dirección', 'app'], ['Ficha', 'Logros', 'falta'], ['Ficha', 'Sello de verificación', 'app'], ['Ficha', 'Sello Fundador', 'dis'], ['Ficha', 'Número del lugar', 'falta'],
     ['Avisos', 'Aviso de operación', 'app'], ['Avisos', 'Aviso de Patio, en gris', 'app'], ['Avisos', 'Flyers', 'dis'], ['Avisos', 'Notificaciones', 'app'],
-    ['Negocio', 'Hoy', 'app'], ['Negocio', 'Prueba Pro', 'dis'], ['Negocio', 'Resumen de las 18:00', 'app'],
-    ['Caja', 'Pase «Canjear»', 'dis'], ['Caja', 'Tarjeta de sellos', 'dis'],
-    ['Calle', 'Cartel con QR', 'dis'], ['Calle', 'Sticker de ventana', 'dis'], ['Calle', 'Sello Fundador impreso', 'dis'],
+    ['Negocio', 'Hoy', 'app'], ['Negocio', 'Prueba Pro, sin construir', 'dis'], ['Negocio', 'Resumen de las 18:00', 'app'],
+    ['Caja', 'Pase «Canjear», sin construir', 'dis'], ['Caja', 'Tarjeta de sellos, sin construir', 'dis'],
+    ['Calle', 'Cartel con QR', 'dis'], ['Calle', 'Pieza de ventana', 'dis'], ['Calle', 'Sello Fundador impreso', 'dis'],
     ['Tiendas', 'Gráfico destacado de Play', 'ren'], ['Tiendas', 'Capturas de App Store y Play', 'falta'], ['Tiendas', 'Video de ubicación', 'falta'],
-    ['Redes', 'Artes de junio', 'ren'], ['Redes', 'Redes y publicaciones', 'falta'],
+    ['Redes', 'Artes de junio', 'ren'], ['Redes', 'Redes y publicaciones', 'dis'],
     ['Web', 'Página de descarga', 'falta'], ['Web', 'Privacidad, términos y eliminar cuenta', 'dis'],
   ];
   document.getElementById('legend').innerHTML = Object.entries(STATUS).map(([k, [l, c]]) => `<span><i class="dot ${c}"></i>${l} <b>${ITEMS.filter((i) => i[2] === k).length}</b></span>`).join('');

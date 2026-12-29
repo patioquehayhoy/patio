@@ -116,7 +116,7 @@ def opcion_a():
             + card('Gratis', 'Para que te encuentren hoy.', '$0', 'siempre', benefits(FREE_NEW), badge('Tu plan'))
             + card('Pro', 'Para que vuelvan y te conozca la colonia.', '$89', 'al mes',
                    '<div class="save">o $890 al año: ahorras $178</div>' + button('Probar 30 días gratis') + fine(TRIAL)
-                   + benefits(PRO_NEW, lead='todo lo de Gratis, más:'), badge('Recomendado'), highlight=True)
+                   + benefits(PRO_NEW, lead='Todo lo de Gratis, más:'), badge('Recomendado'), highlight=True)
             + row_link('¿Sin mensualidad?', '3 promociones por $49') + founders() + legal())
 
 
@@ -132,7 +132,7 @@ def opcion_b():
                    '<div class="unitp">8 promociones · $11 cada una</div><div class="save">Por $40 más que un empujón, 5 promociones'
                    ' más y que te vea quien come&nbsp;cerca.</div>' + button('Probar 30 días gratis') + fine(TRIAL)
                    + benefits(['Que la vea quien come cerca y todavía no te sigue', 'Un platillo recomendado en tu ficha',
-                               '10 lecturas con foto al día'], lead='todo lo de diario, más:', more=False),
+                               '10 lecturas con foto al día'], lead='Todo lo de diario, más:', more=False),
                    badge('Recomendado'), highlight=True, big=True)
             + card('Todo el año', 'Para quien ya es de casa.', '$890', 'al año',
                    '<div class="unitp">Casa llena a $74 al mes · ahorras $178</div>' + button('Elegir todo el año', 'neutral'), big=True)
@@ -158,13 +158,13 @@ def opcion_c(name='Fonda Poblana', follow='312', near='1,240'):
     return ('<div class="title">Elige tu plan</div>' + strip(name, 'Hoy el café va gratis con la comida')
             + f'<div class="two"><span style="color:{s}">Con Pro, tu promoción llega a</span> {follow}&nbsp;personas que te siguen'
             f' <span style="color:{s}">y a</span> {near}&nbsp;que comen cerca.</div>'
-            + '<div class="glabel">elige cómo</div><div class="box">'
+            + '<div class="glabel">Elige cómo</div><div class="box">'
             + choice('Gratis', '1 promoción al mes, a quien te sigue', '$0')
             + choice('Pro', '8 al mes, también a quien come cerca', '$89 al mes', True, badge('Recomendado'))
             + choice('3 promociones', 'Sin mensualidad, cuando las necesites', '$49') + '</div>'
             + '<div style="height:16px"></div>' + button('Probar 30 días gratis')
             + fine('Primer cobro el 28 de enero: $89. Te avisamos 5 días antes. Cancela cuando&nbsp;quieras.')
-            + '<div class="glabel">antes de elegir</div><div class="box pad">'
+            + '<div class="glabel">Antes de elegir</div><div class="box pad">'
             + f'<div class="tl">{ic("shield-checkmark-outline", 20, s)}<span>Si cancelas, tu menú, tus seguidores y tus reseñas se&nbsp;quedan.</span></div>'
             + f'<div class="tl">{ic("checkmark-circle-outline", 20, s)}<span>Si mandas una promoción al mes, con Gratis te&nbsp;alcanza.</span></div>'
             + '</div>' + founders() + legal())

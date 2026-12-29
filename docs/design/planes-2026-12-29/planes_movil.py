@@ -43,11 +43,11 @@ def reach(follow, near):
 
 def timeline(items):
     dots = ''.join(f'<div class="tm"><div class="td"><i></i></div><div><b>{a}</b><span>{b}</span></div></div>' for a, b in items)
-    return f'<div class="glabel">cómo se cobra</div><div class="box pad tml">{dots}</div>'
+    return f'<div class="glabel">Cómo se cobra</div><div class="box pad tml">{dots}</div>'
 
 
 def before():
-    return ('<div class="glabel">antes de elegir</div><div class="box pad">'
+    return ('<div class="glabel">Antes de elegir</div><div class="box pad">'
             + f'<div class="tl">{ic("shield-checkmark-outline", 20, S)}<span>Si cancelas, tu menú, tus seguidores y tus reseñas se&nbsp;quedan.</span></div>'
             + f'<div class="tl">{ic("checkmark-circle-outline", 20, S)}<span>Si mandas una promoción al mes, con Gratis te&nbsp;alcanza.</span></div>'
             + '</div>')
@@ -104,7 +104,7 @@ def opcion_2(annual=True):
             + strip('Fonda Poblana', 'Hoy el café va gratis con la comida')
             + f'<div class="rch"><div><b>312</b><span>te siguen</span></div><div><b>1,240</b><span>comen cerca</span></div>'
               f'<div><b>8</b><span>al mes</span></div></div>'
-            + '<div class="lead">todo lo de Gratis, más:</div><div class="bfs">'
+            + '<div class="lead">Todo lo de Gratis, más:</div><div class="bfs">'
             + ''.join(f'<div class="bf">{ic("checkmark", 20, T["accent"])}<span>{x}</span></div>' for x in
                       ('Un platillo recomendado en tu ficha', '10 lecturas con foto al día'))
             + '</div></div>' + timeline(TL_YEAR if annual else TL_MONTH) + before() + legal() + '<div style="height:120px"></div>')

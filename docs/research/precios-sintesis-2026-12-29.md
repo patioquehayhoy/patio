@@ -44,6 +44,9 @@ sostiene.
      suscripciones.
    - También se puede vender en persona por transferencia, con factura, si la compra dentro de la app
      sigue a la venta y la app no manda a pagar por fuera (Apple 3.1.3(b)).
+   - **Decidido por Parco (29 dic 2026): sí.** No se construye nada en Patio: es el pago de la
+     tienda. Se dice en la pantalla Plan («¿Sin tarjeta?») y se le explica al negocio en persona.
+     Antes de prometerlo, confirmar que el efectivo en OXXO de Google Play sirve para pagar Pro cada mes.
 5. **Dos fuentes de dinero para después, sin cobrarle más a la cocina:**
    - las marcas que le venden a la cocina (refrescos y cerveza ya pagan por digitalizar la tiendita),
      a partir de unas 200 cocinas activas y 20 mil personas al mes;

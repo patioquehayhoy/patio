@@ -60,7 +60,7 @@ export const PosterCard = forwardRef<View, PosterData & { fecha: string; busines
           <View key={section.id} style={(sectionIndex > 0 || menuPrices.length > 1) && s.menuSection}>
             <View style={s.menuSectionHead}>
               <Text style={[s.menuSectionTitle, { flex: 1 }]}>{sectionDisplayName(section.nombre)}</Text>
-              {!!section.precio.trim() && <Text style={s.menuSectionTitle}>${section.precio.trim()}</Text>}
+              {!!section.precio.trim() && <Text style={s.menuSectionPrice}>${section.precio.trim()}</Text>}
             </View>
             {section.platillos.map((dish) => (
               <View key={dish.id} style={s.menuRow}>
@@ -84,13 +84,13 @@ export const PosterCard = forwardRef<View, PosterData & { fecha: string; busines
               {first && (
                 <View style={s.menuSectionHead}>
                   <Text style={[s.menuSectionTitle, { flex: 1 }]}>La carta</Text>
-                  {merged && !!price && <Text style={s.menuSectionTitle}>{price}</Text>}
+                  {merged && !!price && <Text style={s.menuSectionPrice}>{price}</Text>}
                 </View>
               )}
               {!merged && (
                 <View style={s.menuSectionHead}>
                   <Text style={[s.menuSectionTitle, { flex: 1 }]}>{sectionDisplayName(section.nombre)}</Text>
-                  {!!price && <Text style={s.menuSectionTitle}>{price}</Text>}
+                  {!!price && <Text style={s.menuSectionPrice}>{price}</Text>}
                 </View>
               )}
               {section.platillos.map((dish) => (
@@ -109,9 +109,9 @@ export const PosterCard = forwardRef<View, PosterData & { fecha: string; busines
 
       {/* Firma: Patio solo en su renglón y, a 8, el par de marca en gris, como el cierre de
           un carrusel; sin rayita ni línea: la caja de arriba ya separa (Parco, 4 dic). */}
-      <View style={s.posterFoot} accessible accessibilityLabel="Patio. ¿Qué hay hoy? Saaaaaaabes.">
+      <View style={s.posterFoot} accessible accessibilityLabel="Patio. Descubre qué comer cerca de ti.">
         <Image source={WORDMARK} style={s.posterWordmark} resizeMode="contain" />
-        <Text style={s.posterSign} allowFontScaling={true}>{noWidow('¿Qué hay hoy? Saaaaaaabes.')}</Text>
+        <Text style={s.posterSign} allowFontScaling={true}>{noWidow('Descubre qué comer cerca de ti.')}</Text>
       </View>
     </View>
   );
@@ -121,7 +121,7 @@ const s = StyleSheet.create({
   poster: { borderRadius: Radius.sheet, borderCurve: 'continuous', backgroundColor: LIGHT.bg, overflow: 'hidden', shadowColor: '#000', shadowOffset: { width: 0, height: 24 }, shadowOpacity: 0.24, shadowRadius: 34, elevation: 12 },
   posterHead: { paddingHorizontal: 28, paddingTop: 24, paddingBottom: 16 },
   posterPrice: { marginTop: 8, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 16 },
-  menuSectionHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 4 },
+  menuSectionHead: { flexDirection: 'row', alignItems: 'baseline', gap: 8, marginBottom: 4 },
   posterPriceLabel: { flexShrink: 1, fontSize: 15, lineHeight: 20, color: LIGHT.inkSoft },
   posterPriceValue: { ...Type.metricUnit, color: LIGHT.ink, fontVariant: ['tabular-nums'] },
   posterDate: { ...Type.label, color: LIGHT.accent, marginBottom: 4 },
@@ -132,11 +132,13 @@ const s = StyleSheet.create({
   contour: { ...StyleSheet.absoluteFillObject, borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: 1, borderColor: 'rgba(0,0,0,0.12)' },
   menuSection: { marginTop: 16 },
   cartaStart: { marginTop: 16, paddingTop: 16, borderTopWidth: 1, borderTopColor: 'rgba(0,0,0,0.12)' },
-  menuSectionTitle: { ...Type.label, color: LIGHT.accent },
+  // Opción B (Parco, 28 dic 2026): secciones en tinta y precios en regular, en su columna; el naranja, solo en la fecha.
+  menuSectionTitle: { ...Type.label, color: LIGHT.ink },
+  menuSectionPrice: { fontSize: 15, lineHeight: 20, color: LIGHT.ink, fontVariant: ['tabular-nums'] },
   menuRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 12, paddingVertical: 4 },
   menuRowName: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: LIGHT.ink },
   menuRowDescription: { fontSize: 13, lineHeight: 18, color: LIGHT.inkSoft },
-  menuRowPrice: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: LIGHT.ink, fontVariant: ['tabular-nums'] },
+  menuRowPrice: { fontSize: 15, lineHeight: 20, color: LIGHT.ink, fontVariant: ['tabular-nums'] },
   unavailableName: { color: LIGHT.inkSoft, textDecorationLine: 'line-through' },
   unavailableLabel: { fontSize: 13, lineHeight: 20, fontWeight: '500', color: LIGHT.inkSoft },
   posterFoot: { paddingHorizontal: 28, paddingVertical: 16, alignItems: 'center', gap: 8 },

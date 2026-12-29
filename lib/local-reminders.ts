@@ -188,7 +188,7 @@ async function syncLunchReminder() {
   if (!await getReminder('lunch')) return;
   await N.scheduleNotificationAsync({
     identifier: 'lunch-reminder',
-    content: { title: '¿Qué hay hoy?', body: 'Saaaaaaabes.', data: { route: '/explorar' } },
+    content: { title: 'Hora de comer', body: 'Descubre qué comer cerca de ti.', data: { route: '/explorar' } },
     trigger: { type: N.SchedulableTriggerInputTypes.DAILY, hour: LUNCH_HOUR, minute: 0, channelId: 'default' },
   });
 }

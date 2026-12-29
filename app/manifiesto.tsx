@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Fonts, Layout, type Theme, Type, useTheme } from '@/lib/theme';
+import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 function makeStyles(t: Theme) {
@@ -28,7 +28,6 @@ function makeStyles(t: Theme) {
     closing: { alignItems: 'center', marginTop: 32 },
     // 20 pt: el mínimo de la fuente de marca; remate, no titular.
     intro: { ...Type.storySection, color: t.text, textAlign: 'center' },
-    introSub: { ...Type.storySection, fontFamily: Fonts.editorialItalic, color: t.accent, textAlign: 'center' },
     // Sin líneas entre bloques (un solo sistema): el aire los separa, 24 entre uno y
     // otro; título y texto son una unidad, a 4.
     block: { marginTop: 24 },
@@ -94,10 +93,9 @@ export default function ManifiestoScreen() {
             </Text>
           </View>
         </View>
-        {/* Par de marca como remate: libera el arranque y cierra la lectura. */}
+        {/* El nombre como remate (Parco, 28 dic 2026: sale el par «¿Qué hay hoy?» + «Saaaaaaabes.»). */}
         <View style={s.closing}>
-          <Text style={s.intro} allowFontScaling={true}>{noWidow('¿Qué hay hoy?')}</Text>
-          <Text style={s.introSub} allowFontScaling={true}>Saaaaaaabes.</Text>
+          <Text style={s.intro} allowFontScaling={true}>{noWidow('Patio sabe.')}</Text>
         </View>
       </ScrollView>
     </View>

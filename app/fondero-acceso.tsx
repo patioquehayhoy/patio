@@ -18,7 +18,7 @@ import { isValidEmail } from '@/lib/auth-links';
 import { completeOnboarding, getUserRole, saveUserRole, type UserRole } from '@/lib/entry-flow';
 import { supabase } from '@/lib/supabase';
 import { Colors } from '@/lib/colors';
-import { Fonts, Layout, Motion, Radius, Type } from '@/lib/theme';
+import { Layout, Motion, Radius, Type } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Acceso de quien publica — decisión 2026-07-18 (Alejandro): mix A+B.
@@ -171,8 +171,7 @@ export default function FonderoAccesoScreen() {
         <View>
           <Image source={LOGO_BLANCO} style={s.logo} resizeMode="contain" accessible accessibilityLabel="Patio" />
           <View style={s.pairBelow}>
-            <Text style={s.claim} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{noWidow('¿Qué hay hoy?')}</Text>
-            <Text style={s.tagline} allowFontScaling={true}>Saaaaaaabes.</Text>
+            <Text style={s.claim} allowFontScaling={true} maxFontSizeMultiplier={1.4}>{'Descubre qué comer\ncerca de\u00A0ti.'}</Text>
           </View>
         </View>
       </Animated.View>
@@ -276,7 +275,6 @@ const s = StyleSheet.create({
   logo: { width: 230, height: 86 },
   pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 12 },
   claim: { ...Type.storySection, textAlign: 'center', color: DARK.text },
-  tagline: { ...Type.storySection, fontFamily: Fonts.editorialItalic, textAlign: 'center', color: DARK.textSecondary },
 
   // Texto a la izquierda, como el acceso del comensal (16 dic 2026); los vínculos chicos bajo
   // los botones a lo ancho, al centro.

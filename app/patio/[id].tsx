@@ -231,7 +231,7 @@ function makeStyles(t: Theme) {
     group: { marginBottom: 12 },
     groupHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
     groupTitle: { ...Type.section, color: t.text },
-    groupPrice: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: t.text, fontVariant: ['tabular-nums'] },
+    groupPrice: { fontSize: 17, lineHeight: 22, color: t.text, fontVariant: ['tabular-nums'] },
     cartaTitleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
     cartaHead: { paddingTop: 16, marginBottom: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, gap: 2 },
     cartaTitle: { ...Type.title, color: t.text },
@@ -246,7 +246,8 @@ function makeStyles(t: Theme) {
     groupItemName: { flex: 1, fontSize: 16, fontWeight: '700', color: t.text, lineHeight: 21 },
     dishPhotoMark: { fontSize: 15, lineHeight: 20 },
     groupItemDescription: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
-    groupItemPrice: { fontSize: 16, lineHeight: 21, fontWeight: '700', color: t.text },
+    // El precio es un dato: en regular, en su columna (opción B, Parco, 28 dic 2026); la seminegrita es del nombre.
+    groupItemPrice: { fontSize: 16, lineHeight: 21, color: t.text, fontVariant: ['tabular-nums'] },
     soldOutName: { color: t.textSecondary, textDecorationLine: 'line-through' },
     soldOutPrice: { fontWeight: '500', color: t.textSecondary },
     // Se acabó por hoy: el menú entero baja un tono y se sigue leyendo (sin opacidad).

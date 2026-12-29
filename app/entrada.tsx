@@ -9,8 +9,7 @@ import { TextButton } from '@/components/text-button';
 import { openBusinessDoor } from '@/lib/business-door';
 import { saveUserRole } from '@/lib/entry-flow';
 import { Colors } from '@/lib/colors';
-import { Fonts, Layout, Type } from '@/lib/theme';
-import { noWidow } from '@/lib/typography';
+import { Layout, Type } from '@/lib/theme';
 
 // Se calcula al cargar el módulo (cada cierre/apertura de la app vuelve a
 // ejecutar este archivo desde cero) — así siempre muestra cuándo se cargó
@@ -88,8 +87,7 @@ export default function EntradaScreen() {
         <View>
           <Image source={LOGO_BLANCO} style={s.logo} resizeMode="contain" accessible accessibilityLabel="Patio" />
           <View style={s.pairBelow} onLayout={(event) => setPairHeight(event.nativeEvent.layout.height)}>
-            <Text style={s.claim} allowFontScaling={true}>{noWidow('¿Qué hay hoy?')}</Text>
-            <Text style={s.tagline} allowFontScaling={true}>Saaaaaaabes.</Text>
+            <Text style={s.claim} allowFontScaling={true}>{'Descubre qué comer\ncerca de\u00A0ti.'}</Text>
           </View>
         </View>
       </View>
@@ -133,7 +131,6 @@ const s = StyleSheet.create({
   logo: { width: 230, height: LOGO_HEIGHT },
   pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 16 },
   claim: { ...Type.storySection, textAlign: 'center', color: Colors.textDark },
-  tagline: { ...Type.storySection, fontFamily: Fonts.editorialItalic, textAlign: 'center', color: Colors.textSecondaryDark },
   actions: { alignItems: 'center', gap: 4 },
   cta: { alignSelf: 'stretch' },
   devVersion: { marginTop: 6, fontSize: 11, lineHeight: 14, fontWeight: '700', color: 'rgba(248,248,245,0.35)' },

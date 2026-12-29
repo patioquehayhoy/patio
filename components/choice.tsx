@@ -92,7 +92,7 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
         return (
           <TouchableOpacity
             key={option.key}
-            style={[s.segment, minWidth ? { minWidth } : s.segmentFill, on && [s.segmentOn, { backgroundColor: theme.raised }]]}
+            style={[s.segment, minWidth ? { minWidth } : s.segmentFill, on && [s.segmentOn, { backgroundColor: theme.text }]]}
             activeOpacity={Press.filled}
             onPress={() => onChange(option.key)}
             hitSlop={SEGMENT_SLOP}
@@ -101,7 +101,7 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
             accessibilityShowsLargeContentViewer
             accessibilityLargeContentTitle={option.label}
             accessibilityLabel={option.label}>
-            <Text style={[s.segmentText, { color: on ? theme.text : theme.textSecondary }]} maxFontSizeMultiplier={1.3}>{option.label}</Text>
+            <Text style={[s.segmentText, { color: on ? theme.bg : theme.textSecondary }]} maxFontSizeMultiplier={1.3}>{option.label}</Text>
           </TouchableOpacity>
         );
       })}

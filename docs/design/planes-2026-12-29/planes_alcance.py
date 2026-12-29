@@ -112,8 +112,8 @@ def page():
 CSS = f"""
 .title{{font-size:26px;line-height:32px;font-weight:700}}
 .seg{{height:32px;border-radius:8px;background:{T['fill']};display:flex;padding:2px;gap:2px}}
-.sg{{flex:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:20px;color:{S}}}
-.sg.on{{background:#636366;color:{T['text']};font-weight:700}}
+.sg{{flex:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:20px;font-weight:700;color:{S}}}
+.sg.on{{background:{T['text']};color:{T['bg']}}}
 .tiles{{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}}
 .tile{{padding:12px;border-radius:18px;background:{T['surface']};border:1px solid {T['line']};display:flex;flex-direction:column}}
 .tile.on{{border-color:{T['accent']}}}.tile b{{font-size:15px;line-height:20px;font-weight:700}}.tile.on b{{color:{T['accent']}}}

@@ -559,7 +559,7 @@ const s = StyleSheet.create({
   nav: { marginHorizontal: -Layout.screen },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  title: { ...Type.screen, marginTop: 4, padding: 0 },
+  title: { ...Type.story, marginTop: 4, padding: 0 },
   // La nota, como el texto de una nota: 17/22, en párrafos como los escribas.
   note: { ...Type.headline, fontWeight: '400', marginTop: 8, padding: 0 },
   saves: { ...Type.note, marginTop: 8 },

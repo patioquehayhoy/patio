@@ -39,3 +39,11 @@ test('noWidowSegments leaves the input untouched', () => {
   noWidowSegments(input);
   assert.deepEqual(input, ['Arma ', { b: 'tus listas' }]);
 });
+
+test('headline never ends a line on a short word that leans on the next one', () => {
+  const { headline } = load();
+  assert.equal(headline('Chochilocos de Neza Iztapalapa y Antojitos de la Güera'),
+    `Chochilocos de${NBSP}Neza Iztapalapa y${NBSP}Antojitos de${NBSP}la${NBSP}Güera`);
+  assert.equal(headline('Fonda Doña Rosa'), `Fonda Doña${NBSP}Rosa`);
+  assert.equal(headline('Moles que extraño de mi abuela'), `Moles que extraño de${NBSP}mi${NBSP}abuela`);
+});

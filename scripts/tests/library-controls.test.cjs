@@ -126,7 +126,7 @@ function fixture(file, overrides = {}) {
     '@/lib/patio-card-info': { patioCardAccessibilityLabel: (patio) => `Abrir ${patio.name}`, getPatioCardInfo: () => ({ verified: false, publicRatingValue: null }) },
     '@/lib/prices': { publicCurrency: (price) => (price ? (String(price).startsWith('$') ? price : `$${price}`) : '') },
     '@/lib/geo': { distanceKm: () => 0, formatDistance: () => '0 m' },
-    '@/lib/typography': { noWidow: (value) => value },
+    '@/lib/typography': { noWidow: (value) => value, headline: (value) => value },
     '@/components/search-field': { SearchField: 'SearchField' },
     '@/components/action-sheet': { menuWidthFor: () => 240, ActionSheet: 'ActionSheet', MenuRow: 'MenuRow' },
     '@/components/library-sheet': { LibrarySheet: function LibrarySheet() {} },

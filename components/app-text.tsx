@@ -5,16 +5,17 @@ import { Fonts } from '@/lib/theme';
 
 // Neue Montreal en toda la interfaz. Las fuentes de archivo no tienen pesos
 // sintéticos: un fontWeight de 600 o más usa el archivo Semibold y el resto el
-// Regular. Un estilo que ya trae fontFamily (la marca, Monument) se respeta.
+// Regular. Un estilo que ya trae fontFamily (Editorial New) se respeta.
 //
 // Sin los archivos (las fuentes de prueba no viajan en git ni en los builds desde el
 // 29 oct 2026), la letra es la del sistema, San Francisco en iOS, CON sus pesos. Antes
 // se forzaba «normal» igual y en el teléfono todo salía en regular: nombres, números,
 // etiquetas y botones pesaban lo mismo que el texto (Parco, 3 dic 2026: «la jerarquía
-// colapsó»). La marca cae en negritas, como el título grande de iOS; el resto, en los dos
-// cortes de la fuente: seminegrita (600 o más) y regular.
+// colapsó»). Editorial cae en regular; el resto, en los dos cortes de la fuente: seminegrita
+// (600 o más) y regular.
 const SYSTEM_WEIGHT: Record<string, TextStyle['fontWeight']> = {
-  [Fonts.brand]: '700',
+  [Fonts.editorial]: '400',
+  [Fonts.editorialItalic]: '400',
   [Fonts.textSemibold]: '600',
   [Fonts.text]: '400',
 };
@@ -36,7 +37,7 @@ export function withAppFont(style: TextProps['style']): TextProps['style'] {
   if (flat.fontFamily) {
     const weight = SYSTEM_WEIGHT[flat.fontFamily];
     if (weight === undefined || hasFont(flat.fontFamily)) return style;
-    const system: TextStyle = { ...flat, fontWeight: weight };
+    const system: TextStyle = { ...flat, fontWeight: weight, ...(flat.fontFamily === Fonts.editorialItalic && { fontStyle: 'italic' }) };
     delete system.fontFamily;
     return system;
   }

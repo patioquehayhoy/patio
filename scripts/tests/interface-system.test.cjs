@@ -458,7 +458,7 @@ test('an outline is 1 point, in the line of Apple, and only on what it belongs t
     'app/patio/[id].tsx earnedBadge', // insignia redonda
     'app/explorar.tsx clusterPin', 'app/patio/[id].tsx mapMarker', 'app/patio/[id].tsx ring', // mapa (ring: cada lugar de un tianguis, 4 dic 2026)
     'app/perfil-comunidad.tsx avatar', 'components/bottom-tab-bar.tsx dot', // persona y punto
-    'components/patio-identity-icon.tsx frame', 'components/business-logo-picker.tsx tile', // el filo de un logo o una foto
+    'components/patio-identity-icon.tsx edge', // el filo de un logo o una foto, encima de la imagen (TileEdge, 28 dic 2026)
     'components/list-editorial.tsx thumb', // las fotitos encimadas de una lista se separan con el filo del lienzo, como las caras (16 dic 2026)
     'app/foto-menu.tsx pageThumb', 'app/foto-menu.tsx shutterOuter', 'app/onboarding.tsx shutter', // cámara
     'components/choice.tsx gridFrame', // el ícono de la cuadrícula (Ionicons no lo trae), con el trazo de sus íconos
@@ -818,21 +818,32 @@ test('following feels the same everywhere: one tick once it is done, and «Sigui
   assert.match(read('lib/controllers/usePatioDetailController.ts'), /const handleToggleSaved = useCallback\(async \(\) => \{[\s\S]*?Haptics\.selectionAsync\(\)\.catch\(\(\) => \{\}\);\n {2}\}, \[patio\]\);/);
 });
 
-test('Monument from 20; the only exception is the brand pair under the logo', () => {
-  // CLAUDE.md: «Fonts.brand (Monument) para identidad ≥ 20pt». El par «¿Qué hay hoy?» /
-  // «Saaaaaaabes.» bajo el logo de la bienvenida y del acceso del negocio va a 15: es parte del
-  // logotipo, no un título (revisión general, 25 dic 2026; excepción dicha a Parco).
+test('Editorial New only from 21, with no exception; titles and numbers stay in Neue Montreal', () => {
+  // Parco, 28 dic 2026 («la combinada», con los números en Neue Montreal): Editorial en lo que
+  // se cuenta (nombre del lugar, listas, historia, la voz de la marca), nunca más chica que 21
+  // (en chico se adelgaza: la prueba de Codex del 27 dic). El par «¿Qué hay hoy?» /
+  // «Saaaaaaabes.» bajo el logo sube de 15 a 21 y ya no es excepción. Monument salió.
   const small = [];
   visit((context) => {
     const style = styleOf(context);
-    if (!style || style.props.fontFamily !== 'Fonts.brand' || POSTER.test(context.rel)) return;
+    if (!style || !/^(Fonts\.editorial|Fonts\.editorialItalic)$/.test(style.props.fontFamily ?? '')) return;
     const size = style.num('fontSize');
-    if (size !== null && size < 20) small.push(`${context.rel} ${style.name} ${size}`);
+    if (size !== null && size < 21) small.push(`${context.rel} ${style.name} ${size}`);
   });
-  assert.deepEqual(small.sort(), [
-    'app/entrada.tsx claim 15', 'app/entrada.tsx tagline 15',
-    'app/fondero-acceso.tsx claim 15', 'app/fondero-acceso.tsx tagline 15',
-  ]);
+  assert.deepEqual(small, []);
+  const theme = fs.readFileSync(path.join(root, 'lib/theme.tsx'), 'utf8');
+  assert.doesNotMatch(theme, /Monument-|Fonts\.brand/, 'Monument is gone');
+  for (const role of ['celebration', 'story', 'storyTitle', 'storySection']) {
+    const line = theme.match(new RegExp(`\\n  ${role}: +\\{([^}]*)\\}`))?.[1] ?? '';
+    assert.match(line, /fontFamily: Fonts\.editorial/, `${role} is Editorial`);
+    const size = Number(line.match(/fontSize: (\d+)/)?.[1]);
+    const height = Number(line.match(/lineHeight: (\d+)/)?.[1]);
+    assert.ok(size >= 21 && height / size >= 1.22, `${role}: ${size}/${height}, from 21 and 1.22 or more`);
+  }
+  for (const role of ['screen', 'number', 'title', 'section', 'metric']) {
+    const line = theme.match(new RegExp(`\\n  ${role}: +\\{([^}]*)\\}`))?.[1] ?? '';
+    assert.doesNotMatch(line, /fontFamily/, `${role} stays in Neue Montreal`);
+  }
 });
 
 test('a full-screen empty state takes the height that is left and centers there; only an embedded one has its own', () => {

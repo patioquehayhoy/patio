@@ -103,7 +103,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     },
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme }) },
     ...pieces,
-    '@/lib/typography': { noWidow: (value) => value },
+    '@/lib/typography': { noWidow: (value) => value, headline: (value) => value },
     '@/components/content-safety-menu': { ContentSafetyMenu: 'ContentSafetyMenu' },
     // Listas como índice de revista y gente que sigues (16 dic 2026): tienen su prueba.
     '@/components/list-editorial': { ListEditorial: 'ListEditorial' },

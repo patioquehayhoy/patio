@@ -68,7 +68,7 @@ import { useReduceMotion } from '@/lib/use-reduce-motion';
 import { Fonts, IconSize, Layout, Motion, Press, Radius, type Theme, Type, useTheme } from '@/lib/theme';
 import { recordRecentPatio } from '@/lib/recent-patios';
 import { fichasOnTop } from '@/lib/ficha-chain';
-import { noWidow } from '@/lib/typography';
+import { headline, noWidow } from '@/lib/typography';
 import { menuPricesAccessibilityLabel } from '@/lib/menu-prices';
 import { sectionDisplayName } from '@/lib/section-names';
 import { DishPeek, type DishPeekItem } from '@/components/dish-peek';
@@ -123,7 +123,7 @@ const HERO_HEIGHT = 320;
 // «Seguir» / «Editar perfil» mide lo mismo en sus estados; entre él y los datos, 16.
 const FOLLOW_PILL_WIDTH = 112;
 const HERO_META_GAP = 16;
-const TITLE_STEPS = [Type.screen, Type.title, Type.section] as const;
+const TITLE_STEPS = [Type.story, Type.storyTitle, Type.storySection] as const;
 const DAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
 // Fotos botánicas para el hero. Se elige una de forma determinística por id
@@ -879,8 +879,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // Al seguir, el aviso de abajo (components/toast) dice que llegarán avisos y deja cambiarlos
   // ahí mismo, como YouTube al suscribirte; sin cuenta, pide entrar para recibirlos. Se va solo a
   // los 4 s, al cerrarlo o al moverse por la ficha.
-  // Nombre sobre la foto: dos líneas en Type.screen o Type.title y hasta tres
-  // en Type.section, que conservan el interlineado de la fuente de marca
+  // Nombre sobre la foto: dos líneas en Type.story o Type.storyTitle y hasta tres
+  // en Type.storySection, que conservan el interlineado de Editorial
   // (encogerla a mano lo abre y corta acentos). Nunca se corta con «…» salvo
   // un nombre que no quepa ni así; entonces el sello no va pegado al texto.
   const [titleStep, setTitleStep] = useState(0);
@@ -1612,7 +1612,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               accessibilityLabel={patio.isVerifiedBusiness ? `${patio.name}, negocio verificado` : patio.name}
               // Alineación óptica: la tinta del nombre, la descripción y los
               // seguidores empieza en la misma vertical (no sus cajas).
-              style={[s.title, TITLE_STEPS[titleStep], { marginLeft: opticalIndent(patio.name, Fonts.brand, TITLE_STEPS[titleStep].fontSize) }]}
+              style={[s.title, TITLE_STEPS[titleStep], { marginLeft: opticalIndent(patio.name, Fonts.editorial, TITLE_STEPS[titleStep].fontSize) }]}
               numberOfLines={titleClamped ? 3 : undefined}
               onTextLayout={(event) => {
                 const last = titleStep === TITLE_STEPS.length - 1;
@@ -1622,7 +1622,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                 else setTitleClamped(true);
               }}
               allowFontScaling={true}>
-              {noWidow(patio.name)}
+              {headline(patio.name)}
               {/* El sello va pegado a la última palabra, como en X o Instagram. */}
               {patio.isVerifiedBusiness && !titleClamped && <VerifiedMark fontSize={TITLE_STEPS[titleStep].fontSize} color="#FFFFFF" />}
             </Text>

@@ -66,7 +66,7 @@ function fixture(file, overrides = {}) {
     '@/lib/fondero-palette': { fonderoPalette: () => ({ text: '#111', textSecondary: '#555' }) },
     '@/lib/sheet-motion': { SHEET_DISMISS_MS: 190, SHEET_SPRING: {} },
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => ({ hide: () => { tabBar.push('hide'); }, reveal: () => { tabBar.push('reveal'); } }) },
-    '@/lib/typography': { noWidow: x => x },
+    '@/lib/typography': { noWidow: x => x, headline: x => x },
     'expo-image-picker': { launchImageLibraryAsync: async () => ({ canceled: true }) },
     '@/components/menu-composer': { MenuComposer: 'MenuComposer' },
     // «Crear» del negocio lee si tiene Pro para ofrecer el aviso especial.

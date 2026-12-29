@@ -49,7 +49,7 @@ function fixture(file = 'lib/use-map-location.ts') {
       getLastKnownPositionAsync: async (options) => { calls.cache.push(options); if (controls.cacheError) throw new Error('Cache failed'); return controls.cache; },
       getCurrentPositionAsync: async (options) => { calls.current.push(options); return controls.current; },
     },
-    '@/lib/typography': { noWidow: (v) => v },
+    '@/lib/typography': { noWidow: (v) => v, headline: (v) => v },
   };
   const module = { exports: {} };
   new Function('require', 'module', 'exports', 'setTimeout', 'clearTimeout', 'Date', compile(file))(

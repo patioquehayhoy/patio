@@ -5,7 +5,7 @@ import { isCartaName } from '@/lib/menu-carta';
 import type { PosterData } from '@/lib/poster-data';
 import { Layout, Radius, Type } from '@/lib/theme';
 import { sectionDisplayName } from '@/lib/section-names';
-import { noWidow } from '@/lib/typography';
+import { headline, noWidow } from '@/lib/typography';
 
 // El póster del menú: lo mismo en la vista previa del editor (antes de
 // publicar) y en la imagen para compartir. Siempre claro, como el pizarrón.
@@ -31,7 +31,7 @@ export const PosterCard = forwardRef<View, PosterData & { fecha: string; busines
           secundario y nunca compite con el nombre o los platillos. */}
       <View style={s.posterHead}>
         <Text style={s.posterDate} allowFontScaling={true}>{fecha}</Text>
-        <Text style={[s.posterName, businessName.length > 20 ? s.nameLong : null]} allowFontScaling={true}>{noWidow(businessName)}</Text>
+        <Text style={[s.posterName, businessName.length > 20 ? s.nameLong : null]} allowFontScaling={true}>{headline(businessName)}</Text>
         {!!priceLabel && (
           <View style={s.posterPrice} accessible accessibilityLabel={`${priceName}, ${priceLabel}`}>
             <Text style={s.posterPriceLabel} allowFontScaling={true}>{sectionDisplayName(priceName)}</Text>
@@ -123,11 +123,11 @@ const s = StyleSheet.create({
   posterPrice: { marginTop: 8, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 16 },
   menuSectionHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 4 },
   posterPriceLabel: { flexShrink: 1, fontSize: 15, lineHeight: 20, color: LIGHT.inkSoft },
-  posterPriceValue: { ...Type.section, color: LIGHT.ink, fontVariant: ['tabular-nums'] },
+  posterPriceValue: { ...Type.metricUnit, color: LIGHT.ink, fontVariant: ['tabular-nums'] },
   posterDate: { ...Type.label, color: LIGHT.accent, marginBottom: 4 },
-  posterName: { ...Type.screen, color: LIGHT.ink },
+  posterName: { ...Type.story, color: LIGHT.ink },
   // Un nombre de más de 20 letras baja a 26: a todo lo ancho, nunca se corta.
-  nameLong: { ...Type.title },
+  nameLong: { ...Type.storyTitle },
   menuCard: { marginHorizontal: 16, padding: 12, borderRadius: Radius.card, borderCurve: 'continuous', backgroundColor: LIGHT.card },
   contour: { ...StyleSheet.absoluteFillObject, borderRadius: Radius.card, borderCurve: 'continuous', borderWidth: 1, borderColor: 'rgba(0,0,0,0.12)' },
   menuSection: { marginTop: 16 },

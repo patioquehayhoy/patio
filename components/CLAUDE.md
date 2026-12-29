@@ -277,7 +277,8 @@ comensal 60 % (30 %); acercar con dos dedos, 1.9 de 4. Las horas de abajo nunca 
 que es (burbuja, compartir, calendario) en su recuadro de 44 (suelto «quedaba volando», 28 dic), su frase, su detalle y su acción en texto; el circulito vacío parecía una casilla que nunca
 se palomeaba. Un solo acento en Hoy: con el menú publicado, «Tu menú» no lleva ninguno y lo lleva la acción del primer pendiente
 (`todoAccent`); en los demás casos, el de «Tu menú». «Cuándo hay más interés» dejó de ser una fila con su reloj en recuadro (parecía un
-botón que no hacía nada): es una frase a dos tonos al pie de la gráfica, «Tu mejor hora de la semana: los sábados de 14:00 a 15:00».
+botón que no hacía nada): es una frase a dos tonos al pie de la gráfica, «Tu mejor hora de la semana: los sábados de 14:00 a 15:00». Sin «Te faltan N cosas» (Parco, 28 dic
+2026: «es como un subtítulo dentro de un componente»): adentro de una caja solo van filas y el título va afuera (`GroupLabel`).
 
 **«Contestar» lleva a las que faltan** (Parco, 28 dic 2026, `docs/design/sin-contestar-2026-12-28.png`): desde Hoy abre Actividad
 en «Sin contestar · N» (`/resenas?contestar=1`, `Segmented` arriba solo si hay alguna) con el campo de la primera ya abierto.
@@ -888,11 +889,14 @@ de Apple (aire, esquinas, contorno, botones, sin líneas),
 - Todo lo que abre una fila mide `tileSize(fontScale)`: `Tile`, `IconTile`,
   `CheckTile`, `DateTile`, `PatioIdentityIcon`, `AvatarCircle` sin `size`. La
   inicial de una persona no escala aparte: el círculo ya creció.
+- `TileEdge` (`components/patio-identity-icon.tsx`, 28 dic 2026): el filo de un logo o una foto va encima de la
+  imagen; con el borde en la misma vista se asomaba el blanco de atrás del logo (el FD azul de «Una lista», en oscuro).
 - `PlaceRow` + `usePlaceActions(removal?)`: la fila de lugar y sus gestos. «Dejar
   de seguir» confirma en toda lista.
 - **Lo de hoy en la fila** (Parco, 28 dic 2026, opción del still `docs/design/que-hay-hoy-2026-12-28.png`):
   bajo la colonia, un renglón de 15/20 en hasta dos líneas (`patioTodayLine`, `lib/patio-card-info.ts`): con
-  menú publicado, punto verde y la frase de «Tu menú» (`dishesLine`, `lib/dishes-line.ts`); con pura carta,
+  menú publicado, la frase de «Tu menú» en tinta (`dishesLine`, `lib/dishes-line.ts`; sin punto: el recuadro ya lleva
+  el de abierto y se veían dos verdes); con pura carta,
   «Carta · …» en gris; sin nada, «Todavía no publica hoy» y, si por horario no abre, «Hoy no abre», en tenue.
   VoiceOver lo dice. No va en la cuadrícula, en las filas de una lista ni en el resultado de un platillo.
   Patios agrupa «Con menú hoy», «Con carta», «Todavía sin publicar» y «Hoy no abren» (orden «Con menú

@@ -11,7 +11,8 @@ import { Fonts } from '@/lib/theme';
 // Con las licencias, los archivos entran a assets/fonts y se cargan en app/_layout como
 // cualquier fuente; esto se borra.
 const FILES: Record<string, string> = {
-  [Fonts.brand]: 'Monument-Black.otf',
+  [Fonts.editorial]: 'EditorialNew-Regular.ttf',
+  [Fonts.editorialItalic]: 'EditorialNew-Italic.ttf',
   [Fonts.text]: 'NeueMontreal-Regular.otf',
   [Fonts.textSemibold]: 'NeueMontreal-Semibold.otf',
 };

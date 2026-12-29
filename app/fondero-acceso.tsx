@@ -275,8 +275,8 @@ const s = StyleSheet.create({
   // Idéntico a la entrada (index.tsx): mismo tamaño y misma ancla de centro.
   logo: { width: 230, height: 86 },
   pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 12 },
-  claim: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: DARK.text },
-  tagline: { fontSize: 15, lineHeight: 20, fontFamily: Fonts.brand, textAlign: 'center', color: DARK.textSecondary },
+  claim: { ...Type.storySection, textAlign: 'center', color: DARK.text },
+  tagline: { ...Type.storySection, fontFamily: Fonts.editorialItalic, textAlign: 'center', color: DARK.textSecondary },
 
   // Texto a la izquierda, como el acceso del comensal (16 dic 2026); los vínculos chicos bajo
   // los botones a lo ancho, al centro.

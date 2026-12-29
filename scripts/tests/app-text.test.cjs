@@ -16,7 +16,7 @@ function load(loadedFamilies) {
   const mocks = {
     'expo-font': { isLoaded: (family) => loadedFamilies.includes(family) },
     'react-native': { StyleSheet: { flatten }, Text: 'Text', TextInput: 'TextInput' },
-    '@/lib/theme': { Fonts: { brand: 'Monument-Black', text: 'NeueMontreal-Regular', textSemibold: 'NeueMontreal-Semibold' } },
+    '@/lib/theme': { Fonts: { editorial: 'EditorialNew-Regular', editorialItalic: 'EditorialNew-Italic', text: 'NeueMontreal-Regular', textSemibold: 'NeueMontreal-Semibold' } },
     'react/jsx-runtime': { jsx: element, jsxs: element },
   };
   const module = { exports: {} };
@@ -30,18 +30,22 @@ test('without the font files, text keeps its weight in the system font', () => {
   assert.equal(name.fontWeight, '600', 'a name stays semibold, the cut the font has');
   assert.equal(flatten(withAppFont({ fontSize: 15, fontWeight: '500' })).fontWeight, '400', 'below 600, regular, like the font');
   assert.equal(name.fontFamily, undefined);
-  const brand = flatten(withAppFont({ fontFamily: 'Monument-Black', fontSize: 32 }));
-  assert.equal(brand.fontFamily, undefined, 'the brand falls back to the system');
-  assert.equal(brand.fontWeight, '700', 'bold, like the iOS large title');
+  // Editorial New (lo que se cuenta, 28 dic 2026) cae en la del sistema, en regular, y la
+  // itálica sigue inclinada.
+  const story = flatten(withAppFont({ fontFamily: 'EditorialNew-Regular', fontSize: 32 }));
+  assert.equal(story.fontFamily, undefined, 'Editorial falls back to the system');
+  assert.equal(story.fontWeight, '400', 'regular, as it is drawn');
+  const italic = flatten(withAppFont({ fontFamily: 'EditorialNew-Italic', fontSize: 21 }));
+  assert.equal(italic.fontStyle, 'italic', 'the italic stays italic');
   const semibold = flatten(withAppFont({ fontFamily: 'NeueMontreal-Semibold', fontSize: 17 }));
   assert.equal(semibold.fontWeight, '600');
 });
 
 test('with the font files, each weight uses its file', () => {
-  const { withAppFont, flatten } = load(['NeueMontreal-Regular', 'NeueMontreal-Semibold', 'Monument-Black']);
+  const { withAppFont, flatten } = load(['NeueMontreal-Regular', 'NeueMontreal-Semibold', 'EditorialNew-Regular']);
   assert.deepEqual(flatten(withAppFont({ fontWeight: '700' })), { fontFamily: 'NeueMontreal-Semibold', fontWeight: 'normal' });
   assert.deepEqual(flatten(withAppFont({ fontSize: 15 })), { fontSize: 15, fontFamily: 'NeueMontreal-Regular', fontWeight: 'normal' });
-  assert.deepEqual(flatten(withAppFont({ fontFamily: 'Monument-Black' })), { fontFamily: 'Monument-Black' });
+  assert.deepEqual(flatten(withAppFont({ fontFamily: 'EditorialNew-Regular' })), { fontFamily: 'EditorialNew-Regular' });
 });
 
 // Cero viudas también en lo que cambia (Parco, 5 dic 2026): iOS empuja una palabra al último

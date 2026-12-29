@@ -96,37 +96,42 @@ export const darkTheme: Theme = {
 
 export const DARK_MODE_KEY = '@lafondita_dark_mode';
 
-// Marca: Monument (momentos de marca). Interfaz: Neue Montreal (todo lo demás).
-// Hoy cargan las pruebas de uso personal (assets/fonts/prueba, fuera de git);
-// con la licencia se cambia Monument-Black por Monument Semibold aquí.
+// Dos letras (Parco, 28 dic 2026: «la combinada», con los números en Neue Montreal;
+// docs/design/combinada-numeros-2026-12-28.png). Editorial New, en regular, para lo que
+// se cuenta: el nombre de un lugar, una lista, su historia y la voz de la marca. Neue
+// Montreal para todo lo que se usa, los títulos de pantalla y todo número. Monument salió.
+// Hoy cargan las pruebas de uso personal (assets/fonts/prueba, fuera de git).
 export const Fonts = {
-  brand: 'Monument-Black',
+  editorial: 'EditorialNew-Regular',
+  editorialItalic: 'EditorialNew-Italic',
   text: 'NeueMontreal-Regular',
   textSemibold: 'NeueMontreal-Semibold',
 } as const;
 
 // ─── Escala tipográfica ─────────────────────────────────────────────────────────
-// Un solo lugar para tamaño, interlineado y espaciado por rol. Cambiar la fuente
-// de marca (Monument, con licencia) se hace aquí: las pantallas usan el rol.
+// Un solo lugar para tamaño, interlineado y espaciado por rol: las pantallas usan el rol.
 // Apple: letras más juntas en grande, más abiertas en chico; interlineado más
-// apretado en grande. La fuente de marca no lleva fontWeight: solo se carga 800.
+// apretado en grande.
 export const Type = {
-  // Monument trae su propio espaciado y sus pares de kerning (A·v, T·o, V·a…):
-  // sin letterSpacing. En iOS, un 0 escrito apaga el kerning de la fuente y la
-  // «Av» se abre (6 dic 2026). Interlineado mínimo 1.22: la fuente sube 1.04 y
-  // baja 0.32 del tamaño; con menos, iOS corta acentos, «¿», la tilde de la ñ y
-  // las colas (y, g, p).
-  celebration: { fontFamily: Fonts.brand, fontSize: 44, lineHeight: 54 },
-  hero:        { fontFamily: Fonts.brand, fontSize: 38, lineHeight: 46 },
-  screen:      { fontFamily: Fonts.brand, fontSize: 32, lineHeight: 39 },
-  number:      { fontFamily: Fonts.brand, fontSize: 32, lineHeight: 39 },
+  // Editorial New, desde 21 y nunca más chica (en chico se adelgaza y se pierde; la prueba de
+  // Codex del 27 dic). Sin fontWeight ni letterSpacing: trae su kerning. Interlineado de 1.23
+  // o más: sus mayúsculas con acento suben 1.05 del tamaño y «¿», «g» o «y» bajan 0.29; con
+  // menos se enciman los renglones (Parco, 28 dic 2026).
+  celebration:  { fontFamily: Fonts.editorial, fontSize: 44, lineHeight: 54 },
+  story:        { fontFamily: Fonts.editorial, fontSize: 32, lineHeight: 40 },
+  storyTitle:   { fontFamily: Fonts.editorial, fontSize: 26, lineHeight: 33 },
+  storySection: { fontFamily: Fonts.editorial, fontSize: 21, lineHeight: 27 },
+  // Neue Montreal: títulos de pantalla y de sección en seminegrita (la A del 28 dic); los
+  // números grandes en regular, como el de Hoy.
+  screen:      { fontSize: 32, lineHeight: 39, fontWeight: '700' },
+  number:      { fontSize: 32, lineHeight: 39, fontWeight: '400' },
   // El número de Hoy, en Neue Montreal regular y grande, como un tablero (Parco, 27 dic 2026;
   // docs/design/hoy-tablero-2-2026-12-27.png): el peso lo lleva el tamaño, no la negrita.
   metric:      { fontSize: 56, lineHeight: 64, fontWeight: '400' },
   metricUnit:  { fontSize: 21, lineHeight: 26, fontWeight: '400' },
   metricValue: { fontSize: 26, lineHeight: 32, fontWeight: '400' },
-  title:       { fontFamily: Fonts.brand, fontSize: 26, lineHeight: 32 },
-  section:     { fontFamily: Fonts.brand, fontSize: 21, lineHeight: 26 },
+  title:       { fontSize: 26, lineHeight: 32, fontWeight: '700' },
+  section:     { fontSize: 21, lineHeight: 26, fontWeight: '700' },
   // Neue Montreal: el peso lo resuelve components/app-text (600+ → Semibold).
   // Un interlineado por tamaño (28 nov 2026, docs/HOMOLOGACION_2026-11-28.md).
   headline:    { fontSize: 17, lineHeight: 22, fontWeight: '700' },

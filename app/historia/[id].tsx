@@ -13,7 +13,7 @@ import { StoryShape } from '@/components/placeholder';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { fetchPlaceStory, type PlaceStory } from '@/lib/place-story';
 import { Layout, Type, useTheme } from '@/lib/theme';
-import { noWidow } from '@/lib/typography';
+import { headline, noWidow } from '@/lib/typography';
 
 /**
  * La historia del lugar, como una nota (Parco y Jev, 28 dic 2026; `lib/place-story.ts`): se abre
@@ -63,7 +63,7 @@ function PlaceStoryPage() {
         <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="book-outline" title="Este lugar todavía no cuenta su historia." /></View>
       ) : (
         <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
-          <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(title)}</Text>
+          <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{headline(title)}</Text>
           {!!byline && <Text style={[s.byline, { color: theme.textSecondary }]}>{noWidow(byline)}</Text>}
           <View style={s.blocks}>
             {story.blocks.map((block, index) => {
@@ -86,10 +86,10 @@ function PlaceStoryPage() {
 const s = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Layout.screen },
   nav: { marginHorizontal: -Layout.screen },
-  title: { ...Type.screen, marginTop: 4 },
+  title: { ...Type.story, marginTop: 4 },
   byline: { ...Type.note, marginTop: 4 },
   blocks: { marginTop: 12 },
-  year: { ...Type.section, marginTop: 24 },
+  year: { ...Type.storySection, marginTop: 24 },
   paragraph: { ...Type.headline, fontWeight: '400', marginTop: 12 },
   photo: { marginTop: 24, marginHorizontal: -Layout.screen },
 });

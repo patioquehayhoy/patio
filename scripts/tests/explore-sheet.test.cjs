@@ -338,7 +338,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     // Tus listas al día cuando cambian en su página (25 dic 2026).
     '@/lib/collections': { getCollections: async () => [], subscribeCollections: () => () => {} },
     '@/lib/dev-new-foodie': { isNewFoodieDemo: () => false },
-    '@/lib/typography': { noWidow: (v) => v },
+    '@/lib/typography': { noWidow: (v) => v, headline: (v) => v },
     '@/lib/person-places': { peekPersonOnMap: () => null, loadPersonOnMap: async () => null },
     '@/components/saved-lists-group': { useSavedLists: () => [] },
     '@/lib/saved-lists': { savedListFilters: () => [] },
@@ -399,7 +399,7 @@ function exploreController(searched) {
   const f = fixture({
     'react-native': { Keyboard: { dismiss() {} }, Alert: { alert() {} }, Share: { share() {} } },
     '@react-navigation/native': { useFocusEffect() {} },
-    '@/lib/typography': { noWidow: (v) => v },
+    '@/lib/typography': { noWidow: (v) => v, headline: (v) => v },
     '@/lib/aiSearch': { fetchAiSearchIntent: async () => null },
     '@/lib/flags': { isFlagOn: () => false },
     '@/lib/review-search': { localReviewTerms: () => [], searchReviews: async () => new Map() },
@@ -489,7 +489,7 @@ test('the search field carries the person as a token: no placeholder, the ✕ an
     '@expo/vector-icons': { Ionicons: 'Icon' }, 'expo-blur': { BlurView: 'BlurView' },
     ...pieces,
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, glass: 'glass', fill: 'fill', surface: 'surface', text: 'text', textSecondary: 'sec', accent: 'accent' } }) },
-    '@/lib/typography': { noWidow: (v) => v },
+    '@/lib/typography': { noWidow: (v) => v, headline: (v) => v },
   });
   const { SearchField, TOKEN } = f.load('components/search-field.tsx');
   let removed = 0; let cleared = 0;

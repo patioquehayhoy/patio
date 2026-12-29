@@ -37,8 +37,9 @@ export function PatioIdentityIcon({ patio, size: fixedSize, status = true, mark 
   const size = fixedSize ?? tileSize(fontScale);
   return (
     <View style={{ width: size, height: size, flexShrink: 0 }}>
-      <View style={[s.frame, { borderRadius: size / 4, borderColor: theme.border, backgroundColor: place.tile.kind === 'logo' ? LOGO_BACKGROUND : theme.iconBg }]} accessible={false}>
+      <View style={[s.frame, { borderRadius: size / 4, backgroundColor: place.tile.kind === 'logo' ? LOGO_BACKGROUND : theme.iconBg }]} accessible={false}>
         <PlaceTileFill patio={patio} place={place} glyph={Math.round(size / 2)} />
+        <TileEdge radius={size / 4} />
       </View>
       {mark ? (
         <View style={[s.mark, { backgroundColor: theme.surface }]} accessible={false}>
@@ -47,6 +48,17 @@ export function PatioIdentityIcon({ patio, size: fixedSize, status = true, mark 
       ) : status && <PatioStatusIndicator patio={patio} />}
     </View>
   );
+}
+
+/**
+ * El filo de un logo o una foto, encima de la imagen y sin mover nada. Con el borde en la misma
+ * vista, Yoga mete la imagen adentro del borde y entre los dos se asomaba el blanco de atrás del
+ * logo (Parco, 28 dic 2026: el FD azul de «Una lista» con un trazo blanco en oscuro), como el
+ * vidrio del 22 dic.
+ */
+export function TileEdge({ radius }: { radius: number }) {
+  const { theme } = useTheme();
+  return <View pointerEvents="none" style={[s.edge, { borderRadius: radius, borderColor: theme.border }]} />;
 }
 
 /** Atrás de un logo, blanco: los logos se dibujan para ir sobre blanco. */
@@ -79,7 +91,8 @@ export function PlaceTileFill({ patio, place, glyph }: { patio: Patio; place: Pl
 }
 
 const s = StyleSheet.create({
-  frame: { ...StyleSheet.absoluteFillObject, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  frame: { ...StyleSheet.absoluteFillObject, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
+  edge: { ...StyleSheet.absoluteFillObject, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth },
   // Con el mismo centro que el punto de abierto (3 adentro de la esquina); su círculo, del
   // color de la caja, recorta la foto o el logo para que el ícono se lea encima.
   mark: { position: 'absolute', top: -6, right: -6, width: 18, height: 18, borderRadius: 9, alignItems: 'center', justifyContent: 'center' },

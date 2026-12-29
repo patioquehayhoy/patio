@@ -391,7 +391,7 @@ const s = StyleSheet.create({
   page: { paddingHorizontal: GUTTER },
   slide: { paddingHorizontal: GUTTER, paddingBottom: 8 },
   mark: { width: 53, height: 24, alignSelf: 'center', marginBottom: 24 },
-  title: { ...Type.title, color: '#FFFFFF', textAlign: 'center' },
+  title: { ...Type.storyTitle, color: '#FFFFFF', textAlign: 'center' },
   lead: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: Colors.textSecondaryDark, textAlign: 'center' },
   body: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: Colors.textSecondaryDark, textAlign: 'center' },
   bold: { fontWeight: '700', color: '#FFFFFF' },

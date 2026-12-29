@@ -53,10 +53,13 @@ Antes de cualquier cambio de UI, copy o flujo, leer los siguientes documentos en
 
 ## Tipografía
 
-- **`Fonts.brand`** (Monument) para identidad ≥ 20pt y siempre por `Type`:
-  títulos de pantalla, nombre de fondita, hero text, precios destacados.
-- **Neue Montreal** para textos ≤ 19pt (`components/app-text` elige el corte: 600
-  o más se dibuja Semibold): labels, inputs, botones, descripciones, metadata.
+- **Editorial New** (`Fonts.editorial`, en regular; la itálica es la voz: «Saaaaaaabes.» y lo
+  que dice alguien), desde 21 y siempre por `Type` (`celebration`, `story`, `storyTitle`,
+  `storySection`): lo que se cuenta, el nombre del lugar y de una lista, el titular de la
+  bienvenida y el par (Parco, 28 dic 2026; tableros `docs/design/combinada-*-2026-12-28.png`).
+- **Neue Montreal** en lo que se usa (`components/app-text` elige el corte: 600 o más se dibuja
+  Semibold): títulos de pantalla, datos, menús, botones y los números, en regular.
+- Títulos grandes con `headline()` (`lib/typography`): ningún renglón termina en «y», «de» o «la».
 - **Pesos por rol**: `'900'` en títulos de marca; `'700'` en nombres de
   tarjetas, etiquetas y botones; `'400'` en cuerpo y metadata legibles;
   `'500'` en controles compactos y precios. `'300'` se conserva en patrones
@@ -260,7 +263,7 @@ Usar `LinearGradient` de `expo-linear-gradient` para:
 
 ## Tipografía — jerarquía visual
 
-- Todo tamaño sale de `Type`: marca 32/39, 26/32, 21/26; 17/22, 16/21, 15/20, 13/18, 12/16, 11/14. El 14 no existe y ningún texto va sin tamaño. La fuente de marca va sin `letterSpacing` ni `fontWeight`; interlineado mínimo 1.22.
+- Todo tamaño sale de `Type`: Editorial 44/54, 32/40, 26/33, 21/27; Montreal 32/39, 26/32, 21/26; 17/22, 16/21, 15/20, 13/18, 12/16, 11/14. El 14 no existe y ningún texto va sin tamaño. La fuente de marca va sin `letterSpacing` ni `fontWeight`; interlineado mínimo 1.22.
 - Títulos de grupo y etiquetas de campo: `Type.label` — 13/18, `fontWeight '700'`, en minúsculas y sin `letterSpacing` (29 nov 2026, como Apple). Ningún texto de interfaz lleva `letterSpacing` propio.
 - En negritas, el nombre de algo; en normal, una opción. Segundo renglón 13/18 con token secundario.
 - La jerarquía combina posición, proximidad, tamaño y peso por rol. No

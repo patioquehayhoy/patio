@@ -39,7 +39,7 @@ function fixture({ dev = false, overrides = {} } = {}) {
     '@/lib/navigation': { useOpenTab: () => () => {}, goBack() {} },
     '@/lib/demo': { saveDevPublishedMenu: async () => {} },
     '@/lib/community-notifications': { announceMenuPublication: async () => {} },
-    '@/lib/typography': { noWidow: (text) => text },
+    '@/lib/typography': { noWidow: (text) => text, headline: (text) => text },
     '@/lib/analytics': { track() {}, setAnalyticsRole() {}, setAnalyticsZone() {} },
     // Calificar Patio en la tienda (lib/store-review.ts) se prueba en growth.test.cjs.
     '@/lib/store-review': { afterMenuPublished: async () => false, afterReviewPublished: async () => false },

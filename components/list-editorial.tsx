@@ -9,7 +9,7 @@ import { friendsAcross, friendsListLine, useFriendsByPlace } from '@/lib/friends
 import { opaque } from '@/lib/colors';
 import type { Patio } from '@/lib/patios';
 import { Radius, Type, useTheme } from '@/lib/theme';
-import { noWidow } from '@/lib/typography';
+import { headline, noWidow } from '@/lib/typography';
 
 export type EditorialList = { id: string; title: string; description: string; placeIds: string[] };
 
@@ -70,7 +70,7 @@ export function ListEditorial({ list, places, author, compact = false, onPress }
         {/* Se ilumina como el platillo al que llegas: a 8 del texto a los lados y a 6 arriba y abajo. */}
         <Lit on={pressed} style={s.lit} />
         {!!total && !compact && <Text style={[s.count, { color: theme.textMute }]} allowFontScaling>{count}</Text>}
-        <Text style={[s.title, compact && s.titleFirst, { color: theme.text }]} allowFontScaling>{noWidow(list.title)}</Text>
+        <Text style={[s.title, compact && s.titleFirst, { color: theme.text }]} allowFontScaling>{headline(list.title)}</Text>
         {/* Lo que escribió, en dos renglones como mucho («… más» la abre al abrir la lista): una
             nota entera no se come el índice (25 dic 2026). Su circulito, pegado al final. */}
         {list.description?.trim()
@@ -125,7 +125,7 @@ const s = StyleSheet.create({
   wrap: { paddingVertical: 16 },
   lit: { top: -6, bottom: -6, left: -8, right: -8 },
   count: { ...Type.note },
-  title: { ...Type.section, marginTop: 4 },
+  title: { ...Type.storySection, marginTop: 4 },
   titleFirst: { marginTop: 0 },
   desc: { ...Type.body, marginTop: 4 },
   places: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },

@@ -3,7 +3,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
+import { Fonts, Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 function makeStyles(t: Theme) {
@@ -27,8 +27,8 @@ function makeStyles(t: Theme) {
     // Par de marca: mismas dos líneas, mismo rol; la segunda en el acento.
     closing: { alignItems: 'center', marginTop: 32 },
     // 20 pt: el mínimo de la fuente de marca; remate, no titular.
-    intro: { ...Type.section, color: t.text, textAlign: 'center' },
-    introSub: { ...Type.section, color: t.accent, textAlign: 'center' },
+    intro: { ...Type.storySection, color: t.text, textAlign: 'center' },
+    introSub: { ...Type.storySection, fontFamily: Fonts.editorialItalic, color: t.accent, textAlign: 'center' },
     // Sin líneas entre bloques (un solo sistema): el aire los separa, 24 entre uno y
     // otro; título y texto son una unidad, a 4.
     block: { marginTop: 24 },

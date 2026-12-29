@@ -9,7 +9,7 @@ import { TextButton } from '@/components/text-button';
 import { openBusinessDoor } from '@/lib/business-door';
 import { saveUserRole } from '@/lib/entry-flow';
 import { Colors } from '@/lib/colors';
-import { Fonts, Layout } from '@/lib/theme';
+import { Fonts, Layout, Type } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Se calcula al cargar el módulo (cada cierre/apertura de la app vuelve a
@@ -132,8 +132,8 @@ const s = StyleSheet.create({
   brandOverlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center' },
   logo: { width: 230, height: LOGO_HEIGHT },
   pairBelow: { position: 'absolute', top: '100%', left: 0, right: 0, alignItems: 'center', marginTop: 16 },
-  claim: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: Colors.textDark },
-  tagline: { fontSize: 15, fontFamily: Fonts.brand, textAlign: 'center', color: Colors.textSecondaryDark },
+  claim: { ...Type.storySection, textAlign: 'center', color: Colors.textDark },
+  tagline: { ...Type.storySection, fontFamily: Fonts.editorialItalic, textAlign: 'center', color: Colors.textSecondaryDark },
   actions: { alignItems: 'center', gap: 4 },
   cta: { alignSelf: 'stretch' },
   devVersion: { marginTop: 6, fontSize: 11, lineHeight: 14, fontWeight: '700', color: 'rgba(248,248,245,0.35)' },

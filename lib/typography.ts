@@ -8,6 +8,24 @@ export function noWidow(text: string, words = 2): string {
   return [...parts.slice(0, -words), parts.slice(-words).join('\u00A0')].join(' ');
 }
 
+// Las que van con la palabra que sigue: artículos, preposiciones y conjunciones cortas.
+const LEANS_FORWARD = new Set(['a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'lo', 'los', 'mi', 'o', 'por', 'sin', 'su', 'sus', 'tu', 'u', 'un', 'una', 'y']);
+
+/**
+ * Títulos grandes (Parco, 28 dic 2026), como en los titulares del periódico: ningún renglón
+ * termina en «y», «de», «la»… y la última palabra nunca va sola. «Chochilocos de Neza Iztapalapa
+ * y Antojitos de la Güera» parte en «… Iztapalapa / y Antojitos de la Güera». Solo en lo que se
+ * lee, nunca en un campo que se escribe.
+ */
+export function headline(text: string): string {
+  const words = noWidow(text).split(' ');
+  return words.reduce((out, word, index) => {
+    if (index === 0) return word;
+    const previous = out.slice(out.lastIndexOf(' ') + 1).split('\u00A0').pop() ?? '';
+    return `${out}${LEANS_FORWARD.has(previous.toLocaleLowerCase('es-MX')) ? '\u00A0' : ' '}${word}`;
+  }, '');
+}
+
 /**
  * Texto con palabras clave en negrita: `{ b }` es un tramo en negrita; con `accent`, en el
  * color de acento («En vivo:» de «Qué tan lleno»).

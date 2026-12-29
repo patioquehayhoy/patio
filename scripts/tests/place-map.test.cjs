@@ -63,7 +63,7 @@ test('the mapita opens the maps app with the route, and the maps app picks how y
   const directions = load('lib/directions.ts', {
     'expo-haptics': { impactAsync: async () => {}, ImpactFeedbackStyle: { Light: 'light' } },
     'react-native': { Platform: { OS: 'ios' }, Linking: {}, Alert: {} },
-    './typography': { noWidow: (text) => text },
+    './typography': { noWidow: (text) => text, headline: (text) => text },
   });
   const point = { latitude: 19.39, longitude: -99.17 };
   assert.equal(directions.placeUrl(point, 'ios'), 'maps://maps.apple.com/?daddr=19.39,-99.17');

@@ -376,13 +376,6 @@ export default function HoyScreen() {
         {(!!today || todos > 0) && <>
         <GroupLabel>Lo de hoy</GroupLabel>
         <Group>
-          {todos > 0 && (
-            <View style={s.todoHead}>
-              <Text style={[s.sentence, s.twoTone]}>
-                {noWidowSegments([todos === 1 ? 'Te falta ' : 'Te faltan ', { b: count(todos, 'cosa', 'cosas') }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.ink}>{part.b}</Text>))}
-              </Text>
-            </View>
-          )}
           {/* Un solo acento en la pantalla: con el menú publicado, «Tu menú» no lleva ninguno y lo lleva el
               primer pendiente; en los demás casos ya lo lleva la acción de «Tu menú». */}
           {/* Lo que te falta, con el ícono de lo que es y sin casilla (Parco, 28 dic 2026, opción A de
@@ -520,7 +513,6 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   statChangeText: { ...Type.note, color: c.textMute },
   compare: { fontSize: 15, lineHeight: 20, color: c.textSecondary, flexShrink: 1 },
   note: { ...Type.note, marginTop: 2, color: c.textSecondary },
-  todoHead: { paddingHorizontal: 12, paddingTop: 12 },
   between: { height: 12 },
   // El toque de 44 sin abrir aire: el texto queda a 8 de lo de arriba y la fila cierra con sus 12.
   peakAfterChart: { paddingTop: 0 },

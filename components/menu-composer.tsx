@@ -1389,8 +1389,9 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
       <Modal visible={previewOpen} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setPreviewOpen(false)}>
         {previewOpen && (() => {
           const poster = posterFromMenu(cleanMenu(data));
-          const fecha = (initialData.localPublishAt && Date.parse(initialData.localPublishAt) > Date.now() ? new Date(initialData.localPublishAt) : new Date())
-            .toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
+          const day = (initialData.localPublishAt && Date.parse(initialData.localPublishAt) > Date.now() ? new Date(initialData.localPublishAt) : new Date())
+            .toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' });
+          const fecha = day.charAt(0).toLocaleUpperCase('es-MX') + day.slice(1);
           return (
             <View style={[s.previewRoot, { paddingTop: insets.top }]}>
               <View style={s.previewNav}>

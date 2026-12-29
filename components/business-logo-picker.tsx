@@ -8,6 +8,7 @@ import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { Button } from '@/components/button';
 import { PhotoBusy } from '@/components/busy';
 import { Group, IconTile, Row } from '@/components/group';
+import { LOGO_BACKGROUND, TileEdge } from '@/components/patio-identity-icon';
 import { LogoTooSmallError, LOGO_MIN_PX, pickBusinessLogo, prepareBusinessLogo, removeBusinessLogo, uploadBusinessLogo, type PreparedLogo } from '@/lib/business-logo';
 import { writeErrorMessage } from '@/lib/content-safety';
 import { PlacePhotoPermissionError, type PlacePhotoSource } from '@/lib/place-photo';
@@ -102,8 +103,9 @@ export function BusinessLogoPicker({ negocioId, logoUrl, name, onChange, badge =
   ];
 
   const image = (uri: string, size: number) => (
-    <View style={[s.tile, { width: size, height: size, borderRadius: size / 4, borderColor: theme.border, backgroundColor: '#FFFFFF' }]}>
+    <View style={[s.tile, { width: size, height: size, borderRadius: size / 4, backgroundColor: LOGO_BACKGROUND }]}>
       <Image source={{ uri }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessible={false} />
+      <TileEdge radius={size / 4} />
     </View>
   );
 
@@ -177,7 +179,7 @@ const s = StyleSheet.create({
   badge: { width: BADGE, height: BADGE, borderCurve: 'continuous', overflow: 'hidden', alignItems: 'center', justifyContent: 'center' },
   hint: { fontSize: 13, lineHeight: 18, fontWeight: '400' },
   preview: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  tile: { flexShrink: 0, borderCurve: 'continuous', borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  tile: { flexShrink: 0, borderCurve: 'continuous', overflow: 'hidden' },
   name: { flex: 1, minWidth: 0, fontSize: 16, lineHeight: 21, fontWeight: '700' },
   buttons: { flexDirection: 'row', gap: 8 },
   button: { flex: 1, paddingHorizontal: 12 },

@@ -118,7 +118,7 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
         ]);
         return;
       }
-      Alert.alert(noWidow('No se publicó tu comentario'), noWidow(writeErrorMessage(error, 'Revisa tu conexión e inténtalo de nuevo.')));
+      Alert.alert(noWidow('No se publicó tu comentario'), noWidow(writeErrorMessage(error, 'Revisa tu conexión e inténtalo otra vez.')));
     } finally {
       setSending(false);
     }
@@ -145,7 +145,7 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
         onPress: () => {
           source.remove(comment)
             .then(() => setComments((current) => current.filter((item) => item.id !== comment.id && item.parentId !== comment.id)))
-            .catch(() => Alert.alert(noWidow('No se eliminó'), noWidow('Revisa tu conexión e inténtalo de nuevo.')));
+            .catch(() => Alert.alert(noWidow('No se eliminó'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
         },
       },
     ]);

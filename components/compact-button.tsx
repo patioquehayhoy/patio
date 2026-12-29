@@ -52,7 +52,7 @@ export function CompactButton({ label, tone = 'accent', icon, busy = false, disa
       {glass && <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />}
       {busy ? <Busy color={color} /> : (
         <>
-          {!!icon && <Ionicons name={icon} size={IconSize.inline} color={quiet && !idle ? theme.accent : color} style={iconCentering(icon, IconSize.inline)} />}
+          {!!icon && <Ionicons name={icon} size={IconSize.inline} color={color} style={iconCentering(icon, IconSize.inline)} />}
           <Text style={[s.text, { color }]} allowFontScaling={true} maxFontSizeMultiplier={maxFontSizeMultiplier}>{noWidow(label)}</Text>
         </>
       )}

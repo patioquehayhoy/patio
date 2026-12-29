@@ -499,7 +499,7 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     if (!patio?.phone) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     Linking.openURL(phoneCallUrl(patio.phone)).catch(() => {
-      Alert.alert(noWidow('No pudimos abrir el teléfono'), noWidow('Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos abrir el teléfono'), noWidow('Inténtalo otra vez.'));
     });
   }, [patio]);
 
@@ -507,7 +507,7 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     if (!patio?.phone) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     Linking.openURL(whatsappUrl(patio.phone, patio.name)).catch(() => {
-      Alert.alert(noWidow('No pudimos abrir WhatsApp'), noWidow('Revisa que esté instalado e inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos abrir WhatsApp'), noWidow('Revisa que esté instalado e inténtalo otra vez.'));
     });
   }, [patio]);
 

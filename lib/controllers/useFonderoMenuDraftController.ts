@@ -207,7 +207,7 @@ export async function publishMenuNow(data: MenuData, opts: { source?: 'foto' | '
   const id = opts.draftId ?? newMenuDraftId();
   const schedule = opts.schedule;
   await saveMenuPublication(clean, opts.nombre, id, async (saved) => {
-  if (!fonditaId && !saved) throw new Error('No se pudo guardar el menú.');
+  if (!fonditaId && !saved) throw new Error('No pudimos guardar el menú.');
   if (fonditaId) {
     // Solo el guardado remoto confirma que el menú está publicado.
     try {
@@ -704,7 +704,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
       await renameLocalMenu(draftId, nombre, clean);
       return true;
     } catch {
-      Alert.alert(noWidow('No se pudo guardar el nombre'), noWidow('Inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos guardar el nombre'), noWidow('Inténtalo otra vez.'));
       return false;
     }
   }, [data, nombre, draftId]);
@@ -1127,7 +1127,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
     } catch (error) {
       publishedRef.current = false;
       if (__DEV__) console.warn('[publicar] fallo al guardar', error);
-      Alert.alert(noWidow(live ? 'No se pudo actualizar' : 'No se pudo publicar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow(live ? 'No pudimos actualizar' : 'No pudimos publicar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       savingRef.current = false;
       setPublishing(false);
@@ -1185,7 +1185,7 @@ export function useFonderoMenuDraftController(initialData: MenuData, source: 'fo
       });
     } catch {
       mark((dishId) => was.get(dishId) ?? !agotado);
-      Alert.alert(noWidow('No se pudo marcar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos marcar'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     }
   }, [live, data.secciones, setDataQuietly, initialData.localFecha, draftId]);
 

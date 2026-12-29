@@ -39,8 +39,6 @@ function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
     nav: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: Layout.navSide, height: Layout.nav },
-    navBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    navHint: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.textSecondary },
 
     // El botón vive en su propia barra abajo: nada del contenido queda debajo de él.
     viewport: { flex: 1 },

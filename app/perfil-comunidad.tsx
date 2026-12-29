@@ -198,7 +198,7 @@ export default function CommunityProfileScreen() {
       const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.75 });
       if (!result.canceled && result.assets[0]) setAvatarUri(result.assets[0].uri);
     } catch {
-      Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow('Revisa los permisos de Patio en Ajustes e inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow('Revisa los permisos de Patio en Ajustes e inténtalo otra vez.'));
     }
   };
   const field = { color: theme.text, backgroundColor: theme.surface, borderColor: theme.line };
@@ -216,7 +216,7 @@ export default function CommunityProfileScreen() {
             onPress={() => { void pickAvatar(); }}>
             {avatarUri ? <Image source={{ uri: avatarUri }} style={s.avatarImage} /> : <Ionicons name="person" size={32} color={theme.textMute} />}
           </TouchableOpacity>
-          <TextButton label={avatarUri ? 'Cambiar foto' : 'Agregar foto'} tone="accent" size={15} onPress={() => { void pickAvatar(); }} accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'} style={s.photoAction} />
+          <TextButton label={avatarUri ? 'Cambiar foto' : 'Agregar foto'} tone="neutral" size={15} onPress={() => { void pickAvatar(); }} accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'} style={s.photoAction} />
         </View>
         {!hasName && <Text style={[s.body, { color: theme.textSecondary }]}>{noWidow('Ayuda a que reseñas y recomendaciones tengan una persona real detrás. Tu correo nunca se muestra.')}</Text>}
 

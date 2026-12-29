@@ -138,7 +138,7 @@ function PublicCollection() {
       await Share.share({ message: `${item.title}\n${item.link ?? `patio://coleccion-publica/${item.ref}`}` });
       track('list_shared', { from: 'de_otra_persona', places: places.length });
     } catch {
-      Alert.alert(noWidow('No se pudo compartir'), noWidow('Inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos compartir'), noWidow('Inténtalo otra vez.'));
     }
   };
   const pushBack = usePushBack();

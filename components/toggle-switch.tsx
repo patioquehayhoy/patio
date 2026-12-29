@@ -26,7 +26,7 @@ export function ToggleSwitch({ value, onValueChange, activeColor, disabled = fal
   const translateX = anim.interpolate({ inputRange: [0, 1], outputRange: [2, 20] });
   const trackBg = anim.interpolate({
     inputRange: [0, 1],
-    outputRange: [theme.isDark ? 'rgba(255,255,255,0.22)' : '#cbced4', activeColor ?? theme.accent],
+    outputRange: [theme.fill, activeColor ?? theme.accent],
   });
   return (
     <TouchableOpacity

@@ -110,7 +110,7 @@ function makeStyles(t: Theme) {
     noticeRowAfterActions: { paddingTop: 4 },
     noticeCopy: { flex: 1, minWidth: 0 },
     noticeText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.text },
-    noticeTextEmpty: { color: t.textMute },
+    noticeTextEmpty: { color: t.textSecondary },
     // Los detalles de la promoción, bajo el renglón: el segundo renglón del sistema, a 2.
     noticeDetails: { ...Type.note, marginTop: 2, color: t.textSecondary },
     // Como un post (components/post-actions): debajo de la imagen, a 12 a la vista.

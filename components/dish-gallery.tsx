@@ -7,6 +7,7 @@ import { FlatList, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'r
 
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { DOUBLE_TAP_MS, LikeBurst, useLikeBurst } from '@/components/like-burst';
+import { compactCount } from '@/lib/compact-count';
 import { photoDate, type DishPhoto } from '@/lib/dish-photos-order';
 import { photoPlaceholder } from '@/lib/photo-hash';
 import { Radius, useTheme, type Theme } from '@/lib/theme';
@@ -140,7 +141,7 @@ export function DishGallery({ dishName, photos, initialWidth, heartWidth = 21, a
             accessibilityValue={state.count ? { text: `${state.count} me gusta` } : undefined}
             accessibilityState={{ selected: state.mine }}>
             {!!state.count && (
-              <Text style={[s.heartCount, state.mine && { color: theme.accent }]} allowFontScaling={true}>{state.count.toLocaleString('es-MX')}</Text>
+              <Text style={[s.heartCount, state.mine && { color: theme.accent }]} allowFontScaling={true}>{compactCount(state.count)}</Text>
             )}
             <View style={[s.heartBox, { width: heartWidth }]}>
               <Ionicons name={state.mine ? 'heart' : 'heart-outline'} size={16} color={state.mine ? theme.accent : theme.textMute} />

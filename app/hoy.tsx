@@ -115,7 +115,7 @@ export default function HoyScreen() {
       setClosedToday(false);
       if (lastMenu) openLatestMenu(); else router.push('/crear');
     } catch (error) {
-      Alert.alert(noWidow('No se quitó el aviso'), noWidow(error instanceof Error ? error.message : 'Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No se quitó el aviso'), noWidow(error instanceof Error ? error.message : 'Inténtalo otra vez.'));
     } finally {
       setReopening(false);
     }

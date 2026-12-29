@@ -8,7 +8,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { CompactButton } from '@/components/compact-button';
 import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row } from '@/components/group';
+import { LoadError, RetryLine } from '@/components/load-error';
+import { Loading } from '@/components/loading';
 import { NavBar } from '@/components/nav-bar';
+import { ListShape } from '@/components/placeholder';
 import { PeopleSuggestions } from '@/components/people-suggestions';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
@@ -40,15 +43,17 @@ export default function NotificacionesScreen() {
   const [events, setEvents] = useState<ActivityEvent[]>([]);
   const [requests, setRequests] = useState<FollowRequest[]>([]);
   const [answering, setAnswering] = useState<string | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
   // Likes, comentarios y respuestas en una sola línea de tiempo; las
   // solicitudes para seguirte van primero porque esperan una respuesta.
   const load = useCallback(() => {
     markReviewLikesSeen().catch(() => {});
     const now = Date.now();
     return Promise.all([
-      getMyReviewLikeEvents().catch(() => [] as MyReviewLikeEvent[]),
-      getMyCommentEvents().catch(() => [] as MyCommentEvent[]),
-      getFollowRequests().catch(() => [] as FollowRequest[]),
+      getMyReviewLikeEvents(),
+      getMyCommentEvents(),
+      getFollowRequests(),
     ]).then(([likes, realComments, realPending]) => {
       // En desarrollo, sin cuenta: comentarios, respuestas y solicitudes de ejemplo
       // (lib/demo-community), para ver la actividad completa.
@@ -62,8 +67,12 @@ export default function NotificacionesScreen() {
       }));
       setEvents([...commentEvents, ...likeEvents].sort((a, b) => a.daysAgo - b.daysAgo));
       setRequests(pending);
-    });
+      setFailed(false);
+      setLoaded(true);
+      // Sin red se queda lo que ya se veía: no saber no es «no hay nada».
+    }).catch(() => { setFailed(true); setLoaded(true); });
   }, []);
+  const retry = () => { setLoaded(false); void load(); };
 
   const answer = async (request: FollowRequest, accept: boolean) => {
     if (answering) return;
@@ -79,7 +88,7 @@ export default function NotificacionesScreen() {
       else await declineFollowRequest(request.followerId);
       setRequests((current) => current.filter((item) => item.followerId !== request.followerId));
     } catch {
-      Alert.alert(noWidow('No se guardó tu respuesta'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
+      Alert.alert(noWidow('No se guardó tu respuesta'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setAnswering(null);
     }
@@ -109,6 +118,7 @@ export default function NotificacionesScreen() {
         showsVerticalScrollIndicator={false}
         scrollEventThrottle={16}
         onScroll={onScroll}>
+        {failed && (groups.length > 0 || requests.length > 0) && <RetryLine text="No pudimos actualizar" onRetry={() => { void load(); }} />}
         {!!requests.length && (
           <View>
             <GroupLabel first>Solicitudes para seguirte</GroupLabel>
@@ -167,6 +177,10 @@ export default function NotificacionesScreen() {
               </Group>
             </View>
           ))
+        ) : !loaded ? (
+          <Loading label="Cargando tu actividad" shape={<ListShape rows={4} />} />
+        ) : failed ? (
+          !requests.length && <LoadError title="No pudimos cargar tu actividad" onRetry={retry} />
         ) : (
           <EmptyState icon="heart-outline" title="Aquí te enteras cuando les gusta o comentan tu reseña." />
         )}

@@ -124,7 +124,7 @@ async function readImage(imageUris: string[], signal: AbortSignal): Promise<Menu
     console.info('[foto-menu] respuesta', context ? context.status : error ? 'sin respuesta' : 200, 'en', Date.now() - sent, 'ms',
       detail?.tiempos ? JSON.stringify(detail.tiempos) : error && !context ? String(error) : '');
   }
-  if (error) throw await aiFunctionError(error, 'No se pudo leer el menú. Inténtalo de nuevo.');
+  if (error) throw await aiFunctionError(error, 'No pudimos leer el menú. Inténtalo otra vez.');
   if (__DEV__ && data && typeof data === 'object' && 'tiempos' in data) console.info('[foto-menu] servidor', JSON.stringify(data.tiempos));
   if (!isMenuVisualResult(data)) throw new Error('La lectura devolvió un formato inválido');
   return { ...data, precio: data.precio ?? '', precios: Array.isArray(data.precios) ? data.precios : [] };

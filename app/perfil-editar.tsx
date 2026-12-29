@@ -51,7 +51,6 @@ function makeStyles(theme: Theme) {
     accountNote:        { ...Type.note, marginTop: 24, paddingHorizontal: Layout.inset, color: t.textMute },
     lockedRow:          { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
     lockedValue:        { flexShrink: 1, ...Type.row, fontWeight: '400', color: t.text },
-    lockedHint:         { ...Type.body, color: t.textSecondary },
     locationBtn:        { flexDirection: 'row', alignItems: 'center', gap: 4, paddingTop: 12, paddingBottom: 2, alignSelf: 'flex-start' },
     locationBtnText:    { flexShrink: 1, ...Type.note, color: t.textSecondary },
   });

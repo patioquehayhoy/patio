@@ -48,9 +48,9 @@ function showAuthError(err: { message?: string; code?: string } | null) {
   } else if (code === 'invalid_email' || msg.includes('invalid email')) {
     texto = 'Algo raro tiene ese correo. ¿Lo revisas?';
   } else if (code === 'network_error' || msg.includes('fetch failed') || msg.includes('network')) {
-    texto = 'Sin conexión. Revisa tu internet e intenta de nuevo.';
+    texto = 'Sin conexión. Revisa tu internet e intenta otra vez.';
   } else {
-    texto = 'Algo salió mal. Inténtalo de nuevo.';
+    texto = 'Algo salió mal. Inténtalo otra vez.';
   }
   Alert.alert(noWidow('No pudimos continuar'), noWidow(texto), [{ text: 'Entendido' }]);
 }

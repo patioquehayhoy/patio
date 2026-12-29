@@ -42,7 +42,7 @@ export function BlockedAccounts() {
       await unblockUser(id);
       setProfiles((current) => current.filter((profile) => profile.user_id !== id));
     } catch {
-      Alert.alert(noWidow('No pudimos desbloquear esta cuenta'), noWidow('Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos desbloquear esta cuenta'), noWidow('Inténtalo otra vez.'));
     } finally { setBusy(null); }
   };
   if (!signedIn && !__DEV__) return null;

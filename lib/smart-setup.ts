@@ -73,7 +73,7 @@ export async function prepareSmartSetup(relato: string): Promise<SmartSetupResul
   const { data, error } = await supabase.functions.invoke('smart-setup', {
     body: { relato: relato.trim() },
   });
-  if (error) throw await aiFunctionError(error, 'No pudimos preparar tu Patio. Inténtalo de nuevo.');
+  if (error) throw await aiFunctionError(error, 'No pudimos preparar tu Patio. Inténtalo otra vez.');
   if (!data || typeof data !== 'object' || !Array.isArray(data.horario)) {
     throw new Error('Patio recibió una respuesta incompleta');
   }

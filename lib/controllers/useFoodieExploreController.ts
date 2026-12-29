@@ -230,7 +230,7 @@ export function useFoodieExploreController() {
       if (cancelled) return;
       setAnsweredQuery(submittedQuery);
       setSearchRunning(false);
-      Alert.alert(noWidow('No se pudo completar la búsqueda'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos completar la búsqueda'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     });
 
     return () => {
@@ -409,7 +409,7 @@ export function useFoodieExploreController() {
       setSavedIds(next);
       if (next.includes(selectedId)) void offerLunchReminderOnce();
     } catch {
-      Alert.alert(noWidow('No se pudo guardar el lugar'), noWidow('Inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos guardar el lugar'), noWidow('Inténtalo otra vez.'));
     }
   }, [selectedId]);
 

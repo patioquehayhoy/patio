@@ -92,7 +92,7 @@ function ComunidadAcceso() {
       setSent(true);
       return true;
     } catch {
-      Alert.alert(noWidow('No pudimos enviar el enlace'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos enviar el enlace'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
       return false;
     } finally {
       sending.current = false;

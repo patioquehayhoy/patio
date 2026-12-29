@@ -482,7 +482,7 @@ export function useFonderoProfileController() {
       // «Guardado» se queda hasta que la persona vuelve a editar, no se va solo.
       setSavedFlash(true);
     } catch (error) {
-      Alert.alert(noWidow('No pudimos guardar los cambios'), noWidow(writeErrorMessage(error, 'Revisa tu conexión e inténtalo de nuevo. Tus cambios siguen aquí.')));
+      Alert.alert(noWidow('No pudimos guardar los cambios'), noWidow(writeErrorMessage(error, 'Revisa tu conexión e inténtalo otra vez. Tus cambios siguen aquí.')));
     } finally {
       setIsSaving(false);
     }
@@ -515,7 +515,7 @@ export function useFonderoProfileController() {
       await signOutAccount();
       router.replace('/');
     } catch {
-      Alert.alert(noWidow('No pudimos cerrar sesión'), noWidow('Inténtalo de nuevo. Tus datos siguen guardados.'));
+      Alert.alert(noWidow('No pudimos cerrar sesión'), noWidow('Inténtalo otra vez. Tus datos siguen guardados.'));
     }
   }, []);
 
@@ -543,7 +543,7 @@ export function useFonderoProfileController() {
       if (nextColonia) setColonia(nextColonia);
       setLocationSaved(true);
     } catch {
-      Alert.alert('Error', 'No se pudo guardar la ubicación. Intenta de nuevo.');
+      Alert.alert('Error', 'No pudimos guardar la ubicación. Intenta otra vez.');
     } finally {
       setIsSavingLocation(false);
     }

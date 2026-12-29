@@ -325,7 +325,7 @@ test('invites: the link and «Tengo un código» are real screens', () => {
   assert.ok(fs.existsSync(path.join(root, 'app/personas.tsx')));
   // Sin cuenta, el código se guarda y se regresa a donde estabas: nadie tiene que entrar ahí.
   const codigo = read('app/codigo.tsx');
-  assert.match(codigo, /if \(result === 'sign_in'\) \{\s*await rememberInviteCode\(code\);\s*Alert\.alert\(noWidow\('Guardamos tu código'\), noWidow\('Se usa solo en cuanto entres a tu cuenta\.'\), \[\{ text: 'OK', onPress: close \}\]\);/);
+  assert.match(codigo, /if \(result === 'sign_in'\) \{\s*await rememberInviteCode\(code\);\s*Alert\.alert\(noWidow\('Guardamos tu código'\), noWidow\('Se usa solo en cuanto entres a tu cuenta\.'\), \[\{ text: 'Entendido', onPress: close \}\]\);/);
   assert.doesNotMatch(codigo, /fondero-acceso|comunidad-acceso/);
 });
 

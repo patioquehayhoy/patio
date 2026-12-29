@@ -151,7 +151,7 @@ export default function ResenasScreen() {
       setReplyingTo(null);
       load();
     } catch (error) {
-      Alert.alert(noWidow('No se pudo responder'), noWidow(writeErrorMessage(error, 'Intenta nuevamente cuando tengas conexión.')));
+      Alert.alert(noWidow('No pudimos responder'), noWidow(writeErrorMessage(error, 'Inténtalo otra vez cuando tengas conexión.')));
     } finally {
       setSendingReply(false);
     }
@@ -390,7 +390,6 @@ export default function ResenasScreen() {
 const s = StyleSheet.create({
   root: { flex: 1 },
 
-  proSub: { marginTop: 2, fontSize: 13, lineHeight: 18, fontWeight: '400' },
   rowText: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
   rowAuthor: { fontWeight: '700' },
   starsRow: { flexDirection: 'row', gap: 4, marginTop: 6 },

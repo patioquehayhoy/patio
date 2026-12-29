@@ -63,7 +63,7 @@ export default function DeleteAccountScreen() {
       if (router.canDismiss()) router.dismissAll();
       router.replace('/entrada');
     } catch (error) {
-      Alert.alert(noWidow('No pudimos eliminar tu cuenta'), noWidow(error instanceof Error ? error.message : 'Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos eliminar tu cuenta'), noWidow(error instanceof Error ? error.message : 'Inténtalo otra vez.'));
     } finally {
       inFlight.current = false;
       setBusy(false);

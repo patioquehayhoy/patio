@@ -140,7 +140,7 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
     if (pending.current || !patioIds.length) return false;
     pending.current = true; setBusy(true);
     try { await operation(); return true; }
-    catch (error) { Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow(error instanceof Error ? error.message : 'Inténtalo de nuevo.')); return false; }
+    catch (error) { Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow(error instanceof Error ? error.message : 'Inténtalo otra vez.')); return false; }
     finally { pending.current = false; setBusy(false); }
   };
   const choose = (collection: PatioCollection) => {
@@ -221,7 +221,7 @@ export function SaveToListSheet({ visible, patioIds, patioName, onDismiss, mode 
             </TouchableOpacity>}
             <Text accessibilityRole="header" style={s.context}>{noWidow(creating ? 'Nueva lista' : mode === 'move' ? choosingSource ? 'Origen' : 'Destino' : patioIds.length > 1 ? `${patioIds.length} lugares` : patioName || 'Agregar a una lista')}</Text>
             {canReturnToSource && !creating && <TouchableOpacity activeOpacity={0.7} disabled={busy} accessibilityRole="button" accessibilityLabel="Nueva lista" onPress={() => setCreating(true)} style={s.headerIcon}><Ionicons name="add" size={20} color={theme.text} /></TouchableOpacity>}
-            <TextButton label={mode === 'move' ? 'Cancelar' : 'Listo'} tone={mode === 'move' ? 'neutral' : 'accent'} onPress={dismiss} disabled={busy} style={s.closeButton} />
+            <TextButton label={mode === 'move' ? 'Cancelar' : 'Listo'} tone={mode === 'move' || creating ? 'neutral' : 'accent'} onPress={dismiss} disabled={busy} style={s.closeButton} />
           </View>
         </View>
         <View style={{ flexShrink: 1, minHeight: 0 }}>

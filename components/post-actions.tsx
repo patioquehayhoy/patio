@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { StyleSheet, Text, TouchableOpacity, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { compactCount } from '@/lib/compact-count';
 import { iconCentering } from '@/lib/icon-optics';
 import { IconSize, useTheme, type Theme } from '@/lib/theme';
 
@@ -22,7 +23,7 @@ const SLOP = { top: 4, bottom: 4, left: 8, right: 8 };
 export function PostActions({ like, comment, share, style }: Props) {
   const { theme } = useTheme();
   const s = makeStyles(theme);
-  const count = (value: number) => (value > 0 ? value.toLocaleString('es-MX') : '');
+  const count = (value: number) => (value > 0 ? compactCount(value) : '');
   return (
     <View style={[s.row, style]}>
       {!!like && (like.onPress ? (

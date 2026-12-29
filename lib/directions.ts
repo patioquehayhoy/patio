@@ -24,7 +24,7 @@ export function openInMaps(point: Point): void {
   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
   Linking.openURL(placeUrl(point)).catch(() => {
     Linking.openURL(placeUrl(point, 'web')).catch(() => {
-      Alert.alert(noWidow('No pudimos abrir el mapa'), noWidow('Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos abrir el mapa'), noWidow('Inténtalo otra vez.'));
     });
   });
 }

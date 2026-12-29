@@ -6,7 +6,7 @@ import { ownStoragePath } from './storage-path';
 import { supabase } from './supabase';
 
 // La foto del perfil, en un solo lugar: la usan «Editar perfil» y tocar tu foto en tu
-// perfil (como Instagram, 5 dic 2026: «Nueva foto del perfil» y «Eliminar foto actual»
+// perfil (como Instagram, 5 dic 2026: «Nueva foto del perfil» y «Quitar foto»
 // se guardan al momento).
 
 // Cada foto con su nombre: si algo falla después de subirla, la anterior sigue ahí.
@@ -35,7 +35,7 @@ export async function uploadAvatar(userId: string, uri: string): Promise<string>
 export async function changeProfileAvatar(uri: string | null): Promise<string | null> {
   const { data: auth, error: authError } = await supabase.auth.getSession();
   const user = auth.session?.user;
-  if (!user) throw authError ?? new Error('Inicia sesión de nuevo para cambiar tu foto.');
+  if (!user) throw authError ?? new Error('Inicia sesión otra vez para cambiar tu foto.');
   const before = await supabase.from('user_profiles').select('avatar_url').eq('user_id', user.id).maybeSingle();
   const url = uri ? await uploadAvatar(user.id, uri) : null;
   const { error } = await supabase.from('user_profiles').update({ avatar_url: url }).eq('user_id', user.id);

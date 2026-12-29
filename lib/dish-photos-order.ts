@@ -7,6 +7,8 @@
 // Las estrellas de la reseña no ordenan: si lo hicieran, solo se verían las
 // de reseñas buenas.
 
+import { shortDate } from './short-date';
+
 export type DishPhoto = {
   url: string;
   /** Vista previa instantánea (ThumbHash en hexadecimal, lib/photo-hash.ts). */
@@ -58,5 +60,5 @@ export function orderDishPhotos(businessPhoto: { url: string; hash?: string } | 
  */
 export function photoDate(at: number | undefined): string | undefined {
   if (!at) return undefined;
-  return new Date(at).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' });
+  return shortDate(at);
 }

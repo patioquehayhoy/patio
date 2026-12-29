@@ -381,7 +381,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       setCreatingList(false);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } catch {
-      Alert.alert(noWidow('No pudimos crear la lista'), noWidow('Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos crear la lista'), noWidow('Inténtalo otra vez.'));
     } finally {
       createPendingRef.current = false; setCreatingPending(false);
     }
@@ -399,7 +399,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       onCollectionCreated?.(collection);
       openAfterClose.current = { pathname: '/coleccion/[id]', params: { id: collection.id, nueva: '1' } };
       setOpenPanel(null);
-    }, () => Alert.alert(noWidow('No pudimos crear la lista'), noWidow('Inténtalo de nuevo.'))).finally(() => { createPendingRef.current = false; });
+    }, () => Alert.alert(noWidow('No pudimos crear la lista'), noWidow('Inténtalo otra vez.'))).finally(() => { createPendingRef.current = false; });
   };
   // Tu lista como página: su nota, sus lugares y lo de cada uno.
   const openList = (collection: PatioCollection) => {
@@ -416,7 +416,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
       if (!renamed) throw new Error('Missing list');
       onCollectionUpdated?.(renamed);
       return true;
-    } catch { Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Inténtalo de nuevo.')); return false; }
+    } catch { Alert.alert(noWidow('No pudimos guardar el cambio'), noWidow('Inténtalo otra vez.')); return false; }
     finally { deleteListsPending.current = false; setListActionBusy(false); }
   };
 
@@ -473,7 +473,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
               onCollectionRemoved?.(collection.id);
               if (filters.collectionIds.includes(collection.id)) onChange({ ...filters, collectionIds: filters.collectionIds.filter((id) => id !== collection.id) });
               Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
-            } catch { Alert.alert(noWidow('No pudimos eliminar la lista'), noWidow('Inténtalo de nuevo.')); }
+            } catch { Alert.alert(noWidow('No pudimos eliminar la lista'), noWidow('Inténtalo otra vez.')); }
             finally { deleteListsPending.current = false; setDeletingLists(false); }
           },
         },
@@ -576,7 +576,7 @@ export function FoodieFilterBar({ filters, onChange, collections, categories, on
     if (deleteListsPending.current) return;
     deleteListsPending.current = true; setListActionBusy(true);
     try { await operation(); }
-    catch (error) { Alert.alert(noWidow('No pudimos completar el cambio'), noWidow(error instanceof Error ? error.message : 'Inténtalo de nuevo.')); }
+    catch (error) { Alert.alert(noWidow('No pudimos completar el cambio'), noWidow(error instanceof Error ? error.message : 'Inténtalo otra vez.')); }
     finally { deleteListsPending.current = false; setListActionBusy(false); }
   };
   const pinSelectedLists = () => void runListAction(async () => {

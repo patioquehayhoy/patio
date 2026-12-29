@@ -196,7 +196,7 @@ export default function FavoritosScreen() {
               Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
               exitSelecting();
             } catch {
-              Alert.alert(noWidow('No pudimos quitar los lugares'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
+              Alert.alert(noWidow('No pudimos quitar los lugares'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
             } finally {
               selectedActionPending.current = false;
             }
@@ -235,7 +235,7 @@ export default function FavoritosScreen() {
     } catch (error) {
       Alert.alert(noWidow('No pudimos compartir los lugares'), noWidow(
         error instanceof Error && error.message === 'Inicia sesión para compartir esta lista.'
-          ? error.message : 'Revisa tu conexión e inténtalo de nuevo.',
+          ? error.message : 'Revisa tu conexión e inténtalo otra vez.',
       ));
     } finally {
       selectedActionPending.current = false;
@@ -464,7 +464,7 @@ export default function FavoritosScreen() {
                           const position = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
                           setHere({ latitude: position.coords.latitude, longitude: position.coords.longitude });
                           changeSortMode('distance');
-                        } catch { Alert.alert(noWidow('No pudimos obtener tu ubicación'), noWidow('Inténtalo de nuevo para ordenar por cercanía.')); }
+                        } catch { Alert.alert(noWidow('No pudimos obtener tu ubicación'), noWidow('Inténtalo otra vez para ordenar por cercanía.')); }
                       })();
                     },
                   }))}

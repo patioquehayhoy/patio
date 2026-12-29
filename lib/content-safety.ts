@@ -20,7 +20,7 @@ export async function reportContent(targetType: ReportTarget, targetId: string, 
   let { data, error } = await supabase.from('content_reports').insert(report).select('id').single();
   // Ya estaba (un reintento, o se perdió la respuesta): el reporte abierto cuenta como enviado.
   if (error) ({ data } = await supabase.from('content_reports').select('id').match({ ...report, status: 'open' }).limit(1).maybeSingle());
-  if (!data) throw new Error('No pudimos enviar el reporte. Inténtalo de nuevo.');
+  if (!data) throw new Error('No pudimos enviar el reporte. Inténtalo otra vez.');
   // Aviso a soporte de mejor esfuerzo: el reporte ya quedó guardado.
   void supabase.functions.invoke('notify-content-report', { body: { reportId: data.id } }).catch(() => {});
 }
@@ -30,7 +30,7 @@ export async function blockUser(userId: string) {
   const blockerId = await requireUserId();
   if (blockerId === userId) throw new Error('No puedes bloquear tu propia cuenta.');
   const { error } = await supabase.from('blocked_users').insert({ blocker_id: blockerId, blocked_user_id: userId });
-  if (error && error.code !== '23505') throw new Error('No pudimos bloquear esta cuenta. Inténtalo de nuevo.');
+  if (error && error.code !== '23505') throw new Error('No pudimos bloquear esta cuenta. Inténtalo otra vez.');
 }
 
 export type BlockedProfile = { user_id: string; display_name: string | null };
@@ -45,15 +45,15 @@ export async function getBlockedUsers(): Promise<BlockedProfile[]> {
 export async function unblockUser(userId: string) {
   const blockerId = await requireUserId();
   const { error } = await supabase.from('blocked_users').delete().eq('blocker_id', blockerId).eq('blocked_user_id', userId);
-  if (error) throw new Error('No pudimos desbloquear esta cuenta. Inténtalo de nuevo.');
+  if (error) throw new Error('No pudimos desbloquear esta cuenta. Inténtalo otra vez.');
 }
 
 // El servidor rechaza textos públicos con insultos o lenguaje ofensivo
 // (filtro de contenido, Apple 1.2) y cambios de nombre de más (dos cada 14
 // días). Las pantallas muestran estas frases en lugar de un error genérico.
 export const CONTENT_REJECTED_MESSAGE = 'Patio no permite insultos ni lenguaje ofensivo. Cambia esas palabras para publicar.';
-export const NAME_CHANGE_LIMIT_MESSAGE = 'Ya cambiaste el nombre dos veces en los últimos 14 días. Podrás cambiarlo de nuevo después.';
-export const TYPE_CHANGE_LIMIT_MESSAGE = 'Ya cambiaste el tipo de lugar dos veces en los últimos 14 días. Podrás cambiarlo de nuevo después.';
+export const NAME_CHANGE_LIMIT_MESSAGE = 'Ya cambiaste el nombre dos veces en los últimos 14 días. Podrás cambiarlo otra vez después.';
+export const TYPE_CHANGE_LIMIT_MESSAGE = 'Ya cambiaste el tipo de lugar dos veces en los últimos 14 días. Podrás cambiarlo otra vez después.';
 // Solo el nombre idéntico al de una marca registrada (migración 20261124090000):
 // «Samborcito» o «Starbucksito» sí se pueden usar.
 export const RESERVED_NAME_MESSAGE = 'Ese nombre ya es de una marca registrada. Prueba con otro. Si trabajas ahí, pide que te inviten a su equipo.';

@@ -71,7 +71,7 @@ export function useMapLocation(onLocated: (point: MapLocation) => void) {
       setLocation(point);
       callback.current(point);
     } catch {
-      if (active()) Alert.alert(noWidow('No pudimos obtener tu ubicación'), noWidow('Inténtalo de nuevo para centrar el mapa.'));
+      if (active()) Alert.alert(noWidow('No pudimos obtener tu ubicación'), noWidow('Inténtalo otra vez para centrar el mapa.'));
     } finally {
       if (active()) {
         // A late cache response after timeout must not start another GPS lookup.

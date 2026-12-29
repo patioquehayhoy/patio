@@ -24,7 +24,7 @@ export function PrivacyConsentLine({ align = 'center' }: { align?: 'center' | 'l
   const url = privacyNoticeUrl();
   if (!url) return null;
   const open = () => {
-    Linking.openURL(url).catch(() => Alert.alert(noWidow('No pudimos abrir el aviso'), noWidow('Inténtalo de nuevo.')));
+    Linking.openURL(url).catch(() => Alert.alert(noWidow('No pudimos abrir el aviso'), noWidow('Inténtalo otra vez.')));
   };
   return (
     <Text style={[s.line, { textAlign: align }]} allowFontScaling={true} maxFontSizeMultiplier={1.6}>

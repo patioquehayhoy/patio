@@ -1,4 +1,5 @@
-import { router, Stack } from 'expo-router';
+import { router, Stack, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -8,6 +9,7 @@ import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
 import { NavBar } from '@/components/nav-bar';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
+import { getMyPlan } from '@/lib/business-pro';
 import { fonderoPalette } from '@/lib/fondero-palette';
 import { useSettings } from '@/lib/settings-state';
 import { Layout, useTheme } from '@/lib/theme';
@@ -23,6 +25,13 @@ export default function PerfilScreen() {
   const c = fonderoPalette(theme.isDark);
   const settings = useSettings('fondero');
   const sc = settingsColors(theme);
+  // El plan de verdad; si no se puede leer, la fila solo invita a verlo.
+  const [plan, setPlan] = useState('Ver tu plan');
+  useFocusEffect(useCallback(() => {
+    let active = true;
+    getMyPlan().then((mine) => { if (active) setPlan(!mine ? 'Patio Gratis' : mine.source === 'founder' ? 'Patio Pro · Fundador' : 'Patio Pro'); }).catch(() => { if (active) setPlan('Ver tu plan'); });
+    return () => { active = false; };
+  }, []));
 
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
@@ -34,7 +43,7 @@ export default function PerfilScreen() {
             <SettingsGroup c={sc} label="Negocio">
               <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
               {/* El plan lo ve y lo paga solo el propietario principal (Equipo, fase 1). */}
-              {settings.principal && <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub="Patio Gratis para negocios" onPress={() => router.push('/plan')} />}
+              {settings.principal && <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub={plan} onPress={() => router.push('/plan')} />}
             </SettingsGroup>
             <InviteSettings role="fondero" canInvite={settings.principal} state={settings} />
             <AccountSettings role="fondero" state={settings} />

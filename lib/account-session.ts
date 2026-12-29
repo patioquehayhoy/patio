@@ -28,7 +28,7 @@ export async function deleteAccount(expectedUserId: string): Promise<void> {
       throw new Error('La cuenta cambió. Revisa el perfil antes de eliminarlo.');
     }
     const { data: auth, error: authError } = await supabase.auth.getUser(session.access_token);
-    if (authError || auth.user?.id !== expectedUserId) throw new Error('Inicia sesión de nuevo para eliminar tu cuenta.');
+    if (authError || auth.user?.id !== expectedUserId) throw new Error('Inicia sesión otra vez para eliminar tu cuenta.');
     const { data: verifiedSession } = await supabase.auth.getSession();
     if (verifiedSession.session?.user.id !== expectedUserId) throw new Error('La cuenta cambió. Revisa el perfil antes de eliminarlo.');
     await activate(expectedUserId);
@@ -36,7 +36,7 @@ export async function deleteAccount(expectedUserId: string): Promise<void> {
       body: {}, headers: { Authorization: `Bearer ${session.access_token}` },
     });
     if (error || data?.deleted !== true) {
-      throw new Error('No pudimos eliminar tu cuenta. Revisa tu conexión e inténtalo de nuevo.');
+      throw new Error('No pudimos eliminar tu cuenta. Revisa tu conexión e inténtalo otra vez.');
     }
     const { data: afterDeletion } = await supabase.auth.getSession();
     const { error: signOutError } = afterDeletion.session?.user.id === expectedUserId

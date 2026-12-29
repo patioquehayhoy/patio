@@ -7,6 +7,7 @@ import { AvatarCircle } from '@/components/avatar-circle';
 import { LikeBurst, useDoubleTap, useLikeBurst } from '@/components/like-burst';
 import { PostActions } from '@/components/post-actions';
 import { PostPhotos } from '@/components/post-photos';
+import { shortDate } from '@/lib/short-date';
 import type { AuthorReview } from '@/lib/ratings';
 import { Layout, Press, useTheme, type Theme } from '@/lib/theme';
 import type { PostLike } from '@/lib/use-review-posts';
@@ -161,15 +162,14 @@ export function Caption({ name, note, theme }: { name: string; note: string; the
   );
 }
 
-/** «Hace 5 horas» el mismo día; después, «1 de diciembre» (con año si es de otro). */
+/** «Hace 5 horas» el mismo día; después, «1 dic 2026», como en la ficha. */
 export function postDate(timestamp: number) {
   const minutes = Math.floor((Date.now() - timestamp) / 60_000);
   if (minutes < 1) return 'Hace un momento';
   if (minutes < 60) return `Hace ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'}`;
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return `Hace ${hours} ${hours === 1 ? 'hora' : 'horas'}`;
-  const date = new Date(timestamp);
-  return date.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', ...(date.getFullYear() === new Date().getFullYear() ? null : { year: 'numeric' }) });
+  return shortDate(timestamp);
 }
 
 export function postStyles(t: Theme) {

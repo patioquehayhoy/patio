@@ -87,7 +87,7 @@ export async function saveMenuHoy(
 
 export async function deleteMenuHoy(fonditaId: string): Promise<void> {
   if (!isUuid(fonditaId)) {
-    throw new Error('No se pudo identificar tu Patio para retirar el menú.');
+    throw new Error('No pudimos identificar tu Patio para retirar el menú.');
   }
   const fecha = hoy();
   menuChanged();
@@ -161,7 +161,7 @@ export async function loadMenuRow(fonditaId: string, fecha: string): Promise<{ s
 
 export async function deleteCarta(fonditaId: string): Promise<void> {
   if (!isUuid(fonditaId)) {
-    throw new Error('No se pudo identificar tu Patio para retirar la carta.');
+    throw new Error('No pudimos identificar tu Patio para retirar la carta.');
   }
   menuChanged();
   const { error } = await supabase.from('cartas').delete().eq('negocio_id', fonditaId);

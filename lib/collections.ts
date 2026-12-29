@@ -88,7 +88,7 @@ async function readCollections(): Promise<PatioCollection[]> {
   const raw = await AsyncStorage.getItem(KEY);
   if (!raw) return [];
   const parsed: unknown = JSON.parse(raw);
-  if (!Array.isArray(parsed)) throw new Error('No se pudieron recuperar tus listas.');
+  if (!Array.isArray(parsed)) throw new Error('No pudimos recuperar tus listas.');
   return parsed.flatMap((item): PatioCollection[] => {
     if (!item || typeof item.id !== 'string' || typeof item.title !== 'string' || !Array.isArray(item.patioIds)) return [];
     return [{
@@ -266,7 +266,7 @@ async function readSavedMeta(): Promise<SavedPatioMeta[]> {
   const raw = await AsyncStorage.getItem(META_KEY);
   if (!raw) return [];
   const parsed: unknown = JSON.parse(raw);
-  if (!Array.isArray(parsed)) throw new Error('No se pudieron recuperar los lugares que sigues.');
+  if (!Array.isArray(parsed)) throw new Error('No pudimos recuperar los lugares que sigues.');
   return parsed.filter((item): item is SavedPatioMeta => item && typeof item.patioId === 'string');
 }
 
@@ -322,7 +322,7 @@ async function sendCollection(item: PatioCollection): Promise<void> {
       .map(([id, note]) => [id, note.trim().slice(0, PLACE_NOTE_MAX)])),
   });
   if (error) throw isContentRejected(error) ? new Error(CONTENT_REJECTED_MESSAGE) : error;
-  if (data !== item.remoteId) throw new Error('No se pudo confirmar la publicación de la lista.');
+  if (data !== item.remoteId) throw new Error('No pudimos confirmar la publicación de la lista.');
 }
 
 // La sesión se lee del teléfono. Sin señal no es «sin sesión»: ese error sube tal cual.
@@ -383,7 +383,7 @@ export async function publishCollection(collection: PatioCollection) {
 export async function collectionLink(collection: PatioCollection): Promise<string> {
   const { data, error } = await supabase.rpc('list_link', { p_collection_id: collection.remoteId });
   if (error) throw error;
-  if (typeof data !== 'string' || !data) throw new Error('No se pudo crear el enlace de la lista.');
+  if (typeof data !== 'string' || !data) throw new Error('No pudimos crear el enlace de la lista.');
   return data;
 }
 

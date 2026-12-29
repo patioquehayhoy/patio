@@ -24,7 +24,6 @@ export type FonderoColors = {
   textMute: string;
   accent: string;
   iconBg: string;        // fondo de los círculos de ícono
-  green: string;         // tendencia positiva (historial)
   danger: string;        // acciones destructivas (eliminar)
 };
 
@@ -44,7 +43,6 @@ export function fonderoPalette(isDark: boolean): FonderoColors {
     textMute: theme.textMute,
     accent: theme.accent,
     iconBg: theme.iconBg,
-    green: isDark ? '#5BCB8B' : '#2E9E63',
     danger: theme.danger,
   };
 }

@@ -144,7 +144,7 @@ function CollectionPage() {
     writes.current = next.catch(() => {
       if (warned.current) return;
       warned.current = true;
-      Alert.alert(noWidow('No pudimos guardar la lista'), noWidow('Lo que escribiste sigue aquí. Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos guardar la lista'), noWidow('Lo que escribiste sigue aquí. Inténtalo otra vez.'));
     });
     return writes.current;
   }, []);
@@ -308,7 +308,7 @@ function CollectionPage() {
       track('list_shared', { from: 'lista', places: patios.length });
     } catch (error) {
       if (error instanceof Error && error.message === SIGN_IN_TO_SHARE) askToSignIn('share-list');
-      else Alert.alert(noWidow('No pudimos compartir la lista'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
+      else Alert.alert(noWidow('No pudimos compartir la lista'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     }
   });
   // «Agregar al perfil» / «Quitar del perfil» (Spotify): se ve en la pestaña «Listas» de tu perfil.
@@ -321,7 +321,7 @@ function CollectionPage() {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } catch (error) {
       if (error instanceof Error && error.message === SIGN_IN_FOR_PROFILE) askToSignIn('list-on-profile');
-      else Alert.alert(noWidow(adding ? 'No pudimos ponerla en tu perfil' : 'No pudimos quitarla de tu perfil'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
+      else Alert.alert(noWidow(adding ? 'No pudimos ponerla en tu perfil' : 'No pudimos quitarla de tu perfil'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     }
   });
   // Lo que iba a hacer antes de entrar, en cuanto la lista está a la vista (con lo de este render).
@@ -342,7 +342,7 @@ function CollectionPage() {
         setSaves(null);
         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       } catch {
-        Alert.alert(noWidow('No pudimos hacerla privada'), noWidow('Su enlace sigue abriendo. Revisa tu conexión e inténtalo de nuevo.'));
+        Alert.alert(noWidow('No pudimos hacerla privada'), noWidow('Su enlace sigue abriendo. Revisa tu conexión e inténtalo otra vez.'));
       }
     });
   }, itemRef.current?.visibility === 'public');
@@ -368,7 +368,7 @@ function CollectionPage() {
               Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
               back();
             } catch {
-              Alert.alert(noWidow('No pudimos eliminar la lista'), noWidow('La lista sigue disponible. Revisa tu conexión e inténtalo de nuevo.'));
+              Alert.alert(noWidow('No pudimos eliminar la lista'), noWidow('La lista sigue disponible. Revisa tu conexión e inténtalo otra vez.'));
             }
           });
         } },

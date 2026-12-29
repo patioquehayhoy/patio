@@ -161,7 +161,7 @@ async function sendNotice(fn: string, negocioId: string, body: Record<string, un
     settleAttempt(key);
     return null;
   }
-  throw new Error('No pudimos enviar el aviso. Inténtalo de nuevo.');
+  throw new Error('No pudimos enviar el aviso. Inténtalo otra vez.');
 }
 
 export async function sendOperationNotice(negocioId: string, kind: OperationKind, time: string | null, text?: string | null): Promise<{ delivered: number | null }> {
@@ -189,7 +189,7 @@ export async function sendPromoNotice(negocioId: string, text: string, details: 
       const response = await context.clone().json().catch(() => null);
       if (typeof response?.error === 'string' && response.error.trim()) throw new Error(response.error.slice(0, 200));
     }
-    if (!(await noticeSaved(negocioId, requestId))) throw new Error('No pudimos enviar el aviso. Inténtalo de nuevo.');
+    if (!(await noticeSaved(negocioId, requestId))) throw new Error('No pudimos enviar el aviso. Inténtalo otra vez.');
   }
   settleAttempt(key);
 }
@@ -201,7 +201,7 @@ export async function sendPromoNotice(negocioId: string, text: string, details: 
 export async function reopenToday(negocioId: string | null): Promise<void> {
   if (negocioId) {
     const { error } = await supabase.rpc('reopen_today', { target: negocioId });
-    if (error) throw new Error('No pudimos quitar el aviso. Inténtalo de nuevo.');
+    if (error) throw new Error('No pudimos quitar el aviso. Inténtalo otra vez.');
   }
   await unmarkClosedToday();
 }

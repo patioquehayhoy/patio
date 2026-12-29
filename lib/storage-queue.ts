@@ -24,8 +24,8 @@ export async function withExclusiveStorageAccess<T>(operation: () => Promise<T>)
 }
 
 export function withStorageLock<T>(key: string, operation: () => Promise<T>): Promise<T> {
-  if (accountRecoveryRequired) return Promise.reject(new Error('No se pudo recuperar la cuenta. Vuelve a abrir Patio e inténtalo de nuevo.'));
-  if (exclusive) return Promise.reject(new Error('La cuenta está cambiando. Inténtalo de nuevo.'));
+  if (accountRecoveryRequired) return Promise.reject(new Error('No pudimos recuperar la cuenta. Vuelve a abrir Patio e inténtalo otra vez.'));
+  if (exclusive) return Promise.reject(new Error('La cuenta está cambiando. Inténtalo otra vez.'));
   const result = (pending.get(key) ?? Promise.resolve()).then(operation);
   const settled = result.then(() => {}, () => {});
   pending.set(key, settled);

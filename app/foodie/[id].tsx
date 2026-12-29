@@ -117,7 +117,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const [saving, setSaving] = useState(false);
   const [picked, setPicked] = useState<ProfileSection | null>(null);
   // Tu foto, como Instagram (5 dic 2026): en tu perfil, tocarla abre «Ver foto», «Nueva foto
-  // del perfil» y «Eliminar foto actual», y se guarda al momento; en el de otra persona, la abre en grande.
+  // del perfil» y «Quitar foto», y se guarda al momento; en el de otra persona, la abre en grande.
   const [photoMenu, setPhotoMenu] = useState(false);
   const [viewing, setViewing] = useState(false);
   const [photoBusy, setPhotoBusy] = useState(false);
@@ -289,7 +289,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       const result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: true, aspect: [1, 1], quality: 0.75 });
       if (!result.canceled && result.assets[0]) await applyAvatar(result.assets[0].uri);
     } catch {
-      Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow('Revisa los permisos de Patio en Ajustes e inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow('Revisa los permisos de Patio en Ajustes e inténtalo otra vez.'));
     }
   };
 
@@ -597,7 +597,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
           options={[
             ...(profile.avatar_url ? [{ label: 'Ver foto', icon: 'expand-outline', afterDismiss: true, onPress: () => setViewing(true) } satisfies ActionSheetOption] : []),
             { label: 'Nueva foto del perfil', icon: 'image-outline', afterDismiss: true, onPress: () => { void pickAvatar(); } },
-            ...(profile.avatar_url ? [{ label: 'Eliminar foto actual', icon: 'trash-outline', destructive: true, onPress: () => { void applyAvatar(null); } } satisfies ActionSheetOption] : []),
+            ...(profile.avatar_url ? [{ label: 'Quitar foto', icon: 'trash-outline', destructive: true, onPress: () => { void applyAvatar(null); } } satisfies ActionSheetOption] : []),
           ]} />
       </>}
     </View>

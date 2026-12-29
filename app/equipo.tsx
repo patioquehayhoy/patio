@@ -92,7 +92,7 @@ export default function EquipoScreen() {
         await shareInvite(to);
         return;
       }
-      setInviteError(teamErrorMessage(error, 'No pudimos invitar. Revisa tu conexión e inténtalo de nuevo.'));
+      setInviteError(teamErrorMessage(error, 'No pudimos invitar. Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setInviting(false);
     }
@@ -112,7 +112,7 @@ export default function EquipoScreen() {
               if (self) { router.replace('/'); return; }
               await load();
             } catch (error) {
-              Alert.alert(noWidow('No se guardó el cambio'), noWidow(teamErrorMessage(error, 'Revisa tu conexión e inténtalo de nuevo.')));
+              Alert.alert(noWidow('No se guardó el cambio'), noWidow(teamErrorMessage(error, 'Revisa tu conexión e inténtalo otra vez.')));
             } finally {
               setBusy(null);
             }
@@ -129,7 +129,7 @@ export default function EquipoScreen() {
         text: 'Cancelar invitación', style: 'destructive', onPress: async () => {
           setBusy(entry.id);
           try { await cancelInvite(entry.id); await load(); } catch (error) {
-            Alert.alert(noWidow('No se canceló la invitación'), noWidow(teamErrorMessage(error, 'Revisa tu conexión e inténtalo de nuevo.')));
+            Alert.alert(noWidow('No se canceló la invitación'), noWidow(teamErrorMessage(error, 'Revisa tu conexión e inténtalo otra vez.')));
           } finally { setBusy(null); }
         },
       },

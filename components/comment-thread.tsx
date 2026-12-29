@@ -4,6 +4,7 @@ import { StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimension
 
 import { ANDROID_ICONS, TintIcon } from '@/components/tint-icon';
 import { VerifiedMark } from '@/components/verified-mark';
+import { compactCount } from '@/lib/compact-count';
 import { Layout, Radius, useTheme, type Theme } from '@/lib/theme';
 
 // Un comentario y el campo para escribir uno: lo mismo en las reseñas de la ficha y en
@@ -53,7 +54,7 @@ export function CommentItem({ author, body, timeLabel, mine = false, byPatio = f
       </View>
       <View style={s.actions}>
         {!!timeLabel && <Text style={s.time}>{timeLabel}</Text>}
-        {action(`Me gusta${like.count ? ` · ${like.count.toLocaleString('es-MX')}` : ''}`, `Me gusta el comentario de ${mine ? 'ti' : author}`, onLike, like.mine)}
+        {action(`Me gusta${like.count ? ` · ${compactCount(like.count)}` : ''}`, `Me gusta el comentario de ${mine ? 'ti' : author}`, onLike, like.mine)}
         {!!onReply && action('Responder', `Responder a ${mine ? 'tu comentario' : author}`, onReply)}
         {!!onDelete && action('Eliminar', mine ? 'Eliminar tu comentario' : `Eliminar el comentario de ${author}`, onDelete)}
         {!!onReport && action('Reportar', `Reportar el comentario de ${author}`, onReport)}

@@ -31,7 +31,7 @@ export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; s
       // Lo de abajo era de la sesión que se cerró: la app vuelve a empezar desde su entrada.
       resetTo('/');
     } catch {
-      Alert.alert(noWidow('No pudimos cerrar sesión'), noWidow('Inténtalo de nuevo. Tus datos siguen guardados.'));
+      Alert.alert(noWidow('No pudimos cerrar sesión'), noWidow('Inténtalo otra vez. Tus datos siguen guardados.'));
     }
   };
 

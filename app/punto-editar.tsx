@@ -187,8 +187,8 @@ export default function PuntoEditarScreen() {
 
           <GroupLabel>En el mapa</GroupLabel>
           <Group>
-            <Row lead={<IconTile icon="navigate-outline" color={theme.accent} />} title={locating === 'gps' ? 'Ubicando…' : 'Marcar donde estoy'} onPress={() => { void markHere(); }} disabled={!!locating} accessibilityLabel="Marcar donde estoy" />
-            <Row lead={<IconTile icon="search-outline" color={theme.accent} />} title={locating === 'search' ? 'Buscando…' : 'Buscar la dirección'} onPress={() => { void searchAddress(); }} disabled={!!locating} accessibilityLabel="Buscar la dirección" />
+            <Row lead={<IconTile icon="navigate-outline" />} title={locating === 'gps' ? 'Ubicando…' : 'Marcar donde estoy'} onPress={() => { void markHere(); }} disabled={!!locating} accessibilityLabel="Marcar donde estoy" />
+            <Row lead={<IconTile icon="search-outline" />} title={locating === 'search' ? 'Buscando…' : 'Buscar la dirección'} onPress={() => { void searchAddress(); }} disabled={!!locating} accessibilityLabel="Buscar la dirección" />
           </Group>
           <View style={s.status} accessibilityLiveRegion="polite">
             <Ionicons name={coords ? 'checkmark-circle' : 'ellipse-outline'} size={16} color={coords ? theme.accent : theme.textMute} />

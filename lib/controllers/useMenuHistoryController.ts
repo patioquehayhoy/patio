@@ -163,7 +163,6 @@ export function useMenuHistoryController() {
       if (isActive()) {
         setLoading(false);
         setUnread(true);
-        Alert.alert(noWidow('No se pudo cargar el historial'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
       }
     }
   }, []);
@@ -197,7 +196,7 @@ export function useMenuHistoryController() {
     try {
       await renameLocalMenu(editing.id, cleanName, editing.secciones, editing.fecha, editing.published);
     } catch {
-      Alert.alert(noWidow('No se pudo guardar el nombre'), noWidow('Inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos guardar el nombre'), noWidow('Inténtalo otra vez.'));
       return false;
     }
     setMenus((prev) => prev.map((menu) => (
@@ -225,7 +224,7 @@ export function useMenuHistoryController() {
       setMenus((prev) => prev.filter((menu) => !ids.includes(menu.id)));
       return true;
     } catch {
-      Alert.alert(noWidow('No se pudo completar la eliminación'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos completar la eliminación'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
       return false;
     }
   }, [menus]);

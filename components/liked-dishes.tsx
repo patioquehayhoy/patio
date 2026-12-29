@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { compactCount } from '@/lib/compact-count';
 import { INK_STEPS, tint } from '@/lib/colors';
 import type { MenuDishLikes } from '@/lib/menu-likes';
 import type { FonderoColors } from '@/lib/fondero-palette';
@@ -23,7 +24,7 @@ export function LikedDishes({ dishes, c }: { dishes: MenuDishLikes[]; c: Fondero
   const sum = top.reduce((all, dish) => all + dish.likes, 0);
   if (!sum) return null;
   const count = dishes.reduce((all, dish) => all + dish.likes, 0);
-  const title = [{ b: count.toLocaleString('es-MX') }, ' me gusta en lo que sirves hoy'];
+  const title = [{ b: compactCount(count) }, ' me gusta en lo que sirves hoy'];
   // En dos tonos, como Divan: el número en tinta y lo demás en gris.
   return (
     <View
@@ -46,11 +47,11 @@ export function LikedDishes({ dishes, c }: { dishes: MenuDishLikes[]; c: Fondero
             {dish.today > 0 && (
               <View style={s.fresh}>
                 <Ionicons name="arrow-up" size={12} color={c.accent} />
-                <Text style={s.freshText}>{`${dish.today.toLocaleString('es-MX')}\u00A0hoy`}</Text>
+                <Text style={s.freshText}>{`${compactCount(dish.today)}\u00A0hoy`}</Text>
               </View>
             )}
             <Text style={s.value}>
-              {dish.likes.toLocaleString('es-MX')}
+              {compactCount(dish.likes)}
               <Text style={s.share}>{`  ${Math.round((dish.likes / sum) * 100)}\u00A0%`}</Text>
             </Text>
           </View>

@@ -47,7 +47,7 @@ export function EmailCodeForm({ email, role, onResend }: {
         if (mounted.current) finishAccess(destination);
       });
     } catch (reason) {
-      if (mounted.current) setError(reason instanceof Error ? reason.message : 'Inténtalo de nuevo.');
+      if (mounted.current) setError(reason instanceof Error ? reason.message : 'Inténtalo otra vez.');
     } finally {
       pending.current = false;
       if (mounted.current) setBusy(false);
@@ -62,7 +62,7 @@ export function EmailCodeForm({ email, role, onResend }: {
       if (!await onResend()) throw new Error('No se envió el correo.');
       if (mounted.current) { setCode(''); setRetryAt(Date.now() + 60000); }
     } catch {
-      if (mounted.current) setError('No pudimos reenviar el correo. Inténtalo de nuevo.');
+      if (mounted.current) setError('No pudimos reenviar el correo. Inténtalo otra vez.');
     } finally {
       pending.current = false;
       if (mounted.current) setBusy(false);

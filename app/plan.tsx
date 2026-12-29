@@ -95,7 +95,7 @@ export default function Plan() {
       const active = period === 'restore' ? await restorePlan(paidId) : await purchasePlan(paidId, item!);
       setNotice(active ? `${paid.name} está activo en tu cuenta.` : 'No encontramos una suscripción activa para este plan.');
     } catch (error) {
-      if (!(error as { userCancelled?: boolean })?.userCancelled) Alert.alert(noWidow('Tu suscripción'), noWidow(error instanceof Error ? error.message : 'Inténtalo de nuevo.'));
+      if (!(error as { userCancelled?: boolean })?.userCancelled) Alert.alert(noWidow('Tu suscripción'), noWidow(error instanceof Error ? error.message : 'Inténtalo otra vez.'));
     } finally { pending.current = false; setBusy(null); }
   };
   const subscribe = (period: BillingPeriod, tone: Action['tone']): Action | undefined => available ? {
@@ -173,7 +173,7 @@ export default function Plan() {
         <Text style={[s.legal, { color: theme.textSecondary }]}>{noWidow('La suscripción se renueva automáticamente. Puedes cancelarla desde tu tienda.')}</Text>
         {(['privacy', 'terms'] as const).map((kind) => <TextButton key={kind} label={kind === 'privacy' ? 'Aviso de privacidad' : 'Condiciones de suscripción'} size={15} accessibilityRole="link" onPress={() => {
           const url = subscriptionLegalUrls()?.[kind];
-          if (url) void Linking.openURL(url).catch(() => Alert.alert(noWidow('No pudimos abrir el enlace'), noWidow('Inténtalo de nuevo.')));
+          if (url) void Linking.openURL(url).catch(() => Alert.alert(noWidow('No pudimos abrir el enlace'), noWidow('Inténtalo otra vez.')));
         }} />)}
       </View>}
       {notice ? <Text accessibilityLiveRegion="polite" style={[s.legal, { color: theme.textSecondary }]}>{noWidow(notice)}</Text> : null}

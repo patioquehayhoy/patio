@@ -45,7 +45,7 @@ export default function AjustesScreen() {
       await setProfilePrivate(next);
     } catch {
       patchSettings('foodie', { privacy: !next });
-      Alert.alert(noWidow('No se guardó el cambio'), noWidow('Revisa tu conexión e inténtalo de nuevo.'));
+      Alert.alert(noWidow('No se guardó el cambio'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setSavingPrivacy(false);
     }
@@ -56,7 +56,7 @@ export default function AjustesScreen() {
     if (next) { void applyPrivacy(true); return; }
     // Sin saber si hay solicitudes no se cambia: al hacerlo público se aceptan.
     const pending = await getFollowRequests().catch(() => null);
-    if (!pending) { Alert.alert(noWidow('No se guardó el cambio'), noWidow('Revisa tu conexión e inténtalo de nuevo.')); return; }
+    if (!pending) { Alert.alert(noWidow('No se guardó el cambio'), noWidow('Revisa tu conexión e inténtalo otra vez.')); return; }
     if (!pending.length) { void applyPrivacy(false); return; }
     Alert.alert(
       noWidow('¿Cambiar a perfil público?'),

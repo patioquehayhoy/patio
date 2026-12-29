@@ -11,6 +11,7 @@ import { LoadError } from '@/components/load-error';
 import { NavBar } from '@/components/nav-bar';
 import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
+import { compactCount } from '@/lib/compact-count';
 import { DEMO_BUSINESS_ID } from '@/lib/business-demo';
 import { dateLabel, defaultHistoryTitle, menuPublicationState, useMenuHistoryController } from '@/lib/controllers/useMenuHistoryController';
 import { getDishLikeDetail } from '@/lib/dish-likes';
@@ -83,8 +84,8 @@ export default function DishLikesScreen() {
   // La promoción cuenta también a quien no tiene nombre público (la frase de Actividad dice lo mismo).
   const count = aviso ? Math.max(promo?.count ?? 0, people?.length ?? 0) : people?.length ?? 0;
   const summary = aviso
-    ? `${count.toLocaleString('es-MX')} me gusta${promo?.onFicha ? '' : ' · ya no está en tu ficha'}`
-    : `${count.toLocaleString('es-MX')} me gusta${onToday ? '' : ' · hoy no está en tu menú'}`;
+    ? `${compactCount(count)} me gusta${promo?.onFicha ? '' : ' · ya no está en tu ficha'}`
+    : `${compactCount(count)} me gusta${onToday ? '' : ' · hoy no está en tu menú'}`;
   const title = aviso ? promo?.body ?? 'Tu promoción' : platillo;
   const headerPhoto = aviso ? promo?.image ?? undefined : photo;
 

@@ -29,6 +29,6 @@ export async function uploadNoticeImage(asset: { uri: string; width?: number; he
   const bytes = await new File(image.uri).arrayBuffer();
   const path = `${auth.user.id}/${randomId()}.jpg`;
   const { error } = await supabase.storage.from('notice-images').upload(path, bytes, { contentType: 'image/jpeg', upsert: false });
-  if (error) throw new Error('No pudimos subir la imagen. Revisa tu conexión e inténtalo de nuevo.');
+  if (error) throw new Error('No pudimos subir la imagen. Revisa tu conexión e inténtalo otra vez.');
   return path;
 }

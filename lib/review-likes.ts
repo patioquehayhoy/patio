@@ -98,27 +98,33 @@ export function getDemoReviewLikeEvents(seed: string): MyReviewLikeEvent[] {
 // recibieron like de alguien más. Se fusiona por reseña+día (el like no
 // trae contenido propio, mismo criterio que dish_likes en Actividad).
 export async function getMyReviewLikeEvents(): Promise<MyReviewLikeEvent[]> {
-  const { data: user } = await supabase.auth.getUser();
-  if (!user.user) return [];
+  const { data: session, error: sessionError } = await supabase.auth.getSession();
+  // Sin señal no es «sin sesión».
+  if (sessionError && !session.session) throw sessionError;
+  const me = session.session?.user.id;
+  if (!me) return [];
 
-  const { data: myReviews } = await supabase
+  const { data: myReviews, error: reviewsError } = await supabase
     .from('reviews')
     .select('id,negocio_id,negocios(nombre)')
-    .eq('user_id', user.user.id);
+    .eq('user_id', me);
+  if (reviewsError) throw reviewsError;
   if (!myReviews?.length) return [];
   const reviewIds = myReviews.map((row: any) => row.id);
   const fonditaByReview = new Map(myReviews.map((row: any) => [row.id, { id: row.negocio_id, name: row.negocios?.nombre ?? 'un Patio' }]));
 
-  const { data: likes } = await supabase
+  const { data: likes, error: likesError } = await supabase
     .from('review_likes')
     .select('review_id,user_id,created_at')
     .in('review_id', reviewIds)
-    .neq('user_id', user.user.id)
+    .neq('user_id', me)
     .order('created_at', { ascending: false });
+  if (likesError) throw likesError;
   if (!likes?.length) return [];
 
   const likerIds = [...new Set(likes.map((row: any) => row.user_id))];
-  const { data: profiles } = await supabase.from('user_profiles').select('user_id,display_name,avatar_url').in('user_id', likerIds);
+  const { data: profiles, error: profilesError } = await supabase.from('user_profiles').select('user_id,display_name,avatar_url').in('user_id', likerIds);
+  if (profilesError) throw profilesError;
   const profilesById = new Map((profiles ?? []).map((profile: any) => [profile.user_id, profile]));
 
   const groups = new Map<string, { reviewId: string; latest: number; authors: { name: string; avatarUrl?: string }[] }>();

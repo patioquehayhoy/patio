@@ -184,7 +184,7 @@ export default function FotoMenuScreen() {
           onCameraReady={() => setCameraReady(true)}
           onMountError={() => {
             setCameraReady(false);
-            Alert.alert(noWidow('No se pudo abrir la cámara'), noWidow('Puedes elegir una foto de tu galería.'), [
+            Alert.alert(noWidow('No pudimos abrir la cámara'), noWidow('Puedes elegir una foto de tu galería.'), [
               { text: 'Elegir de Fotos', onPress: () => { void choosePhoto(); } },
               { text: 'Cerrar', style: 'cancel', onPress: cancelRead },
             ]);

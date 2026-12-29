@@ -20,6 +20,7 @@ import { SelectionHeader } from '@/components/selection-header';
 import { DateTile } from '@/components/date-tile';
 import { CheckTile, Group, GroupLabel, Row } from '@/components/group';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
+import { LoadError, RetryLine } from '@/components/load-error';
 import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
 import { dateLabel, defaultHistoryTitle, editorSeed, menuPublicationState, useMenuHistoryController, type PublishedMenu } from '@/lib/controllers/useMenuHistoryController';
@@ -50,8 +51,10 @@ export default function HistorialScreen() {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
+  // En oscuro, el gris de texto deja el blanco del deslizado sin contraste.
+  const swipeColor = theme.isDark ? theme.raised : theme.textMute;
   const { onScroll } = useTabBarScroll();
-  const { refresh, closeRename, deleteMenu, deleteMenus, draftName, editing, loading, menus, openRename, reuse, saveName, setDraftName } = useMenuHistoryController();
+  const { refresh, unread, closeRename, deleteMenu, deleteMenus, draftName, editing, loading, menus, openRename, reuse, saveName, setDraftName } = useMenuHistoryController();
   const [actionsFor, setActionsFor] = useState<PublishedMenu | null>(null);
   const pull = usePullRefresh(refresh);
   // Al regresar a la app al día siguiente, el menú de ayer deja de ser «Lo que ven hoy».
@@ -147,11 +150,11 @@ export default function HistorialScreen() {
         background={[c.surface]}
         rowRef={(el) => { rowRefs.current.set(key, el); }}
         actions={live ? [
-          { label: 'Ficha', color: c.textMute, accessibilityLabel: 'Ver en tu ficha', onPress: viewPublished },
-          { label: 'Imagen', color: c.textMute, accessibilityLabel: 'Ver imagen para compartir', onPress: () => shareImage(menu) },
+          { label: 'Ficha', color: swipeColor, accessibilityLabel: 'Ver en tu ficha', onPress: viewPublished },
+          { label: 'Imagen', color: swipeColor, accessibilityLabel: 'Ver imagen para compartir', onPress: () => shareImage(menu) },
           { label: 'Eliminar', color: c.danger, accessibilityLabel: 'Eliminar el menú publicado', onPress: () => deleteMenu(menu) },
         ] : [
-          { label: 'Más', color: c.textMute, accessibilityLabel: 'Más acciones del menú', onPress: openActions },
+          { label: 'Más', color: swipeColor, accessibilityLabel: 'Más acciones del menú', onPress: openActions },
           { label: 'Eliminar', color: c.danger, accessibilityLabel: 'Eliminar el menú', onPress: () => deleteMenu(menu) },
         ]}>
         <Row
@@ -243,7 +246,10 @@ export default function HistorialScreen() {
             </TouchableOpacity>
           </Group>
         )}
-        {loading ? <Loading label="Cargando menús" shape={<ListShape rows={5} />} style={s.side} /> : menus.length === 0 ? (
+        {!loading && unread && menus.length > 0 && !selecting && <RetryLine text="No pudimos actualizar" onRetry={() => { void refresh(); }} style={s.side} />}
+        {loading ? <Loading label="Cargando menús" shape={<ListShape rows={5} />} style={s.side} /> : menus.length === 0 && unread ? (
+          <LoadError title="No pudimos cargar tus menús" onRetry={() => { void refresh(); }} />
+        ) : menus.length === 0 ? (
           <EmptyState icon="book-outline" title="Aquí se guardan tus menús." action="Crear menú" onAction={() => router.push('/crear')} />
         ) : (
           <>

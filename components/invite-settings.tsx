@@ -31,7 +31,7 @@ export function InviteSettings({ role, canInvite = true, state }: { role: 'foodi
     try {
       await shareInvite(kind);
     } catch {
-      Alert.alert(noWidow('No se pudo compartir'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
+      Alert.alert(noWidow('No pudimos compartir'), noWidow('Revisa tu conexión e inténtalo otra vez.'));
     } finally {
       setSharing(null);
     }

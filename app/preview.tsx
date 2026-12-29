@@ -48,7 +48,7 @@ export default function PreviewScreen() {
         await handleShare();
       }
     } catch {
-      Alert.alert('No se pudo compartir', 'Inténtalo otra vez.');
+      Alert.alert('No pudimos compartir', 'Inténtalo otra vez.');
     } finally {
       setSharing(false);
     }

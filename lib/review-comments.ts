@@ -1,3 +1,4 @@
+import { shortDate } from './short-date';
 import { serverLikeCounts } from '@/lib/like-counts';
 import { attemptId, settleAttempt } from '@/lib/request-id';
 import { supabase } from '@/lib/supabase';
@@ -137,7 +138,7 @@ export function commentTimeLabel(createdAt: string, now = Date.now()): string {
   if (hours < 24) return `${hours} h`;
   const days = Math.round(hours / 24);
   if (days < 7) return `${days} d`;
-  return new Date(createdAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short' });
+  return shortDate(createdAt);
 }
 
 export type MyCommentEvent = {
@@ -155,13 +156,15 @@ export type MyCommentEvent = {
 
 /** Comentarios en mis reseñas y respuestas a mis comentarios, más nuevos primero. */
 export async function getMyCommentEvents(): Promise<MyCommentEvent[]> {
-  const { data: session } = await supabase.auth.getSession();
+  const { data: session, error: sessionError } = await supabase.auth.getSession();
+  if (sessionError && !session.session) throw sessionError;
   const me = session.session?.user.id;
   if (!me) return [];
-  const [{ data: myReviews }, { data: myComments }] = await Promise.all([
+  const [{ data: myReviews, error: reviewsError }, { data: myComments, error: commentsError }] = await Promise.all([
     supabase.from('reviews').select('id').eq('user_id', me),
     supabase.from('review_comments').select('id').eq('user_id', me),
   ]);
+  if (reviewsError || commentsError) throw reviewsError ?? commentsError;
   const reviewIds = (myReviews ?? []).map((row: any) => row.id);
   const commentIds = (myComments ?? []).map((row: any) => row.id);
   const [onReviews, replies] = await Promise.all([
@@ -172,16 +175,19 @@ export async function getMyCommentEvents(): Promise<MyCommentEvent[]> {
       ? supabase.from('review_comments').select('id,review_id,parent_id,user_id,body,created_at').in('parent_id', commentIds).neq('user_id', me).order('created_at', { ascending: false }).limit(50)
       : Promise.resolve({ data: [] as any[] }),
   ]);
+  const failed = [onReviews, replies].find((result) => 'error' in result && result.error);
+  if (failed && 'error' in failed) throw failed.error;
   const seen = new Set<string>();
   const rows = [
     ...((replies.data ?? []) as any[]).map((row) => ({ ...row, kind: 'reply' as const })),
     ...((onReviews.data ?? []) as any[]).map((row) => ({ ...row, kind: 'comment' as const })),
   ].filter((row) => (seen.has(row.id) ? false : (seen.add(row.id), true)));
   if (!rows.length) return [];
-  const [{ data: reviews }, { data: profiles }] = await Promise.all([
+  const [{ data: reviews, error: patiosError }, { data: profiles, error: profilesError }] = await Promise.all([
     supabase.from('reviews').select('id,negocio_id,negocios(nombre,owner_id)').in('id', [...new Set(rows.map((row) => row.review_id))]),
     supabase.from('user_profiles').select('user_id,display_name,avatar_url').in('user_id', [...new Set(rows.map((row) => row.user_id))]),
   ]);
+  if (patiosError || profilesError) throw patiosError ?? profilesError;
   const reviewsById = new Map((reviews ?? []).map((review: any) => [review.id, review]));
   const profilesById = new Map((profiles ?? []).map((profile: any) => [profile.user_id, profile]));
   return rows.flatMap((row) => {

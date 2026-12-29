@@ -585,7 +585,6 @@ const s = StyleSheet.create({
   addressCheck: { marginTop: 12, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   addressCheckText: { flex: 1, fontSize: 15, lineHeight: 20, fontWeight: '400' },
   addressError: { marginTop: 8, paddingHorizontal: Layout.inset, fontSize: 13, lineHeight: 18, fontWeight: '400' },
-  otroField: { marginTop: 12 },
   continueButton: { marginTop: 24 },
   photoEditor: { marginTop: 24, gap: 8 },
   photoHint: { fontSize: 13, lineHeight: 18, fontWeight: '400', textAlign: 'center', paddingHorizontal: 8 },

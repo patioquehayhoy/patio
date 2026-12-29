@@ -10,7 +10,12 @@ const code = ts.transpileModule(fs.readFileSync(path.join(root, 'lib/dish-photos
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 const mod = { exports: {} };
-new Function('module', 'exports', 'require', code)(mod, mod.exports, () => ({}));
+// La fecha corta es la de toda la app (lib/short-date.ts).
+const shortDate = { exports: {} };
+new Function('module', 'exports', ts.transpileModule(fs.readFileSync(path.join(root, 'lib/short-date.ts'), 'utf8'), {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+}).outputText)(shortDate, shortDate.exports);
+new Function('module', 'exports', 'require', code)(mod, mod.exports, () => shortDate.exports);
 const { orderDishPhotos, photoDate } = mod.exports;
 
 const DAY = 24 * 60 * 60 * 1000;

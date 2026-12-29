@@ -54,8 +54,8 @@ export function LibraryListRow({ title, count, checked, disabled, onPress, onMor
   if (!onRemove) return row;
   return (
     <SwipeRow enabled={!disabled} background={[theme.surface]} actions={[
-      ...(onOpen ? [{ label: 'Ver\nlista', color: theme.textMute, accessibilityLabel: `Ver la lista ${title}`, onPress: onOpen }] : []),
-      ...(onMore ? [{ label: 'Más', color: theme.textMute, accessibilityLabel: `Acciones de ${title}`, onPress: onMore }] : []),
+      ...(onOpen ? [{ label: 'Ver\nlista', color: theme.isDark ? theme.raised : theme.textMute, accessibilityLabel: `Ver la lista ${title}`, onPress: onOpen }] : []),
+      ...(onMore ? [{ label: 'Más', color: theme.isDark ? theme.raised : theme.textMute, accessibilityLabel: `Acciones de ${title}`, onPress: onMore }] : []),
       { label: removeLabel, color: theme.danger, accessibilityLabel: `${removeLabel} la lista ${title}`, onPress: onRemove },
     ]}>
       {row}

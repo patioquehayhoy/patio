@@ -43,7 +43,7 @@ import { patioCardPrice } from '@/lib/patio-card-info';
 import { usePatioDetailController } from '@/lib/controllers/usePatioDetailController';
 import { getLikedDishNames, toggleDishLike } from '@/lib/dish-likes';
 import { getFonditaId, canonicalDishName, setMenuData } from '@/lib/menu-store';
-import { editorSeed, loadMenuHistory, menuPublicationState, openLatestMenu } from '@/lib/controllers/useMenuHistoryController';
+import { editorSeed, hasLatestMenu, loadMenuHistory, menuPublicationState, openLatestMenu } from '@/lib/controllers/useMenuHistoryController';
 import { dishKey, dishKeysOf } from '@/lib/dish-identity';
 import { DISH_LIKE_MIN_WIDTH, DishLike, DishLikeMeasure } from '@/components/dish-like';
 import { getLikedReviewIds, getReviewLikeCounts, toggleReviewLike } from '@/lib/review-likes';
@@ -58,6 +58,7 @@ import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
 import { setFeaturedDish } from '@/lib/business-pro';
 import { setNoticeLike } from '@/lib/notice-likes';
+import { shortDate } from '@/lib/short-date';
 import { pendingPlaceOutbox, queueBell } from '@/lib/place-outbox';
 import { shareNotice } from '@/lib/share-notice';
 import { getPlaceBusyness, type Busyness } from '@/lib/busyness';
@@ -266,7 +267,7 @@ function makeStyles(t: Theme) {
     emptyMenuTitle: { ...Type.metricUnit, color: t.text },
     emptyMenuSecond: { marginTop: 0, color: t.textMute },
     emptyMenuSub: { ...Type.note, marginTop: 8, color: t.textSecondary },
-    emptyMenuAction: { flexDirection: 'row', marginTop: 4 },
+    emptyMenuAction: { flexDirection: 'row', minHeight: 44, marginTop: 4 },
     emptyMenuSecondVisitor: { color: t.textSecondary },
     emptyMenuVisitorNote: { color: t.textMute },
     ratingOverview: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16, paddingVertical: 4 },
@@ -275,14 +276,17 @@ function makeStyles(t: Theme) {
     ratingStars: { flexDirection: 'row', gap: 1, marginTop: 4 },
     ratingAll: { marginTop: 4, fontSize: 12, lineHeight: 16, fontWeight: '700', color: t.textSecondary },
     ratingBars: { flex: 1, gap: 4 },
-    ratingBarRow: { minHeight: 17, flexDirection: 'row', alignItems: 'center', gap: 4, opacity: 0.62 },
-    ratingBarRowActive: { opacity: 1 },
+    ratingBarRow: { minHeight: 17, flexDirection: 'row', alignItems: 'center', gap: 4 },
+    ratingTrackIdle: { opacity: 0.62 },
     ratingBarLabel: { width: 10, fontSize: 11, lineHeight: 14, fontWeight: '700', color: t.textSecondary, textAlign: 'right' },
     ratingTrack: { flex: 1, height: 4, borderRadius: 2, overflow: 'hidden', backgroundColor: t.fill },
     // Cuántas reseñas tiene cada estrella: con pocas reseñas dice qué tan firme es el
     // promedio (Jev, 4 dic 2026: 97 % decide más rápido con el número). Alineado a la
     // derecha, en la orilla de «Reseñar».
     ratingCount: { minWidth: 16, fontSize: 11, lineHeight: 14, color: t.textMute, textAlign: 'right', fontVariant: ['tabular-nums'] },
+    // Con filtro, el renglón elegido pasa a gris firme y los otros se quedan tenues, sin opacidad.
+    ratingIdleText: { color: t.textMute },
+    ratingActiveText: { color: t.textSecondary },
     ratingFill: { height: 4, borderRadius: 2, backgroundColor: t.accent },
     // Me gusta · Comentar · Compartir ya traen su aire de toque; tu reseña no los lleva y
     // cierra con los 12 de la caja.
@@ -1113,7 +1117,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       await setFeaturedDish(patio.id, next);
       setHighlights((current) => ({ ...current, featuredDish: next ? canonicalDishName(next) : null }));
     } catch (error) {
-      Alert.alert(noWidow('No se pudo destacar'), noWidow(error instanceof Error ? error.message : 'Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos destacar'), noWidow(error instanceof Error ? error.message : 'Inténtalo otra vez.'));
     }
   };
 
@@ -1177,7 +1181,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
             likes: synthetic ? 4 : 0,
             patio: true,
             timeLabel: synthetic ? '1 h' : review.businessRepliedAt && Number.isFinite(Date.parse(review.businessRepliedAt))
-              ? new Date(review.businessRepliedAt).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })
+              ? shortDate(review.businessRepliedAt)
               : undefined,
           },
           ...(replies[key] ?? []),
@@ -1287,7 +1291,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         ]);
         return;
       }
-      Alert.alert(noWidow('No se publicó tu comentario'), noWidow(writeErrorMessage(error, 'Revisa tu conexión e inténtalo de nuevo.')));
+      Alert.alert(noWidow('No se publicó tu comentario'), noWidow(writeErrorMessage(error, 'Revisa tu conexión e inténtalo otra vez.')));
     } finally {
       setSendingComment(false);
     }
@@ -1315,7 +1319,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               ...current,
               [reviewKey]: (current[reviewKey] ?? []).filter((item) => item.id !== reply.id && item.parentId !== reply.id),
             }));
-          }).catch(() => Alert.alert(noWidow('No se eliminó'), noWidow('Revisa tu conexión e inténtalo de nuevo.')));
+          }).catch(() => Alert.alert(noWidow('No se eliminó'), noWidow('Revisa tu conexión e inténtalo otra vez.')));
         },
       },
     ]);
@@ -1347,6 +1351,14 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     if (!own) return;
     let active = true;
     hasUnseenActivity(getFonditaId()).then((value) => { if (active) setOwnNews(value); }).catch(() => {});
+    return () => { active = false; };
+  }, [own]));
+  // Sin menú de hoy ni carta: se parte del último si hay uno (null: todavía no se sabe).
+  const [hasLast, setHasLast] = useState<boolean | null>(null);
+  useFocusEffect(useCallback(() => {
+    if (!own) return;
+    let active = true;
+    hasLatestMenu().then((value) => { if (active) setHasLast(value); }).catch(() => { if (active) setHasLast(false); });
     return () => { active = false; };
   }, [own]));
   const [ownShareMenu, setOwnShareMenu] = useState(false);
@@ -1786,7 +1798,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   <Text style={s.emptyMenuTitle}>{noWidow('Aquí sale tu menú.')}</Text>
                   <Text style={[s.emptyMenuTitle, s.emptyMenuSecond]}>{noWidow('Todavía no publicas.')}</Text>
                   <Text style={s.emptyMenuSub}>{noWidow('Quienes te siguen lo ven en cuanto lo publicas.')}</Text>
-                  <View style={s.emptyMenuAction}><TextButton label="Crear menú" tone="accent" size={15} onPress={() => router.push('/crear')} /></View>
+                  <View style={s.emptyMenuAction}>
+                    {hasLast === true && <TextButton label="Usar el último menú" tone="accent" size={15} onPress={() => openLatestMenu()} />}
+                    {hasLast === false && <TextButton label="Crear menú" tone="accent" size={15} onPress={() => router.push('/crear')} />}
+                  </View>
                 </Group>
               )}
               {/* A quien visita, el mismo vacío en dos tonos; si se acabó, ya lo dice el aviso. */}
@@ -2190,7 +2205,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                   {ratingDistribution.map(({ stars, count }) => (
                     <TouchableOpacity activeOpacity={0.7}
                       key={stars}
-                      style={[s.ratingBarRow, (ratingFilter === null || ratingFilter === stars) && s.ratingBarRowActive]}
+                      style={s.ratingBarRow}
                       onPress={() => setRatingFilter(ratingFilter === stars ? null : stars)}
                       disabled={!count}
                       hitSlop={{ top: 3, bottom: 3, left: 0, right: 0 }}
@@ -2198,11 +2213,11 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                       accessibilityLabel={`${stars} ${stars === 1 ? 'estrella' : 'estrellas'}, ${count} ${count === 1 ? 'reseña' : 'reseñas'}`}
                       accessibilityHint="Filtra las reseñas"
                       accessibilityState={{ selected: ratingFilter === stars, disabled: !count }}>
-                      <Text style={s.ratingBarLabel}>{stars}</Text>
-                      <View style={s.ratingTrack}>
+                      <Text style={[s.ratingBarLabel, ratingFilter !== null && ratingFilter !== stars && s.ratingIdleText]}>{stars}</Text>
+                      <View style={[s.ratingTrack, ratingFilter !== null && ratingFilter !== stars && s.ratingTrackIdle]}>
                         <View style={[s.ratingFill, { width: `${reviewTotal ? (count / reviewTotal) * 100 : 0}%` }]} />
                       </View>
-                      <Text style={s.ratingCount}>{count}</Text>
+                      <Text style={[s.ratingCount, ratingFilter === stars && s.ratingActiveText]}>{count}</Text>
                     </TouchableOpacity>
                   ))}
                 </View>
@@ -2221,7 +2236,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
                     </TouchableOpacity>
                   ) : <Text style={s.reviewAuthor}>{review.isMine ? shownName(review.author, true) ?? 'Tu reseña' : review.author}</Text>}
                   <Text style={s.reviewDate}>
-                    {new Date(review.timestamp).toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    {shortDate(review.timestamp)}
                   </Text>
                   {!review.isMine && review.reviewId && <ContentSafetyMenu
                     targetType="review" targetId={review.reviewId} authorId={review.userId}

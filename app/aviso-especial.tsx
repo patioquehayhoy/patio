@@ -86,7 +86,7 @@ export default function PromotionScreen() {
       setState('sent');
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
     } catch (sendError) {
-      setError(sendError instanceof Error ? sendError.message : 'Inténtalo de nuevo.');
+      setError(sendError instanceof Error ? sendError.message : 'Inténtalo otra vez.');
       setState('idle');
     } finally {
       sending.current = false;
@@ -102,8 +102,8 @@ export default function PromotionScreen() {
       setError('');
     } catch (pickError) {
       Alert.alert(noWidow('No pudimos abrir tus fotos'), noWidow(pickError instanceof PlacePhotoPermissionError
-        ? 'Permite a Patio ver tus fotos en Ajustes e inténtalo de nuevo.'
-        : 'Inténtalo de nuevo.'));
+        ? 'Permite a Patio ver tus fotos en Ajustes e inténtalo otra vez.'
+        : 'Inténtalo otra vez.'));
     }
   };
   const label = state === 'sending' ? 'Enviando…' : missing || 'Enviar promoción';

@@ -231,7 +231,7 @@ export function useFotoMenuController(handlers?: FotoMenuHandlers) {
     } catch {
       if (!mountedRef.current || request !== requestRef.current) return false;
       setCameraAllowed(false);
-      Alert.alert(noWidow('No se pudo abrir la cámara'), noWidow('Puedes elegir una foto de tu galería.'), [
+      Alert.alert(noWidow('No pudimos abrir la cámara'), noWidow('Puedes elegir una foto de tu galería.'), [
         { text: 'Elegir de Fotos', onPress: () => { void choosePhotoRef.current(); } },
         { text: 'Ahora no', style: 'cancel', onPress: () => handlersRef.current?.onExit?.() },
       ]);
@@ -255,7 +255,7 @@ export function useFotoMenuController(handlers?: FotoMenuHandlers) {
       else handlersRef.current?.onExit?.();
     } catch {
       if (!mountedRef.current || request !== requestRef.current) return;
-      Alert.alert(noWidow('No se pudo abrir Fotos'), noWidow('Inténtalo otra vez.'), [
+      Alert.alert(noWidow('No pudimos abrir Fotos'), noWidow('Inténtalo otra vez.'), [
         { text: 'Reintentar', onPress: () => { void choosePhotoRef.current(); } },
         { text: 'Ahora no', style: 'cancel', onPress: () => handlersRef.current?.onExit?.() },
       ]);

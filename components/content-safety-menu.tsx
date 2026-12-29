@@ -45,7 +45,7 @@ export function ContentSafetyMenu({ targetType, targetId, authorId, authorName, 
       await operation();
       success();
     } catch (error) {
-      Alert.alert(noWidow('No pudimos completar la acción'), noWidow(error instanceof Error ? error.message : 'Inténtalo de nuevo.'));
+      Alert.alert(noWidow('No pudimos completar la acción'), noWidow(error instanceof Error ? error.message : 'Inténtalo otra vez.'));
     } finally { inFlight.current = false; setBusy(false); }
   };
   const report = (reason: ReportReason) => void run(

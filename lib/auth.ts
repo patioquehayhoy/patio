@@ -11,7 +11,7 @@ export async function initializeSignedInUser(session: Session): Promise<{ needsS
   const email = session.user.email;
   if (!email) throw new Error('Inicia sesión con el correo de tu negocio.');
   const id = await upsertFondita(email);
-  if (!id) throw new Error('No pudimos recuperar tu negocio. Inténtalo de nuevo.');
+  if (!id) throw new Error('No pudimos recuperar tu negocio. Inténtalo otra vez.');
   setFonditaId(id);
   const { data, error } = await supabase.from('negocios').select('nombre').eq('id', id).maybeSingle();
   if (error) throw error;

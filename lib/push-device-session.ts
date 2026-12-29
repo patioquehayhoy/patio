@@ -14,6 +14,6 @@ export async function detachPushDevice(userId: string): Promise<void> {
   if (!token) return;
   const { error } = await supabase.from('push_devices').delete()
     .eq('user_id', userId).eq('expo_push_token', token);
-  if (error) throw new Error('No pudimos desconectar los avisos. Revisa tu conexión e inténtalo de nuevo.');
+  if (error) throw new Error('No pudimos desconectar los avisos. Revisa tu conexión e inténtalo otra vez.');
   await AsyncStorage.removeItem(DEVICE_TOKEN_KEY);
 }

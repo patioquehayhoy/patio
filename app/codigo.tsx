@@ -53,7 +53,7 @@ export default function CodigoScreen() {
       const result = await claimInviteCode(code);
       if (result === 'ok') {
         if (business) {
-          Alert.alert(noWidow('Listo'), noWidow('Cuando publiques tu menú tres días distintos, ganas un mes de Patio Pro.'), [{ text: 'OK', onPress: close }]);
+          Alert.alert(noWidow('Listo'), noWidow('Cuando publiques tu menú tres días distintos, ganas un mes de Patio Pro.'), [{ text: 'Entendido', onPress: close }]);
         } else {
           // Quien te invitó sale primero en tus sugerencias, con su botón de seguir.
           router.replace('/personas');
@@ -62,7 +62,7 @@ export default function CodigoScreen() {
       }
       if (result === 'sign_in') {
         await rememberInviteCode(code);
-        Alert.alert(noWidow('Guardamos tu código'), noWidow('Se usa solo en cuanto entres a tu cuenta.'), [{ text: 'OK', onPress: close }]);
+        Alert.alert(noWidow('Guardamos tu código'), noWidow('Se usa solo en cuanto entres a tu cuenta.'), [{ text: 'Entendido', onPress: close }]);
         return;
       }
       setError(CLAIM_MESSAGES[result]);

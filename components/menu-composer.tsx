@@ -610,7 +610,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     void flushDraft(true).then((saved) => {
       leavingRef.current = false;
       if (saved) { onBack(); return; }
-      Alert.alert(noWidow('No se pudo guardar el menú'), noWidow('Inténtalo otra vez.'), [
+      Alert.alert(noWidow('No pudimos guardar el menú'), noWidow('Inténtalo otra vez.'), [
         { text: 'Quedarme', style: 'cancel' },
         { text: 'Salir sin guardar', style: 'destructive', onPress: onBack },
       ]);
@@ -894,7 +894,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             // En el menú ya publicado, lo de hoy se marca «Se acabó» al instante.
             ...(live && !section.carta ? [{
               label: dish.agotado ? 'Ya hay' : 'Se acabó',
-              color: c.textMute,
+              color: theme.isDark ? theme.raised : c.textMute,
               accessibilityLabel: dish.agotado ? `Ya hay ${dish.nombre || 'platillo'}` : `Se acabó ${dish.nombre || 'platillo'}`,
               onPress: () => { void setSoldOut([dish.id], !dish.agotado); },
             }] : []),
@@ -1297,7 +1297,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           <Text style={[s.statusText, live && !changed && !scheduledFor && s.statusLive]} accessibilityLiveRegion="polite">
             {noWidow(live
               ? changed ? 'Cambios sin publicar' : scheduledFor ? `Programado · ${scheduledFor}` : 'Lo ven hoy'
-              : 'No se pudo guardar el borrador')}
+              : 'No pudimos guardar el borrador')}
           </Text>
         </View>
         ) : null

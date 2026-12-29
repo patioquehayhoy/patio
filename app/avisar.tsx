@@ -92,7 +92,7 @@ export default function AvisarScreen() {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       setState('sent');
     } catch (sendError) {
-      setError(sendError instanceof Error ? sendError.message : 'Inténtalo de nuevo.');
+      setError(sendError instanceof Error ? sendError.message : 'Inténtalo otra vez.');
       setState('idle');
     } finally {
       sending.current = false;

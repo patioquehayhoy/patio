@@ -35,7 +35,7 @@ export async function sendSpecialNotice(negocioId: string, text: string, imagePa
     const body = await context.clone().json().catch(() => null);
     if (typeof body?.error === 'string' && body.error.trim()) throw new Error(body.error.slice(0, 200));
   }
-  throw new Error('No pudimos enviar el aviso. Inténtalo de nuevo.');
+  throw new Error('No pudimos enviar el aviso. Inténtalo otra vez.');
 }
 
 /** El día y la hora con más seguidores nuevos y «me gusta» de los últimos 90 días. */
@@ -154,10 +154,11 @@ export async function getPatioHighlights(negocioId: string): Promise<PatioHighli
 
 export type MyPlan = { source: 'store' | 'founder'; expiresAt: Date };
 
-/** Pro vigente de la cuenta (la base solo entrega la fila propia). */
+/** Pro vigente de la cuenta (la base solo entrega la fila propia); falla si no se pudo leer. */
 export async function getMyPlan(): Promise<MyPlan | null> {
   const { data, error } = await supabase.from('business_plans').select('source,expires_at').maybeSingle();
-  if (error || !data) return null;
+  if (error) throw error;
+  if (!data) return null;
   const expiresAt = new Date(data.expires_at);
   return expiresAt > new Date() ? { source: data.source, expiresAt } : null;
 }

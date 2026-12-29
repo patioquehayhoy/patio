@@ -909,6 +909,75 @@
   .ld-photo{position:relative;height:136px;border-radius:12px;background-size:cover;background-position:center;overflow:hidden}
   .ld-veil{position:absolute;inset:0;background:rgba(0,0,0,.32);display:grid;place-items:center}
   @media (prefers-reduced-motion:reduce){.ld-shine:after{animation:none;display:none}}
+
+  /* ── Planes: funciones, Pro en su pieza, opciones y tácticas (2026-12-29) ── */
+  .pz-fx{position:absolute;top:300px;font:400 14px/19px var(--ui);color:var(--soft)}
+  .pz-fx h3{font:600 13px/18px var(--ui);color:var(--mute);margin:0 0 6px}
+  .pz-fx table{border-collapse:collapse;width:100%}
+  .pz-fx th{font:600 13px/18px var(--ui);color:var(--mute);text-align:left;padding:0 0 6px}
+  .pz-fx td{padding:5px 12px 5px 0;border-top:.5px solid rgba(17,18,20,.14);vertical-align:top}
+  .pz-fx td:first-child{color:var(--ink)}
+  .pz-fx td.pz-g{color:var(--ink)} .pz-fx td.pz-p{color:var(--accent)} .pz-fx td.pz-x{color:var(--mute)}
+  .pz-fx tr.pz-sec td{border-top:0;padding-top:12px;font:600 13px/18px var(--ui);color:var(--mute)}
+  .pz-fx .pz-st{display:grid;grid-template-columns:28px 1fr;gap:0 12px;padding:9px 0;border-top:.5px solid rgba(17,18,20,.14)}
+  .pz-fx .pz-st b{font:600 14px/19px var(--ui);color:var(--ink);display:block}
+  .pz-fx .pz-st i{font:400 22px/24px var(--brand);font-style:normal;color:var(--accent)}
+  .pz-fx .pz-no{margin-top:18px;padding:12px 14px;border-radius:12px;background:var(--surface2)}
+  .pz-fx .pz-no b{color:var(--ink);font-weight:600}
+  /* el recuadro Pro, a escala de la app */
+  .pz-pro{margin:16px 16px 0;padding:16px;border-radius:18px;background:var(--surface);position:relative}
+  .pz-pro:after{content:"";position:absolute;inset:0;border-radius:18px;border:1px solid var(--line);pointer-events:none}
+  .pz-pro .pz-tg{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;background:var(--fill);font:600 13px/18px var(--ui);color:var(--ink)}
+  .pz-pro .pz-h{font:600 17px/22px var(--ui);color:var(--ink);margin-top:12px}
+  .pz-pro .pz-d{font:400 15px/20px var(--ui);color:var(--soft);margin-top:4px}
+  .pz-pro ul{list-style:none;margin:12px 0 0;padding:0}
+  .pz-pro li{display:flex;gap:8px;align-items:center;font:400 15px/20px var(--ui);color:var(--ink);padding:4px 0}
+  .pz-pro li .ion{font-size:16px;color:var(--soft);width:20px;text-align:center}
+  .pz-pro .bt2{margin-top:16px}
+  .pz-pro .pz-fp{font:400 13px/18px var(--ui);color:var(--mute);margin-top:8px;text-align:center}
+  .pz-pro .pz-tb{font:400 15px/20px var(--ui);color:var(--soft);text-align:center;margin-top:12px}
+  .pz-pro.pz-sm .pz-h{margin-top:8px}
+  .pz-pro .pz-tl{font:400 15px/20px var(--ui);color:var(--soft);margin-top:12px}
+  .pz-strip{margin:8px 16px 0;padding:12px;border-radius:20px;background:var(--surface2);display:flex;gap:10px}
+  .pz-strip .pz-ic{width:38px;height:38px;border-radius:9px;background:var(--accent);flex:none}
+  .pz-strip b{font:600 15px/20px var(--ui);display:block}
+  .pz-strip span{font:400 15px/20px var(--ui);color:var(--ink)}
+  .pz-strip small{font:400 13px/18px var(--ui);color:var(--mute);margin-left:auto}
+  .pz-sq{margin:16px 16px 0;height:150px;border-radius:12px;background:var(--fill);display:grid;place-items:center;color:var(--mute);font:400 15px/20px var(--ui)}
+  .pz-hd{padding:8px 16px 0;font:600 32px/39px var(--ui)}
+  .pz-bodyp{padding:8px 16px 0;font:400 15px/20px var(--ui);color:var(--soft)}
+  .pz-bodyp b{color:var(--ink);font-weight:400}
+  .pz-chartf{margin:12px 16px 0;height:96px;display:flex;align-items:flex-end;gap:6px}
+  .pz-chartf i{flex:1;border-radius:4px 4px 0 0;background:rgba(17,18,20,.28)}
+  .pz-chartf i.pz-on{background:var(--accent)}
+  .pz-rls{position:absolute;left:1180px;top:316px;width:300px}
+  /* opciones */
+  .pz-opc{position:absolute;top:290px;width:420px;padding:18px 20px;border-radius:18px;background:var(--surface2);min-height:372px}
+  .pz-opc.pz-rec{background:#fff;box-shadow:inset 0 0 0 1px rgba(17,18,20,.16)}
+  .pz-opc .pz-st{font:600 13px/18px var(--ui);color:var(--mute)} .pz-opc.pz-rec .pz-st{color:var(--accent)}
+  .pz-opc .pz-nm{font:400 28px/34px var(--brand);margin-top:8px}
+  .pz-opc .pz-pr{font:600 17px/22px var(--ui);margin-top:6px}
+  .pz-opc dl{margin:12px 0 0} .pz-opc dt{font:600 13px/18px var(--ui);color:var(--mute);margin-top:10px}
+  .pz-opc dd{margin:2px 0 0;font:400 14px/19px var(--ui);color:var(--soft)}
+  .pz-opc .pz-jv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .pz-opc .pz-jv div{padding:8px 10px;border-radius:12px;background:var(--fill);font:400 12px/16px var(--ui);color:var(--soft)}
+  .pz-opc .pz-jv b{display:block;font:400 17px/22px var(--ui);color:var(--ink)}
+  .pz-vw{position:absolute;left:120px;top:706px;width:1360px}
+  .pz-vw .pz-row{display:grid;grid-template-columns:150px 1fr;align-items:center;height:20px}
+  .pz-vw .pz-row span{font:400 13px/18px var(--ui);color:var(--soft)}
+  .pz-vw .pz-tr{position:relative;height:20px}
+  .pz-vw .pz-rg{position:absolute;top:7px;height:6px;border-radius:3px;background:rgba(17,18,20,.22)}
+  .pz-vw .pz-op{position:absolute;top:3px;width:2px;height:14px;background:var(--ink)}
+  .pz-vw .pz-ln{position:absolute;top:28px;bottom:-4px;width:1px;background:var(--accent)}
+  .pz-vw .pz-lb{position:absolute;bottom:-24px;font:400 12px/16px var(--ui);color:var(--accent);transform:translateX(-50%)}
+  .pz-vw .pz-ax{position:absolute;bottom:-24px;font:400 12px/16px var(--ui);color:var(--mute);transform:translateX(-50%)}
+  /* tácticas */
+  .pz-tac{position:absolute;top:236px;width:660px}
+  .pz-tac h3{font:600 13px/18px var(--ui);color:var(--mute);margin:0 0 4px}
+  .pz-tac .pz-t{display:grid;grid-template-columns:1fr 92px;gap:0 16px;padding:9px 0;border-top:.5px solid rgba(17,18,20,.14);font:400 14px/19px var(--ui);color:var(--soft)}
+  .pz-tac .pz-t b{color:var(--ink);font-weight:600}
+  .pz-tac .pz-t em{font-style:normal;color:var(--mute)}
+  .pz-tac .pz-t .pz-n{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2271,6 +2340,105 @@
   <span class="pn">25</span>
 </section>
 
+<section class="pg dk" id="p-pl" data-part="7">
+  <div class="photo" style="background-image:url('../assets/hero/botanica-6.jpg')"></div>
+  <span class="rt r1">Parte 7</span><span class="rt r2">Patio · Sistema</span>
+  <p class="ch-num">7</p><p class="ch-t">Planes</p>
+  <p class="ch-l">Qué va gratis, qué se paga y cómo se va abriendo con el uso. Propuesta del 29 dic 2026, para decidir.</p>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-pl01" data-part="7">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Funciones.</b> Lo que hace crecer la red va gratis; lo que trae más gente, con Pro.</h2></div>
+  <div class="pz-fx" style="left:120px;width:400px">
+    <h3>El comensal · siempre $0, se abre con el uso</h3>
+    <div class="pz-st"><i>1</i><div><b>Llega</b>Mapa, ficha y menú de hoy sin cuenta. Sigue y arma listas en su teléfono.</div></div>
+    <div class="pz-st"><i>2</i><div><b>Sigue un lugar</b>Se le piden los avisos ahí. La cuenta, para recibirlos.</div></div>
+    <div class="pz-st"><i>3</i><div><b>Reseña</b>Su perfil, listas públicas y sus visitas para «Qué tan lleno».</div></div>
+    <div class="pz-st"><i>4</i><div><b>Recibe lo de sus lugares</b>Promociones solo para quien sigue. Jev: lo que más engancha, 2.6 de 4.</div></div>
+    <div class="pz-st"><i>5</i><div><b>Comparte</b>Listas, lugares e invitaciones.</div></div>
+    <p class="pz-no"><b>Fuera:</b> un plan de pago para comensales (Jev 1.6) e insignias (1.6). Nunca se le cobra mientras arranca la red.</p>
+  </div>
+  <div class="pz-fx" style="left:600px;width:880px">
+    <table>
+      <tr><th style="width:300px">El negocio</th><th>Gratis</th><th>Pro · $79 al mes</th><th>Paquete</th></tr>
+      <tr class="pz-sec"><td colspan="4">Construye la red · gratis siempre</td></tr>
+      <tr><td>Publicar: a mano, el último, programar</td><td class="pz-g">Sin límite</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
+      <tr><td>Aviso a tus seguidores al publicar</td><td class="pz-g">Siempre</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
+      <tr><td>Hojas del menú para WhatsApp</td><td class="pz-g">Siempre</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
+      <tr><td>«Hoy no abro», «Se acabó», reseñas, seguidores</td><td class="pz-g">Siempre</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
+      <tr><td>Hoy: vistas y la mejor hora de hoy</td><td class="pz-g">Siempre</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
+      <tr class="pz-sec"><td colspan="4">Trae más gente · se dosifica</td></tr>
+      <tr><td>Promoción a tus seguidores</td><td class="pz-g">1 al mes</td><td class="pz-p">8 al mes</td><td class="pz-g">5 por $49 · 15 por $119</td></tr>
+      <tr><td>Que llegue a gente cerca que no te sigue</td><td class="pz-x">—</td><td class="pz-p">Sí, 1 al día por persona</td><td class="pz-g">Con el paquete</td></tr>
+      <tr><td>Promoción solo para quien te sigue</td><td class="pz-x">—</td><td class="pz-p">Sí</td><td class="pz-x">—</td></tr>
+      <tr><td>La semana completa y contra la pasada</td><td class="pz-g">En el arranque</td><td class="pz-p">Siempre</td><td class="pz-x">—</td></tr>
+      <tr><td>Lectura con foto</td><td class="pz-g">3 hojas al día</td><td class="pz-p">30 al día</td><td class="pz-x">—</td></tr>
+      <tr><td>Platillo recomendado</td><td class="pz-x">—</td><td class="pz-p">1</td><td class="pz-x">—</td></tr>
+      <tr><td>Más de 3 lugares</td><td class="pz-x">—</td><td class="pz-p">Pro 10 · $249 · Cadenas</td><td class="pz-x">—</td></tr>
+      <tr><td>Salir más arriba en el Mapa</td><td class="pz-x" colspan="3">Nunca: nadie paga por aparecer (23 nov 2026). Jev: «Destacado» molesta al comensal, 2.2 de 4.</td></tr>
+    </table>
+  </div>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-pl02" data-part="7">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Pro en su pieza.</b> Un recuadro donde se usa, con lo que logras y su precio completo.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:32px"><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Promoción</span><span class="bx"></span></div><div class="pz-strip"><span class="pz-ic"></span><div><b>Fonda Poblana</b><span>Hoy el café va gratis con la comida</span></div><small>ahora</small></div><div class="pz-sq">Agregar imagen</div><div class="pz-pro"><span class="pz-tg">Pro</span><p class="pz-h">Llega también a quien come cerca</p><p class="pz-d">Ya mandaste tu promoción de este mes. Con Pro llega a tus 312 seguidores y a 1,240 personas cerca que todavía no te siguen.</p><ul><li><i class="ion">&#xf5de;</i>8 promociones al mes</li><li><i class="ion">&#xf4a3;</i>Solo para quien te sigue</li><li><i class="ion">&#xf59c;</i>Tu mejor hora de la semana</li></ul><div class="bt2 or">Probar 30 días gratis</div><p class="pz-fp">Luego $79 al mes. Cancela cuando quieras.</p><p class="pz-tb">Comprar 5 promociones · $49</p></div></div></div></div><p class="cap2"><b>Promoción</b> · Gratis, ya usó la del mes</p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Crear</span><span class="bx"></span></div><p class="pz-hd">Tu menú de hoy</p><p class="pz-bodyp">Ya leíste tus <b>3 hojas</b> de hoy. Escríbelo a mano o usa el último: publicar no tiene límite.</p><div class="bt2 or" style="margin:16px 16px 0">Usar el último menú</div><div class="bt2 ot" style="margin:12px 16px 0">Escribir a mano</div><div class="pz-pro pz-sm"><span class="pz-tg">Pro</span><p class="pz-h">30 hojas al día</p><p class="pz-d">Para cartas largas o varias sucursales.</p><p class="pz-tl" style="color:var(--ink)">Ver Pro</p></div></div></div></div><p class="cap2"><b>Lecturas</b> · el naranja sigue en publicar</p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="height:8px"></div><p class="pz-hd">Hoy</p><p class="pz-bodyp" style="padding-top:16px">Los sábados te buscan más<br><b>de 14:00 a 15:00</b></p><div class="pz-chartf"><i style="height:20%"></i><i style="height:35%"></i><i style="height:62%"></i><i style="height:90%"></i><i class="pz-on" style="height:70%"></i><i style="height:48%"></i><i style="height:30%"></i><i style="height:22%"></i><i style="height:15%"></i></div><div class="pz-pro pz-sm"><span class="pz-tg">Pro</span><p class="pz-h">Cada día y contra la semana pasada</p><p class="pz-d">La mejor hora de hoy se queda gratis. Con Pro ves la semana completa y cómo cambia.</p><p class="pz-tl" style="color:var(--ink)">Ver Pro</p></div></div></div></div><p class="cap2"><b>Hoy</b> · después del arranque</p></div></div>
+  <ul class="a rl pz-rls">
+    <li><b>Donde se usa</b>En la pieza de la función, no en Ajustes. Jev: el recuadro gana la elección (40 % de la fondera).</li>
+    <li><b>Sin candado</b>El candado es lo que más molesta (2.2 de 4) y casi nadie lo elige.</li>
+    <li><b>El naranja, de lo del día</b>Si lo que se espera es publicar, Pro va en gris: «Ver Pro».</li>
+    <li><b>Precio a la vista</b>«Luego $79 al mes. Cancela cuando quieras.», como pide Apple.</li>
+    <li><b>Con Pro, se va</b>El Fundador ve «Pro · Fundador» y nada más.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-pl03" data-part="7">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Opciones.</b> Tres formas de cobrarle al negocio, con lo que dijo Jev.</h2></div>
+  <div class="pz-opc" style="left:120px"><p class="pz-st">A</p><p class="pz-nm">Solo Pro</p><p class="pz-pr">$99 al mes · 30 días gratis</p>
+    <dl><dt>Qué trae</dt><dd>Promociones a seguidores y a gente cerca, la semana completa, 30 lecturas, recomendado.</dd><dt>Reabre</dt><dd>Nada: es el precio aprobado con lo de alcance.</dd><dt>Pesa</dt><dd>La fonda que no quiere mensualidad se queda sin promociones.</dd></dl>
+    <div class="pz-jv"><div><b>1.5</b>pagaría</div><div><b>1.5</b>confía</div><div><b>2.1</b>presión</div></div></div>
+  <div class="pz-opc" style="left:590px"><p class="pz-st">B</p><p class="pz-nm">Solo paquetes</p><p class="pz-pr">5 por $49 · 15 por $119</p>
+    <dl><dt>Qué trae</dt><dd>Promociones cuando las necesitas, sin mensualidad. Lo demás, gratis.</dd><dt>Reabre</dt><dd>Quita Pro: sin ingreso cada mes y los Fundadores pierden su premio.</dd><dt>Pesa</dt><dd>Gana con la fonda y el callejón: el lado difícil.</dd></dl>
+    <div class="pz-jv"><div><b>1.7</b>pagaría</div><div><b>2.1</b>confía</div><div><b>1.6</b>presión</div></div></div>
+  <div class="pz-opc pz-rec" style="left:1060px"><p class="pz-st">C · Recomendada</p><p class="pz-nm">Pro y paquetes</p><p class="pz-pr">Pro $79 al mes · 30 días gratis · paquetes</p>
+    <dl><dt>Qué trae</dt><dd>La primera promoción del mes gratis, Pro para quien promociona seguido y paquetes.</dd><dt>Reabre</dt><dd>$99 → $79, el punto cómodo de Jev. Confirmar el nivel en App Store.</dd><dt>Pesa</dt><dd>La más alta en todos (1.8); la eligen la cocina y el restaurante.</dd></dl>
+    <div class="pz-jv"><div><b>1.8</b>pagaría</div><div><b>1.8</b>confía</div><div><b>1.8</b>presión</div></div></div>
+  <div class="pz-vw"><p class="cap2" style="margin:0 0 10px"><b>Cuánto pagaría al mes</b> · de «barato, dudaría» a «muy caro»; la raya, el punto cómodo (Jev, Van Westendorp)</p><div class="pz-row"><span>Fondera</span><div class="pz-tr"><i class="pz-rg" style="left:15.45%;width:49.099999999999994%"></i><i class="pz-op" style="left:28.18%"></i></div></div><div class="pz-row"><span>Cocina del callejón</span><div class="pz-tr"><i class="pz-rg" style="left:11.82%;width:45.45%"></i><i class="pz-op" style="left:24.55%"></i></div></div><div class="pz-row"><span>Cocina económica</span><div class="pz-tr"><i class="pz-rg" style="left:15.45%;width:68.19%"></i><i class="pz-op" style="left:29.09%"></i></div></div><div class="pz-row"><span>Venta en casa</span><div class="pz-tr"><i class="pz-rg" style="left:8.18%;width:47.27%"></i><i class="pz-op" style="left:25.45%"></i></div></div><div class="pz-row"><span>Taquero</span><div class="pz-tr"><i class="pz-rg" style="left:10.0%;width:41.82%"></i><i class="pz-op" style="left:25.45%"></i></div></div><div class="pz-row"><span>Restaurante</span><div class="pz-tr"><i class="pz-rg" style="left:14.55%;width:71.81%"></i><i class="pz-op" style="left:30.91%"></i></div></div><i class="pz-ln" style="left:calc(150px + (100% - 150px) * 0.35450000000000004)"></i><span class="pz-lb" style="left:calc(150px + (100% - 150px) * 0.35450000000000004)">$79</span><i class="pz-ln" style="left:calc(150px + (100% - 150px) * 0.5364)"></i><span class="pz-lb" style="left:calc(150px + (100% - 150px) * 0.5364)">$99</span><span class="pz-ax" style="left:calc(150px + (100% - 150px) * 0.0909)">$50</span><span class="pz-ax" style="left:calc(150px + (100% - 150px) * 0.7726999999999999)">$125</span><span class="pz-ax" style="left:calc(150px + (100% - 150px) * 1.0)">$150</span></div>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-pl04" data-part="7">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Tácticas.</b> Las que ayudan a decidir, sí; las que confunden, nunca.</h2></div>
+  <div class="pz-tac" style="left:120px">
+    <h3>Sí · confianza y ganas de pagar (Jev, de 0 a 4; Pro a $99 solo: 1.7 · 1.4)</h3>
+    <div class="pz-t"><span><b>Prueba social</b> <em>Social proof</em><br>«120 negocios de tu colonia usan Pro», solo cuando sea cierto.</span><span class="pz-n">2.4 · 1.8</span></div>
+    <div class="pz-t"><span><b>Anclaje real</b> <em>Anchoring</em><br>Contra lo que cuesta avisar por WhatsApp, con la cifra verdadera.</span><span class="pz-n">1.9 · 1.8</span></div>
+    <div class="pz-t"><span><b>Prueba gratis</b> <em>Free trial</em><br>30 días con todo y luego decides. Lo que más ganas da de probar.</span><span class="pz-n">1.9 ganas</span></div>
+    <div class="pz-t"><span><b>Probar antes</b> <em>Endowment effect</em><br>La primera promoción del mes va gratis: ya sabes lo que se pierde.</span><span class="pz-n">1.7 ganas</span></div>
+    <div class="pz-t"><span><b>Anual sin elegir</b> <em>Annual discount</em><br>«$790 al año, 2 meses gratis», sin venir marcado.</span><span class="pz-n">1.9 · 1.2</span></div>
+    <div class="pz-t"><span><b>Arquitectura de elección</b> <em>Choice architecture</em><br>Un plan destacado y la comparación clara.</span><span class="pz-n">nov 2026</span></div>
+  </div>
+  <div class="pz-tac" style="left:820px">
+    <h3>No · bajan la confianza o cruzan a engaño</h3>
+    <div class="pz-t"><span><b>Créditos o monedas</b> <em>Payment decoupling</em><br>Fichas en lugar de pesos. La peor en todo; la FTC la cuenta como patrón oscuro.</span><span class="pz-n">1.3 · 1.2</span></div>
+    <div class="pz-t"><span><b>Precio por día</b> <em>Price framing</em><br>«$3.30 al día» bajó las dos cosas.</span><span class="pz-n">1.6 · 1.3</span></div>
+    <div class="pz-t"><span><b>Ofuscación</b> <em>Price obfuscation</em><br>Cantidades raras para que no se pueda comparar.</span><span class="pz-n">—</span></div>
+    <div class="pz-t"><span><b>Cuenta regresiva</b> <em>Scarcity, urgency</em><br>«$49 solo esta semana». La más presión (nov).</span><span class="pz-n">2.4 presión</span></div>
+    <div class="pz-t"><span><b>Anual ya elegido</b> <em>Default bias</em><br>Mucha presión y poca confianza (nov).</span><span class="pz-n">2.2 presión</span></div>
+    <div class="pz-t"><span><b>Candado</b> <em>Hard paywall</em><br>Lo que más molesta al querer usar algo.</span><span class="pz-n">2.2 molestia</span></div>
+    <div class="pz-t"><span><b>Señuelo</b> <em>Decoy effect</em><br>Pro 10 junto a Pro no ayudó: casi igual y algo menos de confianza.</span><span class="pz-n">1.6 · 1.5</span></div>
+  </div>
+  <p class="a cap2" style="left:120px;top:800px;width:1360px"><b>En México</b> · desde el 13 dic 2025 la ley pide, en cobros que se repiten, avisar la renovación 5 días antes, consentimiento expreso y cancelar al momento. Lo hacemos así aunque la fonda contrate como negocio.</p>
+  <span class="pn"></span>
+</section>
+
 </div></main>
 
 <script>
@@ -2295,9 +2463,9 @@
   document.getElementById('legend').innerHTML = Object.entries(STATUS).map(([k, [l, c]]) => `<span><i class="dot ${c}"></i>${l} <b>${ITEMS.filter((i) => i[2] === k).length}</b></span>`).join('');
   document.getElementById('inv').innerHTML = [...new Set(ITEMS.map((i) => i[0]))].map((g) => `<div class="g"><h4>${g}</h4>${ITEMS.filter((i) => i[0] === g).map(([, n, s]) => `<div class="i"><span>${n}</span><i class="dot ${STATUS[s][1]}" title="${STATUS[s][0]}"></i></div>`).join('')}</div>`).join('');
 
-  const PARTS = [['p-sumario', 'Sumario'], ['p-m', 'Marca'], ['p-f', 'Fundamentos'], ['p-pt', 'Patrones'], ['p-c', 'Componentes'], ['p-p', 'Producto'], ['p-i', 'Piezas']];
-  const PART_NAMES = { 1: 'Marca', 2: 'Fundamentos', 3: 'Patrones', 4: 'Componentes', 5: 'Producto', 6: 'Piezas' };
-  const PART_SUBS = { 1: 'Identidad', 2: 'Cómo se ve', 3: 'Cómo se usa', 4: 'Las piezas', 5: 'Pantallas y flujos', 6: 'Inventario con estado' };
+  const PARTS = [['p-sumario', 'Sumario'], ['p-m', 'Marca'], ['p-f', 'Fundamentos'], ['p-pt', 'Patrones'], ['p-c', 'Componentes'], ['p-p', 'Producto'], ['p-i', 'Piezas'], ['p-pl', 'Planes']];
+  const PART_NAMES = { 1: 'Marca', 2: 'Fundamentos', 3: 'Patrones', 4: 'Componentes', 5: 'Producto', 6: 'Piezas', 7: 'Planes' };
+  const PART_SUBS = { 1: 'Identidad', 2: 'Cómo se ve', 3: 'Cómo se usa', 4: 'Las piezas', 5: 'Pantallas y flujos', 6: 'Inventario con estado', 7: 'Qué es gratis y qué se paga' };
   const book = document.getElementById('book'), stage = document.getElementById('stage');
   const pages = [...document.querySelectorAll('.pg')];
   pages.forEach((p, k) => { const n = p.querySelector('.pn'); if (n) n.textContent = k + 1; });

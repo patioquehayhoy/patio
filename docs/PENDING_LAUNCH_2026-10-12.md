@@ -19,6 +19,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 
 ## Pendientes para el 29 dic (Parco)
 
+- [ ] **Planes (29 dic):** en el sistema, parte 7 «Planes» (`docs/design/planes-brandbook-1…4-2026-12-29.png`): funciones por rol, Pro en su pieza, opciones A/B/C y tácticas. Recomendada C: primera promoción del mes gratis, Pro $79 con 30 días y paquetes de promociones (5 por $49, 15 por $119). Sin «Destacado» (nadie paga por aparecer, 23 nov). Investigación: `docs/research/planes-precios-frontera-2026-12-29.md`, `tacticas-precio-mercado-2026-12-29.md`, `inventario-funciones-2026-12-29.md`, Jev `jev-planes-precios-2026-12-29.json`. Decide Parco.
+
 - [x] Estrellas: de acuerdo con la recomendación (`docs/research/estrellas-mejor-calificados-2026-12-29.md`): sin filtro al lanzar, calificación desde 3 reseñas con su número, «Mejor calificados» con volumen. Falta construir lo de 3 reseñas.
 - [ ] **Bienvenida viva** (`docs/design/bienvenida-viva-2026-12-29.png`): Parco quiere una mezcla. Paso 1, el Mapa (como C) con la ficha o el menú del lugar a la vista; jerarquía: lo primero es qué hay de comer, lo demás secundario, sin tanto ir y venir de negritas y regular. Paso 2, las tiras de notificación (lo que más remite al aviso), reales en el largo del texto y con la foto del guisado. Paso 3, tus listas con el botón de compartir visible (revisar que no choque con cómo se comparte una lista). Nuevo still antes de construir.
 - [ ] Los avisos de hoy no llevan foto: `send-publication-notifications` y `send-special-notice` mandan solo texto. Para la miniatura del guisado hace falta imagen en el push (extensión de notificación en iOS: build nuevo).

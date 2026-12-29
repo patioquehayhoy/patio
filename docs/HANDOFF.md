@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-28, más noche (Claude) · las hojas del menú — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 28 dic, más noche: letra combinada, la firma con la bio, «Patio
+saaaabe.» y las hojas del menú para WhatsApp (construidas; mandarlas juntas llega con el siguiente build). Nada que aplicar
+en Supabase. **Siguiente:** QA de Parco de las hojas y que valide el alcance de la investigación del filtro por estrellas.
+
 ## Cierre 2026-12-28, noche (Claude) · revisión cerrada — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 28 dic, noche: Editar B, Hoy, «Sin contestar», las seis pantallas de

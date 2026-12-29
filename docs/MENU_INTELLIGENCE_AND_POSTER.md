@@ -303,6 +303,10 @@ filtros exactos        fecha, abierto, distancia, precio, disponibilidad
 
 ## 7. Sistema de póster
 
+> **28 dic 2026 (Parco):** lo que se comparte son hojas de 9:16 que van juntas, como un álbum: la fecha fija primero, la
+> portada con el lugar y la firma de Patio al final, sin enlace ni @ en la imagen. Medidas y reglas en `components/CLAUDE.md`,
+> «Las hojas del menú para WhatsApp»; el reparto, en `lib/poster-pages.ts`.
+
 El póster es la vista canónica del menú publicado dentro de Patio. No existe una
 familia de formatos por canal. Cada publicación incluye:
 

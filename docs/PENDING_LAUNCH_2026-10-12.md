@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-27
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-28
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -13,11 +13,21 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] **Parco: una sola pasada de QA** con el guion de CIERRE_MVP §5.
 - [ ] Licencia de fuentes · aviso de privacidad · build · reenvío a Apple · prueba cerrada
   de Play (12 personas, 14 días) con los primeros negocios.
-- [ ] **Tipografía:** la prueba real con Editorial New quedó pausada. Falta definir la
-  jerarquía por componente y probarla en Entrada, Mapa, ficha, Menús, lista publicada,
-  Manifiesto y campañas. No usar Editorial New en producción hasta validar métricas,
-  legibilidad y licencia comercial.
+- [x] **Tipografía:** decidida el 28 dic (Parco): Editorial New para lo que se cuenta y
+  Neue Montreal para lo que se usa, por `Type`. Falta su QA en el iPhone y la licencia comercial.
 
+
+## Corte 2026-12-28, más noche (Claude)
+
+- [x] Letra combinada: Editorial New para lo que se cuenta, Neue Montreal para lo que se usa; `headline()` y `TileEdge`.
+- [x] Sale el par de marca: el logo con «Descubre qué comer cerca de ti.»; el manifiesto cierra con «Patio saaaabe.».
+- [x] Lo de hoy en las filas de lugar, Patios por lo publicado y «Tu menú» primero en Hoy sin publicar.
+- [x] Las hojas del menú para WhatsApp (9:16, fecha fija, portada con foto o logo, firma de 12/16), en Hoy, Menús y el editor.
+- [ ] Mandar las hojas juntas: entra con el siguiente build (`react-native-share`).
+- [ ] **QA de Parco** de las hojas: menú corto, largo y con foto.
+- [ ] **Parco valida** el alcance de la investigación del filtro u orden por estrellas; después, agentes y recomendación.
+- [ ] Quitar el registro temporal `[red]` de `lib/supabase.ts` tras el «listo» de Parco.
+- [ ] Brandbook y `DESIGN_SYSTEM.md` con la letra combinada, la firma y las hojas.
 
 ## Corte 2026-12-28, noche (Claude)
 
@@ -57,7 +67,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] El «+» sin menú del que partir dice «Menú nuevo · Platillo por platillo» (`hasLatestMenu`).
 - [x] Hoy sin menús: sin «primer», botón «Crear menú».
 - [x] **QA de Parco:** el «+» y Hoy con todos los menús borrados y después de publicar uno (Hoy rehecho el 27 dic).
-- [ ] **Parco decide:** Menús vacío como «Publica tu menú» con «Crear menú».
+- [x] Menús vacío: «Aquí se guardan tus menús.» con «Crear menú» (28 dic, un solo vacío).
 - [x] **Nombre:** Patio se queda; «¿Qué hay hoy?» sale de la firma (lo tiene una app de Colima).
 - [x] Parco eligió «Patio sabe.» y patiosabe como identificador digital (26 dic).
 - [x] Comprar patiosabe.com y patiosabe.mx.

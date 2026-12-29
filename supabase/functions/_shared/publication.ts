@@ -1,5 +1,6 @@
 import type { requireUser } from './auth.ts';
 import { publicationBody } from './menu-teaser.ts';
+import { menuPushImage, pushImageFields } from './push-image.ts';
 import { followersShouldHear } from './publication-window.ts';
 
 type Admin = Awaited<ReturnType<typeof requireUser>>['admin'];
@@ -105,6 +106,17 @@ export async function announcePublication(
     } catch { menu = null; }
   }
   const body = publicationBody(menu);
+  // La miniatura (29 dic 2026): un guisado del menú o, sin fotos de platillos, la del lugar. Si
+  // no se puede leer, el aviso sale con su texto.
+  const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
+  let image = menuPushImage(menu, null, supabaseUrl);
+  if (!image) {
+    try {
+      const { data } = await admin.from('negocios').select('foto_url').eq('id', fondita.id).maybeSingle();
+      image = menuPushImage(null, (data as { foto_url?: unknown } | null)?.foto_url, supabaseUrl);
+    } catch { image = null; }
+  }
+  const imageFields = pushImageFields(image);
 
   const messages = targets.map((device) => ({
     to: device.expo_push_token,
@@ -113,6 +125,7 @@ export async function announcePublication(
     body,
     sound: 'default',
     channelId: 'default',
+    ...imageFields,
     data: {
       type: 'patio_publication',
       patioId: fondita.id,

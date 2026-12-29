@@ -2,6 +2,7 @@ import { requireUser } from '../_shared/auth.ts';
 import { canAct } from '../_shared/team.ts';
 import { pushTargets, sendExpoPush } from '../_shared/expo-push.ts';
 import { corsHeaders, errorResponse, HttpError, json, readJson } from '../_shared/http.ts';
+import { noticePushImage, pushImageFields } from '../_shared/push-image.ts';
 import {
   cleanNoticeText, detailsTooLongMessage, lettersOver, lineTooLongMessage, NOTICE_LINE_MAX, PROMO_DETAILS_MAX,
 } from '../_shared/operation-notice.ts';
@@ -92,11 +93,13 @@ Deno.serve(async (req) => {
       const followerIds = [...new Set((follows ?? []).map((follow) => follow.user_id))].filter((id) => id !== user.id);
       // Promociones viene apagado por defecto (App Review 4.5.4).
       const targets = await pushTargets(admin, followerIds, 'special_notices', false);
-      // Solo el renglón: los detalles se leen en la ficha.
+      // Solo el renglón: los detalles se leen en la ficha. Con su imagen de miniatura, si tiene
+      // (29 dic 2026; _shared/push-image.ts).
       delivered = await sendExpoPush(admin, targets, {
         title: negocio.nombre?.trim() || 'Un Patio',
         body: text,
         data: { type: 'special_notice', patioId: negocio.id, noticeId: notice.id },
+        ...pushImageFields(noticePushImage(imagePath, Deno.env.get('SUPABASE_URL') ?? '')),
       });
     } catch (pushError) {
       console.error('send-special-notice push', pushError);

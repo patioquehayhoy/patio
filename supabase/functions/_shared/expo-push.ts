@@ -2,7 +2,11 @@ import type { requireUser } from './auth.ts';
 
 type Admin = Awaited<ReturnType<typeof requireUser>>['admin'];
 type Device = { id: string; user_id: string; expo_push_token: string };
-type Message = { title: string; body: string; data: Record<string, string> };
+// `richContent` y `mutableContent`: la miniatura (_shared/push-image.ts); opcionales.
+type Message = {
+  title: string; body: string; data: Record<string, string>;
+  richContent?: { image: string }; mutableContent?: boolean;
+};
 type ExpoTicket = { status: 'ok' | 'error'; details?: { error?: string } };
 
 /**

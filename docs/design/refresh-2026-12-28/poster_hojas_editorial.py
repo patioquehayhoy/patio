@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""28 dic 2026 · Las hojas del menú: la fecha fija y la firma (sexta vuelta; las anteriores están en git). Parco: «la fecha no se debe
-de mover nunca de la posición, es la que marca el inicio… la firma hasta abajo… innecesario el link… o más bien poner el @… hasta
-podríamos bajar a la pura P y el tagline dividido, P | Descubre…».
-- La fecha es lo primero de toda hoja, en el mismo lugar: en la portada va antes del logo o la foto, y el número se cuelga a su
-  altura, a la derecha (alineados por arriba). Una hoja sola, sin número, la tiene igual.
-- La firma, siempre abajo, sin raya ni enlace, en un renglón: 1 · el logo | la frase; 2 · la P | la frase; 3 · el logo | la frase y
-  @patiosabe debajo.
+"""28 dic 2026 · Las hojas del menú, estilo Divan (séptima vuelta; las anteriores están en git). Parco aprobó la fecha fija arriba y la
+firma con el logo abajo, sin enlace ni @, y preguntó: «¿ves que se puede mejorar o estilo Divan?».
+- Así quedó: platillos y secciones en seminegrita, una raya bajo el título y otra donde empieza la carta.
+- Estilo Divan (docs/design/refresh-2026-12-28/divan-estudio.md): dos tonos en vez de dos pesos (el platillo en tinta normal, la sección
+  y la descripción en gris), sin rayas (aire en su lugar) y los precios del día como sus números: lo que es, chico y gris arriba; lo que
+  cuesta, grande abajo.
 Uso: python3 poster_hojas_editorial.py"""
 import importlib.util
 import json
@@ -17,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location('pl', HERE / 'poster_largo.py'); pl = importlib.util.module_from_spec(spec); spec.loader.exec_module(pl)
 po = pl.po
-OUT = po.ROOT / 'docs/design/poster-hojas-firma-2026-12-28.png'
+OUT = po.ROOT / 'docs/design/poster-hojas-divan-2026-12-28.png'
 PMARK = po.ROOT / 'assets/images/p-mark-negro.png'
 INK, SOFT, MUTE, ORANGE = po.INK, po.SOFT, '#76766F', po.ORANGE
 LEANS = ['a', 'al', 'con', 'de', 'del', 'e', 'el', 'en', 'la', 'las', 'lo', 'los', 'mi', 'o', 'por', 'sin', 'su', 'sus', 'tu', 'u', 'un', 'una', 'y']
@@ -123,7 +122,11 @@ CSS = f"""
 .cover .name{{font:400 44px/54px ED;{TRIM}}}.cover .wh{{margin-top:16px;font:400 15px/20px NM;color:{MUTE};{TRIM}}}
 .cover .prices{{margin-top:24px;flex:none}}.cover .prices .r{{padding:5px 0}}.cover .prices .dn,.cover .prices .pr{{font-size:17px;line-height:22px}}
 .idx{{margin-top:24px}}.idx .l{{font:600 13px/18px NMS;color:{SOFT};margin-bottom:6px}}.idx .e{{display:flex;gap:12px;padding:2px 0;font:400 15px/20px NM}}
-.idx .e b{{font:400 15px/20px NM;color:{ORANGE};width:18px;font-variant-numeric:tabular-nums}}
+.idx .e b{{font:400 15px/20px NM;color:{ORANGE};width:18px;font-variant-numeric:tabular-nums}}.dot{{font-style:normal}}
+.dv .ttl{{font-family:NM;font-weight:400}}.dv .dot{{color:{MUTE}}}.dv .sn{{font:400 13px/18px NM;color:{MUTE}}}.dv .dn{{font-family:NM;font-weight:400}}.dv .dd{{color:{MUTE}}}
+.dv .rule{{height:0;background:none;margin:24px 0 0}}.dv .cover.compact .rule{{margin:16px 0 0}}.dv .flow>.blk.carta{{border-top:0;padding-top:16px}}.dv .ch .sn{{color:{INK}}}
+.dv .cover .prices{{display:flex;flex-wrap:wrap;gap:16px 24px}}.dv .cover .prices .r{{flex-direction:column;justify-content:flex-start;gap:8px;padding:0}}
+.dv .cover .prices .dn{{font:400 13px/18px NM;color:{MUTE};white-space:nowrap;{TRIM}}}.dv .cover .prices .pr{{font:400 26px/32px NM;{TRIM}}}
 """
 
 JS = r"""
@@ -133,7 +136,7 @@ const TITLE = [[21, 26], [17, 22]];
 const hl = (t) => { const w = t.split(' '); let o = w[0]; for (let i = 1; i < w.length; i++) o += (LEAN.has(w[i - 1].toLocaleLowerCase('es-MX')) ? '\u00A0' : ' ') + w[i];
   const c = o.lastIndexOf(' '); return c > 0 ? `${o.slice(0, c)}\u00A0${o.slice(c + 1)}` : o; };
 // Cada sección entera en su renglón: el título y el índice solo se parten después de un «·».
-const join = (a) => { const u = [...new Set(a)]; return u.map((n, i) => `<span class="sec">${hl(n.charAt(0).toLocaleUpperCase('es-MX') + n.slice(1))}${i < u.length - 1 ? '\u00A0·' : ''}</span>`).join(' '); };
+const join = (a) => { const u = [...new Set(a)]; return u.map((n, i) => `<span class="sec">${hl(n.charAt(0).toLocaleUpperCase('es-MX') + n.slice(1))}${i < u.length - 1 ? '\u00A0<i class="dot">·</i>' : ''}</span>`).join(' '); };
 // Renglones de un texto recortado a sus mayúsculas y su línea base: se cuentan, ya no se deducen del alto.
 const lineCount = (el) => { const r = document.createRange(); r.selectNodeContents(el); const lh = parseFloat(getComputedStyle(el).lineHeight); let n = 0, last = -1e9;
   [...r.getClientRects()].filter((q) => q.width > 0.5).map((q) => q.bottom).sort((a, b) => a - b).forEach((b) => { if (b - last > lh / 2) { n++; last = b; } }); return n; };
@@ -151,8 +154,8 @@ const build = (out, key, withIndex, smaller = false) => {
   const make = () => { const el = tpl.content.firstElementChild.cloneNode(true); fill(el); el.querySelector('.num').innerHTML = '<b>0</b><i>/0</i>'; if (smaller) el.classList.add('compact'); out.appendChild(el); return { el, flow: el.querySelector('.flow'), ttl: el.querySelector('.ttl'), names: [] }; };
   const title = (pg, extra) => {
     if (!pg.ttl) return;
-    const t = pg.ttl; t.innerHTML = join([...pg.names, ...extra]); pg.step = 0; t.style.font = '';
-    while (pg.step < TITLE.length - 1 && lineCount(t) > 2) { pg.step++; t.style.font = `600 ${TITLE[pg.step][0]}px/${TITLE[pg.step][1]}px NMS`; }
+    const t = pg.ttl; t.innerHTML = join([...pg.names, ...extra]); pg.step = 0; t.style.fontSize = ''; t.style.lineHeight = '';
+    while (pg.step < TITLE.length - 1 && lineCount(t) > 2) { pg.step++; t.style.fontSize = `${TITLE[pg.step][0]}px`; t.style.lineHeight = `${TITLE[pg.step][1]}px`; }
   };
   const coverEl = src.querySelector(withIndex ? '.cover.ix' : '.cover.fl').cloneNode(true); fill(coverEl); out.appendChild(coverEl); fixWh(coverEl);
   coverEl.querySelector('.num').innerHTML = '<b>0</b><i>/0</i>';
@@ -215,7 +218,7 @@ const build = (out, key, withIndex, smaller = false) => {
     }
   });
   const worst = Math.max(0, ...pages.filter((pg) => pg.ttl).map((pg) => pg.step ?? 0));
-  pages.forEach((pg) => { if (pg.ttl) pg.ttl.style.font = worst ? `600 ${TITLE[worst][0]}px/${TITLE[worst][1]}px NMS` : ''; });
+  pages.forEach((pg) => { if (pg.ttl) { pg.ttl.style.fontSize = worst ? `${TITLE[worst][0]}px` : ''; pg.ttl.style.lineHeight = worst ? `${TITLE[worst][1]}px` : ''; } });
   if (withIndex) {
     coverEl.querySelector('.idxl').innerHTML = pages.slice(1).filter((pg) => pg.names.length).map((pg) => `<div class="e"><b>${pages.indexOf(pg) + 1}</b><span>${join(pg.names)}</span></div>`).join('');
     const coverOver = () => coverEl.querySelector('.foot').getBoundingClientRect().bottom > coverEl.getBoundingClientRect().bottom - parseFloat(getComputedStyle(coverEl).paddingBottom) + 0.5;
@@ -251,32 +254,24 @@ def main():
     tpl = ('<div class="pg"><div class="runC"><div class="dt"></div><div class="num"></div></div><div class="ttl"></div>'
            '<div class="rule"></div><div class="flow"></div><div class="foot"></div></div>')
     names = {k: {'cover': headline(v['name']), 'date': v['date']} for k, v in PLACES.items()}
-    def group(cap, text, cells, row):
-        html = ''.join(f'<div><div class="cs" style="margin-bottom:8px" id="cap-{row}-{k}-{n}"></div>'
-                       f'<div class="row vb" id="pages-{row}-{k}-{n}" data-key="{k}" data-keep="{keep}" data-sig="{n}" data-label="{lab}"></div></div>'
-                       for k, keep, n, lab in cells)
+    def group(cap, text, cells, row, cls=''):
+        html = ''.join(f'<div><div class="cs" style="margin-bottom:8px" id="cap-{row}-{i}"></div>'
+                       f'<div class="row vb {cls}" id="pages-{row}-{i}" data-key="{k}" data-keep="{keep}" data-sig="{n}" data-label="{lab}"></div></div>'
+                       for i, (k, keep, n, lab) in enumerate(cells))
         return f'<div style="margin-bottom:48px"><div class="cap">{cap}</div><div class="cs">{po.nw(text)}</div><div class="row">{html}</div></div>'
 
-    near = ''.join(f'<div style="background:#F8F8F5;padding:28px 32px;box-shadow:0 12px 28px rgba(0,0,0,.14)"><div class="cs" style="margin-bottom:20px">{t}</div>'
-                   f'<div style="zoom:2.5">{sig}</div></div>' for t, sig in [('1 · El logo | la frase', '<div class="sig s1">LK1</div>'),
-                                                                        ('2 · La P | la frase', '<div class="sig s2">LK2</div>'),
-                                                                        ('3 · El logo | la frase, y @patiosabe', '<div class="sig s3">LK1<div class="at">@patiosabe</div></div>')])
-    near = near.replace('LK1', f'<div class="lk"><img class="wm" src="file://{po.LOGO}"><i class="bar"></i><span>Descubre qué comer cerca de&nbsp;ti.</span></div>')
-    near = near.replace('LK2', f'<div class="lk"><img class="pm" src="file://{PMARK}"><i class="bar"></i><span>Descubre qué comer cerca de&nbsp;ti.</span></div>')
-    sub = po.nw('La fecha es lo primero de toda hoja y no se mueve: en la portada va antes del logo o la foto, y el número se cuelga a su altura, '
-                'a la derecha. La firma va siempre abajo, sin raya y sin el enlace: el enlace viaja en el texto del mensaje, donde sí se toca.')
+    sub = po.nw('Arriba, así quedó: la fecha fija y la firma con el logo, sin enlace ni @. Abajo, lo mismo con lo que hace Divan: dos tonos '
+                'en vez de dos pesos (el platillo en tinta normal, la sección y la descripción en gris), sin rayas (aire en su lugar) y los '
+                'precios del día como sus números: lo que es, chico y gris; lo que cuesta, grande.')
+    cells = [('fd', '0', 1, 'Fondita Dev'), ('fd', '1', 1, 'Fondita Dev'), ('tq', '1', 1, 'Taquería Dev 2'), ('cafe', 'last', 1, 'Café Dev 3')]
     html = (f'<!DOCTYPE html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
-            f'<div style="font:600 32px/39px NMS">La fecha fija y la firma</div><div style="font:400 17px/24px NM;color:#4A4843;margin:8px 0 32px;max-width:1240px">{sub}</div>'
-            + group('La fecha arriba, siempre en el mismo lugar', 'Con logo, con foto, en las de adentro y en una hoja sola: la fecha a 48 de la orilla y '
-                    'el número alineado con ella por arriba.', [('fd', '0', 1, 'Fondita Dev'), ('tq', '0,1', 1, 'Taquería Dev 2'), ('cafe', 'last', 1, 'Café Dev 3')], 'f')
-            + group('La firma abajo, sin el enlace', 'Un renglón a 32 de la orilla de abajo, igual en todos los menús. Jev (60 personas): sin enlace ni @, 72 % llega más fácil a '
-                    'Patio y 78 % de los negocios lo manda más a gusto; con el nombre, 96 % sabe de qué app es (con la P sola, 4 %).',
-                    [('cafe', 'last', 1, '1 · El logo | la frase'), ('cafe', 'last', 2, '2 · La P | la frase'), ('cafe', 'last', 3, '3 · Con @patiosabe')], 's')
-            + f'<div style="margin-bottom:48px"><div class="cap">De cerca</div><div class="cs">Las tres firmas al doble y medio de su tamaño.</div><div class="row">{near}</div></div>'
+            f'<div style="font:600 32px/39px NMS">Las hojas, estilo Divan</div><div style="font:400 17px/24px NM;color:#4A4843;margin:8px 0 32px;max-width:1240px">{sub}</div>'
+            + group('Así quedó', 'Platillos y secciones en seminegrita; una raya bajo el título y otra donde empieza la carta.', cells, 'q')
+            + group('Estilo Divan', 'El mismo menú y las mismas medidas; cambian el peso, las rayas y los precios del día. Donde empieza la carta, aire y «La carta» en tinta.', cells, 'd', 'dv')
             + ''.join(source(k, v) for k, v in PLACES.items())
             + f'<template id="tplA">{tpl}</template>'
             f'<script>const N = {json.dumps(names, ensure_ascii=False)};const L = {json.dumps(LEANS)};{JS}</script></body></html>')
-    page = po.WORK / 'poster-hojas-firma.html'
+    page = po.WORK / 'poster-hojas-divan.html'
     page.write_text(html)
     dom = subprocess.run([po.CHROME, '--headless=new', '--disable-gpu', '--allow-file-access-from-files', '--dump-dom', '--virtual-time-budget=10000',
                           '--window-size=1800,1000', f'file://{page}'], capture_output=True, text=True).stdout

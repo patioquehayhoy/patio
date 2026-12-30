@@ -1,69 +1,97 @@
 {
-  "titulo": "Libro: Planes y Crecer · 30 dic",
+  "titulo": "Libro: barrido de tus comentarios · 30 dic",
   "imagenes": [
     {
-      "ruta": "docs/design/libro-crecer-2026-12-29-1.png",
-      "titulo": "Crecer · portada"
+      "ruta": "docs/design/libro-barrido-2026-12-30-1.png",
+      "titulo": "6 · Usos del logotipo"
     },
     {
-      "ruta": "docs/design/libro-crecer-2026-12-29-2.png",
-      "titulo": "Cómo llega la gente"
+      "ruta": "docs/design/libro-barrido-2026-12-30-2.png",
+      "titulo": "7 · Color"
     },
     {
-      "ruta": "docs/design/libro-crecer-2026-12-29-3.png",
-      "titulo": "Quién trajo a quién"
+      "ruta": "docs/design/libro-barrido-2026-12-30-3.png",
+      "titulo": "10 · Escala"
     },
     {
-      "ruta": "docs/design/libro-crecer-2026-12-29-4.png",
-      "titulo": "Compartir el menú"
+      "ruta": "docs/design/libro-barrido-2026-12-30-4.png",
+      "titulo": "11 · En pantalla"
     },
     {
-      "ruta": "docs/design/libro-crecer-2026-12-29-5.png",
-      "titulo": "Invita a otro negocio"
+      "ruta": "docs/design/libro-barrido-2026-12-30-5.png",
+      "titulo": "13 · Flyers"
     },
     {
-      "ruta": "docs/design/libro-crecer-2026-12-29-6.png",
-      "titulo": "Fundador"
+      "ruta": "docs/design/libro-barrido-2026-12-30-6.png",
+      "titulo": "20 · Materiales"
     },
     {
-      "ruta": "docs/design/libro-crecer-2026-12-29-7.png",
-      "titulo": "Avisos a quien come"
+      "ruta": "docs/design/libro-barrido-2026-12-30-7.png",
+      "titulo": "21 · Movimiento"
     },
     {
-      "ruta": "docs/design/libro-planes-2026-12-29-1.png",
-      "titulo": "Planes · portada"
+      "ruta": "docs/design/libro-barrido-2026-12-30-8.png",
+      "titulo": "22 · Accesibilidad"
     },
     {
-      "ruta": "docs/design/libro-planes-2026-12-29-2.png",
-      "titulo": "Planes"
+      "ruta": "docs/design/libro-barrido-2026-12-30-9.png",
+      "titulo": "25 · Navegación"
     },
     {
-      "ruta": "docs/design/libro-planes-2026-12-29-3.png",
-      "titulo": "Gánatelo"
+      "ruta": "docs/design/libro-barrido-2026-12-30-10.png",
+      "titulo": "26 · Agrupación"
     },
     {
-      "ruta": "docs/design/libro-planes-2026-12-29-4.png",
-      "titulo": "Casos de uso"
+      "ruta": "docs/design/libro-barrido-2026-12-30-11.png",
+      "titulo": "27 · Gestos"
     },
     {
-      "ruta": "docs/design/libro-planes-2026-12-29-5.png",
-      "titulo": "Tácticas"
+      "ruta": "docs/design/libro-barrido-2026-12-30-12.png",
+      "titulo": "28 · Respuesta"
     },
     {
-      "ruta": "docs/design/libro-planes-2026-12-29-6.png",
-      "titulo": "De dónde sale"
+      "ruta": "docs/design/libro-barrido-2026-12-30-13.png",
+      "titulo": "35 · Avisos"
     },
     {
-      "ruta": "docs/design/libro-planes-2026-12-29-7.png",
-      "titulo": "Producto · Planes"
+      "ruta": "docs/design/libro-barrido-2026-12-30-14.png",
+      "titulo": "36 · Datos de la ficha"
     },
     {
-      "ruta": "docs/design/compartir-1-2026-12-29.png",
-      "titulo": "Compartir 1"
+      "ruta": "docs/design/libro-barrido-2026-12-30-15.png",
+      "titulo": "40 · Editor y ficha"
     },
     {
-      "ruta": "docs/design/compartir-2-2026-12-29.png",
-      "titulo": "Compartir 2"
+      "ruta": "docs/design/libro-barrido-2026-12-30-16.png",
+      "titulo": "45 · Quien busca"
+    },
+    {
+      "ruta": "docs/design/libro-barrido-2026-12-30-17.png",
+      "titulo": "47 · Hoy"
+    },
+    {
+      "ruta": "docs/design/libro-barrido-2026-12-30-18.png",
+      "titulo": "50 · Aviso y promo"
+    },
+    {
+      "ruta": "docs/design/libro-barrido-2026-12-30-19.png",
+      "titulo": "51 · Prueba Pro"
+    },
+    {
+      "ruta": "docs/design/libro-barrido-2026-12-30-20.png",
+      "titulo": "52 · Mostrar en caja"
+    },
+    {
+      "ruta": "docs/design/libro-barrido-2026-12-30-21.png",
+      "titulo": "54 · Entrar"
+    },
+    {
+      "ruta": "docs/design/libro-barrido-2026-12-30-22.png",
+      "titulo": "55 · Invitaciones"
+    },
+    {
+      "ruta": "docs/design/puntitos-2026-12-30/puntitos-2026-12-30.png",
+      "titulo": "Puntitos del horario · A, B o C"
     }
   ]
 }

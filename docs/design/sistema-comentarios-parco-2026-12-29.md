@@ -5,65 +5,71 @@ en un solo barrido **cuando Parco diga «haz los ajustes del brand book»**. Ant
 primero van los planes. Las páginas de planes (53 y 61 a 65) se actualizan con los planes, sin
 esperar el barrido.
 
+## Barrido del 30 dic
+
+Hecho el 30 dic («si dale al libro»). Las páginas cambiadas, en `docs/design/libro-barrido-2026-12-30-*.png`
+y en la ronda de revisión (localhost:8090). Quedan abiertos la 12 (¿la P o el logo como firma?) y
+los puntitos: still A/B/C en `docs/design/puntitos-2026-12-30/`; la app no se toca hasta que elija.
+
 ## Para todo el libro
 
-- [ ] Una sola retícula en todas las páginas: la pantalla siempre en el mismo lugar y el texto
+- [x] Una sola retícula en todas las páginas: la pantalla siempre en el mismo lugar y el texto
   también. Hoy solo se quedan quietos el título y el número de la parte. La pantalla va a la
   izquierda, a la derecha o abajo, y el ojo baila.
-- [ ] Lo correcto y lo incorrecto, siempre en el mismo orden: primero lo correcto, después lo
+- [x] Lo correcto y lo incorrecto, siempre en el mismo orden: primero lo correcto, después lo
   incorrecto. Rótulos «Uso correcto» y «Uso incorrecto» (o «Correcto» e «Incorrecto»). Se va
   «Así no / Así sí».
-- [ ] Usos incorrectos al nivel de OpenAI o del brand book de T1 (`/Users/parco/T1all/T1brand`).
+- [x] Usos incorrectos al nivel de OpenAI o del brand book de T1 (`/Users/parco/T1all/T1brand`).
   Hoy son burdos.
-- [ ] Sin números enormes en naranja en las portadas (páginas 1, 3, 16, 24, 31, 43, 59 y 61).
-- [ ] Sin cajas que encierren las piezas: nada de componente sobre componente.
-- [ ] Pantallas reales y completas, ninguna cortada arriba.
+- [x] Sin números enormes en naranja en las portadas (páginas 1, 3, 16, 24, 31, 43, 59 y 61).
+- [x] Sin cajas que encierren las piezas: nada de componente sobre componente.
+- [x] Pantallas reales y completas, ninguna cortada arriba.
 
 ## Página por página
 
-- [ ] **6 · Usos del logotipo:** los incorrectos son burdos. Rehacerlos como OpenAI o T1.
-- [ ] **7 · Color:** las barras están desactualizadas y no son las de la app. La redacción de
+- [x] **6 · Usos del logotipo:** los incorrectos son burdos. Rehacerlos como OpenAI o T1.
+- [x] **7 · Color:** las barras están desactualizadas y no son las de la app. La redacción de
   «Así no» es absurda: van los rótulos de uso correcto e incorrecto.
-- [ ] **10 · Escala:** le hizo dudar de los pesos. El título de pantalla es lo que más resalta y
+- [x] **10 · Escala:** le hizo dudar de los pesos. El título de pantalla es lo que más resalta y
   compite con todo; no se ve una jerarquía de textos. Verificar pesos y jerarquía contra `Type`.
-- [ ] **11 · En pantalla (la genérica):** los precios parecen seguir en negritas, aunque su peso
+- [x] **11 · En pantalla (la genérica):** los precios parecen seguir en negritas, aunque su peso
   ya se había decidido. Verificar: los números van en regular.
 - [ ] **12 · Voz:** le gusta. Pregunta abierta: ¿se agrega la P como firma, o el logo?
-- [ ] **13 · Flyers:** le gusta mucho. En Evento y Aviso, quitar la tarjeta que los encierra.
+- [x] **13 · Flyers:** le gusta mucho. En Evento y Aviso, quitar la tarjeta que los encierra.
 - **14 · Redes:** le encantó («de las mejores cosas que has hecho»), lista para salir en redes.
   No se toca.
 - **15 · Calle:** le gusta. No se toca.
-- [ ] **20 · Materiales:** prescindir de la vista desglosada en capas (Controles, Hoja, Contenido).
-- [ ] **21 · Movimiento:** le gusta el pulso, que hoy sale solo en «Mantener». Ver si va también
+- [x] **20 · Materiales:** prescindir de la vista desglosada en capas (Controles, Hoja, Contenido).
+- [x] **21 · Movimiento:** le gusta el pulso, que hoy sale solo en «Mantener». Ver si va también
   en Zoom, Hoja y Tocar.
-- [ ] **22 · Accesibilidad:** no se entiende mucho. Reescribir.
-- [ ] **25 · Navegación:**
+- [x] **22 · Accesibilidad:** no se entiende mucho. Reescribir.
+- [x] **25 · Navegación:**
   - las pantallas no son las reales;
   - las pestañas quedan muy grandes;
   - el botón «+» queda pegado al borde del teléfono;
   - a las personas les falta la esquina redonda al deslizar a la derecha o a la izquierda;
   - en las fotos se ve un filo que no llena la imagen.
-- [ ] **26 · Agrupación:** las pantallas no están bien. Aquí va primero lo negativo y luego lo
+- [x] **26 · Agrupación:** las pantallas no están bien. Aquí va primero lo negativo y luego lo
   positivo: mismo orden que el resto del libro.
-- [ ] **27 · Gestos:** disperso, sin buena categorización.
-- [ ] **28 · Respuesta:** más o menos.
+- [x] **27 · Gestos:** disperso, sin buena categorización.
+- [x] **28 · Respuesta:** más o menos.
 - **29 · Estados:** relativamente bien. **30 · Cargar:** bien.
-- [ ] **31 a 42 · Componentes:** relativamente bien, pero la retícula se descompone mucho.
+- [x] **31 a 42 · Componentes:** relativamente bien, pero la retícula se descompone mucho.
   La página 33 no tiene número de página; es la única (revisado).
 - **37 · Gráficas, 38 · Listas y amigos, 39 · Mapa y buscador:** bien.
-- [ ] **40 · Editor y ficha:** vuelven a variar las fichas; la retícula está dispersa.
+- [x] **40 · Editor y ficha:** vuelven a variar las fichas; la retícula está dispersa.
 - [ ] **Puntitos:** quedó pendiente pasarlos a tinta sin que sean todos negros, como las
   gráficas. Es el pendiente de los puntitos en `docs/PENDING_LAUNCH_2026-10-12.md`.
-- [ ] **45 · Quien busca** y **47 · Hoy:** las pantallas salen cortadas arriba.
-- [ ] **52 · Mostrar en caja:** le gusta, pero los botones y los números grandotes se ven
+- [x] **45 · Quien busca** y **47 · Hoy:** las pantallas salen cortadas arriba.
+- [x] **52 · Mostrar en caja:** le gusta, pero los botones y los números grandotes se ven
   desproporcionados y quedan espacios en blanco.
-- [ ] **53 · Planes:** le gusta mucho. Actualizar a lo que se defina ahora (va con los planes).
-- [ ] **54 · Entrar:** bien, pero la pantalla cambia de lugar (izquierda, derecha, abajo) y los
+- [x] **53 · Planes:** le gusta mucho. Actualizar a lo que se defina ahora (va con los planes).
+- [x] **54 · Entrar:** bien, pero la pantalla cambia de lugar (izquierda, derecha, abajo) y los
   textos van a la derecha. Retícula única.
-- [ ] **55 · Invitaciones:** la vista previa del enlace está mal: el logotipo grandote, sin decir
+- [x] **55 · Invitaciones:** la vista previa del enlace está mal: el logotipo grandote, sin decir
   nada, en lugar de una imagen.
 - **56 a 62:** bien.
-- [ ] **63 · Pro en su pieza:** otra vez pantallas desactualizadas (va con los planes).
+- [x] **63 · Pro en su pieza:** otra vez pantallas desactualizadas (va con los planes).
 - **65 · Tácticas:** bien, se quedan.
 
 ## Su mensaje, tal cual

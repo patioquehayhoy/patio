@@ -47,7 +47,7 @@ PAGE = r"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
   button.on{background:#F2612F;color:#fff} button.del{color:#D92D20;background:transparent}
   .hint{color:#6F6F6A;font-size:13px;padding:0 20px 4px}
 </style></head><body>
-<header><h1 id="t">Revisión</h1><small id="sub"></small><span class="ok" id="ok"></span></header>
+<header><h1 id="t">Revisión</h1><small id="sub"></small><span class="ok" id="ok">Se guarda solo al escribir. Cuando acabes, dile a Claude «ya comenté».</span></header>
 <nav id="nav"></nav><main id="m"></main>
 <script>
 const $ = (s, e = document) => e.querySelector(s);
@@ -65,7 +65,7 @@ function save() {
   clearTimeout(timer);
   timer = setTimeout(async () => {
     await fetch('/api', { method: 'POST', body: JSON.stringify(notas) });
-    $('#ok').textContent = 'Guardado ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+    $('#ok').textContent = 'Guardado, Claude ya lo ve · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
   }, 400);
 }
 function mic(area, btn) {

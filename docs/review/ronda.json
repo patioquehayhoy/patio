@@ -1,6 +1,10 @@
 {
-  "titulo": "Libro: barrido de tus comentarios · 30 dic",
+  "titulo": "La fórmula y el libro · 30 dic",
   "imagenes": [
+    {
+      "ruta": "docs/design/formula-2026-12-30/formula-2026-12-30.png",
+      "titulo": "La fórmula de la red"
+    },
     {
       "ruta": "docs/design/libro-barrido-2026-12-30-1.png",
       "titulo": "6 · Usos del logotipo"

@@ -1191,6 +1191,29 @@
   .cr-big b{font:600 15px/18px var(--ui);color:var(--ink)}
   .toc .r{padding:10px 0 12px} /* el sumario ya cuenta ocho partes: cada renglón, 4 más justo */
   /* /Parte 8 */
+
+  /* Una idea por página (30 dic 2026): texto que afirma a la izquierda, la pieza con su anatomía a la derecha. */
+  .lee{position:absolute;left:120px;top:236px;width:360px}
+  .lee .in{font:400 21px/28px var(--ui);color:var(--ink);margin:0 0 32px}
+  .lee .rl li{padding:16px 0;color:var(--soft)}
+  .an{position:absolute} .an .st{position:absolute;left:0;top:0;border-radius:18px;overflow:hidden;background:var(--bg)}
+  .an svg{position:absolute;left:0;top:0;overflow:visible} .an svg line{stroke:var(--ink);stroke-width:1}
+  .an svg circle{fill:#fff;stroke:var(--ink);stroke-width:1.5}
+  .an .co{position:absolute;font:400 15px/21px var(--ui);color:var(--soft)} .an .co b{display:block;font-weight:600;color:var(--ink)}
+  .an .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+  .an .ph:not(.lt):before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+  .an .gc{position:absolute;width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.10);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:inset 0 0 0 3px rgba(255,255,255,.38);display:grid;place-items:center;color:#fff;font-size:60px}
+  .an .tb{position:absolute;left:24px;top:198px;height:84px;padding:6px;border-radius:42px;display:flex;gap:4px;background:rgba(255,255,255,.62);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:inset 0 0 0 1.5px rgba(17,18,20,.2),0 6px 18px rgba(0,0,0,.08)}
+  .an .tb span{width:87px;border-radius:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#6B6B66}
+  .an .tb span.on{background:rgba(17,18,20,.06);color:var(--accent)} .an .tb i{font-size:33px} .an .tb em{font:600 15px/18px var(--ui);font-style:normal}
+  .where{position:absolute;right:120px;top:236px}
+  .where .ring{position:absolute;border-radius:50%;box-shadow:0 0 0 2px var(--accent)}
+  .esq.e3{display:grid;grid-template-columns:repeat(3,176px);gap:32px 28px;align-items:end}
+  .tl.t4{grid-template-columns:repeat(4,1fr);gap:40px 24px}
+  .ic.i3{grid-template-columns:repeat(3,1fr);gap:40px 24px;border-top:0;padding-top:0}
+  .mvg.m2{grid-template-columns:repeat(2,1fr)} .mvg.m2 .mv{height:360px}
+  .ac1 .ac-t{height:420px} .ac1 .ac-t>*{zoom:1.25}
+  .wr.w3{grid-template-columns:repeat(3,1fr);gap:24px} .wr.w3 h4{font:600 17px/22px var(--ui)}
 </style>
 </head>
 <body>
@@ -1479,111 +1502,148 @@
 </section>
 
 <section class="pg" id="p-f01" data-part="2">
-  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Interfaz<em>01</em></p><h2 class="hl"><b>Retícula.</b> El texto de toda fila empieza en 84.</h2></div>
-  <div class="hd2" style="left:120px;top:244px"><span class="" style="width:25.6px">16</span><span class="" style="width:19.2px">12</span><span class="" style="width:70.4px">44</span><span class="" style="width:19.2px">12</span><span class="on" style="width:449.6px">84</span><span class="" style="width:19.2px">12</span><span class="" style="width:25.6px">16</span></div>
-  <div class="a" style="left:120px;top:268px"><div class="uiv rul" style="zoom:1.6;width:393px;height:352px">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Retícula.</b> El texto de toda fila empieza en&nbsp;84.</h2></div>
+  <div class="lee"><p class="in">Toda fila se arma con las mismas medidas, en las dos cuentas y en todas las&nbsp;pantallas.</p><ul class="rl"><li><b>El margen es 16.</b>De la orilla de la pantalla a la&nbsp;caja.</li><li><b>Adentro, 12.</b>El título del grupo y el recuadro empiezan en&nbsp;28.</li><li><b>El recuadro mide 44, con 12 de aire.</b>Por eso el texto empieza en&nbsp;84.</li></ul></div>
+  <div class="hd2" style="left:851px;top:236px"><span class="" style="width:25.6px">16</span><span class="" style="width:19.2px">12</span><span class="" style="width:70.4px">44</span><span class="" style="width:19.2px">12</span><span class="on" style="width:449.6px">84</span><span class="" style="width:19.2px">12</span><span class="" style="width:25.6px">16</span></div>
+  <div class="a" style="left:851px;top:260px"><div class="uiv rul" style="zoom:1.6;width:393px;height:352px">
     <div class="ul f"><span>Lo que ven hoy</span></div>
     <div class="ug"><div class="ur"><span class="ut d on"><i>SÁB</i><b>28</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><i class="ion um">&#xf2ce;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas, respuestas y recordatorio</small></div><i class="ion uh">&#xf23b;</i></div></div></div>
     <div class="ul"><span>Motivo</span></div>
     <div class="ug"><div class="ur s"><div class="ub"><div class="uc"><span>No puedo publicar</span></div><i class="ion uh">&#xf23b;</i></div></div></div>
     <i class="gln" style="left:16px"></i><i class="gln" style="left:28px"></i><i class="gln" style="left:72px"></i><i class="gln on" style="left:84px"></i><i class="gln" style="left:365px"></i><i class="gln" style="left:377px"></i>
   </div></div>
-  <div class="a" style="left:762.8px;top:268px"><i class="vd" style="left:0px;top:41.6px;height:12.8px"><em>8</em></i><i class="vd" style="left:0px;top:54.4px;height:19.2px"><em>12</em></i><i class="vd" style="left:0px;top:73.6px;height:70.4px"><em>44</em></i><i class="vd" style="left:0px;top:144.0px;height:19.2px"><em>12</em></i><i class="vd" style="left:0px;top:163.2px;height:108.8px"><em>68</em></i><i class="vd" style="left:0px;top:272.0px;height:108.8px"><em>68</em></i><i class="vd" style="left:0px;top:380.8px;height:38.4px"><em>24</em></i><i class="vd" style="left:0px;top:448.0px;height:12.8px"><em>8</em></i><i class="vd" style="left:0px;top:460.8px;height:83.2px"><em>52 sin recuadro</em></i></div>
-  <ul class="a rl" style="left:1010px;top:254px;width:470px">
-    <li><b>Margen 16</b>De la orilla a la caja, en pantallas y en hojas.</li>
-    <li><b>Adentro 12</b>El título del grupo y el recuadro empiezan en 28.</li>
-    <li><b>Recuadro 44</b>Con 12 de aire por los cuatro lados: caja, texto y renglones.</li>
-    <li><b>Fila</b>68 de alto. Sin recuadro, 52 y el texto en 28.</li>
-    <li><b>Grupos</b>Título con mayúscula inicial, nunca en mayúsculas; a 8 de su caja y a 24 de lo de arriba. Al final de la pantalla,&nbsp;32.</li>
-    <li><b>Caja</b>Superficie, radio 18 y contorno de un punto. Entre filas, solo aire.</li>
-    <li><b>Letra grande</b>El recuadro crece hasta 57 y la columna crece con él.</li>
-  </ul>
+  
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f01b" data-part="2">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Retícula.</b> Una fila mide 68; entre grupos hay&nbsp;24.</h2></div>
+  <div class="lee"><p class="in">Dentro de un grupo las filas se separan con aire, sin&nbsp;líneas.</p><ul class="rl"><li><b>Una fila mide 68.</b>Sin recuadro, 52, y el texto en&nbsp;28.</li><li><b>La etiqueta va a 8 de su caja y a 24 de lo de&nbsp;arriba.</b>Con mayúscula inicial, nunca toda en&nbsp;mayúsculas.</li><li><b>La pantalla termina con 32.</b>Con letra grande, el recuadro crece hasta 57 y la columna con&nbsp;él.</li></ul></div>
+  <div class="a" style="left:700px;top:236px"><div class="uiv rul" style="zoom:1.6;width:393px;height:352px">
+    <div class="ul f"><span>Lo que ven hoy</span></div>
+    <div class="ug"><div class="ur"><span class="ut d on"><i>SÁB</i><b>28</b></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div><div class="ur"><span class="ut p">A</span><div class="ub"><div class="uc"><b>Ana Pérez</b><small>Administrador</small></div><i class="ion um">&#xf2ce;</i></div></div><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas, respuestas y recordatorio</small></div><i class="ion uh">&#xf23b;</i></div></div></div>
+    <div class="ul"><span>Motivo</span></div>
+    <div class="ug"><div class="ur s"><div class="ub"><div class="uc"><span>No puedo publicar</span></div><i class="ion uh">&#xf23b;</i></div></div></div>
+    <i class="gln" style="left:16px"></i><i class="gln" style="left:28px"></i><i class="gln" style="left:72px"></i><i class="gln on" style="left:84px"></i><i class="gln" style="left:365px"></i><i class="gln" style="left:377px"></i>
+  </div></div>
+  
+  <div class="a" style="left:1343px;top:236px"><i class="vd" style="left:0px;top:41.6px;height:12.8px"><em>8</em></i><i class="vd" style="left:0px;top:54.4px;height:19.2px"><em>12</em></i><i class="vd" style="left:0px;top:73.6px;height:70.4px"><em>44</em></i><i class="vd" style="left:0px;top:144.0px;height:19.2px"><em>12</em></i><i class="vd" style="left:0px;top:163.2px;height:108.8px"><em>68</em></i><i class="vd" style="left:0px;top:272.0px;height:108.8px"><em>68</em></i><i class="vd" style="left:0px;top:380.8px;height:38.4px"><em>24</em></i><i class="vd" style="left:0px;top:448.0px;height:12.8px"><em>8</em></i><i class="vd" style="left:0px;top:460.8px;height:83.2px"><em>52 sin recuadro</em></i></div>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-f04" data-part="2">
-  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Interfaz<em>04</em></p><h2 class="hl"><b>Esquinas y contorno.</b> La cuarta parte del alto.</h2></div>
-  <div class="a esq" style="left:120px;top:224px"><div><div class="eb" style="height:100px;border-radius:25.0px">12.5</div><p><b>50</b>Botón y campo</p></div><div><div class="eb" style="height:88px;border-radius:22px">11</div><p><b>44</b>Elegir, días y recuadro</p></div><div><div class="eb" style="height:80px;border-radius:20px">10</div><p><b>40</b>Filtros</p></div><div><div class="eb" style="height:72px;border-radius:18px">9</div><p><b>36</b>Compacto</p></div><div><div class="eb" style="height:64px;border-radius:16px">8</div><p><b>32</b>Sección</p></div><div><div class="eb" style="height:48px;border-radius:12px">6</div><p><b>24</b>Etiqueta</p></div></div>
-  <div class="a" style="left:120px;top:452px"><div class="uiv" style="zoom:2.1;width:250px;padding:10px 0;border-radius:10px"><div class="ug air" style="margin:0 10px"><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas y respuestas</small></div></div></div><div class="ur lit"><span class="ut"><i class="ion">&#xf1a6;</i></span><div class="ub"><div class="uc"><span>Mis menús</span></div></div></div><i class="m" style="left:0px;top:12px;width:12px;height:44px;font-style:normal">12</i><i class="m" style="left:12px;top:0px;width:44px;height:12px;font-style:normal">12</i><i class="m" style="left:12px;top:56px;width:44px;height:12px;font-style:normal">12</i><i class="m" style="left:56px;top:12px;width:12px;height:44px;font-style:normal">12</i><i class="m s" style="left:0px;top:74px;width:6px;height:56px;font-style:normal">6</i><i class="m s" style="left:6px;top:68px;width:40px;height:6px;font-style:normal">6</i><i class="m s" style="left:6px;top:130px;width:40px;height:6px;font-style:normal">6</i></div></div><p class="spc" style="margin-top:14px"><b>El aire</b> · 12 por los cuatro lados; lo iluminado, 6 y 6</p></div>
-  <div class="a" style="left:700px;top:452px;width:340px"><div class="ctr"><div><div class="t" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)">18</div><p><b>Caja y menú</b></p></div><div><div class="t" style="background:var(--surface);border-radius:12.5px;box-shadow:inset 0 0 0 1px var(--line);height:50px;margin-top:46px">12.5</div><p><b>Campo suelto</b></p></div><div><div class="t" style="background:#1C1D20;color:rgba(255,255,255,.7);border-radius:26px 26px 0 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)">26</div><p><b>Lo que flota</b> · luz de 20 %</p></div><div><div class="t" style="background:var(--fill);border-radius:12px">12</div><p><b>Lo iluminado</b> y las fotos</p></div></div></div>
-  <ul class="a rl" style="left:1110px;top:446px;width:370px"><li><b>Contorno</b>Un punto con la línea de Apple: 12 % de negro o de blanco.</li><li><b>Lo que flota</b>Luz de 20 % en oscuro; un filo de 20 % en claro.</li><li><b>Un gris</b>Segundo botón, riel, fila tocada o elegida, pestaña y botón apagado.</li><li><b>Curva</b>Continua en todo, la de Apple.</li><li><b>Redondo</b>Personas, círculo de elegir, interruptor, mapa, vidrio, pestañas y avisos.</li></ul>
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Esquinas.</b> Lo que se toca lleva la cuarta parte de su&nbsp;alto.</h2></div>
+  <div class="lee"><p class="in">Un botón de 50 lleva una esquina de 12.5; uno de 36, de&nbsp;9.</p><ul class="rl"><li><b>La curva es continua, la de&nbsp;Apple.</b>En todo lo que tiene&nbsp;esquina.</li><li><b>Lo redondo es para lo que no es un&nbsp;botón.</b>Personas, círculo de elegir, interruptor, mapa, vidrio y&nbsp;avisos.</li></ul></div>
+  <div class="a esq e3" style="left:896px;top:236px"><div><div class="eb" style="height:100px;border-radius:25.0px">12.5</div><p><b>50</b>Botón y campo</p></div><div><div class="eb" style="height:88px;border-radius:22px">11</div><p><b>44</b>Elegir, días y recuadro</p></div><div><div class="eb" style="height:80px;border-radius:20px">10</div><p><b>40</b>Filtros</p></div><div><div class="eb" style="height:72px;border-radius:18px">9</div><p><b>36</b>Compacto</p></div><div><div class="eb" style="height:64px;border-radius:16px">8</div><p><b>32</b>Sección</p></div><div><div class="eb" style="height:48px;border-radius:12px">6</div><p><b>24</b>Etiqueta</p></div></div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f04b" data-part="2">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Contorno.</b> Un punto alrededor de lo que&nbsp;contiene.</h2></div>
+  <div class="lee"><p class="in">La caja, el campo, el buscador y los filtros llevan una línea de 1&nbsp;pt. Las filas, ninguna.</p><ul class="rl"><li><b>La línea es la de Apple.</b>12&nbsp;% de negro en claro, de blanco en&nbsp;oscuro.</li><li><b>Lo que flota lleva un filo de 20&nbsp;%.</b>Hojas, menús y la barra de&nbsp;abajo.</li><li><b>Lo iluminado usa un solo gris.</b>Fila tocada o elegida, segundo botón, riel y botón&nbsp;apagado.</li></ul></div>
+  <div class="a" style="left:560px;top:236px"><div class="uiv" style="zoom:2.1;width:250px;padding:10px 0;border-radius:10px"><div class="ug air" style="margin:0 10px"><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas y respuestas</small></div></div></div><div class="ur lit"><span class="ut"><i class="ion">&#xf1a6;</i></span><div class="ub"><div class="uc"><span>Mis menús</span></div></div></div><i class="m" style="left:0px;top:12px;width:12px;height:44px;font-style:normal">12</i><i class="m" style="left:12px;top:0px;width:44px;height:12px;font-style:normal">12</i><i class="m" style="left:12px;top:56px;width:44px;height:12px;font-style:normal">12</i><i class="m" style="left:56px;top:12px;width:12px;height:44px;font-style:normal">12</i><i class="m s" style="left:0px;top:74px;width:6px;height:56px;font-style:normal">6</i><i class="m s" style="left:6px;top:68px;width:40px;height:6px;font-style:normal">6</i><i class="m s" style="left:6px;top:130px;width:40px;height:6px;font-style:normal">6</i></div></div><p class="spc" style="margin-top:14px"><b>El aire</b> · 12 por los cuatro lados; lo iluminado, 6 y 6</p></div>
+  <div class="a" style="left:1140px;top:236px;width:340px"><div class="ctr"><div><div class="t" style="background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)">18</div><p><b>Caja y menú</b></p></div><div><div class="t" style="background:var(--surface);border-radius:12.5px;box-shadow:inset 0 0 0 1px var(--line);height:50px;margin-top:46px">12.5</div><p><b>Campo suelto</b></p></div><div><div class="t" style="background:#1C1D20;color:rgba(255,255,255,.7);border-radius:26px 26px 0 0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)">26</div><p><b>Lo que flota</b> · luz de 20 %</p></div><div><div class="t" style="background:var(--fill);border-radius:12px">12</div><p><b>Lo iluminado</b> y las fotos</p></div></div></div>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-f03" data-part="2">
-  <span class="rt r1">Interfaz</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Interfaz<em>03</em></p><h2 class="hl"><b>Recuadros e íconos.</b> Un recuadro de 44 y seis tamaños de ícono.</h2></div>
-  <div class="a tl" style="left:120px;top:250px;width:1360px"><div><span class="ut d on"><i>SÁB</i><b>28</b></span><p><b>Fecha de hoy</b>En acento</p></div><div><span class="ut d"><i>OCT</i><b>9</b></span><p><b>Fecha</b>Día en lo reciente, mes en lo anterior</p></div><div><span class="ut lg">DM</span><p><b>Logo</b>Opcional, con fondo blanco</p></div><div><span class="ut fo" style="background-image:url('../assets/hero/botanica-6.jpg')"></span><p><b>Foto</b>Del lugar, si no hay logo</p></div><div><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><p><b>Dibujo</b>Del giro, si no hay foto</p></div><div><span class="ut p">A</span><p><b>Persona</b>Foto o inicial</p></div><div><span class="ut"><i class="ion">&#xf47f;</i></span><p><b>Ícono</b>Ajustes y acciones</p></div><div><span class="ut n on"><i class="ion">&#xf21e;</i></span><p><b>Elegir</b>Sin fondo</p></div></div>
-  <div class="a ic" style="left:120px;top:508px;width:1360px"><div><p class="n">22</p><div class="g"><i class="ion" style="font-size:44px;">&#xf47f;</i><i class="ion" style="font-size:44px;">&#xf5a8;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Recuadro</b>El ícono de una fila</p></div><div><p class="n">20</p><div class="g"><i class="ion" style="font-size:40px;">&#xf229;</i><i class="ion" style="font-size:40px;">&#xf2ce;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Barra y controles</b>Volver, cerrar, «···», buscar</p></div><div><p class="n">16</p><div class="g"><i class="ion" style="font-size:32px;">&#xf23b;</i><i class="ion" style="font-size:32px;">&#xf36a;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Flecha</b>Al final de una fila</p></div><div><p class="n">14</p><div class="g"><i class="ion" style="font-size:28px;">&#xf595;</i><i class="ion" style="font-size:28px;">&#xf5de;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Dato</b>Junto a texto de 13</p></div><div><p class="n">12</p><div class="g"><i class="ion" style="font-size:24px;">&#xf595;</i><i class="ion" style="font-size:24px;">&#xf232;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Detalle</b>Estrellas chicas y la flecha junto a un texto</p></div><div><p class="n">32</p><div class="g"><i class="ion" style="font-size:64px;">&#xf377;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Vacío</b>Suelto, en gris</p></div></div>
-  <p class="a note" style="left:120px;top:790px;width:900px">El lugar muestra su logo; si no, su foto; si no, el dibujo de su giro. La esquina del recuadro: 11, un cuarto de su alto. El filo de un logo o una foto va encima de la imagen (<code>TileEdge</code>).</p>
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Recuadros.</b> Cada fila empieza con uno de&nbsp;44.</h2></div>
+  <div class="lee"><p class="in">El recuadro dice de quién o de qué es la fila antes de&nbsp;leerla.</p><ul class="rl"><li><b>El lugar muestra su logo.</b>Si no tiene, su foto; si no, el dibujo de su&nbsp;giro.</li><li><b>La fecha de hoy va en acento.</b>Las demás, en&nbsp;tinta.</li><li><b>La esquina es 11.</b>El filo de un logo o una foto va encima de la&nbsp;imagen.</li></ul></div>
+  <div class="a tl t4" style="left:560px;top:236px;width:920px"><div><span class="ut d on"><i>SÁB</i><b>28</b></span><p><b>Fecha de hoy</b>En acento</p></div><div><span class="ut d"><i>OCT</i><b>9</b></span><p><b>Fecha</b>Día en lo reciente, mes en lo anterior</p></div><div><span class="ut lg">DM</span><p><b>Logo</b>Opcional, con fondo blanco</p></div><div><span class="ut fo" style="background-image:url('../assets/hero/botanica-6.jpg')"></span><p><b>Foto</b>Del lugar, si no hay logo</p></div><div><span class="ut"><i class="gir" style="font-size:22px">&#xe006;</i></span><p><b>Dibujo</b>Del giro, si no hay foto</p></div><div><span class="ut p">A</span><p><b>Persona</b>Foto o inicial</p></div><div><span class="ut"><i class="ion">&#xf47f;</i></span><p><b>Ícono</b>Ajustes y acciones</p></div><div><span class="ut n on"><i class="ion">&#xf21e;</i></span><p><b>Elegir</b>Sin fondo</p></div></div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="p-f03b" data-part="2">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Íconos.</b> Seis tamaños, uno por&nbsp;lugar.</h2></div>
+  <div class="lee"><p class="in">El tamaño del ícono sale de dónde está, nunca del gusto de la&nbsp;pantalla.</p><ul class="rl"><li><b>22 en el recuadro de una fila.</b>20 en la barra y los&nbsp;controles.</li><li><b>16 en la flecha del final.</b>14 y 12 junto a un&nbsp;dato.</li><li><b>32 en un vacío, en gris.</b>Siempre de Ionicons, en su versión de&nbsp;línea.</li></ul></div>
+  <div class="a ic i3" style="left:560px;top:236px;width:920px"><div><p class="n">22</p><div class="g"><i class="ion" style="font-size:44px;">&#xf47f;</i><i class="ion" style="font-size:44px;">&#xf5a8;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Recuadro</b>El ícono de una fila</p></div><div><p class="n">20</p><div class="g"><i class="ion" style="font-size:40px;">&#xf229;</i><i class="ion" style="font-size:40px;">&#xf2ce;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Barra y controles</b>Volver, cerrar, «···», buscar</p></div><div><p class="n">16</p><div class="g"><i class="ion" style="font-size:32px;">&#xf23b;</i><i class="ion" style="font-size:32px;">&#xf36a;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Flecha</b>Al final de una fila</p></div><div><p class="n">14</p><div class="g"><i class="ion" style="font-size:28px;">&#xf595;</i><i class="ion" style="font-size:28px;">&#xf5de;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Dato</b>Junto a texto de 13</p></div><div><p class="n">12</p><div class="g"><i class="ion" style="font-size:24px;">&#xf595;</i><i class="ion" style="font-size:24px;">&#xf232;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Detalle</b>Estrellas chicas y la flecha junto a un texto</p></div><div><p class="n">32</p><div class="g"><i class="ion" style="font-size:64px;">&#xf377;</i></div><p><b style="display:block;color:var(--ink);font:600 15px/20px var(--ui)">Vacío</b>Suelto, en gris</p></div></div>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="n-mat" data-part="2">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey"></p><h2 class="hl"><b>Materiales.</b> El vidrio es para navegar; el contenido va sobre papel.</h2></div>
-  <div class="prow2" style="left:120px;top:236px;gap:24px"><div><div class="z8"><div class="phone"><div class="screen"><img src="img/tel/ficha.jpg" alt="Ficha con los círculos de vidrio claro sobre la foto" style="width:290px;height:628px;display:block;object-fit:cover"></div></div><p class="cap2"><b>Ficha</b> · vidrio claro sobre la&nbsp;foto</p></div></div><div><div class="z8"><div class="phone"><div class="screen"><img src="img/tel/favoritos.jpg" alt="Lista de lugares sobre superficie lisa, con la barra de abajo en vidrio" style="width:290px;height:628px;display:block;object-fit:cover"></div></div><p class="cap2"><b>Lista</b> · el contenido, sobre&nbsp;papel</p></div></div><div class="mt-z"><div class="mt-c" style="background-image:url('img/tel/ficha.jpg');background-position:-150px -52px" role="img" aria-label="De cerca: los círculos de vidrio sobre la foto"></div><p class="cap2"><b>De cerca</b> · el vidrio deja ver la&nbsp;foto</p><div class="mt-c" style="background-image:url('img/tel/favoritos.jpg');background-position:-77px -690px;margin-top:20px" role="img" aria-label="De cerca: la barra de abajo de vidrio sobre la lista"></div><p class="cap2"><b>De cerca</b> · la barra flota sobre la&nbsp;lista</p></div></div>
-  <ul class="a rl" style="left:1060px;top:236px;width:420px"><li><b>Vidrio</b>Solo en lo que flota: buscador, filtros, barra de abajo y círculos de la ficha. 20 de blur en claro, 16 en&nbsp;oscuro.</li><li><b>Contenido</b>Filas, cajas y fotos sobre superficie lisa, como pide&nbsp;Apple.</li><li><b>Sombra</b>Solo en controles y menús que se separan del fondo: 0.08 en claro, 0.14 en&nbsp;oscuro.</li><li><b>Velo</b>Sobre el mapa y las fotos, hasta 18&nbsp;% de negro, de abajo hacia&nbsp;arriba.</li></ul>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Materiales.</b> El vidrio es para&nbsp;navegar.</h2></div>
+  <div class="lee"><p class="in">Lo que flota sobre una foto va en vidrio&nbsp;claro.</p><ul class="rl"><li><b>El vidrio va solo en lo que&nbsp;flota.</b>Buscador, filtros, barra de abajo y círculos de la&nbsp;ficha.</li><li><b>Sobre una foto, el ícono va en&nbsp;blanco.</b>Igual en claro y en&nbsp;oscuro.</li><li><b>Un velo de 35&nbsp;% oscurece la foto&nbsp;detrás.</b>El vidrio se lee aunque la foto sea&nbsp;clara.</li></ul></div>
+  <div class="an" style="left:540px;top:236px;width:540px;height:500px"><div class="st" style="width:260px;height:500px"><div class="ph" style="background-image:url('img/fotos/1599974579688-8dbdd335c77f.jpg')"></div><span class="gc" style="left:64px;top:184px"><i class="ion">&#xf1a9;</i></span></div><svg width="300" height="500"><line x1="130" y1="190" x2="288" y2="62.5"/><circle cx="130" cy="190" r="4"/><line x1="194" y1="232" x2="288" y2="187.5"/><circle cx="194" cy="232" r="4"/><line x1="150" y1="252" x2="288" y2="312.5"/><circle cx="150" cy="252" r="4"/><line x1="130" y1="316" x2="288" y2="437.5"/><circle cx="130" cy="316" r="4"/></svg><p class="co" style="top:52.5px;left:300px;width:240px"><b>Vidrio claro</b>Blanco al 10&nbsp;%, desenfoca lo de&nbsp;atrás.</p><p class="co" style="top:177.5px;left:300px;width:240px"><b>Contorno</b>1&nbsp;pt, blanco al 38&nbsp;%.</p><p class="co" style="top:302.5px;left:300px;width:240px"><b>Ícono</b>20&nbsp;pt, en&nbsp;blanco.</p><p class="co" style="top:427.5px;left:300px;width:240px"><b>Círculo</b>44&nbsp;pt, lo que mide el&nbsp;dedo.</p></div>
+  <div class="where"><div class="z8"><div class="phone"><div class="screen" style="position:relative"><img src="img/tel/ficha.jpg" alt="" style="width:290px;height:628px;display:block;object-fit:cover"><i class="ring" style="left:202px;top:45px;width:40px;height:40px"></i></div></div><p class="cap2"><b>Dónde vive</b> · arriba de la&nbsp;foto</p></div></div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="n-mat2" data-part="2">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Materiales.</b> El contenido va sobre&nbsp;papel.</h2></div>
+  <div class="lee"><p class="in">Filas, cajas y fotos van sobre una superficie lisa, y lo que flota se distingue&nbsp;encima.</p><ul class="rl"><li><b>Lo que se lee nunca se&nbsp;desenfoca.</b>Sin vidrio en el&nbsp;contenido.</li><li><b>La sombra es solo para lo que se&nbsp;separa.</b>Controles y menús; las hojas y las tarjetas no&nbsp;llevan.</li><li><b>Sobre el mapa y las fotos, un velo de&nbsp;abajo.</b>Hasta 18&nbsp;% de negro, que se desvanece sin&nbsp;orilla.</li></ul></div>
+  <div class="an" style="left:560px;top:236px;width:780px;height:500px"><div class="st" style="width:440px;height:500px"><div class="ph lt" style="background-image:url('img/tel/favoritos.jpg');background-position:center 58%;background-size:590px auto"></div><div class="tb"><span class="on"><i class="ion">&#xf443;</i><em>Mapa</em></span><span><i class="ion">&#xf5e4;</i><em>Hoy</em></span><span><i class="ion">&#xf5a8;</i><em>Patios</em></span><span><i class="ion">&#xf4ac;</i><em>Perfil</em></span></div></div><svg width="480" height="500"><line x1="330" y1="210" x2="468" y2="50.0"/><circle cx="330" cy="210" r="4"/><line x1="396" y1="240" x2="468" y2="150.0"/><circle cx="396" cy="240" r="4"/><line x1="372" y1="294" x2="468" y2="250.0"/><circle cx="372" cy="294" r="4"/><line x1="74" y1="272" x2="468" y2="350.0"/><circle cx="74" cy="272" r="4"/><line x1="210" y1="282" x2="468" y2="450.0"/><circle cx="210" cy="282" r="4"/></svg><p class="co" style="top:40.0px;left:480px;width:300px"><b>Vidrio normal</b>Desenfoque de 20 en claro, 16 en&nbsp;oscuro.</p><p class="co" style="top:140.0px;left:480px;width:300px"><b>Filo</b>1&nbsp;pt al 20&nbsp;%, encima del&nbsp;vidrio.</p><p class="co" style="top:240.0px;left:480px;width:300px"><b>Sombra</b>8&nbsp;% en claro, 14&nbsp;% en oscuro; radio 12, 4 hacia&nbsp;abajo.</p><p class="co" style="top:340.0px;left:480px;width:300px"><b>Pestaña elegida</b>Cápsula gris a 4 de la orilla, ícono y nombre en&nbsp;acento.</p><p class="co" style="top:440.0px;left:480px;width:300px"><b>Alto 56</b>Redonda, flota sobre la&nbsp;lista.</p></div>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="n-mov" data-part="2">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey"></p><h2 class="hl"><b>Movimiento.</b> Lo que sigue al dedo lleva resorte; lo demás, 200 ms.</h2></div>
-  <button class="a gbtn" data-rm aria-pressed="false" style="right:120px;top:84px">Reducir movimiento</button>
-  <div class="a mvg" style="left:120px;top:250px;width:1360px">
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Movimiento.</b> Lo que sigue al dedo lleva&nbsp;resorte.</h2></div>
+  <div class="lee"><p class="in">Lo que respondes con el dedo se mueve con él; lo demás aparece en 200&nbsp;ms.</p><ul class="rl"><li><b>Todo cambia en 200&nbsp;ms.</b>Aparecer, iluminar y cambiar de&nbsp;estado.</li><li><b>Lo que sigue al dedo no rebota.</b>Arranca con su velocidad y se&nbsp;asienta.</li></ul></div>
+  <div class="a mvg m2" style="left:560px;top:236px;width:920px">
     <div><div class="mv"><div class="ug d-lit"><div class="ur"><span class="ut"><i class="ion">&#xf47f;</i></span><div class="ub"><div class="uc"><span>Notificaciones</span><small>Reseñas y respuestas</small></div><i class="ion uh">&#xf23b;</i></div></div></div><span class="d-tap t1"></span></div><h4>Tocar · 200 ms</h4><p>El círculo es el dedo: la fila se ilumina a los 70 ms y se apaga en&nbsp;200.</p></div>
     <div><div class="mv"><div class="d-sheet"><i></i><b></b><b class="s"></b><b></b></div><span class="d-tap t2"></span></div><h4>Hoja · resorte</h4><p>Sube con el resorte de la app y baja jalando de la&nbsp;manija.</p></div>
+  </div>
+  <button class="a gbtn" data-rm aria-pressed="false" style="right:120px;top:84px">Reducir movimiento</button>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="n-mov2" data-part="2">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Movimiento.</b> Mantener y crecer, con los tiempos de&nbsp;iOS.</h2></div>
+  <div class="lee"><p class="in">Mantener presionado y abrir una foto duran medio segundo, como en el&nbsp;iPhone.</p><ul class="rl"><li><b>Con Reducir movimiento, nada se&nbsp;desliza.</b>Todo cambia de una vez o se&nbsp;funde.</li><li><b>Solo dos cosas se van&nbsp;solas.</b>El aviso de abajo a los 4&nbsp;s y «Deshacer» a los 6&nbsp;s.</li></ul></div>
+  <div class="a mvg m2" style="left:560px;top:236px;width:920px">
     <div><div class="mv"><div class="ug d-hold"><div class="ur"><span class="ut"><i class="ion">&#xf1a6;</i></span><div class="ub"><div class="uc"><b>Menú del día</b><small>14 platillos</small></div></div></div></div><div class="mn d-menu"><div>Editar<i class="ion">&#xf49d;</i></div><div class="rd">Eliminar<i class="ion">&#xf5f6;</i></div></div><span class="d-ring"></span></div><h4>Mantener · 0.5 s</h4><p>El medio segundo de iOS, y el menú sale de la fila.</p></div>
     <div><div class="mv"><div class="d-zoom"><i></i><i></i><i></i><i></i><i class="z"></i><i></i><i></i><i></i><i></i></div><span class="d-tap t3"></span></div><h4>Zoom · 0.5 s sin rebote</h4><p>Se toca la foto, crece desde su cuadro y regresa a&nbsp;él.</p></div>
   </div>
-  <ul class="a rl" style="left:120px;right:120px;top:668px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px">
-    <li><b>200 ms</b>Aparecer, iluminar y cambiar de estado.</li>
-    <li><b>Sin rebote</b>Lo que sigue al dedo arranca con su velocidad y se asienta.</li>
-    <li><b>Reducir movimiento</b>Nada se desliza: todo cambia de una vez o se funde.</li>
-    <li><b>Nada por tiempo</b>Solo dos cosas se van solas: el aviso de abajo a los 4 s y «Deshacer» a los 6&nbsp;s.</li>
-  </ul>
-  <span class="pn"></span>
   <p class="pz"><b>En components/</b><code>like-burst</code> · <code>zoom-flight</code> · <code>bottom-content-fade</code></p>
+  <span class="pn"></span>
 </section>
 
 <section class="pg" id="n-acc" data-part="2">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey"></p><h2 class="hl"><b>Accesibilidad.</b> Que la use cualquiera: con la letra grande, sin ver la pantalla o con el pulso&nbsp;difícil.</h2></div>
-  <div class="a ac3" style="left:120px;top:236px;width:1360px">
-    <div><div class="ac-t"><div class="ac-r"><div class="ug"><div class="ur"><span class="ut"><i class="gir">&#xe007;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div><span class="uv">$95</span></div></div></div></div><div class="ac-r big"><div class="ug"><div class="ur"><span class="ut"><i class="gir">&#xe007;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div><span class="uv">$95</span></div></div></div></div></div>
-      <h4>Quien agranda la letra</h4><p>El teléfono pide letra más grande y la app crece con él: el texto, el recuadro y la fila. Nada se corta; si no cabe, baja a otro&nbsp;renglón.</p></div>
-    <div><div class="ac-t"><div class="ac-r vo-f"><div class="ug"><div class="ur"><span class="ut"><i class="gir">&#xe007;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div><span class="uv">$95</span></div></div></div></div><div class="vo"><i class="ion">&#xf101;</i><p>«Fonda Poblana, negocio verificado. Narvarte, a 450 metros. 95&nbsp;pesos.»</p></div></div>
-      <h4>Quien no ve la pantalla</h4><p>VoiceOver lee en voz alta lo que toca el dedo. Cada pieza trae su frase completa desde que se construye, y deslizar o mantener se ofrecen como&nbsp;acciones.</p></div>
-    <div><div class="ac-t"><div class="ac-h"><span class="ac-b">Seguir</span><i class="ac-z"></i><small>Seguir · 32 de alto, recibe 44</small></div><div class="ac-h"><span class="ac-c"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></span><i class="ac-z"></i><small>Cerrar · se dibuja de 32, recibe 44</small></div></div>
-      <h4>Quien tiene el pulso difícil</h4><p>Todo lo que se toca responde en 44 × 44 puntos, aunque se dibuje más chico. La línea punteada es lo que de verdad recibe el&nbsp;dedo.</p></div>
-  </div>
-  <ul class="a rl" style="left:120px;right:120px;top:700px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px">
-    <li><b>Contraste</b>Texto sobre foto, siempre con velo. El gris tenue, solo en&nbsp;datos.</li>
-    <li><b>Reducir movimiento</b>Lo que se deslizaba cambia de una vez o se&nbsp;funde.</li>
-    <li><b>Sin depender del color</b>Lo elegido lleva también palomita o peso; lo que borra dice «Eliminar».</li>
-  </ul>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Accesibilidad.</b> La letra crece y nada se&nbsp;corta.</h2></div>
+  <div class="lee"><p class="in">Cuando el teléfono pide letra más grande, la app crece con él: el texto, el recuadro y la&nbsp;fila.</p><ul class="rl"><li><b>Si no cabe, baja a otro&nbsp;renglón.</b>Un dato nunca se corta para que&nbsp;quepa.</li><li><b>El texto sobre una foto lleva&nbsp;velo.</b>El gris tenue, solo en&nbsp;datos.</li></ul></div>
+  <div class="a ac1" style="left:760px;top:236px;width:720px"><div class="ac-t"><div class="ac-r"><div class="ug"><div class="ur"><span class="ut"><i class="gir">&#xe007;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div><span class="uv">$95</span></div></div></div></div><div class="ac-r big"><div class="ug"><div class="ur"><span class="ut"><i class="gir">&#xe007;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div><span class="uv">$95</span></div></div></div></div></div></div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="n-acc2" data-part="2">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Accesibilidad.</b> VoiceOver lo dice&nbsp;completo.</h2></div>
+  <div class="lee"><p class="in">Cada pieza trae su frase desde que se construye: quién es, dónde está y&nbsp;cuánto.</p><ul class="rl"><li><b>Deslizar y mantener son acciones de&nbsp;VoiceOver.</b>Quien no ve la pantalla hace lo mismo que los&nbsp;demás.</li><li><b>El contorno lo dibuja el&nbsp;sistema.</b>iOS elige su color; la app no lo&nbsp;cambia.</li></ul></div>
+  <div class="a ac1" style="left:760px;top:236px;width:720px"><div class="ac-t"><div class="ac-r vo-f"><div class="ug"><div class="ur"><span class="ut"><i class="gir">&#xe007;</i></span><div class="ub"><div class="uc"><b>Fonda Poblana</b><small>Narvarte · 450 m</small></div><span class="uv">$95</span></div></div></div></div><div class="vo"><i class="ion">&#xf101;</i><p>«Fonda Poblana, negocio verificado. Narvarte, a 450 metros. 95&nbsp;pesos.»</p></div></div></div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="n-acc3" data-part="2">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Accesibilidad.</b> Todo se toca en 44 ×&nbsp;44.</h2></div>
+  <div class="lee"><p class="in">Lo que se dibuja más chico recibe el dedo en 44 puntos; la línea punteada es esa&nbsp;área.</p><ul class="rl"><li><b>Lo elegido no depende del&nbsp;color.</b>Lleva también palomita o&nbsp;peso.</li><li><b>Lo que borra lo dice.</b>«Eliminar», en el rojo de&nbsp;iOS.</li></ul></div>
+  <div class="a ac1" style="left:760px;top:236px;width:720px"><div class="ac-t"><div class="ac-h"><span class="ac-b">Seguir</span><i class="ac-z"></i><small>Seguir · 32 de alto, recibe 44</small></div><div class="ac-h"><span class="ac-c"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></span><i class="ac-z"></i><small>Cerrar · se dibuja de 32, recibe 44</small></div></div></div>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="n-esc" data-part="2">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey"></p><h2 class="hl"><b>Escritura.</b> Afirma, habla de barrio y nunca deja una palabra sola.</h2></div>
-  <div class="a wr" style="left:120px;top:250px;width:1360px">
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Escritura.</b> Afirma y habla de&nbsp;barrio.</h2></div>
+  <div class="lee"><p class="in">Patio dice lo que hay, con las palabras de la colonia, y firma con el nombre de quien&nbsp;escribe.</p><ul class="rl"><li><b>Se afirma lo que Patio&nbsp;es.</b>Nunca «no es X, es&nbsp;Y».</li><li><b>Para invitar, de barrio y con&nbsp;mesura.</b>«Tienen promo», nunca «sacan&nbsp;promo».</li><li><b>Lo propio lleva tu&nbsp;nombre.</b>Nunca «Tú» como&nbsp;autor.</li></ul></div>
+  <div class="a wr w3" style="left:560px;top:236px;width:920px">
     <div><h4>Afirma</h4><p class="ok"><span>Lo que preparan hoy los lugares cerca de ti.</span></p><p class="no"><span>Esto no es un delivery, es tu barrio.</span></p></div>
     <div><h4>De barrio</h4><p class="ok"><span>Se acabó por hoy. Te avisamos cuando publique.</span></p><p class="no"><span>Producto agotado. Intente más tarde.</span></p></div>
     <div><h4>Tu nombre</h4><p class="ok"><span><b>Ana Pérez</b> · hace 2 h</span></p><p class="no"><span><b>Tú</b> · hace 2 h</span></p></div>
+  </div>
+  <span class="pn"></span>
+</section>
+<section class="pg" id="n-esc2" data-part="2">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Escritura.</b> Nunca deja una palabra&nbsp;sola.</h2></div>
+  <div class="lee"><p class="in">Precio, horario, botones y etiquetas se dicen tal cual, y ningún renglón termina con una palabra&nbsp;suelta.</p><ul class="rl"><li><b>Mayúscula inicial, nunca todo en&nbsp;mayúsculas.</b>En títulos de grupo, etiquetas y&nbsp;botones.</li><li><b>El botón dice qué&nbsp;falta.</b>Di lo que hay o lo que obtienes; sin hacer&nbsp;pensar.</li></ul></div>
+  <div class="a wr w3" style="left:560px;top:236px;width:920px">
     <div><h4>Sin palabras solas</h4><p class="ok"><span>Sigue lugares y aquí ves qué hay&nbsp;hoy.</span></p><p class="no"><span>Sigue lugares y aquí ves qué hay<br>hoy.</span></p></div>
     <div><h4>Mayúscula inicial</h4><p class="ok"><span>Lo que ven hoy</span></p><p class="no" style="text-transform:uppercase;letter-spacing:1px"><span>Lo que ven hoy</span></p></div>
     <div><h4>Di qué falta</h4><p class="ok"><span><span class="bt2 off" style="display:inline-flex;height:36px;border-radius:9px;font-size:15px;padding:0 16px">Elige un aviso</span></span></p><p class="no"><span><span class="bt2 off" style="display:inline-flex;height:36px;border-radius:9px;font-size:15px;padding:0 16px">Avisar</span></span></p></div>
   </div>
-  <ul class="a rl" style="left:120px;right:120px;top:730px;display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px">
-    <li><b>Para invitar</b>Bienvenida, avisos, vacíos y redes, de barrio y con mesura: «tienen promo», nunca «sacan promo».</li>
-    <li><b>El dato, derecho</b>Precio, horario, botones y etiquetas se dicen tal cual. En un titular, a dos tonos: el contexto en gris y el dato en&nbsp;tinta.</li>
-    <li><b>No me hagas pensar</b>Di lo que hay o lo que obtienes. «Regístrate» pide algo; «Más información», no.</li>
-  </ul>
   <span class="pn"></span>
 </section>
 

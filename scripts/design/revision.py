@@ -8,6 +8,7 @@ Uso: python3 scripts/design/revision.py  →  http://localhost:8090
 - Todo se guarda solo en docs/review/comentarios.json, que Claude lee cuando le dices «ya comenté».
 Solo sirve archivos de este repositorio y solo escucha en esta Mac."""
 import json
+from datetime import datetime
 import mimetypes
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -15,7 +16,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[2]
 DIR = ROOT / 'docs/review'
-RONDA, NOTAS = DIR / 'ronda.json', DIR / 'comentarios.json'
+RONDA, NOTAS, ENVIADO = DIR / 'ronda.json', DIR / 'comentarios.json', DIR / 'enviado.json'
 PORT = 8090
 
 PAGE = r"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,7 +27,7 @@ PAGE = r"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
   *{box-sizing:border-box} body{margin:0;background:#F2F2F0;color:#111214;font:400 15px/21px Montreal,-apple-system,sans-serif}
   header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:12px 24px;background:rgba(242,242,240,.9);
     backdrop-filter:blur(20px);border-bottom:.5px solid rgba(0,0,0,.12)}
-  header h1{margin:0;font:600 17px/22px Montreal,sans-serif} header small{color:#6F6F6A} header .ok{margin-left:auto;color:#2E9E63}
+  header h1{margin:0;font:600 17px/22px Montreal,sans-serif} header small{color:#6F6F6A} header .ok{margin-left:auto;color:#6F6F6A}
   nav{display:flex;gap:6px;flex-wrap:wrap;padding:12px 24px 0}
   nav a{padding:6px 12px;border-radius:100px;background:#fff;color:#111214;text-decoration:none;font-size:13px}
   nav a b{color:#F2612F;font-weight:600;margin-left:4px}
@@ -45,9 +46,10 @@ PAGE = r"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name
     font:inherit;color:inherit;background:#fff} textarea:focus{outline:2px solid #F2612F;border-color:transparent}
   .tools{display:flex;gap:6px} button{height:44px;min-width:44px;border:0;border-radius:11px;background:#EDEDEA;color:#111214;font:inherit;cursor:pointer}
   button.on{background:#F2612F;color:#fff} button.del{color:#D92D20;background:transparent}
+  header .send{height:44px;padding:0 20px;background:#F2612F;color:#fff;font-weight:600} header .send.done{background:#EDEDEA;color:#4A4A47}
   .hint{color:#6F6F6A;font-size:13px;padding:0 20px 4px}
 </style></head><body>
-<header><h1 id="t">Revisión</h1><small id="sub"></small><span class="ok" id="ok">Se guarda solo al escribir. Cuando acabes, dile a Claude «ya comenté».</span></header>
+<header><h1 id="t">Revisión</h1><small id="sub"></small><span class="ok" id="ok"></span><button class="send" id="send">Enviar a Claude</button></header>
 <nav id="nav"></nav><main id="m"></main>
 <script>
 const $ = (s, e = document) => e.querySelector(s);
@@ -57,7 +59,7 @@ async function load() {
   const r = await (await fetch('/api')).json();
   ronda = r.ronda; notas = r.notas || {};
   $('#t').textContent = ronda.titulo || 'Revisión';
-  $('#sub').textContent = 'Toca la imagen para poner un punto · se guarda solo';
+  $('#sub').textContent = 'Toca la imagen para poner un punto';
   render();
 }
 let timer;
@@ -65,7 +67,6 @@ function save() {
   clearTimeout(timer);
   timer = setTimeout(async () => {
     await fetch('/api', { method: 'POST', body: JSON.stringify(notas) });
-    $('#ok').textContent = 'Guardado, Claude ya lo ve · ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
   }, 400);
 }
 function mic(area, btn) {
@@ -122,6 +123,13 @@ function render() {
     m.appendChild(sec);
   });
 }
+$('#send').onclick = async () => {
+  clearTimeout(timer);
+  await fetch('/api', { method: 'POST', body: JSON.stringify(notas) });
+  await fetch('/enviar', { method: 'POST', body: JSON.stringify({ ronda: ronda.titulo }) });
+  $('#send').textContent = 'Enviado'; $('#send').classList.add('done');
+  $('#ok').textContent = 'Enviado a las ' + new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+};
 load();
 </script></body></html>"""
 
@@ -149,6 +157,11 @@ class H(BaseHTTPRequestHandler):
         self.send(404, b'no')
 
     def do_POST(self):
+        if urlparse(self.path).path == '/enviar':
+            body = json.loads(self.rfile.read(int(self.headers['Content-Length'])) or b'{}')
+            body['hora'] = datetime.now().isoformat(timespec='seconds')
+            ENVIADO.write_text(json.dumps(body, ensure_ascii=False), encoding='utf-8')
+            return self.send(200, b'{}', 'application/json')
         if urlparse(self.path).path != '/api':
             return self.send(404, b'no')
         data = json.loads(self.rfile.read(int(self.headers['Content-Length'])) or b'{}')

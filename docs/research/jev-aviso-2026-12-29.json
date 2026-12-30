@@ -1,0 +1,3501 @@
+{
+ "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+ "negocios": {
+  "fondera": "una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX",
+  "callejon": "una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón",
+  "cocina": "una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas",
+  "casa": "una mujer de 29 años que vende comida desde su casa por WhatsApp",
+  "taquero": "un taquero de 40 años con un puesto fijo",
+  "tortas": "una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca",
+  "cafeteria": "un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario",
+  "restaurante": "una restaurantera de 38 años con carta fija y 2 sucursales"
+ },
+ "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+ "renglon": {
+  "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+  "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+  "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+ },
+ "llamadas": [
+  {
+   "clave": [
+    "T",
+    "fondera",
+    "sin"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.9,
+     "confidence": 0.24,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.4,
+      "2": 0.31,
+      "3": 0.25,
+      "4": 0.03
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.07,
+     "confidence": 0.15,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.32,
+      "2": 0.28,
+      "3": 0.34,
+      "4": 0.04
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.98,
+     "confidence": 0.16,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.41,
+      "2": 0.19,
+      "3": 0.34,
+      "4": 0.04
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "fondera",
+    "cinco"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.61,
+     "confidence": 0.44,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.52,
+      "2": 0.28,
+      "3": 0.15,
+      "4": 0.02
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.05,
+     "confidence": 0.14,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.32,
+      "2": 0.3,
+      "3": 0.33,
+      "4": 0.03
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.86,
+     "confidence": 0.22,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.04,
+      "1": 0.45,
+      "2": 0.17,
+      "3": 0.3,
+      "4": 0.04
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "fondera",
+    "fecha"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.92,
+     "confidence": 0.22,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.38,
+      "2": 0.32,
+      "3": 0.26,
+      "4": 0.03
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.56,
+     "confidence": 0.49,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.13,
+      "2": 0.24,
+      "3": 0.54,
+      "4": 0.08
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.2,
+     "confidence": 0.19,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.31,
+      "2": 0.18,
+      "3": 0.4,
+      "4": 0.08
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "fondera",
+    0
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.6,
+     "probabilities": {
+      "cinco": 0.19,
+      "fecha": 0.73,
+      "sin": 0.08
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "fondera",
+    1
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`."
+     },
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.58,
+     "probabilities": {
+      "cinco": 0.24,
+      "sin": 0.04,
+      "fecha": 0.72
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "fondera",
+    2
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "cinco": "El renglón `opciones.cinco`."
+     },
+     "instructions": "Piensa como una señora de 52 años dueña de una fonda de comida corrida en la colonia Narvarte, CDMX. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.76,
+     "probabilities": {
+      "sin": 0.04,
+      "fecha": 0.84,
+      "cinco": 0.12
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "callejon",
+    "sin"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.68,
+     "confidence": 0.4,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.48,
+      "2": 0.33,
+      "3": 0.16,
+      "4": 0.02
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.03,
+     "confidence": 0.12,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.34,
+      "2": 0.29,
+      "3": 0.33,
+      "4": 0.03
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.89,
+     "confidence": 0.2,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.43,
+      "2": 0.19,
+      "3": 0.31,
+      "4": 0.04
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "callejon",
+    "cinco"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.8,
+     "confidence": 0.33,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.45,
+      "2": 0.31,
+      "3": 0.21,
+      "4": 0.02
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.31,
+     "confidence": 0.34,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.22,
+      "2": 0.27,
+      "3": 0.45,
+      "4": 0.05
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.96,
+     "confidence": 0.16,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.42,
+      "2": 0.18,
+      "3": 0.33,
+      "4": 0.05
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "callejon",
+    "fecha"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.03,
+     "confidence": 0.13,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.34,
+      "2": 0.3,
+      "3": 0.32,
+      "4": 0.03
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.54,
+     "confidence": 0.46,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.15,
+      "2": 0.23,
+      "3": 0.52,
+      "4": 0.09
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.07,
+     "confidence": 0.12,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.36,
+      "2": 0.18,
+      "3": 0.37,
+      "4": 0.06
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "callejon",
+    0
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.72,
+     "probabilities": {
+      "cinco": 0.13,
+      "fecha": 0.81,
+      "sin": 0.06
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "callejon",
+    1
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.67,
+     "probabilities": {
+      "cinco": 0.16,
+      "fecha": 0.78,
+      "sin": 0.06
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "callejon",
+    2
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`."
+     },
+     "instructions": "Piensa como una persona de 45 años que atiende sola, sin empleados, una cocina chica en un callejón. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.62,
+     "probabilities": {
+      "cinco": 0.21,
+      "sin": 0.04,
+      "fecha": 0.75
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "cocina",
+    "sin"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.86,
+     "confidence": 0.26,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.43,
+      "2": 0.27,
+      "3": 0.26,
+      "4": 0.03
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.11,
+     "confidence": 0.17,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.3,
+      "2": 0.28,
+      "3": 0.35,
+      "4": 0.05
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.3,
+     "confidence": 0.32,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.27,
+      "2": 0.19,
+      "3": 0.47,
+      "4": 0.06
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "cocina",
+    "cinco"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.88,
+     "confidence": 0.25,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.43,
+      "2": 0.26,
+      "3": 0.27,
+      "4": 0.03
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.34,
+     "confidence": 0.37,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.21,
+      "2": 0.26,
+      "3": 0.47,
+      "4": 0.05
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.33,
+     "confidence": 0.34,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.26,
+      "2": 0.18,
+      "3": 0.49,
+      "4": 0.06
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "cocina",
+    "fecha"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.35,
+     "confidence": 0.39,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.0,
+      "1": 0.21,
+      "2": 0.27,
+      "3": 0.48,
+      "4": 0.04
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.79,
+     "confidence": 0.62,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.0,
+      "1": 0.09,
+      "2": 0.15,
+      "3": 0.63,
+      "4": 0.13
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.61,
+     "confidence": 0.49,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.16,
+      "2": 0.15,
+      "3": 0.57,
+      "4": 0.11
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "cocina",
+    0
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`."
+     },
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.6,
+     "probabilities": {
+      "cinco": 0.23,
+      "sin": 0.04,
+      "fecha": 0.73
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "cocina",
+    1
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`."
+     },
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.5,
+     "probabilities": {
+      "cinco": 0.27,
+      "sin": 0.06,
+      "fecha": 0.67
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "cocina",
+    2
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como una persona de 34 años que tiene una cocina económica con dos empleados y quiere atraer oficinistas. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.53,
+     "probabilities": {
+      "cinco": 0.2,
+      "fecha": 0.69,
+      "sin": 0.11
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "casa",
+    "sin"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.76,
+     "confidence": 0.33,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.47,
+      "2": 0.28,
+      "3": 0.19,
+      "4": 0.04
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.01,
+     "confidence": 0.11,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.34,
+      "2": 0.28,
+      "3": 0.29,
+      "4": 0.06
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.18,
+     "confidence": 0.19,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.33,
+      "2": 0.17,
+      "3": 0.4,
+      "4": 0.08
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "casa",
+    "cinco"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.93,
+     "confidence": 0.21,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.4,
+      "2": 0.28,
+      "3": 0.27,
+      "4": 0.04
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.37,
+     "confidence": 0.38,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.2,
+      "2": 0.27,
+      "3": 0.47,
+      "4": 0.05
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.07,
+     "confidence": 0.14,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.37,
+      "2": 0.18,
+      "3": 0.38,
+      "4": 0.05
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "casa",
+    "fecha"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.29,
+     "confidence": 0.27,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.26,
+      "2": 0.25,
+      "3": 0.4,
+      "4": 0.08
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.67,
+     "confidence": 0.52,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.12,
+      "2": 0.19,
+      "3": 0.56,
+      "4": 0.12
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.36,
+     "confidence": 0.3,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.26,
+      "2": 0.16,
+      "3": 0.46,
+      "4": 0.1
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "casa",
+    0
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.6,
+     "probabilities": {
+      "cinco": 0.16,
+      "fecha": 0.73,
+      "sin": 0.11
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "casa",
+    1
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "cinco": "El renglón `opciones.cinco`."
+     },
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.74,
+     "probabilities": {
+      "sin": 0.05,
+      "fecha": 0.83,
+      "cinco": 0.12
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "casa",
+    2
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`.",
+      "cinco": "El renglón `opciones.cinco`."
+     },
+     "instructions": "Piensa como una mujer de 29 años que vende comida desde su casa por WhatsApp. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.67,
+     "probabilities": {
+      "fecha": 0.78,
+      "sin": 0.11,
+      "cinco": 0.11
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "taquero",
+    "sin"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.67,
+     "confidence": 0.38,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.04,
+      "1": 0.49,
+      "2": 0.26,
+      "3": 0.18,
+      "4": 0.03
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.01,
+     "confidence": 0.1,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.35,
+      "2": 0.25,
+      "3": 0.31,
+      "4": 0.06
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.9,
+     "confidence": 0.19,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.44,
+      "2": 0.16,
+      "3": 0.33,
+      "4": 0.04
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "taquero",
+    "cinco"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.95,
+     "confidence": 0.17,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.38,
+      "2": 0.27,
+      "3": 0.28,
+      "4": 0.05
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.56,
+     "confidence": 0.45,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.16,
+      "2": 0.2,
+      "3": 0.52,
+      "4": 0.11
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.99,
+     "confidence": 0.13,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.4,
+      "2": 0.18,
+      "3": 0.34,
+      "4": 0.05
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "taquero",
+    "fecha"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.39,
+     "confidence": 0.33,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.22,
+      "2": 0.24,
+      "3": 0.44,
+      "4": 0.09
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.81,
+     "confidence": 0.54,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.57,
+      "4": 0.17
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.21,
+     "confidence": 0.22,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.31,
+      "2": 0.18,
+      "3": 0.42,
+      "4": 0.07
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "taquero",
+    0
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "sin": "El renglón `opciones.sin`.",
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`."
+     },
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.55,
+     "probabilities": {
+      "sin": 0.05,
+      "cinco": 0.25,
+      "fecha": 0.7
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "taquero",
+    1
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "cinco": "El renglón `opciones.cinco`."
+     },
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.73,
+     "probabilities": {
+      "sin": 0.04,
+      "fecha": 0.82,
+      "cinco": 0.14
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "taquero",
+    2
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como un taquero de 40 años con un puesto fijo. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.67,
+     "probabilities": {
+      "cinco": 0.14,
+      "fecha": 0.78,
+      "sin": 0.08
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "tortas",
+    "sin"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.88,
+     "confidence": 0.22,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.43,
+      "2": 0.24,
+      "3": 0.26,
+      "4": 0.05
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.09,
+     "confidence": 0.06,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.33,
+      "2": 0.26,
+      "3": 0.32,
+      "4": 0.07
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.82,
+     "confidence": 0.22,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.06,
+      "1": 0.46,
+      "2": 0.14,
+      "3": 0.29,
+      "4": 0.05
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "tortas",
+    "cinco"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.69,
+     "confidence": 0.38,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.51,
+      "2": 0.24,
+      "3": 0.19,
+      "4": 0.03
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.14,
+     "confidence": 0.2,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.3,
+      "2": 0.25,
+      "3": 0.38,
+      "4": 0.05
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.66,
+     "confidence": 0.34,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.06,
+      "1": 0.52,
+      "2": 0.14,
+      "3": 0.25,
+      "4": 0.03
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "tortas",
+    "fecha"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.21,
+     "confidence": 0.22,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.3,
+      "2": 0.23,
+      "3": 0.39,
+      "4": 0.07
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.83,
+     "confidence": 0.55,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.09,
+      "2": 0.15,
+      "3": 0.57,
+      "4": 0.18
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.04,
+     "confidence": 0.08,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.04,
+      "1": 0.38,
+      "2": 0.16,
+      "3": 0.35,
+      "4": 0.07
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "tortas",
+    0
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.56,
+     "probabilities": {
+      "cinco": 0.16,
+      "fecha": 0.71,
+      "sin": 0.13
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "tortas",
+    1
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "cinco": "El renglón `opciones.cinco`."
+     },
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.7,
+     "probabilities": {
+      "sin": 0.07,
+      "fecha": 0.8,
+      "cinco": 0.13
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "tortas",
+    2
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`.",
+      "cinco": "El renglón `opciones.cinco`."
+     },
+     "instructions": "Piensa como una joven de 24 años que puso un puesto de tortas junto al puesto de tacos de su papá; los influencers le cobran mucho y casi todos sus clientes llegan de boca en boca. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.46,
+     "probabilities": {
+      "fecha": 0.64,
+      "sin": 0.18,
+      "cinco": 0.18
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "cafeteria",
+    "sin"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.01,
+     "confidence": 0.13,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.38,
+      "2": 0.25,
+      "3": 0.28,
+      "4": 0.07
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.19,
+     "confidence": 0.19,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.28,
+      "2": 0.24,
+      "3": 0.37,
+      "4": 0.08
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.9,
+     "confidence": 0.14,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.06,
+      "1": 0.42,
+      "2": 0.14,
+      "3": 0.31,
+      "4": 0.07
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "cafeteria",
+    "cinco"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.14,
+     "confidence": 0.03,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.35,
+      "2": 0.21,
+      "3": 0.33,
+      "4": 0.09
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.39,
+     "confidence": 0.34,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.21,
+      "2": 0.22,
+      "3": 0.46,
+      "4": 0.09
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.86,
+     "confidence": 0.19,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.05,
+      "1": 0.45,
+      "2": 0.14,
+      "3": 0.3,
+      "4": 0.06
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "cafeteria",
+    "fecha"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.47,
+     "confidence": 0.39,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.2,
+      "2": 0.21,
+      "3": 0.49,
+      "4": 0.09
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.78,
+     "confidence": 0.51,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.11,
+      "2": 0.16,
+      "3": 0.54,
+      "4": 0.18
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.08,
+     "confidence": 0.06,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.04,
+      "1": 0.38,
+      "2": 0.15,
+      "3": 0.35,
+      "4": 0.08
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "cafeteria",
+    0
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.52,
+     "probabilities": {
+      "cinco": 0.2,
+      "fecha": 0.68,
+      "sin": 0.12
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "cafeteria",
+    1
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "fecha": "El renglón `opciones.fecha`.",
+      "cinco": "El renglón `opciones.cinco`.",
+      "sin": "El renglón `opciones.sin`."
+     },
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.46,
+     "probabilities": {
+      "fecha": 0.64,
+      "cinco": 0.24,
+      "sin": 0.12
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "cafeteria",
+    2
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "sin": "El renglón `opciones.sin`.",
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`."
+     },
+     "instructions": "Piensa como un hombre de 31 años con una cafetería de barrio cuyos clientes vuelven casi diario. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.61,
+     "probabilities": {
+      "sin": 0.08,
+      "cinco": 0.18,
+      "fecha": 0.74
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "restaurante",
+    "sin"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.73,
+     "confidence": 0.33,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.47,
+      "2": 0.26,
+      "3": 0.21,
+      "4": 0.03
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.17,
+     "confidence": 0.17,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.29,
+      "2": 0.24,
+      "3": 0.35,
+      "4": 0.09
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.92,
+     "confidence": 0.19,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.43,
+      "2": 0.18,
+      "3": 0.34,
+      "4": 0.03
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "restaurante",
+    "cinco"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 1.88,
+     "confidence": 0.22,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.42,
+      "2": 0.26,
+      "3": 0.25,
+      "4": 0.05
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.45,
+     "confidence": 0.4,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.18,
+      "2": 0.22,
+      "3": 0.5,
+      "4": 0.08
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 1.83,
+     "confidence": 0.26,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.03,
+      "1": 0.47,
+      "2": 0.17,
+      "3": 0.3,
+      "4": 0.03
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "T",
+    "restaurante",
+    "fecha"
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opcion": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+   },
+   "preguntas": {
+    "cree": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion` debajo del botón, ¿qué tanto le crees a lo que dice la pantalla sobre el cobro?"
+    },
+    "tranquilo": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion`, ¿qué tan tranquilo te deja probar Pro sin miedo a un cobro que no esperabas?"
+    },
+    "prueba": {
+     "type": "score",
+     "criteria": [
+      "Nada.",
+      "Poco.",
+      "A medias.",
+      "Bastante.",
+      "Del todo."
+     ],
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. Con el renglón de `opcion`, ¿qué tan probable es que toques «Probar 30 días gratis»?"
+    }
+   },
+   "answers": {
+    "cree": {
+     "type": "score",
+     "score": 2.41,
+     "confidence": 0.37,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.2,
+      "2": 0.24,
+      "3": 0.46,
+      "4": 0.09
+     }
+    },
+    "tranquilo": {
+     "type": "score",
+     "score": 2.8,
+     "confidence": 0.53,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.01,
+      "1": 0.1,
+      "2": 0.15,
+      "3": 0.56,
+      "4": 0.18
+     }
+    },
+    "prueba": {
+     "type": "score",
+     "score": 2.29,
+     "confidence": 0.27,
+     "legend": {
+      "0": "Nada.",
+      "1": "Poco.",
+      "2": "A medias.",
+      "3": "Bastante.",
+      "4": "Del todo."
+     },
+     "probabilities": {
+      "0": 0.02,
+      "1": 0.28,
+      "2": 0.17,
+      "3": 0.45,
+      "4": 0.08
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "restaurante",
+    0
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "sin": "El renglón `opciones.sin`.",
+      "cinco": "El renglón `opciones.cinco`.",
+      "fecha": "El renglón `opciones.fecha`."
+     },
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.61,
+     "probabilities": {
+      "sin": 0.03,
+      "cinco": 0.23,
+      "fecha": 0.74
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "restaurante",
+    1
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "fecha": "El renglón `opciones.fecha`.",
+      "sin": "El renglón `opciones.sin`.",
+      "cinco": "El renglón `opciones.cinco`."
+     },
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.49,
+     "probabilities": {
+      "fecha": 0.66,
+      "sin": 0.13,
+      "cinco": 0.21
+     }
+    }
+   }
+  },
+  {
+   "clave": [
+    "Tc",
+    "restaurante",
+    2
+   ],
+   "state": {
+    "app": "Una app mexicana de celular donde fondas, cocinas económicas, taquerías, puestos de calle, cafeterías y cocinas en casa publican su menú del día. La gente cercana lo ve en un mapa, busca por antojo, sigue sus lugares, arma listas para decidir con sus amigos y recibe un aviso cuando publican. El comensal nunca paga. La app arranca en una sola colonia y crece de colonia en colonia.",
+    "pantalla": "La pantalla donde el negocio elige su plan dice arriba «Llega a quien come cerca y todavía no te conoce.». Tiene un interruptor «Mensual | Anual» con el anual elegido, dos recuadros (Gratis $0 siempre, y Pro $890 al año, que sale en $74 al mes y ahorras $178) y una tarjeta: «1,240 personas usan Patio cerca y todavía no te siguen». Abajo, un botón naranja «Probar 30 días gratis» y, debajo del botón, en letra chica, el renglón de `opcion`.",
+    "opciones": {
+     "cinco": "«Gratis hasta el 28 de enero; luego $890 al año. Te avisamos 5 días antes y cancelas cuando quieras.»",
+     "sin": "«Gratis hasta el 28 de enero; luego $890 al año. Cancela cuando quieras.»",
+     "fecha": "«Gratis hasta el 28 de enero. El 23 te avisamos, antes de cobrar $890 al año. Cancela cuando quieras.»"
+    }
+   },
+   "preguntas": {
+    "elige": {
+     "type": "choice",
+     "criteria": {
+      "cinco": "El renglón `opciones.cinco`.",
+      "sin": "El renglón `opciones.sin`.",
+      "fecha": "El renglón `opciones.fecha`."
+     },
+     "instructions": "Piensa como una restaurantera de 38 años con carta fija y 2 sucursales. ¿Cuál de los renglones de `opciones` preferirías ver debajo del botón?"
+    }
+   },
+   "answers": {
+    "elige": {
+     "type": "choice",
+     "choice": "fecha",
+     "confidence": 0.56,
+     "probabilities": {
+      "cinco": 0.26,
+      "sin": 0.03,
+      "fecha": 0.71
+     }
+    }
+   }
+  }
+ ]
+}

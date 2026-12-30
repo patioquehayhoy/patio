@@ -3,10 +3,11 @@
 qué?; ¿antes y después de que se abra, con cuenta y sin cuenta?; no le gusta «el negocio de al lado»: invita a tus
 comensales, con 10 o con 100; y pensar en quien come, con los casos de uso. Jev (docs/research/jev-casos-2026-12-29.json):
 Fundador cada día que abres con uno de gracia (58 %), Pro desde el primer día (48 %), fotos del menú iguales para todos
-(64 %), «Trae a tu clientela» (42 %), con 10 un mes y con 100 un año (la mejor en las tres preguntas), «al lado» (69 %),
-«Doña Mary te comparte su menú de cada día» (51 %), avisarte primero cuando tu fonda publique (48 %), y para otra
-colonia, mover el mapa (65 %). Piezas de la app: Ajustes · Invitaciones (components/invite-settings.tsx, el mensaje
-de lib/invites.ts) y Notificaciones (app/avisos.tsx). Solo Montreal."""
+(64 %), «Trae a tu clientela» (42 %), con 10 un mes y con 100 un año (la mejor en las tres preguntas), avisarte primero
+cuando tu fonda publique (48 %) y, para otra colonia, mover el mapa (65 %). Jev prefería «al lado» (69 %); va «Invita a
+otro negocio» porque la invitación viaja por WhatsApp a donde sea (Parco, 29 dic). Lo de quien come, el enlace de su
+fonda, lo que le llega e invitar a su fonda, se ve de punta a punta en compartir.py: Parco no entendió las tres
+pantallas que había aquí («¿cómo va a tener botón si es un mensaje?»). Solo Montreal."""
 import re
 import subprocess
 
@@ -44,8 +45,8 @@ def gana_row():
     return group([srow('ribbon-outline', 'Gánate Pro sin&nbsp;pagar', 'Publicando o trayendo a tu&nbsp;clientela', chev(), True, True)])
 
 
-def al_lado():
-    return group([srow('person-add-outline', 'Invita al negocio de al&nbsp;lado', 'Un mes de Pro para los dos cuando publique tres&nbsp;días', chev())])
+def otro_negocio():
+    return group([srow('person-add-outline', 'Invita a otro&nbsp;negocio', 'Un mes de Pro para los dos cuando publique tres&nbsp;días', chev())])
 
 
 def meta(icon, name, line, pct, note):
@@ -76,65 +77,20 @@ def gratis():
 
 def ganalo():
     inner = ('<div class="title">Gánate Pro sin&nbsp;pagar.</div><div class="sub">Los meses que ganas se suman y&nbsp;empiezan&nbsp;hoy.</div>'
-             + meta('ribbon-outline', 'Fundador', 'Publica cada día que abres durante 4 semanas y gana 12 meses de&nbsp;Pro.', 45,
-                    'Semana 2 de 4 · esta semana vas 4 de 5 días; puedes fallar&nbsp;uno')
-             + meta('people-outline', 'Trae a tu clientela', 'Con 10 clientes que te siguen con tu enlace, un mes de Pro; con 100, un&nbsp;año.', 70,
+             + meta('ribbon-outline', 'Fundador', 'Publica cada día que abres durante 4 semanas y gana 12 meses de&nbsp;Pro.', 20,
+                    'Semana 1 de 4 · esta semana vas 4 de 5 días; puedes fallar&nbsp;uno')
+             + meta('people-outline', 'Trae a tu clientela', 'Con 10 clientes que te siguen con tu enlace, un mes de Pro; con 100, 12&nbsp;meses.', 70,
                     '7 de 10 · cuentan los que abren Patio dos días&nbsp;distintos')
-             + '<div style="height:16px"></div>' + al_lado())
+             + '<div style="height:16px"></div>' + otro_negocio())
     return pa.phone((inner, pm.bar('Compartir mi menú', 'Va con tu enlace: cada cliente que te sigue&nbsp;cuenta.')))
 
 
 def ganado():
     inner = ('<div class="title">Ya eres Fundador.</div><div class="sub">Pro es tuyo 12 meses, hasta el 26&nbsp;de&nbsp;enero de&nbsp;2028.</div>'
              + meta('ribbon-outline', 'Fundador', 'Publicaste cada día que abriste, 4&nbsp;semanas.', 100, '4 de 4 semanas · tu sello ya sale en tu&nbsp;ficha')
-             + meta('people-outline', 'Trae a tu clientela', 'Con 10 clientes, un mes más de Pro; con 100, un&nbsp;año.', 90, '9 de 10 · con uno más, otro&nbsp;mes')
-             + '<div style="height:16px"></div>' + al_lado())
+             + meta('people-outline', 'Trae a tu clientela', 'Con 10 clientes, un mes más de Pro; con 100, 12&nbsp;meses.', 90, '9 de 10 · con uno más, otro&nbsp;mes')
+             + '<div style="height:16px"></div>' + otro_negocio())
     return pa.phone((inner, pm.bar('Compartir mi menú', 'Los meses que ganas se&nbsp;suman.')))
-
-
-def phone_web(inner, fixed):
-    """El enlace se abre aunque no tenga Patio: arriba, el logo en vez de la flecha de regresar."""
-    sb = ('<div class="sb"><span>9:41</span><span>' + ic('cellular', 15, T['text']) + ic('wifi', 15, T['text'], 'margin-left:5px')
-          + ic('battery-full', 18, T['text'], 'margin-left:5px') + '</span></div>')
-    nav = f'<div class="nav"><img class="logo" src="{pa.P}"></div>'
-    return f'<div class="ph">{sb}{nav}<div class="vp"><div class="sc">{inner}</div></div>{fixed}</div>'
-
-
-MENU = [('Sopa de fideo o&nbsp;consomé', ''), ('Arroz rojo', ''), ('Mole poblano con pollo o milanesa con&nbsp;papas', ''),
-        ('Agua de jamaica', '')]
-
-
-def enlace():
-    items = ''.join(f'<div class="mi">{a}</div>' for a, _ in MENU)
-    inner = ('<div class="title">Doña&nbsp;Mary te comparte su&nbsp;menú de&nbsp;cada&nbsp;día.</div>'
-             '<div class="sub">Síguela y te llega a la&nbsp;hora que&nbsp;publica.</div>'
-             '<div class="card3 menu"><div class="mh"><b>Comida corrida</b><span>$95</span></div>'
-             f'<div class="ms">Hoy · desde la 1 de la tarde</div>{items}</div>'
-             '<div class="note">Lo ves aunque no tengas Patio. Para que te llegue cada día, la&nbsp;sigues.</div>')
-    return phone_web(inner, pm.bar('Seguir a Doña Mary', 'Gratis. Patio se baja una sola&nbsp;vez.'))
-
-
-def avisos():
-    inner = ('<div class="title">Notificaciones</div>'
-             + group([srow('document-text-outline', 'Menú de hoy', 'Cuando los lugares que sigues&nbsp;publican', toggle()),
-                      srow('megaphone-outline', 'Promociones', 'De los lugares que&nbsp;sigues', toggle()),
-                      srow('navigate-outline', 'Promociones cerca', 'De lugares que no sigues: una al día como&nbsp;mucho', toggle())],
-                     'Tus lugares')
-             + '<div class="gl">Así te llega</div>'
-             + f'<div class="card3 nt"><span class="bx">{ic("megaphone-outline", 22, S)}</span><span class="rt"><b>Tacos El Güero, a 400&nbsp;m</b>'
-             '<span>2×1 en tacos al pastor, hoy hasta las&nbsp;6.</span></span></div>')
-    return pa.phone((inner, ''))
-
-
-def invitar():
-    msg = ('Te busqué en Patio para ver tu menú del día. Ahí publicas gratis lo que hay hoy y te encuentra la gente de la colonia. '
-           'Entra con mi código K7M2QX: cuando publiques tu menú tres días, ganas un mes de Patio&nbsp;Pro.<br><br>— Ana&nbsp;R.')
-    inner = ('<div class="title">Ajustes</div>'
-             + group([srow('person-add-outline', 'Invita a tus amigos', 'Para ver los lugares que&nbsp;recomiendan', chev()),
-                      srow('restaurant-outline', 'Invita a tu fonda', 'Te avisamos primero cuando&nbsp;publique', chev()),
-                      srow('ticket-outline', 'Tengo un código', 'Si alguien te invitó a&nbsp;Patio', chev())], 'Invitaciones')
-             + '<div class="gl">Le llega así, por WhatsApp</div>' + f'<div class="card3 msg">{msg}</div>')
-    return pa.phone((inner, ''))
 
 
 CASOS = [
@@ -157,23 +113,23 @@ CAPS1 = [
     ('Gánatelo', 'Fundador cada día que abres, con uno de gracia; tu clientela, con 10 y con&nbsp;100.'),
     ('Fundador ganado', 'La barrita llena, hasta cuándo es tuyo y lo que sigue&nbsp;sumando.'),
 ]
-CAPS2 = [
-    ('El enlace de su fonda', 'Lo que ve el cliente al abrir el enlace: el menú de hoy, aunque no tenga&nbsp;Patio.'),
-    ('Lo que le llega', 'La promoción de un lugar que no sigue: una al día como mucho, y la&nbsp;apaga.'),
-    ('Invitar a su fonda', 'Ya existe; ahora le avisamos primero cuando publique. Así le llega a la&nbsp;fonda.'),
+COMEN = [
+    ('El enlace de su fonda', 'Le llega por WhatsApp con la hoja del menú como tarjeta. Sin Patio abre la página con el menú; con Patio, su&nbsp;ficha.'),
+    ('Lo que le llega', 'De los lugares que sigue, su menú. De uno que no sigue, una promoción al día como mucho; la apaga en&nbsp;Notificaciones.'),
+    ('Invitar a su fonda', 'Desde Ajustes, con su enlace, casi siempre por WhatsApp. Cuando su fonda publique, le avisamos&nbsp;primero.'),
 ]
 QUEDA = [
     ('Gratis siempre', 'Tu ficha, tu menú del día, Patio escribe tu menú desde una foto (hasta 5 al día, igual con Pro), la hoja para WhatsApp, el aviso a tus seguidores, reseñas, las listas donde sales, cuánta gente te vio y qué se antoja&nbsp;cerca.'),
     ('Pro · $89 al mes o $890 al año', 'Desde el primer día, con 30 días gratis y aviso 5 días antes del cobro. Tu menú y tus promociones llegan a quien mira tu zona y no te sigue, viva donde viva, y sabes cuántos llegaron. Tu zona: 1 km alrededor de tu negocio; cuenta quien la miró en los últimos 30&nbsp;días.'),
-    ('Se gana sin pagar', 'Fundador, solo el primer año de Patio en tu colonia: publica cada día que abres durante 4 semanas (puedes fallar uno por semana) y llévate 12 meses de Pro y tu sello. Tu clientela: con 10 que te siguen, un mes; con 100, un año. El negocio de al lado: un mes para los dos. Se&nbsp;suman.'),
+    ('Se gana sin pagar', 'Fundador, solo el primer año de Patio en tu colonia: publica cada día que abres durante 4 semanas (puedes fallar uno por semana) y llévate 12 meses de Pro y tu sello. Tu clientela: con 10 que te siguen, un mes; con 100, 12 meses. Otro negocio: un mes para los dos. Se&nbsp;suman.'),
     ('Quien come', 'Nunca paga. Sigue a su fonda con el enlace que ella le manda y ve el menú aunque no tenga Patio. De lugares que no sigue, una promoción al día como mucho, y la apaga. Si invita a su fonda, le avisamos primero. Para otra colonia, mueve el&nbsp;mapa.'),
     ('Lo que cambia de lo decidido', 'Pro ya no espera a 300 personas. Las fotos del menú ya no son de Pro. Fundador: cada día que abres, en vez de los primeros 10 con 6 meses. Pro baja de $99 a $89 (a la fonda le parece bien de $57 a $111). El platillo destacado y el día y hora pasan a&nbsp;Gratis.'),
 ]
 FUENTE = [
     ('Jev · negocios', 'Fundador cada día que abres con uno de gracia: 58 % (anima a publicar 3.0; se logra 2.8; diario sin fallar, 1.6). Pro desde el primer día: 48 % (se entiende 3.0 contra 2.3). Fotos iguales para todos: 64 % (3.4 contra&nbsp;1.7).'),
-    ('Jev · invitar', 'Con 10 un mes y con 100 un año: la mejor en las tres preguntas; por cliente, 35 %, la más elegida; 100 de golpe, 8 %. «Trae a tu clientela», 42 %. «Al lado», 69 % contra 23 % de «un negocio&nbsp;amigo».'),
+    ('Jev · invitar', 'Con 10 un mes y con 100 doce meses: la mejor en las tres preguntas; por cliente, 35 %, la más elegida; 100 de golpe, 8 %. «Trae a tu clientela», 42 %. Jev prefería «al lado» (69 %); va «Invita a otro negocio» porque viaja por WhatsApp a donde&nbsp;sea.'),
     ('Jev · quien come', '«Doña Mary te comparte su menú de cada día», 51 %. Para invitar a su fonda: avisarle primero, 48 %; que la ficha diga «La trajo Ana R.», 42 %. Otra colonia: mover el mapa, 65 %; seguir la colonia, 32&nbsp;%.'),
-    ('Lo que ya estaba', 'Invitar a tus amigos, a tu fonda y al negocio de al lado ya existe (16 dic). La racha se quitó (28 nov); esto es una meta de 4 semanas, una vez. CDF: Pro hace una cosa (Jobs, «Focusing is about saying&nbsp;no»).'),
+    ('Lo que ya estaba', 'Invitar a tus amigos, a tu fonda y a otro negocio ya existe (16 dic). La racha se quitó (28 nov); esto es una meta de 4 semanas, una vez. CDF: Pro hace una cosa (Jobs, «Focusing is about saying&nbsp;no»).'),
     ('Tú', 'Que el Fundador se gane y si es diario, la pereza, el de Neza que busca en la Roma, «¿lecturas de qué?», «¿antes y después de qué?», invitar a tu clientela con 10 o 100, y pensar en quien&nbsp;come.'),
 ]
 
@@ -181,8 +137,7 @@ FUENTE = [
 def page():
     caps1 = ''.join(f'<div class="cap"><b>{t}</b>{d}</div>' for t, d in CAPS1)
     phones1 = abierto(False) + abierto(True, near='12,480') + gratis() + ganalo() + ganado()
-    caps2 = ''.join(f'<div class="cap"><b>{t}</b>{d}</div>' for t, d in CAPS2)
-    phones2 = enlace() + avisos() + invitar()
+    comen = ''.join(f'<div class="ca2"><b>{a}</b><span>{b}</span></div>' for a, b in COMEN)
     casos = ''.join(f'<div class="ca"><b>{a}</b><span>{b}</span><i>{c}</i></div>' for a, b, c in CASOS)
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{pt.CSS}{pa.CSS}{pm.CSS}{CSS}</style></head><body>
 <h1>Planes · con los casos de uso</h1>
@@ -190,7 +145,7 @@ def page():
 <div class="grp5"><div class="span">Para tu negocio: mensual y anual</div><div class="span">Variaciones</div></div>
 <div class="g5">{caps1}{phones1}</div>
 <div class="grp6"><div class="span">Para quien come</div><div class="span">Casos de uso</div></div>
-<div class="g6"><div class="c3">{caps2}{phones2}</div>
+<div class="g6"><div class="cs"><div class="cap"><b>Cómo se ve</b>Paso por paso, del mensaje en WhatsApp a la página y la app, en «Compartir · de punta a&nbsp;punta».</div><div class="tb">{comen}</div></div>
 <div class="cs"><div class="cap"><b>Lo que contaste</b>Cada caso, qué hace Patio y en qué plan&nbsp;va.</div><div class="tb">{casos}</div></div></div>
 {pm.block('Cómo queda', QUEDA)}
 {pm.block('De dónde sale', FUENTE)}
@@ -201,13 +156,14 @@ def page():
 CSS = f"""
 .grp6{{display:grid;grid-template-columns:1259px 826px;gap:0 40px;margin-top:48px}}
 .g6{{display:grid;grid-template-columns:1259px 826px;gap:0 40px;margin-top:16px;align-items:start}}
-.c3{{display:grid;grid-template-columns:repeat(3,393px);gap:16px 40px;align-items:start}}.c3 .cap{{min-height:66px}}
 .cs .cap{{min-height:66px}}
 .tb{{display:flex;flex-direction:column;gap:16px;margin-top:16px}}
 .ca{{display:grid;grid-template-columns:300px 1fr 150px;gap:0 24px;align-items:baseline}}
 .ca b{{font-size:17px;line-height:22px;font-weight:700;color:#141310}}
 .ca span{{font-size:15px;line-height:20px;color:#4A4843}}
 .ca i{{font-style:normal;font-size:15px;line-height:20px;font-weight:700;color:#141310}}
+.ca2{{display:grid;grid-template-columns:300px 1fr;gap:0 24px;align-items:baseline}}
+.ca2 b{{font-size:17px;line-height:22px;font-weight:700;color:#141310}}.ca2 span{{font-size:15px;line-height:20px;color:#4A4843}}
 .rw{{position:relative}}
 .rt{{flex:1;min-width:0}}.rt b{{font-weight:400}}.rt.bo b{{font-weight:700}}
 .bx.ac{{background:{T['soft']}}}
@@ -216,14 +172,6 @@ CSS = f"""
 .tg i{{position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#FFFFFF}}
 .grp .rw+.rw{{margin-top:0}}
 .card3+.card3{{margin-top:12px}}
-.menu .mh{{display:flex;justify-content:space-between;align-items:baseline}}.menu .mh b{{font-size:17px;line-height:22px;font-weight:700}}
-.menu .mh span{{font-size:17px;line-height:22px;font-weight:500}}
-.menu .ms{{margin-top:2px;font-size:13px;line-height:18px;color:{S}}}
-.menu .mi{{margin-top:8px;font-size:15px;line-height:20px}}
-.note{{margin:12px 12px 0;font-size:13px;line-height:18px;color:{S}}}
-.nt{{display:flex;gap:12px;align-items:center}}.nt .rt b{{font-weight:700}}
-.msg{{font-size:15px;line-height:20px;color:{T['text']}}}
-.logo{{width:32px;height:32px;border-radius:8px;margin-left:14px}}
 """
 
 if __name__ == '__main__':

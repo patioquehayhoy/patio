@@ -279,14 +279,14 @@ async function main() {
   <h2 id="invitaciones">Invitaciones</h2>
   <p class="lead">${nw(`Se comparten con la hoja del sistema (WhatsApp primero). Cada cuenta tiene su código de seis letras y números, sin 0, O, 1 ni I. Aquí, ${code}. A un negocio le llega el mensaje largo firmado con el nombre de quien invita (Jev: confía 53 % contra 19 % sin nombre); a los amigos, el corto y sin firma, porque WhatsApp ya dice quién lo manda.`)}</p>
   <div class="chats">
-    ${chat('Un negocio invita al de al lado (Ajustes del negocio, solo el dueño principal)', invites.inviteMessage('negocio', code, 'Fonda Doña Rosa'))}
+    ${chat('Un negocio invita a otro negocio (Ajustes del negocio, solo el dueño principal)', invites.inviteMessage('negocio', code, 'Fonda Doña Rosa'))}
     ${chat('Un comensal invita a su fonda', invites.inviteMessage('fonda', code, 'Ana R.'))}
     ${chat('Un comensal invita a sus amigos', invites.inviteMessage('amigos', code))}
   </div>
 
   <p class="label">en ajustes</p>
   <div class="card"><table class="list">
-    <tr><td>Invita al negocio de al lado</td><td>${esc(invites.referralLine('negocio', none))}<div class="sub">${nw(`Después: «${invites.referralLine('negocio', { invited: 2, qualified: 1, rewardDays: 30 })}» o «${invites.referralLine('negocio', { invited: 1, qualified: 0, rewardDays: 0 })}».`)}</div></td></tr>
+    <tr><td>Invita a otro negocio</td><td>${esc(invites.referralLine('negocio', none))}<div class="sub">${nw(`Después: «${invites.referralLine('negocio', { invited: 2, qualified: 1, rewardDays: 30 })}» o «${invites.referralLine('negocio', { invited: 1, qualified: 0, rewardDays: 0 })}».`)}</div></td></tr>
     <tr><td>Invita a tus amigos</td><td>${esc(invites.referralLine('amigos', none))}</td></tr>
     <tr><td>Invita a tu fonda</td><td>${esc(invites.referralLine('fonda', none))}</td></tr>
     <tr><td>Tengo un código</td><td>${nw('También en la bienvenida, abajo de «¿Tienes un negocio?»: ahí lo busca quien llega con el mensaje. En Ajustes, negocio: «Si otro negocio te invitó». Comensal: «Si alguien te invitó a Patio». Se ve los primeros 30 días de la cuenta, que es cuando un código sirve.')}</td></tr>

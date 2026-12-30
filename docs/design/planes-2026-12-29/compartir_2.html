@@ -1,0 +1,272 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NM;src:url('file:///Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Regular.otf');font-weight:400}
+@font-face{font-family:NM;src:url('file:///Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Semibold.otf');font-weight:700}
+@font-face{font-family:ED;src:url('file:///Users/parco/Patio/assets/fonts/prueba/EditorialNew-Regular.otf')}
+@font-face{font-family:Ion;src:url('file:///Users/parco/Patio/node_modules/@expo/vector-icons/build/vendor/react-native-vector-icons/Fonts/Ionicons.ttf')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E6E4DE;font-family:NM;padding:48px;width:1788px;font-variant-numeric:tabular-nums;text-wrap:pretty}
+h1{font-size:34px;line-height:40px;font-weight:700;color:#141310}
+.intro{font-size:17px;line-height:24px;color:#4A4843;max-width:1300px;margin-top:8px}
+h2{font-size:21px;line-height:26px;color:#141310;margin-top:48px}
+.grid{display:grid;grid-template-columns:repeat(4,393px);gap:16px 40px;margin-top:24px;align-items:end}
+.cap{font-size:15px;line-height:20px;color:#4A4843;align-self:end}.cap b{display:block;font-size:17px;line-height:22px;color:#141310;margin-bottom:4px}
+.ic{font-family:Ion;line-height:1;display:inline-block;flex:none}
+.ph{width:393px;height:852px;border-radius:44px;overflow:hidden;position:relative;background:#0A0B0D;color:#F8F8F5}
+.sb{height:54px;display:flex;justify-content:space-between;align-items:center;padding:0 30px 0 44px;font-size:17px;font-weight:700}
+.nav{height:52px;padding:0 14px;display:flex;align-items:center}.nav>.ic{width:44px;text-align:center}
+.vp{position:absolute;top:106px;left:0;right:0;bottom:0;overflow:hidden}.sc{padding:4px 16px 48px}
+.title{font-size:26px;line-height:32px;font-weight:700}
+.sub{margin-top:4px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.card{margin-top:16px;padding:12px;border-radius:18px;background:#1B1C20;border:1px solid}
+.ch{display:flex;align-items:center;gap:8px}
+.pn{font-size:17px;line-height:22px;font-weight:700}.pnb{font-family:ED;font-size:26px;line-height:33px}
+.badge{padding:4px 8px;border-radius:6px;font-size:12px;line-height:16px;font-weight:700;color:#FF6A3D}
+.tag{margin-top:2px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}.tag:empty{display:none}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px;margin-top:16px}
+.was{font-size:17px;line-height:22px;color:rgba(248,248,245,0.5);text-decoration:line-through}
+.price{font-size:32px;line-height:39px}.unit{font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.btn{margin-top:16px;height:50px;border-radius:12.5px;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:21px;font-weight:700}
+.cbtn{margin-top:12px;display:inline-flex;height:36px;padding:0 16px;border-radius:9px;background:rgba(118,118,128,0.24);align-items:center;font-size:15px;line-height:20px;font-weight:700}
+.lead{margin-top:16px;font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7)}
+.bfs{margin-top:16px;display:flex;flex-direction:column;gap:8px}.lead+.bfs{margin-top:8px}
+.bf{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:20px}
+.more{height:44px;margin-bottom:-12px;display:flex;align-items:center;gap:4px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.body15{margin-top:8px;font-size:15px;line-height:20px}
+.fine{margin-top:8px;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7);text-align:center}
+.save{margin-top:4px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.unitp{margin-top:4px;font-size:15px;line-height:20px}
+.sect{font-size:21px;line-height:26px;font-weight:700;margin:32px 0 8px}
+.th,.tr{display:grid;grid-template-columns:1fr 72px 72px;align-items:center;border-bottom:0.5px solid rgba(255,255,255,0.10)}
+.th{padding:8px 0;font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7);text-align:center}
+.tr{min-height:48px;padding:8px 0;font-size:15px;line-height:20px}.tr span+span{text-align:center}
+.foot{margin-top:24px}.tbtn{font-size:15px;line-height:20px;color:rgba(248,248,245,0.7);padding:12px 0}
+.legal{font-size:13px;line-height:18px;color:rgba(248,248,245,0.7);margin-top:-4px}
+.row1{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.tb2{color:#F8F8F5;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.strip{margin-top:16px;padding:12px;border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12);display:flex;gap:12px;align-items:flex-start}
+.strip img{width:44px;height:44px;border-radius:11px}
+.sbody{flex:1;min-width:0}.shead{display:flex;align-items:baseline;gap:8px}
+.stt{flex:1;min-width:0;font-size:15px;line-height:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stime{font-size:13px;line-height:18px;color:rgba(248,248,245,0.5)}
+.stx{margin-top:1px;font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.two{margin:12px 12px 0;font-size:16px;line-height:21px}
+.glabel{font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7);margin:24px 0 8px 12px}
+.box{border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12);overflow:hidden}.box.pad{padding:0 12px}
+.opt{display:flex;align-items:center;gap:12px;padding:12px;position:relative}
+.opt.lit:before{content:"";position:absolute;inset:6px;border-radius:12px;background:rgba(118,118,128,0.24)}.opt>*{position:relative}
+.ob{flex:1;min-width:0}.on1{display:flex;align-items:center;gap:8px;font-size:16px;line-height:21px;font-weight:700}
+.od{margin-top:2px;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.op{font-size:15px;line-height:20px;white-space:nowrap}.ock{width:20px}
+.tl{display:flex;gap:12px;align-items:flex-start;padding:12px 0;font-size:15px;line-height:20px}
+.basis{margin-top:16px;border-collapse:collapse;width:1692px;font-size:15px;line-height:20px;color:#2A2925;background:#F1EFEA}
+.basis th{text-align:left;font-size:13px;line-height:18px;color:#6B6862;padding:12px 16px}
+.basis td{padding:10px 16px;border-top:1px solid rgba(0,0,0,.08);vertical-align:top}
+.basis td:first-child{width:330px;font-weight:700;color:#141310}.basis td.k{width:130px;color:#6B6862}
+
+.title{font-size:26px;line-height:32px;font-weight:700}
+.seg{height:32px;border-radius:8px;background:rgba(118,118,128,0.24);display:flex;padding:2px;gap:2px}
+.sg{flex:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:20px;font-weight:700;color:rgba(248,248,245,0.7)}
+.sg.on{background:#F8F8F5;color:#0A0B0D}
+.tiles{margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{padding:12px;border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12);display:flex;flex-direction:column}
+.tile.on{border-color:#FF6A3D}.tile b{font-size:15px;line-height:20px;font-weight:700}.tile.on b{color:#FF6A3D}
+.tp{margin-top:8px;font-size:21px;line-height:26px}.ts{font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.card2{margin-top:16px;border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12);overflow:hidden}
+.map{height:112px;position:relative;overflow:hidden;background:
+repeating-linear-gradient(28deg,transparent 0 26px,rgba(255,255,255,.05) 26px 28px),
+repeating-linear-gradient(118deg,transparent 0 34px,rgba(255,255,255,.05) 34px 36px),#15161A}
+.ring{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;
+background:rgba(255,106,61,.14);border:1px solid rgba(255,106,61,.5)}
+.pin{position:absolute;left:50%;top:50%;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:8px;box-shadow:0 0 0 2px #1B1C20}
+.km{position:absolute;left:12px;bottom:8px;font-size:12px;line-height:16px;color:rgba(248,248,245,0.7)}
+.gt{padding:12px}.big b{font-size:17px;line-height:22px;font-weight:700;color:#FF6A3D}
+.big span{font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.tree{margin-top:8px;display:flex;flex-direction:column;gap:6px}.tree.solo{margin:16px 12px 0}
+.ln{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:20px}
+.ln i{flex:none;width:10px;height:12px;margin-top:2px;border-left:1.5px solid rgba(248,248,245,0.5);border-bottom:1.5px solid rgba(248,248,245,0.5);border-bottom-left-radius:4px}
+.prog{margin-top:12px;height:6px;border-radius:3px;background:rgba(118,118,128,0.24)}.prog i{display:block;height:6px;border-radius:3px;background:#FF6A3D}
+.bar{position:absolute;left:0;right:0;bottom:0;padding:8px 16px 30px;background:rgba(10,11,13,.9);backdrop-filter:blur(16px);
+border-top:0.5px solid rgba(255,255,255,0.12)}.bar .btn{margin-top:8px}
+.bl{font-size:13px;line-height:18px;color:rgba(248,248,245,0.7);text-align:center}
+.lk{margin-top:8px;display:flex;justify-content:center;gap:16px;font-size:12px;line-height:16px;color:rgba(248,248,245,0.5)}
+.b2{width:1692px}.b2 td:first-child{width:330px}
+
+.grp5{display:grid;grid-template-columns:826px 1259px;gap:0 40px;margin-top:32px}
+.span{padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.16);font-size:15px;line-height:20px;font-weight:700;color:#141310}
+.g5{display:grid;grid-template-columns:repeat(5,393px);gap:16px 40px;margin-top:16px;align-items:start}.g5 .cap{min-height:66px;align-self:start}
+.tiles.t2{grid-template-columns:repeat(2,1fr)}
+.tiles.t2 .ts{min-height:36px}
+.map{height:80px}
+.bar{padding:12px 16px 30px}.bar .btn{margin-top:0}.bar .bl{margin-top:8px}
+.sub{margin-top:8px;font-size:17px;line-height:22px;color:rgba(248,248,245,0.7)}
+.card3{margin-top:16px;padding:12px;border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12)}
+.card3>.tree{margin-top:0}
+.ch3{display:flex;align-items:center;gap:8px}.ch3 b{font-size:17px;line-height:22px;font-weight:700}
+.d3{margin-top:4px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}
+.pn2{margin-top:6px;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.gl{margin:24px 0 8px 12px;font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7)}
+.grp{border-radius:18px;background:#1B1C20;border:1px solid rgba(255,255,255,0.12)}
+.rw{display:flex;gap:12px;align-items:center;padding:12px}
+.bx{width:44px;height:44px;border-radius:11px;background:rgba(118,118,128,0.24);display:flex;align-items:center;justify-content:center;flex:none}
+.rt{display:flex;flex-direction:column}.rt b{font-size:17px;line-height:22px;font-weight:700}
+.rt span{font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.q5{display:grid;grid-template-columns:repeat(5,393px);gap:0 40px;margin-top:12px}
+.qc{display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:20px;color:#4A4843}.qc b{color:#141310;font-size:17px;line-height:22px}
+
+.grp6{display:grid;grid-template-columns:1259px 826px;gap:0 40px;margin-top:48px}
+.g6{display:grid;grid-template-columns:1259px 826px;gap:0 40px;margin-top:16px;align-items:start}
+.cs .cap{min-height:66px}
+.tb{display:flex;flex-direction:column;gap:16px;margin-top:16px}
+.ca{display:grid;grid-template-columns:300px 1fr 150px;gap:0 24px;align-items:baseline}
+.ca b{font-size:17px;line-height:22px;font-weight:700;color:#141310}
+.ca span{font-size:15px;line-height:20px;color:#4A4843}
+.ca i{font-style:normal;font-size:15px;line-height:20px;font-weight:700;color:#141310}
+.ca2{display:grid;grid-template-columns:300px 1fr;gap:0 24px;align-items:baseline}
+.ca2 b{font-size:17px;line-height:22px;font-weight:700;color:#141310}.ca2 span{font-size:15px;line-height:20px;color:#4A4843}
+.rw{position:relative}
+.rt{flex:1;min-width:0}.rt b{font-weight:400}.rt.bo b{font-weight:700}
+.bx.ac{background:rgba(255,106,61,0.18)}
+.cv{flex:none;margin-left:4px}
+.tg{flex:none;width:51px;height:31px;border-radius:15.5px;background:#34C759;position:relative}
+.tg i{position:absolute;right:2px;top:2px;width:27px;height:27px;border-radius:50%;background:#FFFFFF}
+.grp .rw+.rw{margin-top:0}
+.card3+.card3{margin-top:12px}
+
+body{width:2222px}
+.intro{max-width:1500px}
+.pasos{display:grid;grid-template-columns:repeat(5,393px);gap:0 40px;margin-top:32px}
+.paso{display:flex;flex-direction:column;gap:4px;padding-top:12px;border-top:2px solid #141310;font-size:15px;line-height:20px;color:#4A4843}
+.paso b{font-size:17px;line-height:22px;color:#141310}
+.sl{margin-top:48px;padding-bottom:8px;border-bottom:1px solid rgba(0,0,0,.16);font-size:15px;line-height:20px;font-weight:700;color:#141310}
+.g5{margin-top:16px}.g5 .cap{min-height:66px}
+.g4 .span3{grid-column:span 3}
+.ph .home{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:rgba(255,255,255,.7);z-index:20}
+.sb{position:relative;z-index:6}
+.nb{height:52px;padding:0 14px;display:grid;grid-template-columns:44px 1fr 44px;align-items:center}.nb .ic{text-align:center;width:44px}
+.nb b{text-align:center;font-size:17px;line-height:22px}
+.rw.lit{position:relative}.rw.lit:before{content:"";position:absolute;inset:6px;border-radius:12px;background:rgba(118,118,128,0.24)}.rw.lit>*{position:relative}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.4);z-index:3}
+.hero{position:absolute;top:0;left:0;right:0;height:320px;overflow:hidden;background:#2A2A24}
+.hero img{width:100%;height:100%;object-fit:cover}
+.scr{position:absolute;left:0;right:0;top:0;height:130px;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.30) 25%,rgba(0,0,0,.17) 50%,rgba(0,0,0,.05) 75%,rgba(0,0,0,0))}
+.scb{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 30%,rgba(0,0,0,.06) 47%,rgba(0,0,0,.24) 65%,rgba(0,0,0,.42) 83%,rgba(0,0,0,.48))}
+.hid{position:absolute;left:16px;right:16px;bottom:44px;color:#fff}
+.hname{font-family:ED;font-size:32px;line-height:40px;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.hmeta{margin-top:4px;min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:15px;line-height:20px;color:rgba(255,255,255,.86)}
+.hmeta b{color:#fff}
+.pill{flex:none;width:112px;height:36px;border-radius:9px;background:#FF6A3D;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.pill.clear{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.38)}
+.hnav{position:absolute;top:62px;left:16px;right:16px;display:flex;justify-content:space-between;z-index:5}.hnav .g2{display:flex;gap:8px}
+.gls{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.38);display:flex;align-items:center;justify-content:center}
+.fcard{position:absolute;top:294px;left:0;right:0;bottom:0;background:#0A0B0D;border-radius:26px 26px 0 0;padding:24px 16px 0}
+.seal-row{display:flex;align-items:flex-start;gap:8px;margin-bottom:24px;font-size:15px;line-height:20px}.seal-row .ic{margin-top:1px}
+.mrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}.mrow b{font-size:16px;line-height:21px}
+.mrow span{font-size:17px;line-height:22px}
+.msec{margin:12px 0 12px;font-size:21px;line-height:26px;font-weight:700}
+.mi{margin-bottom:12px;display:flex;flex-direction:column}.mi b{font-size:16px;line-height:21px}
+.mi span{margin-top:2px;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.amenu{position:absolute;top:114px;left:16px;width:240px;padding:5px 0;border-radius:18px;background:#28292E;border:1px solid rgba(255,255,255,.2);
+box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:8}
+.am{position:relative;min-height:46px;padding:0 16px;display:flex;align-items:center;gap:12px}
+.am.on:before{content:"";position:absolute;left:6px;right:6px;top:1px;bottom:1px;border-radius:12px;background:rgba(118,118,128,0.24)}.am>*{position:relative}
+.amt{flex:1;min-width:0;display:flex;flex-direction:column;padding:8px 0}.am b{font-size:15px;line-height:20px;font-weight:400}
+.am i{font-style:normal;margin-top:2px;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.wah{height:56px;display:flex;align-items:center;gap:8px;padding:0 16px 0 6px;border-bottom:0.5px solid rgba(255,255,255,.08)}
+.av{width:36px;height:36px;border-radius:50%;background:#7A5A40;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;flex:none}
+.av.sm{width:32px;height:32px;font-size:13px}
+.whn{flex:1;min-width:0;display:flex;flex-direction:column}.whn b{font-size:17px;line-height:22px;color:#E9EDEF}
+.whn span{font-size:12px;line-height:16px;color:#8696A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wac{position:absolute;top:110px;left:0;right:0;bottom:84px;padding:12px 10px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:#0B141A}
+.day{align-self:center;padding:4px 10px;border-radius:8px;background:#182229;font-size:12px;line-height:16px;color:#8696A0}
+.wb{position:relative;max-width:314px;border-radius:12px;padding:3px 3px 22px;color:#E9EDEF;font-size:16px;line-height:21px}
+.wb.in{align-self:flex-start;background:#202C33;border-top-left-radius:2px}
+.wb.out{align-self:flex-end;background:#005C4B;border-top-right-radius:2px;padding-right:66px;padding-bottom:3px}
+.wap{border-radius:9px;overflow:hidden;background:#1D282F;margin-bottom:2px}
+.wpt{padding:8px 10px;display:flex;flex-direction:column;gap:2px}.wpt b{font-size:15px;line-height:20px}
+.wpt span{font-size:13px;line-height:17px;color:#8696A0}.wpt i{font-style:normal;font-size:12px;line-height:16px;color:#8696A0}
+.wx{padding:5px 8px 0}.lnk{color:#53BDEB;text-decoration:underline;overflow-wrap:anywhere}
+.wt{position:absolute;right:9px;bottom:4px;font-size:11px;line-height:14px;color:rgba(233,237,239,.6)}
+.wai{position:absolute;left:0;right:0;bottom:0;height:84px;padding:8px 12px 34px;display:flex;align-items:center;gap:14px;background:#0B141A;
+border-top:0.5px solid rgba(255,255,255,.08)}
+.wf{flex:1;height:36px;border-radius:18px;background:#1F2C34}
+.og{position:relative;width:308px;height:161px;overflow:hidden}
+.og.paper{background:#F8F8F5;color:#111214;display:grid;grid-template-columns:1fr 1px 128px;gap:0 12px;padding:14px 14px 12px}
+.og.paper:before{content:"";grid-column:2;grid-row:1;background:rgba(17,18,20,0.12)}
+.ogl{grid-column:1;grid-row:1;display:flex;flex-direction:column}
+.ogr{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:3px;font-size:9px;line-height:12px;font-weight:700}
+.ogd{font-size:8px;line-height:10px;color:#6F6F6A}
+.ogn{margin-top:3px;font-family:ED;font-size:23px;line-height:26px}.ogn.w{color:#fff;font-size:21px;line-height:25px;margin-top:10px;max-width:250px}
+.ogc{margin-top:3px;font-size:8.5px;line-height:11px;color:#4A4A47}.ogc.w{color:rgba(248,248,245,0.7);font-size:10px;line-height:13px;max-width:240px}
+.ogs{margin-top:auto;display:flex;align-items:center;gap:5px;font-size:6.5px;line-height:8px;color:#6F6F6A;white-space:nowrap}
+.ogs img{height:7px}.ogs i{width:1px;height:7px;background:rgba(17,18,20,.28)}
+.ogh{display:flex;justify-content:space-between;margin-bottom:3px;font-size:9px;line-height:12px}
+.og.dark{background:#0A0B0D;padding:14px 16px;display:flex;flex-direction:column}.ogi{width:30px;height:30px;border-radius:7px}
+.ogw{position:absolute;right:14px;bottom:12px;height:9px}
+.sab{position:relative;z-index:6;height:76px;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;background:#1C1C1E;border-bottom:0.5px solid rgba(255,255,255,.12)}
+.sab img{width:50px;height:50px;border-radius:11px}
+.sat{flex:1;display:flex;flex-direction:column}.sat b{font-size:15px;line-height:20px}.sat span{font-size:13px;line-height:18px;color:#8E8E93}
+.ver{font-size:16px;line-height:21px;font-weight:700;color:#0A84FF}
+.web{position:absolute;top:130px;left:0;right:0;bottom:92px;overflow:hidden}
+.whero{position:relative;height:188px;overflow:hidden}.whero img{width:100%;height:100%;object-fit:cover}
+.whero .hname{position:absolute;left:16px;right:16px;bottom:12px}
+.wpad{padding:12px 16px 0}.wpad.top{padding-top:20px}
+.wmeta{font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}.wmenu{margin-top:16px}
+.wicon{width:44px;height:44px;border-radius:10px;margin-bottom:16px}
+.wcta{position:absolute;left:0;right:0;bottom:92px;padding:12px 16px 12px;background:rgba(10,11,13,.94);border-top:0.5px solid rgba(255,255,255,0.12);z-index:5}
+.wcta .btn{margin-top:0}.wcta .bl{margin-top:8px}
+.sbb{position:absolute;left:0;right:0;bottom:0;height:92px;padding:8px 12px 0;background:#1C1C1E;border-top:0.5px solid rgba(255,255,255,.12);z-index:6}
+.sf{height:44px;border-radius:12px;background:#2C2C2E;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px}
+.su{display:flex;align-items:center;gap:5px}.aa{font-size:15px;font-weight:700}
+.code{height:50px;border-radius:12.5px;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:space-between;padding:0 16px;
+font-size:17px;line-height:22px}.code span{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}
+.fby{margin:8px 12px 0;font-size:13px;line-height:18px;color:rgba(248,248,245,0.7)}
+.grp.pad{padding:12px}
+.flab{font-size:13px;line-height:18px;font-weight:700;color:rgba(248,248,245,0.7)}
+.fld{margin-top:6px;height:50px;border-radius:12.5px;background:rgba(118,118,128,0.24);display:flex;align-items:center;padding:0 16px;font-size:17px}
+.vp .title+.sub{margin-bottom:16px}
+.shs{position:absolute;left:0;right:0;bottom:0;border-radius:26px 26px 0 0;background:#1C1C1E;padding:16px 16px 42px;z-index:7}
+.shh{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:0.5px solid rgba(255,255,255,.12)}
+.shh img{width:44px;height:44px;border-radius:10px}.shh>span{flex:1;display:flex;flex-direction:column}.shh b{font-size:15px;line-height:20px}
+.shh i{font-style:normal;font-size:13px;line-height:18px;color:#8E8E93}
+.apps{display:flex;justify-content:space-between;padding:20px 6px}.app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;line-height:16px;width:72px}
+.app i{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+.sha{height:50px;border-radius:12.5px;background:#2C2C2E;display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:17px}
+.ld{margin-top:22px;text-align:center;font-size:20px;line-height:25px;font-weight:700;color:rgba(255,255,255,.88)}
+.lt2{text-align:center;font-size:92px;line-height:100px;font-weight:700;color:rgba(255,255,255,.92)}
+.nfs{position:absolute;left:10px;right:10px;bottom:112px;display:flex;flex-direction:column;gap:8px}
+.nf{display:flex;gap:10px;padding:12px 14px;border-radius:22px;background:rgba(58,58,66,.72);border:0.5px solid rgba(255,255,255,.08)}
+.ni{width:38px;height:38px;border-radius:9px;flex:none}.ni.mail{background:#1D7CF2;display:flex;align-items:center;justify-content:center}
+.nt2{flex:1;min-width:0;display:flex;flex-direction:column;font-size:15px;line-height:20px}
+.nh{display:flex;justify-content:space-between;gap:8px}.nh b{font-weight:700}.nh i{flex:none;font-style:normal;font-size:13px;color:rgba(248,248,245,.6)}
+.lk1,.lk2{position:absolute;bottom:44px;width:50px;height:50px;border-radius:50%;background:rgba(58,58,66,.72);display:flex;align-items:center;justify-content:center}
+.lk1{left:46px}.lk2{right:46px}
+.seal{display:flex;align-items:center;justify-content:center;border-radius:50%;border:1.5px solid}
+.cel{position:absolute;left:0;right:0;top:0;height:852px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px;text-align:center}
+.cfel{position:absolute;top:278px;left:28px;right:28px;font-size:17px;line-height:22px;font-weight:700;color:rgba(248,248,245,0.7)}
+.cname{margin-top:16px;font-family:ED;font-size:44px;line-height:54px}.cname.k{color:#111214}
+.cwhere{margin-top:2px;font-size:15px;line-height:20px;color:rgba(248,248,245,0.7)}.cwhere.k{color:#4A4A47}
+.cbot{position:absolute;left:0;right:0;bottom:0;padding:0 16px 34px}.cbot .btn{margin-top:8px}
+.ctxt{font-size:15px;line-height:20px;color:rgba(248,248,245,0.7);text-align:center;padding:0 12px 16px}
+.stbar{position:relative;z-index:3;margin:2px 8px 0;height:2px;border-radius:1px;background:rgba(255,255,255,.35)}.stbar i{display:block;width:40%;height:2px;background:#fff}
+.sth{position:relative;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 12px}.sth>span:nth-child(2){flex:1;display:flex;gap:8px;align-items:baseline}
+.sth b{font-size:15px}.sth i{font-style:normal;font-size:13px;color:rgba(248,248,245,0.7)}
+.story{position:absolute;left:0;right:0;top:118px;height:656px;border-radius:12px;background:#F8F8F5;color:#111214;
+display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px 28px 24px}
+.stw{height:16px;margin-bottom:64px}
+.stn{margin-top:48px;font-family:ED;font-size:26px;line-height:33px}
+.sty{margin-top:6px;font-size:15px;line-height:20px;color:#4A4A47}.stl{margin-top:8px;font-size:15px;line-height:20px;font-weight:700}
+.ogs.st{margin-top:auto;font-size:11px;line-height:14px}.ogs.st img{height:11px}.ogs.st i{height:11px}
+.strep{position:absolute;left:12px;right:12px;bottom:34px;height:44px;display:flex;align-items:center;gap:12px}
+.strep>span:first-child{flex:1;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.5);display:flex;align-items:center;padding:0 16px;font-size:15px}
+.ccbox{padding:20px 0 0;display:flex;flex-direction:column;gap:16px;border-top:2px solid #141310}
+.cct{font-size:21px;line-height:26px;font-weight:700;color:#141310}
+.cc{display:flex;flex-direction:column;gap:2px;font-size:15px;line-height:20px;color:#4A4843}.cc b{font-size:17px;line-height:22px;color:#141310}
+.gbox{grid-column:span 3;display:flex;flex-direction:column}
+.gtab{display:flex;flex-direction:column;gap:14px;padding-top:16px;border-top:2px solid #141310}
+.gsub{margin:40px 0 12px;font-size:17px;line-height:22px;font-weight:700;color:#141310}
+.gr{display:grid;grid-template-columns:200px 1fr;gap:0 24px;align-items:baseline}
+.gr b{font-size:17px;line-height:22px;color:#141310}.gr span{font-size:15px;line-height:20px;color:#4A4843}
+</style></head><body>
+<h1>Compartir · de punta a punta (2 de 2)</h1><p class="intro">El Fundador se gana solo: Patio cuenta los días, lo celebra el día que cumple, el sello va a su ficha y se comparte con su enlace. A quien come le llega lo de sus lugares y, de otros, una promoción al día como&nbsp;mucho.</p><div class="sl">Ya eres Fundador</div><div class="g5"><div class="cap"><b>El último día</b>El recordatorio de siempre, «Menú de hoy», dice que hoy&nbsp;cumple.</div><div class="cap"><b>Al publicar ese día</b>El sello cae con un resorte y una vibración de éxito. Lo naranja es&nbsp;Compartir.</div><div class="cap"><b>En su ficha</b>Abajo de la foto, en tinta: rol, colonia y año. Nunca sobre la&nbsp;foto.</div><div class="cap"><b>Para presumirlo</b>Compartir arma la imagen para su estado o su historia, con su enlace escrito: trae más&nbsp;clientela.</div><div class="cap"><b>Sin revisar a mano</b>Como los puntos de Local Guides: la regla se cuenta, así que el sello llega&nbsp;solo.</div><div class="ph" style="background:linear-gradient(170deg,#2B2C35 0%,#15161B 55%,#0A0B0D 100%)"><div class="sb" style="color:#F8F8F5"><span></span><span><span class="ic" style="font-size:15px;color:#F8F8F5;">&#61960;</span><span class="ic" style="font-size:15px;color:#F8F8F5;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#F8F8F5;margin-left:5px">&#61831;</span></span></div><div class="ld">martes, 26 de enero</div><div class="lt2">12:02</div><div class="nfs"><div class="nf"><img class="ni" src="file:///Users/parco/Patio/assets/images/p-icon.png"><span class="nt2"><span class="nh"><b>Menú de hoy</b><i>12:00</i></span><span>Hoy cumples 4 semanas: publica tu menú y eres&nbsp;Fundador.</span></span></div></div><span class="lk1"><span class="ic" style="font-size:22px;color:#FFFFFF;">&#62236;</span></span><span class="lk2"><span class="ic" style="font-size:22px;color:#FFFFFF;">&#61915;</span></span><i class="home"></i></div><div class="ph" style="background:#0A0B0D"><div class="sb" style="color:#F8F8F5"><span>9:41</span><span><span class="ic" style="font-size:15px;color:#F8F8F5;">&#61960;</span><span class="ic" style="font-size:15px;color:#F8F8F5;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#F8F8F5;margin-left:5px">&#61831;</span></span></div><div class="cel"><div class="cfel">¡Felicidades!</div><span class="seal" style="width:112px;height:112px;border-color:#F8F8F5"><span class="ic" style="font-size:48px;color:#F8F8F5;">&#62789;</span></span><div class="cname">Fundador</div><div class="cwhere">Ampliación Granada&nbsp;·&nbsp;2027</div></div><div class="cbot"><div class="ctxt">Publicaste cada día que abriste, 4 semanas. Pro es tuyo 12 meses y tu sello ya sale en tu&nbsp;ficha.</div><div class="btn" style="background:#FF6A3D;color:#FFFFFF">Compartir</div><div class="btn" style="background:rgba(118,118,128,0.24);color:#F8F8F5">Listo</div></div><i class="home"></i></div><div class="ph" style="background:#0A0B0D"><div class="sb" style="color:#FFFFFF"><span>9:41</span><span><span class="ic" style="font-size:15px;color:#FFFFFF;">&#61960;</span><span class="ic" style="font-size:15px;color:#FFFFFF;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#FFFFFF;margin-left:5px">&#61831;</span></span></div><div class="hero"><img src="file:///Users/parco/Patio/assets/hero/botanica-2.jpg"><i class="scr"></i><i class="scb"></i><div class="hid"><div class="hname">Fonda Doña&nbsp;Mary</div><div class="hmeta"><span><b>240</b> seguidores · 450&nbsp;m · $95</span><span class="pill">Seguir</span></div></div></div><div class="hnav"><span><span class="gls"><span class="ic" style="font-size:20px;color:#FFFFFF;">&#61993;</span></span></span><span class="g2"><span class="gls"><span class="ic" style="font-size:20px;color:#FFFFFF;">&#62158;</span></span><span class="gls"><span class="ic" style="font-size:20px;color:#FFFFFF;">&#61865;</span></span><span class="gls"><span class="ic" style="font-size:20px;color:#FFFFFF;">&#61757;</span></span></span></div><div class="fcard"><div class="seal-row"><span class="ic" style="font-size:18px;color:#F8F8F5;">&#62789;</span><span><b>Fundador</b> · Ampliación Granada&nbsp;·&nbsp;2027</span></div><div class="mrow"><b>Comida corrida</b><span>$95</span></div><div class="msec">Sopa</div><div class="mi"><b>Sopa de fideo</b></div><div class="mi"><b>Consomé de pollo</b></div><div class="msec">Guisado</div><div class="mi"><b>Mole poblano con pollo</b><span>Con arroz rojo y&nbsp;frijoles</span></div><div class="mi"><b>Milanesa con papas</b></div></div><i class="home"></i></div><div class="ph" style="background:#000000"><div class="sb" style="color:#F8F8F5"><span>9:41</span><span><span class="ic" style="font-size:15px;color:#F8F8F5;">&#61960;</span><span class="ic" style="font-size:15px;color:#F8F8F5;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#F8F8F5;margin-left:5px">&#61831;</span></span></div><div class="stbar"><i></i></div><div class="sth"><span class="av sm">F</span><span><b>Fonda Doña Mary</b><i>hace 2&nbsp;min</i></span><span class="ic" style="font-size:22px;color:#FFFFFF;">&#62158;</span></div><div class="story"><img class="stw" src="file:///Users/parco/Patio/assets/images/logo-negro.png"><span class="seal" style="width:104px;height:104px;border-color:#111214"><span class="ic" style="font-size:44px;color:#111214;">&#62789;</span></span><div class="cname k">Fundador</div><div class="cwhere k">Ampliación Granada&nbsp;·&nbsp;2027</div><div class="stn">Fonda Doña&nbsp;Mary</div><div class="sty">Sígueme en Patio y te llega mi menú cada&nbsp;día.</div><div class="stl">patiosabe.com/l/DMRY</div><span class="ogs st"><img src="file:///Users/parco/Patio/assets/images/logo-negro.png"><i></i>Descubre qué comer cerca de&nbsp;ti.</span></div><div class="strep"><span>Responder</span><span class="ic" style="font-size:24px;color:#FFFFFF;">&#62327;</span></div><i class="home"></i></div><div class="ccbox"><div class="cct">Cómo lo cuenta Patio</div><div class="cc"><b>Los días que abres</b><span>Salen de tu horario. Cuenta el día que publicas tu menú antes de&nbsp;cerrar.</span></div><div class="cc"><b>Un día de gracia</b><span>Puedes fallar uno por semana. Nadie lo revisa a mano: Patio lo cuenta&nbsp;solo.</span></div><div class="cc"><b>Al cumplir 4 semanas</b><span>Pro es tuyo 12 meses y el sello se queda en tu ficha y en tu tarjeta del&nbsp;mapa.</span></div><div class="cc"><b>Solo el primer año</b><span>De Patio en tu colonia: por eso dice la colonia y el&nbsp;año.</span></div><div class="cc"><b>Compartir</b><span>Cuenta para «Trae a tu clientela», no para Fundador: así cada premio pide una sola&nbsp;cosa.</span></div></div></div><div class="sl">Lo que le llega a quien come</div><div class="g5 g4"><div class="cap"><b>Lo que le llega</b>De los lugares que sigue, su menú: gratis para el negocio. De uno que no sigue, una promoción al día como mucho: eso es&nbsp;Pro.</div><div class="cap"><b>Dónde lo apaga</b>En Notificaciones, «Promociones cerca», junto a lo que ya existe; lo nuevo es esa&nbsp;fila.</div><div class="cap span3"><b>Cómo lo hacen las grandes</b>Cada dato con su página en docs/research/compartir-auditoria-2026-12-29.md; revisado en la web, no en un&nbsp;teléfono.</div><div class="ph" style="background:linear-gradient(170deg,#2B2C35 0%,#15161B 55%,#0A0B0D 100%)"><div class="sb" style="color:#F8F8F5"><span></span><span><span class="ic" style="font-size:15px;color:#F8F8F5;">&#61960;</span><span class="ic" style="font-size:15px;color:#F8F8F5;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#F8F8F5;margin-left:5px">&#61831;</span></span></div><div class="ld">martes, 26 de enero</div><div class="lt2">12:45</div><div class="nfs"><div class="nf"><img class="ni" src="file:///Users/parco/Patio/assets/images/p-icon.png"><span class="nt2"><span class="nh"><b>Fonda Doña Mary</b><i>12:41</i></span><span>¡Ya hay menú! Hoy toca mole poblano con pollo y milanesa con&nbsp;papas.</span></span></div><div class="nf"><img class="ni" src="file:///Users/parco/Patio/assets/images/p-icon.png"><span class="nt2"><span class="nh"><b>Tacos El Güero · a 400&nbsp;m</b><i>12:20</i></span><span>2×1 en tacos al pastor, hoy hasta las&nbsp;6.</span></span></div></div><span class="lk1"><span class="ic" style="font-size:22px;color:#FFFFFF;">&#62236;</span></span><span class="lk2"><span class="ic" style="font-size:22px;color:#FFFFFF;">&#61915;</span></span><i class="home"></i></div><div class="ph" style="background:#0A0B0D"><div class="sb" style="color:#F8F8F5"><span>9:41</span><span><span class="ic" style="font-size:15px;color:#F8F8F5;">&#61960;</span><span class="ic" style="font-size:15px;color:#F8F8F5;margin-left:5px">&#63025;</span><span class="ic" style="font-size:18px;color:#F8F8F5;margin-left:5px">&#61831;</span></span></div><div class="nb"><span class="ic" style="font-size:20px;color:#F8F8F5;">&#61993;</span><b></b><span></span></div><div class="vp"><div class="sc"><div class="title">Notificaciones</div><div class="gl">Tus lugares</div><div class="grp"><div class="rw"><span class="bx"><span class="ic" style="font-size:22px;color:rgba(248,248,245,0.7);">&#62132;</span></span><span class="rt"><b>Menú de hoy</b><span>Cuando los lugares que sigues&nbsp;publican</span></span><span class="tg"><i></i></span></div><div class="rw"><span class="bx"><span class="ic" style="font-size:22px;color:rgba(248,248,245,0.7);">&#62603;</span></span><span class="rt"><b>Elegir lugares</b><span>Todas, Personalizadas o Ninguna, lugar por&nbsp;lugar</span></span><span class="cv"><span class="ic" style="font-size:17px;color:rgba(248,248,245,0.5);">&#62011;</span></span></div><div class="rw"><span class="bx"><span class="ic" style="font-size:22px;color:rgba(248,248,245,0.7);">&#62543;</span></span><span class="rt"><b>Promociones</b><span>De los lugares que&nbsp;sigues</span></span><span class="tg"><i></i></span></div><div class="rw"><span class="bx"><span class="ic" style="font-size:22px;color:rgba(248,248,245,0.7);">&#62576;</span></span><span class="rt"><b>Promociones cerca</b><span>De lugares que no sigues: una al día como&nbsp;mucho</span></span><span class="tg"><i></i></span></div></div><div class="gl">Tu comunidad</div><div class="grp"><div class="rw"><span class="bx"><span class="ic" style="font-size:22px;color:rgba(248,248,245,0.7);">&#61971;</span></span><span class="rt"><b>Comentarios y seguidores</b><span>Cuando comentan tus reseñas, te siguen o guardan tus&nbsp;listas</span></span><span class="tg"><i></i></span></div></div></div></div><i class="home"></i></div><div class="gbox"><div class="gtab"><div class="gr"><b>Instagram</b><span>«Seguir e invitar a amigos», en el menú del perfil. Su enlace abre la app o, sin ella, una página con el&nbsp;perfil.</span></div><div class="gr"><b>WhatsApp</b><span>«Invitar a un amigo», en Ajustes. La tarjeta dice quién&nbsp;invita.</span></div><div class="gr"><b>Uber y DiDi Food</b><span>La invitación cuenta al primer viaje o al primer pedido. DiDi la llama «Comparte y&nbsp;gana».</span></div><div class="gr"><b>Spotify</b><span>La canción se ve y se oye en la página sin la app; un botón abre la&nbsp;app.</span></div><div class="gr"><b>Local Guides</b><span>Los puntos se suman solos; la insignia sale en el perfil desde el nivel&nbsp;4.</span></div><div class="gr"><b>Duolingo y Strava</b><span>Celebran el logro en el momento, con animación, y dan una imagen para&nbsp;historias.</span></div><div class="gr"><b>Yelp Elite</b><span>La insignia la da un consejo a mano, cada enero. Patio la cuenta&nbsp;solo.</span></div><div class="gr"><b>Airbnb</b><span>Cerró su programa de invitaciones; los cupones ya enviados valen hasta&nbsp;vencer.</span></div></div><div class="gsub">Lo que ya existe en Patio</div><div class="gtab"><div class="gr"><b>Invitaciones</b><span>A otro negocio, a tu fonda y a tus amigos, con código de seis y «Tengo un código» (16 dic). El enlace patio://invita/ ya abre el código&nbsp;puesto.</span></div><div class="gr"><b>Compartir la ficha</b><span>«Imagen del menú» y «Enlace a tu ficha». El enlace hoy es patio://, que WhatsApp no deja&nbsp;tocar.</span></div><div class="gr"><b>Correos</b><span>Quién se unió con tu invitación, el mes de Pro ganado y «Que tus clientes te sigan». Sus botones irán a la web en cuanto exista; hoy, en prueba: falta Resend con su&nbsp;dominio.</span></div><div class="gr"><b>Avisos</b><span>«¡Ya hay menú! Hoy toca…» y tus promociones, a quien te sigue. Lo nuevo es «Promociones&nbsp;cerca».</span></div><div class="gr"><b>El dominio</b><span>patiosabe.com y patiosabe.mx ya son tuyos. La web no está publicada&nbsp;todavía.</span></div></div></div></div><h2>Lo que falta, en orden</h2><div class="q5"><div class="qc"><b>1 · La página</b><span>patiosabe.com con /l/, /lista/ e /invita/: lo de hoy y un solo botón. En Cloudflare Pages, sin&nbsp;costo.</span></div><div class="qc"><b>2 · La tarjeta</b><span>La hoja del menú de hoy en 1200 × 630, de menos de 600 KB, con dirección nueva cada día para que no salga la de&nbsp;ayer.</span></div><div class="qc"><b>3 · Que abra la app</b><span>Dos archivos en el dominio y un build nuevo con el dominio puesto, para iPhone y&nbsp;Android.</span></div><div class="qc"><b>4 · Quién trajo a quién</b><span>Android: Install Referrer, sin pagar. iPhone: el primer lugar que sigue quien llega nuevo, y el código. Firebase Dynamic Links se apaga el 11 de enero: no se&nbsp;usa.</span></div><div class="qc"><b>5 · Lo nuevo en la app</b><span>El enlace en lugar de patio://, la celebración y el sello, «Promociones cerca» y los avisos de quién&nbsp;llegó.</span></div></div><h2>De dónde sale</h2><div class="q5"><div class="qc"><b>Jev · el mensaje</b><span>Con la tarjeta y un solo enlace: confía 42 %, igual que con las tiendas (43 %); lo entiende 77 % contra 13 % y publicaría esta semana 84 % contra&nbsp;5 %.</span></div><div class="qc"><b>Jev · Fundador</b><span>La pantalla que ya lo da: lo compartiría 76 %; con «Reclamar mi sello», 21 %. «Reclamar» se siente un poco más ganado: 48 % contra&nbsp;41 %.</span></div><div class="qc"><b>Jev · en iPhone</b><span>Tras bajar Patio desde la página: buscarla por su nombre, 3.1 de 4; pegar el enlace, 3.0; volver a tocarlo, 2.3. Abrir sola, 3.0: no hace falta&nbsp;pagar.</span></div><div class="qc"><b>Lo de antes</b><span>El 16 dic, sin tarjeta y con quehayhoy.mx, un solo enlace convencía al 2–4 %. Las apps grandes hacen lo de esta&nbsp;página.</span></div><div class="qc"><b>Tú</b><span>«¿Cómo va a tener botón si es un mensaje?», que llega por WhatsApp a donde sea, la animación del Fundador contada sola y su sello en la&nbsp;ficha.</span></div></div>
+<script>document.fonts.ready.then(()=>{document.body.dataset.h=Math.ceil(document.documentElement.scrollHeight)})</script>
+</body></html>

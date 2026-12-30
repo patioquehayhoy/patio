@@ -419,7 +419,8 @@ alter table public.collection_places
   ese host manda a `/app`. Probarlo también dentro de Instagram.
 - **Instalación diferida**: Android con Install Referrer (`expo-application`,
   `getInstallReferrerAsync`, módulo nativo → build); iOS con el banner inteligente. Firebase
-  Dynamic Links cerró el 25 ago 2025.
+  Dynamic Links se apaga el 11 de enero de 2027 (corregido el 29 dic 2026 con su página de
+  preguntas, https://firebase.google.com/support/dynamic-links-faq; antes decía 25 ago 2025): no se usa.
 - **Imagen**: función de Supabase con `@vercel/og` (ejemplo oficial; la imagen sí se puede
   servir desde su dominio), 1200 × 630 en JPG < 300 KB, guardada en Storage y versionada por
   `updated_at`. WhatsApp pide `<head>` en los primeros 300 KB, imagen < 600 KB, ≥ 300 px

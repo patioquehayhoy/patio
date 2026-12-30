@@ -11,9 +11,9 @@ import { noWidow } from '@/lib/typography';
 
 /**
  * «Invitaciones» en Ajustes (16 dic 2026, lib/invites.ts), la misma pieza en los dos papeles.
- * Comensal: «Invita a tus amigos» e «Invita a tu fonda». Negocio: «Invita al negocio de al lado»
- * (Jev: se entiende más que «Invita a otro negocio», 36 % contra 29 %; solo quien es dueño
- * principal: el mes de Pro es de su plan). «Tengo un código» se ve los primeros 30 días de la
+ * Comensal: «Invita a tus amigos» e «Invita a tu fonda». Negocio: «Invita a otro negocio» (Parco,
+ * 29 dic: la invitación viaja por WhatsApp a cualquier colonia; Jev prefería «al lado»,
+ * 36 % contra 29 % el 16 dic; solo quien es dueño principal: el mes de Pro es de su plan). «Tengo un código» se ve los primeros 30 días de la
  * cuenta, que es cuando un código sirve, y sin cuenta (se usa al entrar). Lo que dibuja llega con
  * lo demás de Ajustes (`useSettings`, lib/settings-state.ts): nada aparece después.
  */
@@ -39,7 +39,7 @@ export function InviteSettings({ role, canInvite = true, state }: { role: 'foodi
   const business = role === 'fondero';
   const rows = [
     signedIn && canInvite && business && (
-      <SettingsRow key="negocio" c={sc} icon="person-add-outline" title="Invita al negocio de al lado" sub={referralLine('negocio', referrals)} onPress={() => { void invite('negocio'); }} />
+      <SettingsRow key="negocio" c={sc} icon="person-add-outline" title="Invita a otro negocio" sub={referralLine('negocio', referrals)} onPress={() => { void invite('negocio'); }} />
     ),
     signedIn && !business && (
       <SettingsRow key="amigos" c={sc} icon="person-add-outline" title="Invita a tus amigos" sub={referralLine('amigos', referrals)} onPress={() => { void invite('amigos'); }} />

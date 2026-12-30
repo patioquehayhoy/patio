@@ -92,6 +92,9 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Crear/configurar YouTube con `hola@patiosabe.com` cuando Workspace sea elegible (30 días desde el alta o pago anticipado de US$30).
 - [ ] Desplegar la web pública; después apuntar `patiosabe.com` y redirigir `patiosabe.mx`.
 - [ ] Cambiar enlaces compartidos de `patio://` a HTTPS público cuando exista la web.
+  - 29 dic 2026: el recorrido completo está en `docs/design/compartir-1-2026-12-29.png` y
+    `compartir-2-2026-12-29.png` (un solo enlace de patiosabe.com para menú, lugar, lista e
+    invitación; página sin Patio, la app con Patio, quién trajo a quién). Espera el sí de Parco.
 - [ ] Hacer búsqueda fonética/figurativa en MARCia/Marcanet para `Patio` y `Patio sabe`.
 - [ ] Con titular y resultados confirmados, evaluar registro IMPI en clases 9 y 42; clase 35 queda opcional. No pagar todavía.
 - [ ] **Parco decide la letra de la marca:** Condensed, Neue Montreal o Monument (`docs/design/estilo-redes-patiosabe-2026-12-26.png`)

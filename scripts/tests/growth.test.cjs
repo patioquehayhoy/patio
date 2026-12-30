@@ -210,7 +210,7 @@ test('invites: each message says who gains what, with both stores and where the 
   assert.match(read('components/invite-settings.tsx'), /title="Tengo un código"/);
   assert.match(read('app/entrada.tsx'), /<TextButton label="Tengo un código" onDark onPress=\{handleCode\}/);
   assert.match(read('app/entrada.tsx'), /const handleCode = \(\) => \{ router\.push\('\/codigo'\); \};/);
-  // «Invita al negocio de al lado» solo lo ve el dueño principal: los dos ganan de verdad.
+  // «Invita a otro negocio» solo lo ve el dueño principal: los dos ganan de verdad.
   assert.match(invites.inviteMessage('negocio', 'K7M2QX'), /los dos ganamos un mes de Patio Pro/);
   // El comensal que invita a su fonda no gana Pro: solo la fonda.
   assert.match(invites.inviteMessage('fonda', 'K7M2QX'), /ganas un mes de Patio Pro/);
@@ -246,9 +246,9 @@ test('invites: the business signs with its name, a person with their public name
   await f.invites.shareInvite('negocio');
   await f.invites.shareInvite('fonda');
   assert.ok(f.shared.slice(3).every((message) => message.endsWith(f.invites.INVITE_STEP)));
-  // El negocio invita al de al lado (Jev: se entiende más que «otro negocio», 36 % contra 29 %).
-  assert.match(read('components/invite-settings.tsx'), /title="Invita al negocio de al lado"/);
-  assert.doesNotMatch(read('components/invite-settings.tsx'), /title="Invita a otro negocio"/);
+  // El negocio invita a otro negocio (Parco, 29 dic: la invitación viaja por WhatsApp a donde sea).
+  assert.match(read('components/invite-settings.tsx'), /title="Invita a otro negocio"/);
+  assert.doesNotMatch(read('components/invite-settings.tsx'), /negocio de al lado"/);
 });
 
 test('invites: the settings line says what already happened, or what the invitation gives', () => {

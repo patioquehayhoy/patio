@@ -25,10 +25,12 @@ const RULE = 'rgba(17,18,20,0.12)';
 
 export { posterFromMenu, type PosterData } from '@/lib/poster-data';
 
-// Patio completo en la firma, en tinta (Marca 03): 880 × 161, de 11 de alto junto a la frase de 12/16.
+// Patio completo en la firma, en tinta (Marca 03): 880 × 161, de 10 de alto junto a la frase de 11/14, el
+// Caption 2 de Apple (Parco, 30 dic 2026: «Dos pasos menos» del still de la firma).
 const WORDMARK = require('../assets/images/logo-negro.png');
-const WORDMARK_HEIGHT = 11;
+const WORDMARK_HEIGHT = 10;
 const SIGN = 'Descubre qué comer cerca de ti.';
+const signType = { fontSize: 11, lineHeight: 14, fontWeight: '400' } as const;
 
 const NAMES = [Type.celebration, Type.story, Type.storyTitle] as const;
 const TITLES = [Type.section, Type.headline] as const;
@@ -50,7 +52,7 @@ const SAMPLES: Record<SampleKey, { style: TextStyle; editorial?: boolean }> = {
   where: { style: Type.body },
   title0: { style: TITLES[0] },
   title1: { style: TITLES[1] },
-  sign: { style: Type.caption },
+  sign: { style: signType },
 };
 const SAMPLE_KEYS = Object.keys(SAMPLES) as SampleKey[];
 // Neue Montreal y Editorial New (hhea y altura de mayúscula); la del sistema se parece a la primera.
@@ -217,7 +219,7 @@ function Measure({ content, onMeasured }: { content: Content; onMeasured: (measu
       names: [name(0), name(1), name(2)],
       where: whereBox ? trimmed(whereBox, trims.where) : 0,
       prices: content.prices.map((_, i) => box(`price${i}`)),
-      signature: Math.max(WORDMARK_HEIGHT, trimmed(Type.caption.lineHeight, trims.sign)),
+      signature: Math.max(WORDMARK_HEIGHT, trimmed(signType.lineHeight, trims.sign)),
       blocks: content.blocks.map((block, i) => ({
         label: block.label,
         carta: block.carta,
@@ -269,7 +271,7 @@ function Measure({ content, onMeasured }: { content: Content; onMeasured: (measu
           <Text style={Type.body} {...probe('where')}>Hxg</Text>
           <Text style={Type.section} {...probe('title0')}>Hxg</Text>
           <Text style={Type.headline} {...probe('title1')}>Hxg</Text>
-          <Text style={Type.caption} {...probe('sign')}>Hxg</Text>
+          <Text style={s.signText} {...probe('sign')}>Hxg</Text>
         </>
       )}
       <Text style={Type.celebration} allowFontScaling={false} onLayout={measure('name0')}>{headline(content.name)}</Text>
@@ -362,7 +364,7 @@ function SheetPage({ built, sheet, page, onMedia }: { built: Built; sheet: Sheet
           <View style={s.sign}>
             <Image source={WORDMARK} style={s.wordmark} resizeMode="contain" />
             <View style={s.bar} />
-            <Text style={[Type.caption, s.mute, s.shrink, cut(trims.sign)]} allowFontScaling={false}>{noWidow(SIGN)}</Text>
+            <Text style={[s.signText, s.mute, s.shrink, cut(trims.sign)]} allowFontScaling={false}>{noWidow(SIGN)}</Text>
           </View>
         </View>
       )}
@@ -512,5 +514,6 @@ const s = StyleSheet.create({
   footCompact: { paddingTop: SPACE.footCompact },
   sign: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   wordmark: { height: WORDMARK_HEIGHT, aspectRatio: 880 / 161, tintColor: LIGHT.ink },
-  bar: { width: 1, height: 10, backgroundColor: 'rgba(17,18,20,0.28)' },
+  signText: { ...signType },
+  bar: { width: 1, height: 9, backgroundColor: 'rgba(17,18,20,0.28)' },
 });

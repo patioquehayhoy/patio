@@ -50,7 +50,7 @@ still `docs/design/poster-hojas-firma-chica-2026-12-28.png`; detalle en
 - La fecha primero y fija; el número de hoja en naranja solo si hay más de una.
 - Portada con foto o logo de 56, nombre en Editorial 44 → 32 → 26, colonia y
   horario del día.
-- Firma abajo de la última, a 32 de la orilla, en 12/16 con el logo de 11, sin
+- Firma abajo de la última, a 32 de la orilla, en 11/14 con el logo de 10, sin
   enlace ni @.
 - Nada se corta. No crecen con la letra grande; VoiceOver lee cada hoja completa.
 

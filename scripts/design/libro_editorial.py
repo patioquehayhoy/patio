@@ -257,24 +257,24 @@ def pmark(hh):
 fig = ('<div class="a tz" style="left:560px;top:236px;width:920px">'
        '<div class="tz-r tz-h"><span></span><span>Medida</span><span>Impreso</span><span>Dónde</span></div>'
        '<p class="gl">Logotipo</p>'
-       + tz_row(logo(22), 'Mínimo · 11&nbsp;pt de&nbsp;alto', '4&nbsp;mm de&nbsp;alto', 'La firma de las hojas del&nbsp;menú')
+       + tz_row(logo(20), 'Mínimo · 10&nbsp;pt de&nbsp;alto', '3.5&nbsp;mm de&nbsp;alto', 'La firma de las hojas del&nbsp;menú')
        + tz_row(logo(84), 'Máximo · 3/5 del&nbsp;ancho', '3/5 del&nbsp;ancho', 'Entrada y acceso: 230 de&nbsp;393')
        + '<p class="gl" style="margin-top:24px">La P sola</p>'
        + tz_row(pmark(32), 'Mínimo · 16&nbsp;pt de&nbsp;alto', '6&nbsp;mm de&nbsp;alto', 'Firma de una pieza y&nbsp;favicon')
        + tz_row(pmark(132), 'Máximo · 2/5 del&nbsp;ancho', '2/5 del&nbsp;ancho', 'El arranque: 145 de&nbsp;393')
        + '</div>')
-put('p-m03b', page('p-m03b', 1, '<b>Tamaños.</b> El logotipo, desde 11 de alto; la P sola, desde&nbsp;16.',
+put('p-m03b', page('p-m03b', 1, '<b>Tamaños.</b> El logotipo, desde 10 de alto; la P sola, desde&nbsp;16.',
     lee('Se mide el alto; el ancho sale de la proporción del archivo. Aquí, todo al&nbsp;doble.',
-        ['<b>La P sola pide más</b>Sin la palabra al lado necesita 16&nbsp;pt; el logotipo se lee desde&nbsp;11.',
-         '<b>Impreso, los mismos puntos</b>11&nbsp;pt son 4&nbsp;mm y 16&nbsp;pt, 6&nbsp;mm.',
+        ['<b>La P sola pide más</b>Sin la palabra al lado necesita 16&nbsp;pt; el logotipo se lee desde&nbsp;10.',
+         '<b>Impreso, los mismos puntos</b>10&nbsp;pt son 3.5&nbsp;mm y 16&nbsp;pt, 6&nbsp;mm.',
          '<b>El ícono lo escala el sistema</b>Del archivo de 1024 a cada tamaño de iOS y&nbsp;Android.']), fig))
 
 # Usos: el nombre del tema primero, como en el resto del libro.
 s = get('p-m03')
 s = s.replace('<b>Logotipo.</b> Se usa como se entrega; cualquier cambio invalida la&nbsp;pieza.',
               '<b>Usos del logotipo.</b> Se usa como se entrega; cualquier cambio invalida la&nbsp;pieza.')
-s = s.replace('ni baja de 24&nbsp;px.', 'ni baja de 11 de&nbsp;alto.')
-assert 'Usos del logotipo' in s and '11 de&nbsp;alto' in s
+s = s.replace('ni baja de 24&nbsp;px.', 'ni baja de 10 de&nbsp;alto.')
+assert 'Usos del logotipo' in s and '10 de&nbsp;alto' in s
 put('p-m03', s)
 s = get('p-m02b')
 s = s.replace('<b>La P sola.</b> Firma donde ya se sabe que es&nbsp;Patio.', '<b>Usos de la P.</b> Firma donde ya se sabe que es&nbsp;Patio.')

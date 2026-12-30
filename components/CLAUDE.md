@@ -10,7 +10,7 @@ dejó de ser una imagen larga: son hojas de 9:16 (360 × 640; 1080 × 1920 en la
 - Las demás: el título con sus secciones («Sopas · Guisados») en 21 o, si alguna no cabe en dos renglones, todas en 17.
 - Una sección se parte con dos platillos o más de cada lado. Si con el nombre un paso más chico cabe en una hoja menos, va así;
   con cuatro hojas o más, la portada lleva el índice.
-- La firma, abajo de la última, a 32 de la orilla: «Patio | Descubre qué comer cerca de ti.» en 12/16 con el logo de 11, sin
+- La firma, abajo de la última, a 32 de la orilla: «Patio | Descubre qué comer cerca de ti.» en 11/14 con el logo de 10 (Parco, 30 dic 2026), sin
   enlace ni @ (Jev: 72 %). Se descartaron el estilo Divan y la P sola.
 - El aire se mide de mayúscula a línea base, como el still: cada letra mide en el teléfono lo que le sobra (`onTextLayout`) y lo
   pierde con márgenes negativos (`cut`). Qué va en cada hoja lo deciden reglas puras (`lib/poster-pages.ts`) con lo que mide una

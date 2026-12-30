@@ -15,13 +15,18 @@ import { join } from 'node:path';
 const OUT = process.argv[2] ?? 'capturas';
 const SHOTS = process.argv.slice(3).map((arg) => {
   const [name, rest] = arg.includes('=') ? arg.split('=') : [arg.replace(/[^a-z0-9]+/gi, '-'), arg];
-  const [route, scroll] = rest.split('@');
-  return { name, route, scroll: Number(scroll ?? 0) };
+  // nombre=/ruta@desplazamiento!Texto!Otro: toca, en orden, lo que dice ese texto antes de la foto.
+  const [path, ...taps] = rest.split('!');
+  const [route, scroll] = path.split('@');
+  return { name, route, scroll: Number(scroll ?? 0), taps };
 });
 const BASE = 'http://localhost:8099';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9334;
 const LIGHT = process.env.PATIO_CLARO === '1';
+// PATIO_TELEFONO=1 (30 dic 2026): como un iPhone de verdad, con la muesca y la barra de inicio (59 arriba, 34 abajo),
+// la hora, la señal y la batería encima, y la rayita de abajo. Así ninguna captura sale cortada arriba.
+const PHONE = process.env.PATIO_TELEFONO === '1';
 mkdirSync(OUT, { recursive: true });
 
 const chrome = spawn(CHROME, [
@@ -73,6 +78,24 @@ const SCROLL = (y) => `(() => {
   return all.length;
 })()`;
 
+// La barra de estado y la de inicio, del color del texto de la pantalla (lo decide el fondo de arriba).
+const STATUS = `(() => {
+  const m = document.querySelector('meta[name=viewport]'); if (m && !m.content.includes('viewport-fit')) m.content += ',viewport-fit=cover';
+  const top = document.elementFromPoint(196, 30); let bg = 'rgb(255,255,255)', el = top;
+  while (el) { const c = getComputedStyle(el).backgroundColor; if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') { bg = c; break; } el = el.parentElement; }
+  const img = document.elementsFromPoint(196, 30).some((e) => e.tagName === 'IMG' || getComputedStyle(e).backgroundImage.includes('url('));
+  const [r, g, b] = bg.match(/\\d+/g).map(Number); const dark = img || (r * 0.299 + g * 0.587 + b * 0.114) < 140;
+  const ink = dark ? '#fff' : '#000';
+  const bar = document.createElement('div');
+  bar.style.cssText = 'position:fixed;left:0;right:0;top:0;height:54px;z-index:99999;pointer-events:none;display:flex;align-items:center;justify-content:space-between;padding:4px 34px 0 52px;font:600 17px/22px -apple-system,system-ui,sans-serif;color:' + ink;
+  bar.innerHTML = '<span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="12" viewBox="0 0 18 12" fill="' + ink + '"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="' + ink + '"><path d="M8 2.3c2.3 0 4.4.9 6 2.4l1.2-1.3C13.3 1.6 10.8.5 8 .5S2.7 1.6.8 3.4L2 4.7c1.6-1.5 3.7-2.4 6-2.4zm0 3.6c1.3 0 2.5.5 3.5 1.3l1.2-1.3C11.4 4.8 9.8 4.1 8 4.1s-3.4.7-4.7 1.8l1.2 1.3c1-.8 2.2-1.3 3.5-1.3zm0 3.6c.5 0 .9.2 1.2.5L8 11.5 6.8 10c.3-.3.7-.5 1.2-.5z"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="' + ink + '" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="' + ink + '"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="' + ink + '" opacity=".4"/></svg></span>';
+  document.body.appendChild(bar);
+  const home = document.createElement('div');
+  home.style.cssText = 'position:fixed;left:50%;bottom:8px;width:139px;height:5px;margin-left:-69.5px;border-radius:3px;z-index:99999;pointer-events:none;background:' + ink;
+  document.body.appendChild(home);
+  return dark;
+})()`;
+
 await send('Page.enable');
 await send('Network.enable');
 await send('Network.setCacheDisabled', { cacheDisabled: true });
@@ -80,11 +103,20 @@ await send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.
 await send('Page.addScriptToEvaluateOnNewDocument', { source: `document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent=${JSON.stringify(FONTS)};document.head.appendChild(s);});` });
 await send('Runtime.enable');
 await send('Emulation.setDeviceMetricsOverride', { width: 393, height: 852, deviceScaleFactor: 2, mobile: true });
+if (PHONE) {
+  try { await send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 59, bottom: 34, left: 0, right: 0 } }); }
+  catch (error) { console.log('sin márgenes del teléfono:', error.message); }
+}
 await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: LIGHT ? 'light' : 'dark' }] });
 for (const shot of SHOTS) {
   await send('Page.navigate', { url: BASE + shot.route });
   await wait(7000);
+  for (const text of shot.taps) {
+    await send('Runtime.evaluate', { expression: `(() => { const el = [...document.querySelectorAll('div,span,a,button')].reverse().find((e) => e.textContent.trim() === ${JSON.stringify(text)}); if (el) el.click(); return !!el; })()` });
+    await wait(1500);
+  }
   if (shot.scroll) { await send('Runtime.evaluate', { expression: SCROLL(shot.scroll) }); await wait(1200); }
+  if (PHONE) await send('Runtime.evaluate', { expression: STATUS });
   const image = await send('Page.captureScreenshot', { format: 'png' });
   writeFileSync(join(OUT, `${shot.name}.png`), Buffer.from(image.data, 'base64'));
   console.log(shot.name, shot.route, shot.scroll || '');

@@ -1,0 +1,11534 @@
+{
+ "estudio": {
+  "nombre": "formula-red",
+  "app": {
+   "comensal": "Una app de celular donde las fondas, cocinas económicas, taquerías y personas que venden comida en una colonia de la Ciudad de México publican su menú del día; la gente cercana lo ve en un mapa.",
+   "negocio": "Una app de celular donde un negocio de comida publica su menú del día; la gente cercana lo ve en un mapa y el negocio puede mandar el enlace de su menú a quien quiera."
+  },
+  "preguntas": [
+   {
+    "id": "c1_dias",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "texto": "Una app te muestra el menú de hoy de las fondas a pie de donde estás. ¿Cuántos días por semana la abrirías? Contesta con la de las `opciones` que más se parece a lo que de verdad harías.",
+    "opciones": {
+     "o1": "0 o 1 día",
+     "o2": "2 o 3 días",
+     "o3": "4 o 5 días",
+     "o4": "Todos los días hábiles"
+    }
+   },
+   {
+    "id": "c2_menus_minimos",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "texto": "¿Cuántos menús de hoy cerca de ti necesitas ver para sentir que vale la pena abrirla? Contesta con la de las `opciones` que más se parece a lo que de verdad harías.",
+    "opciones": {
+     "o1": "1 o 2",
+     "o2": "3 o 4",
+     "o3": "De 5 a 7",
+     "o4": "8 o más"
+    }
+   },
+   {
+    "id": "c3_fichas",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "texto": "La abres una vez y ves los menús de hoy cerca. ¿Cuántos abrirías a detalle en esa visita? Contesta con la de las `opciones` que más se parece a lo que de verdad harías.",
+    "opciones": {
+     "o1": "1",
+     "o2": "2 o 3",
+     "o3": "4 o 5",
+     "o4": "Más de 5"
+    }
+   },
+   {
+    "id": "c4_whatsapp",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "texto": "Tu fonda de siempre te manda por WhatsApp el enlace de su menú del día. ¿Qué harías? Contesta con la de las `opciones` que más se parece a lo que de verdad harías.",
+    "opciones": {
+     "o1": "Lo ignoro",
+     "o2": "Lo abro y ya",
+     "o3": "Lo abro y sigo a la fonda",
+     "o4": "Lo abro, sigo a la fonda y lo reenvío"
+    }
+   },
+   {
+    "id": "n5_vistas",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "texto": "¿Cuántas personas tendrían que ver tu menú el día que lo publicas para que sigas publicando diario? Contesta con la de las `opciones` que más se parece a lo que de verdad harías.",
+    "opciones": {
+     "o1": "Menos de 10",
+     "o2": "De 10 a 20",
+     "o3": "De 20 a 40",
+     "o4": "Más de 40"
+    }
+   },
+   {
+    "id": "n6_enlace",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "texto": "¿A cuántas personas (clientes, amigos, familia) les mandarías el enlace de tu menú en el primer mes? Contesta con la de las `opciones` que más se parece a lo que de verdad harías.",
+    "opciones": {
+     "o1": "De 0 a 5",
+     "o2": "De 5 a 15",
+     "o3": "De 15 a 40",
+     "o4": "Más de 40"
+    }
+   },
+   {
+    "id": "n7_dias_publica",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "texto": "Publicar tu menú no te toma más de un minuto. ¿Cuántos días de la semana lo publicarías? Contesta con la de las `opciones` que más se parece a lo que de verdad harías.",
+    "opciones": {
+     "o1": "1 o 2 días",
+     "o2": "3 días",
+     "o3": "4 o 5 días",
+     "o4": "Todos los días que abro"
+    }
+   },
+   {
+    "id": "n8_semanas",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "texto": "¿Cuántas semanas seguidas tendrías que ver que la gente mira tu menú antes de que publicarlo se te vuelva costumbre? Contesta con la de las `opciones` que más se parece a lo que de verdad harías.",
+    "opciones": {
+     "o1": "1 semana",
+     "o2": "2 semanas",
+     "o3": "3 o 4 semanas",
+     "o4": "Más de 4 semanas"
+    }
+   }
+  ]
+ },
+ "vueltas": 4,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.065,
+      "o3": 0.2575,
+      "o4": 0.6675
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.09000000000000001,
+      "o2": 0.355,
+      "o3": 0.37,
+      "o4": 0.185
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.075,
+      "o2": 0.5575,
+      "o3": 0.3025,
+      "o4": 0.065
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.015,
+      "o2": 0.3425,
+      "o3": 0.5225,
+      "o4": 0.12
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.04,
+      "o2": 0.155,
+      "o3": 0.2625,
+      "o4": 0.5425
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.14750000000000002,
+      "o2": 0.4325,
+      "o3": 0.2975,
+      "o4": 0.1225
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.22999999999999998,
+      "o2": 0.5225,
+      "o3": 0.2125,
+      "o4": 0.035
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.022500000000000003,
+      "o2": 0.3125,
+      "o3": 0.49,
+      "o4": 0.17500000000000002
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.025,
+      "o2": 0.057499999999999996,
+      "o3": 0.16,
+      "o4": 0.7575
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.1075,
+      "o2": 0.365,
+      "o3": 0.3225,
+      "o4": 0.205
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.12,
+      "o2": 0.4275,
+      "o3": 0.31,
+      "o4": 0.14250000000000002
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0275,
+      "o2": 0.3075,
+      "o3": 0.46749999999999997,
+      "o4": 0.1975
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.04,
+      "o2": 0.095,
+      "o3": 0.1625,
+      "o4": 0.7025
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.18000000000000002,
+      "o2": 0.36249999999999993,
+      "o3": 0.28500000000000003,
+      "o4": 0.1725
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.095,
+      "o2": 0.48,
+      "o3": 0.31,
+      "o4": 0.11499999999999999
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.022500000000000003,
+      "o2": 0.2175,
+      "o3": 0.56,
+      "o4": 0.2
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.07,
+      "o3": 0.2425,
+      "o4": 0.6775
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.125,
+      "o2": 0.3825,
+      "o3": 0.35000000000000003,
+      "o4": 0.14250000000000002
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.057499999999999996,
+      "o2": 0.4,
+      "o3": 0.385,
+      "o4": 0.1575
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.1975,
+      "o3": 0.49999999999999994,
+      "o4": 0.29250000000000004
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.017499999999999998,
+      "o3": 0.09,
+      "o4": 0.88
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.085,
+      "o2": 0.3175,
+      "o3": 0.37250000000000005,
+      "o4": 0.225
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.065,
+      "o2": 0.345,
+      "o3": 0.41500000000000004,
+      "o4": 0.175
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.015000000000000001,
+      "o2": 0.22749999999999998,
+      "o3": 0.5225,
+      "o4": 0.235
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.02,
+      "o2": 0.0925,
+      "o3": 0.2625,
+      "o4": 0.625
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.065,
+      "o2": 0.34500000000000003,
+      "o3": 0.40499999999999997,
+      "o4": 0.185
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.09,
+      "o2": 0.49,
+      "o3": 0.3375,
+      "o4": 0.0825
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.2575,
+      "o3": 0.47750000000000004,
+      "o4": 0.2525
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.07,
+      "o3": 0.2525,
+      "o4": 0.665
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.125,
+      "o2": 0.39999999999999997,
+      "o3": 0.35,
+      "o4": 0.125
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.08499999999999999,
+      "o2": 0.46,
+      "o3": 0.35250000000000004,
+      "o4": 0.10250000000000001
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.02,
+      "o2": 0.27999999999999997,
+      "o3": 0.57,
+      "o4": 0.13
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.21750000000000003,
+      "o2": 0.3325,
+      "o3": 0.22,
+      "o4": 0.22999999999999998
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.17750000000000002,
+      "o2": 0.4325,
+      "o3": 0.295,
+      "o4": 0.095
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.3425,
+      "o2": 0.5225,
+      "o3": 0.12,
+      "o4": 0.015000000000000001
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.052500000000000005,
+      "o2": 0.3625,
+      "o3": 0.4425,
+      "o4": 0.14250000000000002
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.2375,
+      "o2": 0.33999999999999997,
+      "o3": 0.17250000000000001,
+      "o4": 0.25
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.3025,
+      "o2": 0.35750000000000004,
+      "o3": 0.235,
+      "o4": 0.10500000000000001
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.47,
+      "o2": 0.4425,
+      "o3": 0.0675,
+      "o4": 0.02
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.1625,
+      "o2": 0.5,
+      "o3": 0.2775,
+      "o4": 0.06
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.16999999999999998,
+      "o2": 0.26,
+      "o3": 0.1925,
+      "o4": 0.3775
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.195,
+      "o2": 0.4275,
+      "o3": 0.2525,
+      "o4": 0.125
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.37749999999999995,
+      "o2": 0.5075000000000001,
+      "o3": 0.1,
+      "o4": 0.015000000000000001
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.1225,
+      "o2": 0.4125,
+      "o3": 0.32249999999999995,
+      "o4": 0.1425
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0975,
+      "o2": 0.22749999999999998,
+      "o3": 0.2475,
+      "o4": 0.4275
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.115,
+      "o2": 0.4275,
+      "o3": 0.3425,
+      "o4": 0.11499999999999999
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.2,
+      "o2": 0.5449999999999999,
+      "o3": 0.20500000000000002,
+      "o4": 0.05
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0275,
+      "o2": 0.33999999999999997,
+      "o3": 0.4075,
+      "o4": 0.225
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.44,
+      "o2": 0.32,
+      "o3": 0.1225,
+      "o4": 0.11750000000000001
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.1325,
+      "o2": 0.3275,
+      "o3": 0.28,
+      "o4": 0.26
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.43749999999999994,
+      "o2": 0.4775,
+      "o3": 0.07250000000000001,
+      "o4": 0.0125
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.1875,
+      "o2": 0.3125,
+      "o3": 0.39249999999999996,
+      "o4": 0.10750000000000001
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.28,
+      "o2": 0.30000000000000004,
+      "o3": 0.14750000000000002,
+      "o4": 0.2725
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.21,
+      "o2": 0.385,
+      "o3": 0.27,
+      "o4": 0.135
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.3425,
+      "o2": 0.485,
+      "o3": 0.1375,
+      "o4": 0.035
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.04,
+      "o2": 0.32,
+      "o3": 0.4125,
+      "o4": 0.2275
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0175,
+      "o2": 0.06,
+      "o3": 0.215,
+      "o4": 0.7074999999999999
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.052500000000000005,
+      "o2": 0.315,
+      "o3": 0.4025,
+      "o4": 0.22999999999999998
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.0975,
+      "o2": 0.415,
+      "o3": 0.39,
+      "o4": 0.0975
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.175,
+      "o3": 0.535,
+      "o4": 0.2775
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.0225,
+      "o3": 0.10999999999999999,
+      "o4": 0.8575
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.08,
+      "o2": 0.29250000000000004,
+      "o3": 0.41000000000000003,
+      "o4": 0.21750000000000003
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.08,
+      "o2": 0.38750000000000007,
+      "o3": 0.39249999999999996,
+      "o4": 0.14
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.1875,
+      "o3": 0.47750000000000004,
+      "o4": 0.32499999999999996
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.37750000000000006,
+      "o2": 0.30000000000000004,
+      "o3": 0.15,
+      "o4": 0.1725
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.052500000000000005,
+      "o2": 0.35750000000000004,
+      "o3": 0.4075,
+      "o4": 0.1825
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.11499999999999999,
+      "o2": 0.47000000000000003,
+      "o3": 0.335,
+      "o4": 0.08000000000000002
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.19,
+      "o3": 0.4825,
+      "o4": 0.3175
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.0975,
+      "o3": 0.26,
+      "o4": 0.63
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.07500000000000001,
+      "o2": 0.335,
+      "o3": 0.4175,
+      "o4": 0.1725
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.045000000000000005,
+      "o2": 0.36,
+      "o3": 0.4125,
+      "o4": 0.1825
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.2175,
+      "o3": 0.5675,
+      "o4": 0.2025
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.025,
+      "o2": 0.14250000000000002,
+      "o3": 0.2675,
+      "o4": 0.5650000000000001
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.24,
+      "o2": 0.32499999999999996,
+      "o3": 0.2575,
+      "o4": 0.17750000000000002
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.1,
+      "o2": 0.405,
+      "o3": 0.33999999999999997,
+      "o4": 0.15500000000000003
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.14750000000000002,
+      "o3": 0.48,
+      "o4": 0.3625
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.045,
+      "o2": 0.22499999999999998,
+      "o3": 0.30250000000000005,
+      "o4": 0.4275
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.09,
+      "o2": 0.32,
+      "o3": 0.36749999999999994,
+      "o4": 0.2225
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.1575,
+      "o2": 0.46499999999999997,
+      "o3": 0.28750000000000003,
+      "o4": 0.09000000000000001
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.035,
+      "o2": 0.4025,
+      "o3": 0.45499999999999996,
+      "o4": 0.1075
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0175,
+      "o2": 0.075,
+      "o3": 0.27,
+      "o4": 0.6375
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.0775,
+      "o2": 0.35,
+      "o3": 0.37750000000000006,
+      "o4": 0.195
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.0225,
+      "o2": 0.2,
+      "o3": 0.4225,
+      "o4": 0.35500000000000004
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.005,
+      "o2": 0.1025,
+      "o3": 0.4375,
+      "o4": 0.455
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0175,
+      "o2": 0.0925,
+      "o3": 0.24250000000000002,
+      "o4": 0.6475
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.08249999999999999,
+      "o2": 0.3325,
+      "o3": 0.365,
+      "o4": 0.22
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.0325,
+      "o2": 0.215,
+      "o3": 0.4275,
+      "o4": 0.325
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.165,
+      "o3": 0.49250000000000005,
+      "o4": 0.33249999999999996
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.022500000000000003,
+      "o2": 0.1325,
+      "o3": 0.275,
+      "o4": 0.57
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.145,
+      "o2": 0.38750000000000007,
+      "o3": 0.3275,
+      "o4": 0.14
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.045,
+      "o2": 0.3125,
+      "o3": 0.385,
+      "o4": 0.2575
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.1525,
+      "o3": 0.5,
+      "o4": 0.3375
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.025,
+      "o2": 0.045000000000000005,
+      "o3": 0.1175,
+      "o4": 0.8125
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.065,
+      "o2": 0.32,
+      "o3": 0.39999999999999997,
+      "o4": 0.215
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.165,
+      "o2": 0.495,
+      "o3": 0.28500000000000003,
+      "o4": 0.05500000000000001
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.025,
+      "o2": 0.29,
+      "o3": 0.55,
+      "o4": 0.135
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.022500000000000003,
+      "o2": 0.0475,
+      "o3": 0.1175,
+      "o4": 0.8125
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.1525,
+      "o2": 0.35750000000000004,
+      "o3": 0.3175,
+      "o4": 0.1725
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.15250000000000002,
+      "o2": 0.45,
+      "o3": 0.2975,
+      "o4": 0.1
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0275,
+      "o2": 0.315,
+      "o3": 0.46749999999999997,
+      "o4": 0.19
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0925,
+      "o2": 0.11750000000000001,
+      "o3": 0.13,
+      "o4": 0.66
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.3225,
+      "o2": 0.36,
+      "o3": 0.23249999999999998,
+      "o4": 0.085
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.2525,
+      "o2": 0.4925,
+      "o3": 0.18250000000000002,
+      "o4": 0.07250000000000001
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.03,
+      "o2": 0.29000000000000004,
+      "o3": 0.4375,
+      "o4": 0.2425
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.03,
+      "o2": 0.09999999999999999,
+      "o3": 0.18,
+      "o4": 0.6900000000000001
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.16500000000000004,
+      "o2": 0.39249999999999996,
+      "o3": 0.315,
+      "o4": 0.1275
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.14500000000000002,
+      "o2": 0.44,
+      "o3": 0.3,
+      "o4": 0.115
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.05,
+      "o2": 0.3025,
+      "o3": 0.49250000000000005,
+      "o4": 0.155
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0475,
+      "o2": 0.185,
+      "o3": 0.27,
+      "o4": 0.4975
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.1075,
+      "o2": 0.37249999999999994,
+      "o3": 0.3625,
+      "o4": 0.15750000000000003
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.1775,
+      "o2": 0.5225,
+      "o3": 0.255,
+      "o4": 0.045000000000000005
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.02,
+      "o2": 0.28500000000000003,
+      "o3": 0.5275,
+      "o4": 0.1675
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.02,
+      "o2": 0.04,
+      "o3": 0.10749999999999998,
+      "o4": 0.8325
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.255,
+      "o2": 0.36250000000000004,
+      "o3": 0.26,
+      "o4": 0.1225
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.22250000000000003,
+      "o2": 0.4575,
+      "o3": 0.2575,
+      "o4": 0.0625
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.02,
+      "o2": 0.28250000000000003,
+      "o3": 0.565,
+      "o4": 0.1325
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0375,
+      "o2": 0.0875,
+      "o3": 0.175,
+      "o4": 0.7
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.07250000000000001,
+      "o2": 0.38499999999999995,
+      "o3": 0.38,
+      "o4": 0.1625
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.15,
+      "o2": 0.5325,
+      "o3": 0.245,
+      "o4": 0.0725
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.015,
+      "o2": 0.27249999999999996,
+      "o3": 0.4825,
+      "o4": 0.22999999999999998
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.10750000000000001,
+      "o2": 0.275,
+      "o3": 0.28250000000000003,
+      "o4": 0.33499999999999996
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.0775,
+      "o2": 0.38250000000000006,
+      "o3": 0.37,
+      "o4": 0.16999999999999998
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.10999999999999999,
+      "o2": 0.5725,
+      "o3": 0.255,
+      "o4": 0.0625
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.015000000000000001,
+      "o2": 0.235,
+      "o3": 0.5800000000000001,
+      "o4": 0.16999999999999998
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0775,
+      "o2": 0.26,
+      "o3": 0.4275,
+      "o4": 0.235
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.08750000000000001,
+      "o2": 0.3275,
+      "o3": 0.36000000000000004,
+      "o4": 0.225
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.04,
+      "o2": 0.2925,
+      "o3": 0.35500000000000004,
+      "o4": 0.3125
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0275,
+      "o2": 0.3225,
+      "o3": 0.42750000000000005,
+      "o4": 0.22250000000000003
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.37250000000000005,
+      "o2": 0.3125,
+      "o3": 0.15000000000000002,
+      "o4": 0.16499999999999998
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.14500000000000002,
+      "o2": 0.415,
+      "o3": 0.31750000000000006,
+      "o4": 0.1225
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.2275,
+      "o2": 0.5175,
+      "o3": 0.21,
+      "o4": 0.045
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0775,
+      "o2": 0.36750000000000005,
+      "o3": 0.45499999999999996,
+      "o4": 0.1
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.0525,
+      "o2": 0.22499999999999998,
+      "o3": 0.29250000000000004,
+      "o4": 0.43
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.10250000000000001,
+      "o2": 0.3275,
+      "o3": 0.36,
+      "o4": 0.21000000000000002
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.105,
+      "o2": 0.44499999999999995,
+      "o3": 0.35000000000000003,
+      "o4": 0.1
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0275,
+      "o2": 0.2425,
+      "o3": 0.47750000000000004,
+      "o4": 0.2525
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.025,
+      "o2": 0.05,
+      "o3": 0.1225,
+      "o4": 0.8025000000000001
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o4",
+       "o3",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.07500000000000001,
+      "o2": 0.2975,
+      "o3": 0.355,
+      "o4": 0.2725
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.075,
+      "o2": 0.40499999999999997,
+      "o3": 0.36000000000000004,
+      "o4": 0.16000000000000003
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.0225,
+      "o2": 0.23500000000000001,
+      "o3": 0.4925,
+      "o4": 0.25
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "c1_dias": {
+     "probabilidades": {
+      "o1": 0.9275,
+      "o2": 0.022500000000000003,
+      "o3": 0.0175,
+      "o4": 0.0325
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c2_menus_minimos": {
+     "probabilidades": {
+      "o1": 0.3225,
+      "o2": 0.1875,
+      "o3": 0.14750000000000002,
+      "o4": 0.34249999999999997
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ]
+     ]
+    },
+    "c3_fichas": {
+     "probabilidades": {
+      "o1": 0.7475,
+      "o2": 0.185,
+      "o3": 0.0575,
+      "o4": 0.01
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "c4_whatsapp": {
+     "probabilidades": {
+      "o1": 0.635,
+      "o2": 0.22499999999999998,
+      "o3": 0.10250000000000001,
+      "o4": 0.0375
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.085,
+      "o2": 0.3225,
+      "o3": 0.375,
+      "o4": 0.21750000000000003
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.05500000000000001,
+      "o2": 0.1925,
+      "o3": 0.47250000000000003,
+      "o4": 0.28
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.005,
+      "o2": 0.01,
+      "o3": 0.06999999999999999,
+      "o4": 0.915
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.39749999999999996,
+      "o2": 0.34500000000000003,
+      "o3": 0.21500000000000002,
+      "o4": 0.0425
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.0975,
+      "o2": 0.3425,
+      "o3": 0.355,
+      "o4": 0.20500000000000002
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.085,
+      "o2": 0.36750000000000005,
+      "o3": 0.43,
+      "o4": 0.1175
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.015000000000000001,
+      "o3": 0.08,
+      "o4": 0.895
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.2775,
+      "o2": 0.3575,
+      "o3": 0.3025,
+      "o4": 0.0625
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.19,
+      "o2": 0.40249999999999997,
+      "o3": 0.255,
+      "o4": 0.1525
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.22,
+      "o2": 0.4725,
+      "o3": 0.2375,
+      "o4": 0.07
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.025,
+      "o2": 0.030000000000000002,
+      "o3": 0.115,
+      "o4": 0.83
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.15000000000000002,
+      "o2": 0.38,
+      "o3": 0.36,
+      "o4": 0.11
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.10500000000000001,
+      "o2": 0.255,
+      "o3": 0.32,
+      "o4": 0.32
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.05,
+      "o2": 0.17250000000000001,
+      "o3": 0.4425,
+      "o4": 0.335
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.0075,
+      "o2": 0.01,
+      "o3": 0.105,
+      "o4": 0.8775
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.395,
+      "o2": 0.36250000000000004,
+      "o3": 0.20750000000000002,
+      "o4": 0.035
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.135,
+      "o2": 0.38249999999999995,
+      "o3": 0.2975,
+      "o4": 0.18500000000000003
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.095,
+      "o2": 0.275,
+      "o3": 0.455,
+      "o4": 0.17500000000000002
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.01,
+      "o3": 0.0525,
+      "o4": 0.925
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.545,
+      "o2": 0.2975,
+      "o3": 0.13,
+      "o4": 0.0275
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.1275,
+      "o2": 0.34750000000000003,
+      "o3": 0.36,
+      "o4": 0.165
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.052500000000000005,
+      "o2": 0.3325,
+      "o3": 0.44749999999999995,
+      "o4": 0.1675
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.0125,
+      "o3": 0.07500000000000001,
+      "o4": 0.9025000000000001
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.235,
+      "o2": 0.485,
+      "o3": 0.25,
+      "o4": 0.03
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.1725,
+      "o2": 0.4075,
+      "o3": 0.2625,
+      "o4": 0.1575
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.0775,
+      "o2": 0.37,
+      "o3": 0.4,
+      "o4": 0.1525
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.015,
+      "o2": 0.0225,
+      "o3": 0.1175,
+      "o4": 0.845
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.20500000000000002,
+      "o2": 0.435,
+      "o3": 0.29500000000000004,
+      "o4": 0.065
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.1,
+      "o2": 0.41000000000000003,
+      "o3": 0.3225,
+      "o4": 0.16749999999999998
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.0675,
+      "o2": 0.2425,
+      "o3": 0.4975,
+      "o4": 0.1925
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.0175,
+      "o3": 0.0975,
+      "o4": 0.875
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.28500000000000003,
+      "o2": 0.45749999999999996,
+      "o3": 0.2275,
+      "o4": 0.030000000000000002
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.16,
+      "o2": 0.325,
+      "o3": 0.2775,
+      "o4": 0.2375
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.56,
+      "o2": 0.3175,
+      "o3": 0.09000000000000001,
+      "o4": 0.0325
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.0725,
+      "o2": 0.0475,
+      "o3": 0.13499999999999998,
+      "o4": 0.745
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.1725,
+      "o2": 0.3225,
+      "o3": 0.3525,
+      "o4": 0.1525
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.1225,
+      "o2": 0.3975,
+      "o3": 0.335,
+      "o4": 0.14500000000000002
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.057499999999999996,
+      "o2": 0.2625,
+      "o3": 0.4825,
+      "o4": 0.1975
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.0225,
+      "o2": 0.0225,
+      "o3": 0.06999999999999999,
+      "o4": 0.885
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.385,
+      "o2": 0.37749999999999995,
+      "o3": 0.20500000000000002,
+      "o4": 0.0325
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.15250000000000002,
+      "o2": 0.45,
+      "o3": 0.285,
+      "o4": 0.11249999999999999
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.04,
+      "o2": 0.285,
+      "o3": 0.515,
+      "o4": 0.16
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.0225,
+      "o2": 0.05,
+      "o3": 0.16,
+      "o4": 0.7675
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.3375,
+      "o2": 0.415,
+      "o3": 0.21499999999999997,
+      "o4": 0.0325
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.1875,
+      "o2": 0.46249999999999997,
+      "o3": 0.2425,
+      "o4": 0.10750000000000001
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.05,
+      "o2": 0.235,
+      "o3": 0.495,
+      "o4": 0.21999999999999997
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.025,
+      "o2": 0.0375,
+      "o3": 0.15,
+      "o4": 0.7875
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.315,
+      "o2": 0.40249999999999997,
+      "o3": 0.245,
+      "o4": 0.037500000000000006
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.105,
+      "o2": 0.3375,
+      "o3": 0.3425,
+      "o4": 0.21499999999999997
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.0675,
+      "o2": 0.245,
+      "o3": 0.45999999999999996,
+      "o4": 0.22749999999999998
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.015000000000000001,
+      "o2": 0.02,
+      "o3": 0.09000000000000001,
+      "o4": 0.8750000000000001
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.36250000000000004,
+      "o2": 0.365,
+      "o3": 0.23750000000000002,
+      "o4": 0.035
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.1275,
+      "o2": 0.37749999999999995,
+      "o3": 0.3075,
+      "o4": 0.18750000000000003
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.07500000000000001,
+      "o2": 0.2875,
+      "o3": 0.4475,
+      "o4": 0.19
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.01,
+      "o3": 0.055,
+      "o4": 0.925
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.21500000000000002,
+      "o2": 0.4425,
+      "o3": 0.295,
+      "o4": 0.0475
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.0775,
+      "o2": 0.3175,
+      "o3": 0.4325,
+      "o4": 0.17250000000000001
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.035,
+      "o2": 0.245,
+      "o3": 0.45249999999999996,
+      "o4": 0.2675
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.0125,
+      "o3": 0.07250000000000001,
+      "o4": 0.9025
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.225,
+      "o2": 0.5025,
+      "o3": 0.2475,
+      "o4": 0.025
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.08,
+      "o2": 0.35,
+      "o3": 0.3425,
+      "o4": 0.22749999999999998
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.0175,
+      "o2": 0.095,
+      "o3": 0.425,
+      "o4": 0.4625
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.01,
+      "o3": 0.0675,
+      "o4": 0.9125
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.24,
+      "o2": 0.49,
+      "o3": 0.2375,
+      "o4": 0.0325
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.08499999999999999,
+      "o2": 0.36,
+      "o3": 0.35750000000000004,
+      "o4": 0.1975
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.035,
+      "o2": 0.1275,
+      "o3": 0.5525,
+      "o4": 0.285
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.0125,
+      "o3": 0.11750000000000001,
+      "o4": 0.8600000000000001
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.17250000000000001,
+      "o2": 0.49,
+      "o3": 0.305,
+      "o4": 0.0325
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.05499999999999999,
+      "o2": 0.195,
+      "o3": 0.4075,
+      "o4": 0.3425
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.037500000000000006,
+      "o2": 0.13,
+      "o3": 0.4725,
+      "o4": 0.36
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.0125,
+      "o3": 0.09250000000000001,
+      "o4": 0.885
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.155,
+      "o2": 0.4275,
+      "o3": 0.36250000000000004,
+      "o4": 0.05499999999999999
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.0975,
+      "o2": 0.31500000000000006,
+      "o3": 0.3,
+      "o4": 0.28750000000000003
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.17,
+      "o2": 0.2975,
+      "o3": 0.3275,
+      "o4": 0.20500000000000002
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o4",
+       "o2",
+       "o1",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o4",
+       "o1"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.03,
+      "o2": 0.030000000000000002,
+      "o3": 0.1275,
+      "o4": 0.8125
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.3475,
+      "o2": 0.41500000000000004,
+      "o3": 0.20500000000000002,
+      "o4": 0.0325
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.10500000000000001,
+      "o2": 0.3425,
+      "o3": 0.3375,
+      "o4": 0.21500000000000002
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o4",
+       "o3",
+       "o2",
+       "o1"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.07500000000000001,
+      "o2": 0.2825,
+      "o3": 0.46,
+      "o4": 0.18250000000000002
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.015000000000000001,
+      "o2": 0.019999999999999997,
+      "o3": 0.08249999999999999,
+      "o4": 0.8825
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.44,
+      "o2": 0.35,
+      "o3": 0.17500000000000002,
+      "o4": 0.035
+     },
+     "elige": "o1",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.0925,
+      "o2": 0.40249999999999997,
+      "o3": 0.34750000000000003,
+      "o4": 0.1575
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ],
+      [
+       "o4",
+       "o1",
+       "o2",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o4",
+       "o2"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.035,
+      "o2": 0.18000000000000002,
+      "o3": 0.565,
+      "o4": 0.22
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.025,
+      "o3": 0.115,
+      "o4": 0.8474999999999999
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.20750000000000002,
+      "o2": 0.4525,
+      "o3": 0.3,
+      "o4": 0.04
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.1975,
+      "o2": 0.43249999999999994,
+      "o3": 0.2525,
+      "o4": 0.1175
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o2",
+       "o3",
+       "o1"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o3",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.04,
+      "o2": 0.22749999999999998,
+      "o3": 0.5475,
+      "o4": 0.18500000000000003
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.052500000000000005,
+      "o2": 0.060000000000000005,
+      "o3": 0.17750000000000002,
+      "o4": 0.71
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.37,
+      "o2": 0.38749999999999996,
+      "o3": 0.22000000000000003,
+      "o4": 0.022500000000000003
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.11750000000000001,
+      "o2": 0.3325,
+      "o3": 0.32,
+      "o4": 0.22999999999999998
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o1",
+       "o4",
+       "o3",
+       "o2"
+      ],
+      [
+       "o2",
+       "o1",
+       "o3",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.0675,
+      "o2": 0.245,
+      "o3": 0.4725,
+      "o4": 0.215
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.0125,
+      "o2": 0.02,
+      "o3": 0.095,
+      "o4": 0.8724999999999999
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.2375,
+      "o2": 0.44499999999999995,
+      "o3": 0.27,
+      "o4": 0.0475
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "n5_vistas": {
+     "probabilidades": {
+      "o1": 0.10500000000000001,
+      "o2": 0.36250000000000004,
+      "o3": 0.365,
+      "o4": 0.1675
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o3",
+       "o1",
+       "o4",
+       "o2"
+      ],
+      [
+       "o3",
+       "o4",
+       "o1",
+       "o2"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ]
+     ]
+    },
+    "n6_enlace": {
+     "probabilidades": {
+      "o1": 0.04000000000000001,
+      "o2": 0.29250000000000004,
+      "o3": 0.4775,
+      "o4": 0.19
+     },
+     "elige": "o3",
+     "ordenes": [
+      [
+       "o2",
+       "o4",
+       "o1",
+       "o3"
+      ],
+      [
+       "o1",
+       "o2",
+       "o3",
+       "o4"
+      ],
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ]
+     ]
+    },
+    "n7_dias_publica": {
+     "probabilidades": {
+      "o1": 0.01,
+      "o2": 0.015,
+      "o3": 0.10750000000000001,
+      "o4": 0.8674999999999999
+     },
+     "elige": "o4",
+     "ordenes": [
+      [
+       "o2",
+       "o1",
+       "o4",
+       "o3"
+      ],
+      [
+       "o3",
+       "o2",
+       "o4",
+       "o1"
+      ],
+      [
+       "o2",
+       "o3",
+       "o1",
+       "o4"
+      ],
+      [
+       "o1",
+       "o4",
+       "o2",
+       "o3"
+      ]
+     ]
+    },
+    "n8_semanas": {
+     "probabilidades": {
+      "o1": 0.1925,
+      "o2": 0.46749999999999997,
+      "o3": 0.29000000000000004,
+      "o4": 0.05
+     },
+     "elige": "o2",
+     "ordenes": [
+      [
+       "o4",
+       "o1",
+       "o3",
+       "o2"
+      ],
+      [
+       "o3",
+       "o2",
+       "o1",
+       "o4"
+      ],
+      [
+       "o3",
+       "o1",
+       "o2",
+       "o4"
+      ],
+      [
+       "o3",
+       "o4",
+       "o2",
+       "o1"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.2983823529411765,
+      0.2860416666666667
+     ],
+     "o2": [
+      0.40147058823529413,
+      0.4113541666666667
+     ],
+     "o3": [
+      0.25191176470588234,
+      0.25625000000000003
+     ],
+     "o4": [
+      0.04823529411764706,
+      0.04635416666666667
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.01764705882352941,
+      0.018229166666666668
+     ],
+     "o2": [
+      0.02215686274509804,
+      0.0221875
+     ],
+     "o3": [
+      0.10073529411764706,
+      0.10114583333333334
+     ],
+     "o4": [
+      0.8594607843137255,
+      0.8584375
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.13618055555555555,
+      0.13618055555555555
+     ],
+     "o2": [
+      0.3561111111111111,
+      0.3561111111111111
+     ],
+     "o3": [
+      0.3315972222222222,
+      0.3315972222222222
+     ],
+     "o4": [
+      0.1761111111111111,
+      0.1761111111111111
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.09284313725490197,
+      0.08770833333333333
+     ],
+     "o2": [
+      0.2756372549019608,
+      0.2575
+     ],
+     "o3": [
+      0.43392156862745096,
+      0.4427083333333333
+     ],
+     "o4": [
+      0.19759803921568628,
+      0.21208333333333332
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.12598039215686274,
+      0.12
+     ],
+     "o2": [
+      0.3642156862745098,
+      0.35958333333333337
+     ],
+     "o3": [
+      0.3178921568627451,
+      0.325
+     ],
+     "o4": [
+      0.19191176470588234,
+      0.19541666666666668
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.17368055555555556,
+      0.17368055555555556
+     ],
+     "o2": [
+      0.4361111111111111,
+      0.4361111111111111
+     ],
+     "o3": [
+      0.2813888888888889,
+      0.2813888888888889
+     ],
+     "o4": [
+      0.10881944444444445,
+      0.10881944444444445
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.05125,
+      0.05125
+     ],
+     "o2": [
+      0.27208333333333334,
+      0.27208333333333334
+     ],
+     "o3": [
+      0.4680555555555556,
+      0.4680555555555556
+     ],
+     "o4": [
+      0.2086111111111111,
+      0.2086111111111111
+     ]
+    },
+    "c1_dias": {
+     "o1": [
+      0.11097222222222222,
+      0.11097222222222222
+     ],
+     "o2": [
+      0.14770833333333333,
+      0.14770833333333333
+     ],
+     "o3": [
+      0.20208333333333334,
+      0.20208333333333334
+     ],
+     "o4": [
+      0.5392361111111111,
+      0.5392361111111111
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.11097222222222222,
+      0.11097222222222222
+     ],
+     "o2": [
+      0.14770833333333333,
+      0.14770833333333333
+     ],
+     "o3": [
+      0.20208333333333334,
+      0.20208333333333334
+     ],
+     "o4": [
+      0.5392361111111111,
+      0.5392361111111111
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.17368055555555556,
+      0.17368055555555556
+     ],
+     "o2": [
+      0.4361111111111111,
+      0.4361111111111111
+     ],
+     "o3": [
+      0.2813888888888889,
+      0.2813888888888889
+     ],
+     "o4": [
+      0.10881944444444445,
+      0.10881944444444445
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.05125,
+      0.05125
+     ],
+     "o2": [
+      0.27208333333333334,
+      0.27208333333333334
+     ],
+     "o3": [
+      0.4680555555555556,
+      0.4680555555555556
+     ],
+     "o4": [
+      0.2086111111111111,
+      0.2086111111111111
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.13618055555555555,
+      0.13618055555555555
+     ],
+     "o2": [
+      0.3561111111111111,
+      0.3561111111111111
+     ],
+     "o3": [
+      0.3315972222222222,
+      0.3315972222222222
+     ],
+     "o4": [
+      0.1761111111111111,
+      0.1761111111111111
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.2983823529411765,
+      0.2860416666666667
+     ],
+     "o2": [
+      0.40147058823529413,
+      0.4113541666666667
+     ],
+     "o3": [
+      0.25191176470588234,
+      0.25625000000000003
+     ],
+     "o4": [
+      0.04823529411764706,
+      0.04635416666666667
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.01764705882352941,
+      0.018229166666666668
+     ],
+     "o2": [
+      0.02215686274509804,
+      0.0221875
+     ],
+     "o3": [
+      0.10073529411764706,
+      0.10114583333333334
+     ],
+     "o4": [
+      0.8594607843137255,
+      0.8584375
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.12598039215686274,
+      0.12
+     ],
+     "o2": [
+      0.3642156862745098,
+      0.35958333333333337
+     ],
+     "o3": [
+      0.3178921568627451,
+      0.325
+     ],
+     "o4": [
+      0.19191176470588234,
+      0.19541666666666668
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.09284313725490197,
+      0.08770833333333333
+     ],
+     "o2": [
+      0.2756372549019608,
+      0.2575
+     ],
+     "o3": [
+      0.43392156862745096,
+      0.4427083333333333
+     ],
+     "o4": [
+      0.19759803921568628,
+      0.21208333333333332
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.9275,
+      0.9275
+     ],
+     "o2": [
+      0.022500000000000003,
+      0.022500000000000003
+     ],
+     "o3": [
+      0.0175,
+      0.0175
+     ],
+     "o4": [
+      0.0325,
+      0.0325
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.7475,
+      0.7475
+     ],
+     "o2": [
+      0.185,
+      0.185
+     ],
+     "o3": [
+      0.0575,
+      0.0575
+     ],
+     "o4": [
+      0.01,
+      0.01
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.635,
+      0.635
+     ],
+     "o2": [
+      0.22499999999999998,
+      0.22499999999999998
+     ],
+     "o3": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "o4": [
+      0.0375,
+      0.0375
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.3225,
+      0.3225
+     ],
+     "o2": [
+      0.1875,
+      0.1875
+     ],
+     "o3": [
+      0.14750000000000002,
+      0.14750000000000002
+     ],
+     "o4": [
+      0.34249999999999997,
+      0.34249999999999997
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.06125,
+      0.06125
+     ],
+     "o2": [
+      0.10875,
+      0.10875
+     ],
+     "o3": [
+      0.155,
+      0.155
+     ],
+     "o4": [
+      0.675,
+      0.675
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.19875,
+      0.19875
+     ],
+     "o2": [
+      0.46625,
+      0.46625
+     ],
+     "o3": [
+      0.24125000000000002,
+      0.24125000000000002
+     ],
+     "o4": [
+      0.09375,
+      0.09375
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.04,
+      0.04
+     ],
+     "o2": [
+      0.29625,
+      0.29625
+     ],
+     "o3": [
+      0.465,
+      0.465
+     ],
+     "o4": [
+      0.19874999999999998,
+      0.19874999999999998
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.24375000000000002,
+      0.24375000000000002
+     ],
+     "o2": [
+      0.37625,
+      0.37625
+     ],
+     "o3": [
+      0.27375,
+      0.27375
+     ],
+     "o4": [
+      0.10625000000000001,
+      0.10625000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "o2": [
+      0.18125000000000002,
+      0.18125000000000002
+     ],
+     "o3": [
+      0.22875,
+      0.22875
+     ],
+     "o4": [
+      0.5175,
+      0.5175
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.13,
+      0.13
+     ],
+     "o2": [
+      0.5525,
+      0.5525
+     ],
+     "o3": [
+      0.25,
+      0.25
+     ],
+     "o4": [
+      0.0675,
+      0.0675
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.015,
+      0.015
+     ],
+     "o2": [
+      0.25375,
+      0.25375
+     ],
+     "o3": [
+      0.53125,
+      0.53125
+     ],
+     "o4": [
+      0.19999999999999998,
+      0.19999999999999998
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "o2": [
+      0.38375000000000004,
+      0.38375000000000004
+     ],
+     "o3": [
+      0.375,
+      0.375
+     ],
+     "o4": [
+      0.16625,
+      0.16625
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.01375,
+      0.01375
+     ],
+     "o2": [
+      0.0625,
+      0.0625
+     ],
+     "o3": [
+      0.211875,
+      0.211875
+     ],
+     "o4": [
+      0.711875,
+      0.711875
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.074375,
+      0.074375
+     ],
+     "o2": [
+      0.42375,
+      0.42375
+     ],
+     "o3": [
+      0.37250000000000005,
+      0.37250000000000005
+     ],
+     "o4": [
+      0.129375,
+      0.129375
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.014375,
+      0.014375
+     ],
+     "o2": [
+      0.24062499999999998,
+      0.24062499999999998
+     ],
+     "o3": [
+      0.5175,
+      0.5175
+     ],
+     "o4": [
+      0.2275,
+      0.2275
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.1,
+      0.1
+     ],
+     "o2": [
+      0.36125,
+      0.36125
+     ],
+     "o3": [
+      0.369375,
+      0.369375
+     ],
+     "o4": [
+      0.169375,
+      0.169375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.03875,
+      0.03875
+     ],
+     "o2": [
+      0.13749999999999998,
+      0.13749999999999998
+     ],
+     "o3": [
+      0.20750000000000002,
+      0.20750000000000002
+     ],
+     "o4": [
+      0.6162500000000001,
+      0.6162500000000001
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.09,
+      0.09
+     ],
+     "o2": [
+      0.42499999999999993,
+      0.42499999999999993
+     ],
+     "o3": [
+      0.35500000000000004,
+      0.35500000000000004
+     ],
+     "o4": [
+      0.13,
+      0.13
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.025,
+      0.025
+     ],
+     "o2": [
+      0.23875000000000002,
+      0.23875000000000002
+     ],
+     "o3": [
+      0.485,
+      0.485
+     ],
+     "o4": [
+      0.25125,
+      0.25125
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.08875000000000001,
+      0.08875000000000001
+     ],
+     "o2": [
+      0.3125,
+      0.3125
+     ],
+     "o3": [
+      0.3575,
+      0.3575
+     ],
+     "o4": [
+      0.24125000000000002,
+      0.24125000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.01916666666666667,
+      0.01916666666666667
+     ],
+     "o2": [
+      0.09999999999999999,
+      0.09999999999999999
+     ],
+     "o3": [
+      0.2625,
+      0.2625
+     ],
+     "o4": [
+      0.6183333333333333,
+      0.6183333333333333
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.03333333333333333,
+      0.03333333333333333
+     ],
+     "o2": [
+      0.24250000000000002,
+      0.24250000000000002
+     ],
+     "o3": [
+      0.4116666666666666,
+      0.4116666666666666
+     ],
+     "o4": [
+      0.3125,
+      0.3125
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.008333333333333333,
+      0.008333333333333333
+     ],
+     "o2": [
+      0.13999999999999999,
+      0.13999999999999999
+     ],
+     "o3": [
+      0.47666666666666674,
+      0.47666666666666674
+     ],
+     "o4": [
+      0.375,
+      0.375
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.10166666666666667,
+      0.10166666666666667
+     ],
+     "o2": [
+      0.3566666666666667,
+      0.3566666666666667
+     ],
+     "o3": [
+      0.3566666666666667,
+      0.3566666666666667
+     ],
+     "o4": [
+      0.18500000000000003,
+      0.18500000000000003
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.0275,
+      0.0275
+     ],
+     "o2": [
+      0.155,
+      0.155
+     ],
+     "o3": [
+      0.27666666666666667,
+      0.27666666666666667
+     ],
+     "o4": [
+      0.5408333333333334,
+      0.5408333333333334
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.10083333333333333,
+      0.10083333333333333
+     ],
+     "o2": [
+      0.41,
+      0.41
+     ],
+     "o3": [
+      0.3466666666666667,
+      0.3466666666666667
+     ],
+     "o4": [
+      0.14250000000000002,
+      0.14250000000000002
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.01916666666666667,
+      0.01916666666666667
+     ],
+     "o2": [
+      0.25583333333333336,
+      0.25583333333333336
+     ],
+     "o3": [
+      0.5008333333333334,
+      0.5008333333333334
+     ],
+     "o4": [
+      0.22416666666666665,
+      0.22416666666666665
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.135,
+      0.135
+     ],
+     "o2": [
+      0.32666666666666666,
+      0.32666666666666666
+     ],
+     "o3": [
+      0.3475,
+      0.3475
+     ],
+     "o4": [
+      0.19083333333333333,
+      0.19083333333333333
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.18875000000000003,
+      0.18875000000000003
+     ],
+     "o2": [
+      0.26375000000000004,
+      0.26375000000000004
+     ],
+     "o3": [
+      0.1975,
+      0.1975
+     ],
+     "o4": [
+      0.35,
+      0.35
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.27125,
+      0.27125
+     ],
+     "o2": [
+      0.5149999999999999,
+      0.5149999999999999
+     ],
+     "o3": [
+      0.17125,
+      0.17125
+     ],
+     "o4": [
+      0.0425,
+      0.0425
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.03375,
+      0.03375
+     ],
+     "o2": [
+      0.32999999999999996,
+      0.32999999999999996
+     ],
+     "o3": [
+      0.41,
+      0.41
+     ],
+     "o4": [
+      0.22625,
+      0.22625
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.1625,
+      0.1625
+     ],
+     "o2": [
+      0.40625,
+      0.40625
+     ],
+     "o3": [
+      0.30625,
+      0.30625
+     ],
+     "o4": [
+      0.125,
+      0.125
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.44,
+      0.44
+     ],
+     "o2": [
+      0.32,
+      0.32
+     ],
+     "o3": [
+      0.1225,
+      0.1225
+     ],
+     "o4": [
+      0.11750000000000001,
+      0.11750000000000001
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.43749999999999994,
+      0.43749999999999994
+     ],
+     "o2": [
+      0.4775,
+      0.4775
+     ],
+     "o3": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "o4": [
+      0.0125,
+      0.0125
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.1875,
+      0.1875
+     ],
+     "o2": [
+      0.3125,
+      0.3125
+     ],
+     "o3": [
+      0.39249999999999996,
+      0.39249999999999996
+     ],
+     "o4": [
+      0.10750000000000001,
+      0.10750000000000001
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.1325,
+      0.1325
+     ],
+     "o2": [
+      0.3275,
+      0.3275
+     ],
+     "o3": [
+      0.28,
+      0.28
+     ],
+     "o4": [
+      0.26,
+      0.26
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.13500000000000004,
+      0.13500000000000004
+     ],
+     "o2": [
+      0.12750000000000003,
+      0.12750000000000003
+     ],
+     "o3": [
+      0.15833333333333333,
+      0.15833333333333333
+     ],
+     "o4": [
+      0.5791666666666666,
+      0.5791666666666666
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.09749999999999999,
+      0.09749999999999999
+     ],
+     "o2": [
+      0.42416666666666664,
+      0.42416666666666664
+     ],
+     "o3": [
+      0.3725,
+      0.3725
+     ],
+     "o4": [
+      0.10583333333333333,
+      0.10583333333333333
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.010833333333333334,
+      0.010833333333333334
+     ],
+     "o2": [
+      0.18416666666666667,
+      0.18416666666666667
+     ],
+     "o3": [
+      0.49833333333333335,
+      0.49833333333333335
+     ],
+     "o4": [
+      0.30666666666666664,
+      0.30666666666666664
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.06166666666666667,
+      0.06166666666666667
+     ],
+     "o2": [
+      0.3216666666666667,
+      0.3216666666666667
+     ],
+     "o3": [
+      0.4066666666666667,
+      0.4066666666666667
+     ],
+     "o4": [
+      0.21,
+      0.21
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.02375,
+      0.02375
+     ],
+     "o2": [
+      0.04625,
+      0.04625
+     ],
+     "o3": [
+      0.1175,
+      0.1175
+     ],
+     "o4": [
+      0.8125,
+      0.8125
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.15875,
+      0.15875
+     ],
+     "o2": [
+      0.47250000000000003,
+      0.47250000000000003
+     ],
+     "o3": [
+      0.29125,
+      0.29125
+     ],
+     "o4": [
+      0.07750000000000001,
+      0.07750000000000001
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.026250000000000002,
+      0.026250000000000002
+     ],
+     "o2": [
+      0.3025,
+      0.3025
+     ],
+     "o3": [
+      0.50875,
+      0.50875
+     ],
+     "o4": [
+      0.1625,
+      0.1625
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.10875,
+      0.10875
+     ],
+     "o2": [
+      0.33875,
+      0.33875
+     ],
+     "o3": [
+      0.35875,
+      0.35875
+     ],
+     "o4": [
+      0.19374999999999998,
+      0.19374999999999998
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.02875,
+      0.02875
+     ],
+     "o2": [
+      0.093125,
+      0.093125
+     ],
+     "o3": [
+      0.210625,
+      0.210625
+     ],
+     "o4": [
+      0.6675,
+      0.6675
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.13,
+      0.13
+     ],
+     "o2": [
+      0.49687499999999996,
+      0.49687499999999996
+     ],
+     "o3": [
+      0.28375,
+      0.28375
+     ],
+     "o4": [
+      0.08937500000000001,
+      0.08937500000000001
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.021875000000000002,
+      0.021875000000000002
+     ],
+     "o2": [
+      0.295,
+      0.295
+     ],
+     "o3": [
+      0.51,
+      0.51
+     ],
+     "o4": [
+      0.173125,
+      0.173125
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.13125,
+      0.13125
+     ],
+     "o2": [
+      0.37875,
+      0.37875
+     ],
+     "o3": [
+      0.31875,
+      0.31875
+     ],
+     "o4": [
+      0.17124999999999999,
+      0.17124999999999999
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.03375,
+      0.03375
+     ],
+     "o2": [
+      0.1125,
+      0.1125
+     ],
+     "o3": [
+      0.18875,
+      0.18875
+     ],
+     "o4": [
+      0.665,
+      0.665
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.2,
+      0.2
+     ],
+     "o2": [
+      0.49,
+      0.49
+     ],
+     "o3": [
+      0.25625,
+      0.25625
+     ],
+     "o4": [
+      0.053750000000000006,
+      0.053750000000000006
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.02,
+      0.02
+     ],
+     "o2": [
+      0.28375000000000006,
+      0.28375000000000006
+     ],
+     "o3": [
+      0.5462499999999999,
+      0.5462499999999999
+     ],
+     "o4": [
+      0.15000000000000002,
+      0.15000000000000002
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.18125,
+      0.18125
+     ],
+     "o2": [
+      0.3675,
+      0.3675
+     ],
+     "o3": [
+      0.31125,
+      0.31125
+     ],
+     "o4": [
+      0.14,
+      0.14
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.20833333333333334,
+      0.20833333333333334
+     ],
+     "o2": [
+      0.31083333333333335,
+      0.31083333333333335
+     ],
+     "o3": [
+      0.19499999999999998,
+      0.19499999999999998
+     ],
+     "o4": [
+      0.28583333333333333,
+      0.28583333333333333
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.39666666666666667,
+      0.39666666666666667
+     ],
+     "o2": [
+      0.4908333333333334,
+      0.4908333333333334
+     ],
+     "o3": [
+      0.09583333333333333,
+      0.09583333333333333
+     ],
+     "o4": [
+      0.016666666666666666,
+      0.016666666666666666
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.1125,
+      0.1125
+     ],
+     "o2": [
+      0.425,
+      0.425
+     ],
+     "o3": [
+      0.3475,
+      0.3475
+     ],
+     "o4": [
+      0.11499999999999999,
+      0.11499999999999999
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.225,
+      0.225
+     ],
+     "o2": [
+      0.4058333333333333,
+      0.4058333333333333
+     ],
+     "o3": [
+      0.2608333333333333,
+      0.2608333333333333
+     ],
+     "o4": [
+      0.10833333333333334,
+      0.10833333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "c1_dias": {
+     "o1": [
+      0.22500000000000003,
+      0.22500000000000003
+     ],
+     "o2": [
+      0.28625,
+      0.28625
+     ],
+     "o3": [
+      0.28875,
+      0.28875
+     ],
+     "o4": [
+      0.19999999999999998,
+      0.19999999999999998
+     ]
+    },
+    "c3_fichas": {
+     "o1": [
+      0.13375,
+      0.13375
+     ],
+     "o2": [
+      0.40499999999999997,
+      0.40499999999999997
+     ],
+     "o3": [
+      0.28250000000000003,
+      0.28250000000000003
+     ],
+     "o4": [
+      0.17875,
+      0.17875
+     ]
+    },
+    "c4_whatsapp": {
+     "o1": [
+      0.0525,
+      0.0525
+     ],
+     "o2": [
+      0.34500000000000003,
+      0.34500000000000003
+     ],
+     "o3": [
+      0.44125000000000003,
+      0.44125000000000003
+     ],
+     "o4": [
+      0.16125,
+      0.16125
+     ]
+    },
+    "c2_menus_minimos": {
+     "o1": [
+      0.11625000000000002,
+      0.11625000000000002
+     ],
+     "o2": [
+      0.37124999999999997,
+      0.37124999999999997
+     ],
+     "o3": [
+      0.33875000000000005,
+      0.33875000000000005
+     ],
+     "o4": [
+      0.17375000000000002,
+      0.17375000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.39375,
+      0.39375
+     ],
+     "o2": [
+      0.3825,
+      0.3825
+     ],
+     "o3": [
+      0.19,
+      0.19
+     ],
+     "o4": [
+      0.03375,
+      0.03375
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.0225,
+      0.0225
+     ],
+     "o2": [
+      0.025,
+      0.025
+     ],
+     "o3": [
+      0.105,
+      0.105
+     ],
+     "o4": [
+      0.8474999999999999,
+      0.8474999999999999
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.10125,
+      0.10125
+     ],
+     "o2": [
+      0.32875000000000004,
+      0.32875000000000004
+     ],
+     "o3": [
+      0.31875,
+      0.31875
+     ],
+     "o4": [
+      0.25125000000000003,
+      0.25125000000000003
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.12250000000000001,
+      0.12250000000000001
+     ],
+     "o2": [
+      0.29,
+      0.29
+     ],
+     "o3": [
+      0.39375000000000004,
+      0.39375000000000004
+     ],
+     "o4": [
+      0.19375000000000003,
+      0.19375000000000003
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.23249999999999998,
+      0.23249999999999998
+     ],
+     "o2": [
+      0.49624999999999997,
+      0.49624999999999997
+     ],
+     "o3": [
+      0.2425,
+      0.2425
+     ],
+     "o4": [
+      0.02875,
+      0.02875
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.01125,
+      0.01125
+     ],
+     "o2": [
+      0.01125,
+      0.01125
+     ],
+     "o3": [
+      0.07,
+      0.07
+     ],
+     "o4": [
+      0.9075,
+      0.9075
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.07875,
+      0.07875
+     ],
+     "o2": [
+      0.33375,
+      0.33375
+     ],
+     "o3": [
+      0.3875,
+      0.3875
+     ],
+     "o4": [
+      0.2,
+      0.2
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.026250000000000002,
+      0.026250000000000002
+     ],
+     "o2": [
+      0.16999999999999998,
+      0.16999999999999998
+     ],
+     "o3": [
+      0.43875,
+      0.43875
+     ],
+     "o4": [
+      0.365,
+      0.365
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.32625000000000004,
+      0.32625000000000004
+     ],
+     "o2": [
+      0.40874999999999995,
+      0.40874999999999995
+     ],
+     "o3": [
+      0.22999999999999998,
+      0.22999999999999998
+     ],
+     "o4": [
+      0.035,
+      0.035
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.023750000000000004,
+      0.02375
+     ],
+     "o2": [
+      0.043750000000000004,
+      0.04375
+     ],
+     "o3": [
+      0.155,
+      0.155
+     ],
+     "o4": [
+      0.7774999999999999,
+      0.7775
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.17,
+      0.17
+     ],
+     "o2": [
+      0.45625,
+      0.45625
+     ],
+     "o3": [
+      0.26375,
+      0.26375
+     ],
+     "o4": [
+      0.10999999999999999,
+      0.11
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.045000000000000005,
+      0.045
+     ],
+     "o2": [
+      0.26,
+      0.26
+     ],
+     "o3": [
+      0.505,
+      0.505
+     ],
+     "o4": [
+      0.18999999999999997,
+      0.19
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.32833333333333337,
+      0.32833333333333337
+     ],
+     "o2": [
+      0.4058333333333333,
+      0.4058333333333333
+     ],
+     "o3": [
+      0.22500000000000003,
+      0.225
+     ],
+     "o4": [
+      0.04083333333333333,
+      0.04083333333333333
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.0125,
+      0.012499999999999999
+     ],
+     "o2": [
+      0.015000000000000001,
+      0.015
+     ],
+     "o3": [
+      0.08166666666666667,
+      0.08166666666666667
+     ],
+     "o4": [
+      0.8908333333333336,
+      0.8908333333333335
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.145,
+      0.145
+     ],
+     "o2": [
+      0.37916666666666665,
+      0.37916666666666665
+     ],
+     "o3": [
+      0.3066666666666667,
+      0.30666666666666664
+     ],
+     "o4": [
+      0.16916666666666666,
+      0.1691666666666667
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.07500000000000001,
+      0.075
+     ],
+     "o2": [
+      0.32583333333333336,
+      0.32583333333333336
+     ],
+     "o3": [
+      0.43416666666666665,
+      0.43416666666666665
+     ],
+     "o4": [
+      0.165,
+      0.165
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.305,
+      0.305
+     ],
+     "o2": [
+      0.36125000000000007,
+      0.36125
+     ],
+     "o3": [
+      0.27125,
+      0.27125
+     ],
+     "o4": [
+      0.0625,
+      0.0625
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.011875000000000002,
+      0.011875
+     ],
+     "o2": [
+      0.01625,
+      0.01625
+     ],
+     "o3": [
+      0.09249999999999999,
+      0.0925
+     ],
+     "o4": [
+      0.879375,
+      0.879375
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.11937500000000001,
+      0.11937500000000001
+     ],
+     "o2": [
+      0.330625,
+      0.330625
+     ],
+     "o3": [
+      0.32625,
+      0.32625
+     ],
+     "o4": [
+      0.22375,
+      0.22375
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.1025,
+      0.10250000000000001
+     ],
+     "o2": [
+      0.30125,
+      0.30125
+     ],
+     "o3": [
+      0.39562500000000006,
+      0.395625
+     ],
+     "o4": [
+      0.20062500000000003,
+      0.200625
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.215,
+      0.215
+     ],
+     "o2": [
+      0.45624999999999993,
+      0.45624999999999993
+     ],
+     "o3": [
+      0.28,
+      0.28
+     ],
+     "o4": [
+      0.04875,
+      0.04875
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.01125,
+      0.01125
+     ],
+     "o2": [
+      0.0175,
+      0.0175
+     ],
+     "o3": [
+      0.10125,
+      0.10125
+     ],
+     "o4": [
+      0.8699999999999999,
+      0.8699999999999999
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.11125000000000002,
+      0.11125000000000002
+     ],
+     "o2": [
+      0.34750000000000003,
+      0.34750000000000003
+     ],
+     "o3": [
+      0.3425,
+      0.3425
+     ],
+     "o4": [
+      0.19874999999999998,
+      0.19874999999999998
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.053750000000000006,
+      0.053750000000000006
+     ],
+     "o2": [
+      0.26875000000000004,
+      0.26875000000000004
+     ],
+     "o3": [
+      0.475,
+      0.475
+     ],
+     "o4": [
+      0.2025,
+      0.2025
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.28875,
+      0.28875
+     ],
+     "o2": [
+      0.42,
+      0.42
+     ],
+     "o3": [
+      0.26,
+      0.26
+     ],
+     "o4": [
+      0.03125,
+      0.03125
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.0325,
+      0.0325
+     ],
+     "o2": [
+      0.0425,
+      0.0425
+     ],
+     "o3": [
+      0.14625000000000002,
+      0.14625000000000002
+     ],
+     "o4": [
+      0.7787499999999999,
+      0.7787499999999999
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "o2": [
+      0.4175,
+      0.4175
+     ],
+     "o3": [
+      0.30000000000000004,
+      0.30000000000000004
+     ],
+     "o4": [
+      0.1375,
+      0.1375
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.037500000000000006,
+      0.037500000000000006
+     ],
+     "o2": [
+      0.20375,
+      0.20375
+     ],
+     "o3": [
+      0.5562499999999999,
+      0.5562499999999999
+     ],
+     "o4": [
+      0.2025,
+      0.2025
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.16375,
+      0.16375
+     ],
+     "o2": [
+      0.45875,
+      0.45875
+     ],
+     "o3": [
+      0.33375,
+      0.33375
+     ],
+     "o4": [
+      0.04375,
+      0.04375
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.01,
+      0.01
+     ],
+     "o2": [
+      0.0125,
+      0.0125
+     ],
+     "o3": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "o4": [
+      0.8725,
+      0.8725
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.06999999999999999,
+      0.06999999999999999
+     ],
+     "o2": [
+      0.27749999999999997,
+      0.27749999999999997
+     ],
+     "o3": [
+      0.3825,
+      0.3825
+     ],
+     "o4": [
+      0.27,
+      0.27
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.036250000000000004,
+      0.036250000000000004
+     ],
+     "o2": [
+      0.12875,
+      0.12875
+     ],
+     "o3": [
+      0.5125,
+      0.5125
+     ],
+     "o4": [
+      0.3225,
+      0.3225
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.2808333333333333,
+      0.2808333333333333
+     ],
+     "o2": [
+      0.3858333333333333,
+      0.3858333333333333
+     ],
+     "o3": [
+      0.26166666666666666,
+      0.26166666666666666
+     ],
+     "o4": [
+      0.07166666666666667,
+      0.07166666666666667
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.034999999999999996,
+      0.034999999999999996
+     ],
+     "o2": [
+      0.029166666666666664,
+      0.029166666666666664
+     ],
+     "o3": [
+      0.10083333333333333,
+      0.10083333333333333
+     ],
+     "o4": [
+      0.835,
+      0.835
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.1275,
+      0.1275
+     ],
+     "o2": [
+      0.3775,
+      0.3775
+     ],
+     "o3": [
+      0.3116666666666667,
+      0.3116666666666667
+     ],
+     "o4": [
+      0.18333333333333335,
+      0.18333333333333335
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.22833333333333336,
+      0.22833333333333336
+     ],
+     "o2": [
+      0.27416666666666667,
+      0.27416666666666667
+     ],
+     "o3": [
+      0.3566666666666667,
+      0.3566666666666667
+     ],
+     "o4": [
+      0.14083333333333334,
+      0.14083333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "n8_semanas": {
+     "o1": [
+      0.28875000000000006,
+      0.28875000000000006
+     ],
+     "o2": [
+      0.40375,
+      0.40375
+     ],
+     "o3": [
+      0.26625,
+      0.26625
+     ],
+     "o4": [
+      0.04125,
+      0.04125
+     ]
+    },
+    "n7_dias_publica": {
+     "o1": [
+      0.0125,
+      0.0125
+     ],
+     "o2": [
+      0.015,
+      0.015
+     ],
+     "o3": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "o4": [
+      0.9000000000000001,
+      0.9000000000000001
+     ]
+    },
+    "n5_vistas": {
+     "o1": [
+      0.11624999999999999,
+      0.11624999999999999
+     ],
+     "o2": [
+      0.3575,
+      0.3575
+     ],
+     "o3": [
+      0.325,
+      0.325
+     ],
+     "o4": [
+      0.20124999999999998,
+      0.20124999999999998
+     ]
+    },
+    "n6_enlace": {
+     "o1": [
+      0.07125000000000001,
+      0.07125000000000001
+     ],
+     "o2": [
+      0.26625,
+      0.26625
+     ],
+     "o3": [
+      0.45375,
+      0.45375
+     ],
+     "o4": [
+      0.20875,
+      0.20875
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

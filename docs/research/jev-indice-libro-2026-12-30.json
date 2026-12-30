@@ -1,0 +1,2367 @@
+{
+ "lectores": [
+  [
+   "d1",
+   "diseno",
+   "un diseñador de producto de 29 años que entra al equipo y tiene que diseñar una pantalla nueva esta semana"
+  ],
+  [
+   "d2",
+   "diseno",
+   "una diseñadora senior de 38 años que viene de un banco con un sistema de diseño grande"
+  ],
+  [
+   "d3",
+   "diseno",
+   "un diseñador junior de 23 años, recién egresado, que nunca ha usado un sistema de diseño"
+  ],
+  [
+   "e1",
+   "codigo",
+   "una desarrolladora de React Native de 31 años que tiene que construir un botón y una hoja nuevos"
+  ],
+  [
+   "e2",
+   "codigo",
+   "un desarrollador de 27 años que busca rápido una medida exacta mientras programa"
+  ],
+  [
+   "e3",
+   "codigo",
+   "un ingeniero de 40 años que revisa que lo programado cumpla el sistema"
+  ],
+  [
+   "r1",
+   "redes",
+   "una diseñadora de redes de 26 años de una agencia que hará los posts y flyers del mes"
+  ],
+  [
+   "r2",
+   "redes",
+   "un community manager de 30 años que escribe los textos de los posts"
+  ],
+  [
+   "s1",
+   "socio",
+   "un socio de 45 años que quiere entender la marca y el negocio en una tarde"
+  ],
+  [
+   "s2",
+   "socio",
+   "una inversionista de 50 años que hojea el libro antes de una junta"
+  ],
+  [
+   "q1",
+   "qa",
+   "una persona de QA de 28 años que revisa pantallas contra el libro antes de publicar"
+  ],
+  [
+   "f1",
+   "fundador",
+   "el fundador de 34 años que decide todo y quiere que nadie se pierda en el libro"
+  ]
+ ],
+ "preguntas": [
+  [
+   "orden",
+   "Vas a usar este libro para tu trabajo. ¿En qué orden te sirve más que vaya?",
+   {
+    "atomico": "Marca → Medidas → Piezas chicas (botón, campo) → Piezas juntas (fila, barra, hoja) → Cómo se comportan → Pantallas armadas → Recorridos → Piezas de redes → Planes → Cómo crece",
+    "actual": "Marca (incluye flyers y redes) → Medidas → Cómo se comportan → Componentes → Producto (pantallas, recorridos y planes mezclados) → Inventario → Planes → Cómo crece",
+    "arriba_abajo": "Marca → Recorridos → Pantallas → Componentes → Medidas → Piezas de redes → Planes → Cómo crece",
+    "por_quien": "Marca → La app de quien come → La app del negocio → Piezas de redes → El negocio de la app (planes y crecimiento) → Medidas y componentes al final, como apéndice"
+   }
+  ],
+  [
+   "buscar",
+   "Necesitas encontrar en menos de un minuto cuánto mide un botón y cómo se ve apagado. ¿Con qué orden lo encuentras más rápido?",
+   {
+    "atomico": "Marca → Medidas → Piezas chicas (botón, campo) → Piezas juntas (fila, barra, hoja) → Cómo se comportan → Pantallas armadas → Recorridos → Piezas de redes → Planes → Cómo crece",
+    "actual": "Marca (incluye flyers y redes) → Medidas → Cómo se comportan → Componentes → Producto (pantallas, recorridos y planes mezclados) → Inventario → Planes → Cómo crece",
+    "arriba_abajo": "Marca → Recorridos → Pantallas → Componentes → Medidas → Piezas de redes → Planes → Cómo crece",
+    "por_quien": "Marca → La app de quien come → La app del negocio → Piezas de redes → El negocio de la app (planes y crecimiento) → Medidas y componentes al final, como apéndice"
+   }
+  ],
+  [
+   "componentes",
+   "Las piezas de la app (botón, campo, fila, barra, hoja) se pueden presentar de dos formas. ¿Cuál entiendes mejor?",
+   {
+    "dos": "Dos partes: primero las piezas más chicas (botón, campo, interruptor) y después las que juntan varias (fila, barra, hoja)",
+    "una": "Una sola parte llamada Componentes, de la más chica a la más grande"
+   }
+  ],
+  [
+   "negocio",
+   "El libro también explica cómo cobra la app (planes) y cómo crece (invitaciones, fórmula). ¿Dónde te sirve más?",
+   {
+    "dentro": "Dentro del mismo libro, al final",
+    "aparte": "En un documento aparte; el libro solo trae diseño",
+    "inicio": "Al principio del libro, antes del diseño"
+   }
+  ],
+  [
+   "oscuro",
+   "La app tiene modo claro y oscuro. ¿Cómo prefieres verlo en el libro?",
+   {
+    "junto": "En la misma página: la pieza en claro y en oscuro lado a lado",
+    "aparte": "Una sección aparte con todo en oscuro",
+    "solo_claro": "Solo en claro, con una página que dice qué cambia en oscuro"
+   }
+  ],
+  [
+   "escritura",
+   "La guía de cómo escribir (tono, palabras, mayúsculas) ¿dónde la buscarías?",
+   {
+    "marca": "En Marca, junto al logo y la voz",
+    "medidas": "En Medidas, junto a la tipografía y los espacios",
+    "aparte": "En su propia parte"
+   }
+  ]
+ ],
+ "respuestas": {
+  "d1": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.6475000000000001,
+     "actual": 0.035,
+     "arriba_abajo": 0.305,
+     "por_quien": 0.0125
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "arriba_abajo",
+      "actual",
+      "por_quien",
+      "atomico"
+     ],
+     [
+      "por_quien",
+      "actual",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "por_quien",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "actual",
+      "por_quien",
+      "atomico"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.96,
+     "actual": 0.0175,
+     "arriba_abajo": 0.0225,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "por_quien",
+      "atomico",
+      "actual",
+      "arriba_abajo"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "actual",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "actual",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "por_quien",
+      "actual"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.8474999999999999,
+     "una": 0.1525
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.745,
+     "aparte": 0.060000000000000005,
+     "inicio": 0.19499999999999998
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "inicio",
+      "dentro",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "aparte",
+      "dentro",
+      "inicio"
+     ],
+     [
+      "aparte",
+      "inicio",
+      "dentro"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.9749999999999999,
+     "aparte": 0.0075,
+     "solo_claro": 0.0175
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.9475,
+     "medidas": 0.0025,
+     "aparte": 0.05
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "aparte",
+      "medidas",
+      "marca"
+     ],
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ],
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ]
+    ]
+   }
+  },
+  "d2": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.8175,
+     "actual": 0.0375,
+     "arriba_abajo": 0.1275,
+     "por_quien": 0.0175
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "por_quien",
+      "atomico",
+      "actual",
+      "arriba_abajo"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "actual",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "actual",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "por_quien",
+      "actual"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.9524999999999999,
+     "actual": 0.0425,
+     "arriba_abajo": 0.005,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "actual",
+      "por_quien",
+      "atomico",
+      "arriba_abajo"
+     ],
+     [
+      "atomico",
+      "por_quien",
+      "actual",
+      "arriba_abajo"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.8625,
+     "una": 0.1375
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "una",
+      "dos"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.45000000000000007,
+     "aparte": 0.3275,
+     "inicio": 0.2225
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "inicio",
+      "dentro",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.86,
+     "aparte": 0.1025,
+     "solo_claro": 0.0375
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "solo_claro",
+      "aparte",
+      "junto"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ],
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.83,
+     "medidas": 0.0,
+     "aparte": 0.16999999999999998
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "medidas",
+      "marca",
+      "aparte"
+     ],
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ]
+    ]
+   }
+  },
+  "d3": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.8524999999999999,
+     "actual": 0.0125,
+     "arriba_abajo": 0.1225,
+     "por_quien": 0.0125
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "actual",
+      "por_quien",
+      "atomico",
+      "arriba_abajo"
+     ],
+     [
+      "atomico",
+      "por_quien",
+      "actual",
+      "arriba_abajo"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.965,
+     "actual": 0.015,
+     "arriba_abajo": 0.02,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ],
+     [
+      "por_quien",
+      "atomico",
+      "arriba_abajo",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.8674999999999999,
+     "una": 0.1325
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.595,
+     "aparte": 0.11499999999999999,
+     "inicio": 0.29000000000000004
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "inicio",
+      "dentro",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.935,
+     "aparte": 0.045000000000000005,
+     "solo_claro": 0.02
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ],
+     [
+      "aparte",
+      "junto",
+      "solo_claro"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.9299999999999999,
+     "medidas": 0.0025,
+     "aparte": 0.0675
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ]
+    ]
+   }
+  },
+  "e1": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.96,
+     "actual": 0.0125,
+     "arriba_abajo": 0.0275,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "por_quien",
+      "atomico",
+      "actual",
+      "arriba_abajo"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "actual",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "actual",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "por_quien",
+      "actual"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.9625,
+     "actual": 0.0325,
+     "arriba_abajo": 0.005,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "actual",
+      "por_quien",
+      "atomico",
+      "arriba_abajo"
+     ],
+     [
+      "atomico",
+      "por_quien",
+      "actual",
+      "arriba_abajo"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.885,
+     "una": 0.11500000000000002
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "una",
+      "dos"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.71,
+     "aparte": 0.08,
+     "inicio": 0.21000000000000002
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "inicio",
+      "dentro",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.965,
+     "aparte": 0.015,
+     "solo_claro": 0.02
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "solo_claro",
+      "aparte",
+      "junto"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ],
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.9175,
+     "medidas": 0.0075,
+     "aparte": 0.075
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "medidas",
+      "marca",
+      "aparte"
+     ],
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ]
+    ]
+   }
+  },
+  "e2": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.9075,
+     "actual": 0.07250000000000001,
+     "arriba_abajo": 0.02,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "actual",
+      "por_quien",
+      "atomico",
+      "arriba_abajo"
+     ],
+     [
+      "atomico",
+      "por_quien",
+      "actual",
+      "arriba_abajo"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.9575,
+     "actual": 0.025,
+     "arriba_abajo": 0.0175,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ],
+     [
+      "por_quien",
+      "atomico",
+      "arriba_abajo",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.755,
+     "una": 0.245
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.6175,
+     "aparte": 0.21000000000000002,
+     "inicio": 0.1725
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "inicio",
+      "dentro",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.9275,
+     "aparte": 0.025,
+     "solo_claro": 0.0475
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ],
+     [
+      "aparte",
+      "junto",
+      "solo_claro"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.7925,
+     "medidas": 0.0375,
+     "aparte": 0.17
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ]
+    ]
+   }
+  },
+  "e3": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.9,
+     "actual": 0.0275,
+     "arriba_abajo": 0.07250000000000001,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ],
+     [
+      "por_quien",
+      "atomico",
+      "arriba_abajo",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.9649999999999999,
+     "actual": 0.0275,
+     "arriba_abajo": 0.0075,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "arriba_abajo",
+      "atomico",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "actual",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ],
+     [
+      "por_quien",
+      "atomico",
+      "actual",
+      "arriba_abajo"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.8975,
+     "una": 0.10250000000000001
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.6525000000000001,
+     "aparte": 0.1425,
+     "inicio": 0.20500000000000002
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ],
+     [
+      "aparte",
+      "dentro",
+      "inicio"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "inicio",
+      "dentro",
+      "aparte"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.9125000000000001,
+     "aparte": 0.0475,
+     "solo_claro": 0.04
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ],
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ],
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.925,
+     "medidas": 0.005,
+     "aparte": 0.06999999999999999
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ]
+    ]
+   }
+  },
+  "r1": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.3175,
+     "actual": 0.25,
+     "arriba_abajo": 0.3375,
+     "por_quien": 0.095
+    },
+    "elige": "arriba_abajo",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "por_quien",
+      "actual"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.89,
+     "actual": 0.0625,
+     "arriba_abajo": 0.045000000000000005,
+     "por_quien": 0.0025
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "por_quien",
+      "actual",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "actual",
+      "arriba_abajo",
+      "atomico",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "actual",
+      "atomico"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.87,
+     "una": 0.13
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "dos",
+      "una"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.775,
+     "aparte": 0.0875,
+     "inicio": 0.1375
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ],
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ],
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ],
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.9425,
+     "aparte": 0.045000000000000005,
+     "solo_claro": 0.0125
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "aparte",
+      "solo_claro",
+      "junto"
+     ],
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ],
+     [
+      "aparte",
+      "junto",
+      "solo_claro"
+     ],
+     [
+      "solo_claro",
+      "aparte",
+      "junto"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.9724999999999999,
+     "medidas": 0.0,
+     "aparte": 0.0275
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "medidas",
+      "marca",
+      "aparte"
+     ],
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "medidas",
+      "marca",
+      "aparte"
+     ]
+    ]
+   }
+  },
+  "r2": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.1125,
+     "actual": 0.1125,
+     "arriba_abajo": 0.3475,
+     "por_quien": 0.4275
+    },
+    "elige": "por_quien",
+    "ordenes": [
+     [
+      "por_quien",
+      "actual",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "actual",
+      "arriba_abajo",
+      "atomico",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "actual",
+      "atomico"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.9299999999999999,
+     "actual": 0.037500000000000006,
+     "arriba_abajo": 0.03,
+     "por_quien": 0.0025
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "arriba_abajo",
+      "actual",
+      "por_quien",
+      "atomico"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ],
+     [
+      "por_quien",
+      "actual",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "atomico",
+      "arriba_abajo",
+      "actual",
+      "por_quien"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.8775000000000001,
+     "una": 0.12250000000000001
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "una",
+      "dos"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.825,
+     "aparte": 0.04000000000000001,
+     "inicio": 0.135
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "aparte",
+      "inicio",
+      "dentro"
+     ],
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ],
+     [
+      "aparte",
+      "dentro",
+      "inicio"
+     ],
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.79,
+     "aparte": 0.0625,
+     "solo_claro": 0.14750000000000002
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "aparte",
+      "junto",
+      "solo_claro"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ],
+     [
+      "aparte",
+      "junto",
+      "solo_claro"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.9824999999999999,
+     "medidas": 0.0,
+     "aparte": 0.017499999999999998
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ],
+     [
+      "medidas",
+      "aparte",
+      "marca"
+     ],
+     [
+      "medidas",
+      "aparte",
+      "marca"
+     ],
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ]
+    ]
+   }
+  },
+  "s1": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.0125,
+     "actual": 0.045000000000000005,
+     "arriba_abajo": 0.08499999999999999,
+     "por_quien": 0.8575
+    },
+    "elige": "por_quien",
+    "ordenes": [
+     [
+      "por_quien",
+      "actual",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "actual",
+      "arriba_abajo",
+      "atomico",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "actual",
+      "atomico"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.865,
+     "actual": 0.075,
+     "arriba_abajo": 0.045,
+     "por_quien": 0.015000000000000001
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "arriba_abajo",
+      "actual",
+      "por_quien",
+      "atomico"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ],
+     [
+      "por_quien",
+      "actual",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "atomico",
+      "arriba_abajo",
+      "actual",
+      "por_quien"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.8624999999999999,
+     "una": 0.1375
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "una",
+      "dos"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.37,
+     "aparte": 0.015000000000000001,
+     "inicio": 0.615
+    },
+    "elige": "inicio",
+    "ordenes": [
+     [
+      "aparte",
+      "inicio",
+      "dentro"
+     ],
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ],
+     [
+      "aparte",
+      "dentro",
+      "inicio"
+     ],
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.6525,
+     "aparte": 0.1525,
+     "solo_claro": 0.195
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "aparte",
+      "junto",
+      "solo_claro"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ],
+     [
+      "aparte",
+      "junto",
+      "solo_claro"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.965,
+     "medidas": 0.0,
+     "aparte": 0.035
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ],
+     [
+      "medidas",
+      "aparte",
+      "marca"
+     ],
+     [
+      "medidas",
+      "aparte",
+      "marca"
+     ],
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ]
+    ]
+   }
+  },
+  "s2": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.055,
+     "actual": 0.07500000000000001,
+     "arriba_abajo": 0.14500000000000002,
+     "por_quien": 0.725
+    },
+    "elige": "por_quien",
+    "ordenes": [
+     [
+      "arriba_abajo",
+      "actual",
+      "por_quien",
+      "atomico"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ],
+     [
+      "por_quien",
+      "actual",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "atomico",
+      "arriba_abajo",
+      "actual",
+      "por_quien"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.96,
+     "actual": 0.017499999999999998,
+     "arriba_abajo": 0.0225,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "atomico",
+      "por_quien",
+      "arriba_abajo",
+      "actual"
+     ],
+     [
+      "atomico",
+      "arriba_abajo",
+      "actual",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "por_quien",
+      "actual"
+     ],
+     [
+      "atomico",
+      "arriba_abajo",
+      "por_quien",
+      "actual"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.915,
+     "una": 0.085
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "una",
+      "dos"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.295,
+     "aparte": 0.0325,
+     "inicio": 0.6725000000000001
+    },
+    "elige": "inicio",
+    "ordenes": [
+     [
+      "aparte",
+      "dentro",
+      "inicio"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ],
+     [
+      "aparte",
+      "dentro",
+      "inicio"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.84,
+     "aparte": 0.1,
+     "solo_claro": 0.06
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ],
+     [
+      "aparte",
+      "solo_claro",
+      "junto"
+     ],
+     [
+      "aparte",
+      "solo_claro",
+      "junto"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.9425,
+     "medidas": 0.0,
+     "aparte": 0.0575
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "medidas",
+      "aparte",
+      "marca"
+     ],
+     [
+      "medidas",
+      "aparte",
+      "marca"
+     ],
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ]
+    ]
+   }
+  },
+  "q1": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.715,
+     "actual": 0.045000000000000005,
+     "arriba_abajo": 0.24000000000000002,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "por_quien",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "actual",
+      "por_quien",
+      "arriba_abajo",
+      "atomico"
+     ],
+     [
+      "por_quien",
+      "arriba_abajo",
+      "actual",
+      "atomico"
+     ],
+     [
+      "atomico",
+      "arriba_abajo",
+      "por_quien",
+      "actual"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.9375,
+     "actual": 0.024999999999999998,
+     "arriba_abajo": 0.037500000000000006,
+     "por_quien": 0.0
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "atomico",
+      "por_quien",
+      "actual"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.8975000000000001,
+     "una": 0.10250000000000001
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "una",
+      "dos"
+     ],
+     [
+      "una",
+      "dos"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.8174999999999999,
+     "aparte": 0.07999999999999999,
+     "inicio": 0.1025
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "aparte",
+      "inicio",
+      "dentro"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ],
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.9875,
+     "aparte": 0.0125,
+     "solo_claro": 0.0
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "solo_claro",
+      "aparte",
+      "junto"
+     ],
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ],
+     [
+      "solo_claro",
+      "aparte",
+      "junto"
+     ],
+     [
+      "solo_claro",
+      "aparte",
+      "junto"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.905,
+     "medidas": 0.0025,
+     "aparte": 0.0925
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "medidas",
+      "aparte",
+      "marca"
+     ],
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "medidas",
+      "marca",
+      "aparte"
+     ],
+     [
+      "aparte",
+      "medidas",
+      "marca"
+     ]
+    ]
+   }
+  },
+  "f1": {
+   "orden": {
+    "probabilidades": {
+     "atomico": 0.5925,
+     "actual": 0.0675,
+     "arriba_abajo": 0.145,
+     "por_quien": 0.195
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "actual",
+      "por_quien",
+      "atomico",
+      "arriba_abajo"
+     ],
+     [
+      "atomico",
+      "por_quien",
+      "actual",
+      "arriba_abajo"
+     ]
+    ]
+   },
+   "buscar": {
+    "probabilidades": {
+     "atomico": 0.92,
+     "actual": 0.0425,
+     "arriba_abajo": 0.035,
+     "por_quien": 0.0025
+    },
+    "elige": "atomico",
+    "ordenes": [
+     [
+      "actual",
+      "atomico",
+      "arriba_abajo",
+      "por_quien"
+     ],
+     [
+      "atomico",
+      "actual",
+      "por_quien",
+      "arriba_abajo"
+     ],
+     [
+      "por_quien",
+      "atomico",
+      "arriba_abajo",
+      "actual"
+     ],
+     [
+      "arriba_abajo",
+      "por_quien",
+      "atomico",
+      "actual"
+     ]
+    ]
+   },
+   "componentes": {
+    "probabilidades": {
+     "dos": 0.81,
+     "una": 0.19000000000000003
+    },
+    "elige": "dos",
+    "ordenes": [
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ],
+     [
+      "dos",
+      "una"
+     ]
+    ]
+   },
+   "negocio": {
+    "probabilidades": {
+     "dentro": 0.52,
+     "aparte": 0.025,
+     "inicio": 0.45499999999999996
+    },
+    "elige": "dentro",
+    "ordenes": [
+     [
+      "inicio",
+      "aparte",
+      "dentro"
+     ],
+     [
+      "dentro",
+      "inicio",
+      "aparte"
+     ],
+     [
+      "inicio",
+      "dentro",
+      "aparte"
+     ],
+     [
+      "dentro",
+      "aparte",
+      "inicio"
+     ]
+    ]
+   },
+   "oscuro": {
+    "probabilidades": {
+     "junto": 0.9625,
+     "aparte": 0.0225,
+     "solo_claro": 0.015000000000000001
+    },
+    "elige": "junto",
+    "ordenes": [
+     [
+      "junto",
+      "aparte",
+      "solo_claro"
+     ],
+     [
+      "aparte",
+      "junto",
+      "solo_claro"
+     ],
+     [
+      "junto",
+      "solo_claro",
+      "aparte"
+     ],
+     [
+      "solo_claro",
+      "junto",
+      "aparte"
+     ]
+    ]
+   },
+   "escritura": {
+    "probabilidades": {
+     "marca": 0.9424999999999999,
+     "medidas": 0.0,
+     "aparte": 0.0575
+    },
+    "elige": "marca",
+    "ordenes": [
+     [
+      "marca",
+      "aparte",
+      "medidas"
+     ],
+     [
+      "marca",
+      "medidas",
+      "aparte"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ],
+     [
+      "aparte",
+      "marca",
+      "medidas"
+     ]
+    ]
+   }
+  }
+ }
+}

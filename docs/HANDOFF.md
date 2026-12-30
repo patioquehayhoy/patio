@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-30 (Claude) · el libro del sistema — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 30 dic: el libro rehecho por páginas con la retícula de París,
+usos con su motivo, Esquinas y Contorno con piezas reales, estrategia en Crecer. Nada que aplicar en Supabase.
+**Siguiente:** revisar lo que deje el agente del libro (tamaños del logo, duplicados, claro y oscuro juntos) y la fórmula con Parco.
+
 ## Cierre 2026-12-28, más noche (Claude) · las hojas del menú — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 28 dic, más noche: letra combinada, la firma con la bio, «Patio

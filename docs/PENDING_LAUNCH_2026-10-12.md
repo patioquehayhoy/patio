@@ -17,6 +17,12 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   Neue Montreal para lo que se usa, por `Type`. Falta su QA en el iPhone y la licencia comercial.
 
 
+## Libro del sistema (30 dic)
+
+- [x] Retícula fija, usos agrupados con su motivo, La P sola, despiece de Materiales con vista de frente, Esquinas y Contorno con piezas reales, Navegación y Avisos en la retícula, estrategia en Crecer.
+- [ ] Tamaños mínimos y área de protección del logo y la P; quitar Avisos, Planes y Hoy repetidos; claro y oscuro en la misma página; datos viejos (agente en curso).
+- [ ] Parco: la fórmula de red, el punto verde de «abierto», la firma de la pág. 12 (P o logo) y las frases de las Promesas.
+
 ## Pendientes para el 29 dic (Parco)
 
 - [ ] **Planes (29 dic, noche):** la propuesta vigente es «con los casos de uso», `docs/design/planes-casos-2026-12-29.png` (Jev, `docs/research/jev-casos-2026-12-29.json`; antes, «la mezcla» con su auditoría). Gratis todo lo que hace crecer la red, con las fotos del menú iguales para todos (hasta 5 al día). Pro a $89 al mes o $890 al año desde el primer día (sin esperar a 300): tu menú y tus promociones llegan a quien mira tu zona y no te sigue, viva donde viva, y sabes cuántos llegaron. Se gana: Fundador (cada día que abres durante 4 semanas, con un día de gracia por semana; 12 meses; solo el primer año de Patio en la colonia), «Trae a tu clientela» (10 clientes, un mes; 100, un año) y el negocio de al lado. Quien come: el enlace de su fonda abre el menú aunque no tenga Patio, una promoción al día como mucho de lugares que no sigue, y al invitar a su fonda le avisamos primero. Pendiente de Parco: si «Invita al negocio de al lado» se queda (Jev 69 %) o pasa a «un negocio amigo». Después, la parte 7 del sistema (61 a 65), la 53 y la lista de lo que falta construir antes de prometerlo (alcance a quien mira tu zona con tope de una al día, de dónde llegaron, conteo por zona mirada, enlace del cliente que cuenta, la meta del Fundador por días que abres, listas donde sales, antojos cerca, aviso 5 días antes del cobro, fotos 3 → 5 y Pro 30 → 5, y $99 → $89 en `lib/plans.ts`). Sin «Destacado» (nadie paga por aparecer, 23 nov).

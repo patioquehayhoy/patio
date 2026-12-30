@@ -29,6 +29,8 @@ ICON = pa.P
 WORD_W = f"file://{pt.ROOT / 'assets/images/logo-blanco.png'}"
 WORD_K = f"file://{pt.ROOT / 'assets/images/logo-negro.png'}"
 HERO = f"file://{pt.ROOT / 'assets/hero/botanica-2.jpg'}"
+BRAND = f"file://{pt.ROOT / 'assets/hero/botanica-6.jpg'}"
+MARK_W = f"file://{pt.ROOT / 'artifacts/img/p-blanco.png'}"
 WA = dict(bg='#0B141A', inb='#202C33', outb='#005C4B', card='#1D282F', text='#E9EDEF', sec='#8696A0',
           link='#53BDEB', green='#21C063', field='#1F2C34')
 PAPER = dict(bg='#F8F8F5', ink='#111214', soft='#4A4A47', mute='#6F6F6A', rule='rgba(17,18,20,0.12)')
@@ -100,14 +102,25 @@ def action_menu(rows):
 
 
 # ── WhatsApp, en el teléfono de quien recibe ──
-def og_menu():
-    """La tarjeta del enlace: la hoja del menú de hoy (components/menu-poster-card), acostada a 1200 × 630."""
-    items = ''.join(f'<div>{x}</div>' for x in ['Sopa de fideo', 'Consomé de pollo', 'Mole poblano con pollo', 'Milanesa con papas',
-                                                 'Agua de jamaica'])
-    return ('<div class="og paper"><div class="ogl"><span class="ogd">Martes, 26 de enero</span><span class="ogn">Fonda Doña&nbsp;Mary</span>'
-            '<span class="ogc">Ampliación Granada · 13:00 – 17:00</span>'
+OG_SECS = [('Sopa', ['Sopa de fideo', 'Consomé de pollo']), ('Guisado', ['Mole poblano con pollo', 'Milanesa con papas']),
+           ('Agua', ['Jamaica'])]
+
+
+OG_STEPS = ['', ' s1', ' s2']   # el nombre baja de 23 a 18 y a 15, como la portada de la hoja (44 → 32 → 26)
+
+
+def og_menu(name='Fonda Doña&nbsp;Mary', where='Ampliación Granada · 13:00 – 17:00', price='$95', secs=None, step=0, more=0):
+    """La tarjeta del enlace, acostada a 1200 × 630: a la izquierda la portada de la hoja del menú (fecha, nombre, colonia y
+    horario, la raya y el precio) y a la derecha su primera hoja, con sus secciones (components/menu-poster-card). El precio
+    vive en la portada, lejos de la orilla; lo que no cabe entero termina en «y N más»."""
+    right = ''.join(f'<span class="ogsec">{sec}</span>' + ''.join(f'<span class="ogit">{x}</span>' for x in items)
+                    for sec, items in (secs or OG_SECS))
+    right += f'<span class="ogsec">y {more} más</span>' if more else ''
+    return ('<div class="og paper"><div class="ogl"><span class="ogd">Martes, 26 de enero</span>'
+            f'<span class="ogn{OG_STEPS[step]}">{name}</span><span class="ogc">{where}</span><i class="ogrl"></i>'
+            f'<span class="ogp"><b>Comida corrida</b><span>{price}</span></span>'
             f'<span class="ogs"><img src="{WORD_K}"><i></i>Descubre qué comer cerca de&nbsp;ti.</span></div>'
-            f'<div class="ogr"><div class="ogh"><b>Comida corrida</b><b>$95</b></div>{items}</div></div>')
+            f'<div class="ogr">{right}</div></div>')
 
 
 def og_invita():
@@ -138,35 +151,67 @@ def chat(name, initial, bubbles):
     return shell(sbar() + head + f'<div class="wac"><div class="day">Hoy</div>{"".join(bubbles)}</div>' + bar, WA['bg'])
 
 
+def og_cases():
+    """La tarjeta con un nombre corto, uno típico y uno largo (CONTENT_STRESS_CASES): el nombre baja de tamaño en pasos, la hora
+    baja de renglón sin el punto y lo que no cabe entero termina en «y N más». Nada se corta a la mitad."""
+    long_secs = [('Sopas y caldos', ['Caldo tlalpeño con chipotle y&nbsp;aguacate', 'Sopa de&nbsp;fideo']),
+                 ('Guisados', ['Chiles en nogada con arroz y frijoles de la&nbsp;olla'])]
+    cases = [('Corto', 'Tacos Lalo · Roma Norte', og_menu('Tacos&nbsp;Lalo', 'Roma Norte · 8:00 – 15:00', '$85')),
+             ('Típico', 'Fonda Doña Mary · Ampliación Granada', og_menu()),
+             ('Largo', 'Cocina Económica Doña Guadalupe de San Ángel · Jardines del Pedregal de San Ángel · $1,250',
+              og_menu('Cocina Económica Doña Guadalupe de San&nbsp;Ángel', 'Jardines del Pedregal de San&nbsp;Ángel<br>13:00 – 17:00',
+                      '$1,250', long_secs, step=2, more=3))]
+    cells = ''.join(f'<div class="ogk"><div class="ogkt"><b>{a}</b>{b}</div><div class="ogkc">{h}</div></div>' for a, b, h in cases)
+    return (f'<div class="ogrow"><div class="ogcap"><b>La tarjeta, con nombres de todos los largos</b>El nombre baja de tamaño en pasos, '
+            f'como en la hoja; la hora baja de renglón y lo que no cabe entero termina en «y N más». Nada se corta a la&nbsp;mitad.</div>{cells}</div>')
+
+
 def lnk(url):
     return f'<span class="lnk">{url}</span>'
 
 
 # ── Safari, sin Patio ──
+def logo_button(verb):
+    """El botón de la página: el de la app (50, esquina 12.5, acento) con el logo de Patio en blanco después del verbo,
+    como «Disponible en el App Store». El logo mide 16, lo recomendado en pantalla por el libro (mínimo 10)."""
+    return (f'<div class="btn lbtn" style="background:{T["accent"]};color:#FFFFFF">{verb}'
+            f'<img src="{WORD_W}" alt="Patio"></div>')
+
+
 def safari(content, cta, line):
     banner = (f'<div class="sab">{ic("close", 16, "#8E8E93")}<img src="{ICON}"><span class="sat"><b>Patio</b>'
               '<span>Abrir en la App&nbsp;Store</span></span><span class="ver">Ver</span></div>')
-    bar = f'<div class="wcta">{button(cta)}<div class="bl">{line}</div></div>'
+    bar = f'<div class="wcta">{logo_button(cta)}<div class="bl">{line}</div></div>'
     url = (f'<div class="sbb"><div class="sf"><span class="aa">aA</span><span class="su">{ic("lock-closed", 12, "#F8F8F5")}patiosabe.com</span>'
            f'{ic("refresh", 16, "#F8F8F5")}</div></div>')
     return shell(sbar() + banner + f'<div class="web">{content}</div>' + bar + url)
 
 
 def web_menu():
-    hero = f'<div class="whero"><img src="{HERO}"><i class="scb"></i><span class="hname">Fonda Doña&nbsp;Mary</span></div>'
-    c = (hero + '<div class="wpad"><div class="wmeta">Comida corrida · Ampliación Granada</div>'
-         '<div class="wmeta">Hoy de 13:00 a 17:00</div>' + f'<div class="wmenu">{MENU}</div></div>')
-    return safari(c, 'Seguir en Patio', 'Te llega su menú cada día. Patio es&nbsp;gratis.')
+    """La ficha en la web, con las piezas de la app: la foto, el nombre en Editorial, la hoja de esquina 26 encima y el menú
+    de hoy con su hora. Lo único que cambia es la barra de abajo."""
+    hero = (f'<div class="whero"><img src="{HERO}"><i class="scb"></i><div class="hid">'
+            '<div class="hname">Fonda Doña&nbsp;Mary</div><div class="hmeta"><span><b>240</b> seguidores · Ampliación&nbsp;Granada</span></div>'
+            '</div></div>')
+    sheet = ('<div class="wsheet"><div class="wtoday"><i class="dotg"></i><span><b>Menú de hoy</b> · abierto de 13:00 a&nbsp;17:00</span></div>'
+             + MENU + '</div>')
+    return safari(hero + sheet, 'Seguir en', 'Te llega su menú cada día. Patio es&nbsp;gratis.')
 
 
 def web_invita():
-    gift = (f'<div class="card3"><div class="ch3">{ic("gift-outline", 20, T["accent"])}<b>Un mes de Pro para los dos</b></div>'
-            '<div class="d3">Cuando publiques tu menú tres días&nbsp;distintos.</div></div>')
-    c = ('<div class="wpad top"><img class="wicon" src="' + ICON + '"><div class="title">Fonda Doña Mary te invitó a&nbsp;Patio.</div>'
-         '<div class="sub">Publica tu menú del día gratis y te encuentra la gente de la&nbsp;colonia.</div>' + gift
-         + '<div class="gl">Tu código</div><div class="code"><b>K7M2QX</b><span>' + ic('copy-outline', 18, T['text']) + 'Copiar</span></div>'
-         '<div class="fby">Si Patio te lo pide al entrar, lo&nbsp;pegas.</div></div>')
-    return safari(c, 'Bajar Patio', 'Gratis, en iPhone y&nbsp;Android.')
+    """La invitación en la web: arriba la marca, como la bienvenida (la botánica, el logo y su frase); en la hoja, quién
+    invita, qué ganan los dos en su caja y el código con Copiar."""
+    top = (f'<div class="whero brand"><img src="{BRAND}"><i class="scb"></i><div class="hid">'
+           f'<img class="wword" src="{WORD_W}" alt="Patio"><div class="wbio">Descubre qué comer cerca de&nbsp;ti.</div></div></div>')
+    who = (f'<div class="winv"><span class="wtile"><img src="{HERO}"></span><span class="wwho"><b>Fonda Doña&nbsp;Mary</b>'
+           '<i>Ampliación&nbsp;Granada</i></span></div>')
+    gift = ('<div class="grp">' + pc.srow('gift-outline', 'Un mes de Pro para los&nbsp;dos', 'Cuando publiques tu menú tres días&nbsp;distintos')
+            + '</div>')
+    sheet = ('<div class="wsheet">' + who + '<div class="wttl">Te invitó a&nbsp;Patio.</div>'
+             '<div class="wsub">Publica tu menú del día gratis: la gente de la colonia ve lo que hay hoy y te&nbsp;sigue.</div>' + gift
+             + '<div class="gl">Tu código</div><div class="code"><b>K7M2QX</b><span>' + ic('copy-outline', 18, T['sec']) + 'Copiar</span></div>'
+             '<div class="fby">Si Patio te lo pide al entrar, lo&nbsp;pegas.</div></div>')
+    return safari(top + sheet, 'Bajar', 'Gratis, en iPhone y&nbsp;Android.')
 
 
 # ── Pantallas de la app ──
@@ -224,10 +269,10 @@ def seal(size=112, icon=48, color='#F8F8F5'):
 def celebra(colonia='Ampliación Granada'):
     """El centro geométrico es del sello y su nombre (la ley de las celebraciones); abajo, una primaria y una
     secundaria. Jev: con la pantalla que ya lo da, 76 % lo compartiría; con «Reclamar mi sello», 21 %."""
-    inner = (sbar() + '<div class="cel"><div class="cfel">¡Felicidades!</div>' + seal()
+    inner = (sbar() + f'<div class="cclose">{glass("close")}</div>' + '<div class="cel"><div class="cfel">¡Felicidades!</div>' + seal()
              + '<div class="cname">Fundador</div><div class="cwhere">' + donde(colonia) + '</div></div>'
              '<div class="cbot"><div class="ctxt">Publicaste cada día que abriste, 4 semanas. Pro es tuyo 12 meses y tu sello ya sale en tu&nbsp;ficha.</div>'
-             + button('Compartir') + button('Listo', 'neutral') + '</div>')
+             + button('Compartir') + button('Guardar imagen', 'neutral') + '</div>')
     return shell(inner)
 
 
@@ -290,23 +335,23 @@ PASOS = [
 ]
 CAPS1 = [
     ('La fonda toca Compartir', 'En su ficha. El enlace va primero: es el que&nbsp;cuenta.'),
-    ('Su cliente lo recibe', 'Con la hoja del menú de hoy como tarjeta. Responde a lo que pidió: «¿qué tiene&nbsp;hoy?».'),
-    ('No tiene Patio', 'Ve el menú completo. «Seguir en Patio» lo lleva a la&nbsp;tienda.'),
+    ('Su cliente lo recibe', 'La tarjeta es la portada y la primera hoja de su menú de hoy. Responde a lo que pidió: «¿qué tiene&nbsp;hoy?».'),
+    ('No tiene Patio', 'Su ficha en la web, con las piezas de la app. El botón lleva el logo y lo lleva a la&nbsp;tienda.'),
     ('Ya tiene Patio', 'Abre su ficha. Un toque en Seguir y le llega su menú cada&nbsp;día.'),
-    ('A la fonda le llega', 'Quien la sigue con su enlace suma para «Trae a tu&nbsp;clientela».'),
+    ('A la fonda le llega', 'Quien la sigue con su enlace suma para «Trae a tu clientela». El tono, el que eligió&nbsp;Jev.'),
 ]
 CAPS2 = [
     ('Invita a otro negocio', 'La fila de Ajustes abre la hoja del teléfono; casi siempre va por&nbsp;WhatsApp.'),
     ('El otro negocio lo recibe', 'La tarjeta dice quién invita; el código ya va en el enlace (Jev: lo entiende 77 %, contra 13 % con las&nbsp;tiendas).'),
-    ('No tiene Patio', 'La invitación, qué ganan los dos y el código con Copiar, por si Patio se lo&nbsp;pide.'),
+    ('No tiene Patio', 'Arriba la marca, como la bienvenida; en la hoja, quién invita, qué ganan los dos y el código con&nbsp;Copiar.'),
     ('Ya tiene Patio', '«Código de invitación», la pantalla que ya existe, con el código puesto: un&nbsp;toque.'),
     ('A quien invitó le llega', 'El aviso, nuevo, y el correo que ya existe. Con tres días publicados, el mes de Pro para los&nbsp;dos.'),
 ]
 CAPS3 = [
-    ('El último día', 'El recordatorio de siempre, «Menú de hoy», dice que hoy&nbsp;cumple.'),
-    ('Al publicar ese día', 'El sello cae con un resorte y una vibración de éxito. Lo naranja es&nbsp;Compartir.'),
-    ('En su ficha', 'Abajo de la foto, en tinta: rol, colonia y año. Nunca sobre la&nbsp;foto.'),
-    ('Para presumirlo', 'Compartir arma la imagen para su estado o su historia, con su enlace escrito: trae más&nbsp;clientela.'),
+    ('El último día', 'El recordatorio de siempre, «Menú de hoy», con su porra: hoy&nbsp;cumple.'),
+    ('Al publicar ese día', 'El sello cae con un resorte y una vibración de éxito. Compartir manda la imagen; «Guardar imagen» la deja en&nbsp;Fotos.'),
+    ('En su ficha', 'Abajo de la foto, en tinta. En la suya, tocarlo abre su imagen para guardarla o compartirla&nbsp;otra&nbsp;vez.'),
+    ('Para presumirlo', 'La imagen, en su estado o su historia, con su enlace escrito: trae más clientela. Guardada, se imprime o se manda&nbsp;después.'),
     ('Sin revisar a mano', 'Como los puntos de Local Guides: la regla se cuenta, así que el sello llega&nbsp;solo.'),
 ]
 CAPS4 = [
@@ -322,17 +367,17 @@ EXISTE = [
 ]
 FALTA = [
     ('1 · La página', 'patiosabe.com con /l/, /lista/ e /invita/: lo de hoy y un solo botón. En Cloudflare Pages, sin&nbsp;costo.'),
-    ('2 · La tarjeta', 'La hoja del menú de hoy en 1200 × 630, de menos de 600 KB, con dirección nueva cada día para que no salga la de&nbsp;ayer.'),
+    ('2 · La tarjeta', 'La portada y la primera hoja del menú de hoy en 1200 × 630, de menos de 600 KB, con dirección nueva cada día para que no salga la de&nbsp;ayer.'),
     ('3 · Que abra la app', 'Dos archivos en el dominio y un build nuevo con el dominio puesto, para iPhone y&nbsp;Android.'),
     ('4 · Quién trajo a quién', 'Android: Install Referrer, sin pagar. iPhone: el primer lugar que sigue quien llega nuevo, y el código. Firebase Dynamic Links se apaga el 11 de enero: no se&nbsp;usa.'),
     ('5 · Lo nuevo en la app', 'El enlace en lugar de patio://, la celebración y el sello, «Promociones cerca» y los avisos de quién&nbsp;llegó.'),
 ]
 FUENTE = [
-    ('Jev · el mensaje', 'Con la tarjeta y un solo enlace: confía 42 %, igual que con las tiendas (43 %); lo entiende 77 % contra 13 % y publicaría esta semana 84 % contra&nbsp;5 %.'),
+    ('Jev · el mensaje', 'Con la tarjeta y un solo enlace: confía 42 %, igual que con las tiendas (43 %); lo entiende 77 % contra 13 % y publicaría esta semana 84 % contra 5 %. El 16 dic, sin tarjeta, convencía al 2–4&nbsp;%.'),
     ('Jev · Fundador', 'La pantalla que ya lo da: lo compartiría 76 %; con «Reclamar mi sello», 21 %. «Reclamar» se siente un poco más ganado: 48 % contra&nbsp;41 %.'),
     ('Jev · en iPhone', 'Tras bajar Patio desde la página: buscarla por su nombre, 3.1 de 4; pegar el enlace, 3.0; volver a tocarlo, 2.3. Abrir sola, 3.0: no hace falta&nbsp;pagar.'),
-    ('Lo de antes', 'El 16 dic, sin tarjeta y con quehayhoy.mx, un solo enlace convencía al 2–4 %. Las apps grandes hacen lo de esta&nbsp;página.'),
-    ('Tú', '«¿Cómo va a tener botón si es un mensaje?», que llega por WhatsApp a donde sea, la animación del Fundador contada sola y su sello en la&nbsp;ficha.'),
+    ('Jev · el tono', 'Más entusiasta: «¡Ya te sigue gracias a tu enlace!», 56 % (el seco, 3 %); «¡Ya está en Patio gracias a ti!», 45 % y se entiende más que el de barrio; «¡Último jalón!», 47 % y el menos forzado, 1.7 de&nbsp;4.'),
+    ('Tú', '«¿Cómo va a tener botón si es un mensaje?», el Fundador contado solo y su sello en la ficha, la imagen para descargar, avisos menos secos, la tarjeta y una página con&nbsp;jerarquía.'),
 ]
 
 
@@ -344,45 +389,61 @@ def head_row():
     return '<div class="pasos">' + ''.join(f'<div class="paso"><b>{t}</b><span>{d}</span></div>' for t, d in PASOS) + '</div>'
 
 
+def screens():
+    """Cada teléfono con su nombre: los usan las dos imágenes y el libro del sistema (libro_pantallas.py)."""
+    menu = action_menu([('Enlace a tu ficha', 'Cada cliente que te sigue con él&nbsp;cuenta', 'link-outline', True),
+                        ('Imagen del menú', '', 'image-outline', False)])
+    return {
+        'ficha-compartir': ficha(own=True, extra=menu),
+        'wa-menu': chat('Fonda Doña Mary', 'F', [wa_out('Buenas, ¿qué tiene de comida&nbsp;hoy?', '12:38'),
+                                                 wa_in('Ya está el menú de hoy. Sígueme en Patio y te llega cada&nbsp;día:<br>' + lnk(LINK_MENU), '12:41',
+                                                       (og_menu(), 'Fonda Doña Mary · menú de&nbsp;hoy',
+                                                        'Comida corrida $95: sopa de fideo, mole poblano o&nbsp;milanesa'))]),
+        'web-menu': web_menu(),
+        'ficha': ficha(),
+        'lock-seguidor': lock([(APP_ICON, 'Ana R.', '¡Ya te sigue gracias a tu enlace! Vas 8 de 10: con 2 más, el mes de Pro es&nbsp;tuyo.', 'ahora')]),
+        'ajustes-invita': ajustes_compartir(),
+        'wa-invita': chat('Fonda Doña Mary', 'F', [wa_in('Publico mi menú del día en Patio y la gente de la colonia lo ve. Entra con mi invitación: '
+                                                         'cuando publiques tu menú tres días, los dos ganamos un mes de Patio&nbsp;Pro.<br>' + lnk(LINK_INVITA)
+                                                         + '<br><br>— Fonda Doña&nbsp;Mary', '16:05',
+                                                         (og_invita(), 'Fonda Doña Mary te invita a&nbsp;Patio',
+                                                          'Publica tu menú del día gratis. Con tres días, un mes de Pro para los&nbsp;dos.'))]),
+        'web-invita': web_invita(),
+        'codigo': codigo(),
+        'lock-invitado': lock([(APP_ICON, 'Tacos El Güero',
+                                '¡Ya está en Patio gracias a ti! En cuanto publique su menú tres días, los dos se llevan un mes de&nbsp;Pro.', 'ahora'),
+                               (MAIL_ICON, 'Patio', '<b>Tacos El Güero se unió a Patio con tu invitación</b><br>Cuando publique su menú tres días, '
+                                                    'ganan un mes de&nbsp;Pro.', 'ahora')], clock='16:12'),
+        'lock-fundador': lock([(APP_ICON, 'Menú de hoy', '¡Último jalón! Publica hoy tu menú y el sello de Fundador de Ampliación Granada es&nbsp;tuyo.',
+                                '12:00')], clock='12:02'),
+        'celebra': celebra(),
+        'ficha-sello': ficha(seal=True),
+        'historia': historia(),
+        'lock-comensal': lock([(APP_ICON, 'Fonda Doña Mary', '¡Ya hay menú! Hoy toca mole poblano con pollo y milanesa con&nbsp;papas.', '12:41'),
+                               (APP_ICON, 'Tacos El Güero · a 400&nbsp;m', '2×1 en tacos al pastor, hoy hasta las&nbsp;6.', '12:20')], clock='12:45'),
+        'avisos': avisos(),
+    }
+
+
 def page(n):
+    sc = screens()
+    row = lambda *keys: ''.join(sc[k] for k in keys)  # noqa: E731
     if n == 1:
-        menu = action_menu([('Enlace a tu ficha', 'Cada cliente que te sigue con él&nbsp;cuenta', 'link-outline', True),
-                            ('Imagen del menú', '', 'image-outline', False)])
-        row1 = (ficha(own=True, extra=menu)
-                + chat('Fonda Doña Mary', 'F', [wa_out('Buenas, ¿qué tiene de comida&nbsp;hoy?', '12:38'),
-                                                wa_in('Ya está el menú de hoy. Sígueme en Patio y te llega cada&nbsp;día:<br>' + lnk(LINK_MENU), '12:41',
-                                                      (og_menu(), 'Fonda Doña Mary · menú de&nbsp;hoy',
-                                                       'Comida corrida $95: sopa de fideo, mole poblano o&nbsp;milanesa'))])
-                + web_menu() + ficha()
-                + lock([(APP_ICON, 'Ana R.', 'Empezó a seguirte con tu enlace. Vas 8 de 10 para un mes de&nbsp;Pro.', 'ahora')]))
-        row2 = (ajustes_compartir()
-                + chat('Fonda Doña Mary', 'F', [wa_in('Publico mi menú del día en Patio y la gente de la colonia lo ve. Entra con mi invitación: '
-                                                      'cuando publiques tu menú tres días, los dos ganamos un mes de Patio&nbsp;Pro.<br>' + lnk(LINK_INVITA)
-                                                      + '<br><br>— Fonda Doña&nbsp;Mary', '16:05',
-                                                      (og_invita(), 'Fonda Doña Mary te invita a&nbsp;Patio',
-                                                       'Publica tu menú del día gratis. Con tres días, un mes de Pro para los&nbsp;dos.'))])
-                + web_invita() + codigo()
-                + lock([(APP_ICON, 'Tacos El Güero',
-                         'Se unió a Patio con tu invitación. Cuando publique su menú tres días, los dos ganan un mes de&nbsp;Pro.', 'ahora'),
-                        (MAIL_ICON, 'Patio', '<b>Tacos El Güero se unió a Patio con tu invitación</b><br>Cuando publique su menú tres días, '
-                                             'ganan un mes de&nbsp;Pro.', 'ahora')], clock='16:12'))
         body = (head_row()
-                + f'<div class="sl">La fonda comparte su menú</div><div class="g5">{caps(CAPS1)}{row1}</div>'
+                + f'<div class="sl">La fonda comparte su menú</div><div class="g5">{caps(CAPS1)}'
+                + row('ficha-compartir', 'wa-menu', 'web-menu', 'ficha', 'lock-seguidor') + '</div>'
+                + og_cases()
                 + '<div class="sl">Invita a otro negocio · a tu fonda y a tus amigos va igual: cambia quién firma y qué gana cada&nbsp;quien</div>'
-                + f'<div class="g5">{caps(CAPS2)}{row2}</div>')
+                + f'<div class="g5">{caps(CAPS2)}' + row('ajustes-invita', 'wa-invita', 'web-invita', 'codigo', 'lock-invitado') + '</div>')
         title = 'Compartir · de punta a punta (1 de 2)'
         intro = ('El botón vive en la página que abre el enlace. Un solo enlace para todo: en WhatsApp se ve con su tarjeta; sin Patio abre la '
                  'página con lo mismo; con Patio abre la app; y recuerda quién lo&nbsp;mandó.')
     else:
-        row3 = (lock([(APP_ICON, 'Menú de hoy', 'Hoy cumples 4 semanas: publica tu menú y eres&nbsp;Fundador.', '12:00')], clock='12:02')
-                + celebra() + ficha(seal=True) + historia() + como_cuenta())
-        row4 = (lock([(APP_ICON, 'Fonda Doña Mary', '¡Ya hay menú! Hoy toca mole poblano con pollo y milanesa con&nbsp;papas.', '12:41'),
-                      (APP_ICON, 'Tacos El Güero · a 400&nbsp;m', '2×1 en tacos al pastor, hoy hasta las&nbsp;6.', '12:20')], clock='12:45')
-                + avisos())
-        body = (f'<div class="sl">Ya eres Fundador</div><div class="g5">{caps(CAPS3)}{row3}</div>'
+        body = (f'<div class="sl">Ya eres Fundador</div><div class="g5">{caps(CAPS3)}'
+                + row('lock-fundador', 'celebra', 'ficha-sello', 'historia') + como_cuenta() + '</div>'
                 + '<div class="sl">Lo que le llega a quien come</div>'
                 + f'<div class="g5 g4">{caps(CAPS4 + [GRANDES_CAP]).replace("<div class=\"cap\"><b>Cómo", "<div class=\"cap span3\"><b>Cómo")}'
-                + f'{row4}{grandes()}</div>'
+                + row('lock-comensal', 'avisos') + f'{grandes()}</div>'
                 + pm.block('Lo que falta, en orden', FALTA) + pm.block('De dónde sale', FUENTE))
         title = 'Compartir · de punta a punta (2 de 2)'
         intro = ('El Fundador se gana solo: Patio cuenta los días, lo celebra el día que cumple, el sello va a su ficha y se comparte con su enlace. '
@@ -452,16 +513,23 @@ box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:8}}
 border-top:0.5px solid rgba(255,255,255,.08)}}
 .wf{{flex:1;height:36px;border-radius:18px;background:{WA['field']}}}
 .og{{position:relative;width:308px;height:161px;overflow:hidden}}
-.og.paper{{background:{PAPER['bg']};color:{PAPER['ink']};display:grid;grid-template-columns:1fr 1px 128px;gap:0 12px;padding:14px 14px 12px}}
+.og.paper{{background:{PAPER['bg']};color:{PAPER['ink']};display:grid;grid-template-columns:1fr 1px 112px;gap:0 16px;padding:16px 18px 12px}}
 .og.paper:before{{content:"";grid-column:2;grid-row:1;background:{PAPER['rule']}}}
 .ogl{{grid-column:1;grid-row:1;display:flex;flex-direction:column}}
-.ogr{{grid-column:3;grid-row:1;display:flex;flex-direction:column;gap:3px;font-size:9px;line-height:12px;font-weight:700}}
+.ogr{{grid-column:3;grid-row:1;display:flex;flex-direction:column;font-size:9px;line-height:12px;font-weight:700}}
+.ogsec{{margin:7px 0 2px;font-size:7.5px;line-height:10px;font-weight:700;color:{PAPER['soft']}}}.ogsec:first-child{{margin-top:1px}}
+.ogit{{margin-bottom:2px}}
+.ogrl{{display:block;height:1px;margin:7px 0 6px;background:{PAPER['rule']}}}
+.ogp{{display:flex;justify-content:space-between;font-size:9px;line-height:12px}}.ogp b{{font-weight:700}}
+.ogrow{{margin-top:40px;display:grid;grid-template-columns:393px repeat(3,393px);gap:0 40px;align-items:start}}
+.ogcap{{font-size:15px;line-height:20px;color:#4A4843}}.ogcap b{{display:block;font-size:17px;line-height:22px;color:#141310;margin-bottom:4px}}
+.ogkt{{font-size:13px;line-height:18px;color:#4A4843;margin-bottom:8px}}.ogkt b{{color:#141310;margin-right:6px}}
+.ogkc{{width:308px;border-radius:9px;overflow:hidden;box-shadow:0 0 0 .5px rgba(17,18,20,.14)}}
 .ogd{{font-size:8px;line-height:10px;color:{PAPER['mute']}}}
-.ogn{{margin-top:3px;font-family:ED;font-size:23px;line-height:26px}}.ogn.w{{color:#fff;font-size:21px;line-height:25px;margin-top:10px;max-width:250px}}
+.ogn{{margin-top:3px;font-family:ED;font-size:23px;line-height:26px}}.ogn.s1{{font-size:18px;line-height:21px}}.ogn.s2{{font-size:15px;line-height:18px}}.ogn.w{{color:#fff;font-size:21px;line-height:25px;margin-top:10px;max-width:250px}}
 .ogc{{margin-top:3px;font-size:8.5px;line-height:11px;color:{PAPER['soft']}}}.ogc.w{{color:{S};font-size:10px;line-height:13px;max-width:240px}}
 .ogs{{margin-top:auto;display:flex;align-items:center;gap:5px;font-size:6.5px;line-height:8px;color:{PAPER['mute']};white-space:nowrap}}
 .ogs img{{height:7px}}.ogs i{{width:1px;height:7px;background:rgba(17,18,20,.28)}}
-.ogh{{display:flex;justify-content:space-between;margin-bottom:3px;font-size:9px;line-height:12px}}
 .og.dark{{background:#0A0B0D;padding:14px 16px;display:flex;flex-direction:column}}.ogi{{width:30px;height:30px;border-radius:7px}}
 .ogw{{position:absolute;right:14px;bottom:12px;height:9px}}
 .sab{{position:relative;z-index:6;height:76px;display:flex;align-items:center;gap:10px;padding:0 16px 0 12px;background:#1C1C1E;border-bottom:0.5px solid rgba(255,255,255,.12)}}
@@ -469,8 +537,18 @@ border-top:0.5px solid rgba(255,255,255,.08)}}
 .sat{{flex:1;display:flex;flex-direction:column}}.sat b{{font-size:15px;line-height:20px}}.sat span{{font-size:13px;line-height:18px;color:#8E8E93}}
 .ver{{font-size:16px;line-height:21px;font-weight:700;color:#0A84FF}}
 .web{{position:absolute;top:130px;left:0;right:0;bottom:92px;overflow:hidden}}
-.whero{{position:relative;height:188px;overflow:hidden}}.whero img{{width:100%;height:100%;object-fit:cover}}
-.whero .hname{{position:absolute;left:16px;right:16px;bottom:12px}}
+.whero{{position:relative;height:236px;overflow:hidden;background:#2A2A24}}.whero>img{{width:100%;height:100%;object-fit:cover}}
+.whero .hid{{bottom:40px}}.whero.brand{{height:168px}}
+.wsheet{{position:relative;margin-top:-26px;border-radius:26px 26px 0 0;background:{T['bg']};padding:24px 16px 120px}}
+.wtoday{{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:15px;line-height:20px;color:{S}}}.wtoday b{{color:{T['text']};font-weight:700}}
+.dotg{{flex:none;width:8px;height:8px;border-radius:50%;background:#30D158}}
+.wword{{height:30px;display:block}}.wbio{{margin-top:8px;font-size:15px;line-height:20px;color:rgba(255,255,255,.86)}}
+.winv{{display:flex;align-items:center;gap:12px}}.wtile{{width:44px;height:44px;border-radius:11px;overflow:hidden;flex:none}}
+.wtile img{{width:100%;height:100%;object-fit:cover}}.wwho{{display:flex;flex-direction:column}}.wwho b{{font-size:17px;line-height:22px}}
+.wwho i{{font-style:normal;font-size:13px;line-height:18px;color:{S}}}
+.wttl{{margin-top:16px;font-size:26px;line-height:32px;font-weight:700}}.wsub{{margin:6px 0 20px;font-size:15px;line-height:20px;color:{S}}}
+.lbtn{{display:flex;align-items:center;justify-content:center;gap:8px}}.lbtn img{{height:16px;margin-top:2px}}
+.cclose{{position:absolute;top:58px;right:16px;z-index:5}}
 .wpad{{padding:12px 16px 0}}.wpad.top{{padding-top:20px}}
 .wmeta{{font-size:15px;line-height:20px;color:{S}}}.wmenu{{margin-top:16px}}
 .wicon{{width:44px;height:44px;border-radius:10px;margin-bottom:16px}}
@@ -480,7 +558,7 @@ border-top:0.5px solid rgba(255,255,255,.08)}}
 .sf{{height:44px;border-radius:12px;background:#2C2C2E;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-size:15px}}
 .su{{display:flex;align-items:center;gap:5px}}.aa{{font-size:15px;font-weight:700}}
 .code{{height:50px;border-radius:12.5px;border:1px solid {T['line']};display:flex;align-items:center;justify-content:space-between;padding:0 16px;
-font-size:17px;line-height:22px}}.code span{{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700}}
+font-size:17px;line-height:22px}}.code span{{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:400;color:{S}}}
 .fby{{margin:8px 12px 0;font-size:13px;line-height:18px;color:{S}}}
 .grp.pad{{padding:12px}}
 .flab{{font-size:13px;line-height:18px;font-weight:700;color:{S}}}

@@ -94,7 +94,17 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Cambiar enlaces compartidos de `patio://` a HTTPS público cuando exista la web.
   - 29 dic 2026: el recorrido completo está en `docs/design/compartir-1-2026-12-29.png` y
     `compartir-2-2026-12-29.png` (un solo enlace de patiosabe.com para menú, lugar, lista e
-    invitación; página sin Patio, la app con Patio, quién trajo a quién). Espera el sí de Parco.
+    invitación; página sin Patio, la app con Patio, quién trajo a quién). Parco lo aprobó el
+    29 dic («estoy de acuerdo con cómo lo aterrizaste»); se construye después de los planes.
+    Está en el libro del sistema, parte 8 «Crecer», con el esquema de cómo llega la gente y
+    cómo se sabe quién trajo a quién (`docs/research/canales-y-atribucion-2026-12-29.md`).
+  - Al construir: la página en patiosabe.com (/l/, /lista/, /invita/) con su tarjeta de
+    1200 × 630; los archivos de Universal Links y App Links y un build con el dominio;
+    Install Referrer en Android y, en iPhone, el primer lugar que sigue quien llega nuevo o el
+    código; el origen en el enlace (`?o=cartel`) y, una vez, «¿Cómo conociste Patio?»; el aviso
+    de privacidad lo dice. La celebración de Fundador con «Guardar imagen», el sello en la
+    ficha, «Promociones cerca» en Notificaciones y los avisos con el tono que eligió Jev
+    (`docs/research/jev-avisos-tono-2026-12-29.json`).
 - [ ] Hacer búsqueda fonética/figurativa en MARCia/Marcanet para `Patio` y `Patio sabe`.
 - [ ] Con titular y resultados confirmados, evaluar registro IMPI en clases 9 y 42; clase 35 queda opcional. No pagar todavía.
 - [ ] **Parco decide la letra de la marca:** Condensed, Neue Montreal o Monument (`docs/design/estilo-redes-patiosabe-2026-12-26.png`)

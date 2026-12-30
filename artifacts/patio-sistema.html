@@ -1079,6 +1079,39 @@
   .pz-tac .pz-t b{color:var(--ink);font-weight:600}
   .pz-tac .pz-t em{font-style:normal;color:var(--mute)}
   .pz-tac .pz-t .pz-n{font-variant-numeric:tabular-nums;text-align:right;color:var(--ink)}
+  /* Planes aprobados, 29 dic 2026 */
+  .pa-casos td{padding:9px 16px 9px 0}
+  .pa-casos td:last-child,.pa-casos th:last-child{padding-right:0}
+  .pa-fuente{left:120px;top:236px;width:1360px;display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
+  .plc.pa-plc{top:262px}
+  .plc.pa-plc::before{display:none}
+  .plc.pa-plc .nm{font-family:var(--ui)}
+  .pa-cap{width:308px;text-wrap:pretty}
+  /* Parte 8 · Crecer */
+  .cr-fig{position:absolute;margin:0}
+  .cr-svg{display:block;color:var(--ink);font-family:var(--ui)}
+  .cr-svg .h{font-size:13px;font-weight:600;fill:var(--mute)}
+  .cr-svg .t{font-size:15px;font-weight:600;fill:var(--ink)}
+  .cr-svg .s{font-size:13px;font-weight:400;fill:var(--soft)}
+  .cr-svg .b{font-size:13px;font-weight:600;fill:var(--ink)}
+  .cr-svg .k{font-size:17px;font-weight:600;fill:var(--ink)}
+  .cr-svg .u{font-size:13px;font-weight:400;fill:var(--ink)}
+  .cr-shot{width:290px;height:628px;display:block;object-fit:cover}
+  .cr-link{position:absolute;font:400 44px/54px var(--ui);color:var(--ink);letter-spacing:-.2px;white-space:nowrap}
+  .cr-link span{color:var(--mute)}
+  .cr-parts{position:absolute;display:grid;grid-template-columns:200px 1fr;gap:12px 24px;font:400 15px/22px var(--ui);color:var(--soft)}
+  .cr-parts b{font-weight:600;color:var(--ink)}
+  .cr-lv{position:absolute;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}
+  .cr-lv div{padding-top:14px;font:400 15px/22px var(--ui);color:var(--soft)}
+  .cr-lv b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+  .cr-lv .l1,.cr-lv .l2{border-top:2px solid var(--ink)}
+  .cr-lv .l3{border-top:2px dashed var(--ink)}
+  .cr-lv .l4{border-top:2px dotted var(--mute)}
+  .cr-sub{position:absolute;font:600 15px/20px var(--ui);color:var(--mute)}
+  .cr-big{position:absolute;display:grid;grid-template-columns:150px 1fr;gap:14px 20px;font:400 13px/18px var(--ui);color:var(--soft)}
+  .cr-big b{font:600 15px/18px var(--ui);color:var(--ink)}
+  .toc .r{padding:10px 0 12px} /* el sumario ya cuenta ocho partes: cada renglón, 4 más justo */
+  /* /Parte 8 */
 </style>
 </head>
 <body>
@@ -1107,7 +1140,7 @@
 
 <section class="pg" id="p-sumario" data-part="0">
   <span class="rt r1">Sumario</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey">Sumario</p><h2 class="hl"><b>Siete partes.</b> De la marca a lo que se&nbsp;paga.</h2></div>
+  <div class="head"><p class="ey">Sumario</p><h2 class="hl"><b>Ocho partes.</b> De la marca a cómo&nbsp;crece.</h2></div>
   <div class="toc" id="toc"></div>
   <span class="pn">2</span>
 </section>
@@ -1993,33 +2026,20 @@
 
 <section class="pg" id="p-p08" data-part="5">
   <span class="rt r1">Producto</span><span class="rt r2">Patio · Sistema</span>
-  <div class="head n" style="width:560px"><p class="ey">Producto<em>08</em></p><h2 class="hl"><b>Planes.</b> Cada plan cubre lugares.</h2></div>
+  <div class="head n" style="width:560px"><p class="ey">Producto<em>08</em></p><h2 class="hl"><b>Planes.</b> Gratis, Pro, y&nbsp;Pro también se&nbsp;gana.</h2></div>
   <ul class="a rl" style="left:760px;top:84px;width:712px;display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:24px">
-    <li><b>Lo paga el propietario</b>El dueño, el franquiciatario o la marca por contrato.</li>
-    <li><b>Nadie paga por aparecer</b>Mismo orden por cercanía para la fonda y la cadena.</li>
-    <li><b>La fonda no ve nada nuevo</b>Con un lugar, Planes sigue igual que hoy.</li>
+    <li><b>Lo paga el negocio</b>El dueño o el&nbsp;franquiciatario.</li>
+    <li><b>Nadie paga por aparecer</b>Mismo orden por cercanía en el Mapa para&nbsp;todos.</li>
+    <li><b>Quien come nunca paga</b>Sigue, guarda y comparte sin&nbsp;costo.</li>
   </ul>
-  <span class="spine"></span>
-  <span class="tick" style="left:120px">1 a 3 lugares</span>
-  <span class="tick" style="left:808px">4 a 10 lugares</span>
-  <span class="tick" style="left:1152px">11 o más · marca verificada</span>
 
-  <div class="plc" style="left:120px"><p class="st">Vigente</p><p class="nm">Gratis</p><p class="pr">$0</p><p class="pu">Hasta 3 lugares</p>
-    <dl><dt>Para</dt><dd>La fonda de un solo lugar.</dd><dt>En la app</dt><dd>Igual que hoy.</dd><dt>Incluye</dt><dd>20 lecturas con foto al día por negocio.</dd></dl></div>
-  <div class="plc" style="left:464px"><p class="st">Vigente</p><p class="nm">Pro</p><p class="pr">$99 al mes · $990 al año</p><p class="pu">Hasta 3 lugares · $33 por lugar</p>
-    <dl><dt>Para</dt><dd>Alitas X con 3 puestos.</dd><dt>En la app</dt><dd>Con más de un lugar dice «Cubre tus 3 lugares».</dd><dt>Incluye</dt><dd>60 lecturas al día por negocio y 8 avisos especiales por lugar.</dd></dl></div>
-  <div class="plc prop" style="left:808px"><p class="st">Propuesta</p><p class="nm">Pro 10</p><p class="pr">$249 al mes</p><p class="pu">Hasta 10 lugares · $24.90 por lugar</p>
-    <dl><dt>Para</dt><dd>Alitas X con 7 puestos.</dd><dt>En la app</dt><dd>Sustituye a Pro al pasar de 3 lugares. Mismo grupo de suscripción: se sube o se baja de nivel.</dd></dl></div>
-  <div class="plc prop" style="left:1152px"><p class="st">Propuesta</p><p class="nm">Cadenas</p><p class="pr">$49 por sucursal al mes</p><p class="pu">Más IVA · mínimo 10 · 150 sucursales: $7,350</p>
-    <dl><dt>Para</dt><dd>Toks, Sanborns, franquicias grandes.</dd><dt>En la app</dt><dd>Sin precio ni botón: «Plan Cadenas». Contrato, factura y alta asistida.</dd></dl></div>
-
-  <div class="plt">
-    <p class="h">Tres formas de cobrar<small>al mes</small></p><p class="h">A · Escalones<small>la propuesta</small></p><p class="h">B · Pro y $29 por lugar extra<small>crece parejo</small></p><p class="h">C · $33 por lugar para todos<small>un lugar, un precio</small></p>
-    <p class="k">3 lugares</p><p class="v">$99</p><p class="v">$99</p><p class="v">$99</p>
-    <p class="k">7 lugares</p><p class="v">$249</p><p class="v">$215</p><p class="v">$231</p>
-    <p class="k">150 sucursales</p><p class="v">$7,350</p><p class="v">$4,362</p><p class="v">$4,950</p>
-    <p class="k">Qué pesa</p><p>La cadena paga el trato a mano: verificación, alta y factura.</p><p>Justo para todos; en las tiendas, un nivel por tamaño.</p><p>La historia más simple; la cadena paga menos que en A.</p>
-  </div>
+  <div class="plc pa-plc" style="left:120px"><p class="st">Siempre</p><p class="nm">Gratis</p><p class="pr">$0</p><p class="pu">Hasta 3 lugares</p>
+    <dl><dt>Para</dt><dd>Publicar el menú del día y que tus seguidores se&nbsp;enteren.</dd><dt>Incluye</dt><dd>Ficha, menú, hoja para WhatsApp, reseñas, listas, cuánta gente te vio y hasta 5 menús al día escritos desde una&nbsp;foto.</dd></dl></div>
+  <div class="plc pa-plc" style="left:464px"><p class="st">Desde el primer día</p><p class="nm">Pro</p><p class="pr">$89 al mes · $890 al año</p><p class="pu">Hasta 3 lugares · 30 días gratis</p>
+    <dl><dt>Para</dt><dd>Que te conozca quien mira tu zona y todavía no te&nbsp;sigue.</dd><dt>Incluye</dt><dd>Tu menú y tus promociones les llegan, y sabes cuántos llegaron y de&nbsp;dónde.</dd><dt>Antes del cobro</dt><dd>Te avisamos 5 días antes. Cancelas cuando&nbsp;quieras.</dd></dl></div>
+  <div class="plc pa-plc" style="left:808px"><p class="st">Sin pagar</p><p class="nm">Gánatelo</p><p class="pr">El mismo Pro</p><p class="pu">Los meses se suman</p>
+    <dl><dt>Fundador</dt><dd>Publica cada día que abres durante 4 semanas: 12 meses y tu&nbsp;sello.</dd><dt>Tu clientela</dt><dd>Con 10 que te siguen con tu enlace, un mes; con 100, 12&nbsp;meses.</dd><dt>Otro negocio</dt><dd>Un mes para los dos cuando publique tres&nbsp;días.</dd></dl></div>
+  <p class="a cap2" style="left:120px;top:648px;width:1008px"><b>Con 4 lugares o más</b> · siguen Pro 10 y Cadenas, la propuesta del 23&nbsp;nov.</p>
   <span class="pn">23</span>
 </section>
 
@@ -2103,7 +2123,7 @@
       </div>
       <div class="ul"><span>Invitaciones</span></div>
       <div class="ug">
-        <div class="ur"><span class="ut"><i class="ion">&#xf4a7;</i></span><div class="ub"><div class="uc"><span>Invita al negocio de al lado</span><small>Llevas 30 días de Pro por invitar</small></div><i class="ion uh">&#xf23b;</i></div></div>
+        <div class="ur"><span class="ut"><i class="ion">&#xf4a7;</i></span><div class="ub"><div class="uc"><span>Invita a otro negocio</span><small>Llevas 30 días de Pro por invitar</small></div><i class="ion uh">&#xf23b;</i></div></div>
         <div class="ur"><span class="ut"><i class="ion">&#xf5db;</i></span><div class="ub"><div class="uc"><span>Tengo un código</span><small>Si otro negocio te invitó</small></div><i class="ion uh">&#xf23b;</i></div></div>
       </div>
       <div class="ul"><span>Preferencias</span></div>
@@ -2335,102 +2355,163 @@
 <section class="pg dk" id="p-pl" data-part="7">
   <div class="photo" style="background-image:url('../assets/hero/botanica-6.jpg')"></div>
   <span class="rt r1">Parte 7</span><span class="rt r2">Patio · Sistema</span>
-  <p class="ch-num">7</p><p class="ch-t">Planes</p>
-  <p class="ch-l">Qué va gratis, qué se paga y cómo se va abriendo con el uso. Propuesta del 29 dic 2026, para decidir.</p>
+  <p class="ch-t">Planes</p>
+  <p class="ch-l">Qué va gratis, qué se paga y qué se gana sin pagar. Aprobado el 29&nbsp;dic&nbsp;2026.</p>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-pl01" data-part="7">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey"></p><h2 class="hl"><b>Funciones.</b> Lo que hace crecer la red va gratis; lo que trae más gente, con Pro.</h2></div>
-  <div class="pz-fx" style="left:120px;width:400px">
-    <h3>El comensal · siempre $0, se abre con el uso</h3>
-    <div class="pz-st"><i>1</i><div><b>Llega</b>Mapa, ficha y menú de hoy sin cuenta. Sigue y arma listas en su teléfono.</div></div>
-    <div class="pz-st"><i>2</i><div><b>Sigue un lugar</b>Se le piden los avisos ahí. La cuenta, para recibirlos.</div></div>
-    <div class="pz-st"><i>3</i><div><b>Reseña</b>Su perfil, listas públicas y sus visitas para «Qué tan lleno».</div></div>
-    <div class="pz-st"><i>4</i><div><b>Recibe lo de sus lugares</b>Promociones solo para quien sigue. Jev: lo que más engancha, 2.6 de 4.</div></div>
-    <div class="pz-st"><i>5</i><div><b>Comparte</b>Listas, lugares e invitaciones.</div></div>
-    <p class="pz-no"><b>Fuera:</b> un plan de pago para comensales (Jev 1.6) e insignias (1.6). Nunca se le cobra mientras arranca la red.</p>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Planes.</b> Lo que hace crecer la red va gratis; lo que trae más gente, con Pro, y&nbsp;Pro también se&nbsp;gana.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px">
+    <div class="z8"><div class="phone"><div class="screen"><img src="img/planes/anual.jpg" alt="Pro en anual" style="width:290px;height:628px;display:block;object-fit:cover"></div></div><p class="cap2 pa-cap"><b>Anual</b> · así abre la pantalla: el total del año, cuánto sale al mes y cuánto&nbsp;ahorras.</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><img src="img/planes/mensual.jpg" alt="Pro en mensual" style="width:290px;height:628px;display:block;object-fit:cover"></div></div><p class="cap2 pa-cap"><b>Mensual</b> · Pro desde el primer día; cuenta quien mira tu zona, viva donde&nbsp;viva.</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><img src="img/planes/gratis.jpg" alt="Plan Gratis elegido" style="width:290px;height:628px;display:block;object-fit:cover"></div></div><p class="cap2 pa-cap"><b>Gratis</b> · todo lo que incluye; las fotos del menú, iguales para&nbsp;todos.</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><img src="img/planes/ganalo.jpg" alt="Gánate Pro sin pagar" style="width:290px;height:628px;display:block;object-fit:cover"></div></div><p class="cap2 pa-cap"><b>Gánatelo</b> · Fundador cada día que abres; tu clientela, con 10 y con&nbsp;100.</p></div>
   </div>
-  <div class="pz-fx" style="left:600px;width:880px">
-    <table>
-      <tr><th style="width:300px">El negocio</th><th>Gratis</th><th>Pro · $79 al mes</th><th>Paquete</th></tr>
-      <tr class="pz-sec"><td colspan="4">Construye la red · gratis siempre</td></tr>
-      <tr><td>Publicar: a mano, el último, programar</td><td class="pz-g">Sin límite</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
-      <tr><td>Aviso a tus seguidores al publicar</td><td class="pz-g">Siempre</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
-      <tr><td>Hojas del menú para WhatsApp</td><td class="pz-g">Siempre</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
-      <tr><td>«Hoy no abro», «Se acabó», reseñas, seguidores</td><td class="pz-g">Siempre</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
-      <tr><td>Hoy: vistas y la mejor hora de hoy</td><td class="pz-g">Siempre</td><td class="pz-x">Igual</td><td class="pz-x">—</td></tr>
-      <tr class="pz-sec"><td colspan="4">Trae más gente · se dosifica</td></tr>
-      <tr><td>Promoción a tus seguidores</td><td class="pz-g">1 al mes</td><td class="pz-p">8 al mes</td><td class="pz-g">5 por $49 · 15 por $119</td></tr>
-      <tr><td>Que llegue a gente cerca que no te sigue</td><td class="pz-x">—</td><td class="pz-p">Sí, 1 al día por persona</td><td class="pz-g">Con el paquete</td></tr>
-      <tr><td>Promoción solo para quien te sigue</td><td class="pz-x">—</td><td class="pz-p">Sí</td><td class="pz-x">—</td></tr>
-      <tr><td>La semana completa y contra la pasada</td><td class="pz-g">En el arranque</td><td class="pz-p">Siempre</td><td class="pz-x">—</td></tr>
-      <tr><td>Lectura con foto</td><td class="pz-g">3 hojas al día</td><td class="pz-p">30 al día</td><td class="pz-x">—</td></tr>
-      <tr><td>Platillo recomendado</td><td class="pz-x">—</td><td class="pz-p">1</td><td class="pz-x">—</td></tr>
-      <tr><td>Más de 3 lugares</td><td class="pz-x">—</td><td class="pz-p">Pro 10 · $249 · Cadenas</td><td class="pz-x">—</td></tr>
-      <tr><td>Salir más arriba en el Mapa</td><td class="pz-x" colspan="3">Nunca: nadie paga por aparecer (23 nov 2026). Jev: «Destacado» molesta al comensal, 2.2 de 4.</td></tr>
-    </table>
-  </div>
+  <ul class="a rl" style="left:1216px;top:236px;width:264px">
+    <li><b>Gratis siempre</b>Tu ficha y tu menú del día, Patio lo escribe desde una foto (hasta 5 al día, igual con Pro), la hoja para WhatsApp, el aviso a tus seguidores, reseñas, listas, cuánta gente te vio y qué se antoja&nbsp;cerca.</li>
+    <li><b>Pro · $89 al mes o $890 al año</b>Tu menú y tus promociones llegan a quien mira tu zona y no te sigue, y sabes cuántos llegaron y de dónde. En anual son $74 al mes: ahorras&nbsp;$178.</li>
+    <li><b>Desde el primer día</b>30 días gratis, aviso 5 días antes del cobro y cancelas cuando&nbsp;quieras.</li>
+    <li><b>Tu zona</b>1 km alrededor de tu negocio; cuenta quien la miró en los últimos 30&nbsp;días.</li>
+    <li><b>Sin pagar de más</b>Quien come nunca paga, y nadie paga por salir más arriba en el&nbsp;Mapa.</li>
+  </ul>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-pl02" data-part="7">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey"></p><h2 class="hl"><b>Pro en su pieza.</b> Un recuadro donde se usa, con lo que logras y su precio completo.</h2></div>
-  <div class="prow2" style="left:120px;top:236px;gap:32px"><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Promoción</span><span class="bx"></span></div><div class="pz-strip"><span class="pz-ic"></span><div><b>Fonda Poblana</b><span>Hoy el café va gratis con la comida</span></div><small>ahora</small></div><div class="pz-sq">Agregar imagen</div><div class="pz-pro"><span class="pz-tg">Pro</span><p class="pz-h">Llega también a quien come cerca</p><p class="pz-d">Ya mandaste tu promoción de este mes. Con Pro llega a tus 312 seguidores y a 1,240 personas cerca que todavía no te siguen.</p><ul><li><i class="ion">&#xf5de;</i>8 promociones al mes</li><li><i class="ion">&#xf4a3;</i>Solo para quien te sigue</li><li><i class="ion">&#xf59c;</i>Tu mejor hora de la semana</li></ul><div class="bt2 or">Probar 30 días gratis</div><p class="pz-fp">Luego $79 al mes. Cancela cuando quieras.</p><p class="pz-tb">Comprar 5 promociones · $49</p></div></div></div></div><p class="cap2"><b>Promoción</b> · Gratis, ya usó la del mes</p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div class="nav"><span class="bx ion">&#xf229;</span><span class="tt">Crear</span><span class="bx"></span></div><p class="pz-hd">Tu menú de hoy</p><p class="pz-bodyp">Ya leíste tus <b>3 hojas</b> de hoy. Escríbelo a mano o usa el último: publicar no tiene límite.</p><div class="bt2 or" style="margin:16px 16px 0">Usar el último menú</div><div class="bt2 ot" style="margin:12px 16px 0">Escribir a mano</div><div class="pz-pro pz-sm"><span class="pz-tg">Pro</span><p class="pz-h">30 hojas al día</p><p class="pz-d">Para cartas largas o varias sucursales.</p><p class="pz-tl" style="color:var(--ink)">Ver Pro</p></div></div></div></div><p class="cap2"><b>Lecturas</b> · el naranja sigue en publicar</p></div><div class="z8"><div class="phone"><div class="screen"><div class="vp uiv"><div class="sb"><span>13:18</span><span><i class="ion">&#xf208;</i><i class="ion">&#xf631;</i><i class="ion">&#xf187;</i></span></div><div style="height:8px"></div><p class="pz-hd">Hoy</p><p class="pz-bodyp" style="padding-top:16px">Los sábados te buscan más<br><b>de 14:00 a 15:00</b></p><div class="pz-chartf"><i style="height:20%"></i><i style="height:35%"></i><i style="height:62%"></i><i style="height:90%"></i><i class="pz-on" style="height:70%"></i><i style="height:48%"></i><i style="height:30%"></i><i style="height:22%"></i><i style="height:15%"></i></div><div class="pz-pro pz-sm"><span class="pz-tg">Pro</span><p class="pz-h">Cada día y contra la semana pasada</p><p class="pz-d">La mejor hora de hoy se queda gratis. Con Pro ves la semana completa y cómo cambia.</p><p class="pz-tl" style="color:var(--ink)">Ver Pro</p></div></div></div></div><p class="cap2"><b>Hoy</b> · después del arranque</p></div></div>
-  <ul class="a rl pz-rls">
-    <li><b>Donde se usa</b>En la pieza de la función, no en Ajustes. Jev: el recuadro gana la elección (40 % de la fondera).</li>
-    <li><b>Sin candado</b>El candado es lo que más molesta (2.2 de 4) y casi nadie lo elige.</li>
-    <li><b>El naranja, de lo del día</b>Si lo que se espera es publicar, Pro va en gris: «Ver Pro».</li>
-    <li><b>Precio a la vista</b>«Luego $79 al mes. Cancela cuando quieras.», como pide Apple.</li>
-    <li><b>Con Pro, se va</b>El Fundador ve «Pro · Fundador» y nada más.</li>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Gánatelo.</b> Pro también se gana: publicando, trayendo a tu clientela o invitando a otro&nbsp;negocio.</h2></div>
+  <div class="prow2" style="left:120px;top:236px;gap:24px">
+    <div class="z8"><div class="phone"><div class="screen"><img src="img/planes/ganalo.jpg" alt="Gánate Pro sin pagar" style="width:290px;height:628px;display:block;object-fit:cover"></div></div><p class="cap2 pa-cap"><b>Gánatelo</b> · cuánto llevas y cuánto te&nbsp;falta.</p></div>
+    <div class="z8"><div class="phone"><div class="screen"><img src="img/planes/ganado.jpg" alt="Fundador ganado" style="width:290px;height:628px;display:block;object-fit:cover"></div></div><p class="cap2 pa-cap"><b>Fundador ganado</b> · hasta cuándo es tuyo y lo que sigue&nbsp;sumando.</p></div>
+  </div>
+  <ul class="a rl" style="left:696px;top:236px;width:440px">
+    <li><b>Fundador</b>Publica cada día que abres durante 4 semanas, puedes fallar uno por semana, y llévate 12 meses de Pro y tu&nbsp;sello.</li>
+    <li><b>Trae a tu clientela</b>Con 10 clientes que te siguen con tu enlace, un mes de Pro; con 100, 12&nbsp;meses.</li>
+    <li><b>Invita a otro negocio</b>Un mes de Pro para los dos cuando publique tres&nbsp;días.</li>
+  </ul>
+  <ul class="a rl" style="left:1216px;top:236px;width:264px">
+    <li><b>Los días que abres</b>Salen de tu horario; el día que cierras queda fuera de la&nbsp;cuenta.</li>
+    <li><b>Un día de gracia</b>Uno por semana: la semana cuenta aunque falles ese&nbsp;día.</li>
+    <li><b>Solo el primer año</b>Fundador se gana durante el primer año de Patio en tu&nbsp;colonia.</li>
+    <li><b>Se suman</b>Los meses que ganas se suman, vengan de donde&nbsp;vengan.</li>
+    <li><b>El naranja</b>Aquí lo que se espera es compartir tu menú: cada cliente que te sigue&nbsp;cuenta.</li>
   </ul>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-pl03" data-part="7">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey"></p><h2 class="hl"><b>Opciones.</b> Tres formas de cobrarle al negocio, con lo que dijo Jev.</h2></div>
-  <div class="pz-opc" style="left:120px"><p class="pz-st">A</p><p class="pz-nm">Solo Pro</p><p class="pz-pr">$99 al mes · 30 días gratis</p>
-    <dl><dt>Qué trae</dt><dd>Promociones a seguidores y a gente cerca, la semana completa, 30 lecturas, recomendado.</dd><dt>Reabre</dt><dd>Nada: es el precio aprobado con lo de alcance.</dd><dt>Pesa</dt><dd>La fonda que no quiere mensualidad se queda sin promociones.</dd></dl>
-    <div class="pz-jv"><div><b>1.5</b>pagaría</div><div><b>1.5</b>confía</div><div><b>2.1</b>presión</div></div></div>
-  <div class="pz-opc" style="left:590px"><p class="pz-st">B</p><p class="pz-nm">Solo paquetes</p><p class="pz-pr">5 por $49 · 15 por $119</p>
-    <dl><dt>Qué trae</dt><dd>Promociones cuando las necesitas, sin mensualidad. Lo demás, gratis.</dd><dt>Reabre</dt><dd>Quita Pro: sin ingreso cada mes y los Fundadores pierden su premio.</dd><dt>Pesa</dt><dd>Gana con la fonda y el callejón: el lado difícil.</dd></dl>
-    <div class="pz-jv"><div><b>1.7</b>pagaría</div><div><b>2.1</b>confía</div><div><b>1.6</b>presión</div></div></div>
-  <div class="pz-opc pz-rec" style="left:1060px"><p class="pz-st">C · Recomendada</p><p class="pz-nm">Pro y paquetes</p><p class="pz-pr">Pro $79 al mes · 30 días gratis · paquetes</p>
-    <dl><dt>Qué trae</dt><dd>La primera promoción del mes gratis, Pro para quien promociona seguido y paquetes.</dd><dt>Reabre</dt><dd>$99 → $79, el punto cómodo de Jev. Confirmar el nivel en App Store.</dd><dt>Pesa</dt><dd>La más alta en todos (1.8); la eligen la cocina y el restaurante.</dd></dl>
-    <div class="pz-jv"><div><b>1.8</b>pagaría</div><div><b>1.8</b>confía</div><div><b>1.8</b>presión</div></div></div>
-  <div class="pz-vw"><p class="cap2" style="margin:0 0 10px"><b>Cuánto pagaría al mes</b> · de «barato, dudaría» a «muy caro»; la raya, el punto cómodo (Jev, Van Westendorp)</p><div class="pz-row"><span>Fondera</span><div class="pz-tr"><i class="pz-rg" style="left:15.45%;width:49.099999999999994%"></i><i class="pz-op" style="left:28.18%"></i></div></div><div class="pz-row"><span>Cocina del callejón</span><div class="pz-tr"><i class="pz-rg" style="left:11.82%;width:45.45%"></i><i class="pz-op" style="left:24.55%"></i></div></div><div class="pz-row"><span>Cocina económica</span><div class="pz-tr"><i class="pz-rg" style="left:15.45%;width:68.19%"></i><i class="pz-op" style="left:29.09%"></i></div></div><div class="pz-row"><span>Venta en casa</span><div class="pz-tr"><i class="pz-rg" style="left:8.18%;width:47.27%"></i><i class="pz-op" style="left:25.45%"></i></div></div><div class="pz-row"><span>Taquero</span><div class="pz-tr"><i class="pz-rg" style="left:10.0%;width:41.82%"></i><i class="pz-op" style="left:25.45%"></i></div></div><div class="pz-row"><span>Restaurante</span><div class="pz-tr"><i class="pz-rg" style="left:14.55%;width:71.81%"></i><i class="pz-op" style="left:30.91%"></i></div></div><i class="pz-ln" style="left:calc(150px + (100% - 150px) * 0.35450000000000004)"></i><span class="pz-lb" style="left:calc(150px + (100% - 150px) * 0.35450000000000004)">$79</span><i class="pz-ln" style="left:calc(150px + (100% - 150px) * 0.5364)"></i><span class="pz-lb" style="left:calc(150px + (100% - 150px) * 0.5364)">$99</span><span class="pz-ax" style="left:calc(150px + (100% - 150px) * 0.0909)">$50</span><span class="pz-ax" style="left:calc(150px + (100% - 150px) * 0.7726999999999999)">$125</span><span class="pz-ax" style="left:calc(150px + (100% - 150px) * 1.0)">$150</span></div>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Casos de&nbsp;uso.</b> Lo que dice la gente, lo que hace Patio y en qué plan&nbsp;va.</h2></div>
+  <div class="pz-fx pa-casos" style="left:120px;top:236px;width:1040px">
+    <table>
+      <tr><th style="width:340px">Lo que dice la persona</th><th>Lo que hace Patio</th><th style="width:170px">Plan</th></tr>
+      <tr><td>«Le pido el menú por WhatsApp a la&nbsp;fonda»</td><td>Ella manda su enlace una vez y su menú te llega cada&nbsp;día.</td><td class="pz-p">Gratis; suma a su&nbsp;Pro</td></tr>
+      <tr><td>«Se me antojan unas&nbsp;enchiladas»</td><td>Buscas por antojo; la fonda ve qué se antoja&nbsp;cerca.</td><td class="pz-g">Gratis</td></tr>
+      <tr><td>«¿Quién conoce los mejores&nbsp;elotes?»</td><td>Listas de la colonia; el negocio ve en cuáles&nbsp;sale.</td><td class="pz-g">Gratis</td></tr>
+      <tr><td>«¿Y dónde es?», de los&nbsp;influencers</td><td>Cada lista trae su&nbsp;mapa.</td><td class="pz-g">Gratis</td></tr>
+      <tr><td>«Tres lugares para decidir con un&nbsp;amigo»</td><td>Una lista para decidir; lo invitas y se&nbsp;siguen.</td><td class="pz-g">Gratis</td></tr>
+      <tr><td>«El puesto que vi desde el&nbsp;camión»</td><td>Lo guardas o lo agregas al&nbsp;mapa.</td><td class="pz-g">Gratis</td></tr>
+      <tr><td>«Vivo en Neza y voy a la&nbsp;Roma»</td><td>Mueves el mapa a la Roma y cuentas para los negocios de&nbsp;ahí.</td><td class="pz-p">Su Pro te&nbsp;llega</td></tr>
+      <tr><td>«Los influencers me cobran&nbsp;mucho»</td><td>Que te conozca quien mira tu zona, sin&nbsp;pagarles.</td><td class="pz-p">Pro, o se&nbsp;gana</td></tr>
+      <tr><td>«Mando el menú en un texto&nbsp;feo»</td><td>La hoja de tu menú para&nbsp;WhatsApp.</td><td class="pz-g">Gratis</td></tr>
+      <tr><td>«Mis clientes del café vuelven&nbsp;diario»</td><td>Trae a tu clientela: con 10, un mes de&nbsp;Pro.</td><td class="pz-p">Se&nbsp;gana</td></tr>
+    </table>
+  </div>
+  <ul class="a rl" style="left:1216px;top:236px;width:264px">
+    <li><b>Quien come · el enlace de su fonda</b>Le llega por WhatsApp con la hoja del menú como tarjeta. Sin Patio abre la página con el menú; con Patio, su&nbsp;ficha.</li>
+    <li><b>Lo que le llega</b>De los lugares que sigue, su menú. De los que no sigue, como mucho una promoción al día, y la apaga en&nbsp;Notificaciones.</li>
+    <li><b>Invitar a su fonda</b>Desde Ajustes, con su enlace, casi siempre por WhatsApp. Cuando su fonda publique, le avisamos&nbsp;primero.</li>
+  </ul>
   <span class="pn"></span>
 </section>
 
 <section class="pg" id="p-pl04" data-part="7">
   <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
-  <div class="head"><p class="ey"></p><h2 class="hl"><b>Tácticas.</b> Las que ayudan a decidir, sí; las que confunden, nunca.</h2></div>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Tácticas.</b> Las que ayudan a decidir, sí; las que confunden,&nbsp;nunca.</h2></div>
   <div class="pz-tac" style="left:120px">
-    <h3>Sí · confianza y ganas de pagar (Jev, de 0 a 4; Pro a $99 solo: 1.7 · 1.4)</h3>
-    <div class="pz-t"><span><b>Prueba social</b> <em>Social proof</em><br>«120 negocios de tu colonia usan Pro», solo cuando sea cierto.</span><span class="pz-n">2.4 · 1.8</span></div>
-    <div class="pz-t"><span><b>Anclaje real</b> <em>Anchoring</em><br>Contra lo que cuesta avisar por WhatsApp, con la cifra verdadera.</span><span class="pz-n">1.9 · 1.8</span></div>
-    <div class="pz-t"><span><b>Prueba gratis</b> <em>Free trial</em><br>30 días con todo y luego decides. Lo que más ganas da de probar.</span><span class="pz-n">1.9 ganas</span></div>
-    <div class="pz-t"><span><b>Probar antes</b> <em>Endowment effect</em><br>La primera promoción del mes va gratis: ya sabes lo que se pierde.</span><span class="pz-n">1.7 ganas</span></div>
-    <div class="pz-t"><span><b>Anual sin elegir</b> <em>Annual discount</em><br>«$790 al año, 2 meses gratis», sin venir marcado.</span><span class="pz-n">1.9 · 1.2</span></div>
-    <div class="pz-t"><span><b>Arquitectura de elección</b> <em>Choice architecture</em><br>Un plan destacado y la comparación clara.</span><span class="pz-n">nov 2026</span></div>
+    <h3>Sí · confianza y ganas de pagar (Jev, de 0 a&nbsp;4)</h3>
+    <div class="pz-t"><span><b>Aviso antes del cobro</b> <em>Billing reminder</em><br>«El 23 te avisamos, antes de cobrar», debajo del botón. Jev: 74&nbsp;%.</span><span class="pz-n">2.26 confía</span></div>
+    <div class="pz-t"><span><b>Prueba social</b> <em>Social proof</em><br>«120 negocios de tu colonia usan Pro», solo cuando sea&nbsp;cierto.</span><span class="pz-n">2.4 · 1.8</span></div>
+    <div class="pz-t"><span><b>Anclaje real</b> <em>Anchoring</em><br>Contra lo que cuesta avisar por WhatsApp, con la cifra&nbsp;verdadera.</span><span class="pz-n">1.9 · 1.8</span></div>
+    <div class="pz-t"><span><b>Prueba gratis</b> <em>Free trial</em><br>30 días con todo y luego&nbsp;decides.</span><span class="pz-n">1.9 ganas</span></div>
+    <div class="pz-t"><span><b>El año a la vista</b> <em>Annual discount</em><br>«$890 al año», con $74 al mes y $178 de ahorro. Así abre la&nbsp;pantalla.</span><span class="pz-n">—</span></div>
+    <div class="pz-t"><span><b>En temporada</b> <em>Seasonal offer</em><br>Con nombre y fecha, sin reloj; el tachado es el precio que sí se cobra. En App Store, la oferta de&nbsp;introducción.</span><span class="pz-n">—</span></div>
+    <div class="pz-t"><span><b>Arquitectura de elección</b> <em>Choice architecture</em><br>Dos planes lado a lado y lo que incluye el&nbsp;elegido.</span><span class="pz-n">nov 2026</span></div>
   </div>
   <div class="pz-tac" style="left:820px">
-    <h3>No · bajan la confianza o cruzan a engaño</h3>
-    <div class="pz-t"><span><b>Créditos o monedas</b> <em>Payment decoupling</em><br>Fichas en lugar de pesos. La peor en todo; la FTC la cuenta como patrón oscuro.</span><span class="pz-n">1.3 · 1.2</span></div>
-    <div class="pz-t"><span><b>Precio por día</b> <em>Price framing</em><br>«$3.30 al día» bajó las dos cosas.</span><span class="pz-n">1.6 · 1.3</span></div>
-    <div class="pz-t"><span><b>Ofuscación</b> <em>Price obfuscation</em><br>Cantidades raras para que no se pueda comparar.</span><span class="pz-n">—</span></div>
-    <div class="pz-t"><span><b>Cuenta regresiva</b> <em>Scarcity, urgency</em><br>«$49 solo esta semana». La más presión (nov).</span><span class="pz-n">2.4 presión</span></div>
-    <div class="pz-t"><span><b>Anual ya elegido</b> <em>Default bias</em><br>Mucha presión y poca confianza (nov).</span><span class="pz-n">2.2 presión</span></div>
-    <div class="pz-t"><span><b>Candado</b> <em>Hard paywall</em><br>Lo que más molesta al querer usar algo.</span><span class="pz-n">2.2 molestia</span></div>
-    <div class="pz-t"><span><b>Señuelo</b> <em>Decoy effect</em><br>Pro 10 junto a Pro no ayudó: casi igual y algo menos de confianza.</span><span class="pz-n">1.6 · 1.5</span></div>
+    <h3>No · bajan la confianza o cruzan a&nbsp;engaño</h3>
+    <div class="pz-t"><span><b>Créditos o monedas</b> <em>Payment decoupling</em><br>Fichas en lugar de pesos. La peor en todo; la FTC la cuenta como patrón&nbsp;oscuro.</span><span class="pz-n">1.3 · 1.2</span></div>
+    <div class="pz-t"><span><b>Precio por día</b> <em>Price framing</em><br>El precio partido en días bajó las dos&nbsp;cosas.</span><span class="pz-n">1.6 · 1.3</span></div>
+    <div class="pz-t"><span><b>Ofuscación</b> <em>Price obfuscation</em><br>Cantidades raras para que no se pueda&nbsp;comparar.</span><span class="pz-n">—</span></div>
+    <div class="pz-t"><span><b>Cuenta regresiva</b> <em>Scarcity, urgency</em><br>«Solo esta semana». La más presión&nbsp;(nov).</span><span class="pz-n">2.4 presión</span></div>
+    <div class="pz-t"><span><b>Candado</b> <em>Hard paywall</em><br>Lo que más molesta al querer usar&nbsp;algo.</span><span class="pz-n">2.2 molestia</span></div>
   </div>
-  <p class="a cap2" style="left:120px;top:800px;width:1360px"><b>En México</b> · desde el 13 dic 2025 la ley pide, en cobros que se repiten, avisar la renovación 5 días antes, consentimiento expreso y cancelar al momento. Lo hacemos así aunque la fonda contrate como negocio.</p>
+  <p class="a cap2" style="left:120px;top:800px;width:1360px"><b>En México</b> · desde el 13 dic 2025 la ley pide, en cobros que se repiten, avisar la renovación 5 días antes, consentimiento expreso y cancelar al momento. Lo hacemos así aunque la fonda contrate como&nbsp;negocio.</p>
   <span class="pn"></span>
 </section>
 
+<section class="pg" id="p-pl05" data-part="7">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>De dónde&nbsp;sale.</b> Lo que dijo Jev, lo que ya estaba y lo que&nbsp;cambia.</h2></div>
+  <ul class="a rl pa-fuente">
+    <li><b>Jev · negocios</b>Fundador cada día que abres con uno de gracia: 58&nbsp;% (anima a publicar 3.0; se logra 2.8; diario sin fallar, 1.6). Pro desde el primer día: 48&nbsp;% (se entiende 3.0 contra 2.3). Fotos iguales para todos: 64&nbsp;% (3.4 contra&nbsp;1.7).</li>
+    <li><b>Jev · invitar</b>Con 10 un mes y con 100 doce meses: la mejor en las tres preguntas; por cliente, 35&nbsp;%, la más elegida; 100 de golpe, 8&nbsp;%. «Trae a tu clientela», 42&nbsp;%. Jev prefería «al lado» (69&nbsp;%); va «Invita a otro negocio» porque viaja por WhatsApp a donde&nbsp;sea.</li>
+    <li><b>Jev · quien come</b>«Doña Mary te comparte su menú de cada día», 51&nbsp;%. Para invitar a su fonda: avisarle primero, 48&nbsp;%; que la ficha diga «La trajo Ana R.», 42&nbsp;%. Otra colonia: mover el mapa, 65&nbsp;%; seguir la colonia, 32&nbsp;%.</li>
+    <li><b>Lo que ya estaba</b>Invitar a tus amigos, a tu fonda y a otro negocio ya existe (16 dic). La racha se quitó (28 nov); esto es una meta de 4 semanas, una vez. CDF: Pro hace una cosa (Jobs, «Focusing is about saying&nbsp;no»).</li>
+    <li><b>Lo que cambia de lo decidido</b>Pro abre desde el primer día. Las fotos del menú son iguales en Gratis y en Pro. Fundador se gana publicando cada día que abres. El platillo destacado y el día y hora pasan a&nbsp;Gratis.</li>
+    <li><b>El precio</b>$89 al mes: a la fonda le parece bien de $57 a&nbsp;$111.</li>
+  </ul>
+  <span class="pn"></span>
+</section>
+
+<!-- Parte 8 · Crecer -->
+<section class="pg dk" id="p-cr" data-part="8">
+  <div class="photo" style="background-image:url('../assets/hero/botanica-4.jpg')"></div>
+  <span class="rt r1">Parte 8</span><span class="rt r2">Patio · Sistema</span>
+  <p class="ch-t">Crecer</p>
+  <p class="ch-l">Cómo llega la gente a Patio, cómo se comparte de punta a punta y cómo se sabe quién trajo a quién. Compartir quedó aprobado el 29&nbsp;dic&nbsp;2026; se construye después de los&nbsp;planes.</p>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-cr01" data-part="8">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Cómo llega la gente.</b> Siete caminos y una sola puerta: el enlace de Patio, que dice quién lo&nbsp;trajo.</h2></div><figure class="cr-fig" style="left:120px;top:236px"><svg class="cr-svg" viewBox="0 0 1360 480" width="1360" height="480" role="img" aria-label="Cómo llega la gente a Patio. Siete caminos, con quién mueve cada uno y a quién trae; todos llegan al mismo enlace. Sin Patio abre la página y su botón a la tienda; con Patio, la app en la pantalla exacta. Cuenta cuando quien come sigue a la fonda o cuando el negocio publica tres días, y el ciclo vuelve a empezar."><defs><marker id="cr-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="h" x="28" y="14">Por dónde llega</text><text class="h" x="352" y="14" text-anchor="middle">Patio</text><text class="h" x="416" y="14" text-anchor="middle">Negocio</text><text class="h" x="480" y="14" text-anchor="middle">Comensal</text><text class="h" x="544" y="14" text-anchor="middle">Creador</text><text class="h" x="592" y="14">Trae</text><text class="h" x="756" y="14">La puerta</text><text class="h" x="988" y="14">Dónde abre</text><text class="h" x="1192" y="14">Cuándo cuenta</text><line x1="0" y1="26" x2="672" y2="26" stroke="rgba(17,18,20,.16)" stroke-width="1"/><circle cx="9" cy="66" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="9" cy="66" r="2.4" fill="currentColor"/><text class="t" x="28" y="62">La visita</text><text class="s" x="28" y="81">El equipo da de alta a la fonda en su local</text><circle cx="352" cy="66" r="5" fill="currentColor"/><text class="b" x="592" y="71">Negocios</text><path d="M680,66 C712,66 712,168.0 740,168.0" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="28" y1="92" x2="672" y2="92" stroke="rgba(17,18,20,.08)" stroke-width="1"/><circle cx="9" cy="118" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="9" cy="118" r="2.4" fill="currentColor"/><text class="t" x="28" y="114">WhatsApp</text><text class="s" x="28" y="133">El menú del día, grupos y amigos de amigos</text><circle cx="416" cy="118" r="5" fill="currentColor"/><circle cx="480" cy="118" r="5" fill="currentColor"/><text class="b" x="592" y="123">Los dos</text><path d="M680,118 C712,118 712,186.0 740,186.0" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="28" y1="144" x2="672" y2="144" stroke="rgba(17,18,20,.08)" stroke-width="1"/><circle cx="9" cy="170" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="9" cy="170" r="2.4" fill="currentColor"/><text class="t" x="28" y="166">En la calle</text><text class="s" x="28" y="185">El cartel con QR, la ventana y la mesa</text><circle cx="352" cy="170" r="5" fill="currentColor"/><circle cx="416" cy="170" r="5" fill="currentColor"/><text class="s" x="592" y="175">Comensales</text><path d="M680,170 C712,170 712,204.0 740,204.0" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="28" y1="196" x2="672" y2="196" stroke="rgba(17,18,20,.08)" stroke-width="1"/><text class="t" x="28" y="218">Redes</text><text class="s" x="28" y="237">Instagram, TikTok, Facebook y creadores</text><circle cx="352" cy="222" r="5" fill="currentColor"/><circle cx="416" cy="222" r="5" fill="currentColor"/><circle cx="480" cy="222" r="5" fill="currentColor"/><circle cx="544" cy="222" r="5" fill="currentColor"/><text class="s" x="592" y="227">Comensales</text><path d="M680,222 C712,222 712,222.0 740,222.0" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="28" y1="248" x2="672" y2="248" stroke="rgba(17,18,20,.08)" stroke-width="1"/><text class="t" x="28" y="270">Correo y trabajo</text><text class="s" x="28" y="289">Outlook, Gmail, Teams y LinkedIn</text><circle cx="352" cy="274" r="5" fill="currentColor"/><circle cx="480" cy="274" r="5" fill="currentColor"/><text class="s" x="592" y="279">Comensales</text><path d="M680,274 C712,274 712,240.0 740,240.0" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="28" y1="300" x2="672" y2="300" stroke="rgba(17,18,20,.08)" stroke-width="1"/><text class="t" x="28" y="322">Búsqueda</text><text class="s" x="28" y="341">Google, Maps, App Store y Google Play</text><circle cx="480" cy="326" r="5" fill="currentColor"/><text class="s" x="592" y="331">Comensales</text><path d="M680,326 C712,326 712,258.0 740,258.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/><line x1="28" y1="352" x2="672" y2="352" stroke="rgba(17,18,20,.08)" stroke-width="1"/><text class="t" x="28" y="374">De boca en boca</text><text class="s" x="28" y="393">En el mostrador, entre vecinos, capturas</text><circle cx="416" cy="378" r="5" fill="currentColor"/><circle cx="480" cy="378" r="5" fill="currentColor"/><text class="b" x="592" y="383">Los dos</text><path d="M680,378 C712,378 712,276.0 740,276.0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/><rect x="740" y="140" width="204" height="164" rx="18" fill="#FFFFFF" stroke="var(--accent)" stroke-width="2"/><text class="k" x="756" y="174">El enlace</text><text class="u" x="756" y="196">patiosabe.com/l/DMRY</text><line x1="756" y1="214" x2="928" y2="214" stroke="rgba(17,18,20,.12)"/><text class="s" x="756" y="238">El QR lleva el mismo</text><text class="s" x="756" y="258">El código, si se escribe</text><text class="s" x="756" y="278">También /lista/ e /invita/</text><rect x="972" y="140" width="176" height="72" rx="18" fill="#FFFFFF" stroke="rgba(17,18,20,.16)" stroke-width="1"/><text class="t" x="988" y="166">Sin Patio</text><text class="s" x="988" y="185">La página y su botón</text><text class="s" x="988" y="202">a la tienda</text><line x1="944" y1="176" x2="970" y2="176" stroke="currentColor" stroke-width="1.5" marker-end="url(#cr-ah)"/><rect x="972" y="232" width="176" height="72" rx="18" fill="#FFFFFF" stroke="rgba(17,18,20,.16)" stroke-width="1"/><text class="t" x="988" y="258">Con Patio</text><text class="s" x="988" y="277">La app, en la</text><text class="s" x="988" y="294">pantalla exacta</text><line x1="944" y1="268" x2="970" y2="268" stroke="currentColor" stroke-width="1.5" marker-end="url(#cr-ah)"/><line x1="1148" y1="176" x2="1174" y2="212" stroke="currentColor" stroke-width="1.5" marker-end="url(#cr-ah)"/><line x1="1148" y1="268" x2="1174" y2="232" stroke="currentColor" stroke-width="1.5" marker-end="url(#cr-ah)"/><rect x="1176" y="140" width="184" height="164" rx="18" fill="#FFFFFF" stroke="rgba(17,18,20,.16)" stroke-width="1"/><text class="t" x="1192" y="176">Sigue a la fonda</text><text class="s" x="1192" y="195">quien come</text><line x1="1192" y1="217" x2="1344" y2="217" stroke="rgba(17,18,20,.12)"/><text class="t" x="1192" y="251">Publica tres días</text><text class="s" x="1192" y="270">el negocio</text><line x1="740" y1="340" x2="772" y2="340" stroke="currentColor" stroke-width="1.5"/><text class="s" x="784" y="344">Se cuenta solo: el enlace o el QR dicen quién y de dónde</text><line x1="740" y1="364" x2="772" y2="364" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/><text class="s" x="784" y="368">Se pregunta una vez: «¿Cómo conociste Patio?»</text><circle cx="756" cy="388" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="756" cy="388" r="2.4" fill="currentColor"/><text class="s" x="784" y="392">El centro del Bullseye: por dónde empezar</text><circle cx="756" cy="412" r="5" fill="currentColor"/><text class="s" x="784" y="416">Quién lo mueve</text><path d="M1268,304 V444 H168 V418" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#cr-ah)"/><text class="s" x="718" y="470" text-anchor="middle">Y vuelve a empezar: a quien sigue le llega el menú cada día y lo reenvía; el negocio gana Pro y comparte más.</text></svg></figure><ul class="a rl" style="left:120px;top:732px;width:1360px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 40px"><li><b>Siete caminos</b>Los 19 canales de <i>Traction</i> (Weinberg y Mares, 2014) caben en siete. De cada uno: quién lo mueve y a quién&nbsp;trae.</li><li><b>Una sola puerta</b>Venga por WhatsApp, un cartel o un correo, todo llega al mismo enlace de patiosabe.com y se cuenta&nbsp;igual.</li><li><b>El centro</b>La visita, WhatsApp y la calle, donde ya está la fonda. Primero lo que no escala: «recruit users manually» (Paul Graham,&nbsp;2013).</li><li><b>Un ciclo</b>Quien llega trae la siguiente llegada (Reforge, 2018). El lado difícil es el negocio: llega por la visita y por&nbsp;WhatsApp.</li></ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-cr02" data-part="8">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Quién trajo a quién.</b> Sí, es una etiqueta: el&nbsp;enlace dice quién lo mandó y de&nbsp;dónde.</h2></div><p class="cr-link" style="left:120px;top:236px">patiosabe.com<span>/l/</span>DMRY<span>?o=cartel</span></p><div class="cr-parts" style="left:120px;top:322px;width:1040px"><b>patiosabe.com</b><span>La puerta: si tiene Patio abre la app; si no, la&nbsp;página.</span><b>/l/</b><span>Qué es: un lugar. También /lista/ para una lista e /invita/ para invitar a otro&nbsp;negocio.</span><b>DMRY</b><span>De quién: Fonda Doña Mary. Le cuenta a ella aunque el enlace se&nbsp;reenvíe.</span><b>?o=cartel</b><span>De dónde salió: el cartel, un correo, un creador. Lo mismo que hacen las etiquetas&nbsp;UTM.</span></div><p class="cr-sub" style="left:120px;top:540px">Cómo se sabe, de lo seguro a lo que no se&nbsp;ve</p><div class="cr-lv" style="left:120px;top:572px;width:1040px"><div class="l1"><b>El enlace lo dice</b>De quién y de dónde viajan en el enlace, con Patio y sin&nbsp;Patio.</div><div class="l2"><b>La tienda lo pasa</b>En Android, Google Play guarda el enlace 90 días. En iPhone cuenta el primer lugar que sigue quien llega nuevo, o el&nbsp;código.</div><div class="l3"><b>Se pregunta</b>Una vez, al entrar: «¿Cómo conociste Patio?». Es una señal: la memoria falla (SparkToro,&nbsp;2023).</div><div class="l4"><b>No se ve</b>Las analíticas cuentan lo que llega por WhatsApp como «directo»: el 100&nbsp;% en la prueba de SparkToro (2023). Por eso el código va en el&nbsp;enlace.</div></div><ul class="a rl" style="left:1216px;top:236px;width:264px"><li><b>¿Es rastreo?</b>Para Apple, rastrear es cruzar datos con los de otras empresas para anuncios. Esto se queda en Patio: va en el aviso de privacidad, sin el permiso de rastreo. Es nuestra lectura, sin dictamen&nbsp;legal.</li><li><b>Nunca adivinar</b>Apple prohíbe reconocer el teléfono por sus datos. Sin enlace ni código, se&nbsp;pregunta.</li><li><b>Lo de frontera</b>Google retiró la API de atribución de Privacy Sandbox el 17&nbsp;oct&nbsp;2025 y Firebase Dynamic Links se apaga el 11&nbsp;ene&nbsp;2027. Queda lo propio: el enlace, la tienda y&nbsp;preguntar.</li><li><b>Qué se cuenta</b>Por colonia y por camino: negocios que publican tres días y comensales que&nbsp;regresan.</li></ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-cr03" data-part="8">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Compartir el menú.</b> En el mensaje se toca el&nbsp;enlace; el botón vive en la página que&nbsp;abre.</h2></div><div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/ficha-compartir.jpg" alt="La ficha propia con Compartir abierto: Enlace a tu ficha e Imagen del menú"></div></div><p class="cap2"><b>La fonda comparte</b> · el enlace va&nbsp;primero</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/wa-menu.jpg" alt="El chat de WhatsApp con la tarjeta del menú de hoy"></div></div><p class="cap2"><b>Su cliente lo recibe</b> · la tarjeta es su menú de&nbsp;hoy</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/web-menu.jpg" alt="La ficha en la web, en Safari, con el botón Seguir en Patio"></div></div><p class="cap2"><b>No tiene Patio</b> · su ficha en la web y un&nbsp;botón</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/lock-seguidor.jpg" alt="La pantalla bloqueada con el aviso de un seguidor nuevo"></div></div><p class="cap2"><b>A la fonda le llega</b> · suma para su&nbsp;clientela</p></div></div><ul class="a rl" style="left:1216px;top:236px;width:264px"><li><b>Un enlace para todo</b>patiosabe.com: /l/ para el menú y el lugar, /lista/ para una lista, /invita/ para invitar. Sirve con Patio y sin&nbsp;Patio.</li><li><b>La tarjeta</b>La pone la página: la portada y la primera hoja del menú de hoy, 1200 × 630, con dirección nueva cada&nbsp;día.</li><li><b>Con Patio</b>El mismo enlace abre su ficha en la app: un toque en Seguir y le llega su menú cada&nbsp;día.</li><li><b>El aviso</b>Con porra, el tono que eligió Jev: «¡Ya te sigue gracias a tu enlace!», 56&nbsp;%; el seco, 3&nbsp;%.</li></ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-cr04" data-part="8">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Invita a otro negocio.</b> Viaja por WhatsApp a cualquier colonia y dice quién invita y qué ganan los&nbsp;dos.</h2></div><div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/wa-invita.jpg" alt="El chat de WhatsApp con la tarjeta de la invitación"></div></div><p class="cap2"><b>El otro negocio lo recibe</b> · dice quién&nbsp;invita</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/web-invita.jpg" alt="La página de la invitación con el premio, el código y Copiar"></div></div><p class="cap2"><b>No tiene Patio</b> · el premio y el&nbsp;código</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/codigo.jpg" alt="Código de invitación con el código ya puesto"></div></div><p class="cap2"><b>Ya tiene Patio</b> · el código ya&nbsp;puesto</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/lock-invitado.jpg" alt="La pantalla bloqueada con el aviso y el correo de quien invitó"></div></div><p class="cap2"><b>A quien invitó le llega</b> · el aviso y el&nbsp;correo</p></div></div><ul class="a rl" style="left:1216px;top:236px;width:264px"><li><b>Desde Ajustes</b>En Invitaciones, «Invita a otro negocio». Solo el dueño principal: el mes de Pro va a su&nbsp;plan.</li><li><b>El código en el enlace</b>patiosabe.com/invita/K7M2QX. Jev: con la tarjeta y un solo enlace lo entiende 77&nbsp;%; con los de las tiendas,&nbsp;13&nbsp;%.</li><li><b>El premio</b>Cuando el otro negocio publica su menú tres días distintos, un mes de Pro para los&nbsp;dos.</li><li><b>El aviso</b>«¡Ya está en Patio gracias a ti!»: Jev, 45&nbsp;%, y se entiende más que el de&nbsp;barrio.</li></ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-cr05" data-part="8">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Fundador.</b> Se gana solo: Patio cuenta los días y lo celebra el día que&nbsp;cumple.</h2></div><div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/lock-fundador.jpg" alt="La pantalla bloqueada con el recordatorio del último día"></div></div><p class="cap2"><b>El último día</b> · el recordatorio, con su&nbsp;porra</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/celebra.jpg" alt="La celebración con el sello al centro, Compartir y Guardar imagen"></div></div><p class="cap2"><b>Al publicar ese día</b> · Compartir o Guardar&nbsp;imagen</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/ficha-sello.jpg" alt="La ficha con el sello Fundador abajo de la foto"></div></div><p class="cap2"><b>En su ficha</b> · abajo de la foto, en&nbsp;tinta</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/historia.jpg" alt="La imagen del sello en un estado de WhatsApp"></div></div><p class="cap2"><b>Para presumirlo</b> · en su estado, con su&nbsp;enlace</p></div></div><ul class="a rl" style="left:1216px;top:236px;width:264px"><li><b>Los días que abre</b>Salen de su horario. Cuenta el día que publica su menú antes de cerrar; puede fallar uno por&nbsp;semana.</li><li><b>Al cumplir 4 semanas</b>Pro es suyo 12 meses y el sello se queda en su ficha y en su tarjeta del mapa. Solo el primer año de Patio en su&nbsp;colonia.</li><li><b>La imagen</b>Compartir la manda; Guardar imagen la deja en Fotos. En su ficha, tocar el sello la abre otra&nbsp;vez.</li><li><b>Jev</b>Con la pantalla que ya lo da, lo compartiría 76&nbsp;%; con «Reclamar mi sello», 21&nbsp;%.</li></ul>
+  <span class="pn"></span>
+</section>
+
+<section class="pg" id="p-cr06" data-part="8">
+  <span class="rt r1"></span><span class="rt r2">Patio · Sistema</span>
+  <div class="head"><p class="ey"></p><h2 class="hl"><b>Avisos a quien come.</b> De sus lugares, el&nbsp;menú; de otros, una promoción al día como&nbsp;mucho.</h2></div><div class="prow2" style="left:120px;top:236px;gap:24px"><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/lock-comensal.jpg" alt="La pantalla bloqueada con el menú de su fonda y una promoción cerca"></div></div><p class="cap2"><b>Lo que le llega</b> · lo suyo y una&nbsp;promoción</p></div><div class="z8"><div class="phone"><div class="screen"><img class="cr-shot" src="img/compartir/avisos.jpg" alt="Notificaciones con la fila Promociones cerca"></div></div><p class="cap2"><b>Dónde lo apaga</b> · «Promociones&nbsp;cerca»</p></div></div><p class="cr-sub" style="left:676px;top:236px">Cómo lo hacen las&nbsp;grandes</p><div class="cr-big" style="left:676px;top:272px;width:500px"><b>Instagram</b><span>«Seguir e invitar a amigos», en el menú del perfil. Su enlace abre la app o, sin ella, una página con el&nbsp;perfil.</span><b>WhatsApp</b><span>«Invitar a un amigo», en Ajustes. La tarjeta dice quién&nbsp;invita.</span><b>Uber y DiDi Food</b><span>La invitación cuenta al primer viaje o al primer pedido. DiDi la llama «Comparte y&nbsp;gana».</span><b>Spotify</b><span>La canción se ve y se oye en la página sin la app; un botón abre la&nbsp;app.</span><b>Local Guides</b><span>Los puntos se suman solos; la insignia sale en el perfil desde el nivel&nbsp;4.</span><b>Duolingo y Strava</b><span>Celebran el logro en el momento, con animación, y dan una imagen para&nbsp;historias.</span><b>Yelp Elite</b><span>La insignia la da un consejo a mano, cada enero. Patio la cuenta&nbsp;solo.</span><b>Airbnb</b><span>Cerró su programa de invitaciones; los cupones ya enviados valen hasta&nbsp;vencer.</span></div><ul class="a rl" style="left:1216px;top:236px;width:264px"><li><b>De sus lugares</b>Su menú cuando publican: «¡Ya hay menú! Hoy toca…». Es gratis para el&nbsp;negocio.</li><li><b>De otros</b>Una promoción al día como mucho, de lugares cerca que no sigue: eso es lo que paga&nbsp;Pro.</li><li><b>Se apaga</b>En Notificaciones, «Promociones cerca». Es la única fila nueva; lo demás ya&nbsp;existe.</li><li><b>El orden</b>Nadie paga por aparecer más arriba en el mapa ni en las listas,&nbsp;nunca.</li></ul>
+  <span class="pn"></span>
+</section>
+
+<!-- /Parte 8 -->
 </div></main>
 
 <script>
@@ -2442,7 +2523,7 @@
     ['Marca', 'Logotipo y la P', 'app'], ['Marca', 'Ícono de la app', 'app'], ['Marca', 'Pantalla de arranque', 'app'], ['Marca', 'Tipografía con licencia', 'ren'], ['Marca', 'Iconos de giros', 'app'], ['Marca', 'Ícono de Mi Patio', 'app'],
     ['Entrada', 'Fotos botánicas', 'app'], ['Entrada', 'Onboarding', 'app'], ['Entrada', 'Portadas de artistas', 'falta'],
     ['Mapa', 'Pines', 'app'], ['Mapa', 'Tianguis', 'app'],
-    ['Menú', 'Cuadrito de fecha', 'app'], ['Menú', 'Hojas del menú 9:16', 'app'], ['Menú', 'Página web del lugar', 'falta'],
+    ['Menú', 'Cuadrito de fecha', 'app'], ['Menú', 'Hojas del menú 9:16', 'app'], ['Menú', 'Página web del lugar', 'dis'],
     ['Ficha', 'Foto del lugar', 'app'], ['Ficha', 'Logo del negocio', 'app'], ['Ficha', 'Portadas por giro', 'dis'], ['Ficha', 'Línea de datos', 'app'], ['Ficha', 'Renglón de dirección', 'app'], ['Ficha', 'Logros', 'falta'], ['Ficha', 'Sello de verificación', 'app'], ['Ficha', 'Sello Fundador', 'dis'], ['Ficha', 'Número del lugar', 'falta'],
     ['Avisos', 'Aviso de operación', 'app'], ['Avisos', 'Aviso de Patio, en gris', 'app'], ['Avisos', 'Flyers', 'dis'], ['Avisos', 'Notificaciones', 'app'],
     ['Negocio', 'Hoy', 'app'], ['Negocio', 'Prueba Pro, sin construir', 'dis'], ['Negocio', 'Resumen de las 18:00', 'app'],
@@ -2455,9 +2536,9 @@
   document.getElementById('legend').innerHTML = Object.entries(STATUS).map(([k, [l, c]]) => `<span><i class="dot ${c}"></i>${l} <b>${ITEMS.filter((i) => i[2] === k).length}</b></span>`).join('');
   document.getElementById('inv').innerHTML = [...new Set(ITEMS.map((i) => i[0]))].map((g) => `<div class="g"><h4>${g}</h4>${ITEMS.filter((i) => i[0] === g).map(([, n, s]) => `<div class="i"><span>${n}</span><i class="dot ${STATUS[s][1]}" title="${STATUS[s][0]}"></i></div>`).join('')}</div>`).join('');
 
-  const PARTS = [['p-sumario', 'Sumario'], ['p-m', 'Marca'], ['p-f', 'Fundamentos'], ['p-pt', 'Patrones'], ['p-c', 'Componentes'], ['p-p', 'Producto'], ['p-i', 'Piezas'], ['p-pl', 'Planes']];
-  const PART_NAMES = { 1: 'Marca', 2: 'Fundamentos', 3: 'Patrones', 4: 'Componentes', 5: 'Producto', 6: 'Piezas', 7: 'Planes' };
-  const PART_SUBS = { 1: 'Identidad', 2: 'Cómo se ve', 3: 'Cómo se usa', 4: 'Las piezas', 5: 'Pantallas y flujos', 6: 'Inventario con estado', 7: 'Qué es gratis y qué se paga' };
+  const PARTS = [['p-sumario', 'Sumario'], ['p-m', 'Marca'], ['p-f', 'Fundamentos'], ['p-pt', 'Patrones'], ['p-c', 'Componentes'], ['p-p', 'Producto'], ['p-i', 'Piezas'], ['p-pl', 'Planes'], ['p-cr', 'Crecer']];
+  const PART_NAMES = { 1: 'Marca', 2: 'Fundamentos', 3: 'Patrones', 4: 'Componentes', 5: 'Producto', 6: 'Piezas', 7: 'Planes', 8: 'Crecer' };
+  const PART_SUBS = { 1: 'Identidad', 2: 'Cómo se ve', 3: 'Cómo se usa', 4: 'Las piezas', 5: 'Pantallas y flujos', 6: 'Inventario con estado', 7: 'Qué es gratis y qué se paga', 8: 'Cómo llega la gente' };
   const book = document.getElementById('book'), stage = document.getElementById('stage');
   const pages = [...document.querySelectorAll('.pg')];
   pages.forEach((p, k) => { const n = p.querySelector('.pn'); if (n) n.textContent = k + 1; });
@@ -2469,7 +2550,7 @@
     if (!part) return;
     const r1 = p.querySelector('.rt.r1');
     if (p.querySelector('.ch-t')) {
-      p.querySelector('.ch-num').textContent = part;
+      const num = p.querySelector('.ch-num'); if (num) num.textContent = part;
       if (r1) r1.textContent = 'Parte ' + part;
       book.insertBefore(Object.assign(document.createElement('div'), { className: 'ovh', innerHTML: `${PART_NAMES[part]}<small>Parte ${part}</small>` }), p);
       return;

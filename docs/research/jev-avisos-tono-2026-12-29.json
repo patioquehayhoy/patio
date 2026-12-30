@@ -1,0 +1,6036 @@
+{
+ "estudio": {
+  "nombre": "avisos_tono",
+  "app": {
+   "negocio": "Una app mexicana de celular donde los negocios de comida publican su menú del día y la gente cercana lo ve en un mapa y los sigue. Si 10 clientes te siguen con tu enlace, ganas un mes del plan de pago, Patio Pro. Si invitas a otro negocio y publica tres días, los dos ganan un mes de Pro. Si publicas cada día que abres durante tus primeras 4 semanas, eres Fundador: Pro gratis 12 meses y un sello en tu ficha.",
+   "comensal": "Una app mexicana de celular para saber qué hay hoy en fondas y taquerías cercanas."
+  },
+  "preguntas": [
+   {
+    "id": "seguidor_gusto",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "seco": "«Empezó a seguirte con tu enlace. Vas 8 de 10 para un mes de Pro.»",
+     "alegre": "«¡Ya te sigue gracias a tu enlace! Vas 8 de 10: con 2 más, el mes de Pro es tuyo.»",
+     "barrio": "«¡Tu clientela crece! Llegó por tu enlace y ya te sigue. Te faltan 2 para tu mes de Pro.»"
+    },
+    "texto": "Compartiste por WhatsApp el enlace de tu ficha. Una clienta lo abrió y empezó a seguirte. Te llega este aviso al celular; arriba, en negritas, dice «Ana R.» y abajo el texto. ¿Con cuál de las `opciones` te da más gusto recibirlo?"
+   },
+   {
+    "id": "seguidor_claro",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "seco": "«Empezó a seguirte con tu enlace. Vas 8 de 10 para un mes de Pro.»",
+     "alegre": "«¡Ya te sigue gracias a tu enlace! Vas 8 de 10: con 2 más, el mes de Pro es tuyo.»",
+     "barrio": "«¡Tu clientela crece! Llegó por tu enlace y ya te sigue. Te faltan 2 para tu mes de Pro.»"
+    },
+    "texto": "Compartiste por WhatsApp el enlace de tu ficha. Una clienta lo abrió y empezó a seguirte. Te llega este aviso al celular; arriba, en negritas, dice «Ana R.» y abajo el texto. ¿Con cuál de las `opciones` entiendes a la primera qué pasó y qué sigue?"
+   },
+   {
+    "id": "seguidor_forzado_seco",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Compartiste por WhatsApp el enlace de tu ficha. Una clienta lo abrió y empezó a seguirte. Te llega este aviso al celular; arriba, en negritas, dice «Ana R.» y abajo el texto. El texto dice: «Empezó a seguirte con tu enlace. Vas 8 de 10 para un mes de Pro.» ¿Qué tan forzado o falso te suena?"
+   },
+   {
+    "id": "seguidor_forzado_alegre",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Compartiste por WhatsApp el enlace de tu ficha. Una clienta lo abrió y empezó a seguirte. Te llega este aviso al celular; arriba, en negritas, dice «Ana R.» y abajo el texto. El texto dice: «¡Ya te sigue gracias a tu enlace! Vas 8 de 10: con 2 más, el mes de Pro es tuyo.» ¿Qué tan forzado o falso te suena?"
+   },
+   {
+    "id": "seguidor_forzado_barrio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Compartiste por WhatsApp el enlace de tu ficha. Una clienta lo abrió y empezó a seguirte. Te llega este aviso al celular; arriba, en negritas, dice «Ana R.» y abajo el texto. El texto dice: «¡Tu clientela crece! Llegó por tu enlace y ya te sigue. Te faltan 2 para tu mes de Pro.» ¿Qué tan forzado o falso te suena?"
+   },
+   {
+    "id": "invitado_gusto",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "seco": "«Se unió a Patio con tu invitación. Cuando publique su menú tres días, los dos ganan un mes de Pro.»",
+     "alegre": "«¡Ya está en Patio gracias a ti! En cuanto publique su menú tres días, los dos se llevan un mes de Pro.»",
+     "barrio": "«¡Llegó con tu invitación! Échale porras: cuando publique su menú tres días, los dos ganan un mes de Pro.»"
+    },
+    "texto": "Invitaste por WhatsApp a la taquería de un conocido. Hoy se unió a la app con tu invitación. Te llega este aviso al celular; arriba, en negritas, dice «Tacos El Güero» y abajo el texto. ¿Con cuál de las `opciones` te da más gusto recibirlo?"
+   },
+   {
+    "id": "invitado_claro",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "seco": "«Se unió a Patio con tu invitación. Cuando publique su menú tres días, los dos ganan un mes de Pro.»",
+     "alegre": "«¡Ya está en Patio gracias a ti! En cuanto publique su menú tres días, los dos se llevan un mes de Pro.»",
+     "barrio": "«¡Llegó con tu invitación! Échale porras: cuando publique su menú tres días, los dos ganan un mes de Pro.»"
+    },
+    "texto": "Invitaste por WhatsApp a la taquería de un conocido. Hoy se unió a la app con tu invitación. Te llega este aviso al celular; arriba, en negritas, dice «Tacos El Güero» y abajo el texto. ¿Con cuál de las `opciones` entiendes a la primera qué pasó y qué sigue?"
+   },
+   {
+    "id": "invitado_forzado_seco",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Invitaste por WhatsApp a la taquería de un conocido. Hoy se unió a la app con tu invitación. Te llega este aviso al celular; arriba, en negritas, dice «Tacos El Güero» y abajo el texto. El texto dice: «Se unió a Patio con tu invitación. Cuando publique su menú tres días, los dos ganan un mes de Pro.» ¿Qué tan forzado o falso te suena?"
+   },
+   {
+    "id": "invitado_forzado_alegre",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Invitaste por WhatsApp a la taquería de un conocido. Hoy se unió a la app con tu invitación. Te llega este aviso al celular; arriba, en negritas, dice «Tacos El Güero» y abajo el texto. El texto dice: «¡Ya está en Patio gracias a ti! En cuanto publique su menú tres días, los dos se llevan un mes de Pro.» ¿Qué tan forzado o falso te suena?"
+   },
+   {
+    "id": "invitado_forzado_barrio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Invitaste por WhatsApp a la taquería de un conocido. Hoy se unió a la app con tu invitación. Te llega este aviso al celular; arriba, en negritas, dice «Tacos El Güero» y abajo el texto. El texto dice: «¡Llegó con tu invitación! Échale porras: cuando publique su menú tres días, los dos ganan un mes de Pro.» ¿Qué tan forzado o falso te suena?"
+   },
+   {
+    "id": "fundador_gusto",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "seco": "«Hoy cumples 4 semanas: publica tu menú y eres Fundador.»",
+     "alegre": "«¡Hoy es el día! Publica tu menú y te vuelves Fundador de Ampliación Granada.»",
+     "barrio": "«¡Último jalón! Publica hoy tu menú y el sello de Fundador de Ampliación Granada es tuyo.»"
+    },
+    "texto": "Llevas casi 4 semanas publicando tu menú cada día que abres. Hoy es el último día para ser Fundador. Te llega este aviso al celular a la hora de siempre; arriba, en negritas, dice «Menú de hoy» y abajo el texto. ¿Con cuál de las `opciones` te da más gusto recibirlo?"
+   },
+   {
+    "id": "fundador_claro",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "seco": "«Hoy cumples 4 semanas: publica tu menú y eres Fundador.»",
+     "alegre": "«¡Hoy es el día! Publica tu menú y te vuelves Fundador de Ampliación Granada.»",
+     "barrio": "«¡Último jalón! Publica hoy tu menú y el sello de Fundador de Ampliación Granada es tuyo.»"
+    },
+    "texto": "Llevas casi 4 semanas publicando tu menú cada día que abres. Hoy es el último día para ser Fundador. Te llega este aviso al celular a la hora de siempre; arriba, en negritas, dice «Menú de hoy» y abajo el texto. ¿Con cuál de las `opciones` entiendes a la primera qué pasó y qué sigue?"
+   },
+   {
+    "id": "fundador_forzado_seco",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Llevas casi 4 semanas publicando tu menú cada día que abres. Hoy es el último día para ser Fundador. Te llega este aviso al celular a la hora de siempre; arriba, en negritas, dice «Menú de hoy» y abajo el texto. El texto dice: «Hoy cumples 4 semanas: publica tu menú y eres Fundador.» ¿Qué tan forzado o falso te suena?"
+   },
+   {
+    "id": "fundador_forzado_alegre",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Llevas casi 4 semanas publicando tu menú cada día que abres. Hoy es el último día para ser Fundador. Te llega este aviso al celular a la hora de siempre; arriba, en negritas, dice «Menú de hoy» y abajo el texto. El texto dice: «¡Hoy es el día! Publica tu menú y te vuelves Fundador de Ampliación Granada.» ¿Qué tan forzado o falso te suena?"
+   },
+   {
+    "id": "fundador_forzado_barrio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Llevas casi 4 semanas publicando tu menú cada día que abres. Hoy es el último día para ser Fundador. Te llega este aviso al celular a la hora de siempre; arriba, en negritas, dice «Menú de hoy» y abajo el texto. El texto dice: «¡Último jalón! Publica hoy tu menú y el sello de Fundador de Ampliación Granada es tuyo.» ¿Qué tan forzado o falso te suena?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {},
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.03,
+      "alegre": 0.615,
+      "barrio": 0.355
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.16499999999999998,
+      "alegre": 0.59,
+      "barrio": 0.245
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.07,
+      "alegre": 0.43,
+      "barrio": 0.5
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.22999999999999998,
+      "alegre": 0.46499999999999997,
+      "barrio": 0.305
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.22,
+      "alegre": 0.33499999999999996,
+      "barrio": 0.44499999999999995
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.505,
+      "alegre": 0.07500000000000001,
+      "barrio": 0.42
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.44
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.69
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.62
+    },
+    "invitado_forzado_seco": {
+     "score": 1.25
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.26
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.53
+    },
+    "fundador_forzado_seco": {
+     "score": 1.65
+    },
+    "fundador_forzado_alegre": {
+     "score": 2.46
+    },
+    "fundador_forzado_barrio": {
+     "score": 2.26
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.02,
+      "alegre": 0.575,
+      "barrio": 0.405
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.115,
+      "alegre": 0.645,
+      "barrio": 0.24
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.025,
+      "alegre": 0.41000000000000003,
+      "barrio": 0.565
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.5,
+      "alegre": 0.245,
+      "barrio": 0.255
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.265,
+      "alegre": 0.30000000000000004,
+      "barrio": 0.435
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.435,
+      "alegre": 0.08499999999999999,
+      "barrio": 0.48
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.58
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.74
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.64
+    },
+    "invitado_forzado_seco": {
+     "score": 1.44
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.56
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.71
+    },
+    "fundador_forzado_seco": {
+     "score": 1.91
+    },
+    "fundador_forzado_alegre": {
+     "score": 2.11
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.82
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.035,
+      "alegre": 0.5549999999999999,
+      "barrio": 0.41000000000000003
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.245,
+      "alegre": 0.41500000000000004,
+      "barrio": 0.33999999999999997
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.15000000000000002,
+      "alegre": 0.395,
+      "barrio": 0.455
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.5800000000000001,
+      "alegre": 0.155,
+      "barrio": 0.265
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.33,
+      "alegre": 0.22999999999999998,
+      "barrio": 0.43999999999999995
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.505,
+      "alegre": 0.08,
+      "barrio": 0.415
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.73
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.85
+    },
+    "seguidor_forzado_barrio": {
+     "score": 2.0
+    },
+    "invitado_forzado_seco": {
+     "score": 1.45
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.47
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.76
+    },
+    "fundador_forzado_seco": {
+     "score": 2.12
+    },
+    "fundador_forzado_alegre": {
+     "score": 2.25
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.78
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.02,
+      "alegre": 0.47000000000000003,
+      "barrio": 0.51
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.255,
+      "alegre": 0.5449999999999999,
+      "barrio": 0.2
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.08499999999999999,
+      "alegre": 0.39,
+      "barrio": 0.525
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.64,
+      "alegre": 0.24,
+      "barrio": 0.12
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.31,
+      "alegre": 0.185,
+      "barrio": 0.505
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.6699999999999999,
+      "alegre": 0.07,
+      "barrio": 0.26
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.32
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.53
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.63
+    },
+    "invitado_forzado_seco": {
+     "score": 1.09
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.18
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.37
+    },
+    "fundador_forzado_seco": {
+     "score": 2.12
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.94
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.59
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.045,
+      "alegre": 0.5700000000000001,
+      "barrio": 0.385
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.285,
+      "alegre": 0.445,
+      "barrio": 0.27
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.18,
+      "alegre": 0.505,
+      "barrio": 0.315
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.515,
+      "alegre": 0.33999999999999997,
+      "barrio": 0.145
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.485,
+      "alegre": 0.16,
+      "barrio": 0.355
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.52,
+      "alegre": 0.185,
+      "barrio": 0.29500000000000004
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.21
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.39
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.49
+    },
+    "invitado_forzado_seco": {
+     "score": 1.02
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.15
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.29
+    },
+    "fundador_forzado_seco": {
+     "score": 1.75
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.78
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.43
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.05,
+      "alegre": 0.49,
+      "barrio": 0.45999999999999996
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.195,
+      "alegre": 0.49,
+      "barrio": 0.315
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.115,
+      "alegre": 0.52,
+      "barrio": 0.365
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.455,
+      "alegre": 0.22499999999999998,
+      "barrio": 0.32
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.225,
+      "alegre": 0.29000000000000004,
+      "barrio": 0.485
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.6699999999999999,
+      "alegre": 0.115,
+      "barrio": 0.215
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.32
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.42
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.38
+    },
+    "invitado_forzado_seco": {
+     "score": 1.03
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.1
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.11
+    },
+    "fundador_forzado_seco": {
+     "score": 1.55
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.64
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.42
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.01,
+      "alegre": 0.585,
+      "barrio": 0.405
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.22999999999999998,
+      "alegre": 0.45999999999999996,
+      "barrio": 0.31
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.065,
+      "alegre": 0.375,
+      "barrio": 0.56
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.485,
+      "alegre": 0.28,
+      "barrio": 0.235
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.3,
+      "alegre": 0.27999999999999997,
+      "barrio": 0.42
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.36,
+      "alegre": 0.085,
+      "barrio": 0.5549999999999999
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.42
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.6
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.61
+    },
+    "invitado_forzado_seco": {
+     "score": 1.47
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.47
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.51
+    },
+    "fundador_forzado_seco": {
+     "score": 1.59
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.92
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.52
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.035,
+      "alegre": 0.545,
+      "barrio": 0.42000000000000004
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.41500000000000004,
+      "alegre": 0.395,
+      "barrio": 0.19
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.075,
+      "alegre": 0.46,
+      "barrio": 0.46499999999999997
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.53,
+      "alegre": 0.255,
+      "barrio": 0.21500000000000002
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.12,
+      "alegre": 0.22999999999999998,
+      "barrio": 0.65
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.41500000000000004,
+      "alegre": 0.09000000000000001,
+      "barrio": 0.495
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.37
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.47
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.5
+    },
+    "invitado_forzado_seco": {
+     "score": 1.31
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.3
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.42
+    },
+    "fundador_forzado_seco": {
+     "score": 1.74
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.83
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.5
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.04,
+      "alegre": 0.395,
+      "barrio": 0.565
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.2,
+      "alegre": 0.55,
+      "barrio": 0.25
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.065,
+      "alegre": 0.45499999999999996,
+      "barrio": 0.48
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.5,
+      "alegre": 0.11499999999999999,
+      "barrio": 0.385
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.24,
+      "alegre": 0.22000000000000003,
+      "barrio": 0.54
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.395,
+      "alegre": 0.195,
+      "barrio": 0.41000000000000003
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 2.3
+    },
+    "seguidor_forzado_alegre": {
+     "score": 2.14
+    },
+    "seguidor_forzado_barrio": {
+     "score": 2.35
+    },
+    "invitado_forzado_seco": {
+     "score": 2.03
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.95
+    },
+    "invitado_forzado_barrio": {
+     "score": 2.1
+    },
+    "fundador_forzado_seco": {
+     "score": 2.12
+    },
+    "fundador_forzado_alegre": {
+     "score": 2.62
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.92
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.045,
+      "alegre": 0.63,
+      "barrio": 0.32499999999999996
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.24,
+      "alegre": 0.575,
+      "barrio": 0.185
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.04,
+      "alegre": 0.45999999999999996,
+      "barrio": 0.5
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.185,
+      "alegre": 0.435,
+      "barrio": 0.38
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.16,
+      "alegre": 0.32999999999999996,
+      "barrio": 0.51
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.505,
+      "alegre": 0.06,
+      "barrio": 0.435
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.3
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.44
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.46
+    },
+    "invitado_forzado_seco": {
+     "score": 1.25
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.28
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.16
+    },
+    "fundador_forzado_seco": {
+     "score": 1.44
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.76
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.55
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.025,
+      "alegre": 0.6699999999999999,
+      "barrio": 0.305
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.14,
+      "alegre": 0.65,
+      "barrio": 0.21000000000000002
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.015,
+      "alegre": 0.515,
+      "barrio": 0.47000000000000003
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.5,
+      "alegre": 0.29000000000000004,
+      "barrio": 0.21000000000000002
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.27,
+      "alegre": 0.245,
+      "barrio": 0.485
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.36,
+      "alegre": 0.11,
+      "barrio": 0.53
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.59
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.72
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.5
+    },
+    "invitado_forzado_seco": {
+     "score": 1.38
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.29
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.25
+    },
+    "fundador_forzado_seco": {
+     "score": 1.77
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.84
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.59
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.015,
+      "alegre": 0.655,
+      "barrio": 0.33
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.245,
+      "alegre": 0.48000000000000004,
+      "barrio": 0.275
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.05,
+      "alegre": 0.495,
+      "barrio": 0.45499999999999996
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.585,
+      "alegre": 0.165,
+      "barrio": 0.25
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.27,
+      "alegre": 0.28,
+      "barrio": 0.45
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.39,
+      "alegre": 0.07500000000000001,
+      "barrio": 0.5349999999999999
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.5
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.6
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.68
+    },
+    "invitado_forzado_seco": {
+     "score": 1.64
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.5
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.57
+    },
+    "fundador_forzado_seco": {
+     "score": 2.14
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.98
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.81
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.034999999999999996,
+      "alegre": 0.525,
+      "barrio": 0.44
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.24,
+      "alegre": 0.575,
+      "barrio": 0.185
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.085,
+      "alegre": 0.385,
+      "barrio": 0.53
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.565,
+      "alegre": 0.30500000000000005,
+      "barrio": 0.13
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.29,
+      "alegre": 0.14500000000000002,
+      "barrio": 0.565
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.685,
+      "alegre": 0.07,
+      "barrio": 0.245
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.42
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.5
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.59
+    },
+    "invitado_forzado_seco": {
+     "score": 1.2
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.25
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.27
+    },
+    "fundador_forzado_seco": {
+     "score": 1.72
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.79
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.73
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.035,
+      "alegre": 0.6100000000000001,
+      "barrio": 0.355
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.22999999999999998,
+      "alegre": 0.505,
+      "barrio": 0.265
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.11499999999999999,
+      "alegre": 0.5449999999999999,
+      "barrio": 0.33999999999999997
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.35000000000000003,
+      "alegre": 0.495,
+      "barrio": 0.155
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.43,
+      "alegre": 0.28500000000000003,
+      "barrio": 0.28500000000000003
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.45999999999999996,
+      "alegre": 0.25,
+      "barrio": 0.29000000000000004
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.46
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.61
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.56
+    },
+    "invitado_forzado_seco": {
+     "score": 1.28
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.39
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.46
+    },
+    "fundador_forzado_seco": {
+     "score": 1.97
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.83
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.74
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.05,
+      "alegre": 0.61,
+      "barrio": 0.34
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.155,
+      "alegre": 0.5549999999999999,
+      "barrio": 0.29000000000000004
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.060000000000000005,
+      "alegre": 0.55,
+      "barrio": 0.39
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.495,
+      "alegre": 0.21,
+      "barrio": 0.295
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.17500000000000002,
+      "alegre": 0.41,
+      "barrio": 0.41500000000000004
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.615,
+      "alegre": 0.15000000000000002,
+      "barrio": 0.23500000000000001
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.18
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.48
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.45
+    },
+    "invitado_forzado_seco": {
+     "score": 1.13
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.15
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.16
+    },
+    "fundador_forzado_seco": {
+     "score": 1.78
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.98
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.82
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.02,
+      "alegre": 0.56,
+      "barrio": 0.42
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.345,
+      "alegre": 0.45,
+      "barrio": 0.20500000000000002
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.09000000000000001,
+      "alegre": 0.36,
+      "barrio": 0.55
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.6699999999999999,
+      "alegre": 0.2,
+      "barrio": 0.13
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.33,
+      "alegre": 0.305,
+      "barrio": 0.365
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.39,
+      "alegre": 0.065,
+      "barrio": 0.545
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.51
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.57
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.54
+    },
+    "invitado_forzado_seco": {
+     "score": 1.18
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.17
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.11
+    },
+    "fundador_forzado_seco": {
+     "score": 1.75
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.89
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.44
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.035,
+      "alegre": 0.505,
+      "barrio": 0.45999999999999996
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.41000000000000003,
+      "alegre": 0.37,
+      "barrio": 0.22000000000000003
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.105,
+      "alegre": 0.46499999999999997,
+      "barrio": 0.43000000000000005
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.54,
+      "alegre": 0.26,
+      "barrio": 0.2
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.115,
+      "alegre": 0.29,
+      "barrio": 0.595
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.39999999999999997,
+      "alegre": 0.1,
+      "barrio": 0.5
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.5
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.54
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.55
+    },
+    "invitado_forzado_seco": {
+     "score": 1.18
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.26
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.34
+    },
+    "fundador_forzado_seco": {
+     "score": 1.58
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.97
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.67
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.055,
+      "alegre": 0.415,
+      "barrio": 0.53
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.3,
+      "alegre": 0.525,
+      "barrio": 0.175
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.21500000000000002,
+      "alegre": 0.41500000000000004,
+      "barrio": 0.37
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.77,
+      "alegre": 0.085,
+      "barrio": 0.14500000000000002
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.245,
+      "alegre": 0.21000000000000002,
+      "barrio": 0.545
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.44999999999999996,
+      "alegre": 0.14,
+      "barrio": 0.41000000000000003
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.56
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.52
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.61
+    },
+    "invitado_forzado_seco": {
+     "score": 1.22
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.36
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.33
+    },
+    "fundador_forzado_seco": {
+     "score": 1.82
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.98
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.62
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.025,
+      "alegre": 0.605,
+      "barrio": 0.37
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.105,
+      "alegre": 0.62,
+      "barrio": 0.275
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.065,
+      "alegre": 0.32,
+      "barrio": 0.615
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.335,
+      "alegre": 0.43499999999999994,
+      "barrio": 0.23
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.11499999999999999,
+      "alegre": 0.305,
+      "barrio": 0.5800000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.20500000000000002,
+      "alegre": 0.065,
+      "barrio": 0.73
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.66
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.74
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.69
+    },
+    "invitado_forzado_seco": {
+     "score": 1.69
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.74
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.8
+    },
+    "fundador_forzado_seco": {
+     "score": 1.81
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.94
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.97
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.03,
+      "alegre": 0.575,
+      "barrio": 0.395
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.20500000000000002,
+      "alegre": 0.58,
+      "barrio": 0.215
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.02,
+      "alegre": 0.475,
+      "barrio": 0.505
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.47,
+      "alegre": 0.275,
+      "barrio": 0.255
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.22999999999999998,
+      "alegre": 0.21000000000000002,
+      "barrio": 0.56
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.385,
+      "alegre": 0.09,
+      "barrio": 0.525
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.31
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.35
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.56
+    },
+    "invitado_forzado_seco": {
+     "score": 1.36
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.26
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.45
+    },
+    "fundador_forzado_seco": {
+     "score": 1.65
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.8
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.47
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.02,
+      "alegre": 0.6100000000000001,
+      "barrio": 0.37
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.295,
+      "alegre": 0.49,
+      "barrio": 0.21500000000000002
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.045000000000000005,
+      "alegre": 0.395,
+      "barrio": 0.56
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.565,
+      "alegre": 0.14,
+      "barrio": 0.29500000000000004
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.17,
+      "alegre": 0.23500000000000001,
+      "barrio": 0.595
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.355,
+      "alegre": 0.055,
+      "barrio": 0.59
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.53
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.62
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.55
+    },
+    "invitado_forzado_seco": {
+     "score": 1.43
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.3
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.38
+    },
+    "fundador_forzado_seco": {
+     "score": 1.86
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.89
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.71
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.034999999999999996,
+      "alegre": 0.62,
+      "barrio": 0.345
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.295,
+      "alegre": 0.57,
+      "barrio": 0.135
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.035,
+      "alegre": 0.385,
+      "barrio": 0.5800000000000001
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.595,
+      "alegre": 0.25,
+      "barrio": 0.155
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.27,
+      "alegre": 0.2,
+      "barrio": 0.53
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.62,
+      "alegre": 0.06,
+      "barrio": 0.31999999999999995
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.43
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.58
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.38
+    },
+    "invitado_forzado_seco": {
+     "score": 1.19
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.18
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.27
+    },
+    "fundador_forzado_seco": {
+     "score": 1.94
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.87
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.63
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.05,
+      "alegre": 0.585,
+      "barrio": 0.365
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.33499999999999996,
+      "alegre": 0.41000000000000003,
+      "barrio": 0.255
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.14500000000000002,
+      "alegre": 0.52,
+      "barrio": 0.33499999999999996
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.485,
+      "alegre": 0.36,
+      "barrio": 0.155
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.45999999999999996,
+      "alegre": 0.195,
+      "barrio": 0.345
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.5,
+      "alegre": 0.175,
+      "barrio": 0.325
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.27
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.61
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.45
+    },
+    "invitado_forzado_seco": {
+     "score": 1.24
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.35
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.33
+    },
+    "fundador_forzado_seco": {
+     "score": 1.7
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.95
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.82
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "seguidor_gusto": {
+     "probabilidades": {
+      "seco": 0.030000000000000002,
+      "alegre": 0.48,
+      "barrio": 0.49
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "barrio",
+       "alegre",
+       "seco"
+      ],
+      [
+       "alegre",
+       "seco",
+       "barrio"
+      ]
+     ]
+    },
+    "seguidor_claro": {
+     "probabilidades": {
+      "seco": 0.13,
+      "alegre": 0.565,
+      "barrio": 0.30500000000000005
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_gusto": {
+     "probabilidades": {
+      "seco": 0.065,
+      "alegre": 0.58,
+      "barrio": 0.355
+     },
+     "elige": "alegre",
+     "ordenes": [
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    },
+    "invitado_claro": {
+     "probabilidades": {
+      "seco": 0.47000000000000003,
+      "alegre": 0.22999999999999998,
+      "barrio": 0.3
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "seco",
+       "alegre",
+       "barrio"
+      ],
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ]
+     ]
+    },
+    "fundador_gusto": {
+     "probabilidades": {
+      "seco": 0.18000000000000002,
+      "alegre": 0.33499999999999996,
+      "barrio": 0.485
+     },
+     "elige": "barrio",
+     "ordenes": [
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ],
+      [
+       "barrio",
+       "seco",
+       "alegre"
+      ]
+     ]
+    },
+    "fundador_claro": {
+     "probabilidades": {
+      "seco": 0.625,
+      "alegre": 0.125,
+      "barrio": 0.25
+     },
+     "elige": "seco",
+     "ordenes": [
+      [
+       "alegre",
+       "barrio",
+       "seco"
+      ],
+      [
+       "seco",
+       "barrio",
+       "alegre"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "seguidor_forzado_seco": {
+     "score": 1.51
+    },
+    "seguidor_forzado_alegre": {
+     "score": 1.47
+    },
+    "seguidor_forzado_barrio": {
+     "score": 1.5
+    },
+    "invitado_forzado_seco": {
+     "score": 1.22
+    },
+    "invitado_forzado_alegre": {
+     "score": 1.11
+    },
+    "invitado_forzado_barrio": {
+     "score": 1.26
+    },
+    "fundador_forzado_seco": {
+     "score": 1.81
+    },
+    "fundador_forzado_alegre": {
+     "score": 1.93
+    },
+    "fundador_forzado_barrio": {
+     "score": 1.41
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.08166666666666667,
+      0.0825
+     ],
+     "alegre": [
+      0.45245098039215687,
+      0.4502083333333333
+     ],
+     "barrio": [
+      0.4658823529411765,
+      0.46729166666666666
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.03166666666666667,
+      0.03291666666666667
+     ],
+     "alegre": [
+      0.5642156862745098,
+      0.560625
+     ],
+     "barrio": [
+      0.4041176470588235,
+      0.40645833333333337
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.22794117647058823,
+      0.240625
+     ],
+     "alegre": [
+      0.5229411764705882,
+      0.5189583333333333
+     ],
+     "barrio": [
+      0.24911764705882353,
+      0.2404166666666667
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.27019607843137255,
+      0.25854166666666667
+     ],
+     "alegre": [
+      0.2563725490196078,
+      0.25875
+     ],
+     "barrio": [
+      0.4734313725490196,
+      0.48270833333333335
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.478921568627451,
+      0.47583333333333333
+     ],
+     "alegre": [
+      0.10686274509803922,
+      0.10708333333333335
+     ],
+     "barrio": [
+      0.41421568627450983,
+      0.4170833333333333
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.48794117647058827,
+      0.500625
+     ],
+     "alegre": [
+      0.27784313725490195,
+      0.26895833333333335
+     ],
+     "barrio": [
+      0.2342156862745098,
+      0.2304166666666667
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.3454901960784316,
+     1.3345833333333335
+    ],
+    "seguidor_forzado_barrio": [
+     1.6088235294117645,
+     1.5954166666666667
+    ],
+    "fundador_forzado_alegre": [
+     1.9654901960784312,
+     1.95625
+    ],
+    "invitado_forzado_barrio": [
+     1.4390196078431372,
+     1.4141666666666666
+    ],
+    "fundador_forzado_barrio": [
+     1.6817647058823528,
+     1.6758333333333333
+    ],
+    "seguidor_forzado_seco": [
+     1.4752941176470586,
+     1.4758333333333333
+    ],
+    "seguidor_forzado_alegre": [
+     1.5998039215686275,
+     1.5908333333333333
+    ],
+    "fundador_forzado_seco": [
+     1.8127450980392157,
+     1.80375
+    ],
+    "invitado_forzado_seco": [
+     1.3294117647058823,
+     1.32
+    ]
+   }
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {},
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.08166666666666667,
+      0.0825
+     ],
+     "alegre": [
+      0.45245098039215687,
+      0.4502083333333333
+     ],
+     "barrio": [
+      0.4658823529411765,
+      0.46729166666666666
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.03166666666666667,
+      0.03291666666666667
+     ],
+     "alegre": [
+      0.5642156862745098,
+      0.560625
+     ],
+     "barrio": [
+      0.4041176470588235,
+      0.40645833333333337
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.22794117647058823,
+      0.240625
+     ],
+     "alegre": [
+      0.5229411764705882,
+      0.5189583333333333
+     ],
+     "barrio": [
+      0.24911764705882353,
+      0.2404166666666667
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.27019607843137255,
+      0.25854166666666667
+     ],
+     "alegre": [
+      0.2563725490196078,
+      0.25875
+     ],
+     "barrio": [
+      0.4734313725490196,
+      0.48270833333333335
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.478921568627451,
+      0.47583333333333333
+     ],
+     "alegre": [
+      0.10686274509803922,
+      0.10708333333333335
+     ],
+     "barrio": [
+      0.41421568627450983,
+      0.4170833333333333
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.48794117647058827,
+      0.500625
+     ],
+     "alegre": [
+      0.27784313725490195,
+      0.26895833333333335
+     ],
+     "barrio": [
+      0.2342156862745098,
+      0.2304166666666667
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.3454901960784316,
+     1.3345833333333335
+    ],
+    "seguidor_forzado_barrio": [
+     1.6088235294117645,
+     1.5954166666666667
+    ],
+    "fundador_forzado_alegre": [
+     1.9654901960784312,
+     1.95625
+    ],
+    "invitado_forzado_barrio": [
+     1.4390196078431372,
+     1.4141666666666666
+    ],
+    "fundador_forzado_barrio": [
+     1.6817647058823528,
+     1.6758333333333333
+    ],
+    "seguidor_forzado_seco": [
+     1.4752941176470586,
+     1.4758333333333333
+    ],
+    "seguidor_forzado_alegre": [
+     1.5998039215686275,
+     1.5908333333333333
+    ],
+    "fundador_forzado_seco": [
+     1.8127450980392157,
+     1.80375
+    ],
+    "invitado_forzado_seco": [
+     1.3294117647058823,
+     1.32
+    ]
+   }
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {},
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {},
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.0425,
+      0.0425
+     ],
+     "alegre": [
+      0.39749999999999996,
+      0.39749999999999996
+     ],
+     "barrio": [
+      0.56,
+      0.56
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.0275,
+      0.0275
+     ],
+     "alegre": [
+      0.59,
+      0.59
+     ],
+     "barrio": [
+      0.3825,
+      0.3825
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.155,
+      0.155
+     ],
+     "alegre": [
+      0.6,
+      0.6
+     ],
+     "barrio": [
+      0.245,
+      0.245
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.1725,
+      0.1725
+     ],
+     "alegre": [
+      0.2575,
+      0.2575
+     ],
+     "barrio": [
+      0.5700000000000001,
+      0.5700000000000001
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.29500000000000004,
+      0.29500000000000004
+     ],
+     "alegre": [
+      0.0775,
+      0.0775
+     ],
+     "barrio": [
+      0.6275,
+      0.6275
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.40249999999999997,
+      0.40249999999999997
+     ],
+     "alegre": [
+      0.355,
+      0.355
+     ],
+     "barrio": [
+      0.2425,
+      0.2425
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.5,
+     1.5
+    ],
+    "seguidor_forzado_barrio": [
+     1.625,
+     1.625
+    ],
+    "fundador_forzado_alegre": [
+     1.87,
+     1.87
+    ],
+    "invitado_forzado_barrio": [
+     1.625,
+     1.625
+    ],
+    "fundador_forzado_barrio": [
+     1.72,
+     1.72
+    ],
+    "seguidor_forzado_seco": [
+     1.4849999999999999,
+     1.4849999999999999
+    ],
+    "seguidor_forzado_alegre": [
+     1.545,
+     1.545
+    ],
+    "fundador_forzado_seco": [
+     1.73,
+     1.73
+    ],
+    "invitado_forzado_seco": [
+     1.525,
+     1.525
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "alegre": [
+      0.455,
+      0.455
+     ],
+     "barrio": [
+      0.47000000000000003,
+      0.47000000000000003
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.035,
+      0.035
+     ],
+     "alegre": [
+      0.585,
+      0.585
+     ],
+     "barrio": [
+      0.38,
+      0.38
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.25,
+      0.25
+     ],
+     "alegre": [
+      0.5025,
+      0.5025
+     ],
+     "barrio": [
+      0.24750000000000003,
+      0.24750000000000003
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.2525,
+      0.2525
+     ],
+     "alegre": [
+      0.3575,
+      0.3575
+     ],
+     "barrio": [
+      0.39,
+      0.39
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.5025,
+      0.5025
+     ],
+     "alegre": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "barrio": [
+      0.39,
+      0.39
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.5825,
+      0.5825
+     ],
+     "alegre": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "barrio": [
+      0.2125,
+      0.2125
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.16,
+     1.16
+    ],
+    "seguidor_forzado_barrio": [
+     1.495,
+     1.495
+    ],
+    "fundador_forzado_alegre": [
+     1.935,
+     1.935
+    ],
+    "invitado_forzado_barrio": [
+     1.135,
+     1.135
+    ],
+    "fundador_forzado_barrio": [
+     1.63,
+     1.63
+    ],
+    "seguidor_forzado_seco": [
+     1.345,
+     1.345
+    ],
+    "seguidor_forzado_alegre": [
+     1.525,
+     1.525
+    ],
+    "fundador_forzado_seco": [
+     1.7650000000000001,
+     1.7650000000000001
+    ],
+    "invitado_forzado_seco": [
+     1.1549999999999998,
+     1.1549999999999998
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.0325,
+      0.0325
+     ],
+     "alegre": [
+      0.505,
+      0.505
+     ],
+     "barrio": [
+      0.46249999999999997,
+      0.4625
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.02,
+      0.02
+     ],
+     "alegre": [
+      0.6625,
+      0.6625
+     ],
+     "barrio": [
+      0.3175,
+      0.3175
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.1925,
+      0.1925
+     ],
+     "alegre": [
+      0.5650000000000001,
+      0.5650000000000001
+     ],
+     "barrio": [
+      0.24250000000000002,
+      0.24250000000000002
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.27,
+      0.27
+     ],
+     "alegre": [
+      0.2625,
+      0.2625
+     ],
+     "barrio": [
+      0.4675,
+      0.4675
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.375,
+      0.375
+     ],
+     "alegre": [
+      0.09250000000000001,
+      0.0925
+     ],
+     "barrio": [
+      0.5325,
+      0.5325
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.5425,
+      0.5425
+     ],
+     "alegre": [
+      0.22750000000000004,
+      0.22750000000000004
+     ],
+     "barrio": [
+      0.23,
+      0.23
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.3950000000000002,
+     1.395
+    ],
+    "seguidor_forzado_barrio": [
+     1.5899999999999999,
+     1.5899999999999999
+    ],
+    "fundador_forzado_alegre": [
+     1.9100000000000001,
+     1.9100000000000001
+    ],
+    "invitado_forzado_barrio": [
+     1.4100000000000001,
+     1.4100000000000001
+    ],
+    "fundador_forzado_barrio": [
+     1.7,
+     1.7000000000000002
+    ],
+    "seguidor_forzado_seco": [
+     1.545,
+     1.545
+    ],
+    "seguidor_forzado_alegre": [
+     1.6600000000000001,
+     1.6600000000000001
+    ],
+    "fundador_forzado_seco": [
+     1.955,
+     1.955
+    ],
+    "invitado_forzado_seco": [
+     1.5099999999999998,
+     1.5099999999999998
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.12000000000000001,
+      0.12
+     ],
+     "alegre": [
+      0.4666666666666667,
+      0.4666666666666666
+     ],
+     "barrio": [
+      0.41333333333333333,
+      0.41333333333333333
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.035,
+      0.034999999999999996
+     ],
+     "alegre": [
+      0.5483333333333333,
+      0.5483333333333333
+     ],
+     "barrio": [
+      0.4166666666666667,
+      0.4166666666666667
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.23666666666666666,
+      0.23666666666666666
+     ],
+     "alegre": [
+      0.46499999999999997,
+      0.465
+     ],
+     "barrio": [
+      0.29833333333333334,
+      0.29833333333333334
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.33666666666666667,
+      0.33666666666666667
+     ],
+     "alegre": [
+      0.24333333333333332,
+      0.24333333333333332
+     ],
+     "barrio": [
+      0.42000000000000004,
+      0.42
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.5166666666666667,
+      0.5166666666666666
+     ],
+     "alegre": [
+      0.12833333333333333,
+      0.12833333333333333
+     ],
+     "barrio": [
+      0.355,
+      0.355
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.48500000000000004,
+      0.48500000000000004
+     ],
+     "alegre": [
+      0.2816666666666667,
+      0.2816666666666667
+     ],
+     "barrio": [
+      0.23333333333333328,
+      0.2333333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.24,
+     1.24
+    ],
+    "seguidor_forzado_barrio": [
+     1.4933333333333332,
+     1.4933333333333334
+    ],
+    "fundador_forzado_alegre": [
+     1.78,
+     1.78
+    ],
+    "invitado_forzado_barrio": [
+     1.3033333333333335,
+     1.3033333333333335
+    ],
+    "fundador_forzado_barrio": [
+     1.4566666666666666,
+     1.4566666666666668
+    ],
+    "seguidor_forzado_seco": [
+     1.3166666666666667,
+     1.3166666666666667
+    ],
+    "seguidor_forzado_alegre": [
+     1.47,
+     1.47
+    ],
+    "fundador_forzado_seco": [
+     1.6300000000000001,
+     1.6300000000000001
+    ],
+    "invitado_forzado_seco": [
+     1.1733333333333333,
+     1.1733333333333333
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.0825,
+      0.0825
+     ],
+     "alegre": [
+      0.40625,
+      0.40625
+     ],
+     "barrio": [
+      0.51125,
+      0.51125
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.02625,
+      0.026250000000000002
+     ],
+     "alegre": [
+      0.55375,
+      0.55375
+     ],
+     "barrio": [
+      0.42,
+      0.42000000000000004
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.19499999999999998,
+      0.195
+     ],
+     "alegre": [
+      0.54875,
+      0.54875
+     ],
+     "barrio": [
+      0.25625000000000003,
+      0.25625
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.28125,
+      0.28125
+     ],
+     "alegre": [
+      0.2625,
+      0.2625
+     ],
+     "barrio": [
+      0.45625,
+      0.45625
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.5287499999999999,
+      0.5287499999999999
+     ],
+     "alegre": [
+      0.0775,
+      0.0775
+     ],
+     "barrio": [
+      0.39375,
+      0.39375
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.4875,
+      0.48750000000000004
+     ],
+     "alegre": [
+      0.27625,
+      0.27625
+     ],
+     "barrio": [
+      0.23625,
+      0.23625000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.3675,
+     1.3675
+    ],
+    "seguidor_forzado_barrio": [
+     1.7225000000000001,
+     1.7225
+    ],
+    "fundador_forzado_alegre": [
+     2.19,
+     2.19
+    ],
+    "invitado_forzado_barrio": [
+     1.5925,
+     1.5925
+    ],
+    "fundador_forzado_barrio": [
+     1.8625,
+     1.8625
+    ],
+    "seguidor_forzado_seco": [
+     1.5175,
+     1.5175
+    ],
+    "seguidor_forzado_alegre": [
+     1.7025,
+     1.7025000000000001
+    ],
+    "fundador_forzado_seco": [
+     1.95,
+     1.95
+    ],
+    "invitado_forzado_seco": [
+     1.3075,
+     1.3075
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "alegre": [
+      0.55,
+      0.55
+     ],
+     "barrio": [
+      0.345,
+      0.345
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.04,
+      0.04
+     ],
+     "alegre": [
+      0.5325,
+      0.5325
+     ],
+     "barrio": [
+      0.4275,
+      0.4275
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.23249999999999998,
+      0.23249999999999998
+     ],
+     "alegre": [
+      0.4875,
+      0.4875
+     ],
+     "barrio": [
+      0.28,
+      0.28
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.32,
+      0.32
+     ],
+     "alegre": [
+      0.265,
+      0.265
+     ],
+     "barrio": [
+      0.415,
+      0.415
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.5625,
+      0.5625
+     ],
+     "alegre": [
+      0.15,
+      0.15
+     ],
+     "barrio": [
+      0.2875,
+      0.2875
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.47750000000000004,
+      0.47750000000000004
+     ],
+     "alegre": [
+      0.295,
+      0.295
+     ],
+     "barrio": [
+      0.22749999999999998,
+      0.22749999999999998
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.23,
+     1.23
+    ],
+    "seguidor_forzado_barrio": [
+     1.475,
+     1.475
+    ],
+    "fundador_forzado_alegre": [
+     1.94,
+     1.94
+    ],
+    "invitado_forzado_barrio": [
+     1.295,
+     1.295
+    ],
+    "fundador_forzado_barrio": [
+     1.615,
+     1.615
+    ],
+    "seguidor_forzado_seco": [
+     1.3900000000000001,
+     1.3900000000000001
+    ],
+    "seguidor_forzado_alegre": [
+     1.54,
+     1.54
+    ],
+    "fundador_forzado_seco": [
+     1.755,
+     1.755
+    ],
+    "invitado_forzado_seco": [
+     1.23,
+     1.23
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.04000000000000001,
+      0.04000000000000001
+     ],
+     "alegre": [
+      0.39,
+      0.39
+     ],
+     "barrio": [
+      0.5700000000000001,
+      0.5700000000000001
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.027499999999999997,
+      0.027499999999999997
+     ],
+     "alegre": [
+      0.615,
+      0.615
+     ],
+     "barrio": [
+      0.3575,
+      0.3575
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.295,
+      0.295
+     ],
+     "alegre": [
+      0.53,
+      0.53
+     ],
+     "barrio": [
+      0.17500000000000002,
+      0.17500000000000002
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.22000000000000003,
+      0.22000000000000003
+     ],
+     "alegre": [
+      0.21750000000000003,
+      0.21750000000000003
+     ],
+     "barrio": [
+      0.5625,
+      0.5625
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.4875,
+      0.4875
+     ],
+     "alegre": [
+      0.057499999999999996,
+      0.057499999999999996
+     ],
+     "barrio": [
+      0.45499999999999996,
+      0.45499999999999996
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.58,
+      0.58
+     ],
+     "alegre": [
+      0.195,
+      0.195
+     ],
+     "barrio": [
+      0.22500000000000003,
+      0.22500000000000003
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.24,
+     1.24
+    ],
+    "seguidor_forzado_barrio": [
+     1.4649999999999999,
+     1.4649999999999999
+    ],
+    "fundador_forzado_alegre": [
+     1.88,
+     1.88
+    ],
+    "invitado_forzado_barrio": [
+     1.325,
+     1.325
+    ],
+    "fundador_forzado_barrio": [
+     1.67,
+     1.67
+    ],
+    "seguidor_forzado_seco": [
+     1.48,
+     1.48
+    ],
+    "seguidor_forzado_alegre": [
+     1.6,
+     1.6
+    ],
+    "fundador_forzado_seco": [
+     1.9,
+     1.9
+    ],
+    "invitado_forzado_seco": [
+     1.31,
+     1.31
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.16,
+      0.16
+     ],
+     "alegre": [
+      0.44,
+      0.44
+     ],
+     "barrio": [
+      0.4,
+      0.4
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.045,
+      0.045
+     ],
+     "alegre": [
+      0.45999999999999996,
+      0.45999999999999996
+     ],
+     "barrio": [
+      0.495,
+      0.495
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.355,
+      0.355
+     ],
+     "alegre": [
+      0.4475,
+      0.4475
+     ],
+     "barrio": [
+      0.1975,
+      0.1975
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.18,
+      0.18
+     ],
+     "alegre": [
+      0.25,
+      0.25
+     ],
+     "barrio": [
+      0.5700000000000001,
+      0.5700000000000001
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.42499999999999993,
+      0.42499999999999993
+     ],
+     "alegre": [
+      0.12000000000000001,
+      0.12000000000000001
+     ],
+     "barrio": [
+      0.455,
+      0.455
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.655,
+      0.655
+     ],
+     "alegre": [
+      0.17250000000000001,
+      0.17250000000000001
+     ],
+     "barrio": [
+      0.17250000000000001,
+      0.17250000000000001
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.31,
+     1.31
+    ],
+    "seguidor_forzado_barrio": [
+     1.58,
+     1.58
+    ],
+    "fundador_forzado_alegre": [
+     1.975,
+     1.975
+    ],
+    "invitado_forzado_barrio": [
+     1.335,
+     1.335
+    ],
+    "fundador_forzado_barrio": [
+     1.645,
+     1.645
+    ],
+    "seguidor_forzado_seco": [
+     1.53,
+     1.53
+    ],
+    "seguidor_forzado_alegre": [
+     1.53,
+     1.53
+    ],
+    "fundador_forzado_seco": [
+     1.7000000000000002,
+     1.7000000000000002
+    ],
+    "invitado_forzado_seco": [
+     1.2,
+     1.2
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.06,
+      0.06
+     ],
+     "alegre": [
+      0.4583333333333333,
+      0.4583333333333333
+     ],
+     "barrio": [
+      0.48166666666666663,
+      0.48166666666666663
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.04,
+      0.04
+     ],
+     "alegre": [
+      0.5233333333333333,
+      0.5233333333333333
+     ],
+     "barrio": [
+      0.4366666666666667,
+      0.4366666666666667
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.285,
+      0.285
+     ],
+     "alegre": [
+      0.5066666666666667,
+      0.5066666666666667
+     ],
+     "barrio": [
+      0.20833333333333334,
+      0.20833333333333334
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.17333333333333334,
+      0.17333333333333334
+     ],
+     "alegre": [
+      0.26,
+      0.26
+     ],
+     "barrio": [
+      0.5666666666666668,
+      0.5666666666666668
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.4383333333333333,
+      0.4383333333333333
+     ],
+     "alegre": [
+      0.115,
+      0.115
+     ],
+     "barrio": [
+      0.4466666666666667,
+      0.4466666666666667
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.405,
+      0.405
+     ],
+     "alegre": [
+      0.2683333333333333,
+      0.2683333333333333
+     ],
+     "barrio": [
+      0.32666666666666666,
+      0.32666666666666666
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.51,
+     1.51
+    ],
+    "seguidor_forzado_barrio": [
+     1.7700000000000002,
+     1.7700000000000002
+    ],
+    "fundador_forzado_alegre": [
+     2.07,
+     2.07
+    ],
+    "invitado_forzado_barrio": [
+     1.5599999999999998,
+     1.5599999999999998
+    ],
+    "fundador_forzado_barrio": [
+     1.6566666666666665,
+     1.6566666666666665
+    ],
+    "seguidor_forzado_seco": [
+     1.6566666666666665,
+     1.6566666666666665
+    ],
+    "seguidor_forzado_alegre": [
+     1.6833333333333333,
+     1.6833333333333333
+    ],
+    "fundador_forzado_seco": [
+     1.7666666666666666,
+     1.7666666666666666
+    ],
+    "invitado_forzado_seco": [
+     1.53,
+     1.53
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "invitado_gusto": {
+     "seco": [
+      0.1,
+      0.1
+     ],
+     "alegre": [
+      0.46499999999999997,
+      0.46499999999999997
+     ],
+     "barrio": [
+      0.435,
+      0.435
+     ]
+    },
+    "seguidor_gusto": {
+     "seco": [
+      0.035,
+      0.035
+     ],
+     "alegre": [
+      0.5675000000000001,
+      0.5675000000000001
+     ],
+     "barrio": [
+      0.39749999999999996,
+      0.39749999999999996
+     ]
+    },
+    "seguidor_claro": {
+     "seco": [
+      0.235,
+      0.235
+     ],
+     "alegre": [
+      0.54,
+      0.54
+     ],
+     "barrio": [
+      0.225,
+      0.225
+     ]
+    },
+    "fundador_gusto": {
+     "seco": [
+      0.36,
+      0.36
+     ],
+     "alegre": [
+      0.21500000000000002,
+      0.21500000000000002
+     ],
+     "barrio": [
+      0.425,
+      0.425
+     ]
+    },
+    "fundador_claro": {
+     "seco": [
+      0.5725,
+      0.5725
+     ],
+     "alegre": [
+      0.16,
+      0.16
+     ],
+     "barrio": [
+      0.2675,
+      0.2675
+     ]
+    },
+    "invitado_claro": {
+     "seco": [
+      0.4575,
+      0.4575
+     ],
+     "alegre": [
+      0.4,
+      0.4
+     ],
+     "barrio": [
+      0.14250000000000002,
+      0.14250000000000002
+     ]
+    }
+   },
+   "escalas": {
+    "invitado_forzado_alegre": [
+     1.3199999999999998,
+     1.3199999999999998
+    ],
+    "seguidor_forzado_barrio": [
+     1.5750000000000002,
+     1.5750000000000002
+    ],
+    "fundador_forzado_alegre": [
+     1.81,
+     1.81
+    ],
+    "invitado_forzado_barrio": [
+     1.365,
+     1.365
+    ],
+    "fundador_forzado_barrio": [
+     1.7349999999999999,
+     1.7349999999999999
+    ],
+    "seguidor_forzado_seco": [
+     1.44,
+     1.44
+    ],
+    "seguidor_forzado_alegre": [
+     1.5550000000000002,
+     1.5550000000000002
+    ],
+    "fundador_forzado_seco": [
+     1.845,
+     1.845
+    ],
+    "invitado_forzado_seco": [
+     1.24,
+     1.24
+    ]
+   }
+  }
+ }
+}

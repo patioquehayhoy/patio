@@ -1,0 +1,69 @@
+{
+  "titulo": "Libro: Planes y Crecer · 30 dic",
+  "imagenes": [
+    {
+      "ruta": "docs/design/libro-crecer-2026-12-29-1.png",
+      "titulo": "Crecer · portada"
+    },
+    {
+      "ruta": "docs/design/libro-crecer-2026-12-29-2.png",
+      "titulo": "Cómo llega la gente"
+    },
+    {
+      "ruta": "docs/design/libro-crecer-2026-12-29-3.png",
+      "titulo": "Quién trajo a quién"
+    },
+    {
+      "ruta": "docs/design/libro-crecer-2026-12-29-4.png",
+      "titulo": "Compartir el menú"
+    },
+    {
+      "ruta": "docs/design/libro-crecer-2026-12-29-5.png",
+      "titulo": "Invita a otro negocio"
+    },
+    {
+      "ruta": "docs/design/libro-crecer-2026-12-29-6.png",
+      "titulo": "Fundador"
+    },
+    {
+      "ruta": "docs/design/libro-crecer-2026-12-29-7.png",
+      "titulo": "Avisos a quien come"
+    },
+    {
+      "ruta": "docs/design/libro-planes-2026-12-29-1.png",
+      "titulo": "Planes · portada"
+    },
+    {
+      "ruta": "docs/design/libro-planes-2026-12-29-2.png",
+      "titulo": "Planes"
+    },
+    {
+      "ruta": "docs/design/libro-planes-2026-12-29-3.png",
+      "titulo": "Gánatelo"
+    },
+    {
+      "ruta": "docs/design/libro-planes-2026-12-29-4.png",
+      "titulo": "Casos de uso"
+    },
+    {
+      "ruta": "docs/design/libro-planes-2026-12-29-5.png",
+      "titulo": "Tácticas"
+    },
+    {
+      "ruta": "docs/design/libro-planes-2026-12-29-6.png",
+      "titulo": "De dónde sale"
+    },
+    {
+      "ruta": "docs/design/libro-planes-2026-12-29-7.png",
+      "titulo": "Producto · Planes"
+    },
+    {
+      "ruta": "docs/design/compartir-1-2026-12-29.png",
+      "titulo": "Compartir 1"
+    },
+    {
+      "ruta": "docs/design/compartir-2-2026-12-29.png",
+      "titulo": "Compartir 2"
+    }
+  ]
+}

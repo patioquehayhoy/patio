@@ -9,13 +9,13 @@ import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useOpenTab } from '@/lib/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { RefreshControl, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet } from '@/components/action-sheet';
 import { BackLight } from '@/components/back-light';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
-import { TopContentFade } from '@/components/top-content-fade';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { bottomActionClearance, bottomTabClearance } from '@/lib/layout-metrics';
 import { SelectionActions } from '@/components/selection-actions';
 import { SelectionHeader } from '@/components/selection-header';
@@ -224,7 +224,7 @@ export default function HistorialScreen() {
         />
       )}
       <View style={{ flex: 1 }}>
-      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onLayout={edges.onLayout} onContentSizeChange={edges.onContentSizeChange} onScroll={(event) => { edges.onScroll?.(event); onScroll?.(event); }} onScrollBeginDrag={() => closeOpenSwipeRow()} onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)} scrollEventThrottle={16} contentContainerStyle={{ flexGrow: 1, paddingTop: 4, paddingBottom: selecting ? bottomActionClearance(insets.bottom, selectionBarHeight) : bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}>
+      <FadeScrollView top={selecting ? 0 : insets.top} refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onLayout={edges.onLayout} onContentSizeChange={edges.onContentSizeChange} onScroll={(event) => { edges.onScroll?.(event); onScroll?.(event); }} onScrollBeginDrag={() => closeOpenSwipeRow()} onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)} scrollEventThrottle={16} contentContainerStyle={{ flexGrow: 1, paddingTop: 4, paddingBottom: selecting ? bottomActionClearance(insets.bottom, selectionBarHeight) : bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}>
         {!!notice && !selecting && (
           <Group padded style={s.notice} accessibilityLiveRegion="polite">
             <View style={[s.noticeCheck, { backgroundColor: c.accent }]}><Ionicons name="checkmark" size={14} color="#FFFFFF" /></View>
@@ -264,8 +264,7 @@ export default function HistorialScreen() {
             ))}
           </>
         )}
-      </ScrollView>
-      <TopContentFade visible={edges.top} />
+      </FadeScrollView>
       </View>
       </BackLight>
       <RenameDialog visible={!!editing} title="Renombrar menú" value={draftName} onChangeText={setDraftName} maxLength={48} onClose={closeRename} onSave={saveName} />

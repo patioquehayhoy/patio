@@ -11,15 +11,23 @@ import { useScrollEdges } from '@/lib/use-scroll-edges';
  * sin desenfoque: 24 del fondo a nada. Solo aparece cuando ya hay algo arriba (`visible`, de `useScrollEdges`),
  * así lo primero de la pantalla nunca se tapa. Va encima del `ScrollView`, en la misma vista que lo contiene.
  */
-export function TopContentFade({ visible, height = FADE, solid = 0, color }: { visible: boolean; height?: number; solid?: number; color?: string }) {
+export function TopContentFade({ visible, height = FADE, solid = 0, color, scrollY, rest = 0 }: {
+  visible: boolean; height?: number; solid?: number; color?: string;
+  /** Lo desplazado (contentOffset.y) y su valor en reposo: con ellos el desvanecido crece con el dedo, sin prenderse. */
+  scrollY?: Animated.Value; rest?: number;
+}) {
   const { theme } = useTheme();
   const bg = color ?? theme.bg;
   const shown = useRef(new Animated.Value(0)).current;
   useEffect(() => {
+    if (scrollY) return;
     Animated.timing(shown, { toValue: visible ? 1 : 0, duration: Motion.ms, useNativeDriver: true }).start();
-  }, [visible, shown]);
+  }, [visible, shown, scrollY]);
+  // Con el dedo (QA de Parco, 31 dic 2026: «se ve que se prende»): de nada a lleno en los primeros 32 que subes,
+  // como el borde de iOS 26, que sigue a lo desplazado y no tiene tiempo propio.
+  const opacity = scrollY ? scrollY.interpolate({ inputRange: [rest, rest + RAMP], outputRange: [0, 1], extrapolate: 'clamp' }) : shown;
   return (
-    <Animated.View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.fade, { height, opacity: shown }]}>
+    <Animated.View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.fade, { height, opacity }]}>
       {/* Cubre la hora y lo que sigue, y se apaga con la misma curva que el de la barra de abajo. */}
       <LinearGradient colors={EASED.map((a) => `${bg}${Math.round(a * 255).toString(16).padStart(2, '0')}`) as [string, string, ...string[]]} locations={EASED_AT} style={StyleSheet.absoluteFill} />
     </Animated.View>
@@ -30,6 +38,7 @@ export function TopContentFade({ visible, height = FADE, solid = 0, color }: { v
 // al revés (Parco, 30 dic 2026: «ese mismo fade de abajo solamente hay que ponerlo arriba»). Arriba la luz ya no llega,
 // así que basta el fondo.
 const FADE = 72;
+const RAMP = 32;
 
 // La misma curva que abajo (smootherstep, de lleno a nada en todo el alto, sin parte lisa): con la rampa recta se
 // sentía dónde acababa la hora y dónde acababa el desvanecido (Parco, 30 dic 2026). 17 pasos; entre ellos, recto.
@@ -54,6 +63,7 @@ export function FadeScrollView({ ref, onScroll, onLayout, onContentSizeChange, s
   // `under`: el alto de una barra de título que flota encima (Ajustes, a prueba): la lista también pasa por detrás de
   // ella y el desvanecido le corre por debajo, sin orilla.
   const edges = useScrollEdges();
+  const scrollY = useRef(new Animated.Value(0)).current;
   const inset = top + under;
   const ios = Platform.OS === 'ios';
   // iOS: con `flexGrow`, el contenido llena todo el alto y el inset se le sumaba: una pantalla corta se podía subir
@@ -76,11 +86,11 @@ export function FadeScrollView({ ref, onScroll, onLayout, onContentSizeChange, s
         automaticallyAdjustContentInsets={false}
         contentContainerStyle={[contentContainerStyle, inset && !ios ? { paddingTop: (StyleSheet.flatten(contentContainerStyle)?.paddingTop as number ?? 0) + inset } : null, grow ? { marginBottom: inset } : null]}
         scrollEventThrottle={props.scrollEventThrottle ?? 16}
-        onScroll={(event) => { edges.onScroll(event); onScroll?.(event); }}
+        onScroll={(event) => { scrollY.setValue(event.nativeEvent.contentOffset.y); edges.onScroll(event); onScroll?.(event); }}
         onLayout={(event) => { edges.onLayout(event); onLayout?.(event); }}
         onContentSizeChange={(width, height) => { edges.onContentSizeChange(width, height); onContentSizeChange?.(width, height); }}
       />
-      <TopContentFade visible={edges.top} height={top + FADE} solid={top} color={color} />
+      <TopContentFade visible={edges.top} height={top + FADE} solid={top} color={color} scrollY={scrollY} rest={inset && ios ? -inset : 0} />
     </View>
   );
 }

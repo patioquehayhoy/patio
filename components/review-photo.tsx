@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { useState } from 'react';
-import { LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Dimensions, LayoutAnimation, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { photoPlaceholder } from '@/lib/photo-hash';
 import { Motion, Radius, useTheme, type Theme } from '@/lib/theme';
 import { useReduceMotion } from '@/lib/use-reduce-motion';
@@ -35,7 +36,7 @@ export function ReviewPhoto({ photo, load, onOpenInMenu }: {
   };
   const image = (style: object) => (
     <Image
-      source={load || open ? { uri: photo.url } : null}
+      source={load || open ? { uri: sizedPhoto(photo.url, Dimensions.get('window').width) } : null}
       placeholder={photoPlaceholder(photo.hash)}
       placeholderContentFit="cover"
       style={style}
@@ -113,7 +114,7 @@ export function ReviewPhotos({ photos, load, inMenu, onOpenInMenu }: {
   const shown = open === null ? null : photos[open];
   const image = (photo: ReviewPhotoData, style: object, big = false) => (
     <Image
-      source={load || big ? { uri: photo.url } : null}
+      source={load || big ? { uri: sizedPhoto(photo.url, big ? Dimensions.get('window').width : 72) } : null}
       placeholder={photoPlaceholder(photo.hash)}
       placeholderContentFit="cover"
       style={style}

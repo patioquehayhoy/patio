@@ -5,6 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { DOUBLE_TAP_MS, LikeBurst, useLikeBurst } from '@/components/like-burst';
 import { compactCount } from '@/lib/compact-count';
@@ -206,7 +207,7 @@ export function DishGallery({ dishName, photos, initialWidth, heartWidth = 21, a
                       if (event.nativeEvent.actionName === 'more') openMenu(item);
                     }}>
                     <Image
-                      source={{ uri: item.url }}
+                      source={{ uri: sizedPhoto(item.url, width) }}
                       placeholder={photoPlaceholder(item.hash)}
                       placeholderContentFit="cover"
                       style={[s.photo, { width, height: width * 0.75 }]}

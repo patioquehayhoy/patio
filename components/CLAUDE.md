@@ -1196,6 +1196,13 @@ Decisiones, Jev y fuentes: `docs/MENUS_Y_PATIOS_2026-11-28.md`. Medidas:
 - Orden: `lib/dish-photos-order.ts` — negocio, luego clientes de 90 días
   (una por persona primero), luego las viejas. Las estrellas no ordenan.
 
+## Carga de fotos: del tamaño en que se ven (31 dic 2026)
+
+- Toda foto remota va con `expo-image` y `cachePolicy="memory-disk"`, y su dirección pasa por
+  `sizedPhoto` (lib/photo-size): un recuadro de 44 no baja una foto de 900.
+- Los recuadros de la lista se adelantan al llegar los lugares y la foto de la ficha al tocar la
+  fila (lib/photo-prefetch); las botánicas de casa, al arrancar (lib/hero-photos).
+
 ## Identidad del platillo (2026-11-15, `lib/dish-identity.ts`)
 
 Un platillo se reconoce por quién es, no por el texto exacto. TODO lo que se

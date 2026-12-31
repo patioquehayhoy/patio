@@ -8,6 +8,7 @@ import { ActionSheet } from '@/components/action-sheet';
 import { Row } from '@/components/group';
 import { PatioCardInfo, PatioMetaLine } from '@/components/patio-card-info';
 import { PatioIdentityIcon } from '@/components/patio-identity-icon';
+import { warmPlaceHero } from '@/lib/photo-prefetch';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { SwipeRow } from '@/components/swipe-row';
 import { VerifiedMark } from '@/components/verified-mark';
@@ -177,7 +178,7 @@ export function PlaceRow({ patio, where, dish, peek, note, noteSlot, writing = f
       }}
       onPress={onPress}
       onLongPress={peek ? (event) => peek.open(event.nativeEvent.pageY) : () => actions.open(patio, true)}
-      onPressIn={onPressIn}
+      onPressIn={() => { warmPlaceHero(patio.photoUrl); onPressIn?.(); }}
       onPressOut={() => { peek?.close(); onPressOut?.(); }}
       onLayout={removal ? undefined : onLayout}>
       {inList ? <>

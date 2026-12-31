@@ -5,6 +5,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Alert, Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { FollowButton } from '@/components/follow-button';
 import { FriendFaces } from '@/components/friend-faces';
 import { LikeBurst, useDoubleTap, useLikeBurst } from '@/components/like-burst';
@@ -141,7 +142,7 @@ function PromoPost({ post, width }: { post: Extract<TodayPost, { kind: 'promo' }
     <View>
       <PlaceHead patio={post.patio} followable={false} />
       <Pressable onPress={tap} accessible={false}>
-        <Image source={{ uri: post.image }} style={{ width, height: width, backgroundColor: theme.border }} contentFit="cover" transition={120} accessibilityIgnoresInvertColors />
+        <Image source={{ uri: sizedPhoto(post.image, width) }} cachePolicy="memory-disk" style={{ width, height: width, backgroundColor: theme.border }} contentFit="cover" transition={120} accessibilityIgnoresInvertColors />
         <LikeBurst burst={burst} />
       </Pressable>
       <PostActions style={s.actions}

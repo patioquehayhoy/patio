@@ -773,7 +773,7 @@ test('one glass circle, two glasses like Apple: regular over the interface, clea
   assert.match(ficha, /colors=\{PHOTO_SCRIM\.colors\} locations=\{PHOTO_SCRIM\.locations\}/);
   // El velo de arriba va con la foto (al jalar no queda una orilla) y el de abajo con el nombre,
   // hasta donde empieza la carta (25 dic 2026).
-  assert.match(ficha, /resizeMode="cover"\n\s+\/>[\s\S]{0,400}<LinearGradient pointerEvents="none" colors=\{PHOTO_SCRIM\.colors\}/);
+  assert.match(ficha, /<\/Animated\.View>[\s\S]{0,400}<LinearGradient pointerEvents="none" colors=\{PHOTO_SCRIM\.colors\}/);
   assert.match(ficha, /<View style=\{\[s\.hero, \{ height: heroHeight \}\]\}>[\s\S]{0,300}colors=\{HERO_SCRIM\.colors\}/);
   // Agregar a una lista: el marcador junto a compartir, lo sigas o no (25 dic 2026).
   assert.match(ficha, /<GlassIcon onPhoto name=\{inList \? 'bookmark' : 'bookmark-outline'\} onPress=\{\(\) => setSaveSheetVisible\(true\)\}\n\s+label="Agregar a una lista" \/>/);

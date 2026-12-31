@@ -1,4 +1,5 @@
-import { Image, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Image } from 'expo-image';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 
 import { tileSize } from '@/lib/menu-tile';
 
@@ -18,7 +19,7 @@ export function AvatarCircle({ name, avatarUrl, backgroundColor, textColor, size
   const { fontScale } = useWindowDimensions();
   const size = fixedSize ?? tileSize(fontScale);
   const shape = { width: size, height: size, borderRadius: size / 2 };
-  if (avatarUrl) return <Image source={{ uri: avatarUrl }} style={shape} />;
+  if (avatarUrl) return <Image source={{ uri: avatarUrl }} style={shape} contentFit="cover" cachePolicy="memory-disk" recyclingKey={avatarUrl} />;
   return (
     <View style={[shape, styles.fallback, { backgroundColor }]}>
       <Text style={[styles.initial, { color: textColor, fontSize: Math.max(11, size * 0.375) }]} allowFontScaling={false}>{(name[0] ?? '?').toUpperCase()}</Text>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { noteParagraphs } from '@/components/clamped-note';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
@@ -13,7 +14,7 @@ import { StoryShape } from '@/components/placeholder';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { FadeScrollView } from '@/components/top-content-fade';
 import { fetchPlaceStory, type PlaceStory } from '@/lib/place-story';
-import { Layout, Type, useTheme } from '@/lib/theme';
+import { Layout, Motion, Type, useTheme } from '@/lib/theme';
 import { headline, noWidow } from '@/lib/typography';
 
 /**
@@ -71,7 +72,7 @@ function PlaceStoryPage() {
             {story.blocks.map((block, index) => {
               if (block.t === 'anio') return <Text key={index} accessibilityRole="header" style={[s.year, { color: theme.text }]}>{block.v}</Text>;
               if (block.t === 'foto') {
-                return <Image key={index} source={{ uri: block.url }} contentFit="cover" transition={200} accessibilityIgnoresInvertColors
+                return <Image key={index} source={{ uri: sizedPhoto(block.url, width) }} contentFit="cover" cachePolicy="memory-disk" transition={Motion.ms} accessibilityIgnoresInvertColors
                   style={[s.photo, { width, height: Math.round(width * PHOTO_RATIO), backgroundColor: theme.fill }]} />;
               }
               return noteParagraphs(block.v).map((paragraph, at) => (

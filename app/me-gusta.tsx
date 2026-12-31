@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { BackLight } from '@/components/back-light';
 import { FadeScrollView } from '@/components/top-content-fade';
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -99,7 +100,7 @@ export default function DishLikesScreen() {
       <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Group plain>
           <Row
-            lead={headerPhoto ? <Tile><Image source={{ uri: headerPhoto }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : <IconTile icon={aviso ? 'megaphone-outline' : 'restaurant-outline'} />}
+            lead={headerPhoto ? <Tile><Image source={{ uri: sizedPhoto(headerPhoto, Layout.tile, true) }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : <IconTile icon={aviso ? 'megaphone-outline' : 'restaurant-outline'} />}
             title={title}
             strong
             sub={people ? summary : undefined}

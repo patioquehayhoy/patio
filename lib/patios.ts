@@ -551,6 +551,13 @@ export function knownPublicPlaces(): Patio[] | null {
   return knownPlaces.places;
 }
 
+let onNewPlaces: ((places: Patio[]) => void) | null = null;
+
+/** La app adelanta aquí las fotitos de la lista (lib/photo-prefetch); este archivo no sabe de imágenes. */
+export function setPlacesListener(listener: (places: Patio[]) => void) {
+  onNewPlaces = listener;
+}
+
 export function fetchPublicFonditas(options: { throwOnError?: boolean } = {}): Promise<Patio[]> {
   placesRequest ??= readPublicPlaces({ throwOnError: true })
     .then((places) => {
@@ -558,6 +565,7 @@ export function fetchPublicFonditas(options: { throwOnError?: boolean } = {}): P
       const day = localMenuDate();
       if (knownPlaces?.json === json) { knownPlaces.day = day; return knownPlaces.places; }
       knownPlaces = { places, json, day };
+      onNewPlaces?.(places);
       return places;
     })
     .finally(() => { placesRequest = null; });

@@ -1,3 +1,4 @@
+import { BackLight } from '@/components/back-light';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { AvatarCircle } from '@/components/avatar-circle';
@@ -167,6 +168,7 @@ function PublicCollection() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
       <View style={s.fill}>
       {state === 'loading' ? <View style={s.state}><Loading label="Cargando lista" shape={<ListShape rows={5} label={false} />} style={s.places} /></View> : state !== 'ready' ? (
@@ -230,6 +232,7 @@ function PublicCollection() {
       </View>
       {savedToast && <Toast icon="bookmark-outline" text="Guardada en tus listas" bottom={insets.bottom + 16} onClose={() => setSavedToast(false)} />}
       {placeActions.element}
+      </BackLight>
     </View>
   );
 }

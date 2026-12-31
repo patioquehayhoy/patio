@@ -65,6 +65,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
     // El perfil también muestra sus fotos y reseñas (2026-11-15).
     'expo-image': { Image: 'Image' },
     '@/lib/photo-hash': { photoPlaceholder: () => undefined },
+    '@/lib/photo-size': { sizedPhoto: (url) => url },
     // Tu foto, como Instagram (5 dic 2026): cambiarla o quitarla al momento.
     'expo-image-picker': { launchImageLibraryAsync: async () => ({ canceled: true, assets: [] }) },
     '@/lib/avatar': { changeProfileAvatar: async (uri) => uri },

@@ -1,8 +1,9 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, BackHandler, FlatList, PanResponder, Platform, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
+import { Animated, BackHandler, Dimensions, FlatList, PanResponder, Platform, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { EmptyState } from '@/components/empty-state';
 import { NavBar } from '@/components/nav-bar';
 import { ReviewPost } from '@/components/review-post';
@@ -102,7 +103,7 @@ export default function ProfilePostsScreen() {
       let next: Flight | null = null;
       if (flies) {
         const to = await measureView(photoViews.current[from]);
-        if (to) next = { uri: startPhoto!.url, from: start!.rect, to };
+        if (to) next = { uri: sizedPhoto(startPhoto!.url, Dimensions.get('window').width), from: start!.rect, to };
       }
       await zoom.open(next);
       zoom.land();
@@ -132,7 +133,7 @@ export default function ProfilePostsScreen() {
       key = `${reviewId}:${index}`;
       await source.reveal?.(key);
       const tile = await source.measure(key);
-      if (tile) next = { uri: photo.url, from: tile, to };
+      if (tile) next = { uri: sizedPhoto(photo.url, Dimensions.get('window').width), from: tile, to };
       break;
     }
     if (next && key) source?.hide(key);

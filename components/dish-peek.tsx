@@ -2,9 +2,10 @@ import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Animated, Dimensions, Easing, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { Edge } from '@/components/edge';
 import { SHEET_SPRING } from '@/lib/sheet-motion';
 import { floatingSurfaceShadow } from '@/lib/surface-styles';
@@ -93,7 +94,7 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
           <View style={[s.card, { width: cardWidth, backgroundColor: theme.surface }]}>
           <View style={{ width: cardWidth, height: cardWidth * 0.75, backgroundColor: theme.border }}>
             <Image
-              source={{ uri: shown.photo }}
+              source={{ uri: sizedPhoto(shown.photo, Dimensions.get('window').width) }}
               placeholder={photoPlaceholder(shown.hash)}
               placeholderContentFit="cover"
               style={StyleSheet.absoluteFillObject}

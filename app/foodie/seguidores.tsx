@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { IconTabs } from '@/components/choice';
 import { EmptyState } from '@/components/empty-state';
@@ -249,6 +250,7 @@ function FollowListScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <NavBar title={title} onBack={back} />
       {!patioId && (
         <View style={[s.tabs, { borderColor: theme.border }]}>
@@ -290,6 +292,7 @@ function FollowListScreen() {
         {/* Tus seguidores y seguidos terminan con «Sugerencias para ti», como Instagram. */}
         {mine && !searched && people !== null && !failed && <PeopleSuggestions />}
       </ScrollView>
+      </BackLight>
     </View>
   );
 }

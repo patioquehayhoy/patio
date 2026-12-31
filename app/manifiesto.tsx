@@ -20,9 +20,10 @@ function makeStyles(t: Theme) {
       justifyContent: 'center',
       paddingHorizontal: Layout.screen,
     },
+    // La P, como en la bienvenida (QA de Parco, 31 dic 2026), al doble: abre el manifiesto.
     logo: {
-      width: 220,
-      height: 82,
+      width: 106,
+      height: 48,
       alignSelf: 'center',
       marginBottom: 32,
     },
@@ -57,9 +58,10 @@ export default function ManifiestoScreen() {
           desvanece bajo la barra, como las demás pantallas (QA de Parco, 31 dic 2026). */}
       <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.nav }]} showsVerticalScrollIndicator={false}>
         <Image
-          source={theme.isDark ? require('../assets/images/logo-blanco.png') : require('../assets/images/logo-negro.png')}
+          source={theme.isDark ? require('../assets/images/p-mark-blanco.png') : require('../assets/images/p-mark-negro.png')}
           style={s.logo}
           resizeMode="contain"
+          fadeDuration={0}
           accessibilityLabel="Patio"
         />
 

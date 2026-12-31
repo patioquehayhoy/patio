@@ -1,7 +1,8 @@
+import { Image } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { useRef, useState } from 'react';
-import { Alert, Image, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { PhotoBusy } from '@/components/busy';
@@ -91,7 +92,7 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
         accessibilityState={{ busy }}
         style={[s.frame, { backgroundColor: colors.surface }]}>
         {preview ?? photoUrl ? (
-          <Image source={{ uri: preview ?? photoUrl ?? undefined }} style={StyleSheet.absoluteFill} resizeMode="cover" accessibilityIgnoresInvertColors />
+          <Image source={{ uri: preview ?? photoUrl ?? undefined }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
         ) : (
           <View style={s.empty}>
             <Ionicons name="camera-outline" size={32} color={colors.textSecondary} />

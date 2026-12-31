@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, AppState, Keyboard, Platform, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity, View, type LayoutChangeEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { ActionSheet } from '@/components/action-sheet';
 import { EmptyState } from '@/components/empty-state';
 import { GlassIcon } from '@/components/glass-icon';
@@ -405,17 +406,18 @@ function CollectionPage() {
 
   if (!item || loadState !== 'ready') return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
     <Stack.Screen options={{ headerShown: false }} />
-    <View style={s.fill}>
+    <BackLight>
       {loadState === 'loading' ? <View style={s.state}><Loading label="Cargando lista" shape={<ListShape rows={5} label={false} intro={2} />} /></View> : loadState === 'error'
         ? <View style={[s.state, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar la lista" onRetry={() => { setLoadState('loading'); void load(); }} /></View>
         : <View style={[s.state, { paddingBottom: insets.bottom }]}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>}
       <NavBar floating onBack={back} />
-    </View>
+    </BackLight>
   </View>;
   const saved = savesLine(saves);
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
       <View style={s.fill}>
       <FadeScrollView top={insets.top} under={Layout.nav}
@@ -512,6 +514,7 @@ function CollectionPage() {
           { label: 'Eliminar lista', icon: 'trash-outline', destructive: true, afterDismiss: true, onPress: confirmDelete },
         ]}
       />
+      </BackLight>
     </View>
   );
 }

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { createRef, useEffect, useRef, useState } from 'react';
-import { Alert, Image, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Animated, Image, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionBar } from '@/components/action-bar';
@@ -94,6 +94,7 @@ function ResenaContent() {
   const [photos, setPhotos] = useState<{ uri: string; dish?: string }[]>([]);
   const [saving, setSaving] = useState(false);
   const edges = useScrollEdges();
+  const scrollY = useRef(new Animated.Value(0)).current;
   // Después de publicar: «Parecidos cerca» para seguir buscando lugares.
   const [similar, setSimilar] = useState<Patio[] | null>(null);
   const similarActions = usePlaceActions();
@@ -283,7 +284,7 @@ function ResenaContent() {
         keyboardShouldPersistTaps="handled"
         onLayout={edges.onLayout}
         onContentSizeChange={edges.onContentSizeChange}
-        onScroll={edges.onScroll}
+        onScroll={(event) => { scrollY.setValue(event.nativeEvent.contentOffset.y); edges.onScroll(event); }}
         scrollEventThrottle={16}>
         <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow(`¿Cómo estuvo ${patio?.name ?? 'tu visita'}?`)}</Text>
         {!!subtitle && <Text style={s.subtitle} allowFontScaling={true}>{subtitle}</Text>}
@@ -367,7 +368,7 @@ function ResenaContent() {
         )}
       </ScrollView>
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
-      <TopContentFade visible={edges.top} height={insets.top + 72} />
+      <TopContentFade visible={edges.top} height={insets.top + 72} scrollY={scrollY} />
       <View style={[s.floatingBack, { top: insets.top + 8 }]}>
         {/* Sube desde abajo, como Comentarios: se cierra con ✕ (revisión general, 25 dic 2026). */}
         <GlassIcon name="close" label="Cerrar" onPress={() => router.back()} />

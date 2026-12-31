@@ -41,6 +41,13 @@ export const TOKEN = { height: 32, avatar: 24 };
 /** Lo de adentro del buscador queda a 3 de su orilla (1 del contorno y 2 de aire), por los cuatro lados. */
 export const INSET = 3;
 
+/**
+ * La letra sube 1 sin mover la caja. La línea queda centrada por sus mayúsculas, pero en Neue
+ * Montreal (y en San Francisco) el cuerpo de las minúsculas queda 1.6 abajo del centro a 16, y
+ * junto a la lupa el texto se veía caído (QA de Parco, 31 dic 2026).
+ */
+const OPTICAL = -1;
+
 // Both discovery surfaces share geometry, focus, clear and text behavior. El contorno va encima
 // (`Contour`), nunca en la vista que recorta: ahí el vidrio y lo de adentro quedaban a 1 más de la
 // orilla, y el botón de la derecha a 4 de un lado y a 3 de arriba. Sin botón propio a la derecha:
@@ -112,7 +119,7 @@ export function SearchField({ inputRef, style, onClear, onCancel, onOpen, token,
 const s = StyleSheet.create({
   field: { height: Layout.field, borderRadius: Radius.control, borderCurve: 'continuous', overflow: 'hidden', flexDirection: 'row', alignItems: 'center', paddingHorizontal: INSET },
   control: { width: 44, height: 48, alignItems: 'center', justifyContent: 'center' },
-  input: { flex: 1, minWidth: 0, height: Layout.field, paddingVertical: 0, fontSize: 16, fontWeight: '400' },
+  input: { flex: 1, minWidth: 0, height: Layout.field, paddingVertical: 0, fontSize: 16, fontWeight: '400', top: OPTICAL },
   // La ficha cede antes que el campo: siempre queda dónde escribir.
   inputAfterToken: { minWidth: 48, marginLeft: 8 },
   token: { flexShrink: 1, minWidth: 0, minHeight: TOKEN.height, paddingVertical: 4, paddingLeft: 4, paddingRight: 8, gap: 6, borderRadius: Radius.section, borderCurve: 'continuous', flexDirection: 'row', alignItems: 'center' },
@@ -120,5 +127,5 @@ const s = StyleSheet.create({
   textToken: { flexShrink: 0, paddingLeft: 8 },
   nextToken: { marginLeft: 4 },
   // El texto de reposo cae donde el que se escribe: misma letra, a 47 de la orilla y centrado.
-  placeholder: { flex: 1, minWidth: 0, fontSize: 16, lineHeight: 21, fontWeight: '400' },
+  placeholder: { flex: 1, minWidth: 0, fontSize: 16, lineHeight: 21, fontWeight: '400', top: OPTICAL },
 });

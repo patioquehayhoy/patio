@@ -1,13 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
-import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Dimensions, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { Group } from '@/components/group';
 import { LikeBurst, useDoubleTap, useLikeBurst } from '@/components/like-burst';
 import { PostActions } from '@/components/post-actions';
 import type { PatioNotice } from '@/lib/business-pro';
-import { IconSize, Layout, Radius, Type, useTheme, type Theme } from '@/lib/theme';
+import { IconSize, Layout, Motion, Radius, Type, useTheme, type Theme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Props = {
@@ -79,7 +80,7 @@ export function NoticeCard({ notice, placeName, mode, empty = false, system = fa
     <Group padded={!image} outline={null} style={[s.notice, (empty || system) && s.noticeEmpty, !!image && s.noticeWithImage, style]}>
       {!!image && (
         <Pressable onPress={tapImage} disabled={!canLike} accessible={false}>
-          <Image source={{ uri: image }} style={s.noticeImage} contentFit="cover" transition={200} accessibilityIgnoresInvertColors />
+          <Image source={{ uri: sizedPhoto(image, Dimensions.get('window').width) }} style={s.noticeImage} contentFit="cover" cachePolicy="memory-disk" transition={Motion.ms} accessibilityIgnoresInvertColors />
           {canLike && <LikeBurst burst={burst} />}
         </Pressable>
       )}

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { router } from 'expo-router';
-import { Image, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { Image } from 'expo-image';
+import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import type { Friend } from '@/lib/friends-by-place';
 import { IconSize, Press, Type, useTheme } from '@/lib/theme';
@@ -32,6 +33,7 @@ export function FriendFaces({ friends, max = 3, ringColor }: { friends: Friend[]
         <View key={friend.id} style={[styles.ring, { width: ringSize, height: ringSize, borderRadius: ringSize / 2, backgroundColor: ringColor ?? theme.surface, marginLeft: index ? -(OVERLAP + RING * 2) : 0 }]}>
           <Image
             source={{ uri: friend.avatarUrl }}
+            cachePolicy="memory-disk"
             style={{ width: size, height: size, borderRadius: size / 2 }}
             onError={() => setBroken((current) => [...current, friend.avatarUrl])}
           />

@@ -1,6 +1,6 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { FlatList, Platform, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
+import { Animated, FlatList, Platform, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BackLight, useGlow } from '@/components/back-light';
@@ -38,6 +38,7 @@ export default function LoDeHoyScreen() {
   const glow = useGlow();
   const lit = theme.isDark && glow;
   const edges = useScrollEdges();
+  const scrollY = useRef(new Animated.Value(0)).current;
   const ios = Platform.OS === 'ios';
   const friends = useFriendsByPlace();
   const friendsRef = useRef(friends);
@@ -94,7 +95,7 @@ export default function LoDeHoyScreen() {
         <FlatList
           data={posts}
           keyExtractor={(post) => post.key}
-          onScroll={(event) => { edges.onScroll(event); onScroll?.(event); }}
+          onScroll={(event) => { scrollY.setValue(event.nativeEvent.contentOffset.y); edges.onScroll(event); onScroll?.(event); }}
           onLayout={edges.onLayout}
           onContentSizeChange={edges.onContentSizeChange}
           contentInset={ios ? { top: insets.top } : undefined}
@@ -130,7 +131,7 @@ export default function LoDeHoyScreen() {
           )}
         />
       )}
-      {!!posts && <TopContentFade visible={edges.top} height={insets.top + 72} />}
+      {!!posts && <TopContentFade visible={edges.top} height={insets.top + 72} scrollY={scrollY} rest={Platform.OS === 'ios' ? -insets.top : 0} />}
       {/* Con la luz, sin desvanecido abajo: el de la luz pintaba de naranja la orilla de las fotos. Pasan detrás de la barra de vidrio. */}
       <BottomTabBar variant="foodie" lit={theme.isDark} fade={!lit} />
       </BackLight>

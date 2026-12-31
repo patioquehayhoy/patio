@@ -105,6 +105,7 @@ function fixture(file, overrides = {}) {
     '@/lib/sheet-motion': {
       isVerticalSheetDrag: (dx, dy) => dy > 8 && Math.abs(dy) > Math.abs(dx),
       SHEET_DISMISS_MS: 190,
+      SHEET_DRAG_ACTIVATION: 8,
       SHEET_SPRING: { stiffness: 320, damping: 30, mass: 0.75, useNativeDriver: true },
       shouldDismissSheet: (dy, vy) => dy > 70 || vy > 0.9,
     },
@@ -113,7 +114,12 @@ function fixture(file, overrides = {}) {
     '@/lib/surface-styles': surfaceStyles,
     ...pieces,
     '@/components/button': { Button: drawnButton },
-    'react-native-gesture-handler': { GestureHandlerRootView: 'GestureHandlerRootView' },
+    // Los gestos se encadenan; cada uno guarda lo que le pusieron para llamarlo en la prueba.
+    'react-native-gesture-handler': { GestureHandlerRootView: 'GestureHandlerRootView', GestureDetector: 'GestureDetector',
+      Gesture: (() => {
+        const chain = () => { const handlers = {}; const gesture = new Proxy({ handlers }, { get: (target, key) => key in target ? target[key] : (value) => { handlers[key] = value; return gesture; } }); return gesture; };
+        return { Pan: chain, Native: chain, Simultaneous: (...gestures) => ({ gestures }) };
+      })() },
     '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { isDark: false, text: '#111', bg: '#fff', border: '#eee', accent: '#f60', danger: '#FF3B30' } }) },
     '@/lib/tab-bar-visibility': { useTabBarScroll: () => ({ onScroll() {}, reveal() {} }), useHideTabBarWhile: () => {} },
     '@/lib/recent-patios': { recordRecentPatio: async () => {} },
@@ -1012,6 +1018,33 @@ test('closing keeps what the sheet showed: Filtros never turns into Listas on it
   const source = fs.readFileSync(path.resolve(__dirname, '../../components/library-sheet.tsx'), 'utf8');
   assert.match(source, /const scrollKey = `\$\{openings\.current\}:\$\{viewKey\}`;/, 'each opening starts at the top; closing does not remount the list');
   assert.match(source, /<ScrollView key=\{scrollKey\}/);
+});
+
+// QA de Parco (31 dic 2026): Filtros y Listas solo bajaban agarrando la cabecera.
+test('pulling the list down from its top closes the sheet; from the middle of the list it only scrolls', () => {
+  const f = fixture('components/library-sheet.tsx');
+  let closed = 0;
+  const props = { visible: true, onClose() { closed++; }, title: 'Filtros', preferredHeight: 300, theme: {}, children: 'Rows' };
+  let tree = f.render(f.exports.LibrarySheet, props);
+  const pull = (translationY, velocityY = 0) => {
+    const { handlers } = nodes(tree).find((node) => node.type === 'GestureDetector').props.gesture.gestures[1];
+    handlers.onStart(); handlers.onUpdate({ translationY }); handlers.onEnd({ translationY, velocityY });
+  };
+  const list = () => nodes(tree).find((node) => node.type === 'ScrollView' && node.props.contentContainerStyle);
+  const scrollTo = (y) => {
+    list().props.onScroll({ nativeEvent: { contentOffset: { y }, contentSize: { height: 900 }, layoutMeasurement: { height: 300 } } });
+    tree = f.render(f.exports.LibrarySheet, props);
+  };
+  assert.equal(list().props.bounces, false, 'at the top the sheet moves, not the content');
+  scrollTo(120);
+  assert.equal(list().props.bounces, true);
+  pull(200);
+  assert.equal(closed, 0, 'started mid-list: it only scrolls');
+  scrollTo(0);
+  pull(40);
+  assert.equal(closed, 0, 'short and slow: it goes back');
+  pull(80);
+  assert.equal(closed, 1);
 });
 
 test('pin and unpin use thumbtacks on native symbols and fallback, never a saved bookmark', () => {

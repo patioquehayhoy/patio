@@ -28,6 +28,9 @@ import { getUserRole } from '@/lib/entry-flow';
 import { onLocalAccountChange } from '@/lib/account-storage';
 import { syncInBackground } from '@/lib/background-sync';
 import { armLaunchFallback, launchReady, LAUNCH_PASSING, LAUNCH_WAITERS } from '@/lib/launch';
+import { warmHeroPhotos } from '@/lib/hero-photos';
+import { setPlacesListener } from '@/lib/patios';
+import { warmPlaceTiles } from '@/lib/photo-prefetch';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
@@ -37,6 +40,9 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 // tapaba la barra de abajo con el aviso amarillo (Parco, 3 dic 2026).
 LogBox.ignoreLogs(['Sending `onAnimatedValueUpdate` with no listeners registered.']);
 
+// Las fotitos de los lugares bajan en cuanto llega la lista.
+setPlacesListener(warmPlaceTiles);
+
 // Botánicas de entrada/onboarding/acceso: precargarlas evita el flash negro
 // del arranque (en dev los assets llegan por red desde Metro).
 const HERO_ASSETS = [
@@ -44,6 +50,9 @@ const HERO_ASSETS = [
   require('../assets/hero/botanica-2.jpg'),
   require('../assets/hero/botanica-3.jpg'),
   require('../assets/hero/botanica-5.jpg'),
+  // La P de la bienvenida y del manifiesto: lista antes de abrirlos, así no llega después del texto.
+  require('../assets/images/p-mark-blanco.png'),
+  require('../assets/images/p-mark-negro.png'),
 ];
 
 /**
@@ -225,6 +234,7 @@ export default function RootLayout() {
     // «Negocio nuevo» y «Comensal nuevo» (solo desarrollo) se saben antes de la primera pantalla.
     loadNewBusinessDemo().catch(() => false).then(() => loadNewFoodieDemo()).catch(() => false).finally(() => {
       loadDevFonts().catch(() => {}).finally(() => setDevFontsTried(true));
+      warmHeroPhotos();
     });
   }, []);
 

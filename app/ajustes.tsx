@@ -1,5 +1,5 @@
 import { router, Stack } from 'expo-router';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,7 +15,7 @@ import { ToggleSwitch } from '@/components/toggle-switch';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { openBusinessDoor } from '@/lib/business-door';
 import { patchSettings, useSettings } from '@/lib/settings-state';
-import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
+import { Layout, type Theme, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Ajustes del Foodie (2026-11-16): lo que antes era la pestaña Perfil. La
@@ -24,7 +24,6 @@ import { noWidow } from '@/lib/typography';
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
-    title: { ...Type.screen, color: t.text, paddingHorizontal: Layout.screen, marginTop: 4 },
     body: { paddingHorizontal: Layout.screen },
   });
 }
@@ -75,7 +74,6 @@ export default function AjustesScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <BackLight>
       <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
-        <Text style={s.title} accessibilityRole="header">Ajustes</Text>
         {settings ? <View style={s.body}>
           <SettingsGroup c={sc} label="Perfil">
             <SettingsRow c={sc} icon="person-outline" title={hasSession ? 'Editar perfil' : 'Iniciar sesión'} sub={hasSession ? 'Nombre, foto y descripción' : 'Entra para reseñar y compartir listas'} onPress={() => router.push(hasSession ? '/perfil-comunidad' : '/comunidad-acceso')} />
@@ -98,7 +96,7 @@ export default function AjustesScreen() {
           <AccountSettings role="foodie" state={settings} />
         </View> : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={s.body} />}
       </FadeScrollView>
-      <NavBar floating onBack={() => { if (router.canGoBack()) router.back(); else router.replace('/cuenta'); }} />
+      <NavBar floating title="Ajustes" onBack={() => { if (router.canGoBack()) router.back(); else router.replace('/cuenta'); }} />
       </BackLight>
     </View>
   );

@@ -4,10 +4,11 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image as PhotoImage } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
-import { Alert, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Alert, Dimensions, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useBackLight } from '@/components/back-light';
+import { sizedPhoto } from '@/lib/photo-size';
+import { BackLight, useBackLight } from '@/components/back-light';
 import { FadeScrollView } from '@/components/top-content-fade';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
@@ -73,7 +74,7 @@ export default function FoodieProfile() {
   // (el perfil de otra persona se quedaba cargando, 2 dic 2026).
   // Entra desde la derecha y regresa deslizando (components/push-screen).
   // Desde la «‹» del Mapa con sus lugares, regresa: entra desde la izquierda.
-  return <PushScreen fromLeft={params.regreso === '1'}><ProfileView id={id} demoName={demoName} /></PushScreen>;
+  return <PushScreen fromLeft={params.regreso === '1'}><BackLight><ProfileView id={id} demoName={demoName} /></BackLight></PushScreen>;
 }
 
 /**
@@ -529,7 +530,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                             accessibilityLabel={`${photo.dish ?? 'Foto'} en ${review.placeName}`}
                             onPress={() => { void openPost(review, index); }}>
                             <PhotoImage
-                              source={{ uri: photo.url }}
+                              source={{ uri: sizedPhoto(photo.url, Dimensions.get('window').width / 3, true) }}
+                              recyclingKey={key}
                               placeholder={photoPlaceholder(photo.hash)}
                               placeholderContentFit="cover"
                               style={[StyleSheet.absoluteFill, { backgroundColor: theme.border }]}

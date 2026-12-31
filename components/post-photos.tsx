@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { photoPlaceholder } from '@/lib/photo-hash';
 import { useTheme } from '@/lib/theme';
 
@@ -71,7 +72,7 @@ export function PostPhotos({ photos, width, initialPhoto = 0, loadPhotos, placeN
               else like?.onToggle();
             }}>
             <Image
-              source={loadPhotos ? { uri: photo.url } : null}
+              source={loadPhotos ? { uri: sizedPhoto(photo.url, width) } : null}
               placeholder={photoPlaceholder(photo.hash)}
               placeholderContentFit="cover"
               style={{ width, height, backgroundColor: theme.border }}

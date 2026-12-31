@@ -2,6 +2,7 @@ import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
@@ -52,7 +53,7 @@ export function DishPhotoFix({ photo, dish, dishOptions, onClose, onSave }: {
         </View>
         <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
           <Text style={s.title} accessibilityRole="header" allowFontScaling={true}>{noWidow('Corregir platillo')}</Text>
-          {!!photo && <Image source={{ uri: photo.url }} style={s.thumb} contentFit="cover" accessibilityIgnoresInvertColors />}
+          {!!photo && <Image source={{ uri: sizedPhoto(photo.url, 96, true) }} style={s.thumb} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />}
           <Text style={s.label} allowFontScaling={true}>{noWidow('¿De qué platillo es?')}</Text>
           <View style={s.chips}>
             {dishOptions.map((name) => <Chip key={name} label={name} selected={picked === name} onPress={() => setPicked(name)} />)}

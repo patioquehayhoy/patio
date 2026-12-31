@@ -7,9 +7,10 @@ import { CategoryGlyph } from '@/components/business-category-icon';
 import { PatioStatusIndicator } from '@/components/patio-status-indicator';
 import { iconCentering } from '@/lib/icon-optics';
 import { tileSize } from '@/lib/menu-tile';
+import { sizedPhoto } from '@/lib/photo-size';
 import { placeTileCandidates, type PlaceTile } from '@/lib/place-tile';
 import type { Patio } from '@/lib/patios';
-import { IconSize, useTheme } from '@/lib/theme';
+import { IconSize, Layout, useTheme } from '@/lib/theme';
 
 /**
  * El recuadro del lugar (28 nov 2026): 44, del mismo ancho que el cuadrito de
@@ -86,7 +87,7 @@ export function PlaceTileFill({ patio, place, glyph }: { patio: Patio; place: Pl
   const { tile } = place;
   return tile.kind === 'icon'
     ? <CategoryGlyph icon={tile.icon} size={glyph} color={theme.textSecondary} />
-    : <Image key={tile.uri} source={{ uri: tile.uri }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk"
+    : <Image key={tile.uri} source={{ uri: sizedPhoto(tile.uri, Layout.tile, true) }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk"
         transition={0} recyclingKey={patio.id} onError={place.fail} accessible={false} />;
 }
 

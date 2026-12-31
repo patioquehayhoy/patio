@@ -8,6 +8,7 @@ import { ScrollView as GestureScrollView } from 'react-native-gesture-handler';
 import ReAnimated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { sizedPhoto } from '@/lib/photo-size';
 import { cleanMenu, emptyMenu, isBlankSection, useFonderoMenuDraftController } from '@/lib/controllers/useFonderoMenuDraftController';
 import { splitCarta } from '@/lib/menu-carta';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
@@ -807,7 +808,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
     <View key={dish.id} style={s.dish}>
       <View style={s.slot}>
         {dish.foto
-          ? <Image source={{ uri: dish.foto }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
+          ? <Image source={{ uri: sizedPhoto(dish.foto, Layout.tile, true) }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
           : <Ionicons name="camera-outline" size={22} color={c.textMute} />}
       </View>
       <View style={s.body}>
@@ -924,7 +925,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             : busy
             ? <>{!!uploading && <Image source={{ uri: uploading }} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityIgnoresInvertColors />}<PhotoBusy /></>
             : dish.foto
-              ? <Image source={{ uri: dish.foto }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
+              ? <Image source={{ uri: sizedPhoto(dish.foto, Layout.tile, true) }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
               : <Ionicons name="camera-outline" size={22} color={c.textMute} />}
         </Pressable>
         <View style={s.body} accessibilityElementsHidden={selecting} importantForAccessibility={selecting ? 'no-hide-descendants' : 'auto'}>

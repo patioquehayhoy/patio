@@ -2,6 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { Image } from 'expo-image';
+import { heroPhotoFor } from '@/lib/hero-photos';
+import { sizedPhoto } from '@/lib/photo-size';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
 import { StackActions, useNavigation } from '@react-navigation/native';
@@ -127,19 +129,6 @@ const HERO_META_GAP = 16;
 const TITLE_STEPS = [Type.story, Type.storyTitle, Type.storySection] as const;
 const DAYS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
 
-// Fotos botánicas para el hero. Se elige una de forma determinística por id
-// para que cada lugar conserve siempre la misma y la galería se vea variada.
-const HERO_PHOTOS = [
-  require('../../assets/hero/botanica-1.jpg'),
-  require('../../assets/hero/botanica-2.jpg'),
-  require('../../assets/hero/botanica-3.jpg'),
-  require('../../assets/hero/botanica-4.jpg'),
-  require('../../assets/hero/botanica-5.jpg'),
-  require('../../assets/hero/botanica-6.jpg'),
-  require('../../assets/hero/botanica-7.jpg'),
-  require('../../assets/hero/botanica-8.jpg'),
-];
-
 type PeekState = { item: DishPeekItem; sticky: boolean; touchY?: number } | null;
 
 // El vistazo y las fotos abiertas viven en su propio estado (lib/tiny-store):
@@ -152,12 +141,6 @@ function PeekLayer({ store }: { store: Store<PeekState> }) {
 function DishPhotosSlot({ store, dishKey, render }: { store: Store<string | null>; dishKey: string; render: () => React.ReactNode }) {
   const open = useStore(store, (value) => value === dishKey);
   return open ? <View style={{ marginBottom: 8 }}>{render()}</View> : null;
-}
-
-function heroPhotoFor(id: string) {
-  let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
-  return HERO_PHOTOS[h % HERO_PHOTOS.length];
 }
 
 function makeStyles(t: Theme) {
@@ -587,7 +570,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // · Las fotos de las reseñas, solo cuando las reseñas están cerca.
   const prefetched = useRef(new Set<string>());
   const prefetchPhotos = (urls: string[]) => {
-    const fresh = urls.filter((url) => !prefetched.current.has(url));
+    // A la misma medida con la que se dibujan, o la caché no acierta.
+    const fresh = urls.map((url) => sizedPhoto(url, windowWidth)).filter((url) => !prefetched.current.has(url));
     if (!fresh.length) return;
     fresh.forEach((url) => prefetched.current.add(url));
     void Image.prefetch(fresh, { cachePolicy: 'memory-disk' }).catch(() => {});
@@ -1542,8 +1526,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     <View style={s.container}>
       <Stack.Screen options={{ headerShown: false }} />
       <StatusBar style={overPhoto || theme.isDark ? 'light' : 'dark'} />
-      <Animated.Image
-        source={patio.photoUrl ? { uri: patio.photoUrl } : heroPhoto}
+      {/* La foto va con expo-image (caché en memoria y disco); la vista de afuera es la que se mueve. */}
+      <Animated.View
         style={[
           s.heroBackdrop,
           soldOut && s.heroImgMuted,
@@ -1557,8 +1541,18 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           ] : [{ scale: heroPullY.interpolate({ inputRange: [-120, 0], outputRange: [1.045, 1], extrapolate: 'clamp' }) }] },
           !shown && s.unmeasured,
         ]}
-        resizeMode="cover"
-      />
+      >
+        <Image
+          source={patio.photoUrl ? { uri: sizedPhoto(patio.photoUrl, windowWidth) } : heroPhoto}
+          style={StyleSheet.absoluteFill}
+          contentFit="cover"
+          cachePolicy="memory-disk"
+          priority="high"
+          // La de casa ya va en la app: sin fundido.
+          transition={patio.photoUrl ? Motion.ms : 0}
+          accessibilityIgnoresInvertColors
+        />
+      </Animated.View>
       {/* El velo de 35 % detrás del vidrio transparente de arriba (Apple, Materials) va con la foto,
           no con lo que se desliza: al jalar hacia abajo bajaba y arriba quedaba la foto sin velo, con
           su orilla como un sólido (QA de Parco, 25 dic 2026). */}

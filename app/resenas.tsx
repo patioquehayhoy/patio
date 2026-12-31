@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { sizedPhoto } from '@/lib/photo-size';
 import { useOpenTab } from '@/lib/navigation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -311,7 +312,7 @@ export default function ResenasScreen() {
         : item.kind === 'like'
         ? (item.dishName && onToday(item.dishName) ? 'Abre tu ficha en ese platillo' : 'Abre quién le dio me gusta')
         : item.canReply && !answered ? 'Toca para responder' : undefined}
-      right={photo ? <Tile><Image source={{ uri: photo }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : undefined}
+      right={photo ? <Tile><Image source={{ uri: sizedPhoto(photo, Layout.tile, true) }} recyclingKey={item.key} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : undefined}
       lead={isLike ? (
         <LikeAvatarStack authors={item.likeAuthors ?? []} backgroundColor={c.iconBg} textColor={c.textSecondary} ringColor={c.surface} accent={c.accent} />
       ) : (
@@ -375,7 +376,7 @@ export default function ResenasScreen() {
             )}
             {groups.map((group) => (
               <View key={group.key}>
-                {showGroupLabels ? <GroupLabel first={group === groups[0] && !unanswered.length}>{group.label}</GroupLabel> : null}
+                {showGroupLabels ? <GroupLabel first={group === groups[0] && !unanswered.length} style={group === groups[0] && unanswered.length ? s.afterFilter : undefined}>{group.label}</GroupLabel> : null}
                 <Group>{group.items.map(renderItem)}</Group>
               </View>
             ))}
@@ -407,6 +408,8 @@ const s = StyleSheet.create({
   // A 8 del texto de la reseña y con 20 abajo, como cuando iba adentro de la fila.
   replyRow: { paddingRight: Layout.inset, paddingBottom: Layout.inset },
   replyComposer: { marginTop: -4 },
-  filter: { marginBottom: 12 },
+  // El mismo aire arriba y abajo del filtro (QA de Parco, 31 dic 2026): 16 de la barra y 16 a su etiqueta.
+  filter: { marginTop: 12 },
+  afterFilter: { paddingTop: 16 },
 
 });

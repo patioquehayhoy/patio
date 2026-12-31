@@ -213,7 +213,7 @@ export default function PlaceStoryEditor() {
                       <TouchableOpacity key={draft.key} activeOpacity={Press.control} disabled={!!draft.uploading} onPress={() => askRemovePhoto(draft.key)}
                         accessibilityRole="button" accessibilityLabel="Foto" accessibilityHint="Toca para quitarla" accessibilityState={{ busy: !!draft.uploading }}
                         style={[s.photo, { width, height: Math.round(width * PHOTO_RATIO), backgroundColor: theme.fill }]}>
-                        <Image source={{ uri: draft.uploading ?? block.url }} contentFit="cover" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
+                        <Image source={{ uri: draft.uploading ?? block.url }} contentFit="cover" cachePolicy="memory-disk" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
                         {!!draft.uploading && <PhotoBusy />}
                       </TouchableOpacity>
                     );

@@ -4,11 +4,11 @@ import { BlurView } from 'expo-blur';
 import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Animated, Modal, PanResponder, ScrollView, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View } from 'react-native';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { Gesture, GestureDetector, GestureHandlerRootView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { useHideTabBarWhile } from '@/lib/tab-bar-visibility';
-import { isVerticalSheetDrag, SHEET_DISMISS_MS, SHEET_SCRIM, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
+import { isVerticalSheetDrag, SHEET_DISMISS_MS, SHEET_DRAG_ACTIVATION, SHEET_SCRIM, SHEET_SPRING, shouldDismissSheet } from '@/lib/sheet-motion';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 import { Edge } from '@/components/edge';
 import { SheetGrabber } from '@/components/sheet-grabber';
@@ -175,20 +175,56 @@ export function LibrarySheet(props: LibrarySheetProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
+  const restore = () => Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
+  // Al soltar, lo mismo para la cabecera y para la lista: 64 o un jalón rápido.
+  const release = (dy: number, vy: number) => {
+    if (!dismissDisabledRef.current && shouldDismissSheet(dy, vy)) dismissRef.current(true);
+    else restore();
+  };
+  const releaseRef = useRef(release);
+  releaseRef.current = release;
+
   const pan = useRef(
     PanResponder.create({
       onMoveShouldSetPanResponder: (_event, gesture) => !dismissDisabledRef.current && isVerticalSheetDrag(gesture.dx, gesture.dy),
       onPanResponderMove: (_event, gesture) => translateY.setValue(Math.max(0, gesture.dy)),
-      onPanResponderRelease: (_event, gesture) => {
-        if (!dismissDisabledRef.current && shouldDismissSheet(gesture.dy, gesture.vy)) {
-          dismissRef.current(true);
-        } else {
-          Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start();
-        }
-      },
-      onPanResponderTerminate: () => Animated.spring(translateY, { toValue: 0, ...SHEET_SPRING }).start(),
+      onPanResponderRelease: (_event, gesture) => releaseRef.current(gesture.dy, gesture.vy),
+      onPanResponderTerminate: () => restore(),
     })
   ).current;
+
+  // La lista hasta arriba también baja la hoja, como en iOS (QA de Parco, 31 dic 2026: solo se
+  // podía agarrar de la cabecera). Va junto con el desplazamiento nativo; arriba la lista no
+  // rebota, para que baje la hoja y no el contenido dentro de ella. Si el dedo empezó con la
+  // lista a medias, solo se desplaza.
+  const scroll = useRef({ key: scrollKey, y: 0 });
+  const [scrolledKey, setScrolledKey] = useState('');
+  const pull = useRef({ fromTop: false, distance: 0 });
+  const contentPan = Gesture.Pan()
+    .runOnJS(true)
+    .enabled(!dismissDisabled)
+    .activeOffsetY(SHEET_DRAG_ACTIVATION)
+    .failOffsetY(-SHEET_DRAG_ACTIVATION)
+    .failOffsetX([-SHEET_DRAG_ACTIVATION, SHEET_DRAG_ACTIVATION])
+    .onStart(() => {
+      pull.current = { fromTop: scroll.current.key !== scrollKey || scroll.current.y <= 0.5, distance: 0 };
+    })
+    .onUpdate((event) => {
+      if (!pull.current.fromTop || dismissDisabledRef.current) return;
+      pull.current.distance = Math.max(0, event.translationY);
+      translateY.setValue(pull.current.distance);
+    })
+    .onEnd((event) => {
+      const { distance } = pull.current;
+      pull.current.distance = 0;
+      // RNGH da la velocidad en puntos por segundo; la regla de la hoja, por milisegundo.
+      if (distance > 0) releaseRef.current(distance, event.velocityY / 1000);
+    })
+    .onFinalize(() => {
+      // Gesto cancelado a medias (una llamada, otro gesto): la hoja regresa.
+      if (pull.current.distance > 0) { pull.current.distance = 0; restore(); }
+    });
+  const contentGesture = Gesture.Simultaneous(Gesture.Native(), contentPan);
 
   if (!rendered) return null;
 
@@ -239,12 +275,20 @@ export function LibrarySheet(props: LibrarySheetProps) {
             </View>
           </View>
           <View style={{ flex: 1, minHeight: 0 }}>
-            <ScrollView key={scrollKey} style={{ flex: 1 }} onLayout={edges.onLayout} onScroll={edges.onScroll} scrollEventThrottle={16} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}
+            <GestureDetector key={scrollKey} gesture={contentGesture}>
+            <ScrollView key={scrollKey} style={{ flex: 1 }} bounces={scrolledKey === scrollKey} onLayout={edges.onLayout} scrollEventThrottle={16}
+            onScroll={(event) => {
+              edges.onScroll(event);
+              const y = event.nativeEvent.contentOffset.y;
+              scroll.current = { key: scrollKey, y };
+              setScrolledKey(y > 0.5 ? scrollKey : '');
+            }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}
             onContentSizeChange={(width, height) => { edges.onContentSizeChange(width, height); setContentSizes((current) => current[viewKey] === height ? current : { ...current, [viewKey]: height }); }}
             contentContainerStyle={{ paddingBottom: footer ? Math.min(footerHeight, footerMaxHeight) + 16 : 16 + bottomPadding }}>
               {editor}
               {children}
             </ScrollView>
+            </GestureDetector>
           </View>
           {footer && <View pointerEvents="box-none" style={{ position: 'absolute', left: 0, right: 0, bottom: bottomPadding + keyboardInset }}>
             <BottomContentFade height={Math.min(footerHeight, footerMaxHeight) + bottomPadding + 16} bottom={-bottomPadding} />

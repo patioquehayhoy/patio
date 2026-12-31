@@ -380,6 +380,7 @@ export default function HoyScreen() {
             circulito y su acción en texto; luego lo que pasó, con las caras de quién. */}
         {(!!today || todos > 0) && <>
         <GroupLabel>Lo de hoy</GroupLabel>
+        {todos > 0 && (
         <Group>
           {/* Un solo acento en la pantalla: con el menú publicado, «Tu menú» no lleva ninguno y lo lleva el
               primer pendiente; en los demás casos ya lo lleva la acción de «Tu menú». */}
@@ -411,11 +412,17 @@ export default function HoyScreen() {
               accessibilityLabel={`Deja listo lo de mañana. Sale solo ${slot.label}`}
               accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla" />
           )}
-          {todos > 0 && activity.length > 0 && <View style={s.between} />}
+        </Group>
+        )}
+        {/* Lo que te falta y lo que pasó van en cajas aparte, a 12, y cada fila se toca entera con su flecha (Parco,
+            31 dic 2026: «Contestar» quedaba flotando y no se leía como algo que se toca). */}
+        {activity.length > 0 && (
+        <Group style={todos > 0 ? s.between : undefined}>
           {activity.map((row) => (
             <Row
               key={row.key}
               top
+              chevron
               onPress={() => openActivity(row)}
               accessibilityLabel={row.label}
               lead={row.people.length
@@ -427,12 +434,15 @@ export default function HoyScreen() {
               {!!row.detail && <Text style={s.detail} numberOfLines={row.quote ? 3 : undefined}>{noWidow(row.detail)}</Text>}
             </Row>
           ))}
-          {!todos && !activity.length && !!today && (
+        </Group>
+        )}
+        {!todos && !activity.length && !!today && (
+          <Group>
             <View style={s.padded}>
               <Text style={s.detail}>{noWidow('Todo tranquilo por ahora. Aquí sale quién te empieza a seguir, qué platillos gustan y lo que te escriben.')}</Text>
             </View>
-          )}
-        </Group>
+          </Group>
+        )}
         </>}
 
         {weekly && (
@@ -519,7 +529,7 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   statChangeText: { ...Type.note, color: c.textMute },
   compare: { fontSize: 15, lineHeight: 20, color: c.textSecondary, flexShrink: 1 },
   note: { ...Type.note, marginTop: 2, color: c.textSecondary },
-  between: { height: 12 },
+  between: { marginTop: 12 },
   // El toque de 44 sin abrir aire: el texto queda a 8 de lo de arriba y la fila cierra con sus 12.
   peakAfterChart: { paddingTop: 0 },
   padded: { padding: 12 },

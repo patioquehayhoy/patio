@@ -44,9 +44,11 @@ export function useGlow() {
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
     let active = true;
+    // Es de iOS: en la web no existe y en Android siempre es no.
+    if (typeof AccessibilityInfo.isReduceTransparencyEnabled !== 'function') return;
     AccessibilityInfo.isReduceTransparencyEnabled().then((value) => { if (active) setReduce(value); }).catch(() => {});
-    const sub = AccessibilityInfo.addEventListener('reduceTransparencyChanged', setReduce);
-    return () => { active = false; sub.remove(); };
+    const sub = AccessibilityInfo.addEventListener?.('reduceTransparencyChanged', setReduce);
+    return () => { active = false; sub?.remove(); };
   }, []);
   return choice && !reduce;
 }

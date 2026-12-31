@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-31, tarde (Claude) · cuentas, costos y limpieza — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 31 dic: todo a hola@ (menos Apple), costos solo en el libro,
+limpieza de docs viejos y «Para terminar la app» en siete pasos. **Siguiente:** migración y funciones pendientes, QA
+estático de Claude y QA de Parco en el iPhone.
+
 ## Cierre 2026-12-31 (Claude) · la luz de atrás y los desvanecidos — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 30–31 dic: la luz de Mirra en oscuro con su interruptor «Brillo»,

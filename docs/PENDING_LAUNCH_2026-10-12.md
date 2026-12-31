@@ -1,4 +1,4 @@
-# Pendientes y roadmap de lanzamiento — actualizado 2026-12-28
+# Pendientes y roadmap de lanzamiento — actualizado 2026-12-31
 
 ## Cierre del MVP (2026-12-02) — manda sobre los cortes de abajo
 
@@ -16,6 +16,18 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] **Tipografía:** decidida el 28 dic (Parco): Editorial New para lo que se cuenta y
   Neue Montreal para lo que se usa, por `Type`. Falta su QA en el iPhone y la licencia comercial.
 
+
+## Cuentas, correo y costos (31 dic)
+
+- [x] GitHub, Supabase (dueña y CLI), Expo, Google Cloud (tres proyectos y la organización) y el correo de la app pasados a hola@patiosabe.com; Apple se queda con el Apple ID personal (detalle privado en `docs/negocio/`, fuera de git).
+- [x] El inventario de credenciales salió del repo público y los avisos legales usan soporte@patiosabe.com.
+- [x] Costos solo en el libro del sistema (páginas p-co01 a p-co09, que no se suben mientras el repo sea público); se sumaron Workspace y patiosabe.mx, y el mapa sale en $0. Se borraron el Excel y la página suelta.
+- [ ] ~7 ene: Parco acepta la propiedad de Google Play desde hola@ y confirma su identidad.
+- [ ] Antes del ~27 ene: pasar la prueba de facturación de Google Cloud a cuenta normal (el mapa de Android la pide; no cobra por sí sola). Decide y paga Parco.
+- [ ] Cloudflare: decir con qué correo está la cuenta para pasarla a hola@ con renovación automática (vencen el 26 dic 2027).
+- [ ] Workspace: revisar en Facturación el plan (Starter) y la tarjeta.
+- [ ] Después de Play: quitar quehayhoy de Play, Google Cloud y la organización, revisar que no sea recuperación de nada, esperar unos días y borrarla (Parco confirma).
+- [ ] Revocar la invitación pendiente a hola@ en App Store Connect (o dejarla vencer).
 
 ## La luz de atrás (30–31 dic)
 
@@ -124,12 +136,12 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
     (`docs/research/jev-avisos-tono-2026-12-29.json`).
 - [ ] Hacer búsqueda fonética/figurativa en MARCia/Marcanet para `Patio` y `Patio sabe`.
 - [ ] Con titular y resultados confirmados, evaluar registro IMPI en clases 9 y 42; clase 35 queda opcional. No pagar todavía.
-- [ ] **Parco decide la letra de la marca:** Condensed, Neue Montreal o Monument (`docs/design/estilo-redes-patiosabe-2026-12-26.png`)
+- [x] (28 dic: letra combinada, Editorial New + Neue Montreal) **Parco decide la letra de la marca:** Condensed, Neue Montreal o Monument (`docs/design/estilo-redes-patiosabe-2026-12-26.png`)
   o Editorial New. La prueba real de Editorial New quedó pausada por métricas de texto
   pequeño y aún requiere validación por componente.
-- [ ] Con eso: la regla del par en CLAUDE.md y el par «¿Qué hay hoy?» / «Saaaaaaabes.» en la app (entrada, manifiesto,
+- [x] (28 dic: sale el par; firma con la bio y «Patio saaaabe.») Con eso: la regla del par en CLAUDE.md y el par «¿Qué hay hoy?» / «Saaaaaaabes.» en la app (entrada, manifiesto,
   acceso del negocio, póster de Compartir, recordatorio local) y las tiendas, con la frase que dé Parco.
-- [ ] Reservar `patiosabe` en `lib/profile-handle.ts` (hoy `/^(patio|quehayhoy)/` ya lo cubre: verificar la migración 20261203090000).
+- [ ] Reservar `patiosabe` también en el servidor: la app ya lo aparta (`/^(patio|quehayhoy)/`), pero la migración 20261203090000 solo aparta «patio» con sufijos (mx, app, oficial…), no «patiosabe» (revisado el 31 dic). Una migración chica.
 
 ## Corte 2026-12-25, más noche (Claude)
 
@@ -223,7 +235,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   de preventa).
 - [ ] Propuesta (video de avatares): dos iniciales en quien no tiene foto, como Contactos de iOS (hoy
   va una). Sin colores por persona: rompe el gris único.
-- [ ] **Parco compra el dominio:** quehayhoy.mx seguía libre el 24 dic (NIC México; quehayhoy.com está
+- [x] (26 dic: se compraron patiosabe.com y .mx en Cloudflare) **Parco compra el dominio:** quehayhoy.mx seguía libre el 24 dic (NIC México; quehayhoy.com está
   ocupado). Luego, enlaces web: hoy los enlaces son
   `patio://` y no abren sin la app. Lo necesitan el cartel con QR y todo lo que se comparte fuera.
 - [ ] Piezas para redes (`docs/design/contenido-redes-2026-12-24.png`): Parco escribe el texto; luego
@@ -357,7 +369,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Límites de nombres: negocio 30, usuario 24, nombre y apellido 40, en app y servidor.
 - [x] Entrar con Apple y Google: proveedores en Supabase e interruptores prendidos.
 - [x] Página «Hoy» en el brandbook; Materiales sin parpadeo.
-- [ ] Parco: comprar `quehayhoy.mx` (enlace de invitación, páginas legales, Resend, enlaces a la app).
+- [x] (26 dic: patiosabe.com) Parco: comprar `quehayhoy.mx` (enlace de invitación, páginas legales, Resend, enlaces a la app).
 - [ ] Build de EAS (Apple entra con este build) · licencias de fuentes · reenvío a Apple · prueba de Play.
 - [ ] Barrido de copy de toda la app al final, con la voz de Parco.
 - [x] ~~Después del lanzamiento: pagar con transferencia~~: entró el 18 dic (ver arriba).
@@ -375,7 +387,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   programado, borrador e historial; sin letreros «de ejemplo».
 - [x] Aviso de privacidad y términos con responsable y domicilio; la ruta de Apple en el aviso.
 - [ ] Parco: QA en iPhone como Fonda Doña Rosa y como comensal.
-- [ ] Fecha de publicación del aviso y los términos, al publicarlos en `quehayhoy.mx`.
+- [ ] Fecha de publicación del aviso y los términos, al publicarlos en patiosabe.com.
 - [x] «Se acabó por hoy» en gris con la pieza del aviso (Jev: sirve 2.7/4; 94 % lo distingue).
 - [x] Bajo el mapita, un renglón con la letra del horario: dirección, tiendita con cuántas
   sucursales (abre el Mapa principal) y WhatsApp; el mapita abre Mapas directo.
@@ -420,7 +432,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Avisos de un renglón de 40 y promoción con detalles (20261208090000; funciones
   desplegadas).
 - [x] Fuga de las listas, «Guardar lista», Hoy C y avisos como el still: hechos el 12 dic.
-- [ ] Parco: comprar quehayhoy.mx; después, página de listas y enlaces universales.
+- [x] (26 dic: patiosabe.com) Parco: comprar quehayhoy.mx; después, página de listas y enlaces universales.
 - [x] Nombre legal y domicilio en el aviso de privacidad (15 dic).
 - [ ] Parco: licencias de las fuentes.
 
@@ -547,8 +559,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] **QA de Parco en iPhone:** una pasada por toda la app (los dos roles, claro,
   oscuro y letra grande): filas que se iluminan, hojas, gestos, botones, formularios,
   editor del menú, barra de abajo y vacíos.
-- [ ] **Licencia de Monument Black y Neue Montreal** (≈ USD 240, sin confirmar) antes de
-  la versión para tiendas.
+- [x] (sustituido el 28–30 dic) **Licencia de Monument Black y Neue Montreal**: ahora son Editorial New y Neue Montreal con uso en app (bloque «La luz de atrás»).
 
 ## Corte 2026-11-27 (Claude)
 

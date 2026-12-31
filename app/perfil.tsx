@@ -57,7 +57,7 @@ export default function PerfilScreen() {
       ) : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={{ paddingHorizontal: Layout.screen, paddingTop: Layout.nav }} />}
       {/* A prueba (Parco, 30 dic 2026): el título flota encima y la lista pasa por detrás, solo con el desvanecido. */}
       <View style={s.bar} pointerEvents="box-none">
-        <NavBar title="Ajustes" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
+        <NavBar floating title="Ajustes" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
       </View>
       </BackLight>
     </View>

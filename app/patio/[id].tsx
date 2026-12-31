@@ -6,7 +6,7 @@ import { heroPhotoFor } from '@/lib/hero-photos';
 import { sizedPhoto } from '@/lib/photo-size';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
-import { StackActions, useNavigation } from '@react-navigation/native';
+import { StackActions, useIsFocused, useNavigation } from '@react-navigation/native';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useOpenMap } from '@/lib/open-map';
 import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -360,6 +360,7 @@ export default function PatioDetailScreen() {
 // sin regresar, guardar, reportar ni reseñar, y con la barra del negocio.
 export function PatioDetailView({ id, own = false, focusDish, focusReview, focusNotice, openBranch }: { id?: string; own?: boolean; focusDish?: string; focusReview?: string; focusNotice?: string; openBranch?: string }) {
   const { theme } = useTheme();
+  const focused = useIsFocused();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
   // Desde cuándo espera la ficha: lo comparten la carga y el acomodo (components/loading).
@@ -1529,7 +1530,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   return (
     <View style={s.container}>
       <Stack.Screen options={{ headerShown: false }} />
-      <StatusBar style={overPhoto || theme.isDark ? 'light' : 'dark'} />
+      {/* Solo mientras se ve: tapada por Ajustes u otra pantalla, la hora blanca de la foto se quedaba en claro (QA de Parco, 31 dic 2026). */}
+      {focused && <StatusBar style={overPhoto || theme.isDark ? 'light' : 'dark'} />}
       {/* La foto va con expo-image (caché en memoria y disco); la vista de afuera es la que se mueve. */}
       <Animated.View
         style={[

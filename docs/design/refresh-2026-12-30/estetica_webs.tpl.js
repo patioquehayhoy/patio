@@ -11,7 +11,7 @@
   for (const el of all) {
     const r = rect(el); const c = rgb(getComputedStyle(el).backgroundColor);
     if (r.width >= 390 && r.height >= 600 && c[0] === 217 && c[1] === 214 && c[2] === 207) {
-      el.style.backgroundColor = dark ? '#1A1C20' : '#ECEAE4';
+      el.dataset.mapa = '1'; el.style.backgroundColor = dark ? '#1A1C20' : '#ECEAE4';
       const st = dark ? 'rgba(255,255,255,.075)' : 'rgba(255,255,255,.95)'; const av = dark ? 'rgba(255,255,255,.14)' : '#FFFFFF';
       const park = dark ? 'rgba(84,128,96,.28)' : 'rgba(150,196,140,.45)'; const water = dark ? 'rgba(70,110,160,.25)' : 'rgba(150,190,230,.55)';
       el.style.backgroundImage = [
@@ -93,8 +93,8 @@
   // 4. B · Un brillo naranja arriba, solo donde no hay foto ni mapa.
   const top = document.elementsFromPoint(60, 140);
   const photo = top.some((e) => e.tagName === 'IMG' || getComputedStyle(e).backgroundImage.includes('url('));
-  if (!photo && !log.mapa) {
-    const glow = document.createElement('div');
+  if (dark && !photo && !log.mapa && !document.querySelector('[data-mapa]') && !document.getElementById('patio-brillo')) {
+    const glow = document.createElement('div'); glow.id = 'patio-brillo';
     glow.style.cssText = 'position:fixed;left:-140px;top:-160px;width:560px;height:440px;pointer-events:none;z-index:9999;'
       + `background:radial-gradient(closest-side, ${dark ? 'rgba(255,106,61,.16)' : 'rgba(242,97,47,.10)'}, rgba(255,106,61,0));`
       + (dark ? 'mix-blend-mode:screen' : 'mix-blend-mode:multiply');

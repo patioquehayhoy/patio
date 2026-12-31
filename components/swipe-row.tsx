@@ -4,6 +4,8 @@ import { Pressable, StyleSheet, Text, TouchableOpacity, View, type LayoutChangeE
 import { Gesture, GestureDetector, type GestureType } from 'react-native-gesture-handler';
 import ReAnimated, { Easing, runOnJS, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
+import { useBackLight } from '@/components/back-light';
+
 // Acciones al deslizar, como las listas de iOS (Recordatorios, Mail), al pie
 // de la letra (2026-11-16):
 // - Se desliza la fila completa, con su fondo, y las acciones aparecen
@@ -212,6 +214,10 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
   const gesture = useMemo(() => (drag ? Gesture.Race(drag, swipe) : swipe), [drag, swipe]);
 
   const content = useAnimatedStyle(() => ({ transform: [{ translateX: x.value }] }));
+  // Sobre la luz de atrás la caja es vidrio: en reposo la fila no lleva fondo para que se vea; al deslizarla, su
+  // fondo aparece con ella para tapar las acciones de atrás.
+  const glass = useBackLight();
+  const solid = useAnimatedStyle(() => ({ opacity: x.value < -0.5 ? 1 : 0 }));
   // Detrás de la fila, quietas a la derecha; solo crece el color si se
   // desliza más allá de los botones. Solo existen mientras la fila está
   // desplazada: en reposo, al levantarla para moverla (su lugar se encoge y
@@ -256,9 +262,10 @@ export function SwipeRow({ children, drag, enabled, actions, fullSwipe = false, 
         )}
       </ReAnimated.View>
       <GestureDetector gesture={gesture}>
-        <ReAnimated.View collapsable={false} style={[style, bleed > 0 && { paddingHorizontal: bleed }, { backgroundColor: background[0] }, content]}>
+        <ReAnimated.View collapsable={false} style={[style, bleed > 0 && { paddingHorizontal: bleed }, !glass && { backgroundColor: background[0] }, content]}>
           {/* La fila se desliza con su fondo: el lienzo y, encima, el de la tarjeta. */}
-          {!!background[1] && <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: background[1] }]} />}
+          {glass && <ReAnimated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: background[0] }, solid]} />}
+          {!!background[1] && <ReAnimated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: background[1] }, glass && solid]} />}
           {children}
           {/* Abierta, tocarla solo la cierra. */}
           {isOpen && (

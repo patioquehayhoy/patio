@@ -410,6 +410,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   const navigation = useNavigation();
   const openMap = useOpenMap();
   const heroPullY = useRef(new Animated.Value(0)).current;
+  // Dónde empieza la tarjeta dentro de lo que se desliza: la luz de atrás se corre con eso para quedarse quieta.
+  const cardTop = useRef(new Animated.Value(0)).current;
+  const lightFollow = useMemo(() => Animated.subtract(heroPullY, cardTop), [heroPullY, cardTop]);
 
   const {
     cleanId,
@@ -1741,8 +1744,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         </View>
 
         {/* Card traslapada */}
-        <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; }}>
-          <BackLight height={windowHeight * 1.2}>
+        <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; cardTop.setValue(event.nativeEvent.layout.y); }}>
+          <BackLight follow={lightFollow}>
           {/* Los avisos de la ficha son una sola pieza (Parco, 15 dic 2026): el del negocio y «Se
               acabó por hoy» con la misma caja, ícono y columna de texto; juntos, a 8. El de Patio va
               en gris (Jev: sirve 2.7 de 4 y 94 % lo distingue así del naranja del negocio). */}

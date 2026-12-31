@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
-import { Animated, StyleSheet, View, type ViewStyle } from 'react-native';
+import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
+import { Animated, StyleSheet, View, useWindowDimensions, type ViewStyle } from 'react-native';
 
 import { Motion, useTheme } from '@/lib/theme';
 import { useReduceMotion } from '@/lib/use-reduce-motion';
@@ -28,11 +28,12 @@ const LIGHT = `radial-gradient(140% 75% at 50% 115%, ${Array.from({ length: 13 }
 }).join(', ')})`;
 
 /**
- * `height`: la luz vive al final de lo que se desliza (la ficha), con ese alto, en vez de fija detrás de la pantalla:
- * la ficha tapa su foto con una tarjeta del fondo, así que la luz va adentro de la tarjeta y se ve al llegar a las
- * reseñas.
+ * `follow`: para lo que se desliza adentro de una tarjeta del fondo (la ficha tapa su foto con ella). La luz va adentro
+ * de la tarjeta, detrás de lo suyo, y se corre con lo que se desplazó (`follow` = desplazamiento − dónde empieza la
+ * tarjeta): así queda quieta en la pantalla, del alto de la pantalla, y nunca se corta donde acaba la tarjeta.
  */
-export function BackLight({ children, height }: { children: ReactNode; height?: number }) {
+export function BackLight({ children, follow }: { children: ReactNode; follow?: Animated.AnimatedInterpolation<number> | Animated.AnimatedSubtraction<number> }) {
+  const { height: screenHeight } = useWindowDimensions();
   const { theme } = useTheme();
   const reduce = useReduceMotion();
   const rise = useRef(new Animated.Value(0)).current;
@@ -40,21 +41,28 @@ export function BackLight({ children, height }: { children: ReactNode; height?: 
     if (!theme.isDark) return;
     Animated.timing(rise, { toValue: 1, duration: reduce ? Motion.ms : Motion.ms * 5, useNativeDriver: true }).start();
   }, [theme.isDark, reduce, rise]);
+  const shift = useMemo(
+    () => Animated.add(follow ?? 0, reduce ? 0 : rise.interpolate({ inputRange: [0, 1], outputRange: [48, 0] })),
+    [follow, reduce, rise],
+  );
 
   if (!theme.isDark) return <>{children}</>;
   return (
     <LitContext.Provider value={true}>
       <Animated.View
         pointerEvents="none"
-        style={[height ? [s.end, { height }] : s.light, { opacity: rise, transform: [{ translateY: reduce ? 0 : rise.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) }] }, { experimental_backgroundImage: LIGHT } as ViewStyle]}
+        style={[follow ? [s.end, { height: screenHeight }] : s.light, {
+          opacity: rise,
+          transform: [{ translateY: shift }],
+        }, { experimental_backgroundImage: LIGHT } as ViewStyle]}
       />
-      {height ? children : <View style={s.fill}>{children}</View>}
+      {follow ? children : <View style={s.fill}>{children}</View>}
     </LitContext.Provider>
   );
 }
 
 const s = StyleSheet.create({
   light: { ...StyleSheet.absoluteFillObject },
-  end: { position: 'absolute', left: 0, right: 0, bottom: 0 },
+  end: { position: 'absolute', left: 0, right: 0, top: 0 },
   fill: { flex: 1 },
 });

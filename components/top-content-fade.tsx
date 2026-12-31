@@ -43,11 +43,14 @@ const s = StyleSheet.create({
  * orilla del teléfono, por detrás de la hora, como la ficha, y el desvanecido empieza desde arriba (Parco, 30 dic
  * 2026: «que no se corte… que inicie desde arriba el fade»). La pantalla deja su `paddingTop` y aquí se descuenta.
  */
-export function FadeScrollView({ onScroll, onLayout, onContentSizeChange, style, top = 0, refreshControl, contentContainerStyle, ...props }: ScrollViewProps & { top?: number }) {
+export function FadeScrollView({ onScroll, onLayout, onContentSizeChange, style, top = 0, under = 0, refreshControl, contentContainerStyle, ...props }: ScrollViewProps & { top?: number; under?: number }) {
+  // `under`: el alto de una barra de título que flota encima (Ajustes, a prueba): la lista también pasa por detrás de
+  // ella y el desvanecido le corre por debajo, sin orilla.
   const edges = useScrollEdges();
+  const inset = top + under;
   const ios = Platform.OS === 'ios';
-  const refresh = top && !ios && isValidElement(refreshControl)
-    ? cloneElement(refreshControl as ReactElement<RefreshControlProps>, { progressViewOffset: top })
+  const refresh = inset && !ios && isValidElement(refreshControl)
+    ? cloneElement(refreshControl as ReactElement<RefreshControlProps>, { progressViewOffset: inset })
     : refreshControl;
   return (
     <View style={[s.wrap, top ? { marginTop: -top } : null, style]}>
@@ -56,11 +59,11 @@ export function FadeScrollView({ onScroll, onLayout, onContentSizeChange, style,
         style={s.wrap}
         refreshControl={refresh}
         // iOS: el aire va como inset, así la rueda de jalar sale abajo de la hora y no detrás del desvanecido.
-        contentInset={top && ios ? { top } : undefined}
-        contentOffset={top && ios ? { x: 0, y: -top } : undefined}
-        scrollIndicatorInsets={top ? { top } : undefined}
+        contentInset={inset && ios ? { top: inset } : undefined}
+        contentOffset={inset && ios ? { x: 0, y: -inset } : undefined}
+        scrollIndicatorInsets={inset ? { top: inset } : undefined}
         automaticallyAdjustContentInsets={false}
-        contentContainerStyle={[contentContainerStyle, top && !ios ? { paddingTop: (StyleSheet.flatten(contentContainerStyle)?.paddingTop as number ?? 0) + top } : null]}
+        contentContainerStyle={[contentContainerStyle, inset && !ios ? { paddingTop: (StyleSheet.flatten(contentContainerStyle)?.paddingTop as number ?? 0) + inset } : null]}
         scrollEventThrottle={props.scrollEventThrottle ?? 16}
         onScroll={(event) => { edges.onScroll(event); onScroll?.(event); }}
         onLayout={(event) => { edges.onLayout(event); onLayout?.(event); }}

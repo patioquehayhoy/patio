@@ -40,9 +40,8 @@ export default function PerfilScreen() {
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <BackLight>
-      <NavBar title="Ajustes" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
       {settings ? (
-        <FadeScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+        <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
           <View>
             <SettingsGroup c={sc} label="Negocio">
               <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
@@ -53,7 +52,11 @@ export default function PerfilScreen() {
             <AccountSettings role="fondero" state={settings} />
           </View>
         </FadeScrollView>
-      ) : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={{ paddingHorizontal: Layout.screen }} />}
+      ) : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={{ paddingHorizontal: Layout.screen, paddingTop: Layout.nav }} />}
+      {/* A prueba (Parco, 30 dic 2026): el título flota encima y la lista pasa por detrás, solo con el desvanecido. */}
+      <View style={s.bar} pointerEvents="box-none">
+        <NavBar title="Ajustes" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
+      </View>
       </BackLight>
     </View>
   );
@@ -61,4 +64,5 @@ export default function PerfilScreen() {
 
 const s = StyleSheet.create({
   root: { flex: 1 },
+  bar: { position: 'absolute', top: 0, left: 0, right: 0 },
 });

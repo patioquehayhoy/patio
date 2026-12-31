@@ -1,0 +1,59 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(../../../assets/fonts/prueba/NeueMontreal-Regular.otf)}
+@font-face{font-family:MS;src:url(../../../assets/fonts/prueba/NeueMontreal-Semibold.otf)}
+*{box-sizing:border-box}
+body{margin:0;background:#18181a;padding:28px;font-family:M;color:#F8F8F5}
+.grid{display:grid;grid-template-columns:repeat(4,393px);gap:28px}
+.cap{font:17px/22px MS;margin-bottom:4px}.cap small{display:block;font:13px/18px M;color:rgba(248,248,245,.6);height:54px}
+.ph{width:393px;height:640px;background:#0A0B0D;border-radius:40px;overflow:hidden;position:relative;padding-top:24px;
+ background-image:radial-gradient(140% 75% at 50% 115%, rgba(255,106,61,.45) 0%, rgba(255,106,61,.2) 35%, rgba(255,106,61,0) 80%)}
+.lab{font:13px/18px MS;color:rgba(248,248,245,.7);margin:0 28px 8px}
+.box{margin:0 16px;border:1px solid rgba(255,255,255,.12);border-radius:18px;background:rgba(27,28,32,.6);position:relative}
+.row{display:flex;gap:12px;padding:12px}
+.tile{width:44px;height:44px;border-radius:11px;background:rgba(118,118,128,.24);flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:#F8F8F5}
+.t{font:17px/22px M}.d{font:13px/18px M;color:rgba(248,248,245,.7);margin-top:2px}
+.acc{color:#FF6A3D}.sb{font-family:MS}
+.act{font:15px/20px MS;color:#FF6A3D;margin-top:8px}
+.chev{margin-left:auto;align-self:center;color:rgba(248,248,245,.5);font-size:22px;padding-left:4px}
+.faces{width:44px;height:44px;position:relative;flex:none}.faces i{position:absolute;width:28px;height:28px;border-radius:14px;background:#3a3b40;border:2px solid #1B1C20}
+.faces i:first-child{left:0;bottom:0}.faces i:last-child{right:0;top:0}
+.gap{height:24px}
+.cb{height:36px;border-radius:9px;background:#FF6A3D;color:#fff;font:15px/36px MS;padding:0 14px;align-self:center;flex:none}
+.cbn{height:36px;border-radius:9px;background:rgba(118,118,128,.24);color:#F8F8F5;font:15px/36px MS;padding:0 14px;align-self:center;flex:none}
+.tab{position:absolute;top:-1px;left:16px;transform:translateY(-100%);height:24px;padding:0 10px;border-radius:6px 6px 0 0;font:13px/24px MS}
+.tab.o{background:#FF6A3D;color:#fff}.tab.g{background:rgba(118,118,128,.35);color:#F8F8F5}
+.seg{display:flex;margin:12px 12px 0;height:32px;border-radius:8px;background:rgba(118,118,128,.24);padding:2px}
+.seg div{flex:1;border-radius:6px;text-align:center;font:13px/28px M}.seg .on{background:#F8F8F5;color:#0A0B0D;font-family:MS}
+.tabbar{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);width:300px;height:56px;border-radius:28px;border:1px solid rgba(255,255,255,.2);background:rgba(30,30,34,.7)}
+</style></head><body><div class="grid">
+
+<div><div class="cap">A · Separador de libro<small>Cada caja con su pestaña en la orilla de arriba. La caja entera se toca; la flecha dice que abre.</small></div>
+<div class="ph"><div class="lab">Lo de hoy</div><div class="gap"></div>
+ <div class="box"><div class="tab o">2 sin contestar</div>
+  <div class="row"><div class="tile">💬</div><div><div class="t">Contesta 2 reseñas</div><div class="d">La última, de pilar.nav: «La sopa de fideo como la de mi abuela»</div></div><div class="chev">›</div></div></div>
+ <div class="gap"></div><div class="gap"></div>
+ <div class="box"><div class="tab g">9 nuevos</div>
+  <div class="row"><div class="faces"><i></i><i></i></div><div><div class="t">caro.mtz, ivan.rmz y 7 más empezaron a seguirte</div><div class="d">312 seguidores</div></div><div class="chev">›</div></div></div>
+ <div class="gap"></div><div class="lab">Cuándo te buscan</div><div class="tabbar"></div></div></div>
+
+<div><div class="cap">B · Fila que se toca entera<small>Como Ajustes de iOS: sin texto de acción, la flecha a la derecha. Una caja, dos filas.</small></div>
+<div class="ph"><div class="lab">Lo de hoy</div>
+ <div class="box">
+  <div class="row"><div class="tile">💬</div><div><div class="t"><span class="acc sb">Contesta</span> 2 reseñas</div><div class="d">La última, de pilar.nav: «La sopa de fideo como la de mi abuela»</div></div><div class="chev">›</div></div>
+  <div class="row"><div class="faces"><i></i><i></i></div><div><div class="t">caro.mtz, ivan.rmz y 7 más empezaron a seguirte</div><div class="d">312 seguidores</div></div><div class="chev">›</div></div></div>
+ <div class="gap"></div><div class="lab">Cuándo te buscan</div><div class="tabbar"></div></div></div>
+
+<div><div class="cap">C · Botón a la derecha<small>Como «Seguir» en las notificaciones de Instagram: «Contestar» es un botón compacto naranja.</small></div>
+<div class="ph"><div class="lab">Lo de hoy</div>
+ <div class="box">
+  <div class="row"><div class="tile">💬</div><div style="flex:1;min-width:0"><div class="t">Contesta 2 reseñas</div><div class="d">La última, de pilar.nav: «La sopa de fideo como la de mi abuela»</div></div><div class="cb">Contestar</div></div>
+  <div class="row"><div class="faces"><i></i><i></i></div><div style="flex:1;min-width:0"><div class="t">caro.mtz, ivan.rmz y 7 más empezaron a seguirte</div><div class="d">312 seguidores</div></div><div class="cbn">Ver</div></div></div>
+ <div class="gap"></div><div class="lab">Cuándo te buscan</div><div class="tabbar"></div></div></div>
+
+<div><div class="cap">D · Pestañas dentro de la caja<small>Arriba «Reseñas · Seguidores»; abajo lo de la elegida. Un toque más para ver lo otro.</small></div>
+<div class="ph"><div class="lab">Lo de hoy</div>
+ <div class="box"><div class="seg"><div class="on">Reseñas · 2</div><div>Seguidores · 9</div></div>
+  <div class="row"><div class="tile">💬</div><div><div class="t">Contesta 2 reseñas</div><div class="d">La última, de pilar.nav: «La sopa de fideo como la de mi abuela»</div><div class="act">Contestar</div></div></div></div>
+ <div class="gap"></div><div class="lab">Cuándo te buscan</div><div class="tabbar"></div></div></div>
+
+</div></body></html>

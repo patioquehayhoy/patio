@@ -1,8 +1,10 @@
 import { router, Stack } from 'expo-router';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FadeScrollView } from '@/components/top-content-fade';
+import { BackLight } from '@/components/back-light';
 import { NavBar } from '@/components/nav-bar';
 import { AccountSettings } from '@/components/account-settings';
 import { InviteSettings } from '@/components/invite-settings';
@@ -71,8 +73,8 @@ export default function AjustesScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar onBack={() => { if (router.canGoBack()) router.back(); else router.replace('/cuenta'); }} />
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Text style={s.title} accessibilityRole="header">Ajustes</Text>
         {settings ? <View style={s.body}>
           <SettingsGroup c={sc} label="Perfil">
@@ -95,7 +97,9 @@ export default function AjustesScreen() {
 
           <AccountSettings role="foodie" state={settings} />
         </View> : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={s.body} />}
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating onBack={() => { if (router.canGoBack()) router.back(); else router.replace('/cuenta'); }} />
+      </BackLight>
     </View>
   );
 }

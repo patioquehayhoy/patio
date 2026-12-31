@@ -7,6 +7,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useBackLight } from '@/components/back-light';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
@@ -87,6 +88,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   bottomInset?: number;
   onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
 }) {
+  // Sobre la luz de atrás (tu perfil, en oscuro) el fondo queda transparente para que se vea.
+  const lit = useBackLight();
   // Perfil de prueba (solo en desarrollo): la gente de las reseñas «Dev».
   const demo = isDemoProfileId(id);
   const { theme } = useTheme();
@@ -413,7 +416,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const side = { width: root ? 88 : 44 };
 
   return (
-    <View style={[s.root, { backgroundColor: theme.bg, paddingTop: ins.top }]}>
+    <View style={[s.root, { backgroundColor: lit ? undefined : theme.bg, paddingTop: ins.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       {/* Arriba, su usuario, como Instagram; su nombre va junto a su foto. */}
       <View style={s.nav}>

@@ -140,6 +140,8 @@ function fixture(file, overrides = {}) {
     '@/components/friend-faces': { FriendFaces: 'FriendFaces' },
     '@/lib/friends-by-place': { friendsSpoken: () => '', refreshFriendsByPlace: async () => {}, useFriendsAt: () => [], useFriendsByPlace: () => ({}) },
     '@/components/patio-card-info': { PatioCardInfo: 'PatioCardInfo', PatioCardPrice: 'PatioCardPrice', PatioMetaLine: 'PatioMetaLine' },
+    '@/components/back-light': { BackLight: ({ children }) => children, useBackLight: () => false },
+    '@/components/top-content-fade': { FadeScrollView: 'ScrollView', TopContentFade: 'TopContentFade' },
     ...overrides,
   };
   // Una lista sin nombre se llama «Lista nueva» en todos lados (25 dic 2026): la regla es de

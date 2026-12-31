@@ -2,9 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { goBack } from '@/lib/navigation';
 import { useCallback, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, RefreshControl, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FadeScrollView } from '@/components/top-content-fade';
+import { BackLight } from '@/components/back-light';
 import { CompactButton } from '@/components/compact-button';
 import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row } from '@/components/group';
@@ -111,8 +113,8 @@ export default function NotificacionesScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Actividad" onBack={() => goBack('/cuenta')} />
-      <ScrollView
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
         contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: bottomTabClearance(insets.bottom) }}
         showsVerticalScrollIndicator={false}
@@ -186,8 +188,10 @@ export default function NotificacionesScreen() {
         )}
         {/* Como la Actividad de Instagram: al final, «Sugerencias para ti». */}
         <PeopleSuggestions plain={false} />
-      </ScrollView>
-      <BottomTabBar variant="foodie" />
+      </FadeScrollView>
+      <NavBar floating title="Actividad" onBack={() => goBack('/cuenta')} />
+      <BottomTabBar variant="foodie" lit={theme.isDark} />
+      </BackLight>
     </View>
   );
 }

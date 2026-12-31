@@ -1,3 +1,5 @@
+import { FadeScrollView } from '@/components/top-content-fade';
+import { BackLight } from '@/components/back-light';
 import { LoadError, RetryLine } from '@/components/load-error';
 import { EmptyState } from '@/components/empty-state';
 import { hasVegetarian } from '@/lib/dish-diet';
@@ -424,6 +426,7 @@ export default function FavoritosScreen() {
   return (
     <View style={[s.container, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
         {patios.length > 0 && (
           <>
               <View style={s.filterWrap}>
@@ -483,7 +486,7 @@ export default function FavoritosScreen() {
         />
       )}
       <View style={s.viewport}>
-      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onLayout={edges.onLayout} onContentSizeChange={edges.onContentSizeChange} ref={scrollRef} contentContainerStyle={{ flexGrow: 1, paddingBottom: selecting ? bottomActionClearance(insets.bottom, selectionBarHeight) : bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}
+      <FadeScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} onLayout={edges.onLayout} onContentSizeChange={edges.onContentSizeChange} ref={scrollRef} contentContainerStyle={{ flexGrow: 1, paddingBottom: selecting ? bottomActionClearance(insets.bottom, selectionBarHeight) : bottomTabClearance(insets.bottom) }} showsVerticalScrollIndicator indicatorStyle={theme.isDark ? 'white' : 'black'}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
         onScrollBeginDrag={() => closeOpenSwipeRow()}
@@ -520,7 +523,7 @@ export default function FavoritosScreen() {
             </TouchableOpacity>
           </Group>
         ) : groups.flatMap(renderGroup)}
-      </ScrollView>
+      </FadeScrollView>
       {showAlphabet && <View pointerEvents="box-none" style={[StyleSheet.absoluteFillObject, { bottom: insets.bottom + 90 }]}><AlphabetIndex letters={INDEX_LETTERS as string[]} activeLetter={activeLetter || letters[0]} onSelect={(letter) => { const target = sectionForLetter(letter, letters); if (target) jumpToLetter(target); }} /></View>}
       </View>
       {selecting ? !saveSheetVisible && !organizerOverlayVisible && <View onLayout={(event) => setSelectionBarHeight(event.nativeEvent.layout.height)} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 8 }}>
@@ -535,7 +538,8 @@ export default function FavoritosScreen() {
           { label: 'Compartir', icon: 'arrow-redo-outline', disabled: !selectedIds.size, onPress: shareSelected },
           { label: 'Dejar de seguir', icon: 'person-remove-outline', disabled: !selectedIds.size, onPress: () => confirmUnfollow([...selectedIds]) },
         ]} />
-      </View> : <BottomTabBar variant="foodie" />}
+      </View> : <BottomTabBar variant="foodie" lit={theme.isDark} />}
+      </BackLight>
       <ActionSheet
         visible={!!actionsFor}
         anchorRef={rowAnchor}

@@ -128,8 +128,7 @@ export default function Plan() {
   return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
     <Stack.Screen options={{ headerShown: false }} />
     <BackLight>
-    <NavBar onBack={() => goBack('/perfil')} />
-    <FadeScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+    <FadeScrollView top={insets.top} under={Layout.nav} showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
       {/* Pro se ofrece solo con el cobro encendido; con Pro activo se muestra
           como tu plan. */}
       <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(available ? 'Elige tu plan' : 'Tu plan')}</Text>
@@ -182,6 +181,7 @@ export default function Plan() {
       </View>}
       {notice ? <Text accessibilityLiveRegion="polite" style={[s.legal, { color: theme.textSecondary }]}>{noWidow(notice)}</Text> : null}
     </FadeScrollView>
+    <NavBar floating onBack={() => goBack('/perfil')} />
     </BackLight>
   </View>;
 }

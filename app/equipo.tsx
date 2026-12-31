@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, RefreshControl, ScrollView, Share, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, RefreshControl, Share, StyleSheet, Text, TextInput, TouchableOpacity } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FadeScrollView } from '@/components/top-content-fade';
+import { BackLight } from '@/components/back-light';
 import { LoadError } from '@/components/load-error';
 import { Segmented } from '@/components/choice';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
@@ -144,8 +146,8 @@ export default function EquipoScreen() {
   return (
     <KeyboardAvoidingView style={[s.root, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Equipo" onBack={() => router.canGoBack() ? router.back() : router.replace('/perfil')} />
-      <ScrollView
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav}
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={() => closeOpenSwipeRow()}
         onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)}
@@ -245,7 +247,9 @@ export default function EquipoScreen() {
             )}
           </>
         )}
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating title="Equipo" onBack={() => router.canGoBack() ? router.back() : router.replace('/perfil')} />
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }

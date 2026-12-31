@@ -59,6 +59,7 @@ function screenFixture(kind, { signedIn = true, failRead = false, missing = fals
   const native = Object.fromEntries(['ActivityIndicator', 'Image', 'ScrollView', 'Text', 'TouchableOpacity', 'View'].map((name) => [name, name]));
   const mocks = {
     react,
+    '@/components/back-light': { BackLight: ({ children }) => children, useBackLight: () => false },
     'react/jsx-runtime': { jsx, jsxs: jsx },
     'react-native': { ...native, Alert: { alert: (...args) => alerts.push(args) }, Share: { share: async () => {} }, StyleSheet: { create: (style) => style, hairlineWidth: 0.5 }, useWindowDimensions: () => ({ width: 390, height: 844 }) },
     // El perfil también muestra sus fotos y reseñas (2026-11-15).

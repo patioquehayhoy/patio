@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { hasUnseenFoodieActivity } from '@/lib/activity-feed';
 import { prefetchSettings } from '@/lib/settings-state';
+import { BackLight } from '@/components/back-light';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Button } from '@/components/button';
 import { Loading } from '@/components/loading';
@@ -46,6 +47,7 @@ export default function CuentaScreen() {
   return (
     <View style={s.root}>
       <Stack.Screen options={{ headerShown: false, presentation: 'card' }} />
+      <BackLight>
       {userId ? (
         <ProfileView id={userId} root hasNews={hasNews} bottomInset={bottomTabClearance(insets.bottom)} onScroll={onScroll} />
       ) : userId === null ? (
@@ -65,7 +67,8 @@ export default function CuentaScreen() {
       ) : (
         <Loading label="Cargando perfil" shape={<ProfileShape />} top={insets.top + Layout.nav} />
       )}
-      <BottomTabBar variant="foodie" />
+      <BottomTabBar variant="foodie" lit={theme.isDark} />
+      </BackLight>
     </View>
   );
 }

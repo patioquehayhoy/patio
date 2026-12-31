@@ -587,7 +587,9 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       )}
       </View>
       {/* Arriba, su usuario, como Instagram; su nombre va junto a su foto. */}
-      <View style={[s.nav, s.navFloat]}>
+      {/* Flota sobre la lista: lo absoluto se mide desde la orilla de la vista, sin su `paddingTop`, así que baja la hora a mano
+          (QA de Parco, 31 dic 2026: el engrane y la campana se subían a la hora). */}
+      <View style={[s.nav, s.navFloat, { top: ins.top }]}>
         <View style={side}>
           {!root && (
             <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={back}>

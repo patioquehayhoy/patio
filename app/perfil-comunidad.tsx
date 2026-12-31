@@ -3,7 +3,7 @@ import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/button';
@@ -11,6 +11,7 @@ import { TextButton } from '@/components/text-button';
 import { NavBar } from '@/components/nav-bar';
 import { removeAvatarFile, uploadAvatar } from '@/lib/avatar';
 import { LoadError } from '@/components/load-error';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { saveAuthMeta } from '@/lib/place-outbox';
 import { supabase } from '@/lib/supabase';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
@@ -206,8 +207,8 @@ export default function CommunityProfileScreen() {
     <KeyboardAvoidingView style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
       {/* Como Instagram: el título va en la barra y todo empieza arriba, sin hueco. */}
-      <NavBar title={hasName ? 'Editar perfil' : 'Tu perfil'} onBack={() => router.back()} />
-      {failed ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar tu perfil" onRetry={() => setAttempt((value) => value + 1)} /></View> : <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+      <View style={s.fill}>
+      {failed ? <View style={[s.fill, s.belowNav, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar tu perfil" onRetry={() => setAttempt((value) => value + 1)} /></View> : <FadeScrollView top={insets.top} under={Layout.nav} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
         <View style={s.photo}>
           <TouchableOpacity activeOpacity={0.7}
             style={[s.avatar, { backgroundColor: theme.surface, borderColor: theme.border }]}
@@ -266,13 +267,18 @@ export default function CommunityProfileScreen() {
         {bioLink && <Text style={[s.note, { color: theme.danger }]} accessibilityLiveRegion="polite">{noWidow(BIO_LINK_MESSAGE)}</Text>}
 
         <Button label={hasName ? 'Guardar' : 'Continuar'} busy={busy} disabled={!loaded} onPress={save} accessibilityLabel={busy ? 'Guardando perfil' : hasName ? 'Guardar' : 'Continuar'} style={s.button} />
-      </ScrollView>}
+      </FadeScrollView>}
+      <NavBar floating title={hasName ? 'Editar perfil' : 'Tu perfil'} onBack={() => router.back()} />
+      </View>
     </KeyboardAvoidingView>
   );
 }
 
 const s = StyleSheet.create({
   root: { flex: 1 },
+  // Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026).
+  fill: { flex: 1 },
+  belowNav: { paddingTop: Layout.nav },
   content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
   photo: { alignItems: 'center', marginBottom: 24 },
   avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },

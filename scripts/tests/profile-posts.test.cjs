@@ -32,7 +32,7 @@ test('the profile is laid out like Instagram: photo beside the numbers, icon tab
   // y seguidos abren la lista (Parco, 22 dic 2026).
   assert.match(profile, /\[counts\.reviews, counts\.reviews === 1 \? 'reseña' : 'reseñas', 'resenas'\]/);
   assert.match(profile, /onPress=\{list === 'resenas' \? showReviews : \(\) => router\.push\(\{ pathname: '\/foodie\/seguidores'/);
-  assert.match(profile, /setPicked\('resenas'\);\s+scrollRef\.current\?\.scrollTo\(\{ y: tabsY\.current, animated: true \}\);/);
+  assert.match(profile, /setPicked\('resenas'\);\s+scrollRef\.current\?\.scrollTo\(\{ y: tabsY\.current - covered\.current, animated: true \}\);/);
   assert.match(profile, /key: 'fotos', label: 'Fotos', icon: 'cuadricula', iconOn: 'cuadricula'/, 'Fotos: the 3×3 grid icon, like Instagram');
   // Reseñas primero (Parco y Jev, 22 dic 2026): una reseña sin foto no sale en Fotos. Abre en la
   // primera que tiene algo y, sin nada, en la primera.

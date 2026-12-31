@@ -1,9 +1,11 @@
 import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { EmptyState } from '@/components/empty-state';
 import { Group, IconTile, Row, Tile } from '@/components/group';
@@ -92,8 +94,9 @@ export default function DishLikesScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Me gusta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/resenas'))} icon="close" backLabel="Cerrar" />
-      <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Group plain>
           <Row
             lead={headerPhoto ? <Tile><Image source={{ uri: headerPhoto }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" transition={0} accessible={false} /></Tile> : <IconTile icon={aviso ? 'megaphone-outline' : 'restaurant-outline'} />}
@@ -122,7 +125,9 @@ export default function DishLikesScreen() {
             ))}
           </Group>
         )}
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar title="Me gusta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/resenas'))} floating={true} icon="close" backLabel="Cerrar" />
+      </BackLight>
     </View>
   );
 }

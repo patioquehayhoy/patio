@@ -1,6 +1,8 @@
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { BusinessWhereEditor } from '@/components/business-where-editor';
 import { NavBar } from '@/components/nav-bar';
 import { goBack } from '@/lib/navigation';
@@ -16,10 +18,13 @@ export default function DondeVendesScreen() {
   const insets = useSafeAreaInsets();
   return (
     <View style={[s.container, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
-      <NavBar title="Dónde vendes" onBack={() => goBack('/perfil-editar')} />
-      <ScrollView contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={s.content} showsVerticalScrollIndicator={false}>
         <BusinessWhereEditor colors={theme} negocioId={getFonditaId()} />
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating title="Dónde vendes" onBack={() => goBack('/perfil-editar')} />
+      </BackLight>
     </View>
   );
 }

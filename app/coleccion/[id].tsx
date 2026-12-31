@@ -18,6 +18,7 @@ import { PlaceNote, PlaceRow, usePlaceActions } from '@/components/place-list';
 import { PushScreen, usePushBack } from '@/components/push-screen';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch } from '@/components/swipe-row';
 import { TextButton } from '@/components/text-button';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { rememberAfterSignIn, takeAfterSignIn, type AfterSignIn } from '@/lib/after-sign-in';
 import { track } from '@/lib/analytics';
 import {
@@ -404,27 +405,20 @@ function CollectionPage() {
 
   if (!item || loadState !== 'ready') return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
     <Stack.Screen options={{ headerShown: false }} />
-    <NavBar onBack={back} style={s.nav} />
-    {loadState === 'loading' ? <Loading label="Cargando lista" shape={<ListShape rows={5} label={false} intro={2} />} /> : loadState === 'error'
-      ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar la lista" onRetry={() => { setLoadState('loading'); void load(); }} /></View>
-      : <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>}
+    <View style={s.fill}>
+      {loadState === 'loading' ? <View style={s.state}><Loading label="Cargando lista" shape={<ListShape rows={5} label={false} intro={2} />} /></View> : loadState === 'error'
+        ? <View style={[s.state, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar la lista" onRetry={() => { setLoadState('loading'); void load(); }} /></View>
+        : <View style={[s.state, { paddingBottom: insets.bottom }]}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>}
+      <NavBar floating onBack={back} />
+    </View>
   </View>;
   const saved = savesLine(saves);
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar onBack={back} style={s.nav} right={keyboard
-        ? <TextButton label="Listo" tone="accent" accessibilityLabel="Terminar de escribir" onPress={() => Keyboard.dismiss()} />
-        : (
-          // Arriba a la derecha, como en la ficha: «···» y compartir en su círculo de vidrio (6 dic 2026).
-          <View style={s.navActions}>
-            <TouchableOpacity activeOpacity={Press.control} ref={moreRef} accessibilityRole="button" accessibilityLabel="Acciones de la lista" style={s.navButton} onPress={() => { Haptics.selectionAsync().catch(() => {}); setActionsOpen(true); }}>
-              <Ionicons name="ellipsis-horizontal" size={IconSize.control} color={theme.text} />
-            </TouchableOpacity>
-            {!!patios.length && <GlassIcon name="arrow-redo-outline" label="Compartir lista" busy={busy} onPress={() => { void share(); }} />}
-          </View>
-        )} />
-      <ScrollView
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <View style={s.fill}>
+      <FadeScrollView top={insets.top} under={Layout.nav}
         ref={scrollRef}
         onLayout={(event) => { scrollTop.current = event.nativeEvent.layout.y; }}
         onScroll={(event) => { scrollY.current = event.nativeEvent.contentOffset.y; }}
@@ -435,7 +429,7 @@ function CollectionPage() {
         keyboardShouldPersistTaps="handled"
         onScrollBeginDrag={() => closeOpenSwipeRow()}
         onTouchStart={(event) => closeSwipeRowOnTouch(event.nativeEvent.pageX, event.nativeEvent.pageY)}
-        contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
+        contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
         <TextInput
           accessibilityLabel="Nombre de la lista"
           value={title}
@@ -489,7 +483,19 @@ function CollectionPage() {
         )}
         {/* «Agregar lugares» en texto naranja, como «Listo»: sin botón grande (Parco: «chafa»). */}
         <TextButton icon="add" tone="accent" label="Agregar lugares" accessibilityLabel="Agregar lugares a la lista" style={patios.length ? s.add : s.addFirst} onPress={addPlaces} />
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating onBack={back} right={keyboard
+        ? <TextButton label="Listo" tone="accent" accessibilityLabel="Terminar de escribir" onPress={() => Keyboard.dismiss()} />
+        : (
+          // Arriba a la derecha, como en la ficha: «···» y compartir en su círculo de vidrio (6 dic 2026).
+          <View style={s.navActions}>
+            <TouchableOpacity activeOpacity={Press.control} ref={moreRef} accessibilityRole="button" accessibilityLabel="Acciones de la lista" style={s.navButton} onPress={() => { Haptics.selectionAsync().catch(() => {}); setActionsOpen(true); }}>
+              <Ionicons name="ellipsis-horizontal" size={IconSize.control} color={theme.text} />
+            </TouchableOpacity>
+            {!!patios.length && <GlassIcon name="arrow-redo-outline" label="Compartir lista" busy={busy} onPress={() => { void share(); }} />}
+          </View>
+        )} />
+      </View>
       {actions.element}
       <ActionSheet
         visible={actionsOpen}
@@ -556,7 +562,9 @@ const NOTE_SLOP = { top: 6, bottom: 12 };
 
 const s = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Layout.screen },
-  nav: { marginHorizontal: -Layout.screen },
+  // La envoltura llega a las orillas; el margen lo pone el contenido.
+  fill: { flex: 1, marginHorizontal: -Layout.screen },
+  state: { flex: 1, paddingTop: Layout.nav, paddingHorizontal: Layout.screen },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   title: { ...Type.story, marginTop: 4, padding: 0 },

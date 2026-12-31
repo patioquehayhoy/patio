@@ -2,9 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { goBack as leave } from '@/lib/navigation';
 import { useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Linking, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Linking, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
@@ -109,6 +111,8 @@ export default function SoporteScreen() {
     else if (topic) setTopic(null);
     else leave('/ajustes');
   };
+  // En iOS la barra va como inset: sin esto, los botones de abajo quedan fuera de la pantalla.
+  const underBar = Platform.OS === 'ios' ? insets.top + Layout.nav : 0;
   const navTitle = contact ? 'Escríbenos' : reason ? topic?.title : topic ? topic.title : 'Ayuda';
   const optionRow = (key: string, title: string, onPress: () => void, hint?: string, icon?: keyof typeof Ionicons.glyphMap) => (
     <Row key={key} lead={icon ? <IconTile icon={icon} /> : undefined} title={title} sub={hint} chevron onPress={onPress} />
@@ -117,22 +121,23 @@ export default function SoporteScreen() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title={navTitle} onBack={goBack} />
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
 
       {!topic ? (
-        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+        <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
           <GroupLabel first>Algo no funciona</GroupLabel>
           <Group>{topics.map((item) => optionRow(item.id, item.title, () => setTopic(item), item.hint, item.icon))}</Group>
           <GroupLabel>Ideas</GroupLabel>
           <Group>{optionRow(IDEAS.id, IDEAS.title, () => setTopic(IDEAS), IDEAS.hint, IDEAS.icon)}</Group>
           <Text style={[s.credits, { color: theme.textMute }]}>{noWidow('Icono de tacos: Freepik en Flaticon.')}</Text>
-        </ScrollView>
+        </FadeScrollView>
       ) : !reason ? (
-        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+        <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
           <Group style={s.firstGroup}>{(topic.id === IDEAS.id ? [...topic.reasons, { title: 'Otra idea' }] : [...topic.reasons, OTHER]).map((item) => optionRow(item.title, item.title, () => pickReason(item)))}</Group>
-        </ScrollView>
+        </FadeScrollView>
       ) : !contact ? (
-        <ScrollView contentContainerStyle={[s.content, s.fill, { paddingBottom: insets.bottom + 16 }]}>
+        <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, s.fill, { paddingBottom: insets.bottom + 16 + underBar }]}>
           <Group padded style={s.firstGroup}>
             <Text style={[s.answerTitle, { color: theme.text }]}>{noWidow(reason.title)}</Text>
             <Text style={[s.answerBody, { color: theme.textSecondary }]}>{noWidow(reason.answer ?? '')}</Text>
@@ -140,9 +145,9 @@ export default function SoporteScreen() {
           <View style={{ flex: 1 }} />
           <Button label="Ya quedó, gracias" tone="ink" onPress={() => leave('/ajustes')} style={s.send} />
           <Button label="Necesito más ayuda" tone="neutral" onPress={() => setWriting(true)} style={s.send} />
-        </ScrollView>
+        </FadeScrollView>
       ) : (
-        <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, s.fill, { paddingBottom: insets.bottom + 16 }]}>
+        <FadeScrollView top={insets.top} under={Layout.nav} keyboardShouldPersistTaps="handled" contentContainerStyle={[s.content, s.fill, { paddingBottom: insets.bottom + 16 + underBar }]}>
           <Group style={s.firstGroup}><Row lead={<IconTile icon={topic.icon} />} title={reason.title} strong sub={topic.title} /></Group>
           {topic.askFrequency && !changeType && <>
             <GroupLabel>¿Cada cuánto pasa?</GroupLabel>
@@ -173,8 +178,10 @@ export default function SoporteScreen() {
           <View style={{ flex: 1 }} />
           <Button label="Enviar por correo" disabled={!canSend} style={s.send}
             onPress={() => { void Linking.openURL(encodedMail).catch(() => Alert.alert(noWidow('No pudimos abrir el correo'), noWidow(`Puedes escribirnos a ${SUPPORT_EMAIL}.`))); }} />
-        </ScrollView>
+        </FadeScrollView>
       )}
+      <NavBar floating title={navTitle} onBack={goBack} />
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }

@@ -8,7 +8,7 @@ import { PushScreen, usePushBack } from '@/components/push-screen';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ClampedNote } from '@/components/clamped-note';
@@ -25,6 +25,7 @@ import { fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
 import { PlaceName, PlaceNote, PlaceRow, usePlaceActions } from '@/components/place-list';
 import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { getReviewsByAuthor, type AuthorReview } from '@/lib/ratings';
 import { demoReviewsByAuthor } from '@/lib/controllers/usePatioDetailController';
 import { track } from '@/lib/analytics';
@@ -166,25 +167,14 @@ function PublicCollection() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar onBack={back} style={s.nav} right={item ? (
-        // Como en la ficha (6 dic 2026): «···» y, a la orilla, compartir en su círculo de vidrio.
-        <View style={s.navActions}>
-          {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.ownerId} authorName={ownerName || undefined} onBlocked={blocked} />}
-          {/* Guardar arriba, junto a compartir (Parco, 16 dic 2026): sin botón grande en la lista.
-              Guardada, el ícono lleno en acento. */}
-          {!own && (
-            <GlassIcon name={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? theme.accent : undefined} selected={saved}
-              label={saved ? 'Quitar de tus listas guardadas' : 'Guardar lista'} onPress={() => { void toggleSaved(); }} />
-          )}
-          <GlassIcon name="arrow-redo-outline" label="Compartir lista" onPress={share} />
-        </View>
-      ) : undefined} />
-      {state === 'loading' ? <Loading label="Cargando lista" shape={<ListShape rows={5} label={false} />} style={s.places} /> : state !== 'ready' ? (
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <View style={s.fill}>
+      {state === 'loading' ? <View style={s.state}><Loading label="Cargando lista" shape={<ListShape rows={5} label={false} />} style={s.places} /></View> : state !== 'ready' ? (
         state === 'error'
-          ? <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar esta lista" onRetry={() => { void load(); }} /></View>
-          : <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>
+          ? <View style={[s.state, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar esta lista" onRetry={() => { void load(); }} /></View>
+          : <View style={[s.state, { paddingBottom: insets.bottom }]}><EmptyState icon="list-outline" title="Esta lista no está disponible" /></View>
       ) : item && (
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }} scrollEventThrottle={16}
+        <FadeScrollView top={insets.top} under={Layout.nav} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} scrollEventThrottle={16}
           onScroll={savedToast ? (event) => {
             const y = event.nativeEvent.contentOffset.y;
             if (toastScrollY.current === null) toastScrollY.current = y;
@@ -222,8 +212,22 @@ function PublicCollection() {
             </Group>
           )}
           {!places.length && <Text style={[s.empty, { color: theme.textSecondary }]}>{noWidow('Esta lista todavía no tiene lugares disponibles.')}</Text>}
-        </ScrollView>
+        </FadeScrollView>
       )}
+      <NavBar floating onBack={back} right={item ? (
+        // Como en la ficha (6 dic 2026): «···» y, a la orilla, compartir en su círculo de vidrio.
+        <View style={s.navActions}>
+          {!own && <ContentSafetyMenu targetType="collection" targetId={item.id} authorId={item.ownerId} authorName={ownerName || undefined} onBlocked={blocked} />}
+          {/* Guardar arriba, junto a compartir (Parco, 16 dic 2026): sin botón grande en la lista.
+              Guardada, el ícono lleno en acento. */}
+          {!own && (
+            <GlassIcon name={saved ? 'bookmark' : 'bookmark-outline'} color={saved ? theme.accent : undefined} selected={saved}
+              label={saved ? 'Quitar de tus listas guardadas' : 'Guardar lista'} onPress={() => { void toggleSaved(); }} />
+          )}
+          <GlassIcon name="arrow-redo-outline" label="Compartir lista" onPress={share} />
+        </View>
+      ) : undefined} />
+      </View>
       {savedToast && <Toast icon="bookmark-outline" text="Guardada en tus listas" bottom={insets.bottom + 16} onClose={() => setSavedToast(false)} />}
       {placeActions.element}
     </View>
@@ -235,7 +239,9 @@ const AUTHOR_SLOP = { top: 12, bottom: 12 };
 
 const s = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Layout.screen },
-  nav: { marginHorizontal: -Layout.screen },
+  // La envoltura llega a las orillas; el margen lo pone el contenido.
+  fill: { flex: 1, marginHorizontal: -Layout.screen },
+  state: { flex: 1, paddingTop: Layout.nav, paddingHorizontal: Layout.screen },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   title: { ...Type.story, marginTop: 4 },
   // Quien la armó, como en la referencia: su círculo de 20 y su nombre en gris, a 8.

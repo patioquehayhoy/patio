@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { hasUnseenFoodieActivity } from '@/lib/activity-feed';
 import { prefetchSettings } from '@/lib/settings-state';
-import { BackLight } from '@/components/back-light';
+import { BackLight, useGlow } from '@/components/back-light';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Button } from '@/components/button';
 import { Loading } from '@/components/loading';
@@ -27,6 +27,7 @@ const DEV_PROFILE = __DEV__ ? DEMO_ME.id : null;
 
 export default function CuentaScreen() {
   const { theme } = useTheme();
+  const glow = useGlow();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
   const { onScroll } = useTabBarScroll();
@@ -67,7 +68,8 @@ export default function CuentaScreen() {
       ) : (
         <Loading label="Cargando perfil" shape={<ProfileShape />} top={insets.top + Layout.nav} />
       )}
-      <BottomTabBar variant="foodie" lit={theme.isDark} />
+      {/* Con la luz, sin desvanecido abajo: el de la luz pintaba de naranja la orilla de las fotos (QA de Parco, 31 dic 2026). */}
+      <BottomTabBar variant="foodie" lit={theme.isDark} fade={!(theme.isDark && glow)} />
       </BackLight>
     </View>
   );

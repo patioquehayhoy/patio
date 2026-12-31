@@ -2,11 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
 import { router, Stack } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BoxButton, Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { GlassIcon } from '@/components/glass-icon';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { getProStatus } from '@/lib/business-pro';
 import { MAX_PAGES } from '@/lib/controllers/useFotoMenuController';
 import { latestMenuSeed, loadMenuHistory } from '@/lib/controllers/useMenuHistoryController';
@@ -72,7 +73,8 @@ export default function CrearScreen() {
       <View style={s.nav}>
         <GlassIcon name="close" label="Cerrar" onPress={close} />
       </View>
-      <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <FadeScrollView color={c.bg} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         <Text style={s.title} accessibilityRole="header">Crear</Text>
 
         <GroupLabel style={s.firstLabel}>Menú de hoy</GroupLabel>
@@ -112,7 +114,7 @@ export default function CrearScreen() {
               onPress={() => router.replace('/aviso-especial')} accessibilityLabel={`Promoción. 24 horas en tu ficha. Te quedan ${promoLeft} de ${PLANS.pro.specialNotices} este mes`} />
           )}
         </Group>
-      </ScrollView>
+      </FadeScrollView>
     </View>
   );
 }

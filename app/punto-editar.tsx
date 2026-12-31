@@ -3,7 +3,7 @@ import * as Location from 'expo-location';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { goBack } from '@/lib/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionBar } from '@/components/action-bar';
@@ -16,6 +16,7 @@ import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { LoadError } from '@/components/load-error';
 import { Loading } from '@/components/loading';
 import { FormShape } from '@/components/placeholder';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { deletePunto, loadWhereTheySell, savePunto } from '@/lib/business-places';
 import { newId } from '@/lib/request-id';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
@@ -143,17 +144,18 @@ export default function PuntoEditarScreen() {
   };
 
   return (
-    <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={[s.root, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar style={{ marginTop: insets.top }} onBack={() => goBack('/mi-patio')} />
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <View style={s.fill}>
       {loading ? (
-        <Loading label="Cargando el lugar" shape={<FormShape title fields={3} />} style={s.content} />
+        <View style={s.belowNav}><Loading label="Cargando el lugar" shape={<FormShape title fields={3} />} style={s.content} /></View>
       ) : failed ? (
-        <View style={[s.failed, { paddingBottom: insets.bottom }]}>
+        <View style={[s.failed, s.belowNav, { paddingBottom: insets.bottom }]}>
           <LoadError title={dia ? 'No pudimos cargar este lugar' : 'No pudimos cargar esta sucursal'} onRetry={() => { setLoading(true); setFailed(false); setTries((value) => value + 1); }} />
         </View>
       ) : (
-        <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+        <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
           <Text style={s.title} accessibilityRole="header">{noWidow(id ? (dia ? 'Lugar' : 'Sucursal') : dia ? 'Agregar lugar' : 'Agregar sucursal')}</Text>
           <Text style={s.help}>{noWidow(dia ? 'Dónde te encuentran esos días. Ese día, tu pin del mapa se pone aquí.' : 'Otro lugar donde vendes lo mismo. Sale en el mapa y en tu ficha.')}</Text>
 
@@ -198,8 +200,10 @@ export default function PuntoEditarScreen() {
           {!!id && (
             <TextButton label={dia ? 'Eliminar este lugar' : 'Eliminar esta sucursal'} tone="danger" onPress={remove} disabled={saving || removing} style={s.delete} />
           )}
-        </ScrollView>
+        </FadeScrollView>
       )}
+      <NavBar floating onBack={() => goBack('/mi-patio')} />
+      </View>
       {!loading && !failed && (
         <ActionBar>
           <Button label={blockedBy ?? 'Guardar'} busy={saving} disabled={!!blockedBy || removing} onPress={() => { void save(); }} />
@@ -212,6 +216,8 @@ export default function PuntoEditarScreen() {
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
+    fill: { flex: 1 },
+    belowNav: { paddingTop: Layout.nav },
     content: { paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: Layout.section },
     // Mientras carga, el espacio de la lista: la barra de abajo se queda abajo.
     failed: { flex: 1, justifyContent: 'center', paddingHorizontal: Layout.screen },

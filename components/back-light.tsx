@@ -61,7 +61,9 @@ export function BackLight({ children, follow, reveal }: { children: ReactNode; f
 
   const shown = useMemo(() => (reveal ? Animated.multiply(rise, reveal) : rise), [reveal, rise]);
 
-  if (!theme.isDark || !glow) return <>{children}</>;
+  // Apagada, el mismo envoltorio: así lo que flota arriba (`NavBar floating`) queda en el mismo lugar con y sin luz. Sin él,
+  // con «Brillo» apagado la «‹» de Ajustes subía hasta la hora (QA de Parco, 31 dic 2026).
+  if (!theme.isDark || !glow) return follow ? <>{children}</> : <View style={s.fill}>{children}</View>;
   return (
     <LitContext.Provider value={true}>
       <Animated.View

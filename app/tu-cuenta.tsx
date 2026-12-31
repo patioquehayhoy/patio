@@ -1,8 +1,10 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { NavBar } from '@/components/nav-bar';
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { getBlockedUsers } from '@/lib/content-safety';
@@ -45,8 +47,9 @@ export default function YourAccountScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Tu cuenta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/ajustes'))} />
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
         <SettingsGroup c={sc} flush>
           <SettingsRow c={sc} icon="mail-outline" title="Correo" sub={email ?? undefined} />
           {blocked > 0 && <SettingsRow c={sc} icon="ban-outline" title="Cuentas bloqueadas" sub={`${blocked}`} onPress={() => router.push('/privacidad')} />}
@@ -57,7 +60,9 @@ export default function YourAccountScreen() {
         <SettingsGroup c={sc}>
           <SettingsRow c={sc} icon="trash-outline" title="Eliminar cuenta" danger onPress={() => router.push('/eliminar-cuenta')} />
         </SettingsGroup>
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating title="Tu cuenta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/ajustes'))} />
+      </BackLight>
     </View>
   );
 }

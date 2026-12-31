@@ -1,8 +1,10 @@
 import { router, Stack } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { BusinessTypePicker, typesFromLabels } from '@/components/business-type-picker';
 import { LoadError } from '@/components/load-error';
 import { Loading } from '@/components/loading';
@@ -87,9 +89,9 @@ export default function TipoLugarScreen() {
   return (
     <View style={[s.container, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Tipo de lugar" onBack={() => (router.canGoBack() ? router.back() : goBack('/perfil-editar'))}
-        right={saved && !locked ? <TextButton label="Listo" tone="accent" busy={saving} onPress={() => { void save(); }} /> : undefined} />
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
         {failed ? (
           <LoadError title="No pudimos ver tu tipo de lugar" onRetry={() => { setFailed(false); setAttempt((n) => n + 1); }} />
         ) : !saved ? (
@@ -102,7 +104,10 @@ export default function TipoLugarScreen() {
             <BusinessTypePicker tipos={choice.tipos} otroGiro={choice.otroGiro} onChange={setChoice} disabled={locked} />
           </>
         )}
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating title="Tipo de lugar" onBack={() => (router.canGoBack() ? router.back() : goBack('/perfil-editar'))}
+        right={saved && !locked ? <TextButton label="Listo" tone="accent" busy={saving} onPress={() => { void save(); }} /> : undefined} />
+      </BackLight>
     </View>
   );
 }

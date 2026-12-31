@@ -1,8 +1,10 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { LoadError } from '@/components/load-error';
 import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row } from '@/components/group';
@@ -81,8 +83,9 @@ export default function RegistroActividadScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Registro de actividad" onBack={() => router.canGoBack() ? router.back() : router.replace('/equipo')} />
-      <ScrollView
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
         contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}
         showsVerticalScrollIndicator={false}>
@@ -115,7 +118,9 @@ export default function RegistroActividadScreen() {
             <Text style={s.footnote}>{noWidow('Se guardan los últimos 180 días.')}</Text>
           </>
         )}
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating title="Registro de actividad" onBack={() => router.canGoBack() ? router.back() : router.replace('/equipo')} />
+      </BackLight>
     </View>
   );
 }

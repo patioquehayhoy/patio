@@ -1,8 +1,10 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Field } from '@/components/field';
@@ -72,10 +74,11 @@ export default function CodigoScreen() {
   };
 
   return (
-    <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={[s.root, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar style={{ marginTop: insets.top }} onBack={close} />
-      <ScrollView contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
         <Text style={s.title} accessibilityRole="header">{noWidow('Código de invitación')}</Text>
         <Text style={s.help}>{noWidow(business ? 'Si otro negocio te invitó, escribe aquí su código.' : 'Si alguien te invitó a Patio, escribe aquí su código.')}</Text>
         <Group padded>
@@ -94,10 +97,12 @@ export default function CodigoScreen() {
           />
         </Group>
         {error ? <Text style={s.error} accessibilityRole="alert">{noWidow(error)}</Text> : null}
-      </ScrollView>
+      </FadeScrollView>
       <ActionBar>
         <Button label="Usar código" busy={busy} disabled={!code} onPress={() => { void submit(); }} />
       </ActionBar>
+      <NavBar floating onBack={close} />
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }

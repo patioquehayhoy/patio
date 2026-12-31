@@ -4,10 +4,11 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Image as PhotoImage } from 'expo-image';
 import * as ImagePicker from 'expo-image-picker';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { Alert, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useBackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
@@ -344,6 +345,10 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const scrollRef = useRef<ScrollView>(null);
   const scrollY = useRef(0);
   const viewport = useRef(0);
+  // Lo que tapa arriba (la hora y la barra): la lista pasa por detrás y se desvanece (QA de Parco, 31 dic 2026). En las
+  // cuentas, lo visible empieza ahí; en iOS el desplazamiento en reposo es −inset.
+  const covered = useRef(0);
+  covered.current = ins.top + Layout.nav;
   const gridY = useRef(0);
   const tiles = useRef<Record<string, View | null>>({});
   const [hiddenTile, setHiddenTile] = useState<string | null>(null);
@@ -357,8 +362,10 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       const index = all.findIndex((item) => item.zoom === key);
       if (index < 0 || !scrollRef.current) return;
       const top = gridY.current + Math.floor(index / 3) * (height + GRID_GAP);
-      if (top >= scrollY.current && top + height <= scrollY.current + viewport.current) return;
-      scrollRef.current.scrollTo({ y: Math.max(0, top - (viewport.current - height) / 2), animated: false });
+      const inset = covered.current;
+      if (top >= scrollY.current + inset && top + height <= scrollY.current + viewport.current) return;
+      const lowest = Platform.OS === 'ios' ? -inset : 0;
+      scrollRef.current.scrollTo({ y: Math.max(lowest, top - inset - (viewport.current - inset - height) / 2), animated: false });
       await nextFrame();
     },
   }), []);
@@ -385,7 +392,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   const tabsY = useRef(0);
   const showReviews = () => {
     setPicked('resenas');
-    scrollRef.current?.scrollTo({ y: tabsY.current, animated: true });
+    scrollRef.current?.scrollTo({ y: tabsY.current - covered.current, animated: true });
   };
 
   // En la pestaña Reseñas, las fotos bajan conforme te acercas (dos pantallas adelante).
@@ -418,23 +425,8 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   return (
     <View style={[s.root, { backgroundColor: lit ? undefined : theme.bg, paddingTop: ins.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      {/* Arriba, su usuario, como Instagram; su nombre va junto a su foto. */}
-      <View style={s.nav}>
-        <View style={side}>
-          {!root && (
-            <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={back}>
-              <Ionicons name="chevron-back" size={20} color={theme.text} />
-            </TouchableOpacity>
-          )}
-        </View>
-        {profile?.handle ? (
-          <Text style={[s.navTitle, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} accessibilityRole="header" allowFontScaling={true}>{profile.handle}</Text>
-        ) : <View style={s.navTitle} />}
-        <View style={[side, s.navRight]}>
-          {root ? rootActions : profile && !own && <ContentSafetyMenu targetType="profile" targetId={profile.user_id} authorId={profile.user_id} authorName={author.name} followsYou={followsMe} onBlocked={blocked} onRemovedFollower={removedFollower} />}
-        </View>
-      </View>
-      {state === 'loading' ? <Loading label="Cargando perfil" shape={<ProfileShape />} /> : state !== 'ready' ? (
+      <View style={[s.fill, state !== 'ready' && state !== 'loading' && { paddingTop: Layout.nav }]}>
+      {state === 'loading' ? <Loading label="Cargando perfil" shape={<ProfileShape />} top={Layout.nav} /> : state !== 'ready' ? (
         root && state === 'missing' ? (
           // Tu perfil todavía no tiene nombre: el primer paso es ponérselo.
           <View style={s.head}>
@@ -457,7 +449,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
             : <View style={{ flex: 1, paddingBottom: bottomInset ?? ins.bottom }}><EmptyState icon="person-outline" title="Este perfil no está disponible" /></View>
         )
       ) : profile && (
-        <ScrollView ref={scrollRef} onLayout={(event) => { viewport.current = event.nativeEvent.layout.height; }}
+        <FadeScrollView ref={scrollRef} top={ins.top} under={Layout.nav} onLayout={(event) => { viewport.current = event.nativeEvent.layout.height; }}
           contentContainerStyle={{ paddingBottom: bottomInset ?? ins.bottom + Layout.end }} onScroll={handleScroll} scrollEventThrottle={16} showsVerticalScrollIndicator={false}>
           {/* Como Instagram: su foto a la izquierda y, a su lado, su nombre y sus números. */}
           <View style={s.head}>
@@ -589,8 +581,25 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
               </View>
             ) : <EmptyState icon="list-outline" title={isMine ? 'Aquí salen las listas que agregues a tu perfil.' : 'Todavía no hay listas públicas.'} minHeight={240} />)}
           </>}
-        </ScrollView>
+        </FadeScrollView>
       )}
+      </View>
+      {/* Arriba, su usuario, como Instagram; su nombre va junto a su foto. */}
+      <View style={[s.nav, s.navFloat]}>
+        <View style={side}>
+          {!root && (
+            <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={back}>
+              <Ionicons name="chevron-back" size={20} color={theme.text} />
+            </TouchableOpacity>
+          )}
+        </View>
+        {profile?.handle ? (
+          <Text style={[s.navTitle, { color: theme.text }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.76} accessibilityRole="header" allowFontScaling={true}>{profile.handle}</Text>
+        ) : <View style={s.navTitle} />}
+        <View style={[side, s.navRight]}>
+          {root ? rootActions : profile && !own && <ContentSafetyMenu targetType="profile" targetId={profile.user_id} authorId={profile.user_id} authorName={author.name} followsYou={followsMe} onBlocked={blocked} onRemovedFollower={removedFollower} />}
+        </View>
+      </View>
       {!!profile && <>
         <AvatarViewer url={profile.avatar_url} name={author.name} visible={viewing} onClose={() => setViewing(false)} />
         <ActionSheet
@@ -617,6 +626,8 @@ const s = StyleSheet.create({
   emptyAvatar: { width: 80, height: 80, borderRadius: 40, alignItems: 'center', justifyContent: 'center' },
   root: { flex: 1 },
   nav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center' },
+  navFloat: { position: 'absolute', top: 0, left: 0, right: 0 },
+  fill: { flex: 1 },
   navTitle: { ...Type.headline, flex: 1, textAlign: 'center' },
   navRight: { flexDirection: 'row', justifyContent: 'flex-end' },
   navActions: { flexDirection: 'row', alignItems: 'center' },

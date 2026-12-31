@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, AppState, Keyboard, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import { Alert, AppState, Keyboard, KeyboardAvoidingView, Linking, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PhotoBusy } from '@/components/busy';
@@ -11,6 +11,7 @@ import { Loading } from '@/components/loading';
 import { NavBar } from '@/components/nav-bar';
 import { StoryShape } from '@/components/placeholder';
 import { TextButton } from '@/components/text-button';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { PlacePhotoPermissionError, pickPlacePhoto } from '@/lib/place-photo';
 import {
   cleanStory, fetchPlaceStory, isStoryYear, saveStory, STORY_BLOCKS_MAX, STORY_PHOTOS_MAX, STORY_TEXT_MAX, STORY_TOTAL_MAX,
@@ -180,62 +181,63 @@ export default function PlaceStoryEditor() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar onBack={done} right={state === 'ready' ? <TextButton label="Listo" tone="accent" onPress={done} /> : undefined} />
-      {state === 'loading' ? <View style={s.pad}><Loading label="Cargando tu historia" shape={<StoryShape />} /></View> : state === 'error' ? (
-        <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar tu historia" onRetry={() => { setState('loading'); void load(); }} /></View>
-      ) : (
-        <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-          <ScrollView style={s.flex} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + Layout.end }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-            <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(header.title)}</Text>
-            {!!header.byline && <Text style={[s.byline, { color: theme.textSecondary }]}>{noWidow(header.byline)}</Text>}
-            {saveFailed && <RetryLine text="No se guardó tu último cambio" onRetry={() => { void flush(); }} style={s.retry} />}
-            <View style={s.blocks}>
-              {drafts.map((draft) => {
-                const { block } = draft;
-                if (block.t === 'anio') {
-                  const wrong = block.v.length === 4 && !isStoryYear(block.v);
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+        {state === 'loading' ? <View style={[s.pad, s.belowNav]}><Loading label="Cargando tu historia" shape={<StoryShape />} /></View> : state === 'error' ? (
+          <View style={[s.flex, s.belowNav, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar tu historia" onRetry={() => { setState('loading'); void load(); }} /></View>
+        ) : (
+            <FadeScrollView top={insets.top} under={Layout.nav} style={s.flex} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + Layout.end }]} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
+              <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(header.title)}</Text>
+              {!!header.byline && <Text style={[s.byline, { color: theme.textSecondary }]}>{noWidow(header.byline)}</Text>}
+              {saveFailed && <RetryLine text="No se guardó tu último cambio" onRetry={() => { void flush(); }} style={s.retry} />}
+              <View style={s.blocks}>
+                {drafts.map((draft) => {
+                  const { block } = draft;
+                  if (block.t === 'anio') {
+                    const wrong = block.v.length === 4 && !isStoryYear(block.v);
+                    return (
+                      <TextInput key={draft.key} ref={(input) => { inputs.current.set(draft.key, input); }} value={block.v}
+                        onChangeText={(v) => update(draft.key, { t: 'anio', v: v.replace(/\D/g, '').slice(0, 4) })}
+                        // Borrado, se va solo.
+                        onBlur={() => {
+                          const current = draftsRef.current.find((item) => item.key === draft.key)?.block;
+                          if (current?.t === 'anio' && !current.v) without(draft.key);
+                        }}
+                        placeholder="Año" placeholderTextColor={theme.textMute} keyboardType="number-pad" maxLength={4}
+                        style={[s.year, { color: wrong ? theme.danger : theme.text }]}
+                        accessibilityLabel={wrong ? `Año ${block.v}, no es un año válido` : 'Año'} />
+                    );
+                  }
+                  if (block.t === 'foto') {
+                    return (
+                      <TouchableOpacity key={draft.key} activeOpacity={Press.control} disabled={!!draft.uploading} onPress={() => askRemovePhoto(draft.key)}
+                        accessibilityRole="button" accessibilityLabel="Foto" accessibilityHint="Toca para quitarla" accessibilityState={{ busy: !!draft.uploading }}
+                        style={[s.photo, { width, height: Math.round(width * PHOTO_RATIO), backgroundColor: theme.fill }]}>
+                        <Image source={{ uri: draft.uploading ?? block.url }} contentFit="cover" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
+                        {!!draft.uploading && <PhotoBusy />}
+                      </TouchableOpacity>
+                    );
+                  }
                   return (
                     <TextInput key={draft.key} ref={(input) => { inputs.current.set(draft.key, input); }} value={block.v}
-                      onChangeText={(v) => update(draft.key, { t: 'anio', v: v.replace(/\D/g, '').slice(0, 4) })}
-                      // Borrado, se va solo.
-                      onBlur={() => {
-                        const current = draftsRef.current.find((item) => item.key === draft.key)?.block;
-                        if (current?.t === 'anio' && !current.v) without(draft.key);
+                      onChangeText={(v) => {
+                        const others = letters - block.v.length;
+                        update(draft.key, { t: 'texto', v: v.slice(0, Math.min(STORY_TEXT_MAX, STORY_TOTAL_MAX - others)) });
                       }}
-                      placeholder="Año" placeholderTextColor={theme.textMute} keyboardType="number-pad" maxLength={4}
-                      style={[s.year, { color: wrong ? theme.danger : theme.text }]}
-                      accessibilityLabel={wrong ? `Año ${block.v}, no es un año válido` : 'Año'} />
+                      placeholder={draft.key === firstText ? 'Cuéntala como se la contarías a alguien.' : 'Escribe aquí…'}
+                      placeholderTextColor={theme.textMute} multiline scrollEnabled={false} textAlignVertical="top"
+                      style={[s.text, { color: theme.text }]} accessibilityLabel="Tu historia" />
                   );
-                }
-                if (block.t === 'foto') {
-                  return (
-                    <TouchableOpacity key={draft.key} activeOpacity={Press.control} disabled={!!draft.uploading} onPress={() => askRemovePhoto(draft.key)}
-                      accessibilityRole="button" accessibilityLabel="Foto" accessibilityHint="Toca para quitarla" accessibilityState={{ busy: !!draft.uploading }}
-                      style={[s.photo, { width, height: Math.round(width * PHOTO_RATIO), backgroundColor: theme.fill }]}>
-                      <Image source={{ uri: draft.uploading ?? block.url }} contentFit="cover" style={StyleSheet.absoluteFill} accessibilityIgnoresInvertColors />
-                      {!!draft.uploading && <PhotoBusy />}
-                    </TouchableOpacity>
-                  );
-                }
-                return (
-                  <TextInput key={draft.key} ref={(input) => { inputs.current.set(draft.key, input); }} value={block.v}
-                    onChangeText={(v) => {
-                      const others = letters - block.v.length;
-                      update(draft.key, { t: 'texto', v: v.slice(0, Math.min(STORY_TEXT_MAX, STORY_TOTAL_MAX - others)) });
-                    }}
-                    placeholder={draft.key === firstText ? 'Cuéntala como se la contarías a alguien.' : 'Escribe aquí…'}
-                    placeholderTextColor={theme.textMute} multiline scrollEnabled={false} textAlignVertical="top"
-                    style={[s.text, { color: theme.text }]} accessibilityLabel="Tu historia" />
-                );
-              })}
-            </View>
-            <View style={s.adds}>
-              {room && <TextButton label="Año" icon="add" size={15} onPress={addYear} accessibilityLabel="Agregar un año" />}
-              {room && photos < STORY_PHOTOS_MAX && <TextButton label="Foto" icon="add" size={15} onPress={() => { void addPhoto(); }} accessibilityLabel="Agregar una foto" />}
-            </View>
-          </ScrollView>
-        </KeyboardAvoidingView>
-      )}
+                })}
+              </View>
+              <View style={s.adds}>
+                {room && <TextButton label="Año" icon="add" size={15} onPress={addYear} accessibilityLabel="Agregar un año" />}
+                {room && photos < STORY_PHOTOS_MAX && <TextButton label="Foto" icon="add" size={15} onPress={() => { void addPhoto(); }} accessibilityLabel="Agregar una foto" />}
+              </View>
+            </FadeScrollView>
+        )}
+        <NavBar floating onBack={done} right={state === 'ready' ? <TextButton label="Listo" tone="accent" onPress={done} /> : undefined} />
+      </KeyboardAvoidingView>
     </View>
   );
 }
@@ -243,6 +245,7 @@ export default function PlaceStoryEditor() {
 const s = StyleSheet.create({
   root: { flex: 1 },
   flex: { flex: 1 },
+  belowNav: { paddingTop: Layout.nav },
   pad: { paddingHorizontal: Layout.screen },
   scroll: { paddingHorizontal: Layout.screen },
   title: { ...Type.story, marginTop: 4 },

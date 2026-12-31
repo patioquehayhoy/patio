@@ -1,9 +1,11 @@
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { EmptyState } from '@/components/empty-state';
 import { FollowButton } from '@/components/follow-button';
@@ -68,9 +70,10 @@ export default function FriendsPanel() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Personas que sigues" icon="close" backLabel="Cerrar" onBack={close} />
-      <Text style={[s.subtitle, { color: theme.textSecondary }]} allowFontScaling>{noWidow(subtitle)}</Text>
-      <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
+        <Text style={[s.subtitle, { color: theme.textSecondary }]} allowFontScaling>{noWidow(subtitle)}</Text>
         {!people.length ? (
           <EmptyState icon="people-outline" title={many ? 'Nadie que sigues sigue estos lugares todavía' : 'Nadie que sigues sigue este lugar todavía'} />
         ) : (
@@ -89,14 +92,16 @@ export default function FriendsPanel() {
             ))}
           </Group>
         )}
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating title="Personas que sigues" icon="close" backLabel="Cerrar" onBack={close} />
+      </BackLight>
     </View>
   );
 }
 
 const s = StyleSheet.create({
   root: { flex: 1 },
-  subtitle: { ...Type.note, textAlign: 'center', paddingHorizontal: Layout.screen, marginBottom: 8 },
+  subtitle: { ...Type.note, textAlign: 'center', marginBottom: 8 },
   // Como en Seguidores: el botón a la orilla de la fila.
   follow: { marginRight: Layout.inset },
 });

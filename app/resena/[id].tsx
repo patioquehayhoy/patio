@@ -10,10 +10,10 @@ import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
 import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { GlassIcon } from '@/components/glass-icon';
-import { LinearGradient } from 'expo-linear-gradient';
 import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
 import { PlaceRow, usePlaceActions } from '@/components/place-list';
 import { SheetSafeArea } from '@/components/sheet-safe-area';
+import { FadeScrollView, TopContentFade } from '@/components/top-content-fade';
 import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { fetchFonditaById, fetchPublicFonditas, getPatioById, type Patio } from '@/lib/patios';
 import { patioCardPrice } from '@/lib/patio-card-info';
@@ -42,7 +42,6 @@ function makeStyles(t: Theme) {
 
     // El botón vive en su propia barra abajo: nada del contenido queda debajo de él.
     viewport: { flex: 1 },
-    statusFade: { position: 'absolute', left: 0, right: 0, top: 0 },
     floatingBack: { position: 'absolute', left: 14 },
     content: { paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: 24 },
     title: { ...Type.title, color: t.text, marginBottom: 4 },
@@ -246,7 +245,7 @@ function ResenaContent() {
     return (
       <View style={[s.root, { paddingTop: insets.top + 8 }]}>
         <Stack.Screen options={{ headerShown: false }} />
-        <ScrollView style={s.viewport} contentContainerStyle={[s.doneContent, { paddingBottom: 24 }]} showsVerticalScrollIndicator={false}>
+        <FadeScrollView style={s.viewport} contentContainerStyle={[s.doneContent, { paddingBottom: 24 }]} showsVerticalScrollIndicator={false}>
           <View style={s.doneHead}>
             <View style={s.doneIcon}><Ionicons name="checkmark" size={32} color={theme.accent} /></View>
             <Text style={s.doneTitle} accessibilityRole="header" allowFontScaling={true}>{noWidow('Reseña publicada')}</Text>
@@ -260,7 +259,7 @@ function ResenaContent() {
               ))}
             </Group>
           </>}
-        </ScrollView>
+        </FadeScrollView>
         <ActionBar>
           <Button label="Listo" onPress={() => router.back()} />
         </ActionBar>
@@ -367,11 +366,8 @@ function ResenaContent() {
           </View>
         )}
       </ScrollView>
-      {/* Ya desplazado, detrás de la hora y la batería el contenido se desvanece
-          (el efecto de borde de iOS), para que se lean; en reposo no hay nada. */}
-      {edges.top && (
-        <LinearGradient pointerEvents="none" colors={[theme.bg, `${theme.bg}00`]} style={[s.statusFade, { height: insets.top + 16 }]} />
-      )}
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <TopContentFade visible={edges.top} height={insets.top + 72} />
       <View style={[s.floatingBack, { top: insets.top + 8 }]}>
         {/* Sube desde abajo, como Comentarios: se cierra con ✕ (revisión general, 25 dic 2026). */}
         <GlassIcon name="close" label="Cerrar" onPress={() => router.back()} />

@@ -1,6 +1,6 @@
 import { router, Stack } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,6 +15,7 @@ import { LoadError, RetryLine } from '@/components/load-error';
 import { TextButton } from '@/components/text-button';
 import { GlassIcon } from '@/components/glass-icon';
 import { PosterPages, type PosterPagesHandle } from '@/components/menu-poster-card';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { track } from '@/lib/analytics';
 import { getFonditaId } from '@/lib/menu-store';
 import { menuWeekday, usePosterPlace } from '@/lib/poster-place';
@@ -22,6 +23,9 @@ import { shareImages } from '@/lib/share-images';
 
 // El menú publicado en hojas de 9:16, para compartirlas como imágenes (WhatsApp,
 // estados; Parco, 28 dic 2026). Se llega desde «Compartir imagen» al publicar y desde
+// Lo que ocupa la barra flotante bajo la hora.
+const TOP_BAR = 74;
+
 // «Imagen» al deslizar un menú en Menús. Publicar ya no abre esta pantalla: el aviso de
 // «Publicado» vive en Menús (Parco, 24 nov).
 export default function PreviewScreen() {
@@ -75,7 +79,7 @@ export default function PreviewScreen() {
   }
 
   return (
-    <View style={s.root}>
+    <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <View style={[s.top, { top: insets.top + 6 }]}>
         <GlassIcon name="chevron-back" label="Volver" onPress={handleBack} />
@@ -83,9 +87,10 @@ export default function PreviewScreen() {
         <View style={s.navBtn} />
       </View>
 
-      <ScrollView contentContainerStyle={[s.posterWrap, { paddingTop: insets.top + 74, paddingBottom: Layout.section }]} showsVerticalScrollIndicator={false}>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <FadeScrollView top={insets.top} under={TOP_BAR} contentContainerStyle={[s.posterWrap, { paddingBottom: Layout.section }]} showsVerticalScrollIndicator={false}>
         <PosterPages ref={pagesRef} fecha={fecha} businessName={businessName} place={place} onReady={setReady} priceLabel={priceLabel} priceName={priceName} menuPrices={menuPrices} sections={sections} carta={carta} />
-      </ScrollView>
+      </FadeScrollView>
 
       {/* Las hojas son imágenes de verdad: la acción principal las guarda en JPG y abre la hoja
           de compartir del teléfono con todas. */}

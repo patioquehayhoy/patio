@@ -1,3 +1,5 @@
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { NavBar } from '@/components/nav-bar';
 import { defaultRitmo, getCachedRitmo } from '@/lib/ritmo';
 import { getTipoNegocio } from '@/lib/menu-store';
@@ -6,7 +8,7 @@ import { GroupLabel } from '@/components/group';
 import { getFonditaId } from '@/lib/user-store';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, Linking, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, Linking, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
@@ -164,9 +166,10 @@ export default function AvisosScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Notificaciones" onBack={() => router.back()} />
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
 
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
         {system === 'denied' && <SettingsGroup c={sc}>
           <SettingsRow c={sc} icon="settings-outline" title="Activar en Ajustes" sub={systemLabel} onPress={() => Linking.openSettings()} />
         </SettingsGroup>}
@@ -246,7 +249,9 @@ export default function AvisosScreen() {
             <BusinessRhythmEditor colors={theme} negocioId={getFonditaId()} onChange={(ritmo) => setCartaFija(ritmo === 'carta')} />
           </View>
         )}
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating title="Notificaciones" onBack={() => router.back()} />
+      </BackLight>
     </View>
   );
 }

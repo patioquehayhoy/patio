@@ -1,9 +1,12 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useRef, useState } from 'react';
-import { FlatList, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
+import { FlatList, Platform, StyleSheet, View, useWindowDimensions, type ViewToken } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight, useGlow } from '@/components/back-light';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
+import { TopContentFade } from '@/components/top-content-fade';
+import { useScrollEdges } from '@/lib/use-scroll-edges';
 import { EmptyState } from '@/components/empty-state';
 import { ReviewPost } from '@/components/review-post';
 import { TodayPostView } from '@/components/today-post';
@@ -32,6 +35,10 @@ export default function LoDeHoyScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { onScroll } = useTabBarScroll();
+  const glow = useGlow();
+  const lit = theme.isDark && glow;
+  const edges = useScrollEdges();
+  const ios = Platform.OS === 'ios';
   const friends = useFriendsByPlace();
   const friendsRef = useRef(friends);
   friendsRef.current = friends;
@@ -76,21 +83,30 @@ export default function LoDeHoyScreen() {
   }).current;
 
   return (
-    <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
+    // Lo de hoy sube hasta la orilla, por detrás de la hora, y se desvanece ahí como Hoy del negocio (QA de Parco,
+    // 31 dic 2026: «hay una pleca y se corta»). La luz va detrás de todo: las fotos la tapan, nunca al revés.
+    <View style={[s.root, { backgroundColor: lit ? undefined : theme.bg }]}>
       <Stack.Screen options={{ headerShown: false, presentation: 'card' }} />
+      <BackLight>
       {!posts ? (
-        <Loading label="Cargando lo de hoy" shape={<PostShape count={2} />} />
+        <View style={{ flex: 1, paddingTop: insets.top }}><Loading label="Cargando lo de hoy" shape={<PostShape count={2} />} /></View>
       ) : (
         <FlatList
           data={posts}
           keyExtractor={(post) => post.key}
-          onScroll={onScroll}
+          onScroll={(event) => { edges.onScroll(event); onScroll?.(event); }}
+          onLayout={edges.onLayout}
+          onContentSizeChange={edges.onContentSizeChange}
+          contentInset={ios ? { top: insets.top } : undefined}
+          contentOffset={ios ? { x: 0, y: -insets.top } : undefined}
+          scrollIndicatorInsets={{ top: insets.top }}
+          automaticallyAdjustContentInsets={false}
           scrollEventThrottle={16}
           windowSize={7}
           viewabilityConfig={{ itemVisiblePercentThreshold: 1 }}
           onViewableItemsChanged={onViewable}
           ItemSeparatorComponent={Separator}
-          contentContainerStyle={{ paddingBottom: bottomTabClearance(insets.bottom) }}
+          contentContainerStyle={{ paddingTop: ios ? 0 : insets.top, paddingBottom: bottomTabClearance(insets.bottom) }}
           showsVerticalScrollIndicator={false}
           // Se acaba: lo de hoy ya se vio (las palabras de Instagram).
           ListFooterComponent={<EmptyState icon="checkmark-circle-outline" title="Estás al día" body="Ya viste todo lo de hoy." minHeight={0} />}
@@ -114,7 +130,10 @@ export default function LoDeHoyScreen() {
           )}
         />
       )}
-      <BottomTabBar variant="foodie" />
+      {!!posts && <TopContentFade visible={edges.top} height={insets.top + 72} />}
+      {/* Con la luz, sin desvanecido abajo: el de la luz pintaba de naranja la orilla de las fotos. Pasan detrás de la barra de vidrio. */}
+      <BottomTabBar variant="foodie" lit={theme.isDark} fade={!lit} />
+      </BackLight>
     </View>
   );
 }

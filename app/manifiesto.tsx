@@ -1,8 +1,10 @@
 import { router, Stack } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { Image, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { NavBar } from '@/components/nav-bar';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { Layout, type Theme, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
@@ -34,8 +36,6 @@ function makeStyles(t: Theme) {
     blockFirst: { marginTop: 0 },
     blockLabel: { ...Type.headline, color: t.text, marginBottom: 4 },
     body: { ...Type.body, color: t.textSecondary },
-    nav: { height: Layout.nav, paddingHorizontal: Layout.navSide, flexDirection: 'row', alignItems: 'center' },
-    back: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   });
 }
 
@@ -52,14 +52,10 @@ export default function ManifiestoScreen() {
   return (
     <View style={[s.container, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <View style={s.nav}>
-        <TouchableOpacity activeOpacity={0.7} style={s.back} onPress={handleBack} accessibilityRole="button" accessibilityLabel="Regresar">
-          <Ionicons name="chevron-back" size={20} color={theme.text} />
-        </TouchableOpacity>
-      </View>
-      {/* Logo, bloques y par de marca son una sola pieza centrada en la
-          pantalla: nada se ancla al borde y no hay scroll. */}
-      <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.nav }]} showsVerticalScrollIndicator={false}>
+      <BackLight>
+      {/* Logo, bloques y par de marca son una sola pieza centrada en la pantalla; con letra grande se desplaza y se
+          desvanece bajo la barra, como las demás pantallas (QA de Parco, 31 dic 2026). */}
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.nav }]} showsVerticalScrollIndicator={false}>
         <Image
           source={theme.isDark ? require('../assets/images/logo-blanco.png') : require('../assets/images/logo-negro.png')}
           style={s.logo}
@@ -97,7 +93,9 @@ export default function ManifiestoScreen() {
         <View style={s.closing}>
           <Text style={s.intro} allowFontScaling={true}>{noWidow('Patio saaaabe.')}</Text>
         </View>
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating onBack={handleBack} backLabel="Regresar" />
+      </BackLight>
     </View>
   );
 }

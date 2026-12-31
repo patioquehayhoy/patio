@@ -11,8 +11,9 @@ import { useScrollEdges } from '@/lib/use-scroll-edges';
  * sin desenfoque: 24 del fondo a nada. Solo aparece cuando ya hay algo arriba (`visible`, de `useScrollEdges`),
  * así lo primero de la pantalla nunca se tapa. Va encima del `ScrollView`, en la misma vista que lo contiene.
  */
-export function TopContentFade({ visible, height = FADE, solid = 0 }: { visible: boolean; height?: number; solid?: number }) {
+export function TopContentFade({ visible, height = FADE, solid = 0, color }: { visible: boolean; height?: number; solid?: number; color?: string }) {
   const { theme } = useTheme();
+  const bg = color ?? theme.bg;
   const shown = useRef(new Animated.Value(0)).current;
   useEffect(() => {
     Animated.timing(shown, { toValue: visible ? 1 : 0, duration: Motion.ms, useNativeDriver: true }).start();
@@ -20,7 +21,7 @@ export function TopContentFade({ visible, height = FADE, solid = 0 }: { visible:
   return (
     <Animated.View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.fade, { height, opacity: shown }]}>
       {/* Cubre la hora y lo que sigue, y se apaga con la misma curva que el de la barra de abajo. */}
-      <LinearGradient colors={EASED.map((a) => `${theme.bg}${Math.round(a * 255).toString(16).padStart(2, '0')}`) as [string, string, ...string[]]} locations={EASED_AT} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={EASED.map((a) => `${bg}${Math.round(a * 255).toString(16).padStart(2, '0')}`) as [string, string, ...string[]]} locations={EASED_AT} style={StyleSheet.absoluteFill} />
     </Animated.View>
   );
 }
@@ -48,12 +49,16 @@ const s = StyleSheet.create({
  * orilla del teléfono, por detrás de la hora, como la ficha, y el desvanecido empieza desde arriba (Parco, 30 dic
  * 2026: «que no se corte… que inicie desde arriba el fade»). La pantalla deja su `paddingTop` y aquí se descuenta.
  */
-export function FadeScrollView({ ref, onScroll, onLayout, onContentSizeChange, style, top = 0, under = 0, refreshControl, contentContainerStyle, ...props }: ScrollViewProps & { ref?: Ref<ScrollView>; top?: number; under?: number }) {
+export function FadeScrollView({ ref, onScroll, onLayout, onContentSizeChange, style, top = 0, under = 0, color, refreshControl, contentContainerStyle, ...props }: ScrollViewProps & { ref?: Ref<ScrollView>; top?: number; under?: number; color?: string }) {
+  // `color`: el fondo al que se desvanece, si la pantalla no usa el del tema (la bienvenida y el manifiesto, siempre oscuros).
   // `under`: el alto de una barra de título que flota encima (Ajustes, a prueba): la lista también pasa por detrás de
   // ella y el desvanecido le corre por debajo, sin orilla.
   const edges = useScrollEdges();
   const inset = top + under;
   const ios = Platform.OS === 'ios';
+  // iOS: con `flexGrow`, el contenido llena todo el alto y el inset se le sumaba: una pantalla corta se podía subir
+  // hasta el hueco y lo centrado (un vacío) quedaba bajo. Se le quita ese alto abajo.
+  const grow = inset && ios && Boolean(StyleSheet.flatten(contentContainerStyle)?.flexGrow);
   const refresh = inset && !ios && isValidElement(refreshControl)
     ? cloneElement(refreshControl as ReactElement<RefreshControlProps>, { progressViewOffset: inset })
     : refreshControl;
@@ -69,13 +74,13 @@ export function FadeScrollView({ ref, onScroll, onLayout, onContentSizeChange, s
         contentOffset={inset && ios ? { x: 0, y: -inset } : undefined}
         scrollIndicatorInsets={inset ? { top: inset } : undefined}
         automaticallyAdjustContentInsets={false}
-        contentContainerStyle={[contentContainerStyle, inset && !ios ? { paddingTop: (StyleSheet.flatten(contentContainerStyle)?.paddingTop as number ?? 0) + inset } : null]}
+        contentContainerStyle={[contentContainerStyle, inset && !ios ? { paddingTop: (StyleSheet.flatten(contentContainerStyle)?.paddingTop as number ?? 0) + inset } : null, grow ? { marginBottom: inset } : null]}
         scrollEventThrottle={props.scrollEventThrottle ?? 16}
         onScroll={(event) => { edges.onScroll(event); onScroll?.(event); }}
         onLayout={(event) => { edges.onLayout(event); onLayout?.(event); }}
         onContentSizeChange={(width, height) => { edges.onContentSizeChange(width, height); onContentSizeChange?.(width, height); }}
       />
-      <TopContentFade visible={edges.top} height={top + FADE} solid={top} />
+      <TopContentFade visible={edges.top} height={top + FADE} solid={top} color={color} />
     </View>
   );
 }

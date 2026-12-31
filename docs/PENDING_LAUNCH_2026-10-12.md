@@ -35,7 +35,8 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [x] Interruptor «Brillo» (prendido de inicio) y los interruptores del sistema; «Reducir transparencia» lo apaga.
 - [x] Hoy: cajas aparte y filas con flecha.
 - [ ] Parco: QA en el teléfono (en web no se ve la luz).
-- [ ] La luz y el título flotante en Soporte, Privacidad, avisos de lugares y las demás pantallas sueltas.
+- [x] La luz y el título flotante en Soporte, Privacidad, avisos de lugares y las demás pantallas sueltas (31 dic, noche: 25 pantallas más, el manifiesto y la bienvenida).
+- [ ] Desvanecido de arriba pendiente en: seguidores (pestañas fijas), Avisar y Promoción (tira fija, a propósito), los dos accesos (foto de fondo), Agregar lugares, Publicaciones, el Mapa y la ficha.
 - [ ] Puntitos del mapa: blanco o gris tenue.
 - [ ] Comprar Editorial New y Neue Montreal con licencia para app (Instrument Serif de respaldo).
 - [ ] Anotar en CLAUDE.md las excepciones nuevas (vidrio en cajas de contenido y sombra del botón) si Parco las deja.

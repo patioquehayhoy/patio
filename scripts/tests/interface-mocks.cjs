@@ -22,6 +22,8 @@ const pieces = {
   '@/components/button': { Button: 'Button' },
   '@/components/edge': { Edge: 'Edge' },
   '@/components/nav-bar': { NavBar: 'NavBar' },
+  // El desvanecido de arriba (31 dic 2026): toda lista que pasa bajo la barra.
+  '@/components/top-content-fade': { FadeScrollView: 'ScrollView', TopContentFade: 'TopContentFade' },
   '@/components/empty-state': { EmptyState: 'EmptyState' },
   '@/components/load-error': { LoadError: 'LoadError', RetryLine: 'RetryLine' },
   // Cargar (22 dic 2026): la forma de lo que viene, si tarda (components/loading y

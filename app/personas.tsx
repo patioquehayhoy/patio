@@ -1,8 +1,10 @@
 import { router, Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { EmptyState } from '@/components/empty-state';
 import { Group, IconTile, Row } from '@/components/group';
 import { LoadError } from '@/components/load-error';
@@ -50,8 +52,9 @@ export default function PeoplePanel() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Sugerencias para ti" icon="close" backLabel="Cerrar" onBack={close} />
-      <ScrollView contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
         {invites && (
           <Group plain>
             <Row lead={<IconTile icon="person-add-outline" color={theme.accent} />} title="Invita a tus amigos" strong
@@ -67,7 +70,9 @@ export default function PeoplePanel() {
         ) : (
           <SuggestionRows state={state} people={state.people} />
         )}
-      </ScrollView>
+      </FadeScrollView>
+      <NavBar floating title="Sugerencias para ti" icon="close" backLabel="Cerrar" onBack={close} />
+      </BackLight>
     </View>
   );
 }

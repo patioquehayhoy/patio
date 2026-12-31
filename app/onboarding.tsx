@@ -17,7 +17,6 @@ import {
   TouchableOpacity,
   View,
   useWindowDimensions,
-  ScrollView,
   type StyleProp,
   type ViewStyle,
   type ImageSourcePropType,
@@ -29,6 +28,7 @@ import { useReduceMotion } from '@/lib/use-reduce-motion';
 
 import { Button } from '@/components/button';
 import { Contour } from '@/components/group';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { TextButton } from '@/components/text-button';
 import { getSystemNotificationStatus, requestSystemNotificationPermission } from '@/lib/community-notifications';
 import { completeOnboarding } from '@/lib/entry-flow';
@@ -286,9 +286,17 @@ export default function OnboardingScreen() {
 }
 
 // Un paso de la bienvenida: con letra grande se desplaza, para llegar siempre a sus botones.
+// Lo que sube se desvanece bajo la hora con el fondo de la bienvenida, como el resto de la app (QA de Parco, 31 dic 2026):
+// el aire de arriba que ya traía el paso pasa a ser el de la orilla del desvanecido.
 function Page({ large, style, contentStyle, children }: { large: boolean; style: StyleProp<ViewStyle>; contentStyle: StyleProp<ViewStyle>; children: ReactNode }) {
+  const insets = useSafeAreaInsets();
   if (!large) return <View style={[style, contentStyle]}>{children}</View>;
-  return <ScrollView style={style} contentContainerStyle={[contentStyle, { flexGrow: 1 }]}>{children}</ScrollView>;
+  const padTop = (StyleSheet.flatten(contentStyle)?.paddingTop as number | undefined) ?? 0;
+  return (
+    <View style={style}>
+      <FadeScrollView top={insets.top} color={Colors.bgDark} contentContainerStyle={[contentStyle, { flexGrow: 1, paddingTop: Math.max(0, padTop - insets.top) }]}>{children}</FadeScrollView>
+    </View>
+  );
 }
 
 function RichBody({ segments }: { segments: Segment[] }) {

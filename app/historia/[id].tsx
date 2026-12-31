@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { noteParagraphs } from '@/components/clamped-note';
@@ -11,6 +11,7 @@ import { Loading } from '@/components/loading';
 import { NavBar } from '@/components/nav-bar';
 import { StoryShape } from '@/components/placeholder';
 import { PushScreen, usePushBack } from '@/components/push-screen';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { fetchPlaceStory, type PlaceStory } from '@/lib/place-story';
 import { Layout, Type, useTheme } from '@/lib/theme';
 import { headline, noWidow } from '@/lib/typography';
@@ -56,13 +57,14 @@ function PlaceStoryPage() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar onBack={back} style={s.nav} />
-      {state === 'loading' ? <Loading label="Cargando la historia" shape={<StoryShape />} since={openedAt} /> : state === 'error' ? (
-        <View style={{ flex: 1, paddingBottom: insets.bottom }}><LoadError title="No pudimos cargar la historia" onRetry={() => { setState('loading'); void load(); }} /></View>
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <View style={s.fill}>
+      {state === 'loading' ? <View style={s.state}><Loading label="Cargando la historia" shape={<StoryShape />} since={openedAt} /></View> : state === 'error' ? (
+        <View style={[s.state, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar la historia" onRetry={() => { setState('loading'); void load(); }} /></View>
       ) : state === 'missing' || !story ? (
-        <View style={{ flex: 1, paddingBottom: insets.bottom }}><EmptyState icon="book-outline" title="Este lugar todavía no cuenta su historia." /></View>
+        <View style={[s.state, { paddingBottom: insets.bottom }]}><EmptyState icon="book-outline" title="Este lugar todavía no cuenta su historia." /></View>
       ) : (
-        <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + Layout.end }}>
+        <FadeScrollView top={insets.top} under={Layout.nav} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }}>
           <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{headline(title)}</Text>
           {!!byline && <Text style={[s.byline, { color: theme.textSecondary }]}>{noWidow(byline)}</Text>}
           <View style={s.blocks}>
@@ -77,15 +79,19 @@ function PlaceStoryPage() {
               ));
             })}
           </View>
-        </ScrollView>
+        </FadeScrollView>
       )}
+      <NavBar floating onBack={back} />
+      </View>
     </View>
   );
 }
 
 const s = StyleSheet.create({
   root: { flex: 1, paddingHorizontal: Layout.screen },
-  nav: { marginHorizontal: -Layout.screen },
+  // La envoltura llega a las orillas; el margen lo pone el contenido.
+  fill: { flex: 1, marginHorizontal: -Layout.screen },
+  state: { flex: 1, paddingTop: Layout.nav, paddingHorizontal: Layout.screen },
   title: { ...Type.story, marginTop: 4 },
   byline: { ...Type.note, marginTop: 4 },
   blocks: { marginTop: 12 },

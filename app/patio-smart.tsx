@@ -35,6 +35,7 @@ import { noWidow } from '@/lib/typography';
 import { TEXT_LIMITS } from '@/lib/text-limits';
 import { PlacePhotoPicker } from '@/components/place-photo-picker';
 import { BusinessContactEditor } from '@/components/business-contact-editor';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { isCompletePhone } from '@/lib/business-contact';
 import { supabase } from '@/lib/supabase';
 import { getFonditaId } from '@/lib/user-store';
@@ -362,7 +363,8 @@ export default function PatioSmartScreen() {
         </View>
       </View>
 
-      <ScrollView
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <FadeScrollView color={colors.bg}
         contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
@@ -564,7 +566,7 @@ export default function PatioSmartScreen() {
             <TextButton label="Después" onPress={() => setStage('finish')} maxFontSizeMultiplier={1.4} style={s.laterButton} />
           </>
         )}
-      </ScrollView>
+      </FadeScrollView>
     </View>
   );
 }

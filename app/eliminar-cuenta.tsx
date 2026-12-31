@@ -1,8 +1,10 @@
 import { router, Stack } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { Button } from '@/components/button';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { LoadError } from '@/components/load-error';
@@ -86,11 +88,12 @@ export default function DeleteAccountScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Eliminar cuenta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/tu-cuenta'))} />
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
       {!scope ? (
-        failed ? <View style={[s.center, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar tu cuenta" onRetry={load} /></View> : <Loading label="Cargando tu cuenta" shape={<ListShape rows={4} label={false} intro={1} />} style={s.content} />
+        failed ? <View style={[s.center, { paddingTop: Layout.nav, paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar tu cuenta" onRetry={load} /></View> : <Loading top={Layout.nav} label="Cargando tu cuenta" shape={<ListShape rows={4} label={false} intro={1} />} style={s.content} />
       ) : (
-        <ScrollView contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
+        <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]} showsVerticalScrollIndicator={false}>
           <Text style={s.lead} allowFontScaling={true}>{noWidow('Se borra para siempre, y con ella:')}</Text>
           <Group style={s.list}>
             <Row lead={<IconTile icon="person-circle-outline" />} title="Tu perfil" sub="Tu nombre, tu foto y tu descripción" />
@@ -117,8 +120,10 @@ export default function DeleteAccountScreen() {
             accessibilityHint="Pide confirmar antes de borrar"
             style={s.delete}
           />
-        </ScrollView>
+        </FadeScrollView>
       )}
+      <NavBar floating title="Eliminar cuenta" onBack={() => (router.canGoBack() ? router.back() : router.replace('/tu-cuenta'))} />
+      </BackLight>
     </View>
   );
 }

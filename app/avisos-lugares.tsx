@@ -5,6 +5,8 @@ import { createRef, useCallback, useMemo, useRef, useState, type RefObject } fro
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { FadeScrollView } from '@/components/top-content-fade';
 import { ActionSheet } from '@/components/action-sheet';
 import { AlphabetIndex } from '@/components/alphabet-index';
 import { EmptyState } from '@/components/empty-state';
@@ -95,7 +97,7 @@ export default function AvisosLugaresScreen() {
     const top = letterTops.current[letter];
     if (top === undefined) return;
     setActiveLetter(letter);
-    scrollRef.current?.scrollTo({ y: groupTop.current + top, animated: false });
+    scrollRef.current?.scrollTo({ y: groupTop.current + top - insets.top - Layout.nav, animated: false });
   };
 
   const choose = async (id: string, mode: PatioNotifyMode) => {
@@ -114,15 +116,16 @@ export default function AvisosLugaresScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
-      <NavBar title="Elegir lugares" onBack={() => goBack('/avisos')} />
+      {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
+      <BackLight>
       <View style={s.list}>
-        <ScrollView
+        <FadeScrollView top={insets.top} under={Layout.nav}
           ref={scrollRef}
           scrollEventThrottle={16}
           onScroll={(event) => {
             if (!showAlphabet) return;
             const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-            const letter = letterAtScroll(letterStarts(), letters, contentOffset.y, contentOffset.y + layoutMeasurement.height >= contentSize.height - 4);
+            const letter = letterAtScroll(letterStarts(), letters, contentOffset.y + insets.top + Layout.nav, contentOffset.y + layoutMeasurement.height >= contentSize.height - 4);
             if (letter) setActiveLetter(letter);
           }}
           contentContainerStyle={[s.content, showAlphabet && { paddingRight: ALPHABET_RAIL }, { paddingBottom: insets.bottom + Layout.end }]}>
@@ -156,13 +159,15 @@ export default function AvisosLugaresScreen() {
               </Group>
             </>
           )}
-        </ScrollView>
+        </FadeScrollView>
         {showAlphabet && (
-          <View pointerEvents="box-none" style={[StyleSheet.absoluteFillObject, { bottom: insets.bottom }]}>
+          <View pointerEvents="box-none" style={[StyleSheet.absoluteFillObject, { top: Layout.nav, bottom: insets.bottom }]}>
             <AlphabetIndex letters={INDEX_LETTERS as string[]} activeLetter={activeLetter || letters[0]} onSelect={(letter) => { const target = sectionForLetter(letter, letters); if (target) jumpToLetter(target); }} />
           </View>
         )}
       </View>
+      <NavBar floating title="Elegir lugares" onBack={() => goBack('/avisos')} />
+      </BackLight>
       <ActionSheet
         visible={!!menuPlace}
         anchorRef={menuPlace ? refFor(menuPlace.id) : { current: null }}

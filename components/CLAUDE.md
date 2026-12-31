@@ -1,3 +1,13 @@
+## La luz de atrás, el vidrio y los desvanecidos (Parco, 30–31 dic 2026)
+
+- `BackLight` (`components/back-light.tsx`, de Mirra): solo en oscuro y con «Brillo» prendido (`lib/glow.ts`; «Reducir
+  transparencia» la apaga). Adentro, `useBackLight()` vuelve vidrio a `Group`, deja sin fondo en reposo a `SwipeRow` y le
+  pone la luz al `Button` naranja. Toda pantalla que la lleva pasa `lit={theme.isDark}` a `BottomTabBar`; la ficha la prende
+  al pasar el menú (`follow` y `reveal`). Un fondo opaco propio la tapa: quitarlo con `useBackLight()` (tu perfil).
+- `FadeScrollView` (`components/top-content-fade.tsx`): `top` = barra de estado y `under` = `Layout.nav` con `NavBar floating`
+  después de la lista. Los desvanecidos van de lleno a nada con curva (smootherstep), sin parte lisa; abajo, en franjas de
+  1 pt con su pedazo de luz (`lightSlice`), porque React Native no enmascara. Nada de esto se ve en web.
+
 ## Las hojas del menú para WhatsApp (Parco, 28 dic 2026)
 
 Still aprobado: `docs/design/poster-hojas-firma-chica-2026-12-28.png` (las vueltas, en git; el armado, en

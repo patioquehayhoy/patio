@@ -1,5 +1,11 @@
 # HANDOFF
 
+## Cierre 2026-12-31 (Claude) · la luz de atrás y los desvanecidos — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 30–31 dic: la luz de Mirra en oscuro con su interruptor «Brillo»,
+cajas de vidrio, título flotante y desvanecidos sin placa; Hoy con cajas aparte y filas con flecha. **Siguiente:** QA de
+Parco en el teléfono, llevar la luz a las pantallas sueltas y decidir los puntitos del mapa.
+
 ## Cierre 2026-12-30 (Claude) · el libro del sistema — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 30 dic: el libro rehecho por páginas con la retícula de París,

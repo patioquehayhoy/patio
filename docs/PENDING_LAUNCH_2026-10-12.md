@@ -17,6 +17,17 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   Neue Montreal para lo que se usa, por `Type`. Falta su QA en el iPhone y la licencia comercial.
 
 
+## La luz de atrás (30–31 dic)
+
+- [x] Luz de Mirra en oscuro, cajas de vidrio, botón naranja con luz, título flotante y desvanecidos sin placa; en la ficha, después del menú.
+- [x] Interruptor «Brillo» (prendido de inicio) y los interruptores del sistema; «Reducir transparencia» lo apaga.
+- [x] Hoy: cajas aparte y filas con flecha.
+- [ ] Parco: QA en el teléfono (en web no se ve la luz).
+- [ ] La luz y el título flotante en Soporte, Privacidad, avisos de lugares y las demás pantallas sueltas.
+- [ ] Puntitos del mapa: blanco o gris tenue.
+- [ ] Comprar Editorial New y Neue Montreal con licencia para app (Instrument Serif de respaldo).
+- [ ] Anotar en CLAUDE.md las excepciones nuevas (vidrio en cajas de contenido y sombra del botón) si Parco las deja.
+
 ## Libro del sistema (30 dic)
 
 - [x] Retícula fija, usos agrupados con su motivo, La P sola, despiece de Materiales con vista de frente, Esquinas y Contorno con piezas reales, Navegación y Avisos en la retícula, estrategia en Crecer.

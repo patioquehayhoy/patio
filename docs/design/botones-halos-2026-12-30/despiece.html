@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(/Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Regular.otf)}@font-face{font-family:MS;src:url(/Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Semibold.otf)}@font-face{font-family:E;src:url(/Users/parco/Patio/assets/fonts/prueba/EditorialNew-Regular.ttf)}
+:root{--a:255,106,61;--red:#FF3B30}
+body{margin:0;background:#0A0B0D;color:#F8F8F5;font-family:M;width:1800px;height:1200px;position:relative;overflow:hidden}
+h1{font-family:E;font-weight:400;font-size:44px;line-height:54px;margin:0;position:absolute;left:64px;top:56px}
+.sub{position:absolute;left:64px;top:118px;font-size:17px;color:rgba(248,248,245,.6)}
+.stage{position:absolute;left:120px;top:250px;width:760px;height:820px;perspective:none}
+.stack{position:absolute;left:180px;top:420px;width:358px;height:50px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-32deg)}
+.L{position:absolute;inset:0;border-radius:12.5px;transform-style:preserve-3d}
+.l1{inset:-75px -0px;left:-0px;border-radius:0;background:radial-gradient(320px 200px at 50% 50%,rgba(var(--a),.30),rgba(var(--a),0));outline:1px dashed rgba(248,248,245,.25);transform:translateZ(0px)}
+.l2{box-shadow:0 0 20px rgba(var(--a),.45),0 0 70px 12px rgba(var(--a),.35);outline:1px dashed rgba(248,248,245,.25);transform:translateZ(110px)}
+.l3{background:rgb(var(--a));transform:translateZ(220px)}
+.l4{box-shadow:inset 0 0 14px rgba(255,255,255,.45);outline:1px dashed rgba(248,248,245,.25);transform:translateZ(330px)}
+.l5{display:flex;align-items:center;justify-content:center;font-family:MS;font-size:17px;color:#fff;outline:1px dashed rgba(248,248,245,.25);transform:translateZ(440px)}
+.lab{position:absolute;left:0;width:300px;font-size:15px;line-height:20px}
+.lab b{font-family:MS;font-weight:400;font-size:17px;display:block;margin-bottom:2px}
+.lab span{color:rgba(248,248,245,.6)}
+.lab i{font-style:normal;color:var(--red);font-size:13px}
+svg{position:absolute;inset:0;pointer-events:none}
+.final{position:absolute;left:1240px;top:470px;width:358px;height:50px}
+.final .halo{position:absolute;left:50%;top:50%;width:640px;height:400px;transform:translate(-50%,-50%);background:radial-gradient(320px 200px at 50% 50%,rgba(var(--a),.30),rgba(var(--a),0))}
+.final .btn{position:absolute;inset:0;border-radius:12.5px;background:rgb(var(--a));box-shadow:inset 0 0 14px rgba(255,255,255,.45),0 0 20px rgba(var(--a),.45),0 0 70px 12px rgba(var(--a),.35);display:flex;align-items:center;justify-content:center;font-family:MS;font-size:17px;color:#fff}
+.dim{position:absolute;color:var(--red);font-size:13px;line-height:18px;white-space:nowrap}
+.ttl{position:absolute;font-size:21px;line-height:26px}
+.foot{position:absolute;left:64px;bottom:48px;font-size:15px;color:rgba(248,248,245,.6);width:1400px}
+</style></head><body>
+<h1>Cómo se arma el botón naranja</h1>
+<div class="sub">Opción C fuerte, en oscuro. Cinco capas, de atrás hacia adelante.</div>
+<div class="ttl" style="left:120px;top:200px">Despiece</div>
+<div class="ttl" style="left:1240px;top:200px">Junto, a tamaño real ×1</div>
+<div class="stage"><div class="stack" id="st">
+<div class="L l1" id="k1"></div><div class="L l2" id="k2"></div><div class="L l3" id="k3"></div><div class="L l4" id="k4"></div><div class="L l5" id="k5">Pedir invitación</div>
+</div></div>
+<div id="labs"></div>
+<div class="final"><div class="halo"></div><div class="btn">Pedir invitación</div></div>
+<div class="foot">El halo y el resplandor solo en oscuro; en claro queda la capa 3, la 4 y el texto. Al tocar, el botón se encoge a 0.97 en 0.16 s y el resplandor baja a la mitad. En el teléfono, el halo de la capa 1 va como imagen detrás; las capas 2 y 4 son sombras de React Native.</div>
+<svg id="sv" width="1800" height="1200"></svg>
+<script>
+const info=[
+['5 · Texto','Montreal seminegrita 17, blanco','fontWeight 600 · Type.body'],
+['4 · Luz de adentro','Blanco al 45 %, difuminado 14','inset 0 0 14 rgba(255,255,255,.45) · de Reflect'],
+['3 · Fondo','Naranja de marca, 50 de alto, esquina 12.5','#FF6A3D · alto ÷ 4 · continuous'],
+['2 · Resplandor','Dos sombras naranjas: 20 al 45 % y 70 al 35 %','0 0 20 / 0 0 70 12 · de Raycast'],
+['1 · Halo','Mancha naranja de 320 × 200 al 30 %, detrás del botón','radial-gradient · de Raycast Pro']];
+const ids=['k5','k4','k3','k2','k1'],sv=document.getElementById('sv'),labs=document.getElementById('labs');
+let ns='http://www.w3.org/2000/svg',line=(x1,y1,x2,y2,dash)=>{const l=document.createElementNS(ns,'line');Object.entries({x1,y1,x2,y2,stroke:'#FF3B30','stroke-width':1}).forEach(([k,v])=>l.setAttribute(k,v));if(dash)l.setAttribute('stroke-dasharray','3 3');sv.appendChild(l)};
+let dot=(x,y)=>{const c=document.createElementNS(ns,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',3);c.setAttribute('fill','#FF3B30');sv.appendChild(c)};
+ids.forEach((id,i)=>{const r=document.getElementById(id).getBoundingClientRect();const ax=r.right-(id=='k1'?60:20),ay=(id=='k1'?r.top+r.height*0.25:r.top+r.height*0.35);
+ const ly=250+i*150+30, lx=720;
+ const d=document.createElement('div');d.className='lab';d.style.left=(lx+16)+'px';d.style.top=(ly-12)+'px';d.innerHTML='<b>'+info[i][0]+'</b><span>'+info[i][1]+'</span><br><i>'+info[i][2]+'</i>';labs.appendChild(d);
+ line(ax,ay,lx,ly);dot(ax,ay);});
+// medidas del botón final
+const b=document.querySelector('.final .btn').getBoundingClientRect();
+const dim=(t,x,y)=>{const d=document.createElement('div');d.className='dim';d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';document.body.appendChild(d)};
+line(b.left,b.top-40,b.right,b.top-40);line(b.left,b.top-46,b.left,b.top-34);line(b.right,b.top-46,b.right,b.top-34);dim('ancho de la pantalla − 2 × 16',b.left+90,b.top-64);
+line(b.right+28,b.top,b.right+28,b.bottom);line(b.right+22,b.top,b.right+34,b.top);line(b.right+22,b.bottom,b.right+34,b.bottom);dim('50',b.right+40,b.top+16);
+line(b.left+4,b.bottom,b.left-20,b.bottom+20,1);dim('esquina 12.5',b.left-60,b.bottom+22);
+line(b.left,b.bottom+40,b.right,b.bottom+40,1);dim('tocable completo, 44 o más',b.left+110,b.bottom+46);
+const h=document.querySelector('.final .halo').getBoundingClientRect();
+line(h.left+40,h.bottom-40,h.right-40,h.bottom-40,1);dim('halo 320 × 200 · se desvanece a cero',h.left+160,h.bottom-34);
+</script></body></html>

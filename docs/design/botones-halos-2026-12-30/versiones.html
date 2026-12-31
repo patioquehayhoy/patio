@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(/Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Regular.otf)}@font-face{font-family:MS;src:url(/Users/parco/Patio/assets/fonts/prueba/NeueMontreal-Semibold.otf)}@font-face{font-family:E;src:url(/Users/parco/Patio/assets/fonts/prueba/EditorialNew-Regular.ttf)}
+body{margin:0;background:#EDEDEA;font-family:M;color:#111214;width:1800px;padding:56px 64px;box-sizing:border-box}
+h1{font-family:E;font-weight:400;font-size:44px;line-height:54px;margin:0}.sub{font-size:17px;color:#6F6F6A;margin-top:8px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.cell{border-radius:18px;overflow:hidden}
+.top{background:#F8F8F5;padding:20px 24px 0}.n{font-size:21px;line-height:26px}.d{font-size:15px;line-height:20px;color:#6F6F6A;margin-top:4px;min-height:40px}.src{font-size:13px;color:#F2612F;margin-top:4px}
+.pane{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.dk{background:#0A0B0D}.lt{background:#F8F8F5;border-top:1px solid rgba(0,0,0,.08)}
+.b{width:358px;height:50px;border-radius:12.5px;display:flex;align-items:center;justify-content:center;font-family:MS;font-size:17px;color:#fff;position:relative;z-index:1}
+.dk .b{background:#FF6A3D}.lt .b{background:#F2612F}
+.tag{position:absolute;left:16px;top:12px;font-size:13px;color:rgba(248,248,245,.5)}.lt .tag{color:#6F6F6A}
+.halo{position:absolute;left:50%;top:50%;width:640px;height:400px;transform:translate(-50%,-50%);background:radial-gradient(320px 200px at 50% 50%,rgba(255,106,61,.30),rgba(255,106,61,0))}
+/* versiones */
+.v2 .b{box-shadow:inset 0 1px .4px rgba(255,255,255,.6),inset 0 -1px .4px rgba(0,0,0,.25)}.v2.dk .b{box-shadow:0 0 0 2px rgba(0,0,0,.5),inset 0 1px .4px rgba(255,255,255,.6),inset 0 -1px .4px rgba(0,0,0,.25)}
+.v3 .b{background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%)}
+.v4 .b{box-shadow:inset 0 0 14px rgba(255,255,255,.45)}
+.v5.dk .b{box-shadow:0 0 20px rgba(255,106,61,.45),0 0 70px 12px rgba(255,106,61,.35)}
+.v6 .b{box-shadow:inset 0 0 14px rgba(255,255,255,.45)}.v6.dk .b{box-shadow:inset 0 0 14px rgba(255,255,255,.45),0 0 20px rgba(255,106,61,.45),0 0 70px 12px rgba(255,106,61,.35)}
+</style></head><body>
+<h1>Seis versiones del botón naranja</h1><div class="sub">El mismo botón de 50 de alto y esquina 12.5. Arriba en oscuro, abajo en claro. En claro nunca hay resplandor ni halo.</div>
+<div class="g" id="g"></div>
+<script>
+const V=[['1 · Como está','Plano, sin luz.','Hoy en Patio'],
+['2 · Relieve','Filo de luz arriba, sombra fina abajo y, en oscuro, un aro negro.','Raycast'],
+['3 · Degradado de arriba','La mitad de arriba un poco más clara, como luz de techo.','Apple, botones de iOS 26'],
+['4 · Luz de adentro','Brilla desde la orilla hacia el centro.','Reflect'],
+['5 · Resplandor','Plano, con luz naranja alrededor en oscuro.','Raycast'],
+['6 · Todo junto (C fuerte)','Luz de adentro, resplandor y halo detrás.','Reflect y Raycast Pro']];
+document.getElementById('g').innerHTML=V.map((v,i)=>{const k='v'+(i+1);const halo=i==5?'<div class="halo"></div>':'';return '<div class="cell"><div class="top"><div class="n">'+v[0]+'</div><div class="d">'+v[1]+'</div><div class="src">'+v[2]+'</div></div><div class="pane dk '+k+'"><span class="tag">Oscuro</span>'+halo+'<div class="b">Pedir invitación</div></div><div class="pane lt '+k+'"><span class="tag">Claro</span><div class="b">Pedir invitación</div></div></div>'}).join('');
+</script></body></html>

@@ -1,0 +1,51 @@
+import { createContext, useContext, useEffect, useRef, type ReactNode } from 'react';
+import { Animated, StyleSheet, View, type ViewStyle } from 'react-native';
+
+import { Motion, useTheme } from '@/lib/theme';
+import { useReduceMotion } from '@/lib/use-reduce-motion';
+
+// La luz de atrás (Parco, 30 dic 2026; «si no nos gusta nos regresamos»). Copiada de Mirra
+// (mirra.co/evan, estilo computado): el punto más fuerte de la luz queda fuera de la pantalla,
+// abajo, así nunca se ve el pico ni una orilla, y se apaga en cuatro pasos. Solo en oscuro; en claro
+// no hay nada. Las cajas de adentro se vuelven vidrio para que la luz pase (`useBackLight` en
+// `Group`) y el botón naranja lleva la misma luz por dentro (`Button`). Entra una vez al abrir, desde
+// abajo, en un segundo; con «Reducir movimiento», un desvanecido de 200 ms sin moverse (Apple, HIG, Motion). Por ahora, en Planes y en Ajustes del negocio.
+
+const LitContext = createContext(false);
+
+/** ¿Esta pieza está encima de la luz de atrás? Solo es verdad en oscuro. */
+export function useBackLight() {
+  return useContext(LitContext);
+}
+
+// Mirra: radial-gradient(120% 90% at 50% 118%, .62 0%, .34 34%, .10 62%, 0 82%), con el naranja de Patio.
+const LIGHT = [
+  'radial-gradient(120% 60% at 50% 112%, rgba(255,106,61,0.50) 0%, rgba(232,72,40,0.26) 34%, rgba(232,72,40,0.08) 62%, rgba(232,72,40,0) 82%)',
+  'radial-gradient(90% 40% at 15% -12%, rgba(255,140,80,0.22) 0%, rgba(255,140,80,0.10) 40%, rgba(255,140,80,0) 80%)',
+].join(', ');
+
+export function BackLight({ children }: { children: ReactNode }) {
+  const { theme } = useTheme();
+  const reduce = useReduceMotion();
+  const rise = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (!theme.isDark) return;
+    Animated.timing(rise, { toValue: 1, duration: reduce ? Motion.ms : Motion.ms * 5, useNativeDriver: true }).start();
+  }, [theme.isDark, reduce, rise]);
+
+  if (!theme.isDark) return <>{children}</>;
+  return (
+    <LitContext.Provider value={true}>
+      <Animated.View
+        pointerEvents="none"
+        style={[s.light, { opacity: rise, transform: [{ translateY: reduce ? 0 : rise.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) }] }, { experimental_backgroundImage: LIGHT } as ViewStyle]}
+      />
+      <View style={s.fill}>{children}</View>
+    </LitContext.Provider>
+  );
+}
+
+const s = StyleSheet.create({
+  light: { ...StyleSheet.absoluteFillObject },
+  fill: { flex: 1 },
+});

@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
+import { BlurView } from 'expo-blur';
 import { Children, createContext, isValidElement, useCallback, useContext, useLayoutEffect, useState, type ReactNode, type Ref } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type AccessibilityActionEvent, type AccessibilityActionInfo, type AccessibilityRole, type AccessibilityState, type AccessibilityValue, type LayoutChangeEvent, type StyleProp, type TextStyle, type TouchableOpacityProps, type ViewProps, type ViewStyle, type GestureResponderEvent } from 'react-native';
 
+import { useBackLight } from '@/components/back-light';
 import { Busy, BusySwap } from '@/components/busy';
 import { iconCentering } from '@/lib/icon-optics';
 import { tileSize } from '@/lib/menu-tile';
@@ -62,8 +64,12 @@ export function Contour({ first = true, last = true, radius = Radius.card, color
 export function Group({ children, padded = false, outline, plain = false, style, ...view }: ViewProps & { padded?: boolean; outline?: string | null; plain?: boolean }) {
   const { theme } = useTheme();
   const rows = useRowSlots(children);
+  // Sobre la luz de atrás (`BackLight`, solo en oscuro), la caja es vidrio para que la luz pase, con la luz de
+  // Mirra en su orilla de abajo; una caja en color (`outline={null}`) se queda como está.
+  const glass = useBackLight() && !plain && outline !== null;
   return (
-    <View {...view} style={[s.group, plain ? s.plain : { backgroundColor: theme.surface }, padded && s.padded, style]}>
+    <View {...view} style={[s.group, plain ? s.plain : { backgroundColor: glass ? GLASS_SURFACE : theme.surface }, glass && s.glassLight, padded && s.padded, style]}>
+      {glass && <BlurView intensity={28} tint="dark" style={StyleSheet.absoluteFill} pointerEvents="none" />}
       {rows}
       {outline !== null && !plain && <Contour color={outline} />}
     </View>
@@ -78,6 +84,9 @@ export function Group({ children, padded = false, outline, plain = false, style,
  */
 type RowSlot = { index: number; litAbove: boolean; litBelow: boolean; report: (index: number, lit: boolean) => void };
 const RowSlotContext = createContext<RowSlot | null>(null);
+
+// La superficie oscura (#1B1C20) a la mitad, para el vidrio sobre la luz de atrás.
+const GLASS_SURFACE = 'rgba(27,28,32,0.5)';
 
 function useRowSlots(children: ReactNode) {
   const items = Children.toArray(children);
@@ -310,6 +319,8 @@ const s = StyleSheet.create({
   label: { ...Type.label, flex: 1, minWidth: 0 },
   labelCount: { ...Type.label, flexShrink: 0, fontVariant: ['tabular-nums'] },
   group: { borderRadius: Radius.card, borderCurve: 'continuous', overflow: 'hidden' },
+  // La luz de Mirra por dentro, abajo: inset -1 -1 .7 -1 blanco 35 % e inset 0 -4 25 -10 blanco 10 %.
+  glassLight: { boxShadow: 'rgba(255,255,255,0.35) -1px -1px 0.7px -1px inset, rgba(255,255,255,0.10) 0px -4px 25px -10px inset' },
   // Sin caja: la fila sale 12 hacia la orilla, así su recuadro queda en el margen (16).
   plain: { marginHorizontal: -Layout.inset },
   padded: { padding: Layout.inset },

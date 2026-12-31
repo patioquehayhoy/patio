@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
-import type { ReactNode, Ref } from 'react';
+import { useState, type ReactNode, type Ref } from 'react';
 import { StyleSheet, Text, TouchableOpacity, type StyleProp, type View, type ViewStyle } from 'react-native';
 
+import { useBackLight } from '@/components/back-light';
 import { Busy } from '@/components/busy';
 import { Contour } from '@/components/group';
 
@@ -42,13 +43,19 @@ export function Button({ label, tone = 'accent', icon, busy = false, busyColor, 
   const idle = disabled && !busy && tone !== 'glass';
   const color = idle ? (dark ? 'rgba(255,255,255,0.55)' : theme.textMute) : tone === 'accent' || tone === 'glass' ? '#FFFFFF' : tone === 'ink' ? theme.bg : tone === 'danger' ? theme.danger : theme.text;
   const background = idle ? (dark ? 'rgba(255,255,255,0.14)' : theme.fill) : tone === 'accent' ? theme.accent : tone === 'ink' ? theme.text : tone === 'glass' ? 'transparent' : theme.fill;
+  // Sobre la luz de atrás (solo en oscuro), el naranja lleva la luz de Mirra por dentro: nace abajo, afuera del
+  // botón, y sube mientras el dedo está encima.
+  const lit = useBackLight() && tone === 'accent' && !off;
+  const [pressed, setPressed] = useState(false);
   return (
     <TouchableOpacity
       ref={buttonRef}
-      style={[s.button, { backgroundColor: background }, tone === 'glass' && disabled && !busy && s.off, style]}
+      style={[s.button, { backgroundColor: background }, lit && (pressed ? LIT_PRESSED : LIT), tone === 'glass' && disabled && !busy && s.off, style]}
       activeOpacity={tone === 'neutral' || tone === 'danger' ? Press.control : Press.filled}
       disabled={off}
       onPress={onPress}
+      onPressIn={lit ? () => setPressed(true) : undefined}
+      onPressOut={lit ? () => setPressed(false) : undefined}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       accessibilityHint={accessibilityHint}
@@ -65,6 +72,14 @@ export function Button({ label, tone = 'accent', icon, busy = false, busyColor, 
     </TouchableOpacity>
   );
 }
+
+// La luz de Mirra (mirra.co/evan): radial-gradient(120% 90% at 50% 118%, .62 · .34 · .10 · 0), con su orilla de luz.
+const litLight = (peak: number) => ({
+  experimental_backgroundImage: `radial-gradient(120% 90% at 50% 118%, rgba(255,190,120,${peak}) 0%, rgba(255,150,90,${(peak * 0.55).toFixed(2)}) 34%, rgba(255,150,90,${(peak * 0.16).toFixed(2)}) 62%, rgba(255,150,90,0) 82%)`,
+  boxShadow: 'rgba(255,255,255,0.5) -1px -1px 1px -1px inset, rgba(255,255,255,0.4) 0px -4px 25px -10px inset',
+}) as ViewStyle;
+const LIT = litLight(0.62);
+const LIT_PRESSED = litLight(0.85);
 
 // La orilla del vidrio de la entrada y la bienvenida, siempre sobre foto oscura.
 const GLASS_LINE = 'rgba(255,255,255,0.20)';

@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { Button } from '@/components/button';
 import { TextButton } from '@/components/text-button';
 import { Group } from '@/components/group';
@@ -124,6 +125,7 @@ export default function Plan() {
 
   return <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
     <Stack.Screen options={{ headerShown: false }} />
+    <BackLight>
     <NavBar onBack={() => goBack('/perfil')} />
     <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
       {/* Pro se ofrece solo con el cobro encendido; con Pro activo se muestra
@@ -178,6 +180,7 @@ export default function Plan() {
       </View>}
       {notice ? <Text accessibilityLiveRegion="polite" style={[s.legal, { color: theme.textSecondary }]}>{noWidow(notice)}</Text> : null}
     </ScrollView>
+    </BackLight>
   </View>;
 }
 const s = StyleSheet.create({

@@ -4,6 +4,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountSettings } from '@/components/account-settings';
+import { BackLight } from '@/components/back-light';
 import { InviteSettings } from '@/components/invite-settings';
 import { Loading } from '@/components/loading';
 import { ListShape } from '@/components/placeholder';
@@ -36,6 +37,7 @@ export default function PerfilScreen() {
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <NavBar title="Ajustes" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
       {settings ? (
         <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
@@ -50,6 +52,7 @@ export default function PerfilScreen() {
           </View>
         </ScrollView>
       ) : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={{ paddingHorizontal: Layout.screen }} />}
+      </BackLight>
     </View>
   );
 }

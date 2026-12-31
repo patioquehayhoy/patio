@@ -79,9 +79,11 @@ export function FadeScrollView({ ref, onScroll, onLayout, onContentSizeChange, s
   // `under`: el alto de una barra de título que flota encima (Ajustes, a prueba): la lista también pasa por detrás de
   // ella y el desvanecido le corre por debajo, sin orilla.
   const edges = useScrollEdges();
-  const scrollY = useRef(new Animated.Value(0)).current;
   const inset = top + under;
   const ios = Platform.OS === 'ios';
+  // Empieza donde descansa la lista (en iOS, −inset): con 0, antes del primer desplazamiento el desvanecido ya se veía
+  // entero, sucio arriba sin haber bajado (QA de Parco, 31 dic 2026).
+  const scrollY = useRef(new Animated.Value(inset && ios ? -inset : 0)).current;
   // iOS: con `flexGrow`, el contenido llena todo el alto y el inset se le sumaba: una pantalla corta se podía subir
   // hasta el hueco y lo centrado (un vacío) quedaba bajo. Se le quita ese alto abajo.
   const grow = inset && ios && Boolean(StyleSheet.flatten(contentContainerStyle)?.flexGrow);

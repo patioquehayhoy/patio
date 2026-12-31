@@ -38,7 +38,8 @@ export default function LoDeHoyScreen() {
   const glow = useGlow();
   const lit = theme.isDark && glow;
   const edges = useScrollEdges();
-  const scrollY = useRef(new Animated.Value(0)).current;
+  // Empieza en reposo (en iOS, −la hora): con 0 el desvanecido se veía antes de bajar.
+  const scrollY = useRef(new Animated.Value(Platform.OS === 'ios' ? -insets.top : 0)).current;
   const ios = Platform.OS === 'ios';
   const friends = useFriendsByPlace();
   const friendsRef = useRef(friends);

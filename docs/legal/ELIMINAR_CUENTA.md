@@ -13,7 +13,7 @@
 
 ## Sin la app
 
-Escribe a **quehayhoy.patio@gmail.com** desde el correo de tu cuenta con el
+Escribe a **soporte@patiosabe.com** desde el correo de tu cuenta con el
 asunto «Eliminar mi cuenta». La eliminamos en un máximo de 15 días hábiles y
 te confirmamos por correo.
 

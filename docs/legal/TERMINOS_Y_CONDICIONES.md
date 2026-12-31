@@ -11,7 +11,7 @@
 Patio es una app para descubrir qué preparan hoy los lugares de comida cercanos
 y para que esos lugares publiquen su menú del día. La opera Alejandro Pérez Márquez,
 con domicilio en Av. Monte de Piedad 274, colonia Evolución, C.P. 57700, Ciudad Nezahualcóyotl, Estado de México. Contacto:
-quehayhoy.patio@gmail.com.
+soporte@patiosabe.com.
 
 Al usar Patio aceptas estos términos y el [aviso de privacidad](AVISO_DE_PRIVACIDAD.md).
 

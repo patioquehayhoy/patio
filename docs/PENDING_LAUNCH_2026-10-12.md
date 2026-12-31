@@ -1261,7 +1261,7 @@ Estos puntos son de UX; no sustituyen los pendientes técnicos/de operación aba
 - [ ] Conectar tiendas/RevenueCat e implementar cuotas y beneficios en servidor.
   Los límites antiabuso actuales no equivalen a planes. [Detalle](BILLING_SETUP_2026-10-26.md).
 - [ ] Google: activar 2FA en la cuenta de Patio; Firebase bloquea la consola
-  de `contacto.parco@gmail.com` hasta completarlo. No hay sesión de gcloud.
+  del Gmail personal de Parco hasta completarlo. No hay sesión de gcloud.
   EAS production consultado: sin variables; Maps/Firebase siguen sin configurar.
 - [ ] GitHub: cuenta `T1Alejandro` sin permiso `push`, confirmado por conector
   y dry-run HTTP 403. Hace falta autenticar cuenta con escritura.

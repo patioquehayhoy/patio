@@ -84,7 +84,7 @@ Ninguna confirmada en el repo. La M7 (tablas sin RLS) subiría de severidad si l
 
 ## Secretos en el repo
 
-No se hallaron llaves privadas, llaves de IA ni `service_role` en archivos versionados ni en la búsqueda rápida del historial; `.env*`, `credentials.json` y `supabase/.temp/` están en `.gitignore`. La URL del proyecto está en `M/20261109120000_cron_secret_in_db.sql:20` (no es secreto). No se revisó a fondo el contenido de `docs/ops/CREDENTIALS_INDEX.md` ni `docs/CREDENTIALS_INVENTORY_2026-10-27.md` más allá de patrones de llaves.
+No se hallaron llaves privadas, llaves de IA ni `service_role` en archivos versionados ni en la búsqueda rápida del historial; `.env*`, `credentials.json` y `supabase/.temp/` están en `.gitignore`. La URL del proyecto está en `M/20261109120000_cron_secret_in_db.sql:20` (no es secreto). No se revisó a fondo el contenido de `docs/ops/CREDENTIALS_INDEX.md` ni `docs/negocio/CREDENTIALS_INVENTORY_2026-10-27.md (privado, fuera de git)` más allá de patrones de llaves.
 
 ## Lo que está bien
 

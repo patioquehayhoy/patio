@@ -919,7 +919,7 @@ EAS y publicación siguen fuera del alcance de este cierre.
 
 
 > **Supabase (2026-10-09):** `quehayhoy.patio@gmail.com` verificado como
-> Owner activo de Parco Apps; `contacto.parco@gmail.com` conserva Owner.
+> Owner activo de Parco Apps; el Gmail personal de Parco conserva Owner.
 > Mismo proyecto `gjfjsjlrgycrgmcbjrus`, sin migración de datos.
 
 
@@ -4207,7 +4207,7 @@ Alejandro recorrió la app completa en su iPhone (dev build reinstalada por cabl
 
 ### Sesión 2026-06-21 — sesión larga, MUCHOS cambios. `tsc` verde. SIN COMMIT aún (Alejandro hace push).
 
-**HITO: dev build instalada en iPhone real por cable + Fast Refresh.** Signing en Xcode configurado (Apple ID `dubzon@live.com.mx`, team `JK2N262L7X`, bundle `com.parcomx.patio`, "Automatically manage signing" ✅). Ya NO se necesita cable: el iPhone se conecta por WiFi (Xcode lo ve como "Parco", iPhone 15 Pro). **Flujo de trabajo montado:** Metro corre en la Mac (`npx expo start --dev-client --host lan`), Mac no se duerme con Claude Code abierto. Se trabaja en **simulador** (Claude le toma capturas directo) + **iPhone** (Alejandro cierra/abre la app para ver cambios — el Fast Refresh se va al simulador cuando ambos están conectados). Alejandro puede dirigir desde la app de Claude en el cel estando en la calle (no necesita la app cargada allá, solo escribirle).
+**HITO: dev build instalada en iPhone real por cable + Fast Refresh.** Signing en Xcode configurado (Apple ID personal de Parco, team `JK2N262L7X`, bundle `com.parcomx.patio`, "Automatically manage signing" ✅). Ya NO se necesita cable: el iPhone se conecta por WiFi (Xcode lo ve como "Parco", iPhone 15 Pro). **Flujo de trabajo montado:** Metro corre en la Mac (`npx expo start --dev-client --host lan`), Mac no se duerme con Claude Code abierto. Se trabaja en **simulador** (Claude le toma capturas directo) + **iPhone** (Alejandro cierra/abre la app para ver cambios — el Fast Refresh se va al simulador cuando ambos están conectados). Alejandro puede dirigir desde la app de Claude en el cel estando en la calle (no necesita la app cargada allá, solo escribirle).
 
 **Bug barra de navegación (RESUELTO):**
 - Dark mode: la barra usaba `variant === 'fondero'` para el color → salía blanca en oscuro. Ahora `bottom-tab-bar.tsx` lee `theme.isDark` (tema real); `variant` solo decide qué tabs muestra.
@@ -4302,7 +4302,7 @@ Bitácora abajo.
 - **Tab bar:** reset de `lastY` en `reveal()` (ya no hereda el scroll de la pantalla anterior → ocultar/reaparecer estilo Facebook ahora sí funciona). `_layout` con `animation: 'fade'` 160ms (antes `'none'`, no se percibía la navegación al tocar tab).
 - **explorar:** eliminados los RADAR_DOTS (la "peca" naranja a media pantalla) + su código muerto. Buscador centrado limpio, sin título redundante sobre el mapa.
 
-**Supabase (decisión 2026-06-19):** proyecto en org "Parco Apps" / "lafondita" / cuenta contacto.parco. Plan Free pausa por inactividad → dar "Resume" (restaura todo, benigno). NO migrar de cuenta todavía (ver memoria supabase_project).
+**Supabase (decisión 2026-06-19):** proyecto en org "Parco Apps" / "lafondita" / cuenta personal de Parco. Plan Free pausa por inactividad → dar "Resume" (restaura todo, benigno). NO migrar de cuenta todavía (ver memoria supabase_project).
 
 **PENDIENTE INMEDIATO — lo corre Alejandro (TTY/token, Claude no puede):**
 1. **PUSH:** `git push -u origin v2-look-figma` (22 commits).
@@ -4328,7 +4328,7 @@ Bitácora abajo.
 - Push notifications: el build fallaba ("provisioning profile doesn't support Push / falta aps-environment"). Causa: app usa `expo-notifications`. Fix: aceptar el **Apple Program License Agreement** (estaba pendiente → bloqueaba crear la Push Key) + `eas credentials` configuró push.
 - iPhone registrado en EAS (UDID `00008130-000614960E12001C`) vía `eas device:create` → Website → QR.
 - Build `eas build -p ios --profile preview` interactivo (seleccionar Mac + iPhone en el ad-hoc).
-- `eas` logueado como **parcomx** (contacto.parco@gmail.com); Apple ID dev **dubzon@live.com.mx**, team **JK2N262L7X**.
+- `eas` logueado como **parcomx** (Gmail personal de Parco); Apple ID dev personal de Parco, team **JK2N262L7X**.
 
 **Fixes UX de esta sesión (commit `d82bddc`, todo en simulador, tsc+lint verdes):**
 - **Tab bar estilo Facebook** (`lib/tab-bar-visibility.tsx` + `bottom-tab-bar`): se oculta al scrollear abajo, reaparece al jalar arriba; siempre visible cerca del tope y al cambiar de pestaña. Provider en `_layout`, `onScroll` enchufado en menu/historial/perfil/favoritos/cuenta.
@@ -4342,7 +4342,7 @@ Bitácora abajo.
 
 **PENDIENTE INMEDIATO (mañana):**
 1. **PUSH**: `git push -u origin v2-look-figma` (7 commits). Token de patioquehayhoy. Alejandro.
-2. **Dev build local en iPhone para ver cambios EN VIVO** (Fast Refresh en el cel, sin rebuild): quedó a medias. `npx expo run:ios --device 00008130-000614960E12001C` falla con "No code signing certificates". Falta configurar **signing en Xcode**: abrir `ios/Patio.xcworkspace` → target Patio → Signing & Capabilities → ✅ Automatically manage signing → Team (Add Account con Apple ID dubzon@live.com.mx). Una vez firmado, `expo run:ios --device` compila e instala por cable. ALTERNATIVA: `eas build --profile development` (nube, sin Xcode).
+2. **Dev build local en iPhone para ver cambios EN VIVO** (Fast Refresh en el cel, sin rebuild): quedó a medias. `npx expo run:ios --device 00008130-000614960E12001C` falla con "No code signing certificates". Falta configurar **signing en Xcode**: abrir `ios/Patio.xcworkspace` → target Patio → Signing & Capabilities → ✅ Automatically manage signing → Team (Add Account con Apple ID Apple ID personal de Parco). Una vez firmado, `expo run:ios --device` compila e instala por cable. ALTERNATIVA: `eas build --profile development` (nube, sin Xcode).
 3. **Mapa/explorar** (necesita ojo de Alejandro en device/sim): iconos flotantes (perfil/favoritos/expandir) no alineados con el estilo de la app; el pin/peca que sale sobre "se acabó" (cuando algo está cerrado) — decidir si naranja o hover. NO rediseñado aún.
 4. **Template de email** sigue sin instalarse en Supabase (`supabase/templates/README.md`).
 5. **"Sin correo"** en Editar mi lugar: aparece porque se entra por DEV (sin login real). En device con magic link debería cargar el correo — verificar.
@@ -4559,7 +4559,7 @@ Rama nueva desde `v2-menu-vivo`. Trabajo: aplicar el look de Figma v02 a la app 
 
 ### EAS Build histórico al cierre
 - `eas build --platform ios --profile preview` corriendo en EAS cloud
-- Credenciales: `dubzon@live.com.mx`, Team `JK2N262L7X`
+- Credenciales: personal de Parco, Team `JK2N262L7X`
 - Device registrado: MacBook Pro UDID `00006000-000248482121801E`
 - Cuando termine: link de instalación en expo.dev/accounts/parcomx/builds
 - Instalar en iPhone via link o QR — probar flujo Fondero → Foodie completo

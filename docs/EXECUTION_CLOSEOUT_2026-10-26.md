@@ -62,7 +62,7 @@ entrega de correo, proveedor IA, recepción push o compras sandbox verificadas.
 | Frente | Evidencia | Siguiente acción |
 |---|---|---|
 | GitHub | Dry-run HTTP 403; conector `push: false` para T1Alejandro | Autenticar una cuenta con escritura; subir la misma historia sin force-push |
-| Google/Firebase | Consola exige 2FA de contacto.parco@gmail.com; gcloud sin cuenta | Usuario activa 2FA; después configurar proyecto Firebase y Maps de Patio |
+| Google/Firebase | Consola exige 2FA de Gmail personal de Parco; gcloud sin cuenta | Usuario activa 2FA; después configurar proyecto Firebase y Maps de Patio |
 | EAS Android | `production`: sin variables | Configurar clave Maps restringida, archivo Firebase y credencial FCM v1 |
 | Supabase | CLI devuelve INACTIVE para producción/staging; hosts no resolvieron; panel sin sesión | Iniciar sesión como propietario, comprobar/restaurar disponibilidad y aplicar plantillas |
 | Acceso de revisión | Formulario listo; ninguna cuenta de revisión creada | Configurar cuenta/instrucciones y ensayar entrega a cuenta nueva/existente |

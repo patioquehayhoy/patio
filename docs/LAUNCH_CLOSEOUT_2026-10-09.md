@@ -135,7 +135,7 @@ Autorizada por el usuario y verificada en el dashboard: invitación a
 (`uwtvunlhcdjrhxabekes`), cuyo único proyecto visible es `lafondita`
 (`gjfjsjlrgycrgmcbjrus`). Estado **INVITED** y confirmación de envío exitoso.
 Pendiente aceptar desde la cuenta de Patio y verificar acceso efectivo.
-`contacto.parco@gmail.com` conserva Owner; no se retiró ningún acceso.
+el Gmail personal de Parco conserva Owner; no se retiró ningún acceso.
 No se recreó ni transfirió el proyecto ni se cambió la configuración de la app.
 La sesión web funciona; el CLI sigue devolviendo Invalid access token.
 
@@ -144,7 +144,7 @@ La sesión web funciona; el CLI sigue devolviendo Invalid access token.
 Después de la aceptación del usuario, el dashboard muestra
 `quehayhoy.patio@gmail.com` como **Owner activo**, sin la etiqueta INVITED.
 La organización conserva el nombre Parco Apps y el mismo proyecto.
-`contacto.parco@gmail.com` permanece como segundo Owner. No se retiraron
+el Gmail personal de Parco permanece como segundo Owner. No se retiraron
 accesos, no se cambiaron credenciales ni se migraron datos. La incorporación
 de Patio a la propiedad queda completada; los bloqueos técnicos de lanzamiento
 y la autenticación del CLI siguen pendientes.
@@ -153,7 +153,7 @@ y la autenticación del CLI siguen pendientes.
 
 Tras confirmación explícita del usuario sobre el borrado permanente de snippets,
 reportes y consultas guardadas de la cuenta saliente, se ejecutó Leave team
-para `contacto.parco@gmail.com`. Supabase confirmó **Successfully left Parco Apps**
+para el Gmail personal de Parco. Supabase confirmó **Successfully left Parco Apps**
 y mostró la lista de organizaciones vacía para esa cuenta. Antes de salir se
 verificaron exactamente dos miembros, ambos Owner, con Patio activo; por tanto
 `quehayhoy.patio@gmail.com` queda como único propietario. No se ejecutaron cambios
@@ -211,7 +211,7 @@ Copy y plan de capturas preparados en `STORE_SUBMISSION_DRAFT_2026-10-09.md`.
 - SMTP personalizado habilitado, remitente visible Patio, host smtp.gmail.com
   y puerto 587. Supabase muestra aviso de proveedor de correo personal y
   posible impacto en entrega. No se leyeron ni cambiaron contraseñas.
-- EAS whoami responde parcomx / contacto.parco@gmail.com. La transferencia
+- EAS whoami responde parcomx / Gmail personal de Parco. La transferencia
   de Supabase no cambia la propiedad de EAS ni las cuentas de las tiendas.
   No se generaron builds ni se cambiaron accesos EAS.
 - Ensayo SQL original repetido: 19/19 comprobaciones aprobadas.

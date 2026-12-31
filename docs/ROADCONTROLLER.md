@@ -189,7 +189,7 @@ Patio/
 Gotchas conocidos:
 - Si el **simulador** también está conectado a Metro, el Fast Refresh se va al simulador → en el iPhone cerrar/abrir la app para ver cambios.
 - Deep-links en simulador: solo `patio://explorar` funciona (ver memoria `sim_deeplink_fragile`).
-- Signing Xcode ya configurado una vez (dubzon@live.com.mx, team JK2N262L7X) — no se vuelve a tocar.
+- Signing Xcode ya configurado una vez (Apple ID personal de Parco, team JK2N262L7X) — no se vuelve a tocar.
 
 ## 6. Fuentes de verdad
 

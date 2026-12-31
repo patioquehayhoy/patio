@@ -63,3 +63,7 @@ __pycache__/
 
 # Perfiles de Chrome sin ventana de las capturas
 .perfil/
+
+# Privado: el repo es público
+docs/negocio/
+docs/SEGURIDAD_15_PUNTOS_2026-12-30.md

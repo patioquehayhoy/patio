@@ -606,7 +606,7 @@ Resumen completo en `docs/HANDOFF.md`. Pendientes reales, en orden:
   y validación completa.
 - [ ] Inventariar propietarios, administradores, correos de recuperación, 2FA,
   tokens, facturación y dependencias de `quehayhoy.patio@gmail.com`,
-  `contacto.parco@gmail.com`, cuentas personales y namespaces actuales.
+  el Gmail personal de Parco, cuentas personales y namespaces actuales.
 - [ ] Cambiar el correo público de soporte y las plantillas Auth únicamente
   cuando se defina la identidad/dominio final; separar correo público de la
   cuenta administradora de infraestructura.

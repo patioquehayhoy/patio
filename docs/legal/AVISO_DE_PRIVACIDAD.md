@@ -16,7 +16,7 @@
 Alejandro Pérez Márquez, persona física, con domicilio en Av. Monte de Piedad 274, colonia Evolución, C.P. 57700, Ciudad Nezahualcóyotl, Estado de México, es
 responsable del tratamiento de tus datos personales en la app Patio y en
 quehayhoy.mx. Para todo lo relacionado con tus datos escribe a
-**quehayhoy.patio@gmail.com**.
+**soporte@patiosabe.com**.
 
 ## 2. Qué datos recabamos
 
@@ -146,7 +146,7 @@ sexuales, datos biométricos ni financieros).
    sin perder nada más. Las promociones de Patio en notificaciones del teléfono solo te
    llegarán si las activas.
 
-Para negarte a cualquiera de estas, escribe a quehayhoy.patio@gmail.com desde el correo
+Para negarte a cualquiera de estas, escribe a soporte@patiosabe.com desde el correo
 de tu cuenta con el asunto «No usar mis datos para finalidades adicionales». Desde ese
 momento tus registros dejan de usarse para ellas.
 
@@ -184,7 +184,7 @@ nadie.
 
 Puedes **acceder** a tus datos, **rectificarlos**, **cancelarlos** u **oponerte** a su
 uso (derechos ARCO), y **revocar** tu consentimiento. Escribe a
-quehayhoy.patio@gmail.com desde el correo de tu cuenta con:
+soporte@patiosabe.com desde el correo de tu cuenta con:
 
 - tu nombre y el derecho que quieres ejercer;
 - una descripción clara de los datos involucrados;

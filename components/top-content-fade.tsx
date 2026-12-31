@@ -11,7 +11,7 @@ import { useScrollEdges } from '@/lib/use-scroll-edges';
  * sin desenfoque: 24 del fondo a nada. Solo aparece cuando ya hay algo arriba (`visible`, de `useScrollEdges`),
  * así lo primero de la pantalla nunca se tapa. Va encima del `ScrollView`, en la misma vista que lo contiene.
  */
-export function TopContentFade({ visible, height = 24, solid = 0 }: { visible: boolean; height?: number; solid?: number }) {
+export function TopContentFade({ visible, height = FADE, solid = 0 }: { visible: boolean; height?: number; solid?: number }) {
   const { theme } = useTheme();
   const shown = useRef(new Animated.Value(0)).current;
   useEffect(() => {
@@ -19,15 +19,16 @@ export function TopContentFade({ visible, height = 24, solid = 0 }: { visible: b
   }, [visible, shown]);
   return (
     <Animated.View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.fade, { height, opacity: shown }]}>
-      {/* Con `solid` (la barra de estado), el fondo cubre la hora y de ahí se apaga en pasos con curva: sin orilla. */}
-      <LinearGradient
-        colors={solid ? [theme.bg, `${theme.bg}E6`, `${theme.bg}99`, `${theme.bg}40`, `${theme.bg}00`] : [theme.bg, `${theme.bg}00`]}
-        locations={solid ? [0, solid / height, (solid + (height - solid) * 0.35) / height, (solid + (height - solid) * 0.7) / height, 1] : undefined}
-        style={StyleSheet.absoluteFill}
-      />
+      {/* Con `solid` (la barra de estado), el fondo cubre la hora y de ahí se apaga en 72, como el de la barra de abajo. */}
+      <LinearGradient colors={solid ? [theme.bg, theme.bg, `${theme.bg}00`] : [theme.bg, `${theme.bg}00`]} locations={solid ? [0, solid / height, 1] : undefined} style={StyleSheet.absoluteFill} />
     </Animated.View>
   );
 }
+
+// El mismo largo que el desvanecido de la barra de abajo (lo que se apaga de `BottomContentFade`: 65 % de 56 + 38 + 16),
+// al revés (Parco, 30 dic 2026: «ese mismo fade de abajo solamente hay que ponerlo arriba»). Arriba la luz ya no llega,
+// así que basta el fondo.
+const FADE = 72;
 
 const s = StyleSheet.create({
   fade: { position: 'absolute', left: 0, right: 0, top: 0 },
@@ -65,7 +66,7 @@ export function FadeScrollView({ onScroll, onLayout, onContentSizeChange, style,
         onLayout={(event) => { edges.onLayout(event); onLayout?.(event); }}
         onContentSizeChange={(width, height) => { edges.onContentSizeChange(width, height); onContentSizeChange?.(width, height); }}
       />
-      <TopContentFade visible={edges.top} height={top ? top + 24 : 24} solid={top} />
+      <TopContentFade visible={edges.top} height={top + FADE} solid={top} />
     </View>
   );
 }

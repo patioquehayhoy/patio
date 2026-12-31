@@ -22,10 +22,19 @@ export function useBackLight() {
 // luz, la de abajo: la segunda, arriba a la izquierda, se apagaba justo bajo la barra y la partía en dos (QA de Parco,
 // 30 dic 2026). Se apaga en doce pasos con curva (easing gradients) para que no haga orilla ni escalones.
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-export const LIGHT = `radial-gradient(140% 75% at 50% 115%, ${Array.from({ length: 13 }, (_, i) => {
+const LIGHT_STOPS = Array.from({ length: 13 }, (_, i) => {
   const t = i / 12;
   return `rgba(255,106,61,${(0.5 * (1 - ease(t))).toFixed(3)}) ${(t * 86).toFixed(1)}%`;
-}).join(', ')})`;
+}).join(', ');
+export const LIGHT = `radial-gradient(140% 75% at 50% 115%, ${LIGHT_STOPS})`;
+
+/**
+ * La misma luz para un pedazo de la pantalla: `width` × `height` es la pantalla y `top`, dónde empieza el pedazo. Así
+ * una vista chica dibuja justo la parte de la luz que le toca (el desvanecido de abajo).
+ */
+export function lightSlice(width: number, height: number, top: number) {
+  return `radial-gradient(${(width * 1.4).toFixed(1)}px ${(height * 0.75).toFixed(1)}px at ${(width / 2).toFixed(1)}px ${(height * 1.15 - top).toFixed(1)}px, ${LIGHT_STOPS})`;
+}
 
 /**
  * `follow`: para lo que se desliza adentro de una tarjeta del fondo (la ficha tapa su foto con ella). La luz va adentro

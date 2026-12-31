@@ -6,6 +6,8 @@
 // Uso: PATIO_MEDIR=1 BROWSER=none npx expo start --web --port 8099 --clear   (en otra terminal)
 //      node scripts/design/capturas.mjs <carpeta> nombre=/ruta[@desplazamiento] …
 //      PATIO_CLARO=1 node scripts/design/capturas.mjs …   (en claro; sin eso, en oscuro)
+//      PATIO_JS=archivo.js node scripts/design/capturas.mjs …   (corre ese JS en la página antes de cada foto y escribe lo que
+//      regrese: para probar un estilo encima de la pantalla real sin tocar la app; 30 dic 2026)
 // «/explorar» conviene primero: siembra los lugares, Guardados y Menús de ejemplo.
 // Es el navegador, no el iPhone: el mapa es una caja, sin vidrio ni la letra de iOS.
 import { spawn } from 'node:child_process';
@@ -27,6 +29,7 @@ const LIGHT = process.env.PATIO_CLARO === '1';
 // PATIO_TELEFONO=1 (30 dic 2026): como un iPhone de verdad, con la muesca y la barra de inicio (59 arriba, 34 abajo),
 // la hora, la señal y la batería encima, y la rayita de abajo. Así ninguna captura sale cortada arriba.
 const PHONE = process.env.PATIO_TELEFONO === '1';
+const EXTRA = process.env.PATIO_JS ? readFileSync(process.env.PATIO_JS, 'utf8') : '';
 mkdirSync(OUT, { recursive: true });
 
 const chrome = spawn(CHROME, [
@@ -116,6 +119,12 @@ for (const shot of SHOTS) {
     await wait(1500);
   }
   if (shot.scroll) { await send('Runtime.evaluate', { expression: SCROLL(shot.scroll) }); await wait(1200); }
+  if (EXTRA) {
+    const result = await send('Runtime.evaluate', { expression: EXTRA, returnByValue: true });
+    if (result.exceptionDetails) console.log('PATIO_JS falló:', result.exceptionDetails.exception?.description ?? result.exceptionDetails.text);
+    else if (result.result?.value !== undefined) console.log(typeof result.result.value === 'string' ? result.result.value : JSON.stringify(result.result.value));
+    await wait(400);
+  }
   if (PHONE) await send('Runtime.evaluate', { expression: STATUS });
   const image = await send('Page.captureScreenshot', { format: 'png' });
   writeFileSync(join(OUT, `${shot.name}.png`), Buffer.from(image.data, 'base64'));

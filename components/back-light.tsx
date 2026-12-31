@@ -9,7 +9,7 @@ import { useReduceMotion } from '@/lib/use-reduce-motion';
 // abajo, así nunca se ve el pico ni una orilla, y se apaga en cuatro pasos. Solo en oscuro; en claro
 // no hay nada. Las cajas de adentro se vuelven vidrio para que la luz pase (`useBackLight` en
 // `Group`) y el botón naranja lleva la misma luz por dentro (`Button`). Entra una vez al abrir, desde
-// abajo, en un segundo; con «Reducir movimiento», un desvanecido de 200 ms sin moverse (Apple, HIG, Motion). Por ahora, en Planes y en Ajustes del negocio.
+// abajo, en un segundo; con «Reducir movimiento», un desvanecido de 200 ms sin moverse (Apple, HIG, Motion). Por ahora, en Hoy, Planes y Ajustes del negocio.
 
 const LitContext = createContext(false);
 
@@ -18,11 +18,14 @@ export function useBackLight() {
   return useContext(LitContext);
 }
 
-// Mirra: radial-gradient(120% 90% at 50% 118%, .62 0%, .34 34%, .10 62%, 0 82%), con el naranja de Patio.
-const LIGHT = [
-  'radial-gradient(120% 60% at 50% 112%, rgba(255,106,61,0.50) 0%, rgba(232,72,40,0.26) 34%, rgba(232,72,40,0.08) 62%, rgba(232,72,40,0) 82%)',
-  'radial-gradient(90% 40% at 15% -12%, rgba(255,140,80,0.22) 0%, rgba(255,140,80,0.10) 40%, rgba(255,140,80,0) 80%)',
-].join(', ');
+// Mirra: radial-gradient(120% 90% at 50% 118%, .62 0%, .34 34%, .10 62%, 0 82%), con el naranja de Patio. Una sola
+// luz, la de abajo: la segunda, arriba a la izquierda, se apagaba justo bajo la barra y la partía en dos (QA de Parco,
+// 30 dic 2026). Se apaga en doce pasos con curva (easing gradients) para que no haga orilla ni escalones.
+const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+const LIGHT = `radial-gradient(140% 75% at 50% 115%, ${Array.from({ length: 13 }, (_, i) => {
+  const t = i / 12;
+  return `rgba(255,106,61,${(0.5 * (1 - ease(t))).toFixed(3)}) ${(t * 86).toFixed(1)}%`;
+}).join(', ')})`;
 
 export function BackLight({ children }: { children: ReactNode }) {
   const { theme } = useTheme();

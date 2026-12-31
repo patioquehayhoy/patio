@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Segmented } from '@/components/choice';
 import { TextButton } from '@/components/text-button';
@@ -345,6 +346,7 @@ export default function HoyScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <ScrollView
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
         onScroll={onScroll}
@@ -472,6 +474,7 @@ export default function HoyScreen() {
         {failed.days && !days && <RetryLine text="No pudimos cargar tu semana" onRetry={retry} style={s.retry} />}
         </>}
       </ScrollView>
+      </BackLight>
       <BottomTabBar variant="fondero" />
     </View>
   );

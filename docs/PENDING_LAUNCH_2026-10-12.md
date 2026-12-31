@@ -141,7 +141,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   pequeño y aún requiere validación por componente.
 - [x] (28 dic: sale el par; firma con la bio y «Patio saaaabe.») Con eso: la regla del par en CLAUDE.md y el par «¿Qué hay hoy?» / «Saaaaaaabes.» en la app (entrada, manifiesto,
   acceso del negocio, póster de Compartir, recordatorio local) y las tiendas, con la frase que dé Parco.
-- [ ] Reservar `patiosabe` también en el servidor: la app ya lo aparta (`/^(patio|quehayhoy)/`), pero la migración 20261203090000 solo aparta «patio» con sufijos (mx, app, oficial…), no «patiosabe» (revisado el 31 dic). Una migración chica.
+- [x] (31 dic, migración 20261231120000) Reservar `patiosabe` también en el servidor: la app ya lo aparta (`/^(patio|quehayhoy)/`), pero la migración 20261203090000 solo aparta «patio» con sufijos (mx, app, oficial…), no «patiosabe» (revisado el 31 dic). Una migración chica.
 
 ## Corte 2026-12-25, más noche (Claude)
 

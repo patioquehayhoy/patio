@@ -1,0 +1,2897 @@
+{
+ "estudio": {
+  "nombre": "contestar-hoy",
+  "app": "La app que usa tu negocio para publicar su menú del día. En la pantalla «Hoy» hay dos cajas: una dice «Contesta 2 reseñas» con la última reseña, y otra «caro.mtz, ivan.rmz y 7 más empezaron a seguirte». Tocar la caja entera abre las reseñas para contestarlas, o la lista de seguidores. Cada caja lleva una pestaña de color que dice lo pendiente.",
+  "preguntas": [
+   {
+    "id": "tocar",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "afuera_izq": "La pestaña sale por fuera de la caja, arriba a la izquierda, como separador de carpeta («2 sin contestar» en naranja). La caja queda un poco más abajo; el texto usa todo el ancho.",
+     "adentro_der": "La pestaña cuelga del borde de arriba hacia adentro de la caja, arriba a la derecha, como separador de libro. El texto deja ese lugar y la frase se parte en un renglón más.",
+     "esquina_der": "La pestaña va pegada a la esquina de arriba a la derecha y sigue su curva. El texto deja ese lugar y la frase se parte en un renglón más.",
+     "liston": "Un listón chico de color arriba a la derecha, sin palabra: lo pendiente lo dice la frase. Ocupa menos y el texto casi no pierde ancho."
+    },
+    "texto": "Abres «Hoy» a las 11 de la mañana entre pedidos. ¿Con cuál de las `opciones` se entiende más rápido que tocas la caja para contestar?"
+   },
+   {
+    "id": "pendiente",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "afuera_izq": "La pestaña sale por fuera de la caja, arriba a la izquierda, como separador de carpeta («2 sin contestar» en naranja). La caja queda un poco más abajo; el texto usa todo el ancho.",
+     "adentro_der": "La pestaña cuelga del borde de arriba hacia adentro de la caja, arriba a la derecha, como separador de libro. El texto deja ese lugar y la frase se parte en un renglón más.",
+     "esquina_der": "La pestaña va pegada a la esquina de arriba a la derecha y sigue su curva. El texto deja ese lugar y la frase se parte en un renglón más.",
+     "liston": "Un listón chico de color arriba a la derecha, sin palabra: lo pendiente lo dice la frase. Ocupa menos y el texto casi no pierde ancho."
+    },
+    "texto": "¿Con cuál de las `opciones` ves más rápido cuántas reseñas te faltan por contestar?"
+   },
+   {
+    "id": "gusto",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "afuera_izq": "La pestaña sale por fuera de la caja, arriba a la izquierda, como separador de carpeta («2 sin contestar» en naranja). La caja queda un poco más abajo; el texto usa todo el ancho.",
+     "adentro_der": "La pestaña cuelga del borde de arriba hacia adentro de la caja, arriba a la derecha, como separador de libro. El texto deja ese lugar y la frase se parte en un renglón más.",
+     "esquina_der": "La pestaña va pegada a la esquina de arriba a la derecha y sigue su curva. El texto deja ese lugar y la frase se parte en un renglón más.",
+     "liston": "Un listón chico de color arriba a la derecha, sin palabra: lo pendiente lo dice la frase. Ocupa menos y el texto casi no pierde ancho."
+    },
+    "texto": "Pensando solo en cómo se ve, ¿cuál de las `opciones` te gusta más?"
+   },
+   {
+    "id": "boton",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "escala",
+    "texto": "Si la caja no tiene un botón y solo lleva la pestaña y una flechita, ¿qué tan claro te queda que se toca?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "n01": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.515,
+      "adentro_der": 0.175,
+      "esquina_der": 0.08,
+      "liston": 0.22999999999999998
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.92,
+      "adentro_der": 0.035,
+      "esquina_der": 0.025,
+      "liston": 0.02
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ],
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.495,
+      "adentro_der": 0.155,
+      "esquina_der": 0.05,
+      "liston": 0.3
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "afuera_izq",
+       "liston"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "liston",
+       "esquina_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.86
+    }
+   }
+  },
+  "n02": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.585,
+      "adentro_der": 0.15000000000000002,
+      "esquina_der": 0.085,
+      "liston": 0.18
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ],
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.92,
+      "adentro_der": 0.04,
+      "esquina_der": 0.02,
+      "liston": 0.02
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "afuera_izq",
+       "liston"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "liston",
+       "esquina_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.635,
+      "adentro_der": 0.07,
+      "esquina_der": 0.04,
+      "liston": 0.255
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.87
+    }
+   }
+  },
+  "n03": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.495,
+      "adentro_der": 0.185,
+      "esquina_der": 0.09,
+      "liston": 0.22999999999999998
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "afuera_izq",
+       "liston"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "liston",
+       "esquina_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.95,
+      "adentro_der": 0.025,
+      "esquina_der": 0.015,
+      "liston": 0.01
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.575,
+      "adentro_der": 0.085,
+      "esquina_der": 0.065,
+      "liston": 0.275
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.84
+    }
+   }
+  },
+  "n04": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.505,
+      "adentro_der": 0.14,
+      "esquina_der": 0.065,
+      "liston": 0.29000000000000004
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.94,
+      "adentro_der": 0.025,
+      "esquina_der": 0.02,
+      "liston": 0.015
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.38,
+      "adentro_der": 0.11499999999999999,
+      "esquina_der": 0.065,
+      "liston": 0.44
+     },
+     "elige": "liston",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.01
+    }
+   }
+  },
+  "n05": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.495,
+      "adentro_der": 0.15000000000000002,
+      "esquina_der": 0.10500000000000001,
+      "liston": 0.25
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.945,
+      "adentro_der": 0.015,
+      "esquina_der": 0.015,
+      "liston": 0.025
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.43,
+      "adentro_der": 0.07,
+      "esquina_der": 0.055,
+      "liston": 0.445
+     },
+     "elige": "liston",
+     "ordenes": [
+      [
+       "afuera_izq",
+       "liston",
+       "adentro_der",
+       "esquina_der"
+      ],
+      [
+       "liston",
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.94
+    }
+   }
+  },
+  "n06": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.41000000000000003,
+      "adentro_der": 0.22,
+      "esquina_der": 0.1,
+      "liston": 0.27
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.925,
+      "adentro_der": 0.02,
+      "esquina_der": 0.015,
+      "liston": 0.04
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "afuera_izq",
+       "liston",
+       "adentro_der",
+       "esquina_der"
+      ],
+      [
+       "liston",
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.26,
+      "adentro_der": 0.15,
+      "esquina_der": 0.115,
+      "liston": 0.475
+     },
+     "elige": "liston",
+     "ordenes": [
+      [
+       "liston",
+       "adentro_der",
+       "esquina_der",
+       "afuera_izq"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.21
+    }
+   }
+  },
+  "n07": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.5,
+      "adentro_der": 0.19,
+      "esquina_der": 0.07,
+      "liston": 0.24
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "afuera_izq",
+       "liston",
+       "adentro_der",
+       "esquina_der"
+      ],
+      [
+       "liston",
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.8899999999999999,
+      "adentro_der": 0.025,
+      "esquina_der": 0.025,
+      "liston": 0.06
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "adentro_der",
+       "esquina_der",
+       "afuera_izq"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.5,
+      "adentro_der": 0.1,
+      "esquina_der": 0.065,
+      "liston": 0.335
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "afuera_izq",
+       "esquina_der",
+       "adentro_der"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.98
+    }
+   }
+  },
+  "n08": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.41000000000000003,
+      "adentro_der": 0.14,
+      "esquina_der": 0.10500000000000001,
+      "liston": 0.345
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "adentro_der",
+       "esquina_der",
+       "afuera_izq"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.915,
+      "adentro_der": 0.025,
+      "esquina_der": 0.02,
+      "liston": 0.04
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "afuera_izq",
+       "esquina_der",
+       "adentro_der"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.575,
+      "adentro_der": 0.06,
+      "esquina_der": 0.05500000000000001,
+      "liston": 0.31
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "liston",
+       "afuera_izq",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.18
+    }
+   }
+  },
+  "n09": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.54,
+      "adentro_der": 0.16999999999999998,
+      "esquina_der": 0.05,
+      "liston": 0.24
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "afuera_izq",
+       "esquina_der",
+       "adentro_der"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.935,
+      "adentro_der": 0.015,
+      "esquina_der": 0.034999999999999996,
+      "liston": 0.015
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "liston",
+       "afuera_izq",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.6699999999999999,
+      "adentro_der": 0.075,
+      "esquina_der": 0.08,
+      "liston": 0.175
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "liston",
+       "afuera_izq",
+       "esquina_der"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der",
+       "liston"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.54
+    }
+   }
+  },
+  "n10": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.495,
+      "adentro_der": 0.14500000000000002,
+      "esquina_der": 0.07,
+      "liston": 0.29000000000000004
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.92,
+      "adentro_der": 0.04,
+      "esquina_der": 0.025,
+      "liston": 0.015
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ],
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.435,
+      "adentro_der": 0.16,
+      "esquina_der": 0.07,
+      "liston": 0.33499999999999996
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "afuera_izq",
+       "liston"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "liston",
+       "esquina_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.23
+    }
+   }
+  },
+  "n11": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.45499999999999996,
+      "adentro_der": 0.20500000000000002,
+      "esquina_der": 0.095,
+      "liston": 0.245
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ],
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.9299999999999999,
+      "adentro_der": 0.04,
+      "esquina_der": 0.02,
+      "liston": 0.01
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "afuera_izq",
+       "liston"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "liston",
+       "esquina_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.385,
+      "adentro_der": 0.1,
+      "esquina_der": 0.08,
+      "liston": 0.435
+     },
+     "elige": "liston",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.09
+    }
+   }
+  },
+  "n12": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.5900000000000001,
+      "adentro_der": 0.13,
+      "esquina_der": 0.060000000000000005,
+      "liston": 0.21999999999999997
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "afuera_izq",
+       "liston"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "liston",
+       "esquina_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.94,
+      "adentro_der": 0.02,
+      "esquina_der": 0.02,
+      "liston": 0.02
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.5449999999999999,
+      "adentro_der": 0.09,
+      "esquina_der": 0.07,
+      "liston": 0.29500000000000004
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.95
+    }
+   }
+  },
+  "n13": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.6000000000000001,
+      "adentro_der": 0.125,
+      "esquina_der": 0.05500000000000001,
+      "liston": 0.22
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.95,
+      "adentro_der": 0.015,
+      "esquina_der": 0.02,
+      "liston": 0.015
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.5249999999999999,
+      "adentro_der": 0.1,
+      "esquina_der": 0.04,
+      "liston": 0.33499999999999996
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.06
+    }
+   }
+  },
+  "n14": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.5,
+      "adentro_der": 0.185,
+      "esquina_der": 0.10500000000000001,
+      "liston": 0.21
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.935,
+      "adentro_der": 0.02,
+      "esquina_der": 0.030000000000000002,
+      "liston": 0.015
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.47,
+      "adentro_der": 0.13,
+      "esquina_der": 0.065,
+      "liston": 0.33499999999999996
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "afuera_izq",
+       "liston",
+       "adentro_der",
+       "esquina_der"
+      ],
+      [
+       "liston",
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.85
+    }
+   }
+  },
+  "n15": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.425,
+      "adentro_der": 0.20500000000000002,
+      "esquina_der": 0.1,
+      "liston": 0.27
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.895,
+      "adentro_der": 0.025,
+      "esquina_der": 0.02,
+      "liston": 0.060000000000000005
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "afuera_izq",
+       "liston",
+       "adentro_der",
+       "esquina_der"
+      ],
+      [
+       "liston",
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.21000000000000002,
+      "adentro_der": 0.19,
+      "esquina_der": 0.20500000000000002,
+      "liston": 0.395
+     },
+     "elige": "liston",
+     "ordenes": [
+      [
+       "liston",
+       "adentro_der",
+       "esquina_der",
+       "afuera_izq"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.29
+    }
+   }
+  },
+  "n16": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.33,
+      "adentro_der": 0.16999999999999998,
+      "esquina_der": 0.1,
+      "liston": 0.4
+     },
+     "elige": "liston",
+     "ordenes": [
+      [
+       "afuera_izq",
+       "liston",
+       "adentro_der",
+       "esquina_der"
+      ],
+      [
+       "liston",
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.905,
+      "adentro_der": 0.015,
+      "esquina_der": 0.025,
+      "liston": 0.055
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "adentro_der",
+       "esquina_der",
+       "afuera_izq"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.365,
+      "adentro_der": 0.14,
+      "esquina_der": 0.14,
+      "liston": 0.355
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "afuera_izq",
+       "esquina_der",
+       "adentro_der"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.39
+    }
+   }
+  },
+  "n17": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.395,
+      "adentro_der": 0.15000000000000002,
+      "esquina_der": 0.12000000000000001,
+      "liston": 0.33499999999999996
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "adentro_der",
+       "esquina_der",
+       "afuera_izq"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.9199999999999999,
+      "adentro_der": 0.02,
+      "esquina_der": 0.015,
+      "liston": 0.045000000000000005
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "afuera_izq",
+       "esquina_der",
+       "adentro_der"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.5,
+      "adentro_der": 0.09,
+      "esquina_der": 0.065,
+      "liston": 0.345
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "liston",
+       "afuera_izq",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.13
+    }
+   }
+  },
+  "n18": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.49,
+      "adentro_der": 0.195,
+      "esquina_der": 0.075,
+      "liston": 0.24
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "liston",
+       "afuera_izq",
+       "esquina_der",
+       "adentro_der"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.9299999999999999,
+      "adentro_der": 0.025,
+      "esquina_der": 0.034999999999999996,
+      "liston": 0.01
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "liston",
+       "afuera_izq",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.5549999999999999,
+      "adentro_der": 0.12000000000000001,
+      "esquina_der": 0.135,
+      "liston": 0.19
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "liston",
+       "afuera_izq",
+       "esquina_der"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der",
+       "liston"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 1.98
+    }
+   }
+  },
+  "n19": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.59,
+      "adentro_der": 0.135,
+      "esquina_der": 0.09,
+      "liston": 0.185
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "liston",
+       "afuera_izq",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.935,
+      "adentro_der": 0.025,
+      "esquina_der": 0.030000000000000002,
+      "liston": 0.01
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "liston",
+       "afuera_izq",
+       "esquina_der"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der",
+       "liston"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.59,
+      "adentro_der": 0.1,
+      "esquina_der": 0.055,
+      "liston": 0.255
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.0
+    }
+   }
+  },
+  "n20": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.595,
+      "adentro_der": 0.15,
+      "esquina_der": 0.075,
+      "liston": 0.18
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ],
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.91,
+      "adentro_der": 0.04,
+      "esquina_der": 0.030000000000000002,
+      "liston": 0.02
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "afuera_izq",
+       "liston"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "liston",
+       "esquina_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.49,
+      "adentro_der": 0.07,
+      "esquina_der": 0.065,
+      "liston": 0.375
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.12
+    }
+   }
+  },
+  "n21": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.52,
+      "adentro_der": 0.2,
+      "esquina_der": 0.08499999999999999,
+      "liston": 0.195
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "adentro_der",
+       "afuera_izq",
+       "liston"
+      ],
+      [
+       "afuera_izq",
+       "adentro_der",
+       "liston",
+       "esquina_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.945,
+      "adentro_der": 0.02,
+      "esquina_der": 0.015,
+      "liston": 0.02
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.445,
+      "adentro_der": 0.155,
+      "esquina_der": 0.105,
+      "liston": 0.295
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.15
+    }
+   }
+  },
+  "n22": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.445,
+      "adentro_der": 0.20500000000000002,
+      "esquina_der": 0.08,
+      "liston": 0.27
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "liston",
+       "esquina_der"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "afuera_izq",
+       "adentro_der"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.925,
+      "adentro_der": 0.03,
+      "esquina_der": 0.025,
+      "liston": 0.02
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.3,
+      "adentro_der": 0.22,
+      "esquina_der": 0.085,
+      "liston": 0.395
+     },
+     "elige": "liston",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.28
+    }
+   }
+  },
+  "n23": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.51,
+      "adentro_der": 0.18,
+      "esquina_der": 0.115,
+      "liston": 0.195
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "adentro_der",
+       "afuera_izq",
+       "esquina_der",
+       "liston"
+      ],
+      [
+       "esquina_der",
+       "liston",
+       "adentro_der",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.935,
+      "adentro_der": 0.02,
+      "esquina_der": 0.030000000000000002,
+      "liston": 0.015
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.525,
+      "adentro_der": 0.14,
+      "esquina_der": 0.08499999999999999,
+      "liston": 0.25
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "afuera_izq",
+       "liston",
+       "adentro_der",
+       "esquina_der"
+      ],
+      [
+       "liston",
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.13
+    }
+   }
+  },
+  "n24": {
+   "elegir": {
+    "tocar": {
+     "probabilidades": {
+      "afuera_izq": 0.51,
+      "adentro_der": 0.18,
+      "esquina_der": 0.09,
+      "liston": 0.22000000000000003
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "esquina_der",
+       "afuera_izq",
+       "liston",
+       "adentro_der"
+      ],
+      [
+       "esquina_der",
+       "adentro_der",
+       "liston",
+       "afuera_izq"
+      ]
+     ]
+    },
+    "pendiente": {
+     "probabilidades": {
+      "afuera_izq": 0.94,
+      "adentro_der": 0.015,
+      "esquina_der": 0.01,
+      "liston": 0.035
+     },
+     "elige": "afuera_izq",
+     "ordenes": [
+      [
+       "afuera_izq",
+       "liston",
+       "adentro_der",
+       "esquina_der"
+      ],
+      [
+       "liston",
+       "afuera_izq",
+       "adentro_der",
+       "esquina_der"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "afuera_izq": 0.37,
+      "adentro_der": 0.12,
+      "esquina_der": 0.095,
+      "liston": 0.41500000000000004
+     },
+     "elige": "liston",
+     "ordenes": [
+      [
+       "liston",
+       "adentro_der",
+       "esquina_der",
+       "afuera_izq"
+      ],
+      [
+       "afuera_izq",
+       "liston",
+       "esquina_der",
+       "adentro_der"
+      ]
+     ]
+    }
+   },
+   "escalas": {
+    "boton": {
+     "score": 2.22
+    }
+   }
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9284313725490196,
+      0.9272916666666666
+     ],
+     "adentro_der": [
+      0.025490196078431372,
+      0.024791666666666667
+     ],
+     "esquina_der": [
+      0.02196078431372549,
+      0.022500000000000003
+     ],
+     "liston": [
+      0.02411764705882353,
+      0.025416666666666667
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.505,
+      0.49604166666666666
+     ],
+     "adentro_der": [
+      0.16823529411764707,
+      0.17
+     ],
+     "esquina_der": [
+      0.08470588235294119,
+      0.08604166666666667
+     ],
+     "liston": [
+      0.24205882352941177,
+      0.24791666666666667
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.47627450980392155,
+      0.4679166666666667
+     ],
+     "adentro_der": [
+      0.1103921568627451,
+      0.116875
+     ],
+     "esquina_der": [
+      0.07392156862745099,
+      0.08125
+     ],
+     "liston": [
+      0.3394117647058823,
+      0.33395833333333336
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.022156862745098,
+     2.0541666666666667
+    ]
+   }
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9284313725490196,
+      0.9272916666666666
+     ],
+     "adentro_der": [
+      0.025490196078431372,
+      0.024791666666666667
+     ],
+     "esquina_der": [
+      0.02196078431372549,
+      0.022500000000000003
+     ],
+     "liston": [
+      0.02411764705882353,
+      0.025416666666666667
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.505,
+      0.49604166666666666
+     ],
+     "adentro_der": [
+      0.16823529411764707,
+      0.17
+     ],
+     "esquina_der": [
+      0.08470588235294119,
+      0.08604166666666667
+     ],
+     "liston": [
+      0.24205882352941177,
+      0.24791666666666667
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.47627450980392155,
+      0.4679166666666667
+     ],
+     "adentro_der": [
+      0.1103921568627451,
+      0.116875
+     ],
+     "esquina_der": [
+      0.07392156862745099,
+      0.08125
+     ],
+     "liston": [
+      0.3394117647058823,
+      0.33395833333333336
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.022156862745098,
+     2.0541666666666667
+    ]
+   }
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9225000000000001,
+      0.9225000000000001
+     ],
+     "adentro_der": [
+      0.0325,
+      0.0325
+     ],
+     "esquina_der": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "liston": [
+      0.015,
+      0.015
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.5925,
+      0.5925
+     ],
+     "adentro_der": [
+      0.14250000000000002,
+      0.14250000000000002
+     ],
+     "esquina_der": [
+      0.08249999999999999,
+      0.08249999999999999
+     ],
+     "liston": [
+      0.1825,
+      0.1825
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.54,
+      0.54
+     ],
+     "adentro_der": [
+      0.085,
+      0.085
+     ],
+     "esquina_der": [
+      0.06,
+      0.06
+     ],
+     "liston": [
+      0.315,
+      0.315
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.06,
+     2.06
+    ]
+   }
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9,
+      0.9
+     ],
+     "adentro_der": [
+      0.02,
+      0.02
+     ],
+     "esquina_der": [
+      0.0225,
+      0.0225
+     ],
+     "liston": [
+      0.0575,
+      0.0575
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.3775,
+      0.3775
+     ],
+     "adentro_der": [
+      0.1875,
+      0.1875
+     ],
+     "esquina_der": [
+      0.1,
+      0.1
+     ],
+     "liston": [
+      0.335,
+      0.335
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.2875,
+      0.2875
+     ],
+     "adentro_der": [
+      0.165,
+      0.165
+     ],
+     "esquina_der": [
+      0.17250000000000001,
+      0.17250000000000001
+     ],
+     "liston": [
+      0.375,
+      0.375
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.34,
+     2.34
+    ]
+   }
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9349999999999999,
+      0.9349999999999999
+     ],
+     "adentro_der": [
+      0.03,
+      0.03
+     ],
+     "esquina_der": [
+      0.02,
+      0.02
+     ],
+     "liston": [
+      0.015,
+      0.015
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.5225,
+      0.5225
+     ],
+     "adentro_der": [
+      0.16749999999999998,
+      0.1675
+     ],
+     "esquina_der": [
+      0.07750000000000001,
+      0.0775
+     ],
+     "liston": [
+      0.2325,
+      0.23249999999999998
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.465,
+      0.46499999999999997
+     ],
+     "adentro_der": [
+      0.09500000000000001,
+      0.095
+     ],
+     "esquina_der": [
+      0.075,
+      0.07500000000000001
+     ],
+     "liston": [
+      0.365,
+      0.365
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.02,
+     2.02
+    ]
+   }
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9200000000000002,
+      0.9199999999999999
+     ],
+     "adentro_der": [
+      0.02,
+      0.02
+     ],
+     "esquina_der": [
+      0.018333333333333333,
+      0.018333333333333333
+     ],
+     "liston": [
+      0.041666666666666664,
+      0.041666666666666664
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.4683333333333333,
+      0.4683333333333333
+     ],
+     "adentro_der": [
+      0.18666666666666668,
+      0.18666666666666668
+     ],
+     "esquina_der": [
+      0.09166666666666669,
+      0.09166666666666667
+     ],
+     "liston": [
+      0.25333333333333335,
+      0.25333333333333335
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.3966666666666667,
+      0.39666666666666667
+     ],
+     "adentro_der": [
+      0.10666666666666666,
+      0.10666666666666667
+     ],
+     "esquina_der": [
+      0.07833333333333334,
+      0.07833333333333334
+     ],
+     "liston": [
+      0.4183333333333333,
+      0.4183333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.0433333333333334,
+     2.0433333333333334
+    ]
+   }
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9325,
+      0.9325
+     ],
+     "adentro_der": [
+      0.03125,
+      0.03125
+     ],
+     "esquina_der": [
+      0.02,
+      0.02
+     ],
+     "liston": [
+      0.01625,
+      0.01625
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.525,
+      0.525
+     ],
+     "adentro_der": [
+      0.1625,
+      0.1625
+     ],
+     "esquina_der": [
+      0.08,
+      0.08
+     ],
+     "liston": [
+      0.2325,
+      0.23249999999999998
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.52125,
+      0.52125
+     ],
+     "adentro_der": [
+      0.10625,
+      0.10625
+     ],
+     "esquina_der": [
+      0.055,
+      0.055
+     ],
+     "liston": [
+      0.3175,
+      0.3175
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     1.8950000000000002,
+     1.895
+    ]
+   }
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9375,
+      0.9375
+     ],
+     "adentro_der": [
+      0.0175,
+      0.0175
+     ],
+     "esquina_der": [
+      0.02,
+      0.02
+     ],
+     "liston": [
+      0.025,
+      0.025
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.51,
+      0.51
+     ],
+     "adentro_der": [
+      0.18,
+      0.18
+     ],
+     "esquina_der": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "liston": [
+      0.20750000000000002,
+      0.20750000000000002
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.4475,
+      0.4475
+     ],
+     "adentro_der": [
+      0.13,
+      0.13
+     ],
+     "esquina_der": [
+      0.09,
+      0.09
+     ],
+     "liston": [
+      0.3325,
+      0.3325
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.175,
+     2.175
+    ]
+   }
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.935,
+      0.935
+     ],
+     "adentro_der": [
+      0.025,
+      0.025
+     ],
+     "esquina_der": [
+      0.02,
+      0.02
+     ],
+     "liston": [
+      0.02,
+      0.02
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.48250000000000004,
+      0.48250000000000004
+     ],
+     "adentro_der": [
+      0.2025,
+      0.2025
+     ],
+     "esquina_der": [
+      0.08249999999999999,
+      0.08249999999999999
+     ],
+     "liston": [
+      0.2325,
+      0.2325
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.3725,
+      0.3725
+     ],
+     "adentro_der": [
+      0.1875,
+      0.1875
+     ],
+     "esquina_der": [
+      0.095,
+      0.095
+     ],
+     "liston": [
+      0.345,
+      0.345
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.215,
+     2.215
+    ]
+   }
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9249999999999999,
+      0.9249999999999999
+     ],
+     "adentro_der": [
+      0.0225,
+      0.0225
+     ],
+     "esquina_der": [
+      0.024999999999999998,
+      0.024999999999999998
+     ],
+     "liston": [
+      0.027500000000000004,
+      0.027500000000000004
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.4425,
+      0.4425
+     ],
+     "adentro_der": [
+      0.17250000000000001,
+      0.17250000000000001
+     ],
+     "esquina_der": [
+      0.0975,
+      0.0975
+     ],
+     "liston": [
+      0.2875,
+      0.2875
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.5275,
+      0.5275
+     ],
+     "adentro_der": [
+      0.10500000000000001,
+      0.10500000000000001
+     ],
+     "esquina_der": [
+      0.1,
+      0.1
+     ],
+     "liston": [
+      0.26749999999999996,
+      0.26749999999999996
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     2.0549999999999997,
+     2.0549999999999997
+    ]
+   }
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9233333333333333,
+      0.9233333333333333
+     ],
+     "adentro_der": [
+      0.02666666666666667,
+      0.02666666666666667
+     ],
+     "esquina_der": [
+      0.02666666666666667,
+      0.02666666666666667
+     ],
+     "liston": [
+      0.023333333333333334,
+      0.023333333333333334
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.4816666666666667,
+      0.4816666666666667
+     ],
+     "adentro_der": [
+      0.15166666666666667,
+      0.15166666666666667
+     ],
+     "esquina_der": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "liston": [
+      0.2916666666666667,
+      0.2916666666666667
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.5599999999999999,
+      0.5599999999999999
+     ],
+     "adentro_der": [
+      0.09833333333333333,
+      0.09833333333333333
+     ],
+     "esquina_der": [
+      0.06833333333333334,
+      0.06833333333333334
+     ],
+     "liston": [
+      0.2733333333333333,
+      0.2733333333333333
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     1.9833333333333334,
+     1.9833333333333334
+    ]
+   }
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "pendiente": {
+     "afuera_izq": [
+      0.9425,
+      0.9425
+     ],
+     "adentro_der": [
+      0.0175,
+      0.0175
+     ],
+     "esquina_der": [
+      0.025,
+      0.025
+     ],
+     "liston": [
+      0.015,
+      0.015
+     ]
+    },
+    "tocar": {
+     "afuera_izq": [
+      0.55,
+      0.55
+     ],
+     "adentro_der": [
+      0.155,
+      0.155
+     ],
+     "esquina_der": [
+      0.08000000000000002,
+      0.08000000000000002
+     ],
+     "liston": [
+      0.215,
+      0.215
+     ]
+    },
+    "gusto": {
+     "afuera_izq": [
+      0.49749999999999994,
+      0.49749999999999994
+     ],
+     "adentro_der": [
+      0.115,
+      0.115
+     ],
+     "esquina_der": [
+      0.052500000000000005,
+      0.052500000000000005
+     ],
+     "liston": [
+      0.33499999999999996,
+      0.33499999999999996
+     ]
+    }
+   },
+   "escalas": {
+    "boton": [
+     1.955,
+     1.955
+    ]
+   }
+  }
+ }
+}

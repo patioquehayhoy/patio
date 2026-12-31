@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, AppState, Keyboard, KeyboardAvoidingView, Linking, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { PhotoBusy } from '@/components/busy';
 import { LoadError, RetryLine } from '@/components/load-error';
 import { Loading } from '@/components/loading';
@@ -181,6 +182,7 @@ export default function PlaceStoryEditor() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
       <KeyboardAvoidingView style={s.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         {state === 'loading' ? <View style={[s.pad, s.belowNav]}><Loading label="Cargando tu historia" shape={<StoryShape />} /></View> : state === 'error' ? (
@@ -238,6 +240,7 @@ export default function PlaceStoryEditor() {
         )}
         <NavBar floating onBack={done} right={state === 'ready' ? <TextButton label="Listo" tone="accent" onPress={done} /> : undefined} />
       </KeyboardAvoidingView>
+      </BackLight>
     </View>
   );
 }

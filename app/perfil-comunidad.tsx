@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { Button } from '@/components/button';
 import { TextButton } from '@/components/text-button';
 import { NavBar } from '@/components/nav-bar';
@@ -206,6 +207,7 @@ export default function CommunityProfileScreen() {
   return (
     <KeyboardAvoidingView style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       {/* Como Instagram: el título va en la barra y todo empieza arriba, sin hueco. */}
       <View style={s.fill}>
       {failed ? <View style={[s.fill, s.belowNav, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar tu perfil" onRetry={() => setAttempt((value) => value + 1)} /></View> : <FadeScrollView top={insets.top} under={Layout.nav} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
@@ -270,6 +272,7 @@ export default function CommunityProfileScreen() {
       </FadeScrollView>}
       <NavBar floating title={hasName ? 'Editar perfil' : 'Tu perfil'} onBack={() => router.back()} />
       </View>
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }

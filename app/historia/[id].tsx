@@ -5,6 +5,7 @@ import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sizedPhoto } from '@/lib/photo-size';
+import { BackLight } from '@/components/back-light';
 import { noteParagraphs } from '@/components/clamped-note';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
@@ -58,6 +59,7 @@ function PlaceStoryPage() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
       <View style={s.fill}>
       {state === 'loading' ? <View style={s.state}><Loading label="Cargando la historia" shape={<StoryShape />} since={openedAt} /></View> : state === 'error' ? (
@@ -84,6 +86,7 @@ function PlaceStoryPage() {
       )}
       <NavBar floating onBack={back} />
       </View>
+      </BackLight>
     </View>
   );
 }

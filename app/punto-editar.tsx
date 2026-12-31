@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { TextButton } from '@/components/text-button';
@@ -146,6 +147,7 @@ export default function PuntoEditarScreen() {
   return (
     <KeyboardAvoidingView style={[s.root, { paddingTop: insets.top }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
       <View style={s.fill}>
       {loading ? (
@@ -209,6 +211,7 @@ export default function PuntoEditarScreen() {
           <Button label={blockedBy ?? 'Guardar'} busy={saving} disabled={!!blockedBy || removing} onPress={() => { void save(); }} />
         </ActionBar>
       )}
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }

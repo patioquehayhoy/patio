@@ -12,6 +12,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { Field, fieldTouch } from '@/components/field';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { TextButton } from '@/components/text-button';
@@ -171,6 +172,7 @@ export default function PerfilScreen() {
   if (!ready || loadFailed) {
     return (
       <View style={[s.container, { paddingTop: insets.top }]}>
+      <BackLight>
         <View style={s.scroll}>
           <View style={[s.scroll, s.scrollContent, s.belowNav]}>
             {loadFailed
@@ -179,12 +181,14 @@ export default function PerfilScreen() {
           </View>
           <NavBar floating onBack={handleBack} />
         </View>
+      </BackLight>
       </View>
     );
   }
 
   return (
     <View style={[s.container, { paddingTop: insets.top }]}>
+      <BackLight>
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
       <View style={s.scroll}>
         <FadeScrollView top={insets.top} under={Layout.nav} style={s.scroll} contentContainerStyle={s.scrollContent} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
@@ -359,6 +363,7 @@ export default function PerfilScreen() {
         </FadeScrollView>
         <NavBar floating title="Editar negocio" onBack={handleBack} right={listo} />
       </View>
+      </BackLight>
     </View>
   );
 }

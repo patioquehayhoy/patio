@@ -1,0 +1,7485 @@
+{
+ "estudio": {
+  "nombre": "brillo-variantes",
+  "app": "Una app mexicana para ver qué sirven hoy las fondas, taquerías y cafés de tu colonia. La ficha de cada lugar tiene, de arriba abajo: su foto, el menú de hoy con platillos y precios, una gráfica de qué tan lleno está en vivo, y las reseñas. En modo oscuro el fondo es casi negro y las cajas son un poco transparentes. Se prueba un brillo naranja suave, sin orillas, que se ve a través de las cajas.",
+  "preguntas": [
+   {
+    "id": "leer",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Fijo en la orilla de abajo de la pantalla desde que abres la ficha: se ve detrás del menú, la gráfica y las reseñas mientras bajas.",
+     "despues": "Aparece solo cuando ya pasaste el menú, al llegar a la gráfica en vivo y a las reseñas. Mientras lees el menú, el fondo es negro liso.",
+     "final": "Aparece solo al llegar hasta el final de la ficha, en las últimas reseñas. Todo lo demás, negro liso.",
+     "detras_accion": "Sin brillo de fondo. Solo un brillo chico pegado detrás del botón principal (Seguir), como si el botón alumbrara lo de alrededor.",
+     "al_tocar": "Sin brillo de fondo. Los botones se iluminan por dentro un instante cuando los tocas y se apagan al soltar.",
+     "nunca": "Sin ningún brillo: fondo negro liso todo el tiempo."
+    },
+    "texto": "Son la 1:30 y estás decidiendo dónde comer con la ficha abierta. ¿Con cuál de las `opciones` lees el menú más cómodo?"
+   },
+   {
+    "id": "gusto",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Fijo en la orilla de abajo de la pantalla desde que abres la ficha: se ve detrás del menú, la gráfica y las reseñas mientras bajas.",
+     "despues": "Aparece solo cuando ya pasaste el menú, al llegar a la gráfica en vivo y a las reseñas. Mientras lees el menú, el fondo es negro liso.",
+     "final": "Aparece solo al llegar hasta el final de la ficha, en las últimas reseñas. Todo lo demás, negro liso.",
+     "detras_accion": "Sin brillo de fondo. Solo un brillo chico pegado detrás del botón principal (Seguir), como si el botón alumbrara lo de alrededor.",
+     "al_tocar": "Sin brillo de fondo. Los botones se iluminan por dentro un instante cuando los tocas y se apagan al soltar.",
+     "nunca": "Sin ningún brillo: fondo negro liso todo el tiempo."
+    },
+    "texto": "Pensando solo en cómo se ve la app, ¿cuál de las `opciones` te gusta más?"
+   },
+   {
+    "id": "calidad",
+    "grupos": [
+     "comensal"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Fijo en la orilla de abajo de la pantalla desde que abres la ficha: se ve detrás del menú, la gráfica y las reseñas mientras bajas.",
+     "despues": "Aparece solo cuando ya pasaste el menú, al llegar a la gráfica en vivo y a las reseñas. Mientras lees el menú, el fondo es negro liso.",
+     "final": "Aparece solo al llegar hasta el final de la ficha, en las últimas reseñas. Todo lo demás, negro liso.",
+     "detras_accion": "Sin brillo de fondo. Solo un brillo chico pegado detrás del botón principal (Seguir), como si el botón alumbrara lo de alrededor.",
+     "al_tocar": "Sin brillo de fondo. Los botones se iluminan por dentro un instante cuando los tocas y se apagan al soltar.",
+     "nunca": "Sin ningún brillo: fondo negro liso todo el tiempo."
+    },
+    "texto": "¿Con cuál de las `opciones` la app se siente más cuidada y de buena calidad?"
+   },
+   {
+    "id": "negocio",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Fijo en la orilla de abajo de la pantalla desde que abres la ficha: se ve detrás del menú, la gráfica y las reseñas mientras bajas.",
+     "despues": "Aparece solo cuando ya pasaste el menú, al llegar a la gráfica en vivo y a las reseñas. Mientras lees el menú, el fondo es negro liso.",
+     "final": "Aparece solo al llegar hasta el final de la ficha, en las últimas reseñas. Todo lo demás, negro liso.",
+     "detras_accion": "Sin brillo de fondo. Solo un brillo chico pegado detrás del botón principal (Seguir), como si el botón alumbrara lo de alrededor.",
+     "al_tocar": "Sin brillo de fondo. Los botones se iluminan por dentro un instante cuando los tocas y se apagan al soltar.",
+     "nunca": "Sin ningún brillo: fondo negro liso todo el tiempo."
+    },
+    "texto": "Así se ve tu ficha para tus clientes. ¿Con cuál de las `opciones` se lee mejor tu menú del día?"
+   },
+   {
+    "id": "negocio_gusto",
+    "grupos": [
+     "negocio"
+    ],
+    "tipo": "elegir",
+    "opciones": {
+     "siempre": "Fijo en la orilla de abajo de la pantalla desde que abres la ficha: se ve detrás del menú, la gráfica y las reseñas mientras bajas.",
+     "despues": "Aparece solo cuando ya pasaste el menú, al llegar a la gráfica en vivo y a las reseñas. Mientras lees el menú, el fondo es negro liso.",
+     "final": "Aparece solo al llegar hasta el final de la ficha, en las últimas reseñas. Todo lo demás, negro liso.",
+     "detras_accion": "Sin brillo de fondo. Solo un brillo chico pegado detrás del botón principal (Seguir), como si el botón alumbrara lo de alrededor.",
+     "al_tocar": "Sin brillo de fondo. Los botones se iluminan por dentro un instante cuando los tocas y se apagan al soltar.",
+     "nunca": "Sin ningún brillo: fondo negro liso todo el tiempo."
+    },
+    "texto": "¿Con cuál de las `opciones` te gusta más cómo se ve tu negocio en la app?"
+   }
+  ]
+ },
+ "vueltas": 2,
+ "panel": {
+  "c01": {
+   "id": "c01",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una persona de 30 años que trabaja en una oficina en Cuauhtémoc y decide a mediodía dónde comer"
+  },
+  "c02": {
+   "id": "c02",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una contadora de 41 años que trabaja en Benito Juárez, come rápido y paga con tarjeta"
+  },
+  "c03": {
+   "id": "c03",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "un programador de 27 años de la colonia Nápoles que come casi siempre en su escritorio"
+  },
+  "c04": {
+   "id": "c04",
+   "grupo": "comensal",
+   "subgrupo": "oficina",
+   "peso": 1,
+   "descripcion": "una secretaria de 49 años que trabaja en Miguel Hidalgo y busca comida corrida con menos de 100 pesos"
+  },
+  "c05": {
+   "id": "c05",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 21 años de la UNAM en Coyoacán que busca algo rico y barato"
+  },
+  "c06": {
+   "id": "c06",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de 18 años de preparatoria en Iztapalapa con 60 pesos al día para comer"
+  },
+  "c07": {
+   "id": "c07",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "una estudiante de 23 años del Poli en Gustavo A. Madero que usa el celular para todo"
+  },
+  "c08": {
+   "id": "c08",
+   "grupo": "comensal",
+   "subgrupo": "estudiante",
+   "peso": 1,
+   "descripcion": "un estudiante de posgrado de 28 años en Tlalpan que cocina poco y come fuera"
+  },
+  "c09": {
+   "id": "c09",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un señor de 55 años de Azcapotzalco que usa el celular para lo básico, llamadas y WhatsApp"
+  },
+  "c10": {
+   "id": "c10",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un taxista de 58 años de Venustiano Carranza que come donde lo agarre el hambre y casi no teclea"
+  },
+  "c11": {
+   "id": "c11",
+   "grupo": "comensal",
+   "subgrupo": "senor",
+   "peso": 1,
+   "descripcion": "un albañil de 44 años de Tláhuac con un celular sencillo y poco saldo de datos"
+  },
+  "c12": {
+   "id": "c12",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una señora jubilada de 67 años en Coyoacán que come en fonditas de su colonia"
+  },
+  "c13": {
+   "id": "c13",
+   "grupo": "comensal",
+   "subgrupo": "jubilado",
+   "peso": 1,
+   "descripcion": "un jubilado de 72 años de la Narvarte que lee con lentes y desconfía de las apps nuevas"
+  },
+  "c14": {
+   "id": "c14",
+   "grupo": "comensal",
+   "subgrupo": "jubilada",
+   "peso": 1,
+   "descripcion": "una abuela de 75 años de Xochimilco que su nieta le configuró el celular"
+  },
+  "c15": {
+   "id": "c15",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá de 38 años que come seguido fuera con sus dos hijos en Iztapalapa"
+  },
+  "c16": {
+   "id": "c16",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "una mamá soltera de 33 años de Álvaro Obregón que cuida cada peso y busca menús del día"
+  },
+  "c17": {
+   "id": "c17",
+   "grupo": "comensal",
+   "subgrupo": "mama",
+   "peso": 1,
+   "descripcion": "un papá de 40 años de la GAM que lleva a su familia a comer los domingos"
+  },
+  "c18": {
+   "id": "c18",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que se mudó hace un mes a la colonia Roma y va conociendo lugares"
+  },
+  "c19": {
+   "id": "c19",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "una joven de 24 años de Oaxaca que trabaja en Santa Fe y extraña la comida de su tierra"
+  },
+  "c20": {
+   "id": "c20",
+   "grupo": "comensal",
+   "subgrupo": "foraneo",
+   "peso": 1,
+   "descripcion": "un extranjero de 35 años en Condesa que lee español pero no conoce los nombres de los guisados"
+  },
+  "c21": {
+   "id": "c21",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "una foodie de 31 años de Coyoacán que sigue cuentas de comida y arma listas de lugares"
+  },
+  "c22": {
+   "id": "c22",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un crítico aficionado de 45 años de Benito Juárez que prueba lugares nuevos cada semana"
+  },
+  "c23": {
+   "id": "c23",
+   "grupo": "comensal",
+   "subgrupo": "foodie",
+   "peso": 1,
+   "descripcion": "un chef joven de 29 años de Miguel Hidalgo que busca puestos de barrio auténticos"
+  },
+  "c24": {
+   "id": "c24",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un obrero de 36 años de una fábrica en Azcapotzalco con una hora para comer"
+  },
+  "c25": {
+   "id": "c25",
+   "grupo": "comensal",
+   "subgrupo": "obrero",
+   "peso": 1,
+   "descripcion": "un repartidor en moto de 25 años de Iztapalapa que come entre pedido y pedido"
+  },
+  "c26": {
+   "id": "c26",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "una comerciante de 50 años de Tepito que come rápido sin dejar su puesto"
+  },
+  "c27": {
+   "id": "c27",
+   "grupo": "comensal",
+   "subgrupo": "comerciante",
+   "peso": 1,
+   "descripcion": "un vendedor de seguros de 47 años que recorre Cuauhtémoc y Benito Juárez y come donde le toque"
+  },
+  "c28": {
+   "id": "c28",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "una enfermera de 34 años de un hospital en Tlalpan que sale a comer a deshoras"
+  },
+  "c29": {
+   "id": "c29",
+   "grupo": "comensal",
+   "subgrupo": "salud",
+   "peso": 1,
+   "descripcion": "un médico residente de 30 años en Doctores que duerme poco y come lo que haya cerca"
+  },
+  "c30": {
+   "id": "c30",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "una maestra de primaria de 43 años en Tláhuac que come cerca de la escuela"
+  },
+  "c31": {
+   "id": "c31",
+   "grupo": "comensal",
+   "subgrupo": "docente",
+   "peso": 1,
+   "descripcion": "un profesor universitario de 52 años de Coyoacán que usa bien el celular"
+  },
+  "c32": {
+   "id": "c32",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "una turista mexicana de 39 años de Guadalajara que pasa tres días en el Centro"
+  },
+  "c33": {
+   "id": "c33",
+   "grupo": "comensal",
+   "subgrupo": "turista",
+   "peso": 1,
+   "descripcion": "un visitante de 60 años de Puebla que viene a una cita médica y no conoce la zona"
+  },
+  "c34": {
+   "id": "c34",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "un diseñador de 32 años de la Roma que usa todas las apps y critica cada detalle"
+  },
+  "c35": {
+   "id": "c35",
+   "grupo": "comensal",
+   "subgrupo": "experto",
+   "peso": 1,
+   "descripcion": "una joven de 22 años de Venustiano Carranza que vive en TikTok y pide comida por apps a diario"
+  },
+  "c36": {
+   "id": "c36",
+   "grupo": "comensal",
+   "subgrupo": "basico",
+   "peso": 1,
+   "descripcion": "un señor de 63 años de Álvaro Obregón que solo usa el celular para llamar y no sabe instalar apps"
+  },
+  "n01": {
+   "id": "n01",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una señora de 52 años con una fonda de comida corrida en la colonia Doctores (Cuauhtémoc); cambia los guisados cada día"
+  },
+  "n02": {
+   "id": "n02",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una cocinera de 60 años con una fonda de comida corrida en Iztapalapa que atiende con su hija"
+  },
+  "n03": {
+   "id": "n03",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "un señor de 57 años con una fonda de comida corrida en Azcapotzalco, con celular básico"
+  },
+  "n04": {
+   "id": "n04",
+   "grupo": "negocio",
+   "subgrupo": "fonda",
+   "peso": 3,
+   "descripcion": "una mujer de 46 años con una fonda de comida corrida en la GAM; llena a la hora de la comida"
+  },
+  "n05": {
+   "id": "n05",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una mujer de 45 años con una cocina económica en un callejón junto a oficinas en Benito Juárez; hace todo con prisa antes de abrir"
+  },
+  "n06": {
+   "id": "n06",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "un hombre de 34 años con una cocina económica y dos empleados en Tlalpan"
+  },
+  "n07": {
+   "id": "n07",
+   "grupo": "negocio",
+   "subgrupo": "cocina_economica",
+   "peso": 3,
+   "descripcion": "una señora de 55 años con una cocina económica en Venustiano Carranza, cerca de un hospital"
+  },
+  "n08": {
+   "id": "n08",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 38 años con un puesto en Iztapalapa"
+  },
+  "n09": {
+   "id": "n09",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "un taquero de 50 años de tacos al pastor con puesto en Álvaro Obregón, que nunca ha usado apps"
+  },
+  "n10": {
+   "id": "n10",
+   "grupo": "negocio",
+   "subgrupo": "taqueria",
+   "peso": 2,
+   "descripcion": "una joven de 27 años con un puesto de tacos de canasta en Tláhuac"
+  },
+  "n11": {
+   "id": "n11",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una mujer de 29 años que vende comida hecha en su casa a vecinos por mensaje, en la GAM"
+  },
+  "n12": {
+   "id": "n12",
+   "grupo": "negocio",
+   "subgrupo": "casa",
+   "peso": 3,
+   "descripcion": "una señora de 48 años que vende comida corrida desde su casa en Xochimilco por WhatsApp"
+  },
+  "n13": {
+   "id": "n13",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "un comerciante de 42 años con un puesto de comida en un tianguis de Iztapalapa"
+  },
+  "n14": {
+   "id": "n14",
+   "grupo": "negocio",
+   "subgrupo": "tianguis",
+   "peso": 2,
+   "descripcion": "una señora de 58 años con un local de comida en un mercado de Coyoacán"
+  },
+  "n15": {
+   "id": "n15",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "una barista de 31 años dueña de una cafetería pequeña en la Roma (Cuauhtémoc)"
+  },
+  "n16": {
+   "id": "n16",
+   "grupo": "negocio",
+   "subgrupo": "cafeteria",
+   "peso": 1,
+   "descripcion": "un emprendedor de 36 años con una cafetería con dos sucursales en Benito Juárez"
+  },
+  "n17": {
+   "id": "n17",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "una restaurantera de 44 años con una cocina de comida corrida y seis empleados en Coyoacán"
+  },
+  "n18": {
+   "id": "n18",
+   "grupo": "negocio",
+   "subgrupo": "restaurante",
+   "peso": 1,
+   "descripcion": "un dueño de 53 años de un restaurante con quince empleados en Miguel Hidalgo"
+  },
+  "n19": {
+   "id": "n19",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "una señora de 40 años que vende elotes y esquites afuera de una secundaria en Azcapotzalco"
+  },
+  "n20": {
+   "id": "n20",
+   "grupo": "negocio",
+   "subgrupo": "antojitos",
+   "peso": 2,
+   "descripcion": "un hombre de 35 años con un carrito de tamales y atole en la Venustiano Carranza"
+  },
+  "n21": {
+   "id": "n21",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "una repostera de 37 años con una panadería de barrio en Tlalpan"
+  },
+  "n22": {
+   "id": "n22",
+   "grupo": "negocio",
+   "subgrupo": "panaderia",
+   "peso": 1,
+   "descripcion": "un joven de 26 años que vende postres por encargo desde Xochimilco"
+  },
+  "n23": {
+   "id": "n23",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "un señor de 49 años con un puesto de mariscos y cocteles en la Nueva Viga, GAM"
+  },
+  "n24": {
+   "id": "n24",
+   "grupo": "negocio",
+   "subgrupo": "mariscos",
+   "peso": 2,
+   "descripcion": "una mujer de 44 años con una marisquería familiar en Tláhuac"
+  }
+ },
+ "respuestas": {
+  "c01": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.28500000000000003,
+      "despues": 0.20500000000000002,
+      "final": 0.01,
+      "detras_accion": 0.02,
+      "al_tocar": 0.025,
+      "nunca": 0.45499999999999996
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "detras_accion",
+       "final",
+       "nunca",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ],
+      [
+       "nunca",
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "siempre",
+       "despues"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.49,
+      "despues": 0.27,
+      "final": 0.015,
+      "detras_accion": 0.060000000000000005,
+      "al_tocar": 0.05500000000000001,
+      "nunca": 0.11
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.315,
+      "despues": 0.36,
+      "final": 0.015,
+      "detras_accion": 0.16499999999999998,
+      "al_tocar": 0.07500000000000001,
+      "nunca": 0.07
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c02": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.14500000000000002,
+      "despues": 0.26,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.025,
+      "nunca": 0.555
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.29000000000000004,
+      "despues": 0.20500000000000002,
+      "final": 0.01,
+      "detras_accion": 0.09,
+      "al_tocar": 0.11000000000000001,
+      "nunca": 0.29500000000000004
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.41000000000000003,
+      "despues": 0.2,
+      "final": 0.01,
+      "detras_accion": 0.18,
+      "al_tocar": 0.115,
+      "nunca": 0.085
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c03": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.22999999999999998,
+      "despues": 0.255,
+      "final": 0.005,
+      "detras_accion": 0.005,
+      "al_tocar": 0.025,
+      "nunca": 0.48
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.58,
+      "despues": 0.21500000000000002,
+      "final": 0.015,
+      "detras_accion": 0.09,
+      "al_tocar": 0.045,
+      "nunca": 0.055
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.33999999999999997,
+      "despues": 0.365,
+      "final": 0.025,
+      "detras_accion": 0.15000000000000002,
+      "al_tocar": 0.08,
+      "nunca": 0.04
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c04": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.25,
+      "despues": 0.245,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.030000000000000002,
+      "nunca": 0.455
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.275,
+      "despues": 0.195,
+      "final": 0.01,
+      "detras_accion": 0.075,
+      "al_tocar": 0.125,
+      "nunca": 0.32
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.29000000000000004,
+      "despues": 0.305,
+      "final": 0.03,
+      "detras_accion": 0.14500000000000002,
+      "al_tocar": 0.08,
+      "nunca": 0.15000000000000002
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c05": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.21999999999999997,
+      "despues": 0.295,
+      "final": 0.005,
+      "detras_accion": 0.045,
+      "al_tocar": 0.08,
+      "nunca": 0.355
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.595,
+      "despues": 0.215,
+      "final": 0.025,
+      "detras_accion": 0.045,
+      "al_tocar": 0.055,
+      "nunca": 0.065
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.43,
+      "despues": 0.275,
+      "final": 0.035,
+      "detras_accion": 0.15000000000000002,
+      "al_tocar": 0.07500000000000001,
+      "nunca": 0.035
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c06": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.2,
+      "despues": 0.245,
+      "final": 0.01,
+      "detras_accion": 0.015,
+      "al_tocar": 0.025,
+      "nunca": 0.505
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.515,
+      "despues": 0.125,
+      "final": 0.01,
+      "detras_accion": 0.10500000000000001,
+      "al_tocar": 0.1,
+      "nunca": 0.14500000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.42500000000000004,
+      "despues": 0.24,
+      "final": 0.015,
+      "detras_accion": 0.155,
+      "al_tocar": 0.115,
+      "nunca": 0.05
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c07": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.15000000000000002,
+      "despues": 0.33499999999999996,
+      "final": 0.005,
+      "detras_accion": 0.02,
+      "al_tocar": 0.045000000000000005,
+      "nunca": 0.445
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.52,
+      "despues": 0.28500000000000003,
+      "final": 0.025,
+      "detras_accion": 0.065,
+      "al_tocar": 0.05,
+      "nunca": 0.05500000000000001
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.27,
+      "despues": 0.41000000000000003,
+      "final": 0.025,
+      "detras_accion": 0.18,
+      "al_tocar": 0.09000000000000001,
+      "nunca": 0.025
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c08": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.225,
+      "despues": 0.31000000000000005,
+      "final": 0.01,
+      "detras_accion": 0.015,
+      "al_tocar": 0.025,
+      "nunca": 0.41500000000000004
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.515,
+      "despues": 0.28,
+      "final": 0.02,
+      "detras_accion": 0.065,
+      "al_tocar": 0.055,
+      "nunca": 0.065
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.32499999999999996,
+      "despues": 0.34,
+      "final": 0.03,
+      "detras_accion": 0.19,
+      "al_tocar": 0.075,
+      "nunca": 0.04
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c09": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.09,
+      "despues": 0.37,
+      "final": 0.025,
+      "detras_accion": 0.01,
+      "al_tocar": 0.02,
+      "nunca": 0.485
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.16,
+      "despues": 0.055,
+      "final": 0.005,
+      "detras_accion": 0.035,
+      "al_tocar": 0.08499999999999999,
+      "nunca": 0.66
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.16999999999999998,
+      "despues": 0.16999999999999998,
+      "final": 0.02,
+      "detras_accion": 0.215,
+      "al_tocar": 0.19,
+      "nunca": 0.23500000000000001
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "despues",
+       "nunca",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c10": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.375,
+      "despues": 0.125,
+      "final": 0.01,
+      "detras_accion": 0.025,
+      "al_tocar": 0.03,
+      "nunca": 0.435
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "detras_accion",
+       "final",
+       "nunca",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ],
+      [
+       "nunca",
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "siempre",
+       "despues"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.275,
+      "despues": 0.08499999999999999,
+      "final": 0.015,
+      "detras_accion": 0.06,
+      "al_tocar": 0.08499999999999999,
+      "nunca": 0.48
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.29000000000000004,
+      "despues": 0.245,
+      "final": 0.015,
+      "detras_accion": 0.135,
+      "al_tocar": 0.12,
+      "nunca": 0.195
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c11": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.14500000000000002,
+      "despues": 0.23,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.03,
+      "nunca": 0.58
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.30500000000000005,
+      "despues": 0.16499999999999998,
+      "final": 0.015,
+      "detras_accion": 0.085,
+      "al_tocar": 0.1,
+      "nunca": 0.32999999999999996
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.36,
+      "despues": 0.19,
+      "final": 0.02,
+      "detras_accion": 0.15000000000000002,
+      "al_tocar": 0.11499999999999999,
+      "nunca": 0.165
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c12": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.12,
+      "despues": 0.215,
+      "final": 0.0,
+      "detras_accion": 0.005,
+      "al_tocar": 0.025,
+      "nunca": 0.635
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.37,
+      "despues": 0.135,
+      "final": 0.015,
+      "detras_accion": 0.07,
+      "al_tocar": 0.09,
+      "nunca": 0.32
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.25,
+      "despues": 0.23500000000000001,
+      "final": 0.025,
+      "detras_accion": 0.135,
+      "al_tocar": 0.135,
+      "nunca": 0.22
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c13": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.135,
+      "despues": 0.16,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.025,
+      "nunca": 0.665
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.135,
+      "despues": 0.07,
+      "final": 0.005,
+      "detras_accion": 0.05,
+      "al_tocar": 0.09,
+      "nunca": 0.65
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.20500000000000002,
+      "despues": 0.15000000000000002,
+      "final": 0.02,
+      "detras_accion": 0.125,
+      "al_tocar": 0.095,
+      "nunca": 0.405
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c14": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.135,
+      "despues": 0.255,
+      "final": 0.0,
+      "detras_accion": 0.030000000000000002,
+      "al_tocar": 0.045,
+      "nunca": 0.535
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.43500000000000005,
+      "despues": 0.11000000000000001,
+      "final": 0.015,
+      "detras_accion": 0.05500000000000001,
+      "al_tocar": 0.055,
+      "nunca": 0.32999999999999996
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.33999999999999997,
+      "despues": 0.155,
+      "final": 0.02,
+      "detras_accion": 0.16999999999999998,
+      "al_tocar": 0.135,
+      "nunca": 0.18
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c15": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.155,
+      "despues": 0.22999999999999998,
+      "final": 0.01,
+      "detras_accion": 0.015,
+      "al_tocar": 0.02,
+      "nunca": 0.5700000000000001
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.345,
+      "despues": 0.18,
+      "final": 0.02,
+      "detras_accion": 0.10500000000000001,
+      "al_tocar": 0.115,
+      "nunca": 0.235
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.36,
+      "despues": 0.28,
+      "final": 0.02,
+      "detras_accion": 0.14,
+      "al_tocar": 0.08499999999999999,
+      "nunca": 0.11499999999999999
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c16": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.11,
+      "despues": 0.305,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.05,
+      "nunca": 0.515
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.355,
+      "despues": 0.17,
+      "final": 0.02,
+      "detras_accion": 0.065,
+      "al_tocar": 0.07,
+      "nunca": 0.32
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.235,
+      "despues": 0.385,
+      "final": 0.03,
+      "detras_accion": 0.11,
+      "al_tocar": 0.12000000000000001,
+      "nunca": 0.12
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c17": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.14,
+      "despues": 0.27999999999999997,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.02,
+      "nunca": 0.545
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.325,
+      "despues": 0.225,
+      "final": 0.030000000000000002,
+      "detras_accion": 0.08499999999999999,
+      "al_tocar": 0.07,
+      "nunca": 0.265
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.35,
+      "despues": 0.27,
+      "final": 0.02,
+      "detras_accion": 0.135,
+      "al_tocar": 0.1,
+      "nunca": 0.125
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c18": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.19,
+      "despues": 0.41500000000000004,
+      "final": 0.015,
+      "detras_accion": 0.015,
+      "al_tocar": 0.04,
+      "nunca": 0.325
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.56,
+      "despues": 0.24,
+      "final": 0.02,
+      "detras_accion": 0.08499999999999999,
+      "al_tocar": 0.05500000000000001,
+      "nunca": 0.04
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.385,
+      "despues": 0.32,
+      "final": 0.02,
+      "detras_accion": 0.2,
+      "al_tocar": 0.060000000000000005,
+      "nunca": 0.015
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "despues",
+       "nunca",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c19": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.21999999999999997,
+      "despues": 0.335,
+      "final": 0.005,
+      "detras_accion": 0.02,
+      "al_tocar": 0.05,
+      "nunca": 0.37
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.645,
+      "despues": 0.19,
+      "final": 0.02,
+      "detras_accion": 0.07500000000000001,
+      "al_tocar": 0.035,
+      "nunca": 0.035
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "despues",
+       "nunca",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.47000000000000003,
+      "despues": 0.33999999999999997,
+      "final": 0.04,
+      "detras_accion": 0.09,
+      "al_tocar": 0.04,
+      "nunca": 0.02
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ],
+      [
+       "siempre",
+       "nunca",
+       "final",
+       "detras_accion",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c20": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.2,
+      "despues": 0.265,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.02,
+      "nunca": 0.5
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "siempre"
+      ],
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.45999999999999996,
+      "despues": 0.24,
+      "final": 0.01,
+      "detras_accion": 0.05500000000000001,
+      "al_tocar": 0.075,
+      "nunca": 0.16
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.5,
+      "despues": 0.245,
+      "final": 0.015,
+      "detras_accion": 0.12,
+      "al_tocar": 0.08499999999999999,
+      "nunca": 0.035
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c21": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.16,
+      "despues": 0.365,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.025,
+      "nunca": 0.435
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.7150000000000001,
+      "despues": 0.185,
+      "final": 0.015,
+      "detras_accion": 0.05,
+      "al_tocar": 0.015,
+      "nunca": 0.02
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.345,
+      "despues": 0.355,
+      "final": 0.045,
+      "detras_accion": 0.14500000000000002,
+      "al_tocar": 0.07500000000000001,
+      "nunca": 0.035
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c22": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.275,
+      "despues": 0.225,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.05,
+      "nunca": 0.43000000000000005
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.475,
+      "despues": 0.32,
+      "final": 0.025,
+      "detras_accion": 0.07500000000000001,
+      "al_tocar": 0.045,
+      "nunca": 0.060000000000000005
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.43,
+      "despues": 0.29500000000000004,
+      "final": 0.04,
+      "detras_accion": 0.145,
+      "al_tocar": 0.055,
+      "nunca": 0.034999999999999996
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c23": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.16499999999999998,
+      "despues": 0.33,
+      "final": 0.005,
+      "detras_accion": 0.025,
+      "al_tocar": 0.065,
+      "nunca": 0.41000000000000003
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.565,
+      "despues": 0.23,
+      "final": 0.03,
+      "detras_accion": 0.05,
+      "al_tocar": 0.05,
+      "nunca": 0.075
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.33999999999999997,
+      "despues": 0.32,
+      "final": 0.04,
+      "detras_accion": 0.185,
+      "al_tocar": 0.07,
+      "nunca": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c24": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.135,
+      "despues": 0.245,
+      "final": 0.01,
+      "detras_accion": 0.01,
+      "al_tocar": 0.015,
+      "nunca": 0.585
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.405,
+      "despues": 0.14,
+      "final": 0.01,
+      "detras_accion": 0.065,
+      "al_tocar": 0.1,
+      "nunca": 0.28
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.41,
+      "despues": 0.28,
+      "final": 0.015,
+      "detras_accion": 0.115,
+      "al_tocar": 0.07500000000000001,
+      "nunca": 0.105
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c25": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.135,
+      "despues": 0.345,
+      "final": 0.005,
+      "detras_accion": 0.02,
+      "al_tocar": 0.055,
+      "nunca": 0.44
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.395,
+      "despues": 0.15,
+      "final": 0.015,
+      "detras_accion": 0.07500000000000001,
+      "al_tocar": 0.08,
+      "nunca": 0.28500000000000003
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.305,
+      "despues": 0.32,
+      "final": 0.02,
+      "detras_accion": 0.165,
+      "al_tocar": 0.11000000000000001,
+      "nunca": 0.08
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c26": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.245,
+      "despues": 0.26,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.025,
+      "nunca": 0.44999999999999996
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.375,
+      "despues": 0.135,
+      "final": 0.015,
+      "detras_accion": 0.11,
+      "al_tocar": 0.1,
+      "nunca": 0.265
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.35,
+      "despues": 0.185,
+      "final": 0.025,
+      "detras_accion": 0.16999999999999998,
+      "al_tocar": 0.135,
+      "nunca": 0.135
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c27": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.13,
+      "despues": 0.35,
+      "final": 0.02,
+      "detras_accion": 0.015,
+      "al_tocar": 0.04,
+      "nunca": 0.445
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.32999999999999996,
+      "despues": 0.175,
+      "final": 0.02,
+      "detras_accion": 0.10500000000000001,
+      "al_tocar": 0.10500000000000001,
+      "nunca": 0.265
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.28500000000000003,
+      "despues": 0.34,
+      "final": 0.02,
+      "detras_accion": 0.18,
+      "al_tocar": 0.095,
+      "nunca": 0.08
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "despues",
+       "nunca",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c28": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.21000000000000002,
+      "despues": 0.275,
+      "final": 0.005,
+      "detras_accion": 0.02,
+      "al_tocar": 0.045,
+      "nunca": 0.44499999999999995
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.445,
+      "despues": 0.245,
+      "final": 0.01,
+      "detras_accion": 0.08499999999999999,
+      "al_tocar": 0.08499999999999999,
+      "nunca": 0.13
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "despues",
+       "nunca",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.395,
+      "despues": 0.375,
+      "final": 0.03,
+      "detras_accion": 0.085,
+      "al_tocar": 0.055,
+      "nunca": 0.060000000000000005
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ],
+      [
+       "siempre",
+       "nunca",
+       "final",
+       "detras_accion",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c29": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.35,
+      "despues": 0.16,
+      "final": 0.01,
+      "detras_accion": 0.055,
+      "al_tocar": 0.055,
+      "nunca": 0.37
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "despues",
+       "nunca",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.51,
+      "despues": 0.2,
+      "final": 0.025,
+      "detras_accion": 0.04,
+      "al_tocar": 0.035,
+      "nunca": 0.19
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ],
+      [
+       "siempre",
+       "nunca",
+       "final",
+       "detras_accion",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.485,
+      "despues": 0.255,
+      "final": 0.03,
+      "detras_accion": 0.12,
+      "al_tocar": 0.060000000000000005,
+      "nunca": 0.05
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "nunca",
+       "detras_accion",
+       "final",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ],
+      [
+       "final",
+       "siempre",
+       "nunca",
+       "despues",
+       "al_tocar",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c30": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.125,
+      "despues": 0.305,
+      "final": 0.0,
+      "detras_accion": 0.01,
+      "al_tocar": 0.02,
+      "nunca": 0.54
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "despues",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "final"
+      ],
+      [
+       "despues",
+       "nunca",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.605,
+      "despues": 0.165,
+      "final": 0.015,
+      "detras_accion": 0.065,
+      "al_tocar": 0.055,
+      "nunca": 0.095
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.28500000000000003,
+      "despues": 0.345,
+      "final": 0.02,
+      "detras_accion": 0.14,
+      "al_tocar": 0.105,
+      "nunca": 0.105
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c31": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.29500000000000004,
+      "despues": 0.23,
+      "final": 0.01,
+      "detras_accion": 0.015,
+      "al_tocar": 0.034999999999999996,
+      "nunca": 0.41500000000000004
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues",
+       "siempre"
+      ],
+      [
+       "nunca",
+       "despues",
+       "siempre",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.385,
+      "despues": 0.28500000000000003,
+      "final": 0.02,
+      "detras_accion": 0.095,
+      "al_tocar": 0.07,
+      "nunca": 0.14500000000000002
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.315,
+      "despues": 0.35,
+      "final": 0.045,
+      "detras_accion": 0.18,
+      "al_tocar": 0.06,
+      "nunca": 0.05
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c32": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.13,
+      "despues": 0.33499999999999996,
+      "final": 0.005,
+      "detras_accion": 0.034999999999999996,
+      "al_tocar": 0.065,
+      "nunca": 0.43000000000000005
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "nunca",
+       "detras_accion",
+       "final",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.53,
+      "despues": 0.24,
+      "final": 0.025,
+      "detras_accion": 0.05500000000000001,
+      "al_tocar": 0.055,
+      "nunca": 0.095
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.355,
+      "despues": 0.28500000000000003,
+      "final": 0.035,
+      "detras_accion": 0.19,
+      "al_tocar": 0.08499999999999999,
+      "nunca": 0.05
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c33": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.12000000000000001,
+      "despues": 0.125,
+      "final": 0.01,
+      "detras_accion": 0.01,
+      "al_tocar": 0.015,
+      "nunca": 0.72
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "al_tocar",
+       "final"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.165,
+      "despues": 0.060000000000000005,
+      "final": 0.01,
+      "detras_accion": 0.05500000000000001,
+      "al_tocar": 0.095,
+      "nunca": 0.615
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.19,
+      "despues": 0.165,
+      "final": 0.015,
+      "detras_accion": 0.08,
+      "al_tocar": 0.09,
+      "nunca": 0.46
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c34": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.11,
+      "despues": 0.32,
+      "final": 0.005,
+      "detras_accion": 0.02,
+      "al_tocar": 0.03,
+      "nunca": 0.515
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "detras_accion",
+       "despues",
+       "siempre",
+       "nunca",
+       "final",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.465,
+      "despues": 0.26,
+      "final": 0.035,
+      "detras_accion": 0.14,
+      "al_tocar": 0.055,
+      "nunca": 0.045
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.27,
+      "despues": 0.385,
+      "final": 0.035,
+      "detras_accion": 0.21000000000000002,
+      "al_tocar": 0.07,
+      "nunca": 0.03
+     },
+     "elige": "despues",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c35": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.195,
+      "despues": 0.295,
+      "final": 0.01,
+      "detras_accion": 0.02,
+      "al_tocar": 0.03,
+      "nunca": 0.45
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "siempre",
+       "final",
+       "al_tocar",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.585,
+      "despues": 0.2,
+      "final": 0.015,
+      "detras_accion": 0.09,
+      "al_tocar": 0.07,
+      "nunca": 0.04
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.45,
+      "despues": 0.24,
+      "final": 0.03,
+      "detras_accion": 0.175,
+      "al_tocar": 0.08,
+      "nunca": 0.025
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "c36": {
+   "elegir": {
+    "leer": {
+     "probabilidades": {
+      "siempre": 0.11499999999999999,
+      "despues": 0.245,
+      "final": 0.02,
+      "detras_accion": 0.01,
+      "al_tocar": 0.025,
+      "nunca": 0.585
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "despues",
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion"
+      ],
+      [
+       "final",
+       "siempre",
+       "despues",
+       "detras_accion",
+       "nunca",
+       "al_tocar"
+      ]
+     ]
+    },
+    "gusto": {
+     "probabilidades": {
+      "siempre": 0.155,
+      "despues": 0.034999999999999996,
+      "final": 0.005,
+      "detras_accion": 0.025,
+      "al_tocar": 0.055,
+      "nunca": 0.7250000000000001
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "final",
+       "nunca",
+       "siempre"
+      ],
+      [
+       "final",
+       "detras_accion",
+       "nunca",
+       "al_tocar",
+       "despues",
+       "siempre"
+      ]
+     ]
+    },
+    "calidad": {
+     "probabilidades": {
+      "siempre": 0.21000000000000002,
+      "despues": 0.085,
+      "final": 0.02,
+      "detras_accion": 0.155,
+      "al_tocar": 0.195,
+      "nunca": 0.33499999999999996
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "detras_accion",
+       "siempre",
+       "final",
+       "despues",
+       "nunca",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "al_tocar",
+       "final",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n01": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.07,
+      "despues": 0.2,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.025,
+      "nunca": 0.685
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "final",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.375,
+      "despues": 0.215,
+      "final": 0.025,
+      "detras_accion": 0.08499999999999999,
+      "al_tocar": 0.07,
+      "nunca": 0.23
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "nunca",
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "final",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n02": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.015,
+      "despues": 0.15000000000000002,
+      "final": 0.0,
+      "detras_accion": 0.01,
+      "al_tocar": 0.015,
+      "nunca": 0.81
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "nunca",
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.4,
+      "despues": 0.21000000000000002,
+      "final": 0.04,
+      "detras_accion": 0.09,
+      "al_tocar": 0.07,
+      "nunca": 0.19
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "despues"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "final",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n03": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.05,
+      "despues": 0.11,
+      "final": 0.015,
+      "detras_accion": 0.01,
+      "al_tocar": 0.015,
+      "nunca": 0.8
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "despues"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "final",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.32999999999999996,
+      "despues": 0.14,
+      "final": 0.015,
+      "detras_accion": 0.07,
+      "al_tocar": 0.06,
+      "nunca": 0.385
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "nunca",
+       "despues",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ],
+      [
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "nunca",
+       "final"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n04": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.06,
+      "despues": 0.275,
+      "final": 0.0,
+      "detras_accion": 0.01,
+      "al_tocar": 0.015,
+      "nunca": 0.64
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "nunca",
+       "despues",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ],
+      [
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "nunca",
+       "final"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.46499999999999997,
+      "despues": 0.175,
+      "final": 0.02,
+      "detras_accion": 0.09,
+      "al_tocar": 0.08,
+      "nunca": 0.16999999999999998
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "nunca",
+       "final",
+       "siempre"
+      ],
+      [
+       "al_tocar",
+       "final",
+       "siempre",
+       "detras_accion",
+       "despues",
+       "nunca"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n05": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.075,
+      "despues": 0.26,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.045,
+      "nunca": 0.605
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "nunca",
+       "final",
+       "siempre"
+      ],
+      [
+       "al_tocar",
+       "final",
+       "siempre",
+       "detras_accion",
+       "despues",
+       "nunca"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.415,
+      "despues": 0.195,
+      "final": 0.045,
+      "detras_accion": 0.11,
+      "al_tocar": 0.055,
+      "nunca": 0.18
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ],
+      [
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion",
+       "despues",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n06": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.08499999999999999,
+      "despues": 0.18,
+      "final": 0.035,
+      "detras_accion": 0.015,
+      "al_tocar": 0.025,
+      "nunca": 0.6599999999999999
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ],
+      [
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion",
+       "despues",
+       "al_tocar"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.5249999999999999,
+      "despues": 0.185,
+      "final": 0.025,
+      "detras_accion": 0.14,
+      "al_tocar": 0.03,
+      "nunca": 0.095
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "nunca",
+       "siempre",
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "final"
+      ],
+      [
+       "nunca",
+       "final",
+       "al_tocar",
+       "siempre",
+       "detras_accion",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n07": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.13,
+      "despues": 0.155,
+      "final": 0.015,
+      "detras_accion": 0.015,
+      "al_tocar": 0.015,
+      "nunca": 0.67
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "nunca",
+       "siempre",
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "final"
+      ],
+      [
+       "nunca",
+       "final",
+       "al_tocar",
+       "siempre",
+       "detras_accion",
+       "despues"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.365,
+      "despues": 0.185,
+      "final": 0.02,
+      "detras_accion": 0.085,
+      "al_tocar": 0.1,
+      "nunca": 0.245
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "detras_accion",
+       "al_tocar",
+       "nunca",
+       "siempre",
+       "despues",
+       "final"
+      ],
+      [
+       "al_tocar",
+       "despues",
+       "siempre",
+       "final",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n08": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.06,
+      "despues": 0.23500000000000001,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.04,
+      "nunca": 0.645
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "detras_accion",
+       "al_tocar",
+       "nunca",
+       "siempre",
+       "despues",
+       "final"
+      ],
+      [
+       "al_tocar",
+       "despues",
+       "siempre",
+       "final",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.47,
+      "despues": 0.155,
+      "final": 0.02,
+      "detras_accion": 0.11000000000000001,
+      "al_tocar": 0.075,
+      "nunca": 0.17
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "siempre",
+       "final",
+       "nunca"
+      ],
+      [
+       "despues",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "nunca",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n09": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.045000000000000005,
+      "despues": 0.125,
+      "final": 0.0,
+      "detras_accion": 0.01,
+      "al_tocar": 0.035,
+      "nunca": 0.785
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "siempre",
+       "final",
+       "nunca"
+      ],
+      [
+       "despues",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "nunca",
+       "siempre"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.22999999999999998,
+      "despues": 0.14,
+      "final": 0.025,
+      "detras_accion": 0.10500000000000001,
+      "al_tocar": 0.08,
+      "nunca": 0.42000000000000004
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "final",
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "nunca"
+      ],
+      [
+       "despues",
+       "final",
+       "al_tocar",
+       "nunca",
+       "siempre",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n10": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.08,
+      "despues": 0.23,
+      "final": 0.01,
+      "detras_accion": 0.015,
+      "al_tocar": 0.035,
+      "nunca": 0.63
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "nunca",
+       "detras_accion",
+       "siempre",
+       "despues",
+       "final",
+       "al_tocar"
+      ],
+      [
+       "siempre",
+       "final",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.41000000000000003,
+      "despues": 0.215,
+      "final": 0.04,
+      "detras_accion": 0.14,
+      "al_tocar": 0.065,
+      "nunca": 0.13
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "despues",
+       "nunca",
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "final",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n11": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.035,
+      "despues": 0.185,
+      "final": 0.0,
+      "detras_accion": 0.01,
+      "al_tocar": 0.025,
+      "nunca": 0.745
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "nunca",
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.53,
+      "despues": 0.16499999999999998,
+      "final": 0.035,
+      "detras_accion": 0.105,
+      "al_tocar": 0.065,
+      "nunca": 0.1
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "despues"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "final",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n12": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.03,
+      "despues": 0.14,
+      "final": 0.01,
+      "detras_accion": 0.01,
+      "al_tocar": 0.025,
+      "nunca": 0.785
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "despues"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "final",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.42,
+      "despues": 0.14,
+      "final": 0.015,
+      "detras_accion": 0.11499999999999999,
+      "al_tocar": 0.07,
+      "nunca": 0.24
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "nunca",
+       "despues",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ],
+      [
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "nunca",
+       "final"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n13": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.05500000000000001,
+      "despues": 0.305,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.015,
+      "nunca": 0.61
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "nunca",
+       "despues",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ],
+      [
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "nunca",
+       "final"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.495,
+      "despues": 0.12,
+      "final": 0.02,
+      "detras_accion": 0.125,
+      "al_tocar": 0.08499999999999999,
+      "nunca": 0.155
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "nunca",
+       "final",
+       "siempre"
+      ],
+      [
+       "al_tocar",
+       "final",
+       "siempre",
+       "detras_accion",
+       "despues",
+       "nunca"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n14": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.060000000000000005,
+      "despues": 0.21,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.065,
+      "nunca": 0.645
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "nunca",
+       "final",
+       "siempre"
+      ],
+      [
+       "al_tocar",
+       "final",
+       "siempre",
+       "detras_accion",
+       "despues",
+       "nunca"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.385,
+      "despues": 0.17,
+      "final": 0.04,
+      "detras_accion": 0.12,
+      "al_tocar": 0.06,
+      "nunca": 0.225
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ],
+      [
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion",
+       "despues",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n15": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.095,
+      "despues": 0.255,
+      "final": 0.02,
+      "detras_accion": 0.015,
+      "al_tocar": 0.030000000000000002,
+      "nunca": 0.585
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ],
+      [
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion",
+       "despues",
+       "al_tocar"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.605,
+      "despues": 0.20500000000000002,
+      "final": 0.025,
+      "detras_accion": 0.105,
+      "al_tocar": 0.03,
+      "nunca": 0.03
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "nunca",
+       "siempre",
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "final"
+      ],
+      [
+       "nunca",
+       "final",
+       "al_tocar",
+       "siempre",
+       "detras_accion",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n16": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.12000000000000001,
+      "despues": 0.21000000000000002,
+      "final": 0.01,
+      "detras_accion": 0.015,
+      "al_tocar": 0.025,
+      "nunca": 0.62
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "nunca",
+       "siempre",
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "final"
+      ],
+      [
+       "nunca",
+       "final",
+       "al_tocar",
+       "siempre",
+       "detras_accion",
+       "despues"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.5900000000000001,
+      "despues": 0.185,
+      "final": 0.025,
+      "detras_accion": 0.08,
+      "al_tocar": 0.065,
+      "nunca": 0.05500000000000001
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "detras_accion",
+       "al_tocar",
+       "nunca",
+       "siempre",
+       "despues",
+       "final"
+      ],
+      [
+       "al_tocar",
+       "despues",
+       "siempre",
+       "final",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n17": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.04,
+      "despues": 0.235,
+      "final": 0.005,
+      "detras_accion": 0.01,
+      "al_tocar": 0.045,
+      "nunca": 0.665
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "detras_accion",
+       "al_tocar",
+       "nunca",
+       "siempre",
+       "despues",
+       "final"
+      ],
+      [
+       "al_tocar",
+       "despues",
+       "siempre",
+       "final",
+       "nunca",
+       "detras_accion"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.455,
+      "despues": 0.21000000000000002,
+      "final": 0.02,
+      "detras_accion": 0.11000000000000001,
+      "al_tocar": 0.065,
+      "nunca": 0.14
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "siempre",
+       "final",
+       "nunca"
+      ],
+      [
+       "despues",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "nunca",
+       "siempre"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n18": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.04,
+      "despues": 0.17500000000000002,
+      "final": 0.0,
+      "detras_accion": 0.01,
+      "al_tocar": 0.045,
+      "nunca": 0.73
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "siempre",
+       "final",
+       "nunca"
+      ],
+      [
+       "despues",
+       "detras_accion",
+       "al_tocar",
+       "final",
+       "nunca",
+       "siempre"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.3,
+      "despues": 0.23500000000000001,
+      "final": 0.035,
+      "detras_accion": 0.12,
+      "al_tocar": 0.08,
+      "nunca": 0.23
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "final",
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "nunca"
+      ],
+      [
+       "despues",
+       "final",
+       "al_tocar",
+       "nunca",
+       "siempre",
+       "detras_accion"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n19": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.04,
+      "despues": 0.21000000000000002,
+      "final": 0.01,
+      "detras_accion": 0.01,
+      "al_tocar": 0.03,
+      "nunca": 0.7
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "final",
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "nunca"
+      ],
+      [
+       "despues",
+       "final",
+       "al_tocar",
+       "nunca",
+       "siempre",
+       "detras_accion"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.35,
+      "despues": 0.255,
+      "final": 0.045,
+      "detras_accion": 0.10500000000000001,
+      "al_tocar": 0.07500000000000001,
+      "nunca": 0.16999999999999998
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "final",
+       "nunca",
+       "siempre",
+       "detras_accion",
+       "despues"
+      ],
+      [
+       "al_tocar",
+       "final",
+       "despues",
+       "detras_accion",
+       "siempre",
+       "nunca"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n20": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.03,
+      "despues": 0.21,
+      "final": 0.0,
+      "detras_accion": 0.01,
+      "al_tocar": 0.02,
+      "nunca": 0.73
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "despues",
+       "nunca",
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion"
+      ],
+      [
+       "despues",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "final",
+       "siempre"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.52,
+      "despues": 0.215,
+      "final": 0.035,
+      "detras_accion": 0.08499999999999999,
+      "al_tocar": 0.045,
+      "nunca": 0.1
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "despues"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "final",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n21": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.095,
+      "despues": 0.16999999999999998,
+      "final": 0.025,
+      "detras_accion": 0.01,
+      "al_tocar": 0.03,
+      "nunca": 0.67
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "nunca",
+       "detras_accion",
+       "despues"
+      ],
+      [
+       "nunca",
+       "detras_accion",
+       "final",
+       "despues",
+       "siempre",
+       "al_tocar"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.55,
+      "despues": 0.245,
+      "final": 0.025,
+      "detras_accion": 0.085,
+      "al_tocar": 0.035,
+      "nunca": 0.060000000000000005
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "siempre",
+       "nunca",
+       "despues",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ],
+      [
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "nunca",
+       "final"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n22": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.095,
+      "despues": 0.33499999999999996,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.015,
+      "nunca": 0.535
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "siempre",
+       "nunca",
+       "despues",
+       "detras_accion",
+       "final",
+       "al_tocar"
+      ],
+      [
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "siempre",
+       "nunca",
+       "final"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.5800000000000001,
+      "despues": 0.15,
+      "final": 0.025,
+      "detras_accion": 0.10500000000000001,
+      "al_tocar": 0.075,
+      "nunca": 0.065
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "nunca",
+       "final",
+       "siempre"
+      ],
+      [
+       "al_tocar",
+       "final",
+       "siempre",
+       "detras_accion",
+       "despues",
+       "nunca"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n23": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.075,
+      "despues": 0.21000000000000002,
+      "final": 0.005,
+      "detras_accion": 0.015,
+      "al_tocar": 0.095,
+      "nunca": 0.6
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "al_tocar",
+       "detras_accion",
+       "despues",
+       "nunca",
+       "final",
+       "siempre"
+      ],
+      [
+       "al_tocar",
+       "final",
+       "siempre",
+       "detras_accion",
+       "despues",
+       "nunca"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.475,
+      "despues": 0.225,
+      "final": 0.035,
+      "detras_accion": 0.1,
+      "al_tocar": 0.045,
+      "nunca": 0.12000000000000001
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ],
+      [
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion",
+       "despues",
+       "al_tocar"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "n24": {
+   "elegir": {
+    "negocio": {
+     "probabilidades": {
+      "siempre": 0.08,
+      "despues": 0.155,
+      "final": 0.03,
+      "detras_accion": 0.015,
+      "al_tocar": 0.030000000000000002,
+      "nunca": 0.69
+     },
+     "elige": "nunca",
+     "ordenes": [
+      [
+       "final",
+       "siempre",
+       "al_tocar",
+       "detras_accion",
+       "nunca",
+       "despues"
+      ],
+      [
+       "final",
+       "siempre",
+       "nunca",
+       "detras_accion",
+       "despues",
+       "al_tocar"
+      ]
+     ]
+    },
+    "negocio_gusto": {
+     "probabilidades": {
+      "siempre": 0.51,
+      "despues": 0.2,
+      "final": 0.025,
+      "detras_accion": 0.11499999999999999,
+      "al_tocar": 0.04,
+      "nunca": 0.11
+     },
+     "elige": "siempre",
+     "ordenes": [
+      [
+       "nunca",
+       "siempre",
+       "detras_accion",
+       "al_tocar",
+       "despues",
+       "final"
+      ],
+      [
+       "nunca",
+       "final",
+       "al_tocar",
+       "siempre",
+       "detras_accion",
+       "despues"
+      ]
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ },
+ "resumen": {
+  "TOTAL": {
+   "n": 60,
+   "peso": 87,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.18375,
+      0.18375
+     ],
+     "despues": [
+      0.2706944444444444,
+      0.2706944444444444
+     ],
+     "final": [
+      0.0076388888888888895,
+      0.0076388888888888895
+     ],
+     "detras_accion": [
+      0.017361111111111112,
+      0.017361111111111112
+     ],
+     "al_tocar": [
+      0.034722222222222224,
+      0.034722222222222224
+     ],
+     "nunca": [
+      0.4858333333333334,
+      0.4858333333333334
+     ]
+    },
+    "negocio": {
+     "siempre": [
+      0.062450980392156866,
+      0.065
+     ],
+     "despues": [
+      0.19852941176470587,
+      0.20520833333333333
+     ],
+     "final": [
+      0.009019607843137255,
+      0.009166666666666667
+     ],
+     "detras_accion": [
+      0.01215686274509804,
+      0.012291666666666666
+     ],
+     "al_tocar": [
+      0.030098039215686278,
+      0.03166666666666667
+     ],
+     "nunca": [
+      0.6877450980392158,
+      0.6766666666666666
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.42375,
+      0.42375
+     ],
+     "despues": [
+      0.18555555555555558,
+      0.18555555555555558
+     ],
+     "final": [
+      0.016944444444444443,
+      0.016944444444444443
+     ],
+     "detras_accion": [
+      0.07222222222222223,
+      0.07222222222222223
+     ],
+     "al_tocar": [
+      0.07194444444444444,
+      0.07194444444444444
+     ],
+     "nunca": [
+      0.22958333333333336,
+      0.22958333333333336
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.43617647058823533,
+      0.4479166666666667
+     ],
+     "despues": [
+      0.1852941176470588,
+      0.18895833333333334
+     ],
+     "final": [
+      0.028333333333333335,
+      0.028333333333333335
+     ],
+     "detras_accion": [
+      0.10362745098039217,
+      0.10416666666666667
+     ],
+     "al_tocar": [
+      0.06450980392156863,
+      0.06333333333333334
+     ],
+     "nunca": [
+      0.18205882352941177,
+      0.16729166666666664
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.33722222222222226,
+      0.33722222222222226
+     ],
+     "despues": [
+      0.27944444444444444,
+      0.27944444444444444
+     ],
+     "final": [
+      0.025416666666666667,
+      0.025416666666666667
+     ],
+     "detras_accion": [
+      0.15222222222222223,
+      0.15222222222222223
+     ],
+     "al_tocar": [
+      0.09444444444444444,
+      0.09444444444444444
+     ],
+     "nunca": [
+      0.11125,
+      0.11125
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "COMENSAL": {
+   "n": 36,
+   "peso": 36,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.18375,
+      0.18375
+     ],
+     "despues": [
+      0.2706944444444444,
+      0.2706944444444444
+     ],
+     "final": [
+      0.0076388888888888895,
+      0.0076388888888888895
+     ],
+     "detras_accion": [
+      0.017361111111111112,
+      0.017361111111111112
+     ],
+     "al_tocar": [
+      0.034722222222222224,
+      0.034722222222222224
+     ],
+     "nunca": [
+      0.4858333333333334,
+      0.4858333333333334
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.33722222222222226,
+      0.33722222222222226
+     ],
+     "despues": [
+      0.27944444444444444,
+      0.27944444444444444
+     ],
+     "final": [
+      0.025416666666666667,
+      0.025416666666666667
+     ],
+     "detras_accion": [
+      0.15222222222222223,
+      0.15222222222222223
+     ],
+     "al_tocar": [
+      0.09444444444444444,
+      0.09444444444444444
+     ],
+     "nunca": [
+      0.11125,
+      0.11125
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.42375,
+      0.42375
+     ],
+     "despues": [
+      0.18555555555555558,
+      0.18555555555555558
+     ],
+     "final": [
+      0.016944444444444443,
+      0.016944444444444443
+     ],
+     "detras_accion": [
+      0.07222222222222223,
+      0.07222222222222223
+     ],
+     "al_tocar": [
+      0.07194444444444444,
+      0.07194444444444444
+     ],
+     "nunca": [
+      0.22958333333333336,
+      0.22958333333333336
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "NEGOCIO": {
+   "n": 24,
+   "peso": 51,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.062450980392156866,
+      0.065
+     ],
+     "despues": [
+      0.19852941176470587,
+      0.20520833333333333
+     ],
+     "final": [
+      0.009019607843137255,
+      0.009166666666666667
+     ],
+     "detras_accion": [
+      0.01215686274509804,
+      0.012291666666666666
+     ],
+     "al_tocar": [
+      0.030098039215686278,
+      0.03166666666666667
+     ],
+     "nunca": [
+      0.6877450980392158,
+      0.6766666666666666
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.43617647058823533,
+      0.4479166666666667
+     ],
+     "despues": [
+      0.1852941176470588,
+      0.18895833333333334
+     ],
+     "final": [
+      0.028333333333333335,
+      0.028333333333333335
+     ],
+     "detras_accion": [
+      0.10362745098039217,
+      0.10416666666666667
+     ],
+     "al_tocar": [
+      0.06450980392156863,
+      0.06333333333333334
+     ],
+     "nunca": [
+      0.18205882352941177,
+      0.16729166666666664
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/basico": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.11499999999999999,
+      0.11499999999999999
+     ],
+     "despues": [
+      0.245,
+      0.245
+     ],
+     "final": [
+      0.02,
+      0.02
+     ],
+     "detras_accion": [
+      0.01,
+      0.01
+     ],
+     "al_tocar": [
+      0.025,
+      0.025
+     ],
+     "nunca": [
+      0.585,
+      0.585
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "despues": [
+      0.085,
+      0.085
+     ],
+     "final": [
+      0.02,
+      0.02
+     ],
+     "detras_accion": [
+      0.155,
+      0.155
+     ],
+     "al_tocar": [
+      0.195,
+      0.195
+     ],
+     "nunca": [
+      0.33499999999999996,
+      0.33499999999999996
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.155,
+      0.155
+     ],
+     "despues": [
+      0.034999999999999996,
+      0.034999999999999996
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.025,
+      0.025
+     ],
+     "al_tocar": [
+      0.055,
+      0.055
+     ],
+     "nunca": [
+      0.7250000000000001,
+      0.7250000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/comerciante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.1875,
+      0.1875
+     ],
+     "despues": [
+      0.305,
+      0.305
+     ],
+     "final": [
+      0.0125,
+      0.0125
+     ],
+     "detras_accion": [
+      0.015,
+      0.015
+     ],
+     "al_tocar": [
+      0.0325,
+      0.0325
+     ],
+     "nunca": [
+      0.4475,
+      0.4475
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.3175,
+      0.3175
+     ],
+     "despues": [
+      0.2625,
+      0.2625
+     ],
+     "final": [
+      0.0225,
+      0.0225
+     ],
+     "detras_accion": [
+      0.175,
+      0.175
+     ],
+     "al_tocar": [
+      0.115,
+      0.115
+     ],
+     "nunca": [
+      0.10750000000000001,
+      0.10750000000000001
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.3525,
+      0.3525
+     ],
+     "despues": [
+      0.155,
+      0.155
+     ],
+     "final": [
+      0.0175,
+      0.0175
+     ],
+     "detras_accion": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "al_tocar": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "nunca": [
+      0.265,
+      0.265
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/docente": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "despues": [
+      0.2675,
+      0.2675
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.0125,
+      0.0125
+     ],
+     "al_tocar": [
+      0.027499999999999997,
+      0.027499999999999997
+     ],
+     "nunca": [
+      0.47750000000000004,
+      0.47750000000000004
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.30000000000000004,
+      0.30000000000000004
+     ],
+     "despues": [
+      0.3475,
+      0.3475
+     ],
+     "final": [
+      0.0325,
+      0.0325
+     ],
+     "detras_accion": [
+      0.16,
+      0.16
+     ],
+     "al_tocar": [
+      0.08249999999999999,
+      0.08249999999999999
+     ],
+     "nunca": [
+      0.0775,
+      0.0775
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.495,
+      0.495
+     ],
+     "despues": [
+      0.22500000000000003,
+      0.22500000000000003
+     ],
+     "final": [
+      0.0175,
+      0.0175
+     ],
+     "detras_accion": [
+      0.08,
+      0.08
+     ],
+     "al_tocar": [
+      0.0625,
+      0.0625
+     ],
+     "nunca": [
+      0.12000000000000001,
+      0.12000000000000001
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/estudiante": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.19875,
+      0.19875
+     ],
+     "despues": [
+      0.29625,
+      0.29625
+     ],
+     "final": [
+      0.0075,
+      0.0075
+     ],
+     "detras_accion": [
+      0.02375,
+      0.02375
+     ],
+     "al_tocar": [
+      0.043750000000000004,
+      0.043750000000000004
+     ],
+     "nunca": [
+      0.43,
+      0.43
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.3625,
+      0.3625
+     ],
+     "despues": [
+      0.31625000000000003,
+      0.31625000000000003
+     ],
+     "final": [
+      0.026250000000000002,
+      0.026250000000000002
+     ],
+     "detras_accion": [
+      0.16875,
+      0.16875
+     ],
+     "al_tocar": [
+      0.08875000000000001,
+      0.08875000000000001
+     ],
+     "nunca": [
+      0.037500000000000006,
+      0.037500000000000006
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.53625,
+      0.53625
+     ],
+     "despues": [
+      0.22625,
+      0.22625
+     ],
+     "final": [
+      0.02,
+      0.02
+     ],
+     "detras_accion": [
+      0.07,
+      0.07
+     ],
+     "al_tocar": [
+      0.065,
+      0.065
+     ],
+     "nunca": [
+      0.0825,
+      0.0825
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/experto": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.1525,
+      0.1525
+     ],
+     "despues": [
+      0.3075,
+      0.3075
+     ],
+     "final": [
+      0.0075,
+      0.0075
+     ],
+     "detras_accion": [
+      0.02,
+      0.02
+     ],
+     "al_tocar": [
+      0.03,
+      0.03
+     ],
+     "nunca": [
+      0.48250000000000004,
+      0.48250000000000004
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.36,
+      0.36
+     ],
+     "despues": [
+      0.3125,
+      0.3125
+     ],
+     "final": [
+      0.0325,
+      0.0325
+     ],
+     "detras_accion": [
+      0.1925,
+      0.1925
+     ],
+     "al_tocar": [
+      0.07500000000000001,
+      0.07500000000000001
+     ],
+     "nunca": [
+      0.0275,
+      0.0275
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.525,
+      0.525
+     ],
+     "despues": [
+      0.23,
+      0.23
+     ],
+     "final": [
+      0.025,
+      0.025
+     ],
+     "detras_accion": [
+      0.115,
+      0.115
+     ],
+     "al_tocar": [
+      0.0625,
+      0.0625
+     ],
+     "nunca": [
+      0.042499999999999996,
+      0.042499999999999996
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foodie": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.19999999999999998,
+      0.19999999999999998
+     ],
+     "despues": [
+      0.3066666666666667,
+      0.3066666666666667
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "al_tocar": [
+      0.04666666666666667,
+      0.04666666666666667
+     ],
+     "nunca": [
+      0.42500000000000004,
+      0.42500000000000004
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.37166666666666665,
+      0.37166666666666665
+     ],
+     "despues": [
+      0.3233333333333333,
+      0.3233333333333333
+     ],
+     "final": [
+      0.041666666666666664,
+      0.041666666666666664
+     ],
+     "detras_accion": [
+      0.15833333333333333,
+      0.15833333333333333
+     ],
+     "al_tocar": [
+      0.06666666666666667,
+      0.06666666666666667
+     ],
+     "nunca": [
+      0.03833333333333333,
+      0.03833333333333333
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.585,
+      0.585
+     ],
+     "despues": [
+      0.245,
+      0.245
+     ],
+     "final": [
+      0.023333333333333334,
+      0.023333333333333334
+     ],
+     "detras_accion": [
+      0.05833333333333334,
+      0.05833333333333334
+     ],
+     "al_tocar": [
+      0.03666666666666667,
+      0.03666666666666667
+     ],
+     "nunca": [
+      0.051666666666666666,
+      0.051666666666666666
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/foraneo": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.20333333333333334,
+      0.20333333333333334
+     ],
+     "despues": [
+      0.3383333333333334,
+      0.3383333333333334
+     ],
+     "final": [
+      0.008333333333333333,
+      0.008333333333333333
+     ],
+     "detras_accion": [
+      0.015,
+      0.015
+     ],
+     "al_tocar": [
+      0.03666666666666667,
+      0.03666666666666667
+     ],
+     "nunca": [
+      0.3983333333333334,
+      0.3983333333333334
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.45166666666666666,
+      0.45166666666666666
+     ],
+     "despues": [
+      0.3016666666666667,
+      0.3016666666666667
+     ],
+     "final": [
+      0.024999999999999998,
+      0.024999999999999998
+     ],
+     "detras_accion": [
+      0.1366666666666667,
+      0.1366666666666667
+     ],
+     "al_tocar": [
+      0.06166666666666667,
+      0.06166666666666667
+     ],
+     "nunca": [
+      0.023333333333333334,
+      0.023333333333333334
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.555,
+      0.555
+     ],
+     "despues": [
+      0.2233333333333333,
+      0.2233333333333333
+     ],
+     "final": [
+      0.016666666666666666,
+      0.016666666666666666
+     ],
+     "detras_accion": [
+      0.07166666666666667,
+      0.07166666666666667
+     ],
+     "al_tocar": [
+      0.055,
+      0.055
+     ],
+     "nunca": [
+      0.07833333333333334,
+      0.07833333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilada": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.1275,
+      0.1275
+     ],
+     "despues": [
+      0.235,
+      0.235
+     ],
+     "final": [
+      0.0,
+      0.0
+     ],
+     "detras_accion": [
+      0.0175,
+      0.0175
+     ],
+     "al_tocar": [
+      0.035,
+      0.035
+     ],
+     "nunca": [
+      0.585,
+      0.585
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.295,
+      0.295
+     ],
+     "despues": [
+      0.195,
+      0.195
+     ],
+     "final": [
+      0.0225,
+      0.0225
+     ],
+     "detras_accion": [
+      0.1525,
+      0.1525
+     ],
+     "al_tocar": [
+      0.135,
+      0.135
+     ],
+     "nunca": [
+      0.2,
+      0.2
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.4025,
+      0.4025
+     ],
+     "despues": [
+      0.12250000000000001,
+      0.12250000000000001
+     ],
+     "final": [
+      0.015,
+      0.015
+     ],
+     "detras_accion": [
+      0.0625,
+      0.0625
+     ],
+     "al_tocar": [
+      0.0725,
+      0.0725
+     ],
+     "nunca": [
+      0.32499999999999996,
+      0.32499999999999996
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/jubilado": {
+   "n": 1,
+   "peso": 1,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.135,
+      0.135
+     ],
+     "despues": [
+      0.16,
+      0.16
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.01,
+      0.01
+     ],
+     "al_tocar": [
+      0.025,
+      0.025
+     ],
+     "nunca": [
+      0.665,
+      0.665
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "despues": [
+      0.15000000000000002,
+      0.15000000000000002
+     ],
+     "final": [
+      0.02,
+      0.02
+     ],
+     "detras_accion": [
+      0.125,
+      0.125
+     ],
+     "al_tocar": [
+      0.095,
+      0.095
+     ],
+     "nunca": [
+      0.405,
+      0.405
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.135,
+      0.135
+     ],
+     "despues": [
+      0.07,
+      0.07
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.05,
+      0.05
+     ],
+     "al_tocar": [
+      0.09,
+      0.09
+     ],
+     "nunca": [
+      0.65,
+      0.65
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/mama": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.135,
+      0.135
+     ],
+     "despues": [
+      0.27166666666666667,
+      0.27166666666666667
+     ],
+     "final": [
+      0.006666666666666667,
+      0.006666666666666667
+     ],
+     "detras_accion": [
+      0.013333333333333334,
+      0.013333333333333334
+     ],
+     "al_tocar": [
+      0.03,
+      0.03
+     ],
+     "nunca": [
+      0.5433333333333333,
+      0.5433333333333333
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.315,
+      0.315
+     ],
+     "despues": [
+      0.3116666666666667,
+      0.3116666666666667
+     ],
+     "final": [
+      0.023333333333333334,
+      0.023333333333333334
+     ],
+     "detras_accion": [
+      0.12833333333333333,
+      0.12833333333333333
+     ],
+     "al_tocar": [
+      0.10166666666666667,
+      0.10166666666666667
+     ],
+     "nunca": [
+      0.12,
+      0.12
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.3416666666666666,
+      0.3416666666666666
+     ],
+     "despues": [
+      0.19166666666666665,
+      0.19166666666666665
+     ],
+     "final": [
+      0.023333333333333334,
+      0.023333333333333334
+     ],
+     "detras_accion": [
+      0.085,
+      0.085
+     ],
+     "al_tocar": [
+      0.085,
+      0.085
+     ],
+     "nunca": [
+      0.2733333333333334,
+      0.2733333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/obrero": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.135,
+      0.135
+     ],
+     "despues": [
+      0.295,
+      0.295
+     ],
+     "final": [
+      0.0075,
+      0.0075
+     ],
+     "detras_accion": [
+      0.015,
+      0.015
+     ],
+     "al_tocar": [
+      0.035,
+      0.035
+     ],
+     "nunca": [
+      0.5125,
+      0.5125
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.3575,
+      0.3575
+     ],
+     "despues": [
+      0.30000000000000004,
+      0.30000000000000004
+     ],
+     "final": [
+      0.0175,
+      0.0175
+     ],
+     "detras_accion": [
+      0.14,
+      0.14
+     ],
+     "al_tocar": [
+      0.09250000000000001,
+      0.09250000000000001
+     ],
+     "nunca": [
+      0.0925,
+      0.0925
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.4,
+      0.4
+     ],
+     "despues": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "final": [
+      0.0125,
+      0.0125
+     ],
+     "detras_accion": [
+      0.07,
+      0.07
+     ],
+     "al_tocar": [
+      0.09,
+      0.09
+     ],
+     "nunca": [
+      0.28250000000000003,
+      0.28250000000000003
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/oficina": {
+   "n": 4,
+   "peso": 4,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.2275,
+      0.2275
+     ],
+     "despues": [
+      0.24125000000000002,
+      0.24125000000000002
+     ],
+     "final": [
+      0.00625,
+      0.00625
+     ],
+     "detras_accion": [
+      0.0125,
+      0.0125
+     ],
+     "al_tocar": [
+      0.026250000000000002,
+      0.026250000000000002
+     ],
+     "nunca": [
+      0.48625,
+      0.48625
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.33875,
+      0.33875
+     ],
+     "despues": [
+      0.3075,
+      0.3075
+     ],
+     "final": [
+      0.02,
+      0.02
+     ],
+     "detras_accion": [
+      0.16,
+      0.16
+     ],
+     "al_tocar": [
+      0.08750000000000001,
+      0.08750000000000001
+     ],
+     "nunca": [
+      0.08625000000000001,
+      0.08625000000000001
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.40875,
+      0.40875
+     ],
+     "despues": [
+      0.22125,
+      0.22125
+     ],
+     "final": [
+      0.0125,
+      0.0125
+     ],
+     "detras_accion": [
+      0.07875,
+      0.07875
+     ],
+     "al_tocar": [
+      0.08375,
+      0.08375
+     ],
+     "nunca": [
+      0.195,
+      0.195
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/salud": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.28,
+      0.28
+     ],
+     "despues": [
+      0.21750000000000003,
+      0.21750000000000003
+     ],
+     "final": [
+      0.0075,
+      0.0075
+     ],
+     "detras_accion": [
+      0.0375,
+      0.0375
+     ],
+     "al_tocar": [
+      0.05,
+      0.05
+     ],
+     "nunca": [
+      0.4075,
+      0.4075
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.44,
+      0.44
+     ],
+     "despues": [
+      0.315,
+      0.315
+     ],
+     "final": [
+      0.03,
+      0.03
+     ],
+     "detras_accion": [
+      0.10250000000000001,
+      0.10250000000000001
+     ],
+     "al_tocar": [
+      0.0575,
+      0.0575
+     ],
+     "nunca": [
+      0.05500000000000001,
+      0.05500000000000001
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.47750000000000004,
+      0.47750000000000004
+     ],
+     "despues": [
+      0.2225,
+      0.2225
+     ],
+     "final": [
+      0.0175,
+      0.0175
+     ],
+     "detras_accion": [
+      0.0625,
+      0.0625
+     ],
+     "al_tocar": [
+      0.06,
+      0.06
+     ],
+     "nunca": [
+      0.16,
+      0.16
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/senor": {
+   "n": 3,
+   "peso": 3,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.20333333333333334,
+      0.20333333333333334
+     ],
+     "despues": [
+      0.24166666666666667,
+      0.24166666666666667
+     ],
+     "final": [
+      0.013333333333333334,
+      0.013333333333333334
+     ],
+     "detras_accion": [
+      0.015,
+      0.015
+     ],
+     "al_tocar": [
+      0.02666666666666667,
+      0.02666666666666667
+     ],
+     "nunca": [
+      0.5,
+      0.5
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.2733333333333334,
+      0.2733333333333334
+     ],
+     "despues": [
+      0.20166666666666666,
+      0.20166666666666666
+     ],
+     "final": [
+      0.018333333333333333,
+      0.018333333333333333
+     ],
+     "detras_accion": [
+      0.16666666666666666,
+      0.16666666666666666
+     ],
+     "al_tocar": [
+      0.14166666666666666,
+      0.14166666666666666
+     ],
+     "nunca": [
+      0.19833333333333333,
+      0.19833333333333333
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.2466666666666667,
+      0.2466666666666667
+     ],
+     "despues": [
+      0.10166666666666667,
+      0.10166666666666667
+     ],
+     "final": [
+      0.011666666666666665,
+      0.011666666666666665
+     ],
+     "detras_accion": [
+      0.06,
+      0.06
+     ],
+     "al_tocar": [
+      0.09000000000000001,
+      0.09000000000000001
+     ],
+     "nunca": [
+      0.49,
+      0.49
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "comensal/turista": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "leer": {
+     "siempre": [
+      0.125,
+      0.125
+     ],
+     "despues": [
+      0.22999999999999998,
+      0.22999999999999998
+     ],
+     "final": [
+      0.0075,
+      0.0075
+     ],
+     "detras_accion": [
+      0.0225,
+      0.0225
+     ],
+     "al_tocar": [
+      0.04,
+      0.04
+     ],
+     "nunca": [
+      0.575,
+      0.575
+     ]
+    },
+    "calidad": {
+     "siempre": [
+      0.27249999999999996,
+      0.27249999999999996
+     ],
+     "despues": [
+      0.22500000000000003,
+      0.22500000000000003
+     ],
+     "final": [
+      0.025,
+      0.025
+     ],
+     "detras_accion": [
+      0.135,
+      0.135
+     ],
+     "al_tocar": [
+      0.0875,
+      0.0875
+     ],
+     "nunca": [
+      0.255,
+      0.255
+     ]
+    },
+    "gusto": {
+     "siempre": [
+      0.34750000000000003,
+      0.34750000000000003
+     ],
+     "despues": [
+      0.15,
+      0.15
+     ],
+     "final": [
+      0.0175,
+      0.0175
+     ],
+     "detras_accion": [
+      0.05500000000000001,
+      0.05500000000000001
+     ],
+     "al_tocar": [
+      0.075,
+      0.075
+     ],
+     "nunca": [
+      0.355,
+      0.355
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/antojitos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.035,
+      0.035
+     ],
+     "despues": [
+      0.21000000000000002,
+      0.21000000000000002
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.01,
+      0.01
+     ],
+     "al_tocar": [
+      0.025,
+      0.025
+     ],
+     "nunca": [
+      0.715,
+      0.715
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.435,
+      0.435
+     ],
+     "despues": [
+      0.235,
+      0.235
+     ],
+     "final": [
+      0.04,
+      0.04
+     ],
+     "detras_accion": [
+      0.095,
+      0.095
+     ],
+     "al_tocar": [
+      0.060000000000000005,
+      0.060000000000000005
+     ],
+     "nunca": [
+      0.135,
+      0.135
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cafeteria": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.10750000000000001,
+      0.10750000000000001
+     ],
+     "despues": [
+      0.2325,
+      0.2325
+     ],
+     "final": [
+      0.015,
+      0.015
+     ],
+     "detras_accion": [
+      0.015,
+      0.015
+     ],
+     "al_tocar": [
+      0.027500000000000004,
+      0.027500000000000004
+     ],
+     "nunca": [
+      0.6025,
+      0.6025
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.5975,
+      0.5975
+     ],
+     "despues": [
+      0.195,
+      0.195
+     ],
+     "final": [
+      0.025,
+      0.025
+     ],
+     "detras_accion": [
+      0.0925,
+      0.0925
+     ],
+     "al_tocar": [
+      0.0475,
+      0.0475
+     ],
+     "nunca": [
+      0.0425,
+      0.0425
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/casa": {
+   "n": 2,
+   "peso": 6,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.0325,
+      0.0325
+     ],
+     "despues": [
+      0.1625,
+      0.1625
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.01,
+      0.01
+     ],
+     "al_tocar": [
+      0.025000000000000005,
+      0.025
+     ],
+     "nunca": [
+      0.765,
+      0.765
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.47500000000000003,
+      0.475
+     ],
+     "despues": [
+      0.1525,
+      0.1525
+     ],
+     "final": [
+      0.025000000000000005,
+      0.025
+     ],
+     "detras_accion": [
+      0.10999999999999999,
+      0.10999999999999999
+     ],
+     "al_tocar": [
+      0.0675,
+      0.0675
+     ],
+     "nunca": [
+      0.17,
+      0.16999999999999998
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/cocina_economica": {
+   "n": 3,
+   "peso": 9,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.09666666666666666,
+      0.09666666666666666
+     ],
+     "despues": [
+      0.19833333333333336,
+      0.19833333333333333
+     ],
+     "final": [
+      0.018333333333333333,
+      0.018333333333333333
+     ],
+     "detras_accion": [
+      0.013333333333333332,
+      0.013333333333333334
+     ],
+     "al_tocar": [
+      0.028333333333333335,
+      0.028333333333333332
+     ],
+     "nunca": [
+      0.645,
+      0.645
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.43499999999999994,
+      0.435
+     ],
+     "despues": [
+      0.18833333333333332,
+      0.18833333333333332
+     ],
+     "final": [
+      0.030000000000000002,
+      0.03
+     ],
+     "detras_accion": [
+      0.11166666666666668,
+      0.11166666666666668
+     ],
+     "al_tocar": [
+      0.061666666666666675,
+      0.06166666666666667
+     ],
+     "nunca": [
+      0.17333333333333334,
+      0.17333333333333334
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/fonda": {
+   "n": 4,
+   "peso": 12,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.04875000000000001,
+      0.04875
+     ],
+     "despues": [
+      0.18375,
+      0.18375000000000002
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.011250000000000001,
+      0.01125
+     ],
+     "al_tocar": [
+      0.0175,
+      0.0175
+     ],
+     "nunca": [
+      0.73375,
+      0.73375
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.3925,
+      0.39249999999999996
+     ],
+     "despues": [
+      0.18500000000000003,
+      0.185
+     ],
+     "final": [
+      0.024999999999999998,
+      0.025
+     ],
+     "detras_accion": [
+      0.08375,
+      0.08374999999999999
+     ],
+     "al_tocar": [
+      0.07,
+      0.07
+     ],
+     "nunca": [
+      0.24375000000000002,
+      0.24375
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/mariscos": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.0775,
+      0.0775
+     ],
+     "despues": [
+      0.1825,
+      0.1825
+     ],
+     "final": [
+      0.017499999999999998,
+      0.017499999999999998
+     ],
+     "detras_accion": [
+      0.015,
+      0.015
+     ],
+     "al_tocar": [
+      0.0625,
+      0.0625
+     ],
+     "nunca": [
+      0.645,
+      0.645
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.4925,
+      0.4925
+     ],
+     "despues": [
+      0.21250000000000002,
+      0.21250000000000002
+     ],
+     "final": [
+      0.030000000000000002,
+      0.030000000000000002
+     ],
+     "detras_accion": [
+      0.1075,
+      0.1075
+     ],
+     "al_tocar": [
+      0.042499999999999996,
+      0.042499999999999996
+     ],
+     "nunca": [
+      0.115,
+      0.115
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/panaderia": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.095,
+      0.095
+     ],
+     "despues": [
+      0.25249999999999995,
+      0.25249999999999995
+     ],
+     "final": [
+      0.015000000000000001,
+      0.015000000000000001
+     ],
+     "detras_accion": [
+      0.0125,
+      0.0125
+     ],
+     "al_tocar": [
+      0.0225,
+      0.0225
+     ],
+     "nunca": [
+      0.6025,
+      0.6025
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.5650000000000001,
+      0.5650000000000001
+     ],
+     "despues": [
+      0.1975,
+      0.1975
+     ],
+     "final": [
+      0.025,
+      0.025
+     ],
+     "detras_accion": [
+      0.095,
+      0.095
+     ],
+     "al_tocar": [
+      0.055,
+      0.055
+     ],
+     "nunca": [
+      0.0625,
+      0.0625
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/restaurante": {
+   "n": 2,
+   "peso": 2,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.04,
+      0.04
+     ],
+     "despues": [
+      0.20500000000000002,
+      0.20500000000000002
+     ],
+     "final": [
+      0.0025,
+      0.0025
+     ],
+     "detras_accion": [
+      0.01,
+      0.01
+     ],
+     "al_tocar": [
+      0.045,
+      0.045
+     ],
+     "nunca": [
+      0.6975,
+      0.6975
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.3775,
+      0.3775
+     ],
+     "despues": [
+      0.22250000000000003,
+      0.22250000000000003
+     ],
+     "final": [
+      0.027500000000000004,
+      0.027500000000000004
+     ],
+     "detras_accion": [
+      0.115,
+      0.115
+     ],
+     "al_tocar": [
+      0.07250000000000001,
+      0.07250000000000001
+     ],
+     "nunca": [
+      0.185,
+      0.185
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/taqueria": {
+   "n": 3,
+   "peso": 6,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.06166666666666667,
+      0.06166666666666667
+     ],
+     "despues": [
+      0.19666666666666668,
+      0.19666666666666668
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.013333333333333334,
+      0.013333333333333334
+     ],
+     "al_tocar": [
+      0.036666666666666674,
+      0.036666666666666674
+     ],
+     "nunca": [
+      0.6866666666666666,
+      0.6866666666666666
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.36999999999999994,
+      0.36999999999999994
+     ],
+     "despues": [
+      0.17,
+      0.17
+     ],
+     "final": [
+      0.028333333333333335,
+      0.028333333333333335
+     ],
+     "detras_accion": [
+      0.11833333333333335,
+      0.11833333333333335
+     ],
+     "al_tocar": [
+      0.07333333333333333,
+      0.07333333333333333
+     ],
+     "nunca": [
+      0.24000000000000002,
+      0.24000000000000002
+     ]
+    }
+   },
+   "escalas": {}
+  },
+  "negocio/tianguis": {
+   "n": 2,
+   "peso": 4,
+   "elegir": {
+    "negocio": {
+     "siempre": [
+      0.05750000000000001,
+      0.05750000000000001
+     ],
+     "despues": [
+      0.2575,
+      0.2575
+     ],
+     "final": [
+      0.005,
+      0.005
+     ],
+     "detras_accion": [
+      0.0125,
+      0.0125
+     ],
+     "al_tocar": [
+      0.04,
+      0.04
+     ],
+     "nunca": [
+      0.6275,
+      0.6275
+     ]
+    },
+    "negocio_gusto": {
+     "siempre": [
+      0.44,
+      0.44
+     ],
+     "despues": [
+      0.14500000000000002,
+      0.14500000000000002
+     ],
+     "final": [
+      0.03,
+      0.03
+     ],
+     "detras_accion": [
+      0.1225,
+      0.1225
+     ],
+     "al_tocar": [
+      0.0725,
+      0.0725
+     ],
+     "nunca": [
+      0.19,
+      0.19
+     ]
+    }
+   },
+   "escalas": {}
+  }
+ }
+}

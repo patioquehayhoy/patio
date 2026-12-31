@@ -41,7 +41,8 @@ export function lightSlice(width: number, height: number, top: number) {
  * de la tarjeta, detrás de lo suyo, y se corre con lo que se desplazó (`follow` = desplazamiento − dónde empieza la
  * tarjeta): así queda quieta en la pantalla, del alto de la pantalla, y nunca se corta donde acaba la tarjeta.
  */
-export function BackLight({ children, follow }: { children: ReactNode; follow?: Animated.AnimatedInterpolation<number> | Animated.AnimatedSubtraction<number> }) {
+/** `reveal` (0 a 1): cuánto se ve la luz, por ejemplo según lo que se desplazó (la ficha la prende al pasar el menú). */
+export function BackLight({ children, follow, reveal }: { children: ReactNode; follow?: Animated.AnimatedInterpolation<number> | Animated.AnimatedSubtraction<number>; reveal?: Animated.AnimatedInterpolation<number> }) {
   const { height: screenHeight } = useWindowDimensions();
   const { theme } = useTheme();
   const reduce = useReduceMotion();
@@ -55,13 +56,15 @@ export function BackLight({ children, follow }: { children: ReactNode; follow?: 
     [follow, reduce, rise],
   );
 
+  const shown = useMemo(() => (reveal ? Animated.multiply(rise, reveal) : rise), [reveal, rise]);
+
   if (!theme.isDark) return <>{children}</>;
   return (
     <LitContext.Provider value={true}>
       <Animated.View
         pointerEvents="none"
         style={[follow ? [s.end, { height: screenHeight }] : s.light, {
-          opacity: rise,
+          opacity: shown,
           transform: [{ translateY: shift }],
         }, { experimental_backgroundImage: LIGHT } as ViewStyle]}
       />

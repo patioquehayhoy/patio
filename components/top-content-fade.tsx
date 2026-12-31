@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { cloneElement, isValidElement, useEffect, useRef, type ReactElement } from 'react';
+import { cloneElement, isValidElement, useEffect, useRef, type ReactElement, type Ref } from 'react';
 import { Animated, Platform, ScrollView, StyleSheet, View, type RefreshControlProps, type ScrollViewProps } from 'react-native';
 
 import { Motion, useTheme } from '@/lib/theme';
@@ -43,7 +43,7 @@ const s = StyleSheet.create({
  * orilla del teléfono, por detrás de la hora, como la ficha, y el desvanecido empieza desde arriba (Parco, 30 dic
  * 2026: «que no se corte… que inicie desde arriba el fade»). La pantalla deja su `paddingTop` y aquí se descuenta.
  */
-export function FadeScrollView({ onScroll, onLayout, onContentSizeChange, style, top = 0, under = 0, refreshControl, contentContainerStyle, ...props }: ScrollViewProps & { top?: number; under?: number }) {
+export function FadeScrollView({ ref, onScroll, onLayout, onContentSizeChange, style, top = 0, under = 0, refreshControl, contentContainerStyle, ...props }: ScrollViewProps & { ref?: Ref<ScrollView>; top?: number; under?: number }) {
   // `under`: el alto de una barra de título que flota encima (Ajustes, a prueba): la lista también pasa por detrás de
   // ella y el desvanecido le corre por debajo, sin orilla.
   const edges = useScrollEdges();
@@ -56,6 +56,7 @@ export function FadeScrollView({ onScroll, onLayout, onContentSizeChange, style,
     <View style={[s.wrap, top ? { marginTop: -top } : null, style]}>
       <ScrollView
         {...props}
+        ref={ref}
         style={s.wrap}
         refreshControl={refresh}
         // iOS: el aire va como inset, así la rueda de jalar sale abajo de la hora y no detrás del desvanecido.

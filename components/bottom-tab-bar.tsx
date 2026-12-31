@@ -59,7 +59,7 @@ const FONDERO_TABS: Tab[] = [
   { path: '/mi-patio',  label: 'Mi Patio',  icon: 'storefront-outline', selectedIcon: 'storefront', image: MI_PATIO_IMAGE },
 ];
 
-export function BottomTabBar({ variant = 'fondero', fade = true, lit = false }: { variant?: 'foodie' | 'fondero'; fade?: boolean; lit?: boolean } = {}) {
+export function BottomTabBar({ variant = 'fondero', fade = true, lit = false, light }: { variant?: 'foodie' | 'fondero'; fade?: boolean; lit?: boolean; light?: Animated.AnimatedInterpolation<number> } = {}) {
   const pathname = usePathname();
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
@@ -101,7 +101,7 @@ export function BottomTabBar({ variant = 'fondero', fade = true, lit = false }: 
     <Animated.View pointerEvents="box-none" style={[styles.wrap, { bottom: bottomTabOffset(insets.bottom) }, translateY ? { transform: [{ translateY }] } : null]}>
       {/* Desvanece listas que pasan bajo la barra. Sobre el mapa no va: el mapa
           llega hasta el borde, como en Apple Maps. */}
-      {fade && <BottomContentFade height={BOTTOM_TAB_HEIGHT + bottomTabOffset(insets.bottom) + 16} bottom={-bottomTabOffset(insets.bottom)} lit={lit} />}
+      {fade && <BottomContentFade height={BOTTOM_TAB_HEIGHT + bottomTabOffset(insets.bottom) + 16} bottom={-bottomTabOffset(insets.bottom)} lit={lit} light={light} />}
       <View style={styles.row}>
       <View style={styles.pill} accessibilityRole="tablist">
         <BlurView

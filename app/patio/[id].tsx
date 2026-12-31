@@ -413,6 +413,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // Dónde empieza la tarjeta dentro de lo que se desliza: la luz de atrás se corre con eso para quedarse quieta.
   const cardTop = useRef(new Animated.Value(0)).current;
   const lightFollow = useMemo(() => Animated.subtract(heroPullY, cardTop), [heroPullY, cardTop]);
+  // Dónde acaba el menú dentro de lo que se desliza. La luz se prende al pasarlo (Parco y Jev, 30 dic 2026: detrás del
+  // menú estorba para leer platillos y precios; en la gráfica y las reseñas es lo que más gusta).
+  const menuEnd = useRef(new Animated.Value(100000)).current;
 
   const {
     cleanId,
@@ -988,6 +991,10 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
   // que sube desde el borde de abajo y ahí se queda quieto (decisión de Parco);
   // VoiceOver dice «Volver arriba».
   const { width: windowWidth, height: windowHeight } = useWindowDimensions();
+  // Se prende mientras el final del menú sube de 75 % a 45 % de la pantalla: ya no hay platillos abajo, donde está la luz.
+  const lightReveal = useMemo(() => Animated.subtract(heroPullY, menuEnd).interpolate({
+    inputRange: [-windowHeight * 0.75, -windowHeight * 0.45], outputRange: [0, 1], extrapolate: 'clamp',
+  }), [heroPullY, menuEnd, windowHeight]);
   const [contentHeight, setContentHeight] = useState(0);
   const longFicha = contentHeight > windowHeight * 4;
   const lastScrollY = useRef(0);
@@ -1393,7 +1400,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       <View style={s.container}>
         <Stack.Screen options={{ headerShown: false }} />
         {loadingBody}
-        {own && <BottomTabBar variant="fondero" lit={theme.isDark} />}
+        {own && <BottomTabBar variant="fondero" />}
       </View>
     );
   }
@@ -1415,7 +1422,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         {loadFailed
           ? <View style={{ flex: 1, paddingBottom: own ? bottomTabClearance(insets.bottom) : insets.bottom }}><LoadError title={own ? 'No pudimos cargar tu Patio' : 'No pudimos cargar el lugar'} onRetry={retry} /></View>
           : <View style={{ flex: 1, paddingBottom: own ? bottomTabClearance(insets.bottom) : insets.bottom }}><EmptyState icon="storefront-outline" title={own ? 'Tu Patio aparecerá aquí' : 'Este lugar no está disponible'} /></View>}
-        {own && <BottomTabBar variant="fondero" lit={theme.isDark} />}
+        {own && <BottomTabBar variant="fondero" />}
       </View>
     );
   }
@@ -1744,8 +1751,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         </View>
 
         {/* Card traslapada */}
-        <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; cardTop.setValue(event.nativeEvent.layout.y); }}>
-          <BackLight follow={lightFollow}>
+        <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; cardTop.setValue(event.nativeEvent.layout.y); menuEnd.setValue(menuFrame.current.cardY + menuFrame.current.menuY + menuFrame.current.menuHeight); }}>
+          <BackLight follow={lightFollow} reveal={lightReveal}>
           {/* Los avisos de la ficha son una sola pieza (Parco, 15 dic 2026): el del negocio y «Se
               acabó por hoy» con la misma caja, ícono y columna de texto; juntos, a 8. El de Patio va
               en gris (Jev: sirve 2.7 de 4 y 94 % lo distingue así del naranja del negocio). */}
@@ -1774,7 +1781,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           )}
           {/* Menú del día — agrupado por sección. Si ya se acabó, sus textos bajan
               un tono: el aviso de arriba ya lo dice, sin caja ni etiqueta extra. */}
-          <View onLayout={(event) => { menuFrame.current.menuY = event.nativeEvent.layout.y; menuFrame.current.menuHeight = event.nativeEvent.layout.height; }}>
+          <View onLayout={(event) => { menuFrame.current.menuY = event.nativeEvent.layout.y; menuFrame.current.menuHeight = event.nativeEvent.layout.height; menuEnd.setValue(menuFrame.current.cardY + menuFrame.current.menuY + menuFrame.current.menuHeight); }}>
             <View>
               <DishLikeMeasure counts={menuLikeCounts} onWidth={(width) => { setLikeWidth(width); setLikeMeasuredFor(patio.id); }} />
               {/* Precios del menú de hoy: cómo se cobra el menú completo
@@ -2512,7 +2519,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         onDismiss={() => setSaveSheetVisible(false)}
         onChanged={refreshInList}
       />
-      {own && <BottomTabBar variant="fondero" lit={theme.isDark} />}
+      {own && <BottomTabBar variant="fondero" lit={theme.isDark} light={lightReveal} />}
 
     </View>
   );

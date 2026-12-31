@@ -197,7 +197,6 @@ test('every corner comes from the scale and has the curve of Apple', () => {
     'components/bottom-tab-bar.tsx pill', 'components/bottom-tab-bar.tsx tab', 'components/bottom-tab-bar.tsx create', 'components/bottom-tab-bar.tsx createGlass', // la barra de abajo, su pestaña elegida y «Crear» a su lado
     'components/selection-actions.tsx bar', 'components/menu-composer.tsx undoBar', // barra de selección y «Deshacer»
     'components/toast.tsx toast', 'components/toast.tsx inner', 'app/patio/[id].tsx returnPill', 'app/patio/[id].tsx returnPillShadow', // avisos que flotan
-    'components/toggle-switch.tsx track', // el interruptor
     'components/foodie-filter-bar.tsx activeCount', // la cuenta de una insignia
     'app/entrada.tsx devBtn', // solo en desarrollo
   ]);
@@ -346,7 +345,7 @@ test('motion: one time for the app and Reduce Motion everywhere something slides
   assert.match(hook, /addEventListener\('reduceMotionChanged'/, 'it follows the setting while the app is open');
   for (const rel of [
     'components/library-sheet.tsx', 'components/save-to-list-sheet.tsx', 'components/action-sheet.tsx', 'components/dish-peek.tsx',
-    'components/like-burst.tsx', 'components/foodie-filter-bar.tsx', 'components/toggle-switch.tsx', 'components/review-photo.tsx',
+    'components/like-burst.tsx', 'components/foodie-filter-bar.tsx', 'components/review-photo.tsx', // el interruptor es el del sistema: él sigue Reducir movimiento
     'components/zoom-flight.tsx', 'components/placeholder.tsx', 'lib/tab-bar-visibility.tsx',
     'lib/use-explore-sheet.ts', 'app/foodie/publicaciones.tsx', 'app/patio/[id].tsx',
   ]) assert.match(fs.readFileSync(path.join(root, rel), 'utf8'), /import \{ useReduceMotion \} from '@\/lib\/use-reduce-motion';/, rel);

@@ -22,7 +22,7 @@ export function useBackLight() {
 // luz, la de abajo: la segunda, arriba a la izquierda, se apagaba justo bajo la barra y la partía en dos (QA de Parco,
 // 30 dic 2026). Se apaga en doce pasos con curva (easing gradients) para que no haga orilla ni escalones.
 const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
-const LIGHT = `radial-gradient(140% 75% at 50% 115%, ${Array.from({ length: 13 }, (_, i) => {
+export const LIGHT = `radial-gradient(140% 75% at 50% 115%, ${Array.from({ length: 13 }, (_, i) => {
   const t = i / 12;
   return `rgba(255,106,61,${(0.5 * (1 - ease(t))).toFixed(3)}) ${(t * 86).toFixed(1)}%`;
 }).join(', ')})`;

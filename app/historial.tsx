@@ -276,7 +276,7 @@ export default function HistorialScreen() {
           ]} />
         </View>
       ) : (
-        <BottomTabBar variant="fondero" fade={!theme.isDark} />
+        <BottomTabBar variant="fondero" lit={theme.isDark} />
       )}
       <ActionSheet
         visible={headerMenu}

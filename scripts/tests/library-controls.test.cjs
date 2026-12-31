@@ -1195,7 +1195,8 @@ test('new list keeps the physical sheet height through mount and keyboard and do
 
 test('shared bottom fade uses the current theme and never intercepts input or accessibility', () => {
   for (const bg of ['#F8F8F5', '#0A0B0D']) {
-    const f = fixture('components/bottom-content-fade.tsx', { '@/lib/theme': { useTheme: () => ({ theme: { bg } }) } });
+    const f = fixture('components/bottom-content-fade.tsx', { '@/lib/theme': { useTheme: () => ({ theme: { bg } }) }, '@/components/back-light': { LIGHT: '' } });
+    f.native.useWindowDimensions = () => ({ width: 393, height: 852, fontScale: 1 });
     const tree = f.render(f.exports.BottomContentFade, { height: 100, bottom: -34, inset: 16 });
     assert.deepEqual(tree.props.colors, [`${bg}00`, bg, bg]);
     assert.equal(tree.props.pointerEvents, 'none');

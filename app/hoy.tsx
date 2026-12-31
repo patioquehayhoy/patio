@@ -349,7 +349,7 @@ export default function HoyScreen() {
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <BackLight>
-      <FadeScrollView
+      <FadeScrollView blur
         top={insets.top}
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
         onScroll={onScroll}

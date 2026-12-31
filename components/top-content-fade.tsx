@@ -19,8 +19,8 @@ export function TopContentFade({ visible, height = FADE, solid = 0 }: { visible:
   }, [visible, shown]);
   return (
     <Animated.View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.fade, { height, opacity: shown }]}>
-      {/* Con `solid` (la barra de estado), el fondo cubre la hora y de ahí se apaga en 72, como el de la barra de abajo. */}
-      <LinearGradient colors={solid ? [theme.bg, theme.bg, `${theme.bg}00`] : [theme.bg, `${theme.bg}00`]} locations={solid ? [0, solid / height, 1] : undefined} style={StyleSheet.absoluteFill} />
+      {/* Cubre la hora y lo que sigue, y se apaga con la misma curva que el de la barra de abajo. */}
+      <LinearGradient colors={EASED.map((a) => `${theme.bg}${Math.round(a * 255).toString(16).padStart(2, '0')}`) as [string, string, ...string[]]} locations={EASED_AT} style={StyleSheet.absoluteFill} />
     </Animated.View>
   );
 }
@@ -29,6 +29,11 @@ export function TopContentFade({ visible, height = FADE, solid = 0 }: { visible:
 // al revés (Parco, 30 dic 2026: «ese mismo fade de abajo solamente hay que ponerlo arriba»). Arriba la luz ya no llega,
 // así que basta el fondo.
 const FADE = 72;
+
+// La misma curva que abajo (smootherstep, de lleno a nada en todo el alto, sin parte lisa): con la rampa recta se
+// sentía dónde acababa la hora y dónde acababa el desvanecido (Parco, 30 dic 2026). 17 pasos; entre ellos, recto.
+const EASED_AT = Array.from({ length: 17 }, (_, i) => i / 16) as [number, number, ...number[]];
+const EASED = EASED_AT.map((t) => 1 - t * t * t * (t * (t * 6 - 15) + 10));
 
 const s = StyleSheet.create({
   fade: { position: 'absolute', left: 0, right: 0, top: 0 },

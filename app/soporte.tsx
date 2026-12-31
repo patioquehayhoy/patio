@@ -130,7 +130,6 @@ export default function SoporteScreen() {
           <Group>{topics.map((item) => optionRow(item.id, item.title, () => setTopic(item), item.hint, item.icon))}</Group>
           <GroupLabel>Ideas</GroupLabel>
           <Group>{optionRow(IDEAS.id, IDEAS.title, () => setTopic(IDEAS), IDEAS.hint, IDEAS.icon)}</Group>
-          <Text style={[s.credits, { color: theme.textMute }]}>{noWidow('Icono de tacos: Freepik en Flaticon.')}</Text>
         </FadeScrollView>
       ) : !reason ? (
         <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
@@ -192,7 +191,6 @@ const s = StyleSheet.create({
   firstGroup: { marginTop: 8 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   fill: { flexGrow: 1 },
-  credits: { marginTop: 24, fontSize: 12, lineHeight: 16, fontWeight: '400', textAlign: 'center' },
   answerTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700' },
   answerBody: { marginTop: 4, fontSize: 15, lineHeight: 20, fontWeight: '400' },
   addComment: { minHeight: 48, marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },

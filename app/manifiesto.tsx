@@ -1,5 +1,7 @@
+import { Image } from 'expo-image';
 import { router, Stack } from 'expo-router';
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BackLight } from '@/components/back-light';
@@ -44,6 +46,13 @@ export default function ManifiestoScreen() {
   const { theme } = useTheme();
   const s = makeStyles(theme);
   const insets = useSafeAreaInsets();
+  // La P y el texto entran juntos (QA de Parco, 31 dic 2026: «sigue apareciendo hasta después»): el texto espera a que la P
+  // esté dibujada, y nunca más de 300 ms.
+  const [logoReady, setLogoReady] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setLogoReady(true), 300);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleBack = () => {
     if (router.canGoBack()) router.back();
@@ -56,12 +65,15 @@ export default function ManifiestoScreen() {
       <BackLight>
       {/* Logo, bloques y par de marca son una sola pieza centrada en la pantalla; con letra grande se desplaza y se
           desvanece bajo la barra, como las demás pantallas (QA de Parco, 31 dic 2026). */}
-      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.nav }]} showsVerticalScrollIndicator={false}>
+      <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.nav, opacity: logoReady ? 1 : 0 }]} showsVerticalScrollIndicator={false}>
         <Image
           source={theme.isDark ? require('../assets/images/p-mark-blanco.png') : require('../assets/images/p-mark-negro.png')}
           style={s.logo}
-          resizeMode="contain"
-          fadeDuration={0}
+          contentFit="contain"
+          transition={0}
+          cachePolicy="memory"
+          priority="high"
+          onDisplay={() => setLogoReady(true)}
           accessibilityLabel="Patio"
         />
 

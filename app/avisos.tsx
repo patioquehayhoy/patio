@@ -243,7 +243,8 @@ export default function AvisosScreen() {
 
         {/* Cada cuándo cambia tu menú decide este recordatorio: a diario o una vez al mes. Vivía en Editar mi negocio
             y salió de ahí (Parco, 28 dic 2026): aquí se entiende para qué sirve. Sin elegir, lo pone el tipo de lugar. */}
-        {fondero && (
+        {/* Sin negocio guardado no hay qué elegir: ni el grupo ni una nota (QA de Parco, 31 dic 2026). */}
+        {fondero && !!getFonditaId() && (
           <View>
             <GroupLabel>Tu menú</GroupLabel>
             <BusinessRhythmEditor colors={theme} negocioId={getFonditaId()} onChange={(ritmo) => setCartaFija(ritmo === 'carta')} />

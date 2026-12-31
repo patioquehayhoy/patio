@@ -12,7 +12,6 @@ import {
   StyleSheet,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -23,6 +22,7 @@ import { EmailCodeForm } from '@/components/email-code-form';
 import { SheetSafeArea } from '@/components/sheet-safe-area';
 import { PrivacyConsentLine } from '@/components/privacy-consent-line';
 import { confirmOtherAccount, hasSocialMethods, SocialSignIn, useLastSignIn, useSocialMethods } from '@/components/social-sign-in';
+import { TextButton } from '@/components/text-button';
 import { LOGIN_CALLBACK_URL } from '@/lib/auth';
 import { isValidEmail, safeReturnTo } from '@/lib/auth-links';
 import { Colors } from '@/lib/colors';
@@ -159,9 +159,7 @@ function ComunidadAcceso() {
           ) : (
             <>
             <EmailCodeForm email={email} role="foodie" onResend={() => sendCode(email)} />
-            <TouchableOpacity activeOpacity={0.7} style={s.change} onPress={() => setSent(false)} accessibilityRole="button" accessibilityLabel="Usar otro correo">
-              <Text style={s.changeText}>{noWidow('Usar otro correo')}</Text>
-            </TouchableOpacity>
+            <TextButton onDark size={15} label="Usar otro correo" style={s.change} onPress={() => setSent(false)} />
             </>
           )}
         </ScrollView>
@@ -185,6 +183,5 @@ const s = StyleSheet.create({
   input: { minHeight: Layout.field, marginTop: 6, paddingVertical: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)', backgroundColor: 'rgba(0,0,0,0.28)', borderRadius: Radius.control, borderCurve: 'continuous', paddingHorizontal: 16, fontSize: 16, color: '#fff' },
   button: { marginTop: 16 },
   social: { marginTop: 24 },
-  change: { minHeight: 44, marginTop: 16, justifyContent: 'center', alignItems: 'center' },
-  changeText: { fontSize: 15, lineHeight: 20, textDecorationLine: 'underline', color: Colors.textSecondaryDark },
+  change: { marginTop: 16 },
 });

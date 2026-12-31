@@ -142,7 +142,7 @@ function PromoPost({ post, width }: { post: Extract<TodayPost, { kind: 'promo' }
     <View>
       <PlaceHead patio={post.patio} followable={false} />
       <Pressable onPress={tap} accessible={false}>
-        <Image source={{ uri: sizedPhoto(post.image, width) }} cachePolicy="memory-disk" style={{ width, height: width, backgroundColor: theme.border }} contentFit="cover" transition={120} accessibilityIgnoresInvertColors />
+        <Image source={{ uri: sizedPhoto(post.image, width) }} cachePolicy="memory-disk" style={{ width, height: width, backgroundColor: theme.fill }} contentFit="cover" transition={120} accessibilityIgnoresInvertColors />
         <LikeBurst burst={burst} />
       </Pressable>
       <PostActions style={s.actions}

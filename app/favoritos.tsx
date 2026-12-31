@@ -1,3 +1,4 @@
+import { TextButton } from '@/components/text-button';
 import { FadeScrollView } from '@/components/top-content-fade';
 import { BackLight } from '@/components/back-light';
 import { LoadError, RetryLine } from '@/components/load-error';
@@ -16,7 +17,7 @@ import * as Haptics from 'expo-haptics';
 import * as Location from 'expo-location';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, Share, StyleSheet, Text, TouchableOpacity, useWindowDimensions, View, type AccessibilityActionEvent } from 'react-native';
+import { Alert, RefreshControl, ScrollView, Share, StyleSheet, Text, useWindowDimensions, View, type AccessibilityActionEvent } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet } from '@/components/action-sheet';
@@ -105,8 +106,7 @@ function makeStyles(t: Theme) {
     // introducir un cuarto tratamiento visual solo para este estado.
     filterEmptyCard: { marginHorizontal: 16, marginTop: 8, alignItems: 'center', paddingVertical: 24, paddingHorizontal: 16 },
     filterEmptyText: { marginTop: 8, fontSize: 15, lineHeight: 20, fontWeight: '400', color: t.textSecondary, textAlign: 'center' },
-    resetButton: { minHeight: 44, paddingHorizontal: 16, marginTop: 8, alignItems: 'center', justifyContent: 'center' },
-    resetText: { fontSize: 15, lineHeight: 20, fontWeight: '700', color: t.text },
+    reset: { marginTop: 8 },
 
     retry: { marginHorizontal: Layout.screen },
   });
@@ -518,9 +518,7 @@ export default function FavoritosScreen() {
           <Group style={s.filterEmptyCard}>
             <Ionicons name={normalizedQuery ? 'search-outline' : 'options-outline'} size={22} color={theme.textSecondary} />
             <Text style={s.filterEmptyText} allowFontScaling={true}>{noWidow(normalizedQuery ? 'No encontramos lugares con esa búsqueda.' : 'Ningún lugar coincide con tu selección.')}</Text>
-            <TouchableOpacity activeOpacity={0.7} style={s.resetButton} onPress={() => normalizedQuery ? setSearchQuery('') : setFilters(EMPTY_FOODIE_FILTERS)} accessibilityRole="button" accessibilityLabel={normalizedQuery ? 'Borrar búsqueda' : 'Ver todos'}>
-              <Text style={s.resetText}>{noWidow(normalizedQuery ? 'Borrar búsqueda' : 'Ver todos')}</Text>
-            </TouchableOpacity>
+            <TextButton size={15} style={s.reset} label={normalizedQuery ? 'Borrar búsqueda' : 'Ver todos'} onPress={() => normalizedQuery ? setSearchQuery('') : setFilters(EMPTY_FOODIE_FILTERS)} />
           </Group>
         ) : groups.flatMap(renderGroup)}
       </FadeScrollView>

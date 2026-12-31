@@ -2,6 +2,7 @@ import { Button } from '@/components/button';
 import { TextButton } from '@/components/text-button';
 import { Field } from '@/components/field';
 import { GlassIcon } from '@/components/glass-icon';
+import { BackLight } from '@/components/back-light';
 import { useOpenTab } from '@/lib/navigation';
 import { Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { BusinessTypePicker } from '@/components/business-type-picker';
@@ -343,6 +344,7 @@ export default function PatioSmartScreen() {
   return (
     <View style={[s.root, { backgroundColor: colors.bg }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <View style={[s.nav, { paddingTop: insets.top + 8 }]}>
         <GlassIcon name={stage === 'name' ? 'close' : 'chevron-back'} label={stage === 'name' ? 'Cerrar' : 'Volver'} onPress={goBack} />
         <View style={s.progress} accessible accessibilityLabel={`Paso ${stepIndex + 1} de ${STEP_COUNT}`}>
@@ -567,6 +569,7 @@ export default function PatioSmartScreen() {
           </>
         )}
       </FadeScrollView>
+      </BackLight>
     </View>
   );
 }

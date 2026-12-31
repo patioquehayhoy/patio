@@ -4,7 +4,8 @@ import { Image } from 'expo-image';
 import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import type { Friend } from '@/lib/friends-by-place';
-import { IconSize, Press, Type, useTheme } from '@/lib/theme';
+import { sizedPhoto } from '@/lib/photo-size';
+import { IconSize, Motion, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 /** Cada cara tapa 4 de la anterior; el filo del color de la caja las separa. */
@@ -32,9 +33,10 @@ export function FriendFaces({ friends, max = 3, ringColor }: { friends: Friend[]
       {shown.map((friend, index) => (
         <View key={friend.id} style={[styles.ring, { width: ringSize, height: ringSize, borderRadius: ringSize / 2, backgroundColor: ringColor ?? theme.surface, marginLeft: index ? -(OVERLAP + RING * 2) : 0 }]}>
           <Image
-            source={{ uri: friend.avatarUrl }}
+            source={{ uri: sizedPhoto(friend.avatarUrl, size, true) }}
             cachePolicy="memory-disk"
-            style={{ width: size, height: size, borderRadius: size / 2 }}
+            style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: theme.fill }}
+            transition={Motion.ms}
             onError={() => setBroken((current) => [...current, friend.avatarUrl])}
           />
         </View>

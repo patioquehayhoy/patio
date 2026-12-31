@@ -80,7 +80,7 @@ export function NoticeCard({ notice, placeName, mode, empty = false, system = fa
     <Group padded={!image} outline={null} style={[s.notice, (empty || system) && s.noticeEmpty, !!image && s.noticeWithImage, style]}>
       {!!image && (
         <Pressable onPress={tapImage} disabled={!canLike} accessible={false}>
-          <Image source={{ uri: sizedPhoto(image, Dimensions.get('window').width) }} style={s.noticeImage} contentFit="cover" cachePolicy="memory-disk" transition={Motion.ms} accessibilityIgnoresInvertColors />
+          <Image source={{ uri: sizedPhoto(image, Dimensions.get('window').width) }} style={[s.noticeImage, { backgroundColor: theme.fill }]} contentFit="cover" cachePolicy="memory-disk" transition={Motion.ms} accessibilityIgnoresInvertColors />
           {canLike && <LikeBurst burst={burst} />}
         </Pressable>
       )}

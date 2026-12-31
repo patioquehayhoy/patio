@@ -211,6 +211,7 @@ export function DishGallery({ dishName, photos, initialWidth, heartWidth = 21, a
                       placeholder={photoPlaceholder(item.hash)}
                       placeholderContentFit="cover"
                       style={[s.photo, { width, height: width * 0.75 }]}
+                      recyclingKey={item.url}
                       contentFit="cover"
                       cachePolicy="memory-disk"
                       priority={i === index ? 'high' : 'low'}
@@ -263,7 +264,7 @@ export function DishGallery({ dishName, photos, initialWidth, heartWidth = 21, a
 function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { marginTop: 8 },
-    photo: { borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.border },
+    photo: { borderRadius: Radius.row, borderCurve: 'continuous', backgroundColor: t.fill },
     // Velo abajo de la foto: el nombre y «3/12» se leen sobre cualquier foto.
     fade: {
       position: 'absolute', left: 0, right: 0, bottom: 0,

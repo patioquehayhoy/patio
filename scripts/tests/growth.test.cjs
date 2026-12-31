@@ -549,7 +549,7 @@ test('access: both screens say one thing under the title, on the left, and the b
     assert.match(source, /<SocialSignIn role="(fondero|foodie)" methods=\{methods\} last=\{last\} \/>/, name);
     assert.match(source, /onResend=\{\(\) => sendCode\(email\)\}/, `${name}: sending again never asks again`);
     assert.match(source, /'Revisa spam si el correo no aparece\.'/, name);
-    assert.match(source, /'Usar otro correo'/, name);
+    assert.match(source, /label="Usar otro correo"/, name);
   }
   // El texto del negocio, a la izquierda (centrado en varios renglones se lee peor).
   assert.doesNotMatch(business.slice(business.indexOf('const s = StyleSheet.create')), /title: \{[^}]*textAlign: 'center'|sub: \{[^}]*textAlign: 'center'/);

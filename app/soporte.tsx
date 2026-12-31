@@ -2,10 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack, useLocalSearchParams } from 'expo-router';
 import { goBack as leave } from '@/lib/navigation';
 import { useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Linking, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Linking, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BackLight } from '@/components/back-light';
+import { TextButton } from '@/components/text-button';
 import { FadeScrollView } from '@/components/top-content-fade';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
@@ -169,10 +170,7 @@ export default function SoporteScreen() {
               <Text style={[s.counter, { color: theme.textMute }]}>{detail.length}/300</Text>
             </Group>
           ) : (
-            <TouchableOpacity activeOpacity={0.7} style={s.addComment} onPress={() => setCommentOpen(true)} accessibilityRole="button">
-              <Ionicons name="add" size={20} color={theme.textSecondary} />
-              <Text style={[s.addCommentText, { color: theme.textSecondary }]}>{noWidow('Agregar un comentario')}</Text>
-            </TouchableOpacity>
+            <TextButton icon="add" size={15} label="Agregar un comentario" style={s.addComment} onPress={() => setCommentOpen(true)} />
           )}
           <View style={{ flex: 1 }} />
           <Button label="Enviar por correo" disabled={!canSend} style={s.send}
@@ -193,8 +191,7 @@ const s = StyleSheet.create({
   fill: { flexGrow: 1 },
   answerTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700' },
   answerBody: { marginTop: 4, fontSize: 15, lineHeight: 20, fontWeight: '400' },
-  addComment: { minHeight: 48, marginTop: 8, flexDirection: 'row', alignItems: 'center', gap: 8 },
-  addCommentText: { fontSize: 15, lineHeight: 20, fontWeight: '400' },
+  addComment: { marginTop: 8, alignSelf: 'flex-start' },
   field: { minHeight: 160, marginTop: 16 },
   input: { minHeight: 110, fontSize: 15, lineHeight: 20, textAlignVertical: 'top' },
   counter: { alignSelf: 'flex-end', fontSize: 11, lineHeight: 14 },

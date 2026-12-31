@@ -13,6 +13,7 @@ import { BusySwap } from '@/components/busy';
 import { PrivacyConsentLine } from '@/components/privacy-consent-line';
 import { confirmOtherAccount, hasSocialMethods, SocialSignIn, useLastSignIn, useSocialMethods } from '@/components/social-sign-in';
 import { Contour } from '@/components/group';
+import { TextButton } from '@/components/text-button';
 import { LOGIN_CALLBACK_URL } from '@/lib/auth';
 import { isValidEmail } from '@/lib/auth-links';
 import { completeOnboarding, getUserRole, saveUserRole, type UserRole } from '@/lib/entry-flow';
@@ -207,7 +208,7 @@ export default function FonderoAccesoScreen() {
                     allowFontScaling={true}
                   />
                   <TouchableOpacity
-                    style={[s.sendBtn, loading && s.sendBtnOff]}
+                    style={s.sendBtn}
                     hitSlop={4}
                     onPress={handleSend}
                     disabled={loading}
@@ -230,15 +231,7 @@ export default function FonderoAccesoScreen() {
               <Text style={s.emailHi} allowFontScaling={true} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.4}>{email}</Text>
               <Text style={s.sentHint} allowFontScaling={true} maxFontSizeMultiplier={1.7}>{noWidow('Revisa spam si el correo no aparece.')}</Text>
               <EmailCodeForm email={email} role="fondero" onResend={() => sendCode(email)} />
-              <TouchableOpacity
-                style={s.changeLink}
-                onPress={() => setSent(false)}
-                activeOpacity={0.7}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-                accessibilityRole="button"
-                accessibilityLabel="Usar otro correo">
-                <Text style={s.changeText} allowFontScaling={true} numberOfLines={1} maxFontSizeMultiplier={1.3}>{noWidow('Usar otro correo')}</Text>
-              </TouchableOpacity>
+              <TextButton onDark size={15} label="Usar otro correo" numberOfLines={1} maxFontSizeMultiplier={1.3} style={s.changeLink} onPress={() => setSent(false)} />
             </View>
           )}
 
@@ -293,11 +286,9 @@ const s = StyleSheet.create({
   // Única acción prominente de esta pantalla (regla homologada 2026-08-16
   // en CLAUDE.md) — mismo tratamiento que su gemela Foodie en comunidad-acceso.tsx.
   sendBtn: { width: 40, height: 40, borderRadius: Radius.filter, borderCurve: 'continuous', backgroundColor: Colors.accent, alignItems: 'center', justifyContent: 'center' },
-  sendBtnOff: { opacity: 0.4 },
   errorText: { ...Type.note, marginTop: 8, color: Colors.dangerDark },
 
   changeLink: { marginTop: 6, alignSelf: 'center' },
-  changeText: { fontSize: 15, lineHeight: 20, fontWeight: '400', color: DARK.text, textDecorationLine: 'underline' },
 
   footer: { alignItems: 'center', paddingTop: 24 },
   footerText: { fontSize: 13, lineHeight: 18, fontWeight: '400', color: DARK.textMute },

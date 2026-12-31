@@ -2,7 +2,8 @@ import { BlurView } from 'expo-blur';
 import { Image } from 'expo-image';
 import { Modal, Pressable, StyleSheet, useWindowDimensions } from 'react-native';
 
-import { Layout, useTheme } from '@/lib/theme';
+import { sizedPhoto } from '@/lib/photo-size';
+import { Layout, Motion, useTheme } from '@/lib/theme';
 
 /**
  * La foto del perfil en grande, como Instagram: un círculo al centro sobre el fondo
@@ -18,7 +19,7 @@ export function AvatarViewer({ url, name, visible, onClose }: { url?: string | n
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} statusBarTranslucent>
       <Pressable style={s.fill} onPress={onClose} accessibilityRole="button" accessibilityLabel="Cerrar foto" accessibilityViewIsModal onAccessibilityEscape={onClose}>
         <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />
-        <Image source={{ uri: url }} style={{ width: size, height: size, borderRadius: size / 2 }} contentFit="cover" transition={200}
+        <Image source={{ uri: sizedPhoto(url, size, true) }} style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: theme.fill }} contentFit="cover" cachePolicy="memory-disk" transition={Motion.ms}
           accessible accessibilityRole="image" accessibilityLabel={`Foto de perfil de ${name}`} />
       </Pressable>
     </Modal>

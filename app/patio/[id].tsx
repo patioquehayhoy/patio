@@ -1398,6 +1398,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     return (
       <View style={[s.container, { paddingTop: insets.top + 8 }]}>
         <Stack.Screen options={{ headerShown: false }} />
+        <BackLight>
         <View style={{ paddingHorizontal: Layout.screen }}>
           {!own && <GlassIcon name="chevron-back" onPress={handleBack} label="Volver" />}
           {/* Aunque tu ficha no cargue, Actividad y Ajustes siguen a la mano. */}
@@ -1411,7 +1412,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
         {loadFailed
           ? <View style={{ flex: 1, paddingBottom: own ? bottomTabClearance(insets.bottom) : insets.bottom }}><LoadError title={own ? 'No pudimos cargar tu Patio' : 'No pudimos cargar el lugar'} onRetry={retry} /></View>
           : <View style={{ flex: 1, paddingBottom: own ? bottomTabClearance(insets.bottom) : insets.bottom }}><EmptyState icon="storefront-outline" title={own ? 'Tu Patio aparecerá aquí' : 'Este lugar no está disponible'} /></View>}
-        {own && <BottomTabBar variant="fondero" />}
+        {own && <BottomTabBar variant="fondero" lit={theme.isDark} />}
+        </BackLight>
       </View>
     );
   }
@@ -1550,7 +1552,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       >
         <Image
           source={patio.photoUrl ? { uri: sizedPhoto(patio.photoUrl, windowWidth) } : heroPhoto}
-          style={StyleSheet.absoluteFill}
+          style={[StyleSheet.absoluteFill, !!patio.photoUrl && { backgroundColor: theme.fill }]}
           contentFit="cover"
           cachePolicy="memory-disk"
           priority="high"

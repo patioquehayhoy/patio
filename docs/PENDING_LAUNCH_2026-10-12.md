@@ -41,6 +41,18 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Comprar Editorial New y Neue Montreal con licencia para app (Instrument Serif de respaldo).
 - [ ] Anotar en CLAUDE.md las excepciones nuevas (vidrio en cajas de contenido y sombra del botón) si Parco las deja.
 
+## QA de Parco y auditoría (31 dic, noche)
+
+- [x] Fade de arriba que sigue al dedo y arranca limpio; la luz en listas, perfiles, editores, avisos, Crear, la reseña y Patio Smart.
+- [x] Títulos: toda pantalla con «‹» lleva el título chico al centro y la «‹» de vidrio; las pestañas, sin título.
+- [x] Sin créditos ni notas al pie (Freepik y la versión salieron); el taco es el de Parco (PatioGiros10).
+- [x] Equipo fuera del lanzamiento; Listas y Filtros se cierran jalando; fotos del tamaño en que se ven y con su gris mientras llegan.
+- [ ] Parco: QA en el teléfono de todo lo de arriba, en claro y en oscuro.
+- [ ] Desenfoque como Instagram (de fuerte a nada): pide una máscara nativa, va con el siguiente build.
+- [ ] Planes: rehacer con lo acordado el 29 dic, después de que Parco vea en su celular las páginas de precios.
+- [ ] Por decidir (Parco): «Guardar logo» en tinta o acento; «Desbloquear» en naranja en cada fila; el «···» con contorno de Menús;
+  la luz en el editor del menú y en Comentarios (sus cajas son opacas); el gris del mapa sin cargar como token; la curva del taco.
+
 ## Libro del sistema (30 dic)
 
 - [x] Retícula fija, usos agrupados con su motivo, La P sola, despiece de Materiales con vista de frente, Esquinas y Contorno con piezas reales, Navegación y Avisos en la retícula, estrategia en Crecer.

@@ -8,7 +8,7 @@ import { ActionSheet, type ActionSheetOption } from '@/components/action-sheet';
 import { PhotoBusy } from '@/components/busy';
 import { Contour } from '@/components/group';
 import { PlacePhotoPermissionError, pickPlacePhoto, removePlacePhoto, uploadPlacePhoto, type PlacePhotoSource } from '@/lib/place-photo';
-import { Radius } from '@/lib/theme';
+import { Radius, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 type Colors = { surface: string; border: string; text: string; textSecondary: string };
@@ -23,6 +23,7 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
   onChange: (url: string | null) => void;
   colors: Colors;
 }) {
+  const { theme } = useTheme();
   const frame = useRef<View>(null);
   const [menu, setMenu] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -90,7 +91,7 @@ export function PlacePhotoPicker({ negocioId, photoUrl, onChange, colors }: {
         accessibilityRole="button"
         accessibilityLabel={photoUrl ? 'Cambiar la foto de tu lugar' : 'Tomar foto o elegir de Fotos'}
         accessibilityState={{ busy }}
-        style={[s.frame, { backgroundColor: colors.surface }]}>
+        style={[s.frame, { backgroundColor: preview ?? photoUrl ? theme.fill : colors.surface }]}>
         {preview ?? photoUrl ? (
           <Image source={{ uri: preview ?? photoUrl ?? undefined }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" accessibilityIgnoresInvertColors />
         ) : (

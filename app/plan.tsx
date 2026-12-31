@@ -76,7 +76,9 @@ export default function Plan() {
   const available = billingAvailable();
   // Pro activo (Fundador o tienda): se muestra como tu plan aunque el cobro esté apagado.
   const [myPlan, setMyPlan] = useState<MyPlan | null>(null);
-  useEffect(() => { void getMyPlan().then(setMyPlan).catch(() => {}); }, []);
+  // Hasta saber tu plan no se marca ninguno: quien tiene Pro no ve «Tu plan» en el gratuito.
+  const [planRead, setPlanRead] = useState(false);
+  useEffect(() => { void getMyPlan().then(setMyPlan).catch(() => {}).finally(() => setPlanRead(true)); }, []);
   const proUntil = myPlan?.expiresAt ?? null;
   const founder = myPlan?.source === 'founder';
   const showPro = available || !!proUntil;
@@ -134,7 +136,7 @@ export default function Plan() {
       <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(available ? 'Elige tu plan' : 'Tu plan')}</Text>
       {available && <Text style={[s.title, { color: theme.accent }]}>{noWidow(`y ahorra ${ANNUAL_SAVING}% al año`)}</Text>}
 
-      <PlanCard t={theme} name={free.name} badge={proUntil ? undefined : 'Tu plan'} tagline="Todo para publicar lo de hoy"
+      <PlanCard t={theme} name={free.name} badge={!planRead || proUntil ? undefined : 'Tu plan'} tagline="Todo para publicar lo de hoy"
         price="$0" unit="siempre" benefits={free.benefits} />
       {!available && proUntil && <PlanCard t={theme} highlight name={paid.name} badge="Tu plan"
         tagline={`Activo hasta el ${proUntil.toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })}`}

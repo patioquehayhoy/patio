@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useBackLight } from '@/components/back-light';
 import { Layout, useTheme } from '@/lib/theme';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 
@@ -17,13 +18,15 @@ import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
  */
 export function ActionBar({ children }: { children: ReactNode }) {
   const { theme } = useTheme();
+  // Sobre la luz de atrás la barra no pinta fondo, o taparía lo más fuerte de la luz.
+  const lit = useBackLight();
   const insets = useSafeAreaInsets();
   const { keyboardVisible } = useSheetKeyboard();
   return (
     <View
       style={[
         styles.bar,
-        { backgroundColor: theme.bg, borderTopColor: theme.border, paddingBottom: keyboardVisible ? Layout.screen : insets.bottom + Layout.screen },
+        { backgroundColor: lit ? undefined : theme.bg, borderTopColor: theme.border, paddingBottom: keyboardVisible ? Layout.screen : insets.bottom + Layout.screen },
       ]}>
       {children}
     </View>

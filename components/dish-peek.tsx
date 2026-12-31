@@ -92,7 +92,7 @@ export function DishPeek({ item, sticky, touchY, onClose }: { item: DishPeekItem
             },
           ]}>
           <View style={[s.card, { width: cardWidth, backgroundColor: theme.surface }]}>
-          <View style={{ width: cardWidth, height: cardWidth * 0.75, backgroundColor: theme.border }}>
+          <View style={{ width: cardWidth, height: cardWidth * 0.75, backgroundColor: theme.fill }}>
             <Image
               source={{ uri: sizedPhoto(shown.photo, Dimensions.get('window').width) }}
               placeholder={photoPlaceholder(shown.hash)}

@@ -74,7 +74,7 @@ function makeStyles(t: Theme) {
     navSpacer: { width: 44, height: 44 },
     content: { paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: Layout.section },
     title: { ...Type.section, color: t.text },
-    thumb: { width: 96, height: 96, borderRadius: Radius.row, borderCurve: 'continuous', marginTop: 16, backgroundColor: t.border },
+    thumb: { width: 96, height: 96, borderRadius: Radius.row, borderCurve: 'continuous', marginTop: 16, backgroundColor: t.fill },
     label: { marginTop: 24, marginBottom: 6, fontSize: 13, lineHeight: 18, fontWeight: '400', color: t.textSecondary },
     chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   });

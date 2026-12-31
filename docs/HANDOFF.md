@@ -1,6 +1,12 @@
 # HANDOFF
 
-## Cierre 2026-12-31, tarde (Claude) · cuentas, costos y limpieza — retomar aquí
+## Cierre 2026-12-31, noche (Claude) · QA en el iPhone y auditoría — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque «31 dic 2026, cierre»: fade que sigue al dedo, luz en casi toda la app, títulos
+al centro con «‹» de vidrio, taco propio y auditoría de botones y cargas. **Siguiente:** QA de Parco en claro y oscuro, lo «por
+decidir» de PENDING_LAUNCH y los planes.
+
+## Cierre 2026-12-31, tarde (Claude) · cuentas, costos y limpieza
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 31 dic: todo a hola@ (menos Apple), costos solo en el libro,
 limpieza de docs viejos y «Para terminar la app» en siete pasos. **Siguiente:** migración y funciones pendientes, QA

@@ -150,7 +150,7 @@ export default function AvisarScreen() {
                 accessibilityLabel="Hora"
               />
             ) : (
-              <TouchableOpacity activeOpacity={0.7} style={s.timeChip} onPress={() => setAndroidPicker(true)} disabled={state !== 'idle'} accessibilityRole="button" accessibilityLabel={`Hora, ${operationHourLabel(time)}`}>
+              <TouchableOpacity activeOpacity={0.7} style={s.timeChip} hitSlop={4} onPress={() => setAndroidPicker(true)} disabled={state !== 'idle'} accessibilityRole="button" accessibilityLabel={`Hora, ${operationHourLabel(time)}`}>
                 <Text style={s.timeChipText}>{operationHourLabel(time)}</Text>
               </TouchableOpacity>
             )}

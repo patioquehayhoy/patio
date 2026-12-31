@@ -9,6 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { sizedPhoto } from '@/lib/photo-size';
 import { BackLight, useBackLight } from '@/components/back-light';
+import { GlassIcon } from '@/components/glass-icon';
 import { FadeScrollView } from '@/components/top-content-fade';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
@@ -411,17 +412,15 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
   // La pestaña Perfil: campana (Actividad, con su punto) y engrane (Ajustes).
   const rootActions = (
     <View style={s.navActions}>
-      <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => router.push('/notificaciones')} accessibilityRole="button" accessibilityLabel="Actividad" accessibilityValue={hasNews ? { text: 'Tienes novedades' } : undefined}>
-        <Ionicons name="notifications-outline" size={22} color={theme.text} />
-        {hasNews && <View style={[s.dot, { backgroundColor: theme.accent }]} />}
-      </TouchableOpacity>
-      <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => router.push('/ajustes')} accessibilityRole="button" accessibilityLabel="Ajustes">
-        <Ionicons name="settings-outline" size={22} color={theme.text} />
-      </TouchableOpacity>
+      <View>
+        <GlassIcon name="notifications-outline" label={hasNews ? 'Actividad, tienes novedades' : 'Actividad'} onPress={() => router.push('/notificaciones')} />
+        {hasNews && <View pointerEvents="none" style={[s.dot, { backgroundColor: theme.accent }]} />}
+      </View>
+      <GlassIcon name="settings-outline" label="Ajustes" onPress={() => router.push('/ajustes')} />
     </View>
   );
   // El título va al centro: los dos lados miden lo mismo.
-  const side = { width: root ? 88 : 44 };
+  const side = { width: root ? 96 : 44 };
 
   return (
     <View style={[s.root, { backgroundColor: lit ? undefined : theme.bg, paddingTop: ins.top }]}>
@@ -534,7 +533,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
                               recyclingKey={key}
                               placeholder={photoPlaceholder(photo.hash)}
                               placeholderContentFit="cover"
-                              style={[StyleSheet.absoluteFill, { backgroundColor: theme.border }]}
+                              style={[StyleSheet.absoluteFill, { backgroundColor: theme.fill }]}
                               contentFit="cover"
                               cachePolicy="memory-disk"
                               transition={120}
@@ -592,9 +591,7 @@ export function ProfileView({ id, demoName, root = false, hasNews = false, botto
       <View style={[s.nav, s.navFloat, { top: ins.top }]}>
         <View style={side}>
           {!root && (
-            <TouchableOpacity activeOpacity={0.7} style={s.navButton} accessibilityRole="button" accessibilityLabel="Volver" onPress={back}>
-              <Ionicons name="chevron-back" size={20} color={theme.text} />
-            </TouchableOpacity>
+            <GlassIcon name="chevron-back" label="Volver" onPress={back} />
           )}
         </View>
         {profile?.handle ? (
@@ -634,8 +631,7 @@ const s = StyleSheet.create({
   fill: { flex: 1 },
   navTitle: { ...Type.headline, flex: 1, textAlign: 'center' },
   navRight: { flexDirection: 'row', justifyContent: 'flex-end' },
-  navActions: { flexDirection: 'row', alignItems: 'center' },
-  navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   dot: { position: 'absolute', top: 10, right: 10, width: 8, height: 8, borderRadius: 4 },
   head: { paddingHorizontal: Layout.screen, paddingTop: 8 },
   identity: { flexDirection: 'row', alignItems: 'center', gap: 16 },

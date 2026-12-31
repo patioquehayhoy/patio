@@ -79,7 +79,6 @@ export default function CodigoScreen() {
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
       <BackLight>
       <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-        <Text style={s.title} accessibilityRole="header">{noWidow('Código de invitación')}</Text>
         <Text style={s.help}>{noWidow(business ? 'Si otro negocio te invitó, escribe aquí su código.' : 'Si alguien te invitó a Patio, escribe aquí su código.')}</Text>
         <Group padded>
           <Field
@@ -101,7 +100,7 @@ export default function CodigoScreen() {
       <ActionBar>
         <Button label="Usar código" busy={busy} disabled={!code} onPress={() => { void submit(); }} />
       </ActionBar>
-      <NavBar floating onBack={close} />
+      <NavBar floating title="Código de invitación" onBack={close} />
       </BackLight>
     </KeyboardAvoidingView>
   );
@@ -111,7 +110,6 @@ function makeStyles(t: Theme) {
   return StyleSheet.create({
     root: { flex: 1, backgroundColor: t.bg },
     content: { paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: Layout.section },
-    title: { ...Type.title, color: t.text },
     help: { ...Type.body, marginTop: 8, marginBottom: 16, color: t.textSecondary },
     error: { ...Type.note, marginTop: 8, paddingHorizontal: Layout.inset, color: t.danger },
   });

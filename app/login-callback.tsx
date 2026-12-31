@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import * as Linking from 'expo-linking';
 
+import { BackLight } from '@/components/back-light';
 import { Busy } from '@/components/busy';
 import { Button } from '@/components/button';
 import { signedInDestination } from '@/lib/auth-destination';
@@ -55,17 +56,20 @@ export default function LoginCallback() {
   }, [callbackUrl, router]);
 
   return <View style={[s.root, { backgroundColor: theme.bg }]}>
+    <BackLight><View style={s.body}>
     {/* Sola, porque no hay qué dibujar: la del sistema (components/busy); lo que pasa lo dice el texto. */}
     {!error && <Busy color={theme.textSecondary} />}
     <Text style={[s.message, { color: theme.textSecondary }]} accessibilityLiveRegion="polite">
       {noWidow(error ?? 'Abriendo tu cuenta…')}
     </Text>
     {error && <Button label="Solicitar otro enlace" onPress={() => router.replace(accessRoute)} style={s.button} />}
+    </View></BackLight>
   </View>;
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
+  root: { flex: 1 },
+  body: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
   message: { marginTop: 24, fontSize: 15, textAlign: 'center', lineHeight: 20 },
   button: { marginTop: 24, paddingHorizontal: 24 },
 });

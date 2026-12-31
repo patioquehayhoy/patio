@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -31,7 +30,7 @@ import { useOpenMap } from '@/lib/open-map';
 import { fetchPublicFonditas, knownPublicPlaces, type Patio } from '@/lib/patios';
 import { openSharedList, savesLine } from '@/lib/saved-lists';
 import { supabase } from '@/lib/supabase';
-import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
+import { Layout, Press, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 /**
@@ -491,9 +490,7 @@ function CollectionPage() {
         : (
           // Arriba a la derecha, como en la ficha: «···» y compartir en su círculo de vidrio (6 dic 2026).
           <View style={s.navActions}>
-            <TouchableOpacity activeOpacity={Press.control} ref={moreRef} accessibilityRole="button" accessibilityLabel="Acciones de la lista" style={s.navButton} onPress={() => { Haptics.selectionAsync().catch(() => {}); setActionsOpen(true); }}>
-              <Ionicons name="ellipsis-horizontal" size={IconSize.control} color={theme.text} />
-            </TouchableOpacity>
+            <GlassIcon ref={moreRef} name="ellipsis-horizontal" label="Acciones de la lista" onPress={() => { Haptics.selectionAsync().catch(() => {}); setActionsOpen(true); }} />
             {!!patios.length && <GlassIcon name="arrow-redo-outline" label="Compartir lista" busy={busy} onPress={() => { void share(); }} />}
           </View>
         )} />
@@ -569,7 +566,6 @@ const s = StyleSheet.create({
   fill: { flex: 1, marginHorizontal: -Layout.screen },
   state: { flex: 1, paddingTop: Layout.nav, paddingHorizontal: Layout.screen },
   navActions: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   title: { ...Type.story, marginTop: 4, padding: 0 },
   // La nota, como el texto de una nota: 17/22, en párrafos como los escribas.
   note: { ...Type.headline, fontWeight: '400', marginTop: 8, padding: 0 },

@@ -990,7 +990,7 @@ export default function ExplorarScreen() {
             bottom: keyboardVisible ? keyboardHeight + 16 : bottomTabClearance(insets.bottom),
             paddingBottom: insets.bottom ? 4 : 8,
           }]}>
-          <BlurView intensity={theme.isDark ? 16 : 22} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
+          <BlurView intensity={theme.isDark ? 16 : 20} tint={theme.isDark ? 'dark' : 'light'} style={StyleSheet.absoluteFillObject} />
           <View pointerEvents="none" style={s.sheetTint} />
           <View
             {...sheetPanResponder.panHandlers}

@@ -30,6 +30,7 @@ import { SelectionActions } from '@/components/selection-actions';
 import { SelectionHeader } from '@/components/selection-header';
 import { useBoardDrag, type BoardDragItem } from '@/components/board-drag';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
+import { TextButton } from '@/components/text-button';
 import { mergeDescription, suggestDishSplit } from '@/lib/dish-split';
 import { noWidow } from '@/lib/typography';
 import { TEXT_LIMITS } from '@/lib/text-limits';
@@ -1369,10 +1370,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
             )}
             {/* Menú leído de una foto: si salió mal, otra foto. */}
             {source === 'foto' && onRetake && (
-              <TouchableOpacity style={s.retake} onPress={onRetake} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Tomar otra foto">
-                <Ionicons name="camera-outline" size={16} color={c.textSecondary} />
-                <Text style={s.retakeText}>{noWidow('Tomar otra foto')}</Text>
-              </TouchableOpacity>
+              <TextButton icon="camera-outline" size={15} label="Tomar otra foto" style={s.retakeButton} onPress={onRetake} />
             )}
             {data.secciones.map((section, index) => renderSection(section, index))}
             {/* Al arrastrar: el hueco al final del menú, para una sección que va al último. */}
@@ -1410,9 +1408,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
               </ScrollView>
               <View style={[s.previewBottom, { paddingBottom: (insets.bottom || 10) + 16 }]}>
                 <Button label={live ? 'Actualizar' : 'Publicar'} disabled={publishing} onPress={() => { setPreviewOpen(false); publishWithPhotos(); }} accessibilityLabel={live ? 'Actualizar menú' : 'Publicar menú'} />
-                <TouchableOpacity activeOpacity={0.7} style={s.previewBack} onPress={() => setPreviewOpen(false)} accessibilityRole="button" accessibilityLabel="Seguir editando">
-                  <Text style={s.previewBackText}>{noWidow('Seguir editando')}</Text>
-                </TouchableOpacity>
+                <TextButton size={15} label="Seguir editando" style={s.previewBack} onPress={() => setPreviewOpen(false)} />
               </View>
             </View>
           );
@@ -1582,9 +1578,9 @@ function makeStyles(c: FonderoColors) {
     previewTitle: { fontSize: 17, lineHeight: 22, fontWeight: '700', color: c.text },
     previewScroll: { alignItems: 'center', paddingHorizontal: Layout.screen, paddingTop: 12, paddingBottom: 32 },
     previewBottom: { paddingHorizontal: Layout.screen, paddingTop: 12 },
-    previewBack: { minHeight: 44, marginTop: 4, alignItems: 'center', justifyContent: 'center' },
-    previewBackText: { fontSize: 15, lineHeight: 20, fontWeight: '500', color: c.textSecondary },
+    previewBack: { marginTop: 4 },
     listArea: { flex: 1, overflow: 'hidden' },
+    retakeButton: { marginBottom: 8, alignSelf: 'flex-start' },
     retake: { minHeight: 36, marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start' },
     // Igual que «Vista previa» y «Seleccionar»: los vínculos secundarios del editor.
     retakeText: { fontSize: 13, lineHeight: 18, fontWeight: '500', color: c.textSecondary },

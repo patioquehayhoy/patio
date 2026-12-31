@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useCallback, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -9,6 +9,7 @@ import { prefetchSettings } from '@/lib/settings-state';
 import { BackLight, useGlow } from '@/components/back-light';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Button } from '@/components/button';
+import { GlassIcon } from '@/components/glass-icon';
 import { Loading } from '@/components/loading';
 import { ProfileShape } from '@/components/placeholder';
 import { bottomTabClearance } from '@/lib/layout-metrics';
@@ -54,9 +55,7 @@ export default function CuentaScreen() {
       ) : userId === null ? (
         <View style={[s.signedOut, { paddingTop: insets.top }]}>
           <View style={s.nav}>
-            <TouchableOpacity activeOpacity={0.7} style={s.navButton} onPress={() => router.push('/ajustes')} accessibilityRole="button" accessibilityLabel="Ajustes">
-              <Ionicons name="settings-outline" size={20} color={theme.text} />
-            </TouchableOpacity>
+            <GlassIcon name="settings-outline" label="Ajustes" onPress={() => router.push('/ajustes')} />
           </View>
           <View style={s.head}>
             <View style={s.avatar}><Ionicons name="person" size={32} color={theme.textMute} /></View>
@@ -80,7 +79,6 @@ function makeStyles(t: Theme) {
     root: { flex: 1, backgroundColor: t.bg },
     signedOut: { flex: 1, paddingHorizontal: Layout.screen },
     nav: { height: Layout.nav, marginHorizontal: -2, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' },
-    navButton: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     head: { alignItems: 'center', paddingVertical: 24 },
     avatar: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', backgroundColor: t.surface },
     name: { ...Type.title, color: t.text, marginTop: 12, textAlign: 'center' },

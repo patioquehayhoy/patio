@@ -1,9 +1,7 @@
-import Constants from 'expo-constants';
-import { DevSettings } from 'react-native';
 import { isNewBusinessDemo, setNewBusinessDemo } from '@/lib/dev-new-business';
 import { isNewFoodieDemo, setNewFoodieDemo } from '@/lib/dev-new-foodie';
 import { router } from 'expo-router';
-import { Alert, StyleSheet, Text } from 'react-native';
+import { Alert, DevSettings } from 'react-native';
 
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { ToggleSwitch } from '@/components/toggle-switch';
@@ -13,7 +11,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ONBOARDING_DONE_KEY, saveUserRole } from '@/lib/entry-flow';
 import { resetTo } from '@/lib/navigation';
 import type { SettingsState } from '@/lib/settings-state';
-import { Type, useTheme } from '@/lib/theme';
+import { useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 // Ajustes en un solo nivel, al final de Perfil, como Claude y la mayoría de
@@ -92,14 +90,6 @@ export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; s
         }} />
         {fondero && <SettingsRow c={sc} icon="storefront-outline" title="Ver alta del negocio" sub="Sin guardar cambios" onPress={() => router.push({ pathname: '/patio-smart', params: { preview: '1' } })} />}
       </SettingsGroup>}
-
-      <Text style={[s.footer, { color: theme.textMute }]} allowFontScaling={true}>
-        {noWidow(`Patio · v${Constants.expoConfig?.version ?? '1.0.0'} · CDMX`)}
-      </Text>
     </>
   );
 }
-
-const s = StyleSheet.create({
-  footer: { ...Type.caption, marginTop: 24, textAlign: 'center' },
-});

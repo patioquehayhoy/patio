@@ -151,14 +151,13 @@ export default function PuntoEditarScreen() {
       {/* Lo que sube se desvanece bajo la barra (QA de Parco, 31 dic 2026). */}
       <View style={s.fill}>
       {loading ? (
-        <View style={s.belowNav}><Loading label="Cargando el lugar" shape={<FormShape title fields={3} />} style={s.content} /></View>
+        <View style={s.belowNav}><Loading label="Cargando el lugar" shape={<FormShape fields={3} />} style={s.content} /></View>
       ) : failed ? (
         <View style={[s.failed, s.belowNav, { paddingBottom: insets.bottom }]}>
           <LoadError title={dia ? 'No pudimos cargar este lugar' : 'No pudimos cargar esta sucursal'} onRetry={() => { setLoading(true); setFailed(false); setTries((value) => value + 1); }} />
         </View>
       ) : (
         <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={s.content} keyboardShouldPersistTaps="handled">
-          <Text style={s.title} accessibilityRole="header">{noWidow(id ? (dia ? 'Lugar' : 'Sucursal') : dia ? 'Agregar lugar' : 'Agregar sucursal')}</Text>
           <Text style={s.help}>{noWidow(dia ? 'Dónde te encuentran esos días. Ese día, tu pin del mapa se pone aquí.' : 'Otro lugar donde vendes lo mismo. Sale en el mapa y en tu ficha.')}</Text>
 
           <Group padded>
@@ -204,7 +203,7 @@ export default function PuntoEditarScreen() {
           )}
         </FadeScrollView>
       )}
-      <NavBar floating onBack={() => goBack('/mi-patio')} />
+      <NavBar floating title={id ? (dia ? 'Lugar' : 'Sucursal') : dia ? 'Agregar lugar' : 'Agregar sucursal'} onBack={() => goBack('/mi-patio')} />
       </View>
       {!loading && !failed && (
         <ActionBar>
@@ -224,7 +223,6 @@ function makeStyles(t: Theme) {
     content: { paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: Layout.section },
     // Mientras carga, el espacio de la lista: la barra de abajo se queda abajo.
     failed: { flex: 1, justifyContent: 'center', paddingHorizontal: Layout.screen },
-    title: { ...Type.title, color: t.text },
     help: { ...Type.body, marginTop: 8, marginBottom: 16, color: t.textSecondary },
     status: { marginTop: 8, paddingHorizontal: Layout.inset, flexDirection: 'row', alignItems: 'center', gap: 8 },
     statusText: { fontSize: 13, lineHeight: 18, color: t.textSecondary },

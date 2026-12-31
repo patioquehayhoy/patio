@@ -3,8 +3,9 @@ import * as Haptics from 'expo-haptics';
 import * as ImagePicker from 'expo-image-picker';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Image, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Image } from 'expo-image';
 
 import { BackLight } from '@/components/back-light';
 import { Button } from '@/components/button';
@@ -12,10 +13,12 @@ import { TextButton } from '@/components/text-button';
 import { NavBar } from '@/components/nav-bar';
 import { removeAvatarFile, uploadAvatar } from '@/lib/avatar';
 import { LoadError } from '@/components/load-error';
+import { Loading } from '@/components/loading';
+import { Bone, FormShape } from '@/components/placeholder';
 import { FadeScrollView } from '@/components/top-content-fade';
 import { saveAuthMeta } from '@/lib/place-outbox';
 import { supabase } from '@/lib/supabase';
-import { Layout, Radius, Type, useTheme } from '@/lib/theme';
+import { Layout, Motion, Radius, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { safeReturnTo } from '@/lib/auth-links';
 import { BIO_LINK_MESSAGE, HANDLE_INVALID_MESSAGE, HANDLE_TAKEN_MESSAGE, writeErrorMessage } from '@/lib/content-safety';
@@ -210,14 +213,16 @@ export default function CommunityProfileScreen() {
       <BackLight>
       {/* Como Instagram: el título va en la barra y todo empieza arriba, sin hueco. */}
       <View style={s.fill}>
-      {failed ? <View style={[s.fill, s.belowNav, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar tu perfil" onRetry={() => setAttempt((value) => value + 1)} /></View> : <FadeScrollView top={insets.top} under={Layout.nav} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+      {failed ? <View style={[s.fill, s.belowNav, { paddingBottom: insets.bottom }]}><LoadError title="No pudimos cargar tu perfil" onRetry={() => setAttempt((value) => value + 1)} /></View> : !loaded ? <View style={[s.belowNav, s.content]}><Loading label="Cargando tu perfil" shape={<><Bone width={88} height={88} round style={s.photoBone} /><FormShape fields={3} /></>} /></View> : <FadeScrollView top={insets.top} under={Layout.nav} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
         <View style={s.photo}>
           <TouchableOpacity activeOpacity={0.7}
             style={[s.avatar, { backgroundColor: theme.surface, borderColor: theme.border }]}
             accessibilityRole="button"
             accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'}
             onPress={() => { void pickAvatar(); }}>
-            {avatarUri ? <Image source={{ uri: avatarUri }} style={s.avatarImage} /> : <Ionicons name="person" size={32} color={theme.textMute} />}
+            {/* La silueta se queda debajo hasta que llega la foto. */}
+            <Ionicons name="person" size={32} color={theme.textMute} />
+            {!!avatarUri && <Image source={{ uri: avatarUri }} style={[StyleSheet.absoluteFill, s.avatarImage]} contentFit="cover" cachePolicy="memory-disk" transition={Motion.ms} />}
           </TouchableOpacity>
           <TextButton label={avatarUri ? 'Cambiar foto' : 'Agregar foto'} tone="neutral" size={15} onPress={() => { void pickAvatar(); }} accessibilityLabel={avatarUri ? 'Cambiar foto de perfil' : 'Agregar foto de perfil'} style={s.photoAction} />
         </View>
@@ -284,6 +289,7 @@ const s = StyleSheet.create({
   belowNav: { paddingTop: Layout.nav },
   content: { paddingHorizontal: Layout.screen, paddingTop: 8 },
   photo: { alignItems: 'center', marginBottom: 24 },
+  photoBone: { alignSelf: 'center', marginBottom: 24 },
   avatar: { width: 88, height: 88, borderRadius: 44, borderWidth: StyleSheet.hairlineWidth, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarImage: { width: 88, height: 88, borderRadius: 44 },
   photoAction: { paddingHorizontal: 12, marginTop: 4 },

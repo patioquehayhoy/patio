@@ -19,6 +19,9 @@ export function useMenuPreviewController() {
   const [patioId, setPatioId] = useState<string | null>(() => getFonditaId() || (__DEV__ ? DEV_MY_PATIO_ID : null));
   const [savedCarta, setSavedCarta] = useState<MenuData | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  // Ya se leyó (haya o no): antes de eso no se dice que no hay menú.
+  const [menuRead, setMenuRead] = useState(false);
+  const [cartaRead, setCartaRead] = useState(false);
   // No se pudo leer lo de la calle: lo que se ve puede no traer el último cambio o la carta.
   const [stale, setStale] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -32,11 +35,11 @@ export function useMenuPreviewController() {
       let active = true;
       setStale(false);
       const inMemory = getMenuData();
-      if (inMemory) setMenuData(inMemory);
+      if (inMemory) { setMenuData(inMemory); setMenuRead(true); }
       else {
         getLatestLocalMenu().then((latest) => {
           if (active) setMenuData(latest);
-        });
+        }).finally(() => { if (active) setMenuRead(true); });
       }
       setBusinessName(getFonditaName() || 'Tu Patio');
       setPatioId(getFonditaId() || (__DEV__ ? DEV_MY_PATIO_ID : null));
@@ -60,8 +63,9 @@ export function useMenuPreviewController() {
       if (fonditaId) {
         loadCarta(fonditaId)
           .then((raw) => { if (active) setSavedCarta(normalizeMenuData(raw)); })
-          .catch(() => { if (active) setStale(true); });
-      }
+          .catch(() => { if (active) setStale(true); })
+          .finally(() => { if (active) setCartaRead(true); });
+      } else setCartaRead(true);
       return () => {
         active = false;
       };
@@ -96,6 +100,7 @@ export function useMenuPreviewController() {
   }, [businessName, patioId]);
 
   return {
+    loading: sections.length === 0 && !stale && (!menuRead || !cartaRead),
     refreshing,
     stale,
     retry,

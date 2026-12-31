@@ -75,7 +75,8 @@ export function PostPhotos({ photos, width, initialPhoto = 0, loadPhotos, placeN
               source={loadPhotos ? { uri: sizedPhoto(photo.url, width) } : null}
               placeholder={photoPlaceholder(photo.hash)}
               placeholderContentFit="cover"
-              style={{ width, height, backgroundColor: theme.border }}
+              style={{ width, height, backgroundColor: theme.fill }}
+              recyclingKey={photo.url}
               contentFit="cover"
               cachePolicy="memory-disk"
               priority={index === start ? 'high' : 'low'}

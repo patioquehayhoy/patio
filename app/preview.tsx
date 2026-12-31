@@ -1,16 +1,18 @@
 import { router, Stack } from 'expo-router';
 import { useRef, useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { captureRef } from 'react-native-view-shot';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useMenuPreviewController } from '@/lib/controllers/useMenuPreviewController';
-import { Layout, useTheme } from '@/lib/theme';
+import { Layout, Radius, useTheme } from '@/lib/theme';
 import { fonderoPalette, type FonderoColors } from '@/lib/fondero-palette';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
 import { NavBar } from '@/components/nav-bar';
+import { Loading } from '@/components/loading';
+import { Bone } from '@/components/placeholder';
 import { LoadError, RetryLine } from '@/components/load-error';
 import { TextButton } from '@/components/text-button';
 import { GlassIcon } from '@/components/glass-icon';
@@ -30,10 +32,11 @@ const TOP_BAR = 74;
 // «Publicado» vive en Menús (Parco, 24 nov).
 export default function PreviewScreen() {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
   const s = makeStyles(c);
-  const { businessName, fecha, menuDate, patioId, handleBack, handleOpenProfile, handleShare, menuPrices, priceLabel, priceName, sections, carta, refreshing, stale, retry } = useMenuPreviewController();
+  const { businessName, fecha, menuDate, patioId, handleBack, handleOpenProfile, handleShare, menuPrices, priceLabel, priceName, sections, carta, loading, refreshing, stale, retry } = useMenuPreviewController();
   const place = usePosterPlace(patioId, menuWeekday(menuDate));
   const pagesRef = useRef<PosterPagesHandle>(null);
   const [ready, setReady] = useState(0);
@@ -57,6 +60,16 @@ export default function PreviewScreen() {
   };
 
   const shareLabel = ready > 1 ? `Compartir ${ready} imágenes` : 'Compartir como imagen';
+
+  if (loading) {
+    return (
+      <View style={[s.root, { paddingTop: insets.top }]}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <NavBar title="Póster" onBack={handleBack} />
+        <Loading label="Cargando tu menú" shape={<Bone width="100%" height={Math.round((width - Layout.screen * 2) * 16 / 9)} radius={Radius.row} />} style={s.posterWrap} />
+      </View>
+    );
+  }
 
   if (sections.length === 0) {
     // Sin señal no se sabe si hay menú: nunca se dice que falta publicarlo.

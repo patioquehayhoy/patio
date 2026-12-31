@@ -159,7 +159,7 @@ export function BusinessWhereEditor({ colors, negocioId }: { colors: Theme; nego
                 accessibilityLabel="Pedidos hasta"
               />
             ) : (
-              <TouchableOpacity activeOpacity={0.7} style={s.timeChip} onPress={() => setAndroidPicker(true)} accessibilityRole="button" accessibilityLabel={`Pedidos hasta, ${operationHourLabel(where.pedidosHasta)}`}>
+              <TouchableOpacity activeOpacity={0.7} style={s.timeChip} hitSlop={4} onPress={() => setAndroidPicker(true)} accessibilityRole="button" accessibilityLabel={`Pedidos hasta, ${operationHourLabel(where.pedidosHasta)}`}>
                 <Text style={s.timeChipText}>{operationHourLabel(where.pedidosHasta)}</Text>
               </TouchableOpacity>
             )}

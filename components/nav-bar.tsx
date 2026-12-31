@@ -1,9 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions, type StyleProp, type ViewStyle } from 'react-native';
 
 import { GlassIcon } from '@/components/glass-icon';
-import { IconSize, Layout, Press, Type, useTheme } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 
 /**
@@ -12,8 +11,9 @@ import { noWidow } from '@/lib/typography';
  * izquierdo es solo su hueco: lo que se cierra con «Listo» a la derecha (Agregar lugares).
  *
  * `floating` (Parco, 30 dic 2026, a prueba en oscuro y claro): la barra flota arriba y la lista pasa por detrás con su
- * desvanecido (`FadeScrollView top under={Layout.nav}`). Va después de la lista, para quedar encima. Su «‹» es el círculo de
- * vidrio (`GlassIcon`): suelto, la flecha quedaba encima de lo que pasaba por detrás (QA de Parco, 31 dic 2026).
+ * desvanecido (`FadeScrollView top under={Layout.nav}`). Va después de la lista, para quedar encima. La «‹» es siempre el
+ * círculo de vidrio (`GlassIcon`), flote o no: suelta, quedaba encima de lo que pasaba por detrás y en unas pantallas se
+ * veía distinta que en otras (QA de Parco, 31 dic 2026).
  */
 export function NavBar({ title, onBack, backLabel = 'Volver', icon = 'chevron-back', right, style, floating = false }: {
   title?: string;
@@ -29,9 +29,7 @@ export function NavBar({ title, onBack, backLabel = 'Volver', icon = 'chevron-ba
   const { fontScale } = useWindowDimensions();
   return (
     <View style={[s.nav, floating && s.floating, style]}>
-      {onBack && floating ? <View style={s.side}><GlassIcon name={icon} label={backLabel} onPress={onBack} /></View> : onBack ? <TouchableOpacity style={s.side} activeOpacity={Press.control} onPress={onBack} accessibilityRole="button" accessibilityLabel={backLabel}>
-        <Ionicons name={icon} size={IconSize.control} color={theme.text} />
-      </TouchableOpacity> : <View style={s.side} />}
+      {onBack ? <View style={s.side}><GlassIcon name={icon} label={backLabel} onPress={onBack} /></View> : <View style={s.side} />}
       {title ? <Text accessibilityRole="header" numberOfLines={fontScale > 1.2 ? 2 : 1} style={[s.title, { color: theme.text }]} allowFontScaling={true}>{noWidow(title)}</Text> : <View style={s.title} />}
       <View style={s.right}>{right}</View>
     </View>

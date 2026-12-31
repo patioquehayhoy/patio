@@ -1,5 +1,5 @@
 import { LinearGradient } from 'expo-linear-gradient';
-import { cloneElement, isValidElement, useEffect, useRef, type ReactElement } from 'react';
+import { cloneElement, isValidElement, useEffect, useMemo, useRef, type ReactElement } from 'react';
 import { Animated, Platform, ScrollView, StyleSheet, View, type RefreshControlProps, type ScrollViewProps } from 'react-native';
 
 import { Motion, useTheme } from '@/lib/theme';
@@ -8,25 +8,37 @@ import { useScrollEdges } from '@/lib/use-scroll-edges';
 /**
  * Lo que sube se desvanece bajo la barra de arriba, en vez de cortarse en una orilla (Parco, 30 dic 2026:
  * «no como una placa»). Es el borde de desplazamiento suave de iOS 26 (HIG, «Scroll views»: scroll edge effect),
- * sin desenfoque: 24 del fondo a nada. Solo aparece cuando ya hay algo arriba (`visible`, de `useScrollEdges`),
+ * sin desenfoque: del fondo a nada en 32 (40 bajo la hora), con curva. Solo aparece cuando ya hay algo arriba (`visible`, de `useScrollEdges`),
  * así lo primero de la pantalla nunca se tapa. Va encima del `ScrollView`, en la misma vista que lo contiene.
  */
 export function TopContentFade({ visible, height = 24, solid = 0 }: { visible: boolean; height?: number; solid?: number }) {
   const { theme } = useTheme();
   const shown = useRef(new Animated.Value(0)).current;
+  const stops = useMemo(() => fadeStops(theme.bg, height, solid), [theme.bg, height, solid]);
   useEffect(() => {
     Animated.timing(shown, { toValue: visible ? 1 : 0, duration: Motion.ms, useNativeDriver: true }).start();
   }, [visible, shown]);
   return (
     <Animated.View pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={[s.fade, { height, opacity: shown }]}>
       {/* Con `solid` (la barra de estado), el fondo cubre la hora y de ahí se apaga en pasos con curva: sin orilla. */}
-      <LinearGradient
-        colors={solid ? [theme.bg, `${theme.bg}E6`, `${theme.bg}99`, `${theme.bg}40`, `${theme.bg}00`] : [theme.bg, `${theme.bg}00`]}
-        locations={solid ? [0, solid / height, (solid + (height - solid) * 0.35) / height, (solid + (height - solid) * 0.7) / height, 1] : undefined}
-        style={StyleSheet.absoluteFill}
-      />
+      <LinearGradient colors={stops.colors} locations={stops.locations} style={StyleSheet.absoluteFill} />
     </Animated.View>
   );
+}
+
+// Del fondo a nada en diez pasos con curva (easing gradient): con dos colores se ve la franja donde empieza y acaba.
+// Lo de `solid` (la hora) va lleno; de ahí se apaga.
+const ease = (t: number) => 1 - (t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2);
+function fadeStops(bg: string, height: number, solid: number) {
+  const colors: string[] = [];
+  const locations: number[] = [];
+  if (solid) { colors.push(bg); locations.push(0); }
+  for (let i = 0; i <= 10; i += 1) {
+    const t = i / 10;
+    colors.push(`${bg}${Math.round(ease(t) * 255).toString(16).padStart(2, '0')}`);
+    locations.push((solid + (height - solid) * t) / height);
+  }
+  return { colors: colors as [string, string, ...string[]], locations: locations as [number, number, ...number[]] };
 }
 
 const s = StyleSheet.create({
@@ -65,7 +77,7 @@ export function FadeScrollView({ onScroll, onLayout, onContentSizeChange, style,
         onLayout={(event) => { edges.onLayout(event); onLayout?.(event); }}
         onContentSizeChange={(width, height) => { edges.onContentSizeChange(width, height); onContentSizeChange?.(width, height); }}
       />
-      <TopContentFade visible={edges.top} height={top ? top + 24 : 24} solid={top} />
+      <TopContentFade visible={edges.top} height={top ? top + 40 : 32} solid={top} />
     </View>
   );
 }

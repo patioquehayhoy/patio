@@ -478,7 +478,7 @@ export default function HoyScreen() {
         </>}
       </FadeScrollView>
       </BackLight>
-      <BottomTabBar variant="fondero" />
+      <BottomTabBar variant="fondero" fade={!theme.isDark} />
     </View>
   );
 }

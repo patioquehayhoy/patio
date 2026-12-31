@@ -624,7 +624,7 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   notas (Consolas §6) y «Resubmit to App Review».
 - [x] Equipo, fase 1: construida y en producción (24 nov); precios A,
   tope de 3 lugares, Cadena Fundadora y 41 nombres reservados decididos.
-- [ ] **QA de Parco en iPhone:** Perfil → Equipo; invitar a un segundo correo,
+- [ ] (Equipo fuera del lanzamiento desde el 31 dic: la fila salió de Ajustes; vuelve en otra versión.) **QA de Parco en iPhone:** Perfil → Equipo; invitar a un segundo correo,
   entrar con él por «Publicar lo que preparo», publicar, marcar «Se acabó» y
   revisar el Registro de actividad desde la cuenta del dueño.
 - [ ] Fase 2, Sucursales, y que el recordatorio de publicar llegue a quien

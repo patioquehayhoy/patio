@@ -4,9 +4,11 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { useOpenTab } from '@/lib/navigation';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { Alert, RefreshControl, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FadeScrollView } from '@/components/top-content-fade';
 import { Segmented } from '@/components/choice';
 import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row, Tile } from '@/components/group';
@@ -360,7 +362,7 @@ export default function ResenasScreen() {
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <NavBar title="Actividad" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
-      <ScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+      <FadeScrollView refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />} contentContainerStyle={{ flexGrow: 1, paddingHorizontal: Layout.screen, paddingTop: 4, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
         {!ready ? (
           <Loading label="Cargando tu actividad" shape={<ListShape rows={[3, 3]} lead="round" right="value" />} />
         ) : groups.length ? (
@@ -382,7 +384,7 @@ export default function ResenasScreen() {
         ) : (
           <EmptyState icon="heart-outline" title="Aquí llegan tus reseñas y me gusta." action="Ver tu ficha" onAction={() => openTab('/mi-patio')} />
         )}
-      </ScrollView>
+      </FadeScrollView>
     </View>
   );
 }

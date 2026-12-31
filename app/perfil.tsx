@@ -1,8 +1,10 @@
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FadeScrollView } from '@/components/top-content-fade';
 import { AccountSettings } from '@/components/account-settings';
 import { BackLight } from '@/components/back-light';
 import { InviteSettings } from '@/components/invite-settings';
@@ -40,7 +42,7 @@ export default function PerfilScreen() {
       <BackLight>
       <NavBar title="Ajustes" onBack={() => (router.canGoBack() ? router.back() : router.replace('/mi-patio'))} />
       {settings ? (
-        <ScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
+        <FadeScrollView contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
           <View>
             <SettingsGroup c={sc} label="Negocio">
               <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
@@ -50,7 +52,7 @@ export default function PerfilScreen() {
             <InviteSettings role="fondero" canInvite={settings.principal} state={settings} />
             <AccountSettings role="fondero" state={settings} />
           </View>
-        </ScrollView>
+        </FadeScrollView>
       ) : <Loading label="Cargando ajustes" shape={<ListShape rows={[2, 3, 2]} first={false} />} style={{ paddingHorizontal: Layout.screen }} />}
       </BackLight>
     </View>

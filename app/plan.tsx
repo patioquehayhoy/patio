@@ -2,9 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
 import { goBack } from '@/lib/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Alert, Linking, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FadeScrollView } from '@/components/top-content-fade';
 import { BackLight } from '@/components/back-light';
 import { Button } from '@/components/button';
 import { TextButton } from '@/components/text-button';
@@ -127,7 +129,7 @@ export default function Plan() {
     <Stack.Screen options={{ headerShown: false }} />
     <BackLight>
     <NavBar onBack={() => goBack('/perfil')} />
-    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
+    <FadeScrollView showsVerticalScrollIndicator={false} contentContainerStyle={[s.content, { paddingBottom: insets.bottom + Layout.end }]}>
       {/* Pro se ofrece solo con el cobro encendido; con Pro activo se muestra
           como tu plan. */}
       <Text accessibilityRole="header" style={[s.title, { color: theme.text }]}>{noWidow(available ? 'Elige tu plan' : 'Tu plan')}</Text>
@@ -179,7 +181,7 @@ export default function Plan() {
         }} />)}
       </View>}
       {notice ? <Text accessibilityLiveRegion="polite" style={[s.legal, { color: theme.textSecondary }]}>{noWidow(notice)}</Text> : null}
-    </ScrollView>
+    </FadeScrollView>
     </BackLight>
   </View>;
 }

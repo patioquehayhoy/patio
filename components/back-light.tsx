@@ -9,7 +9,7 @@ import { useReduceMotion } from '@/lib/use-reduce-motion';
 // abajo, así nunca se ve el pico ni una orilla, y se apaga en cuatro pasos. Solo en oscuro; en claro
 // no hay nada. Las cajas de adentro se vuelven vidrio para que la luz pase (`useBackLight` en
 // `Group`) y el botón naranja lleva la misma luz por dentro (`Button`). Entra una vez al abrir, desde
-// abajo, en un segundo; con «Reducir movimiento», un desvanecido de 200 ms sin moverse (Apple, HIG, Motion). Por ahora, en Hoy, Planes y Ajustes del negocio.
+// abajo, en un segundo; con «Reducir movimiento», un desvanecido de 200 ms sin moverse (Apple, HIG, Motion). Por ahora, en Hoy, Menús, Planes, Ajustes del negocio y al final de la ficha.
 
 const LitContext = createContext(false);
 
@@ -27,7 +27,12 @@ const LIGHT = `radial-gradient(140% 75% at 50% 115%, ${Array.from({ length: 13 }
   return `rgba(255,106,61,${(0.5 * (1 - ease(t))).toFixed(3)}) ${(t * 86).toFixed(1)}%`;
 }).join(', ')})`;
 
-export function BackLight({ children }: { children: ReactNode }) {
+/**
+ * `height`: la luz vive al final de lo que se desliza (la ficha), con ese alto, en vez de fija detrás de la pantalla:
+ * la ficha tapa su foto con una tarjeta del fondo, así que la luz va adentro de la tarjeta y se ve al llegar a las
+ * reseñas.
+ */
+export function BackLight({ children, height }: { children: ReactNode; height?: number }) {
   const { theme } = useTheme();
   const reduce = useReduceMotion();
   const rise = useRef(new Animated.Value(0)).current;
@@ -41,14 +46,15 @@ export function BackLight({ children }: { children: ReactNode }) {
     <LitContext.Provider value={true}>
       <Animated.View
         pointerEvents="none"
-        style={[s.light, { opacity: rise, transform: [{ translateY: reduce ? 0 : rise.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) }] }, { experimental_backgroundImage: LIGHT } as ViewStyle]}
+        style={[height ? [s.end, { height }] : s.light, { opacity: rise, transform: [{ translateY: reduce ? 0 : rise.interpolate({ inputRange: [0, 1], outputRange: [48, 0] }) }] }, { experimental_backgroundImage: LIGHT } as ViewStyle]}
       />
-      <View style={s.fill}>{children}</View>
+      {height ? children : <View style={s.fill}>{children}</View>}
     </LitContext.Provider>
   );
 }
 
 const s = StyleSheet.create({
   light: { ...StyleSheet.absoluteFillObject },
+  end: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   fill: { flex: 1 },
 });

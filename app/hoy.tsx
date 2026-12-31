@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
-import { Alert, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, RefreshControl, StyleSheet, Text, View } from 'react-native';
+
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { FadeScrollView } from '@/components/top-content-fade';
 import { BackLight } from '@/components/back-light';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
 import { Segmented } from '@/components/choice';
@@ -347,7 +349,7 @@ export default function HoyScreen() {
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
       <BackLight>
-      <ScrollView
+      <FadeScrollView
         refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={theme.textSecondary} />}
         onScroll={onScroll}
         scrollEventThrottle={16}
@@ -473,7 +475,7 @@ export default function HoyScreen() {
         )}
         {failed.days && !days && <RetryLine text="No pudimos cargar tu semana" onRetry={retry} style={s.retry} />}
         </>}
-      </ScrollView>
+      </FadeScrollView>
       </BackLight>
       <BottomTabBar variant="fondero" />
     </View>

@@ -13,7 +13,9 @@ import { RefreshControl, ScrollView, StyleSheet, Text, TouchableOpacity, View } 
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActionSheet } from '@/components/action-sheet';
+import { BackLight } from '@/components/back-light';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
+import { TopContentFade } from '@/components/top-content-fade';
 import { bottomActionClearance, bottomTabClearance } from '@/lib/layout-metrics';
 import { SelectionActions } from '@/components/selection-actions';
 import { SelectionHeader } from '@/components/selection-header';
@@ -208,6 +210,7 @@ export default function HistorialScreen() {
   return (
     <View style={[s.root, { backgroundColor: c.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       {/* Sin título de pantalla (14 ago): la pestaña ya lo dice. En selección,
           la cabecera va fija arriba de la lista. */}
       {menus.length > 0 && selecting && (
@@ -262,7 +265,9 @@ export default function HistorialScreen() {
           </>
         )}
       </ScrollView>
+      <TopContentFade visible={edges.top} />
       </View>
+      </BackLight>
       <RenameDialog visible={!!editing} title="Renombrar menú" value={draftName} onChangeText={setDraftName} maxLength={48} onClose={closeRename} onSave={saveName} />
       {selecting ? (
         <View onLayout={(event) => setSelectionBarHeight(event.nativeEvent.layout.height)} style={{ position: 'absolute', left: 16, right: 16, bottom: insets.bottom + 8 }}>

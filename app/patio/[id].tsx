@@ -12,6 +12,7 @@ import { AccessibilityInfo, Alert, Animated, Easing, LayoutAnimation, Pressable,
 import MapView, { Marker } from 'react-native-maps';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError, RetryLine } from '@/components/load-error';
 import { CompactButton } from '@/components/compact-button';
@@ -1741,6 +1742,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
 
         {/* Card traslapada */}
         <View style={s.card} onLayout={(event) => { menuFrame.current.cardY = event.nativeEvent.layout.y; }}>
+          <BackLight height={windowHeight * 1.2}>
           {/* Los avisos de la ficha son una sola pieza (Parco, 15 dic 2026): el del negocio y «Se
               acabó por hoy» con la misma caja, ícono y columna de texto; juntos, a 8. El de Patio va
               en gris (Jev: sirve 2.7 de 4 y 94 % lo distingue así del naranja del negocio). */}
@@ -2393,7 +2395,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
           </View>
           {/* Al final, lugares parecidos (primero los que publicaron hoy); el negocio no los ve en el suyo. */}
           {!own && <SimilarPlaces patio={patio} />}
-
+          </BackLight>
         </View>
       </Animated.ScrollView>
       {/* Encima, la espera hasta que la ficha se ve completa (y nada se toca a ciegas). */}

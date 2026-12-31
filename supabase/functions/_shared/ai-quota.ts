@@ -8,8 +8,8 @@ export async function consumeAIRequest(auth: Awaited<ReturnType<typeof requireUs
   if (error || typeof data !== 'boolean') throw new HttpError(503, 'La lectura está temporalmente fuera de servicio.');
   if (!data) throw new HttpError(429, feature === 'read-menu'
     ? count > 1
-      ? 'No te alcanzan las lecturas de hoy para todas esas hojas. Elige menos, escríbelo a mano (siempre es gratis) o vuelve mañana. Con Pro tienes 30 al día.'
-      : 'Ya usaste tus lecturas con foto de hoy. Escribe el menú a mano, que siempre es gratis, o vuelve mañana. Con Pro tienes 30 al día.'
+      ? 'No te alcanzan las lecturas de hoy para todas esas hojas. Elige menos, escríbelo a mano (siempre es gratis) o vuelve mañana.'
+      : 'Ya usaste tus lecturas con foto de hoy. Escribe el menú a mano, que siempre es gratis, o vuelve mañana.'
     : 'Alcanzaste el límite por hoy. Inténtalo más tarde.');
 }
 

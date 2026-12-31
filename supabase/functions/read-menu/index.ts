@@ -248,9 +248,13 @@ const MENU_SCHEMA = {
   required: ['precio', 'precios', 'advertencias', 'secciones'],
 } as const;
 
+// Las reglas van fijas en `system` y se guardan en caché una hora (30 dic 2026): se repiten
+// idénticas en cada foto y, leídas de la caché, cuestan una décima. El giro del negocio, que
+// cambia, va después de la foto.
+const SYSTEM_PROMPT = `Lee un menú real de un negocio de comida en México.\n${REGLAS}`;
+
 function buildPrompt(tipo: string | null | undefined) {
-  const profile = BUSINESS_PROFILES[tipo ?? ''] ?? BUSINESS_PROFILES.otro;
-  return `Lee un menú real de un negocio de comida en México.\n${profile}\n${REGLAS}`;
+  return BUSINESS_PROFILES[tipo ?? ''] ?? BUSINESS_PROFILES.otro;
 }
 
 // Varias hojas de una vez (Parco, 24 nov): una fonda manda su pizarrón; un
@@ -331,6 +335,7 @@ function callModel(apiKey: string, page: Page, tipo: string | null, signal: Abor
       // una lectura trabada se corta sin esperar al tope.
       stream: true,
       output_config: { format: { type: 'json_schema', schema: MENU_SCHEMA } },
+      system: [{ type: 'text', text: SYSTEM_PROMPT, cache_control: { type: 'ephemeral', ttl: '1h' } }],
       messages: [{
         role: 'user',
         content: [
@@ -346,7 +351,7 @@ function callModel(apiKey: string, page: Page, tipo: string | null, signal: Abor
 async function readStream(response: Response, progress: Progress, started: number, signal: AbortSignal, aborted: Promise<never>) {
   if (!response.body) throw new Error('El servicio de lectura no respondió');
   const reader = response.body.pipeThrough(new TextDecoderStream()).getReader();
-  const usage = { input_tokens: 0, output_tokens: 0 };
+  const usage = { input_tokens: 0, output_tokens: 0, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 };
   let buffer = '';
   let text = '';
   let stop: string | null = null;
@@ -364,6 +369,8 @@ async function readStream(response: Response, progress: Progress, started: numbe
         const event = JSON.parse(data.slice(5).trim());
         if (event.type === 'message_start') {
           usage.input_tokens = event.message?.usage?.input_tokens ?? 0;
+          usage.cache_read_input_tokens = event.message?.usage?.cache_read_input_tokens ?? 0;
+          usage.cache_creation_input_tokens = event.message?.usage?.cache_creation_input_tokens ?? 0;
         } else if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta') {
           if (!progress.ms_primer_texto) progress.ms_primer_texto = Date.now() - started;
           text += event.delta.text;

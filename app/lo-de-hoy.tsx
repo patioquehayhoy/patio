@@ -131,7 +131,7 @@ export default function LoDeHoyScreen() {
           )}
         />
       )}
-      {!!posts && <TopContentFade visible={edges.top} height={insets.top + 72} scrollY={scrollY} rest={Platform.OS === 'ios' ? -insets.top : 0} solid={insets.top} blur />}
+      {!!posts && <TopContentFade visible={edges.top} height={insets.top + 72} scrollY={scrollY} rest={Platform.OS === 'ios' ? -insets.top : 0} />}
       {/* Con la luz, sin desvanecido abajo: el de la luz pintaba de naranja la orilla de las fotos. Pasan detrás de la barra de vidrio. */}
       <BottomTabBar variant="foodie" lit={theme.isDark} fade={!lit} />
       </BackLight>

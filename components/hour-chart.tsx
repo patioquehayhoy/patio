@@ -132,8 +132,10 @@ type TipText = { hours: string; main: (string | { b: string })[]; note?: string 
 function Tip({ x, width, barTop, text, s }: { x: number; width: number; barTop: number; text: TipText; s: Styles }) {
   const left = Math.max(0, Math.min(width - TIP, x - TIP / 2));
   const align = x - TIP / 2 < 0 ? 'flex-start' : x + TIP / 2 > width ? 'flex-end' : 'center';
-  // Encima de su barra cuando cabe; si la barra llega arriba, arriba de todo.
-  const top = Math.max(-TIP_HEIGHT / 2, barTop - TIP_HEIGHT - 6);
+  // Siempre arriba de la gráfica, como Bolsa: el dedo va sobre las barras y, encima de su barra, la tapaba
+  // (QA de Parco, 31 dic 2026: «si llega a tapar no veo la info»). Sigue a su hora de lado; la raya marca cuál.
+  void barTop;
+  const top = -TIP_HEIGHT - 8;
   return (
     <View pointerEvents="none" style={[s.tipWrap, { left, top, width: TIP, alignItems: align }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <View style={s.tip}>

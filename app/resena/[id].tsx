@@ -5,6 +5,7 @@ import { createRef, useEffect, useRef, useState } from 'react';
 import { Alert, Animated, Image, KeyboardAvoidingView, Linking, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
@@ -273,6 +274,7 @@ function ResenaContent() {
     <KeyboardAvoidingView style={s.root} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       {/* Con algo escrito, deslizar no cierra la pantalla: se sale con «‹» (nada se pierde por accidente). */}
       <Stack.Screen options={{ headerShown: false, gestureEnabled: !dirty }} />
+      <BackLight>
 
       {/* Pantalla completa, sin barra arriba: el título es parte de lo que se
           desplaza y «‹» flota en vidrio encima (como en la ficha). Al subir o
@@ -385,6 +387,7 @@ function ResenaContent() {
         onDismiss={() => setMenuFor(null)}
         options={menuOptions}
       />
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }

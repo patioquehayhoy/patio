@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Alert, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { EmptyState } from '@/components/empty-state';
 import { Group, GroupLabel, Row } from '@/components/group';
 import { LoadError } from '@/components/load-error';
@@ -146,6 +147,7 @@ export default function AddPlacesScreen() {
   return (
     <View style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <NavBar title="Agregar lugares" style={s.nav} right={<TextButton label="Listo" tone="accent" accessibilityLabel="Listo, regresar a la lista" onPress={done} />} />
       <SearchField
         value={query}
@@ -174,6 +176,7 @@ export default function AddPlacesScreen() {
             </>}
           </ScrollView>
         )}
+      </BackLight>
     </View>
   );
 }

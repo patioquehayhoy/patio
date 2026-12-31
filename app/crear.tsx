@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Alert, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { BoxButton, Group, GroupLabel, IconTile, Row } from '@/components/group';
 import { GlassIcon } from '@/components/glass-icon';
 import { FadeScrollView } from '@/components/top-content-fade';
@@ -70,6 +71,7 @@ export default function CrearScreen() {
   return (
     <View style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <View style={s.nav}>
         <GlassIcon name="close" label="Cerrar" onPress={close} />
       </View>
@@ -115,6 +117,7 @@ export default function CrearScreen() {
           )}
         </Group>
       </FadeScrollView>
+      </BackLight>
     </View>
   );
 }

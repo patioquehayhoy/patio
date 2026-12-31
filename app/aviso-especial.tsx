@@ -5,6 +5,7 @@ import { useCallback, useRef, useState } from 'react';
 import { Alert, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Group, IconTile, Row, Tile } from '@/components/group';
@@ -111,6 +112,7 @@ export default function PromotionScreen() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.root, { backgroundColor: theme.bg, paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <NavBar title="Promoción" onBack={() => goBack('/hoy')} />
       <NoticeStrip placeName={name} text={line} write={state === 'sent' ? undefined : {
         max: NOTICE_LINE_MAX,
@@ -162,6 +164,7 @@ export default function PromotionScreen() {
           ? <Button label="Ver en tu ficha" onPress={() => openTab('/mi-patio')} />
           : <Button label={label} busy={state === 'sending'} disabled={!!missing} onPress={() => { void send(); }} />}
       </ActionBar>
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }

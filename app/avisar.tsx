@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
 import { ActionBar } from '@/components/action-bar';
 import { Button } from '@/components/button';
 import { Chip } from '@/components/choice';
@@ -112,6 +113,7 @@ export default function AvisarScreen() {
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <NavBar title="Aviso" onBack={() => goBack('/hoy')} />
       <NoticeStrip placeName={name} text={text} write={option?.needsText && state !== 'sent' ? {
         max: FRESH_MAX,
@@ -166,6 +168,7 @@ export default function AvisarScreen() {
           ? <Button label="Ver en tu ficha" onPress={() => openTab('/mi-patio')} />
           : <Button label={sendLabel} busy={state === 'sending'} disabled={!text || over > 0} onPress={() => { void send(); }} />}
       </ActionBar>
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }

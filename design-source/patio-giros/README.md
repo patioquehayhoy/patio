@@ -7,7 +7,7 @@ de 24, equivalente a 32 en 512). Se empaquetan como fuente
 | Archivo | Origen | Licencia |
 |---|---|---|
 | `jugos.svg` | piezas de Ionicons: vaso de `fast-food-outline` + manzana de `nutrition-outline`, con línea de nivel | MIT (Ionic) |
-| `tacos.svg` | Dibujado por Alejandro (Parco) en Illustrator, 31 dic 2026 («tacos-mejorado»): tres tortillas en trazo; el trazo se dejó en 8 de 128 (= 1.5 en 24, el de Ionicons) y lo que tapan las de enfrente se resta (skia-pathops: cada relleno blanco borra lo de atrás antes de sumar su trazo). Sustituye al de Flaticon | Propia |
+| `tacos.svg` | Dibujado por Alejandro (Parco) en Illustrator, 31 dic 2026 («tacos-mejorado»): tres tortillas en trazo; el trazo en 8 de 128 (= 1.5 en 24, el de Ionicons). Con ese trazo las tortillas se empastaban: la de en medio se corrió (6, −6) y la de atrás (12, −12), cada una de enfrente borra lo de atrás con 4 de aire, y el conjunto se ajustó al cuadro con el trazo en 8 (opción B, 31 dic). Lo armado queda en `tacos.pico.svg`. Sustituye al de Flaticon | Propia |
 | `elotes.svg` | Hugeicons `corn` | MIT (Hugeicons) |
 | `postres.svg` | Hugeicons `cheese-cake-01` (elegida con Jev entre dos rebanadas) | MIT (Hugeicons) |
 | `botanas.svg` | IconPark `popcorn`, trazo 3 en retícula de 48 | Apache 2.0 (ByteDance) |

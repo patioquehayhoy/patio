@@ -12,7 +12,7 @@ export const PATIO_GIROS_GLYPHS: Record<PatioGiroGlyph, number> = {
   // parpadea al cambiar de pestaña, como los Ionicons de sus vecinos.
   'patio-mipatio': 0xe007, 'patio-mipatiofilled': 0xe008,
 };
-const GirosFont = createIconSet(PATIO_GIROS_GLYPHS, 'PatioGiros9', require('../assets/fonts/PatioGiros.ttf'));
+const GirosFont = createIconSet(PATIO_GIROS_GLYPHS, 'PatioGiros10', require('../assets/fonts/PatioGiros.ttf'));
 
 /**
  * Un giro, con su dibujo en el centro de su caja (7 dic 2026): la fuente los trae corridos a la

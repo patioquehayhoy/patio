@@ -43,11 +43,13 @@ export default function PerfilScreen() {
       {settings ? (
         <FadeScrollView top={insets.top} under={Layout.nav} contentContainerStyle={{ paddingHorizontal: Layout.screen, paddingBottom: insets.bottom + Layout.end }} showsVerticalScrollIndicator={false}>
           <View>
-            <SettingsGroup c={sc} label="Negocio">
-              <SettingsRow c={sc} icon="people-outline" title="Equipo" sub="Quién más publica en tu negocio" onPress={() => router.push('/equipo')} />
-              {/* El plan lo ve y lo paga solo el propietario principal (Equipo, fase 1). */}
-              {settings.principal && <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub={plan} onPress={() => router.push('/plan')} />}
-            </SettingsGroup>
+            {/* Equipo sale del lanzamiento (Parco, 31 dic 2026): vuelve en otra versión; la pantalla sigue en app/equipo.
+                El plan lo ve y lo paga solo el propietario principal: sin él, el grupo no se dibuja. */}
+            {settings.principal && (
+              <SettingsGroup c={sc} label="Negocio">
+                <SettingsRow c={sc} icon="rocket-outline" title="Plan" sub={plan} onPress={() => router.push('/plan')} />
+              </SettingsGroup>
+            )}
             <InviteSettings role="fondero" canInvite={settings.principal} state={settings} />
             <AccountSettings role="fondero" state={settings} />
           </View>

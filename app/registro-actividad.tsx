@@ -119,7 +119,7 @@ export default function RegistroActividadScreen() {
           </>
         )}
       </FadeScrollView>
-      <NavBar floating title="Registro de actividad" onBack={() => router.canGoBack() ? router.back() : router.replace('/equipo')} />
+      <NavBar floating title="Registro de actividad" onBack={() => router.canGoBack() ? router.back() : router.replace('/perfil')} />
       </BackLight>
     </View>
   );

@@ -38,6 +38,7 @@ import { MoreButton } from '@/components/more-button';
 import { TransferAccountPanel } from '@/components/transfer-account-box';
 import { paymentSummary, paymentsSpoken } from '@/lib/payment-summary';
 import { BottomTabBar } from '@/components/bottom-tab-bar';
+import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { ContentSafetyMenu } from '@/components/content-safety-menu';
 import { SaveToListSheet } from '@/components/save-to-list-sheet';
 import { getCollections } from '@/lib/collections';
@@ -333,7 +334,8 @@ function makeStyles(t: Theme) {
     // Volver arriba: círculo de vidrio al centro que sube desde el borde de
     // abajo, como una pestaña (capa de control, decisión de Parco).
     backToTopDock: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
-    backToTop: { width: 44, height: 44, borderRadius: 22, backgroundColor: t.surface },
+    // Vidrio, como todo lo que flota (QA de Parco, 31 dic 2026): sin el fondo sólido que lo volvía un botón opaco.
+    backToTop: { width: 44, height: 44, borderRadius: 22 },
     returnPillShadow: { borderRadius: 100 },
     returnPill: {
       minHeight: 40, paddingHorizontal: 16, borderRadius: 100, overflow: 'hidden', flexDirection: 'row', alignItems: 'center', gap: 6,
@@ -995,6 +997,8 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
     overPhotoRef.current = next;
     setOverPhoto(next);
   };
+  // Tu ficha (Mi Patio) esconde la barra de abajo al bajar, como las demás pestañas (QA de Parco, 31 dic 2026).
+  const { onScroll: onTabBarScroll } = useTabBarScroll();
   const updateBackToTop = (y: number) => {
     const delta = y - lastScrollY.current;
     lastScrollY.current = y;
@@ -1591,6 +1595,7 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
               if (returnRef.current?.armed && Math.abs(y - returnRef.current.y) < 120) clearReturn();
               updateBackToTop(y);
               followPhoto(y);
+              if (own) onTabBarScroll?.(event);
               if (toast) {
                 if (toastScrollY.current === null) toastScrollY.current = y;
                 else if (Math.abs(y - toastScrollY.current) > 48) setToast(null);

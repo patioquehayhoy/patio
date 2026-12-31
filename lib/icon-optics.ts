@@ -103,7 +103,7 @@ export const ICON_OPTICS: Readonly<Record<string, readonly [number, number]>> = 
   'patio-mipatio': [32, 0],
   'patio-mipatiofilled': [32, 0],
   'patio-postres': [21, 0],
-  'patio-tacos': [0, 0],
+  'patio-tacos': [32, 0],
   'pencil': [0, 0],
   'people-outline': [0, 0],
   'person': [0, 0],

@@ -1431,7 +1431,7 @@ No iniciar EAS ni publicación automáticamente desde esta actualización docume
 - [x] Icono de Tacos: Alejandro ajustó el trazo (2026-10-26, fuente `PatioGiros6`)
   y Ayuda acredita «Icono de tacos: Freepik en Flaticon.» Conservar el crédito:
   el ajuste no cambia la licencia del original.
-- [ ] **Licencia del taco (31 dic 2026):** Parco quitó el crédito de Ayuda («no puede pasar»). La licencia gratis de
+- [x] **Licencia del taco (31 dic 2026):** resuelto: el taco ya es el que dibujó Parco (PatioGiros9), sin Flaticon. Parco quitó el crédito de Ayuda («no puede pasar»). La licencia gratis de
   Flaticon lo pide aunque el trazo se haya ajustado (la guía de atribución de Freepik/Magnific: la licencia gratis la
   pide siempre y modificar no la quita; flaticon.com/legal no se deja leer). Para una app acepta el crédito en la
   descripción de la tienda: ponerlo en App Store y Play, o Flaticon Premium, o un taco dibujado desde cero.

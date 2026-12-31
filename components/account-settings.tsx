@@ -7,6 +7,7 @@ import { Alert, StyleSheet, Text } from 'react-native';
 
 import { SettingsGroup, SettingsRow, settingsColors } from '@/components/settings-list';
 import { ToggleSwitch } from '@/components/toggle-switch';
+import { setGlow, useGlowChoice } from '@/lib/glow';
 import { signOutAccount } from '@/lib/account-session';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ONBOARDING_DONE_KEY, saveUserRole } from '@/lib/entry-flow';
@@ -22,6 +23,7 @@ import { noWidow } from '@/lib/typography';
 export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; state: Pick<SettingsState, 'hasSession' | 'email'> }) {
   const fondero = role === 'fondero';
   const { theme, toggleTheme } = useTheme();
+  const glow = useGlowChoice();
   const sc = settingsColors(theme);
   const { hasSession, email } = state;
 
@@ -52,6 +54,11 @@ export function AccountSettings({ role, state }: { role: 'foodie' | 'fondero'; s
           onPress={() => router.push({ pathname: '/avisos', params: { role } })}
         />
         <SettingsRow c={sc} icon={theme.isDark ? 'moon' : 'sunny-outline'} title="Apariencia" sub={theme.isDark ? 'Oscura' : 'Clara'} trailing={<ToggleSwitch value={theme.isDark} onValueChange={toggleTheme} accessibilityLabel="Modo oscuro" />} />
+        {/* El brillo de atrás solo existe en oscuro (lib/glow.ts). */}
+        {theme.isDark && (
+          <SettingsRow c={sc} icon="sparkles-outline" title="Brillo" sub="Una luz suave detrás de las cajas"
+            trailing={<ToggleSwitch value={glow} onValueChange={(value) => { void setGlow(value); }} accessibilityLabel="Brillo" />} />
+        )}
         {/* Solo en desarrollo: ver la app como un negocio recién dado de alta (Parco, 28 dic 2026). */}
         {__DEV__ && fondero && (
           <SettingsRow c={sc} icon="construct-outline" title="Negocio nuevo" sub="Desarrollo: la app como el primer día"

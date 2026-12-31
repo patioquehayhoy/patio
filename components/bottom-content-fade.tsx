@@ -1,7 +1,7 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { Animated, PixelRatio, View, useWindowDimensions, type ViewStyle } from 'react-native';
 
-import { lightSlice } from '@/components/back-light';
+import { lightSlice, useGlow } from '@/components/back-light';
 import { useTheme } from '@/lib/theme';
 
 /** Franjas de 1 pt: el paso de opacidad entre una y otra (menos de 2 %) ya no se ve. */
@@ -20,11 +20,12 @@ const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 export function BottomContentFade({ height, bottom = 0, inset = 0, lit = false, light }: { height: number; bottom?: number; inset?: number; lit?: boolean; light?: Animated.AnimatedInterpolation<number> }) {
   const { theme } = useTheme();
   const { width: screenWidth, height: screen } = useWindowDimensions();
+  const glow = useGlow();
   const box = { position: 'absolute' as const, left: -inset, right: -inset, bottom, height };
   const plain = <LinearGradient pointerEvents="none" accessible={false} accessibilityElementsHidden importantForAccessibility="no-hide-descendants"
     colors={[`${theme.bg}00`, theme.bg, theme.bg]} locations={[0, 0.65, 1]}
     style={box} />;
-  if (!lit) return plain;
+  if (!lit || !glow) return plain;
   // De nada a lleno en todo el alto y con curva (smootherstep): con una rampa recta que se quedaba llena en el último
   // 35 %, se sentían sus dos quiebres, arriba (a media fila) y abajo (a media barra). Así no hay dónde empieza ni dónde
   // acaba (QA de Parco, 30 dic 2026).

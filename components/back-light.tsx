@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { Animated, StyleSheet, View, useWindowDimensions, type ViewStyle } from 'react-native';
 
+import { useGlow } from '@/lib/glow';
 import { Motion, useTheme } from '@/lib/theme';
 import { useReduceMotion } from '@/lib/use-reduce-motion';
 
@@ -26,6 +27,7 @@ const LIGHT_STOPS = Array.from({ length: 13 }, (_, i) => {
   const t = i / 12;
   return `rgba(255,106,61,${(0.5 * (1 - ease(t))).toFixed(3)}) ${(t * 86).toFixed(1)}%`;
 }).join(', ');
+export { useGlow };
 export const LIGHT = `radial-gradient(140% 75% at 50% 115%, ${LIGHT_STOPS})`;
 
 /**
@@ -45,12 +47,13 @@ export function lightSlice(width: number, height: number, top: number) {
 export function BackLight({ children, follow, reveal }: { children: ReactNode; follow?: Animated.AnimatedInterpolation<number> | Animated.AnimatedSubtraction<number>; reveal?: Animated.AnimatedInterpolation<number> }) {
   const { height: screenHeight } = useWindowDimensions();
   const { theme } = useTheme();
+  const glow = useGlow();
   const reduce = useReduceMotion();
   const rise = useRef(new Animated.Value(0)).current;
   useEffect(() => {
-    if (!theme.isDark) return;
+    if (!theme.isDark || !glow) return;
     Animated.timing(rise, { toValue: 1, duration: reduce ? Motion.ms : Motion.ms * 5, useNativeDriver: true }).start();
-  }, [theme.isDark, reduce, rise]);
+  }, [theme.isDark, glow, reduce, rise]);
   const shift = useMemo(
     () => Animated.add(follow ?? 0, reduce ? 0 : rise.interpolate({ inputRange: [0, 1], outputRange: [48, 0] })),
     [follow, reduce, rise],
@@ -58,7 +61,7 @@ export function BackLight({ children, follow, reveal }: { children: ReactNode; f
 
   const shown = useMemo(() => (reveal ? Animated.multiply(rise, reveal) : rise), [reveal, rise]);
 
-  if (!theme.isDark) return <>{children}</>;
+  if (!theme.isDark || !glow) return <>{children}</>;
   return (
     <LitContext.Provider value={true}>
       <Animated.View

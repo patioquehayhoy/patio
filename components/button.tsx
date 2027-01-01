@@ -42,7 +42,7 @@ export function Button({ label, tone = 'accent', icon, busy = false, busyColor, 
   const off = disabled || busy;
   const idle = disabled && !busy && tone !== 'glass';
   const color = idle ? (dark ? 'rgba(255,255,255,0.55)' : theme.textMute) : tone === 'accent' || tone === 'glass' ? '#FFFFFF' : tone === 'ink' ? theme.bg : tone === 'danger' ? theme.danger : theme.text;
-  const background = idle ? (dark ? 'rgba(255,255,255,0.14)' : theme.fill) : tone === 'accent' ? theme.accent : tone === 'ink' ? theme.ink : tone === 'glass' ? 'transparent' : theme.fill;
+  const background = idle ? (dark ? 'rgba(255,255,255,0.14)' : theme.fill) : tone === 'accent' ? theme.accent : tone === 'ink' ? theme.text : tone === 'glass' ? 'transparent' : theme.fill;
   // Sobre la luz de atrás (solo en oscuro), el naranja lleva la luz de Mirra por dentro: nace abajo, afuera del
   // botón, y sube mientras el dedo está encima.
   const lit = useBackLight() && tone === 'accent' && !off;

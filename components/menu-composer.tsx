@@ -8,6 +8,7 @@ import { ScrollView as GestureScrollView } from 'react-native-gesture-handler';
 import ReAnimated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight, useGlow } from '@/components/back-light';
 import { sizedPhoto } from '@/lib/photo-size';
 import { cleanMenu, emptyMenu, isBlankSection, useFonderoMenuDraftController } from '@/lib/controllers/useFonderoMenuDraftController';
 import { splitCarta } from '@/lib/menu-carta';
@@ -89,6 +90,10 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const c = fonderoPalette(theme.isDark);
+  // La luz de atrás (Parco, 31 dic 2026: «dale, igual tenemos el botón para apagar»): con ella, las secciones no
+  // llevan el negro del lienzo y se ve detrás; la copia que arrastras sí, porque pasa encima de los demás.
+  const glow = useGlow();
+  const lit = theme.isDark && glow;
   const s = useMemo(() => makeStyles(c), [c]);
   const {
     addSection,
@@ -1122,7 +1127,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           board.onSectionLayout(section.id)(event);
         }}>
         {!lifted && gap(sectionGapAbove)}
-        <View collapsable={false} style={[s.card, lifted && s.away]}>
+        <View collapsable={false} style={[s.card, lit && s.cardLit, lifted && s.away]}>
           {/* El título también: mantenerlo presionado mueve la sección
               completa; deslizarlo, la elimina (con «Deshacer»). */}
           <SwipeRow
@@ -1243,6 +1248,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
           guardado); no se permite con cambios sin actualizar en el menú
           publicado hoy (ahí «×» pregunta). */}
       <Stack.Screen options={screenOptions} />
+      <BackLight>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior="height" enabled={Platform.OS === 'android'}>
         {/* Arriba, como una barra de iOS (HIG, Toolbars): a la izquierda «‹»
             (o «×» en el menú publicado hoy) y el nombre del menú; a la derecha
@@ -1391,6 +1397,7 @@ export function MenuComposer({ initialData, source, onBack, onRetake }: Props) {
         {/* Android: la barra va arriba del teclado, dentro de la pantalla. */}
         {Platform.OS === 'android' && keyboardOpen && <View style={s.bar}>{renderBar()}</View>}
       </KeyboardAvoidingView>
+      </BackLight>
       <Modal visible={previewOpen} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setPreviewOpen(false)}>
         {previewOpen && (() => {
           const poster = posterFromMenu(cleanMenu(data));
@@ -1596,6 +1603,7 @@ function makeStyles(c: FonderoColors) {
     // renglón ya trae sus 12 arriba y abajo; «+ Platillo» y «+ Sección» miden
     // 44 y dejan 12 de cada lado de su texto.
     card: { backgroundColor: c.bg },
+    cardLit: { backgroundColor: 'transparent' },
     head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingTop: 12 },
     title: { ...Type.section, ...flat, margin: 0, color: c.text },
     body: { flex: 1, minWidth: 0 },

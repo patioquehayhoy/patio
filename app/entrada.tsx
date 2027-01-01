@@ -133,8 +133,8 @@ const s = StyleSheet.create({
   claim: { ...Type.storySection, textAlign: 'center', color: Colors.textDark },
   actions: { alignItems: 'center', gap: 4 },
   cta: { alignSelf: 'stretch' },
-  devVersion: { marginTop: 6, fontSize: 11, lineHeight: 14, fontWeight: '700', color: 'rgba(248,248,245,0.35)' },
+  devVersion: { marginTop: 6, fontSize: 11, lineHeight: 14, fontWeight: '700', color: 'rgba(243,243,240,0.35)' },
   devBar: { flexDirection: 'row', gap: 8, marginTop: 8 },
   devBtn: { paddingHorizontal: 16, height: 32, borderRadius: 100, backgroundColor: 'rgba(255,255,255,0.10)', alignItems: 'center', justifyContent: 'center' },
-  devBtnText: { fontSize: 12, lineHeight: 16, fontWeight: '400', color: 'rgba(248,248,245,0.7)' },
+  devBtnText: { fontSize: 12, lineHeight: 16, fontWeight: '400', color: 'rgba(243,243,240,0.7)' },
 });

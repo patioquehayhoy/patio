@@ -7,6 +7,12 @@ description: Decisiones y medidas del editor del menú de Patio (menu-composer, 
 
 (Movido de `components/CLAUDE.md` el 24 dic 2026 para que no cargue en cada sesión.)
 
+## La luz de atrás en el editor (Parco, 31 dic 2026)
+
+En oscuro y con «Brillo», el editor lleva `BackLight` (también al leer una foto): las secciones pierden el negro del
+lienzo (`cardLit`) y `SwipeRow` solo pone su fondo al deslizar. La copia que arrastras sigue opaca: pasa encima de los
+demás platillos. «Brillo» apagado la quita.
+
 ## Editor: todo arriba, en una sola barra (Parco, 2026-12-01)
 
 «‹» · «···» · Programar · Publicar. «···» trae Vista previa y Seleccionar platillos (con

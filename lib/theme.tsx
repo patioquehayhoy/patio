@@ -23,7 +23,6 @@ export type Theme = {
   edge: string;           // contorno de lo que flota: hoja, menú, barra, avisos (20 %)
   fill: string;           // el único gris: segundo botón, riel, fila tocada o elegida
   raised: string;         // lo elegido sobre el riel
-  ink: string;            // lo que se rellena de tinta: botón en tinta, lo elegido del riel, la cuenta de Filtros; en oscuro #F3F3F0, nunca blanco puro
   // ── Tokens v02 (Figma Make) ──
   textMute: string;       // ink-mute — captions/metadata
   accentSoft: string;     // fondos tibios, chip "elige uno"
@@ -55,7 +54,6 @@ export const lightTheme: Theme = {
   edge:          Colors.edge,
   fill:          Colors.fill,
   raised:        Colors.surface,
-  ink:           Colors.button,
   textMute:      Colors.textMute,
   accentSoft:    Colors.accentSoft,
   danger:        Colors.danger,
@@ -85,7 +83,6 @@ export const darkTheme: Theme = {
   edge:          Colors.edgeDark,
   fill:          Colors.fillDark,
   raised:        Colors.raisedDark,
-  ink:           Colors.buttonDark,
   textMute:      Colors.textMuteDark,
   accentSoft:    Colors.accentSoftDark,
   danger:        Colors.dangerDark,

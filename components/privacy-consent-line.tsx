@@ -38,5 +38,5 @@ export function PrivacyConsentLine({ align = 'center' }: { align?: 'center' | 'l
 const s = StyleSheet.create({
   // Letra chica sobre fondo oscuro (botánica / vidrio): se lee si se busca.
   line: { marginTop: 12, maxWidth: 320, alignSelf: 'center', fontSize: 12, lineHeight: 16, fontWeight: '400', color: Colors.textSecondaryDark },
-  link: { color: 'rgba(248,248,245,0.86)', textDecorationLine: 'underline' },
+  link: { color: 'rgba(243,243,240,0.86)', textDecorationLine: 'underline' },
 });

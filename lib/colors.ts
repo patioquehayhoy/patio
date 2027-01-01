@@ -29,9 +29,9 @@ export const Colors = {
   bgDark:            '#0A0B0D',  // Fondo oscuro (Figma v02)
   surfaceDark:       '#1B1C20',
   surface2Dark:      '#24262C',
-  textDark:          '#F8F8F5',
-  textSecondaryDark: 'rgba(248,248,245,0.7)',
-  textMuteDark:      'rgba(248,248,245,0.5)',
+  textDark:          '#F3F3F0',  // la tinta en oscuro, en la letra y en lo relleno: nunca blanco puro (Parco, 31 dic 2026)
+  textSecondaryDark: 'rgba(243,243,240,0.7)',
+  textMuteDark:      'rgba(243,243,240,0.5)',  // 4.9:1 sobre el fondo y 4.7:1 sobre la tarjeta
   accentDark:        '#FF6A3D',
   accentSoftDark:    'rgba(255,106,61,0.18)',
   dangerDark:        '#FF453A',  // systemRed en oscuro
@@ -42,7 +42,7 @@ export const Colors = {
   fillDark:          'rgba(118,118,128,0.24)',
   raisedDark:        '#636366',
   glassDark:         'rgba(20,20,22,0.55)',
-  buttonDark:        '#F3F3F0',  // botones en tinta en oscuro (Parco, 31 dic 2026: «no debería ser totalmente blanco»)
+  buttonDark:        '#F3F3F0',
   openDark:          '#30D158',  // el verde de iOS en oscuro, 8.4:1 sobre la tarjeta
   closingDark:       '#FFD60A',  // el amarillo de iOS en oscuro, 12:1
 };

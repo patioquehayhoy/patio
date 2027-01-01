@@ -37,7 +37,7 @@ export function CompactButton({ label, tone = 'accent', icon, busy = false, disa
   const glass = tone === 'glass';
   const quiet = tone === 'neutral' || glass;
   const color = idle ? theme.textMute : tone === 'accent' ? '#FFFFFF' : tone === 'ink' ? theme.bg : theme.text;
-  const background = glass ? theme.glass : idle || tone === 'neutral' ? theme.fill : tone === 'accent' ? theme.accent : theme.ink;
+  const background = glass ? theme.glass : idle || tone === 'neutral' ? theme.fill : tone === 'accent' ? theme.accent : theme.text;
   return (
     <TouchableOpacity
       style={[s.button, post && s.post, { backgroundColor: background }, glass && [s.glass, floatingSurfaceShadow(theme.isDark)], style]}

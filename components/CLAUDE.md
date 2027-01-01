@@ -14,7 +14,7 @@ Stills: `docs/design/decision-1..4-qa-2026-12-31.png`. Como Apple (HIG, Buttons,
 developer.apple.com):
 - El naranja de fondo es la acción que se espera en esa pantalla, sea cual sea su verbo (Contratar en Plan, Enviar en
   Soporte, Publicar en el editor); una por pantalla. «Guardar logo» va en tinta: arriba ya está «Listo».
-- La tinta rellena (`theme.ink`) es `#F3F3F0` en oscuro, nunca blanco puro.
+- La tinta en oscuro es `#F3F3F0`, en toda la letra y en lo relleno, nunca blanco puro; el gris y lo tenue salen de ella.
 - Una acción en texto que se repite en cada fila («Desbloquear») va normal en gris, como «Cancelar»; el naranja en texto
   es solo la esperada. La excepción sigue siendo «Seguir».
 - Un ícono que se toca dentro del contenido es `IconButton` (símbolo solo, gris, 44); sobre el contenido flota `GlassIcon`.
@@ -22,6 +22,7 @@ developer.apple.com):
 - Comentarios: la burbuja va en `fill` en todos lados (la ficha, Actividad y el panel); el panel lleva la luz de atrás y el
   campo es una cápsula de vidrio con enviar adentro (`CommentComposer floating`), sin barra: la conversación pasa por
   detrás y se desvanece (`BottomContentFade`).
+- El editor del menú lleva la luz de atrás (ver la skill `editor-menu`).
 
 ## Las hojas del menú para WhatsApp (Parco, 28 dic 2026)
 

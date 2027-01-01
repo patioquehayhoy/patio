@@ -31,7 +31,7 @@ const sweepEasing = (t: number) => (t >= SWEEP ? 1 : easeInOut(t / SWEEP));
 const STOPS = [0, 0.28, 0.5, 0.72, 1] as const;
 // Sobre el gris: en claro casi blanco; en oscuro, apenas.
 const LIGHT = ['rgba(255,255,255,0)', 'rgba(255,255,255,0.34)', 'rgba(255,255,255,0.8)', 'rgba(255,255,255,0.34)', 'rgba(255,255,255,0)'] as const;
-const DARK = ['rgba(248,248,245,0)', 'rgba(248,248,245,0.06)', 'rgba(248,248,245,0.14)', 'rgba(248,248,245,0.06)', 'rgba(248,248,245,0)'] as const;
+const DARK = ['rgba(243,243,240,0)', 'rgba(243,243,240,0.06)', 'rgba(243,243,240,0.14)', 'rgba(243,243,240,0.06)', 'rgba(243,243,240,0)'] as const;
 
 type ShineValue = { root: RefObject<View | null>; progress: Animated.Value; from: number; to: number };
 const ShineContext = createContext<ShineValue | null>(null);

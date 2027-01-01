@@ -54,6 +54,17 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
   suelto (`IconButton`); luz en el editor y en Comentarios (cápsula de vidrio sin barra); la tinta de oscuro en `#F3F3F0`.
 - [ ] Quedan: el gris del mapa sin cargar como token; la curva del taco (Parco: «ya déjalo así»).
 
+## Decisiones en imagen (31 dic – 1 ene)
+
+Stills: `docs/design/decision-5..10-*-2026-12-31.png` (generador en `docs/design/decisiones-2026-12-31/`). Esperan el sí de Parco:
+- [ ] 5 · Alta del negocio: C recomendada (leer el menú una vez sin cuenta; correo, nombre y ubicación al publicar; lo demás en Hoy). Hay que construir la lectura sin cuenta y su tope por teléfono y por red. Hoy la cuenta va primero y nadie lee gratis.
+- [ ] 6 · Camino al Mapa: C (directo al Mapa; iOS pide la ubicación ahí). Sin registro obligatorio (App Review 5.1.1(v)); la cuenta al seguir con avisos, reseñar, comentar o compartir una lista.
+- [x] 7 · Listas: se queda como está (Parco, 31 dic): «Listas» ya vive en el Mapa y en Patios.
+- [ ] 8 · Puntitos del mapa de lejos: gris tenue (B) le gusta; vio el oscuro a pantalla completa.
+- [ ] 9 · Bienvenida viva: la mezcla sí, «más editorial»; recomendado el menú B (nombre en Editorial, como «El domingo»).
+- [ ] 10 · Punto del horario: recomendado dejar el semáforo de hoy. Jev (`docs/research/jev-semaforo-horario-*-2026-12-31.json`): ningún punto se entiende solo; verde y naranja fuera por daltonismo (ΔE 3.1).
+- [ ] Build de desarrollo iOS: lo lanza Parco (`npx eas-cli build -p ios --profile development`, entrando con su Apple ID y regenerando el perfil: el del 27 dic falló por «Iniciar sesión con Apple»). Trae `react-native-share`, `expo-clipboard`, `expo-apple-authentication` y `expo-store-review`.
+
 ## Libro del sistema (30 dic)
 
 - [x] Retícula fija, usos agrupados con su motivo, La P sola, despiece de Materiales con vista de frente, Esquinas y Contorno con piezas reales, Navegación y Avisos en la retícula, estrategia en Crecer.

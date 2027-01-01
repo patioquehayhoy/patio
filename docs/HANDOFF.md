@@ -1,5 +1,10 @@
 # HANDOFF
 
+## Cierre 2027-01-01 (Claude) · decisiones en imagen — retomar aquí
+
+Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 1 ene: stills 5–10, Jev del semáforo y el build que lanza Parco.
+**Siguiente:** construir lo que Parco apruebe de «Decisiones en imagen» (PENDING_LAUNCH).
+
 ## Cierre 2026-12-31, noche (Claude) · QA en el iPhone y auditoría — retomar aquí
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque «31 dic 2026, cierre»: fade que sigue al dedo, luz en casi toda la app, títulos

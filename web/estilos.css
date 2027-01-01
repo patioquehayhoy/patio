@@ -13,7 +13,7 @@
   --filo: rgba(17, 18, 20, .18);
   --m: clamp(20px, 2.8vw, 48px);
   --g: clamp(16px, 1.7vw, 28px);
-  --grande: clamp(54px, 9.4vw, 176px);
+  --grande: clamp(40px, 5vw, 92px);
   --t1: clamp(15px, 1.05vw, 20px); --t2: clamp(17px, 1.18vw, 23px); --t0: clamp(13px, .9vw, 17px);
   /* Lo que cambia entre claro y oscuro en las páginas de adentro. */
   --fondo: var(--papel); --letra: var(--tinta); --gris: var(--suave); --raya: var(--filo);
@@ -52,7 +52,7 @@ p, li, td { text-wrap: pretty; }
 .legal > p { margin-top: clamp(20px, 2vw, 32px); color: var(--gris); }
 .legal section { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: calc(var(--g) * 2); padding: 20px 0 clamp(56px, 6vw, 104px); border-top: 1px solid var(--raya); }
 .legal > section:first-of-type { margin-top: clamp(56px, 7vw, 128px); border-top: 2px solid var(--letra); }
-.legal h2 { position: sticky; top: 24px; align-self: start; font-size: clamp(30px, 3vw, 54px); line-height: 1.08; padding-right: 8%; }
+.legal h2 { position: sticky; top: 24px; align-self: start; font-size: clamp(24px, 1.9vw, 34px); line-height: 1.16; padding-right: 8%; }
 .legal section > div { max-width: 40em; }
 .legal h3 { margin: 40px 0 12px; font-family: var(--sans); font-size: inherit; font-weight: 600; line-height: 1.3; }
 .legal div > :first-child { margin-top: 0; }
@@ -72,8 +72,8 @@ p, li, td { text-wrap: pretty; }
 .una main > * { position: relative; z-index: 1; }
 .una h1 { font-size: var(--grande); line-height: 1; margin-left: -.03em; }
 .una p { margin-top: clamp(16px, 1.6vw, 28px); color: var(--gris); }
-.una .correo { margin-top: clamp(28px, 3vw, 56px); font: 400 clamp(28px, 4vw, 72px)/1.1 var(--serif); color: var(--letra); }
-.una .correo a { text-decoration-thickness: 2px; text-underline-offset: .16em; }
+.una .correo { margin-top: clamp(28px, 3vw, 56px); font: 400 clamp(26px, 2.4vw, 44px)/1.1 var(--serif); color: var(--letra); }
+.una .correo a { text-decoration-thickness: 1px; text-underline-offset: .16em; }
 .una main > .planta { position: absolute; z-index: 0; right: 4vw; top: -64px; height: calc(100% + 64px); width: auto; max-width: none; pointer-events: none; }
 .soporte { --luz: rgba(150, 84, 20, .5); }
 .perdida { --luz: rgba(120, 30, 34, .5); }
@@ -85,7 +85,7 @@ p, li, td { text-wrap: pretty; }
 .colofon a { color: inherit; text-decoration: none; display: block; padding: 11px 0; }
 .colofon a:hover { text-decoration: underline; }
 .colofon-reja { display: grid; grid-template-columns: 6fr 3fr 3fr; column-gap: calc(var(--g) * 2); border-top: 2px solid var(--hueso); padding-top: 20px; }
-.colofon-lema { font-family: var(--serif); font-size: clamp(32px, 3.4vw, 60px); line-height: 1.06; max-width: 9.6em; }
+.colofon-lema { font-family: var(--serif); font-size: clamp(26px, 2.2vw, 40px); line-height: 1.14; max-width: 11em; }
 .colofon-pronto { margin-top: 16px; }
 .colofon-contacto p { padding-bottom: 11px; color: rgba(243, 243, 240, .6); }
 .colofon nav a:first-child, .colofon-contacto p + a { padding-top: 0; }
@@ -94,11 +94,11 @@ p, li, td { text-wrap: pretty; }
 .colofon-fin a { display: inline; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 800px) {
-  :root { --grande: 15.4vw; }
+  :root { --grande: 10.6vw; }
   .tope { height: 60px; }
   .tope-marca { padding: 20px 0; } .tope-marca .logo { width: 76px; height: 15px; }
   .tope nav { gap: 14px; }
-  .legal h1 { font-size: 10.5vw; line-height: 1.04; } .perdida h1 { font-size: 13vw; }
+  .legal h1 { line-height: 1.04; }
   .legal section { display: block; }
   .legal h2 { position: static; margin-bottom: 20px; padding-right: 0; }
   .una main { min-height: max(520px, calc(100svh - 60px)); padding-bottom: 32px; }

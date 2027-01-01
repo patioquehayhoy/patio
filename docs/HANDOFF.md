@@ -10,6 +10,11 @@ Fuera: «Ya publicó y hay gente» y el video. Jev: `docs/research/jev_hoy_web_2
 cerrar con botón 70 %, primero cuántos te vieron 80 %, menú fijo sin menú en Hoy 74 %). Los marcos reales por renglón piden un
 módulo de lectura de texto en el teléfono y un build nuevo: sin eso, no fingirlos.
 
+**Comentarios de Parco (1 ene):** el primer día le encantó. Cambios en `3-lo-que-cambia.png`, por validar: el escaneo sin cuadrícula de letras
+(encuadra por palabra y la letra cambia ahí mismo); «Ya estás en el mapa.» solo con ubicación puesta; la mañana es «¿Hoy lo mismo?» con «Siempre es igual»,
+que deja el menú fijo y no vuelve a preguntar; con menú fijo, Hoy propone algo especial del día. Web: titulares y logo chicos, sin placa arriba, póster real
+con precios; «Lo de hoy, cerca de ti» le pareció sublime y no se toca.
+
 **Web** (`web/`, aprobada por Parco el 1 ene, sin publicar): solo Cloudflare, sin Vercel. Portada editorial por secciones, soporte, legales y error con el mismo estilo;
 se ve con un servidor local en la carpeta. Falta: licencia web de Editorial New y Neue Montreal, fecha y revisión de los legales y su sí para publicar.
 Pendiente también su respuesta al lote de arreglos del QA.

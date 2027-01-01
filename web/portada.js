@@ -34,22 +34,17 @@
   // ── Guía y tapa ──
   const guia = $('.guia'), edicion = $('.edicion'), flor = $('.flor'), titular = $('.titular'), pie = $('.tapa-pie'), cabeza = $('.cabeza');
   const tinta = guia.cloneNode(true); tinta.classList.add('tinta'); tinta.setAttribute('aria-hidden', 'true'); tinta.inert = true; guia.after(tinta);
-  const marcas = [guia, tinta].map((e) => $('.guia-marca', e)), ligas = [guia, tinta].map((e) => $('.guia-ligas', e)), tonos = $$('[data-tono]');
+  const tonos = $$('[data-tono]');
   // Lo que pasa por debajo de la guía se pierde en el color de su sección; en la tapa no pasa nada.
   const velos = new Map(tonos.filter((e) => e.matches('section:not(.tapa)')).map((e) => { const v = document.createElement('div'); v.className = 'velo'; v.setAttribute('aria-hidden', 'true'); v.append(document.createElement('i')); e.append(v); return [e, v]; }));
   // La copia en tinta es la que se ve sobre papel: sus ligas también se tocan.
   tinta.inert = false; $$('a', tinta).forEach((a) => { a.tabIndex = -1; });
   let arranque = quieto ? 1 : 0;
   const lineas = $$('.linea > span');
+  tapa.y = scrollY;
   function tapa(y, ms) {
-    const ancho = W - 2 * parseFloat(getComputedStyle(guia).paddingLeft), q = paso(y, 0, H * 0.66), fin = (chico ? 76 : 96) / ancho;
-    const alto = chico ? 60 : 72, arriba = chico ? 24 : 28;
-    marcas.forEach((m) => {
-      m.style.transform = `translate3d(0, ${mezcla(0, alto / 2 - arriba - (ancho * 474 / 2400 * fin) / 2, q) + sy * -6 * (1 - q)}px, 0) scale(${mezcla(1, fin, q)})`;
-      m.style.willChange = q < 1 ? 'transform' : 'auto'; // Ya chico, se vuelve a dibujar nítido.
-      m.style.clipPath = arranque < 1 ? `inset(${(1 - arranque) * 100}% 0 0 0)` : '';
-    });
-    const va = paso(y, H * 0.5, H * 0.74); ligas.forEach((l) => { l.style.opacity = va; l.style.visibility = va < 0.02 ? 'hidden' : ''; });
+    // Se guarda al bajar y vuelve al subir; arriba de todo, siempre está.
+    const d = y - tapa.y; if (Math.abs(d) > 6) { document.body.classList.toggle('guardada', d > 0 && y > H * 0.3); document.body.classList.toggle('subiendo', d < 0 && y > H * 0.3); tapa.y = y; }
     if (y > H * 1.6) return;
     titular.style.transform = `translate3d(${sx * -10}px, ${-y * 0.14}px, 0)`; pie.style.transform = `translate3d(0, ${(1 - arranque) * 20 - y * 0.14}px, 0)`;
     lineas.forEach((l, i) => { l.style.transform = `translateY(${(1 - lim(arranque * 1.25 - i * 0.1)) * 124}%)`; });

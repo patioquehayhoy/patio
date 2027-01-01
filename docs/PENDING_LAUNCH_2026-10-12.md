@@ -50,8 +50,9 @@ Todo lo abierto quedó clasificado en [CIERRE_MVP](CIERRE_MVP_2026-12-02.md): qu
 - [ ] Parco: QA en el teléfono de todo lo de arriba, en claro y en oscuro.
 - [ ] Desenfoque como Instagram (de fuerte a nada): pide una máscara nativa, va con el siguiente build.
 - [ ] Planes: rehacer con lo acordado el 29 dic, después de que Parco vea en su celular las páginas de precios.
-- [ ] Por decidir (Parco): «Guardar logo» en tinta o acento; «Desbloquear» en naranja en cada fila; el «···» con contorno de Menús;
-  la luz en el editor del menú y en Comentarios (sus cajas son opacas); el gris del mapa sin cargar como token; la curva del taco.
+- [x] Decidido (31 dic, `docs/design/decision-1..4-qa-2026-12-31.png`): «Guardar logo» en tinta; «Desbloquear» en gris; el «···»
+  suelto (`IconButton`); luz en el editor y en Comentarios (cápsula de vidrio sin barra); la tinta de oscuro en `#F3F3F0`.
+- [ ] Quedan: el gris del mapa sin cargar como token; la curva del taco (Parco: «ya déjalo así»).
 
 ## Libro del sistema (30 dic)
 

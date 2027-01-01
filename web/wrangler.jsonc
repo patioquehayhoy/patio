@@ -1,0 +1,16 @@
+{
+  // Sitio estático en Cloudflare Workers: solo archivos, sin código de Worker.
+  // https://developers.cloudflare.com/workers/static-assets/
+  "name": "patiosabe",
+  "compatibility_date": "2026-12-31",
+  "assets": {
+    // Esta misma carpeta; .assetsignore dice qué no se publica.
+    "directory": "./",
+    // /privacidad sirve privacidad/index.html; /privacidad/ regresa a /privacidad.
+    "html_handling": "drop-trailing-slash",
+    // Lo que no existe responde 404 con 404.html.
+    "not_found_handling": "404-page"
+  },
+  // Solo el dominio principal. www y .mx se mandan aquí con Redirect Rules (ver README.md).
+  "routes": [{ "pattern": "patiosabe.com", "custom_domain": true }]
+}

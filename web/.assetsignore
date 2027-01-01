@@ -1,0 +1,13 @@
+# Lo que no se publica. Mismo formato que .gitignore.
+README.md
+wrangler.jsonc
+.assetsignore
+.gitignore
+.wrangler/
+.dev.vars*
+.env*
+node_modules/
+.DS_Store
+herramientas/
+# Letras de prueba, sin licencia web. Quitar esta línea al comprar la licencia.
+fuentes/

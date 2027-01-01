@@ -1,6 +1,31 @@
 # HANDOFF
 
-## Cierre 2027-01-01 (Claude) · decisiones en imagen — retomar aquí
+## 2027-01-01, noche (Claude) · Hoy rediseñado, por validar, y web nueva — retomar aquí
+
+**Hoy: no construir nada hasta que Parco diga que sí** (lo pidió así). Tableros: `docs/design/hoy-sin-texto-2027-01-01/1-primer-dia.png`
+y `2-casos.png`. Cinco pasos: la foto del menú con «Tomar foto del menú»; «Leyendo tu menú…» con la foto que se vuelve letras; «Ya estás
+en el mapa.» solo la primera vez, con «Compartir menú» y «Listo»; al tocar «Listo», el mapa chico se queda en Hoy con «Menú del día»; y
+al otro día «¿Qué repites hoy?», la hoja donde tocas lo que no hay y publicas. Con gente que ya te vio, Hoy se queda como está.
+Fuera: «Ya publicó y hay gente» y el video. Jev: `docs/research/jev_hoy_web_2027-01-01.json` (repetir con dos botones 90 %, marcos al leer 88 %,
+cerrar con botón 70 %, primero cuántos te vieron 80 %, menú fijo sin menú en Hoy 74 %). Los marcos reales por renglón piden un
+módulo de lectura de texto en el teléfono y un build nuevo: sin eso, no fingirlos.
+
+**Web** (`web/`, aprobada por Parco el 1 ene, sin publicar): solo Cloudflare, sin Vercel. Portada editorial por secciones, soporte, legales y error con el mismo estilo;
+se ve con un servidor local en la carpeta. Falta: licencia web de Editorial New y Neue Montreal, fecha y revisión de los legales y su sí para publicar.
+Pendiente también su respuesta al lote de arreglos del QA.
+
+## 2027-01-01, tarde (Claude) · «Tu menú» en una fila y directo al Mapa
+
+Sin commit todavía. Aprobado por Parco y construido: en Hoy, «Tu menú» publicado o programado es una sola fila (sin
+etiqueta; «Se acabó» vive adentro) y quien empieza no ve ceros (`docs/design/tu-menu-2027-01-01/casos-finales.png`);
+la bienvenida va directo al Mapa y cada permiso se pide al usarlo; puntos del mapa en gris y naranja los que sigues;
+el horario se queda verde, amarillo y gris. `web/` lista para patiosabe.com, sin publicar.
+**Por arreglar (QA de código, falta el teléfono):** compartir manda `patio://`, que WhatsApp no abre (espera el dominio);
+Atrás de Android en `push-screen` y `foodie/publicaciones` cierra la pantalla equivocada; compartir lista sin cuenta deja
+una lista «Selección» suelta; reseñar sin terminar el perfil vuelve a pedir entrar; «Promoción» sin Pro llega a un tope;
+una carta sola se guarda como menú del día; quien nunca publica no recibe recordatorio y sus correos hablan como si sí.
+
+## Cierre 2027-01-01 (Claude) · decisiones en imagen
 
 Leer el [heads-up](HEADS_UP_2026-10-12.md), bloque del 1 ene: stills 5–10, Jev del semáforo y el build que lanza Parco.
 **Siguiente:** construir lo que Parco apruebe de «Decisiones en imagen» (PENDING_LAUNCH).

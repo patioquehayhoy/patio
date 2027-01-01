@@ -1,0 +1,14 @@
+/*
+  Content-Security-Policy: default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=63072000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+
+# 30 días. Si cambias una imagen o una letra, ponle otro nombre al archivo.
+/img/*
+  Cache-Control: public, max-age=2592000
+
+/fuentes/*
+  Cache-Control: public, max-age=2592000

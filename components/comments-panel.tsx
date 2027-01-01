@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState, type ComponentProps } from 'r
 import { Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BackLight } from '@/components/back-light';
+import { BottomContentFade } from '@/components/bottom-content-fade';
 import { CommentComposer, CommentItem, CommentList, CommentReplies } from '@/components/comment-thread';
 import { EmptyState } from '@/components/empty-state';
 import { LoadError } from '@/components/load-error';
@@ -76,6 +78,9 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
     else drafts.delete(draftKey);
   }, [draftKey, draft, replyingTo]);
   const [sending, setSending] = useState(false);
+  // Lo que mide lo de abajo (la cápsula y «Respondiendo a…»): la conversación pasa por detrás y
+  // termina arriba de eso.
+  const [barHeight, setBarHeight] = useState(() => 8 + 44 + Math.max(insets.bottom, 8));
   const scroll = useRef<ScrollView>(null);
   // La pantalla arma su fuente en cada pintada: se lee la última sin volver a cargar.
   const sourceRef = useRef(source);
@@ -191,8 +196,9 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
   return (
     <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[s.root, { paddingTop: insets.top }]}>
       <Stack.Screen options={{ headerShown: false }} />
+      <BackLight>
       <NavBar title="Comentarios" onBack={close} icon="close" backLabel="Cerrar" />
-      <View style={[s.body, (state === 'error' || state === 'missing') && { paddingBottom: insets.bottom }]}>
+      <View style={[s.body, (state === 'error' || state === 'missing') && { paddingBottom: insets.bottom }, canWrite && roots.length > 0 && { marginBottom: -barHeight }]}>
         {state === 'loading' ? (
           <Loading label="Cargando comentarios" shape={<CommentsShape />} style={s.content} />
         ) : state === 'error' ? (
@@ -202,7 +208,7 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
         ) : !roots.length ? (
           <EmptyState icon="chatbubble-outline" title={source.emptyBody} />
         ) : (
-          <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={s.content}>
+          <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive" contentContainerStyle={[s.content, { paddingBottom: Layout.end + barHeight }]}>
             <CommentList>
               {roots.map((root) => {
                 const children = comments.filter((comment) => comment.parentId === root.id);
@@ -218,7 +224,10 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
         )}
       </View>
       {canWrite && (
-        <View style={[s.bar, { paddingBottom: keyboardVisible ? 8 : Math.max(insets.bottom, 8) }]}>
+        // Sin barra (Parco, 31 dic 2026: «solo la pleca redonda»): la cápsula flota y la conversación
+        // se desvanece detrás, como al pie de toda lista.
+        <View style={[s.bar, { paddingBottom: keyboardVisible ? 8 : Math.max(insets.bottom, 8) }]} onLayout={(event) => setBarHeight(Math.round(event.nativeEvent.layout.height))}>
+          <BottomContentFade height={barHeight + 16} inset={Layout.screen} lit={!keyboardVisible} />
           {!!replyingTo && (
             <View style={s.replying}>
               <Text style={s.replyingText} numberOfLines={1} allowFontScaling={true}>{`Respondiendo a ${replyingTo.author}`}</Text>
@@ -237,10 +246,11 @@ export function CommentsPanel<C extends CommentRow>({ source }: { source: Commen
             onSend={() => { void send(); }}
             sendLabel={replyingTo ? 'Publicar respuesta' : 'Publicar comentario'}
             autoFocus={!!replyingTo}
-            style={s.composer}
+            floating
           />
         </View>
       )}
+      </BackLight>
     </KeyboardAvoidingView>
   );
 }
@@ -250,11 +260,9 @@ function makeStyles(t: Theme) {
     root: { flex: 1, backgroundColor: t.bg },
     body: { flex: 1 },
     content: { paddingHorizontal: Layout.screen, paddingTop: 8, paddingBottom: Layout.end },
-    // La orilla de una barra fija lleva su filo.
-    bar: { paddingHorizontal: Layout.screen, paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: t.border, backgroundColor: t.bg },
+    bar: { paddingHorizontal: Layout.screen, paddingTop: 8, gap: 4 },
     replying: { minHeight: 24, flexDirection: 'row', alignItems: 'center', gap: 8 },
     replyingText: { flex: 1, minWidth: 0, fontSize: 13, lineHeight: 18, color: t.textSecondary },
     replyingCancel: { fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.textSecondary },
-    composer: { marginTop: 0, marginBottom: 0 },
   });
 }

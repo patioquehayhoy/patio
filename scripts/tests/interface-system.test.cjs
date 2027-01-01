@@ -167,7 +167,7 @@ test('every icon sits in the center of its box: the table comes from the fonts a
   assert.deepEqual(off, []);
   // Las piezas pasan cada ícono por iconCentering, con su nombre y su tamaño: lo que dibujan lo
   // eligen las pantallas. Los giros solo se dibujan con PatioGiros, que también.
-  const PIECES = ['group', 'action-sheet', 'compact-button', 'choice', 'post-actions', 'glass-icon', 'business-category-icon'].map((name) => `components/${name}.tsx`);
+  const PIECES = ['group', 'action-sheet', 'compact-button', 'choice', 'post-actions', 'glass-icon', 'icon-button', 'business-category-icon'].map((name) => `components/${name}.tsx`);
   const elements = geometry.iconElements(ts);
   assert.deepEqual(elements.filter((icon) => PIECES.includes(icon.rel) && !icon.centered).map((icon) => icon.at), []);
   assert.deepEqual(geometry.sourceFiles().filter((rel) => /PatioGiros\.ttf/.test(fs.readFileSync(path.join(root, rel), 'utf8'))), ['components/business-category-icon.tsx']);
@@ -198,6 +198,7 @@ test('every corner comes from the scale and has the curve of Apple', () => {
     'components/selection-actions.tsx bar', 'components/menu-composer.tsx undoBar', // barra de selección y «Deshacer»
     'components/toast.tsx toast', 'components/toast.tsx inner', 'app/patio/[id].tsx returnPill', 'app/patio/[id].tsx returnPillShadow', // avisos que flotan
     'components/foodie-filter-bar.tsx activeCount', // la cuenta de una insignia
+    'components/comment-thread.tsx ', 'components/comment-thread.tsx capsuleSend', // el campo que flota abajo de Comentarios y su enviar (31 dic 2026)
     'app/entrada.tsx devBtn', // solo en desarrollo
   ]);
   // La cámara dibuja las cuatro esquinas de la hoja.

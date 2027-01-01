@@ -7,6 +7,7 @@ import { BusySwap } from '@/components/busy';
 import { ListShape } from '@/components/placeholder';
 import { AvatarCircle } from '@/components/avatar-circle';
 import { Group, Row } from '@/components/group';
+import { textButtonText } from '@/components/text-button';
 import { getBlockedUsers, unblockUser, type BlockedProfile } from '@/lib/content-safety';
 import { supabase } from '@/lib/supabase';
 import { Type, useTheme } from '@/lib/theme';
@@ -56,7 +57,7 @@ export function BlockedAccounts() {
               right={<TouchableOpacity activeOpacity={0.7} disabled={busy !== null} onPress={() => void unblock(profile.user_id)} accessibilityRole="button"
                 accessibilityState={{ disabled: busy !== null, busy: busy === profile.user_id }}
                 accessibilityLabel={`Desbloquear ${profile.display_name || 'cuenta'}`} style={{ minHeight: 44, justifyContent: 'center' }}>
-                <BusySwap busy={busy === profile.user_id} color={theme.accent}><Text style={{ ...Type.body, color: theme.accent, fontWeight: '700' }}>Desbloquear</Text></BusySwap>
+                <BusySwap busy={busy === profile.user_id} color={theme.textSecondary}><Text style={textButtonText(theme, 'neutral', 15)}>Desbloquear</Text></BusySwap>
               </TouchableOpacity>} />
           ))}
         </Group>

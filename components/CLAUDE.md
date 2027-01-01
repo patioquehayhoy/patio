@@ -8,6 +8,21 @@
   después de la lista. Los desvanecidos van de lleno a nada con curva (smootherstep), sin parte lisa; abajo, en franjas de
   1 pt con su pedazo de luz (`lightSlice`), porque React Native no enmascara. Nada de esto se ve en web.
 
+## Botones por su papel y comentarios con luz (Parco, 31 dic 2026)
+
+Stills: `docs/design/decision-1..4-qa-2026-12-31.png`. Como Apple (HIG, Buttons, Color, Toolbars y Materials, leídas de
+developer.apple.com):
+- El naranja de fondo es la acción que se espera en esa pantalla, sea cual sea su verbo (Contratar en Plan, Enviar en
+  Soporte, Publicar en el editor); una por pantalla. «Guardar logo» va en tinta: arriba ya está «Listo».
+- La tinta rellena (`theme.ink`) es `#F3F3F0` en oscuro, nunca blanco puro.
+- Una acción en texto que se repite en cada fila («Desbloquear») va normal en gris, como «Cancelar»; el naranja en texto
+  es solo la esperada. La excepción sigue siendo «Seguir».
+- Un ícono que se toca dentro del contenido es `IconButton` (símbolo solo, gris, 44); sobre el contenido flota `GlassIcon`.
+  El «···» de Menús dejó de ser un cuadro de 40 con contorno.
+- Comentarios: la burbuja va en `fill` en todos lados (la ficha, Actividad y el panel); el panel lleva la luz de atrás y el
+  campo es una cápsula de vidrio con enviar adentro (`CommentComposer floating`), sin barra: la conversación pasa por
+  detrás y se desvanece (`BottomContentFade`).
+
 ## Las hojas del menú para WhatsApp (Parco, 28 dic 2026)
 
 Still aprobado: `docs/design/poster-hojas-firma-chica-2026-12-28.png` (las vueltas, en git; el armado, en

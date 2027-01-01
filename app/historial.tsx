@@ -21,6 +21,7 @@ import { SelectionActions } from '@/components/selection-actions';
 import { SelectionHeader } from '@/components/selection-header';
 import { DateTile } from '@/components/date-tile';
 import { CheckTile, Group, GroupLabel, Row } from '@/components/group';
+import { IconButton } from '@/components/icon-button';
 import { closeOpenSwipeRow, closeSwipeRowOnTouch, SwipeRow } from '@/components/swipe-row';
 import { LoadError, RetryLine } from '@/components/load-error';
 import { Loading } from '@/components/loading';
@@ -31,7 +32,7 @@ import { fonderoPalette } from '@/lib/fondero-palette';
 import { menuMeta, menuPeriod, menuTile, PERIOD_LABELS } from '@/lib/menu-tile';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
 import { useNow } from '@/lib/use-now';
-import { Layout, Radius, useTheme } from '@/lib/theme';
+import { Layout, Type, useTheme } from '@/lib/theme';
 import { noWidow } from '@/lib/typography';
 import { syncPublishReminder } from '@/lib/local-reminders';
 import { offerPublishReminderOnce } from '@/lib/first-save-offer';
@@ -194,17 +195,13 @@ export default function HistorialScreen() {
   };
   // A la derecha de la primera etiqueta (Racha y Listas se quitaron, Parco 28 nov).
   const headerControls = (
-    <TouchableOpacity
+    <IconButton
       ref={headerMore}
-      style={[s.control, { borderColor: c.line, backgroundColor: c.surface }]}
-      hitSlop={2}
-      onPress={() => { Haptics.selectionAsync().catch(() => {}); setHeaderMenu(true); }}
-      accessibilityRole="button"
-      accessibilityLabel="Organizar menús"
-      accessibilityHint="Seleccionar menús y lo que ven hoy"
-      activeOpacity={0.7}>
-      <Ionicons name="ellipsis-horizontal" size={20} color={c.text} />
-    </TouchableOpacity>
+      name="ellipsis-horizontal"
+      label="Organizar menús"
+      hint="Seleccionar menús y lo que ven hoy"
+      style={s.labelMore}
+      onPress={() => { Haptics.selectionAsync().catch(() => {}); setHeaderMenu(true); }} />
   );
 
   return (
@@ -321,7 +318,9 @@ const s = StyleSheet.create({
   root: { flex: 1 },
   side: { marginHorizontal: Layout.screen },
   firstLabel: { paddingTop: 4 },
-  control: { width: 40, height: 40, borderRadius: Radius.filter, borderCurve: 'continuous', alignItems: 'center', justifyContent: 'center', borderWidth: 1 },
+  // El «···» suelto, como todos los de la app (31 dic 2026; antes un cuadro de 40 con contorno): su
+  // centro en el de la etiqueta y su toque de 44 sin agrandar el renglón.
+  labelMore: { marginVertical: -(44 - Type.label.lineHeight) / 2 },
   notice: { marginHorizontal: 16, marginTop: 8, marginBottom: 8, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   noticeCheck: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   noticeTitle: { fontSize: 16, lineHeight: 21, fontWeight: '700' },

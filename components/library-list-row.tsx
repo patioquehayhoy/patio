@@ -1,10 +1,10 @@
 import { PinIcon } from '@/components/pin-icon';
 import { CheckTile, Row } from '@/components/group';
 import { SwipeRow } from '@/components/swipe-row';
-import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, TouchableOpacity, View } from 'react-native';
+import { View } from 'react-native';
 import type { Ref } from 'react';
-import { IconSize, Press, useTheme } from '@/lib/theme';
+import { IconButton } from '@/components/icon-button';
+import { useTheme } from '@/lib/theme';
 
 /**
  * Una lista en cualquier hoja: la fila de todos, con el círculo en la columna del recuadro. La de
@@ -28,9 +28,7 @@ export function LibraryListRow({ title, count, checked, disabled, onPress, onMor
       sub={countLabel}
       right={pinned ? <PinIcon size={14} color={theme.textSecondary} /> : undefined}
       accessory={onMore ? (
-        <TouchableOpacity ref={moreRef} style={s.more} activeOpacity={Press.control} disabled={disabled} accessibilityRole="button" accessibilityLabel={`Acciones de ${title}`} accessibilityState={{ disabled: !!disabled }} onPress={onMore}>
-          <Ionicons name="ellipsis-horizontal" size={IconSize.control} color={theme.textSecondary} />
-        </TouchableOpacity>
+        <IconButton ref={moreRef} name="ellipsis-horizontal" label={`Acciones de ${title}`} disabled={!!disabled} onPress={onMore} />
       ) : undefined}
       lit={checked === true}
       disabled={disabled}
@@ -62,7 +60,3 @@ export function LibraryListRow({ title, count, checked, disabled, onPress, onMor
     </SwipeRow>
   );
 }
-
-const s = StyleSheet.create({
-  more: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-});

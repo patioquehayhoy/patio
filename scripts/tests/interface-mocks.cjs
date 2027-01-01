@@ -43,6 +43,7 @@ const pieces = {
   // «Sus lugares» en un perfil (24 dic 2026): su mapa y sus giros; tiene su prueba en explore-sheet.
   '@/components/profile-places': { ProfilePlaces: 'ProfilePlaces' },
   '@/components/glass-icon': { GlassIcon: 'GlassIcon' },
+  '@/components/icon-button': { IconButton: 'IconButton' },
   '@/components/verified-mark': { VerifiedMark: 'VerifiedMark' },
   '@/components/sheet-grabber': { SheetGrabber: 'SheetGrabber' },
   '@/components/avatar-circle': { AvatarCircle: 'AvatarCircle' },

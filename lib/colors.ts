@@ -42,7 +42,7 @@ export const Colors = {
   fillDark:          'rgba(118,118,128,0.24)',
   raisedDark:        '#636366',
   glassDark:         'rgba(20,20,22,0.55)',
-  buttonDark:        '#F8F8F5',
+  buttonDark:        '#F3F3F0',  // botones en tinta en oscuro (Parco, 31 dic 2026: «no debería ser totalmente blanco»)
   openDark:          '#30D158',  // el verde de iOS en oscuro, 8.4:1 sobre la tarjeta
   closingDark:       '#FFD60A',  // el amarillo de iOS en oscuro, 12:1
 };

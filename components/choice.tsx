@@ -92,7 +92,7 @@ export function Segmented<K extends string>({ options, value, onChange, role = '
         return (
           <TouchableOpacity
             key={option.key}
-            style={[s.segment, minWidth ? { minWidth } : s.segmentFill, on && [s.segmentOn, { backgroundColor: theme.text }]]}
+            style={[s.segment, minWidth ? { minWidth } : s.segmentFill, on && [s.segmentOn, { backgroundColor: theme.ink }]]}
             activeOpacity={Press.filled}
             onPress={() => onChange(option.key)}
             hitSlop={SEGMENT_SLOP}

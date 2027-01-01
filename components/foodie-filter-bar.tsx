@@ -119,7 +119,7 @@ function styles(t: Theme) {
     headerTextAction: { paddingHorizontal: 8, flexShrink: 0 },
     organizerText: { flexShrink: 1, minWidth: 0, fontSize: 13, lineHeight: 18, fontWeight: '700', color: t.text },
     controlIcon: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
-    activeCount: { position: 'absolute', top: -5, right: -3, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, overflow: 'hidden', backgroundColor: t.text, color: t.bg, textAlign: 'center', fontSize: 10, lineHeight: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
+    activeCount: { position: 'absolute', top: -5, right: -3, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9, overflow: 'hidden', backgroundColor: t.ink, color: t.bg, textAlign: 'center', fontSize: 10, lineHeight: 18, fontWeight: '700', fontVariant: ['tabular-nums'] },
     disclosureValue: { flexShrink: 1, minWidth: 0, maxWidth: '45%', fontSize: 13, lineHeight: 18, color: t.textSecondary, textAlign: 'right' },
     checkSlot: { width: 22, flexShrink: 0, alignItems: 'center' },
     // Recorta el BlurView a la cápsula sin recortar también el badge — el

@@ -99,6 +99,7 @@ def render(name, title, intro, cols, extra=''):
     subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--allow-file-access-from-files',
                     '--force-device-scale-factor=2', f'--screenshot={out}', f'--window-size={width},{height}',
                     '--virtual-time-budget=4000', f'file://{page}'], check=True, capture_output=True)
+    page.unlink()  # la página es de paso: lleva rutas de esta Mac
     print('ok', out, width, height)
 
 
@@ -133,7 +134,7 @@ def foodie_tabs(on='Mapa', plus=False):
 
 
 # ─────────────────────────────── 5 · Alta del negocio ───────────────────────────────
-def alta():
+def alta_phones():
     days = ''.join(f'<span class="{"on" if on else ""}">{d}</span>' for d, on in
                    (('LU', 1), ('MA', 1), ('MI', 1), ('JU', 1), ('VI', 1), ('SA', 1), ('DO', 0)))
     a = phone(bv.status() + nav('chevron-back') + '<div class="nav" style="pointer-events:none">' + progress(3) + '</div>'
@@ -163,6 +164,11 @@ def alta():
               + f'<div class="pt"><b>Usar mi ubicación actual</b><span>{nw("La forma más rápida de aparecer en el mapa.")}</span></div>{ic("chevron-forward", 16, MUTE)}</div></div>'
               + '<div class="b50 acc" style="margin-top:24px">Publicar</div></div>')
 
+    return a, b, c
+
+
+def alta():
+    a, b, c = alta_phones()
     cols = [
         ('A · Como está', 'Seis preguntas antes de que Patio lea su menú; el horario, la que más cuesta, llega cuarta.',
          pills([('Nombre', ''), ('Tipo', ''), ('Ubicación', ''), ('Horario', ''), ('Pagos', ''), ('Foto', ''), ('Tu menú', 'menu')])

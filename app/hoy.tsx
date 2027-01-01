@@ -168,8 +168,8 @@ export default function HoyScreen() {
   const shownUp = weekly ? weekViews >= lastWeekViews : up;
   const percent = base ? Math.round((Math.abs(shownViews - base) / base) * 100) : null;
   const against = weekly
-    ? `contra ${lastWeekViews.toLocaleString('es-MX')} la semana pasada`
-    : usualNow == null ? null : `contra ${Math.round(usualNow).toLocaleString('es-MX')} de un ${WEEKDAYS[weekday]} normal`;
+    ? `semana pasada: ${lastWeekViews.toLocaleString('es-MX')}`
+    : usualNow == null ? null : `${WEEKDAYS[weekday]} normal: ${Math.round(usualNow).toLocaleString('es-MX')}`;
   const statFigures = today ? [
     { label: 'Seguidores', value: today.followersTotal ?? today.followersToday, change: today.followersTotal != null && today.followersToday ? today.followersToday.toLocaleString('es-MX') : '' },
     { label: 'Me gusta', value: today.dishLikesToday, change: '' },
@@ -298,10 +298,10 @@ export default function HoyScreen() {
           </>
         ) : liveMenu ? (
           <>
-            <MenuHeadline s={s} lead="Ya lo ven." rest={[named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · ')} />
+            <Text style={s.menuHeadline} accessibilityRole="header">{noWidow([named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · '))}</Text>
             <Text style={s.cardSub}>{noWidow([dishLine(liveMenu), soldOut ? count(soldOut, 'se acabó', 'se acabaron') : ''].filter(Boolean).join(' · '))}</Text>
             <View style={s.menuActions}>
-              <TextButton label="Se acabó algo" size={15} onPress={() => reuse(liveMenu)}
+              <TextButton label="Marcar agotado" size={15} onPress={() => reuse(liveMenu)}
                 accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
               <TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu)} />
             </View>
@@ -396,10 +396,8 @@ export default function HoyScreen() {
               title={pendingReviews > 1 || !review
                 ? `Contesta ${count(pendingReviews, 'reseña', 'reseñas')}`
                 : <Text style={s.sentence}>{noWidowSegments(['Contesta a ', { b: review.name }]).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.name}>{part.b}</Text>))}</Text>}
-              detail={review ? (pendingReviews > 1
-                ? `La última, de ${review.name}${review.text ? `: «${review.text.replace(/\s+/g, ' ')}»` : ''}`
-                : `${count(review.stars, 'estrella', 'estrellas')}${review.text ? ` · «${review.text.replace(/\s+/g, ' ')}»` : ''}`) : undefined}
-              detailLines={3}
+              detail={review ? (pendingReviews > 1 ? `Última: ${review.name}` : count(review.stars, 'estrella', 'estrellas')) : undefined}
+              detailLines={1}
             />
           )}
           {showShare && (
@@ -408,7 +406,7 @@ export default function HoyScreen() {
           )}
           {showTomorrow && (
             <PendingRow icon="calendar-outline" first={todoAccent && !pendingReviews && !showShare} onPress={() => openLatestMenu('manana')} action="Programar"
-              title="Deja listo lo de mañana" detail={`Sale solo ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`}
+              title="Prepara el menú de mañana" detail={`Sale ${slot.label.charAt(0).toLocaleLowerCase('es-MX')}${slot.label.slice(1)}`}
               accessibilityLabel={`Deja listo lo de mañana. Sale solo ${slot.label}`}
               accessibilityHint="Abre una copia del menú de hoy para cambiarla y programarla" />
           )}
@@ -431,7 +429,7 @@ export default function HoyScreen() {
               <Text style={[s.sentence, s.twoTone]}>
                 {noWidowSegments(row.sentence).map((part, index) => (typeof part === 'string' ? part : <Text key={index} style={s.ink}>{part.b}</Text>))}
               </Text>
-              {!!row.detail && <Text style={s.detail} numberOfLines={row.quote ? 3 : undefined}>{noWidow(row.detail)}</Text>}
+              {!!row.detail && !(row.key === 'followers' && today?.followersTotal !== null) && <Text style={s.detail} numberOfLines={row.quote ? 2 : undefined}>{noWidow(row.detail)}</Text>}
             </Row>
           ))}
         </Group>

@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
 import { router, Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { Alert, RefreshControl, StyleSheet, Text, View } from 'react-native';
@@ -12,7 +13,7 @@ import { Segmented } from '@/components/choice';
 import { TextButton } from '@/components/text-button';
 import { Constancy } from '@/components/constancy';
 import { RollingNumber } from '@/components/rolling-number';
-import { Group, GroupLabel, Row } from '@/components/group';
+import { Group, GroupLabel, IconTile, Row, Tile } from '@/components/group';
 import { HourChart } from '@/components/hour-chart';
 import { PendingRow } from '@/components/pending-row';
 import { getDishLikeCounts } from '@/lib/business-stats';
@@ -34,10 +35,14 @@ import { hasHourChart, headlineRepeatsPeak, hourNudge, usualDay, usualSoFar, typ
 import { launchReady } from '@/lib/launch';
 import { bottomTabClearance } from '@/lib/layout-metrics';
 import { isCartaHeading } from '@/lib/menu-carta';
+import { publicMenuPrices } from '@/lib/menu-prices';
+import { sizedPhoto } from '@/lib/photo-size';
+import { publicCurrency } from '@/lib/prices';
 import { localMenuDate, MENU_TIME_ZONE } from '@/lib/menu-date';
 import { getFonditaHorarioSemanal, getFonditaId, setMenuData } from '@/lib/menu-store';
 import { nextPublishSlot } from '@/lib/publish-timing';
 import { useTabBarScroll } from '@/lib/tab-bar-visibility';
+import { useOpenTab } from '@/lib/navigation';
 import { useNow } from '@/lib/use-now';
 import { usePullRefresh } from '@/lib/use-pull-refresh';
 import { Layout, Radius, Type, useTheme } from '@/lib/theme';
@@ -63,7 +68,9 @@ const sectionsOfToday = (menu: PublishedMenu) => {
 const dishesOf = (menu: PublishedMenu) => sectionsOfToday(menu).flatMap((section) => section.platillos.filter((dish) => dish.nombre.trim()));
 /** Los platillos en una frase, la misma de «Lo de hoy»: «Mole con pollo, enchiladas verdes y 3 más». */
 const dishLine = (menu: PublishedMenu) => {
-  const names = dishesOf(menu).map((dish) => dish.nombre.trim());
+  // Publicado solo con carta: se dicen los suyos, nunca «0 platillos».
+  const today = dishesOf(menu);
+  const names = (today.length ? today : menu.secciones.secciones.flatMap((section) => section.platillos.filter((dish) => dish.nombre.trim()))).map((dish) => dish.nombre.trim());
   return dishesLine(names.slice(0, 3), names.length) ?? count(0, 'platillo', 'platillos');
 };
 /**
@@ -77,10 +84,12 @@ const businessClock = (at: Date) => {
 };
 const wallDay = (at: Date) => `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`;
 const hourOf = (iso: string) => { const at = businessClock(new Date(iso)); return `${at.getHours()}:${String(at.getMinutes()).padStart(2, '0')}`; };
+/** «$85», o «$70–$95» si el menú se cobra de varias formas; sin precio de menú, el de su sección. */
 const priceOf = (menu: PublishedMenu) => {
-  const price = menu.secciones.precios?.[0]?.precio || sectionsOfToday(menu).find((section) => section.precio)?.precio || '';
-  const amount = price.replace(/[^0-9.]/g, '');
-  return amount ? `$${amount}` : '';
+  const prices = publicMenuPrices(menu.secciones).map((item) => item.price);
+  if (!prices.length) return publicCurrency(sectionsOfToday(menu).find((section) => section.precio)?.precio);
+  const ordered = [...new Set(prices)].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+  return ordered.length > 1 ? `${ordered[0]}–${ordered[ordered.length - 1]}` : ordered[0];
 };
 const count = (n: number, one: string, many: string) => `${n.toLocaleString('es-MX')} ${n === 1 ? one : many}`;
 
@@ -90,6 +99,7 @@ export default function HoyScreen() {
   const c = fonderoPalette(theme.isDark);
   const s = makeStyles(c);
   const { onScroll } = useTabBarScroll();
+  const openTab = useOpenTab();
   const phoneNow = useNow();
   const now = businessClock(phoneNow);
   const { menus, loading, reuse, unread, refresh } = useMenuHistoryController();
@@ -116,6 +126,7 @@ export default function HoyScreen() {
     try {
       await reopenToday(getFonditaId() || null);
       setClosedToday(false);
+      if (liveMenu) return;
       if (lastMenu) openLatestMenu(); else router.push('/crear');
     } catch (error) {
       Alert.alert(noWidow('No se quitó el aviso'), noWidow(error instanceof Error ? error.message : 'Inténtalo otra vez.'));
@@ -211,6 +222,9 @@ export default function HoyScreen() {
   // Sin poder leer el menú o el aviso de cierre no se sabe si ya publicaste: ni se invita ni se avisa.
   const menuUnknown = !liveMenu && !scheduledToday && !closedToday && (unread || failed.closed);
   const noNumbers = failed.today && !today;
+  // Recién llegado: nadie ha abierto su ficha ni lo sigue. Un muro de ceros no le dice nada (Parco, 1 ene 2027): van su
+  // menú y lo que sigue, sin números, periodo, gráficas ni constancia, que entran con la primera visita o seguidor.
+  const quiet = !!today && !!days && !views && !total(days.days) && !today.followersTotal && !today.dishLikesToday && !today.reviewsToday && !pendingReviews;
   const stale = (failed.today && !!today) || (failed.days && !!days) || ((unread || failed.closed) && !menuUnknown);
   // Lo que pasó; la reseña va en «Para hoy» mientras falte contestarla.
   // «Lo que más gustó» dice los «me gusta» con su proporción: su renglón de «Lo de hoy» sobra.
@@ -229,7 +243,7 @@ export default function HoyScreen() {
   const dateRow = (
     <View style={s.headTop}>
       <Text style={s.kicker}>{capitalize(dateOf(day).toLocaleDateString('es-MX', { weekday: 'long', day: 'numeric', month: 'long' }))}</Text>
-      {thisWeek.length === 7 && (
+      {thisWeek.length === 7 && !quiet && (
         <Segmented options={[{ key: 'hoy', label: 'Hoy' }, { key: 'semana', label: 'Semana' }] as const} value={period} onChange={setPeriod} minWidth={72} />
       )}
     </View>
@@ -280,39 +294,41 @@ export default function HoyScreen() {
       )}
     </>
   );
-  const menuBlock = (
+  // Tu menú ya publicado o programado es una fila y nada más (Parco, 1 ene 2027: «es menú y punto, ahí dentro harás lo
+  // que quieras»; docs/design/tu-menu-2027-01-01/): se toca y abre el editor, donde viven «Se acabó», Programar y
+  // Actualizar. Sin título de grupo: la fila ya dice que es tu menú.
+  const menuRow = (menu: PublishedMenu, state?: string) => {
+    const photo = dishesOf(menu).find((dish) => dish.foto)?.foto;
+    return (
+      <Row top chevron
+        lead={photo ? <Tile><Image source={{ uri: sizedPhoto(photo, Layout.tile, true) }} style={StyleSheet.absoluteFill} contentFit="cover" cachePolicy="memory-disk" /></Tile> : <IconTile icon="restaurant-outline" />}
+        title={[named(menu), priceOf(menu)].filter(Boolean).join(' · ')}
+        sub={[state, dishLine(menu)].filter(Boolean).join(' · ')}
+        onPress={() => reuse(menu)}
+        accessibilityHint="Abre tu menú para cambiarlo" />
+    );
+  };
+  const menuBlock = liveMenu ? (
+    <Group style={s.menuGroup}>
+      {menuRow(liveMenu, soldOut ? count(soldOut, 'se acabó', 'se acabaron') : undefined)}
+      {closedToday && (
+        <Row top chevron busy={reopening} lead={<IconTile icon="moon-outline" />} title="Avisaste que hoy no abres" sub="Toca si sí vas a abrir" onPress={reopen} />
+      )}
+    </Group>
+  ) : scheduledToday && !closedToday ? (
+    <Group style={s.menuGroup}>{menuRow(scheduledToday, scheduledToday.publishAt ? `Sale a las ${hourOf(scheduledToday.publishAt)}` : 'Sale hoy')}</Group>
+  ) : (
     <>
-      {/* Tu menú como un vacío de Divan (Parco, 28 dic 2026, opción B de docs/design/refresh-tu-menu-2026-12-28.png,
-          sin el botón grande): el titular en dos tonos dice en qué va el día y lo que haces va en texto. Sin la foto
-          de la última vez, que parecía el menú de hoy. */}
-      <GroupLabel>{liveMenu ? 'Tu menú · publicado' : 'Tu menú'}</GroupLabel>
-      <Group padded>
-        {closedToday && !liveMenu ? (
+      {/* Sin publicar, el titular en dos tonos dice en qué va el día y lo que haces va en texto (Parco, 28 dic 2026,
+          opción B de docs/design/refresh-tu-menu-2026-12-28.png). Sin la foto de la última vez, que parecía el menú de hoy. */}
+      <Group padded style={s.menuGroup}>
+        {closedToday ? (
           <>
             <MenuHeadline s={s} lead="Hoy" rest="no abres." />
             <Text style={s.cardSub}>{noWidow('Avisaste «Hoy no abrimos» a quienes te siguen.')}</Text>
             <View style={s.menuActions}>
               <TextButton label="Sí abro hoy" tone="accent" size={15} busy={reopening} onPress={reopen}
                 accessibilityHint="Quita «Hoy no abrimos» de tu ficha y abre tu menú para publicarlo" />
-            </View>
-          </>
-        ) : liveMenu ? (
-          <>
-            <Text style={s.menuHeadline} accessibilityRole="header">{noWidow([named(liveMenu), priceOf(liveMenu)].filter(Boolean).join(' · '))}</Text>
-            <Text style={s.cardSub}>{noWidow([dishLine(liveMenu), soldOut ? count(soldOut, 'se acabó', 'se acabaron') : ''].filter(Boolean).join(' · '))}</Text>
-            <View style={s.menuActions}>
-              <TextButton label="Marcar agotado" size={15} onPress={() => reuse(liveMenu)}
-                accessibilityHint="Abre tu menú: desliza un platillo para marcar que se acabó" />
-              <TextButton label="Compartir" size={15} onPress={() => shareMenu(liveMenu)} />
-            </View>
-          </>
-        ) : scheduledToday ? (
-          <>
-            <MenuHeadline s={s} lead="Sale solo" rest={scheduledToday.publishAt ? `a las ${hourOf(scheduledToday.publishAt)}.` : 'hoy.'} />
-            <Text style={s.cardSub}>{noWidow(dishLine(scheduledToday))}</Text>
-            <View style={s.menuActions}>
-              <TextButton label="Cambiar" tone="accent" size={15} onPress={() => reuse(scheduledToday)}
-                accessibilityHint="Abre el menú que sale hoy para cambiarlo" />
             </View>
           </>
         ) : menuUnknown ? (
@@ -333,12 +349,19 @@ export default function HoyScreen() {
           <>
             {/* Sin ningún menú del que partir (el de estreno o porque borraste todos): nunca «primer». */}
             <MenuHeadline s={s} lead="Aquí sale" rest="tu menú de hoy." />
-            <Text style={s.cardSub}>{noWidow('Toma una foto de tu menú o escríbelo, y quienes están cerca te encuentran.')}</Text>
-            <View style={s.menuActions}>
-              <TextButton label="Crear menú" onPress={() => router.push('/crear')} tone="accent" size={15} />
-              <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
-                accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
-            </View>
+            <Text style={s.cardSub}>{noWidow('Tómale foto a tu menú y Patio lo escribe. Tú lo revisas y lo publicas.')}</Text>
+            {quiet ? (
+              <View style={s.menuActions}>
+                <TextButton label="Tomar foto" onPress={() => router.push({ pathname: '/foto-menu', params: { source: 'camera' } })} tone="accent" size={15} />
+                <TextButton label="Escribirlo" size={15} onPress={() => openLatestMenu()} accessibilityHint="Abre un menú en blanco" />
+              </View>
+            ) : (
+              <View style={s.menuActions}>
+                <TextButton label="Crear menú" onPress={() => router.push('/crear')} tone="accent" size={15} />
+                <TextButton label="Hoy no abro" size={15} onPress={() => router.push({ pathname: '/avisar', params: { tipo: 'closed', auto: '1' } })}
+                  accessibilityHint="Avisa «Hoy no abrimos» a quienes te siguen" />
+              </View>
+            )}
           </>
         )}
       </Group>
@@ -362,7 +385,12 @@ export default function HoyScreen() {
         {stale && <RetryLine text="No pudimos actualizar" onRetry={retry} style={s.retry} />}
         {/* Sin publicar, «Tu menú» va antes de tus números (still que-hay-hoy-2026-12-28.png); publicado,
             programado o cerrado, el orden de siempre. */}
-        {menuFirst ? (
+        {quiet ? (
+          <>
+            <View style={s.head}>{dateRow}</View>
+            {menuBlock}
+          </>
+        ) : menuFirst ? (
           <>
             {!noNumbers && <View style={s.head}>{dateRow}</View>}
             {menuBlock}
@@ -433,11 +461,12 @@ export default function HoyScreen() {
           ))}
         </Group>
         )}
-        {!todos && !activity.length && !!today && (
-          <Group>
+        {!activity.length && !!today && (quiet || !todos) && (
+          <Group style={todos > 0 ? s.between : undefined}>
             <View style={s.padded}>
-              <Text style={s.detail}>{noWidow('Aquí verás tus nuevos seguidores, me gusta y reseñas.')}</Text>
+              <Text style={s.detail}>{noWidow(quiet ? 'Aquí verás quién abre tu ficha, quién te sigue y qué les gusta.' : 'Aquí verás tus nuevos seguidores, me gusta y reseñas.')}</Text>
             </View>
+            {quiet && <Row chevron lead={<IconTile icon="storefront-outline" />} title="Mira tu ficha" sub="Así te ven quienes buscan cerca" onPress={() => openTab('/mi-patio')} />}
           </Group>
         )}
         </>}
@@ -449,7 +478,7 @@ export default function HoyScreen() {
           </>
         )}
 
-        {!weekly && !!today && (showChart || !!peak) && (
+        {!weekly && !quiet && !!today && (showChart || !!peak) && (
           <>
             {/* «Cuándo te buscan» (antes «A qué hora te abren», que se prestaba a albur; Parco, 27 dic 2026). */}
             <GroupLabel>Cuándo te buscan</GroupLabel>
@@ -475,7 +504,7 @@ export default function HoyScreen() {
           </>
         )}
 
-        {!!days && days.days.length > 0 && (
+        {!!days && !quiet && days.days.length > 0 && (
           <>
             <GroupLabel>Tu constancia</GroupLabel>
             <Group><Constancy data={days} weekly={getFonditaHorarioSemanal()} closedDays={closedDays} c={c} /></Group>
@@ -535,6 +564,7 @@ const makeStyles = (c: FonderoColors) => StyleSheet.create({
   menuHeadlineRest: { color: c.textMute },
   lastLabel: { ...Type.note, marginTop: 12, color: c.textMute },
   lastDishes: { ...Type.body, marginTop: 2, color: c.text },
+  menuGroup: { marginTop: Layout.section },
   menuActions: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24, marginTop: 4, marginBottom: -12 },
   cardSub: { ...Type.note, marginTop: 2, color: c.textSecondary },
   actions: { marginTop: 12, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

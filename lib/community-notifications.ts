@@ -71,7 +71,7 @@ export async function requestSystemNotificationPermission(): Promise<boolean> {
   let permission = await Notifications.getPermissionsAsync();
   if (!permission.granted && permission.canAskAgain) {
     permission = await Notifications.requestPermissionsAsync();
-    // Recién dado (la bienvenida, un recordatorio, Notificaciones): con sesión,
+    // Recién dado (al seguir, un recordatorio, Notificaciones): con sesión,
     // este teléfono queda listo para los avisos de su cuenta.
     if (permission.granted) void refreshPushDevice(true).catch(() => false);
   }
@@ -95,7 +95,7 @@ export async function getSystemNotificationStatus(): Promise<'granted' | 'denied
 
 /**
  * Pide el permiso si hace falta: solo después de un gesto que lo explica
- * (prender un aviso), nunca al seguir un lugar ni al abrir Patio.
+ * (prender un aviso o seguir un lugar con cuenta), nunca al abrir Patio.
  */
 export async function registerCurrentDeviceForPush(): Promise<boolean> {
   return withSessionLock(registerPushDevice);

@@ -24,7 +24,7 @@ const SHOTS = process.argv.slice(3).map((arg) => {
 });
 const BASE = 'http://localhost:8099';
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
-const PORT = 9334;
+const PORT = Number(process.env.PATIO_PUERTO ?? 9334); // otro puerto, para varias vueltas a la vez
 const LIGHT = process.env.PATIO_CLARO === '1';
 // PATIO_TELEFONO=1 (30 dic 2026): como un iPhone de verdad, con la muesca y la barra de inicio (59 arriba, 34 abajo),
 // la hora, la señal y la batería encima, y la rayita de abajo. Así ninguna captura sale cortada arriba.

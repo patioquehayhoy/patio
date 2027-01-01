@@ -25,6 +25,8 @@ export function heroPhotoFor(id: string): number {
  * app publicada van dentro y no hay nada que bajar). No detiene el arranque.
  */
 export function warmHeroPhotos() {
+  // En la web (las capturas de diseño) `Image` no trae `resolveAssetSource`.
+  if (typeof RNImage.resolveAssetSource !== 'function') return;
   const urls = HERO_PHOTOS.map((photo) => RNImage.resolveAssetSource(photo)?.uri).filter((uri): uri is string => !!uri && uri.startsWith('http'));
   if (urls.length) void Image.prefetch(urls, { cachePolicy: 'memory-disk' }).catch(() => {});
 }

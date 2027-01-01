@@ -33,7 +33,7 @@ export function useMapLocation(onLocated: (point: MapLocation) => void) {
     };
   }, [cancelLocation]);
 
-  const centerOnLocation = useCallback(async () => {
+  const centerOnLocation = useCallback(async ({ quiet = false }: { /** Sin avisos si no se puede: nadie lo pidió con un toque. */ quiet?: boolean } = {}) => {
     if (pending.current || !mounted.current) return;
     pending.current = true;
     const current = ++request.current;
@@ -46,6 +46,7 @@ export function useMapLocation(onLocated: (point: MapLocation) => void) {
       if (!permission.granted && permission.canAskAgain) permission = await Location.requestForegroundPermissionsAsync();
       if (!active()) return;
       if (!permission.granted) {
+        if (quiet) return;
         Alert.alert(noWidow('Ubicación desactivada'), noWidow('Activa la ubicación de Patio en Ajustes para centrar el mapa.'), [
           { text: 'Cancelar', style: 'cancel' },
           { text: noWidow('Abrir ajustes'), onPress: () => {
@@ -71,7 +72,7 @@ export function useMapLocation(onLocated: (point: MapLocation) => void) {
       setLocation(point);
       callback.current(point);
     } catch {
-      if (active()) Alert.alert(noWidow('No pudimos obtener tu ubicación'), noWidow('Inténtalo otra vez para centrar el mapa.'));
+      if (active() && !quiet) Alert.alert(noWidow('No pudimos obtener tu ubicación'), noWidow('Inténtalo otra vez para centrar el mapa.'));
     } finally {
       if (active()) {
         // A late cache response after timeout must not start another GPS lookup.

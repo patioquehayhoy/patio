@@ -318,7 +318,7 @@ test('the real map screen restores its tabs after swipe and reopens results on s
     '@/components/place-marks': { PlaceDrop: 'PlaceDrop', SpotMark: 'SpotMark' },
     '@/lib/controllers/useFoodieExploreController': { FOODIE_INITIAL_REGION: initialRegion, useFoodieExploreController: () => controller },
     ...pieces,
-    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { accent: '#F2612F', isDark: false } }) },
+    '@/lib/theme': { ...tokens, useTheme: () => ({ theme: { accent: '#F2612F', isDark: false, bg: '#F8F8F5', textMute: 'rgba(17,18,20,0.5)' } }) },
     '@/lib/map-style': { MAP_STYLE_DARK: [], MAP_STYLE_LIGHT: [] },
     // Listo el mapa, se quita la pantalla de arranque (lib/launch).
     '@/lib/launch': { launchReady() {} },

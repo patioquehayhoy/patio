@@ -8,7 +8,6 @@ import * as Haptics from 'expo-haptics';
 import { getPatioHighlights, getProStatus, type PatioHighlights } from '@/lib/business-pro';
 import { getBusinessStats, getDishLikeCounts, peekBusinessStats, type BusinessStats, type DishLikeCount } from '@/lib/business-stats';
 import { getFavoritePatioIds, peekFavoritePatioIds, toggleFavoritePatio } from '@/lib/favorites';
-import { offerLunchReminderOnce } from '@/lib/first-save-offer';
 import {
   DIA_CORTO,
   horarioDeHoy,
@@ -515,7 +514,6 @@ export function usePatioDetailController(id: PatioParam, { own = false }: { own?
     if (!patio) return;
     const next = await toggleFavoritePatio(patio.id);
     setIsSaved(next.includes(patio.id));
-    if (next.includes(patio.id)) void offerLunchReminderOnce();
     // La háptica de seguir de toda la app (components/follow-button).
     Haptics.selectionAsync().catch(() => {});
   }, [patio]);

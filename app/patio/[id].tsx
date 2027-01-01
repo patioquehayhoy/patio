@@ -56,7 +56,7 @@ import { reportContent, writeErrorMessage, type ReportReason } from '@/lib/conte
 import { businessStatsLabel } from '@/lib/business-stats';
 import { mainMark, markAddress, markDistance, miniMapPoints, placeMarks, spotWhen } from '@/lib/place-map';
 import { isToday, regionFor } from '@/lib/puntos';
-import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, type PatioNotifyMode } from '@/lib/community-notifications';
+import { getPatioNotificationModes, getRemoteNotificationPreferences, PATIO_NOTIFY_HINTS, PATIO_NOTIFY_ICONS, PATIO_NOTIFY_LABELS, requestSystemNotificationPermission, type PatioNotifyMode } from '@/lib/community-notifications';
 import { CLEAR_GLASS, easedScrim, floatingSurfaceShadow, PHOTO_SCRIM } from '@/lib/surface-styles';
 import { opticalIndent } from '@/lib/optical';
 import { supabase } from '@/lib/supabase';
@@ -943,7 +943,9 @@ export function PatioDetailView({ id, own = false, focusDish, focusReview, focus
       // Al seguir, como YouTube: «Personalizadas» (la fila del servidor llega
       // un momento después).
       setNotifyMode((current) => current ?? 'digest');
-      showToast({ kind: 'follow' });
+      // El permiso se pide aquí, al seguir, donde se entiende para qué es (Parco, 1 ene 2027: la bienvenida va directo al
+      // Mapa). Sin él no se promete ningún aviso.
+      if (await requestSystemNotificationPermission().catch(() => false)) showToast({ kind: 'follow' });
     }
   };
   useEffect(() => { if (!isSaved) setToast((current) => (current?.kind === 'copied' ? current : null)); }, [isSaved]);

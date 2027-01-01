@@ -50,6 +50,7 @@ import { bottomTabClearance } from '@/lib/layout-metrics';
 import { sheetSurfaceTint } from '@/lib/surface-styles';
 import { useSheetKeyboard } from '@/lib/use-sheet-keyboard';
 import { setKnownLocation } from '@/lib/use-known-location';
+import { opaque } from '@/lib/colors';
 import { useMapLocation } from '@/lib/use-map-location';
 
 // Degradado del contorno de acento (pin seleccionado y match de búsqueda):
@@ -174,7 +175,7 @@ function makeStyles(t: Theme) {
 }
 
 export default function ExplorarScreen() {
-  const params = useLocalSearchParams<{ collection?: string; saved?: string; buscar?: string; persona?: string; giro?: string; vez?: string }>();
+  const params = useLocalSearchParams<{ collection?: string; saved?: string; buscar?: string; persona?: string; giro?: string; vez?: string; llegada?: string }>();
   const { theme } = useTheme();
   const s = useMemo(() => makeStyles(theme), [theme]);
   const accentTransparent = useMemo(() => accentToTransparentRgba(theme.accent), [theme.accent]);
@@ -639,6 +640,14 @@ export default function ExplorarScreen() {
     dismissSheet();
     mapRef.current?.animateToRegion({ ...point, latitudeDelta: 0.009, longitudeDelta: 0.009 }, reduce ? 0 : 420);
   });
+  // Recién terminada la bienvenida, el Mapa pide la ubicación aquí, donde se ve para qué sirve (Parco, 1 ene 2027; opción C
+  // de docs/design/decision-6-camino-2026-12-31.png). Una vez, y callado si dicen que no: el botón de ubicación sigue ahí.
+  const arrived = useRef(false);
+  useEffect(() => {
+    if (params.llegada !== '1' || arrived.current) return;
+    arrived.current = true;
+    void centerOnLocation({ quiet: true });
+  }, [params.llegada, centerOnLocation]);
   // Las sucursales de un lugar, desde la tiendita de su ficha (15 dic 2026): la ficha se cierra y
   // el Mapa busca su nombre, con el buscador a la vista y todas sus sucursales encuadradas, como
   // al escribirlo (22 dic 2026). `vez` deja volver a pedir el mismo lugar.
@@ -783,7 +792,7 @@ export default function ExplorarScreen() {
             </View>
           )}
           <PlaceDrop category={patio.categories[0] ?? 'Fondita'} followed={followed} opaque={showSelectedOverlay || showMatch} />
-          </> : <View style={s.mapDotWrap}><View style={[s.mapDot, !followed && { backgroundColor: theme.text }, showMatch && { backgroundColor: theme.accent, borderColor: theme.accent }]} /></View>}
+          </> : <View style={s.mapDotWrap}><View style={[s.mapDot, !followed && { backgroundColor: opaque(theme.textMute, theme.bg) }, showMatch && { backgroundColor: theme.accent, borderColor: theme.accent }]} /></View>}
         </View>
       </Marker>
     );

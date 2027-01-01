@@ -2,6 +2,11 @@
 
 ## 2027-01-01, noche (Claude) · Hoy rediseñado, por validar, y web nueva — retomar aquí
 
+**Lo más nuevo (manda sobre lo de abajo):** tableros `4-primer-dia.png` y `5-otros-dias.png`, en espera del sí de Parco. Su regla: lo que
+acompaña va en pantallas completas, una vez cada una («Ya estás en el mapa.», «¿Hoy lo mismo?», «Tu menú se queda puesto.», «18 personas ya te
+vieron.»); Hoy es el panel con números y gráficas, igual para todos y sin filas de «qué hacer». En el mapa va el negocio con sus datos, no el menú.
+El escaneo lleva una ola de puntos encima de la foto, como ChatGPT al crear una imagen. Web: letras, pesos e imágenes más chicos.
+
 **Hoy: no construir nada hasta que Parco diga que sí** (lo pidió así). Tableros: `docs/design/hoy-sin-texto-2027-01-01/1-primer-dia.png`
 y `2-casos.png`. Cinco pasos: la foto del menú con «Tomar foto del menú»; «Leyendo tu menú…» con la foto que se vuelve letras; «Ya estás
 en el mapa.» solo la primera vez, con «Compartir menú» y «Listo»; al tocar «Listo», el mapa chico se queda en Hoy con «Menú del día»; y

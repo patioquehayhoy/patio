@@ -57,6 +57,15 @@
     for (let i = 0; i < d.length; i += 4) { const g = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11; for (let j = 0; j < 3; j++) d[i + j] = (g + (d[i + j] - g) * 0.26) * 0.48 + 5; }
     c.putImageData(luz, 0, 0); apagado = o;
   }
+  // Mientras lee, una ola de puntos de luz recorre la foto, renglón por renglón.
+  function destello(frente, ms, a) {
+    if (a < 0.01) return; k.fillStyle = '#fff';
+    for (let y = 12; y < C.alto; y += 25) for (let x = 12; x < C.ancho; x += 25) {
+      const d = (y + (x - C.ancho / 2) * 0.16 + Math.sin(x / 170 + ms / 700) * 34 - frente) / 190, o = Math.exp(-d * d); if (o < 0.04) continue;
+      k.globalAlpha = a * o * (0.5 + 0.4 * Math.sin(x * 0.9 + y * 1.7 + ms / 260)); k.beginPath(); k.arc(x, y, 2 + 5 * o, 0, 6.3); k.fill();
+    }
+    k.globalAlpha = 1;
+  }
   const prepara = () => { if (!apagado && cartel.naturalWidth) (window.requestIdleCallback || ((f) => setTimeout(f, 60)))(() => { if (!apagado) apaga(); }); };
   cartel.addEventListener('load', prepara); if (cartel.complete) prepara();
 
@@ -101,6 +110,7 @@
         k.save(); k.translate(...r.centro); k.rotate(r.giro); k.beginPath(); if (k.roundRect) k.roundRect(-r.largo / 2 - 8, -r.alto / 2 - 4, r.largo + 16, r.alto + 8, 12); else k.rect(-r.largo / 2 - 8, -r.alto / 2 - 4, r.largo + 16, r.alto + 8);
         k.rotate(-r.giro); k.translate(-r.centro[0], -r.centro[1]); k.clip(); k.globalAlpha = a * queda; k.drawImage(cartel, 0, 0, C.ancho, C.alto); k.restore();
       }
+      destello(mezcla(-200, 1800, lim((p - 0.27) / (PASO * 11 + 0.06))), ms, lee);
       k.restore(); k.globalAlpha = 1;
     }
     // El marco: de toda la pantalla al cartel. Lo demás que tiene letras parpadea y se suelta.

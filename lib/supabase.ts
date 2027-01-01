@@ -27,8 +27,13 @@ export async function fetchWithTimeout(input: RequestInfo | URL, init?: RequestI
   let expired = false;
   const timer = setTimeout(() => { expired = true; controller.abort(); }, requestLimit(url));
   try {
-    return await fetch(input, { ...init, signal: controller.signal });
+    const response = await fetch(input, { ...init, signal: controller.signal });
+    // eslint-disable-next-line no-console
+    if (__DEV__ && response.status >= 400) console.warn('[red]', response.status, url.replace(/\?.*/, ''));
+    return response;
   } catch (error) {
+    // eslint-disable-next-line no-console
+    if (__DEV__) console.warn('[red]', url.replace(/\?.*/, ''), expired ? 'timed out' : String((error as Error)?.message ?? error));
     // Se lee como falta de señal (`isNetworkError`), no como «vacío» ni «sin sesión».
     if (expired) throw new TypeError('Network request failed: timed out');
     throw error;

@@ -67,3 +67,6 @@ __pycache__/
 # Privado: el repo es público
 docs/negocio/
 docs/SEGURIDAD_15_PUNTOS_2026-12-30.md
+
+# El libro con las páginas de costos (p-co01 a p-co09): privado, el repo es público
+artifacts/patio-sistema-costos.html

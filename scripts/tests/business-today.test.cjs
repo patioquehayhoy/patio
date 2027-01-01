@@ -57,7 +57,7 @@ test('the screen tells it in sentences with faces, and says so when the day is q
   assert.doesNotMatch(screen, /Hoy también|Me gusta en platillos/);
   assert.match(screen, /noWidowSegments\(row\.sentence\)/);
   assert.match(screen, /accessibilityLabel=\{row\.label\}/);
-  assert.match(screen, /Todo tranquilo por ahora/);
+  assert.match(screen, /Aquí verás tus nuevos seguidores, me gusta y reseñas\./, 'a quiet day still says what will show up');
   assert.match(read('components/like-avatar-stack.tsx'), /\{!!accent && <View style=\{\[s\.badge/, 'no heart on who follows you');
 });
 
